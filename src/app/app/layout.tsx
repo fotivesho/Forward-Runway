@@ -1,3 +1,4 @@
+import { ScreenFade, ScrollTitle } from "@/components/screen-motion";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { AppNav } from "@/components/app-nav";
@@ -46,7 +47,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         </header>
         <div className="lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-6">
           <AppNav />
-          <main id="main">{children}</main>
+          <ScrollTitle />
+          <main id="main"><ScreenFade>{children}</ScreenFade></main>
         </div>
       </div>
      </CategoryStylesProvider>

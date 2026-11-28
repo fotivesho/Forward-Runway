@@ -142,7 +142,7 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
         {section === "bills" && (<>
         <Card title="Transfers & card payments" action={hasAccounts ? <AddButton what="transfer" accounts={accounts} today={today} /> : undefined}>
           {transfers.length === 0 ? (
-            <p className="text-sm text-muted">No one-time transfers. Statement payments are scheduled automatically from your card statements.</p>
+            <p className="text-sm text-muted">None yet.</p>
           ) : (
             <ul className="divide-y divide-line">
               {transfers.map((t) => (
