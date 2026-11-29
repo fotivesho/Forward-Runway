@@ -6,6 +6,7 @@ import { coverShortfall } from "@/app/app/actions";
 import { avgDailyCardSpend, buildForecast, everydayCash, HORIZONS } from "@/lib/engine";
 import { addDays, dayOfWeek, diffDays, eachDay, formatShort, formatWeekday, nextBusinessDay, type ISODate } from "@/lib/dates";
 import { notSpendingTxn } from "@/lib/categories";
+import { tidyLabel } from "@/lib/labels";
 import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
 import { predict, spendModel } from "@/lib/view/patterns";
 import { CashPath } from "./cash-path";
@@ -19,7 +20,7 @@ import { cardRoom } from "@/lib/view/card-room";
 import { ChevronDown, Sparkles } from "lucide-react";
 
 /** "CREDIT CARD ••8224 statement payment (in full)" reads better as "Card ••8224: statement payment (in full)". */
-const tidy = (label: string) => label.replace(/^CREDIT CARD\s*/i, "Card ").replace(/^(Card ••\d{4})\s+/, "$1: ");
+const tidy = tidyLabel;
 
 const KIND_GLYPH: Record<string, string> = { income: "income", bill: "bill", subscription: "Subscriptions", loan_payment: "Debt", card_payment: "card", savings_transfer: "save", expense: "spend" };
 

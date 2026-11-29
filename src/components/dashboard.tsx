@@ -10,6 +10,7 @@ import { NoticedLine } from "./noticed-view";
 import { StaleBanks, UpdatedAgo } from "./freshness";
 import { MorningPrompt } from "./morning-toggle";
 import { noticed } from "@/lib/view/noticed";
+import { tidyLabel } from "@/lib/labels";
 import { streak, weekRecap, type DayResult } from "@/lib/view/streak";
 import { useRouter } from "next/navigation";
 import { DemoCtx } from "./form";
@@ -353,9 +354,9 @@ function DayCard({
       {items.length > 0 && (
         <ul className="mt-2 space-y-1">
           {items.map((it) => (
-            <li key={it.id} className="flex items-center justify-between gap-2 text-sm">
-              <span className="flex min-w-0 items-center gap-2 text-muted"><Glyph name={it.glyph} size="xs" /><span className="truncate">{it.label}</span></span>
-              <Money cents={it.cents} sign tone="auto" className="tabular" />
+            <li key={it.id} className="flex items-start justify-between gap-3 text-sm">
+              <span className="flex min-w-0 items-start gap-2 text-muted"><Glyph name={it.glyph} size="xs" /><span className="[overflow-wrap:anywhere]">{tidyLabel(it.label)}</span></span>
+              <Money cents={it.cents} sign tone="auto" className="shrink-0 whitespace-nowrap tabular" />
             </li>
           ))}
         </ul>
