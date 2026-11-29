@@ -108,7 +108,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
   const payChecks = useMemo(
     () =>
       valid && cards.length
-        ? [{ id: null as string | null, name: "Debit" }, ...cards.map((c) => ({ id: c.id as string | null, name: cards.length === 1 ? "Credit" : c.name.split(" ")[0]! }))].map((o) => ({
+        ? [{ id: null as string | null, name: "Debit" }, ...cards.map((c) => ({ id: c.id as string | null, name: cardName(c.name) }))].map((o) => ({
             ...o,
             c: checkAffordability(ctx, { amountCents: cents!, date, paymentAccountId: o.id, reservedCents: reserved }),
           }))
@@ -123,7 +123,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
     !check || check.verdict === "yes"
       ? null
       : other && other.c.verdict === "yes"
-        ? { label: `Put it on ${other.id ? `your ${cards.find((c) => c.id === other.id)?.name.split(" ")[0] ?? "card"}` : "debit"} instead: fits`, go: () => setPayWith(other.id) }
+        ? { label: `Put it on ${other.id ? other.name : "debit"} instead: fits`, go: () => setPayWith(other.id) }
         : firstGood && firstGood.date !== date
           ? { label: `Buy it ${formatShort(firstGood.date)} instead: fits`, go: () => setDate(firstGood.date) }
           : null;
@@ -155,7 +155,6 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
     setReserved(r);
     setAdded(null);
   };
-  const free = m.plan.allowance.status === "shortfall" ? 0 : m.plan.poolCents;
   const savings = [...m.savings.map((v) => v.valueCents), ...m.goals.filter((g) => !g.goal.protected).map((g) => g.balanceCents)].reduce((a, b) => a + b, 0);
   const seg = (on: boolean) => `min-h-8 rounded-full px-3 text-[13px] font-medium ${on ? "bg-brand text-brand-ink" : "text-muted"}`;
   const chip = (on: boolean) => `min-h-9 shrink-0 whitespace-nowrap rounded-full border px-3 text-[13px] font-medium transition ${on ? "border-brand bg-brand text-brand-ink" : "border-line bg-surface text-muted hover:border-brand/60"}`;
@@ -305,8 +304,11 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
               </Line>
             )}
             {other && (
-              <Line id="pay" open={open} setOpen={setOpen} label={other.id ? `On your ${other.name === "Credit" ? cards[0]!.name.split(" ")[0] : other.name}` : "On debit"}
-                value={<><span className={`font-semibold ${LOOK[other.c.verdict].word}`}>{LOOK[other.c.verdict].icon} {VERDICT_SHORT[other.c.verdict]}</span><span className="text-faint"> · leaves {formatShort(other.c.cash.date)}</span></>}>
+              <Line id="pay" open={open} setOpen={setOpen} label="Debit or card"
+                value={payChecks.every((o) => o.c.verdict === payChecks[0]!.c.verdict) ? <span className="text-faint">Same either way</span> : (() => {
+                  const best = payChecks.find((o) => o.c.verdict === "yes") ?? payChecks.find((o) => o.c.verdict === "yes_with_plan")!;
+                  return <span className={`font-semibold ${LOOK[best.c.verdict].word}`}>{LOOK[best.c.verdict].icon} {best.name} {best.c.verdict === "yes" ? "fits" : "works"}</span>;
+                })()}>
                       {payChecks.length > 1 && (
                         <div className="mt-1">
                                         <div className="mt-1.5 grid gap-1.5" style={{ gridTemplateColumns: `repeat(${payChecks.length}, minmax(0, 1fr))` }}>
@@ -315,7 +317,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
                                 className={`rounded-lg border px-2 py-1.5 text-left transition ${LOOK[o.c.verdict].panel} ${payWith === o.id ? "ring-2 ring-ink/40" : ""}`}>
                                 <span className="block text-[12px] font-semibold text-ink">{o.name}</span>
                                 <span className={`block text-[11px] font-bold ${LOOK[o.c.verdict].word}`}>{LOOK[o.c.verdict].icon} {VERDICT_SHORT[o.c.verdict]}</span>
-                                <span className="block text-[10px] text-muted">cash leaves {formatShort(o.c.cash.date)}</span>
+                                <span className="block text-[10px] text-muted">{o.id ? `paid from checking ${formatShort(o.c.cash.date)}, with the bill` : `out of checking ${formatShort(o.c.cash.date)}`}</span>
                               </button>
                             ))}
                           </div>
@@ -332,20 +334,11 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
             <Line id="full" open={open} setOpen={setOpen} label="See the full picture" value={<span className="text-faint">options, 60-day chart</span>}>
               <div className="mt-1 grid gap-3">
                         <PlanImpact check={check} reservedCents={reserved} preview={(o) => previewOption(ctx, { amountCents: cents!, date, paymentAccountId: payWith, reservedCents: reserved }, o)} />
-              {/* Where you stand */}
-              <dl className="grid grid-cols-3 divide-x divide-line rounded-xl border border-line text-center">
-                {[
-                  { label: "Spending money", v: free, sub: `to ${formatShort(m.plan.allowance.current.end)}` },
-                  { label: "Lowest ahead", v: m.forecast90.lowest.cents, sub: formatShort(m.forecast90.lowest.date) },
-                  { label: "Savings", v: savings, sub: "not protected" },
-                ].map((t) => (
-                  <div key={t.label} className="min-w-0 px-1 py-2">
-                    <dt className="truncate text-[11px] font-bold text-ink">{t.label}</dt>
-                    <dd className="truncate text-base font-extrabold tabular text-ink"><Money cents={t.v} whole /></dd>
-                    <dd className="truncate text-[10px] text-faint">{t.sub}</dd>
-                  </div>
-                ))}
-              </dl>
+              {/* Savings you could draw on (the spending money and lowest balance are in the tiles above) */}
+              <p className="flex items-center justify-between rounded-xl border border-line px-3.5 py-2.5 text-sm">
+                <span className="text-muted">Savings you could use</span>
+                <span><Money cents={savings} whole className="font-semibold text-ink" /> <span className="text-xs text-faint">not protected</span></span>
+              </p>
                       {ripple && (
                         <div className="rounded-xl border border-line p-3">
                           <p className="flex items-center justify-between text-sm font-bold text-ink">
@@ -588,4 +581,10 @@ function Line({ id, open, setOpen, label, value, children }: { id: string; open:
       {on && <div className="pop-in">{children}</div>}
     </li>
   );
+}
+
+/** "CREDIT CARD ••8224" reads as "Card ••8224"; "Chase Sapphire" as "Chase". */
+function cardName(name: string): string {
+  const n = name.replace(/^credit card\s*/i, "Card ").trim();
+  return /^Card\b/.test(n) ? n : n.split(" ")[0]!;
 }

@@ -5,7 +5,7 @@ import { applyPlanOption } from "@/app/app/actions";
 import { useContext, useState, useTransition } from "react";
 import { DemoCtx } from "./form";
 import { Info } from "./info";
-import { BillRoom } from "./bill-room";
+import { ImpactTiles } from "./impact-tiles";
 import { formatCents } from "@/lib/money";
 import { Glyph } from "@/components/icon";
 import type { AffordCheck } from "@/lib/engine";
@@ -189,24 +189,6 @@ export function AffordTiles({
 }
 
 /** A calendar plan's answer, in the same shape as "Can I afford it?": verdict, tiles, and the suggested move. */
-/** A small labelled meter: value, a bar with the limit line, and a one-word status. */
-function Meter({ label, when, value, pos, tone, status }: { label: string; when?: string; value: string; pos: number; tone: "good" | "warn" | "bad"; status: string }) {
-  const bar = { good: "bg-brand", warn: "bg-warn", bad: "bg-danger" }[tone];
-  const text = { good: "text-brand", warn: "text-warn", bad: "text-danger" }[tone];
-  return (
-    <div className="min-w-0 flex-1 rounded-xl bg-surface px-2.5 py-2 shadow-sm">
-      <p className="text-[13px] font-bold leading-tight text-ink">{label}</p>
-      {when && <p className="text-[10px] leading-tight text-faint">{when}</p>}
-      <p className="text-2xl font-extrabold leading-tight tabular text-ink">{value}</p>
-      <div className="relative mt-1 h-2 rounded-full bg-surface-3" aria-hidden>
-        <span className={`absolute inset-y-0 left-0 rounded-full ${bar}`} style={{ width: `${Math.max(0, Math.min(100, pos))}%` }} />
-        <LimitLine />
-      </div>
-      <p className={`mt-1 text-[11px] font-semibold leading-tight ${text}`}>{status}</p>
-    </div>
-  );
-}
-
 /** What tapping "Do this" will do, said plainly before it happens. */
 function confirmText(a: AffordCheck["action"]): string {
   const parts: string[] = [];
@@ -343,18 +325,11 @@ export function PlanImpact({
   const previewed = tried && preview ? preview(tried) : null;
   const check = previewed ?? base;
   const look = LOOK[check.verdict];
-  const card = check.card && !check.cash.beyondHorizon ? check.card : null;
-  const r = { ...check.room, before: check.room.before + reservedCents };
-  const used = r.before - r.after + r.shortfall + r.borrowed;
   const floor = check.floorCents;
-  const lowU = check.lowestUsual ?? check.lowest;
-  const after = lowU.after.cents;
-  const cushionBefore = lowU.before.cents - floor;
   const { title, why } = explain(check, reservedCents);
   const [chosen, setChosen] = useState<{ option: AffordCheck["action"]; payWith?: string | null; decline?: boolean } | null>(null);
   const demo = useContext(DemoCtx);
   if (chosen) return <ChosenBanner chosen={chosen} demo={demo} card={check.cash.viaCard ?? null} />;
-  const days = Math.max(1, Math.round((Date.parse(r.end) - Date.parse(r.start)) / 86_400_000) + 1);
   return (
     <div className={`mt-2 rounded-xl border p-3 ${look.panel}`}>
       <p className={`flex items-center gap-1.5 whitespace-nowrap text-base font-bold leading-tight ${look.word}`}>
@@ -370,42 +345,7 @@ export function PlanImpact({
           </span>
         </Info>
       </p>
-      {cushionBefore < 0 && (
-        <p className="mt-1 text-xs text-warn">
-          Already {dollars(-cushionBefore)} under your cushion by {formatShort(lowU.before.date)}, with or without this
-        </p>
-      )}
-      <div className="mt-3 flex gap-3">
-        {card ? (
-<BillRoom
-            usualCents={card.usualCents}
-            withCents={card.withCents}
-            capCents={card.capCents}
-            due={card.due}
-            fits={check.verdict === "yes"}
-            borrowNote={billNotes(check).borrow}
-            maxNote={billNotes(check).max}
-            info={(label, text) => <Info label={label}>{text}</Info>}
-          />
-        ) : (
-          <Meter
-            label="Spending money"
-            when={span(r.start, r.end)}
-            value={dollars(r.after)}
-            pos={gauge(used, r.before, r.before)}
-            tone={r.shortfall > 0 ? "warn" : "good"}
-            status={r.shortfall > 0 ? `${dollars(r.shortfall)} short` : `~${dollars(Math.floor(r.after / days))}/day of ${dollars(r.before)}`}
-          />
-        )}
-        <Meter
-          label="Lowest balance"
-          when={formatShort(lowU.after.date)}
-          value={dollars(after)}
-          pos={gauge(after, floor, cushionBefore > 0 ? cushionBefore : floor)}
-          tone={after < floor ? "bad" : "good"}
-          status={after < floor ? `${dollars(floor - after)} below cushion` : `${dollars(after - floor)} above cushion`}
-        />
-      </div>
+      <ImpactTiles check={check} reservedCents={reservedCents} />
       {base.verdict !== "yes" && (() => {
         const opts = [base.action, ...base.alternatives].filter((x) => x.kind !== "none");
         if (!opts.length) return null;
