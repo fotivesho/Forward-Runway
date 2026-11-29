@@ -5,8 +5,8 @@ import { setOverride } from "@/app/app/actions";
 import { centsToInput } from "@/lib/money";
 import { ActionForm, Field, MoneyField, Submit } from "./form";
 
-/** Per-date controls: already posted, skip, change, or reset to the schedule. */
-export function OccurrenceControls({ ruleId, originalDate, date, amountCents, overridden, income = false }: { ruleId: string; originalDate: string; date: string; amountCents: number; overridden: boolean; income?: boolean }) {
+/** Per-date controls: skip, change, or reset to the schedule. (Paid is seen from your bank, never asked.) */
+export function OccurrenceControls({ ruleId, originalDate, date, amountCents, overridden }: { ruleId: string; originalDate: string; date: string; amountCents: number; overridden: boolean; income?: boolean }) {
   const [editing, setEditing] = useState(false);
   const hidden = (
     <>
@@ -28,13 +28,12 @@ export function OccurrenceControls({ ruleId, originalDate, date, amountCents, ov
   }
   return (
     <div className="flex flex-wrap gap-1">
-      {(["posted", "skip"] as const).map((a) => (
-        <ActionForm key={a} action={setOverride} aria-label={a === "posted" ? "Mark as already in balance" : "Skip this date"}>
-          {hidden}
-          <input type="hidden" name="action" value={a} />
-          <Submit variant="secondary" className="btn-sm" pendingLabel="…">{a === "posted" ? (income ? "Already got it" : "Already paid") : "Skip it"}</Submit>
-        </ActionForm>
-      ))}
+      {/* No "already paid": once the charge comes in from your bank, it's matched and shows as paid. */}
+      <ActionForm action={setOverride} aria-label="Skip this date">
+        {hidden}
+        <input type="hidden" name="action" value="skip" />
+        <Submit variant="secondary" className="btn-sm" pendingLabel="…">Skip it</Submit>
+      </ActionForm>
       <button type="button" className="btn btn-secondary btn-sm" onClick={() => setEditing(true)}>Change it</button>
       {overridden && (
         <ActionForm action={setOverride} aria-label="Reset to schedule">

@@ -95,9 +95,9 @@ export function BudgetView({
       {compact ? (
         <div className="flex items-center justify-between gap-2">
           <h2 className="flex items-center text-base font-bold text-ink">
-            Everyday budget
-            <Info label="How your budget works">
-              Built for this month, not copied from last month. Bills and calendar plans count as they&apos;re scheduled; everyday spending is predicted from your habits. If it all doesn&apos;t fit your income, needs keep their amount and wants shrink. A budget you set yourself always wins. The tick on each bar is where you&apos;d be spending evenly. Tap a category to see its history and set its budget.
+            Everyday
+            <Info label="Everyday">
+              Everything that isn&apos;t a bill or a savings or debt payment: groceries, dining, shopping, fun. Each category&apos;s budget is built for this month from your habits (plans on your calendar included); a budget you set yourself always wins. The tick on each bar is where you&apos;d be spending evenly. Tap a category to see its history, set its budget, or put it in a group of your own.
               {plan.notes.length > 0 && <span className="mt-2 block text-warn">{plan.notes.join(" ")}</span>}
             </Info>
           </h2>
@@ -160,16 +160,26 @@ export function BudgetView({
         </div>
       )}
 
-      {/* Each group and its categories. */}
-      {GROUPS.filter((g) => g.id !== "savings").map((g) => {
-        const cats = plan.categories.filter((c) => c.group === g.id);
-        const group = { spentCents: cats.reduce((t, c) => t + c.spentCents, 0), budgetCents: plan.groups[g.id].budgetCents - (g.id === "wants" ? plan.plansCents : 0) };
-        return (
-          <details key={g.id} className="card group p-4 sm:p-5">
+      {/* Each group and its categories. On Budget: everyday spending only (bills have their own section),
+          as one list, unless you've put categories into groups yourself. */}
+      {(() => {
+        const everyday = compact ? plan.categories.filter((c) => !c.bill && c.group !== "savings") : plan.categories;
+        const own = !compact || everyday.some((c) => c.ownGroup);
+        const sections: Array<{ id: string; label: string; color: string; hint: string; cats: CategoryBudget[]; budgetCents: number; open?: boolean }> = own
+          ? GROUPS.filter((g) => g.id !== "savings").map((g) => {
+              const cats = everyday.filter((c) => c.group === g.id);
+              return { id: g.id, label: g.label, color: GROUP_COLOR[g.id], hint: g.hint, cats, budgetCents: compact ? cats.reduce((t, c) => t + c.budgetCents, 0) : plan.groups[g.id].budgetCents - (g.id === "wants" ? plan.plansCents : 0) };
+            })
+          : [{ id: "everyday", label: "Everything else", color: "bg-[#d6a136]", hint: "Everyday spending: everything that isn't a bill", cats: [...everyday].sort((x, y) => y.spentCents - x.spentCents), budgetCents: everyday.reduce((t, c) => t + c.budgetCents, 0), open: true }];
+        return sections.filter((g) => g.cats.length || own).map((g) => {
+          const cats = g.cats;
+          const group = { spentCents: cats.reduce((t, c) => t + c.spentCents, 0), budgetCents: g.budgetCents };
+          return (
+          <details key={g.id} open={g.open} className="card group p-4 sm:p-5">
             <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
               <span className="flex items-baseline justify-between gap-2">
                 <span className="text-base font-semibold text-ink">
-                  <span className={`mr-2 inline-block h-2.5 w-2.5 rounded-full ${GROUP_COLOR[g.id]}`} />
+                  <span className={`mr-2 inline-block h-2.5 w-2.5 rounded-full ${g.color}`} />
                   {g.label}
                   <span aria-hidden className="ml-2 inline-block text-sm text-faint transition group-open:rotate-90">▸</span>
                 </span>
@@ -206,8 +216,9 @@ export function BudgetView({
               </ul>
             )}
           </details>
-        );
-      })}
+          );
+        });
+      })()}
 
 
       {edit && (

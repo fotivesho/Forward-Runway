@@ -71,7 +71,7 @@ const FEATURES = [
 
   // ── Money: Budget ───────────────────────────────────────────────────────
   { id: "mo-tiles", area: "Money · Budget", name: "The month: In − Bills − Everyday = Left, each tappable", at: "/demo/spend", run: async (p) => { await p.getByRole("button", { name: /^In\b/ }).first().click(); return dialogHas(p, /\$/); } },
-  { id: "mo-budget", area: "Money · Budget", name: "Everyday budget with groups and category editor", at: "/demo/spend", run: has(/Everyday budget.*Needs/) },
+  { id: "mo-budget", area: "Money · Budget", name: "Everyday: one list of categories (or your own groups), each with its budget", at: "/demo/spend", run: has(/Everyday.*(Everything else|Needs)/) },
   { id: "mo-newcat", area: "Money · Budget", name: "New category (name, symbol, color)", at: "/demo/spend", run: async (p) => { await tap(p, "button", /New category/, "main"); return dialogHas(p, /Pick a name, a symbol and a color/); } },
 
   // ── Money: Activity ────────────────────────────────────────────────────
@@ -90,8 +90,9 @@ const FEATURES = [
   { id: "ac-cat-edit", area: "Money", name: "Edit or delete a category from the picker (✎)", at: "/demo/spend/transactions", run: async (p) => { await p.locator("main ul li button", { hasText: "Lunch" }).first().click(); await dialog(p).locator('button[aria-haspopup="listbox"]').first().click(); await dialog(p).getByRole("button", { name: "Edit Groceries" }).click(); return dialogHas(p, /Delete…/); } },
 
   // ── Money: Budget → Bills ───────────────────────────────────────────────────────
-  { id: "bi-overview", area: "Money · Budget", name: "How your bills compare: % of income, over time", at: "/demo/spend", run: async (p) => { await p.getByText(/How your bills compare/).first().click(); await tap(p, "button", "Over time", "main"); return has(/Where fixed money goes/)(p); } },
+  { id: "bi-overview", area: "Money · Budget", name: "How your fixed costs compare: % of income, over time", at: "/demo/spend", run: async (p) => { await p.getByText(/How your fixed costs compare/).first().click(); await tap(p, "button", "Over time", "main"); return has(/Where fixed money goes/)(p); } },
   { id: "bi-repeating", area: "Money · Budget", name: "Money in and bills, one row each with this month's amount, + Add", at: "/demo/spend", run: has(/Money in.*Paycheck.*Bills.*Rent/) },
+  { id: "bi-save", area: "Money · Budget", name: "Savings & debt: their own card and their own number in the month", at: "/demo/spend", run: has(/Savings & debt.*Car loan payment.*Wedding savings/) },
   { id: "bi-found", area: "Money · Budget", name: "Found in your history: add as repeating", at: "/demo/spend", run: has(/Found in your history.*Add as repeating/) },
   { id: "bi-once", area: "Money · Budget", name: "A bill: change, skip or mark paid for one date only, or from a date on", at: "/demo/spend", run: async (p) => { await p.locator("#bills button", { hasText: "Rent" }).first().click(); return dialogHas(p, /only.*(Change it|Skip it).*Change from/); } },
   { id: "bi-old-link", area: "Money · Budget", name: "Old Bills links land on Budget", at: "/demo/spend/bills", run: async (p) => p.url().includes("/demo/spend") && !p.url().includes("/bills") || `landed on ${p.url()}` },

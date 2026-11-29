@@ -148,7 +148,7 @@ export function flowItems(s: Snapshot, today: ISODate, b: Bucket, plans: Array<{
       const it: FlowItem = {
         key: `r-${r.id}-${o.originalDate}`, date: o.date, label: r.name, category: r.category ?? null, account: name(r.accountId), cents: o.amountCents,
         when: o.date < today || o.posted ? "done" : "coming",
-        kind: r.kind === "income" ? "income" : r.kind === "savings_transfer" ? "savings" : "bill",
+        kind: r.kind === "income" ? "income" : r.kind === "savings_transfer" || r.kind === "loan_payment" ? "savings" : r.kind === "expense" ? "plan" : "bill",
       };
       (r.kind === "income" ? ins : outs).push(it);
     }
@@ -160,11 +160,13 @@ export function flowItems(s: Snapshot, today: ISODate, b: Bucket, plans: Array<{
     if (notSpendingTxn(t)) continue;
     const refund = isRefund(t);
     // A real charge for a repeating bill (or anything in a fixed-cost category) is fixed, not everyday spending.
-    const fixed = t.direction === "out" && (FIXED_CATEGORIES.has(t.category ?? "") || bills.some((r) => looksLike(r, t)));
+    const match = t.direction === "out" ? bills.find((r) => looksLike(r, t)) : undefined;
+    const fixed = t.direction === "out" && (FIXED_CATEGORIES.has(t.category ?? "") || (!!match && match.kind !== "expense"));
+    const saving = !!match && (match.kind === "savings_transfer" || match.kind === "loan_payment");
     const it: FlowItem = {
       key: `t-${t.id}`, txnId: t.id, date: t.date, label: refund ? `${t.description} (refund)` : t.description, category: t.category ?? null, account: name(t.accountId),
       cents: refund ? -t.amountCents : t.amountCents,
-      when: t.status === "planned" ? "coming" : "done", kind: t.direction === "in" && !refund ? "income" : fixed ? "bill" : "spending",
+      when: t.status === "planned" ? "coming" : "done", kind: t.direction === "in" && !refund ? "income" : saving ? "savings" : fixed ? "bill" : "spending",
     };
     (t.direction === "in" && !refund ? ins : outs).push(it);
   }

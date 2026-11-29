@@ -39,6 +39,9 @@ export function groupOf(category: string, s: Pick<Snapshot, "categorySettings">)
   return s.categorySettings?.find((c) => c.name === category)?.group ?? DEFAULT_GROUP[category] ?? "wants";
 }
 
+/** Categories that are bills for everyone (rent, utilities, insurance, subscriptions, loans). */
+const BILL_CATEGORIES = new Set(["Housing", "Utilities", "Insurance", "Subscriptions", "Debt"]);
+
 const round5 = (c: Cents) => Math.round(c / 500) * 500;
 
 /** Spending per category for each period [start, end] (end clamped to today). */
@@ -80,6 +83,10 @@ export interface CategoryBudget {
   basis: "pattern" | "usual" | "set-aside" | "yours";
   /** Calendar plans this month in this category (inside budgetCents). */
   planCents: Cents;
+  /** Paid by your repeating bills (rent, utilities, loans): shown under Bills, not the everyday budget. */
+  bill?: boolean;
+  /** You put it in a group yourself (otherwise groups aren't shown). */
+  ownGroup?: boolean;
 }
 
 export interface BudgetPlan {
@@ -161,6 +168,8 @@ export function buildBudget(s: Snapshot, today: ISODate, plans: Array<{ title: s
     ruleBy.set(cat, (ruleBy.get(cat) ?? 0) + monthlyEquivalent(r));
   }
   for (const [c, v] of ruleBy) usual.set(c, Math.max(v, usual.get(c) ?? 0));
+  // Categories your bills pay (not planned everyday purchases like a weekly grocery run).
+  const paidByBills = new Set(s.rules.filter((r) => r.active !== false && ["bill", "subscription", "loan_payment"].includes(r.kind) && !r.toAccountId).map((r) => (r.kind === "loan_payment" ? "Debt" : (r.category ?? r.name))));
 
   // Everyday categories: what your patterns say this month costs. Rare big costs: a monthly set-aside.
   const model = spendModel(s, today);
@@ -192,7 +201,7 @@ export function buildBudget(s: Snapshot, today: ISODate, plans: Array<{ title: s
       const u = usual.get(c) ?? 0;
       const planCents = planBy.get(c) ?? 0;
       return {
-        category: c, group: groupOf(c, s), usualCents: u, budgetCents: mine ?? round5(u) + planCents, yours: mine != null, spentCents: current!.byCategory.get(c) ?? 0,
+        category: c, group: groupOf(c, s), ownGroup: s.categorySettings?.find((x) => x.name === c)?.group != null, bill: paidByBills.has(c) || BILL_CATEGORIES.has(c), usualCents: u, budgetCents: mine ?? round5(u) + planCents, yours: mine != null, spentCents: current!.byCategory.get(c) ?? 0,
         basis: mine != null ? "yours" : (basisOf.get(c) ?? "usual"), planCents: mine != null ? 0 : planCents,
       };
     });
