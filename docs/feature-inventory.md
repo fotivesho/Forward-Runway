@@ -17,13 +17,13 @@ Each row is checked by `npm run test:features` (scripts/feature-check.mjs), whic
 | 10 | Today | A plan opens in a pop-up with its answer | Today | same | `today-plan-popup` |
 | 11 | Today | Plan pop-up: tap the planned amount to set your own | Today | same | `plan-amount-edit` |
 | 12 | Everywhere | ⓘ bubbles open inside pop-ups | Today | same | `info-in-popup` |
-| 13 | Plan · Month | Month grid with daily limits and ‹ › months | Plan → Month | Calendar tab | `cal-month` |
-| 14 | Plan · Month | Tap a day: its limit and plans | Plan → Month | Calendar tab | `cal-day` |
-| 15 | Plan · Month | + Add a plan (with live what-if) | Plan → Month | Calendar tab | `cal-add` |
-| 16 | Plan · Month | Sync all | Plan → Month | Calendar tab | `cal-sync` |
-| 17 | Plan · Month | How your plans went | Plan → Month | Calendar tab | `cal-history` |
-| 18 | Plan · Month | Connected calendars, connect a link, upload a file | Plan → Month | Calendar tab | `cal-connect` |
-| 19 | Plan · Month | Where to find the iCal link (Google, Apple, Outlook) | Plan → Month | Calendar tab | `cal-help` |
+| 13 | Plan · Calendar | Month grid with daily limits and ‹ › months | Plan → Calendar | Calendar tab | `cal-month` |
+| 14 | Plan · Calendar | Tap a day: its limit and plans | Plan → Calendar | Calendar tab | `cal-day` |
+| 15 | Plan · Calendar | + Add a plan (with live what-if) | Plan → Calendar | Calendar tab | `cal-add` |
+| 16 | Plan · Calendar | Sync all | Plan → Calendar | Calendar tab | `cal-sync` |
+| 17 | Plan · Calendar | How your plans went | Plan → Calendar | Calendar tab | `cal-history` |
+| 18 | Settings | Connected calendars, connect a link, upload a file (Calendar shows a one-line link) | Settings → Calendars | Calendar tab | `cal-connect` |
+| 19 | Settings | Where to find the iCal link (Google, Apple, Outlook) | Settings → Calendars | Calendar tab | `cal-help` |
 | 20 | Plan · What if | What if I spend: amount, plan chips and quick picks | Plan → What if (also Today → Can I afford it?) | What if tab | `wi-ask` |
 | 21 | Plan · What if | When: today, Saturday, payday, best time to buy | Plan → What if (also Today → Can I afford it?) | What if tab | `wi-when` |
 | 22 | Plan · What if | Debit vs credit, when cash leaves | Plan → What if (also Today → Can I afford it?) | What if tab | `wi-pay` |
@@ -61,7 +61,7 @@ Each row is checked by `npm run test:features` (scripts/feature-check.mjs), whic
 | 54 | Settings | Hide amounts, export, delete data and account | Settings (⚙ in Accounts and the header) | same | `set-privacy` |
 | 55 | Everywhere | Pull a pop-up down to close it | Money → Trends | same | `swipe-close` |
 | 56 | Everywhere | Bottom bar: Today, Plan, Money, Accounts | Today | same | `nav` |
-| 57 | Everywhere | Plan's views: Days, Month, What if | Plan → Days | Forecast tab | `plan-pills` |
+| 57 | Everywhere | Plan's views: Days, Calendar, What if | Plan → Days | Forecast tab | `plan-pills` |
 | 58 | Everywhere | Old links still land in the right place | Old /calendar link | same | `old-links` |
 | 59 | Accounts | ⚙ Settings from Accounts | Accounts | same | `acc-settings` |
 

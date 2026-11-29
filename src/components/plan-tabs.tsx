@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 
 export const PLAN_SECTIONS = [
   { href: "/plan", label: "Days" },
-  { href: "/plan/month", label: "Month" },
+  { href: "/plan/month", label: "Calendar" },
   { href: "/plan/what-if", label: "What if" },
 ];
 

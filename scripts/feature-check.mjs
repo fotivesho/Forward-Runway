@@ -41,13 +41,14 @@ const FEATURES = [
   { id: "info-in-popup", area: "Everywhere", name: "ⓘ bubbles open inside pop-ups", at: "/demo", run: async (p) => { await p.locator('main li button[aria-haspopup="dialog"]').first().click(); await dialog(p).locator(".info-dot").first().click(); const box = await p.locator(".info-bubble").boundingBox(); return !!box || "bubble hidden"; } },
 
   // ── Calendar ───────────────────────────────────────────────────────────
-  { id: "cal-month", area: "Plan · Month", name: "Month grid with daily limits and ‹ › months", at: "/demo/plan/month", run: has(/Your plans.*S M T W T F S|Your plans/) },
-  { id: "cal-day", area: "Plan · Month", name: "Tap a day: its limit and plans", at: "/demo/plan/month", run: async (p) => { await p.locator("main button", { hasText: /^\s*29\s*\$/ }).first().click(); return has(/Limit/)(p); } },
-  { id: "cal-add", area: "Plan · Month", name: "+ Add a plan (with live what-if)", at: "/demo/plan/month", run: async (p) => { await tap(p, "button", "+ Add", "main"); return dialogHas(p, /Free to plan with/); } },
-  { id: "cal-sync", area: "Plan · Month", name: "Sync all", at: "/demo/plan/month", run: has(/Sync all/) },
-  { id: "cal-history", area: "Plan · Month", name: "How your plans went", at: "/demo/plan/month", run: has(/How your plans went/) },
-  { id: "cal-connect", area: "Plan · Month", name: "Connected calendars, connect a link, upload a file", at: "/demo/plan/month", run: has(/Connected calendars.*Connect a calendar.*Upload a calendar file/) },
-  { id: "cal-help", area: "Plan · Month", name: "Where to find the iCal link (Google, Apple, Outlook)", at: "/demo/plan/month", run: has(/Where do I find the secret iCal address/) },
+  { id: "cal-month", area: "Plan · Calendar", name: "Month grid with daily limits and ‹ › months", at: "/demo/plan/month", run: has(/Your plans.*S M T W T F S|Your plans/) },
+  { id: "cal-day", area: "Plan · Calendar", name: "Tap a day: its limit and plans", at: "/demo/plan/month", run: async (p) => { await p.locator("main button", { hasText: /^\s*29\s*\$/ }).first().click(); return has(/Limit/)(p); } },
+  { id: "cal-add", area: "Plan · Calendar", name: "+ Add a plan (with live what-if)", at: "/demo/plan/month", run: async (p) => { await tap(p, "button", "+ Add", "main"); return dialogHas(p, /Free to plan with/); } },
+  { id: "cal-sync", area: "Plan · Calendar", name: "Sync all", at: "/demo/plan/month", run: has(/Sync all/) },
+  { id: "cal-history", area: "Plan · Calendar", name: "How your plans went", at: "/demo/plan/month", run: has(/How your plans went/) },
+  { id: "cal-line", area: "Plan · Calendar", name: "Calendars connected line opens Settings", at: "/demo/plan/month", run: async (p) => { await p.locator("main a", { hasText: /calendars? connected|Connect a calendar/ }).first().click(); await p.waitForURL(/settings/); return has(/Calendars/)(p); } },
+  { id: "cal-connect", area: "Settings", name: "Calendars: connected list, connect a link, upload a file", at: "/demo/settings", run: has(/Calendars.*Connect a calendar.*Or upload a calendar file/) },
+  { id: "cal-help", area: "Settings", name: "Where to find the iCal link (Google, Apple, Outlook)", at: "/demo/settings", run: has(/Where do I find the secret iCal address/) },
 
   // ── What if ────────────────────────────────────────────────────────────
   { id: "wi-ask", area: "Plan · What if", name: "What if I spend: amount, plan chips and quick picks", at: "/demo/plan/what-if", run: has(/What if I spend.*Dinner out.*Concert.*Weekend away/) },
@@ -121,7 +122,7 @@ const FEATURES = [
   { id: "streak", area: "Today", name: "Streak: days under your limit, the last days as ✓, a miss shown without resetting", at: "/demo", run: async (p) => all(has(/✓ \d+ days under|of the last \d+/)(p), (async () => (await p.locator('[aria-label="Your last days"]').count()) > 0 || "no last-days row")()) },
   { id: "notify-choices", area: "Settings", name: "Evening check-in and Sunday recap switches", at: "/demo/settings", run: async (p) => (await p.getByRole("switch", { name: "Evening check-in" }).count()) > 0 && (await p.getByRole("switch", { name: "Sunday recap" }).count()) > 0 || "missing switches" },
   { id: "nav", area: "Everywhere", name: "Bottom bar: Today, Plan, Money, Accounts", at: "/demo", run: async (p) => { const t = await p.locator('nav[aria-label="Main"]').last().innerText(); return ["Today", "Plan", "Money", "Accounts"].every((x) => t.includes(x)) || `nav: ${t}`; } },
-  { id: "plan-pills", area: "Everywhere", name: "Plan's views: Days, Month, What if", at: "/demo/plan", run: async (p) => { const t = await p.locator('ul[aria-label="Plan"]').innerText(); return ["Days", "Month", "What if"].every((x) => t.includes(x)) || `pills: ${t}`; } },
+  { id: "plan-pills", area: "Everywhere", name: "Plan's views: Days, Calendar, What if", at: "/demo/plan", run: async (p) => { const t = await p.locator('ul[aria-label="Plan"]').innerText(); return ["Days", "Calendar", "What if"].every((x) => t.includes(x)) || `pills: ${t}`; } },
   { id: "old-links", area: "Everywhere", name: "Old links still land in the right place", at: "/demo/calendar", run: async (p) => { if (!p.url().endsWith("/demo/plan/month")) return `calendar → ${p.url()}`; await p.goto(p.url().replace("/demo/plan/month", "/demo/what-if#afford"), { waitUntil: "networkidle" }); if (!p.url().includes("/demo/plan/what-if")) return `what-if → ${p.url()}`; await p.goto(p.url().replace(/\/demo\/plan\/what-if.*/, "/demo/forecast"), { waitUntil: "networkidle" }); return p.url().endsWith("/demo/plan") || `forecast → ${p.url()}`; } },
   { id: "acc-settings", area: "Accounts", name: "⚙ Settings from Accounts", at: "/demo/accounts", run: async (p) => (await p.locator('main a[aria-label="Settings"]').count()) > 0 || "no gear" },
 ];

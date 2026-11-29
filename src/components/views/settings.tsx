@@ -1,4 +1,5 @@
 import { CategoryManager } from "@/components/category-manager";
+import { CalendarSettings } from "@/components/calendar-settings";
 import { CATEGORY_LIST, isNotSpending } from "@/lib/categories";
 import { QuickAction } from "@/components/form";
 import { DeleteAccountForm, DeleteDataForm, ImportForm, PasswordForm, ProfileForm, SettingsForm } from "@/components/settings-forms";
@@ -43,6 +44,7 @@ export function SettingsView({ snapshot, user, demo = false }: ViewProps) {
             return <PayWith value={input.everydayPay ?? "auto"} cards={cards.map((c) => ({ id: c.id, name: c.name }))} auto={auto} />;
           })()}
         </Card>
+        <Card id="calendars" title={<>Calendars <Info label="Calendars">Plans come from the calendars you connect here. We read them on a schedule and price each plan; only calendars you add are read.</Info></>}><CalendarSettings snapshot={snapshot} /></Card>
         <Card title="Forecast & advice"><SettingsForm snapshot={snapshot} /></Card>
         <Card id="categories" title={<>Categories <Info label="Categories">Rename any category, built-in ones too, or delete one by moving what&apos;s in it to another. Everything in it moves: transactions, repeating items, plans, its budget and symbol. New transactions from your bank that would have landed in the old one land in the new one.</Info></>}>
           {(() => {
