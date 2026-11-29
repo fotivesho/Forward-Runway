@@ -103,37 +103,60 @@ export function dayShape(s: Snapshot, today: ISODate, until: ISODate): DayShape 
 
 /** Needs you keep buying even on a lean day. Dining out, coffee, shopping and fun are left out. */
 const LEAN_NEEDS = new Set(["Groceries", "Transport", "Car", "Health", "Home", "Personal care", "Fitness", "Services"]);
+/** The same, for categories named your own way ("Gas", "Auto", "Transportation", "Supermarket"). */
+const NEED_NAME = /grocer|supermarket|food market|transport|transit|commut|\bgas\b|gasoline|fuel|parking|\btolls?\b|\bcar\b|\bauto|pharm|health|medical|doctor|dental|utilit|child ?care|daycare/i;
+/** And for well-known needs merchants: gas stations, supermarkets, transit, pharmacies. */
+const NEED_MERCHANT =
+  /\b(shell|exxon|mobil|chevron|bp|sunoco|citgo|speedway|marathon|valero|arco|76|whole foods|trader joe'?s|shoprite|stop ?& ?shop|kroger|safeway|publix|aldi|wegmans|h-?e-?b|food lion|giant food|harris teeter|sprouts|mta|nj ?transit|septa|wmata|clipper|ventra|cvs|walgreens|rite aid)\b/i;
+
+/** Is this a need, by one standard rule for everyone: its category, or who it was paid to. */
+export function isNeedCategory(category: string | null | undefined): boolean {
+  const c = category ?? "";
+  return LEAN_NEEDS.has(c) || NEED_NAME.test(c);
+}
+export function isNeedTxn(t: { category?: string | null; description: string }): boolean {
+  return isNeedCategory(t.category) || NEED_MERCHANT.test(t.description);
+}
 const WD = ["Sundays", "Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays"];
 
 /**
  * Lean days: what each day ahead needs, and nothing else. Routine trips (groceries every ~6 days)
- * land on the day they're due; everyday needs (transit on workdays) follow the weekday they happen.
+ * land on the day they're due. Every other need follows the weekday: your average on that weekday
+ * over the last 12 weeks, so gas every 8 days counts a little on every day instead of $0 on most.
+ * A one-off big need (a car repair) is trimmed so it can't inflate every week.
  */
 export function leanDays(s: Snapshot, today: ISODate, until: ISODate): Record<ISODate, { cents: Cents; reasons: string[] }> {
   const from = addDays(today, -84);
   const needs = s.transactions.filter(
-    (t) => t.status === "posted" && t.direction === "out" && t.date >= from && t.date < today && !t.calendarEventId && t.flexible !== false && !notSpendingTxn(t) && LEAN_NEEDS.has(t.category ?? ""),
+    (t) => t.status === "posted" && t.direction === "out" && t.date >= from && t.date < today && !t.calendarEventId && t.flexible !== false && !t.excluded && !notSpendingTxn(t) && isNeedTxn(t),
   );
-  const trips = dueTrips(s, today, until).filter((t) => LEAN_NEEDS.has(t.category));
+  const trips = dueTrips(s, today, until).filter((t) => isNeedCategory(t.category));
   const tripCats = new Set(trips.map((t) => t.category));
-  // Everyday needs by weekday, habits only: a category counts on a weekday when it happened on that
-  // weekday in at least 4 of the last 12 weeks. Its amount is your typical (median) day for it,
-  // scaled by how often it happens.
+  const label = (t: { category?: string | null }) => t.category || "Needs";
+  // Per need, per weekday: what each of those days came to.
   const days: Record<string, Map<ISODate, number>> = {};
   for (const t of needs) {
     if (tripCats.has(t.category ?? "")) continue;
-    const k = `${t.category}|${dayOfWeek(t.date)}`;
+    const k = `${label(t)}|${dayOfWeek(t.date)}`;
     const m = (days[k] ??= new Map());
     m.set(t.date, (m.get(t.date) ?? 0) + t.amountCents);
   }
   const weeks = 12;
+  // A need is routine when it happened on 3+ days in the last 12 weeks (any weekday). Each day it
+  // happened is trimmed to 3× its usual size, so one big repair doesn't count as a habit.
+  const byCat = new Map<string, number[]>();
+  for (const [k, m] of Object.entries(days)) {
+    const cat = k.split("|")[0]!;
+    byCat.set(cat, [...(byCat.get(cat) ?? []), ...m.values()]);
+  }
   const habits: Array<{ cat: string; wd: number; cents: number; seen: number }> = [];
   for (const [k, m] of Object.entries(days)) {
-    const seen = m.size;
-    if (seen < 4) continue;
     const [cat, wd] = k.split("|");
-    const cents = median([...m.values()]) * Math.min(1, seen / weeks);
-    if (cents >= 100) habits.push({ cat: cat!, wd: Number(wd), cents, seen });
+    const all = byCat.get(cat!)!;
+    if (all.length < 3) continue;
+    const cap = median(all) * 3;
+    const cents = [...m.values()].reduce((a, v) => a + Math.min(v, cap), 0) / weeks;
+    if (cents >= 100) habits.push({ cat: cat!, wd: Number(wd), cents, seen: m.size });
   }
   const usd = (c: number) => "$" + Math.round(c / 100);
   const out: Record<ISODate, { cents: Cents; reasons: string[] }> = {};
@@ -141,9 +164,9 @@ export function leanDays(s: Snapshot, today: ISODate, until: ISODate): Record<IS
     const w = dayOfWeek(d);
     let cents = 0;
     const reasons: string[] = [];
-    for (const h of habits.filter((x) => x.wd === w)) {
+    for (const h of habits.filter((x) => x.wd === w).sort((a, b) => b.cents - a.cents)) {
       cents += h.cents;
-      reasons.push(`${h.cat} ${usd(h.cents)} · ${h.seen} of the last ${weeks} ${WD[w]}`);
+      reasons.push(`${h.cat} ${usd(h.cents)} · usual for ${WD[w]}`);
     }
     for (const t of trips.filter((x) => x.date === d)) {
       cents += t.cents;
