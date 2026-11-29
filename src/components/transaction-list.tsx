@@ -5,7 +5,7 @@ import { CategoryMenu } from "./category-menu";
 import { Repeat, Search, Sparkles } from "lucide-react";
 import { NewCategoryButton } from "./new-category";
 import { looksLike } from "@/lib/data/match";
-import { deleteRule, deleteTransaction, excludeTransaction, saveRule, setTransactionCategory, updateTransactionQuick } from "@/app/app/actions";
+import { deleteRule, deleteTransaction, excludeTransaction, saveRule, saveTxnNote, setTransactionCategory, updateTransactionQuick } from "@/app/app/actions";
 import { usePathname, useRouter } from "next/navigation";
 import { addDays, addMonths, formatLong, formatShort, type ISODate } from "@/lib/dates";
 import { describeSchedule, nextOccurrence, type Account, type OneTimeTransaction, type RecurringRule } from "@/lib/engine";
@@ -284,7 +284,8 @@ function TxnBody({ txn, txns, today, categories, rules, accountName, onRepeat, c
         ) : null}
       </div>}
       {panel === "repeat" && (repeating ? <RepeatingInfo rule={repeating} today={today} /> : <QuickRepeat txn={txn} h={h} today={today} accountName={accountName} onMore={onRepeat} />)}
-      {h && <Insights txn={txn} h={h} today={today} accountName={accountName} />}
+      {h ? <Insights txn={txn} h={h} today={today} accountName={accountName} /> : <FirstTime txn={txn} txns={txns} today={today} />}
+      <TxnNote key={txn.id} txn={txn} />
       {children && <Disclosure summary="Amount or date">{children}</Disclosure>}
       <TxnFooter txn={txn} />
     </div>
@@ -642,6 +643,73 @@ function FilterSelect({ label, value, onChange, options }: { label: string; valu
         {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
       </select>
       <span aria-hidden className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] text-faint">▾</span>
+    </label>
+  );
+}
+
+/** First time somewhere: no history of its own yet, so its category's month gives the context. */
+function FirstTime({ txn, txns, today }: { txn: OneTimeTransaction; txns: OneTimeTransaction[]; today: ISODate }) {
+  const cat = txn.category;
+  const month = today.slice(0, 7);
+  const counts = (t: OneTimeTransaction) => t.category === cat && t.direction === txn.direction && t.status === "posted" && !t.excluded;
+  const total = (m: string) => txns.filter((t) => counts(t) && t.date.startsWith(m)).reduce((a, t) => a + t.amountCents, 0);
+  const now = total(month);
+  // Usual: the average of the last three full months that had any.
+  const past = [1, 2, 3].map((k) => total(addMonths(`${month}-01`, -k).slice(0, 7))).filter((c) => c > 0);
+  const usual = past.length ? Math.round(past.reduce((a, c) => a + c, 0) / past.length) : 0;
+  const max = Math.max(now, usual, 1);
+  return (
+    <section aria-label="First time here" className="space-y-3">
+      <p className="text-sm text-muted">First time at <b className="font-semibold text-ink">{txn.description}</b>. Its history starts with the next one.</p>
+      {cat && now > 0 && (
+        <div className="rounded-2xl bg-surface-2/60 p-3.5">
+          <p className="flex items-baseline justify-between gap-2 text-sm">
+            <span className="font-semibold text-ink">{cat} this month</span>
+            <span><Money cents={now} whole className="font-semibold text-ink" />{usual > 0 && <span className="text-faint"> · usually <Money cents={usual} whole /></span>}</span>
+          </p>
+          <div className="relative mt-2.5 h-2 rounded-full bg-surface-3" aria-hidden>
+            <span className={`absolute inset-y-0 left-0 rounded-full ${usual && now > usual * 1.1 ? "bg-out" : "bg-brand"}`} style={{ width: `${(now / max) * 100}%` }} />
+            {usual > 0 && <span className="absolute -top-1 bottom-[-4px] border-l-2 border-ink/50" style={{ left: `${(usual / max) * 100}%` }} />}
+          </div>
+          {usual > 0 && (
+            <p className="mt-2 text-xs text-muted">
+              {now > usual * 1.1 ? <><Money cents={now - usual} whole /> over your usual {cat.toLowerCase()} month</> : now < usual * 0.9 ? <><Money cents={usual - now} whole /> under your usual so far</> : "About your usual"}
+            </p>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}
+
+/** Your own words on a transaction: who it was with, what it was for. Saves as you go. */
+function TxnNote({ txn }: { txn: OneTimeTransaction }) {
+  const [text, setText] = useState(txn.note ?? "");
+  const [state, setState] = useState<"idle" | "saving" | "saved">("idle");
+  const saved = useRef(txn.note ?? "");
+  const demo = typeof window !== "undefined" && window.location.pathname.startsWith("/demo");
+  const save = async () => {
+    if (text.trim() === saved.current.trim()) return;
+    setState("saving");
+    const ok = demo ? true : (await saveTxnNote(txn.id, text)).ok;
+    if (ok) saved.current = text;
+    setState(ok ? "saved" : "idle");
+  };
+  return (
+    <label className="block rounded-2xl border border-line bg-surface-2/40 px-3.5 py-2.5 transition focus-within:border-brand/60">
+      <span className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wide text-faint">
+        Note
+        <span className="font-normal normal-case tracking-normal">{state === "saving" ? "Saving…" : state === "saved" ? (demo ? "Demo: not saved" : "Saved") : ""}</span>
+      </span>
+      <textarea
+        value={text}
+        onChange={(e) => { setText(e.target.value); setState("idle"); }}
+        onBlur={save}
+        rows={Math.min(5, Math.max(1, text.split("\n").length))}
+        maxLength={500}
+        placeholder="Add context: who it was with, what it was for…"
+        className="mt-1 block w-full resize-none bg-transparent text-sm leading-relaxed text-ink outline-none placeholder:text-faint"
+      />
     </label>
   );
 }

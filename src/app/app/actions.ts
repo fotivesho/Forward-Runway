@@ -512,6 +512,19 @@ export async function excludeTransaction(id: string, on = true): Promise<{ ok: b
   return { ok: !error };
 }
 
+/** A note on a transaction: saved beside it (empty removes it). */
+export async function saveTxnNote(id: string, text: string): Promise<{ ok: boolean }> {
+  const { supabase } = await session();
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return { ok: false };
+  const key = `txn_note:${id}`;
+  const clean = String(text ?? "").trim().slice(0, 500);
+  const { error } = clean
+    ? await supabase.from("corrections").upsert({ kind: "preference", match_key: key, value: { text: clean } }, { onConflict: "user_id,kind,match_key" })
+    : await supabase.from("corrections").delete().eq("kind", "preference").eq("match_key", key);
+  revalidatePath("/app", "layout");
+  return { ok: !error };
+}
+
 /** "Plan for it": an expected cost from an insight becomes a plan on that day. */
 export async function planFromInsight(title: string, date: string, cents: number, category: string | null): Promise<{ ok: boolean }> {
   const { supabase } = await session();
