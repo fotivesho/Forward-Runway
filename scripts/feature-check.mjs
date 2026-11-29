@@ -25,7 +25,7 @@ const all = async (...steps) => {
 /** @type {Array<{id:string, area:string, name:string, at:string, run:(page:any)=>Promise<true|string>}>} */
 const FEATURES = [
   // ── Today ──────────────────────────────────────────────────────────────
-  { id: "today-limit", area: "Today", name: "Today's limit, status pill and days to payday", at: "/demo", run: async (p) => all(has(/Today.s limit.*\$\d/)(p), has(/On track|Tight|Shortfall|Lean/)(p)) },
+  { id: "today-limit", area: "Today", name: "Today's limit, status pill and days to payday", at: "/demo", run: async (p) => all(has(/Today.s limit.*\$\d/)(p), has(/On track|Tight|Shortfall|Lean|days under|of the last/)(p)) },
   { id: "today-afford", area: "Today", name: "Can I afford it? button", at: "/demo", run: async (p) => (await p.getByRole("link", { name: "Can I afford it?" }).count()) > 0 || "no link" },
   { id: "today-noticed", area: "Today", name: "Noticed line linking to Trends", at: "/demo", run: async (p) => (await p.locator('a[href$="/spend/trends"]', { hasText: "Noticed" }).count()) > 0 || "no Noticed line" },
   { id: "today-checkins", area: "Today", name: "How did it go? plan check-ins", at: "/demo", run: has(/How did it go\?.*That's it.*Not this one.*Didn't spend/) },
@@ -118,6 +118,8 @@ const FEATURES = [
       });
       return !open || "still open";
     } },
+  { id: "streak", area: "Today", name: "Streak: days under your limit, the last days as ✓, a miss shown without resetting", at: "/demo", run: async (p) => all(has(/✓ \d+ days under|of the last \d+/)(p), (async () => (await p.locator('[aria-label="Your last days"]').count()) > 0 || "no last-days row")()) },
+  { id: "notify-choices", area: "Settings", name: "Evening check-in and Sunday recap switches", at: "/demo/settings", run: async (p) => (await p.getByRole("switch", { name: "Evening check-in" }).count()) > 0 && (await p.getByRole("switch", { name: "Sunday recap" }).count()) > 0 || "missing switches" },
   { id: "nav", area: "Everywhere", name: "Bottom bar: Today, Plan, Money, Accounts", at: "/demo", run: async (p) => { const t = await p.locator('nav[aria-label="Main"]').last().innerText(); return ["Today", "Plan", "Money", "Accounts"].every((x) => t.includes(x)) || `nav: ${t}`; } },
   { id: "plan-pills", area: "Everywhere", name: "Plan's views: Days, Month, What if", at: "/demo/plan", run: async (p) => { const t = await p.locator('ul[aria-label="Plan"]').innerText(); return ["Days", "Month", "What if"].every((x) => t.includes(x)) || `pills: ${t}`; } },
   { id: "old-links", area: "Everywhere", name: "Old links still land in the right place", at: "/demo/calendar", run: async (p) => { if (!p.url().endsWith("/demo/plan/month")) return `calendar → ${p.url()}`; await p.goto(p.url().replace("/demo/plan/month", "/demo/what-if#afford"), { waitUntil: "networkidle" }); if (!p.url().includes("/demo/plan/what-if")) return `what-if → ${p.url()}`; await p.goto(p.url().replace(/\/demo\/plan\/what-if.*/, "/demo/forecast"), { waitUntil: "networkidle" }); return p.url().endsWith("/demo/plan") || `forecast → ${p.url()}`; } },

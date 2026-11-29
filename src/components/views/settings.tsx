@@ -4,7 +4,7 @@ import { QuickAction } from "@/components/form";
 import { DeleteAccountForm, DeleteDataForm, ImportForm, PasswordForm, ProfileForm, SettingsForm } from "@/components/settings-forms";
 import { Card, Disclosure, EmptyState, PageHeader } from "@/components/ui";
 import { ThemeToggle } from "@/components/theme";
-import { MorningToggle } from "@/components/morning-toggle";
+import { MorningToggle, NotifyChoices } from "@/components/morning-toggle";
 import { PayWith } from "@/components/pay-with";
 import { everydayPaySplit } from "@/lib/engine";
 import { toEngineInput } from "@/lib/data/snapshot";
@@ -32,6 +32,7 @@ export function SettingsView({ snapshot, user, demo = false }: ViewProps) {
         </Card>
         <Card title={<>Morning note <Info label="Morning note">Each morning, a notification with today&apos;s limit and the one thing worth knowing about the day (a plan, payday, a grocery run that&apos;s due). Tap it to open your day. It&apos;s set per device.</Info></>}>
           <MorningToggle demo={demo} />
+          <NotifyChoices demo={demo} evening={(snapshot.corrections.find((c) => c.kind === "preference" && c.matchKey === "notify_evening")?.value as { on?: boolean } | undefined)?.on !== false} recap={(snapshot.corrections.find((c) => c.kind === "preference" && c.matchKey === "notify_recap")?.value as { on?: boolean } | undefined)?.on !== false} />
         </Card>
         <Card title={<>Everyday purchases go on <Info label="Everyday purchases">Card purchases leave your cash on the statement&apos;s due date, not the day you buy. Debit purchases leave the same day. Auto reads it from your recent history. This changes when your forecast shows money leaving, not your daily limits.</Info></>}>
           {(() => {

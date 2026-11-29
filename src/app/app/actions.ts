@@ -522,6 +522,26 @@ export async function planFromInsight(title: string, date: string, cents: number
   return { ok: !error };
 }
 
+/** Write down today's limit once (for the streak). Never overwrites: the morning's number is the one that counts. */
+export async function logLimit(cents: number, lean: boolean): Promise<{ ok: boolean }> {
+  const { supabase } = await session();
+  if (!Number.isInteger(cents) || cents < 0 || cents > 10_000_000) return { ok: false };
+  const { today } = await userToday(supabase);
+  const key = `limit_log:${today}`;
+  const { data } = await supabase.from("corrections").select("id").eq("kind", "preference").eq("match_key", key).maybeSingle();
+  if (data) return { ok: true };
+  const { error } = await supabase.from("corrections").insert({ kind: "preference", match_key: key, value: { cents, lean } });
+  return { ok: !error };
+}
+
+/** Which notifications you want: the evening check-in and the Sunday recap (both on by default). */
+export async function setNotify(kind: "evening" | "recap", on: boolean): Promise<{ ok: boolean }> {
+  const { supabase } = await session();
+  const { error } = await supabase.from("corrections").upsert({ kind: "preference", match_key: `notify_${kind}`, value: { on } }, { onConflict: "user_id,kind,match_key" });
+  revalidatePath("/app", "layout");
+  return { ok: !error };
+}
+
 /** Count a category again (undo "not counted"). */
 export async function includeCategory(form: FormData) {
   const { supabase } = await session();

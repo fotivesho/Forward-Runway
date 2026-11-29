@@ -3,6 +3,7 @@
 import { useEffect, useState, useTransition } from "react";
 import { Bell, BellOff } from "lucide-react";
 import { removePush, savePush } from "@/app/app/push-actions";
+import { setNotify } from "@/app/app/actions";
 
 const KEY = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? "";
 
@@ -117,6 +118,35 @@ export function MorningPrompt({ demo = false }: { demo?: boolean }) {
       </div>
       <button type="button" disabled={busy} onClick={turnOn} className="btn btn-secondary btn-sm">Turn on</button>
       <button type="button" onClick={dismiss} aria-label="Not now" className="text-faint transition hover:text-ink">✕</button>
+    </div>
+  );
+}
+
+/** In Settings: the evening check-in and the Sunday recap, each on or off (both ride on notifications being on). */
+export function NotifyChoices({ evening, recap, demo = false }: { evening: boolean; recap: boolean; demo?: boolean }) {
+  const [state, setState] = useState({ evening, recap });
+  const [, start] = useTransition();
+  const flip = (k: "evening" | "recap") =>
+    start(async () => {
+      const next = !state[k];
+      setState((s) => ({ ...s, [k]: next }));
+      if (!demo) {
+        const r = await setNotify(k, next);
+        if (!r.ok) setState((s) => ({ ...s, [k]: !next }));
+      }
+    });
+  const row = (k: "evening" | "recap", title: string, sub: string) => (
+    <label className="flex items-center justify-between gap-3 py-2 text-sm">
+      <span><span className="block font-medium text-ink">{title}</span><span className="block text-xs text-muted">{sub}</span></span>
+      <button type="button" role="switch" aria-checked={state[k]} aria-label={title} onClick={() => flip(k)} className={`relative h-6 w-11 shrink-0 rounded-full transition ${state[k] ? "bg-brand" : "bg-surface-3"}`}>
+        <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-surface transition-all ${state[k] ? "left-[22px]" : "left-0.5"}`} />
+      </button>
+    </label>
+  );
+  return (
+    <div className="mt-2 divide-y divide-line border-t border-line">
+      {row("evening", "Evening check-in", "How today went and tomorrow's limit, around 8:30pm")}
+      {row("recap", "Sunday recap", "Your week, a win and next week's tightest day")}
     </div>
   );
 }

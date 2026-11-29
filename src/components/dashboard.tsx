@@ -3,16 +3,17 @@
 import { Sparkles } from "lucide-react";
 
 import Link from "next/link";
-import { useContext, useMemo, useState, useTransition } from "react";
-import { addFoundRepeats, checkPlan, coverShortfall } from "@/app/app/actions";
+import { useContext, useEffect, useMemo, useState, useTransition } from "react";
+import { addFoundRepeats, checkPlan, coverShortfall, logLimit } from "@/app/app/actions";
 import { Modal } from "./modal";
 import { NoticedLine } from "./noticed-view";
 import { StaleBanks, UpdatedAgo } from "./freshness";
 import { MorningPrompt } from "./morning-toggle";
 import { noticed } from "@/lib/view/noticed";
+import { streak, weekRecap, type DayResult } from "@/lib/view/streak";
 import { useRouter } from "next/navigation";
 import { DemoCtx } from "./form";
-import { addDays, diffDays, formatShort, formatWeekday, type ISODate } from "@/lib/dates";
+import { addDays, dayOfWeek, diffDays, formatShort, formatWeekday, type ISODate } from "@/lib/dates";
 import type { Snapshot } from "@/lib/data/snapshot";
 import { buildDashboard } from "@/lib/view/dashboard";
 import { EventCard, QuestionCard, QuickLog } from "./advisor";
@@ -26,6 +27,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false }: { snapshot:
   const now = useMemo(() => new Date(nowIso), [nowIso]);
   const m = useMemo(() => buildDashboard(snapshot, today, 30, now), [snapshot, today, now]);
   const lead = useMemo(() => noticed(snapshot, today, 4), [snapshot, today]);
+  const run = useMemo(() => streak(snapshot, today), [snapshot, today]);
   const { plan } = m;
   const allowance = plan.allowance;
   const accounts = snapshot.accounts;
@@ -64,7 +66,11 @@ export function Dashboard({ snapshot, today, nowIso, demo = false }: { snapshot:
                   )}
                 </Info>
               </h2>
-              {m.lean ? (
+              {run.run >= 2 ? (
+                <StatusPill tone="good">✓ {run.run} days under</StatusPill>
+              ) : run.recentOf >= 5 && run.recentUnder < run.recentOf ? (
+                <StatusPill tone={m.lean ? "warn" : "good"}>{run.recentUnder} of the last {run.recentOf}</StatusPill>
+              ) : m.lean ? (
                 <StatusPill tone="warn">Lean</StatusPill>
               ) : (
                 <StatusPill tone={allowance.status === "shortfall" ? "bad" : allowance.status === "tight" ? "warn" : "good"}>
@@ -99,12 +105,14 @@ export function Dashboard({ snapshot, today, nowIso, demo = false }: { snapshot:
           </div>
         </section>
 
+        <LimitLogger cents={Math.max(0, plan.todayCap.capCents + plan.todayCap.spentCents)} lean={!!m.lean} demo={demo} />
+        {dayOfWeek(today) === 0 && <WeekRecap snapshot={snapshot} today={today} m={m} />}
         <StaleBanks snapshot={snapshot} base={base} />
         <NoticedLine items={lead} base={base} />
         <MorningPrompt demo={demo} />
         {m.found.length > 0 && <FoundRepeats items={m.found} />}
         {m.checkins.length > 0 && <PlanCheckins items={m.checkins} />}
-        <DailyCaps m={m} today={today} />
+        <DailyCaps m={m} today={today} past={run.results.slice(-7)} best={run.best} />
 
         {/* Coming up: plans first (tap one for its answer), then bills and paydays. */}
         <Card
@@ -232,7 +240,7 @@ function PlanCheckins({ items }: { items: ReturnType<typeof buildDashboard>["che
 }
 
 /** The week's daily limits: the selected day is unmistakable, the amounts scan at a glance. */
-function DailyCaps({ m, today }: { m: ReturnType<typeof buildDashboard>; today: ISODate }) {
+function DailyCaps({ m, today, past = [], best = 0 }: { m: ReturnType<typeof buildDashboard>; today: ISODate; past?: DayResult[]; best?: number }) {
   // This pay period's limits are firm; after payday they're a first look (~) from the same
   // engine: what that period frees up, shaped by your habits (or lean, with needs only).
   const firm = m.plan.days;
@@ -290,6 +298,21 @@ function DailyCaps({ m, today }: { m: ReturnType<typeof buildDashboard>; today: 
         })}
       </ol>
       {span > 7 && <p className="mt-2 text-[11px] text-faint">Faded: after payday, a first look that settles as it gets closer. Tap any day.</p>}
+      {past.length >= 3 && (
+        <div className="mt-3 flex items-center gap-2" aria-label="Your last days">
+          <span className="text-[11px] text-faint">Last {past.length}</span>
+          <ol className="flex flex-1 gap-1">
+            {past.map((r) => (
+              <li key={r.date} title={`${formatShort(r.date)}: spent ${Math.round(r.spentCents / 100)} of ${Math.round(r.limitCents / 100)}`}
+                className={`flex h-6 flex-1 items-center justify-center rounded-md text-[10px] font-bold ${r.under ? (r.lean ? "bg-warn/20 text-warn" : "bg-brand/15 text-brand") : "bg-out/15 text-out"}`}>
+                {r.under ? "✓" : `+${Math.round((r.spentCents - r.limitCents) / 100)}`}
+              </li>
+            ))}
+          </ol>
+          {best >= 5 && <span className="text-[11px] text-faint">best {best}</span>}
+          <Info label="Your last days">A ✓ is a day you stayed under that morning&apos;s limit (gold: a lean day kept). Bills, plans already set aside and excluded charges don&apos;t count. A day over is spread across the next ones, and a single day never resets the count.</Info>
+        </div>
+      )}
       {sel && <DayCard sel={sel} fday={fday} planById={planById} today={today} />}
     </section>
   );
@@ -459,5 +482,61 @@ function ShortfallFix({ snapshot, m, cents, date, why, base }: { snapshot: Snaps
         </Modal>
       )}
     </div>
+  );
+}
+
+/** Writes down this morning's limit once a day, so tomorrow can tell whether you stayed under. */
+function LimitLogger({ cents, lean, demo }: { cents: number; lean: boolean; demo: boolean }) {
+  useEffect(() => {
+    if (demo) return;
+    const day = new Date().toDateString();
+    try {
+      if (localStorage.getItem("rt-limit-logged") === day) return;
+    } catch {}
+    logLimit(Math.round(cents), lean).then((r) => {
+      if (r.ok) {
+        try {
+          localStorage.setItem("rt-limit-logged", day);
+        } catch {}
+      }
+    });
+  }, [cents, lean, demo]);
+  return null;
+}
+
+/** Sundays: the week in one card. Days under, what you kept, a win and a heads-up, next week's tightest day. */
+function WeekRecap({ snapshot, today, m }: { snapshot: Snapshot; today: ISODate; m: ReturnType<typeof buildDashboard> }) {
+  const w = useMemo(() => weekRecap(snapshot, today), [snapshot, today]);
+  const items = useMemo(() => noticed(snapshot, today, 6), [snapshot, today]);
+  if (w.days.length < 3) return null;
+  const kept = w.limitCents - w.spentCents;
+  const win = items.find((n) => n.tone === "good");
+  const watch = items.find((n) => n.tone === "warn");
+  const nextWeek = m.forecast90.days.filter((d) => d.date > today && d.date <= addDays(today, 7));
+  const tight = nextWeek.reduce((b, d) => (b == null || d.closingCents < b.closingCents ? d : b), null as (typeof nextWeek)[number] | null);
+  const order = ["M", "T", "W", "T", "F", "S", "S"];
+  return (
+    <section className="card p-5" aria-labelledby="week-title">
+      <div className="flex items-baseline justify-between">
+        <h2 id="week-title" className="text-[15px] font-semibold text-ink">Your week</h2>
+        <span className="text-xs text-faint">{formatShort(w.from)} – {formatShort(today)}</span>
+      </div>
+      <p className="mt-2 text-center text-xs text-muted">Days under your limit</p>
+      <p className="text-center font-num text-5xl text-display">{w.under} of {w.days.length}</p>
+      <ol className="mx-auto mt-3 flex max-w-xs gap-1.5">
+        {order.map((label, i) => {
+          const r = w.days.find((d) => (dayOfWeek(d.date) + 6) % 7 === i);
+          return <li key={i} className={`flex h-8 flex-1 items-center justify-center rounded-lg text-[11px] font-semibold ${!r ? "bg-surface-2 text-faint" : r.under ? (r.lean ? "bg-warn/20 text-warn" : "bg-brand/15 text-brand") : "bg-out/15 text-out"}`}>{label}</li>;
+        })}
+      </ol>
+      {w.limitCents > 0 && <p className="mt-2 text-center text-xs text-muted">Spent <Money cents={w.spentCents} whole /> of <Money cents={w.limitCents} whole />{kept > 0 && <> · <span className="text-brand"><Money cents={kept} whole /> kept</span></>}</p>}
+      {(win || watch) && (
+        <ul className="mt-3 divide-y divide-line border-t border-line text-sm">
+          {win && <li className="flex justify-between gap-2 py-2"><span className="text-ink">{win.title}</span><span className="font-num text-brand">{win.stat}</span></li>}
+          {watch && <li className="flex justify-between gap-2 py-2"><span className="text-ink">{watch.title}</span><span className="font-num text-warn">{watch.stat}</span></li>}
+        </ul>
+      )}
+      {tight && <p className="mt-2 text-xs text-muted">Next week: tightest day <b className="text-ink">{formatWeekday(tight.date)} {formatShort(tight.date)}</b> · lowest <Money cents={tight.closingCents} whole /></p>}
+    </section>
   );
 }
