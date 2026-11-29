@@ -368,4 +368,16 @@ describe("card payments and bank days", () => {
     const paid = buildForecast(input({ ...base, transactions: [...base.transactions, { id: "c", date: "2026-01-10", amountCents: 30_000, direction: "out" as const, accountId: "chk", description: "VISA PAYMENT", category: "Card payment", status: "posted" as const, cleared: true }] }), 10);
     expect(paid.days.flatMap((d) => d.items).filter((i) => i.id.startsWith("transit:"))).toHaveLength(0);
   });
+
+  it("finds the withdrawal in another checking account too (paid from a second bank)", () => {
+    const f = buildForecast(input({
+      today: "2026-01-10",
+      accounts: [checking(500_000), { ...checking(200_000), id: "td", name: "TD Checking" }, card(0)],
+      transactions: [
+        { id: "p", date: "2026-01-09", amountCents: 30_000, direction: "in", accountId: "visa", description: "Payment, thank you", category: "Card payment", status: "posted", cleared: true },
+        { id: "w", date: "2026-01-08", amountCents: 30_000, direction: "out", accountId: "td", description: "VISA AUTOPAY", category: "Card payment", status: "posted", cleared: true },
+      ],
+    }), 10);
+    expect(f.days.flatMap((d) => d.items).filter((i) => i.id.startsWith("transit:"))).toHaveLength(0);
+  });
 });

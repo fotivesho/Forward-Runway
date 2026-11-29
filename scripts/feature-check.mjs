@@ -62,7 +62,7 @@ const FEATURES = [
   { id: "fc-card", area: "Plan · Days", name: "Card's next bill", at: "/demo/plan", run: has(/next bill/i) },
   { id: "fc-max", area: "Plan · Days", name: "Max bill without savings, both statements, how it adds up", at: "/demo/plan", run: async (p) => all(has(/Max bill without savings.*Due/)(p), (async () => { await p.getByText("How it adds up").first().click(); return has(/Cash now.*Your cushion/)(p); })()) },
   { id: "fc-days", area: "Plan · Days", name: "Day by day 30/60/90 with lean tags", at: "/demo/plan", run: async (p) => { await tap(p, "button", "60d", "main"); return has(/Day by day.*Lean/)(p); } },
-  { id: "fc-day-open", area: "Plan · Days", name: "Open a day: why its limit, plans, bills", at: "/demo/plan", run: async (p) => { await p.locator('main button[aria-expanded]', { hasText: /Dec 2/ }).first().click(); return has(/Your last 6 .*Usually/)(p); } },
+  { id: "fc-day-open", area: "Plan · Days", name: "Open a day: why its limit, plans, bills", at: "/demo/plan", run: async (p) => { await p.locator('main button[aria-expanded]', { hasText: /Dec 2/ }).first().click(); return has(/Spent on your last 6 .*Average/)(p); } },
 
   // ── Money: Month ───────────────────────────────────────────────────────
   { id: "mo-tiles", area: "Money", name: "Income − Fixed − Spent = Net, each tappable", at: "/demo/spend", run: async (p) => { await p.getByRole("button", { name: /^Income/ }).first().click(); return dialogHas(p, /\$/); } },

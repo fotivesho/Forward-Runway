@@ -563,15 +563,19 @@ function projectCard(
   // In transit: the card already shows a payment, but checking hasn't paid it yet (banks take a day
   // or two). Until the withdrawal shows up in checking, it's still on its way out.
   if (payFrom) {
-    const recent = (input.transactions ?? []).filter((t) => t.date >= addDays(start, -6) && t.date <= start);
+    // Only payments from the last few days, matched against withdrawals from any of your cash
+    // accounts (you might pay this card from a different checking account), over a wider window.
+    const cashIds = new Set(input.accounts.filter((a) => !a.archived && (a.kind === "checking" || a.kind === "savings" || a.kind === "cash")).map((a) => a.id));
+    const recent = (input.transactions ?? []).filter((t) => t.date >= addDays(start, -12) && t.date <= addDays(start, 1));
     const cardPayments = recent.filter((t) => t.accountId === card.id && t.direction === "in" && (t.category === "Card payment" || /payment|thank you|autopay/i.test(t.description)));
     for (const p of cardPayments) {
-      const matched = recent.some((t) => t.accountId === payFrom.id && t.direction === "out" && Math.abs(t.amountCents - p.amountCents) <= 100 && Math.abs(diffDays(t.date, p.date)) <= 5);
+      if (p.date < addDays(start, -4)) continue; // older than a few days: it has cleared by now
+      const matched = recent.some((t) => cashIds.has(t.accountId) && t.direction === "out" && Math.abs(t.amountCents - p.amountCents) <= 100 && Math.abs(diffDays(t.date, p.date)) <= 7);
       if (matched) continue;
       autoItems.push({
         id: `transit:${p.id}`,
         date: nextBusinessDay(start),
-        label: `${card.name} payment · leaving checking`,
+        label: `${card.name} payment (on its way out of checking)`,
         kind: "card_payment",
         source: "card_statement",
         sourceId: p.id,

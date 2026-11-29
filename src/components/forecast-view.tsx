@@ -18,6 +18,9 @@ import { CardRoomView } from "./card-room";
 import { cardRoom } from "@/lib/view/card-room";
 import { ChevronDown, Sparkles } from "lucide-react";
 
+/** "CREDIT CARD ••8224 statement payment (in full)" reads better as "Card ••8224: statement payment (in full)". */
+const tidy = (label: string) => label.replace(/^CREDIT CARD\s*/i, "Card ").replace(/^(Card ••\d{4})\s+/, "$1: ");
+
 const KIND_GLYPH: Record<string, string> = { income: "income", bill: "bill", subscription: "Subscriptions", loan_payment: "Debt", card_payment: "card", savings_transfer: "save", expense: "spend" };
 
 /**
@@ -264,17 +267,19 @@ function PastWeekdays({ snapshot, today, date, everydayLimit }: { snapshot: Snap
       for (const t of txns) byCat.set(t.category ?? "Other", (byCat.get(t.category ?? "Other") ?? 0) + t.amountCents);
       return { date: d, cents: txns.reduce((a, t) => a + t.amountCents, 0) };
     });
-    const sorted = [...days.map((x) => x.cents)].sort((a, b) => a - b);
-    const typical = Math.round((sorted[2]! + sorted[3]!) / 2);
-    const top = [...byCat.entries()].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([c, v]) => ({ c, per: Math.round(v / 6) })).filter((x) => x.per >= 100);
-    return { days, typical, top, under: days.filter((x) => x.cents <= everydayLimit + 100).length };
+    // The average day, and what it's made of: the top three categories and everything else, so the parts add up.
+    const avg = Math.round(days.reduce((a, x) => a + x.cents, 0) / 6);
+    const ranked = [...byCat.entries()].sort((a, b) => b[1] - a[1]).map(([c, v]) => ({ c, per: Math.round(v / 6) }));
+    const top = ranked.slice(0, 3).filter((x) => x.per >= 100);
+    const rest = avg - top.reduce((a, x) => a + x.per, 0);
+    return { days, avg, top, rest, under: days.filter((x) => x.cents <= everydayLimit + 100).length };
   }, [snapshot, today, date, everydayLimit]);
   if (data.days.every((x) => x.cents === 0)) return null;
   const max = Math.max(everydayLimit, ...data.days.map((x) => x.cents), 1);
   const name = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][dayOfWeek(date)]!;
   return (
     <div className="border-t border-line pt-2.5">
-      <p className="mb-1.5 text-xs font-semibold text-ink">Your last 6 {name}s</p>
+      <p className="mb-2 flex items-baseline justify-between text-xs"><span className="font-semibold text-ink">Spent on your last 6 {name}s</span><span className="text-faint">everyday things</span></p>
       <div className="relative">
         <div className="absolute inset-x-0 border-t border-dashed border-brand/70" style={{ bottom: `calc(1rem + ${(everydayLimit / max) * 3.5}rem)` }} aria-hidden>
           <span className="absolute -top-3.5 left-0 z-10 rounded bg-surface-2 px-1 text-[9px] font-semibold text-brand">limit <Money cents={everydayLimit} whole /></span>
@@ -282,6 +287,7 @@ function PastWeekdays({ snapshot, today, date, everydayLimit }: { snapshot: Snap
         <ol className="grid grid-cols-6 items-end gap-2">
           {data.days.map((x) => (
             <li key={x.date} className="flex flex-col items-center">
+              <span className="mb-0.5 text-[9px] tabular text-muted">{Math.round(x.cents / 100) ? `$${Math.round(x.cents / 100)}` : "–"}</span>
               <span className="flex h-14 w-full items-end justify-center">
                 <span className={`w-full max-w-[18px] rounded-full ${x.cents <= everydayLimit + 100 ? "bg-brand/70" : "bg-out/70"}`} style={{ height: `${Math.max(x.cents ? 6 : 2, (x.cents / max) * 100)}%` }} title={`${formatShort(x.date)}: ${Math.round(x.cents / 100)}`} />
               </span>
@@ -290,10 +296,15 @@ function PastWeekdays({ snapshot, today, date, everydayLimit }: { snapshot: Snap
           ))}
         </ol>
       </div>
-      <p className="mt-1.5 text-xs text-muted">
-        Usually <Money cents={data.typical} whole className="font-semibold text-ink" /> · under <Money cents={everydayLimit} whole /> on {data.under} of 6
-        {data.top.length > 0 && <> · mostly {data.top.map((t, i) => <span key={t.c}>{i > 0 && ", "}{t.c} <Money cents={t.per} whole /></span>)}</>}
-      </p>
+      <div className="mt-2 space-y-1 text-xs">
+        <p className="flex justify-between gap-2"><span className="text-muted">Average {name}</span><span><Money cents={data.avg} whole className="font-semibold text-ink" /> <span className="text-faint">· under the limit {data.under} of 6</span></span></p>
+        {data.top.length > 0 && (
+          <p className="text-faint">
+            {data.top.map((t, i) => <span key={t.c}>{i > 0 && " + "}{t.c} <Money cents={t.per} whole /></span>)}
+            {data.rest >= 100 && <> + other <Money cents={data.rest} whole /></>}
+          </p>
+        )}
+      </div>
     </div>
   );
 }
@@ -414,7 +425,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon }: 
                     <ul className="space-y-1">
                       {plans.map((v) => (
                         <li key={v.event.id} className="flex items-center justify-between gap-2">
-                          <span className="flex min-w-0 items-center gap-2"><Glyph name="plan" size="xs" /><span className="truncate text-ink">{v.event.title}</span></span>
+                          <span className="flex min-w-0 items-start gap-2"><Glyph name="plan" size="xs" /><span className="text-ink [overflow-wrap:anywhere]">{v.event.title}</span></span>
                           <Money cents={-(v.advice?.capCents ?? v.estimate.cents)} sign tone="auto" whole className="shrink-0 font-semibold" />
                         </li>
                       ))}
@@ -424,7 +435,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon }: 
                     <ul className="space-y-1">
                       {d.items.map((it) => (
                         <li key={it.id} className="flex items-center justify-between gap-2">
-                          <span className="flex min-w-0 items-center gap-2"><Glyph name={it.cashEffectCents > 0 ? "income" : (KIND_GLYPH[it.kind] ?? it.category ?? "bill")} size="xs" /><span className="truncate text-ink">{it.label}</span></span>
+                          <span className="flex min-w-0 items-start gap-2"><Glyph name={it.cashEffectCents > 0 ? "income" : (KIND_GLYPH[it.kind] ?? it.category ?? "bill")} size="xs" /><span className="text-ink [overflow-wrap:anywhere]">{tidy(it.label)}</span></span>
                           <Money cents={it.cashEffectCents} sign tone="auto" className="shrink-0 font-semibold" />
                         </li>
                       ))}
