@@ -27,7 +27,7 @@ export function HistoryChart({
   const grad = `linear-gradient(to top, color-mix(in srgb, ${color} 50%, transparent), ${color})`;
   const glow = `0 0 12px -2px color-mix(in srgb, ${color} 70%, transparent)`;
   const hatch = { backgroundImage: `repeating-linear-gradient(135deg, color-mix(in srgb, ${color} 28%, transparent) 0 3px, transparent 3px 7px)`, borderColor: color };
-  const firstAhead = bars.findIndex((b) => b.kind !== "past");
+  const firstAhead = bars.findIndex((b) => b.kind === "ahead");
   const sel = bars.find((b) => b.key === selected) ?? null;
 
   return (
