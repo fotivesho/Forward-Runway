@@ -147,7 +147,7 @@ for (const path of ["/demo/plan", "/demo/spend", "/demo/spend/transactions", "/d
     check(/(You're good|Fits if|Doable|Not yet|Already covered)/.test(await dlg.innerText()), "a suggested amount gets an answer before saving");
   }
   await page.goto(BASE + "/demo/plan", { waitUntil: "networkidle" });
-  check(/next bill/i.test(await page.locator("main").innerText()) && /(above|under) your floor/.test(await page.locator("main").innerText()), "plan shows the next card bill and the floor takeaway");
+  check(/(above|under) your floor/.test(await page.locator("main").innerText()), "plan shows the floor takeaway");
   await page.close();
 }
 

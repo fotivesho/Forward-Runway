@@ -1,0 +1,113 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { ChevronDown } from "lucide-react";
+import { addDays, formatShort, type ISODate } from "@/lib/dates";
+import { buildForecast } from "@/lib/engine";
+import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
+import { cardRoom } from "@/lib/view/card-room";
+import { Glyph } from "@/components/icon";
+import { Money } from "./privacy";
+
+const STRIPES = (c: string) => `repeating-linear-gradient(135deg, ${c} 0 4px, color-mix(in srgb, ${c} 35%, transparent) 4px 8px)`;
+
+/**
+ * A card's bills, one row each: the bill against the most you can pay from cash on its due date,
+ * fits or over, and (tapped) how both numbers add up. One number per bill, the same one What if uses.
+ */
+export function CardBills({ snapshot, today, accountId }: { snapshot: Snapshot; today: ISODate; accountId: string }) {
+  const card = snapshot.accounts.find((a) => a.id === accountId);
+  const data = useMemo(() => {
+    const rooms = cardRoom(snapshot, today, accountId);
+    const f = buildForecast(toEngineInput(snapshot, today), 90);
+    const proj = f.cards.find((c) => c.accountId === accountId);
+    const stmts = proj?.statements ?? [];
+    // What's already on the card for the statement that hasn't closed yet.
+    const prev = snapshot.statements.filter((st) => st.accountId === accountId && st.closingDate <= today).sort((a, b) => (a.closingDate < b.closingDate ? 1 : -1))[0];
+    const onCardNow = Math.max(0, (proj?.currentOwedCents ?? 0) - (prev && prev.status !== "paid" ? prev.statementBalanceCents - prev.paidCents : 0));
+    return rooms.map((r) => {
+      const st = stmts.find((x) => x.dueDate === r.due);
+      return { ...r, closes: st?.closingDate ?? null, onCard: r.projected ? Math.min(onCardNow, r.billCents) : r.billCents };
+    });
+  }, [snapshot, today, accountId]);
+  const [open, setOpen] = useState<string | null>(null);
+  if (!card || data.length === 0) return null;
+  const payFrom = snapshot.accounts.find((a) => a.id === card.paymentAccountId)?.name ?? "checking";
+  return (
+    <section className="rounded-2xl border border-line bg-surface p-4" aria-label={`${card.name} bills`}>
+      <div className="flex items-center gap-3">
+        <Glyph name="card" size="md" />
+        <div className="min-w-0">
+          <p className="truncate text-[15px] font-semibold text-ink">{card.name}</p>
+          <p className="text-xs text-faint">{card.payInFull === false ? "Part paid each month" : "Paid in full"} from {payFrom}</p>
+        </div>
+      </div>
+      <ul className="mt-1">
+        {data.map((r) => {
+          const fits = r.maxCents >= r.billCents;
+          const gap = Math.abs(r.maxCents - r.billCents);
+          const scale = Math.max(r.billCents, r.maxCents, 1) * 1.04;
+          const max = Math.max(0, Math.min(r.maxCents, r.billCents));
+          const solid = Math.min(r.onCard, r.billCents);
+          const on = open === r.due;
+          const tone = fits ? "var(--color-brand)" : "#d6a136";
+          return (
+            <li key={r.due} className="border-t border-line pt-3 mt-3 first:mt-3">
+              <button type="button" aria-expanded={on} onClick={() => setOpen(on ? null : r.due)} className="block w-full text-left">
+                <span className="flex items-baseline justify-between gap-2">
+                  <span className="text-[13.5px] text-muted">
+                    <b className="font-semibold text-ink">{formatShort(r.due)} bill</b>
+                    {r.projected ? (r.closes ? ` · closes ${formatShort(r.closes)}` : " · not closed yet") : " · closed"}
+                  </span>
+                  <span className="font-num text-[22px] leading-none text-display">{r.projected ? "~" : ""}<Money cents={r.billCents} whole /></span>
+                </span>
+                <span className="relative mt-2.5 block h-2.5 rounded-full bg-surface-3" aria-hidden>
+                  <span className="absolute inset-y-0 left-0 overflow-hidden rounded-full" style={{ width: `${(r.billCents / scale) * 100}%` }}>
+                    {/* Within what cash covers: solid (on the card) then striped (still to come). Beyond it: amber. */}
+                    <span className="absolute inset-y-0 left-0" style={{ width: `${(Math.min(solid, max) / r.billCents) * 100}%`, background: tone }} />
+                    <span className="absolute inset-y-0" style={{ left: `${(Math.min(solid, max) / r.billCents) * 100}%`, width: `${(Math.max(0, max - solid) / r.billCents) * 100}%`, background: STRIPES(tone) }} />
+                    {!fits && <span className="absolute inset-y-0" style={{ left: `${(max / r.billCents) * 100}%`, right: 0, background: STRIPES("var(--color-danger)") }} />}
+                  </span>
+                  {r.maxCents > 0 && <span className="absolute -bottom-1 -top-1 border-l-2 border-ink/55" style={{ left: `${(Math.min(r.maxCents, scale) / scale) * 100}%` }} />}
+                </span>
+                <span className="mt-2 flex items-center justify-between gap-2 text-[13px]">
+                  <span className={`font-semibold ${fits ? "text-brand" : "text-warn"}`}>{fits ? <>✓ Fits · <Money cents={gap} whole /> to spare</> : <><Money cents={gap} whole /> more than cash covers</>}</span>
+                  <span className="flex items-center gap-1 text-faint">
+                    {r.projected && r.onCard > 0 ? <><Money cents={r.onCard} whole /> on it so far</> : <>max <Money cents={Math.max(0, r.maxCents)} whole /></>}
+                    <ChevronDown size={13} className={`transition ${on ? "rotate-180" : ""}`} aria-hidden />
+                  </span>
+                </span>
+              </button>
+              {on && (
+                <div className="fade-up mt-2.5 space-y-1 rounded-xl bg-surface-2/70 p-3 text-[13px]">
+                  {r.projected ? (
+                    <>
+                      <Line label="On the card now" cents={r.onCard} />
+                      <Line label={`Usual card spending and bills to ${r.closes ? formatShort(r.closes) : "the close"}`} cents={r.billCents - r.onCard} sign />
+                      <Line label="Expected bill" cents={r.billCents} total />
+                    </>
+                  ) : (
+                    <Line label="This bill" cents={r.billCents} total />
+                  )}
+                  <p className="pt-2 text-xs font-semibold text-ink">Most you can pay {formatShort(r.due)} from cash</p>
+                  {r.lines.map((l) => <Line key={l.label} label={l.label + (l.note ? ` · ${l.note}` : "")} cents={l.cents} sign faint />)}
+                  <Line label="Max bill" cents={r.maxCents} total />
+                  {!fits && <p className="pt-1 text-xs text-warn">The other <Money cents={gap} whole /> would come from savings by {formatShort(addDays(r.due, -2))}.</p>}
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+function Line({ label, cents, sign = false, total = false, faint = false }: { label: string; cents: number; sign?: boolean; total?: boolean; faint?: boolean }) {
+  return (
+    <p className={`flex justify-between gap-3 ${total ? "mt-1 border-t border-line pt-1.5 font-semibold text-ink" : faint ? "text-xs text-muted" : "text-muted"}`}>
+      <span className="min-w-0">{label}</span>
+      <Money cents={cents} whole sign={sign} className={`shrink-0 tabular ${total ? "" : "text-ink"}`} />
+    </p>
+  );
+}

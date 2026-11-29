@@ -7,6 +7,7 @@ import { avgDailyCardSpend, buildForecast, everydayCash, HORIZONS } from "@/lib/
 import { addDays, dayOfWeek, diffDays, eachDay, formatShort, formatWeekday, nextBusinessDay, type ISODate } from "@/lib/dates";
 import { notSpendingTxn } from "@/lib/categories";
 import { tidyLabel } from "@/lib/labels";
+import { isNeedTxn } from "@/lib/view/day-shape";
 import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
 import { predict, spendModel } from "@/lib/view/patterns";
 import { CashPath } from "./cash-path";
@@ -101,12 +102,6 @@ export function ForecastView({ snapshot, today }: { snapshot: Snapshot; today: I
         </section>
 
         <DayByDay f={f} snapshot={snapshot} today={today} realOn={realOn} usualOn={(d) => life.byDay[d] ?? 0} horizon={horizon} setHorizon={setHorizon} lowDate={life.low.date} />
-        {f.cards.map((c) => (
-          <div key={c.accountId} className="grid gap-3">
-            <CardBillForecast card={c} snapshot={snapshot} today={today} realOn={realOn} />
-            <CardRoomView rooms={cardRoom(snapshot, today, c.accountId)} />
-          </div>
-        ))}
 
         {(f.issues.length > 0 || f.assumptions.length > 0) && (
           <p className="px-1 text-xs text-muted">
@@ -126,7 +121,7 @@ export function ForecastView({ snapshot, today }: { snapshot: Snapshot; today: I
  * (dashed, your usual card spending plus anything scheduled), against a dotted line at the last bill.
  * Then the one thing that matters for cash: how much leaves, and when.
  */
-function CardBillForecast({ card, snapshot, today, realOn }: { card: ReturnType<typeof buildForecast>["cards"][number]; snapshot: Snapshot; today: ISODate; realOn: (d: ISODate) => number | null }) {
+export function CardBillForecast({ card, snapshot, today, realOn }: { card: ReturnType<typeof buildForecast>["cards"][number]; snapshot: Snapshot; today: ISODate; realOn: (d: ISODate) => number | null }) {
   const data = useMemo(() => {
     const next = card.statements.find((s) => s.isProjected) ?? card.statements.find((s) => s.dueDate >= today);
     if (!next) return null;
@@ -261,50 +256,67 @@ function PastWeekdays({ snapshot, today, date, everydayLimit }: { snapshot: Snap
     let last = addDays(today, -1);
     while (dayOfWeek(last) !== dayOfWeek(date)) last = addDays(last, -1);
     const dates = Array.from({ length: 6 }, (_, k) => addDays(last, -7 * (5 - k)));
-    const counts = (t: Snapshot["transactions"][number]) => t.status === "posted" && t.direction === "out" && t.flexible !== false && !t.calendarEventId && !notSpendingTxn(t);
-    const byCat = new Map<string, number>();
+    const counts = (t: Snapshot["transactions"][number]) => t.status === "posted" && t.direction === "out" && t.flexible !== false && !t.calendarEventId && !t.excluded && !notSpendingTxn(t);
     const days = dates.map((d) => {
       const txns = snapshot.transactions.filter((t) => t.date === d && counts(t));
-      for (const t of txns) byCat.set(t.category ?? "Other", (byCat.get(t.category ?? "Other") ?? 0) + t.amountCents);
-      return { date: d, cents: txns.reduce((a, t) => a + t.amountCents, 0) };
+      const needs = txns.filter((t) => isNeedTxn(t)).reduce((a, t) => a + t.amountCents, 0);
+      const total = txns.reduce((a, t) => a + t.amountCents, 0);
+      return { date: d, needs, extras: total - needs, total };
     });
-    // The average day, and what it's made of: the top three categories and everything else, so the parts add up.
-    const avg = Math.round(days.reduce((a, x) => a + x.cents, 0) / 6);
-    const ranked = [...byCat.entries()].sort((a, b) => b[1] - a[1]).map(([c, v]) => ({ c, per: Math.round(v / 6) }));
-    const top = ranked.slice(0, 3).filter((x) => x.per >= 100);
-    const rest = avg - top.reduce((a, x) => a + x.per, 0);
-    return { days, avg, top, rest, under: days.filter((x) => x.cents <= everydayLimit + 100).length };
+    const med = (xs: number[]) => {
+      const v = [...xs].sort((a, b) => a - b);
+      return Math.round((v[2]! + v[3]!) / 2);
+    };
+    // The typical day (median, so one big day doesn't set it), split so the parts always add up.
+    const typical = med(days.map((x) => x.total));
+    const needs = Math.min(typical, med(days.map((x) => x.needs)));
+    return { days, typical, needs, extras: typical - needs, within: days.filter((x) => x.total <= everydayLimit + 100).length };
   }, [snapshot, today, date, everydayLimit]);
-  if (data.days.every((x) => x.cents === 0)) return null;
-  const max = Math.max(everydayLimit, ...data.days.map((x) => x.cents), 1);
+  if (data.days.every((x) => x.total === 0)) return null;
+  // Scaled to the ordinary days: a day far bigger than the rest reaches the top, marked, with its amount above.
+  const sorted = data.days.map((x) => x.total).sort((a, b) => b - a);
+  const scale = Math.max(everydayLimit * 1.25, sorted[0]! > sorted[1]! * 2 ? sorted[1]! : sorted[0]!, 1);
   const name = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][dayOfWeek(date)]!;
+  const pct = (c: number) => Math.min(100, (c / scale) * 100);
   return (
     <div className="border-t border-line pt-2.5">
-      <p className="mb-2 flex items-baseline justify-between text-xs"><span className="font-semibold text-ink">Spent on your last 6 {name}s</span><span className="text-faint">everyday things</span></p>
+      <p className="mb-2 flex items-center justify-between text-xs">
+        <span className="font-semibold text-ink">Your last 6 {name}s</span>
+        <span className="flex items-center gap-2.5 text-[11px] text-faint">
+          <span className="flex items-center gap-1"><i className="inline-block h-2 w-2 rounded-[3px] bg-brand" />needs</span>
+          <span className="flex items-center gap-1"><i className="inline-block h-2 w-2 rounded-[3px] bg-[#d6a136]" />extras</span>
+        </span>
+      </p>
       <div className="relative">
-        <div className="absolute inset-x-0 border-t border-dashed border-brand/70" style={{ bottom: `calc(1rem + ${(everydayLimit / max) * 3.5}rem)` }} aria-hidden>
-          <span className="absolute -top-3.5 left-0 z-10 rounded bg-surface-2 px-1 text-[9px] font-semibold text-brand">limit <Money cents={everydayLimit} whole /></span>
+        <div className="absolute inset-x-0 border-t border-dashed border-ink/40" style={{ bottom: `calc(1rem + ${(pct(everydayLimit) / 100) * 3.5}rem)` }} aria-hidden>
+          <span className="absolute -top-3.5 left-0 z-10 rounded bg-surface-2 px-1 text-[9px] font-semibold text-muted">limit <Money cents={everydayLimit} whole /></span>
         </div>
         <ol className="grid grid-cols-6 items-end gap-2">
-          {data.days.map((x) => (
-            <li key={x.date} className="flex flex-col items-center">
-              <span className="mb-0.5 text-[9px] tabular text-muted">{Math.round(x.cents / 100) ? `$${Math.round(x.cents / 100)}` : "–"}</span>
-              <span className="flex h-14 w-full items-end justify-center">
-                <span className={`w-full max-w-[18px] rounded-full ${x.cents <= everydayLimit + 100 ? "bg-brand/70" : "bg-out/70"}`} style={{ height: `${Math.max(x.cents ? 6 : 2, (x.cents / max) * 100)}%` }} title={`${formatShort(x.date)}: ${Math.round(x.cents / 100)}`} />
-              </span>
-              <span className="mt-1 h-3 text-[9px] text-faint">{Number(x.date.slice(5, 7))}/{Number(x.date.slice(8))}</span>
-            </li>
-          ))}
+          {data.days.map((x) => {
+            const clipped = x.total > scale;
+            const h = x.total ? Math.max(6, pct(x.total)) : 2;
+            return (
+              <li key={x.date} className="flex flex-col items-center">
+                <span className={`mb-0.5 text-[9px] tabular ${clipped ? "font-semibold text-ink" : "text-muted"}`}>{Math.round(x.total / 100) ? `$${Math.round(x.total / 100).toLocaleString("en-US")}` : "–"}</span>
+                <span className="flex h-14 w-full items-end justify-center">
+                  <span className="relative flex w-full max-w-[18px] flex-col-reverse overflow-hidden rounded-full bg-surface-3" style={{ height: `${h}%` }} title={`${formatShort(x.date)}: needs ${Math.round(x.needs / 100)}, extras ${Math.round(x.extras / 100)}`}>
+                    <span className="block w-full bg-brand" style={{ height: `${x.total ? (x.needs / x.total) * 100 : 0}%` }} />
+                    <span className="block w-full bg-[#d6a136]" style={{ height: `${x.total ? (x.extras / x.total) * 100 : 0}%` }} />
+                    {clipped && <span className="absolute inset-x-0 top-1.5 h-[3px] bg-surface-2/90" aria-hidden />}
+                  </span>
+                </span>
+                <span className="mt-1 h-3 text-[9px] text-faint">{Number(x.date.slice(5, 7))}/{Number(x.date.slice(8))}</span>
+              </li>
+            );
+          })}
         </ol>
       </div>
-      <div className="mt-2 space-y-1 text-xs">
-        <p className="flex justify-between gap-2"><span className="text-muted">Average {name}</span><span><Money cents={data.avg} whole className="font-semibold text-ink" /> <span className="text-faint">· under the limit {data.under} of 6</span></span></p>
-        {data.top.length > 0 && (
-          <p className="text-faint">
-            {data.top.map((t, i) => <span key={t.c}>{i > 0 && " + "}{t.c} <Money cents={t.per} whole /></span>)}
-            {data.rest >= 100 && <> + other <Money cents={data.rest} whole /></>}
-          </p>
-        )}
+      <div className="mt-2 space-y-0.5 text-xs">
+        <p className="flex flex-wrap items-baseline justify-between gap-x-2">
+          <span className="text-muted">Typical {name} <Money cents={data.typical} whole className="font-semibold text-ink" /></span>
+          <span className="text-faint">needs <Money cents={data.needs} whole /> + extras <Money cents={data.extras} whole /></span>
+        </p>
+        <p className="text-faint">Within a <Money cents={everydayLimit} whole /> day: {data.within} of 6</p>
       </div>
     </div>
   );
@@ -350,10 +362,10 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon }: 
   const plansOn = (d: ISODate) => m.allEvents.filter((v) => v.event.date === d);
   const limit = (d: ISODate) => {
     const c = capOf.get(d);
-    if (c) return { cents: c.capCents, firm: true, reasons: c.reasons ?? [] };
+    if (c) return { cents: c.capCents, firm: true, reasons: c.reasons ?? [], spent: c.date === today ? c.spentCents ?? 0 : 0 };
     const base = m.baselineByDay[d];
     if (base == null) return null;
-    return { cents: base + plansOn(d).reduce((t, v) => t + (v.advice?.capCents ?? 0), 0), firm: false, reasons: m.leanReasons[d] ?? ([] as string[]) };
+    return { cents: base + plansOn(d).reduce((t, v) => t + (v.advice?.capCents ?? 0), 0), firm: false, reasons: m.leanReasons[d] ?? ([] as string[]), spent: 0 };
   };
   const days = all ? f.days : f.days.slice(0, 14);
   return (
@@ -410,7 +422,10 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon }: 
                 {label && <span className="block truncate text-[11px] text-muted">{label}</span>}
 
                 </span>
-                <span className="w-16 text-right font-num text-base text-display">{l ? <>{l.firm ? "" : "~"}<Money cents={l.cents} whole /></> : "—"}</span>
+                <span className="w-16 text-right font-num text-base leading-tight text-display">
+                  {l ? <>{l.firm ? "" : "~"}<Money cents={l.cents} whole /></> : "—"}
+                  {l && l.spent > 0 && <span className="block font-sans text-[10px] font-normal text-faint">left</span>}
+                </span>
                 <span className="flex w-20 items-center justify-end gap-1 text-right text-xs tabular text-muted">
                   {land != null && <Money cents={land} whole className={land < f.floorCents ? "text-warn" : ""} />}
                   <ChevronDown size={12} className={`text-faint transition ${on ? "rotate-180" : ""}`} aria-hidden />
@@ -419,6 +434,13 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon }: 
               {moveHere && <MoveLine need={need} by={moveBy} from={fromAcct ? { id: fromAcct.id, name: fromAcct.name } : null} />}
               {on && (
                 <div className="fade-up mb-2 space-y-2 rounded-2xl bg-surface-2/60 p-3 text-sm">
+                  {l && l.spent > 0 && (
+                    <p className="flex flex-wrap items-baseline gap-x-1.5 text-[13px] text-muted">
+                      <span>Limit <Money cents={l.cents + l.spent} whole className="font-semibold text-ink" /></span><span className="text-faint">·</span>
+                      <span>spent <Money cents={l.spent} whole className="font-semibold text-ink" /></span><span className="text-faint">·</span>
+                      <span><Money cents={l.cents} whole className="font-semibold text-brand" /> left</span>
+                    </p>
+                  )}
                   {l && l.reasons.some((r) => !/^Usually/.test(r)) && (
                     <ul className="space-y-0.5">
                       {l.reasons.filter((r) => !/^Usually/.test(r)).map((r) => <li key={r} className="flex items-center gap-1.5 text-xs text-muted"><Sparkles size={12} className="shrink-0 text-brand" aria-hidden />{r}</li>)}
@@ -445,7 +467,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon }: 
                       ))}
                     </ul>
                   )}
-                  {l && <PastWeekdays snapshot={snapshot} today={today} date={d.date} everydayLimit={Math.max(0, l.cents - plans.reduce((t, v) => t + (v.advice?.capCents ?? 0), 0))} />}
+                  {l && <PastWeekdays snapshot={snapshot} today={today} date={d.date} everydayLimit={Math.max(0, l.cents + l.spent - plans.reduce((t, v) => t + (v.advice?.capCents ?? 0), 0))} />}
                   {usualLand != null && land != null && land - usualLand >= 1_000 && (
                     <p className="text-[11px] text-faint">At your usual pace you&apos;d end the day at <Money cents={usualLand} whole className={usualLand < f.floorCents ? "text-warn" : ""} /></p>
                   )}

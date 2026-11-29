@@ -1,4 +1,5 @@
 import { StaleBanks, UpdatedAgo } from "@/components/freshness";
+import { CardBills } from "@/components/card-bills";
 import { AccountForm, BalanceForm, GoalForm, StatementForm } from "@/components/entity-forms";
 import { QuickAction } from "@/components/form";
 import { CountUpMoney, Money } from "@/components/privacy";
@@ -11,8 +12,6 @@ import { addDays, diffDays, formatShort } from "@/lib/dates";
 import { archiveAccount, deleteAccount, deleteGoal, deleteStatement, markStatementPaid } from "@/app/app/actions";
 import { ReplaceWithBankForm } from "@/components/replace-with-bank";
 import { BankAccountPanel } from "@/components/bank-account-panel";
-import { CardRoomView } from "@/components/card-room";
-import { cardRoom } from "@/lib/view/card-room";
 import { avgDailyCardSpend, buildForecast, everydayCash, everydayPaySplit } from "@/lib/engine";
 import { buildDashboard } from "@/lib/view/dashboard";
 import { toEngineInput } from "@/lib/data/snapshot";
@@ -98,14 +97,15 @@ export function AccountsView({
       const usual = a.kind === "credit_card" && next ? avgDailyCardSpend(input, a.id) * Math.max(0, diffDays(today, next.closingDate)) : 0;
       return (
         <div className="grid gap-4">
+          {a.kind === "credit_card" && <CardBills snapshot={snapshot} today={today} accountId={a.id} />}
           <BankAccountPanel account={a} statements={statements} transactions={snapshot.transactions} projection={projection} usualCardSpendCents={usual} limitCardSpendCents={next ? atLimits(a.id, next.closingDate) : null} today={today} nowMs={nowMs} />
-          {a.kind === "credit_card" && <CardRoomView rooms={cardRoom(snapshot, today, a.id)} />}
         </div>
       );
     }
     const options = active.filter((b) => b.bankConnectionId && fam(b.kind) === fam(a.kind));
     return (
       <div className="grid gap-4">
+        {a.kind === "credit_card" && <CardBills snapshot={snapshot} today={today} accountId={a.id} />}
         <p className="text-xs text-muted">
           {SOURCE[a.balanceSource]} · {a.balanceAsOf ? `as of ${formatShort(a.balanceAsOf)}` : "no date"}
           {a.kind === "credit_card" && <> · closes day {a.statementCloseDay ?? "?"} · due day {a.paymentDueDay ?? "?"}</>}

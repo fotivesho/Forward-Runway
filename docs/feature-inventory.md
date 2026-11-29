@@ -31,8 +31,8 @@ Each row is checked by `npm run test:features` (scripts/feature-check.mjs), whic
 | 24 | Plan · What if | What-if scenarios (raise, cancel, skip, cushion) | Plan → What if (also Today → Can I afford it?) | What if tab | `wi-scenarios` |
 | 25 | Plan · Days | Lowest ahead with chart | Plan → Days | Forecast tab | `fc-lowest` |
 | 26 | Plan · Days | Key days | Plan → Days | Forecast tab | `fc-keydays` |
-| 27 | Plan · Days | Card's next bill | Plan → Days | Forecast tab | `fc-card` |
-| 28 | Plan · Days | Max bill without savings, both statements, how it adds up | Plan → Days | Forecast tab | `fc-max` |
+| 27 | Plan · Days | Card's next bill | Accounts → tap the card | Forecast tab | `fc-card` |
+| 28 | Plan · Days | Max bill without savings, both statements, how it adds up | Accounts → tap the card | Forecast tab | `fc-max` |
 | 29 | Plan · Days | Day by day 30/60/90 with lean tags | Plan → Days | Forecast tab | `fc-days` |
 | 30 | Plan · Days | Open a day: why its limit, plans, bills | Plan → Days | Forecast tab | `fc-day-open` |
 | 31 | Money | Income − Fixed − Spent = Net, each tappable | Money → Month | same | `mo-tiles` |
