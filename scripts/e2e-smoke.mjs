@@ -164,8 +164,7 @@ for (const path of ["/demo/plan", "/demo/spend", "/demo/spend/transactions", "/d
   const body = await page.locator("main").innerText();
   check(/(You're good|Doable|Not yet|Already covered)/.test(body) && /Add to my plans/.test(body), "what-if answers in plain words up top");
   check(/Best day/i.test(body), "what-if compares dates");
-  await page.locator("main button", { hasText: /^Debit or card/ }).first().click();
-  check(/Debit[\s\S]*out of checking[\s\S]*paid from checking/i.test(await page.locator("main").innerText()), "what-if compares debit and credit");
+  check(/Debit[\s\S]*Credit/.test(await page.locator('[aria-label="Pay with"]').innerText()), "what-if has a debit / credit switch");
   await page.locator("main button", { hasText: /^See the full picture/ }).first().click();
   const full = await page.locator("main").innerText();
   check(/Spending money/.test(full) && /Lowest balance/.test(full), "what-if full picture has both meters");

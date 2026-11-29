@@ -119,6 +119,10 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
   // The other way to pay, and the cheapest fix that works: another card, then another day; savings and the rest stay in the options.
   const other = payChecks.find((o) => o.id !== payWith) ?? null;
   const said = check ? explain(check, reserved) : { title: "", why: "" };
+  // On the Debit / Credit switch: a ✓ beside the one that fits, only when debit and card answer differently.
+  const payDiffers = payChecks.length > 1 && payChecks.some((o) => o.c.verdict !== payChecks[0]!.c.verdict);
+  const fitsMark = (id: string | null) =>
+    payDiffers && payChecks.find((o) => o.id === id)?.c.verdict === "yes" ? <span className="ml-1" aria-label="fits">✓</span> : null;
   const fix =
     !check || check.verdict === "yes"
       ? null
@@ -231,9 +235,9 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
             <input type="date" aria-label="Pick a date" className="input min-h-9 w-auto py-1 text-[13px]" min={today} value={date} onChange={(e) => setDate(e.target.value)} />
             {cards.length > 0 && (
               <span className="ml-auto flex rounded-full border border-line p-0.5" role="group" aria-label="Pay with">
-                <button type="button" aria-pressed={payWith === null} className={seg(payWith === null)} onClick={() => setPayWith(null)}>Debit</button>
+                <button type="button" aria-pressed={payWith === null} className={seg(payWith === null)} onClick={() => setPayWith(null)}>Debit{fitsMark(null)}</button>
                 {cards.map((c) => (
-                  <button key={c.id} type="button" aria-pressed={payWith === c.id} className={seg(payWith === c.id)} onClick={() => setPayWith(c.id)}>{cards.length === 1 ? "Credit" : c.name.split(" ")[0]}</button>
+                  <button key={c.id} type="button" aria-pressed={payWith === c.id} className={seg(payWith === c.id)} onClick={() => setPayWith(c.id)}>{cards.length === 1 ? "Credit" : cardName(c.name)}{fitsMark(c.id)}</button>
                 ))}
               </span>
             )}
@@ -299,28 +303,6 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
                           {firstGood && firstGood.date !== date && check.verdict !== "yes" && (
                             <p className="mt-1 text-xs text-brand">Fits on {formatShort(firstGood.date)}.</p>
                           )}
-                        </div>
-                      )}
-              </Line>
-            )}
-            {other && (
-              <Line id="pay" open={open} setOpen={setOpen} label="Debit or card"
-                value={payChecks.every((o) => o.c.verdict === payChecks[0]!.c.verdict) ? <span className="text-faint">Same either way</span> : (() => {
-                  const best = payChecks.find((o) => o.c.verdict === "yes") ?? payChecks.find((o) => o.c.verdict === "yes_with_plan")!;
-                  return <span className={`font-semibold ${LOOK[best.c.verdict].word}`}>{LOOK[best.c.verdict].icon} {best.name} {best.c.verdict === "yes" ? "fits" : "works"}</span>;
-                })()}>
-                      {payChecks.length > 1 && (
-                        <div className="mt-1">
-                                        <div className="mt-1.5 grid gap-1.5" style={{ gridTemplateColumns: `repeat(${payChecks.length}, minmax(0, 1fr))` }}>
-                            {payChecks.map((o) => (
-                              <button key={o.name} type="button" onClick={() => setPayWith(o.id)} aria-pressed={payWith === o.id}
-                                className={`rounded-lg border px-2 py-1.5 text-left transition ${LOOK[o.c.verdict].panel} ${payWith === o.id ? "ring-2 ring-ink/40" : ""}`}>
-                                <span className="block text-[12px] font-semibold text-ink">{o.name}</span>
-                                <span className={`block text-[11px] font-bold ${LOOK[o.c.verdict].word}`}>{LOOK[o.c.verdict].icon} {VERDICT_SHORT[o.c.verdict]}</span>
-                                <span className="block text-[10px] text-muted">{o.id ? `paid from checking ${formatShort(o.c.cash.date)}, with the bill` : `out of checking ${formatShort(o.c.cash.date)}`}</span>
-                              </button>
-                            ))}
-                          </div>
                         </div>
                       )}
               </Line>
