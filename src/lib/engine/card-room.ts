@@ -30,10 +30,11 @@ export function cardRoomFor(input: EngineInput, accountId: string, f: Forecast =
   const cash = everydayCash(input, f, everydayOn);
   const real = f.days.map((d, i) => d.closingCents - cash.cumulative[i]!);
   const out: CardRoomResult[] = [];
-  for (const st of card.statements.filter((x) => x.dueDate >= input.today && x.dueDate <= f.endDate && x.autoPaymentCents > 0).slice(0, 2)) {
-    const di = f.days.findIndex((d) => d.date === st.dueDate);
+  for (const st of card.statements.filter((x) => x.dueDate >= input.today && (x.payDate ?? x.dueDate) <= f.endDate && x.autoPaymentCents > 0).slice(0, 2)) {
+    const pay = st.payDate ?? st.dueDate;
+    const di = f.days.findIndex((d) => d.date === pay);
     if (di < 0) continue;
-    const isBill = (it: { kind: string; postings: Array<{ accountId: string }>; date: ISODate }) => it.kind === "card_payment" && it.date === st.dueDate && it.postings.some((p) => p.accountId === accountId);
+    const isBill = (it: { kind: string; postings: Array<{ accountId: string }>; date: ISODate }) => it.kind === "card_payment" && it.date === pay && it.postings.some((p) => p.accountId === accountId) && it.postings.length > 1;
     // Everyday purchases you'll still make on this card before it closes land in this bill: count
     // them in the bill (like What if does), and not a second time as everyday spending.
     // Everyday purchases and plans you'll put on this card before it closes are in this bill: count

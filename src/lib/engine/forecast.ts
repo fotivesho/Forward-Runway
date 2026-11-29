@@ -1,4 +1,4 @@
-import { addDays, clampedDay, diffDays, formatShort, parts, type ISODate } from "../dates";
+import { addDays, clampedDay, diffDays, formatShort, parts, type ISODate, nextBusinessDay } from "../dates";
 import { formatCents, type Cents } from "../money";
 import { ruleOccurrences, rawOccurrences } from "./schedule";
 import type {
@@ -509,7 +509,8 @@ function projectCard(
     const remaining = s.balanceCents - s.paidCents - s.allocatedCents;
     let auto = 0;
     const overdue = s.dueDate < start;
-    const payDate = overdue ? start : s.dueDate;
+    // A payment due on a weekend or bank holiday leaves checking the next business day.
+    const payDate = overdue ? start : nextBusinessDay(s.dueDate);
     if (remaining > 0 && payFrom && input.settings.autoPayStatements && payDate <= end) {
       if (payInFull) {
         auto = remaining;
@@ -550,6 +551,7 @@ function projectCard(
     projection.statements.push({
       closingDate: s.closingDate,
       dueDate: s.dueDate,
+      payDate: s.dueDate < start ? start : nextBusinessDay(s.dueDate),
       balanceCents: s.balanceCents,
       paidOrScheduledCents: s.paidCents + s.allocatedCents,
       autoPaymentCents: auto,
@@ -557,6 +559,28 @@ function projectCard(
       status: s.isProjected ? "projected" : s.paidCents > 0 ? "partial" : "unpaid",
       statementId: s.statementId,
     });
+  }
+  // In transit: the card already shows a payment, but checking hasn't paid it yet (banks take a day
+  // or two). Until the withdrawal shows up in checking, it's still on its way out.
+  if (payFrom) {
+    const recent = (input.transactions ?? []).filter((t) => t.date >= addDays(start, -6) && t.date <= start);
+    const cardPayments = recent.filter((t) => t.accountId === card.id && t.direction === "in" && (t.category === "Card payment" || /payment|thank you|autopay/i.test(t.description)));
+    for (const p of cardPayments) {
+      const matched = recent.some((t) => t.accountId === payFrom.id && t.direction === "out" && Math.abs(t.amountCents - p.amountCents) <= 100 && Math.abs(diffDays(t.date, p.date)) <= 5);
+      if (matched) continue;
+      autoItems.push({
+        id: `transit:${p.id}`,
+        date: nextBusinessDay(start),
+        label: `${card.name} payment · leaving checking`,
+        kind: "card_payment",
+        source: "card_statement",
+        sourceId: p.id,
+        category: "Card payment",
+        postings: [{ accountId: payFrom.id, deltaCents: -p.amountCents }],
+        isEstimate: true,
+        note: `Paid on the card ${formatShort(p.date)}; not out of checking yet`,
+      });
+    }
   }
   if (!payInFull && stmts.length) {
     assumptions.push(`${card.name}: set to pay less than the full statement, so interest will accrue.`);

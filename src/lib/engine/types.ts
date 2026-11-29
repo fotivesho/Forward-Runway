@@ -272,6 +272,8 @@ export interface CardProjection {
   statements: Array<{
     closingDate: ISODate;
     dueDate: ISODate;
+    /** When the payment actually leaves checking: the due date, or the next business day. */
+    payDate?: ISODate;
     balanceCents: Cents;
     paidOrScheduledCents: Cents;
     autoPaymentCents: Cents;

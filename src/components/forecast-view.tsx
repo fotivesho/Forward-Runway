@@ -1,8 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
+import { coverShortfall } from "@/app/app/actions";
 import { avgDailyCardSpend, buildForecast, everydayCash, HORIZONS } from "@/lib/engine";
-import { addDays, diffDays, eachDay, formatShort, formatWeekday, type ISODate } from "@/lib/dates";
+import { addDays, diffDays, eachDay, formatShort, formatWeekday, nextBusinessDay, type ISODate } from "@/lib/dates";
 import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
 import { predict, spendModel } from "@/lib/view/patterns";
 import { CashPath } from "./cash-path";
@@ -223,12 +225,62 @@ function CardBillForecast({ card, snapshot, today, realOn }: { card: ReturnType<
  * Every day ahead, one quiet line each: the day, its limit, and where your balance lands. Tap a day
  * for the rest: why the limit is what it is, plans, bills and paychecks, and usual everyday spending.
  */
-function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lowDate }: { f: ReturnType<typeof buildForecast>; snapshot: Snapshot; today: ISODate; realOn: (d: ISODate) => number | null; usualOn: (d: ISODate) => number; horizon: number; setHorizon: (h: number) => void; lowDate?: ISODate }) {
+/** Below your cushion: one quiet line, how much to move and by when, a tap to plan it. */
+function MoveLine({ need, by, from }: { need: number; by: ISODate; from: { id: string; name: string } | null }) {
+  const router = useRouter();
+  const [done, setDone] = useState<string | null>(null);
+  const [busy, start] = useTransition();
+  const demo = typeof window !== "undefined" && window.location.pathname.startsWith("/demo");
+  return (
+    <p className="flex flex-wrap items-center gap-x-2 px-1 pb-2 text-[11px] text-warn">
+      <span>Below your cushion · move <Money cents={need} whole className="font-semibold" />{from ? <> from {from.name}</> : null} by {formatShort(by)}</span>
+      {from && (done ? <span className="text-brand">{done}</span> : (
+        <button type="button" disabled={busy} className="font-semibold text-brand underline underline-offset-2"
+          onClick={() => start(async () => {
+            if (demo) return setDone("Demo: not saved");
+            const r = await coverShortfall(from.id, need, by);
+            setDone(r.ok ? "✓ Planned" : (r.error ?? "Couldn't plan it"));
+            if (r.ok) router.refresh();
+          })}>Plan it</button>
+      ))}
+    </p>
+  );
+}
+
+function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon }: { f: ReturnType<typeof buildForecast>; snapshot: Snapshot; today: ISODate; realOn: (d: ISODate) => number | null; usualOn: (d: ISODate) => number; horizon: number; setHorizon: (h: number) => void; lowDate?: ISODate }) {
   const m = useMemo(() => buildDashboard(snapshot, today, 30, new Date()), [snapshot, today]);
   const [open, setOpen] = useState<ISODate | null>(null);
   const [all, setAll] = useState(false);
   const capOf = new Map(m.plan.days.map((d) => [d.date, d]));
   const leanSet = new Set(m.leanDates);
+  // Lands at: your balance that night if you keep to your limits (the plan), with card purchases
+  // leaving cash when their statement is paid. Your usual pace is in each day's detail.
+  const atLimits = useMemo(() => {
+    const baseOn = (d: ISODate) => m.plan.days.find((x) => x.date === d)?.baseCents ?? m.baselineByDay[d] ?? 0;
+    const cash = everydayCash(toEngineInput(snapshot, today), f, baseOn);
+    return new Map(f.days.map((d, i) => [d.date, d.closingCents - cash.cumulative[i]!]));
+  }, [m, f, snapshot, today]);
+  const limitsLow = [...atLimits.entries()].reduce((b, e) => (e[1] < b[1] ? e : b), [f.days[0]!.date, Infinity] as [ISODate, number]);
+  // Slipping: how the low point at your limits moved since you last looked (yesterday or before).
+  const [slip, setSlip] = useState<number | null>(null);
+  useEffect(() => {
+    if (!Number.isFinite(limitsLow[1])) return;
+    try {
+      const raw = localStorage.getItem("rt-low");
+      const saved = raw ? (JSON.parse(raw) as { date: string; low: number; prev?: { date: string; low: number } }) : null;
+      const prev = saved?.date === today ? saved.prev : saved ? { date: saved.date, low: saved.low } : undefined;
+      if (prev) setSlip(limitsLow[1] - prev.low);
+      localStorage.setItem("rt-low", JSON.stringify({ date: today, low: limitsLow[1], prev }));
+    } catch {}
+  }, [limitsLow, today]);
+  // Below your cushion at your usual pace (the cautious view): how much to move, from where, by when.
+  const usualLow = f.days.reduce((b, d) => { const v = realOn(d.date); return v != null && (b == null || v < b.cents) ? { date: d.date, cents: v } : b; }, null as { date: ISODate; cents: number } | null);
+  const need = usualLow && usualLow.cents < f.floorCents ? Math.ceil((f.floorCents - usualLow.cents) / 5_000) * 5_000 : 0;
+  const protectedIds = new Set(snapshot.goals.filter((g) => g.protected).map((g) => g.accountId));
+  const fromAcct = need ? snapshot.accounts.filter((a) => a.kind === "savings" && !a.archived && !protectedIds.has(a.id) && (a.balanceCents ?? 0) > 0).sort((a, b) => (b.balanceCents ?? 0) - (a.balanceCents ?? 0))[0] : undefined;
+  let moveBy = usualLow ? addDays(usualLow.date, -1) : today;
+  while (moveBy > today && nextBusinessDay(moveBy) !== moveBy) moveBy = addDays(moveBy, -1);
+  if (moveBy < today) moveBy = today;
   const plansOn = (d: ISODate) => m.allEvents.filter((v) => v.event.date === d);
   const limit = (d: ISODate) => {
     const c = capOf.get(d);
@@ -243,7 +295,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
       <div className="flex items-center justify-between gap-2">
       <h2 id="days-title" className="flex items-center text-base font-bold text-ink">
         Day by day
-        <Info label="Day by day">Each day&apos;s <b>limit</b> (a reasonable most to spend that day, the same as on Today) and where your balance <b>lands</b> that night. Limits after your next payday are a first look (~) and settle as you get closer. Tap a day for what&apos;s behind it.</Info>
+        <Info label="Day by day">Each day&apos;s <b>limit</b> (a reasonable most to spend that day, the same as on Today) and where your checking balance <b>lands</b> that night if you keep to your limits, after bills, paychecks and plans. Card purchases count when their statement is paid. Tap a day to see where you&apos;d land at your usual pace instead. If that dips below your cushion, the day says how much to move and by when. Limits after your next payday are a first look (~).</Info>
       </h2>
         <div role="group" aria-label="How far ahead" className="flex rounded-full border border-line p-0.5">
           {HORIZONS.map((h) => (
@@ -254,6 +306,11 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
           ))}
         </div>
       </div>
+      {slip != null && Math.abs(slip) >= 2_500 && (
+        <p className={`mt-1 text-[11px] ${slip < 0 ? "text-warn" : "text-brand"}`}>
+          {slip < 0 ? "↓" : "↑"} Your low point is <Money cents={Math.abs(slip)} whole /> {slip < 0 ? "lower" : "higher"} than last time{slip < 0 ? ": spending ran over your limits" : ""}
+        </p>
+      )}
       <div className="mt-2 grid grid-cols-[minmax(0,1fr)_auto_auto] gap-x-3 px-1 text-[10px] font-semibold uppercase tracking-wide text-faint">
         <span>Day</span><span className="w-16 text-right">Limit</span><span className="w-20 text-right">Lands at</span>
       </div>
@@ -262,12 +319,14 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
           const l = limit(d.date);
           const plans = plansOn(d.date);
           const on = open === d.date;
-          const land = realOn(d.date);
+          const land = atLimits.get(d.date) ?? realOn(d.date);
+          const usualLand = realOn(d.date);
+          const moveHere = need > 0 && usualLow?.date === d.date;
           const marks = d.items.length + plans.length;
           // What makes the day matter, in a few words: its plan, or its biggest bill or paycheck.
           const big = [...d.items].sort((x, y) => Math.abs(y.cashEffectCents) - Math.abs(x.cashEffectCents))[0];
           const label = plans.find((v) => v.plannedCents > 0)?.event.title ?? (big && Math.abs(big.cashEffectCents) >= 2_500 ? big.label : null);
-          const low = d.date === lowDate;
+          const low = d.date === limitsLow[0];
           return (
             <li key={d.date} className={low ? "rounded-xl bg-warn/10" : undefined}>
               <button type="button" onClick={() => setOpen(on ? null : d.date)} aria-expanded={on} className="grid w-full grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-3 px-1 py-2 text-left">
@@ -283,6 +342,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
                   {low && <span className="shrink-0 text-[10px] font-bold uppercase text-warn">Lowest</span>}
                 </span>
                 {label && <span className="block truncate text-[11px] text-muted">{label}</span>}
+
                 </span>
                 <span className="w-16 text-right font-num text-base text-display">{l ? <>{l.firm ? "" : "~"}<Money cents={l.cents} whole /></> : "—"}</span>
                 <span className="flex w-20 items-center justify-end gap-1 text-right text-xs tabular text-muted">
@@ -290,6 +350,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
                   <ChevronDown size={12} className={`text-faint transition ${on ? "rotate-180" : ""}`} aria-hidden />
                 </span>
               </button>
+              {moveHere && <MoveLine need={need} by={moveBy} from={fromAcct ? { id: fromAcct.id, name: fromAcct.name } : null} />}
               {on && (
                 <div className="fade-up mb-2 space-y-2 rounded-2xl bg-surface-2/60 p-3 text-sm">
                   {l && l.reasons.length > 0 && (
@@ -320,7 +381,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
                   )}
                   <dl className="grid grid-cols-2 gap-2 border-t border-line pt-2 text-xs">
                     <div><dt className="text-faint">Usual everyday</dt><dd className="font-semibold text-ink">~<Money cents={usualOn(d.date)} whole /></dd></div>
-                    <div className="text-right"><dt className="text-faint">Balance that night</dt><dd className="font-semibold text-ink">{land != null ? <Money cents={land} whole /> : "—"}</dd></div>
+                    <div className="text-right"><dt className="text-faint">Balance that night</dt><dd className="font-semibold text-ink">{land != null ? <Money cents={land} whole /> : "—"}</dd>{usualLand != null && land != null && Math.abs(usualLand - land) >= 1_000 && <dd className="text-[11px] text-faint">at your usual pace <Money cents={usualLand} whole /></dd>}</div>
                   </dl>
                 </div>
               )}

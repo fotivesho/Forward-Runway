@@ -150,7 +150,8 @@ describe("credit cards: never double-count", () => {
     // Closes Jan 20, due Feb 15: paid exactly once, in full.
     const payments = f.days.flatMap((d) => d.items).filter((i) => i.kind === "card_payment");
     expect(payments).toHaveLength(1);
-    expect(payments[0]).toMatchObject({ date: "2026-02-15", cashEffectCents: -80_000 });
+    // Due Sun Feb 15; Mon Feb 16 is Presidents' Day, so it leaves checking Tue Feb 17.
+    expect(payments[0]).toMatchObject({ date: "2026-02-17", cashEffectCents: -80_000 });
     expect(f.endingCashCents).toBe(500_000 - 80_000);
     // Total cash out equals the purchase exactly once.
     expect(f.totalOutflowsCents).toBe(80_000);
@@ -170,8 +171,8 @@ describe("credit cards: never double-count", () => {
     const payments = f.days.flatMap((d) => d.items).filter((i) => i.kind === "card_payment");
     // Feb 15: the 500 statement. Mar 15: the 200 of purchases since Jan 20 that close Feb 20.
     expect(payments.map((p) => [p.date, -p.cashEffectCents])).toEqual([
-      ["2026-02-15", 50_000],
-      ["2026-03-15", 20_000],
+      ["2026-02-17", 50_000], // due Sun Feb 15, Presidents' Day Mon → Tue
+      ["2026-03-16", 20_000], // due Sun Mar 15 → Mon
     ]);
     // Never more than what's owed.
     expect(payments.reduce((s, p) => s - p.cashEffectCents, 0)).toBe(70_000);
@@ -228,8 +229,8 @@ describe("credit cards: never double-count", () => {
     expect(netflixCash).toHaveLength(0);
     // Jan 10 charge → Jan 20 statement → Feb 15; Feb 10 → Feb 20 → Mar 15.
     expect(cashOut.map((i) => [i.date, i.cashEffectCents])).toEqual([
-      ["2026-02-15", -1_599],
-      ["2026-03-15", -1_599],
+      ["2026-02-17", -1_599],
+      ["2026-03-16", -1_599],
     ]);
   });
 
@@ -340,5 +341,31 @@ describe("goal reserves", () => {
       60,
     );
     expect(funded.days.flatMap((d) => d.items).filter((x) => x.kind === "goal_reserve")).toHaveLength(0);
+  });
+});
+
+describe("card payments and bank days", () => {
+  it("rolls weekends and bank holidays to the next business day", async () => {
+    const { nextBusinessDay, isBankHoliday } = await import("../../dates");
+    expect(nextBusinessDay("2026-12-27")).toBe("2026-12-28"); // Sunday → Monday
+    expect(isBankHoliday("2026-12-25")).toBe(true);
+    expect(isBankHoliday("2026-11-26")).toBe(true); // Thanksgiving
+    expect(isBankHoliday("2026-05-25")).toBe(true); // Memorial Day
+    expect(nextBusinessDay("2026-12-23")).toBe("2026-12-23");
+  });
+
+  it("keeps a payment the card already shows as on its way out of checking until checking pays it", () => {
+    const base = {
+      today: "2026-01-10",
+      accounts: [checking(500_000), card(0)],
+      transactions: [{ id: "p", date: "2026-01-09", amountCents: 30_000, direction: "in" as const, accountId: "visa", description: "Payment, thank you", category: "Card payment", status: "posted" as const, cleared: true }],
+    };
+    const f = buildForecast(input(base), 10);
+    const transit = f.days.flatMap((d) => d.items).filter((i) => i.id.startsWith("transit:"));
+    expect(transit).toHaveLength(1);
+    expect(transit[0]!.cashEffectCents).toBe(-30_000);
+    // Once checking shows the withdrawal, it isn't counted again.
+    const paid = buildForecast(input({ ...base, transactions: [...base.transactions, { id: "c", date: "2026-01-10", amountCents: 30_000, direction: "out" as const, accountId: "chk", description: "VISA PAYMENT", category: "Card payment", status: "posted" as const, cleared: true }] }), 10);
+    expect(paid.days.flatMap((d) => d.items).filter((i) => i.id.startsWith("transit:"))).toHaveLength(0);
   });
 });

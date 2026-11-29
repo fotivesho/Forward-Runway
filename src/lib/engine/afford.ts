@@ -141,9 +141,9 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
     cash.viaCard = payAcct.name;
     const stmtNow = base.cards.find((c) => c.accountId === payAcct.id)?.statements.find((s) => s.closingDate >= req.date);
     if (stmtNow) {
-      cash.date = stmtNow.dueDate;
+      cash.date = stmtNow.payDate ?? stmtNow.dueDate;
       cash.statementCloses = stmtNow.closingDate;
-      cash.beyondHorizon = stmtNow.dueDate > base.endDate;
+      cash.beyondHorizon = (stmtNow.payDate ?? stmtNow.dueDate) > base.endDate;
       // Typical everyday card spending still to come before this statement closes.
       const daysLeftInCycle = Math.max(0, diffDays(input.today, stmtNow.closingDate));
       const typical = avgDailyCardSpend(input, payAcct.id) * daysLeftInCycle;

@@ -39,7 +39,7 @@ export function everydayCash(input: EngineInput, f: Forecast, perDay: (d: ISODat
       const part = amt * x.share;
       const key = `${x.accountId}|${st.dueDate}`;
       onStatement.set(key, (onStatement.get(key) ?? 0) + part);
-      const j = index.get(st.dueDate);
+      const j = index.get(st.payDate ?? st.dueDate);
       if (j != null) out[j]! += part;
     }
   }
@@ -52,7 +52,7 @@ export function everydayCash(input: EngineInput, f: Forecast, perDay: (d: ISODat
     if (!st) return;
     const key = `${accountId}|${st.dueDate}`;
     plansOnStatement.set(key, (plansOnStatement.get(key) ?? 0) + cents);
-    const j = index.get(st.dueDate);
+    const j = index.get(st.payDate ?? st.dueDate);
     if (j != null) into[j]! += cents;
   };
   for (const p of input.plans ?? []) {

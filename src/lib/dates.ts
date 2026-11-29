@@ -158,3 +158,24 @@ export function formatLong(date: ISODate): string {
 export function formatWeekday(date: ISODate): string {
   return DOW[dayOfWeek(date)]!;
 }
+
+/** US bank holidays (Federal Reserve): banks don't move money on these days. */
+export function isBankHoliday(date: ISODate): boolean {
+  const { y, m, d } = parts(date);
+  const dow = dayOfWeek(date);
+  const fixed = (mm: number, dd: number) => (m === mm && d === dd) || (dow === 1 && m === mm && d === dd + 1); // Sunday holidays move to Monday
+  if (fixed(1, 1) || fixed(6, 19) || fixed(7, 4) || fixed(11, 11) || fixed(12, 25)) return true;
+  const nth = (mm: number, wd: number, n: number) => m === mm && dow === wd && Math.ceil(d / 7) === n;
+  if (nth(1, 1, 3) || nth(2, 1, 3) || nth(9, 1, 1) || nth(10, 1, 2) || nth(11, 4, 4)) return true;
+  // Memorial Day: the last Monday of May.
+  if (m === 5 && dow === 1 && d + 7 > 31) return true;
+  void y;
+  return false;
+}
+
+/** The first day on or after `date` that banks are open (weekends and bank holidays roll forward). */
+export function nextBusinessDay(date: ISODate): ISODate {
+  let d = date;
+  while (isWeekend(d) || isBankHoliday(d)) d = addDays(d, 1);
+  return d;
+}
