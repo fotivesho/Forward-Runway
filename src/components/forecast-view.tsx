@@ -267,10 +267,9 @@ function PastWeekdays({ snapshot, today, date, everydayLimit }: { snapshot: Snap
       const v = [...xs].sort((a, b) => a - b);
       return Math.round((v[2]! + v[3]!) / 2);
     };
-    // The typical day (median, so one big day doesn't set it), split so the parts always add up.
+    // The typical day: the median, so one big day doesn't set it.
     const typical = med(days.map((x) => x.total));
-    const needs = Math.min(typical, med(days.map((x) => x.needs)));
-    return { days, typical, needs, extras: typical - needs, within: days.filter((x) => x.total <= everydayLimit + 100).length };
+    return { days, typical, within: days.filter((x) => x.total <= everydayLimit + 100).length };
   }, [snapshot, today, date, everydayLimit]);
   if (data.days.every((x) => x.total === 0)) return null;
   // Scaled to the ordinary days: a day far bigger than the rest reaches the top, marked, with its amount above.
@@ -311,13 +310,10 @@ function PastWeekdays({ snapshot, today, date, everydayLimit }: { snapshot: Snap
           })}
         </ol>
       </div>
-      <div className="mt-2 space-y-0.5 text-xs">
-        <p className="flex flex-wrap items-baseline justify-between gap-x-2">
-          <span className="text-muted">Typical {name} <Money cents={data.typical} whole className="font-semibold text-ink" /></span>
-          <span className="text-faint">needs <Money cents={data.needs} whole /> + extras <Money cents={data.extras} whole /></span>
-        </p>
-        <p className="text-faint">Within a <Money cents={everydayLimit} whole /> day: {data.within} of 6</p>
-      </div>
+      <p className="mt-2 flex flex-wrap items-baseline justify-between gap-x-2 text-xs">
+        <span className="text-muted">Typical {name} <Money cents={data.typical} whole className="font-semibold text-ink" /></span>
+        <span className="text-faint">within the limit {data.within} of 6</span>
+      </p>
     </div>
   );
 }

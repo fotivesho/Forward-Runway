@@ -67,7 +67,7 @@ const FEATURES = [
   { id: "fc-max", area: "Accounts", name: "Tap a bill: how the bill and the max add up", at: "/demo/accounts", run: async (p) => { await p.locator("main button", { hasText: "Visa Rewards" }).first().click(); await p.getByRole("dialog").locator("button[aria-expanded]", { hasText: / bill/ }).first().click(); return dialogHas(p, /Most you can pay.*Max bill/); } },
   { id: "fc-days", area: "Plan · Days", name: "Day by day 30/60/90 with lean tags", at: "/demo/plan", run: async (p) => { await tap(p, "button", "60d", "main"); return has(/Day by day.*Lean/)(p); } },
   { id: "fc-today-left", area: "Plan · Days", name: "Today: limit, spent, left", at: "/demo/plan", run: async (p) => { await p.locator('main button[aria-expanded]', { hasText: /Today/ }).first().click(); return has(/Limit .* spent .* left|Your last 6/)(p); } },
-  { id: "fc-day-open", area: "Plan · Days", name: "Open a day: why its limit, plans, bills", at: "/demo/plan", run: async (p) => { await p.locator('main button[aria-expanded]', { hasText: /Dec 2/ }).first().click(); return has(/Your last 6 .*Typical .* needs .* extras/)(p); } },
+  { id: "fc-day-open", area: "Plan · Days", name: "Open a day: why its limit, plans, bills", at: "/demo/plan", run: async (p) => { await p.locator('main button[aria-expanded]', { hasText: /Dec 2/ }).first().click(); return has(/Your last 6 .*Typical .*within the limit/)(p); } },
 
   // ── Money: Month ───────────────────────────────────────────────────────
   { id: "mo-tiles", area: "Money", name: "Income − Fixed − Spent = Net, each tappable", at: "/demo/spend", run: async (p) => { await p.getByRole("button", { name: /^Income/ }).first().click(); return dialogHas(p, /\$/); } },
