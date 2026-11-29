@@ -162,9 +162,13 @@ for (const path of ["/demo/plan", "/demo/spend", "/demo/spend/transactions", "/d
   const { page, errors } = await visit("/demo/plan/what-if", 390);
   check(errors.length === 0, `what-if loads without errors ${errors.join(" | ")}`);
   const body = await page.locator("main").innerText();
-  check(/Spending money/.test(body) && /Lowest balance/.test(body) && /(You're good|Doable|Not yet|Already covered)/.test(body), "what-if answers in plain words with both meters");
+  check(/(You're good|Doable|Not yet|Already covered)/.test(body) && /Add to my plans/.test(body), "what-if answers in plain words up top");
   check(/Best day/i.test(body), "what-if compares dates");
-  check(/Debit or credit/i.test(body), "what-if compares debit and credit");
+  await page.locator("main button", { hasText: /^On (your|debit)/ }).first().click();
+  check(/Debit[\s\S]*Credit[\s\S]*cash leaves/i.test(await page.locator("main").innerText()), "what-if compares debit and credit");
+  await page.locator("main button", { hasText: /^See the full picture/ }).first().click();
+  const full = await page.locator("main").innerText();
+  check(/Spending money/.test(full) && /Lowest balance/.test(full), "what-if full picture has both meters");
   await page.fill("#wi-amount", "2400");
   await page.waitForTimeout(300);
   check(/(Doable|Not yet)/.test(await page.locator("main").innerText()), "a big amount isn't a plain yes");
