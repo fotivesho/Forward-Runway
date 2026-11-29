@@ -25,8 +25,8 @@ Each row is checked by `npm run test:features` (scripts/feature-check.mjs), whic
 | 18 | Settings | Connected calendars, connect a link, upload a file (Calendar shows a one-line link) | Settings → Calendars | Calendar tab | `cal-connect` |
 | 19 | Settings | Where to find the iCal link (Google, Apple, Outlook) | Settings → Calendars | Calendar tab | `cal-help` |
 | 20 | Plan · What if | What if I spend: amount, plan chips and quick picks | Plan → What if (also Today → Can I afford it?) | What if tab | `wi-ask` |
-| 21 | Plan · What if | When: today, Saturday, payday, best time to buy | Plan → What if (also Today → Can I afford it?) | What if tab | `wi-when` |
-| 22 | Plan · What if | Debit vs credit, when cash leaves | Plan → What if (also Today → Can I afford it?) | What if tab | `wi-pay` |
+| 21 | Plan · What if | Best day: today, Saturday, payday, a month out (one line, tap to open) | Plan → What if (also Today → Can I afford it?) | What if tab | `wi-when` |
+| 22 | Plan · What if | Debit vs credit, when cash leaves (one line, tap to open); the cheapest fix as one tap; full picture behind one line | Plan → What if (also Today → Can I afford it?) | What if tab | `wi-pay` |
 | 23 | Plan · What if | Add to my plans | Plan → What if (also Today → Can I afford it?) | What if tab | `wi-add` |
 | 24 | Plan · What if | What-if scenarios (raise, cancel, skip, cushion) | Plan → What if (also Today → Can I afford it?) | What if tab | `wi-scenarios` |
 | 25 | Plan · Days | Lowest ahead with chart | Plan → Days | Forecast tab | `fc-lowest` |

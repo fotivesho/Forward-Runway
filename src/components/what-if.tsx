@@ -5,7 +5,7 @@ import { addManualEvent, deleteScenario, saveScenario } from "@/app/app/actions"
 import { addDays, dayOfWeek, formatShort, isISODate, type ISODate } from "@/lib/dates";
 import { parseDollars } from "@/lib/money";
 import { checkAffordability, compareScenario, everydayCash, previewOption, nextOccurrence, ruleOccurrences, type Adjustment } from "@/lib/engine";
-import { LOOK, PlanImpact } from "./afford-result";
+import { LOOK, PlanImpact, explain } from "./afford-result";
 import { Info } from "./info";
 import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
 import { ForecastChart } from "./forecast-chart";
@@ -116,6 +116,19 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
     [ctx, valid, cents, date, cards, reserved],
   );
   const firstGood = timeChecks.find((t) => t.c.verdict === "yes");
+  // The other way to pay, and the cheapest fix that works: another card, then another day; savings and the rest stay in the options.
+  const other = payChecks.find((o) => o.id !== payWith) ?? null;
+  const said = check ? explain(check, reserved) : { title: "", why: "" };
+  const fix =
+    !check || check.verdict === "yes"
+      ? null
+      : other && other.c.verdict === "yes"
+        ? { label: `Put it on ${other.id ? `your ${cards.find((c) => c.id === other.id)?.name.split(" ")[0] ?? "card"}` : "debit"} instead: fits`, go: () => setPayWith(other.id) }
+        : firstGood && firstGood.date !== date
+          ? { label: `Buy it ${formatShort(firstGood.date)} instead: fits`, go: () => setDate(firstGood.date) }
+          : null;
+  const smaller = check && check.verdict !== "yes" ? [check.action, ...check.alternatives].find((x) => x.kind === "cheaper")?.apply?.capCents ?? null : null;
+  const [open, setOpen] = useState<string | null>(null);
 
   // The ripple: cash ahead with your usual everyday spending, with and without this purchase.
   const model = useMemo(() => spendModel(snapshot, today), [snapshot, today]);
@@ -194,13 +207,6 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
             </div>
           )}
           <div className="mt-3 flex gap-1.5 overflow-x-auto pb-1">
-            <button
-              type="button"
-              onClick={() => setPickerOpen(true)}
-              className="flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-brand px-3.5 text-[13px] font-bold text-brand-ink shadow-[0_4px_14px_-6px_var(--color-brand)] transition active:scale-95"
-            >
-              <Plus size={15} strokeWidth={2.6} aria-hidden /> Your own <ChevronDown size={14} strokeWidth={2.6} aria-hidden />
-            </button>
             {plans.map((v) => (
               <button key={v.event.id} type="button" className={chip(what === v.event.title)} onClick={() => pick(v.event.title, v.plannedCents, v.event.date, v.advice?.capCents ?? 0)}>
                 <Glyph name="📅" size="xs" /> {v.event.title} · <Money cents={v.plannedCents} whole />
@@ -211,6 +217,13 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
                 <Glyph name={c.emoji} size="xs" bare /> {c.label}
               </button>
             ))}
+            <button
+              type="button"
+              onClick={() => setPickerOpen(true)}
+              className="flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-brand px-3.5 text-[13px] font-bold text-brand-ink shadow-[0_4px_14px_-6px_var(--color-brand)] transition active:scale-95"
+            >
+              <Plus size={15} strokeWidth={2.6} aria-hidden /> Your own <ChevronDown size={14} strokeWidth={2.6} aria-hidden />
+            </button>
           </div>
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
             {times.slice(0, 3).map((t) => (
@@ -227,115 +240,141 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
             )}
           </div>
         </div>
-        {/* Where you stand */}
-        <dl className="grid grid-cols-3 divide-x divide-line border-t border-line text-center">
-          {[
-            { label: "Spending money", v: free, sub: `to ${formatShort(m.plan.allowance.current.end)}` },
-            { label: "Lowest ahead", v: m.forecast90.lowest.cents, sub: formatShort(m.forecast90.lowest.date) },
-            { label: "Savings", v: savings, sub: "not protected" },
-          ].map((t) => (
-            <div key={t.label} className="min-w-0 px-1 py-2">
-              <dt className="truncate text-[11px] font-bold text-ink">{t.label}</dt>
-              <dd className="truncate text-base font-extrabold tabular text-ink"><Money cents={t.v} whole /></dd>
-              <dd className="truncate text-[10px] text-faint">{t.sub}</dd>
-            </div>
-          ))}
-        </dl>
       </section>
 
-      {/* The answer */}
+      {/* The answer: the verdict, why in one line, the cheapest fix as one tap, then short lines that open the detail */}
       {check && (
         <section className="card p-4 sm:p-5" aria-live="polite" aria-labelledby="wi-a">
-          <h2 id="wi-a" className="sr-only">Answer</h2>
-          <PlanImpact check={check} reservedCents={reserved} preview={(o) => previewOption(ctx, { amountCents: cents!, date, paymentAccountId: payWith, reservedCents: reserved }, o)} />
-          {ripple && (
-            <div className="mt-4 rounded-xl border border-line p-3">
-              <p className="flex items-center justify-between text-sm font-bold text-ink">
-                <span>Next 60 days</span>
-                <Info label="The ripple">
-                  Your checking balance over the next 60 days, with and without this purchase. Both lines include paychecks, bills and your usual everyday spending. The gap between them is the purchase. The dashed line is your cushion: if the colored line dips below it, money gets tight that day.
-                </Info>
-              </p>
-              <div className="mt-2">
-                <CashPath
-                  dates={ripple.dates}
-                  floorCents={snapshot.settings.cashFloorCents}
-                  lines={[
-                    { id: "without", label: "Without", cents: ripple.without, color: "text-muted", faint: true },
-                    { id: "with", label: "With this", cents: ripple.with, color: check.verdict === "not_yet" ? "text-danger" : check.verdict === "yes" ? "text-brand" : "text-warn" },
-                  ]}
-                />
-              </div>
-              {ripple.usualCents > 0 && (
-                <p className="mt-2 text-xs text-muted">
-                  Usual spend to {formatShort(m.plan.allowance.current.end)} ~<Money cents={ripple.usualCents} whole className="font-semibold text-ink" />
-                  {ripple.lowWith < snapshot.settings.cashFloorCents && Math.min(...ripple.without) >= snapshot.settings.cashFloorCents && <span className="font-semibold text-warn"> · dips under your floor {formatShort(ripple.lowDate)}</span>}
-                </p>
-              )}
+          <div className={`rounded-2xl border p-4 ${LOOK[check.verdict].panel}`}>
+            <h2 id="wi-a" className={`text-lg font-bold leading-snug ${LOOK[check.verdict].word}`}>{LOOK[check.verdict].icon} {said.title}</h2>
+            <p className={`mt-1 text-sm ${LOOK[check.verdict].word}`}>{said.why}</p>
+            {fix && (
+              <button type="button" className="btn btn-primary mt-3 w-full" onClick={fix.go}>
+                {fix.label}
+              </button>
+            )}
+            <div className="mt-2">
+                      <button
+                        type="button"
+                        className={`btn ${fix ? "btn-secondary" : "btn-primary"} w-full`}
+                        disabled={!!added}
+                        onClick={async () => {
+                          const title = what.trim() || "Purchase";
+                          if (demo) return setAdded(`Demo: "${title}" would be added to your plans on ${formatShort(date)}.`);
+                          const f = new FormData();
+                          f.set("title", title);
+                          f.set("date", date);
+                          f.set("estimate", String(cents! / 100));
+                          if (payWith) f.set("paymentAccountId", payWith);
+                          const r = await addManualEvent(null, f);
+                          setAdded(r?.ok ? `Added "${title}" to your plans. Open it on Today to pick an option.` : (r && !r.ok ? r.error ?? "Couldn't add it." : "Couldn't add it."));
+                        }}
+                      >
+                        {added ? "✓ Added" : fix ? "Add to my plans as is" : "Add to my plans"}
+                      </button>
             </div>
-          )}
-
-          {timeChecks.length > 1 && (
-            <div className="mt-4">
-              <p className="text-sm font-bold text-ink">Best day</p>
-              <div className="mt-1.5 grid grid-cols-3 gap-1.5 sm:grid-cols-5">
-                {timeChecks.map((t) => (
-                  <button
-                    key={t.date}
-                    type="button"
-                    onClick={() => setDate(t.date)}
-                    aria-pressed={date === t.date}
-                    className={`rounded-lg border px-1 py-1.5 text-center transition ${LOOK[t.c.verdict].panel} ${date === t.date ? "ring-2 ring-ink/40" : ""}`}
-                  >
-                    <span className="block truncate text-[10px] text-muted">{t.label}</span>
-                    <span className="block text-[11px] font-semibold text-ink">{formatShort(t.date)}</span>
-                    <span className={`block text-[11px] font-bold ${LOOK[t.c.verdict].word}`}>{LOOK[t.c.verdict].icon} {VERDICT_SHORT[t.c.verdict]}</span>
-                  </button>
-                ))}
-              </div>
-              {firstGood && firstGood.date !== date && check.verdict !== "yes" && (
-                <p className="mt-1 text-xs text-brand">Fits on {formatShort(firstGood.date)}.</p>
-              )}
-            </div>
-          )}
-
-          {payChecks.length > 1 && (
-            <div className="mt-4">
-              <p className="text-sm font-bold text-ink">Debit or credit</p>
-              <div className="mt-1.5 grid gap-1.5" style={{ gridTemplateColumns: `repeat(${payChecks.length}, minmax(0, 1fr))` }}>
-                {payChecks.map((o) => (
-                  <button key={o.name} type="button" onClick={() => setPayWith(o.id)} aria-pressed={payWith === o.id}
-                    className={`rounded-lg border px-2 py-1.5 text-left transition ${LOOK[o.c.verdict].panel} ${payWith === o.id ? "ring-2 ring-ink/40" : ""}`}>
-                    <span className="block text-[12px] font-semibold text-ink">{o.name}</span>
-                    <span className={`block text-[11px] font-bold ${LOOK[o.c.verdict].word}`}>{LOOK[o.c.verdict].icon} {VERDICT_SHORT[o.c.verdict]}</span>
-                    <span className="block text-[10px] text-muted">cash leaves {formatShort(o.c.cash.date)}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-
-          <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-3">
-            <button
-              type="button"
-              className="btn btn-primary"
-              disabled={!!added}
-              onClick={async () => {
-                const title = what.trim() || "Purchase";
-                if (demo) return setAdded(`Demo: "${title}" would be added to your plans on ${formatShort(date)}.`);
-                const f = new FormData();
-                f.set("title", title);
-                f.set("date", date);
-                f.set("estimate", String(cents! / 100));
-                if (payWith) f.set("paymentAccountId", payWith);
-                const r = await addManualEvent(null, f);
-                setAdded(r?.ok ? `Added "${title}" to your plans. Open it on Today to pick an option.` : (r && !r.ok ? r.error ?? "Couldn't add it." : "Couldn't add it."));
-              }}
-            >
-              {added ? "✓ Added" : "Add to my plans"}
-            </button>
-            {added ? <span className="text-xs text-muted">{added}</span> : <Info label="Add to my plans">Saves this purchase as a plan on its date. From then on it&apos;s counted in your daily spending limits, your forecast and your calendar, and you can pick one of the options above with one tap.</Info>}
+            {added && <p className="mt-2 text-xs text-muted">{added}</p>}
           </div>
+
+          <ul className="mt-3 divide-y divide-line text-sm">
+            {timeChecks.length > 1 && (
+              <Line id="day" open={open} setOpen={setOpen} label="Best day"
+                value={firstGood ? <span className="font-semibold text-brand">✓ {formatShort(firstGood.date)}{times.find((t) => t.date === firstGood.date)?.label.startsWith("Payday") ? " (payday)" : firstGood.date === today ? " (today)" : ""}</span> : <span className="text-faint">none in the next month</span>}>
+                      {timeChecks.length > 1 && (
+                        <div className="mt-1">
+                                        <div className="mt-1.5 grid grid-cols-3 gap-1.5 sm:grid-cols-5">
+                            {timeChecks.map((t) => (
+                              <button
+                                key={t.date}
+                                type="button"
+                                onClick={() => setDate(t.date)}
+                                aria-pressed={date === t.date}
+                                className={`rounded-lg border px-1 py-1.5 text-center transition ${LOOK[t.c.verdict].panel} ${date === t.date ? "ring-2 ring-ink/40" : ""}`}
+                              >
+                                <span className="block truncate text-[10px] text-muted">{t.label}</span>
+                                <span className="block text-[11px] font-semibold text-ink">{formatShort(t.date)}</span>
+                                <span className={`block text-[11px] font-bold ${LOOK[t.c.verdict].word}`}>{LOOK[t.c.verdict].icon} {VERDICT_SHORT[t.c.verdict]}</span>
+                              </button>
+                            ))}
+                          </div>
+                          {firstGood && firstGood.date !== date && check.verdict !== "yes" && (
+                            <p className="mt-1 text-xs text-brand">Fits on {formatShort(firstGood.date)}.</p>
+                          )}
+                        </div>
+                      )}
+              </Line>
+            )}
+            {other && (
+              <Line id="pay" open={open} setOpen={setOpen} label={other.id ? `On your ${other.name === "Credit" ? cards[0]!.name.split(" ")[0] : other.name}` : "On debit"}
+                value={<><span className={`font-semibold ${LOOK[other.c.verdict].word}`}>{LOOK[other.c.verdict].icon} {VERDICT_SHORT[other.c.verdict]}</span><span className="text-faint"> · leaves {formatShort(other.c.cash.date)}</span></>}>
+                      {payChecks.length > 1 && (
+                        <div className="mt-1">
+                                        <div className="mt-1.5 grid gap-1.5" style={{ gridTemplateColumns: `repeat(${payChecks.length}, minmax(0, 1fr))` }}>
+                            {payChecks.map((o) => (
+                              <button key={o.name} type="button" onClick={() => setPayWith(o.id)} aria-pressed={payWith === o.id}
+                                className={`rounded-lg border px-2 py-1.5 text-left transition ${LOOK[o.c.verdict].panel} ${payWith === o.id ? "ring-2 ring-ink/40" : ""}`}>
+                                <span className="block text-[12px] font-semibold text-ink">{o.name}</span>
+                                <span className={`block text-[11px] font-bold ${LOOK[o.c.verdict].word}`}>{LOOK[o.c.verdict].icon} {VERDICT_SHORT[o.c.verdict]}</span>
+                                <span className="block text-[10px] text-muted">cash leaves {formatShort(o.c.cash.date)}</span>
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+              </Line>
+            )}
+            {smaller && (
+              <li className="flex items-center justify-between gap-3 py-3">
+                <span className="text-ink">Smaller version</span>
+                <button type="button" className="text-right" onClick={() => setAmount(String(smaller / 100))}><Money cents={smaller} whole className="font-semibold text-ink" /> <span className="text-muted">fits</span> <span className="text-faint">›</span></button>
+              </li>
+            )}
+            <Line id="full" open={open} setOpen={setOpen} label="See the full picture" value={<span className="text-faint">options, 60-day chart</span>}>
+              <div className="mt-1 grid gap-3">
+                        <PlanImpact check={check} reservedCents={reserved} preview={(o) => previewOption(ctx, { amountCents: cents!, date, paymentAccountId: payWith, reservedCents: reserved }, o)} />
+              {/* Where you stand */}
+              <dl className="grid grid-cols-3 divide-x divide-line rounded-xl border border-line text-center">
+                {[
+                  { label: "Spending money", v: free, sub: `to ${formatShort(m.plan.allowance.current.end)}` },
+                  { label: "Lowest ahead", v: m.forecast90.lowest.cents, sub: formatShort(m.forecast90.lowest.date) },
+                  { label: "Savings", v: savings, sub: "not protected" },
+                ].map((t) => (
+                  <div key={t.label} className="min-w-0 px-1 py-2">
+                    <dt className="truncate text-[11px] font-bold text-ink">{t.label}</dt>
+                    <dd className="truncate text-base font-extrabold tabular text-ink"><Money cents={t.v} whole /></dd>
+                    <dd className="truncate text-[10px] text-faint">{t.sub}</dd>
+                  </div>
+                ))}
+              </dl>
+                      {ripple && (
+                        <div className="rounded-xl border border-line p-3">
+                          <p className="flex items-center justify-between text-sm font-bold text-ink">
+                            <span>Next 60 days</span>
+                            <Info label="The ripple">
+                              Your checking balance over the next 60 days, with and without this purchase. Both lines include paychecks, bills and your usual everyday spending. The gap between them is the purchase. The dashed line is your cushion: if the colored line dips below it, money gets tight that day.
+                            </Info>
+                          </p>
+                          <div className="mt-2">
+                            <CashPath
+                              dates={ripple.dates}
+                              floorCents={snapshot.settings.cashFloorCents}
+                              lines={[
+                                { id: "without", label: "Without", cents: ripple.without, color: "text-muted", faint: true },
+                                { id: "with", label: "With this", cents: ripple.with, color: check.verdict === "not_yet" ? "text-danger" : check.verdict === "yes" ? "text-brand" : "text-warn" },
+                              ]}
+                            />
+                          </div>
+                          {ripple.usualCents > 0 && (
+                            <p className="mt-2 text-xs text-muted">
+                              Usual spend to {formatShort(m.plan.allowance.current.end)} ~<Money cents={ripple.usualCents} whole className="font-semibold text-ink" />
+                              {ripple.lowWith < snapshot.settings.cashFloorCents && Math.min(...ripple.without) >= snapshot.settings.cashFloorCents && <span className="font-semibold text-warn"> · dips under your floor {formatShort(ripple.lowDate)}</span>}
+                            </p>
+                          )}
+                        </div>
+                      )}
+              </div>
+            </Line>
+          </ul>
         </section>
       )}
 
@@ -534,5 +573,19 @@ function ScenarioBuilder({ snapshot, input, today }: { snapshot: Snapshot; input
         </ul>
       )}
     </Card>
+  );
+}
+
+/** One answer line: label left, the short answer right; tap to open the detail underneath. */
+function Line({ id, open, setOpen, label, value, children }: { id: string; open: string | null; setOpen: (v: string | null) => void; label: string; value: React.ReactNode; children: React.ReactNode }) {
+  const on = open === id;
+  return (
+    <li className="py-3">
+      <button type="button" aria-expanded={on} onClick={() => setOpen(on ? null : id)} className="flex w-full items-center justify-between gap-3 text-left">
+        <span className="text-ink">{label}</span>
+        <span className="flex items-center gap-1 text-right">{value}<ChevronDown size={14} className={`shrink-0 text-faint transition ${on ? "rotate-180" : ""}`} aria-hidden /></span>
+      </button>
+      {on && <div className="pop-in">{children}</div>}
+    </li>
   );
 }
