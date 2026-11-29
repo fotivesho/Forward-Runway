@@ -4,7 +4,8 @@ import { useEffect, useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { coverShortfall } from "@/app/app/actions";
 import { avgDailyCardSpend, buildForecast, everydayCash, HORIZONS } from "@/lib/engine";
-import { addDays, diffDays, eachDay, formatShort, formatWeekday, nextBusinessDay, type ISODate } from "@/lib/dates";
+import { addDays, dayOfWeek, diffDays, eachDay, formatShort, formatWeekday, nextBusinessDay, type ISODate } from "@/lib/dates";
+import { notSpendingTxn } from "@/lib/categories";
 import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
 import { predict, spendModel } from "@/lib/view/patterns";
 import { CashPath } from "./cash-path";
@@ -247,6 +248,56 @@ function MoveLine({ need, by, from }: { need: number; by: ISODate; from: { id: s
   );
 }
 
+/**
+ * How that weekday usually goes: your last six of them, what you spent on everyday things each time,
+ * against this day's everyday limit (plans aside), and what it usually goes on.
+ */
+function PastWeekdays({ snapshot, today, date, everydayLimit }: { snapshot: Snapshot; today: ISODate; date: ISODate; everydayLimit: number }) {
+  const data = useMemo(() => {
+    let last = addDays(today, -1);
+    while (dayOfWeek(last) !== dayOfWeek(date)) last = addDays(last, -1);
+    const dates = Array.from({ length: 6 }, (_, k) => addDays(last, -7 * (5 - k)));
+    const counts = (t: Snapshot["transactions"][number]) => t.status === "posted" && t.direction === "out" && t.flexible !== false && !t.calendarEventId && !notSpendingTxn(t);
+    const byCat = new Map<string, number>();
+    const days = dates.map((d) => {
+      const txns = snapshot.transactions.filter((t) => t.date === d && counts(t));
+      for (const t of txns) byCat.set(t.category ?? "Other", (byCat.get(t.category ?? "Other") ?? 0) + t.amountCents);
+      return { date: d, cents: txns.reduce((a, t) => a + t.amountCents, 0) };
+    });
+    const sorted = [...days.map((x) => x.cents)].sort((a, b) => a - b);
+    const typical = Math.round((sorted[2]! + sorted[3]!) / 2);
+    const top = [...byCat.entries()].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([c, v]) => ({ c, per: Math.round(v / 6) })).filter((x) => x.per >= 100);
+    return { days, typical, top, under: days.filter((x) => x.cents <= everydayLimit + 100).length };
+  }, [snapshot, today, date, everydayLimit]);
+  if (data.days.every((x) => x.cents === 0)) return null;
+  const max = Math.max(everydayLimit, ...data.days.map((x) => x.cents), 1);
+  const name = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][dayOfWeek(date)]!;
+  return (
+    <div className="border-t border-line pt-2.5">
+      <p className="mb-1.5 text-xs font-semibold text-ink">Your last 6 {name}s</p>
+      <div className="relative">
+        <div className="absolute inset-x-0 border-t border-dashed border-brand/70" style={{ bottom: `calc(1rem + ${(everydayLimit / max) * 3.5}rem)` }} aria-hidden>
+          <span className="absolute -top-3.5 left-0 z-10 rounded bg-surface-2 px-1 text-[9px] font-semibold text-brand">limit <Money cents={everydayLimit} whole /></span>
+        </div>
+        <ol className="grid grid-cols-6 items-end gap-2">
+          {data.days.map((x) => (
+            <li key={x.date} className="flex flex-col items-center">
+              <span className="flex h-14 w-full items-end justify-center">
+                <span className={`w-full max-w-[18px] rounded-full ${x.cents <= everydayLimit + 100 ? "bg-brand/70" : "bg-out/70"}`} style={{ height: `${Math.max(x.cents ? 6 : 2, (x.cents / max) * 100)}%` }} title={`${formatShort(x.date)}: ${Math.round(x.cents / 100)}`} />
+              </span>
+              <span className="mt-1 h-3 text-[9px] text-faint">{Number(x.date.slice(5, 7))}/{Number(x.date.slice(8))}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <p className="mt-1.5 text-xs text-muted">
+        Usually <Money cents={data.typical} whole className="font-semibold text-ink" /> · under <Money cents={everydayLimit} whole /> on {data.under} of 6
+        {data.top.length > 0 && <> · mostly {data.top.map((t, i) => <span key={t.c}>{i > 0 && ", "}{t.c} <Money cents={t.per} whole /></span>)}</>}
+      </p>
+    </div>
+  );
+}
+
 function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon }: { f: ReturnType<typeof buildForecast>; snapshot: Snapshot; today: ISODate; realOn: (d: ISODate) => number | null; usualOn: (d: ISODate) => number; horizon: number; setHorizon: (h: number) => void; lowDate?: ISODate }) {
   const m = useMemo(() => buildDashboard(snapshot, today, 30, new Date()), [snapshot, today]);
   const [open, setOpen] = useState<ISODate | null>(null);
@@ -295,7 +346,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon }: 
       <div className="flex items-center justify-between gap-2">
       <h2 id="days-title" className="flex items-center text-base font-bold text-ink">
         Day by day
-        <Info label="Day by day">Each day&apos;s <b>limit</b> (a reasonable most to spend that day, the same as on Today) and where your checking balance <b>lands</b> that night if you keep to your limits, after bills, paychecks and plans. Card purchases count when their statement is paid. Tap a day to see where you&apos;d land at your usual pace instead. If that dips below your cushion, the day says how much to move and by when. Limits after your next payday are a first look (~).</Info>
+        <Info label="Day by day">Each day&apos;s <b>limit</b> (a reasonable most to spend that day, the same as on Today) and your checking balance at the <b>end of the day</b> if you keep to your limits, after bills, paychecks and plans. Card purchases count when their statement is paid. Tap a day to see how your last few of that weekday went, and where you&apos;d end up at your usual pace. If that dips below your cushion, the day says how much to move and by when. Limits after your next payday are a first look (~).</Info>
       </h2>
         <div role="group" aria-label="How far ahead" className="flex rounded-full border border-line p-0.5">
           {HORIZONS.map((h) => (
@@ -312,7 +363,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon }: 
         </p>
       )}
       <div className="mt-2 grid grid-cols-[minmax(0,1fr)_auto_auto] gap-x-3 px-1 text-[10px] font-semibold uppercase tracking-wide text-faint">
-        <span>Day</span><span className="w-16 text-right">Limit</span><span className="w-20 text-right">Lands at</span>
+        <span>Day</span><span className="w-16 text-right">Limit</span><span className="w-20 text-right">End of day</span>
       </div>
       <ul className="mt-1 divide-y divide-line">
         {days.map((d) => {
@@ -353,9 +404,9 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon }: 
               {moveHere && <MoveLine need={need} by={moveBy} from={fromAcct ? { id: fromAcct.id, name: fromAcct.name } : null} />}
               {on && (
                 <div className="fade-up mb-2 space-y-2 rounded-2xl bg-surface-2/60 p-3 text-sm">
-                  {l && l.reasons.length > 0 && (
+                  {l && l.reasons.some((r) => !/^Usually/.test(r)) && (
                     <ul className="space-y-0.5">
-                      {l.reasons.map((r) => <li key={r} className="flex items-center gap-1.5 text-xs text-muted"><Sparkles size={12} className="shrink-0 text-brand" aria-hidden />{r}</li>)}
+                      {l.reasons.filter((r) => !/^Usually/.test(r)).map((r) => <li key={r} className="flex items-center gap-1.5 text-xs text-muted"><Sparkles size={12} className="shrink-0 text-brand" aria-hidden />{r}</li>)}
                     </ul>
                   )}
                   {marks === 0 && <p className="text-xs text-muted">Nothing scheduled. Just everyday life.</p>}
@@ -379,10 +430,10 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon }: 
                       ))}
                     </ul>
                   )}
-                  <dl className="grid grid-cols-2 gap-2 border-t border-line pt-2 text-xs">
-                    <div><dt className="text-faint">Usual everyday</dt><dd className="font-semibold text-ink">~<Money cents={usualOn(d.date)} whole /></dd></div>
-                    <div className="text-right"><dt className="text-faint">Balance that night</dt><dd className="font-semibold text-ink">{land != null ? <Money cents={land} whole /> : "—"}</dd>{usualLand != null && land != null && Math.abs(usualLand - land) >= 1_000 && <dd className="text-[11px] text-faint">at your usual pace <Money cents={usualLand} whole /></dd>}</div>
-                  </dl>
+                  {l && <PastWeekdays snapshot={snapshot} today={today} date={d.date} everydayLimit={Math.max(0, l.cents - plans.reduce((t, v) => t + (v.advice?.capCents ?? 0), 0))} />}
+                  {usualLand != null && land != null && land - usualLand >= 1_000 && (
+                    <p className="text-[11px] text-faint">At your usual pace you&apos;d end the day at <Money cents={usualLand} whole className={usualLand < f.floorCents ? "text-warn" : ""} /></p>
+                  )}
                 </div>
               )}
             </li>
