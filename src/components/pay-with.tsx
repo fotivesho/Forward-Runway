@@ -1,5 +1,7 @@
 "use client";
 
+import { Dropdown } from "./dropdown";
+
 import { useContext, useState, useTransition } from "react";
 import { saveEverydayPay } from "@/app/app/actions";
 import { DemoCtx } from "./form";
@@ -11,12 +13,16 @@ export function PayWith({ value, cards, auto }: { value: string; cards: Array<{ 
   const [busy, start] = useTransition();
   const opts = [{ id: "auto", name: `Auto · ${auto}` }, { id: "debit", name: "Debit (cash leaves the same day)" }, ...cards.map((c) => ({ id: c.id, name: `${c.name} (paid with the statement)` }))];
   return (
-    <label className="block">
-      <span className="sr-only">Everyday purchases go on</span>
-      <select value={v} disabled={busy} onChange={(e) => { const n = e.target.value; setV(n); if (!demo) start(async () => { await saveEverydayPay(n); }); }} className="input w-full">
-        {opts.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}
-      </select>
+    <div className="block">
+      <Dropdown
+        label="Everyday purchases go on"
+        value={v}
+        disabled={busy}
+        onChange={(n) => { setV(n); if (!demo) start(async () => { await saveEverydayPay(n); }); }}
+        options={opts.map((o) => ({ value: o.id, label: o.name }))}
+        buttonClassName="input flex w-full items-center justify-between gap-2 text-left"
+      />
       {demo && <span className="mt-1 block text-xs text-faint">Demo: not saved.</span>}
-    </label>
+    </div>
   );
 }

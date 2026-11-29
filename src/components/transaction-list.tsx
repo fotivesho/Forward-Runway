@@ -13,6 +13,7 @@ import { RuleForm, TransactionForm } from "./entity-forms";
 import { ActionForm, DemoCtx, QuickAction, Submit } from "./form";
 import { centsToInput } from "@/lib/money";
 import { Modal } from "./modal";
+import { Dropdown } from "./dropdown";
 import { CategoryReport } from "./reports-view";
 import type { CategoryItem, SpendingReport } from "@/lib/view/budget";
 import { Money } from "./privacy";
@@ -561,13 +562,7 @@ function Insights({ txn, h, today, accountName }: { txn: OneTimeTransaction; h: 
     <section aria-label="This over time" className="space-y-3">
       <div className="flex items-center justify-between gap-2">
         <h3 className="text-sm font-bold text-ink">Over time</h3>
-        <label className="relative">
-          <span className="sr-only">Period</span>
-          <select value={period} onChange={(e) => setPeriod(e.target.value as StatPeriod)} className="appearance-none rounded-full border border-line bg-surface py-1 pl-3 pr-7 text-xs font-semibold text-ink">
-            {(Object.keys(PERIOD_LABEL) as StatPeriod[]).map((p) => <option key={p} value={p}>{PERIOD_LABEL[p]}</option>)}
-          </select>
-          <span aria-hidden className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] text-faint">▾</span>
-        </label>
+        <Dropdown label="Period" align="end" value={period} onChange={(v) => setPeriod(v as StatPeriod)} options={(Object.keys(PERIOD_LABEL) as StatPeriod[]).map((p) => ({ value: p, label: PERIOD_LABEL[p] }))} />
       </div>
       {st.count === 0 ? (
         <p className="text-xs text-muted">Nothing in this period.</p>
@@ -636,14 +631,7 @@ const chip = (active: boolean) =>
 /** A slim pill-shaped dropdown for filtering. Highlighted when something other than "all" is chosen. */
 function FilterSelect({ label, value, onChange, options }: { label: string; value: string; onChange: (v: string) => void; options: Array<{ value: string; label: string }> }) {
   return (
-    <label className="relative min-w-0 flex-1">
-      <span className="sr-only">{label}</span>
-      <select value={value} onChange={(e) => onChange(e.target.value)}
-        className={`w-full appearance-none truncate rounded-full border py-1.5 pl-3 pr-7 text-xs font-semibold transition ${value ? "border-brand bg-brand/10 text-ink" : "border-line bg-surface text-muted"}`}>
-        {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-      </select>
-      <span aria-hidden className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] text-faint">▾</span>
-    </label>
+    <Dropdown className="flex-1" label={label} value={value} onChange={onChange} options={options} active={!!value} />
   );
 }
 
