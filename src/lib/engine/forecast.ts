@@ -522,7 +522,10 @@ function projectCard(
         autoItems.push({
           id: `card:${card.id}:${s.closingDate}`,
           date: payDate,
-          label: `${card.name} ${payInFull ? "statement payment (in full)" : "minimum payment"}${overdue ? " — overdue" : ""}`,
+          // A statement you've already paid most of: say it's the rest of it, not a new bill.
+          label: s.paidCents > 0 && payInFull
+            ? `${card.name} rest of the statement (${formatCents(auto)} left after your payment)${overdue ? " — overdue" : ""}`
+            : `${card.name} ${payInFull ? "statement payment (in full)" : "minimum payment"}${overdue ? " — overdue" : ""}`,
           kind: "card_payment",
           source: s.isProjected ? "card_projected" : "card_statement",
           sourceId: s.statementId ?? card.id,
