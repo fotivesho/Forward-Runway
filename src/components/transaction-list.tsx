@@ -5,7 +5,7 @@ import { CategoryMenu } from "./category-menu";
 import { Repeat, Search, Sparkles } from "lucide-react";
 import { NewCategoryButton } from "./new-category";
 import { looksLike } from "@/lib/data/match";
-import { deleteRule, deleteTransaction, saveRule, setTransactionCategory, updateTransactionQuick } from "@/app/app/actions";
+import { deleteRule, deleteTransaction, excludeTransaction, saveRule, setTransactionCategory, updateTransactionQuick } from "@/app/app/actions";
 import { useRouter } from "next/navigation";
 import { addDays, addMonths, formatLong, formatShort, type ISODate } from "@/lib/dates";
 import { describeSchedule, nextOccurrence, type Account, type OneTimeTransaction, type RecurringRule } from "@/lib/engine";
@@ -388,7 +388,18 @@ function TxnFooter({ txn }: { txn: OneTimeTransaction }) {
   const demo = useContext(DemoCtx);
   const router = useRouter();
   const [flex, setFlex] = useState(txn.flexible !== false);
+  const [excluded, setExcluded] = useState(!!txn.excluded);
   const [, start] = useTransition();
+  const toggleExcluded = () =>
+    start(async () => {
+      const next = !excluded;
+      setExcluded(next);
+      if (!demo) {
+        const r = await excludeTransaction(txn.id, next);
+        if (!r.ok) setExcluded(!next);
+        else router.refresh();
+      }
+    });
   const toggle = () =>
     start(async () => {
       const next = !flex;
@@ -400,7 +411,7 @@ function TxnFooter({ txn }: { txn: OneTimeTransaction }) {
       }
     });
   return (
-    <div className="flex items-center justify-between gap-3 border-t border-line pt-3 text-xs text-muted">
+    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3 text-xs text-muted">
       {txn.direction === "out" ? (
         <label className="flex items-center gap-2">
           <button type="button" role="switch" aria-checked={flex} onClick={toggle} className={`relative h-5 w-9 rounded-full transition ${flex ? "bg-brand" : "bg-surface-3"}`}>
@@ -410,6 +421,13 @@ function TxnFooter({ txn }: { txn: OneTimeTransaction }) {
           <Info label="Day-to-day">On: it counts as everyday spending, so it shapes your daily limits and habits. Off for one-offs like a gift card or a deposit.</Info>
         </label>
       ) : <span />}
+      <label className="flex items-center gap-2">
+        <button type="button" role="switch" aria-checked={excluded} aria-label="Exclude" onClick={toggleExcluded} className={`relative h-5 w-9 rounded-full transition ${excluded ? "bg-warn" : "bg-surface-3"}`}>
+          <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-surface transition-all ${excluded ? "left-[18px]" : "left-0.5"}`} />
+        </button>
+        Exclude
+        <Info label="Exclude">Leave this one out of spending and income everywhere: work you&apos;ll be reimbursed for, a reimbursement, or something paid from savings. Your balances still include it.</Info>
+      </label>
       <QuickAction action={deleteTransaction} fields={{ id: txn.id }} variant="ghost" confirm="Delete this transaction?">Delete</QuickAction>
     </div>
   );

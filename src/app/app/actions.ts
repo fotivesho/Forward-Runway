@@ -500,6 +500,28 @@ export async function capCategory(name: string, cents: number): Promise<{ ok: bo
   return { ok: true };
 }
 
+/** Exclude one transaction from spending (work, reimbursed, paid from savings), or count it again. */
+export async function excludeTransaction(id: string, on = true): Promise<{ ok: boolean }> {
+  const { supabase } = await session();
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return { ok: false };
+  const key = `exclude_txn:${id}`;
+  const { error } = on
+    ? await supabase.from("corrections").upsert({ kind: "preference", match_key: key, value: { on: true } }, { onConflict: "user_id,kind,match_key" })
+    : await supabase.from("corrections").delete().eq("kind", "preference").eq("match_key", key);
+  revalidatePath("/app", "layout");
+  return { ok: !error };
+}
+
+/** "Plan for it": an expected cost from an insight becomes a plan on that day. */
+export async function planFromInsight(title: string, date: string, cents: number, category: string | null): Promise<{ ok: boolean }> {
+  const { supabase } = await session();
+  const t = String(title).trim().slice(0, 200);
+  if (!t || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isInteger(cents) || cents < 0 || cents > 100_000_000) return { ok: false };
+  const { error } = await supabase.from("calendar_events").insert({ title: t, date, estimate_cents: cents, estimate_source: "user", estimate_confirmed: true, category: category ? String(category).slice(0, 40) : null, user_corrected: true });
+  revalidatePath("/app", "layout");
+  return { ok: !error };
+}
+
 /** Count a category again (undo "not counted"). */
 export async function includeCategory(form: FormData) {
   const { supabase } = await session();

@@ -274,6 +274,9 @@ button:not(:disabled):active, a:active, summary:active { transform: scale(0.98);
   to { opacity: 1; transform: none; }
 }
 .fade-up { animation: fr-fade-up 700ms ease both; }
+/* Menus and small pop-outs: quick, so they never look see-through. */
+@keyframes fr-pop { from { opacity: 0; transform: translateY(-4px) scale(0.98); } to { opacity: 1; transform: none; } }
+.pop-in { animation: fr-pop 120ms ease-out both; }
 @keyframes fr-glow {
   0%, 100% { box-shadow: 0 0 0 0 rgb(221 239 191 / 0); }
   50% { box-shadow: 0 0 40px 4px rgb(221 239 191 / 0.18); }

@@ -78,7 +78,9 @@ export async function loadSnapshot(supabase: SupabaseClient, userId?: string): P
   // Categories you've set as not counted (work expenses and their reimbursements, a sinking fund).
   const excludedCategories = correctionList.filter((c) => c.kind === "preference" && c.matchKey.startsWith("exclude_category:") && (c.value as { on?: boolean })?.on !== false).map((c) => c.matchKey.slice(17));
   const excludedSet = new Set(excludedCategories);
-  const txnList = (txns.data ?? []).map(mapTransaction).map((t) => (t.category && excludedSet.has(t.category) ? { ...t, excluded: true } : t));
+  // Single transactions you excluded (work, reimbursed, paid from savings).
+  const excludedTxns = new Set(correctionList.filter((c) => c.kind === "preference" && c.matchKey.startsWith("exclude_txn:")).map((c) => c.matchKey.slice(12)));
+  const txnList = (txns.data ?? []).map(mapTransaction).map((t) => ((t.category && excludedSet.has(t.category)) || excludedTxns.has(t.id) ? { ...t, excluded: true } : t));
   // A repeating item's real charge (any amount close enough) marks that date as done, so it's never counted twice.
   const auto = autoPosted(ruleList, txnList, overrideList, todayInZone(prof.timezone || "America/New_York"));
   return {

@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useContext, useMemo, useState } from "react";
-import { applyPlanOption, correctEvent, saveRule, saveTransaction, setEventDuplicate, updateBalance } from "@/app/app/actions";
-import { formatShort, type ISODate } from "@/lib/dates";
-import { previewOption, type Account } from "@/lib/engine";
+import { useContext, useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
+import { applyPlanOption, correctEvent, deleteEvent, saveRule, saveTransaction, setEventDuplicate, updateBalance } from "@/app/app/actions";
+import { addDays, formatShort, type ISODate } from "@/lib/dates";
+import { checkAffordability, previewOption, type Account } from "@/lib/engine";
 import { toEngineInput } from "@/lib/data/snapshot";
 import type { EventView, Question } from "@/lib/view/dashboard";
 import { ActionForm, DemoCtx, Field, MoneyField, QuickAction, SelectField, Submit } from "./form";
@@ -159,11 +160,12 @@ export function EventCard({ view }: { view: EventView; accounts?: Account[] }) {
   ) : null;
   return (
     <li className="list-none">
+      <div className="relative">
       <button
         type="button"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
-        className={`flex w-full items-center gap-3 rounded-xl border border-l-4 border-line bg-surface-2/40 px-3 py-2.5 text-left transition hover:bg-surface-2 ${needs ? "border-l-info" : saved ? { yes: "border-l-brand", yes_with_plan: "border-l-warn", not_yet: "border-l-danger" }[saved.verdict] : "border-l-line"}`}
+        className={`flex w-full items-center gap-3 pr-11 rounded-xl border border-l-4 border-line bg-surface-2/40 px-3 py-2.5 text-left transition hover:bg-surface-2 ${needs ? "border-l-info" : saved ? { yes: "border-l-brand", yes_with_plan: "border-l-warn", not_yet: "border-l-danger" }[saved.verdict] : "border-l-line"}`}
       >
           <span className="min-w-0 flex-1">
             <span className="block text-sm font-semibold leading-snug text-ink/85 [overflow-wrap:anywhere]">{event.title}</span>
@@ -176,8 +178,9 @@ export function EventCard({ view }: { view: EventView; accounts?: Account[] }) {
             {smart && <span className="block text-[11px] text-faint">likely <Money cents={smart.low} whole />–<Money cents={smart.high} whole /></span>}
           </span>
           {badge}
-          <span aria-hidden className="text-faint">›</span>
       </button>
+      {!duplicate && <PlanMenu view={view} onOpen={() => setOpen(true)} />}
+      </div>
       <Modal
         open={open}
         onClose={() => setOpen(false)}
@@ -324,5 +327,117 @@ function PlanAmount({ view }: { view: EventView }) {
       <Submit className="btn-sm" aria-label="Save amount"><Check size={15} strokeWidth={2.6} aria-hidden /></Submit>
       <button type="button" className="btn btn-ghost btn-sm" onClick={() => setEdit(false)}>Cancel</button>
     </ActionForm>
+  );
+}
+
+/**
+ * ⋯ on a plan: change the amount or how you pay (opens the plan), move the date (with the answer
+ * for the new day before you save), skip it, or delete it.
+ */
+function PlanMenu({ view, onOpen }: { view: EventView; onOpen: () => void }) {
+  const { event } = view;
+  const demo = useContext(DemoCtx);
+  const planCtx = useContext(PlanCtx);
+  const router = useRouter();
+  const [menu, setMenu] = useState(false);
+  const [moving, setMoving] = useState(false);
+  const [date, setDate] = useState<ISODate | null>(null);
+  const [note, setNote] = useState<string | null>(null);
+  const [busy, start] = useTransition();
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!menu) return;
+    const close = (e: PointerEvent) => !box.current?.contains(e.target as Node) && setMenu(false);
+    document.addEventListener("pointerdown", close);
+    return () => document.removeEventListener("pointerdown", close);
+  }, [menu]);
+  const today = planCtx?.today ?? event.date;
+  const choices = useMemo(() => {
+    const out: Array<{ d: ISODate; label: string }> = [];
+    const week = addDays(event.date, 7);
+    if (week > today) out.push({ d: week, label: formatShort(week) });
+    const pay = planCtx?.nextPayday;
+    if (pay && pay > event.date) out.push({ d: pay, label: `${formatShort(pay)} · payday` });
+    const two = addDays(event.date, 14);
+    out.push({ d: two, label: formatShort(two) });
+    return out.filter((c, i, a) => a.findIndex((x) => x.d === c.d) === i);
+  }, [event.date, planCtx?.nextPayday, today]);
+  // The answer for the new date, the same check the plan itself gets.
+  const answer = useMemo(() => {
+    if (!planCtx || !date || view.plannedCents <= 0) return null;
+    const ctx = { input: toEngineInput(planCtx.snapshot, planCtx.today), events: planCtx.events.filter((e) => e.id !== event.id), calendarIncomplete: planCtx.calendarIncomplete, nextPayday: planCtx.nextPayday };
+    return checkAffordability(ctx, { amountCents: view.plannedCents, date, paymentAccountId: event.paymentAccountId ?? null });
+  }, [planCtx, date, view.plannedCents, event.id, event.paymentAccountId]);
+  const move = () =>
+    start(async () => {
+      if (!date) return;
+      if (demo) return setNote("Demo: not saved.");
+      const f = new FormData();
+      f.set("eventId", event.id);
+      f.set("date", date);
+      if (event.decision) f.set("decision", event.decision);
+      if (event.essential) f.set("essential", "on");
+      if (event.paymentAccountId) f.set("paymentAccountId", event.paymentAccountId);
+      if (event.capCents != null) f.set("cap", String(event.capCents / 100));
+      const r = await correctEvent({ ok: false, message: "" } as never, f);
+      if (r && "ok" in r && !r.ok) return setNote("Couldn't move it.");
+      setMoving(false);
+      setDate(null);
+      router.refresh();
+    });
+  const act = (what: "skip" | "delete") => {
+    setMenu(false);
+    if (what === "delete" && !window.confirm(`Delete “${event.title}”?`)) return;
+    start(async () => {
+      if (demo) return setNote("Demo: not saved.");
+      const f = new FormData();
+      if (what === "skip") {
+        f.set("eventId", event.id);
+        f.set("kind", "decline");
+        await applyPlanOption(f);
+      } else {
+        f.set("id", event.id);
+        await deleteEvent(f);
+      }
+      router.refresh();
+    });
+  };
+  const item = "flex w-full items-center gap-2.5 px-3.5 py-2.5 text-left text-sm transition hover:bg-surface-2";
+  return (
+    <>
+      <div ref={box} className={`absolute right-1.5 top-1/2 -translate-y-1/2 ${menu ? "z-40" : ""}`}>
+        <button type="button" onClick={() => setMenu((m) => !m)} aria-haspopup="menu" aria-expanded={menu} aria-label={`More for ${event.title}`} className="flex h-9 w-9 items-center justify-center rounded-full text-lg leading-none text-muted transition hover:bg-surface-3 hover:text-ink">⋯</button>
+        {menu && (
+          <div role="menu" className="pop-in absolute right-0 top-full z-30 mt-1 w-56 overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_18px_40px_-12px_rgba(0,0,0,0.55)]">
+            <button type="button" role="menuitem" className={item} onClick={() => { setMenu(false); onOpen(); }}>✎ Change amount</button>
+            <button type="button" role="menuitem" className={item} onClick={() => { setMenu(false); setMoving(true); }}>📅 Move date</button>
+            <button type="button" role="menuitem" className={item} onClick={() => { setMenu(false); onOpen(); }}>💳 Pay with card or debit</button>
+            <button type="button" role="menuitem" disabled={busy} className={`${item} border-t border-line`} onClick={() => act("skip")}>⏭ Skip this plan</button>
+            <button type="button" role="menuitem" disabled={busy} className={`${item} text-danger`} onClick={() => act("delete")}>🗑 Delete</button>
+          </div>
+        )}
+      </div>
+      {moving && (
+        <div className="fade-up mt-2 space-y-2 rounded-xl border border-line bg-surface-2/40 p-3">
+          <p className="text-xs font-semibold text-ink">Move “{event.title}” to</p>
+          <div className="flex flex-wrap gap-1.5">
+            {choices.map((c) => (
+              <button key={c.d} type="button" onClick={() => setDate(c.d)} aria-pressed={date === c.d} className={`min-h-8 rounded-full border px-3 text-xs font-semibold transition ${date === c.d ? "border-brand text-brand" : "border-line text-ink"}`}>{c.label}</button>
+            ))}
+            <input type="date" aria-label="Pick a date" min={today} value={date && !choices.some((c) => c.d === date) ? date : ""} onChange={(e) => e.target.value && setDate(e.target.value as ISODate)} className="min-h-8 rounded-full border border-line bg-transparent px-2 text-xs text-ink" />
+          </div>
+          {answer && date && (
+            <p className="text-xs text-muted">
+              On {formatShort(date)}: <span className={answer.verdict === "yes" ? "font-semibold text-brand" : answer.verdict === "yes_with_plan" ? "font-semibold text-warn" : "font-semibold text-danger"}>{answer.verdict === "yes" ? "You're good" : answer.verdict === "yes_with_plan" ? "Doable" : "Not yet"}</span>
+            </p>
+          )}
+          <div className="flex gap-2">
+            <button type="button" disabled={!date || busy} onClick={move} className="btn btn-primary btn-sm">{date ? `Move to ${formatShort(date)}` : "Pick a day"}</button>
+            <button type="button" onClick={() => { setMoving(false); setDate(null); }} className="btn btn-ghost btn-sm">Cancel</button>
+          </div>
+          {note && <p className="text-xs text-muted">{note}</p>}
+        </div>
+      )}
+    </>
   );
 }

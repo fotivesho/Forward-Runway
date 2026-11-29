@@ -4,9 +4,9 @@ import { useContext, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { EyeOff, Sparkles, ThumbsDown, ThumbsUp } from "lucide-react";
-import { capCategory, rateInsight, snoozeInsight } from "@/app/app/actions";
+import { capCategory, excludeTransaction, planFromInsight, rateInsight, snoozeInsight } from "@/app/app/actions";
 import { formatShort } from "@/lib/dates";
-import type { Noticed } from "@/lib/view/noticed";
+import type { Noticed, Quick } from "@/lib/view/noticed";
 import { sameThing } from "@/lib/view/history";
 import { DemoCtx } from "./form";
 import { Glyph } from "@/components/icon";
@@ -62,6 +62,7 @@ export function NoticedView({ items, base }: { items: Noticed[]; base: string })
         )}
         <div className="flex flex-wrap items-center gap-2 px-5 pb-4 pt-2">
           {lead!.cap && <CapButton cap={lead!.cap} />}
+          {lead!.quick?.map((q) => <QuickButton key={q.label} n={lead!} q={q} base={base} />)}
           {lead!.actions.map((a) => <Link key={a.path} href={base + a.path} className="btn btn-secondary btn-sm">{a.label}</Link>)}
           <button type="button" onClick={() => setOpen(lead!)} className="btn btn-ghost btn-sm">The details</button>
         </div>
@@ -144,9 +145,10 @@ function NoticedModal({ n, base, onClose }: { n: Noticed; base: string; onClose:
               </ul>
             </div>
           )}
-          {(n.actions.length > 0 || n.cap) && (
+          {(n.actions.length > 0 || n.cap || n.quick?.length) && (
             <div className="flex flex-wrap gap-2">
               {n.cap && <CapButton cap={n.cap} />}
+              {n.quick?.map((q) => <QuickButton key={q.label} n={n} q={q} base={base} onDone={onClose} />)}
               {n.actions.map((a) => <Link key={a.path} href={base + a.path} className="btn btn-primary btn-sm">{a.label}</Link>)}
             </div>
           )}
@@ -204,4 +206,35 @@ function CapButton({ cap }: { cap: { category: string; cents: number } }) {
       Cap {cap.category} at {amount}
     </button>
   );
+}
+
+/** A one-tap answer on an insight: exclude the charge, add it as a plan, or say it's fine. */
+function QuickButton({ n, q, base, onDone }: { n: Noticed; q: Quick; base: string; onDone?: () => void }) {
+  const demo = useContext(DemoCtx);
+  const router = useRouter();
+  const [done, setDone] = useState<string | null>(null);
+  const [busy, start] = useTransition();
+  const cls = q.primary ? "btn btn-primary btn-sm" : "btn btn-secondary btn-sm";
+  if (q.kind === "link") return <Link href={base + q.path} className={cls}>{q.label}</Link>;
+  if (done) return <span className="inline-flex min-h-9 items-center text-sm font-semibold text-brand">{done}</span>;
+  const run = () =>
+    start(async () => {
+      if (demo) return setDone("Demo: not saved");
+      let ok = true;
+      let msg = "✓ Done";
+      if (q.kind === "exclude") {
+        ok = (await excludeTransaction(q.txnId, true)).ok;
+        msg = "✓ Excluded from spending";
+      } else if (q.kind === "plan") {
+        ok = (await planFromInsight(q.plan.title, q.plan.date, q.plan.cents, q.plan.category)).ok;
+        msg = "✓ Added as a plan";
+      }
+      if (ok) await snoozeInsight(n.id, q.kind === "snooze" ? q.days : 3650);
+      setDone(ok ? (q.kind === "snooze" ? "✓ Got it" : msg) : "Couldn't save");
+      if (ok) {
+        router.refresh();
+        onDone?.();
+      }
+    });
+  return <button type="button" disabled={busy} onClick={run} className={cls}>{q.label}</button>;
 }

@@ -40,7 +40,15 @@ export interface Noticed {
   actions: Array<{ label: string; path: string }>;
   /** One tap: set this category's monthly budget (the usual amount, rounded). */
   cap?: { category: string; cents: Cents };
+  /** One-tap answers right on the insight (exclude a charge, add it as a plan, hide it). */
+  quick?: Quick[];
 }
+
+export type Quick =
+  | { kind: "exclude"; label: string; txnId: string; primary?: boolean }
+  | { kind: "snooze"; label: string; days: number; primary?: boolean }
+  | { kind: "plan"; label: string; plan: { title: string; date: ISODate; cents: Cents; category: string | null }; primary?: boolean }
+  | { kind: "link"; label: string; path: string; primary?: boolean };
 
 const usd = (c: Cents) => `$${Math.round(Math.abs(c) / 100).toLocaleString("en-US")}`;
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -143,8 +151,9 @@ export function noticed(s: Snapshot, today: ISODate, limit = 8): Noticed[] {
         id: `unusual-${t.id}`, kind: "unusual", icon: cat(t), tone: "info", category: cat(t),
         title: `Big one: ${t.description}`,
         stat: usd(t.amountCents),
-        detail: `${formatShort(t.date)}, about ${Math.round(t.amountCents / Math.max(1, med))}× a typical ${cat(t)} charge (${usd(med)}). If it was a one-off, work or reimbursed, its category can be set to not counted.`,
-        impactCents: Math.round((t.amountCents - med) / 3), txnIds: [t.id], actions: [{ label: "Categories", path: "/settings#categories" }],
+        detail: `${formatShort(t.date)}, about ${Math.round(t.amountCents / Math.max(1, med))}× a typical ${cat(t)} charge (${usd(med)}). If it was work, reimbursed or paid from savings, exclude it and it won't count as spending.`,
+        impactCents: Math.round((t.amountCents - med) / 3), txnIds: [t.id], actions: [],
+        quick: [{ kind: "exclude", label: "Exclude", txnId: t.id, primary: true }, { kind: "snooze", label: "Looks right", days: 3650 }],
       });
     }
   }
@@ -190,6 +199,7 @@ export function noticed(s: Snapshot, today: ISODate, limit = 8): Noticed[] {
       stat: usd(t.amountCents),
       detail: `${usd(t.amountCents)} on ${formatShort(twin.date < t.date ? twin.date : t.date)} and again on ${formatShort(twin.date < t.date ? t.date : twin.date)}. If you only bought it once, ask the merchant or your bank to reverse one.`,
       impactCents: t.amountCents, txnIds: [t.id, twin.id], actions: [],
+      quick: [{ kind: "snooze", label: "I'll check it", days: 14, primary: true }, { kind: "snooze", label: "Not a double", days: 3650 }],
     });
   }
 
@@ -213,10 +223,16 @@ export function noticed(s: Snapshot, today: ISODate, limit = 8): Noticed[] {
     if (!kind) continue;
     const dollars = Number(h.stat.replace(/[^\d.]/g, "")) * 100 || 0;
     const impact = kind === "lumpy" ? dollars / 4 : kind === "price" ? dollars : kind === "subs" ? dollars / 12 / 6 : kind === "payday" ? 3_000 : 500;
+    const lumpy = kind === "lumpy" ? model?.lumpy.find((l) => h.id === `lumpy-${l.category}`) : undefined;
+    const when = lumpy ? (lumpy.nextAround > today ? lumpy.nextAround : addDays(today, 7)) : null;
+    const quick: Quick[] =
+      kind === "price" ? [{ kind: "link", label: "Review subscription", path: "/spend/bills", primary: true }, { kind: "snooze", label: "Hide", days: 3650 }]
+      : lumpy && when ? [{ kind: "plan", label: `Plan for it · ${formatShort(when)}`, plan: { title: `${lumpy.category} (expected)`, date: when, cents: Math.round(lumpy.avgCents / 100) * 100, category: lumpy.category }, primary: true }]
+      : [];
     out.push({
-      id: h.id, kind, icon: kind === "price" || kind === "subs" ? "Subscriptions" : kind === "lumpy" ? "save" : kind === "payday" ? "income" : "plan",
+      id: h.id, kind, icon: kind === "price" || kind === "subs" ? "Subscriptions" : kind === "lumpy" ? (lumpy?.category ?? "save") : kind === "payday" ? "income" : "plan",
       tone: h.tone, title: h.title, stat: h.stat, detail: h.detail, impactCents: Math.round(impact),
-      actions: kind === "price" || kind === "subs" ? [{ label: "See your bills", path: "/spend/bills" }] : kind === "lumpy" ? [budget] : [],
+      actions: kind === "subs" ? [{ label: "See your bills", path: "/spend/bills" }] : [], quick,
     });
   }
 
