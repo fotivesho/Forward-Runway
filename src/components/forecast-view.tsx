@@ -33,7 +33,7 @@ export function ForecastView({ snapshot, today }: { snapshot: Snapshot; today: I
     const low = real.reduce((b, c, i) => (c < real[b]! ? i : b), 0);
     return { real, everyday: usual, low: { cents: real[low]!, date: f.days[low]!.date }, hasModel: !!p, byDay: p?.byDay ?? {} };
   }, [model, f, today]);
-  if (snapshot.accounts.length === 0) return <EmptyState title="No accounts yet">Add an account to see a forecast.</EmptyState>;
+  if (snapshot.accounts.length === 0) return <EmptyState icon="plan" title="Your days ahead show up here" action={<a className="btn btn-primary btn-sm" href="/app/onboarding">Set up</a>}>Add your checking account and payday, and every day ahead gets a limit and a balance.</EmptyState>;
 
   const end = life.real.at(-1) ?? f.endingCashCents;
   const below = life.low.cents < f.floorCents;

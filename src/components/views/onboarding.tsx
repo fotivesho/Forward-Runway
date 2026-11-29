@@ -37,7 +37,22 @@ export function OnboardingView({ snapshot, today, demo = false }: ViewProps) {
         Set up your runway
         <Info label="Setting up">Use real numbers where you know them, and tick &ldquo;estimate&rdquo; where you don&apos;t. {APP_NAME} keeps facts and estimates separate, and everything can be changed later.</Info>
       </h1>
-      <p className="mb-4 text-sm text-muted">About five minutes.</p>
+      <p className="mb-4 text-sm text-muted">About five minutes. You can change anything later.</p>
+      {a.length === 0 && !demo && (
+        <div className="mb-5 grid gap-3">
+          <a href="/app/accounts#bank" className="card flex items-center gap-3 border-brand/45 p-4 transition hover:bg-surface-2/60">
+            <span className="text-2xl" aria-hidden>🏦</span>
+            <span className="min-w-0 flex-1"><span className="block text-base font-semibold text-ink">Connect your bank</span><span className="block text-xs text-muted">Fastest: read-only through Plaid. Balances, bills and paydays fill in.</span></span>
+            <span className="btn btn-primary btn-sm">Connect</span>
+          </a>
+          <a href="#step-2" className="card flex items-center gap-3 p-4 transition hover:bg-surface-2/60">
+            <span className="text-2xl" aria-hidden>✍︎</span>
+            <span className="min-w-0 flex-1"><span className="block text-base font-semibold text-ink">Type it in</span><span className="block text-xs text-muted">Your balance, payday and main bills, below.</span></span>
+            <span aria-hidden className="text-faint">›</span>
+          </a>
+          <p className="text-center text-xs text-faint">🔒 We never move money. Delete everything anytime.</p>
+        </div>
+      )}
       <div className="flex flex-col gap-4">
         <Step n={1} title="About you" done={!!snapshot.profile.onboardedAt || !!snapshot.profile.displayName} optional why="Your time zone decides what “today” is.">
           <ProfileForm snapshot={snapshot} detectTimezone />

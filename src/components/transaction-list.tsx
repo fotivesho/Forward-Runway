@@ -6,7 +6,7 @@ import { Repeat, Search, Sparkles } from "lucide-react";
 import { NewCategoryButton } from "./new-category";
 import { looksLike } from "@/lib/data/match";
 import { deleteRule, deleteTransaction, excludeTransaction, saveRule, setTransactionCategory, updateTransactionQuick } from "@/app/app/actions";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { addDays, addMonths, formatLong, formatShort, type ISODate } from "@/lib/dates";
 import { describeSchedule, nextOccurrence, type Account, type OneTimeTransaction, type RecurringRule } from "@/lib/engine";
 import { RuleForm, TransactionForm } from "./entity-forms";
@@ -53,6 +53,7 @@ export function TransactionList({
   rules?: RecurringRule[];
 }) {
   const [repeat, setRepeat] = useState(false);
+  const home = usePathname()?.startsWith("/demo") ? "/demo" : "/app";
   const [cat, setCatRaw] = useState<string | null>(null);
   const [period, setPeriod] = useState<{ start: ISODate; end: ISODate; label: string } | null>(null);
   const [q, setQ] = useState("");
@@ -110,7 +111,7 @@ export function TransactionList({
   for (const t of shown) groups.set(t.date, [...(groups.get(t.date) ?? []), t]);
 
   if (txns.length === 0) {
-    return <EmptyState title="Nothing logged yet">Logging spending lets {APP_NAME} learn your pattern and recalculate today's cap.</EmptyState>;
+    return <EmptyState icon="spend" title="No transactions yet" action={<a className="btn btn-primary btn-sm" href={home + "/accounts"}>Connect a bank</a>}>Connect a bank and they appear by themselves, or log one with + Add.</EmptyState>;
   }
   return (
     <div>

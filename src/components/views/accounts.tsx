@@ -1,3 +1,4 @@
+import { StaleBanks, UpdatedAgo } from "@/components/freshness";
 import { AccountForm, BalanceForm, GoalForm, StatementForm } from "@/components/entity-forms";
 import { QuickAction } from "@/components/form";
 import { CountUpMoney, Money } from "@/components/privacy";
@@ -208,6 +209,8 @@ export function AccountsView({
           </section>
         )}
 
+        <StaleBanks snapshot={snapshot} base={demo ? "/demo" : "/app"} />
+
         {/* The whole picture: what you have vs what you owe */}
         <section className="card overflow-hidden" aria-label="Net worth">
           <div className="bg-gradient-to-br from-surface-3 to-surface p-4 sm:p-5">
@@ -216,6 +219,7 @@ export function AccountsView({
           <p className="mt-1 text-sm text-muted">
             Have <Money cents={assets} whole className="font-semibold text-ink" /> · Owe <Money cents={owed} whole className="font-semibold text-ink" />
           </p>
+          <UpdatedAgo snapshot={snapshot} className="mt-1" />
           <div className="mt-3 space-y-1.5">
             <div className="flex h-3 overflow-hidden rounded-full bg-surface-3" aria-hidden>
               <span className="bg-brand" style={{ width: `${(cash / scale) * 100}%` }} />
@@ -261,7 +265,7 @@ export function AccountsView({
         </section>
 
         {active.length === 0 ? (
-          <EmptyState title="No accounts yet" />
+          <EmptyState icon="bank" title="Add your first account">Your checking account is enough to start. Cards and savings make the forecast sharper. Connect a bank below, or use + Add. Read-only: we never move money.</EmptyState>
         ) : (
           <AccountGrid tiles={tiles} />
         )}
@@ -274,7 +278,7 @@ export function AccountsView({
           {goalTiles.length > 0 ? <AccountGrid tiles={goalTiles} /> : <p className="text-sm text-muted">No goals yet.</p>}
         </section>
 
-        {bank && !demo && <BankConnections mode={bank.mode} connections={bank.connections} redirectReady={bank.redirectReady} />}
+        {bank && !demo && <div id="bank" className="scroll-mt-20"><BankConnections mode={bank.mode} connections={bank.connections} redirectReady={bank.redirectReady} /></div>}
 
         {archived.length > 0 && (
           <Disclosure summary={`Archived (${archived.length})`}>

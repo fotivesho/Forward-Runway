@@ -71,3 +71,52 @@ export function MorningToggle({ demo = false }: { demo?: boolean }) {
     </div>
   );
 }
+
+/** On Today: a quiet one-time card to turn on the morning note. Gone once it's on or dismissed. */
+export function MorningPrompt({ demo = false }: { demo?: boolean }) {
+  const [show, setShow] = useState(false);
+  const [busy, start] = useTransition();
+  const [note, setNote] = useState<string | null>(null);
+  useEffect(() => {
+    let dismissed = false;
+    try {
+      dismissed = localStorage.getItem("rt-morning-prompt") === "no";
+    } catch {}
+    if (dismissed || demo) return;
+    const ios = /iPhone|iPad/.test(navigator.userAgent) && !(window.matchMedia("(display-mode: standalone)").matches || (navigator as { standalone?: boolean }).standalone);
+    if (ios || !("serviceWorker" in navigator) || !("PushManager" in window) || !KEY || Notification.permission === "denied") return;
+    navigator.serviceWorker.ready.then((r) => r.pushManager.getSubscription()).then((sub) => setShow(!sub));
+  }, [demo]);
+  const dismiss = () => {
+    try {
+      localStorage.setItem("rt-morning-prompt", "no");
+    } catch {}
+    setShow(false);
+  };
+  const turnOn = () =>
+    start(async () => {
+      const perm = await Notification.requestPermission();
+      if (perm !== "granted") return dismiss();
+      const reg = await navigator.serviceWorker.ready;
+      const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: toBytes(KEY) });
+      const r = await savePush(sub.toJSON() as { endpoint: string; keys: { p256dh: string; auth: string } });
+      if (!r.ok) {
+        await sub.unsubscribe();
+        return setNote(r.message ?? "Couldn't turn it on.");
+      }
+      setNote("On. Today's limit arrives each morning.");
+      window.setTimeout(() => setShow(false), 2500);
+    });
+  if (!show) return null;
+  return (
+    <div className="flex items-center gap-3 rounded-2xl border border-dashed border-line px-3.5 py-3">
+      <Bell size={18} className="shrink-0 text-brand" aria-hidden />
+      <div className="min-w-0 flex-1 text-sm">
+        <p className="font-semibold text-ink">Get today&apos;s limit each morning</p>
+        <p className="text-xs text-muted">{note ?? "One quiet notification, around 7am."}</p>
+      </div>
+      <button type="button" disabled={busy} onClick={turnOn} className="btn btn-secondary btn-sm">Turn on</button>
+      <button type="button" onClick={dismiss} aria-label="Not now" className="text-faint transition hover:text-ink">✕</button>
+    </div>
+  );
+}

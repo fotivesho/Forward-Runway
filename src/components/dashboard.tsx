@@ -7,6 +7,8 @@ import { useContext, useMemo, useState, useTransition } from "react";
 import { addFoundRepeats, checkPlan, coverShortfall } from "@/app/app/actions";
 import { Modal } from "./modal";
 import { NoticedLine } from "./noticed-view";
+import { StaleBanks, UpdatedAgo } from "./freshness";
+import { MorningPrompt } from "./morning-toggle";
 import { noticed } from "@/lib/view/noticed";
 import { useRouter } from "next/navigation";
 import { DemoCtx } from "./form";
@@ -31,7 +33,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false }: { snapshot:
 
   if (accounts.length === 0) {
     return (
-      <EmptyState title="Let's set up your runway" action={<Link className="btn btn-primary" href={base + "/onboarding"}>Start setup</Link>}>
+      <EmptyState icon="income" title="Let's set up your runway" action={<Link className="btn btn-primary" href={base + "/onboarding"}>Start setup</Link>}>
         Add your checking balance, payday and main bills to see your forecast and what you can safely spend.
       </EmptyState>
     );
@@ -89,6 +91,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false }: { snapshot:
             {allowance.status === "shortfall" && allowance.shortfallDate && (
               <ShortfallFix snapshot={snapshot} m={m} cents={allowance.shortfallCents} date={allowance.shortfallDate} why={`${allowance.explanation[0] ?? ""} ${allowance.explanation[1] ?? ""}`.trim()} base={base} />
             )}
+            <UpdatedAgo snapshot={snapshot} className="mt-2" />
             <div className="mt-5 flex flex-wrap items-center gap-2">
               <Link href={base + "/plan/what-if#afford"} className="btn btn-primary">Can I afford it?</Link>
               {!demo && <QuickLog accounts={accounts} today={today} />}
@@ -96,7 +99,9 @@ export function Dashboard({ snapshot, today, nowIso, demo = false }: { snapshot:
           </div>
         </section>
 
+        <StaleBanks snapshot={snapshot} base={base} />
         <NoticedLine items={lead} base={base} />
+        <MorningPrompt demo={demo} />
         {m.found.length > 0 && <FoundRepeats items={m.found} />}
         {m.checkins.length > 0 && <PlanCheckins items={m.checkins} />}
         <DailyCaps m={m} today={today} />

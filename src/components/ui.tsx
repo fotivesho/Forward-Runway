@@ -1,3 +1,4 @@
+import { Glyph } from "@/components/icon";
 import Link from "next/link";
 import { Info } from "./info";
 
@@ -42,12 +43,13 @@ export function Badge({ tone = "neutral", children, title }: { tone?: "neutral" 
   );
 }
 
-export function EmptyState({ title, children, action }: { title: string; children?: React.ReactNode; action?: React.ReactNode }) {
+export function EmptyState({ title, children, action, icon }: { title: string; children?: React.ReactNode; action?: React.ReactNode; icon?: string }) {
   return (
-    <div className="rounded-xl border border-dashed border-line p-6 text-center">
-      <p className="font-semibold text-ink">{title}</p>
-      {children && <div className="mt-1 text-sm text-muted">{children}</div>}
-      {action && <div className="mt-4 flex justify-center">{action}</div>}
+    <div className="rounded-2xl border border-dashed border-line px-5 py-7 text-center">
+      {icon && <span className="mx-auto mb-3 flex w-fit"><Glyph name={icon} size="lg" /></span>}
+      <p className="text-base font-semibold text-ink">{title}</p>
+      {children && <div className="mx-auto mt-1.5 max-w-xs text-sm text-muted">{children}</div>}
+      {action && <div className="mt-4 flex flex-wrap justify-center gap-2">{action}</div>}
     </div>
   );
 }
