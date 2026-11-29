@@ -360,7 +360,7 @@ function PlanMenu({ view, onOpen }: { view: EventView; onOpen: () => void }) {
     if (pay && pay > event.date) out.push({ d: pay, label: `${formatShort(pay)} · payday` });
     const two = addDays(event.date, 14);
     out.push({ d: two, label: formatShort(two) });
-    return out.filter((c, i, a) => a.findIndex((x) => x.d === c.d) === i);
+    return out.filter((c, i, a) => a.findIndex((x) => x.d === c.d) === i).sort((x, y) => (x.d < y.d ? -1 : 1));
   }, [event.date, planCtx?.nextPayday, today]);
   // The answer for the new date, the same check the plan itself gets.
   const answer = useMemo(() => {
@@ -405,7 +405,7 @@ function PlanMenu({ view, onOpen }: { view: EventView; onOpen: () => void }) {
   const item = "flex w-full items-center gap-2.5 px-3.5 py-2.5 text-left text-sm transition hover:bg-surface-2";
   return (
     <>
-      <div ref={box} className={`absolute right-1.5 top-1/2 -translate-y-1/2 ${menu ? "z-40" : ""}`}>
+      <div ref={box} className={`absolute right-1.5 top-3 ${menu ? "z-40" : ""}`}>
         <button type="button" onClick={() => setMenu((m) => !m)} aria-haspopup="menu" aria-expanded={menu} aria-label={`More for ${event.title}`} className="flex h-9 w-9 items-center justify-center rounded-full text-lg leading-none text-muted transition hover:bg-surface-3 hover:text-ink">⋯</button>
         {menu && (
           <div role="menu" className="pop-in absolute right-0 top-full z-30 mt-1 w-56 overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_18px_40px_-12px_rgba(0,0,0,0.55)]">
