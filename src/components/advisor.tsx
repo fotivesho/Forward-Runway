@@ -1,5 +1,6 @@
 "use client";
 
+import { Glyph } from "@/components/icon";
 import Link from "next/link";
 import { useContext, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
@@ -128,7 +129,7 @@ export function QuickLog({ accounts, today }: { accounts: Account[]; today: ISOD
  * One plan, collapsed to a single line: what, when, how much, and the verdict.
  * Tap to see the full answer and change it.
  */
-export function EventCard({ view }: { view: EventView; accounts?: Account[] }) {
+export function EventCard({ view, compact = false, dateLabel }: { view: EventView; accounts?: Account[]; compact?: boolean; dateLabel?: string }) {
   const { event, estimate, advice, duplicate } = view;
   const savedCredit = !!view.creditCardId && event.paymentAccountId === view.creditCardId;
   const [credit, setCredit] = useState(savedCredit);
@@ -158,9 +159,22 @@ export function EventCard({ view }: { view: EventView; accounts?: Account[] }) {
   ) : duplicate ? (
     <StatusPill tone="neutral">Duplicate?</StatusPill>
   ) : null;
+  const tone = needs ? "text-info" : saved ? { yes: "text-brand", yes_with_plan: "text-warn", not_yet: "text-danger" }[saved.verdict] : "text-faint";
   return (
     <li className="list-none">
       <div className="relative">
+      {compact ? (
+        <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" className="flex w-full items-center gap-3 py-2 pr-9 text-left">
+          <Glyph name={event.category ?? "plan"} size="sm" />
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-sm font-semibold leading-snug text-ink">{event.title}</span>
+            <span className="block text-[11px] text-faint">
+              {dateLabel ?? formatShort(event.date)} · <span className={`font-semibold ${tone}`}>{needs ? "Needs a cost" : verdictLabel || "Plan"}</span>
+            </span>
+          </span>
+          {!needs && cents > 0 && <Money cents={-cents} whole sign tone="auto" className="text-sm font-bold tabular" />}
+        </button>
+      ) : (
       <button
         type="button"
         onClick={() => setOpen(true)}
@@ -179,6 +193,7 @@ export function EventCard({ view }: { view: EventView; accounts?: Account[] }) {
           </span>
           {badge}
       </button>
+      )}
       {!duplicate && <PlanMenu view={view} onOpen={() => setOpen(true)} />}
       </div>
       <Modal

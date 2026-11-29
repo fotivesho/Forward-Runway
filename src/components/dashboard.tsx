@@ -15,7 +15,9 @@ import { streak, weekRecap, type DayResult } from "@/lib/view/streak";
 import { useRouter } from "next/navigation";
 import { DemoCtx } from "./form";
 import { addDays, dayOfWeek, diffDays, formatShort, formatWeekday, type ISODate } from "@/lib/dates";
-import type { Snapshot } from "@/lib/data/snapshot";
+import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
+import { predict, spendModel } from "@/lib/view/patterns";
+import { everydayCash } from "@/lib/engine";
 import { buildDashboard } from "@/lib/view/dashboard";
 import { EventCard, QuestionCard, QuickLog } from "./advisor";
 import { CountUpMoney, Money } from "./privacy";
@@ -29,6 +31,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false }: { snapshot:
   const m = useMemo(() => buildDashboard(snapshot, today, 30, now), [snapshot, today, now]);
   const lead = useMemo(() => noticed(snapshot, today, 4), [snapshot, today]);
   const run = useMemo(() => streak(snapshot, today), [snapshot, today]);
+  const recapWin = useMemo(() => (dayOfWeek(today) === 0 ? noticed(snapshot, today, 6).find((n) => n.tone === "good") ?? null : null), [snapshot, today]);
   const { plan } = m;
   const allowance = plan.allowance;
   const accounts = snapshot.accounts;
@@ -107,9 +110,9 @@ export function Dashboard({ snapshot, today, nowIso, demo = false }: { snapshot:
         </section>
 
         <LimitLogger cents={Math.max(0, plan.todayCap.capCents + plan.todayCap.spentCents)} lean={!!m.lean} demo={demo} />
-        {dayOfWeek(today) === 0 && <WeekRecap snapshot={snapshot} today={today} m={m} />}
+        {dayOfWeek(today) === 0 && <WeekRecap snapshot={snapshot} today={today} m={m} win={recapWin} />}
         <StaleBanks snapshot={snapshot} base={base} />
-        <NoticedLine items={lead} base={base} />
+        <NoticedLine items={recapWin ? lead.filter((n) => n.id !== recapWin.id) : lead} base={base} />
         <MorningPrompt demo={demo} />
         {m.found.length > 0 && <FoundRepeats items={m.found} />}
         {m.checkins.length > 0 && <PlanCheckins items={m.checkins} />}
@@ -132,15 +135,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false }: { snapshot:
               <p className="mt-1 text-xs text-muted">{m.coverage.notes.join(" ")} A small buffer is held back for plans we can't see.</p>
             </details>
           )}
-          {costly.length > 0 && (
-            <ul className="mb-3 space-y-2">
-              {costly.slice(0, 3).map((v) => (
-                <EventCard key={v.event.id} view={v} accounts={accounts} />
-              ))}
-            </ul>
-          )}
-          {costly.length > 3 && <Link href={base + "/plan/month"} className="mb-2 block text-xs font-semibold text-brand">{costly.length - 3} more plans →</Link>}
-          <ComingUpList m={m} today={today} />
+          <ComingUpList m={m} today={today} plans={costly} accounts={accounts} />
         </Card>
       </div>
     </div>
@@ -372,8 +367,9 @@ function DayCard({
 const KIND_GLYPH: Record<string, string> = { income: "income", bill: "bill", subscription: "Subscriptions", loan_payment: "Debt", card_payment: "card", savings_transfer: "save", expense: "spend" };
 
 /** The next 7 days, scheduled: bills, paydays and transfers. */
-function ComingUpList({ m, today }: { m: ReturnType<typeof buildDashboard>; today: ISODate }) {
+function ComingUpList({ m, today, plans = [], accounts = [] }: { m: ReturnType<typeof buildDashboard>; today: ISODate; plans?: ReturnType<typeof buildDashboard>["events"]; accounts?: Snapshot["accounts"] }) {
   const end = addDays(today, 6);
+  const when = (d: ISODate) => (d === today ? "Today" : d === addDays(today, 1) ? "Tomorrow" : `${formatWeekday(d)} ${formatShort(d)}`);
   // Spending that already happened today isn't "coming up".
   const ahead = m.upcoming.filter((it) => !(it.source === "one_time" && it.date <= today));
   const scheduled = ahead.filter((it) => it.date <= end);
@@ -389,13 +385,20 @@ function ComingUpList({ m, today }: { m: ReturnType<typeof buildDashboard>; toda
       <Money cents={amount(it)} whole sign tone="auto" className="text-sm font-bold tabular" />
     </li>
   );
+  // Plans and bills together, in date order: the week ahead, then the rest folded under Later.
+  type Entry = { date: ISODate; key: string; node: React.ReactNode };
+  const planRow = (v: (typeof plans)[number]): Entry => ({ date: v.event.date, key: `p-${v.event.id}`, node: <EventCard key={`p-${v.event.id}`} view={v} accounts={accounts} compact dateLabel={when(v.event.date)} /> });
+  const billRow = (it: (typeof m.upcoming)[number]): Entry => ({ date: it.date, key: it.id, node: row(it) });
+  const byDate = (a: Entry, b: Entry) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
+  const week = [...plans.filter((v) => v.event.date <= end).map(planRow), ...scheduled.map(billRow)].sort(byDate);
+  const rest = [...plans.filter((v) => v.event.date > end).map(planRow), ...later.map(billRow)].sort(byDate);
   return (
     <>
-      {scheduled.length > 0 ? <ul className="-my-1 divide-y divide-line/60">{scheduled.map(row)}</ul> : <p className="text-sm text-muted">No bills or paydays this week.</p>}
-      {later.length > 0 && (
+      {week.length > 0 ? <ul className="-my-1 divide-y divide-line/60">{week.map((e) => e.node)}</ul> : <p className="text-sm text-muted">Nothing planned or due this week.</p>}
+      {rest.length > 0 && (
         <details className="mt-2 text-sm">
-          <summary className="cursor-pointer text-xs font-medium text-faint">Later</summary>
-          <ul className="divide-y divide-line/60">{later.map(row)}</ul>
+          <summary className="cursor-pointer text-xs font-medium text-faint">Later · {rest.length}</summary>
+          <ul className="divide-y divide-line/60">{rest.map((e) => e.node)}</ul>
         </details>
       )}
     </>
@@ -506,15 +509,18 @@ function LimitLogger({ cents, lean, demo }: { cents: number; lean: boolean; demo
 }
 
 /** Sundays: the week in one card. Days under, what you kept, a win and a heads-up, next week's tightest day. */
-function WeekRecap({ snapshot, today, m }: { snapshot: Snapshot; today: ISODate; m: ReturnType<typeof buildDashboard> }) {
+function WeekRecap({ snapshot, today, m, win }: { snapshot: Snapshot; today: ISODate; m: ReturnType<typeof buildDashboard>; win: ReturnType<typeof noticed>[number] | null }) {
   const w = useMemo(() => weekRecap(snapshot, today), [snapshot, today]);
-  const items = useMemo(() => noticed(snapshot, today, 6), [snapshot, today]);
+  // Next week's lowest point at your usual pace: the same line Plan draws, so the numbers match.
+  const tight = useMemo(() => {
+    const model = spendModel(snapshot, today);
+    const p = model ? predict(model, today, m.forecast90.endDate) : null;
+    const cash = everydayCash(toEngineInput(snapshot, today), m.forecast90, (d) => p?.byDay[d] ?? 0);
+    const days = m.forecast90.days.map((d, i) => ({ date: d.date, closingCents: d.closingCents - cash.cumulative[i]! })).filter((d) => d.date > today && d.date <= addDays(today, 7));
+    return days.reduce((b, d) => (b == null || d.closingCents < b.closingCents ? d : b), null as (typeof days)[number] | null);
+  }, [snapshot, today, m]);
   if (w.days.length < 3) return null;
   const kept = w.limitCents - w.spentCents;
-  const win = items.find((n) => n.tone === "good");
-  const watch = items.find((n) => n.tone === "warn");
-  const nextWeek = m.forecast90.days.filter((d) => d.date > today && d.date <= addDays(today, 7));
-  const tight = nextWeek.reduce((b, d) => (b == null || d.closingCents < b.closingCents ? d : b), null as (typeof nextWeek)[number] | null);
   const order = ["M", "T", "W", "T", "F", "S", "S"];
   return (
     <section className="card p-5" aria-labelledby="week-title">
@@ -531,10 +537,9 @@ function WeekRecap({ snapshot, today, m }: { snapshot: Snapshot; today: ISODate;
         })}
       </ol>
       {w.limitCents > 0 && <p className="mt-2 text-center text-xs text-muted">Spent <Money cents={w.spentCents} whole /> of <Money cents={w.limitCents} whole />{kept > 0 && <> · <span className="text-brand"><Money cents={kept} whole /> kept</span></>}</p>}
-      {(win || watch) && (
+      {win && (
         <ul className="mt-3 divide-y divide-line border-t border-line text-sm">
-          {win && <li className="flex justify-between gap-2 py-2"><span className="text-ink">{win.title}</span><span className="font-num text-brand">{win.stat}</span></li>}
-          {watch && <li className="flex justify-between gap-2 py-2"><span className="text-ink">{watch.title}</span><span className="font-num text-warn">{watch.stat}</span></li>}
+          <li className="flex justify-between gap-2 py-2"><span className="text-ink">{win.title}</span><span className="font-num text-brand">{win.stat}</span></li>
         </ul>
       )}
       {tight && <p className="mt-2 text-xs text-muted">Next week: tightest day <b className="text-ink">{formatWeekday(tight.date)} {formatShort(tight.date)}</b> · lowest <Money cents={tight.closingCents} whole /></p>}
