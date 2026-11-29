@@ -144,7 +144,7 @@ for (const path of ["/demo/plan", "/demo/spend", "/demo/spend/transactions", "/d
     check(/You usually spend/.test(await dlg.innerText()), "picking a category brings in your history for it");
     await dlg.getByRole("button", { name: /^Usual/ }).click();
     await page.waitForTimeout(400);
-    check(/(You're good|Doable|Not yet|Already covered)/.test(await dlg.innerText()), "a suggested amount gets an answer before saving");
+    check(/(You're good|Fits if|Doable|Not yet|Already covered)/.test(await dlg.innerText()), "a suggested amount gets an answer before saving");
   }
   await page.goto(BASE + "/demo/plan", { waitUntil: "networkidle" });
   check(/next bill/i.test(await page.locator("main").innerText()) && /(above|under) your floor/.test(await page.locator("main").innerText()), "plan shows the next card bill and the floor takeaway");
@@ -162,7 +162,7 @@ for (const path of ["/demo/plan", "/demo/spend", "/demo/spend/transactions", "/d
   const { page, errors } = await visit("/demo/plan/what-if", 390);
   check(errors.length === 0, `what-if loads without errors ${errors.join(" | ")}`);
   const body = await page.locator("main").innerText();
-  check(/(You're good|Doable|Not yet|Already covered)/.test(body) && /Add to my plans/.test(body), "what-if answers in plain words up top");
+  check(/(You're good|Fits if|Doable|Not yet|Already covered)/.test(body) && /Add to my plans/.test(body), "what-if answers in plain words up top");
   check(/Best day/i.test(body), "what-if compares dates");
   check(/Debit[\s\S]*Credit/.test(await page.locator('[aria-label="Pay with"]').innerText()), "what-if has a debit / credit switch");
   await page.locator("main button", { hasText: /^See the full picture/ }).first().click();

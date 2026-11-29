@@ -1,11 +1,11 @@
 "use client";
 
 import { useDeferredValue, useMemo, useState } from "react";
-import { addManualEvent, deleteScenario, saveScenario } from "@/app/app/actions";
-import { addDays, dayOfWeek, formatShort, isISODate, type ISODate } from "@/lib/dates";
+import { addManualEvent, coverShortfall, deleteScenario, saveScenario } from "@/app/app/actions";
+import { addDays, dayOfWeek, diffDays, formatShort, isISODate, type ISODate } from "@/lib/dates";
 import { parseDollars } from "@/lib/money";
 import { checkAffordability, compareScenario, everydayCash, previewOption, nextOccurrence, ruleOccurrences, type Adjustment } from "@/lib/engine";
-import { LOOK, PlanImpact, explain } from "./afford-result";
+import { LOOK, NoteLine, PlanImpact, explain, impactNote } from "./afford-result";
 import { Info } from "./info";
 import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
 import { ForecastChart } from "./forecast-chart";
@@ -123,15 +123,63 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
   const payDiffers = payChecks.length > 1 && payChecks.some((o) => o.c.verdict !== payChecks[0]!.c.verdict);
   const fitsMark = (id: string | null) =>
     payDiffers && payChecks.find((o) => o.id === id)?.c.verdict === "yes" ? <span className="ml-1" aria-label="fits">✓</span> : null;
-  const fix =
+  const smaller = check && check.verdict !== "yes" ? [check.action, ...check.alternatives].find((x) => x.kind === "cheaper")?.apply?.capCents ?? null : null;
+  // Waiting for a card's statement to close puts the purchase on the next bill, a month later.
+  // Only offered when the close is known (it's on the check) and within a week.
+  const afterClose = useMemo(() => {
+    if (!valid || !hasAccounts) return [];
+    return cards.flatMap((c) => {
+      const now = c.id === payWith && check ? check : checkAffordability(ctx, { amountCents: cents!, date, paymentAccountId: c.id, reservedCents: reserved });
+      const closes = now.card?.closes;
+      if (now.verdict === "yes" || !closes || closes < date || diffDays(date, closes) > 7) return [];
+      const d2 = addDays(closes, 1);
+      const later = checkAffordability(ctx, { amountCents: cents!, date: d2, paymentAccountId: c.id, reservedCents: reserved });
+      return later.verdict === "yes" ? [{ id: c.id, name: cardName(c.name), date: d2, due: later.card?.due ?? null }] : [];
+    });
+  }, [valid, hasAccounts, cards, payWith, check, ctx, cents, date, reserved]);
+  // Already under your cushion (or the card bill already over what cash covers): the fix is one move
+  // from savings that covers the whole gap, by two days before the low point. Never a protected fund.
+  const low = check ? (check.lowestUsual ?? check.lowest) : null;
+  const alreadyShort = !!check && !!low && (low.before.cents < check.floorCents || (!!check.card && !check.cash.beyondHorizon && check.card.usualCents > check.card.capCents));
+  const protectedIds = new Set(snapshot.goals.filter((g) => g.protected).map((g) => g.accountId));
+  const moveFrom = snapshot.accounts.filter((a) => a.kind === "savings" && !a.archived && !protectedIds.has(a.id) && (a.balanceCents ?? 0) > 0).sort((a, b) => (b.balanceCents ?? 0) - (a.balanceCents ?? 0))[0];
+  const moveNeed = check && low ? Math.ceil(Math.max(check.floorCents - low.after.cents, check.card && !check.cash.beyondHorizon ? check.card.withCents - check.card.capCents : 0) / 1_000) * 1_000 : 0;
+  const moveBy = low ? (addDays(low.after.date, -2) > today ? addDays(low.after.date, -2) : today) : today;
+  const [moved, setMoved] = useState<string | null>(null);
+  const move =
+    check && alreadyShort && moveNeed > 0 && moveFrom && (moveFrom.balanceCents ?? 0) >= moveNeed
+      ? {
+          label: `Plan a ${formatCentsWhole(moveNeed)} move from savings by ${formatShort(moveBy)}`,
+          go: async () => {
+            if (demo) return setMoved(`Demo: a ${formatCentsWhole(moveNeed)} move from ${moveFrom.name} would be planned for ${formatShort(moveBy)}.`);
+            const r = await coverShortfall(moveFrom.id, moveNeed, moveBy);
+            setMoved(r.ok ? `✓ Planned: ${formatCentsWhole(moveNeed)} from ${moveFrom.name} by ${formatShort(moveBy)}.` : (r.error ?? "Couldn't plan it."));
+          },
+        }
+      : null;
+  // The cheapest fix that works: a smaller amount when you're close, another card, waiting (for a
+  // statement to close, or a better day), then savings. When things were already short, the move comes first.
+  const cheaper =
     !check || check.verdict === "yes"
       ? null
-      : other && other.c.verdict === "yes"
-        ? { label: `Put it on ${other.id ? other.name : "debit"} instead: fits`, go: () => setPayWith(other.id) }
-        : firstGood && firstGood.date !== date
-          ? { label: `Buy it ${formatShort(firstGood.date)} instead: fits`, go: () => setDate(firstGood.date) }
-          : null;
-  const smaller = check && check.verdict !== "yes" ? [check.action, ...check.alternatives].find((x) => x.kind === "cheaper")?.apply?.capCents ?? null : null;
+      : smaller && !alreadyShort && cents && smaller * 2 >= cents
+        ? { label: `Keep it to ${formatCentsWhole(smaller)}: fits`, go: () => setAmount(String(smaller / 100)) }
+        : other && other.c.verdict === "yes"
+          ? { label: `Put it on ${other.id ? other.name : "debit"} instead: fits`, go: () => setPayWith(other.id) }
+          : afterClose[0]
+            ? {
+                label: `Wait until ${formatShort(afterClose[0].date)} on the ${afterClose[0].name}: fits`,
+                sub: afterClose[0].due ? `It lands on the ${formatShort(afterClose[0].due)} bill instead.` : "It lands on the next bill instead.",
+                go: () => { setPayWith(afterClose[0]!.id); setDate(afterClose[0]!.date); },
+              }
+            : firstGood && firstGood.date !== date
+              ? { label: `Buy it ${formatShort(firstGood.date)} instead: fits`, go: () => setDate(firstGood.date) }
+              : null;
+  const note = check ? impactNote(check, today) : null;
+  // A dip within a month: the move covers both, so it leads. Further out: the cheaper fix leads, and the
+  // move only shows when nothing cheaper works and this purchase needs one.
+  const fix: { label: string; sub?: string; go: () => void } | null =
+    (note?.tone === "loud" ? move ?? cheaper : cheaper ?? (check && check.verdict !== "yes" ? move : null)) ?? null;
   const [open, setOpen] = useState<string | null>(null);
 
   // The ripple: cash ahead with your usual everyday spending, with and without this purchase.
@@ -251,11 +299,14 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
           <div className={`rounded-2xl border p-4 ${LOOK[check.verdict].panel}`}>
             <h2 id="wi-a" className={`text-lg font-bold leading-snug ${LOOK[check.verdict].word}`}>{LOOK[check.verdict].icon} {said.title}</h2>
             <p className={`mt-1 text-sm ${LOOK[check.verdict].word}`}>{said.why}</p>
+            <NoteLine note={note} />
             {fix && (
               <button type="button" className="btn btn-primary mt-3 w-full" onClick={fix.go}>
                 {fix.label}
               </button>
             )}
+            {fix?.sub && <p className="mt-1.5 text-center text-[13px] text-warn">{fix.sub}</p>}
+            {moved && <p className="mt-1.5 text-center text-[13px] text-muted">{moved}</p>}
             <div className="mt-2">
                       <button
                         type="button"
@@ -315,7 +366,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
             )}
             <Line id="full" open={open} setOpen={setOpen} label="See the full picture" value={<span className="text-faint">options, 60-day chart</span>}>
               <div className="mt-1 grid gap-3">
-                        <PlanImpact check={check} reservedCents={reserved} preview={(o) => previewOption(ctx, { amountCents: cents!, date, paymentAccountId: payWith, reservedCents: reserved }, o)} />
+                        <PlanImpact hideNote check={check} reservedCents={reserved} preview={(o) => previewOption(ctx, { amountCents: cents!, date, paymentAccountId: payWith, reservedCents: reserved }, o)} />
               {/* Savings you could draw on (the spending money and lowest balance are in the tiles above) */}
               <p className="flex items-center justify-between rounded-xl border border-line px-3.5 py-2.5 text-sm">
                 <span className="text-muted">Savings you could use</span>
@@ -569,4 +620,9 @@ function Line({ id, open, setOpen, label, value, children }: { id: string; open:
 function cardName(name: string): string {
   const n = name.replace(/^credit card\s*/i, "Card ").trim();
   return /^Card\b/.test(n) ? n : n.split(" ")[0]!;
+}
+
+/** "$1,460": whole dollars for buttons. */
+function formatCentsWhole(c: number): string {
+  return "$" + Math.round(c / 100).toLocaleString("en-US");
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { formatShort, type ISODate } from "@/lib/dates";
+import { diffDays, formatShort, type ISODate } from "@/lib/dates";
 import { applyPlanOption } from "@/app/app/actions";
 import { useContext, useState, useTransition } from "react";
 import { DemoCtx } from "./form";
@@ -268,6 +268,44 @@ export function billNotes(check: AffordCheck): { borrow: React.ReactNode; max: R
   };
 }
 
+/**
+ * One line of context when things were already tight, or when your usual pace tells a different
+ * story from your limits. "loud" (amber) when it's within a month or this makes it clearly worse;
+ * "quiet" (grey) for a heads-up further out.
+ */
+export function impactNote(check: AffordCheck, today?: ISODate): { tone: "loud" | "quiet"; text: string } | null {
+  const now = today ?? check.room.start;
+  const floor = check.floorCents;
+  const low = check.lowestUsual ?? check.lowest;
+  const drop = Math.max(0, low.before.cents - low.after.cents);
+  const card = check.card && !check.cash.beyondHorizon ? check.card : null;
+  if (card && card.usualCents > card.capCents) {
+    return { tone: "loud", text: `That ${card.name.replace(/^credit card\s*/i, "Card ").split(" ").slice(0, 2).join(" ")} bill is already ${dollars(card.usualCents - card.capCents)} more than cash covers. This adds ${dollars(card.withCents - card.usualCents)}.` };
+  }
+  const soon = (d: ISODate) => diffDays(now, d) <= 30;
+  if (low.before.cents < floor) {
+    const tiny = drop * 20 < floor - low.after.cents;
+    return {
+      tone: soon(low.before.date) ? "loud" : "quiet",
+      text: `You're already ${dollars(floor - low.before.cents)} under your cushion by ${formatShort(low.before.date)}. ${drop > 0 ? (tiny ? `This adds ${dollars(drop)}.` : `This makes it ${dollars(drop)} worse.`) : ""}`.trim(),
+    };
+  }
+  if (check.verdict === "yes" && low.after.cents < floor) {
+    return { tone: soon(low.after.date) ? "loud" : "quiet", text: `At your usual pace you'd dip under your cushion around ${formatShort(low.after.date)}. This adds ${dollars(drop)}.` };
+  }
+  return null;
+}
+
+export function NoteLine({ note }: { note: { tone: "loud" | "quiet"; text: string } | null }) {
+  if (!note) return null;
+  return (
+    <p className={`mt-2.5 flex gap-2 rounded-xl px-3 py-2 text-[13px] leading-snug ${note.tone === "loud" ? "bg-warn/15 text-warn" : "bg-ink/[0.04] text-muted"}`}>
+      <span aria-hidden>{note.tone === "loud" ? "⚠︎" : "ⓘ"}</span>
+      <span>{note.text}</span>
+    </p>
+  );
+}
+
 /** The answer in plain words: a short headline and one sentence of why, with the real numbers. */
 export function explain(check: AffordCheck, reservedCents = 0): { title: string; why: string } {
   const r = check.room;
@@ -282,6 +320,11 @@ export function explain(check: AffordCheck, reservedCents = 0): { title: string;
   if (check.verdict === "yes") {
     if (reservedCents > 0 && check.headline === "Yes, it's already planned.") {
       return { title: "Already covered", why: `${dollars(reservedCents)} already set aside for this.` };
+    }
+    // It fits your limits, but at your usual pace the balance dips under your cushion: say so in the title.
+    if (after < floor) {
+      const w = explain({ ...check, lowestUsual: undefined, lowest: { ...check.lowest, after: { ...check.lowest.after, cents: Math.max(floor, check.lowest.after.cents) } } }, reservedCents);
+      return { title: "Fits if you keep to your limits", why: w.why };
     }
     if (card) {
       return { title: "You're good", why: `${card.name.split(" ")[0]} bill ${formatShort(card.due)} becomes ${dollars(card.withCents)}, payable in full.` };
@@ -310,7 +353,10 @@ export function PlanImpact({
   eventId,
   payWith,
   preview,
+  hideNote = false,
 }: {
+  /** The note is already shown above (What if's answer card). */
+  hideNote?: boolean;
   check: AffordCheck;
   /** Tap an option to see its effect before doing it. */
   preview?: (option: AffordCheck["action"]) => AffordCheck | null;
@@ -345,6 +391,7 @@ export function PlanImpact({
           </span>
         </Info>
       </p>
+      {!hideNote && <NoteLine note={impactNote(check)} />}
       <ImpactTiles check={check} reservedCents={reservedCents} />
       {base.verdict !== "yes" && (() => {
         const opts = [base.action, ...base.alternatives].filter((x) => x.kind !== "none");
