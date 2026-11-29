@@ -267,8 +267,9 @@ function TxnBody({ txn, txns, today, categories, rules, accountName, onRepeat, c
   const toggle = (p: "repeat") => setPanel((x) => (x === p ? null : p));
   const { cat, set, pickOpen, setPickOpen } = useContext(CatCtx);
   const repeating = rules.find((r) => r.active !== false && looksLike(r, txn));
-  // Everyday things (lunch, coffee) are predicted from your habits already; repeating is for bills and subscriptions.
-  const canRepeat = !notSpendingTxn(txn) && !repeating && h?.unit !== "month";
+  // Frequent day-to-day things (lunch, coffee) are predicted from your habits already. Anything else can
+  // repeat: bills, loans, subscriptions, savings moves, even ones that came twice in a month.
+  const canRepeat = !repeating && txn.category !== "Card payment" && !(txn.flexible !== false && h?.unit === "month");
   return (
     <div className="space-y-4">
       <CatAsk txn={txn} />
