@@ -337,10 +337,13 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon }: 
   }, [limitsLow, today]);
   // Below your cushion at your usual pace (the cautious view): how much to move, from where, by when.
   const usualLow = f.days.reduce((b, d) => { const v = realOn(d.date); return v != null && (b == null || v < b.cents) ? { date: d.date, cents: v } : b; }, null as { date: ISODate; cents: number } | null);
-  const need = usualLow && usualLow.cents < f.floorCents ? Math.ceil((f.floorCents - usualLow.cents) / 5_000) * 5_000 : 0;
+  // The first day your balance goes under the cushion is when money has to be there; it's sized to
+  // cover the lowest point after it, so one move covers every dip.
+  const firstUnder = usualLow && usualLow.cents < f.floorCents ? f.days.find((d) => { const v = realOn(d.date); return v != null && v < f.floorCents; })?.date ?? usualLow.date : null;
+  const need = firstUnder && usualLow ? Math.ceil((f.floorCents - usualLow.cents) / 5_000) * 5_000 : 0;
   const protectedIds = new Set(snapshot.goals.filter((g) => g.protected).map((g) => g.accountId));
   const fromAcct = need ? snapshot.accounts.filter((a) => a.kind === "savings" && !a.archived && !protectedIds.has(a.id) && (a.balanceCents ?? 0) > 0).sort((a, b) => (b.balanceCents ?? 0) - (a.balanceCents ?? 0))[0] : undefined;
-  let moveBy = usualLow ? addDays(usualLow.date, -1) : today;
+  let moveBy = firstUnder ? addDays(firstUnder, -1) : today;
   while (moveBy > today && nextBusinessDay(moveBy) !== moveBy) moveBy = addDays(moveBy, -1);
   if (moveBy < today) moveBy = today;
   const plansOn = (d: ISODate) => m.allEvents.filter((v) => v.event.date === d);
@@ -383,7 +386,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon }: 
           const on = open === d.date;
           const land = atLimits.get(d.date) ?? realOn(d.date);
           const usualLand = realOn(d.date);
-          const moveHere = need > 0 && usualLow?.date === d.date;
+          const moveHere = need > 0 && firstUnder === d.date;
           const marks = d.items.length + plans.length;
           // What makes the day matter, in a few words: its plan, or its biggest bill or paycheck.
           const big = [...d.items].sort((x, y) => Math.abs(y.cashEffectCents) - Math.abs(x.cashEffectCents))[0];
