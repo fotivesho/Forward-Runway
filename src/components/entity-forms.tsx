@@ -1,12 +1,14 @@
 "use client";
 
-import { Dropdown } from "./dropdown";
-import { useEffect, useRef, useState } from "react";
+import { ChevronDown } from "lucide-react";
+import { CategoryMenu } from "./category-menu";
+import { Glyph } from "@/components/icon";
+import { Dropdown, accountGlyph } from "./dropdown";
+import { useState } from "react";
 import { saveAccount, saveGoal, saveRule, saveStatement, saveTransaction, saveTransfer, updateBalance } from "@/app/app/actions";
 import type { Account, CardStatement, RecurringRule, SavingsGoal } from "@/lib/engine";
 import { centsToInput } from "@/lib/money";
 import type { ISODate } from "@/lib/dates";
-import { CATEGORY_LIST } from "@/lib/categories";
 import { ActionForm, CheckboxField, Field, MoneyField, SelectField, Submit } from "./form";
 
 const dayOptions = (blank: string) => [
@@ -14,7 +16,7 @@ const dayOptions = (blank: string) => [
   ...Array.from({ length: 31 }, (_, i) => ({ value: String(i + 1), label: String(i + 1) })),
   { value: "-1", label: "Last day of month" },
 ];
-const opt = (accts: Account[]) => accts.map((a) => ({ value: a.id, label: a.name }));
+const opt = (accts: Account[]) => accts.map((a) => ({ value: a.id, label: a.name, icon: accountGlyph(a.kind) }));
 const live = (accounts: Account[]) => accounts.filter((a) => !a.archived);
 const isLiability = (a: Account) => a.kind === "credit_card" || a.kind === "loan";
 
@@ -266,34 +268,26 @@ export function RuleForm({
  * Category picker: your categories first, then the usual ones, then "+ New category…" to type your own.
  */
 export function CategoryField({ name = "category", label = "Category", defaultValue, yours = [], wrapperClassName = "" }: { name?: string; label?: string; defaultValue?: string | null; yours?: string[]; wrapperClassName?: string }) {
-  const rest = CATEGORY_LIST.filter((c) => !yours.includes(c));
-  const all = [...yours, ...rest];
-  const initial = defaultValue ?? "";
-  const known = initial === "" || all.includes(initial);
-  const [choice, setChoice] = useState(known ? initial : "__new");
-  const [custom, setCustom] = useState(known ? "" : initial);
+  const [choice, setChoice] = useState(defaultValue ?? "");
+  const [open, setOpen] = useState(false);
   return (
     <div className={`flex flex-col gap-1 ${wrapperClassName}`}>
-      <div className="text-sm font-medium text-ink">
-        <span>{label}</span>
-        {choice !== "__new" && <input type="hidden" name={name} value={choice} />}
-        <Dropdown
-          className="mt-1"
-          label={label}
-          value={choice}
-          onChange={setChoice}
-          buttonClassName="input flex w-full items-center justify-between gap-2 text-left font-normal"
-          options={[
-            { value: "", label: "Choose…" },
-            ...yours.map((c) => ({ value: c, label: c, hint: c === yours[0] ? "Your categories" : undefined })),
-            ...rest.map((c, i) => ({ value: c, label: c, hint: i === 0 && yours.length ? "More" : undefined })),
-            { value: "__new", label: "+ New category…" },
-          ]}
-        />
-      </div>
-      {choice === "__new" && (
-        <input className="input" name={name} value={custom} onChange={(e) => setCustom(e.target.value)} placeholder="Name your category" maxLength={40} aria-label="New category name" autoFocus />
-      )}
+      <span className="text-sm font-medium text-ink">{label}</span>
+      <input type="hidden" name={name} value={choice} />
+      <button
+        type="button"
+        data-cat-toggle
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={label}
+        onClick={() => setOpen((o) => !o)}
+        className={`input flex w-full items-center gap-2.5 text-left font-normal transition ${open ? "border-brand" : ""}`}
+      >
+        {choice ? <Glyph name={choice} size="sm" /> : <Glyph name="spend" size="sm" />}
+        <span className={`min-w-0 flex-1 truncate ${choice ? "text-ink" : "text-faint"}`}>{choice || "Choose"}</span>
+        <ChevronDown size={16} strokeWidth={2.4} aria-hidden className={`shrink-0 text-faint transition ${open ? "rotate-180" : ""}`} />
+      </button>
+      <CategoryMenu hidePill open={open} onOpenChange={setOpen} value={choice || null} yours={yours} onPick={(c) => setChoice(c)} />
     </div>
   );
 }
@@ -334,7 +328,7 @@ export function TransactionForm({
   return (
     <ActionForm demoPreview action={saveTransaction} onSuccess={onDone} className="grid grid-cols-2 gap-3" resetOnSuccess={!txn} aria-label={txn ? "Edit transaction" : "Add transaction"}>
       {txn && <input type="hidden" name="id" value={txn.id} />}
-      <SelectField name="direction" label="Type" value={direction} onChange={(e) => setDirection(e.target.value as "in" | "out")} options={[{ value: "out", label: "Money out" }, { value: "in", label: "Money in" }]} />
+      <SelectField name="direction" label="Type" value={direction} onChange={(e) => setDirection(e.target.value as "in" | "out")} options={[{ value: "out", label: "Money out", icon: "spend" }, { value: "in", label: "Money in", icon: "income" }]} />
       <MoneyField name="amount" label="Amount" defaultValue={centsToInput(txn?.amountCents)} required />
       <Field name="description" label="Description" defaultValue={txn?.description} required maxLength={120} wrapperClassName="col-span-2" />
       <SelectField name="accountId" label="Account" defaultValue={txn?.accountId ?? usable[0]?.id} options={opt(usable)} wrapperClassName="col-span-2" />

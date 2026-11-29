@@ -508,22 +508,22 @@ function ScenarioBuilder({ snapshot, input, today }: { snapshot: Snapshot; input
           <span className="text-sm font-medium">Change</span>
           <Dropdown label="Change" value={type} onChange={(v) => setType(v as Adjustment["type"])} buttonClassName="input flex w-full items-center justify-between gap-2 text-left"
             options={[
-              { value: "add_one_time", label: "Add a one-time amount" },
-              ...(snapshot.rules.length ? [{ value: "change_rule_amount", label: "Change a recurring amount" }, { value: "pause_rule", label: "Stop a recurring item" }, { value: "skip_occurrence", label: "Skip one date" }] : []),
-              { value: "set_floor", label: "Different cash floor" },
+              { value: "add_one_time", label: "Add a one-time amount", icon: "plan" },
+              ...(snapshot.rules.length ? [{ value: "change_rule_amount", label: "Change a recurring amount", icon: "bill" }, { value: "pause_rule", label: "Stop a recurring item", icon: "Subscriptions" }, { value: "skip_occurrence", label: "Skip one date", icon: "plan" }] : []),
+              { value: "set_floor", label: "Different cash floor", icon: "save" },
             ]} />
         </div>
         {type === "add_one_time" && (
           <>
             <div className="flex flex-col gap-1"><label htmlFor="s-label" className="text-sm font-medium">Label</label><input id="s-label" className="input" value={label} onChange={(e) => setLabel(e.target.value)} placeholder="Bonus" /></div>
-            <div className="flex flex-col gap-1"><span className="text-sm font-medium">Money</span><Dropdown label="Money" value={direction} onChange={(v) => setDirection(v as "in" | "out")} buttonClassName="input flex w-full items-center justify-between gap-2 text-left" options={[{ value: "out", label: "Out" }, { value: "in", label: "In" }]} /></div>
+            <div className="flex flex-col gap-1"><span className="text-sm font-medium">Money</span><Dropdown label="Money" value={direction} onChange={(v) => setDirection(v as "in" | "out")} buttonClassName="input flex w-full items-center justify-between gap-2 text-left" options={[{ value: "out", label: "Out", icon: "spend" }, { value: "in", label: "In", icon: "income" }]} /></div>
             <div className="flex flex-col gap-1"><label htmlFor="s-date" className="text-sm font-medium">Date</label><input id="s-date" type="date" className="input" value={date} onChange={(e) => setDate(e.target.value)} /></div>
           </>
         )}
         {(type === "change_rule_amount" || type === "pause_rule" || type === "skip_occurrence") && (
           <div className="flex flex-col gap-1">
             <span className="text-sm font-medium">Item</span>
-            <Dropdown label="Item" value={ruleId} onChange={(v) => { setRuleId(v); setOccDate(""); }} buttonClassName="input flex w-full items-center justify-between gap-2 text-left" options={snapshot.rules.map((r) => ({ value: r.id, label: r.name }))} />
+            <Dropdown label="Item" value={ruleId} onChange={(v) => { setRuleId(v); setOccDate(""); }} buttonClassName="input flex w-full items-center justify-between gap-2 text-left" options={snapshot.rules.map((r) => ({ value: r.id, label: r.name, icon: r.category ?? (r.kind === "income" ? "income" : "bill") }))} />
           </div>
         )}
         {type === "skip_occurrence" && (

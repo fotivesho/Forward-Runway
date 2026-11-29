@@ -13,7 +13,7 @@ import { RuleForm, TransactionForm } from "./entity-forms";
 import { ActionForm, DemoCtx, QuickAction, Submit } from "./form";
 import { centsToInput } from "@/lib/money";
 import { Modal } from "./modal";
-import { Dropdown } from "./dropdown";
+import { Dropdown, accountGlyph } from "./dropdown";
 import { CategoryReport } from "./reports-view";
 import type { CategoryItem, SpendingReport } from "@/lib/view/budget";
 import { Money } from "./privacy";
@@ -122,8 +122,8 @@ export function TransactionList({
         <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name, category or amount" className="pill-input min-w-0 flex-1 bg-transparent py-2.5 text-sm text-ink outline-none placeholder:text-faint" />
       </label>
       <div className="-mt-1 mb-3 flex gap-2">
-        <FilterSelect label="Account" value={acct} onChange={setAcct} options={[{ value: "", label: "All accounts" }, ...accounts.filter((a) => !a.archived && txns.some((t) => t.accountId === a.id)).map((a) => ({ value: a.id, label: a.name }))]} />
-        <FilterSelect label="Time" value={range} onChange={(v) => { setRange(v); setPeriod(null); }} options={[{ value: "", label: "Any time" }, ...Object.entries(ranges).map(([k, v]) => ({ value: k, label: v.label }))]} />
+        <FilterSelect label="Account" value={acct} onChange={setAcct} options={[{ value: "", label: "All accounts", icon: "bank" }, ...accounts.filter((a) => !a.archived && txns.some((t) => t.accountId === a.id)).map((a) => ({ value: a.id, label: a.name, icon: accountGlyph(a.kind) }))]} />
+        <FilterSelect label="Time" value={range} onChange={(v) => { setRange(v); setPeriod(null); }} options={[{ value: "", label: "Any time", icon: "plan" }, ...Object.entries(ranges).map(([k, v]) => ({ value: k, label: v.label, icon: "plan" }))]} />
       </div>
       {(
         <div className="-mx-1 mb-3 flex gap-1.5 overflow-x-auto px-1 pb-1" role="group" aria-label="Categories, with totals for the chosen account and time">
@@ -629,7 +629,7 @@ const chip = (active: boolean) =>
   `inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs transition ${active ? "border-brand bg-brand text-brand-ink" : "border-line bg-surface text-muted hover:border-brand/60"}`;
 
 /** A slim pill-shaped dropdown for filtering. Highlighted when something other than "all" is chosen. */
-function FilterSelect({ label, value, onChange, options }: { label: string; value: string; onChange: (v: string) => void; options: Array<{ value: string; label: string }> }) {
+function FilterSelect({ label, value, onChange, options }: { label: string; value: string; onChange: (v: string) => void; options: Array<{ value: string; label: string; icon?: string }> }) {
   return (
     <Dropdown className="flex-1" label={label} value={value} onChange={onChange} options={options} active={!!value} />
   );

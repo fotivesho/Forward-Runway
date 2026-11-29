@@ -19,7 +19,7 @@ export function PayWith({ value, cards, auto }: { value: string; cards: Array<{ 
         value={v}
         disabled={busy}
         onChange={(n) => { setV(n); if (!demo) start(async () => { await saveEverydayPay(n); }); }}
-        options={opts.map((o) => ({ value: o.id, label: o.name }))}
+        options={opts.map((o) => ({ value: o.id, label: o.name, icon: o.id === "auto" ? "spend" : o.id === "debit" ? "bank" : "card" }))}
         buttonClassName="input flex w-full items-center justify-between gap-2 text-left"
       />
       {demo && <span className="mt-1 block text-xs text-faint">Demo: not saved.</span>}

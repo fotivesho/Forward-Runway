@@ -168,7 +168,7 @@ export function SelectField({
   name: string;
   label: React.ReactNode;
   hint?: React.ReactNode;
-  options: Array<{ value: string; label: string }>;
+  options: Array<{ value: string; label: string; icon?: string }>;
   wrapperClassName?: string;
 }) {
   const id = useId();

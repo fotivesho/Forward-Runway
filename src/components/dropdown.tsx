@@ -3,8 +3,9 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Check, ChevronDown } from "lucide-react";
+import { Glyph } from "@/components/icon";
 
-export type DropdownOption = { value: string; label: React.ReactNode; hint?: React.ReactNode };
+export type DropdownOption = { value: string; label: React.ReactNode; hint?: React.ReactNode; /** A glyph name (category, "bank", "card", "plan"…), shown with its colour. */ icon?: string };
 
 /**
  * The app's own dropdown, in place of the phone's native picker: a pill that opens a small card
@@ -134,7 +135,7 @@ export function Dropdown({
           `flex w-full min-w-0 items-center justify-between gap-1.5 rounded-full border py-1.5 pl-3 pr-2.5 text-left text-xs font-semibold transition active:scale-[0.98] disabled:opacity-60 ${on ? "border-brand bg-brand/10 text-ink" : "border-line bg-surface text-muted hover:border-brand/60"}`
         }
       >
-        <span className="min-w-0 truncate">{current?.label}</span>
+        <span className="flex min-w-0 items-center gap-2">{current?.icon && <Glyph name={current.icon} size="xs" bare />}<span className="min-w-0 truncate">{current?.label}</span></span>
         <ChevronDown size={14} strokeWidth={2.4} aria-hidden className={`shrink-0 text-faint transition ${open ? "rotate-180" : ""}`} />
       </button>
       {open && pos && host &&
@@ -166,6 +167,7 @@ export function Dropdown({
                   onMouseEnter={() => setFocus(i)}
                   className={`flex cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm outline-none transition ${sel ? "bg-brand/10 font-semibold text-ink" : "text-ink"} ${i === focus ? "bg-surface-2" : ""}`}
                 >
+                  {o.icon && <Glyph name={o.icon} size="sm" />}
                   <span className="min-w-0 flex-1">
                     <span className="block [overflow-wrap:anywhere]">{o.label}</span>
                     {o.hint && <span className="block truncate text-xs font-normal text-faint">{o.hint}</span>}
@@ -181,3 +183,6 @@ export function Dropdown({
   );
 }
 
+
+/** The glyph for an account: card, savings or bank. */
+export const accountGlyph = (kind: string) => (kind === "credit_card" || kind === "loan" ? "card" : kind === "savings" ? "save" : kind === "cash" ? "cash" : "bank");

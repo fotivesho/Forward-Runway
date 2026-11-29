@@ -89,7 +89,7 @@ export function CategoryEditor({ name, others = [], onDone }: { name: string; ot
         <div className="fade-up space-y-2 rounded-xl border border-danger/40 p-3">
           <div className="block text-xs text-muted">
             <span>Move everything in {name} to</span>
-            <Dropdown className="mt-1" label={`Move everything in ${name} to`} value={to} onChange={setTo} buttonClassName="input flex w-full items-center justify-between gap-2 text-left" options={targets.map((o) => ({ value: o, label: o }))} />
+            <Dropdown className="mt-1" label={`Move everything in ${name} to`} value={to} onChange={setTo} buttonClassName="input flex w-full items-center justify-between gap-2 text-left" options={targets.map((o) => ({ value: o, label: o, icon: o }))} />
           </div>
           <button type="button" onClick={remove} disabled={busy} className="btn btn-danger btn-sm">{busy ? "Deleting…" : `Delete ${name}`}</button>
         </div>
