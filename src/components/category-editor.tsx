@@ -1,5 +1,6 @@
 "use client";
 
+import { Dropdown } from "./dropdown";
 import { useContext, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Pencil, Tag } from "lucide-react";
@@ -86,12 +87,10 @@ export function CategoryEditor({ name, others = [], onDone }: { name: string; ot
       </div>
       {del && (
         <div className="fade-up space-y-2 rounded-xl border border-danger/40 p-3">
-          <label className="block text-xs text-muted">
-            Move everything in {name} to
-            <select value={to} onChange={(e) => setTo(e.target.value)} className="input mt-1 w-full">
-              {targets.map((o) => <option key={o} value={o}>{o}</option>)}
-            </select>
-          </label>
+          <div className="block text-xs text-muted">
+            <span>Move everything in {name} to</span>
+            <Dropdown className="mt-1" label={`Move everything in ${name} to`} value={to} onChange={setTo} buttonClassName="input flex w-full items-center justify-between gap-2 text-left" options={targets.map((o) => ({ value: o, label: o }))} />
+          </div>
           <button type="button" onClick={remove} disabled={busy} className="btn btn-danger btn-sm">{busy ? "Deleting…" : `Delete ${name}`}</button>
         </div>
       )}

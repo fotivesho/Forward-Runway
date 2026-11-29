@@ -12,6 +12,7 @@ import { ForecastChart } from "./forecast-chart";
 import { CashPath } from "./cash-path";
 import { ChevronDown, Plus } from "lucide-react";
 import { Modal } from "./modal";
+import { Dropdown } from "./dropdown";
 import { exploreData } from "@/lib/view/explore";
 import { estimatePlan } from "@/lib/view/estimate";
 import { biasByCategory } from "@/lib/view/actuals";
@@ -504,36 +505,31 @@ function ScenarioBuilder({ snapshot, input, today }: { snapshot: Snapshot; input
     <Card title={<>What-if scenarios <Info label="What-if scenarios">Try a change and see its effect, without changing anything real. For example: a raise, cancelling a subscription, skipping a bill once, or a bigger cushion. Nothing is saved unless you save the scenario.</Info></>} id="scenarios">
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="flex flex-col gap-1">
-          <label htmlFor="s-type" className="text-sm font-medium">Change</label>
-          <select id="s-type" className="input" value={type} onChange={(e) => setType(e.target.value as Adjustment["type"])}>
-            <option value="add_one_time">Add a one-time amount</option>
-            <option value="change_rule_amount" disabled={!snapshot.rules.length}>Change a recurring amount</option>
-            <option value="pause_rule" disabled={!snapshot.rules.length}>Stop a recurring item</option>
-            <option value="skip_occurrence" disabled={!snapshot.rules.length}>Skip one date</option>
-            <option value="set_floor">Different cash floor</option>
-          </select>
+          <span className="text-sm font-medium">Change</span>
+          <Dropdown label="Change" value={type} onChange={(v) => setType(v as Adjustment["type"])} buttonClassName="input flex w-full items-center justify-between gap-2 text-left"
+            options={[
+              { value: "add_one_time", label: "Add a one-time amount" },
+              ...(snapshot.rules.length ? [{ value: "change_rule_amount", label: "Change a recurring amount" }, { value: "pause_rule", label: "Stop a recurring item" }, { value: "skip_occurrence", label: "Skip one date" }] : []),
+              { value: "set_floor", label: "Different cash floor" },
+            ]} />
         </div>
         {type === "add_one_time" && (
           <>
             <div className="flex flex-col gap-1"><label htmlFor="s-label" className="text-sm font-medium">Label</label><input id="s-label" className="input" value={label} onChange={(e) => setLabel(e.target.value)} placeholder="Bonus" /></div>
-            <div className="flex flex-col gap-1"><label htmlFor="s-dir" className="text-sm font-medium">Money</label><select id="s-dir" className="input" value={direction} onChange={(e) => setDirection(e.target.value as "in" | "out")}><option value="out">Out</option><option value="in">In</option></select></div>
+            <div className="flex flex-col gap-1"><span className="text-sm font-medium">Money</span><Dropdown label="Money" value={direction} onChange={(v) => setDirection(v as "in" | "out")} buttonClassName="input flex w-full items-center justify-between gap-2 text-left" options={[{ value: "out", label: "Out" }, { value: "in", label: "In" }]} /></div>
             <div className="flex flex-col gap-1"><label htmlFor="s-date" className="text-sm font-medium">Date</label><input id="s-date" type="date" className="input" value={date} onChange={(e) => setDate(e.target.value)} /></div>
           </>
         )}
         {(type === "change_rule_amount" || type === "pause_rule" || type === "skip_occurrence") && (
           <div className="flex flex-col gap-1">
-            <label htmlFor="s-rule" className="text-sm font-medium">Item</label>
-            <select id="s-rule" className="input" value={ruleId} onChange={(e) => { setRuleId(e.target.value); setOccDate(""); }}>
-              {snapshot.rules.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
-            </select>
+            <span className="text-sm font-medium">Item</span>
+            <Dropdown label="Item" value={ruleId} onChange={(v) => { setRuleId(v); setOccDate(""); }} buttonClassName="input flex w-full items-center justify-between gap-2 text-left" options={snapshot.rules.map((r) => ({ value: r.id, label: r.name }))} />
           </div>
         )}
         {type === "skip_occurrence" && (
           <div className="flex flex-col gap-1">
-            <label htmlFor="s-occ" className="text-sm font-medium">Which date</label>
-            <select id="s-occ" className="input" value={occDate} onChange={(e) => setOccDate(e.target.value)}>
-              {occs.map((o) => <option key={o.originalDate} value={o.originalDate}>{formatShort(o.date)}</option>)}
-            </select>
+            <span className="text-sm font-medium">Which date</span>
+            <Dropdown label="Which date" value={occDate} onChange={setOccDate} buttonClassName="input flex w-full items-center justify-between gap-2 text-left" options={occs.map((o) => ({ value: o.originalDate, label: formatShort(o.date) }))} />
           </div>
         )}
         {type !== "pause_rule" && type !== "skip_occurrence" && (

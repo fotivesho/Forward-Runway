@@ -1,9 +1,10 @@
 "use client";
 
-import { createContext, useActionState, useContext, useEffect, useId, useRef } from "react";
+import { createContext, useActionState, useContext, useEffect, useId, useRef, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { Info } from "./info";
 import type { ActionState } from "@/app/app/actions";
+import { Dropdown } from "./dropdown";
 
 type Action = (state: ActionState, form: FormData) => Promise<ActionState>;
 
@@ -159,7 +160,10 @@ export function SelectField({
   hint,
   options,
   wrapperClassName,
-  ...rest
+  value,
+  defaultValue,
+  onChange,
+  disabled,
 }: Omit<React.SelectHTMLAttributes<HTMLSelectElement>, "name"> & {
   name: string;
   label: React.ReactNode;
@@ -169,22 +173,25 @@ export function SelectField({
 }) {
   const id = useId();
   const error = useFieldError(name);
+  // The app's own menu; a hidden input carries the choice into the form.
+  const [own, setOwn] = useState(String(defaultValue ?? options[0]?.value ?? ""));
+  const v = value != null ? String(value) : own;
+  const set = (n: string) => {
+    if (value == null) setOwn(n);
+    onChange?.({ target: { value: n }, currentTarget: { value: n } } as unknown as React.ChangeEvent<HTMLSelectElement>);
+  };
   return (
     <FieldShell id={id} label={label} hint={hint} error={error} className={wrapperClassName}>
-      <select
+      <input type="hidden" name={name} value={v} />
+      <Dropdown
         id={id}
-        name={name}
-        className="input"
-        aria-invalid={error ? true : undefined}
-        aria-describedby={error ? `${id}-error` : hint ? `${id}-hint` : undefined}
-        {...rest}
-      >
-        {options.map((o) => (
-          <option key={o.value} value={o.value}>
-            {o.label}
-          </option>
-        ))}
-      </select>
+        label={typeof label === "string" ? label : name}
+        value={v}
+        onChange={set}
+        options={options}
+        disabled={disabled}
+        buttonClassName={`input flex w-full items-center justify-between gap-2 text-left font-normal ${error ? "border-danger" : ""}`}
+      />
     </FieldShell>
   );
 }

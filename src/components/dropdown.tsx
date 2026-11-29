@@ -19,6 +19,7 @@ export function Dropdown({
   label,
   className = "",
   buttonClassName,
+  id: buttonId,
   active,
   disabled = false,
   align = "start",
@@ -31,6 +32,8 @@ export function Dropdown({
   className?: string;
   /** Replaces the default pill styling. */
   buttonClassName?: string;
+  /** For a <label htmlFor>. */
+  id?: string;
   /** Highlight the pill (a filter that's on). */
   active?: boolean;
   disabled?: boolean;
@@ -112,6 +115,7 @@ export function Dropdown({
     <div className={`relative min-w-0 ${className}`}>
       <button
         ref={btn}
+        id={buttonId}
         type="button"
         disabled={disabled}
         aria-label={label}

@@ -1,3 +1,4 @@
+import { niceName } from "../names";
 import "server-only";
 import type { AppSupabaseClient as SupabaseClient } from "../supabase/server";
 import {
@@ -94,7 +95,7 @@ export async function loadSnapshot(supabase: SupabaseClient, userId?: string): P
     hiddenCategories: correctionList.filter((c) => c.kind === "preference" && c.matchKey.startsWith("hide_category:")).map((c) => c.matchKey.slice(14)),
     profile: prof,
     settings: mapSettings(settings.data, DEFAULT_SETTINGS),
-    accounts: (accounts.data ?? []).map(mapAccount),
+    accounts: (accounts.data ?? []).map(mapAccount).map((a) => ({ ...a, name: niceName(a.name) })),
     rules: ruleList,
     overrides: [...overrideList, ...auto],
     transactions: txnList,

@@ -1,5 +1,6 @@
 "use client";
 
+import { Dropdown } from "./dropdown";
 import { useEffect, useRef, useState } from "react";
 import { saveAccount, saveGoal, saveRule, saveStatement, saveTransaction, saveTransfer, updateBalance } from "@/app/app/actions";
 import type { Account, CardStatement, RecurringRule, SavingsGoal } from "@/lib/engine";
@@ -271,28 +272,25 @@ export function CategoryField({ name = "category", label = "Category", defaultVa
   const known = initial === "" || all.includes(initial);
   const [choice, setChoice] = useState(known ? initial : "__new");
   const [custom, setCustom] = useState(known ? "" : initial);
-  // React resets a form's fields after it submits; keep showing the category that's actually chosen.
-  const ref = useRef<HTMLSelectElement>(null);
-  useEffect(() => {
-    const form = ref.current?.form;
-    if (!form) return;
-    const keep = () => setTimeout(() => ref.current && (ref.current.value = choice), 0);
-    form.addEventListener("reset", keep);
-    return () => form.removeEventListener("reset", keep);
-  }, [choice]);
   return (
     <div className={`flex flex-col gap-1 ${wrapperClassName}`}>
-      <label className="text-sm font-medium text-ink">
-        {label}
-        <select ref={ref} className="input mt-1 font-normal" value={choice} name={choice === "__new" ? undefined : name} onChange={(e) => setChoice(e.target.value)}>
-          <option value="">Choose…</option>
-          {yours.length > 0 && (
-            <optgroup label="Your categories">{yours.map((c) => <option key={c} value={c}>{c}</option>)}</optgroup>
-          )}
-          <optgroup label={yours.length ? "More" : "Categories"}>{rest.map((c) => <option key={c} value={c}>{c}</option>)}</optgroup>
-          <option value="__new">+ New category…</option>
-        </select>
-      </label>
+      <div className="text-sm font-medium text-ink">
+        <span>{label}</span>
+        {choice !== "__new" && <input type="hidden" name={name} value={choice} />}
+        <Dropdown
+          className="mt-1"
+          label={label}
+          value={choice}
+          onChange={setChoice}
+          buttonClassName="input flex w-full items-center justify-between gap-2 text-left font-normal"
+          options={[
+            { value: "", label: "Choose…" },
+            ...yours.map((c) => ({ value: c, label: c, hint: c === yours[0] ? "Your categories" : undefined })),
+            ...rest.map((c, i) => ({ value: c, label: c, hint: i === 0 && yours.length ? "More" : undefined })),
+            { value: "__new", label: "+ New category…" },
+          ]}
+        />
+      </div>
       {choice === "__new" && (
         <input className="input" name={name} value={custom} onChange={(e) => setCustom(e.target.value)} placeholder="Name your category" maxLength={40} aria-label="New category name" autoFocus />
       )}
