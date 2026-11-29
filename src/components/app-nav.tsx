@@ -13,9 +13,8 @@ const LINKS: Array<{ href: string; label: string; Icon: LucideIcon }> = [
 ];
 const MONEY = [
   { href: "/spend/trends", label: "Insights" },
-  { href: "/spend", label: "Month" },
+  { href: "/spend", label: "Budget" },
   { href: "/spend/transactions", label: "Activity" },
-  { href: "/spend/bills", label: "Bills" },
 ];
 /** Where a tab opens: Money opens on what we noticed. */
 const OPENS: Record<string, string> = { "/app/spend": "/app/spend/trends" };

@@ -7,7 +7,8 @@ import { MoneyTabs } from "@/components/money-tabs";
 import { findRecurring } from "@/lib/view/recurring";
 import { ruleHistory } from "@/lib/view/history";
 import { RecurringSuggestions } from "@/components/recurring-suggestions";
-import { Badge, Card, EmptyState, PageHeader } from "@/components/ui";
+import { Badge, Card, Disclosure, EmptyState, PageHeader } from "@/components/ui";
+import { Glyph } from "@/components/icon";
 import type { ViewProps } from "./types";
 import { addDays, addMonths, diffDays, endOfMonth, formatShort, startOfMonth } from "@/lib/dates";
 import { predict, spendModel } from "@/lib/view/patterns";
@@ -22,6 +23,8 @@ import { BudgetView } from "@/components/budget-view";
 import { buildBudget, categoryItems, spendingReport } from "@/lib/view/budget";
 import { buildDashboard } from "@/lib/view/dashboard";
 import { deleteTransfer } from "@/app/app/actions";
+import { looksLike } from "@/lib/data/match";
+import { OtherRow } from "@/components/other-row";
 
 const GROUPS: Array<{ title: string; kinds: RecurringRule["kind"][] }> = [
   { title: "Income", kinds: ["income"] },
@@ -43,9 +46,13 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
   const txns = [...snapshot.transactions].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0)).slice(0, 2000);
   const transfers = [...snapshot.transfers].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 100);
 
+  const monthEnd = endOfMonth(today);
   const tile = (r: RecurringRule): RuleTile => {
     const occurrences = ruleOccurrences(r, snapshot.overrides, addDays(today, -7), addDays(today, 60));
+    const inMonth = ruleOccurrences(r, snapshot.overrides, monthStart, monthEnd).filter((o) => o.date >= monthStart && o.date <= monthEnd);
+    const due = inMonth.find((o) => o.date >= today && !o.posted)?.date ?? null;
     return {
+      month: inMonth.length ? { cents: inMonth.reduce((t, o) => t + o.amountCents, 0), paid: !due, due, changed: inMonth.some((o) => o.overridden) } : undefined,
       rule: r,
       occurrences,
       history: ruleHistory(r, snapshot.transactions, snapshot.overrides, today, occurrences),
@@ -80,26 +87,20 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
       <PageHeader
         title="Money"
         subtitle={section === "overview"
-          ? "This month: what came in, where it's going, and how each category is doing against its budget. Tap anything to see what's in it."
+          ? "Your month: money in, bills (each one with this month's amount), and your everyday budget. Tap anything to see what's in it or change it."
           : section === "bills"
             ? "Everything that repeats (paychecks, rent, subscriptions, savings moves) and transfers between your accounts."
             : "Every purchase and deposit. Search, filter by category, tap one to see its history or change it."}
       />
       <MoneyTabs base={demo ? "/demo" : "/app"} />
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
-        {section === "overview" && (<>
-        <MonthTiles month={monthTitle(today)} items={flowItems(snapshot, today, months[months.length - 1]!, plans)} today={today} expectedPerDayCents={expectedPerDay ?? 0} calendarHref={`${base}/plan/month`} limit={dash ? { cents: dash.plan.todayCap.capCents, until: formatShort(dash.plan.allowance.current.end), href: base } : undefined} />
-        <TxnDrillProvider txns={txns} accounts={accounts} today={today}><BudgetView compact plan={buildBudget(snapshot, today, plans)} demo={demo} history={report} items={catItems} /></TxnDrillProvider>
-        </>)}
-
-        {section === "bills" && (<>
-        {(() => {
-          // Fixed costs: each repeating item as a monthly amount, against a month of income.
+        {section === "overview" && (() => {
+          // Fixed costs: each repeating item as a monthly amount, against a month of income ("usually").
           const live = snapshot.rules.filter((r) => r.active !== false && r.kind !== "card_payment" && r.kind !== "transfer");
           const incomeCents = live.filter((r) => r.kind === "income").reduce((t, r) => t + monthlyEquivalent(r), 0);
-          // Fixed = every repeating bill, whichever account pays it. A card statement isn't a cost: it's
-          // the payment for things already counted (on-card bills here, everyday purchases elsewhere).
+          // A card statement isn't a cost: it pays for things already counted (on-card bills here, everyday purchases elsewhere).
           const bills: BillShare[] = live.filter((r) => r.kind !== "income" && r.kind !== "expense").map((r) => ({ name: r.name, category: r.category ?? null, monthlyCents: monthlyEquivalent(r), kind: r.kind === "savings_transfer" ? "savings" : r.kind === "loan_payment" ? "debt" : "bill", note: accounts.find((a) => a.id === r.accountId)?.kind === "credit_card" && !r.toAccountId ? "on card" : undefined }));
+          const billsCents = bills.reduce((t, b) => t + b.monthlyCents, 0);
           // Over time: six months back, the next two ahead.
           const next = [1, 2].map((k) => { const m = addMonths(startOfMonth(today), k); return { label: MONTH_NAMES[Number(m.slice(5, 7)) - 1]!.slice(0, 3), start: m, end: endOfMonth(m), current: false }; });
           const fixedOf = (items: FlowItem[]) => items.filter((i) => i.kind === "bill" || i.kind === "savings");
@@ -112,26 +113,72 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
             const kind = b.current ? "now" : b.start > today ? "ahead" : "past";
             return { key: b.start, label: b.label, title: `${MONTH_NAMES[Number(b.start.slice(5, 7)) - 1]} ${b.start.slice(0, 4)}`, cents: total, kind, doneCents: kind === "now" ? done : undefined };
           });
-          return <BillsOverview incomeCents={incomeCents} bills={bills} months={bars} byMonth={byMonth} />;
-        })()}
-        <Card title="Repeating" action={hasAccounts ? <AddButton what="rule" accounts={accounts} today={today} /> : undefined}>
-          {!hasAccounts && <EmptyState title="Add an account first">Repeating items need an account to come from or go to.</EmptyState>}
-          <RecurringSuggestions suggestions={suggestions} accounts={accounts} today={today} />
-          <div className="space-y-4">
-            {GROUPS.map((g) => {
-              const rules = snapshot.rules.filter((r) => g.kinds.includes(r.kind));
-              if (rules.length === 0) return null;
-              return (
-                <section key={g.title} aria-label={g.title}>
-                  <h3 className="mb-2 text-sm font-bold text-ink">{g.title}</h3>
-                  <RecurringTiles tiles={rules.map(tile)} accounts={accounts} today={today} />
-                </section>
-              );
-            })}
-          </div>
-        </Card>
+          // This month, one source for the card and the rows: the same items the month card adds up.
+          const flow = flowItems(snapshot, today, months[months.length - 1]!, plans);
+          const billFlow = flow.out.filter((i) => i.kind === "bill" || i.kind === "savings");
+          const byRule = (r: RecurringRule, list: FlowItem[]) =>
+            list.filter((i) => i.key.startsWith(`r-${r.id}-`) || (i.txnId && looksLike(r, snapshot.transactions.find((t) => t.id === i.txnId)!)));
+          const withMonth = (t: RuleTile, list: FlowItem[]): RuleTile => {
+            const mine = byRule(t.rule, list);
+            if (!mine.length) return { ...t, month: { cents: 0, paid: false, due: null, changed: false } };
+            const coming = mine.filter((i) => i.when === "coming").sort((a, b) => (a.date < b.date ? -1 : 1));
+            return { ...t, month: { cents: mine.reduce((u, i) => u + i.cents, 0), paid: coming.length === 0, due: coming[0]?.date ?? null, changed: t.month?.changed ?? false } };
+          };
+          const ruleTiles = (kinds: RecurringRule["kind"][]) => snapshot.rules.filter((r) => kinds.includes(r.kind)).map(tile);
+          const incomeTiles = ruleTiles(["income"]).map((t) => withMonth(t, flow.in));
+          const billGroups = GROUPS.filter((g) => !g.kinds.includes("income")).map((g) => ({ title: g.title, tiles: ruleTiles(g.kinds).map((t) => withMonth(t, billFlow)) })).filter((g) => g.tiles.length);
+          // Bills this month that aren't a repeating item (a one-off utility charge): one row, so the total matches the month card.
+          const ruled = new Set(snapshot.rules.flatMap((r) => byRule(r, billFlow).map((i) => i.key)));
+          const otherBills = billFlow.filter((i) => !ruled.has(i.key));
+          const ruledIn = new Set(snapshot.rules.flatMap((r) => byRule(r, flow.in).map((i) => i.key)));
+          const otherIn = flow.in.filter((i) => !ruledIn.has(i.key));
+          return (<>
+            <MonthTiles month={monthTitle(today)} items={flowItems(snapshot, today, months[months.length - 1]!, plans)} today={today} usual={{ income: incomeCents, bills: billsCents }} limit={dash ? { cents: dash.plan.todayCap.capCents, until: formatShort(dash.plan.allowance.current.end), href: base } : undefined} />
 
-        </>)}
+            <Card id="money-in" title={<span className="flex items-center gap-2"><Glyph name="income" size="sm" />Money in</span>} action={<span className="font-num text-lg text-display"><Money cents={flow.in.reduce((t, i) => t + i.cents, 0)} whole /></span>}>
+              {incomeTiles.length ? <RecurringTiles layout="rows" tiles={incomeTiles} accounts={accounts} today={today} /> : <p className="text-sm text-muted">No paychecks set up yet. Add one under Bills with + Add, or let us find it once your bank is connected.</p>}
+              {otherIn.length > 0 && <OtherRow label="Other money in" items={otherIn} sign={1} />}
+            </Card>
+
+            <Card id="bills" title={<span className="flex items-center gap-2"><Glyph name="bill" size="sm" />Bills</span>} action={<span className="flex items-center gap-2"><span className="font-num text-lg text-display"><Money cents={billFlow.reduce((t, i) => t + i.cents, 0)} whole /></span>{hasAccounts && <AddButton what="rule" accounts={accounts} today={today} />}</span>}>
+              {!hasAccounts && <EmptyState title="Add an account first">Repeating items need an account to come from or go to.</EmptyState>}
+              <RecurringSuggestions suggestions={suggestions} accounts={accounts} today={today} />
+              <div className="space-y-4">
+                {billGroups.map((g) => (
+                  <section key={g.title} aria-label={g.title}>
+                    <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-faint">{g.title}</h3>
+                    <RecurringTiles layout="rows" tiles={g.tiles} accounts={accounts} today={today} />
+                  </section>
+                ))}
+                {otherBills.length > 0 && <OtherRow label="Other bills this month" items={otherBills} sign={-1} />}
+              </div>
+              <div className="mt-4 border-t border-line pt-3">
+                <Disclosure summary={<>How your bills compare · <Money cents={billsCents} whole /> in a typical month</>}>
+                  <BillsOverview incomeCents={incomeCents} bills={bills} months={bars} byMonth={byMonth} />
+                </Disclosure>
+              </div>
+            </Card>
+
+            <TxnDrillProvider txns={txns} accounts={accounts} today={today}><BudgetView compact plan={buildBudget(snapshot, today, plans)} demo={demo} history={report} items={catItems} /></TxnDrillProvider>
+
+            <Card title="Transfers & card payments" action={hasAccounts ? <AddButton what="transfer" accounts={accounts} today={today} /> : undefined}>
+              {transfers.length === 0 ? (
+                <p className="text-sm text-muted">None yet.</p>
+              ) : (
+                <Disclosure summary={`${transfers.length} recent`}>
+                  <ul className="divide-y divide-line">
+                    {transfers.map((t) => (
+                      <li key={t.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
+                        <span><span className="mr-2 text-faint tabular">{formatShort(t.date)}</span>{accountName(t.fromAccountId)} → {accountName(t.toAccountId)}{t.note ? ` · ${t.note}` : ""} {t.cleared && <Badge>In balance</Badge>}</span>
+                        <span className="flex items-center gap-2"><Money cents={t.amountCents} className="font-semibold" /><QuickAction action={deleteTransfer} fields={{ id: t.id }} confirm="Delete this transfer?" label="Delete transfer">✕</QuickAction></span>
+                      </li>
+                    ))}
+                  </ul>
+                </Disclosure>
+              )}
+            </Card>
+          </>);
+        })()}
 
         {section === "transactions" && (<>
         <Card title="Transactions" action={hasAccounts ? <AddButton what="transaction" accounts={accounts} today={today} /> : undefined}>
@@ -139,22 +186,6 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
         </Card>
         </>)}
 
-        {section === "bills" && (<>
-        <Card title="Transfers & card payments" action={hasAccounts ? <AddButton what="transfer" accounts={accounts} today={today} /> : undefined}>
-          {transfers.length === 0 ? (
-            <p className="text-sm text-muted">None yet.</p>
-          ) : (
-            <ul className="divide-y divide-line">
-              {transfers.map((t) => (
-                <li key={t.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
-                  <span><span className="mr-2 text-faint tabular">{formatShort(t.date)}</span>{accountName(t.fromAccountId)} → {accountName(t.toAccountId)}{t.note ? ` · ${t.note}` : ""} {t.cleared && <Badge>In balance</Badge>}</span>
-                  <span className="flex items-center gap-2"><Money cents={t.amountCents} className="font-semibold" /><QuickAction action={deleteTransfer} fields={{ id: t.id }} confirm="Delete this transfer?" label="Delete transfer">✕</QuickAction></span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </Card>
-        </>)}
       </div>
     </>
   );

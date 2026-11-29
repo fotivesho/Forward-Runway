@@ -14,6 +14,7 @@ import { Pencil } from "lucide-react";
 import { HistoryChart } from "./history-chart";
 import type { HistoryView } from "@/lib/view/history";
 import { cleanName } from "@/lib/view/recurring";
+import { OccurrenceControls } from "./occurrence-controls";
 
 const KIND_ICON: Partial<Record<RecurringRule["kind"], string>> = { income: "💰", loan_payment: "🏦", card_payment: "💳", savings_transfer: "🐷", transfer: "↔️", subscription: "🔁" };
 export const ruleIcon = (r: RecurringRule) => KIND_ICON[r.kind] ?? r.category ?? "bill";
@@ -29,10 +30,12 @@ export interface RuleTile {
   orphaned?: boolean;
   /** Its last few dates and the next few, for the chart. */
   history?: HistoryView;
+  /** This month: what it comes to (paid, or as scheduled, with any one-off change) and whether it's all paid. */
+  month?: { cents: number; paid: boolean; due: ISODate | null; changed: boolean };
 }
 
 /** Repeating items as tiles; tapping one opens it in a pop-up to edit, skip a date, pause or delete. */
-export function RecurringTiles({ tiles, accounts, today }: { tiles: RuleTile[]; accounts: Account[]; today: ISODate }) {
+export function RecurringTiles({ tiles, accounts, today, layout = "tiles" }: { tiles: RuleTile[]; accounts: Account[]; today: ISODate; layout?: "tiles" | "rows" }) {
   const [openId, setOpenIdRaw] = useState<string | null>(null);
   const [editing, setEditingRaw] = useState(false);
   const [from, setFrom] = useState<ISODate | null>(null);
@@ -42,6 +45,33 @@ export function RecurringTiles({ tiles, accounts, today }: { tiles: RuleTile[]; 
   const open = tiles.find((t) => t.rule.id === openId) ?? null;
   return (
     <>
+      {layout === "rows" ? (
+        <ul className="divide-y divide-line">
+          {tiles.map(({ rule: r, next, onCard, orphaned, month }) => {
+            const isIncome = r.kind === "income";
+            const notThisMonth = !!month && month.cents === 0;
+            const cents = notThisMonth ? r.amountCents : month?.cents ?? r.amountCents;
+            return (
+              <li key={r.id}>
+                <button type="button" onClick={() => setOpenId(r.id)} className={`flex w-full items-center gap-3 py-2.5 text-left transition hover:bg-surface-2/40 ${r.active === false ? "opacity-60" : ""}`}>
+                  <Glyph name={ruleIcon(r)} size="md" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-semibold text-ink">{r.name}</span>
+                    <span className="block truncate text-xs text-faint">
+                      {r.active === false ? "Paused" : notThisMonth ? `Not this month · next ${next ? formatShort(next) : "—"}` : month?.paid ? <span className="text-brand">✓ {isIncome ? "In" : "Paid"} this month</span> : month?.due ? `Due ${formatShort(month.due)}` : next ? `Next ${formatShort(next)}` : describeSchedule(r.schedule)}
+                      {month?.changed && <span className="text-warn"> · changed this month</span>}
+                      {r.isEstimate && " · estimate"}
+                      {onCard && " · on card"}
+                    </span>
+                    {orphaned && <span className="block text-[11px] font-semibold text-warn">Its account is archived, so it isn&apos;t counted. Tap to choose another.</span>}
+                  </span>
+                  <Money cents={isIncome ? cents : -cents} sign tone={notThisMonth ? undefined : "auto"} whole={cents % 100 === 0} className={`shrink-0 text-sm font-semibold ${notThisMonth ? "text-faint" : ""}`} />
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
       <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
         {tiles.map(({ rule: r, next, onCard, orphaned }) => {
           const isIncome = r.kind === "income";
@@ -71,6 +101,7 @@ export function RecurringTiles({ tiles, accounts, today }: { tiles: RuleTile[]; 
           );
         })}
       </ul>
+      )}
       {open && (
         <Modal
           open
@@ -133,10 +164,18 @@ function RuleBody({ tile, onEditFrom }: { tile: RuleTile; onEditFrom: (d: ISODat
       {bars.length > 0 && <HistoryChart bars={bars} tone={income ? "in" : "out"} selected={sel} onSelect={setSel} />}
       {/* Past ones are what happened; a coming one can be changed from that date on. */}
       {picked?.kind === "ahead" && (
-        <button type="button" onClick={() => onEditFrom(nextDate(picked))} className="fade-up flex w-full items-center justify-between rounded-full border border-line px-4 py-2 text-sm text-muted transition hover:border-brand/60">
-          <span>Change from <b className="text-ink">{formatShort(nextDate(picked))}</b> on</span>
-          <span aria-hidden className="text-faint">›</span>
-        </button>
+        <div className="fade-up space-y-2 rounded-2xl border border-line bg-surface-2/40 p-3">
+          {picked.occurrence && (
+            <>
+              <p className="text-xs font-semibold text-ink">{formatShort(nextDate(picked))} only</p>
+              <OccurrenceControls ruleId={rule.id} originalDate={picked.occurrence.originalDate} date={picked.occurrence.date} amountCents={picked.occurrence.amountCents} overridden={picked.occurrence.overridden} income={income} />
+            </>
+          )}
+          <button type="button" onClick={() => onEditFrom(nextDate(picked))} className="flex w-full items-center justify-between rounded-full border border-line bg-surface px-4 py-2 text-sm text-muted transition hover:border-brand/60">
+            <span>Change from <b className="text-ink">{formatShort(nextDate(picked))}</b> on</span>
+            <span aria-hidden className="text-faint">›</span>
+          </button>
+        </div>
       )}
       <div>
         <p className="mb-1 text-xs font-semibold text-faint">Every time</p>

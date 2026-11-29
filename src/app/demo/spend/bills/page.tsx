@@ -1,9 +1,6 @@
-import type { Metadata } from "next";
-import { SpendView } from "@/components/views/spend";
-import { getDemoSession } from "@/lib/data/demo-session";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = { title: "Bills" };
-
+/** Bills now live in Budget (money in, bills, everyday budget). Old links land there. */
 export default function Page() {
-  return <SpendView {...getDemoSession()} demo section="bills" />;
+  redirect("/demo/spend#bills");
 }

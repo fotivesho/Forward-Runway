@@ -35,17 +35,17 @@ Each row is checked by `npm run test:features` (scripts/feature-check.mjs), whic
 | 28 | Plan · Days | Max bill without savings, both statements, how it adds up | Accounts → tap the card | Forecast tab | `fc-max` |
 | 29 | Plan · Days | Day by day 30/60/90 with lean tags | Plan → Days | Forecast tab | `fc-days` |
 | 30 | Plan · Days | Open a day: why its limit, plans, bills | Plan → Days | Forecast tab | `fc-day-open` |
-| 31 | Money | Income − Fixed − Spent = Net, each tappable | Money → Month | same | `mo-tiles` |
-| 32 | Money | Budget with groups and category editor | Money → Month | same | `mo-budget` |
-| 33 | Money | New category (name, symbol, color) | Money → Month | same | `mo-newcat` |
+| 31 | Money | Income − Fixed − Spent = Net, each tappable | Money → Budget | same | `mo-tiles` |
+| 32 | Money | Budget with groups and category editor | Money → Budget | same | `mo-budget` |
+| 33 | Money | New category (name, symbol, color) | Money → Budget | same | `mo-newcat` |
 | 34 | Money | Transactions by day with search, account and time filters | Money → Activity | same | `ac-list` |
 | 35 | Money | Category chips with totals | Money → Activity | same | `ac-chips` |
 | 36 | Money | A transaction: category, repeats, history, edit | Money → Activity | same | `ac-txn` |
 | 37 | Money | Recategorize: just this one or all with this name | Money → Activity | same | `ac-recat` |
 | 38 | Money | Edit or delete a category from the picker (✎) | Money → Activity | same | `ac-cat-edit` |
-| 39 | Money | Income − Bills = Left, % of income, over time | Money → Bills | same | `bi-overview` |
-| 40 | Money | Repeating items by kind, + Add | Money → Bills | same | `bi-repeating` |
-| 41 | Money | Found in your history: add as repeating | Money → Bills | same | `bi-found` |
+| 39 | Money | Income − Bills = Left, % of income, over time | Money → Budget | same | `bi-overview` |
+| 40 | Money | Repeating items by kind, + Add | Money → Budget | same | `bi-repeating` |
+| 41 | Money | Found in your history: add as repeating | Money → Budget | same | `bi-found` |
 | 42 | Money | Noticed: lead insight with evidence and actions | Money → Trends | same | `tr-noticed` |
 | 43 | Money | Categories vs average (+/−) | Money → Trends | same | `tr-cats` |
 | 44 | Money | Category pop-up: tiles, bars, months, drill into a name | Money → Trends | same | `tr-cat-popup` |

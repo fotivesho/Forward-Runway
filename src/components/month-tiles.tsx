@@ -19,50 +19,81 @@ type Which = "income" | "fixed" | "spent" | "net";
  * The month at a glance: Income, Spent, Net, each one tappable to see exactly what it's made of,
  * so a wrong number (a transfer counted as income) is easy to spot and fix.
  */
-export function MonthTiles({ month, items, today, expectedPerDayCents, calendarHref, limit }: { month: string; items: { in: FlowItem[]; out: FlowItem[] }; today: string; expectedPerDayCents?: number; calendarHref?: string; limit?: { cents: number; until: string; href: string } }) {
+export function MonthTiles({ month, items, today, expectedPerDayCents, calendarHref, limit, usual }: { month: string; items: { in: FlowItem[]; out: FlowItem[] }; today: string; expectedPerDayCents?: number; calendarHref?: string; limit?: { cents: number; until: string; href: string }; usual?: { income: number; bills: number } }) {
   const [open, setOpen] = useState<Which | null>(null);
   const [hidden, setHidden] = useState<Set<string>>(new Set());
   const ins = items.in.filter((i) => !hidden.has(i.key));
   const income = sum(ins);
+  // The month as one sum, built from what happened and what's still coming:
+  // In − Bills (bills, subscriptions, loans, savings moves) − Everyday (spent so far + plans and planned buys) = Left.
   const spending = items.out.filter((i) => i.kind === "spending" && i.when === "done");
   const spent = sum(spending);
-  // Everything else going out: bills, savings moves, plans and planned purchases (paid or still coming).
-  const fixedItems = items.out.filter((i) => !(i.kind === "spending" && i.when === "done"));
-  const fixed = sum(fixedItems);
-  const net = income - fixed - spent;
-  // Read as one sum: Income − Fixed − Spent = Net.
-  const tiles: Array<{ k: Which; label: string; op: string; value: React.ReactNode }> = [
-    { k: "income", label: "Income", op: "", value: <Money cents={income} whole tone="in" /> },
-    { k: "fixed", label: "Fixed", op: "−", value: <Money cents={fixed} whole /> },
-    { k: "spent", label: "Spent", op: "−", value: <Money cents={spent} whole /> },
-    { k: "net", label: "Net", op: "=", value: <Money cents={net} whole sign tone="auto" /> },
+  const billItems = items.out.filter((i) => i.kind === "bill" || i.kind === "savings");
+  const fixedItems = billItems;
+  const bills = sum(billItems);
+  const planned = items.out.filter((i) => !(i.kind === "spending" && i.when === "done") && i.kind !== "bill" && i.kind !== "savings");
+  const plans = sum(planned);
+  const everyday = spent + plans;
+  const net = income - bills - everyday;
+  const room = income - bills;
+  const tiles: Array<{ k: Which; label: string; value: React.ReactNode }> = [
+    { k: "income", label: "In", value: <Money cents={income} whole tone="in" /> },
+    { k: "fixed", label: "Bills", value: <Money cents={bills} whole /> },
+    { k: "spent", label: "Everyday", value: <Money cents={everyday} whole /> },
+    { k: "net", label: "Left", value: <Money cents={net} whole sign tone="auto" /> },
   ];
+  const dot = { income: "bg-brand", fixed: "bg-[#c0714f]", spent: "bg-[#d6a136]", net: net < 0 ? "bg-danger" : "bg-brand/50" } as const;
+  const total = Math.max(income, bills + everyday, 1);
+  const paidBills = sum(billItems.filter((i) => i.when === "done"));
   return (
-    <section aria-labelledby="month-title">
-      <h2 id="month-title" className="mb-2 flex items-center text-sm font-bold text-ink">
-        {month}
-        <Info label={month}>
-          <b>Income</b> is everything that came in this month, plus paydays still coming before it ends. <b>Fixed</b> is what&apos;s spoken for: bills, subscriptions, loan payments, savings moves and plans, paid or still coming. <b>Spent</b> is your everyday spending so far. <b>Net</b> is income − fixed − spent: what the month leaves you with. Moves between your own accounts and card payments aren&apos;t counted. Tap any of them to see what it&apos;s made of.
-        </Info>
+    <section aria-labelledby="month-title" className="card p-4 sm:p-5">
+      <h2 id="month-title" className="flex items-center justify-between gap-2">
+        <span className="flex items-center text-[15px] font-semibold text-ink">
+          {month}
+          <Info label={month}>
+            The month as one sum, from what&apos;s happened and what&apos;s still coming. <b>In</b>: what came in, plus paydays still ahead this month. <b>Bills</b>: bills, subscriptions, loan payments and savings moves, paid or still due (your one-off changes included). <b>Everyday</b>: what you&apos;ve spent so far, plus plans and planned purchases. <b>Left</b>: in − bills − everyday. &ldquo;Usually&rdquo; is a typical month from your repeating items. Moves between your own accounts and card payments aren&apos;t counted. Tap any number to see what it&apos;s made of.
+          </Info>
+        </span>
+        <span className="text-xs text-faint">this month</span>
       </h2>
-      <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
+      <div className="mt-3 flex h-3.5 overflow-hidden rounded-full bg-surface-3" aria-hidden>
+        <span className="h-full bg-[#c0714f]" style={{ width: `${(bills / total) * 100}%` }} />
+        <span className="h-full bg-[#d6a136]" style={{ width: `${(spent / total) * 100}%` }} />
+        <span className="h-full" style={{ width: `${(plans / total) * 100}%`, background: "repeating-linear-gradient(135deg,#d6a136 0 4px,color-mix(in srgb,#d6a136 40%,transparent) 4px 8px)" }} />
+        {net < 0 && <span className="h-full" style={{ width: `${(-net / total) * 100}%`, background: "repeating-linear-gradient(135deg,var(--color-danger) 0 4px,color-mix(in srgb,var(--color-danger) 35%,transparent) 4px 8px)" }} />}
+      </div>
+      <ul className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 sm:grid-cols-4 sm:gap-1.5">
         {tiles.map((t) => (
           <li key={t.k}>
-            <button type="button" onClick={() => setOpen(t.k)} aria-haspopup="dialog" className="card w-full min-w-0 p-2.5 text-left transition hover:border-brand/50 sm:p-4">
-              <span className="flex items-center justify-between text-[11px] text-faint sm:text-xs"><span>{t.op && <span className="mr-1 font-bold text-muted">{t.op}</span>}{t.label}</span><span aria-hidden>›</span></span>
-              <span className="mt-0.5 block truncate text-lg font-bold tabular text-ink sm:text-2xl">{t.value}</span>
+            <button type="button" onClick={() => setOpen(t.k)} aria-haspopup="dialog" className="w-full min-w-0 rounded-xl px-1.5 py-1 text-left transition hover:bg-surface-2/60">
+              <span className="flex items-center gap-1 text-[11px] text-muted"><i className={`inline-block h-2 w-2 shrink-0 rounded-full ${dot[t.k]}`} />{t.label}</span>
+              <span className="block truncate text-[15px] font-bold tabular text-ink">{t.value}</span>
+              <span className="block truncate text-[10.5px] text-faint">
+                {t.k === "income" && usual ? <>usually <Money cents={usual.income} whole /></> : null}
+                {t.k === "fixed" ? (usual ? <>usually <Money cents={usual.bills} whole /></> : <><Money cents={paidBills} whole /> paid</>) : null}
+                {t.k === "spent" && plans > 0 ? <><Money cents={plans} whole /> planned</> : null}
+                {t.k === "spent" && plans === 0 ? "so far" : null}
+                {t.k === "net" ? "this month" : null}
+              </span>
             </button>
           </li>
         ))}
       </ul>
-      {expectedPerDayCents !== undefined && (
-        <WhereItGoes income={income} out={items.out} today={today} expectedPerDayCents={expectedPerDayCents} calendarHref={calendarHref} limit={limit} />
-      )}
+      <p className="mt-3 border-t border-line pt-3 text-[13px] leading-relaxed text-muted">
+        <Money cents={income} whole /> in − <Money cents={bills} whole /> bills leaves <b className="text-ink"><Money cents={room} whole /></b> for everyday life.{" "}
+        {net >= 0 ? <>You&apos;re at <Money cents={everyday} whole />, <b className="text-brand"><Money cents={net} whole /> to spare</b>.</> : <>You&apos;re at <Money cents={everyday} whole />, <b className="text-danger"><Money cents={-net} whole /> over</b>.</>}
+        {limit && <> <a href={limit.href} className="whitespace-nowrap font-semibold text-brand">Today <Money cents={limit.cents} whole /> ›</a></>}
+      </p>
       {open && (
         <Modal open onClose={() => setOpen(null)} icon={open === "income" ? "income" : open === "spent" ? "spend" : open === "fixed" ? "bill" : "📊"} title={`${tiles.find((t) => t.k === open)!.label} · ${month}`}
           subtitle={<span className="font-num text-2xl text-display">{tiles.find((t) => t.k === open)!.value}</span>}>
           {open === "income" && <IncomeList items={ins} onHide={(k) => setHidden((h) => new Set(h).add(k))} />}
-          {open === "spent" && <SpentList items={spending} />}
+          {open === "spent" && (
+            <div className="space-y-3">
+              <SpentList items={spending} />
+              {planned.length > 0 && <Group title="Planned" items={planned}>{(i) => <Row key={i.key} i={i} sign={-1} />}</Group>}
+            </div>
+          )}
           {open === "fixed" && (
             <div className="space-y-3">
               <Group title="Paid" items={fixedItems.filter((i) => i.when === "done")}>{(i) => <Row key={i.key} i={i} sign={-1} />}</Group>

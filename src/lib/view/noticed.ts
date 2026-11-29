@@ -226,13 +226,13 @@ export function noticed(s: Snapshot, today: ISODate, limit = 8): Noticed[] {
     const lumpy = kind === "lumpy" ? model?.lumpy.find((l) => h.id === `lumpy-${l.category}`) : undefined;
     const when = lumpy ? (lumpy.nextAround > today ? lumpy.nextAround : addDays(today, 7)) : null;
     const quick: Quick[] =
-      kind === "price" ? [{ kind: "link", label: "Review subscription", path: "/spend/bills", primary: true }, { kind: "snooze", label: "Hide", days: 3650 }]
+      kind === "price" ? [{ kind: "link", label: "Review subscription", path: "/spend#bills", primary: true }, { kind: "snooze", label: "Hide", days: 3650 }]
       : lumpy && when ? [{ kind: "plan", label: `Plan for it · ${formatShort(when)}`, plan: { title: `${lumpy.category} (expected)`, date: when, cents: Math.round(lumpy.avgCents / 100) * 100, category: lumpy.category }, primary: true }]
       : [];
     out.push({
       id: h.id, kind, icon: kind === "price" || kind === "subs" ? "Subscriptions" : kind === "lumpy" ? (lumpy?.category ?? "save") : kind === "payday" ? "income" : "plan",
       tone: h.tone, title: h.title, stat: h.stat, detail: h.detail, impactCents: Math.round(impact),
-      actions: kind === "subs" ? [{ label: "See your bills", path: "/spend/bills" }] : [], quick,
+      actions: kind === "subs" ? [{ label: "See your bills", path: "/spend#bills" }] : [], quick,
     });
   }
 

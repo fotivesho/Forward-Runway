@@ -476,7 +476,7 @@ function ShortfallFix({ snapshot, m, cents, date, why, base }: { snapshot: Snaps
             <section>
               <h3 className="mb-1 font-bold text-ink">Trim a bill</h3>
               <p className="text-xs text-muted">Cancel or pause a subscription, or move a bill&apos;s date past payday.</p>
-              <Link href={base + "/spend/bills"} className="mt-1 inline-block text-xs font-semibold text-brand">See your bills →</Link>
+              <Link href={base + "/spend#bills"} className="mt-1 inline-block text-xs font-semibold text-brand">See your bills →</Link>
             </section>
             {m.lean && <p className="text-xs text-muted">Lean mode is already on: today&apos;s limit is just what the day needs.</p>}
           </div>

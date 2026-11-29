@@ -95,7 +95,7 @@ export function BudgetView({
       {compact ? (
         <div className="flex items-center justify-between gap-2">
           <h2 className="flex items-center text-base font-bold text-ink">
-            Budget
+            Everyday budget
             <Info label="How your budget works">
               Built for this month, not copied from last month. Bills and calendar plans count as they&apos;re scheduled; everyday spending is predicted from your habits. If it all doesn&apos;t fit your income, needs keep their amount and wants shrink. A budget you set yourself always wins. The tick on each bar is where you&apos;d be spending evenly. Tap a category to see its history and set its budget.
               {plan.notes.length > 0 && <span className="mt-2 block text-warn">{plan.notes.join(" ")}</span>}
@@ -142,7 +142,7 @@ export function BudgetView({
             <LifeSplit life={plan.life} plans={plan.plans.map((p) => `${p.title} (${formatShort(p.date)})`)} />
           </>
         ) : (
-          <p className="mt-1 text-sm text-muted">No income yet <Info label="No income">Budgets start from what you earn. Add your paycheck as a repeating item (Money → Bills) and your budget will be built from it.</Info></p>
+          <p className="mt-1 text-sm text-muted">No income yet <Info label="No income">Budgets start from what you earn. Add your paycheck as a repeating item (Money → Budget → Bills) and your budget will be built from it.</Info></p>
         )}
 
       </section>}
