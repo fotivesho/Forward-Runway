@@ -84,6 +84,17 @@ describe("transactions", () => {
     const r = transactionRow(txn({ amount: 12.34 }), "acc", "checking")!;
     expect(r).toMatchObject({ amount_cents: 1234, direction: "out", cleared: true, status: "posted", external_id: "t" });
   });
+  it("dates a purchase the day you made it, not the day it posted (weekends aren't $0)", () => {
+    const sat = txn({ amount: 14.5, date: "2026-11-23", authorized_date: "2026-11-21", personal_finance_category: { primary: "FOOD_AND_DRINK", detailed: "FOOD_AND_DRINK_COFFEE" } });
+    expect(transactionRow(sat, "acc", "credit_card")!.date).toBe("2026-11-21");
+    // No purchase date: the posted date.
+    expect(transactionRow({ ...sat, authorized_date: null }, "acc", "credit_card")!.date).toBe("2026-11-23");
+    // Bills, transfers and payments keep the day money actually moved.
+    const rent = txn({ amount: 1650, date: "2026-12-01", authorized_date: "2026-11-29", personal_finance_category: { primary: "RENT_AND_UTILITIES", detailed: "RENT_AND_UTILITIES_RENT" } });
+    expect(transactionRow(rent, "acc", "checking")!.date).toBe("2026-12-01");
+    const pay = txn({ amount: 640, date: "2026-12-15", authorized_date: "2026-12-13", personal_finance_category: { primary: "LOAN_PAYMENTS", detailed: "LOAN_PAYMENTS_CREDIT_CARD_PAYMENT" } });
+    expect(transactionRow(pay, "acc", "checking")!.date).toBe("2026-12-15");
+  });
   it("treats money in as in, and skips $0 lines", () => {
     expect(transactionRow(txn({ amount: -2150, personal_finance_category: { primary: "INCOME", detailed: "INCOME_WAGES" } }), "acc", "checking")).toMatchObject({ direction: "in", category: "Income", flexible: false });
     expect(transactionRow(txn({ amount: 0 }), "acc", "checking")).toBeNull();

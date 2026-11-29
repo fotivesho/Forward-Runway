@@ -20,6 +20,7 @@ import {
 import { DEFAULT_SETTINGS, type Snapshot } from "./snapshot";
 import { autoPosted } from "./match";
 import { todayInZone } from "../dates";
+import { cleanName } from "../view/recurring";
 
 export class LoadError extends Error {}
 
@@ -81,12 +82,18 @@ export async function loadSnapshot(supabase: SupabaseClient, userId?: string): P
   const excludedSet = new Set(excludedCategories);
   // Single transactions you excluded (work, reimbursed, paid from savings).
   const excludedTxns = new Set(correctionList.filter((c) => c.kind === "preference" && c.matchKey.startsWith("exclude_txn:")).map((c) => c.matchKey.slice(12)));
+  // Your own next-month estimates, by name ("estimate_for:<clean name>").
+  const monthEstimates = new Map(correctionList.filter((c) => c.kind === "preference" && c.matchKey.startsWith("estimate_for:")).map((c) => [c.matchKey.slice(13), Number((c.value as { cents?: number })?.cents ?? 0)]));
   // Your notes on transactions (kept beside them, so a bank sync never overwrites them).
   const txnNotes = new Map(correctionList.filter((c) => c.kind === "preference" && c.matchKey.startsWith("txn_note:")).map((c) => [c.matchKey.slice(9), String((c.value as { text?: string })?.text ?? "")]));
   const txnList = (txns.data ?? [])
     .map(mapTransaction)
     .map((t) => ((t.category && excludedSet.has(t.category)) || excludedTxns.has(t.id) ? { ...t, excluded: true } : t))
-    .map((t) => (txnNotes.get(t.id) ? { ...t, note: txnNotes.get(t.id) } : t));
+    .map((t) => (txnNotes.get(t.id) ? { ...t, note: txnNotes.get(t.id) } : t))
+    .map((t) => {
+      const own = monthEstimates.get(cleanName(t.description));
+      return own != null ? { ...t, monthEstimateCents: own } : t;
+    });
   // A repeating item's real charge (any amount close enough) marks that date as done, so it's never counted twice.
   const auto = autoPosted(ruleList, txnList, overrideList, todayInZone(prof.timezone || "America/New_York"));
   return {

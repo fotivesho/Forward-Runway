@@ -21,6 +21,9 @@ export interface HistBar {
 export interface HistItem { id: string; date: ISODate; cents: number; accountId: string; description: string }
 
 export interface HistoryView {
+  /** What we'd expect next from its trend, and your own number if you've set one (it's then used). */
+  suggestedCents?: number;
+  ownCents?: number;
   /** Every matching transaction, oldest first. */
   items?: HistItem[];
   bars: HistBar[];
@@ -134,6 +137,8 @@ export function txnHistory(txn: OneTimeTransaction, txns: OneTimeTransaction[], 
   if (same.length < 2) return null;
   const usualCents = median(same.map((t) => t.amountCents));
   const recent = same.filter((t) => t.date > addDays(today, -90));
+  // Your own estimate for what's next, when you've set one (a month was a one-off).
+  const own = [...same].reverse().find((t) => t.monthEstimateCents != null)?.monthEstimateCents ?? txn.monthEstimateCents;
 
   // How regular is it? Bills and subscriptions (about once a period, steady) show each charge;
   // anything else (several a month, or on and off) shows months added up.
@@ -170,9 +175,10 @@ export function txnHistory(txn: OneTimeTransaction, txns: OneTimeTransaction[], 
     const now = done + Math.round(perDay * left);
     bars.push({ key: thisMonth, label: MONTHS[m - 1]!, title: `${MONTHS_LONG[m - 1]}`, cents: now, doneCents: done, kind: "now" });
     const next = addMonths(thisMonth, 1);
-    const perMonthCents = Math.round(perDay * 30);
+    const suggestedCents = Math.round(perDay * 30);
+    const perMonthCents = own ?? suggestedCents;
     bars.push({ key: next, label: MONTHS[parts(next).m - 1]!, title: MONTHS_LONG[parts(next).m - 1]!, cents: perMonthCents, kind: "ahead" });
-    return { items: same.map(item), bars, unit: "month", count: frequent ? recent.length : same.length, usualCents, perMonthCents, often: frequent ? howOften(90 / recent.length) : undefined, totalCents: same.reduce((s, t) => s + t.amountCents, 0) };
+    return { items: same.map(item), bars, unit: "month", count: frequent ? recent.length : same.length, usualCents, perMonthCents, suggestedCents, ownCents: own, often: frequent ? howOften(90 / recent.length) : undefined, totalCents: same.reduce((s, t) => s + t.amountCents, 0) };
   }
 
 
@@ -186,7 +192,7 @@ export function txnHistory(txn: OneTimeTransaction, txns: OneTimeTransaction[], 
     for (let i = 0; i < 2; i++) {
       d = step(d);
       while (d <= today) d = step(d);
-      bars.push({ key: `ahead-${d}`, label: short(d), title: `${short(d)}, expected`, cents: usualCents, kind: "ahead" });
+      bars.push({ key: `ahead-${d}`, label: short(d), title: `${short(d)}, expected`, cents: own ?? usualCents, kind: "ahead" });
     }
   }
   return {
@@ -195,6 +201,8 @@ export function txnHistory(txn: OneTimeTransaction, txns: OneTimeTransaction[], 
     unit: "charge",
     count: same.length,
     usualCents,
+    suggestedCents: usualCents,
+    ownCents: own,
     everyDays: regular ? every : undefined,
     often: regular ? (roughlyMonthly ? "About monthly" : howOften(gap)) : undefined,
     nextDate: regular ? bars.find((b) => b.kind === "ahead")?.key.slice(6) : undefined,

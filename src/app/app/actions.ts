@@ -512,6 +512,20 @@ export async function excludeTransaction(id: string, on = true): Promise<{ ok: b
   return { ok: !error };
 }
 
+/** Your own estimate for a name's next month, in place of the suggestion (null goes back to the suggestion). */
+export async function saveMonthEstimate(name: string, cents: number | null): Promise<{ ok: boolean }> {
+  const { supabase } = await session();
+  const { cleanName } = await import("@/lib/view/recurring");
+  const key = `estimate_for:${cleanName(String(name ?? "")).slice(0, 120)}`;
+  if (key === "estimate_for:") return { ok: false };
+  if (cents != null && (!Number.isInteger(cents) || cents < 0 || cents > 100_000_000)) return { ok: false };
+  const { error } = cents != null
+    ? await supabase.from("corrections").upsert({ kind: "preference", match_key: key, value: { cents } }, { onConflict: "user_id,kind,match_key" })
+    : await supabase.from("corrections").delete().eq("kind", "preference").eq("match_key", key);
+  revalidatePath("/app", "layout");
+  return { ok: !error };
+}
+
 /** A note on a transaction: saved beside it (empty removes it). */
 export async function saveTxnNote(id: string, text: string): Promise<{ ok: boolean }> {
   const { supabase } = await session();

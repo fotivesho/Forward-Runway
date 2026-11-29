@@ -89,7 +89,9 @@ export function transactionRow(t: PlaidTransaction, accountId: string, kind: Acc
   return {
     external_id: t.transaction_id,
     account_id: accountId,
-    date: t.date,
+    // A purchase is dated the day you made it (banks post weekend purchases on Monday, so going by
+    // the posted date makes Saturdays look like $0). Bills, transfers and payments keep the posted date.
+    date: txnKind === "spending" && t.amount > 0 ? t.authorized_date || t.date : t.date,
     amount_cents: amount,
     direction: t.amount > 0 ? ("out" as const) : ("in" as const),
     description: (t.merchant_name || t.name || "Bank transaction").trim().slice(0, 120),

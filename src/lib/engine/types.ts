@@ -126,6 +126,8 @@ export interface OneTimeTransaction {
   excluded?: boolean;
   /** Your own note on it ("dinner with Sam, he owes me half"). */
   note?: string;
+  /** Your own estimate for this name's next month (in place of the suggestion from its trend). */
+  monthEstimateCents?: number;
 }
 
 export interface Transfer {

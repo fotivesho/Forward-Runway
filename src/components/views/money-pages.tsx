@@ -1,4 +1,5 @@
 import { NoticedView } from "@/components/noticed-view";
+import { WeekdayView } from "@/components/weekday-view";
 import { noticed } from "@/lib/view/noticed";
 import { TxnDrillProvider } from "@/components/txn-drill";
 import { CashFlowCard } from "@/components/spend-insights";
@@ -86,6 +87,7 @@ export function TrendsPage({ snapshot, today, demo = false }: ViewProps) {
             <ReportsView chart={false} byMonth={byMonth} byPeriod={byPeriod} groupOf={Object.fromEntries([...names].map((c) => [c, groupOf(c, snapshot)]))} items={categoryItems(snapshot, today, from)} />
           </div>
         </TxnDrillProvider>
+        <WeekdayView txns={snapshot.transactions} today={today} base={demo ? "/demo" : "/app"} />
         <CashFlowCard months={cashFlow(snapshot, today, monthBuckets(today))} periods={periods ? cashFlow(snapshot, today, periods) : null} />
       </div>
     </>

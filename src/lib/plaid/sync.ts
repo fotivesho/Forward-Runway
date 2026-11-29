@@ -161,8 +161,11 @@ export async function syncBank(supabase: AppSupabaseClient, userId: string, conn
     const renamed = new Map((renames ?? []).map((r) => [String(r.match_key), String((r.value as { to?: string })?.to ?? "")]));
     const ruled = (direction: string, description: string) => ruleFor.get(`${direction}:${cleanName(description) || description.trim().toLowerCase()}`) || null;
 
-    // Transactions, page by page from the last cursor.
-    let cursor = (secret.sync_cursor as string | null) ?? null;
+    // Transactions, page by page from the last cursor. Once per connection, read the full list again
+    // so purchases already saved get the day they were made (not the day they posted).
+    const datesKey = `plaid_purchase_dates:${connectionId}`;
+    const { data: datesDone } = await supabase.from("corrections").select("id").eq("user_id", userId).eq("kind", "preference").eq("match_key", datesKey).maybeSingle();
+    let cursor = datesDone ? ((secret.sync_cursor as string | null) ?? null) : null;
     const seen = cursor ? undefined : new Set<string>();
     let added = 0;
     for (let page = 0; page < 50; page++) {
@@ -232,6 +235,7 @@ export async function syncBank(supabase: AppSupabaseClient, userId: string, conn
     }
 
     await db.from("bank_secrets").update({ sync_cursor: cursor }).eq("connection_id", connectionId).eq("user_id", userId);
+    if (!datesDone) await supabase.from("corrections").upsert({ user_id: userId, kind: "preference", match_key: datesKey, value: { on: true } }, { onConflict: "user_id,kind,match_key" });
     await db
       .from("bank_connections")
       .update({ status: "ok", last_synced_at: now, last_error: null, ...(institutionName ? { institution_name: institutionName } : {}) })

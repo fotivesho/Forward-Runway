@@ -2,12 +2,12 @@
 
 import { createContext, useContext, useEffect, useRef, useState, useTransition } from "react";
 import { CategoryMenu } from "./category-menu";
-import { Repeat, Search, Sparkles } from "lucide-react";
+import { Pencil, Repeat, Search, Sparkles } from "lucide-react";
 import { NewCategoryButton } from "./new-category";
 import { looksLike } from "@/lib/data/match";
-import { deleteRule, deleteTransaction, excludeTransaction, saveRule, saveTxnNote, setTransactionCategory, updateTransactionQuick } from "@/app/app/actions";
+import { deleteRule, deleteTransaction, excludeTransaction, saveMonthEstimate, saveRule, saveTxnNote, setTransactionCategory, updateTransactionQuick } from "@/app/app/actions";
 import { usePathname, useRouter } from "next/navigation";
-import { addDays, addMonths, formatLong, formatShort, type ISODate } from "@/lib/dates";
+import { addDays, addMonths, dayOfWeek, formatLong, formatShort, type ISODate } from "@/lib/dates";
 import { describeSchedule, nextOccurrence, type Account, type OneTimeTransaction, type RecurringRule } from "@/lib/engine";
 import { RuleForm, TransactionForm } from "./entity-forms";
 import { ActionForm, DemoCtx, QuickAction, Submit } from "./form";
@@ -60,6 +60,12 @@ export function TransactionList({
   const [q, setQ] = useState("");
   const [acct, setAcct] = useState<string>("");
   const [range, setRange] = useState<string>("");
+  // Day of the week ("6" = Saturdays); Insights' "Your week" links here with ?day=.
+  const [wd, setWd] = useState<string>("");
+  useEffect(() => {
+    const d = new URLSearchParams(window.location.search).get("day");
+    if (d && /^[0-6]$/.test(d)) setWd(d);
+  }, []);
   const setCat = (c: string | null) => { setCatRaw(c); setPeriod(null); };
   const [open, setOpen] = useState<string | null>(null);
   const [startCat, setStartCat] = useState(false);
@@ -91,7 +97,7 @@ export function TransactionList({
   const chipFrom = r?.from ?? monthStart;
   const totals = new Map<string, number>();
   for (const t of txns) {
-    if (t.direction !== "out" || t.status !== "posted" || t.date < chipFrom || t.date > today || (r && t.date > r.to) || (acct && t.accountId !== acct) || notSpendingTxn(t)) continue;
+    if (t.direction !== "out" || t.status !== "posted" || t.date < chipFrom || t.date > today || (r && t.date > r.to) || (acct && t.accountId !== acct) || (wd && dayOfWeek(t.date) !== Number(wd)) || notSpendingTxn(t)) continue;
     const c = t.category ?? "Other";
     totals.set(c, (totals.get(c) ?? 0) + t.amountCents);
   }
@@ -102,9 +108,10 @@ export function TransactionList({
       (!period || (t.date >= period.start && t.date <= period.end)) &&
       (!r || (t.date >= r.from && t.date <= r.to)) &&
       (!acct || t.accountId === acct) &&
+      (!wd || dayOfWeek(t.date) === Number(wd)) &&
       matches(t),
   );
-  const filtered = !!(period || query || r || acct);
+  const filtered = !!(period || query || r || acct || wd);
   const outTotal = shown.filter((t) => t.direction === "out").reduce((a, t) => a + t.amountCents, 0);
   const inTotal = shown.filter((t) => t.direction === "in").reduce((a, t) => a + t.amountCents, 0);
   const current = open ? (txns.find((t) => t.id === open) ?? null) : null;
@@ -121,9 +128,10 @@ export function TransactionList({
         <span className="sr-only">Search transactions</span>
         <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name, category or amount" className="pill-input min-w-0 flex-1 bg-transparent py-2.5 text-sm text-ink outline-none placeholder:text-faint" />
       </label>
-      <div className="-mt-1 mb-3 flex gap-2">
+      <div className="-mx-1 -mt-1 mb-3 flex gap-2 overflow-x-auto px-1 pb-0.5">
         <FilterSelect label="Account" value={acct} onChange={setAcct} options={[{ value: "", label: "All accounts", icon: "bank" }, ...accounts.filter((a) => !a.archived && txns.some((t) => t.accountId === a.id)).map((a) => ({ value: a.id, label: a.name, icon: accountGlyph(a.kind) }))]} />
         <FilterSelect label="Time" value={range} onChange={(v) => { setRange(v); setPeriod(null); }} options={[{ value: "", label: "Any time", icon: "plan" }, ...Object.entries(ranges).map(([k, v]) => ({ value: k, label: v.label, icon: "plan" }))]} />
+        <FilterSelect label="Day of the week" value={wd} onChange={setWd} options={[{ value: "", label: "Any day", icon: "plan" }, ...[1, 2, 3, 4, 5, 6, 0].map((d) => ({ value: String(d), label: ["Sundays", "Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays"][d]!, icon: "plan" }))]} />
       </div>
       {(
         <div className="-mx-1 mb-3 flex gap-1.5 overflow-x-auto px-1 pb-1" role="group" aria-label="Categories, with totals for the chosen account and time">
@@ -153,7 +161,7 @@ export function TransactionList({
       {filtered && (
         <div className="mb-3 flex items-center justify-between gap-2 rounded-2xl bg-surface-2/70 px-3 py-2" aria-live="polite">
           <span className="min-w-0 text-sm text-muted">
-            <span className="font-semibold text-ink">{[cat, acctName, period?.label ?? r?.label, query && `“${q.trim()}”`].filter(Boolean).join(" · ")}</span>
+            <span className="font-semibold text-ink">{[cat, acctName, period?.label ?? r?.label, wd && ["Sundays", "Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays"][Number(wd)], query && `“${q.trim()}”`].filter(Boolean).join(" · ")}</span>
             {" "}· {shown.length} {shown.length === 1 ? "transaction" : "transactions"}
           </span>
           <span className="flex shrink-0 items-center gap-2">
@@ -162,7 +170,7 @@ export function TransactionList({
               {inTotal > 0 && <> {outTotal > 0 && " "}<Money cents={inTotal} sign tone="in" /></>}
               {outTotal === 0 && inTotal === 0 && <Money cents={0} />}
             </span>
-            <button type="button" onClick={() => { setPeriod(null); setQ(""); setAcct(""); setRange(""); }} className="text-xs font-semibold text-brand">Clear</button>
+            <button type="button" onClick={() => { setPeriod(null); setQ(""); setAcct(""); setRange(""); setWd(""); }} className="text-xs font-semibold text-brand">Clear</button>
           </span>
         </div>
       )}
@@ -590,6 +598,7 @@ function Insights({ txn, h, today, accountName }: { txn: OneTimeTransaction; h: 
         </ul>
       )}
       <HistoryChart bars={h.bars} tone={txn.direction === "in" ? "in" : "out"} selected={sel} onSelect={setSel} />
+      {picked?.kind === "ahead" && h.suggestedCents != null && <NextEstimate txn={txn} h={h} label={picked.title.replace(/, expected$/, "")} />}
       <p className="text-xs text-faint">
         {h.unit === "month" ? "By month. Tap a month to list it." : "Each time it showed up."}
         <Info label="Reading the chart">Every transaction with this name. Solid bars already happened; dashed, shaded bars are what we expect next. Tapping a bar only shows its amount and lists its transactions below: it doesn&apos;t change anything.</Info>
@@ -632,7 +641,7 @@ const chip = (active: boolean) =>
 /** A slim pill-shaped dropdown for filtering. Highlighted when something other than "all" is chosen. */
 function FilterSelect({ label, value, onChange, options }: { label: string; value: string; onChange: (v: string) => void; options: Array<{ value: string; label: string; icon?: string }> }) {
   return (
-    <Dropdown className="flex-1" label={label} value={value} onChange={onChange} options={options} active={!!value} />
+    <Dropdown className="shrink-0" label={label} value={value} onChange={onChange} options={options} active={!!value} />
   );
 }
 
@@ -700,5 +709,72 @@ function TxnNote({ txn }: { txn: OneTimeTransaction }) {
         className="mt-1 block w-full resize-none bg-transparent text-sm leading-relaxed text-ink outline-none placeholder:text-faint"
       />
     </label>
+  );
+}
+
+/**
+ * The expected bar, tapped: our suggestion (from its trend) and, if you know better (that big month
+ * was a one-off), your own number, which is then the one used. One tap goes back to the suggestion.
+ */
+function NextEstimate({ txn, h, label }: { txn: OneTimeTransaction; h: HistoryView; label: string }) {
+  const router = useRouter();
+  const demo = useContext(DemoCtx);
+  const [editing, setEditing] = useState(false);
+  const [own, setOwn] = useState<number | null>(h.ownCents ?? null);
+  const [text, setText] = useState(own != null ? String(Math.round(own / 100)) : String(Math.round((h.suggestedCents ?? 0) / 100)));
+  const [busy, start] = useTransition();
+  const [note, setNote] = useState<string | null>(null);
+  const save = (cents: number | null) =>
+    start(async () => {
+      setOwn(cents);
+      setEditing(false);
+      if (demo) return setNote("Demo: not saved");
+      const r = await saveMonthEstimate(txn.description, cents);
+      if (!r.ok) {
+        setOwn(h.ownCents ?? null);
+        return setNote("Couldn't save that. Try again.");
+      }
+      setNote(null);
+      router.refresh();
+    });
+  const per = h.unit === "month" ? "month" : "next time";
+  return (
+    <div className="fade-up rounded-2xl border border-line bg-surface-2/50 p-3.5">
+      <p className="flex items-center justify-between gap-2 text-sm">
+        <span className="font-semibold text-ink">{h.unit === "month" ? label : `Next time · ${label}`}</span>
+        <span className="font-num text-lg text-display"><Money cents={own ?? h.suggestedCents ?? 0} whole /></span>
+      </p>
+      <p className="mt-1 flex items-center gap-1.5 text-xs text-muted">
+        <Sparkles size={12} className="shrink-0 text-brand" aria-hidden />
+        {own != null ? <>Your estimate. We suggested <Money cents={h.suggestedCents ?? 0} whole /> from its trend.</> : <>Suggested from its trend.</>}
+      </p>
+      {editing ? (
+        <form
+          className="mt-2.5 flex items-center gap-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const v = Math.round(Number(text.replace(/[^0-9.]/g, "")) * 100);
+            if (Number.isFinite(v) && v >= 0) save(v);
+          }}
+        >
+          <label className="flex min-w-0 flex-1 items-center gap-1 rounded-xl border border-line bg-surface px-3 py-2 focus-within:border-brand">
+            <span className="text-muted">$</span>
+            <input autoFocus inputMode="decimal" aria-label={`Your estimate for ${h.unit === "month" ? `the ${per}` : per}`} value={text} onChange={(e) => setText(e.target.value)} className="pill-input min-w-0 flex-1 border-0 bg-transparent p-0 text-sm text-ink shadow-none outline-none ring-0 focus:outline-none focus:ring-0" />
+          </label>
+          <button type="submit" disabled={busy} className="btn btn-primary btn-sm">Save</button>
+          <button type="button" onClick={() => setEditing(false)} className="btn btn-ghost btn-sm">Cancel</button>
+        </form>
+      ) : (
+        <div className="mt-2.5 flex flex-wrap items-center gap-2">
+          <button type="button" onClick={() => setEditing(true)} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink transition hover:border-brand/60">
+            <Pencil size={12} strokeWidth={2.4} aria-hidden /> {own != null ? "Change my estimate" : "Use my own estimate"}
+          </button>
+          {own != null && (
+            <button type="button" disabled={busy} onClick={() => save(null)} className="text-xs font-semibold text-brand">Use the suggestion</button>
+          )}
+          {note && <span className="text-xs text-faint">{note}</span>}
+        </div>
+      )}
+    </div>
   );
 }
