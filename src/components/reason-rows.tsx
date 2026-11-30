@@ -7,7 +7,7 @@ function parse(r: string): Row[] {
   let m = r.match(/^(.+?) \$([\d,]+) · usual for (\w+?)s$/);
   if (m) return [{ cat: m[1]!, name: m[1]!, note: `usual ${m[3]}`, cents: Number(m[2]!.replace(/,/g, "")) * 100 }];
   m = r.match(/^(.+?) \$([\d,]+) · due, usually every (\d+) days$/);
-  if (m) return [{ cat: m[1]!, name: m[1]!, note: `due · every ${m[3]} days`, cents: Number(m[2]!.replace(/,/g, "")) * 100 }];
+  if (m) return [{ cat: m[1]!, name: m[1]!, note: `due · usually every ${m[3]} days`, cents: Number(m[2]!.replace(/,/g, "")) * 100 }];
   m = r.match(/^(.+?) \$([\d,]+) · (.+)$/);
   if (m) return [{ cat: m[1]!, name: m[1]!, note: m[3], cents: Number(m[2]!.replace(/,/g, "")) * 100 }];
   m = r.match(/^Usually: (.+)$/);
@@ -16,7 +16,7 @@ function parse(r: string): Row[] {
     return k ? [{ cat: k[1]!, name: k[1]!, note: "usually", cents: Number(k[2]!.replace(/,/g, "")) * 100 }] : [];
   });
   m = r.match(/^(.+?) likely: last time was (\d+) days ago, usually every (\d+)$/);
-  if (m) return [{ cat: m[1]!, name: `${m[1]} likely`, note: `last ${m[2]} days ago · every ${m[3]}` }];
+  if (m) return [{ cat: m[1]!, name: `${m[1]} likely`, note: `it's been ${m[2]} days · usually every ${m[3]}` }];
   m = r.match(/^(.+?) likely \(about every (\d+) days\)$/);
   if (m) return [{ cat: m[1]!, name: `${m[1]} likely`, note: `about every ${m[2]} days` }];
   return [];
