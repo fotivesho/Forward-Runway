@@ -5,14 +5,14 @@ import { CalendarDays, Landmark, Settings, Sunrise, Wallet, type LucideIcon } fr
 
 const LINKS: Array<{ href: string; label: string; Icon: LucideIcon }> = [
   { href: "/app", label: "Today", Icon: Sunrise },
-  { href: "/app/plan", label: "Plan", Icon: CalendarDays },
   { href: "/app/spend", label: "Money", Icon: Wallet },
+  { href: "/app/plan", label: "Plan", Icon: CalendarDays },
   { href: "/app/accounts", label: "Accounts", Icon: Landmark },
   { href: "/app/settings", label: "Settings", Icon: Settings },
 ];
-/** Where a tab opens: Money opens on what we noticed. */
-const OPENS: Record<string, string> = { "/app/spend": "/app/spend/trends" };
-const MOBILE = ["/app", "/app/plan", "/app/spend", "/app/accounts"];
+/** Where a tab opens (each opens on its first view). */
+const OPENS: Record<string, string> = {};
+const MOBILE = ["/app", "/app/spend", "/app/plan", "/app/accounts"];
 
 export function AppNav({ base = "/app" }: { base?: "/app" | "/demo" }) {
   const path = usePathname();

@@ -28,7 +28,7 @@ import { OtherRow } from "@/components/other-row";
 
 
 /** Spend: what repeats (tiles), cash flow, then every transaction with its category. Edits open in pop-ups. */
-export function SpendView({ snapshot, today, nowIso, demo = false, section = "overview" }: ViewProps & { section?: "overview" | "transactions" | "bills" }) {
+export function SpendView({ snapshot, today, nowIso, demo = false, section = "overview", month: monthParam }: ViewProps & { section?: "overview" | "transactions" | "bills"; month?: string }) {
   const base = demo ? "/demo" : "/app";
   const accountName = (id?: string | null) => snapshot.accounts.find((a) => a.id === id)?.name ?? "—";
   const accounts = snapshot.accounts;
@@ -41,10 +41,23 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
   const txns = [...snapshot.transactions].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0)).slice(0, 2000);
   const transfers = [...snapshot.transfers].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 100);
 
-  const monthEnd = endOfMonth(today);
+  // The month Budget shows: this one, or one you stepped to (up to 12 back, 3 ahead).
+  const pick = /^\d{4}-\d{2}$/.test(monthParam ?? "") ? `${monthParam}-01` : monthStart;
+  const selStart = pick < addMonths(monthStart, -12) ? addMonths(monthStart, -12) : pick > addMonths(monthStart, 3) ? addMonths(monthStart, 3) : pick;
+  const selEnd = endOfMonth(selStart);
+  const isNow = selStart === monthStart;
+  const isFuture = selStart > monthStart;
+  const selBucket = { label: monthTitle(selStart), start: selStart, end: selEnd, current: isNow };
+  const monthKey = (d: string) => d.slice(0, 7);
+  const nav = {
+    prev: selStart > addMonths(monthStart, -12) ? `?month=${monthKey(addMonths(selStart, -1))}` : null,
+    next: selStart < addMonths(monthStart, 3) ? `?month=${monthKey(addMonths(selStart, 1))}` : null,
+    now: isNow ? null : "?",
+  };
+  const monthEnd = selEnd;
   const tile = (r: RecurringRule): RuleTile => {
     const occurrences = ruleOccurrences(r, snapshot.overrides, addDays(today, -7), addDays(today, 60));
-    const inMonth = ruleOccurrences(r, snapshot.overrides, monthStart, monthEnd).filter((o) => o.date >= monthStart && o.date <= monthEnd);
+    const inMonth = ruleOccurrences(r, snapshot.overrides, selStart, monthEnd).filter((o) => o.date >= selStart && o.date <= monthEnd);
     const due = inMonth.find((o) => o.date >= today && !o.posted)?.date ?? null;
     return {
       month: inMonth.length ? { cents: inMonth.reduce((t, o) => t + o.amountCents, 0), paid: !due, due, changed: inMonth.some((o) => o.overridden) } : undefined,
@@ -111,7 +124,10 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
             return { key: b.start, label: b.label, title: `${MONTH_NAMES[Number(b.start.slice(5, 7)) - 1]} ${b.start.slice(0, 4)}`, cents: total, kind, doneCents: kind === "now" ? done : undefined };
           });
           // This month, one source for the card and the rows: the same items the month card adds up.
-          const flow = flowItems(snapshot, today, months[months.length - 1]!, plans);
+          const flow = flowItems(snapshot, today, selBucket, plans);
+          // Another month's budget is built as of that month (a month ahead: from your habits and what's scheduled).
+          const budgetPlan = buildBudget(snapshot, isNow ? today : isFuture ? selStart : selEnd, plans);
+          const everydayBudget = budgetPlan.categories.filter((c) => !c.bill && c.group !== "savings").reduce((t, c) => t + c.budgetCents, 0);
           const billFlow = flow.out.filter((i) => i.kind === "bill");
           const saveFlow = flow.out.filter((i) => i.kind === "savings");
           const byRule = (r: RecurringRule, list: FlowItem[]) =>
@@ -133,7 +149,7 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
           const ruledIn = new Set(snapshot.rules.flatMap((r) => byRule(r, flow.in).map((i) => i.key)));
           const otherIn = flow.in.filter((i) => !ruledIn.has(i.key));
           return (<>
-            <MonthTiles month={monthTitle(today)} items={flowItems(snapshot, today, months[months.length - 1]!, plans)} today={today} usual={{ income: incomeCents, bills: billsOnlyCents, save: saveCents }} limit={dash ? { cents: dash.plan.todayCap.capCents, until: formatShort(dash.plan.allowance.current.end), href: base } : undefined} />
+            <MonthTiles month={monthTitle(selStart)} nav={nav} future={isFuture ? { everydayCents: everydayBudget } : undefined} past={!isNow && !isFuture} items={flow} today={today} usual={{ income: incomeCents, bills: billsOnlyCents, save: saveCents }} limit={dash && isNow ? { cents: dash.plan.todayCap.capCents, until: formatShort(dash.plan.allowance.current.end), href: base } : undefined} />
 
             <Card id="money-in" title={<span className="flex items-center gap-2"><Glyph name="income" size="sm" />Money in</span>} action={<span className="font-num text-lg text-display"><Money cents={flow.in.reduce((t, i) => t + i.cents, 0)} whole /></span>}>
               {incomeTiles.length ? <RecurringTiles layout="rows" tiles={incomeTiles} accounts={accounts} today={today} /> : <p className="text-sm text-muted">No paychecks set up yet. Add one under Bills with + Add, or let us find it once your bank is connected.</p>}
@@ -164,7 +180,7 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
                 <p className="mb-1 flex items-center justify-between text-sm font-semibold text-ink"><span className="flex items-center gap-2"><Glyph name="plan" size="sm" />Planned</span><span className="text-xs font-normal text-faint">repeating everyday buys</span></p>
                 <RecurringTiles layout="rows" tiles={plannedTiles} accounts={accounts} today={today} />
               </div>
-            ) : undefined} plan={buildBudget(snapshot, today, plans)} demo={demo} history={report} items={catItems} /></TxnDrillProvider>
+            ) : undefined} plan={budgetPlan} demo={demo} history={report} items={catItems} /></TxnDrillProvider>
 
             <Card title="Transfers & card payments" action={hasAccounts ? <AddButton what="transfer" accounts={accounts} today={today} /> : undefined}>
               {transfers.length === 0 ? (

@@ -19,7 +19,7 @@ type Which = "income" | "fixed" | "save" | "spent" | "net";
  * The month at a glance: Income, Spent, Net, each one tappable to see exactly what it's made of,
  * so a wrong number (a transfer counted as income) is easy to spot and fix.
  */
-export function MonthTiles({ month, items, today, expectedPerDayCents, calendarHref, limit, usual }: { month: string; items: { in: FlowItem[]; out: FlowItem[] }; today: string; expectedPerDayCents?: number; calendarHref?: string; limit?: { cents: number; until: string; href: string }; usual?: { income: number; bills: number; save?: number } }) {
+export function MonthTiles({ month, items, today, expectedPerDayCents, calendarHref, limit, usual, nav, future, past }: { month: string; items: { in: FlowItem[]; out: FlowItem[] }; today: string; expectedPerDayCents?: number; calendarHref?: string; limit?: { cents: number; until: string; href: string }; usual?: { income: number; bills: number; save?: number }; nav?: { prev: string | null; next: string | null; now: string | null }; future?: { everydayCents: number }; past?: boolean }) {
   const [open, setOpen] = useState<Which | null>(null);
   const [hidden, setHidden] = useState<Set<string>>(new Set());
   const ins = items.in.filter((i) => !hidden.has(i.key));
@@ -35,7 +35,8 @@ export function MonthTiles({ month, items, today, expectedPerDayCents, calendarH
   const saved = sum(saveItems);
   const planned = items.out.filter((i) => !(i.kind === "spending" && i.when === "done") && i.kind !== "bill" && i.kind !== "savings");
   const plans = sum(planned);
-  const everyday = spent + plans;
+  // A month ahead: your everyday budget is what's planned for everyday life (plans are inside it).
+  const everyday = future ? Math.max(future.everydayCents, plans) : spent + plans;
   const net = income - bills - saved - everyday;
   const tiles: Array<{ k: Which; label: string; value: React.ReactNode }> = [
     { k: "income", label: "In", value: <Money cents={income} whole tone="in" /> },
@@ -56,8 +57,13 @@ export function MonthTiles({ month, items, today, expectedPerDayCents, calendarH
             The month as one sum, from what&apos;s happened and what&apos;s still coming. <b>In</b>: what came in, plus paydays still ahead this month. <b>Bills</b>: bills and subscriptions, paid or still due (your one-off changes included). <b>Savings &amp; debt</b>: savings moves and loan payments. <b>Everyday</b>: what you&apos;ve spent so far, plus plans and planned purchases. <b>Left</b>: in − bills − everyday. &ldquo;Usually&rdquo; is a typical month from your repeating items. Moves between your own accounts and card payments aren&apos;t counted. Tap any number to see what it&apos;s made of.
           </Info>
         </span>
-        <span className="text-xs text-faint">this month</span>
+        <span className="flex items-center gap-1">
+          {nav?.now && <a href={nav.now} className="mr-1 rounded-full bg-surface-2 px-2 py-0.5 text-[11px] font-semibold text-brand">This month</a>}
+          {nav?.prev ? <a href={nav.prev} aria-label="Previous month" className="flex h-8 w-8 items-center justify-center rounded-full text-lg text-muted hover:bg-surface-2">‹</a> : <span className="w-8" />}
+          {nav?.next ? <a href={nav.next} aria-label="Next month" className="flex h-8 w-8 items-center justify-center rounded-full text-lg text-muted hover:bg-surface-2">›</a> : <span className="w-8" />}
+        </span>
       </h2>
+      {future && <p className="mt-0.5 text-xs text-faint">Planning ahead: what&apos;s scheduled, plus your everyday budget.</p>}
       <div className="mt-3 flex h-3.5 overflow-hidden rounded-full bg-surface-3" aria-hidden>
         <span className="h-full bg-[#c0714f]" style={{ width: `${(bills / total) * 100}%` }} />
         <span className="h-full bg-[#5b8fd9]" style={{ width: `${(saved / total) * 100}%` }} />
@@ -75,16 +81,17 @@ export function MonthTiles({ month, items, today, expectedPerDayCents, calendarH
                 {t.k === "income" && usual ? <>usually <Money cents={usual.income} whole /></> : null}
                 {t.k === "fixed" ? (usual ? <>usually <Money cents={usual.bills} whole /></> : <><Money cents={paidBills} whole /> paid</>) : null}
                 {t.k === "save" ? (usual?.save != null ? <>usually <Money cents={usual.save} whole /></> : "this month") : null}
-                {t.k === "spent" && plans > 0 ? <><Money cents={plans} whole /> planned</> : null}
-                {t.k === "spent" && plans === 0 ? "so far" : null}
-                {t.k === "net" ? "this month" : null}
+                {t.k === "spent" && future ? "budgeted" : null}
+                {t.k === "spent" && !future && plans > 0 ? <><Money cents={plans} whole /> planned</> : null}
+                {t.k === "spent" && !future && plans === 0 ? (past ? "spent" : "so far") : null}
+                {t.k === "net" ? (future ? "if you keep to it" : past ? "that month" : "this month") : null}
               </span>
             </button>
           </li>
         ))}
       </ul>
       <p className="mt-3 border-t border-line pt-3 text-[13px] leading-relaxed text-muted">
-        {net >= 0 ? <b className="text-brand"><Money cents={net} whole /> to spare this month</b> : <b className="text-danger"><Money cents={-net} whole /> over this month</b>}
+        {net >= 0 ? <b className="text-brand"><Money cents={net} whole /> to spare{future ? "" : past ? " that month" : " this month"}</b> : <b className="text-danger"><Money cents={-net} whole /> over{future ? "" : past ? " that month" : " this month"}</b>}
         {limit && <> · <a href={limit.href} className="whitespace-nowrap font-semibold text-brand">Today <Money cents={limit.cents} whole /> ›</a></>}
       </p>
       {open && (

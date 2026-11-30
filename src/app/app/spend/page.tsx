@@ -4,6 +4,7 @@ import { getAppSession } from "@/lib/data/session";
 
 export const metadata: Metadata = { title: "Money" };
 
-export default async function Page() {
-  return <SpendView {...await getAppSession()} />;
+export default async function Page({ searchParams }: { searchParams: Promise<{ month?: string }> }) {
+  const { month } = await searchParams;
+  return <SpendView {...await getAppSession()} month={month} />;
 }

@@ -5,7 +5,7 @@ Last updated: Nov 30, 2026. The single place for "where are we and what's next".
 ## Where things stand
 
 **Built and live (web, runwaytomorrow.com):** Today (daily limit, streak, Noticed, Coming up),
-Plan (Days, Calendar, What if), Money (Insights, Budget, Activity), Accounts (cards' bills, goals),
+Money (Budget with months to step through, Activity, Insights), Plan (Days, Calendar, What if), Accounts (cards' bills, goals),
 Plaid bank sync, calendar sync, notes, own estimates, weekday views. Checks: unit tests,
 `npm run test:features` (feature contract), `npm run test:e2e` (smoke).
 
