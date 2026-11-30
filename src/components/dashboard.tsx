@@ -11,6 +11,7 @@ import { StaleBanks, UpdatedAgo } from "./freshness";
 import { MorningPrompt } from "./morning-toggle";
 import { noticed } from "@/lib/view/noticed";
 import { tidyLabel } from "@/lib/labels";
+import { ReasonRows } from "@/components/reason-rows";
 import { streak, weekRecap, type DayResult } from "@/lib/view/streak";
 import { useRouter } from "next/navigation";
 import { DemoCtx } from "./form";
@@ -341,11 +342,7 @@ function DayCard({
           <Money cents={sel.capCents} className="font-num text-2xl text-display" /> <span className="text-faint">{sel.date === today || sel.spentCents > 0 ? "left" : "to spend"}</span>
         </span>
       </p>
-      {sel.reasons && sel.reasons.length > 0 && (
-        <ul className="mt-1.5 space-y-0.5">
-          {sel.reasons.map((r) => <li key={r} className="flex items-center gap-1.5 text-xs text-muted"><Sparkles size={12} className="shrink-0 text-brand" aria-hidden />{r}</li>)}
-        </ul>
-      )}
+      <ReasonRows reasons={sel.reasons} className="mt-2" />
       {items.length > 0 && (
         <ul className="mt-2 space-y-1">
           {items.map((it) => (

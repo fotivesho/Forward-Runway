@@ -7,6 +7,7 @@ import { avgDailyCardSpend, buildForecast, everydayCash, HORIZONS } from "@/lib/
 import { addDays, dayOfWeek, diffDays, eachDay, formatShort, formatWeekday, nextBusinessDay, type ISODate } from "@/lib/dates";
 import { notSpendingTxn } from "@/lib/categories";
 import { tidyLabel } from "@/lib/labels";
+import { ReasonRows } from "@/components/reason-rows";
 import { isNeedTxn } from "@/lib/view/day-shape";
 import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
 import { predict, spendModel } from "@/lib/view/patterns";
@@ -437,11 +438,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon }: 
                       <span><Money cents={l.cents} whole className="font-semibold text-brand" /> left</span>
                     </p>
                   )}
-                  {l && l.reasons.some((r) => !/^Usually/.test(r)) && (
-                    <ul className="space-y-0.5">
-                      {l.reasons.filter((r) => !/^Usually/.test(r)).map((r) => <li key={r} className="flex items-center gap-1.5 text-xs text-muted"><Sparkles size={12} className="shrink-0 text-brand" aria-hidden />{r}</li>)}
-                    </ul>
-                  )}
+                  {l && <ReasonRows reasons={l.reasons.filter((r) => !/^Usually/.test(r))} />}
                   {marks === 0 && <p className="text-xs text-muted">Nothing scheduled. Just everyday life.</p>}
                   {plans.length > 0 && (
                     <ul className="space-y-1">
