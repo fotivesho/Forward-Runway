@@ -342,7 +342,7 @@ function DayCard({
           <Money cents={sel.capCents} className="font-num text-2xl text-display" /> <span className="text-faint">{sel.date === today || sel.spentCents > 0 ? "left" : "to spend"}</span>
         </span>
       </p>
-      <ReasonRows reasons={sel.reasons} className="mt-2" />
+      <ReasonRows reasons={sel.reasons} className="mt-2" compact />
       {items.length > 0 && (
         <ul className="mt-2 space-y-1">
           {items.map((it) => (

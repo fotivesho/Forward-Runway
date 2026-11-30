@@ -136,15 +136,21 @@ export function PlanCalendar({
             );
           })}
         </ol>
-        <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-muted">
-          <span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-brand align-middle" />You're good</span>
-          <span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-warn align-middle" />Doable</span>
-          <span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-danger align-middle" />Not yet</span>
-          <span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-info align-middle" />Needs a cost</span>
-          <span><span className="mr-1 rounded bg-brand px-1 text-[9px] font-bold uppercase text-brand-ink">Pay</span>Payday</span>
-          <span><span className="mr-1 rounded bg-out px-1 text-[9px] font-bold uppercase text-surface">Bill</span>Bill due</span>
-          <span><span className="mr-1 rounded bg-warn px-1 text-[9px] font-bold uppercase text-surface">Save</span>From savings</span>
-          <Info label="Calendar key">The small amount under each date is how much you can spend that day on everyday things and still cover every bill, savings transfer and plan. Dots are plans: green fits, amber needs a small change, red doesn&apos;t fit yet.</Info>
+        <p className="mt-2 flex justify-end text-[11px] text-faint">
+          <span className="flex items-center">What the colors mean
+          <Info label="Calendar key">
+            <span className="block">The small amount under each date is how much you can spend that day on everyday things and still cover every bill, savings transfer and plan.</span>
+            <span className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
+              <span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-brand align-middle" />You&apos;re good</span>
+              <span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-warn align-middle" />Doable</span>
+              <span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-danger align-middle" />Not yet</span>
+              <span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-info align-middle" />Needs a cost</span>
+              <span><span className="mr-1 rounded bg-brand px-1 text-[9px] font-bold uppercase text-brand-ink">Pay</span>Payday</span>
+              <span><span className="mr-1 rounded bg-out px-1 text-[9px] font-bold uppercase text-surface">Bill</span>Bill due</span>
+              <span><span className="mr-1 rounded bg-warn px-1 text-[9px] font-bold uppercase text-surface">Save</span>From savings</span>
+            </span>
+          </Info>
+          </span>
         </p>
       </div>
 

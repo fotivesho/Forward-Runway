@@ -106,9 +106,9 @@ export function ForecastView({ snapshot, today }: { snapshot: Snapshot; today: I
 
         <DayByDay f={f} snapshot={snapshot} today={today} realOn={realOn} usualOn={(d) => life.byDay[d] ?? 0} horizon={horizon} setHorizon={setHorizon} lowDate={life.low.date} />
 
-        {(f.issues.length > 0 || f.assumptions.length > 0) && (
-          <p className="px-1 text-xs text-muted">
-            {f.complete ? "Inputs complete" : `${f.issues.filter((i) => i.makesIncomplete).length} input(s) missing or stale`}
+        {!f.complete && (
+          <p className="px-1 text-xs text-warn">
+            {`${f.issues.filter((i) => i.makesIncomplete).length} input(s) missing or stale`}
             <Info label="Assumptions">
               {f.issues.map((i) => i.message).join(" ")} {f.assumptions.join(" ")}
             </Info>

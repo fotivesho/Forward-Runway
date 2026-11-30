@@ -206,7 +206,8 @@ export function AccountsView({
         return (
           <>
             {Math.round(pct)}% of <Money cents={g.targetCents} whole />{g.targetDate ? ` · ${formatShort(g.targetDate)}` : ""}
-            {occ && <span className="block">next <Money cents={occ.amountCents} whole /> {occ.date === addDays(today, 1) ? "tomorrow" : occ.date === today ? "today" : formatShort(occ.date)}{pace && <> · {pace}</>}</span>}
+            {occ && <span className="block">next <Money cents={occ.amountCents} whole /> {occ.date === addDays(today, 1) ? "tomorrow" : occ.date === today ? "today" : formatShort(occ.date)}</span>}
+            {pace && <span className="block font-semibold">{pace}</span>}
           </>
         );
       })(),

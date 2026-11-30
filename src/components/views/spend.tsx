@@ -158,13 +158,13 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
               </Card>
             )}
 
-            {plannedTiles.length > 0 && (
-              <Card id="planned" title={<span className="flex items-center gap-2"><Glyph name="plan" size="sm" />Planned everyday</span>} action={<span className="text-xs text-faint">counted in Everyday</span>}>
-                <RecurringTiles layout="rows" tiles={plannedTiles} accounts={accounts} today={today} />
-              </Card>
-            )}
 
-            <TxnDrillProvider txns={txns} accounts={accounts} today={today}><BudgetView compact plan={buildBudget(snapshot, today, plans)} demo={demo} history={report} items={catItems} /></TxnDrillProvider>
+            <TxnDrillProvider txns={txns} accounts={accounts} today={today}><BudgetView compact extra={plannedTiles.length > 0 ? (
+              <div className="card p-4 sm:p-5">
+                <p className="mb-1 flex items-center justify-between text-sm font-semibold text-ink"><span className="flex items-center gap-2"><Glyph name="plan" size="sm" />Planned</span><span className="text-xs font-normal text-faint">repeating everyday buys</span></p>
+                <RecurringTiles layout="rows" tiles={plannedTiles} accounts={accounts} today={today} />
+              </div>
+            ) : undefined} plan={buildBudget(snapshot, today, plans)} demo={demo} history={report} items={catItems} /></TxnDrillProvider>
 
             <Card title="Transfers & card payments" action={hasAccounts ? <AddButton what="transfer" accounts={accounts} today={today} /> : undefined}>
               {transfers.length === 0 ? (

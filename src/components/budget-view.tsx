@@ -79,6 +79,7 @@ export function BudgetView({
   history,
   items,
   compact = false,
+  extra,
 }: {
   plan: BudgetPlan;
   demo: boolean;
@@ -86,6 +87,8 @@ export function BudgetView({
   history: SpendingReport;
   /** On the Month page: the plan header is replaced by Where it goes, so only the categories show. */
   compact?: boolean;
+  /** Shown inside Everyday, after its categories (planned everyday purchases). */
+  extra?: React.ReactNode;
   items: Record<string, CategoryItem[]>;
 }) {
   const [edit, setEdit] = useState<CategoryBudget | null>(null);
@@ -149,6 +152,7 @@ export function BudgetView({
 
       {!compact && <div className="-mt-3 flex justify-end"><NewCategoryButton /></div>}
 
+      {extra}
       {plan.excluded.length > 0 && (
         <div className="-mt-2 flex flex-wrap items-center gap-2 text-xs text-muted">
           <span className="flex items-center">Not counted<Info label="Not counted">Money in these categories isn&apos;t spending or income anywhere: budgets, Month, limits, trends and your habits leave it out. Good for work expenses (and their reimbursements) or spending from a sinking fund. It still moves your balances, so the forecast stays right. Tap one to count it again.</Info></span>

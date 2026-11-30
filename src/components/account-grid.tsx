@@ -49,7 +49,7 @@ export function AccountGrid({ tiles }: { tiles: AccountTile[] }) {
                   <span className={`block h-1.5 rounded-full ${BAR[t.bar.tone]}`} style={{ width: `${Math.max(2, Math.min(100, t.bar.pct))}%` }} />
                 </span>
               )}
-              <span className={`mt-1 line-clamp-2 text-[11px] leading-snug ${t.warn ? "text-warn" : "text-faint"}`}>{t.sub}</span>
+              <span className={`mt-1 line-clamp-3 text-[11px] leading-snug ${t.warn ? "text-warn" : "text-faint"}`}>{t.sub}</span>
             </button>
           </li>
         ))}

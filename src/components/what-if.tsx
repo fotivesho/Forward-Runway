@@ -299,7 +299,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
         <section className="card p-4 sm:p-5" aria-live="polite" aria-labelledby="wi-a">
           <div className={`rounded-2xl border p-4 ${LOOK[check.verdict].panel}`}>
             <h2 id="wi-a" className={`text-lg font-bold leading-snug ${LOOK[check.verdict].word}`}>{LOOK[check.verdict].icon} {said.title}</h2>
-            <p className={`mt-1 text-sm ${LOOK[check.verdict].word}`}>{said.why}</p>
+            {!note && <p className={`mt-1 text-sm ${LOOK[check.verdict].word}`}>{said.why}</p>}
             <NoteLine note={note} />
             {fix && (
               <button type="button" className="btn btn-primary mt-3 w-full" onClick={fix.go}>

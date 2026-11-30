@@ -47,8 +47,8 @@ const FEATURES = [
   { id: "cal-sync", area: "Plan · Calendar", name: "Sync all", at: "/demo/plan/month", run: has(/Sync all/) },
   { id: "cal-history", area: "Plan · Calendar", name: "How your plans went", at: "/demo/plan/month", run: has(/How your plans went/) },
   { id: "cal-line", area: "Plan · Calendar", name: "Calendars connected line opens Settings", at: "/demo/plan/month", run: async (p) => { await p.locator("main a", { hasText: /calendars? connected|Connect a calendar/ }).first().click(); await p.waitForURL(/settings/); return has(/Calendars/)(p); } },
-  { id: "cal-connect", area: "Settings", name: "Calendars: connected list, connect a link, upload a file", at: "/demo/settings", run: has(/Calendars.*Connect a calendar.*Or upload a calendar file/) },
-  { id: "cal-help", area: "Settings", name: "Where to find the iCal link (Google, Apple, Outlook)", at: "/demo/settings", run: has(/Where do I find the secret iCal address/) },
+  { id: "cal-connect", area: "Settings", name: "Calendars: connected list, connect a link, upload a file", at: "/demo/settings", run: async (p) => { await p.getByText("+ Connect a calendar").first().click(); return has(/Calendars.*Connect a calendar.*Or upload a calendar file/)(p); } },
+  { id: "cal-help", area: "Settings", name: "Where to find the iCal link (Google, Apple, Outlook)", at: "/demo/settings", run: async (p) => { await p.getByText("+ Connect a calendar").first().click(); return has(/Where do I find the secret iCal address/)(p); } },
 
   // ── What if ────────────────────────────────────────────────────────────
   { id: "wi-ask", area: "Plan · What if", name: "What if I spend: amount, plan chips and quick picks", at: "/demo/plan/what-if", run: has(/What if I spend.*Dinner out.*Concert.*Weekend away/) },

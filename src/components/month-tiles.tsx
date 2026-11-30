@@ -37,7 +37,6 @@ export function MonthTiles({ month, items, today, expectedPerDayCents, calendarH
   const plans = sum(planned);
   const everyday = spent + plans;
   const net = income - bills - saved - everyday;
-  const room = income - bills - saved;
   const tiles: Array<{ k: Which; label: string; value: React.ReactNode }> = [
     { k: "income", label: "In", value: <Money cents={income} whole tone="in" /> },
     { k: "fixed", label: "Bills", value: <Money cents={bills} whole /> },
@@ -85,9 +84,8 @@ export function MonthTiles({ month, items, today, expectedPerDayCents, calendarH
         ))}
       </ul>
       <p className="mt-3 border-t border-line pt-3 text-[13px] leading-relaxed text-muted">
-        <Money cents={income} whole /> in − <Money cents={bills} whole /> bills{saved > 0 && <> − <Money cents={saved} whole /> savings &amp; debt</>} leaves <b className="text-ink"><Money cents={room} whole /></b> for everyday life.{" "}
-        {net >= 0 ? <>You&apos;re at <Money cents={everyday} whole />, <b className="text-brand"><Money cents={net} whole /> to spare</b>.</> : <>You&apos;re at <Money cents={everyday} whole />, <b className="text-danger"><Money cents={-net} whole /> over</b>.</>}
-        {limit && <> <a href={limit.href} className="whitespace-nowrap font-semibold text-brand">Today <Money cents={limit.cents} whole /> ›</a></>}
+        {net >= 0 ? <b className="text-brand"><Money cents={net} whole /> to spare this month</b> : <b className="text-danger"><Money cents={-net} whole /> over this month</b>}
+        {limit && <> · <a href={limit.href} className="whitespace-nowrap font-semibold text-brand">Today <Money cents={limit.cents} whole /> ›</a></>}
       </p>
       {open && (
         <Modal open onClose={() => setOpen(null)} icon={open === "income" ? "income" : open === "spent" ? "spend" : open === "fixed" ? "bill" : open === "save" ? "save" : "📊"} title={`${tiles.find((t) => t.k === open)!.label} · ${month}`}

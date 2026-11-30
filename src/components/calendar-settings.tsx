@@ -43,7 +43,9 @@ export function CalendarSettings({ snapshot }: { snapshot: Snapshot }) {
           })}
         </ul>
       )}
-      <p className="mb-2 mt-5 text-sm font-semibold text-ink">Connect a calendar</p>
+      <details className="group mt-4 rounded-2xl border border-line p-3" open={snapshot.calendarSources.length === 0}>
+      <summary className="cursor-pointer list-none text-sm font-semibold text-brand [&::-webkit-details-marker]:hidden">+ Connect a calendar</summary>
+      <div className="mt-3">
       <AddCalendarForm />
       <div className="mt-3">
         <Disclosure summary="Where do I find the secret iCal address?">
@@ -57,6 +59,8 @@ export function CalendarSettings({ snapshot }: { snapshot: Snapshot }) {
       </div>
       <p className="mb-2 mt-5 text-sm font-semibold text-ink">Or upload a calendar file</p>
       <UploadIcsForm />
+      </div>
+      </details>
     </>
   );
 }

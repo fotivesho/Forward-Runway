@@ -90,6 +90,14 @@ export function TransactionList({
     last: { label: "Last month", from: addMonths(monthStart, -1), to: addDays(monthStart, -1) },
     "90": { label: "Last 90 days", from: addDays(today, -89), to: "9999-12-31" },
     year: { label: "This year", from: `${today.slice(0, 4)}-01-01`, to: "9999-12-31" },
+    // Any of the last 12 months.
+    ...Object.fromEntries(
+      Array.from({ length: 12 }, (_, k) => {
+        const m = addMonths(monthStart, -k);
+        const end = addDays(addMonths(m, 1), -1);
+        return [`m:${m.slice(0, 7)}`, { label: new Date(`${m}T12:00:00Z`).toLocaleString("en-US", { month: "long", year: "numeric", timeZone: "UTC" }), from: m, to: end }];
+      }),
+    ),
   };
   const r = range ? ranges[range] : null;
   const acctName = acct ? name(acct) : null;
