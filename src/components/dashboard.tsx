@@ -295,15 +295,22 @@ function DailyCaps({ m, today, past = [], best = 0 }: { m: ReturnType<typeof bui
         })}
       </ol>
       {span > 7 && <p className="mt-2 text-[11px] text-faint">Faded: after payday, a first look that settles as it gets closer. Tap any day.</p>}
-      {past.length >= 3 && (
+      {(
         <div className="mt-3 flex items-center gap-2" aria-label="Your last days">
-          <span className="text-[11px] text-faint">Last {past.length}</span>
+          <span className="text-[11px] text-faint">{past.length >= 3 ? `Last ${past.length}` : "Streak"}</span>
           <ol className="flex flex-1 gap-1">
             {past.map((r) => (
               <li key={r.date} title={`${formatShort(r.date)}: spent ${Math.round(r.spentCents / 100)} of ${Math.round(r.limitCents / 100)}`}
                 className={`flex h-6 flex-1 items-center justify-center rounded-md text-[10px] font-bold ${r.under ? (r.lean ? "bg-warn/20 text-warn" : "bg-brand/15 text-brand") : "bg-out/15 text-out"}`}>
                 {r.under ? "✓" : `+${Math.round((r.spentCents - r.limitCents) / 100)}`}
               </li>
+            ))}
+            {/* Until there's a week of days: today (it counts tomorrow), then the days still to come. */}
+            {past.length < 7 && (
+              <li title="Today: it counts once the day is over" className="flex h-6 flex-1 items-center justify-center rounded-md border border-dashed border-brand/50 text-[9px] font-semibold text-brand">today</li>
+            )}
+            {Array.from({ length: Math.max(0, 6 - past.length) }, (_, k) => (
+              <li key={`e${k}`} aria-hidden className="h-6 flex-1 rounded-md bg-surface-2/70" />
             ))}
           </ol>
           {best >= 5 && <span className="text-[11px] text-faint">best {best}</span>}
