@@ -195,6 +195,7 @@ export function TransactionList({
                         <span className="flex items-center gap-1.5 text-sm font-medium text-ink">
                           <span className="truncate">{t.description}</span>
                           {repeats(t) && <Repeat size={12} strokeWidth={2.6} className="shrink-0 text-brand" aria-label="Repeating" />}
+                          {t.note && <Pencil size={11} strokeWidth={2.4} className="shrink-0 text-faint" aria-label="Has a note"><title>{t.note}</title></Pencil>}
                         </span>
                         <span className="block truncate text-xs text-muted">
                           {t.category ?? "Uncategorized"} · {name(t.accountId)}

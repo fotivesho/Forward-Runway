@@ -39,12 +39,14 @@ const Frame = ({ children }: { children: React.ReactNode }) => (
 export function Story({ d }: { d: LandingData }) {
   const { calendar, priced, tradeoff } = d.story;
   const b = d.budget;
-  const groups = [
-    { k: "Needs", c: b.groups.needs.budgetCents, cls: "bg-info" },
-    { k: "Wants", c: b.groups.wants.budgetCents, cls: "bg-brand" },
-    { k: "Savings", c: b.groups.savings.budgetCents, cls: "bg-warn" },
-  ];
   const life = b.life;
+  // The app's structure, the same for everyone: bills, savings & debt, and everyday life.
+  const debt = b.categories.filter((c) => c.category === "Debt").reduce((t, c) => t + c.budgetCents, 0);
+  const groups = [
+    { k: "Bills", c: Math.max(0, life.billsCents - debt), cls: "bg-out" },
+    { k: "Savings & debt", c: b.groups.savings.budgetCents + debt, cls: "bg-warn" },
+    { k: "Everyday", c: life.everydayCents + life.plansCents + life.setAsideCents, cls: "bg-brand" },
+  ];
   const lifeTotal = Math.max(1, life.billsCents + life.plansCents + life.everydayCents + life.setAsideCents);
   const result = d.results.find((r) => r.actual && r.diffCents! < 0) ?? d.results.find((r) => r.actual);
 

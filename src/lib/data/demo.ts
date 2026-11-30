@@ -122,7 +122,7 @@ export function demoSnapshot(today: ISODate, nowIso: string): Snapshot {
     [4, 25, 4_500, "Salon Verde", "Personal care"],
     [5, 33, 7_480, "The Tap Room", "Dining"],
   ] as const) {
-    transactions.push({ id: `00000000-0000-4000-9300-${String(n).padStart(12, "0")}`, date: daysAgo(ago), amountCents: cents, direction: "out", accountId: ID.visa, description, category, status: "posted", cleared: true, flexible: true });
+    transactions.push({ id: `00000000-0000-4000-9300-${String(n).padStart(12, "0")}`, date: daysAgo(ago), amountCents: cents, direction: "out", accountId: ID.visa, description, category, status: "posted", cleared: true, flexible: true, ...(n === 1 ? { note: "Jordan's birthday dinner, split the wine" } : {}) });
   }
   transactions.push({
     id: "00000000-0000-4000-9000-999999999999",
