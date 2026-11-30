@@ -9,8 +9,8 @@ export default function Page() {
   const s = getDemoSession();
   return (
     <>
-      <PlanTabs base={"/demo"} />
-      <PageHeader title="What if…" subtitle="Thinking about buying something? Enter it here before you buy. You'll see if it fits, what it does to your money, the best day to buy it, and whether debit or credit works better." />
+      <PageHeader title="Plan" subtitle="Thinking about buying something? Enter it here before you buy. You'll see if it fits, what it does to your money, the best day to buy it, and whether debit or credit works better." />
+      <PlanTabs />
       <WhatIf snapshot={s.snapshot} today={s.today} nowIso={s.nowIso} demo />
     </>
   );

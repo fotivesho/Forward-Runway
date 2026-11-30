@@ -2,7 +2,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CalendarDays, Landmark, Settings, Sunrise, Wallet, type LucideIcon } from "lucide-react";
-import { PLAN_SECTIONS } from "./plan-tabs";
 
 const LINKS: Array<{ href: string; label: string; Icon: LucideIcon }> = [
   { href: "/app", label: "Today", Icon: Sunrise },
@@ -10,11 +9,6 @@ const LINKS: Array<{ href: string; label: string; Icon: LucideIcon }> = [
   { href: "/app/spend", label: "Money", Icon: Wallet },
   { href: "/app/accounts", label: "Accounts", Icon: Landmark },
   { href: "/app/settings", label: "Settings", Icon: Settings },
-];
-const MONEY = [
-  { href: "/spend/trends", label: "Insights" },
-  { href: "/spend", label: "Budget" },
-  { href: "/spend/transactions", label: "Activity" },
 ];
 /** Where a tab opens: Money opens on what we noticed. */
 const OPENS: Record<string, string> = { "/app/spend": "/app/spend/trends" };
@@ -24,11 +18,6 @@ export function AppNav({ base = "/app" }: { base?: "/app" | "/demo" }) {
   const path = usePathname();
   const to = (href: string) => base + href.slice(4);
   const active = (href: string) => (href === "/app" ? path === base : path.startsWith(to(href)));
-  const inMoney = path.startsWith(`${base}/spend`);
-  const inPlan = path.startsWith(`${base}/plan`);
-  // The section pills above the tabs: Plan's views, or Money's.
-  const pills = inPlan ? PLAN_SECTIONS : inMoney ? MONEY : null;
-  const rootOf = inPlan ? "/plan" : "/spend";
   return (
     <>
       <nav aria-label="Main" className="hidden lg:block">
@@ -48,25 +37,8 @@ export function AppNav({ base = "/app" }: { base?: "/app" | "/demo" }) {
         </ul>
       </nav>
 
-      {/* Phones: docked to the bottom edge, solid, never blending into the page. In Money, its four
-          sections sit as pills just above the tabs. */}
+      {/* Phones: the four tabs, docked to the bottom edge. A tab's views sit under its page title. */}
       <nav aria-label="Main" className="dock fixed inset-x-0 bottom-0 z-40 border-t border-line pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_-12px_rgba(0,0,0,0.35)] lg:hidden">
-        {pills && (
-          <ul aria-label={inPlan ? "Plan" : "Money"} className="flex gap-1.5 overflow-x-auto border-b border-line px-3 py-2">
-            {pills.map((m) => {
-              const href = base + m.href;
-              const on = m.href === rootOf ? path === href : path.startsWith(href);
-              return (
-                <li key={m.href}>
-                  <Link href={href} aria-current={on ? "page" : undefined}
-                    className={`block whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition ${on ? "bg-brand text-brand-ink" : "bg-surface-2 text-muted hover:text-ink"}`}>
-                    {m.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        )}
         <ul className="mx-auto grid max-w-md grid-cols-4 px-1 pb-1.5 pt-1.5">
           {LINKS.filter((l) => MOBILE.includes(l.href)).map(({ href, label, Icon }) => {
             const on = active(href);

@@ -16,6 +16,7 @@ import { Glyph } from "./icon";
 import { Info } from "./info";
 import { CountUpMoney, Money } from "./privacy";
 import { EmptyState, PageHeader } from "./ui";
+import { PlanTabs } from "./plan-tabs";
 import { buildDashboard } from "@/lib/view/dashboard";
 import { CardRoomView } from "./card-room";
 import { cardRoom } from "@/lib/view/card-room";
@@ -57,6 +58,7 @@ export function ForecastView({ snapshot, today }: { snapshot: Snapshot; today: I
   return (
     <>
       <PageHeader title="Plan" />
+      <PlanTabs />
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
         <section className="card overflow-hidden" aria-labelledby="fc-title">
           <div className="bg-gradient-to-br from-surface-3 to-surface p-4 sm:p-5">

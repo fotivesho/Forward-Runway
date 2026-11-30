@@ -5,6 +5,7 @@ import { EventCard } from "@/components/advisor";
 import { AddPlanButton, PlanProvider, SyncButton } from "@/components/calendar-forms";
 import { CalendarsLine } from "@/components/calendar-settings";
 import { Card, Disclosure, Notice, PageHeader } from "@/components/ui";
+import { PlanTabs } from "@/components/plan-tabs";
 import type { ViewProps } from "./types";
 import { buildDashboard } from "@/lib/view/dashboard";
 import { PlanCalendar, type DayMark } from "@/components/plan-calendar";
@@ -26,6 +27,7 @@ export function CalendarView({ snapshot, today, nowIso, demo = false }: ViewProp
   return (
     <>
       <PageHeader title="Plan" subtitle="Your plans, priced. Tap a day or a plan." action={ics ? <SyncButton label="Sync all" /> : undefined} />
+      <PlanTabs />
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
         <div className="flex flex-col gap-4">
           {m.coverage.incomplete && (

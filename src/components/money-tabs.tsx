@@ -1,31 +1,8 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { ViewTabs } from "./view-tabs";
 
-/** Money's sub-tabs: Insights · Budget · Activity (bills live in Budget). */
-export function MoneyTabs({ base }: { base: "/app" | "/demo" }) {
-  const path = usePathname();
-  const tabs = [
-    { href: `${base}/spend/trends`, label: "Insights" },
-    { href: `${base}/spend`, label: "Budget" },
-    { href: `${base}/spend/transactions`, label: "Activity" },
-  ];
-  return (
-    <nav aria-label="Money" className="mb-4 hidden rounded-xl border border-line bg-surface p-1 lg:flex">
-      {tabs.map((t) => {
-        const active = path === t.href;
-        return (
-          <Link
-            key={t.href}
-            href={t.href}
-            aria-current={active ? "page" : undefined}
-            className={`flex min-h-10 flex-auto items-center justify-center whitespace-nowrap rounded-lg px-1.5 text-[13px] font-medium sm:text-sm transition ${active ? "bg-brand text-brand-ink" : "text-muted hover:text-ink"}`}
-          >
-            {t.label}
-          </Link>
-        );
-      })}
-    </nav>
-  );
+/** Money's sub-tabs: Insights · Budget · Activity (bills live in Budget), under the page title. */
+export function MoneyTabs(_: { base?: "/app" | "/demo" } = {}) {
+  return <ViewTabs label="Money" items={[{ href: "/spend/trends", label: "Insights" }, { href: "/spend", label: "Budget" }, { href: "/spend/transactions", label: "Activity" }]} root="/spend" />;
 }
