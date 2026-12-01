@@ -12,14 +12,14 @@ export function OtherRow({ label, items, sign }: { label: string; items: FlowIte
   const [open, setOpen] = useState(false);
   const total = items.reduce((t, i) => t + i.cents, 0);
   return (
-    <div className="border-t border-line">
-      <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="flex w-full items-center gap-3 py-2.5 text-left">
+    <div className="px-4">
+      <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="flex w-full items-center gap-3 py-3 text-left">
         <Glyph name={sign > 0 ? "income" : "bill"} size="md" />
         <span className="min-w-0 flex-1">
-          <span className="block text-sm font-semibold text-ink">{label}</span>
-          <span className="block text-xs text-faint">{items.length} this month, not set up as repeating</span>
+          <span className="block text-[16px] font-semibold text-ink">{label}</span>
+          <span className="block text-[13px] text-faint">{items.length} not set to repeat</span>
         </span>
-        <Money cents={sign * total} sign tone="auto" whole={total % 100 === 0} className="shrink-0 text-sm font-semibold" />
+        <Money cents={total} whole={total % 100 === 0} className="shrink-0 text-[16px] font-semibold tabular text-ink" />
         <ChevronDown size={14} className={`shrink-0 text-faint transition ${open ? "rotate-180" : ""}`} aria-hidden />
       </button>
       {open && (

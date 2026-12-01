@@ -88,7 +88,7 @@ export function AmountBox({
           aria-label={`${label}: ${Math.round(shown / 100)} dollars, tap to change`}
           disabled={busy}
           onClick={() => { setText(String(Math.round(shown / 100))); setEditing(true); }}
-          className={`flex h-9 min-w-[5.5rem] items-center justify-end rounded-xl border border-line bg-surface-2/60 px-2.5 text-[15px] font-semibold tabular transition hover:border-brand/60 ${tone === "danger" ? "text-danger" : "text-ink"} ${busy ? "opacity-60" : ""}`}
+          className={`-mr-1.5 flex h-9 items-center justify-end rounded-lg px-1.5 text-[16px] font-semibold tabular transition active:bg-surface-2 ${tone === "danger" ? "text-danger" : "text-ink"} ${busy ? "opacity-60" : ""}`}
         >
           <Money cents={shown} whole />
         </button>

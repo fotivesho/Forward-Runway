@@ -60,15 +60,22 @@ export function NewCategoryForm({ onCreated, initialName = "" }: { onCreated: (n
 }
 
 /** "+ New category": a small button that opens the form in a pop-up. */
-export function NewCategoryButton({ className = "", label = "New category" }: { className?: string; label?: string }) {
+export function NewCategoryButton({ className = "", label = "New category", variant = "pill" }: { className?: string; label?: string; /** "row": a list row with a + tile. */ variant?: "pill" | "row" }) {
   const [open, setOpen] = useState(false);
   const [done, setDone] = useState<string | null>(null);
   const router = useRouter();
   return (
     <>
-      <button type="button" onClick={() => { setDone(null); setOpen(true); }} className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-dashed border-brand/60 px-3 py-1.5 text-xs font-semibold text-brand transition hover:bg-brand/10 ${className}`}>
-        <Plus size={13} strokeWidth={2.6} aria-hidden /> {label}
-      </button>
+      {variant === "row" ? (
+        <button type="button" onClick={() => { setDone(null); setOpen(true); }} className={`press flex w-full items-center gap-3 px-4 py-3 text-left ${className}`}>
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand/15 text-brand"><Plus size={18} strokeWidth={2.4} aria-hidden /></span>
+          <span className="text-[15px] font-semibold text-brand">{label}</span>
+        </button>
+      ) : (
+        <button type="button" onClick={() => { setDone(null); setOpen(true); }} className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-dashed border-brand/60 px-3 py-1.5 text-xs font-semibold text-brand transition hover:bg-brand/10 ${className}`}>
+          <Plus size={13} strokeWidth={2.6} aria-hidden /> {label}
+        </button>
+      )}
       {open && (
         <Modal open onClose={() => setOpen(false)} icon="🏷️" title="New category" subtitle="Pick a name, a symbol and a color.">
           {done ? (

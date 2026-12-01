@@ -19,6 +19,7 @@ Plaid bank sync, calendar sync, notes, own estimates, weekday views. Checks: uni
 
 ## Next steps, in order
 
+0. Design pass (in progress): five rules (one hero per screen; colour only for meaning; one row shape; a few words per row; one number style). Done: Budget and its four tap-in screens. Next: Activity, Insights, Plan, Accounts, then Today.
 1. Plaid webhook + sync on open.
 2. New-user walkthrough and fixes. Budget: suggest a savings amount from actual spending (not built yet).
 3. Wednesday setup on the MacBook (below).

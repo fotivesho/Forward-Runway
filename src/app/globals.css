@@ -372,3 +372,24 @@ input[type="date"]::-webkit-date-and-time-value {
 .dock {
   background: var(--color-dock);
 }
+
+/* Lists: one soft surface, rows split by a faint hairline that starts after the icon. */
+.list-group {
+  border-radius: 20px;
+  background: var(--color-surface);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+}
+.list-group > *, .list-group > ul > li { position: relative; }
+.list-group > * + *::before, .list-group > ul > li + li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 64px;
+  right: 0;
+  border-top: 1px solid color-mix(in srgb, var(--color-line) 55%, transparent);
+}
+.list-label { margin: 0 6px 8px; font-size: 13px; font-weight: 600; color: var(--color-faint); }
+/* A row you tap: a soft press. */
+.press { transition: background-color 120ms ease, transform 120ms ease; -webkit-tap-highlight-color: transparent; }
+.press:active { background-color: color-mix(in srgb, var(--color-surface-2) 70%, transparent); }

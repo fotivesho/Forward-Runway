@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import Link from "next/link";
+import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
 import { formatShort } from "@/lib/dates";
 import { setCategoryBudget } from "@/app/app/actions";
 import type { CategoryItem, SpendingReport } from "@/lib/view/budget";
@@ -18,6 +19,14 @@ import type { RecurringSuggestion } from "@/lib/view/recurring";
 import type { Account } from "@/lib/engine";
 import type { ISODate } from "@/lib/dates";
 
+/*
+ * Budget follows five rules: one hero number per screen; colour only for meaning (green good,
+ * red over; category icons keep theirs); one row shape everywhere; a few words per row; one
+ * number style. Budget is a short summary; each part opens its own screen.
+ */
+
+export type MonthNav = { prev: string | null; next: string | null; now: string | null };
+
 export type EverydayRow = {
   category: string;
   budgetCents: number;
@@ -27,10 +36,30 @@ export type EverydayRow = {
   ownGroup?: boolean;
 };
 
-const STRIPE = "repeating-linear-gradient(135deg, #b59be8 0 4px, color-mix(in srgb, #b59be8 30%, transparent) 4px 8px)";
+const ARROW = "flex h-9 w-9 items-center justify-center rounded-full bg-surface-2/80 text-muted transition active:scale-95";
 
-/** The top of Budget: the month, whether every dollar has a job, one bar, and today's limit. */
-export function BudgetHeader({
+/** ‹ November 2026 ›, the same on Budget and every screen inside it. */
+export function MonthBar({ label, nav, align = "center" }: { label: string; nav: MonthNav; align?: "center" | "start" }) {
+  return (
+    <div className={`flex flex-col ${align === "center" ? "items-center" : "items-start"}`}>
+      <div className="flex items-center gap-4">
+        {nav.prev ? <Link href={nav.prev} aria-label="Previous month" className={ARROW}><ChevronLeft size={18} /></Link> : <span className="w-9" />}
+        <span className={`text-[15px] font-semibold text-ink ${align === "center" ? "min-w-32 text-center" : ""}`}>{label}</span>
+        {nav.next ? <Link href={nav.next} aria-label="Next month" className={ARROW}><ChevronRight size={18} /></Link> : <span className="w-9" />}
+      </div>
+      {nav.now && <Link href={nav.now} className="mt-1 text-xs font-semibold text-brand">Back to this month</Link>}
+    </div>
+  );
+}
+
+const Bar = ({ pct, tone = "brand" }: { pct: number; tone?: "brand" | "danger" }) => (
+  <div className="h-1.5 overflow-hidden rounded-full bg-surface-2" aria-hidden>
+    <div className={`h-full rounded-full ${tone === "danger" ? "bg-danger" : "bg-brand"}`} style={{ width: `${Math.min(100, Math.max(0, pct))}%` }} />
+  </div>
+);
+
+/** Budget's hero: whether every dollar has a job, one bar, and today's limit. */
+export function BudgetHero({
   month,
   nav,
   income,
@@ -41,7 +70,7 @@ export function BudgetHeader({
   today,
 }: {
   month: string;
-  nav: { prev: string | null; next: string | null; now: string | null };
+  nav: MonthNav;
   income: number;
   bills: number;
   save: number;
@@ -49,96 +78,141 @@ export function BudgetHeader({
   mode: "now" | "past" | "plan";
   today?: { cents: number; href: string };
 }) {
-  bills += useSectionShift("bills");
-  save += useSectionShift("save");
-  everyday += useSectionShift("everyday");
-  const left = income - bills - save - everyday;
-  const total = Math.max(income, bills + save + everyday, 1);
-  const seg = (c: number, bg: string) => <span className="h-full" style={{ width: `${(Math.max(0, c) / total) * 100}%`, background: bg }} />;
+  const planned = bills + useSectionShift("bills") + save + useSectionShift("save") + everyday + useSectionShift("everyday");
+  const left = income - planned;
+  const balanced = Math.abs(left) < 500;
   return (
-    <section className="card bg-gradient-to-br from-surface-3/60 to-surface p-4 sm:p-5" aria-label="This month">
-      <div className="flex items-center justify-between">
-        {nav.prev ? <a href={nav.prev} aria-label="Previous month" className="flex h-9 w-9 items-center justify-center rounded-full text-xl text-muted hover:bg-surface-2">‹</a> : <span className="w-9" />}
-        <span className="text-center">
-          <span className="block text-[16px] font-semibold text-ink">{month}</span>
-          {nav.now && <a href={nav.now} className="text-[11px] font-semibold text-brand">Back to this month</a>}
-        </span>
-        {nav.next ? <a href={nav.next} aria-label="Next month" className="flex h-9 w-9 items-center justify-center rounded-full text-xl text-muted hover:bg-surface-2">›</a> : <span className="w-9" />}
+    <section aria-label="This month" className="pt-1">
+      <MonthBar label={month} nav={nav} />
+      <div className="mt-4 text-center">
+        <p className={`font-display text-[54px] leading-none ${left < 0 && !balanced ? "text-danger" : "text-display"}`}>
+          {balanced ? "Balanced" : <Money cents={Math.abs(left)} whole />}
+        </p>
+        <p className="mt-2 text-[15px] text-muted">
+          {balanced ? "Every dollar has a job" : left > 0 ? (mode === "past" ? "left over" : "not planned yet") : "over your income"}
+        </p>
       </div>
-      <p className="mt-3 font-num text-[30px] leading-tight">
-        {Math.abs(left) < 500 ? (
-          <span className="text-brand">✓ Balanced</span>
-        ) : left > 0 ? (
-          <span className="text-brand"><Money cents={left} whole /> <span className="font-sans text-[15px] font-medium text-muted">{mode === "past" ? "left over" : "not planned yet"}</span></span>
-        ) : (
-          <span className="text-danger"><Money cents={-left} whole /> <span className="font-sans text-[15px] font-medium text-muted">over your income</span></span>
+      <div className="mx-1 mt-5">
+        <Bar pct={(planned / Math.max(income, planned, 1)) * 100} tone={left < 0 && !balanced ? "danger" : "brand"} />
+      </div>
+      <p className="mt-2.5 text-center text-[13px] text-faint">
+        <Money cents={planned} whole className="font-semibold text-ink" /> of <Money cents={income} whole /> planned
+        {today && (
+          <> · <Link href={today.href} className="font-semibold text-brand">Today&apos;s limit <Money cents={today.cents} whole /> ›</Link></>
         )}
       </p>
-      <p className="text-[13px] text-muted">{Math.abs(left) < 500 ? <>Every dollar of your <Money cents={income} whole className="font-semibold text-ink" /> has a job.</> : <>From <Money cents={income} whole className="font-semibold text-ink" /> coming in.</>}</p>
-      <div className="mt-3 flex h-2.5 overflow-hidden rounded-full bg-surface-3" aria-hidden>
-        {seg(bills, "#d38b6a")}
-        {seg(save, "#7fa8e5")}
-        {seg(everyday, "#d6a136")}
-      </div>
-      <p className="mt-2 flex flex-wrap gap-x-3 text-[11px] text-faint">
-        <span><i className="mr-1 inline-block h-2 w-2 rounded-[3px] bg-[#d38b6a] align-middle" />Bills</span>
-        <span><i className="mr-1 inline-block h-2 w-2 rounded-[3px] bg-[#7fa8e5] align-middle" />Savings &amp; debt</span>
-        <span><i className="mr-1 inline-block h-2 w-2 rounded-[3px] bg-[#d6a136] align-middle" />Everyday</span>
-      </p>
-      {today && (
-        <a href={today.href} className="mt-3 flex items-center justify-between border-t border-line pt-3 text-[13px] text-muted">
-          <span>Today&apos;s limit</span>
-          <span className="font-semibold text-brand"><Money cents={today.cents} whole /> ›</span>
-        </a>
-      )}
     </section>
   );
 }
 
-/** A section of the list: its name and total, then rows. */
-export function BudgetSection({ title, total, icon, action, shift, children }: { title: string; total: number; icon: string; action?: React.ReactNode; /** Moves with amounts changed on screen. */ shift?: BudgetSectionId; children: React.ReactNode }) {
-  const [open, setOpen] = useState(true);
-  const moved = useSectionShift(shift ?? "bills");
-  if (shift) total += moved;
+/** A titled list on one soft surface. */
+export function ListGroup({ label, hint, children }: { label?: string; hint?: string; children: React.ReactNode }) {
   return (
-    <section aria-label={title}>
-      <div className="mb-1.5 flex items-center justify-between px-1">
-        <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-muted">
-          <Glyph name={icon} size="xs" bare />
-          {title}
-          <ChevronDown size={13} className={`transition ${open ? "" : "-rotate-90"}`} aria-hidden />
-        </button>
-        <span className="flex items-center gap-2">
-          {action}
-          <Money cents={total} whole className="text-sm font-semibold text-ink" />
-        </span>
-      </div>
-      {open && <div className="card px-3.5 py-1">{children}</div>}
-    </section>
+    <div>
+      {label && (
+        <p className="list-label flex justify-between gap-2">
+          <span>{label}</span>
+          {hint && <span className="font-medium">{hint}</span>}
+        </p>
+      )}
+      <div className="list-group">{children}</div>
+    </div>
   );
 }
 
-/** "Found: Dinner out ~$44 every week · Review": one slim line that opens the suggestions. */
-export function FoundLine({ suggestions, accounts, today }: { suggestions: RecurringSuggestion[]; accounts: Account[]; today: ISODate }) {
+/** One row of Budget's summary: icon, name, a few words, the amount, ›. */
+export function SummaryRow({ href, icon, name, sub, cents, shift }: { href: string; icon: string; name: string; sub: React.ReactNode; cents: number; shift?: BudgetSectionId }) {
+  const moved = useSectionShift(shift ?? "bills");
+  return (
+    <Link href={href} className="press flex items-center gap-3 px-4 py-3">
+      <Glyph name={icon} size="md" />
+      <span className="min-w-0 flex-1">
+        <span className="block text-[16px] font-semibold text-ink">{name}</span>
+        <span className="block truncate text-[13px] text-faint">{sub}</span>
+      </span>
+      <Money cents={cents + (shift ? moved : 0)} whole className="text-[16px] font-semibold tabular text-ink" />
+      <ChevronRight size={18} className="-mr-1 text-faint/70" aria-hidden />
+    </Link>
+  );
+}
+
+const FREQ: Record<string, string> = { weekly: "weekly", biweekly: "every two weeks", semimonthly: "twice a month", monthly: "monthly" };
+
+/** "Found for you": something in your history that looks like it repeats. */
+export function FoundRow({ suggestions, accounts, today }: { suggestions: RecurringSuggestion[]; accounts: Account[]; today: ISODate }) {
   const [open, setOpen] = useState(false);
   if (!suggestions.length) return null;
   const s = suggestions[0]!;
   return (
-    <>
-      <button type="button" onClick={() => setOpen(true)} className="-mx-3.5 mb-1 flex w-[calc(100%+1.75rem)] items-center justify-between gap-2 border-b border-line bg-warn/10 px-3.5 py-2.5 text-left text-[13px] text-warn first:rounded-t-2xl">
-        <span className="min-w-0 truncate">Found: <b className="font-semibold">{s.name}</b> ~<Money cents={s.amountCents} whole /> {({ weekly: "every week", biweekly: "every two weeks", semimonthly: "twice a month", monthly: "a month" } as Record<string, string>)[s.frequency] ?? ""}{suggestions.length > 1 ? ` · +${suggestions.length - 1} more` : ""}</span>
-        <span className="shrink-0 font-semibold">Review ›</span>
+    <ListGroup label="Found for you">
+      <button type="button" onClick={() => setOpen(true)} className="press flex w-full items-center gap-3 px-4 py-3 text-left">
+        <Glyph name={s.category ?? "bill"} size="md" />
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-[16px] font-semibold text-ink">{s.name}</span>
+          <span className="block truncate text-[13px] text-faint">
+            Looks {FREQ[s.frequency] ?? "repeating"} · ~<Money cents={s.amountCents} whole />
+            {suggestions.length > 1 ? ` · ${suggestions.length - 1} more` : ""}
+          </span>
+        </span>
+        <span className="text-[15px] font-semibold text-brand">Review</span>
+        <ChevronRight size={18} className="-mr-1 text-faint/70" aria-hidden />
       </button>
       <Modal open={open} onClose={() => setOpen(false)} icon="bill" title="Found in your history" subtitle="Things that look like they repeat.">
         <RecurringSuggestions suggestions={suggestions} accounts={accounts} today={today} />
       </Modal>
-    </>
+    </ListGroup>
+  );
+}
+
+/** The top of a screen inside Budget: back, its name, and the same month bar. */
+export function DrillHeader({ back, title, month, nav }: { back: string; title: string; month: string; nav: MonthNav }) {
+  return (
+    <header className="pt-1">
+      <Link href={back} className="-ml-1 inline-flex items-center text-[16px] font-medium text-brand">
+        <ChevronLeft size={20} aria-hidden /> Budget
+      </Link>
+      <h1 data-title={title} className="mt-1 font-display text-[36px] leading-tight text-display">{title}</h1>
+      <div className="mt-2">
+        <MonthBar label={month} nav={nav} align="start" />
+      </div>
+    </header>
+  );
+}
+
+/** One big number for a screen inside Budget, with a few words and an optional bar. */
+export function DrillHero({ cents, caption, of, section }: { cents: number; caption: string; of?: number; section?: BudgetSectionId }) {
+  const moved = useSectionShift(section ?? "bills");
+  const shift = section ? moved : 0;
+  const total = of != null ? of + shift : cents + shift;
+  const over = of != null && cents > total;
+  return (
+    <div>
+      <p className="font-display text-[46px] leading-none text-display"><Money cents={of != null ? cents : total} whole /></p>
+      <p className="mt-2 text-[15px] text-muted">
+        {of != null ? <>{caption} <Money cents={total} whole /></> : caption}
+      </p>
+      {of != null && (
+        <div className="mt-4">
+          <Bar pct={(cents / Math.max(total, 1)) * 100} tone={over ? "danger" : "brand"} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** A row that opens a form: a + tile and a few words. */
+export function AddRow({ label, onClick }: { label: string; onClick: () => void }) {
+  return (
+    <button type="button" onClick={onClick} className="press flex w-full items-center gap-3 px-4 py-3 text-left">
+      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand/15 text-brand"><Plus size={18} strokeWidth={2.4} aria-hidden /></span>
+      <span className="text-[15px] font-semibold text-brand">{label}</span>
+    </button>
   );
 }
 
 /**
- * Everyday: one row per category. Its budget is an amount you type (this month or from it on);
- * the bar shows spent, what's planned inside it, and what's free. Plans with no category sit in Other.
+ * Everyday: one row per category. Its budget is an amount you tap and type (this month or from
+ * it on); the bar shows spent, then what's planned inside it (lighter). Plans with no category sit in Other.
  */
 export function EverydayRows({
   rows,
@@ -161,57 +235,51 @@ export function EverydayRows({
   const grouped = rows.some((r) => r.ownGroup);
   const sections = grouped
     ? GROUPS.filter((g) => g.id !== "savings").map((g) => ({ id: g.id, label: g.label, rows: rows.filter((r) => r.group === g.id) })).filter((g) => g.rows.length)
-    : [{ id: "all", label: "", rows }];
+    : [{ id: "all", label: "By category", rows }];
   const open = rows.find((r) => r.category === openCat);
   return (
-    <>
-      {sections.map((sec) => (
-        <div key={sec.id}>
-          {sec.label && <p className="pb-1 pt-2.5 text-[11px] font-semibold uppercase tracking-wide text-faint">{sec.label}</p>}
-          <ul className="divide-y divide-line">
-            {sec.rows.map((r) => {
-              const planned = r.planned.reduce((t, p) => t + p.cents, 0);
-              const used = r.spentCents + planned;
-              const over = used - r.budgetCents;
-              const scale = Math.max(r.budgetCents, used, 1);
-              const free = Math.max(0, r.budgetCents - used);
-              return (
-                <li key={r.category} className="flex items-center gap-3 py-2.5">
-                  <button type="button" onClick={() => setOpenCat(r.category)} className="flex min-w-0 flex-1 items-center gap-3 text-left">
-                    <Glyph name={r.category} size="md" />
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-semibold text-ink">{r.category}</span>
-                      <span className="relative mt-1.5 block h-1.5 overflow-hidden rounded-full bg-surface-3" aria-hidden>
-                        <span className={`absolute inset-y-0 left-0 ${over > 0 ? "bg-danger/80" : "bg-brand"}`} style={{ width: `${(r.spentCents / scale) * 100}%` }} />
-                        <span className="absolute inset-y-0" style={{ left: `${(r.spentCents / scale) * 100}%`, width: `${(planned / scale) * 100}%`, background: over > 0 ? "repeating-linear-gradient(135deg, var(--color-danger) 0 4px, color-mix(in srgb, var(--color-danger) 30%, transparent) 4px 8px)" : STRIPE }} />
-                      </span>
-                      <span className="mt-1 block truncate text-[11.5px] text-faint">
-                        {planned > 0 && <span className="text-[#9b85d6]">{r.planned.length === 1 ? r.planned[0]!.label : `${r.planned.length} planned`} <Money cents={planned} whole /> · </span>}
-                        {over > 0 ? <span className="text-danger"><Money cents={over} whole /> over</span> : mode === "plan" && r.spentCents === 0 ? <><Money cents={free} whole /> free</> : <span className="text-brand"><Money cents={free} whole /> free</span>}
-                      </span>
+    <div className="space-y-6">
+      {sections.map((sec, k) => (
+        <ListGroup key={sec.id} label={sec.label} hint={k === 0 ? "Tap an amount to change it" : undefined}>
+          {sec.rows.map((r) => {
+            const planned = r.planned.reduce((t, p) => t + p.cents, 0);
+            const used = r.spentCents + planned;
+            const over = used - r.budgetCents;
+            const scale = Math.max(r.budgetCents, used, 1);
+            return (
+              <div key={r.category} className="flex items-center gap-3 px-4 py-3">
+                <button type="button" onClick={() => setOpenCat(r.category)} className="flex min-w-0 flex-1 items-center gap-3 text-left">
+                  <Glyph name={r.category} size="md" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-[16px] font-semibold text-ink">{r.category}</span>
+                    <span className="mt-1.5 flex h-1 overflow-hidden rounded-full bg-surface-2" aria-hidden>
+                      <span className={over > 0 ? "bg-danger" : "bg-brand"} style={{ width: `${(r.spentCents / scale) * 100}%` }} />
+                      <span className={over > 0 ? "bg-danger/40" : "bg-brand/40"} style={{ width: `${(planned / scale) * 100}%` }} />
                     </span>
-                  </button>
-                  <AmountBox
-                    editKey={`cat:${r.category}`}
-                    label={r.category}
-                    month={monthName}
-                    cents={r.budgetCents}
-                    tone={over > 0 ? "danger" : "ink"}
-                    onSave={(c, scope) => setCategoryBudget(r.category, monthKey, c, scope)}
-                  />
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+                    <span className="mt-1 block truncate text-[13px] text-faint">
+                      {planned > 0 && <>{r.planned.length === 1 ? r.planned[0]!.label : `${r.planned.length} planned`} · </>}
+                      {over > 0 ? <span className="text-danger"><Money cents={over} whole /> over</span> : <><Money cents={r.budgetCents - used} whole /> {mode === "past" ? "unspent" : "left"}</>}
+                    </span>
+                  </span>
+                </button>
+                <AmountBox
+                  editKey={`cat:${r.category}`}
+                  label={r.category}
+                  month={monthName}
+                  cents={r.budgetCents}
+                  tone={over > 0 ? "danger" : "ink"}
+                  onSave={(c, scope) => setCategoryBudget(r.category, monthKey, c, scope)}
+                />
+              </div>
+            );
+          })}
+          {k === sections.length - 1 && <NewCategoryButton variant="row" label="Add a category" />}
+        </ListGroup>
       ))}
-      <div className="border-t border-line py-2.5">
-        <NewCategoryButton className="text-sm font-semibold text-brand" label="+ Add a category" />
-      </div>
       {open && (
         <Modal open onClose={() => setOpenCat(null)} icon={open.category} title={open.category} subtitle={<><Money cents={open.spentCents} whole /> spent of <Money cents={open.budgetCents} whole /></>}>
           {open.planned.length > 0 && (
-            <div className="mb-3 rounded-2xl border border-line p-3">
+            <div className="mb-3 rounded-2xl bg-surface-2/60 p-3">
               <p className="mb-1 text-xs font-semibold text-ink">Planned inside it</p>
               <ul className="space-y-1 text-sm">
                 {open.planned.map((p) => (
@@ -223,6 +291,6 @@ export function EverydayRows({
           <CategoryReport cat={open.category} data={history} items={items[open.category] ?? []} />
         </Modal>
       )}
-    </>
+    </div>
   );
 }

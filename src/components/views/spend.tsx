@@ -14,7 +14,7 @@ import { addDays, addMonths, diffDays, endOfMonth, formatShort, startOfMonth } f
 import { predict, spendModel } from "@/lib/view/patterns";
 import { ruleOccurrences, type RecurringRule } from "@/lib/engine";
 import { flowItems, monthBuckets } from "@/lib/view/spend";
-import { BudgetHeader, BudgetSection, EverydayRows, FoundLine, type EverydayRow } from "@/components/budget-screen";
+import { BudgetHero, DrillHeader, DrillHero, EverydayRows, FoundRow, ListGroup, SummaryRow, type EverydayRow } from "@/components/budget-screen";
 import { BudgetEditsProvider, type BudgetLine } from "@/components/budget-edits";
 import { BillsOverview, type BillShare } from "@/components/bills-overview";
 import { monthlyEquivalent } from "@/lib/view/dashboard";
@@ -29,7 +29,11 @@ import { OtherRow } from "@/components/other-row";
 
 
 /** Spend: what repeats (tiles), cash flow, then every transaction with its category. Edits open in pop-ups. */
-export function SpendView({ snapshot, today, nowIso, demo = false, section = "overview", month: monthParam }: ViewProps & { section?: "overview" | "transactions" | "bills"; month?: string }) {
+export type BudgetPart = "income" | "bills" | "save" | "everyday";
+const PARTS: Record<BudgetPart, string> = { income: "Income", bills: "Bills", save: "Savings & debt", everyday: "Everyday" };
+
+export function SpendView({ snapshot, today, nowIso, demo = false, section = "overview", month: monthParam, part: partParam }: ViewProps & { section?: "overview" | "transactions" | "bills"; month?: string; part?: string }) {
+  const part = section === "overview" && partParam && partParam in PARTS ? (partParam as BudgetPart) : null;
   const base = demo ? "/demo" : "/app";
   const accountName = (id?: string | null) => snapshot.accounts.find((a) => a.id === id)?.name ?? "—";
   const accounts = snapshot.accounts;
@@ -93,15 +97,15 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
 
   return (
     <>
-      <PageHeader
+      {!part && <PageHeader
         title="Money"
         subtitle={section === "overview"
-          ? "Your month, line by line: what comes in, your bills, savings and debt, and everyday spending by category. Tap an amount to change it, a name for its details."
+          ? "Your month: whether every dollar has a job, then what comes in, your bills, savings and debt, and everyday spending. Tap one to see inside it and change amounts."
           : section === "bills"
             ? "Everything that repeats (paychecks, rent, subscriptions, savings moves) and transfers between your accounts."
             : "Every purchase and deposit. Search, filter by category, tap one to see its history or change it."}
-      />
-      <MoneyTabs base={demo ? "/demo" : "/app"} />
+      />}
+      {!part && <MoneyTabs base={demo ? "/demo" : "/app"} />}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
         {section === "overview" && (() => {
           // One source for the whole month: what happened and what's still coming (one-off changes included).
@@ -156,36 +160,87 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
             ...saveTiles.map(ruleLine("save")),
             ...shown.map((r) => ({ key: `cat:${r.category}`, section: "everyday" as const, cents: r.budgetCents, used: r.spentCents + r.planned.reduce((u, x) => u + x.cents, 0) })),
           ];
+          // Links keep the month; a part (Bills, Everyday...) opens its own screen.
+          const key = monthKey(selStart);
+          const href = (pt: BudgetPart | null, m: string | null) => {
+            const q = [m && m !== monthKey(monthStart) ? `month=${m}` : "", pt ? `part=${pt}` : ""].filter(Boolean).join("&");
+            return `${base}/spend${q ? `?${q}` : ""}`;
+          };
+          const navFor = (pt: BudgetPart | null) => ({
+            prev: nav.prev ? href(pt, monthKey(addMonths(selStart, -1))) : null,
+            next: nav.next ? href(pt, monthKey(addMonths(selStart, 1))) : null,
+            now: isNow ? null : href(pt, null),
+          });
+          // A few words for each row of the summary.
+          const counted = (tiles: RuleTile[]) => tiles.filter((t) => (t.month?.count ?? 0) > 0);
+          const progress = (tiles: RuleTile[], extra: number, word: string) => {
+            const due = counted(tiles);
+            const done = due.filter((t) => t.month!.paid).length;
+            const all = due.length + extra;
+            if (!all) return "None this month";
+            if (done === all) return <span className="text-brand">✓ All {word}</span>;
+            const next = due.filter((t) => !t.month!.paid && t.month!.due).sort((x, y) => (x.month!.due! < y.month!.due! ? -1 : 1))[0];
+            return done ? `${done} of ${all} ${word}` : next ? `Next ${formatShort(next.month!.due!)}` : `${all} this month`;
+          };
+          const overCats = shown.filter((r) => r.spentCents + r.planned.reduce((u, x) => u + x.cents, 0) > r.budgetCents + 50);
+          const spentTotal = shown.reduce((t, r) => t + r.spentCents, 0);
+          const everydaySub = overCats.length
+            ? <span className="text-danger">{overCats.length} over</span>
+            : mode === "plan" ? `${shown.length} categories` : <><Money cents={Math.max(0, everydayTotal - spentTotal)} whole /> left</>;
+          const drill = part ? { back: href(null, key), title: PARTS[part], month: monthTitle(selStart), nav: navFor(part) } : null;
+          const past = mode === "past";
           return (<BudgetEditsProvider lines={lines}>
-            <BudgetHeader month={monthTitle(selStart)} nav={nav} mode={mode} income={incomeTotal} bills={billsTotal} save={saveTotal} everyday={everydayTotal} today={dash && isNow ? { cents: dash.plan.todayCap.capCents, href: base } : undefined} />
+            {!part && (<>
+              <BudgetHero month={monthTitle(selStart)} nav={navFor(null)} mode={mode} income={incomeTotal} bills={billsTotal} save={saveTotal} everyday={everydayTotal} today={dash && isNow ? { cents: dash.plan.todayCap.capCents, href: base } : undefined} />
+              <ListGroup label={past ? "That month" : "This month"}>
+                <SummaryRow href={href("income", key)} icon="income" name="Income" sub={incomeTiles.length || otherIn.length ? progress(incomeTiles, otherIn.length ? 0 : 0, "in") : "Add a paycheck"} cents={incomeTotal} />
+                <SummaryRow href={href("bills", key)} icon="bill" name="Bills" sub={progress(billTiles, otherBills.length, "paid")} cents={billsTotal} shift="bills" />
+                {(saveTiles.length > 0 || saveFlow.length > 0) && <SummaryRow href={href("save", key)} icon="save" name="Savings & debt" sub={progress(saveTiles, 0, "done")} cents={saveTotal} shift="save" />}
+                <SummaryRow href={href("everyday", key)} icon="Shopping" name="Everyday" sub={everydaySub} cents={everydayTotal} shift="everyday" />
+              </ListGroup>
+              <FoundRow suggestions={suggestions} accounts={accounts} today={today} />
+            </>)}
 
-            <BudgetSection title="Income" icon="income" total={incomeTotal}>
-              {incomeTiles.length ? <RecurringTiles layout="rows" tiles={incomeTiles} accounts={accounts} today={today} /> : <p className="py-3 text-sm text-muted">No paychecks yet. Add one with + Add under Bills, or connect your bank.</p>}
-              {otherIn.length > 0 && <OtherRow label="Other money in" items={otherIn} sign={1} />}
-            </BudgetSection>
+            {part && drill && <DrillHeader {...drill} />}
 
-            <BudgetSection title="Bills" icon="bill" shift="bills" total={billsTotal} action={hasAccounts ? <AddButton what="rule" accounts={accounts} today={today} label="+ Add" /> : undefined}>
-              <FoundLine suggestions={suggestions} accounts={accounts} today={today} />
-              {billTiles.length > 0 ? <RecurringTiles layout="rows" tiles={billTiles} accounts={accounts} today={today} edit={edit} /> : <p className="py-3 text-sm text-muted">No bills yet.</p>}
-              {otherBills.length > 0 && <OtherRow label="Other bills this month" items={otherBills} sign={-1} />}
-            </BudgetSection>
+            {part === "income" && (<>
+              <DrillHero cents={incomeTotal} caption={past ? "came in" : "coming in this month"} />
+              <ListGroup>
+                {incomeTiles.length ? <RecurringTiles layout="rows" tiles={incomeTiles} accounts={accounts} today={today} edit={edit} /> : <p className="px-4 py-3 text-sm text-muted">No paychecks yet. Add one, or connect your bank.</p>}
+                {otherIn.length > 0 && <OtherRow label="Other money in" items={otherIn} sign={1} />}
+                {hasAccounts && <AddButton row what="rule" accounts={accounts} today={today} label="Add a paycheck" />}
+              </ListGroup>
+            </>)}
 
-            {(saveTiles.length > 0 || saveFlow.length > 0) && (
-              <BudgetSection title="Savings & debt" icon="save" shift="save" total={saveTotal}>
-                <RecurringTiles layout="rows" tiles={saveTiles} accounts={accounts} today={today} edit={edit} />
-              </BudgetSection>
-            )}
+            {part === "bills" && (<>
+              <DrillHero cents={billsTotal} section="bills" caption={past ? "in bills" : "in bills this month"} />
+              <ListGroup label="This month" hint="Tap an amount to change it">
+                {billTiles.length > 0 ? <RecurringTiles layout="rows" tiles={billTiles} accounts={accounts} today={today} edit={edit} /> : <p className="px-4 py-3 text-sm text-muted">No bills yet.</p>}
+                {otherBills.length > 0 && <OtherRow label="Other bills" items={otherBills} sign={-1} />}
+                {hasAccounts && <AddButton row what="rule" accounts={accounts} today={today} label="Add a bill" />}
+              </ListGroup>
+              <FoundRow suggestions={suggestions} accounts={accounts} today={today} />
+            </>)}
 
-            <BudgetSection title="Everyday" icon="spend" shift="everyday" total={everydayTotal}>
+            {part === "save" && (<>
+              <DrillHero cents={saveTotal} section="save" caption={past ? "saved and paid down" : "to savings and debt this month"} />
+              <ListGroup label="This month" hint="Tap an amount to change it">
+                {saveTiles.length > 0 ? <RecurringTiles layout="rows" tiles={saveTiles} accounts={accounts} today={today} edit={edit} /> : <p className="px-4 py-3 text-sm text-muted">Nothing set up yet.</p>}
+                {hasAccounts && <AddButton row what="rule" accounts={accounts} today={today} label="Add savings or a loan payment" />}
+              </ListGroup>
+            </>)}
+
+            {part === "everyday" && (<>
+              <DrillHero cents={spentTotal} of={everydayTotal} section="everyday" caption="spent of" />
               <TxnDrillProvider txns={txns} accounts={accounts} today={today}>
                 <EverydayRows rows={shown} monthKey={edit.month} monthName={monthName} mode={mode} history={report} items={catItems} />
               </TxnDrillProvider>
               {plannedTiles.length > 0 && (
-                <Disclosure summary={`Repeating everyday buys · ${plannedTiles.length}`}>
-                  <RecurringTiles layout="rows" tiles={plannedTiles} accounts={accounts} today={today} />
-                </Disclosure>
+                <ListGroup label="Repeating everyday buys">
+                  <RecurringTiles layout="rows" tiles={plannedTiles} accounts={accounts} today={today} edit={edit} />
+                </ListGroup>
               )}
-            </BudgetSection>
+            </>)}
           </BudgetEditsProvider>);
         })()}
 

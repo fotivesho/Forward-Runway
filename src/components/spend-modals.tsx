@@ -47,17 +47,24 @@ export function RecurringTiles({ tiles, accounts, today, layout = "tiles", edit 
   return (
     <>
       {layout === "rows" ? (
-        <ul className="divide-y divide-line">
+        <ul className={edit ? "" : "divide-y divide-line"}>
           {tiles.map(({ rule: r, next, onCard, orphaned, month }) => {
             const isIncome = r.kind === "income";
             const notThisMonth = !!month && month.cents === 0;
             const cents = notThisMonth ? r.amountCents : month?.cents ?? r.amountCents;
             return (
-              <li key={r.id} className="flex items-center gap-2">
-                <button type="button" onClick={() => setOpenId(r.id)} className={`flex min-w-0 flex-1 items-center gap-3 py-2.5 text-left transition hover:bg-surface-2/40 ${r.active === false ? "opacity-60" : ""}`}>
+              <li key={r.id} className={`flex items-center gap-2 ${edit ? "px-4" : ""}`}>
+                <button type="button" onClick={() => setOpenId(r.id)} className={`flex min-w-0 flex-1 items-center gap-3 text-left transition ${edit ? "py-3" : "py-2.5 hover:bg-surface-2/40"} ${r.active === false ? "opacity-60" : ""}`}>
                   <Glyph name={ruleIcon(r)} size="md" />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-semibold text-ink">{r.name}</span>
+                    <span className={`block truncate font-semibold text-ink ${edit ? "text-[16px]" : "text-sm"}`}>{r.name}</span>
+                    {edit ? (
+                      <span className="block truncate text-[13px] text-faint">
+                        {r.active === false ? "Paused" : notThisMonth ? `Next ${next ? formatShort(next) : "—"}` : month?.paid ? <span className="text-brand">✓ {isIncome ? "In" : "Paid"}</span> : month?.due ? `Due ${formatShort(month.due)}` : next ? `Next ${formatShort(next)}` : describeSchedule(r.schedule)}
+                        {!isIncome && (month?.count ?? 0) > 1 && <> · {month!.count}×</>}
+                        {month?.changed && <span className="text-warn"> · changed</span>}
+                      </span>
+                    ) : (
                     <span className="block truncate text-xs text-faint">
                       {r.active === false ? "Paused" : notThisMonth ? `Not this month · next ${next ? formatShort(next) : "—"}` : month?.paid ? <span className="text-brand">✓ {isIncome ? "In" : "Paid"} this month</span> : month?.due ? `Due ${formatShort(month.due)}` : next ? `Next ${formatShort(next)}` : describeSchedule(r.schedule)}
                       {month?.changed && <span className="text-warn"> · changed this month</span>}
@@ -65,9 +72,11 @@ export function RecurringTiles({ tiles, accounts, today, layout = "tiles", edit 
                       {r.isEstimate && " · estimate"}
                       {onCard && " · on card"}
                     </span>
+                    )}
                     {orphaned && <span className="block text-[11px] font-semibold text-warn">Its account is archived, so it isn&apos;t counted. Tap to choose another.</span>}
                   </span>
-                  {!(edit && !isIncome) && <Money cents={isIncome ? cents : -cents} sign tone={notThisMonth ? undefined : "auto"} whole={cents % 100 === 0} className={`shrink-0 text-sm font-semibold ${notThisMonth ? "text-faint" : ""}`} />}
+                  {edit && isIncome && <Money cents={cents} whole={cents % 100 === 0} className="shrink-0 text-[16px] font-semibold tabular text-ink" />}
+                  {!edit && <Money cents={isIncome ? cents : -cents} sign tone={notThisMonth ? undefined : "auto"} whole={cents % 100 === 0} className={`shrink-0 text-sm font-semibold ${notThisMonth ? "text-faint" : ""}`} />}
                 </button>
                 {edit && !isIncome && (
                   <AmountBox
@@ -232,7 +241,7 @@ function prettyName(s: string): string {
 }
 
 /** "+ Add" buttons that open the matching form in a pop-up. */
-export function AddButton({ what, accounts, today, label = "+ Add" }: { what: "rule" | "transaction" | "transfer"; accounts: Account[]; today: ISODate; label?: string }) {
+export function AddButton({ what, accounts, today, label = "+ Add", row = false }: { what: "rule" | "transaction" | "transfer"; accounts: Account[]; today: ISODate; label?: string; /** A list row with a + tile. */ row?: boolean }) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
   const meta = {
@@ -242,9 +251,16 @@ export function AddButton({ what, accounts, today, label = "+ Add" }: { what: "r
   }[what];
   return (
     <>
-      <button type="button" className="btn btn-secondary btn-sm" onClick={() => setOpen(true)}>
-        {label}
-      </button>
+      {row ? (
+        <button type="button" onClick={() => setOpen(true)} className="press flex w-full items-center gap-3 px-4 py-3 text-left">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand/15 text-xl leading-none text-brand" aria-hidden>+</span>
+          <span className="text-[15px] font-semibold text-brand">{label}</span>
+        </button>
+      ) : (
+        <button type="button" className="btn btn-secondary btn-sm" onClick={() => setOpen(true)}>
+          {label}
+        </button>
+      )}
       <Modal open={open} onClose={close} icon={meta.icon} title={meta.title} subtitle={meta.subtitle}>
         {what === "rule" && <RuleForm accounts={accounts} today={today} onDone={close} />}
         {what === "transaction" && <TransactionForm accounts={accounts} today={today} onDone={close} />}
