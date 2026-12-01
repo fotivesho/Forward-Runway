@@ -159,7 +159,7 @@ export function TransactionList({
         </div>
       )}
       {cat && report.length > 0 && (
-        <button type="button" onClick={() => setCatOpen(true)} className="list-group press mb-4 flex w-full items-center gap-3 px-4 py-3 text-left">
+        <button type="button" onClick={() => setCatOpen(true)} className="press mb-4 flex w-full items-center gap-3 rounded-[20px] bg-surface px-4 py-3 text-left shadow-[var(--card-shadow)]">
           <Glyph name={cat} size="md" />
           <span className="min-w-0 flex-1">
             <span className="block text-[16px] font-semibold text-ink">{cat}</span>

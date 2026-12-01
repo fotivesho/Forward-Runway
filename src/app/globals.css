@@ -378,8 +378,10 @@ input[type="date"]::-webkit-date-and-time-value {
   border-radius: 20px;
   background: var(--color-surface);
   box-shadow: var(--card-shadow);
-  overflow: hidden;
 }
+/* Rounded ends without clipping pop-up menus inside. */
+.list-group > :first-child, .list-group > ul:first-child > li:first-child { border-top-left-radius: 20px; border-top-right-radius: 20px; }
+.list-group > :last-child, .list-group > ul:last-child > li:last-child { border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; }
 .list-group > *, .list-group > ul > li { position: relative; }
 .list-group > * + *::before, .list-group > ul > li + li::before {
   content: "";

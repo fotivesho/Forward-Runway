@@ -1,15 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useContext, useState, useTransition } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import type { EventView } from "@/lib/view/dashboard";
+import { PlanEditRow } from "./calendar-forms";
+import { DemoCtx } from "./form";
 import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
 import { formatShort } from "@/lib/dates";
-import { setCategoryBudget } from "@/app/app/actions";
+import { setCategoryBudget, setRuleAmount } from "@/app/app/actions";
 import type { CategoryItem, SpendingReport } from "@/lib/view/budget";
 import { GROUPS } from "@/lib/view/budget";
 import { Glyph } from "@/components/icon";
 import { AmountBox } from "./amount-box";
-import { useEdits, useSectionShift, type BudgetSectionId } from "./budget-edits";
+import { useEdited, useEdits, useSectionShift, type BudgetSectionId } from "./budget-edits";
 import { Modal } from "./modal";
 import { Money } from "./privacy";
 import { CategoryReport } from "./reports-view";
@@ -31,7 +35,8 @@ export type EverydayRow = {
   category: string;
   budgetCents: number;
   spentCents: number;
-  planned: Array<{ label: string; cents: number; date: ISODate }>;
+  /** id: a plan on your calendar; ruleId: a repeating everyday buy. */
+  planned: Array<{ id?: string; ruleId?: string; label: string; cents: number; date: ISODate }>;
   group?: string;
   ownGroup?: boolean;
 };
@@ -221,7 +226,10 @@ export function EverydayRows({
   mode,
   history,
   items,
+  plans = {},
 }: {
+  /** Plans by id, so each one can be opened and changed. */
+  plans?: Record<string, EventView>;
   rows: EverydayRow[];
   monthKey: string;
   monthName: string;
@@ -231,7 +239,11 @@ export function EverydayRows({
 }) {
   const [openCat, setOpenCat] = useState<string | null>(null);
   const edits = useEdits();
-  rows = rows.map((r) => (edits[`cat:${r.category}`] != null ? { ...r, budgetCents: edits[`cat:${r.category}`]! } : r));
+  rows = rows.map((r) => ({
+    ...r,
+    budgetCents: edits[`cat:${r.category}`] ?? r.budgetCents,
+    planned: r.planned.map((p) => (p.ruleId && edits[`rule:${p.ruleId}`] != null ? { ...p, cents: edits[`rule:${p.ruleId}`]! } : p)),
+  }));
   const grouped = rows.some((r) => r.ownGroup);
   const sections = grouped
     ? GROUPS.filter((g) => g.id !== "savings").map((g) => ({ id: g.id, label: g.label, rows: rows.filter((r) => r.group === g.id) })).filter((g) => g.rows.length)
@@ -257,7 +269,7 @@ export function EverydayRows({
                       <span className={over > 0 ? "bg-danger/40" : "bg-brand/40"} style={{ width: `${(planned / scale) * 100}%` }} />
                     </span>
                     <span className="mt-1 block truncate text-[13px] text-faint">
-                      {planned > 0 && <>{r.planned.length === 1 ? r.planned[0]!.label : `${r.planned.length} planned`} · </>}
+                      {planned > 0 && <><Money cents={planned} whole /> planned · </>}
                       {over > 0 ? <span className="text-danger"><Money cents={over} whole /> over</span> : <><Money cents={r.budgetCents - used} whole /> {mode === "past" ? "unspent" : "left"}</>}
                     </span>
                   </span>
@@ -277,20 +289,94 @@ export function EverydayRows({
         </ListGroup>
       ))}
       {open && (
-        <Modal open onClose={() => setOpenCat(null)} icon={open.category} title={open.category} subtitle={<><Money cents={open.spentCents} whole /> spent of <Money cents={open.budgetCents} whole /></>}>
-          {open.planned.length > 0 && (
-            <div className="mb-3 rounded-2xl bg-surface-2/60 p-3">
-              <p className="mb-1 text-xs font-semibold text-ink">Planned inside it</p>
-              <ul className="space-y-1 text-sm">
-                {open.planned.map((p) => (
-                  <li key={p.label + p.date} className="flex justify-between gap-2"><span className="text-muted">{p.label} <span className="text-xs text-faint">· {formatShort(p.date)}</span></span><Money cents={p.cents} whole className="font-semibold text-ink" /></li>
+        <Modal open onClose={() => setOpenCat(null)} icon={open.category} title={open.category} subtitle={monthName}>
+          <div className="space-y-5">
+            <SheetBudget r={open} monthKey={monthKey} monthName={monthName} mode={mode} />
+            {open.planned.length > 0 && (
+              <ListGroup label="Planned inside it" hint={`Total ${"$" + Math.round(open.planned.reduce((t, p) => t + p.cents, 0) / 100).toLocaleString("en-US")}`}>
+                {repeatGroups(open.planned).map((g) => (
+                  <div key={g.ruleId} className="flex items-center gap-3 px-4 py-3">
+                    <Glyph name={open.category} size="md" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[16px] font-semibold text-ink">{g.label}</span>
+                      <span className="block truncate text-[13px] text-faint">{g.dates.length}× in {monthName} · <Money cents={g.cents * g.dates.length} whole /></span>
+                    </span>
+                    <AmountBox editKey={`rule:${g.ruleId}`} label={`${g.label}, each time`} month={monthName} cents={g.cents} onSave={(c, scope) => setRuleAmount(g.ruleId, monthKey, c, scope)} />
+                  </div>
                 ))}
-              </ul>
-            </div>
-          )}
-          <CategoryReport cat={open.category} data={history} items={items[open.category] ?? []} />
+                {open.planned.filter((p) => !p.ruleId).map((p) => (
+                  <PlanEditRow key={(p.id ?? p.label) + p.date} view={p.id ? plans[p.id] : undefined} className="flex items-center gap-3 px-4 py-3">
+                    <Glyph name={open.category} size="md" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[16px] font-semibold text-ink">{p.label}</span>
+                      <span className="block text-[13px] text-faint">{formatShort(p.date)}</span>
+                    </span>
+                    <Money cents={p.cents} whole className="text-[16px] font-semibold tabular text-ink" />
+                    {p.id && plans[p.id] && <ChevronRight size={18} className="-mr-1 text-faint/70" aria-hidden />}
+                  </PlanEditRow>
+                ))}
+              </ListGroup>
+            )}
+            <CategoryReport cat={open.category} data={history} items={items[open.category] ?? []} />
+          </div>
         </Modal>
       )}
     </div>
   );
+}
+
+/** Top of a category's sheet: its budget (change it here), spent and planned, and one tap to fit the plans. */
+function SheetBudget({ r, monthKey, monthName, mode }: { r: EverydayRow; monthKey: string; monthName: string; mode: "now" | "past" | "plan" }) {
+  const router = useRouter();
+  const demo = useContext(DemoCtx);
+  const [, start] = useTransition();
+  const edited = useEdited(`cat:${r.category}`, r.budgetCents);
+  const budget = edited.cents;
+  const planned = r.planned.reduce((t, p) => t + p.cents, 0);
+  const used = r.spentCents + planned;
+  const over = used - budget;
+  const scale = Math.max(budget, used, 1);
+  const fit = () => {
+    edited.set?.(used);
+    if (demo) return;
+    start(async () => {
+      const res = await setCategoryBudget(r.category, monthKey, used, "month");
+      if (res.ok) router.refresh();
+    });
+  };
+  return (
+    <div className="rounded-[20px] bg-surface p-4 shadow-[var(--card-shadow)]">
+      <div className="flex items-center justify-between gap-3">
+        <span className="text-[15px] font-semibold text-ink">Budget for {monthName}</span>
+        <AmountBox editKey={`cat:${r.category}`} label={r.category} month={monthName} cents={budget} tone={over > 0 ? "danger" : "ink"} onSave={(c, scope) => setCategoryBudget(r.category, monthKey, c, scope)} />
+      </div>
+      <span className="mt-3 flex h-1.5 overflow-hidden rounded-full bg-surface-2" aria-hidden>
+        <span className={over > 0 ? "bg-danger" : "bg-brand"} style={{ width: `${(r.spentCents / scale) * 100}%` }} />
+        <span className={over > 0 ? "bg-danger/40" : "bg-brand/40"} style={{ width: `${(planned / scale) * 100}%` }} />
+      </span>
+      <p className="mt-2 text-[13px] text-faint">
+        {mode === "plan" && r.spentCents === 0 ? "Nothing spent yet" : <>Spent <Money cents={r.spentCents} whole className="font-semibold text-ink" /></>}
+        {planned > 0 && <> · Planned <Money cents={planned} whole className="font-semibold text-ink" /></>}
+        {" · "}
+        {over > 0 ? <span className="font-semibold text-danger"><Money cents={over} whole /> over</span> : <><Money cents={-over} whole className="font-semibold text-ink" /> left</>}
+      </p>
+      {over > 0 && planned > 0 && mode !== "past" && (
+        <button type="button" onClick={fit} className="press mt-3 w-full rounded-full bg-brand/15 py-2.5 text-sm font-semibold text-brand">
+          Set {monthName} to <Money cents={used} whole /> to fit what&apos;s planned
+        </button>
+      )}
+    </div>
+  );
+}
+
+/** Repeating everyday buys inside a category, one row each: how often this month, at what amount. */
+function repeatGroups(planned: EverydayRow["planned"]) {
+  const by = new Map<string, { ruleId: string; label: string; cents: number; dates: ISODate[] }>();
+  for (const p of planned) {
+    if (!p.ruleId) continue;
+    const g = by.get(p.ruleId) ?? { ruleId: p.ruleId, label: p.label, cents: p.cents, dates: [] };
+    g.dates.push(p.date);
+    by.set(p.ruleId, g);
+  }
+  return [...by.values()];
 }

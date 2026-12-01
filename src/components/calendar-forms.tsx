@@ -181,6 +181,23 @@ export function EditPlanButton({ view }: { view: EventView }) {
   );
 }
 
+/** A row that opens a plan to change it (a plain row when plans can't be changed here). */
+export function PlanEditRow({ view, className = "", children }: { view?: EventView; className?: string; children: React.ReactNode }) {
+  const ctx = useContext(PlanCtx);
+  const [open, setOpen] = useState(false);
+  if (!ctx || !view) return <div className={className}>{children}</div>;
+  return (
+    <>
+      <button type="button" onClick={() => setOpen(true)} aria-label={`Change ${view.event.title}`} className={`press w-full text-left ${className}`}>
+        {children}
+      </button>
+      <Modal open={open} onClose={() => setOpen(false)} icon="📅" title={view.event.title} subtitle="Change the amount, date or how you'll pay, and see the answer before you save.">
+        <PlanForm {...ctx} view={view} onDone={() => setOpen(false)} />
+      </Modal>
+    </>
+  );
+}
+
 /** Makes plan pop-ups available to every plan card inside. */
 export function PlanProvider({ value, children }: { value: PlanContext; children: React.ReactNode }) {
   return <PlanCtx.Provider value={value}>{children}</PlanCtx.Provider>;

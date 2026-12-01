@@ -1,4 +1,5 @@
 import type { Transfer } from "@/lib/engine/types";
+import { PlanProvider } from "@/components/calendar-forms";
 import { TxnDrillProvider } from "@/components/txn-drill";
 import { QuickAction } from "@/components/form";
 import { Money } from "@/components/privacy";
@@ -138,7 +139,7 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
           const ahead = mode === "past" ? [] : flow.out.filter((i) => i.kind === "plan" && i.when === "coming");
           const cats = budgetPlan.categories.filter((c) => !c.bill && c.group !== "savings");
           const known = new Set(cats.map((c) => c.category));
-          const plannedIn = (cat: string) => ahead.filter((i) => (i.category && known.has(i.category) ? i.category : "Other") === cat).map((i) => ({ label: i.label.replace(/ \(planned\)$/, ""), cents: i.cents, date: i.date }));
+          const plannedIn = (cat: string) => ahead.filter((i) => (i.category && known.has(i.category) ? i.category : "Other") === cat).map((i) => ({ id: i.key.startsWith("p-") ? i.key.slice(2) : undefined, ruleId: i.key.startsWith("r-") ? i.key.slice(2, -11) : undefined, label: i.label.replace(/ \(planned\)$/, ""), cents: i.cents, date: i.date }));
           const rows: EverydayRow[] = cats.map((c) => ({ category: c.category, budgetCents: c.budgetCents, spentCents: c.spentCents, planned: plannedIn(c.category), group: c.group, ownGroup: c.ownGroup }));
           if (!known.has("Other") && plannedIn("Other").length) {
             const pl = plannedIn("Other");
@@ -234,7 +235,13 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
             {part === "everyday" && (<>
               <DrillHero cents={spentTotal} of={everydayTotal} section="everyday" caption="spent of" />
               <TxnDrillProvider txns={txns} accounts={accounts} today={today}>
-                <EverydayRows rows={shown} monthKey={edit.month} monthName={monthName} mode={mode} history={report} items={catItems} />
+                {dash ? (
+                  <PlanProvider value={{ snapshot, today, nextPayday: dash.nextPayday, events: dash.planned, calendarIncomplete: dash.coverage.incomplete }}>
+                    <EverydayRows rows={shown} monthKey={edit.month} monthName={monthName} mode={mode} history={report} items={catItems} plans={Object.fromEntries(dash.allEvents.filter((v) => ahead.some((i) => i.key === `p-${v.event.id}`)).map((v) => [v.event.id, v]))} />
+                  </PlanProvider>
+                ) : (
+                  <EverydayRows rows={shown} monthKey={edit.month} monthName={monthName} mode={mode} history={report} items={catItems} />
+                )}
               </TxnDrillProvider>
               {plannedTiles.length > 0 && (
                 <ListGroup label="Repeating everyday buys">
