@@ -113,7 +113,7 @@ export function AccountsView({
           {a.kind === "credit_card" && <> · closes day {a.statementCloseDay ?? "?"} · due day {a.paymentDueDay ?? "?"}</>}
         </p>
         {!demo && options.length > 0 && (
-          <div className="rounded-xl border border-warn/50 bg-warn/5 p-3 text-sm">
+          <div className="rounded-xl bg-warn/10 p-3 text-sm">
             <p className="font-medium text-ink">
               Same as a bank account?
               <Info label="Replace with a bank account">Swap this hand-entered account for the matching one from your bank. Your paydays, bills, card payments, goals and plans move over to the bank account, and this one is archived, so nothing gets counted twice.</Info>
@@ -205,9 +205,8 @@ export function AccountsView({
         const pace = reach == null ? null : reach >= g.targetCents ? <span className="text-brand">on track</span> : <span className="text-warn"><Money cents={g.targetCents - reach} whole /> short</span>;
         return (
           <>
-            {Math.round(pct)}% of <Money cents={g.targetCents} whole />{g.targetDate ? ` · ${formatShort(g.targetDate)}` : ""}
-            {occ && <span className="block">next <Money cents={occ.amountCents} whole /> {occ.date === addDays(today, 1) ? "tomorrow" : occ.date === today ? "today" : formatShort(occ.date)}</span>}
-            {pace && <span className="block font-semibold">{pace}</span>}
+            {Math.round(pct)}% of <Money cents={g.targetCents} whole />
+            {pace ? <> · <span className="font-semibold">{pace}</span></> : g.targetDate ? ` · by ${formatShort(g.targetDate)}` : occ ? <> · next <Money cents={occ.amountCents} whole /> {formatShort(occ.date)}</> : null}
           </>
         );
       })(),
@@ -229,7 +228,7 @@ export function AccountsView({
       <PageHeader title="Accounts" action={<span className="flex items-center gap-2"><AddInModal label="+ Add" title="Add an account" icon="🏦"><AccountForm accounts={accounts} today={today} /></AddInModal><a href={(demo ? "/demo" : "/app") + "/settings"} aria-label="Settings" className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-muted transition hover:text-ink">⚙︎</a></span>} />
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
         {!bank && !demo && bankSetupMissing && (
-          <section className="card border-warn/50 p-4 text-sm">
+          <section className="rounded-[20px] bg-warn/10 p-4 text-sm">
             <p className="font-semibold text-ink">Bank connections: settings missing <Info>Vercel → Settings → Environment Variables (Production), then redeploy.</Info></p>
             <ul className="mt-1 list-disc pl-5 font-mono text-xs text-ink">{bankSetupMissing.map((m) => <li key={m}>{m}</li>)}</ul>
           </section>
@@ -238,7 +237,7 @@ export function AccountsView({
         <StaleBanks snapshot={snapshot} base={demo ? "/demo" : "/app"} />
 
         {/* The whole picture: what you have vs what you owe */}
-        <section className="card overflow-hidden" aria-label="Net worth">
+        <section className="panel overflow-hidden" aria-label="Net worth">
           <div className="bg-gradient-to-br from-surface-3 to-surface p-4 sm:p-5">
           <h2 className="text-base font-bold text-ink">Net worth <Info label="Net worth">Everything you own minus everything you owe. Add up your cash and savings, then subtract what&apos;s on your credit cards and loans. Watching it grow over time is one of the simplest signs of progress.</Info></h2>
           <p className={`mt-1 font-num text-6xl leading-none tracking-tight tabular ${assets - owed < 0 ? "text-danger" : "text-display"}`}><CountUpMoney cents={assets - owed} whole sign={assets - owed < 0} /></p>

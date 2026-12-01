@@ -28,28 +28,24 @@ export function AccountGrid({ tiles }: { tiles: AccountTile[] }) {
   const cur = tiles.find((t) => t.id === open);
   return (
     <>
-      <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+      <ul className="list-group">
         {tiles.map((t) => (
           <li key={t.id}>
-            <button
-              type="button"
-              onClick={() => setOpen(t.id)}
-              className={`flex h-full w-full flex-col rounded-2xl border bg-surface p-3 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${t.warn ? "border-warn/60" : "border-line"}`}
-            >
-              <span className="flex items-center justify-between gap-1">
-                <Glyph name={t.icon} size="md" />
-                {t.tag && <span className="rounded-full bg-surface-3 px-1.5 py-0.5 text-[10px] font-medium text-muted">{t.tag}</span>}
+            <button type="button" onClick={() => setOpen(t.id)} className="press flex w-full items-center gap-3 px-4 py-3 text-left">
+              <Glyph name={t.icon} size="md" />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[16px] font-semibold text-ink">{t.name}</span>
+                {t.bar && (
+                  <span className="mt-1.5 block h-1 rounded-full bg-surface-2">
+                    <span className={`block h-1 rounded-full ${BAR[t.bar.tone]}`} style={{ width: `${Math.max(2, Math.min(100, t.bar.pct))}%` }} />
+                  </span>
+                )}
+                <span className={`mt-0.5 line-clamp-2 block text-[13px] leading-snug ${t.warn ? "text-warn" : "text-faint"}`}>{t.tag && <span className="font-medium text-muted">{t.tag} · </span>}{t.sub}</span>
               </span>
-              <span className="mt-1 truncate text-sm font-bold text-ink">{t.name}</span>
-              <span className="font-num text-2xl text-display">
+              <span className="shrink-0 text-[16px] font-semibold tabular text-ink">
                 {t.cents == null ? <span className="text-sm text-danger">No balance</span> : <Money cents={t.cents} whole sign={t.cents < 0} />}
               </span>
-              {t.bar && (
-                <span className="mt-1 block h-1.5 rounded-full bg-surface-3">
-                  <span className={`block h-1.5 rounded-full ${BAR[t.bar.tone]}`} style={{ width: `${Math.max(2, Math.min(100, t.bar.pct))}%` }} />
-                </span>
-              )}
-              <span className={`mt-1 line-clamp-3 text-[11px] leading-snug ${t.warn ? "text-warn" : "text-faint"}`}>{t.sub}</span>
+              <span aria-hidden className="-mr-1 text-xl text-faint/70">›</span>
             </button>
           </li>
         ))}
@@ -68,7 +64,7 @@ export function AddInModal({ label, title, icon, children }: { label: string; ti
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" className="btn btn-secondary btn-sm" onClick={() => setOpen(true)}>{label}</button>
+      <button type="button" className="press rounded-full bg-brand/15 px-4 py-2 text-sm font-semibold text-brand" onClick={() => setOpen(true)}>{label}</button>
       <Modal open={open} onClose={() => setOpen(false)} icon={icon} title={title}>
         {children}
       </Modal>
