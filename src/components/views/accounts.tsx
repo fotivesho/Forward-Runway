@@ -1,4 +1,5 @@
 import { StaleBanks, UpdatedAgo } from "@/components/freshness";
+import { ImportStatement } from "@/components/import-statement";
 import { CardBills } from "@/components/card-bills";
 import { AccountForm, BalanceForm, GoalForm, StatementForm } from "@/components/entity-forms";
 import { QuickAction } from "@/components/form";
@@ -121,6 +122,7 @@ export function AccountsView({
             <div className="mt-2"><ReplaceWithBankForm from={a.id} options={options.map((b) => ({ id: b.id, name: b.name }))} /></div>
           </div>
         )}
+        {(a.kind === "credit_card" || a.kind === "checking" || a.kind === "savings") && <ImportStatement accountId={a.id} accountName={a.name} card={a.kind === "credit_card"} />}
         <BalanceForm account={a} today={today} />
         {a.kind === "credit_card" && (
           <section>
