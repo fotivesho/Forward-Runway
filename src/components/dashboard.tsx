@@ -155,9 +155,9 @@ function FoundRepeats({ items }: { items: ReturnType<typeof buildDashboard>["fou
       const r = await addFoundRepeats(keys);
       setMsg(keys.length ? `Added ${r.added}. They're counted ahead in your limits and forecast now.` : "Okay. You'll still find suggestions under Money → Bills.");
     });
-  if (msg) return <p className="card p-4 text-sm text-brand" aria-live="polite">{msg}</p>;
+  if (msg) return <p className="panel p-4 text-sm text-brand" aria-live="polite">{msg}</p>;
   return (
-    <section className="card p-4" aria-labelledby="found-repeats">
+    <section className="panel p-4" aria-labelledby="found-repeats">
       <h2 id="found-repeats" className="flex items-center text-base font-bold text-ink">
         We found what repeats
         <Info label="What repeats">From your bank history: paychecks, rent, bills and subscriptions that come on a rhythm. Add them and they&apos;re counted ahead of time, so your daily limit already makes room for them. Untick anything that isn&apos;t really repeating.</Info>
@@ -202,7 +202,7 @@ function PlanCheckins({ items }: { items: ReturnType<typeof buildDashboard>["che
       setDone((d) => ({ ...d, [r.eventId]: ok === true ? "Thanks: estimates for plans like this will follow it." : ok === false ? "Got it: that charge isn't counted for it." : "Got it: nothing spent." }));
     });
   return (
-    <section className="card p-4" aria-labelledby="checkin-title">
+    <section className="panel p-4" aria-labelledby="checkin-title">
       <h2 id="checkin-title" className="flex items-center text-base font-bold text-ink">
         How did it go?
         <Info label="How did it go?">After a plan, we look for the charge that was probably it. Confirming teaches the app what plans like this really cost you, so the next estimate is closer.</Info>
@@ -211,7 +211,7 @@ function PlanCheckins({ items }: { items: ReturnType<typeof buildDashboard>["che
         {items.map((r) => {
           const over = (r.diffCents ?? 0) > 0;
           return (
-            <li key={r.eventId} className="rounded-2xl bg-surface-2/60 p-3">
+            <li key={r.eventId} className="border-t border-line/50 pt-3 first:border-0 first:pt-0">
               <p className="flex items-baseline justify-between gap-2 text-sm">
                 <span className="min-w-0 truncate font-semibold text-ink">{r.title}</span>
                 <span className="shrink-0 text-xs text-faint">{formatShort(r.date)}</span>
@@ -259,9 +259,9 @@ function DailyCaps({ m, today, past = [], best = 0 }: { m: ReturnType<typeof bui
   const planById = new Map(m.allEvents.map((v) => [v.event.id, v]));
   const cols = Math.min(7, Math.max(visible.length, 4));
   return (
-    <section className="card p-4 sm:p-5" aria-labelledby="caps-title">
+    <section className="panel p-4 sm:p-5" aria-labelledby="caps-title">
       <div className="mb-3 flex items-center justify-between gap-2">
-        <h2 id="caps-title" className="text-base font-bold text-ink">Daily limits<Info label="Daily limits">A reasonable most to spend each day until payday. It starts from what you have left after bills and savings, adds room on days with a plan (blue dot), and follows your habits: busier weekdays and payday get more, quiet days less, and a trip that&apos;s due (like groceries, when it&apos;s been a while) gets room on the day it&apos;s likely (small spark). Spend less one day and the rest rolls into the days ahead.</Info></h2>
+        <h2 id="caps-title" className="text-base font-bold text-ink">Daily limits<Info label="Daily limits">A reasonable most to spend each day until payday. It starts from what you have left after bills and savings, adds room on days with a plan (blue dot), and follows your habits: busier weekdays and payday get more, quiet days less, and a trip that&apos;s due (like groceries, when it&apos;s been a while) gets room on the day it&apos;s likely (small spark). Spend less one day and the rest rolls into the days ahead. Under each day, a blue dot is a plan and a gold dot a lean day. Faded days come after payday and settle closer to the day.</Info></h2>
         {days.length > 7 && (
           <div role="group" aria-label="How far ahead" className="flex rounded-full border border-line p-0.5">
             {([7, 30, 90] as const).map((n) => (
@@ -299,11 +299,6 @@ function DailyCaps({ m, today, past = [], best = 0 }: { m: ReturnType<typeof bui
           );
         })}
       </ol>
-      <p className="mt-2 flex flex-wrap gap-x-3 text-[11px] text-faint">
-        <span><i className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-info align-middle" />plan</span>
-        <span><i className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-warn align-middle" />lean day</span>
-        <span>faded: after payday, settles closer to the day</span>
-      </p>
       {(
         <div className="mt-3 flex items-center gap-2" aria-label="Your last days">
           <span className="text-[11px] text-faint">{past.length >= 3 ? `Last ${past.length}` : "Streak"}</span>
@@ -351,7 +346,7 @@ function DayCard({
     ...(fday?.items ?? []).map((it) => ({ id: it.id, glyph: it.cashEffectCents > 0 ? "income" : (it.category ?? "spend"), label: it.label, cents: it.cashEffectCents })),
   ];
   return (
-    <div className="mt-3 rounded-2xl bg-surface-2/50 p-3.5" aria-live="polite">
+    <div className="mt-4 border-t border-line/50 pt-3.5" aria-live="polite">
       <p className="flex items-baseline justify-between gap-2">
         <span className="text-sm font-bold text-ink">{sel.date === today ? "Today" : `${formatWeekday(sel.date)} ${formatShort(sel.date)}`}</span>
         <span className="text-sm">
@@ -364,7 +359,7 @@ function DayCard({
           {items.map((it) => (
             <li key={it.id} className="flex items-start justify-between gap-3 text-sm">
               <span className="flex min-w-0 items-start gap-2 text-muted"><Glyph name={it.glyph} size="xs" /><span className="[overflow-wrap:anywhere]">{tidyLabel(it.label)}</span></span>
-              <Money cents={it.cents} sign tone="auto" className="shrink-0 whitespace-nowrap tabular" />
+              <Money cents={it.cents} sign whole tone={it.cents > 0 ? "in" : undefined} className={`shrink-0 whitespace-nowrap tabular ${it.cents > 0 ? "" : "text-ink"}`} />
             </li>
           ))}
         </ul>
@@ -395,7 +390,7 @@ function ComingUpList({ m, today, plans = [], accounts = [] }: { m: ReturnType<t
         <span className="block text-sm font-semibold leading-snug text-ink">{it.label}</span>
         <span className="block text-[11px] text-faint">{it.date === today ? "Today" : it.date === addDays(today, 1) ? "Tomorrow" : `${formatWeekday(it.date)} ${formatShort(it.date)}`}</span>
       </span>
-      <Money cents={amount(it)} whole sign tone="auto" className="text-sm font-bold tabular" />
+      <Money cents={amount(it)} whole sign tone={amount(it) > 0 ? "in" : undefined} className={`text-sm font-bold tabular ${amount(it) > 0 ? "" : "text-ink"}`} />
     </li>
   );
   // Plans and bills together, in date order: the week ahead, then the rest folded under Later.
@@ -536,7 +531,7 @@ function WeekRecap({ snapshot, today, m, win }: { snapshot: Snapshot; today: ISO
   const kept = w.limitCents - w.spentCents;
   const order = ["M", "T", "W", "T", "F", "S", "S"];
   return (
-    <section className="card p-5" aria-labelledby="week-title">
+    <section className="panel p-5" aria-labelledby="week-title">
       <div className="flex items-baseline justify-between">
         <h2 id="week-title" className="text-[15px] font-semibold text-ink">Your week</h2>
         <span className="text-xs text-faint">{formatShort(w.from)} – {formatShort(today)}</span>

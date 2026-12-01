@@ -172,7 +172,7 @@ export function EventCard({ view, compact = false, dateLabel }: { view: EventVie
               {dateLabel ?? formatShort(event.date)} · <span className={`font-semibold ${tone}`}>{needs ? "Needs a cost" : verdictLabel || "Plan"}</span>
             </span>
           </span>
-          {!needs && cents > 0 && <Money cents={-cents} whole sign tone="auto" className="text-sm font-bold tabular" />}
+          {!needs && cents > 0 && <Money cents={-cents} whole sign className="text-sm font-bold tabular text-ink" />}
         </button>
       ) : (
       <button

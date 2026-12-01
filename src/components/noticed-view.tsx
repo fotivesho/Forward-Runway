@@ -184,7 +184,7 @@ export function NoticedLine({ items, base }: { items: Noticed[]; base: string })
   const lead = items[0];
   if (!lead) return null;
   return (
-    <Link href={base + "/spend/trends"} className={`card flex items-center gap-3 border p-3 transition hover:bg-surface-2/60 ${RING[lead.tone]}`}>
+    <Link href={base + "/spend/trends"} className={`press flex items-center gap-3 rounded-[20px] p-3 ${lead.tone === "warn" ? "bg-warn/10" : lead.tone === "good" ? "bg-brand/10" : "bg-surface"}`}>
       <Glyph name={lead.icon} size="sm" />
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-faint"><Sparkles size={11} aria-hidden /> Noticed{items.length > 1 ? ` · ${items.length - 1} more` : ""}</span>
