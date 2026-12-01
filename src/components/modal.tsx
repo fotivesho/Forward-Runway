@@ -35,6 +35,24 @@ export function Modal({
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const panel = useRef<HTMLDivElement>(null);
+  // While a pop-up is open, the page behind it stays still: only the pop-up scrolls.
+  useEffect(() => {
+    if (!open) return;
+    const html = document.documentElement;
+    const y = window.scrollY;
+    const prev = { overflow: html.style.overflow, position: document.body.style.position, top: document.body.style.top, width: document.body.style.width };
+    html.style.overflow = "hidden";
+    document.body.style.position = "fixed";
+    document.body.style.top = `-${y}px`;
+    document.body.style.width = "100%";
+    return () => {
+      html.style.overflow = prev.overflow;
+      document.body.style.position = prev.position;
+      document.body.style.top = prev.top;
+      document.body.style.width = prev.width;
+      window.scrollTo(0, y);
+    };
+  }, [open]);
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
@@ -144,7 +162,7 @@ export function Modal({
               </button>
             </div>
           </div>
-          <div ref={body} className="overflow-y-auto overscroll-contain px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-2">{children}</div>
+          <div ref={body} className="min-h-0 flex-1 overflow-y-auto overscroll-contain [-webkit-overflow-scrolling:touch] px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-2">{children}</div>
         </div>
       )}
     </dialog>

@@ -19,7 +19,7 @@ type Which = "income" | "fixed" | "save" | "spent" | "net";
  * The month at a glance: Income, Spent, Net, each one tappable to see exactly what it's made of,
  * so a wrong number (a transfer counted as income) is easy to spot and fix.
  */
-export function MonthTiles({ month, items, today, expectedPerDayCents, calendarHref, limit, usual, nav, future, past }: { month: string; items: { in: FlowItem[]; out: FlowItem[] }; today: string; expectedPerDayCents?: number; calendarHref?: string; limit?: { cents: number; until: string; href: string }; usual?: { income: number; bills: number; save?: number }; nav?: { prev: string | null; next: string | null; now: string | null }; future?: { everydayCents: number }; past?: boolean }) {
+export function MonthTiles({ month, items, today, expectedPerDayCents, calendarHref, limit, usual, nav, future, past, budgets }: { month: string; items: { in: FlowItem[]; out: FlowItem[] }; today: string; expectedPerDayCents?: number; calendarHref?: string; limit?: { cents: number; until: string; href: string }; usual?: { income: number; bills: number; save?: number }; nav?: { prev: string | null; next: string | null; now: string | null }; future?: { everydayCents: number }; past?: boolean; budgets?: Array<{ category: string; budgetCents: number; spentCents: number }> }) {
   const [open, setOpen] = useState<Which | null>(null);
   const [hidden, setHidden] = useState<Set<string>>(new Set());
   const ins = items.in.filter((i) => !hidden.has(i.key));
@@ -98,12 +98,14 @@ export function MonthTiles({ month, items, today, expectedPerDayCents, calendarH
         <Modal open onClose={() => setOpen(null)} icon={open === "income" ? "income" : open === "spent" ? "spend" : open === "fixed" ? "bill" : open === "save" ? "save" : "📊"} title={`${tiles.find((t) => t.k === open)!.label} · ${month}`}
           subtitle={<span className="font-num text-2xl text-display">{tiles.find((t) => t.k === open)!.value}</span>}>
           {open === "income" && <IncomeList items={ins} onHide={(k) => setHidden((h) => new Set(h).add(k))} />}
-          {open === "spent" && (
+          {open === "spent" && (budgets && budgets.length > 0 ? (
+            <CategoryBudgets budgets={budgets} spent={spending} planned={planned} mode={future ? "plan" : past ? "past" : "now"} />
+          ) : (
             <div className="space-y-3">
               <SpentList items={spending} />
               {planned.length > 0 && <Group title="Planned" items={planned}>{(i) => <Row key={i.key} i={i} sign={-1} />}</Group>}
             </div>
-          )}
+          ))}
           {open === "fixed" && (
             <div className="space-y-3">
               <Group title="Paid" items={fixedItems.filter((i) => i.when === "done")}>{(i) => <Row key={i.key} i={i} sign={-1} />}</Group>
@@ -345,6 +347,77 @@ function WhereItGoes({ income, out, today, expectedPerDayCents, calendarHref, li
         {perDay <= 0 ? "Nothing to spare today." : gap < 500 ? "Right around a usual day." : ok ? <>On track: about <Money cents={gap} whole /> more than a usual day.</> : <>Tight: about <Money cents={gap} whole /> less than a usual day.</>}
       </p>
       {limit && <a href={limit.href} className="mt-1 block text-xs font-semibold text-brand">Every day to {limit.until} ›</a>}
+    </div>
+  );
+}
+
+/**
+ * Everyday by category, the way a budget reads: each category's budget against what's spent
+ * (this month or a past one), or, planning a month ahead, what each one is budgeted with the plans
+ * and planned buys already inside it. Tap a category for what's in it.
+ */
+function CategoryBudgets({ budgets, spent, planned, mode }: { budgets: Array<{ category: string; budgetCents: number; spentCents: number }>; spent: FlowItem[]; planned: FlowItem[]; mode: "now" | "past" | "plan" }) {
+  const items = mode === "plan" ? planned : spent;
+  const by = new Map<string, FlowItem[]>();
+  for (const i of items) by.set(i.category ?? "Other", [...(by.get(i.category ?? "Other") ?? []), i]);
+  const names = [...new Set([...budgets.map((b) => b.category), ...by.keys()])];
+  const rows = names
+    .map((c) => {
+      const b = budgets.find((x) => x.category === c);
+      const list = by.get(c) ?? [];
+      const inside = sum(list);
+      return { c, list, budget: Math.max(b?.budgetCents ?? 0, mode === "plan" ? inside : 0), used: mode === "plan" ? inside : (b?.spentCents ?? inside) };
+    })
+    .filter((r) => r.budget > 0 || r.used > 0)
+    .sort((a, b) => b.budget - a.budget || b.used - a.used);
+  const totalBudget = rows.reduce((t, r) => t + r.budget, 0);
+  const totalUsed = rows.reduce((t, r) => t + r.used, 0);
+  const tick = mode === "now" ? new Date().getDate() / new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0).getDate() : null;
+  return (
+    <div className="space-y-2">
+      <p className="flex justify-between text-xs text-muted">
+        {mode === "plan" ? (
+          <><span>Budgeted by category</span><span><Money cents={totalUsed} whole /> already planned</span></>
+        ) : (
+          <><span>Spent of budget</span><span><Money cents={totalUsed} whole /> of <Money cents={totalBudget} whole /></span></>
+        )}
+      </p>
+      <ul className="divide-y divide-line rounded-2xl border border-line">
+        {rows.map((r) => {
+          const over = mode !== "plan" && r.used > r.budget;
+          const pct = r.budget ? Math.min(100, (r.used / r.budget) * 100) : 100;
+          return (
+            <li key={r.c}>
+              <details className="group">
+                <summary className="flex cursor-pointer list-none items-center gap-3 px-3 py-2.5 [&::-webkit-details-marker]:hidden">
+                  <Glyph name={r.c} size="sm" />
+                  <span className="min-w-0 flex-1">
+                    <span className="flex items-baseline justify-between gap-2 text-sm">
+                      <span className="truncate font-medium text-ink">{r.c}</span>
+                      {mode === "plan" ? (
+                        <span className="shrink-0"><Money cents={r.budget} whole className="font-semibold text-ink" /></span>
+                      ) : (
+                        <span className="shrink-0 tabular"><Money cents={r.used} whole className={`font-semibold ${over ? "text-danger" : "text-ink"}`} /> <span className="text-xs text-faint">of <Money cents={r.budget} whole /></span></span>
+                      )}
+                    </span>
+                    <span className="relative mt-1.5 block h-1.5 overflow-hidden rounded-full bg-surface-3">
+                      <span className={`absolute inset-y-0 left-0 rounded-full ${mode === "plan" ? "bg-info/70" : over ? "bg-danger/80" : "bg-brand"}`} style={{ width: `${pct}%` }} />
+                      {tick != null && r.budget > 0 && <span className="absolute -top-0.5 bottom-[-2px] border-l border-ink/40" style={{ left: `${tick * 100}%` }} />}
+                    </span>
+                    <span className="mt-1 block text-[11px] text-faint">
+                      {mode === "plan"
+                        ? r.used > 0 ? <>includes <Money cents={r.used} whole /> planned · {r.list.length} {r.list.length === 1 ? "item" : "items"}</> : "nothing planned yet"
+                        : over ? <span className="text-danger"><Money cents={r.used - r.budget} whole /> over</span> : <><Money cents={r.budget - r.used} whole /> left</>}
+                    </span>
+                  </span>
+                </summary>
+                {r.list.length > 0 && <ul className="divide-y divide-line border-t border-line bg-surface-2/40">{r.list.map((i) => <Row key={i.key} i={i} sign={-1} />)}</ul>}
+              </details>
+            </li>
+          );
+        })}
+      </ul>
+      {mode === "plan" && <p className="text-[11px] text-faint">Set a category&apos;s budget under Everyday on this page.</p>}
     </div>
   );
 }

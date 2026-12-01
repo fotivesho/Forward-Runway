@@ -149,7 +149,7 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
           const ruledIn = new Set(snapshot.rules.flatMap((r) => byRule(r, flow.in).map((i) => i.key)));
           const otherIn = flow.in.filter((i) => !ruledIn.has(i.key));
           return (<>
-            <MonthTiles month={monthTitle(selStart)} nav={nav} future={isFuture ? { everydayCents: everydayBudget } : undefined} past={!isNow && !isFuture} items={flow} today={today} usual={{ income: incomeCents, bills: billsOnlyCents, save: saveCents }} limit={dash && isNow ? { cents: dash.plan.todayCap.capCents, until: formatShort(dash.plan.allowance.current.end), href: base } : undefined} />
+            <MonthTiles month={monthTitle(selStart)} nav={nav} future={isFuture ? { everydayCents: everydayBudget } : undefined} past={!isNow && !isFuture} budgets={budgetPlan.categories.filter((c) => !c.bill && c.group !== "savings").map((c) => ({ category: c.category, budgetCents: c.budgetCents, spentCents: c.spentCents }))} items={flow} today={today} usual={{ income: incomeCents, bills: billsOnlyCents, save: saveCents }} limit={dash && isNow ? { cents: dash.plan.todayCap.capCents, until: formatShort(dash.plan.allowance.current.end), href: base } : undefined} />
 
             <Card id="money-in" title={<span className="flex items-center gap-2"><Glyph name="income" size="sm" />Money in</span>} action={<span className="font-num text-lg text-display"><Money cents={flow.in.reduce((t, i) => t + i.cents, 0)} whole /></span>}>
               {incomeTiles.length ? <RecurringTiles layout="rows" tiles={incomeTiles} accounts={accounts} today={today} /> : <p className="text-sm text-muted">No paychecks set up yet. Add one under Bills with + Add, or let us find it once your bank is connected.</p>}
@@ -175,7 +175,7 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
             )}
 
 
-            <TxnDrillProvider txns={txns} accounts={accounts} today={today}><BudgetView compact extra={plannedTiles.length > 0 ? (
+            <TxnDrillProvider txns={txns} accounts={accounts} today={today}><BudgetView compact planning={isFuture ? MONTH_NAMES[Number(selStart.slice(5, 7)) - 1] : undefined} extra={plannedTiles.length > 0 ? (
               <div className="card p-4 sm:p-5">
                 <p className="mb-1 flex items-center justify-between text-sm font-semibold text-ink"><span className="flex items-center gap-2"><Glyph name="plan" size="sm" />Planned</span><span className="text-xs font-normal text-faint">repeating everyday buys</span></p>
                 <RecurringTiles layout="rows" tiles={plannedTiles} accounts={accounts} today={today} />

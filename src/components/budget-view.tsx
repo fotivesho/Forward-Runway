@@ -80,6 +80,7 @@ export function BudgetView({
   items,
   compact = false,
   extra,
+  planning,
 }: {
   plan: BudgetPlan;
   demo: boolean;
@@ -89,6 +90,8 @@ export function BudgetView({
   compact?: boolean;
   /** Shown inside Everyday, after its categories (planned everyday purchases). */
   extra?: React.ReactNode;
+  /** Planning a month ahead ("December"): budgets to set, nothing spent yet. */
+  planning?: string;
   items: Record<string, CategoryItem[]>;
 }) {
   const [edit, setEdit] = useState<CategoryBudget | null>(null);
@@ -107,6 +110,11 @@ export function BudgetView({
           <NewCategoryButton />
         </div>
       ) : null}
+      {compact && planning && (
+        <p className="-mt-3 rounded-2xl bg-info/10 px-4 py-3 text-sm text-ink">
+          <b className="font-semibold">Planning {planning}.</b> <span className="text-muted">Each category starts from your habits, with its plans inside. Tap one to set its budget.</span>
+        </p>
+      )}
       {/* Where the month's income goes. */}
       {!compact && <section className="card p-4 sm:p-5" aria-labelledby="split-title">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -187,11 +195,11 @@ export function BudgetView({
                   {g.label}
                   <span aria-hidden className="ml-2 inline-block text-sm text-faint transition group-open:rotate-90">▸</span>
                 </span>
-                <span className="text-sm tabular"><Money cents={group.spentCents} whole className="font-semibold text-ink" /> <span className="text-muted">of <Money cents={group.budgetCents} whole /></span></span>
+                <span className="text-sm tabular">{planning ? <><Money cents={group.budgetCents} whole className="font-semibold text-ink" /> <span className="text-muted">budgeted</span></> : <><Money cents={group.spentCents} whole className="font-semibold text-ink" /> <span className="text-muted">of <Money cents={group.budgetCents} whole /></span></>}</span>
               </span>
-              <PaceBar spent={group.spentCents} budget={group.budgetCents} progress={plan.progress} />
+              {!planning && <PaceBar spent={group.spentCents} budget={group.budgetCents} progress={plan.progress} />}
               <span className="mt-1 flex justify-between text-xs text-muted">
-                <span>{status(group, plan.progress) ?? g.hint}</span>
+                <span>{planning ? <>{(() => { const pl = cats.reduce((t, c) => t + c.planCents, 0); return pl > 0 ? <><Money cents={pl} whole /> of plans inside</> : "tap a category to set it"; })()}</> : status(group, plan.progress) ?? g.hint}</span>
                 <span className="group-open:hidden">{cats.length} categor{cats.length === 1 ? "y" : "ies"}</span>
               </span>
             </summary>
@@ -207,11 +215,15 @@ export function BudgetView({
                           <Glyph name={c.category} size="xs" /> {c.category} {c.basis === "yours" ? <Badge>Yours</Badge> : c.basis === "pattern" ? <Badge tone="info">Predicted</Badge> : c.basis === "set-aside" ? <Badge tone="warn">Set aside</Badge> : <Badge>Usual</Badge>}
                           {c.planCents > 0 && <span className="ml-1 rounded-full bg-info/15 px-1.5 py-0.5 text-[10px] font-semibold text-info"><Glyph name="📅" size="xs" /> +<Money cents={c.planCents} whole /></span>}
                         </span>
-                        <span className="shrink-0 text-sm tabular"><Money cents={c.spentCents} whole /> <span className="text-muted">/ <Money cents={c.budgetCents} whole /></span></span>
+                        {planning ? (
+                          <span className="shrink-0 text-sm font-semibold tabular text-ink"><Money cents={c.budgetCents} whole /></span>
+                        ) : (
+                          <span className="shrink-0 text-sm tabular"><Money cents={c.spentCents} whole /> <span className="text-muted">/ <Money cents={c.budgetCents} whole /></span></span>
+                        )}
                       </span>
-                      <PaceBar spent={c.spentCents} budget={c.budgetCents} progress={plan.progress} />
+                      {!planning && <PaceBar spent={c.spentCents} budget={c.budgetCents} progress={plan.progress} />}
                       <span className="mt-0.5 flex justify-between text-[11px] text-muted">
-                        <span>{status(c, plan.progress)}</span>
+                        <span>{planning ? (c.planCents > 0 ? <>includes <Money cents={c.planCents} whole /> of plans</> : "") : status(c, plan.progress)}</span>
                         <span>{c.basis === "pattern" ? "expected" : c.basis === "set-aside" ? "per month" : "usual"} <Money cents={c.usualCents} whole /> ›</span>
                       </span>
                     </button>

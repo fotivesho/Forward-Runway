@@ -285,16 +285,25 @@ function DailyCaps({ m, today, past = [], best = 0 }: { m: ReturnType<typeof bui
                 className={`relative w-full rounded-2xl px-1 py-2 text-center transition ${on ? (d.lean ? "bg-warn text-brand-ink shadow-md" : "bg-brand text-brand-ink shadow-md") : "bg-surface-2/70 text-ink hover:bg-surface-3"}`}
               >
                 <span className={`block text-[11px] font-medium ${on ? "opacity-80" : "text-faint"}`}>{d.date === today ? (span > 7 ? "Now" : "Today") : span > 7 ? (d.date.endsWith("-01") || d === visible[0] ? formatShort(d.date).split(" ")[0] : Number(d.date.slice(8))) : formatWeekday(d.date)}</span>
-                <span className={`font-num block ${span > 7 ? "text-[15px] leading-tight" : "text-xl"} ${d.estimate && !on ? "opacity-70" : ""}`}>{d.estimate && span <= 7 ? "~" : ""}<Money cents={d.capCents} whole /></span>
-                {d.eventIds.length > 0 && <span aria-label="has a plan" className={`absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full ${on ? "bg-brand-ink" : "bg-info"}`} />}
-                {d.lean && !on && <span aria-label="lean day" className="absolute right-1.5 bottom-1.5 h-1.5 w-1.5 rounded-full bg-warn" />}
-                {d.reasons?.some((r) => / likely/.test(r)) && <Sparkles aria-label="a usual trip is likely" size={10} className={`absolute left-1.5 top-1.5 ${on ? "text-brand-ink" : "text-warn"}`} />}
+                {/* Estimates (after payday) are faded instead of "~", so the number always fits its chip. */}
+                <span className={`font-num block truncate tracking-tight ${span > 7 ? "text-[15px] leading-tight" : "text-[19px] leading-snug"} ${d.estimate && !on ? "opacity-55" : ""}`}><Money cents={d.capCents} whole /></span>
+                {/* One row of small dots under the number: a plan (blue), a lean day (gold). */}
+                <span aria-hidden className="mt-0.5 flex h-1.5 justify-center gap-1">
+                  {d.eventIds.length > 0 && <span className={`h-1.5 w-1.5 rounded-full ${on ? "bg-brand-ink/80" : "bg-info"}`} />}
+                  {d.lean && <span className={`h-1.5 w-1.5 rounded-full ${on ? "bg-brand-ink/80" : "bg-warn"}`} />}
+                </span>
+                {d.eventIds.length > 0 && <span className="sr-only">has a plan</span>}
+                {d.lean && <span className="sr-only">lean day</span>}
               </button>
             </li>
           );
         })}
       </ol>
-      {span > 7 && <p className="mt-2 text-[11px] text-faint">Faded: after payday, a first look that settles as it gets closer. Tap any day.</p>}
+      <p className="mt-2 flex flex-wrap gap-x-3 text-[11px] text-faint">
+        <span><i className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-info align-middle" />plan</span>
+        <span><i className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-warn align-middle" />lean day</span>
+        <span>faded: after payday, settles closer to the day</span>
+      </p>
       {(
         <div className="mt-3 flex items-center gap-2" aria-label="Your last days">
           <span className="text-[11px] text-faint">{past.length >= 3 ? `Last ${past.length}` : "Streak"}</span>
