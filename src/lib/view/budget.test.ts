@@ -11,11 +11,11 @@ describe("smart budget", () => {
 
   it("starts from repeating income, takes savings and plans off the top", () => {
     expect(b.incomeSource).toBe("repeating");
-    expect(b.incomeCents).toBe(Math.round((215_000 * 26) / 12));
-    expect(b.savingsCents).toBe(80_000); // wedding transfers, twice a month
+    expect(b.incomeCents).toBe(Math.round((250_000 * 26) / 12));
+    expect(b.savingsCents).toBe(60_000); // wedding transfers, twice a month
     expect(b.plansCents).toBe(9_000);
     expect(b.basis).toBe("usual");
-    expect(b.groups.savings.spentCents).toBe(40_000); // the Nov 15 transfer; Nov 30 is still to come
+    expect(b.groups.savings.spentCents).toBe(30_000); // the Nov 15 transfer; Nov 30 is still to come
     expect(b.monthsOfHistory).toBeGreaterThan(0);
   });
 

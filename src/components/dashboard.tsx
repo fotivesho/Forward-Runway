@@ -286,7 +286,7 @@ function DailyCaps({ m, today, past = [], best = 0 }: { m: ReturnType<typeof bui
               >
                 <span className={`block text-[11px] font-medium ${on ? "opacity-80" : "text-faint"}`}>{d.date === today ? (span > 7 ? "Now" : "Today") : span > 7 ? (d.date.endsWith("-01") || d === visible[0] ? formatShort(d.date).split(" ")[0] : Number(d.date.slice(8))) : formatWeekday(d.date)}</span>
                 {/* Estimates (after payday) are faded instead of "~", so the number always fits its chip. */}
-                <span className={`font-num block truncate tracking-tight ${span > 7 ? "text-[15px] leading-tight" : "text-[19px] leading-snug"} ${d.estimate && !on ? "opacity-55" : ""}`}><Money cents={d.capCents} whole /></span>
+                <span className={`font-num block whitespace-nowrap tracking-tight ${d.capCents >= 100_000 ? (span > 7 ? "text-[11px] leading-[1.35rem]" : "text-[13px] leading-[1.9rem]") : d.capCents >= 10_000 ? (span > 7 ? "text-[13px] leading-[1.35rem]" : "text-[16px] leading-[1.9rem]") : span > 7 ? "text-[15px] leading-tight" : "text-[19px] leading-snug"} ${d.estimate && !on ? "opacity-55" : ""}`}><Money cents={d.capCents} whole /></span>
                 {/* One row of small dots under the number: a plan (blue), a lean day (gold). */}
                 <span aria-hidden className="mt-0.5 flex h-1.5 justify-center gap-1">
                   {d.eventIds.length > 0 && <span className={`h-1.5 w-1.5 rounded-full ${on ? "bg-brand-ink/80" : "bg-info"}`} />}

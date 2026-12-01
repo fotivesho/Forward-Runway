@@ -97,13 +97,13 @@ export function demoSnapshot(today: ISODate, nowIso: string): Snapshot {
     });
   for (let k = 0; k < 13; k++) {
     const payday = 10 + 14 * k; // paydays were 10, 24, 38… days ago
-    add(payday, 6_000 + life() * 6_000, "Shopping");
-    if (payday - 1 >= 1) add(payday - 1, 3_500 + life() * 3_500, "Dining");
+    add(payday, 4_000 + life() * 4_000, "Shopping");
+    if (payday - 1 >= 1) add(payday - 1, 2_500 + life() * 2_500, "Dining");
   }
   for (let i = 180; i >= 1; i--) {
     const day = daysAgo(i);
     if (new Date(`${day}T12:00:00Z`).getUTCDay() === 6) add(i, 3_000 + life() * 2_500, "Dining", "Dinner out");
-    if (i % 5 === 0) add(i, 1_500 + (180 - i) * 30, "Dining", "Takeout");
+    if (i % 7 === 0) add(i, 1_500 + (180 - i) * 25, "Dining", "Takeout");
   }
   add(152, 26_000, "Car", "Tire shop");
   add(63, 31_000, "Car", "Auto service");
@@ -112,7 +112,7 @@ export function demoSnapshot(today: ISODate, nowIso: string): Snapshot {
   const lunch = lcg(23);
   for (let i = 150; i >= 1; i--) {
     const wd = new Date(`${daysAgo(i)}T12:00:00Z`).getUTCDay();
-    if (wd >= 1 && wd <= 5 && lunch() < 0.4) add(i, 1_050 + lunch() * 550, "Dining", "Lunch", ID.checking);
+    if (wd >= 1 && wd <= 5 && lunch() < 0.25) add(i, 1_050 + lunch() * 550, "Dining", "Lunch", ID.checking);
   }
   // What those finished plans really cost.
   for (const [n, ago, cents, description, category] of [
@@ -151,7 +151,7 @@ export function demoSnapshot(today: ISODate, nowIso: string): Snapshot {
       { id: ID.carLoan, name: "Car Loan", kind: "loan", balanceCents: 1_120_000, balanceAsOf: daysAgo(5), balanceSource: "statement", balanceUpdatedAt: hoursAgo(120), isSpendable: false, aprBps: 690, minimumPaymentCents: 32_000 },
     ],
     rules: [
-      { id: "00000000-0000-4000-a000-000000000001", name: "Paycheck", kind: "income", amountCents: 215_000, accountId: ID.checking, category: "Salary", schedule: { frequency: "biweekly", startDate: inDays(4 - 14 * 13) } },
+      { id: "00000000-0000-4000-a000-000000000001", name: "Paycheck", kind: "income", amountCents: 250_000, accountId: ID.checking, category: "Salary", schedule: { frequency: "biweekly", startDate: inDays(4 - 14 * 13) } },
       { id: "00000000-0000-4000-a000-000000000002", name: "Rent", kind: "bill", amountCents: 165_000, accountId: ID.checking, category: "Housing", schedule: { frequency: "monthly", startDate: daysAgo(200), dayOfMonth: 1, weekendAdjust: "before" } },
       { id: "00000000-0000-4000-a000-000000000003", name: "Electric & gas", kind: "bill", amountCents: 14_000, accountId: ID.checking, category: "Utilities", isEstimate: true, schedule: { frequency: "monthly", startDate: daysAgo(200), dayOfMonth: 18 } },
       { id: "00000000-0000-4000-a000-000000000004", name: "Phone", kind: "bill", amountCents: 6_500, accountId: ID.visa, category: "Utilities", schedule: { frequency: "monthly", startDate: daysAgo(200), dayOfMonth: 8 } },
@@ -159,8 +159,8 @@ export function demoSnapshot(today: ISODate, nowIso: string): Snapshot {
       { id: "00000000-0000-4000-a000-000000000016", name: "Music app", kind: "subscription", amountCents: 1_099, accountId: ID.visa, category: "Subscriptions", schedule: { frequency: "monthly", startDate: addDays(daysAgo(9), 30), dayOfMonth: Number(addDays(daysAgo(9), 30).slice(8)) } },
       { id: "00000000-0000-4000-a000-000000000006", name: "Gym", kind: "subscription", amountCents: 4_000, accountId: ID.visa, category: "Fitness", schedule: { frequency: "monthly", startDate: daysAgo(200), dayOfMonth: 3 } },
       { id: "00000000-0000-4000-a000-000000000007", name: "Car loan payment", kind: "loan_payment", amountCents: 32_000, accountId: ID.checking, toAccountId: ID.carLoan, category: "Debt", schedule: { frequency: "monthly", startDate: daysAgo(200), dayOfMonth: 12 } },
-      { id: "00000000-0000-4000-a000-000000000008", name: "Wedding savings", kind: "savings_transfer", amountCents: 40_000, accountId: ID.checking, toAccountId: ID.wedding, category: "Savings", schedule: { frequency: "semimonthly", startDate: daysAgo(200), dayOfMonth: 15, secondDayOfMonth: -1 } },
-      { id: "00000000-0000-4000-a000-000000000009", name: "Groceries (planned)", kind: "expense", amountCents: 12_000, accountId: ID.visa, category: "Groceries", isEstimate: true, schedule: { frequency: "weekly", startDate: inDays(2) } },
+      { id: "00000000-0000-4000-a000-000000000008", name: "Wedding savings", kind: "savings_transfer", amountCents: 30_000, accountId: ID.checking, toAccountId: ID.wedding, category: "Savings", schedule: { frequency: "semimonthly", startDate: daysAgo(200), dayOfMonth: 15, secondDayOfMonth: -1 } },
+      { id: "00000000-0000-4000-a000-000000000009", name: "Groceries (planned)", kind: "expense", amountCents: 10_000, accountId: ID.visa, category: "Groceries", isEstimate: true, schedule: { frequency: "weekly", startDate: inDays(2) } },
     ],
     overrides: [],
     transactions,
@@ -182,13 +182,13 @@ export function demoSnapshot(today: ISODate, nowIso: string): Snapshot {
       demoEvent("e3", ID.calShared, inDays(5), "Bridal shower for Priya"),
       demoEvent("e4", ID.calPersonal, inDays(8), "Concert: The Midnight Owls"),
       demoEvent("e6", ID.calShared, inDays(11), "Cake tasting"),
-      demoEvent("e7", ID.calPersonal, inDays(13), "Weekend trip to the lake"),
+      demoEvent("e7", ID.calPersonal, inDays(44), "Weekend trip to the lake"),
       demoEvent("e8", ID.calPersonal, inDays(16), "Pottery workshop"),
       // Further-out plans, so "skip a plan" has something real to suggest for later purchases.
       demoEvent("e9", ID.calShared, inDays(48), "Birthday dinner for Maya"),
       demoEvent("e10", ID.calPersonal, inDays(51), "Weekend getaway to the coast"),
       // A bigger plan that doesn't simply fit, so the demo shows what "with a plan" looks like.
-      { ...demoEvent("e11", ID.calShared, inDays(10), "Flights to Mia's wedding"), estimateCents: 64_000, estimateConfirmed: true, estimateSource: "user" as const },
+      { ...demoEvent("e11", ID.calShared, inDays(38), "Flights to Mia's wedding"), estimateCents: 120_000, estimateConfirmed: true, estimateSource: "user" as const },
       // Finished plans, so "How your plans went" can match them to real charges.
       ...([
         ["e20", 4, "Dinner with Jordan at Osteria Nove", 8_500, "Dining"],

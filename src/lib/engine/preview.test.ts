@@ -10,7 +10,7 @@ const ctx = { input: toEngineInput(d.snapshot, today), events: d.afford.events, 
 describe("previewing an option", () => {
   it("moving savings in, skipping a plan or cutting the price makes it fit better", () => {
     const visa = d.snapshot.accounts.find((a) => a.kind === "credit_card")!.id;
-    for (const req of [{ amountCents: 65_000, date: today }, { amountCents: 240_000, date: today, paymentAccountId: visa }]) {
+    for (const req of [{ amountCents: 80_000, date: today }, { amountCents: 280_000, date: today, paymentAccountId: visa }]) {
       const base = checkAffordability(ctx, req);
       expect(base.verdict).not.toBe("yes");
       const rank = { yes: 0, yes_with_plan: 1, not_yet: 2 } as const;

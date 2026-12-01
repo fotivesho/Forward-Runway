@@ -25,11 +25,11 @@ describe("spend insights", () => {
   it("counts income and bills by month, without card payments or transfers", () => {
     const flow = cashFlow(s, today, monthBuckets(today));
     const oct = flow.find((f) => f.start === "2026-10-01")!;
-    // Two or three biweekly paychecks of $2,150.
-    expect([430_000, 645_000]).toContain(oct.inCents);
+    // Two or three biweekly paychecks of $2,500.
+    expect([500_000, 750_000]).toContain(oct.inCents);
     // Rent alone is in October's money out; wedding savings are counted as set aside.
     expect(oct.outCents).toBeGreaterThan(165_000);
-    expect(oct.savingsCents).toBe(80_000);
+    expect(oct.savingsCents).toBe(60_000);
   });
 
   it("sums a category exactly like the transactions do", () => {

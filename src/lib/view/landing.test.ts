@@ -134,7 +134,7 @@ describe("card statement cap", () => {
   });
 
   it("going over max is short by exactly the overage", () => {
-    const big = checkAffordability(ctx, { amountCents: 170_000, date: "2026-11-29", paymentAccountId: visa });
+    const big = checkAffordability(ctx, { amountCents: 280_000, date: "2026-11-29", paymentAccountId: visa });
     expect(big.card!.withCents - big.card!.capCents).toBe(big.room.shortfall);
     expect(big.verdict).not.toBe("yes");
   });
@@ -147,7 +147,7 @@ describe("skip a plan and save up", () => {
   const visa = d.snapshot.accounts.find((a) => a.kind === "credit_card")!.id;
 
   it("suggests skipping a plan already budgeted in that pay period", () => {
-    const r = checkAffordability(ctx, { amountCents: 180_000, date: "2026-11-28", paymentAccountId: visa });
+    const r = checkAffordability(ctx, { amountCents: 280_000, date: "2026-11-28", paymentAccountId: visa });
     const skip = [r.action, ...r.alternatives].find((a) => a.kind === "skip_plan");
     expect(skip).toBeTruthy();
     expect(skip!.title).toMatch(/Skip (Birthday dinner for Maya|Weekend getaway to the coast)/);
