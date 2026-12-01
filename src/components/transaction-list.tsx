@@ -39,7 +39,10 @@ export function TransactionList({
   catItems = {},
   categories = [],
   rules = [],
+  action,
 }: {
+  /** Beside the search: "+ Add". */
+  action?: React.ReactNode;
   txns: OneTimeTransaction[];
   accounts: Account[];
   today: ISODate;
@@ -131,11 +134,14 @@ export function TransactionList({
   }
   return (
     <div>
-      <label className="mb-3 flex items-center gap-2 rounded-full border border-line bg-surface px-4 focus-within:border-brand/60">
-        <Search size={15} className="text-faint" aria-hidden />
-        <span className="sr-only">Search transactions</span>
-        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name, category or amount" className="pill-input min-w-0 flex-1 bg-transparent py-2.5 text-sm text-ink outline-none placeholder:text-faint" />
-      </label>
+      <div className="mb-3 flex items-center gap-2">
+        <label className="flex min-w-0 flex-1 items-center gap-2 rounded-full bg-surface-2/80 px-4 ring-brand/50 focus-within:ring-1">
+          <Search size={16} className="text-faint" aria-hidden />
+          <span className="sr-only">Search transactions</span>
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search transactions" className="pill-input min-w-0 flex-1 border-0 bg-transparent py-2.5 text-[15px] text-ink outline-none ring-0 placeholder:text-faint focus:ring-0" />
+        </label>
+        {action}
+      </div>
       <div className="-mx-1 -mt-1 mb-3 flex gap-2 overflow-x-auto px-1 pb-0.5">
         <FilterSelect label="Account" value={acct} onChange={setAcct} options={[{ value: "", label: "All accounts", icon: "bank" }, ...accounts.filter((a) => !a.archived && txns.some((t) => t.accountId === a.id)).map((a) => ({ value: a.id, label: a.name, icon: accountGlyph(a.kind) }))]} />
         <FilterSelect label="Time" value={range} onChange={(v) => { setRange(v); setPeriod(null); }} options={[{ value: "", label: "Any time", icon: "plan" }, ...Object.entries(ranges).map(([k, v]) => ({ value: k, label: v.label, icon: "plan" }))]} />
@@ -153,10 +159,13 @@ export function TransactionList({
         </div>
       )}
       {cat && report.length > 0 && (
-        <button type="button" onClick={() => setCatOpen(true)} className="mb-3 flex w-full items-center gap-2 rounded-2xl border border-line px-3 py-2 text-left text-sm transition hover:border-brand/60">
-          <Glyph name={cat} size="sm" />
-          <span className="min-w-0 flex-1 text-muted"><b className="text-ink">{cat}</b> over time, average and trend</span>
-          <span aria-hidden className="text-faint">›</span>
+        <button type="button" onClick={() => setCatOpen(true)} className="list-group press mb-4 flex w-full items-center gap-3 px-4 py-3 text-left">
+          <Glyph name={cat} size="md" />
+          <span className="min-w-0 flex-1">
+            <span className="block text-[16px] font-semibold text-ink">{cat}</span>
+            <span className="block text-[13px] text-faint">Over time, average and trend</span>
+          </span>
+          <span aria-hidden className="text-xl text-faint/70">›</span>
         </button>
       )}
       {cat && catOpen && (
@@ -183,35 +192,33 @@ export function TransactionList({
         </div>
       )}
       {filtered && shown.length === 0 && <p className="py-6 text-center text-sm text-muted">Nothing matches.</p>}
-      <div className="space-y-3">
+      <div className="space-y-5">
         {[...groups.entries()].slice(0, days).map(([date, list]) => {
           const dayOut = list.filter((t) => t.direction === "out").reduce((s, t) => s + t.amountCents, 0);
           return (
             <section key={date} aria-label={formatLong(date)}>
-              <h3 className="mb-1 flex justify-between text-sm font-bold text-ink">
+              <h3 className="mb-2 flex justify-between px-1.5 text-[13px] font-semibold text-faint">
                 <span>{date === today ? "Today" : formatLong(date)}</span>
-                {dayOut > 0 && <Money cents={-dayOut} sign />}
+                {dayOut > 0 && <Money cents={-dayOut} sign className="tabular" />}
               </h3>
-              <ul className="divide-y divide-line rounded-xl border border-line bg-surface">
+              <ul className="list-group">
                 {list.map((t) => (
-                  <li key={t.id} className="flex items-center transition hover:bg-surface-2/60">
-                    <button type="button" onClick={() => { setStartCat(true); setOpen(t.id); }} aria-label={`Change category of ${t.description}`} title="Change category" className="py-2 pl-3 pr-0 transition hover:scale-105">
+                  <li key={t.id} className="press flex items-center">
+                    <button type="button" onClick={() => { setStartCat(true); setOpen(t.id); }} aria-label={`Change category of ${t.description}`} title="Change category" className="py-3 pl-4 pr-0 transition active:scale-95">
                       <Glyph name={t.category ?? (t.direction === "in" ? "income" : "spend")} size="md" />
                     </button>
-                    <button type="button" onClick={() => { setStartCat(false); setOpen(t.id); }} aria-haspopup="dialog" className="flex min-w-0 flex-1 items-center gap-3 px-3 py-2 text-left">
+                    <button type="button" onClick={() => { setStartCat(false); setOpen(t.id); }} aria-haspopup="dialog" className="flex min-w-0 flex-1 items-center gap-3 py-3 pl-3 pr-4 text-left">
                       <span className="min-w-0 flex-1">
-                        <span className="flex items-center gap-1.5 text-sm font-medium text-ink">
+                        <span className="flex items-center gap-1.5 text-[16px] font-semibold text-ink">
                           <span className="truncate">{t.description}</span>
                           {repeats(t) && <Repeat size={12} strokeWidth={2.6} className="shrink-0 text-brand" aria-label="Repeating" />}
                           {t.note && <Pencil size={11} strokeWidth={2.4} className="shrink-0 text-faint" aria-label="Has a note"><title>{t.note}</title></Pencil>}
                         </span>
-                        <span className="block truncate text-xs text-muted">
-                          {t.category ?? "Uncategorized"} · {name(t.accountId)}
-                          {t.status === "planned" && " · planned"}
-                          {onCard(t.accountId) && t.direction === "out" && " · on card"}
+                        <span className="block truncate text-[13px] text-faint">
+                          {[t.category !== t.description ? (t.category ?? "Uncategorized") : null, name(t.accountId), t.status === "planned" ? "planned" : null].filter(Boolean).join(" · ")}
                         </span>
                       </span>
-                      <Money cents={t.direction === "in" ? t.amountCents : -t.amountCents} sign tone="auto" className="shrink-0 text-sm font-semibold" />
+                      <Money cents={t.direction === "in" ? t.amountCents : -t.amountCents} sign tone={t.direction === "in" ? "in" : undefined} className={`shrink-0 text-[16px] font-semibold tabular ${t.direction === "in" ? "" : "text-ink"}`} />
                     </button>
                   </li>
                 ))}
@@ -221,7 +228,7 @@ export function TransactionList({
         })}
       </div>
       {groups.size > days && (
-        <button type="button" onClick={() => setDays((d) => d + 14)} className="btn btn-ghost mt-3 w-full">
+        <button type="button" onClick={() => setDays((d) => d + 14)} className="press mt-5 w-full rounded-full bg-surface-2/80 py-3 text-sm font-semibold text-ink">
           Show older · {groups.size - days} more day{groups.size - days === 1 ? "" : "s"}
         </button>
       )}
@@ -645,12 +652,19 @@ function Stat({ label, value, sub, small, tone }: { label: string; value: React.
 }
 
 const chip = (active: boolean) =>
-  `inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs transition ${active ? "border-brand bg-brand text-brand-ink" : "border-line bg-surface text-muted hover:border-brand/60"}`;
+  `inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-xs transition active:scale-95 ${active ? "bg-brand font-semibold text-brand-ink" : "bg-surface-2/80 text-muted"}`;
 
 /** A slim pill-shaped dropdown for filtering. Highlighted when something other than "all" is chosen. */
 function FilterSelect({ label, value, onChange, options }: { label: string; value: string; onChange: (v: string) => void; options: Array<{ value: string; label: string; icon?: string }> }) {
   return (
-    <Dropdown className="shrink-0" label={label} value={value} onChange={onChange} options={options} active={!!value} />
+    <Dropdown
+      className="shrink-0"
+      label={label}
+      value={value}
+      onChange={onChange}
+      options={options}
+      buttonClassName={`flex w-full min-w-0 items-center justify-between gap-1.5 rounded-full py-1.5 pl-3 pr-2.5 text-left text-xs font-semibold transition active:scale-[0.98] ${value ? "bg-brand/15 text-ink" : "bg-surface-2/80 text-muted"}`}
+    />
   );
 }
 

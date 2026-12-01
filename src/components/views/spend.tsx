@@ -1,3 +1,4 @@
+import type { Transfer } from "@/lib/engine/types";
 import { TxnDrillProvider } from "@/components/txn-drill";
 import { QuickAction } from "@/components/form";
 import { Money } from "@/components/privacy";
@@ -245,28 +246,22 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
         })()}
 
         {section === "transactions" && (<>
-        <Card title="Transactions" action={hasAccounts ? <AddButton what="transaction" accounts={accounts} today={today} /> : undefined}>
-          <TransactionList txns={txns} accounts={accounts} today={today} monthStart={monthStart} report={report} catItems={catItems} categories={yourCategories} rules={snapshot.rules} />
-        </Card>
+          <TransactionList action={hasAccounts ? <AddButton soft what="transaction" accounts={accounts} today={today} /> : undefined} txns={txns} accounts={accounts} today={today} monthStart={monthStart} report={report} catItems={catItems} categories={yourCategories} rules={snapshot.rules} />
+          <ListGroup label="Transfers & card payments">
+            {transfers.length === 0 && <p className="px-4 py-3 text-sm text-muted">None yet.</p>}
+            {transfers.slice(0, 5).map((t) => <TransferRow key={t.id} t={t} name={accountName} />)}
+            {transfers.length > 5 && (
+              <details className="group">
+                <summary className="press flex cursor-pointer list-none items-center justify-between px-4 py-3 text-[15px] font-semibold text-brand">
+                  <span>Show {transfers.length - 5} more</span>
+                  <span aria-hidden className="text-faint transition group-open:rotate-180">▾</span>
+                </summary>
+                {transfers.slice(5).map((t) => <TransferRow key={t.id} t={t} name={accountName} />)}
+              </details>
+            )}
+            {hasAccounts && <AddButton row what="transfer" accounts={accounts} today={today} label="Add a transfer" />}
+          </ListGroup>
         </>)}
-        {section === "transactions" && (
-        <Card title="Transfers & card payments" action={hasAccounts ? <AddButton what="transfer" accounts={accounts} today={today} /> : undefined}>
-          {transfers.length === 0 ? (
-            <p className="text-sm text-muted">None yet.</p>
-          ) : (
-            <Disclosure summary={`${transfers.length} recent`}>
-              <ul className="divide-y divide-line">
-                {transfers.map((t) => (
-                  <li key={t.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
-                    <span><span className="mr-2 text-faint tabular">{formatShort(t.date)}</span>{accountName(t.fromAccountId)} → {accountName(t.toAccountId)}{t.note ? ` · ${t.note}` : ""} {t.cleared && <Badge>In balance</Badge>}</span>
-                    <span className="flex items-center gap-2"><Money cents={t.amountCents} className="font-semibold" /><QuickAction action={deleteTransfer} fields={{ id: t.id }} confirm="Delete this transfer?" label="Delete transfer">✕</QuickAction></span>
-                  </li>
-                ))}
-              </ul>
-            </Disclosure>
-          )}
-        </Card>
-        )}
 
       </div>
     </>
@@ -295,4 +290,19 @@ export function FixedCostsCard({ snapshot, today }: { snapshot: ViewProps["snaps
     return { key: b.start, label: b.label, title: `${MONTH_NAMES[Number(b.start.slice(5, 7)) - 1]} ${b.start.slice(0, 4)}`, cents: total, kind, doneCents: kind === "now" ? done : undefined };
   });
   return <BillsOverview incomeCents={incomeCents} bills={bills} months={bars} byMonth={byMonth} />;
+}
+
+/** One transfer: from → to, its date, the amount, and delete. */
+function TransferRow({ t, name }: { t: Transfer; name: (id: string) => string }) {
+  return (
+    <div className="flex items-center gap-3 px-4 py-3">
+      <Glyph name="Transfer" size="md" />
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-[16px] font-semibold text-ink">{name(t.fromAccountId)} → {name(t.toAccountId)}</span>
+        <span className="block truncate text-[13px] text-faint">{formatShort(t.date)}{t.note ? ` · ${t.note}` : ""}</span>
+      </span>
+      <Money cents={t.amountCents} className="text-[16px] font-semibold tabular text-ink" />
+      <QuickAction action={deleteTransfer} fields={{ id: t.id }} confirm="Delete this transfer?" label="Delete transfer">✕</QuickAction>
+    </div>
+  );
 }

@@ -241,7 +241,7 @@ function prettyName(s: string): string {
 }
 
 /** "+ Add" buttons that open the matching form in a pop-up. */
-export function AddButton({ what, accounts, today, label = "+ Add", row = false }: { what: "rule" | "transaction" | "transfer"; accounts: Account[]; today: ISODate; label?: string; /** A list row with a + tile. */ row?: boolean }) {
+export function AddButton({ what, accounts, today, label = "+ Add", row = false, soft = false }: { what: "rule" | "transaction" | "transfer"; accounts: Account[]; today: ISODate; label?: string; /** A list row with a + tile. */ row?: boolean; /** A soft green pill. */ soft?: boolean }) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
   const meta = {
@@ -257,7 +257,7 @@ export function AddButton({ what, accounts, today, label = "+ Add", row = false 
           <span className="text-[15px] font-semibold text-brand">{label}</span>
         </button>
       ) : (
-        <button type="button" className="btn btn-secondary btn-sm" onClick={() => setOpen(true)}>
+        <button type="button" className={soft ? "press shrink-0 rounded-full bg-brand/15 px-4 py-2.5 text-sm font-semibold text-brand" : "btn btn-secondary btn-sm"} onClick={() => setOpen(true)}>
           {label}
         </button>
       )}
