@@ -113,6 +113,15 @@ export function TransactionList({
     totals.set(c, (totals.get(c) ?? 0) + t.amountCents);
   }
   const chips = [...totals.entries()].sort((a, b) => b[1] - a[1]);
+  // Every other category you have transactions in (income, transfers, last month's ones…), most used
+  // first, so any of them can be picked; they show no total because nothing is in them this period.
+  const used = new Map<string, number>();
+  for (const t of txns) {
+    if (acct && t.accountId !== acct) continue;
+    const c = t.category ?? "Other";
+    if (!totals.has(c)) used.set(c, (used.get(c) ?? 0) + 1);
+  }
+  const moreChips = [...used.entries()].sort((a, b) => b[1] - a[1]).map(([c]) => c);
   const shown = txns.filter(
     (t) =>
       (!cat || (t.category ?? "Other") === cat) &&
@@ -157,6 +166,11 @@ export function TransactionList({
           {chips.map(([c, cents]) => (
             <button key={c} type="button" onClick={() => setCat(cat === c ? null : c)} aria-pressed={cat === c} className={chip(cat === c)}>
               <Glyph name={c} size="xs" bare /> {c} <Money cents={cents} whole className="font-semibold" />
+            </button>
+          ))}
+          {moreChips.map((c) => (
+            <button key={c} type="button" onClick={() => setCat(cat === c ? null : c)} aria-pressed={cat === c} className={chip(cat === c)}>
+              <Glyph name={c} size="xs" bare /> {c}
             </button>
           ))}
           <NewCategoryButton label="New" />
