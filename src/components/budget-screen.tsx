@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { EventView } from "@/lib/view/dashboard";
 import { PlanEditRow } from "./calendar-forms";
+import { markBack } from "./slide";
 import { DemoCtx } from "./form";
 import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
 import { formatShort } from "@/lib/dates";
@@ -192,7 +193,7 @@ export function FoundRow({ suggestions, accounts, today }: { suggestions: Recurr
 export function DrillHeader({ back, title, month, nav }: { back: string; title: string; month: string; nav: MonthNav }) {
   return (
     <header className="pt-1">
-      <Link href={back} className="-ml-1 inline-flex items-center text-[16px] font-medium text-brand">
+      <Link href={back} onClick={markBack} className="-ml-1 inline-flex items-center text-[16px] font-medium text-brand">
         <ChevronLeft size={20} aria-hidden /> Budget
       </Link>
       <h1 data-title={title} className="mt-1 font-display text-[36px] leading-tight text-display">{title}</h1>

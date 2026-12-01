@@ -1,5 +1,6 @@
 import type { Transfer } from "@/lib/engine/types";
 import { PlanProvider } from "@/components/calendar-forms";
+import { Slide } from "@/components/slide";
 import { TxnDrillProvider } from "@/components/txn-drill";
 import { QuickAction } from "@/components/form";
 import { Money } from "@/components/privacy";
@@ -212,7 +213,7 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
           const drill = part ? { back: href(null, key), title: PARTS[part], month: monthTitle(selStart), nav: navFor(part) } : null;
           const past = mode === "past";
           return (<BudgetEditsProvider lines={lines}>
-            {!part && (<>
+            {!part && (<Slide from="auto"><div key={key} className="month-fade grid grid-cols-[minmax(0,1fr)] gap-6">
               <BudgetHero out={billsDone + saveDone + spentTotal} month={monthTitle(selStart)} nav={navFor(null)} mode={mode} income={incomeTotal} bills={billsTotal} save={saveTotal} everyday={everydayTotal} today={dash && isNow ? { cents: dash.plan.todayCap.capCents, href: base } : undefined} />
               <ListGroup label={past ? "That month" : "This month"}>
                 <SummaryRow href={href("income", key)} icon="income" name="Income" done={mode === "plan" ? undefined : inDone} sub={incomeTiles.length || otherIn.length ? (mode === "plan" ? progress(incomeTiles, 0, "in") : so(inDone, incomeTotal, "in", flow.in)) : "Add a paycheck"} cents={incomeTotal} />
@@ -221,9 +222,10 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
                 <SummaryRow href={href("everyday", key)} icon="Shopping" name="Everyday" done={mode === "plan" ? undefined : spentTotal} pace={mode === "now" ? dayFrac : undefined} sub={everydayNow} cents={everydayTotal} shift="everyday" />
               </ListGroup>
               <FoundRow suggestions={suggestions} accounts={accounts} today={today} />
-            </>)}
+            </div></Slide>)}
 
-            {part && drill && <DrillHeader {...drill} />}
+            {part && drill && (<Slide key={part} from="right"><div key={key} className="month-fade grid grid-cols-[minmax(0,1fr)] gap-6">
+            <DrillHeader {...drill} />
 
             {part === "income" && (<>
               <DrillHero {...(mode === "plan" ? { cents: incomeTotal, caption: "coming in this month" } : { cents: inDone, of: incomeTotal, caption: "in of" })} />
@@ -274,6 +276,7 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
                 </ListGroup>
               )}
             </>)}
+            </div></Slide>)}
           </BudgetEditsProvider>);
         })()}
 
