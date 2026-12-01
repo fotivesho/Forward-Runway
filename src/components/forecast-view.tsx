@@ -366,7 +366,9 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon }: 
     if (base == null) return null;
     return { cents: base + plansOn(d).reduce((t, v) => t + (v.advice?.capCents ?? 0), 0), firm: false, reasons: m.leanReasons[d] ?? ([] as string[]), spent: 0 };
   };
-  const days = all ? f.days : f.days.slice(0, 14);
+  // The short list always shows the lowest day, even when it's further out.
+  const lowIdx = f.days.findIndex((d) => d.date === limitsLow[0]);
+  const days = all ? f.days : lowIdx >= 14 ? [...f.days.slice(0, 13), f.days[lowIdx]!] : f.days.slice(0, 14);
   return (
     <section className="card p-4" aria-labelledby="days-title">
       <div className="flex items-center justify-between gap-2">
