@@ -85,7 +85,7 @@ export function TrendsPage({ snapshot, today, demo = false }: ViewProps) {
         <TxnDrillProvider txns={snapshot.transactions} accounts={snapshot.accounts} today={today}>
           <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
             <NoticedView items={noticed(snapshot, today)} base={demo ? "/demo" : "/app"} />
-            <ReportsView chart={false} byMonth={byMonth} byPeriod={byPeriod} groupOf={Object.fromEntries([...names].map((c) => [c, groupOf(c, snapshot)]))} items={categoryItems(snapshot, today, from)} />
+            <ReportsView chart={false} today={today} byMonth={byMonth} byPeriod={byPeriod} groupOf={Object.fromEntries([...names].map((c) => [c, groupOf(c, snapshot)]))} items={categoryItems(snapshot, today, from)} />
           </div>
         </TxnDrillProvider>
         <WeekdayView txns={snapshot.transactions} today={today} base={demo ? "/demo" : "/app"} />

@@ -107,7 +107,7 @@ const FEATURES = [
   { id: "tr-noticed", area: "Money", name: "Noticed: lead insight with evidence and actions", at: "/demo/spend/trends", run: async (p) => { await tap(p, "button", "The details", "main"); return dialogHas(p, /Useful\?.*Hide for 30 days/); } },
   { id: "tr-cats", area: "Money", name: "Categories vs average (+/−)", at: "/demo/spend/trends", run: has(/Categories.*(≈ avg|\+\d+%|−\d+%)/) },
   { id: "tr-cat-popup", area: "Money", name: "Category pop-up: tiles, bars, months, drill into a name", at: "/demo/spend/trends", run: async (p) => { await p.locator("main button", { hasText: /^Dining/ }).first().click(); await dialog(p).locator("ul li > button").first().click(); return dialogHas(p, /Over time/); } },
-  { id: "tr-cat-pencil", area: "Money", name: "✎ on a category pop-up", at: "/demo/spend/trends", run: async (p) => { await p.locator("main button", { hasText: /^Dining\s*(Wants|Needs)/ }).first().click(); await dialog(p).getByRole("button", { name: "Edit Dining" }).click(); return dialogHas(p, /Name, symbol and color/); } },
+  { id: "tr-cat-pencil", area: "Money", name: "✎ on a category pop-up", at: "/demo/spend/trends", run: async (p) => { await p.locator("main button", { hasText: /^Dining\s*avg/ }).first().click(); await dialog(p).getByRole("button", { name: "Edit Dining" }).click(); return dialogHas(p, /Name, symbol and color/); } },
   { id: "tr-flow", area: "Money", name: "Net cash flow by month or pay period", at: "/demo/spend/trends", run: has(/Net cash flow.*By month.*By pay period/) },
 
   // ── Accounts ───────────────────────────────────────────────────────────

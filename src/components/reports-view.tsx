@@ -1,5 +1,6 @@
 "use client";
 
+import { diffDays } from "@/lib/dates";
 import { useMemo, useState } from "react";
 import { formatShort } from "@/lib/dates";
 import { GROUPS, type CategoryItem, type SpendingReport } from "@/lib/view/budget";
@@ -29,7 +30,10 @@ export function ReportsView({
   groupOf,
   items,
   chart = true,
+  today,
 }: {
+  /** To compare this month so far with your usual pace by now. */
+  today?: string;
   /** The spending-by-group chart above the categories (off on Trends, which leads with categories). */
   chart?: boolean;
   byMonth: SpendingReport;
@@ -59,6 +63,9 @@ export function ReportsView({
   const avgTotal = full.length ? full.reduce((t, m) => t + series(m).reduce((a, x) => a + x.cents, 0), 0) / full.length : 0;
 
   // Categories: amounts for the picked period (or the latest), against the average.
+  // How far into the period you are (1 once it's over, or for a past one you picked).
+  const target0 = picked ?? data[data.length - 1];
+  const frac = target0?.current && today ? Math.min(1, (diffDays(target0.month, today) + 1) / (diffDays(target0.month, target0.end) + 1)) : 1;
   const rows = useMemo(() => {
     const names = new Set<string>();
     for (const m of data) for (const c of Object.keys(m.categories)) if (inGroup(c)) names.add(c);
@@ -137,10 +144,10 @@ export function ReportsView({
         </p>
       </section>}
 
-      <section className="card p-4 sm:p-5" aria-labelledby="cats-title">
+      <section className="panel p-4 sm:p-5" aria-labelledby="cats-title">
         <div className="flex items-baseline justify-between gap-2">
           <h2 id="cats-title" className="text-base font-bold text-ink">Categories</h2>
-          <span className="text-xs text-muted">{picked ? periodName(picked) : by === "month" ? "This month so far" : "This pay period so far"} vs avg</span>
+          <span className="text-xs text-muted">{picked ? `${periodName(picked)} vs avg` : frac < 0.2 ? "Early in the month: your averages" : frac < 1 ? "So far vs your usual pace" : "vs avg"}</span>
         </div>
         <ul className="mt-2 divide-y divide-line">
           {rows.map((r) => {
@@ -149,12 +156,12 @@ export function ReportsView({
                 <button type="button" onClick={() => setCat(r.c)} aria-haspopup="dialog" className="flex w-full items-center gap-3 rounded-lg px-1 py-2 text-left transition hover:bg-surface-2/60">
                   <Glyph name={r.c} size="md" />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-medium text-ink">{r.c}</span>
-                    <span className="block text-[11px] text-muted">{GROUPS.find((g) => g.id === (groupOf[r.c] ?? "wants"))!.label} · avg <Money cents={r.avg} whole />/{by === "month" ? "mo" : "period"}</span>
+                    <span className="block truncate text-[16px] font-semibold text-ink">{r.c}</span>
+                    <span className="block text-[13px] text-faint">avg <Money cents={r.avg} whole /> a {by === "month" ? "month" : "pay period"}</span>
                   </span>
                   <span className="text-right text-sm tabular">
                     <Money cents={r.now} whole className="font-semibold text-ink" />
-                    <VsAvg now={r.now} avg={r.avg} />
+                    <VsAvg now={r.now} avg={r.avg} frac={frac} />
                   </span>
                   <span aria-hidden className="text-faint">›</span>
                 </button>
@@ -165,7 +172,7 @@ export function ReportsView({
       </section>
 
       {cat && (
-        <Modal open onClose={() => setCat(null)} icon={cat} title={cat} action={<CategoryEditButton name={cat} onChanged={() => setCat(null)} />} subtitle={<>{GROUPS.find((g) => g.id === (groupOf[cat] ?? "wants"))!.label} · last {range} {by === "month" ? "months" : "pay periods"}</>}>
+        <Modal open onClose={() => setCat(null)} icon={cat} title={cat} action={<CategoryEditButton name={cat} onChanged={() => setCat(null)} />} subtitle={<>Last {range} {by === "month" ? "months" : "pay periods"}</>}>
           <CategoryReport cat={cat} data={data} items={items[cat] ?? []} by={by} periodName={periodName} />
         </Modal>
       )}
@@ -330,9 +337,16 @@ const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "Ju
 const monthYear = (key: string) => `${MONTH_NAMES[Number(key.slice(5, 7)) - 1]} ${key.slice(0, 4)}`;
 
 /** How far from average: "+20%" in amber when higher, "−15%" in green when lower, "≈ avg" when close. */
-function VsAvg({ now, avg, small }: { now: number; avg: number; small?: boolean }) {
+function VsAvg({ now, avg, small, frac = 1 }: { now: number; avg: number; small?: boolean; /** How far into the period (under 1 while it's still going). */ frac?: number }) {
   const size = small ? "text-[10px]" : "text-[11px]";
   if (avg <= 0) return <span className={`block ${size} text-faint`}>{now > 0 ? "new" : ""}</span>;
+  if (frac < 1 && now < avg * 0.9) {
+    // Still going: compare with where you usually are by now. Too early to say in the first days.
+    if (frac < 0.2) return null;
+    const p = Math.round((now / (avg * frac) - 1) * 100);
+    if (Math.abs(p) < 10) return <span className={`block ${size} text-muted`}>on pace</span>;
+    return <span className={`block ${size} font-semibold ${p > 0 ? "text-warn" : "text-brand"}`}>{p > 0 ? "+" : "−"}{Math.min(Math.abs(p), 999)}% vs pace</span>;
+  }
   const pct = Math.round((now / avg - 1) * 100);
   if (Math.abs(pct) < 5) return <span className={`block ${size} text-muted`}>≈ avg</span>;
   const shown = Math.abs(pct) >= 300 ? `${(now / avg).toFixed(0)}×` : `${pct > 0 ? "+" : "−"}${Math.abs(pct)}%`;

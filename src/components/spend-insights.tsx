@@ -23,7 +23,7 @@ export function CashFlowCard({ months, periods }: { months: FlowBucket[]; period
   const b = data[idx]!;
   const net = b.inCents - b.outCents;
   return (
-    <section className="card p-4 sm:p-5" aria-labelledby="flow-title">
+    <section className="panel p-4 sm:p-5" aria-labelledby="flow-title">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <h2 id="flow-title" className="text-base font-bold text-ink">Net cash flow</h2>
         {periods && (

@@ -38,7 +38,7 @@ export function BillsOverview({ incomeCents, bills, months, byMonth }: { incomeC
   const seg = (on: boolean) => `min-h-8 whitespace-nowrap rounded-full px-3 text-xs font-semibold transition ${on ? "bg-surface-3 text-ink" : "text-muted hover:text-ink"}`;
 
   return (
-    <section className="card p-4 sm:p-5" aria-labelledby="fixed-title">
+    <section className="panel p-4 sm:p-5" aria-labelledby="fixed-title">
       <div className="flex flex-col gap-2">
         <h2 id="fixed-title" className="flex items-center text-base font-bold text-ink">
           Where fixed money goes
@@ -55,11 +55,9 @@ export function BillsOverview({ incomeCents, bills, months, byMonth }: { incomeC
       {view === "share" ? (
         <div className="mt-3">
           {incomeCents > 0 && (
-            <dl className="mb-3 grid grid-cols-3 gap-2 text-center">
-              <div className="rounded-xl bg-surface-2/60 py-2"><dt className="text-[11px] text-faint">Income / month</dt><dd className="font-num text-lg text-in"><Money cents={incomeCents} whole /></dd></div>
-              <div className="rounded-xl bg-surface-2/60 py-2"><dt className="text-[11px] text-faint">− Bills</dt><dd className="font-num text-lg text-ink"><Money cents={fixed} whole /></dd></div>
-              <div className="rounded-xl bg-surface-2/60 py-2"><dt className="text-[11px] text-faint">= Left</dt><dd className={`font-num text-lg ${free < 0 ? "text-danger" : "text-brand"}`}><Money cents={free} whole /></dd></div>
-            </dl>
+            <p className="mb-2 text-[13px] text-faint">
+              <Money cents={incomeCents} whole className="font-semibold text-ink" /> in a month · <Money cents={fixed} whole className="font-semibold text-ink" /> fixed · <Money cents={free} whole className={`font-semibold ${free < 0 ? "text-danger" : "text-ink"}`} /> left
+            </p>
           )}
           <p className="text-sm text-muted">
             {incomeCents > 0 ? (

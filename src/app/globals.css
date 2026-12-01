@@ -395,3 +395,10 @@ input[type="date"]::-webkit-date-and-time-value {
 /* A row you tap: a soft press. */
 .press { transition: background-color 120ms ease, transform 120ms ease; -webkit-tap-highlight-color: transparent; }
 .press:active { background-color: color-mix(in srgb, var(--color-surface-2) 70%, transparent); }
+
+/* A section with a chart: one soft surface, no outline. */
+.panel {
+  border-radius: 20px;
+  background: var(--color-surface);
+  box-shadow: var(--card-shadow);
+}

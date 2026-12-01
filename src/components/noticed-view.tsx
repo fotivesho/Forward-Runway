@@ -37,7 +37,7 @@ export function NoticedView({ items, base }: { items: Noticed[]; base: string })
           <p className="text-base font-semibold text-ink">Insights show up here</p>
           <p className="mx-auto mt-1.5 max-w-xs text-sm text-muted">Nothing stands out right now. With a few weeks of spending, we point out what&apos;s running hot, what&apos;s creeping up and what you&apos;re doing well.</p>
         </div>
-        <div className="card p-4 opacity-55" aria-hidden>
+        <div className="panel p-4 opacity-55" aria-hidden>
           <p className="text-[11px] font-semibold uppercase tracking-wide text-faint">Example</p>
           <p className="text-sm font-semibold text-ink">Transport down last month</p>
           <p className="font-num text-2xl text-brand">−51%</p>
@@ -53,7 +53,7 @@ export function NoticedView({ items, base }: { items: Noticed[]; base: string })
         <Info label="Noticed">What stands out in your money right now, ranked by the dollars at stake. Tap one for the months and charges behind it and what you can do. Tell us if it was useful: the kinds you find useful come first next time.</Info>
       </h2>
 
-      <article className={`card overflow-hidden ${RING[lead!.tone]}`}>
+      <article className="panel overflow-hidden">
         <button type="button" onClick={() => setOpen(lead!)} className={`block w-full bg-gradient-to-br ${WASH[lead!.tone]} to-transparent p-5 text-left`}>
           <div className="flex items-start gap-3">
             <Glyph name={lead!.icon} size="md" />
@@ -78,7 +78,7 @@ export function NoticedView({ items, base }: { items: Noticed[]; base: string })
       </article>
 
       {rest.length > 0 && (
-        <ul className="card divide-y divide-line p-1">
+        <ul className="list-group">
           {rest.map((n) => (
             <li key={n.id}>
               <button type="button" onClick={() => setOpen(n)} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition hover:bg-surface-2/60">
