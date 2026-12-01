@@ -71,6 +71,7 @@ export function RecurringTiles({ tiles, accounts, today, layout = "tiles", edit 
                 </button>
                 {edit && !isIncome && (
                   <AmountBox
+                    editKey={`rule:${r.id}`}
                     label={r.name}
                     month={edit.name}
                     cents={notThisMonth ? r.amountCents : Math.round(cents / Math.max(1, month?.count ?? 1))}

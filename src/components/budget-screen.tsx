@@ -8,6 +8,7 @@ import type { CategoryItem, SpendingReport } from "@/lib/view/budget";
 import { GROUPS } from "@/lib/view/budget";
 import { Glyph } from "@/components/icon";
 import { AmountBox } from "./amount-box";
+import { useEdits, useSectionShift, type BudgetSectionId } from "./budget-edits";
 import { Modal } from "./modal";
 import { Money } from "./privacy";
 import { CategoryReport } from "./reports-view";
@@ -48,6 +49,9 @@ export function BudgetHeader({
   mode: "now" | "past" | "plan";
   today?: { cents: number; href: string };
 }) {
+  bills += useSectionShift("bills");
+  save += useSectionShift("save");
+  everyday += useSectionShift("everyday");
   const left = income - bills - save - everyday;
   const total = Math.max(income, bills + save + everyday, 1);
   const seg = (c: number, bg: string) => <span className="h-full" style={{ width: `${(Math.max(0, c) / total) * 100}%`, background: bg }} />;
@@ -92,8 +96,10 @@ export function BudgetHeader({
 }
 
 /** A section of the list: its name and total, then rows. */
-export function BudgetSection({ title, total, icon, action, children }: { title: string; total: number; icon: string; action?: React.ReactNode; children: React.ReactNode }) {
+export function BudgetSection({ title, total, icon, action, shift, children }: { title: string; total: number; icon: string; action?: React.ReactNode; /** Moves with amounts changed on screen. */ shift?: BudgetSectionId; children: React.ReactNode }) {
   const [open, setOpen] = useState(true);
+  const moved = useSectionShift(shift ?? "bills");
+  if (shift) total += moved;
   return (
     <section aria-label={title}>
       <div className="mb-1.5 flex items-center justify-between px-1">
@@ -150,6 +156,8 @@ export function EverydayRows({
   items: Record<string, CategoryItem[]>;
 }) {
   const [openCat, setOpenCat] = useState<string | null>(null);
+  const edits = useEdits();
+  rows = rows.map((r) => (edits[`cat:${r.category}`] != null ? { ...r, budgetCents: edits[`cat:${r.category}`]! } : r));
   const grouped = rows.some((r) => r.ownGroup);
   const sections = grouped
     ? GROUPS.filter((g) => g.id !== "savings").map((g) => ({ id: g.id, label: g.label, rows: rows.filter((r) => r.group === g.id) })).filter((g) => g.rows.length)
@@ -184,6 +192,7 @@ export function EverydayRows({
                     </span>
                   </button>
                   <AmountBox
+                    editKey={`cat:${r.category}`}
                     label={r.category}
                     month={monthName}
                     cents={r.budgetCents}

@@ -23,7 +23,10 @@ export function ScrollTitle() {
   useEffect(() => {
     const h1 = document.querySelector("main h1");
     if (!h1) return setTitle(null);
-    const name = (h1.textContent ?? "").replace(/\s+/g, " ").trim().split(",")[0] ?? "";
+    // The title's own words only: not the ⓘ button or other controls beside it.
+    const copy = h1.cloneNode(true) as HTMLElement;
+    copy.querySelectorAll("button, a, svg, [aria-hidden], .sr-only").forEach((n) => n.remove());
+    const name = ((h1 as HTMLElement).dataset.title ?? copy.textContent ?? "").replace(/\s+/g, " ").trim().split(",")[0] ?? "";
     const io = new IntersectionObserver(([e]) => setTitle(e && !e.isIntersecting && e.boundingClientRect.top < 0 ? name : null), { threshold: 0 });
     io.observe(h1);
     return () => io.disconnect();

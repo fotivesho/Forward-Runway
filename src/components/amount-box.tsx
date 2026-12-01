@@ -4,6 +4,7 @@ import { useContext, useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { DemoCtx } from "./form";
 import { Money } from "./privacy";
+import { useEdited } from "./budget-edits";
 
 /**
  * A budget amount you change in place: tap it, type, and choose whether it's for this month only
@@ -15,6 +16,7 @@ export function AmountBox({
   onSave,
   label,
   tone = "ink",
+  editKey,
 }: {
   cents: number;
   /** "December": names the two choices. */
@@ -22,16 +24,21 @@ export function AmountBox({
   onSave: (cents: number, scope: "month" | "on") => Promise<{ ok: boolean }>;
   label: string;
   tone?: "ink" | "danger";
+  /** Budget: shares the new amount with the month's totals while it saves. */
+  editKey?: string;
 }) {
   const router = useRouter();
   const demo = useContext(DemoCtx);
-  const [shown, setShown] = useState(cents);
+  const edited = useEdited(editKey, cents);
+  const [own, setOwn] = useState(cents);
+  const shown = edited.set ? edited.cents : own;
+  const setShown = edited.set ?? setOwn;
   const [editing, setEditing] = useState(false);
   const [text, setText] = useState("");
   const [choice, setChoice] = useState<number | null>(null);
   const [busy, start] = useTransition();
   const input = useRef<HTMLInputElement>(null);
-  useEffect(() => setShown(cents), [cents]);
+  useEffect(() => setOwn(cents), [cents]);
   useEffect(() => {
     if (editing) input.current?.select();
   }, [editing]);

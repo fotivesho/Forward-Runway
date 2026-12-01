@@ -15,6 +15,7 @@ import { predict, spendModel } from "@/lib/view/patterns";
 import { ruleOccurrences, type RecurringRule } from "@/lib/engine";
 import { flowItems, monthBuckets } from "@/lib/view/spend";
 import { BudgetHeader, BudgetSection, EverydayRows, FoundLine, type EverydayRow } from "@/components/budget-screen";
+import { BudgetEditsProvider, type BudgetLine } from "@/components/budget-edits";
 import { BillsOverview, type BillShare } from "@/components/bills-overview";
 import { monthlyEquivalent } from "@/lib/view/dashboard";
 import type { HistBar } from "@/lib/view/history";
@@ -146,7 +147,16 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
           const saveTotal = saveFlow.reduce((t, i) => t + i.cents, 0);
           const monthName = MONTH_NAMES[Number(selStart.slice(5, 7)) - 1]!;
           const edit = { month: selStart.slice(0, 7), name: monthName };
-          return (<>
+          const ruleLine = (section: "bills" | "save") => (t: RuleTile): BudgetLine => {
+            const count = t.month?.count ?? 0;
+            return { key: `rule:${t.rule.id}`, section, cents: count ? Math.round(t.month!.cents / count) : t.rule.amountCents, count };
+          };
+          const lines: BudgetLine[] = [
+            ...billTiles.map(ruleLine("bills")),
+            ...saveTiles.map(ruleLine("save")),
+            ...shown.map((r) => ({ key: `cat:${r.category}`, section: "everyday" as const, cents: r.budgetCents, used: r.spentCents + r.planned.reduce((u, x) => u + x.cents, 0) })),
+          ];
+          return (<BudgetEditsProvider lines={lines}>
             <BudgetHeader month={monthTitle(selStart)} nav={nav} mode={mode} income={incomeTotal} bills={billsTotal} save={saveTotal} everyday={everydayTotal} today={dash && isNow ? { cents: dash.plan.todayCap.capCents, href: base } : undefined} />
 
             <BudgetSection title="Income" icon="income" total={incomeTotal}>
@@ -154,19 +164,19 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
               {otherIn.length > 0 && <OtherRow label="Other money in" items={otherIn} sign={1} />}
             </BudgetSection>
 
-            <BudgetSection title="Bills" icon="bill" total={billsTotal} action={hasAccounts ? <AddButton what="rule" accounts={accounts} today={today} label="+ Add" /> : undefined}>
+            <BudgetSection title="Bills" icon="bill" shift="bills" total={billsTotal} action={hasAccounts ? <AddButton what="rule" accounts={accounts} today={today} label="+ Add" /> : undefined}>
               <FoundLine suggestions={suggestions} accounts={accounts} today={today} />
               {billTiles.length > 0 ? <RecurringTiles layout="rows" tiles={billTiles} accounts={accounts} today={today} edit={edit} /> : <p className="py-3 text-sm text-muted">No bills yet.</p>}
               {otherBills.length > 0 && <OtherRow label="Other bills this month" items={otherBills} sign={-1} />}
             </BudgetSection>
 
             {(saveTiles.length > 0 || saveFlow.length > 0) && (
-              <BudgetSection title="Savings & debt" icon="save" total={saveTotal}>
+              <BudgetSection title="Savings & debt" icon="save" shift="save" total={saveTotal}>
                 <RecurringTiles layout="rows" tiles={saveTiles} accounts={accounts} today={today} edit={edit} />
               </BudgetSection>
             )}
 
-            <BudgetSection title="Everyday" icon="spend" total={everydayTotal}>
+            <BudgetSection title="Everyday" icon="spend" shift="everyday" total={everydayTotal}>
               <TxnDrillProvider txns={txns} accounts={accounts} today={today}>
                 <EverydayRows rows={shown} monthKey={edit.month} monthName={monthName} mode={mode} history={report} items={catItems} />
               </TxnDrillProvider>
@@ -176,7 +186,7 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
                 </Disclosure>
               )}
             </BudgetSection>
-          </>);
+          </BudgetEditsProvider>);
         })()}
 
         {section === "transactions" && (<>
