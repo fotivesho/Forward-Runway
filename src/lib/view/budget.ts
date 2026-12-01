@@ -230,20 +230,10 @@ export function buildBudget(s: Snapshot, today: ISODate, plans: Array<{ title: s
     basis = "50-30-20";
     notes.push("No full month of history yet, so this starts from 50/30/20: half for needs, 30% for wants, 20% for savings.");
   } else if (history.length > 0) {
-    // 5. Fit it: needs stay, wants shrink.
-    const flexible = cats.filter((c) => !c.yours && c.group === "wants");
-    // Plans inside a category don't shrink: they're already decided.
-    const fixed = cats.reduce((t, c) => t + (flexible.includes(c) ? c.planCents : c.budgetCents), 0);
-    const wantsTotal = flexible.reduce((t, c) => t + c.budgetCents - c.planCents, 0);
-    if (incomeCents > 0 && fixed + wantsTotal > available && wantsTotal > 0) {
-      const room = Math.max(0, available - fixed);
-      const factor = room / wantsTotal;
-      for (const c of flexible) c.budgetCents = round5((c.budgetCents - c.planCents) * factor) + c.planCents;
-      notes.push(
-        room > 0
-          ? `Your usual month is more than your income allows after savings and plans, so wants are trimmed to ${Math.round(factor * 100)}% of usual. Needs keep their usual amount.`
-          : "After needs, savings and plans there's nothing left for wants this month. Consider saving a little less or pushing a plan.",
-      );
+    // 5. Never trimmed for you: if the usual month costs more than comes in, say so and let you decide.
+    const total = cats.reduce((t, c) => t + c.budgetCents, 0);
+    if (incomeCents > 0 && total > available) {
+      notes.push("Your usual month is more than your income allows after savings and plans. Nothing is cut for you: lower a category or push a plan.");
     }
   }
 

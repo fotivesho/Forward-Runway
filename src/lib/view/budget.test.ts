@@ -36,14 +36,12 @@ describe("smart budget", () => {
     expect(groupOf("Dining", mine)).toBe("needs");
   });
 
-  it("trims wants, not needs, when the usual month doesn't fit", () => {
+  it("never trims a category when the usual month doesn't fit: it says so instead", () => {
     const tight: Snapshot = { ...demo, rules: demo.rules.map((r) => (r.kind === "income" ? { ...r, amountCents: 120_000 } : r)) };
     const t = buildBudget(tight, today);
-    const usualRent = t.categories.find((c) => c.category === "Housing")!;
-    expect(usualRent.budgetCents).toBe(165_000);
-    const wants = t.categories.filter((c) => c.group === "wants" && !c.yours);
-    expect(wants.every((c) => c.budgetCents <= c.usualCents)).toBe(true);
-    expect(t.notes.join(" ")).toMatch(/wants are trimmed|nothing left for wants/);
+    expect(t.categories.find((c) => c.category === "Housing")!.budgetCents).toBe(165_000);
+    for (const c of t.categories.filter((x) => !x.yours)) expect(c.budgetCents).toBeGreaterThanOrEqual(Math.round(c.usualCents / 5 / 100) * 5 * 100 + c.planCents - 500);
+    expect(t.notes.join(" ")).toMatch(/Nothing is cut for you/);
   });
 
   it("falls back to 50/30/20 with income but no history", () => {

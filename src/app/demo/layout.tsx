@@ -21,12 +21,12 @@ export default function DemoLayout({ children }: { children: React.ReactNode }) 
      <CategoryStylesProvider styles={{}}>
       <DemoProvider demo>
         <div className="mx-auto min-h-dvh max-w-7xl px-4 pb-32 pt-4 sm:px-6 lg:pb-10">
-          <div role="note" className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-info/40 bg-info/5 p-3 text-sm">
-            <p>
-              <strong>Demo with fictional data.</strong>{" "}
-              <span className="text-muted">“Alex” and every account, bill and plan here are made up. Forms are read-only and nothing is saved.</span>
+          <div role="note" className="mb-3 flex items-center justify-between gap-3 rounded-full bg-info/10 py-1.5 pl-4 pr-1.5 text-[13px]">
+            <p className="min-w-0 truncate">
+              <strong className="font-semibold text-ink">Demo</strong>
+              <span className="text-muted"> with fictional data · nothing is saved</span>
             </p>
-            <Link href="/login?mode=signup" className="btn btn-primary btn-sm">Create your own</Link>
+            <Link href="/login?mode=signup" className="btn btn-primary btn-sm shrink-0 !min-h-8 !px-3">Create yours</Link>
           </div>
           <header className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <Link href="/" className="flex items-center">

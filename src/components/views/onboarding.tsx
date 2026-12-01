@@ -9,7 +9,7 @@ import { APP_NAME } from "@/lib/brand";
 
 function Step({ n, title, done, optional, children, why }: { n: number; title: string; done: boolean; optional?: boolean; children: React.ReactNode; why: string }) {
   return (
-    <section aria-labelledby={`step-${n}`} className={`card p-4 sm:p-5 ${done ? "border-brand/40" : ""}`}>
+    <section aria-labelledby={`step-${n}`} className={`panel p-4 sm:p-5 ${done ? "border-brand/40" : ""}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id={`step-${n}`} className="text-lg font-bold text-ink">
           <span className="mr-2 text-faint">{n}.</span>{title}
@@ -40,12 +40,12 @@ export function OnboardingView({ snapshot, today, demo = false }: ViewProps) {
       <p className="mb-4 text-sm text-muted">About five minutes. You can change anything later.</p>
       {a.length === 0 && !demo && (
         <div className="mb-5 grid gap-3">
-          <a href="/app/accounts#bank" className="card flex items-center gap-3 border-brand/45 p-4 transition hover:bg-surface-2/60">
+          <a href="/app/accounts#bank" className="panel flex items-center gap-3 border-brand/45 p-4 transition hover:bg-surface-2/60">
             <span className="text-2xl" aria-hidden>🏦</span>
             <span className="min-w-0 flex-1"><span className="block text-base font-semibold text-ink">Connect your bank</span><span className="block text-xs text-muted">Fastest: read-only through Plaid. Balances, bills and paydays fill in.</span></span>
             <span className="btn btn-primary btn-sm">Connect</span>
           </a>
-          <a href="#step-2" className="card flex items-center gap-3 p-4 transition hover:bg-surface-2/60">
+          <a href="#step-2" className="panel flex items-center gap-3 p-4 transition hover:bg-surface-2/60">
             <span className="text-2xl" aria-hidden>✍︎</span>
             <span className="min-w-0 flex-1"><span className="block text-base font-semibold text-ink">Type it in</span><span className="block text-xs text-muted">Your balance, payday and main bills, below.</span></span>
             <span aria-hidden className="text-faint">›</span>
@@ -79,7 +79,7 @@ export function OnboardingView({ snapshot, today, demo = false }: ViewProps) {
         <Step n={7} title="Your cash floor" done={!!snapshot.profile.onboardedAt} optional why="The least you want in checking at any time. Daily caps keep you above it.">
           <SettingsForm snapshot={snapshot} />
         </Step>
-        <form action={completeOnboarding} className="card flex flex-wrap items-center justify-between gap-3 p-4">
+        <form action={completeOnboarding} className="panel flex flex-wrap items-center justify-between gap-3 p-4">
           <p className="text-sm text-muted">{ready ? "You're ready. You can keep adding details anytime." : "Add a checking balance and a payday to get a reliable forecast. You can also continue now and answer later."}</p>
           <button className="btn btn-primary" disabled={demo}>{ready ? "See my runway" : "Continue anyway"}</button>
         </form>

@@ -41,7 +41,7 @@ export function QuestionCard({ question, accounts, today }: { question: Question
   const account = accounts.find((a) => a.id === question.accountId);
   const cash = accounts.find((a) => a.isSpendable && a.kind !== "credit_card" && a.kind !== "loan");
   return (
-    <section aria-labelledby="question-title" className="card border-warn/50 p-4 sm:p-5">
+    <section aria-labelledby="question-title" className="rounded-[20px] bg-warn/10 p-4 sm:p-5">
       <p className="text-xs font-semibold uppercase tracking-wide text-warn">One question</p>
       <h2 id="question-title" className="mt-1 text-lg font-bold text-ink">
         {question.text}

@@ -84,7 +84,7 @@ export function ReportsView({
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
-      {chart && <section className="card p-4 sm:p-5" aria-labelledby="rep-title">
+      {chart && <section className="panel p-4 sm:p-5" aria-labelledby="rep-title">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 id="rep-title" className="text-base font-bold text-ink">{title}</h2>
           {(pick || focus !== "all") && (

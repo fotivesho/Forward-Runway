@@ -88,7 +88,7 @@ export function PatternExplorer({ data, compact = false }: { data: ExploreData; 
   );
 
   return (
-    <section className="card p-4 sm:p-5" aria-labelledby="explore-title">
+    <section className="panel p-4 sm:p-5" aria-labelledby="explore-title">
       <h2 id="explore-title" className="text-base font-bold text-ink">
         Explore
         <Info label="Explore your spending">

@@ -120,9 +120,10 @@ body {
 @layer components {
 .input {
   width: 100%;
-  border-radius: 0.6rem;
-  border: 1px solid var(--color-line);
-  background: var(--color-field);
+  border-radius: 0.85rem;
+  border: 1px solid transparent;
+  background: color-mix(in srgb, var(--color-surface-2) 85%, transparent);
+  transition: border-color 120ms ease, box-shadow 120ms ease;
   padding: 0.6rem 0.75rem;
   color: var(--color-ink);
   font-size: 1rem; /* 16px avoids iOS zoom on focus */
@@ -164,12 +165,12 @@ select.input {
   background: var(--color-brand-strong);
 }
 .btn-secondary {
-  border: 1px solid var(--color-line);
-  background: var(--color-field);
+  border: 1px solid transparent;
+  background: color-mix(in srgb, var(--color-surface-2) 85%, transparent);
   color: var(--color-ink);
 }
 .btn-secondary:hover {
-  border-color: var(--color-brand);
+  background: var(--color-surface-3);
 }
 .btn-ghost {
   color: var(--color-muted);
@@ -179,7 +180,8 @@ select.input {
   background: var(--color-surface-2);
 }
 .btn-danger {
-  border: 1px solid color-mix(in srgb, var(--color-danger) 60%, transparent);
+  border: 1px solid transparent;
+  background: color-mix(in srgb, var(--color-danger) 12%, transparent);
   color: var(--color-danger);
 }
 .btn-danger:hover {
@@ -415,4 +417,25 @@ input[type="date"]::-webkit-date-and-time-value {
 @media (prefers-reduced-motion: reduce) {
   .slide-from-right, .slide-from-left, .month-fade { animation: none; }
   .press:active { transform: none; }
+}
+
+/* Fields: a quiet ring when focused. */
+.input:focus, .input:focus-visible { outline: none; border-color: color-mix(in srgb, var(--color-brand) 70%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand) 18%, transparent); }
+.btn { border-radius: 999px; transition: transform 120ms ease, background-color 120ms ease; }
+.btn:active:not(:disabled) { transform: scale(0.97); }
+/* Checkboxes in the app's colours. */
+input[type="checkbox"] { accent-color: var(--color-brand); width: 1.15rem; height: 1.15rem; }
+
+/*
+ * Inside pop-ups: no boxes inside the box. Anything framed with a thin outline becomes a soft fill
+ * (panels, small lists, secondary buttons); separators between rows stay.
+ */
+dialog .border.border-line:not(.input):not(input):not(select):not(textarea),
+dialog .border.border-line\/60:not(.input),
+dialog .rounded-2xl.border:not(.input):not([class*="border-dashed"]):not([class*="border-l-"]),
+dialog .rounded-xl.border:not(.input):not([class*="border-dashed"]):not([class*="border-l-"]) {
+  border-color: transparent !important;
+}
+dialog .border.border-line:not(.input):not(input):not(select):not(textarea):not([class*="bg-"]) {
+  background-color: color-mix(in srgb, var(--color-surface-2) 60%, transparent);
 }

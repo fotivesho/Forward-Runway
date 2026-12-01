@@ -70,7 +70,7 @@ export function CalendarsLine({ snapshot, base }: { snapshot: Snapshot; base: st
   const on = snapshot.calendarSources.filter((s) => s.enabled);
   const failing = on.filter((s) => s.lastStatus === "error" || s.lastStatus === "empty_suspicious").length;
   return (
-    <Link href={`${base}/settings#calendars`} className="card flex items-center justify-between gap-3 px-4 py-3 text-sm hover:bg-surface-2">
+    <Link href={`${base}/settings#calendars`} className="panel flex items-center justify-between gap-3 px-4 py-3 text-sm hover:bg-surface-2">
       <span className="text-muted">
         {on.length === 0 ? "Connect a calendar" : `${on.length} calendar${on.length === 1 ? "" : "s"} connected`}
         {failing > 0 && <span className="text-warn"> · {failing} need{failing === 1 ? "s" : ""} a look</span>}
