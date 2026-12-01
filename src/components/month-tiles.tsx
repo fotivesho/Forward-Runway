@@ -36,7 +36,8 @@ export function MonthTiles({ month, items, today, expectedPerDayCents, calendarH
   const planned = items.out.filter((i) => !(i.kind === "spending" && i.when === "done") && i.kind !== "bill" && i.kind !== "savings");
   const plans = sum(planned);
   // A month ahead: your everyday budget is what's planned for everyday life (plans are inside it).
-  const everyday = future ? Math.max(future.everydayCents, plans) : spent + plans;
+  const plan = future ? planAhead(budgets ?? [], planned) : null;
+  const everyday = plan ? plan.total : spent + plans;
   const net = income - bills - saved - everyday;
   const tiles: Array<{ k: Which; label: string; value: React.ReactNode }> = [
     { k: "income", label: "In", value: <Money cents={income} whole tone="in" /> },
@@ -118,7 +119,7 @@ export function MonthTiles({ month, items, today, expectedPerDayCents, calendarH
               <Group title="Still coming" items={saveItems.filter((i) => i.when === "coming")}>{(i) => <Row key={i.key} i={i} sign={-1} />}</Group>
             </div>
           )}
-          {open === "net" && <NetList income={income} out={items.out} />}
+          {open === "net" && (plan ? <PlanLeft income={income} bills={billItems} save={saveItems} plan={plan} /> : <NetList income={income} out={items.out} />)}
         </Modal>
       )}
     </section>
@@ -366,7 +367,7 @@ function CategoryBudgets({ budgets, spent, planned, mode }: { budgets: Array<{ c
       const b = budgets.find((x) => x.category === c);
       const list = by.get(c) ?? [];
       const inside = sum(list);
-      return { c, list, budget: Math.max(b?.budgetCents ?? 0, mode === "plan" ? inside : 0), used: mode === "plan" ? inside : (b?.spentCents ?? inside) };
+      return { c: b ? c : c, list, budget: Math.max(b?.budgetCents ?? 0, mode === "plan" ? inside : 0), used: mode === "plan" ? inside : (b?.spentCents ?? inside) };
     })
     .filter((r) => r.budget > 0 || r.used > 0)
     .sort((a, b) => b.budget - a.budget || b.used - a.used);
@@ -418,6 +419,66 @@ function CategoryBudgets({ budgets, spent, planned, mode }: { budgets: Array<{ c
         })}
       </ul>
       {mode === "plan" && <p className="text-[11px] text-faint">Set a category&apos;s budget under Everyday on this page.</p>}
+    </div>
+  );
+}
+
+type PlanAhead = { cats: Array<{ c: string; cents: number; inside: number; list: FlowItem[] }>; loose: FlowItem[]; total: number };
+
+/** A month ahead, everyday life by category: your usual + that category's plans, and plans with no category on top. */
+function planAhead(budgets: Array<{ category: string; budgetCents: number }>, planned: FlowItem[]): PlanAhead {
+  const known = new Set(budgets.map((b) => b.category));
+  const cats = budgets
+    .map((b) => {
+      const list = planned.filter((i) => i.category === b.category);
+      const inside = sum(list);
+      return { c: b.category, cents: Math.max(b.budgetCents, inside), inside, list };
+    })
+    .filter((x) => x.cents > 0)
+    .sort((a, b) => b.cents - a.cents);
+  const loose = planned.filter((i) => !i.category || !known.has(i.category));
+  return { cats, loose, total: cats.reduce((t, x) => t + x.cents, 0) + sum(loose) };
+}
+
+/** "Left" for a month you're planning: in − bills − savings & debt − everyday (by category) − plans with no category. */
+function PlanLeft({ income, bills, save, plan }: { income: number; bills: FlowItem[]; save: FlowItem[]; plan: PlanAhead }) {
+  const net = income - sum(bills) - sum(save) - plan.total;
+  const Part = ({ label, cents, children }: { label: string; cents: number; children: React.ReactNode }) => (
+    <details className="group rounded-xl border border-line">
+      <summary className="flex cursor-pointer list-none items-center justify-between px-3 py-2 text-sm [&::-webkit-details-marker]:hidden">
+        <span className="font-medium text-ink">{label}</span>
+        <span className="flex items-center gap-2"><Money cents={-cents} whole sign tone="auto" className="font-semibold" /><span aria-hidden className="text-faint transition group-open:rotate-180">▾</span></span>
+      </summary>
+      <div className="border-t border-line">{children}</div>
+    </details>
+  );
+  return (
+    <div className="space-y-1.5">
+      <div className="flex items-center justify-between rounded-xl border border-line px-3 py-2 text-sm">
+        <span className="font-medium text-ink">In</span>
+        <Money cents={income} whole sign tone="in" className="font-semibold" />
+      </div>
+      {bills.length > 0 && <Part label="Bills" cents={sum(bills)}><ul className="divide-y divide-line">{bills.map((i) => <Row key={i.key} i={i} sign={-1} />)}</ul></Part>}
+      {save.length > 0 && <Part label="Savings & debt" cents={sum(save)}><ul className="divide-y divide-line">{save.map((i) => <Row key={i.key} i={i} sign={-1} />)}</ul></Part>}
+      <Part label="Everyday, by category" cents={plan.cats.reduce((t, x) => t + x.cents, 0)}>
+        <ul className="divide-y divide-line">
+          {plan.cats.map((x) => (
+            <li key={x.c} className="flex items-center gap-3 px-3 py-2 text-sm">
+              <Glyph name={x.c} size="sm" />
+              <span className="min-w-0 flex-1">
+                <span className="block text-ink">{x.c}</span>
+                <span className="block text-[11px] text-faint">{x.inside > 0 ? <>usual, with <Money cents={x.inside} whole /> planned inside · {(() => { const names = [...new Set(x.list.map((i) => i.label.replace(/ \(planned\)$/, "")))]; return names.length === 1 ? `${names[0]} ×${x.list.length}` : names.slice(0, 2).join(", ") + (names.length > 2 ? "…" : ""); })()}</> : "your usual"}</span>
+              </span>
+              <Money cents={-x.cents} whole sign tone="auto" className="shrink-0 font-semibold" />
+            </li>
+          ))}
+        </ul>
+      </Part>
+      {plan.loose.length > 0 && <Part label="Plans with no category" cents={sum(plan.loose)}><ul className="divide-y divide-line">{plan.loose.map((i) => <Row key={i.key} i={i} sign={-1} />)}</ul></Part>}
+      <div className="flex items-center justify-between border-t-2 border-line px-3 pt-2 text-sm">
+        <span className="font-bold text-ink">Left</span>
+        <Money cents={net} whole sign tone="auto" className="font-num text-lg" />
+      </div>
     </div>
   );
 }
