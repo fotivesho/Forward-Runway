@@ -60,7 +60,7 @@ export function ForecastView({ snapshot, today }: { snapshot: Snapshot; today: I
       <PageHeader title="Plan" />
       <PlanTabs />
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
-        <section className="card overflow-hidden" aria-labelledby="fc-title">
+        <section className="panel overflow-hidden" aria-labelledby="fc-title">
           <div className="bg-gradient-to-br from-surface-3 to-surface p-4 sm:p-5">
             <div className="flex items-center justify-between gap-2">
               <h2 id="fc-title" className="text-sm font-bold text-muted">
@@ -173,7 +173,7 @@ export function CardBillForecast({ card, snapshot, today, realOn }: { card: Retu
   const path = (pts: Array<number | null>) => pts.map((c, i) => (c == null ? "" : `${pts.slice(0, i).some((v) => v != null) ? "L" : "M"}${x(i).toFixed(1)},${y(c).toFixed(1)}`)).join("");
   const name = card.name.split(" ")[0];
   return (
-    <section className="card p-4 sm:p-5" aria-labelledby={`bill-${card.accountId}`}>
+    <section className="panel p-4 sm:p-5" aria-labelledby={`bill-${card.accountId}`}>
       <div className="flex items-baseline justify-between gap-2">
         <h2 id={`bill-${card.accountId}`} className="text-base font-bold text-ink">
           {name} next bill
@@ -370,7 +370,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon }: 
   const lowIdx = f.days.findIndex((d) => d.date === limitsLow[0]);
   const days = all ? f.days : lowIdx >= 14 ? [...f.days.slice(0, 13), f.days[lowIdx]!] : f.days.slice(0, 14);
   return (
-    <section className="card p-4" aria-labelledby="days-title">
+    <section className="panel p-4" aria-labelledby="days-title">
       <div className="flex items-center justify-between gap-2">
       <h2 id="days-title" className="flex items-center text-base font-bold text-ink">
         Day by day
@@ -417,7 +417,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon }: 
                   {d.items.some((i) => i.cashEffectCents > 0) && <span className="h-1.5 w-1.5 rounded-full bg-in" aria-label="money in" />}
                   {d.items.some((i) => i.cashEffectCents < 0) && <span className="h-1.5 w-1.5 rounded-full bg-out" aria-label="bill" />}
                   {l?.reasons.some((r) => / likely/.test(r)) && <Sparkles size={11} className="text-warn" aria-label="usual trip likely" />}
-                  {leanSet.has(d.date) && <span className="rounded-full bg-warn/15 px-1.5 text-[10px] font-bold text-warn">Lean</span>}
+                  {leanSet.has(d.date) && <span className="text-[11px] font-medium text-warn/80">lean</span>}
                   {low && <span className="shrink-0 text-[10px] font-bold uppercase text-warn">Lowest</span>}
                 </span>
                 {label && <span className="block truncate text-[11px] text-muted">{label}</span>}

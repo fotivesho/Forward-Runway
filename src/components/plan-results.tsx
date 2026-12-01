@@ -10,7 +10,7 @@ export function PlanResults({ results, acc, limit = 5, accLimit = 3 }: { results
   if (!matched.length) return null;
   const net = matched.reduce((a, r) => a + r.diffCents!, 0);
   return (
-    <section className="card p-4 sm:p-5" aria-labelledby="results-title">
+    <section className="panel p-4 sm:p-5" aria-labelledby="results-title">
       <div className="flex items-baseline justify-between gap-2">
         <h2 id="results-title" className="text-base font-bold text-ink">
           How your plans went

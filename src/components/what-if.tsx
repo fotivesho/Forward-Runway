@@ -210,14 +210,14 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
   };
   const savings = [...m.savings.map((v) => v.valueCents), ...m.goals.filter((g) => !g.goal.protected).map((g) => g.balanceCents)].reduce((a, b) => a + b, 0);
   const seg = (on: boolean) => `min-h-8 rounded-full px-3 text-[13px] font-medium ${on ? "bg-brand text-brand-ink" : "text-muted"}`;
-  const chip = (on: boolean) => `min-h-9 shrink-0 whitespace-nowrap rounded-full border px-3 text-[13px] font-medium transition ${on ? "border-brand bg-brand text-brand-ink" : "border-line bg-surface text-muted hover:border-brand/60"}`;
+  const chip = (on: boolean) => `min-h-9 shrink-0 whitespace-nowrap rounded-full px-3 text-[13px] font-medium transition active:scale-95 ${on ? "bg-brand font-semibold text-brand-ink" : "bg-surface-2/80 text-muted"}`;
 
   if (!hasAccounts) return <EmptyState title="Add a cash account first">What if needs a checking balance to work from.</EmptyState>;
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
       {/* The question, big: like Safe to spend on Today */}
-      <section className="card overflow-hidden" aria-labelledby="wi-q">
+      <section className="panel overflow-hidden" aria-labelledby="wi-q">
         <div className="bg-gradient-to-br from-surface-3 to-surface p-4 sm:p-5">
           <div className="flex items-center justify-between gap-2">
             <h2 id="wi-q" className="text-base font-bold text-ink">What if I spend</h2>
@@ -281,9 +281,9 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
             {times.slice(0, 3).map((t) => (
               <button key={t.date} type="button" className={chip(date === t.date)} onClick={() => setDate(t.date)}>{t.label}</button>
             ))}
-            <input type="date" aria-label="Pick a date" className="input min-h-9 w-auto py-1 text-[13px]" min={today} value={date} onChange={(e) => setDate(e.target.value)} />
+            <input type="date" aria-label="Pick a date" className="input min-h-9 w-auto !border-transparent bg-surface-2/80 py-1 text-[13px]" min={today} value={date} onChange={(e) => setDate(e.target.value)} />
             {cards.length > 0 && (
-              <span className="ml-auto flex rounded-full border border-line p-0.5" role="group" aria-label="Pay with">
+              <span className="ml-auto flex rounded-full bg-surface-2/80 p-0.5" role="group" aria-label="Pay with">
                 <button type="button" aria-pressed={payWith === null} className={seg(payWith === null)} onClick={() => setPayWith(null)}>Debit{fitsMark(null)}</button>
                 {cards.map((c) => (
                   <button key={c.id} type="button" aria-pressed={payWith === c.id} className={seg(payWith === c.id)} onClick={() => setPayWith(c.id)}>{cards.length === 1 ? "Credit" : cardName(c.name)}{fitsMark(c.id)}</button>
@@ -296,8 +296,8 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
 
       {/* The answer: the verdict, why in one line, the cheapest fix as one tap, then short lines that open the detail */}
       {check && (
-        <section className="card p-4 sm:p-5" aria-live="polite" aria-labelledby="wi-a">
-          <div className={`rounded-2xl border p-4 ${LOOK[check.verdict].panel}`}>
+        <section className="panel p-4 sm:p-5" aria-live="polite" aria-labelledby="wi-a">
+          <div className={`rounded-2xl p-4 ${LOOK[check.verdict].panel} !border-transparent border`}>
             <h2 id="wi-a" className={`text-lg font-bold leading-snug ${LOOK[check.verdict].word}`}>{LOOK[check.verdict].icon} {said.title}</h2>
             {!note && <p className={`mt-1 text-sm ${LOOK[check.verdict].word}`}>{said.why}</p>}
             <NoteLine note={note} />
@@ -369,12 +369,12 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
               <div className="mt-1 grid gap-3">
                         <PlanImpact hideNote check={check} reservedCents={reserved} preview={(o) => previewOption(ctx, { amountCents: cents!, date, paymentAccountId: payWith, reservedCents: reserved }, o)} />
               {/* Savings you could draw on (the spending money and lowest balance are in the tiles above) */}
-              <p className="flex items-center justify-between rounded-xl border border-line px-3.5 py-2.5 text-sm">
+              <p className="flex items-center justify-between rounded-xl bg-surface-2/60 px-3.5 py-2.5 text-sm">
                 <span className="text-muted">Savings you could use</span>
                 <span><Money cents={savings} whole className="font-semibold text-ink" /> <span className="text-xs text-faint">not protected</span></span>
               </p>
                       {ripple && (
-                        <div className="rounded-xl border border-line p-3">
+                        <div className="rounded-xl bg-surface-2/60 p-3">
                           <p className="flex items-center justify-between text-sm font-bold text-ink">
                             <span>Next 60 days</span>
                             <Info label="The ripple">

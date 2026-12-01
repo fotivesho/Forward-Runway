@@ -179,19 +179,22 @@ export function EventCard({ view, compact = false, dateLabel }: { view: EventVie
         type="button"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
-        className={`flex w-full items-center gap-3 pr-11 rounded-xl border border-l-4 border-line bg-surface-2/40 px-3 py-2.5 text-left transition hover:bg-surface-2 ${needs ? "border-l-info" : saved ? { yes: "border-l-brand", yes_with_plan: "border-l-warn", not_yet: "border-l-danger" }[saved.verdict] : "border-l-line"}`}
+        className="press flex w-full items-center gap-3 rounded-[18px] bg-surface-2/60 py-3 pl-4 pr-11 text-left"
       >
+          <Glyph name={event.category ?? "plan"} size="md" />
           <span className="min-w-0 flex-1">
-            <span className="block text-sm font-semibold leading-snug text-ink/85 [overflow-wrap:anywhere]">{event.title}</span>
-            <span className="block text-base font-bold tabular text-ink">
-              {!needs && cents > 0 && <><Money cents={cents} whole /> · </>}
-
-              {formatShort(event.date)}
-              {event.missingFromFeed && <span className="text-xs font-normal text-faint"> · removed from calendar</span>}
-            </span>
-            {smart && <span className="block text-[11px] text-faint">likely <Money cents={smart.low} whole />–<Money cents={smart.high} whole /></span>}
+            <span className="block text-[16px] font-semibold leading-snug text-ink [overflow-wrap:anywhere]">{event.title}</span>
+            {(smart || event.missingFromFeed) && (
+              <span className="block text-[13px] text-faint">
+                {smart && <>likely <Money cents={smart.low} whole />–<Money cents={smart.high} whole /></>}
+                {event.missingFromFeed && `${smart ? " · " : ""}removed from calendar`}
+              </span>
+            )}
           </span>
-          {badge}
+          <span className="shrink-0 text-right">
+            {!needs && cents > 0 && <Money cents={cents} whole className="block text-[16px] font-semibold tabular text-ink" />}
+            {needs || (saved && !advice?.userDecided) ? <span className={`block text-[12px] font-semibold ${tone}`}>{needs ? "Needs a cost" : verdictLabel}</span> : badge}
+          </span>
       </button>
       )}
       {!duplicate && <PlanMenu view={view} onOpen={() => setOpen(true)} />}

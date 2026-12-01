@@ -82,7 +82,7 @@ export function PlanCalendar({
 
   return (
     <div>
-      <div className="rounded-xl border border-line bg-surface p-2 sm:p-3">
+      <div className="rounded-2xl bg-surface-2/50 p-2 sm:p-3">
         <div className="mb-2 flex items-center justify-between">
           <button type="button" className="btn btn-ghost btn-sm" onClick={() => setMonthIdx((i) => Math.max(0, i - 1))} disabled={monthIdx === 0} aria-label="Previous month">‹</button>
           <p className="font-semibold text-ink">{MONTHS[m - 1]} {y}</p>
@@ -200,7 +200,7 @@ export function PlanCalendar({
           </div>
         )}
         {selected && marksOn(selected).length > 0 && (
-          <ul className="mb-3 space-y-1 rounded-xl border border-line p-2.5 text-sm">
+          <ul className="mb-3 space-y-1 rounded-xl bg-surface-2/50 p-2.5 text-sm">
             {marksOn(selected).map((k) => (
               <li key={k.label + k.cents} className="flex justify-between gap-2">
                 <span className="text-ink"><Glyph name={k.kind === "income" ? "income" : k.kind === "move" ? "save" : "bill"} size="xs" /> {k.label}</span>
@@ -217,7 +217,7 @@ export function PlanCalendar({
           <div className="space-y-4">
             {[...groups.entries()].map(([date, list]) => (
               <section key={date} aria-label={formatLong(date)}>
-                {!selected && <h3 className="mb-1.5 text-sm font-bold text-ink">{formatLong(date)}{date === addDays(today, 1) ? " · tomorrow" : date === today ? " · today" : ""}</h3>}
+                {!selected && <h3 className="mb-2 px-1.5 text-[13px] font-semibold text-faint">{formatLong(date)}{date === addDays(today, 1) ? " · tomorrow" : date === today ? " · today" : ""}</h3>}
                 <ul className="space-y-2">
                   {list.map((v) => (
                     <div key={v.event.id}>
@@ -235,7 +235,7 @@ export function PlanCalendar({
           </div>
         )}
         {!selected && free.length > 0 && (
-          <details className="mt-4 rounded-xl border border-line p-3 text-sm">
+          <details className="mt-4 rounded-[18px] bg-surface p-3 text-sm shadow-[var(--card-shadow)]">
             <summary className="cursor-pointer font-medium text-muted">{free.length} event{free.length === 1 ? "" : "s"} that cost nothing</summary>
             <ul className="mt-2 space-y-2">
               {free.map((v) => <EventCard key={v.event.id} view={v} accounts={accounts} />)}
