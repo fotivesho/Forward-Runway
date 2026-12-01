@@ -237,7 +237,7 @@ export function CategoryReport({ cat, data, items, by = "month", periodName = mo
         <li className="rounded-xl bg-surface-2/60 px-1 py-2">
           <span className="block text-[11px] text-faint">This {unit}</span>
           <span className={`block font-num text-lg leading-tight ${pace > 1.1 ? "text-warn" : "text-display"}`}><Money cents={nowCents} whole /></span>
-          <VsAvg now={nowCents} avg={avg} small />
+          <VsAvg now={nowCents} avg={avg} small frac={now.current ? Math.min(1, (diffDays(now.month, localToday()) + 1) / (diffDays(now.month, now.end) + 1)) : 1} />
         </li>
         <li className="rounded-xl bg-surface-2/60 px-1 py-2">
           <span className="block text-[11px] text-faint">Average</span>
@@ -351,4 +351,10 @@ function VsAvg({ now, avg, small, frac = 1 }: { now: number; avg: number; small?
   if (Math.abs(pct) < 5) return <span className={`block ${size} text-muted`}>≈ avg</span>;
   const shown = Math.abs(pct) >= 300 ? `${(now / avg).toFixed(0)}×` : `${pct > 0 ? "+" : "−"}${Math.abs(pct)}%`;
   return <span className={`block ${size} font-semibold ${pct > 0 ? "text-warn" : "text-brand"}`}>{shown}</span>;
+}
+
+/** Today's date on this device, as YYYY-MM-DD. */
+function localToday() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }

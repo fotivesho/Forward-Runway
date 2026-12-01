@@ -17,7 +17,7 @@ import { addDays, addMonths, diffDays, endOfMonth, formatShort, startOfMonth } f
 import { predict, spendModel } from "@/lib/view/patterns";
 import { ruleOccurrences, type RecurringRule } from "@/lib/engine";
 import { flowItems, monthBuckets } from "@/lib/view/spend";
-import { BudgetHero, DrillHeader, DrillHero, EverydayRows, FoundRow, ListGroup, SaveTrend, SummaryRow, type EverydayRow } from "@/components/budget-screen";
+import { BudgetHero, DrillHeader, DrillHero, EverydayRows, FoundRow, ListGroup, MonthLeft, SaveTrend, SummaryRow, type EverydayRow } from "@/components/budget-screen";
 import { BudgetEditsProvider, type BudgetLine } from "@/components/budget-edits";
 import { BillsOverview, type BillShare } from "@/components/bills-overview";
 import { monthlyEquivalent } from "@/lib/view/dashboard";
@@ -212,7 +212,7 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
               : <><Money cents={spentTotal} whole /> spent{overCats.length ? <> · <span className="text-danger">{overCats.length} over</span></> : " · within budget"}</>;
           const drill = part ? { back: href(null, key), title: PARTS[part], month: monthTitle(selStart), nav: navFor(part) } : null;
           const past = mode === "past";
-          return (<BudgetEditsProvider lines={lines}>
+          return (<BudgetEditsProvider lines={lines} month={{ income: incomeTotal, planned: billsTotal + saveTotal + everydayTotal }}>
             {!part && (<Slide from="auto"><div key={key} className="month-fade grid grid-cols-[minmax(0,1fr)] gap-6">
               <BudgetHero out={billsDone + saveDone + spentTotal} month={monthTitle(selStart)} nav={navFor(null)} mode={mode} income={incomeTotal} bills={billsTotal} save={saveTotal} everyday={everydayTotal} today={dash && isNow ? { cents: dash.plan.todayCap.capCents, href: base } : undefined} />
               <ListGroup label={past ? "That month" : "This month"}>
@@ -226,6 +226,7 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
 
             {part && drill && (<Slide key={part} from="right"><div key={key} className="month-fade grid grid-cols-[minmax(0,1fr)] gap-6">
             <DrillHeader {...drill} />
+            <MonthLeft name={monthName} className="-mb-2 rounded-full px-4 py-2" />
 
             {part === "income" && (<>
               <DrillHero {...(mode === "plan" ? { cents: incomeTotal, caption: "coming in this month" } : { cents: inDone, of: incomeTotal, caption: "in of" })} />

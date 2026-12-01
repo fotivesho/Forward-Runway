@@ -15,13 +15,13 @@ export type BudgetLine =
   | { key: string; section: "everyday"; cents: number; used: number }
   | { key: string; section: "bills" | "save"; cents: number; count: number };
 
-type Ctx = { edits: Record<string, number>; set: (key: string, cents: number) => void; lines: BudgetLine[] };
+type Ctx = { edits: Record<string, number>; set: (key: string, cents: number) => void; lines: BudgetLine[]; month?: { income: number; planned: number } };
 const EditsCtx = createContext<Ctx | null>(null);
 
-export function BudgetEditsProvider({ lines, children }: { lines: BudgetLine[]; children: React.ReactNode }) {
+export function BudgetEditsProvider({ lines, month, children }: { lines: BudgetLine[]; /** Income and everything planned this month, before changes on screen. */ month?: { income: number; planned: number }; children: React.ReactNode }) {
   const [edits, setEdits] = useState<Record<string, number>>({});
   const set = useCallback((key: string, cents: number) => setEdits((e) => ({ ...e, [key]: cents })), []);
-  const value = useMemo(() => ({ edits, set, lines }), [edits, set, lines]);
+  const value = useMemo(() => ({ edits, set, lines, month }), [edits, set, lines, month]);
   return <EditsCtx.Provider value={value}>{children}</EditsCtx.Provider>;
 }
 
@@ -46,4 +46,12 @@ export function useSectionShift(section: BudgetSectionId) {
 /** Everything changed on screen so far, by key. */
 export function useEdits() {
   return useContext(EditsCtx)?.edits ?? {};
+}
+
+/** What's left of the month's income after everything planned (negative: over), live as you change amounts. */
+export function useMonthLeft() {
+  const ctx = useContext(EditsCtx);
+  if (!ctx?.month) return null;
+  const moved = ctx.lines.filter((l) => ctx.edits[l.key] != null).reduce((t, l) => t + counts(l, ctx.edits[l.key]!) - counts(l, l.cents), 0);
+  return ctx.month.income - ctx.month.planned - moved;
 }

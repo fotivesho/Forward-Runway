@@ -14,7 +14,7 @@ import type { CategoryItem, SpendingReport } from "@/lib/view/budget";
 import { GROUPS } from "@/lib/view/budget";
 import { Glyph } from "@/components/icon";
 import { AmountBox } from "./amount-box";
-import { useEdited, useEdits, useSectionShift, type BudgetSectionId } from "./budget-edits";
+import { useEdited, useEdits, useMonthLeft, useSectionShift, type BudgetSectionId } from "./budget-edits";
 import { Modal } from "./modal";
 import { Money } from "./privacy";
 import { CategoryReport } from "./reports-view";
@@ -366,6 +366,7 @@ function SheetBudget({ r, monthKey, monthName, mode }: { r: EverydayRow; monthKe
   };
   return (
     <div className="rounded-[20px] bg-surface p-4 shadow-[var(--card-shadow)]">
+      <MonthLeft name={monthName} className="-mx-4 -mt-4 mb-3 rounded-t-[20px] px-4 py-2.5" />
       <div className="flex items-center justify-between gap-3">
         <span className="text-[15px] font-semibold text-ink">Budget for {monthName}</span>
         <AmountBox editKey={`cat:${r.category}`} label={r.category} month={monthName} cents={budget} tone={over > 0 ? "danger" : "ink"} onSave={(c, scope) => setCategoryBudget(r.category, monthKey, c, scope)} />
@@ -421,5 +422,19 @@ export function SaveTrend({ months }: { months: Array<{ label: string; cents: nu
         ))}
       </div>
     </ListGroup>
+  );
+}
+
+/** "December: $120 not planned yet" / "$756 over your income" / "Balanced": the whole month, live. */
+export function MonthLeft({ name, className = "" }: { name: string; className?: string }) {
+  const left = useMonthLeft();
+  if (left == null) return null;
+  const balanced = Math.abs(left) < 500;
+  const over = left < 0 && !balanced;
+  return (
+    <p className={`text-[13px] ${over ? "bg-danger/10 text-danger" : "bg-brand/10 text-brand"} ${className}`} aria-live="polite">
+      <span className="text-muted">{name}: </span>
+      {balanced ? <b className="font-semibold">✓ Balanced</b> : <><b className="font-semibold"><Money cents={Math.abs(left)} whole /></b> {over ? "over your income" : "not planned yet"}</>}
+    </p>
   );
 }
