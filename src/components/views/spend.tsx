@@ -189,16 +189,36 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
           const everydaySub = overCats.length
             ? <span className="text-danger">{overCats.length} over</span>
             : mode === "plan" ? `${shown.length} categories` : <><Money cents={Math.max(0, everydayTotal - spentTotal)} whole /> left</>;
+          // Where the month stands today: what's gone out against what's planned, and the pace.
+          const doneOf = (list: FlowItem[]) => list.filter((i) => i.when === "done").reduce((t, i) => t + i.cents, 0);
+          const nextOf = (list: FlowItem[]) => list.filter((i) => i.when === "coming").map((i) => i.date).sort()[0];
+          const inDone = doneOf(flow.in), billsDone = doneOf(billFlow), saveDone = doneOf(saveFlow);
+          const dayFrac = isNow ? Number(today.slice(8)) / Number(selEnd.slice(8)) : mode === "past" ? 1 : 0;
+          const so = (done: number, total: number, word: string, list: FlowItem[]) => {
+            if (!total) return "None this month";
+            if (done >= total - 50) return <span className="text-brand">✓ All {word}</span>;
+            const next = nextOf(list);
+            return <><Money cents={done} whole /> {word}{next ? ` · next ${formatShort(next)}` : ""}</>;
+          };
+          const expected = everydayTotal * dayFrac;
+          const paceWord = spentTotal > expected + Math.max(2500, expected * 0.1)
+            ? <span className="text-danger">running hot</span>
+            : spentTotal < expected - Math.max(2500, expected * 0.1) ? <span className="text-brand">running light</span> : "on pace";
+          const everydayNow = mode === "plan"
+            ? `${shown.length} categories`
+            : mode === "now"
+              ? <><Money cents={spentTotal} whole /> spent · {paceWord}</>
+              : <><Money cents={spentTotal} whole /> spent{overCats.length ? <> · <span className="text-danger">{overCats.length} over</span></> : " · within budget"}</>;
           const drill = part ? { back: href(null, key), title: PARTS[part], month: monthTitle(selStart), nav: navFor(part) } : null;
           const past = mode === "past";
           return (<BudgetEditsProvider lines={lines}>
             {!part && (<>
-              <BudgetHero month={monthTitle(selStart)} nav={navFor(null)} mode={mode} income={incomeTotal} bills={billsTotal} save={saveTotal} everyday={everydayTotal} today={dash && isNow ? { cents: dash.plan.todayCap.capCents, href: base } : undefined} />
+              <BudgetHero out={billsDone + saveDone + spentTotal} month={monthTitle(selStart)} nav={navFor(null)} mode={mode} income={incomeTotal} bills={billsTotal} save={saveTotal} everyday={everydayTotal} today={dash && isNow ? { cents: dash.plan.todayCap.capCents, href: base } : undefined} />
               <ListGroup label={past ? "That month" : "This month"}>
-                <SummaryRow href={href("income", key)} icon="income" name="Income" sub={incomeTiles.length || otherIn.length ? progress(incomeTiles, otherIn.length ? 0 : 0, "in") : "Add a paycheck"} cents={incomeTotal} />
-                <SummaryRow href={href("bills", key)} icon="bill" name="Bills" sub={progress(billTiles, otherBills.length, "paid")} cents={billsTotal} shift="bills" />
-                {(saveTiles.length > 0 || saveFlow.length > 0) && <SummaryRow href={href("save", key)} icon="save" name="Savings & debt" sub={progress(saveTiles, 0, "done")} cents={saveTotal} shift="save" />}
-                <SummaryRow href={href("everyday", key)} icon="Shopping" name="Everyday" sub={everydaySub} cents={everydayTotal} shift="everyday" />
+                <SummaryRow href={href("income", key)} icon="income" name="Income" done={mode === "plan" ? undefined : inDone} sub={incomeTiles.length || otherIn.length ? (mode === "plan" ? progress(incomeTiles, 0, "in") : so(inDone, incomeTotal, "in", flow.in)) : "Add a paycheck"} cents={incomeTotal} />
+                <SummaryRow href={href("bills", key)} icon="bill" name="Bills" done={mode === "plan" ? undefined : billsDone} sub={mode === "plan" ? progress(billTiles, otherBills.length, "paid") : so(billsDone, billsTotal, "paid", billFlow)} cents={billsTotal} shift="bills" />
+                {(saveTiles.length > 0 || saveFlow.length > 0) && <SummaryRow href={href("save", key)} icon="save" name="Savings & debt" done={mode === "plan" ? undefined : saveDone} sub={mode === "plan" ? progress(saveTiles, 0, "done") : so(saveDone, saveTotal, "done", saveFlow)} cents={saveTotal} shift="save" />}
+                <SummaryRow href={href("everyday", key)} icon="Shopping" name="Everyday" done={mode === "plan" ? undefined : spentTotal} pace={mode === "now" ? dayFrac : undefined} sub={everydayNow} cents={everydayTotal} shift="everyday" />
               </ListGroup>
               <FoundRow suggestions={suggestions} accounts={accounts} today={today} />
             </>)}
@@ -206,7 +226,7 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
             {part && drill && <DrillHeader {...drill} />}
 
             {part === "income" && (<>
-              <DrillHero cents={incomeTotal} caption={past ? "came in" : "coming in this month"} />
+              <DrillHero cents={incomeTotal} caption={past ? "came in" : mode === "now" ? `coming in · $${Math.round(inDone / 100).toLocaleString("en-US")} in so far` : "coming in this month"} />
               <ListGroup>
                 {incomeTiles.length ? <RecurringTiles layout="rows" tiles={incomeTiles} accounts={accounts} today={today} edit={edit} /> : <p className="px-4 py-3 text-sm text-muted">No paychecks yet. Add one, or connect your bank.</p>}
                 {otherIn.length > 0 && <OtherRow label="Other money in" items={otherIn} sign={1} />}
@@ -215,7 +235,7 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
             </>)}
 
             {part === "bills" && (<>
-              <DrillHero cents={billsTotal} section="bills" caption={past ? "in bills" : "in bills this month"} />
+              <DrillHero cents={billsTotal} section="bills" caption={past ? "in bills" : mode === "now" ? `in bills · $${Math.round(billsDone / 100).toLocaleString("en-US")} paid so far` : "in bills this month"} />
               <ListGroup label="This month" hint="Tap an amount to change it">
                 {billTiles.length > 0 ? <RecurringTiles layout="rows" tiles={billTiles} accounts={accounts} today={today} edit={edit} /> : <p className="px-4 py-3 text-sm text-muted">No bills yet.</p>}
                 {otherBills.length > 0 && <OtherRow label="Other bills" items={otherBills} sign={-1} />}
@@ -225,7 +245,7 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
             </>)}
 
             {part === "save" && (<>
-              <DrillHero cents={saveTotal} section="save" caption={past ? "saved and paid down" : "to savings and debt this month"} />
+              <DrillHero cents={saveTotal} section="save" caption={past ? "saved and paid down" : mode === "now" ? `to savings and debt · $${Math.round(saveDone / 100).toLocaleString("en-US")} done so far` : "to savings and debt this month"} />
               <ListGroup label="This month" hint="Tap an amount to change it">
                 {saveTiles.length > 0 ? <RecurringTiles layout="rows" tiles={saveTiles} accounts={accounts} today={today} edit={edit} /> : <p className="px-4 py-3 text-sm text-muted">Nothing set up yet.</p>}
                 {hasAccounts && <AddButton row what="rule" accounts={accounts} today={today} label="Add savings or a loan payment" />}

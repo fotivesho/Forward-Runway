@@ -73,7 +73,10 @@ export function BudgetHero({
   everyday,
   mode,
   today,
+  out = 0,
 }: {
+  /** What has already gone out this month: bills paid, savings moved, everyday spent. */
+  out?: number;
   month: string;
   nav: MonthNav;
   income: number;
@@ -97,13 +100,21 @@ export function BudgetHero({
           {balanced ? "Every dollar has a job" : left > 0 ? (mode === "past" ? "left over" : "not planned yet") : "over your income"}
         </p>
       </div>
-      <div className="mx-1 mt-5">
-        <Bar pct={(planned / Math.max(income, planned, 1)) * 100} tone={left < 0 && !balanced ? "danger" : "brand"} />
+      <div className="mx-1 mt-5 flex h-1.5 overflow-hidden rounded-full bg-surface-2" aria-hidden>
+        {mode === "now" ? (
+          <>
+            <span className={left < 0 && !balanced ? "bg-danger" : "bg-brand"} style={{ width: `${(Math.min(out, planned) / Math.max(income, planned, 1)) * 100}%` }} />
+            <span className={left < 0 && !balanced ? "bg-danger/35" : "bg-brand/35"} style={{ width: `${(Math.max(0, planned - out) / Math.max(income, planned, 1)) * 100}%` }} />
+          </>
+        ) : (
+          <span className={left < 0 && !balanced ? "bg-danger" : "bg-brand"} style={{ width: `${(planned / Math.max(income, planned, 1)) * 100}%` }} />
+        )}
       </div>
       <p className="mt-2.5 text-center text-[13px] text-faint">
+        {mode === "now" && <><Money cents={out} whole className="font-semibold text-ink" /> out so far · </>}
         <Money cents={planned} whole className="font-semibold text-ink" /> of <Money cents={income} whole /> planned
         {today && (
-          <> · <Link href={today.href} className="font-semibold text-brand">Today&apos;s limit <Money cents={today.cents} whole /> ›</Link></>
+          <Link href={today.href} className="mt-1 block font-semibold text-brand">Today&apos;s limit <Money cents={today.cents} whole /> ›</Link>
         )}
       </p>
     </section>
@@ -126,16 +137,24 @@ export function ListGroup({ label, hint, children }: { label?: string; hint?: st
 }
 
 /** One row of Budget's summary: icon, name, a few words, the amount, ›. */
-export function SummaryRow({ href, icon, name, sub, cents, shift }: { href: string; icon: string; name: string; sub: React.ReactNode; cents: number; shift?: BudgetSectionId }) {
+export function SummaryRow({ href, icon, name, sub, cents, shift, done, pace }: { href: string; icon: string; name: string; sub: React.ReactNode; cents: number; shift?: BudgetSectionId; /** What's gone out (or come in) so far. */ done?: number; /** How far into the month today is (0–1), marked on the bar. */ pace?: number }) {
   const moved = useSectionShift(shift ?? "bills");
+  const total = cents + (shift ? moved : 0);
+  const over = done != null && done > total + 50;
   return (
     <Link href={href} className="press flex items-center gap-3 px-4 py-3">
       <Glyph name={icon} size="md" />
       <span className="min-w-0 flex-1">
         <span className="block text-[16px] font-semibold text-ink">{name}</span>
-        <span className="block truncate text-[13px] text-faint">{sub}</span>
+        {done != null && (
+          <span className="relative mt-1.5 block h-1 rounded-full bg-surface-2" aria-hidden>
+            <span className={`absolute inset-y-0 left-0 rounded-full ${over ? "bg-danger" : "bg-brand"}`} style={{ width: `${Math.min(100, (done / Math.max(total, 1)) * 100)}%` }} />
+            {pace != null && <span className="absolute -inset-y-0.5 w-0.5 rounded-full bg-ink/60" style={{ left: `${pace * 100}%` }} />}
+          </span>
+        )}
+        <span className="mt-1 block truncate text-[13px] text-faint">{sub}</span>
       </span>
-      <Money cents={cents + (shift ? moved : 0)} whole className="text-[16px] font-semibold tabular text-ink" />
+      <Money cents={total} whole className="text-[16px] font-semibold tabular text-ink" />
       <ChevronRight size={18} className="-mr-1 text-faint/70" aria-hidden />
     </Link>
   );
