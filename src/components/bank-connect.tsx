@@ -35,6 +35,7 @@ declare global {
 
 /** Remembers the Link session across an OAuth bank's redirect (this tab only). */
 const RESUME_KEY = "fr-plaid-link";
+const RESUME_TTL = 30 * 60 * 1000;
 
 const PLAID_SCRIPT = "https://cdn.plaid.com/link/v2/stable/link-initialize.js";
 
@@ -77,7 +78,7 @@ export function BankConnections({
 
   const openLink = async (token: string, connectionId: string | undefined, receivedRedirectUri?: string, refreshId?: string) => {
     try {
-      sessionStorage.setItem(RESUME_KEY, JSON.stringify({ token, connectionId: connectionId ?? null, refreshId: refreshId ?? null }));
+      localStorage.setItem(RESUME_KEY, JSON.stringify({ token, connectionId: connectionId ?? null, refreshId: refreshId ?? null, at: Date.now() }));
     } catch {
       // Without storage an OAuth bank can't resume, but every other bank still works.
     }
@@ -86,7 +87,7 @@ export function BankConnections({
       await new Promise<void>((done) => {
         const finish = () => {
           try {
-            sessionStorage.removeItem(RESUME_KEY);
+            localStorage.removeItem(RESUME_KEY);
           } catch {}
           done();
         };
@@ -126,7 +127,8 @@ export function BankConnections({
     if (mode === "mock" || !new URLSearchParams(window.location.search).has("oauth_state_id")) return;
     let saved: { token: string; connectionId: string | null } | null = null;
     try {
-      saved = JSON.parse(sessionStorage.getItem(RESUME_KEY) ?? "null");
+      const raw = JSON.parse(localStorage.getItem(RESUME_KEY) ?? "null") as ({ token: string; connectionId: string | null; at?: number } | null);
+      saved = raw && raw.at && Date.now() - raw.at < RESUME_TTL ? raw : null;
     } catch {}
     const here = window.location.href;
     window.history.replaceState(null, "", window.location.pathname);
