@@ -226,7 +226,7 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
 
             {part && drill && (<Slide key={part} from="right"><div key={key} className="month-fade grid grid-cols-[minmax(0,1fr)] gap-6">
             <DrillHeader {...drill} />
-            <MonthLeft name={monthName} className="-mb-2 rounded-full px-4 py-2" />
+            <MonthLeft name={monthName} past={mode === "past"} className="-mb-2 rounded-full px-4 py-2" />
 
             {part === "income" && (<>
               <DrillHero {...(mode === "plan" ? { cents: incomeTotal, caption: "coming in this month" } : { cents: inDone, of: incomeTotal, caption: "in of" })} />

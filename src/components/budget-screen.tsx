@@ -272,7 +272,7 @@ export function EverydayRows({
   return (
     <div className="space-y-6">
       {sections.map((sec, k) => (
-        <ListGroup key={sec.id} label={sec.label} hint={k === 0 ? "Tap an amount to change it" : undefined}>
+        <ListGroup key={sec.id} label={sec.label} hint={k === 0 ? (mode === "plan" ? "Planned of budget" : "Spent of budget") : undefined}>
           {sec.rows.map((r) => {
             const planned = r.planned.reduce((t, p) => t + p.cents, 0);
             const used = r.spentCents + planned;
@@ -294,14 +294,17 @@ export function EverydayRows({
                     </span>
                   </span>
                 </button>
-                <AmountBox
-                  editKey={`cat:${r.category}`}
-                  label={r.category}
-                  month={monthName}
-                  cents={r.budgetCents}
-                  tone={over > 0 ? "danger" : "ink"}
-                  onSave={(c, scope) => setCategoryBudget(r.category, monthKey, c, scope)}
-                />
+                <span className="flex shrink-0 flex-col items-end">
+                  <Money cents={mode === "plan" ? used : r.spentCents} whole className={`text-[16px] font-semibold tabular ${r.spentCents > r.budgetCents + 50 ? "text-danger" : "text-ink"}`} />
+                  <AmountBox
+                    of
+                    editKey={`cat:${r.category}`}
+                    label={r.category}
+                    month={monthName}
+                    cents={r.budgetCents}
+                    onSave={(c, scope) => setCategoryBudget(r.category, monthKey, c, scope)}
+                  />
+                </span>
               </div>
             );
           })}
@@ -366,7 +369,7 @@ function SheetBudget({ r, monthKey, monthName, mode }: { r: EverydayRow; monthKe
   };
   return (
     <div className="rounded-[20px] bg-surface p-4 shadow-[var(--card-shadow)]">
-      <MonthLeft name={monthName} className="-mx-4 -mt-4 mb-3 rounded-t-[20px] px-4 py-2.5" />
+      <MonthLeft name={monthName} past={mode === "past"} className="-mx-4 -mt-4 mb-3 rounded-t-[20px] px-4 py-2.5" />
       <div className="flex items-center justify-between gap-3">
         <span className="text-[15px] font-semibold text-ink">Budget for {monthName}</span>
         <AmountBox editKey={`cat:${r.category}`} label={r.category} month={monthName} cents={budget} tone={over > 0 ? "danger" : "ink"} onSave={(c, scope) => setCategoryBudget(r.category, monthKey, c, scope)} />
@@ -426,7 +429,7 @@ export function SaveTrend({ months }: { months: Array<{ label: string; cents: nu
 }
 
 /** "December: $120 not planned yet" / "$756 over your income" / "Balanced": the whole month, live. */
-export function MonthLeft({ name, className = "" }: { name: string; className?: string }) {
+export function MonthLeft({ name, past = false, className = "" }: { name: string; /** A month that's over: "left over" rather than "not planned yet". */ past?: boolean; className?: string }) {
   const left = useMonthLeft();
   if (left == null) return null;
   const balanced = Math.abs(left) < 500;
@@ -434,7 +437,7 @@ export function MonthLeft({ name, className = "" }: { name: string; className?: 
   return (
     <p className={`text-[13px] ${over ? "bg-danger/10 text-danger" : "bg-brand/10 text-brand"} ${className}`} aria-live="polite">
       <span className="text-muted">{name}: </span>
-      {balanced ? <b className="font-semibold">✓ Balanced</b> : <><b className="font-semibold"><Money cents={Math.abs(left)} whole /></b> {over ? "over your income" : "not planned yet"}</>}
+      {balanced ? <b className="font-semibold">✓ Balanced</b> : <><b className="font-semibold"><Money cents={Math.abs(left)} whole /></b> {over ? "over your income" : past ? "left over" : "not planned yet"}</>}
     </p>
   );
 }

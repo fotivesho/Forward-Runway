@@ -17,7 +17,10 @@ export function AmountBox({
   label,
   tone = "ink",
   editKey,
+  of = false,
 }: {
+  /** Shown as "of $400" under what's spent: small, muted, still tap to change. */
+  of?: boolean;
   cents: number;
   /** "December": names the two choices. */
   month: string;
@@ -88,9 +91,12 @@ export function AmountBox({
           aria-label={`${label}: ${Math.round(shown / 100)} dollars, tap to change`}
           disabled={busy}
           onClick={() => { setText(String(Math.round(shown / 100))); setEditing(true); }}
-          className={`-mr-1.5 flex h-9 items-center justify-end rounded-lg px-1.5 text-[16px] font-semibold tabular transition active:bg-surface-2 ${tone === "danger" ? "text-danger" : "text-ink"} ${busy ? "opacity-60" : ""}`}
+          className={of
+            ? `-mr-1 flex items-center justify-end gap-0.5 rounded-md px-1 py-0.5 text-[13px] tabular text-faint transition active:bg-surface-2 ${busy ? "opacity-60" : ""}`
+            : `-mr-1.5 flex h-9 items-center justify-end rounded-lg px-1.5 text-[16px] font-semibold tabular transition active:bg-surface-2 ${tone === "danger" ? "text-danger" : "text-ink"} ${busy ? "opacity-60" : ""}`}
         >
-          <Money cents={shown} whole />
+          {of && <span>of</span>}
+          <Money cents={shown} whole className={of ? "font-semibold text-muted underline decoration-dotted decoration-faint/60 underline-offset-[3px]" : ""} />
         </button>
       )}
       {choice != null && (
