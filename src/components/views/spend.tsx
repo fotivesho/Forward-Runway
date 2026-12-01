@@ -16,7 +16,7 @@ import { addDays, addMonths, diffDays, endOfMonth, formatShort, startOfMonth } f
 import { predict, spendModel } from "@/lib/view/patterns";
 import { ruleOccurrences, type RecurringRule } from "@/lib/engine";
 import { flowItems, monthBuckets } from "@/lib/view/spend";
-import { BudgetHero, DrillHeader, DrillHero, EverydayRows, FoundRow, ListGroup, SummaryRow, type EverydayRow } from "@/components/budget-screen";
+import { BudgetHero, DrillHeader, DrillHero, EverydayRows, FoundRow, ListGroup, SaveTrend, SummaryRow, type EverydayRow } from "@/components/budget-screen";
 import { BudgetEditsProvider, type BudgetLine } from "@/components/budget-edits";
 import { BillsOverview, type BillShare } from "@/components/bills-overview";
 import { monthlyEquivalent } from "@/lib/view/dashboard";
@@ -226,7 +226,7 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
             {part && drill && <DrillHeader {...drill} />}
 
             {part === "income" && (<>
-              <DrillHero cents={incomeTotal} caption={past ? "came in" : mode === "now" ? `coming in · $${Math.round(inDone / 100).toLocaleString("en-US")} in so far` : "coming in this month"} />
+              <DrillHero {...(mode === "plan" ? { cents: incomeTotal, caption: "coming in this month" } : { cents: inDone, of: incomeTotal, caption: "in of" })} />
               <ListGroup>
                 {incomeTiles.length ? <RecurringTiles layout="rows" tiles={incomeTiles} accounts={accounts} today={today} edit={edit} /> : <p className="px-4 py-3 text-sm text-muted">No paychecks yet. Add one, or connect your bank.</p>}
                 {otherIn.length > 0 && <OtherRow label="Other money in" items={otherIn} sign={1} />}
@@ -235,7 +235,7 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
             </>)}
 
             {part === "bills" && (<>
-              <DrillHero cents={billsTotal} section="bills" caption={past ? "in bills" : mode === "now" ? `in bills · $${Math.round(billsDone / 100).toLocaleString("en-US")} paid so far` : "in bills this month"} />
+              <DrillHero section="bills" {...(mode === "plan" ? { cents: billsTotal, caption: "in bills this month" } : { cents: billsDone, of: billsTotal, caption: "paid of" })} />
               <ListGroup label="This month" hint="Tap an amount to change it">
                 {billTiles.length > 0 ? <RecurringTiles layout="rows" tiles={billTiles} accounts={accounts} today={today} edit={edit} /> : <p className="px-4 py-3 text-sm text-muted">No bills yet.</p>}
                 {otherBills.length > 0 && <OtherRow label="Other bills" items={otherBills} sign={-1} />}
@@ -245,7 +245,12 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
             </>)}
 
             {part === "save" && (<>
-              <DrillHero cents={saveTotal} section="save" caption={past ? "saved and paid down" : mode === "now" ? `to savings and debt · $${Math.round(saveDone / 100).toLocaleString("en-US")} done so far` : "to savings and debt this month"} />
+              <DrillHero section="save" {...(mode === "plan" ? { cents: saveTotal, caption: "to savings and debt this month" } : { cents: saveDone, of: saveTotal, caption: "done of" })} />
+              <SaveTrend months={[-5, -4, -3, -2, -1, 0].map((k) => {
+                const m = addMonths(selStart, k);
+                const list = flowItems(snapshot, today, { label: "", start: m, end: endOfMonth(m), current: m === monthStart }).out.filter((i) => i.kind === "savings");
+                return { label: MONTH_NAMES[Number(m.slice(5, 7)) - 1]!.slice(0, 3), cents: list.reduce((t, i) => t + i.cents, 0), done: list.filter((i) => i.when === "done").reduce((t, i) => t + i.cents, 0), now: k === 0 };
+              })} />
               <ListGroup label="This month" hint="Tap an amount to change it">
                 {saveTiles.length > 0 ? <RecurringTiles layout="rows" tiles={saveTiles} accounts={accounts} today={today} edit={edit} /> : <p className="px-4 py-3 text-sm text-muted">Nothing set up yet.</p>}
                 {hasAccounts && <AddButton row what="rule" accounts={accounts} today={today} label="Add savings or a loan payment" />}

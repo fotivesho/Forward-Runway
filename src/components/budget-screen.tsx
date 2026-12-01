@@ -112,7 +112,7 @@ export function BudgetHero({
       </div>
       <p className="mt-2.5 text-center text-[13px] text-faint">
         {mode === "now" && <><Money cents={out} whole className="font-semibold text-ink" /> out so far · </>}
-        <Money cents={planned} whole className="font-semibold text-ink" /> of <Money cents={income} whole /> planned
+        <Money cents={planned} whole className="font-semibold text-ink" /> planned · <Money cents={income} whole className="font-semibold text-ink" /> {mode === "past" ? "came in" : "coming in"}
         {today && (
           <Link href={today.href} className="mt-1 block font-semibold text-brand">Today&apos;s limit <Money cents={today.cents} whole /> ›</Link>
         )}
@@ -398,4 +398,27 @@ function repeatGroups(planned: EverydayRow["planned"]) {
     by.set(p.ruleId, g);
   }
   return [...by.values()];
+}
+
+/** Saved and paid down, month by month: solid for what's done, lighter for what's still to come. */
+export function SaveTrend({ months }: { months: Array<{ label: string; cents: number; done: number; now: boolean }> }) {
+  const max = Math.max(...months.map((m) => m.cents), 1);
+  const past = months.filter((m) => !m.now && m.cents > 0);
+  const avg = past.length ? past.reduce((t, m) => t + m.cents, 0) / past.length : 0;
+  return (
+    <ListGroup label="By month" hint={avg ? `Average ${"$" + Math.round(avg / 100).toLocaleString("en-US")}` : undefined}>
+      <div className="flex items-end justify-between gap-2 px-4 pb-3 pt-4">
+        {months.map((m) => (
+          <div key={m.label} className="flex flex-1 flex-col items-center gap-1.5">
+            <span className="text-[11px] tabular text-faint"><Money cents={m.cents} whole /></span>
+            <div className="flex h-24 w-full max-w-9 flex-col justify-end overflow-hidden rounded-lg bg-surface-2">
+              {m.now && m.cents > m.done && <div className="w-full bg-brand/35" style={{ height: `${((m.cents - m.done) / max) * 100}%` }} />}
+              <div className="w-full bg-brand" style={{ height: `${((m.now ? m.done : m.cents) / max) * 100}%` }} />
+            </div>
+            <span className={`text-[12px] ${m.now ? "font-semibold text-ink" : "text-faint"}`}>{m.label}</span>
+          </div>
+        ))}
+      </div>
+    </ListGroup>
+  );
 }

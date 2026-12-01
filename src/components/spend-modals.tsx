@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { deleteRule, setRuleAmount, toggleRule } from "@/app/app/actions";
+import { deleteRule, setOverride, setRuleAmount, toggleRule } from "@/app/app/actions";
 import { AmountBox } from "./amount-box";
 import { formatShort, type ISODate } from "@/lib/dates";
 import { describeSchedule, type Account, type Occurrence, type RecurringRule } from "@/lib/engine";
@@ -187,7 +187,26 @@ function RuleBody({ tile, onEditFrom }: { tile: RuleTile; onEditFrom: (d: ISODat
         <div className="fade-up space-y-2 rounded-2xl border border-line bg-surface-2/40 p-3">
           {picked.occurrence && (
             <>
-              <p className="text-xs font-semibold text-ink">{formatShort(nextDate(picked))} only</p>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[15px] font-semibold text-ink">{formatShort(nextDate(picked))}</span>
+                <AmountBox
+                  label={rule.name}
+                  month={formatShort(nextDate(picked))}
+                  cents={picked.occurrence.amountCents}
+                  onSave={(c, scope) => {
+                    const o = picked.occurrence!;
+                    if (scope === "on") return setRuleAmount(rule.id, o.date.slice(0, 7), c, "on");
+                    const f = new FormData();
+                    f.set("ruleId", rule.id);
+                    f.set("originalDate", o.originalDate);
+                    f.set("action", "modify");
+                    f.set("newDate", o.date);
+                    f.set("amount", (c / 100).toFixed(2));
+                    return setOverride({ ok: false }, f).then((r) => ({ ok: !!r?.ok }));
+                  }}
+                />
+              </div>
+              <p className="text-xs font-semibold text-faint">{formatShort(nextDate(picked))} only</p>
               <OccurrenceControls ruleId={rule.id} originalDate={picked.occurrence.originalDate} date={picked.occurrence.date} amountCents={picked.occurrence.amountCents} overridden={picked.occurrence.overridden} income={income} />
             </>
           )}
