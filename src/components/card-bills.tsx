@@ -25,9 +25,17 @@ export function CardBills({ snapshot, today, accountId }: { snapshot: Snapshot; 
     // What's already on the card for the statement that hasn't closed yet.
     const prev = snapshot.statements.filter((st) => st.accountId === accountId && st.closingDate <= today).sort((a, b) => (a.closingDate < b.closingDate ? 1 : -1))[0];
     const onCardNow = Math.max(0, (proj?.currentOwedCents ?? 0) - (prev && prev.status !== "paid" ? prev.statementBalanceCents - prev.paidCents : 0));
+    let openTaken = false;
+    let prevClose: ISODate | null = prev?.closingDate ?? null;
     return rooms.map((r) => {
       const st = stmts.find((x) => x.dueDate === r.due);
-      return { ...r, closes: st?.closingDate ?? null, onCard: r.projected ? Math.min(onCardNow, r.billCents) : r.billCents };
+      const closes = st?.closingDate ?? null;
+      const from = prevClose ? addDays(prevClose, 1) : null;
+      if (closes) prevClose = closes;
+      if (!r.projected) return { ...r, closes, from, onCard: r.billCents };
+      const isOpen = !openTaken && (!closes || closes >= today);
+      if (isOpen) openTaken = true;
+      return { ...r, closes, from, onCard: isOpen ? Math.min(onCardNow, r.billCents) : 0 };
     });
   }, [snapshot, today, accountId]);
   const [open, setOpen] = useState<string | null>(null);
@@ -73,7 +81,7 @@ export function CardBills({ snapshot, today, accountId }: { snapshot: Snapshot; 
                 <span className="mt-2 flex items-center justify-between gap-2 text-[13px]">
                   <span className={`font-semibold ${fits ? "text-brand" : "text-warn"}`}>{fits ? <>✓ Fits · <Money cents={gap} whole /> to spare</> : <><Money cents={gap} whole /> more than cash covers</>}</span>
                   <span className="flex items-center gap-1 text-faint">
-                    {r.projected && r.onCard > 0 ? <><Money cents={r.onCard} whole /> on it so far</> : <>max <Money cents={Math.max(0, r.maxCents)} whole /></>}
+                    {r.projected && r.onCard > 0 ? <><Money cents={r.onCard} whole /> on it so far</> : r.projected ? <>nothing on it yet · max <Money cents={Math.max(0, r.maxCents)} whole /></> : <>max <Money cents={Math.max(0, r.maxCents)} whole /></>}
                     <ChevronDown size={13} className={`transition ${on ? "rotate-180" : ""}`} aria-hidden />
                   </span>
                 </span>
@@ -82,8 +90,8 @@ export function CardBills({ snapshot, today, accountId }: { snapshot: Snapshot; 
                 <div className="fade-up mt-2.5 space-y-1 rounded-xl bg-surface-2/70 p-3 text-[13px]">
                   {r.projected ? (
                     <>
-                      <Line label="On the card now" cents={r.onCard} />
-                      <Line label={`Usual card spending and bills to ${r.closes ? formatShort(r.closes) : "the close"}`} cents={r.billCents - r.onCard} sign />
+                      <Line label={r.onCard > 0 ? "On the card now" : "On it so far"} cents={r.onCard} />
+                      <Line label={`Your usual card spending and bills, ${r.onCard > 0 || !r.from ? "to" : `${formatShort(r.from)} –`} ${r.closes ? formatShort(r.closes) : "the close"}`} cents={r.billCents - r.onCard} sign />
                       <Line label="Expected bill" cents={r.billCents} total />
                     </>
                   ) : (
