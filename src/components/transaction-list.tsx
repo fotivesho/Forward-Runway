@@ -125,6 +125,10 @@ export function TransactionList({
   const filtered = !!(period || query || r || acct || wd);
   const outTotal = shown.filter((t) => t.direction === "out").reduce((a, t) => a + t.amountCents, 0);
   const inTotal = shown.filter((t) => t.direction === "in").reduce((a, t) => a + t.amountCents, 0);
+  const [quick, setQuick] = useState<string | null>(null);
+  const [catNow, setCatNow] = useState<Record<string, string | null>>({});
+  const catOf = (t: OneTimeTransaction) => (t.id in catNow ? catNow[t.id]! : t.category ?? null);
+  const quickTxn = quick ? (txns.find((t) => t.id === quick) ?? null) : null;
   const current = open ? (txns.find((t) => t.id === open) ?? null) : null;
   const groups = new Map<ISODate, OneTimeTransaction[]>();
   for (const t of shown) groups.set(t.date, [...(groups.get(t.date) ?? []), t]);
@@ -204,8 +208,8 @@ export function TransactionList({
               <ul className="list-group">
                 {list.map((t) => (
                   <li key={t.id} className="press flex items-center">
-                    <button type="button" onClick={() => { setStartCat(true); setOpen(t.id); }} aria-label={`Change category of ${t.description}`} title="Change category" className="py-3 pl-4 pr-0 transition active:scale-95">
-                      <Glyph name={t.category ?? (t.direction === "in" ? "income" : "spend")} size="md" />
+                    <button type="button" onClick={() => setQuick(t.id)} aria-label={`Change category of ${t.description}`} title="Change category" className="py-3 pl-4 pr-0 transition active:scale-90">
+                      <Glyph name={catOf(t) ?? (t.direction === "in" ? "income" : "spend")} size="md" />
                     </button>
                     <button type="button" onClick={() => { setStartCat(false); setOpen(t.id); }} aria-haspopup="dialog" className="flex min-w-0 flex-1 items-center gap-3 py-3 pl-3 pr-4 text-left">
                       <span className="min-w-0 flex-1">
@@ -215,7 +219,7 @@ export function TransactionList({
                           {t.note && <Pencil size={11} strokeWidth={2.4} className="shrink-0 text-faint" aria-label="Has a note"><title>{t.note}</title></Pencil>}
                         </span>
                         <span className="block truncate text-[13px] text-faint">
-                          {[t.category !== t.description ? (t.category ?? "Uncategorized") : null, name(t.accountId), t.status === "planned" ? "planned" : null].filter(Boolean).join(" · ")}
+                          {[catOf(t) !== t.description ? (catOf(t) ?? "Uncategorized") : null, name(t.accountId), t.status === "planned" ? "planned" : null].filter(Boolean).join(" · ")}
                         </span>
                       </span>
                       <Money cents={t.direction === "in" ? t.amountCents : -t.amountCents} sign tone={t.direction === "in" ? "in" : undefined} className={`shrink-0 text-[16px] font-semibold tabular ${t.direction === "in" ? "" : "text-ink"}`} />
@@ -231,6 +235,20 @@ export function TransactionList({
         <button type="button" onClick={() => setDays((d) => d + 14)} className="press mt-5 w-full rounded-full bg-surface-2/80 py-3 text-sm font-semibold text-ink">
           Show older · {groups.size - days} more day{groups.size - days === 1 ? "" : "s"}
         </button>
+      )}
+      {quickTxn && (
+        <QuickCategory
+          key={quickTxn.id}
+          txn={{ ...quickTxn, category: catOf(quickTxn) ?? undefined }}
+          txns={txns}
+          categories={categories}
+          onClose={() => setQuick(null)}
+          onChanged={(c, scope) => setCatNow((m) => {
+            const next = { ...m };
+            for (const t of scope === "all" ? txns.filter((x) => x.direction === quickTxn.direction && sameThing(x.description, quickTxn.description)) : [quickTxn]) next[t.id] = c;
+            return next;
+          })}
+        />
       )}
       {current && (
         <CatProvider key={current.id} txn={current} txns={txns} startOpen={startCat}>
@@ -799,5 +817,57 @@ function NextEstimate({ txn, h, label }: { txn: OneTimeTransaction; h: HistoryVi
         </div>
       )}
     </div>
+  );
+}
+
+/**
+ * Tap a transaction's icon: just its category, in a small sheet. Picking one saves it; when others
+ * share the name, it asks whether to change just this one or all of them.
+ */
+function QuickCategory({ txn, txns, categories, onClose, onChanged }: { txn: OneTimeTransaction; txns: OneTimeTransaction[]; categories: string[]; onClose: () => void; onChanged: (c: string | null, scope: "one" | "all") => void }) {
+  const demo = useContext(DemoCtx);
+  const router = useRouter();
+  const [ask, setAsk] = useState<string | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const [pending, start] = useTransition();
+  const same = txns.filter((t) => t.direction === txn.direction && sameThing(t.description, txn.description)).length || 1;
+  const apply = (c: string, scope: "one" | "all") => {
+    onChanged(c, scope);
+    if (demo) return onClose();
+    start(async () => {
+      const r = await setTransactionCategory(txn.id, c, scope);
+      if (!r.ok) {
+        onChanged(txn.category ?? null, scope);
+        setErr(r.error ?? "Couldn't save that.");
+        setAsk(null);
+      } else {
+        router.refresh();
+        onClose();
+      }
+    });
+  };
+  const pick = (c: string) => {
+    if (c === txn.category) return onClose();
+    if (same > 1) setAsk(c);
+    else apply(c, "one");
+  };
+  const name = txn.description.length > 18 ? `${txn.description.slice(0, 17)}…` : txn.description;
+  return (
+    <Modal open onClose={onClose} icon={ask ?? txn.category ?? (txn.direction === "in" ? "income" : "spend")} title={txn.description} subtitle={<><Money cents={txn.direction === "in" ? txn.amountCents : -txn.amountCents} sign /> · {formatShort(txn.date)}</>}>
+      {ask ? (
+        <div className="space-y-3" role="group" aria-label="Recategorize">
+          <p className="text-[15px] text-ink">Make it <b>{ask}</b>. There {same === 2 ? "is 1 other" : `are ${same - 1} others`} named “{name}”.</p>
+          <div className="grid gap-2">
+            <button type="button" disabled={pending} onClick={() => apply(ask, "all")} className="press rounded-full bg-brand py-3 text-sm font-semibold text-brand-ink">All “{name}” ({same}), and new ones</button>
+            <button type="button" disabled={pending} onClick={() => apply(ask, "one")} className="press rounded-full bg-surface-2/80 py-3 text-sm font-semibold text-ink">Just this one</button>
+            <button type="button" onClick={() => setAsk(null)} className="py-2 text-sm text-muted">Back</button>
+          </div>
+        </div>
+      ) : (
+        <CategoryMenu hidePill open onOpenChange={() => {}} value={txn.category ?? null} direction={txn.direction} yours={categories} onPick={pick} />
+      )}
+      {err && <p className="mt-2 text-xs text-danger" aria-live="polite">{err}</p>}
+      {demo && <p className="mt-3 text-center text-[11px] text-faint">Demo: changes show here but aren&apos;t saved.</p>}
+    </Modal>
   );
 }
