@@ -526,6 +526,75 @@ export async function saveMonthEstimate(name: string, cents: number | null): Pro
   return { ok: !error };
 }
 
+/**
+ * A category's everyday budget, set from Budget: for one month only ("budget_for:YYYY-MM:<cat>"),
+ * or from that month on ("budget_from:YYYY-MM:<cat>"; a later one wins from its month).
+ * null clears that month's (or that start's) amount, back to the suggestion.
+ */
+export async function setCategoryBudget(category: string, month: string, cents: number | null, scope: "month" | "on"): Promise<{ ok: boolean }> {
+  const { supabase } = await session();
+  const cat = String(category ?? "").trim().slice(0, 40);
+  if (!cat || !/^\d{4}-\d{2}$/.test(month)) return { ok: false };
+  if (cents != null && (!Number.isInteger(cents) || cents < 0 || cents > 100_000_000)) return { ok: false };
+  const key = `${scope === "month" ? "budget_for" : "budget_from"}:${month}:${cat}`;
+  const { error } = cents == null
+    ? await supabase.from("corrections").delete().eq("kind", "preference").eq("match_key", key)
+    : await supabase.from("corrections").upsert({ kind: "preference", match_key: key, value: { cents } }, { onConflict: "user_id,kind,match_key" });
+  // "From this month on" replaces any one-month amounts after it.
+  if (!error && scope === "on") {
+    const { data } = await supabase.from("corrections").select("id, match_key").eq("kind", "preference").like("match_key", "budget_for:%");
+    const later = (data ?? []).filter((r) => { const [, m, c] = String(r.match_key).split(":"); return c === cat && m! >= month; }).map((r) => r.id);
+    if (later.length) await supabase.from("corrections").delete().in("id", later);
+  }
+  revalidatePath("/app", "layout");
+  return { ok: !error };
+}
+
+/**
+ * A bill's (or savings move's, or loan payment's) amount, from Budget: each payment that month only,
+ * or from that month on (earlier payments keep the old amount).
+ */
+export async function setRuleAmount(ruleId: string, month: string, cents: number, scope: "month" | "on"): Promise<{ ok: boolean }> {
+  const { supabase } = await session();
+  if (!/^[0-9a-f-]{36}$/i.test(ruleId) || !/^\d{4}-\d{2}$/.test(month) || !Number.isInteger(cents) || cents < 0 || cents > 100_000_000) return { ok: false };
+  const { data: row } = await supabase.from("recurring_rules").select("*").eq("id", ruleId).maybeSingle();
+  if (!row) return { ok: false };
+  const { data: ovr } = await supabase.from("occurrence_overrides").select("*").eq("rule_id", ruleId);
+  const { mapRule, mapOverride } = await import("@/lib/data/mappers");
+  const { ruleOccurrences } = await import("@/lib/engine");
+  const { addMonths, endOfMonth } = await import("@/lib/dates");
+  const rule = mapRule(row);
+  const overrides = (ovr ?? []).map(mapOverride);
+  const start = `${month}-01`;
+  const pin = async (from: string, to: string, amount: number) => {
+    const occ = ruleOccurrences(rule, overrides, from, to).filter((o) => o.originalDate >= from && o.originalDate <= to);
+    for (const o of occ) {
+      const { error } = await supabase.from("occurrence_overrides").upsert({ rule_id: ruleId, original_date: o.originalDate, action: "modify", new_date: o.date, amount_cents: amount }, { onConflict: "rule_id,original_date" });
+      if (error) return false;
+    }
+    return true;
+  };
+  let ok = true;
+  if (scope === "month") {
+    ok = await pin(start, endOfMonth(start), cents);
+  } else {
+    const { today } = await userToday(supabase);
+    // Months between now and the chosen one keep today's amount.
+    if (start > today) ok = await pin(today, endOfMonth(addMonths(start, -1)), rule.amountCents);
+    if (ok) {
+      const { error } = await supabase.from("recurring_rules").update({ amount_cents: cents }).eq("id", ruleId);
+      ok = !error;
+      // One-month amounts from the chosen month on give way to the new amount.
+      if (ok) {
+        const moved = overrides.filter((o) => o.action === "modify" && o.originalDate >= start && (!o.newDate || o.newDate === o.originalDate)).map((o) => o.id);
+        if (moved.length) await supabase.from("occurrence_overrides").delete().in("id", moved);
+      }
+    }
+  }
+  revalidatePath("/app", "layout");
+  return { ok };
+}
+
 /** A note on a transaction: saved beside it (empty removes it). */
 export async function saveTxnNote(id: string, text: string): Promise<{ ok: boolean }> {
   const { supabase } = await session();

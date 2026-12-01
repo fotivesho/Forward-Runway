@@ -1,0 +1,99 @@
+"use client";
+
+import { useContext, useEffect, useRef, useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
+import { DemoCtx } from "./form";
+import { Money } from "./privacy";
+
+/**
+ * A budget amount you change in place: tap it, type, and choose whether it's for this month only
+ * or from this month on. Saves straight away (the demo keeps it on screen only).
+ */
+export function AmountBox({
+  cents,
+  month,
+  onSave,
+  label,
+  tone = "ink",
+}: {
+  cents: number;
+  /** "December": names the two choices. */
+  month: string;
+  onSave: (cents: number, scope: "month" | "on") => Promise<{ ok: boolean }>;
+  label: string;
+  tone?: "ink" | "danger";
+}) {
+  const router = useRouter();
+  const demo = useContext(DemoCtx);
+  const [shown, setShown] = useState(cents);
+  const [editing, setEditing] = useState(false);
+  const [text, setText] = useState("");
+  const [choice, setChoice] = useState<number | null>(null);
+  const [busy, start] = useTransition();
+  const input = useRef<HTMLInputElement>(null);
+  useEffect(() => setShown(cents), [cents]);
+  useEffect(() => {
+    if (editing) input.current?.select();
+  }, [editing]);
+
+  const commit = () => {
+    const v = Math.round(Number(text.replace(/[^0-9.]/g, "")) * 100);
+    setEditing(false);
+    if (!Number.isFinite(v) || text.trim() === "" || v === shown) return;
+    setChoice(v);
+  };
+  const save = (scope: "month" | "on") => {
+    const v = choice!;
+    setChoice(null);
+    const before = shown;
+    setShown(v);
+    if (demo) return;
+    start(async () => {
+      const r = await onSave(v, scope);
+      if (!r.ok) setShown(before);
+      else router.refresh();
+    });
+  };
+
+  return (
+    <span className="relative shrink-0" onClick={(e) => e.stopPropagation()}>
+      {editing ? (
+        <span className="flex h-9 w-24 items-center rounded-xl border border-brand bg-brand/10 px-2.5">
+          <span className="text-sm text-brand">$</span>
+          <input
+            ref={input}
+            aria-label={`New amount for ${label}`}
+            inputMode="decimal"
+            autoFocus
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            onBlur={commit}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") input.current?.blur();
+              if (e.key === "Escape") { setText(""); setEditing(false); }
+            }}
+            className="pill-input w-full min-w-0 border-0 bg-transparent p-0 text-right text-[15px] font-semibold tabular text-brand outline-none ring-0 focus:outline-none focus:ring-0"
+          />
+        </span>
+      ) : (
+        <button
+          type="button"
+          aria-label={`${label}: ${Math.round(shown / 100)} dollars, tap to change`}
+          disabled={busy}
+          onClick={() => { setText(String(Math.round(shown / 100))); setEditing(true); }}
+          className={`flex h-9 min-w-[5.5rem] items-center justify-end rounded-xl border border-line bg-surface-2/60 px-2.5 text-[15px] font-semibold tabular transition hover:border-brand/60 ${tone === "danger" ? "text-danger" : "text-ink"} ${busy ? "opacity-60" : ""}`}
+        >
+          <Money cents={shown} whole />
+        </button>
+      )}
+      {choice != null && (
+        <span className="pop-in absolute right-0 top-11 z-30 flex w-max flex-col gap-1 rounded-2xl border border-line bg-surface p-1.5 shadow-xl">
+          <span className="px-2 pt-0.5 text-[11px] text-faint">Change to <Money cents={choice} whole className="font-semibold text-ink" /></span>
+          <button type="button" onClick={() => save("month")} className="rounded-xl px-3 py-2 text-left text-sm font-semibold text-ink hover:bg-surface-2">Just {month}</button>
+          <button type="button" onClick={() => save("on")} className="rounded-xl px-3 py-2 text-left text-sm font-semibold text-ink hover:bg-surface-2">{month} on</button>
+          <button type="button" onClick={() => setChoice(null)} className="rounded-xl px-3 py-1.5 text-left text-xs text-muted hover:bg-surface-2">Cancel</button>
+        </span>
+      )}
+    </span>
+  );
+}

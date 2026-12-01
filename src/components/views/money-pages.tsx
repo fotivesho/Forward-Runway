@@ -1,4 +1,5 @@
 import { NoticedView } from "@/components/noticed-view";
+import { FixedCostsCard } from "@/components/views/spend";
 import { WeekdayView } from "@/components/weekday-view";
 import { noticed } from "@/lib/view/noticed";
 import { TxnDrillProvider } from "@/components/txn-drill";
@@ -88,6 +89,7 @@ export function TrendsPage({ snapshot, today, demo = false }: ViewProps) {
           </div>
         </TxnDrillProvider>
         <WeekdayView txns={snapshot.transactions} today={today} base={demo ? "/demo" : "/app"} />
+        <FixedCostsCard snapshot={snapshot} today={today} />
         <CashFlowCard months={cashFlow(snapshot, today, monthBuckets(today))} periods={periods ? cashFlow(snapshot, today, periods) : null} />
       </div>
     </>

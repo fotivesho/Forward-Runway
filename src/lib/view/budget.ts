@@ -42,6 +42,24 @@ export function groupOf(category: string, s: Pick<Snapshot, "categorySettings">)
 /** Categories that are bills for everyone (rent, utilities, insurance, subscriptions, loans). */
 const BILL_CATEGORIES = new Set(["Housing", "Utilities", "Insurance", "Subscriptions", "Debt"]);
 
+/**
+ * Your own budget for a category in a month: that month's amount ("budget_for"), else the latest
+ * "from this month on" amount at or before it ("budget_from"), else the one set in Settings.
+ */
+export function ownBudget(s: Pick<Snapshot, "corrections" | "categorySettings">, category: string, month: string): Cents | null {
+  let from: { m: string; cents: Cents } | null = null;
+  for (const c of s.corrections ?? []) {
+    if (c.kind !== "preference") continue;
+    const [kind, m, ...rest] = c.matchKey.split(":");
+    if (rest.join(":") !== category) continue;
+    const cents = Number((c.value as { cents?: number })?.cents);
+    if (!Number.isFinite(cents)) continue;
+    if (kind === "budget_for" && m === month) return cents;
+    if (kind === "budget_from" && m! <= month && (!from || m! > from.m)) from = { m: m!, cents };
+  }
+  return from?.cents ?? s.categorySettings?.find((x) => x.name === category)?.monthlyBudgetCents ?? null;
+}
+
 const round5 = (c: Cents) => Math.round(c / 500) * 500;
 
 /** Spending per category for each period [start, end] (end clamped to today). */
@@ -197,7 +215,7 @@ export function buildBudget(s: Snapshot, today: ISODate, plans: Array<{ title: s
   const cats: CategoryBudget[] = [...names]
     .filter((c) => !isNotSpending(c) && !(s.excludedCategories ?? []).includes(c))
     .map((c) => {
-      const mine = s.categorySettings?.find((x) => x.name === c)?.monthlyBudgetCents ?? null;
+      const mine = ownBudget(s, c, month.slice(0, 7));
       const u = usual.get(c) ?? 0;
       const planCents = planBy.get(c) ?? 0;
       return {

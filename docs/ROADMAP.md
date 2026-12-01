@@ -20,7 +20,7 @@ Plaid bank sync, calendar sync, notes, own estimates, weekday views. Checks: uni
 ## Next steps, in order
 
 1. Plaid webhook + sync on open.
-2. New-user walkthrough and fixes.
+2. New-user walkthrough and fixes. Budget: suggest a savings amount from actual spending (not built yet).
 3. Wednesday setup on the MacBook (below).
 4. Speed pass (some screens recompute the whole forecast on every load).
 5. iOS wrapper (Capacitor) → TestFlight with friends.

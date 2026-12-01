@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { deleteRule, toggleRule } from "@/app/app/actions";
+import { deleteRule, setRuleAmount, toggleRule } from "@/app/app/actions";
+import { AmountBox } from "./amount-box";
 import { formatShort, type ISODate } from "@/lib/dates";
 import { describeSchedule, type Account, type Occurrence, type RecurringRule } from "@/lib/engine";
 import { RuleForm, TransactionForm, TransferForm } from "./entity-forms";
@@ -31,11 +32,11 @@ export interface RuleTile {
   /** Its last few dates and the next few, for the chart. */
   history?: HistoryView;
   /** This month: what it comes to (paid, or as scheduled, with any one-off change) and whether it's all paid. */
-  month?: { cents: number; paid: boolean; due: ISODate | null; changed: boolean };
+  month?: { cents: number; paid: boolean; due: ISODate | null; changed: boolean; count?: number };
 }
 
 /** Repeating items as tiles; tapping one opens it in a pop-up to edit, skip a date, pause or delete. */
-export function RecurringTiles({ tiles, accounts, today, layout = "tiles" }: { tiles: RuleTile[]; accounts: Account[]; today: ISODate; layout?: "tiles" | "rows" }) {
+export function RecurringTiles({ tiles, accounts, today, layout = "tiles", edit }: { tiles: RuleTile[]; accounts: Account[]; today: ISODate; layout?: "tiles" | "rows"; /** Budget: the amount is changed in place, for this month or from it on. */ edit?: { month: string; name: string } }) {
   const [openId, setOpenIdRaw] = useState<string | null>(null);
   const [editing, setEditingRaw] = useState(false);
   const [from, setFrom] = useState<ISODate | null>(null);
@@ -52,21 +53,30 @@ export function RecurringTiles({ tiles, accounts, today, layout = "tiles" }: { t
             const notThisMonth = !!month && month.cents === 0;
             const cents = notThisMonth ? r.amountCents : month?.cents ?? r.amountCents;
             return (
-              <li key={r.id}>
-                <button type="button" onClick={() => setOpenId(r.id)} className={`flex w-full items-center gap-3 py-2.5 text-left transition hover:bg-surface-2/40 ${r.active === false ? "opacity-60" : ""}`}>
+              <li key={r.id} className="flex items-center gap-2">
+                <button type="button" onClick={() => setOpenId(r.id)} className={`flex min-w-0 flex-1 items-center gap-3 py-2.5 text-left transition hover:bg-surface-2/40 ${r.active === false ? "opacity-60" : ""}`}>
                   <Glyph name={ruleIcon(r)} size="md" />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-semibold text-ink">{r.name}</span>
                     <span className="block truncate text-xs text-faint">
                       {r.active === false ? "Paused" : notThisMonth ? `Not this month · next ${next ? formatShort(next) : "—"}` : month?.paid ? <span className="text-brand">✓ {isIncome ? "In" : "Paid"} this month</span> : month?.due ? `Due ${formatShort(month.due)}` : next ? `Next ${formatShort(next)}` : describeSchedule(r.schedule)}
                       {month?.changed && <span className="text-warn"> · changed this month</span>}
+                      {edit && !isIncome && (month?.count ?? 0) > 1 && <> · {month!.count} × this</>}
                       {r.isEstimate && " · estimate"}
                       {onCard && " · on card"}
                     </span>
                     {orphaned && <span className="block text-[11px] font-semibold text-warn">Its account is archived, so it isn&apos;t counted. Tap to choose another.</span>}
                   </span>
-                  <Money cents={isIncome ? cents : -cents} sign tone={notThisMonth ? undefined : "auto"} whole={cents % 100 === 0} className={`shrink-0 text-sm font-semibold ${notThisMonth ? "text-faint" : ""}`} />
+                  {!(edit && !isIncome) && <Money cents={isIncome ? cents : -cents} sign tone={notThisMonth ? undefined : "auto"} whole={cents % 100 === 0} className={`shrink-0 text-sm font-semibold ${notThisMonth ? "text-faint" : ""}`} />}
                 </button>
+                {edit && !isIncome && (
+                  <AmountBox
+                    label={r.name}
+                    month={edit.name}
+                    cents={notThisMonth ? r.amountCents : Math.round(cents / Math.max(1, month?.count ?? 1))}
+                    onSave={(c, scope) => setRuleAmount(r.id, edit.month, c, scope)}
+                  />
+                )}
               </li>
             );
           })}
