@@ -211,7 +211,7 @@ export function EventCard({ view, compact = false, dateLabel }: { view: EventVie
         onClose={() => setOpen(false)}
         iconNode={<PlanCategoryIcon view={view} large />}
         title={event.title}
-        subtitle={<>{formatShort(event.date)} · {planCategory(view) ?? "Tap the icon to choose a category"}{(needs || verdictLabel) && <> · <span className={`font-semibold ${tone}`}>{needs ? "Needs a cost" : verdictLabel}</span></>}</>}
+        subtitle={<>{formatShort(event.date)}{planCategory(view) && <> · {planCategory(view)}</>}{!needs && verdictLabel && <> · <span className={`font-semibold ${tone}`}>{verdictLabel}</span></>}</>}
       >
         <div>
           {duplicate ? (
@@ -224,8 +224,8 @@ export function EventCard({ view, compact = false, dateLabel }: { view: EventVie
             </>
           ) : (
             <>
-              <PlanAmount view={view} needs={needs} />
-              {smart && (
+              {needs ? <NeedCost view={view} likely={smart?.cents ?? null} /> : <PlanAmount view={view} />}
+              {smart && !needs && (
                 <div className="mb-3">
                   <EstimateLine e={smart} />
                   {(needs || Math.abs(smart.cents - view.plannedCents) >= Math.max(500, view.plannedCents * 0.1)) && (
@@ -504,5 +504,31 @@ function PlanCategoryIcon({ view, large = false, className = "" }: { view: Event
         </Modal>
       )}
     </>
+  );
+}
+
+/** A plan with no cost: type it (big, centred), or tap the likely amount. */
+function NeedCost({ view, likely }: { view: EventView; likely: number | null }) {
+  const id = view.event.id;
+  return (
+    <div className="pb-2 pt-1">
+      <ActionForm action={correctEvent} demoPreview demoNote={false} className="flex items-center gap-3" aria-label="Set the cost">
+        <input type="hidden" name="eventId" value={id} />
+        <label className="flex min-w-0 flex-1 items-baseline justify-center gap-1 rounded-2xl bg-surface-2/70 px-4 py-3 ring-brand/50 focus-within:ring-2">
+          <span className="font-display text-[34px] leading-none text-faint">$</span>
+          <span className="sr-only">Cost</span>
+          <input name="estimate" inputMode="decimal" autoComplete="off" required placeholder={likely ? String(Math.round(likely / 100)) : "0"}
+            className="pill-input w-full min-w-0 border-0 bg-transparent p-0 font-display text-[40px] leading-none text-ink outline-none ring-0 placeholder:text-faint/50 focus:ring-0" />
+        </label>
+        <Submit className="!h-14 !w-14 shrink-0 !rounded-full !p-0" aria-label="Save cost"><Check size={22} strokeWidth={2.6} aria-hidden /></Submit>
+      </ActionForm>
+      {likely != null && (
+        <ActionForm action={correctEvent} demoPreview demoNote={false} className="mt-3 flex justify-center" aria-label="Use the likely cost">
+          <input type="hidden" name="eventId" value={id} />
+          <input type="hidden" name="estimate" value={String(Math.round(likely / 100))} />
+          <button type="submit" className="press rounded-full bg-brand/15 px-4 py-2 text-sm font-semibold text-brand">Likely ~${Math.round(likely / 100)}</button>
+        </ActionForm>
+      )}
+    </div>
   );
 }
