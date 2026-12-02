@@ -131,7 +131,7 @@ export function QuickLog({ accounts, today }: { accounts: Account[]; today: ISOD
  * One plan, collapsed to a single line: what, when, how much, and the verdict.
  * Tap to see the full answer and change it.
  */
-export function EventCard({ view, compact = false, dateLabel, trigger }: { view: EventView; accounts?: Account[]; compact?: boolean; dateLabel?: string; /** Your own row that opens this plan's sheet (Budget, Activity). */ trigger?: (open: () => void) => React.ReactNode }) {
+export function EventCard({ view, compact = false, dateLabel, trigger, flat = false }: { /** A row in a list, without its own card. */ flat?: boolean; view: EventView; accounts?: Account[]; compact?: boolean; dateLabel?: string; /** Your own row that opens this plan's sheet (Budget, Activity). */ trigger?: (open: () => void) => React.ReactNode }) {
   const { event, estimate, advice, duplicate } = view;
   const savedCredit = !!view.creditCardId && event.paymentAccountId === view.creditCardId;
   const [credit, setCredit] = useState(savedCredit);
@@ -180,12 +180,12 @@ export function EventCard({ view, compact = false, dateLabel, trigger }: { view:
           {!needs && cents > 0 && <Money cents={-cents} whole sign className="text-sm font-bold tabular text-ink" />}
         </button>
       ) : (
-      <div className="flex w-full items-center rounded-[18px] bg-surface-2/60">
+      <div className={`flex w-full items-center ${flat ? "" : "rounded-[18px] bg-surface-2/60"}`}>
       <button
         type="button"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
-        className="press flex min-w-0 flex-1 items-center gap-3 rounded-[18px] py-3 pl-4 pr-11 text-left"
+        className={`press flex min-w-0 flex-1 items-center gap-3 py-3 pl-4 pr-11 text-left ${flat ? "" : "rounded-[18px]"}`}
       >
           <span className="relative shrink-0">
             <Glyph name={planCategory(view) ?? "plan"} size="md" />

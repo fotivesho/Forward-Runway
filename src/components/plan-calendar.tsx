@@ -1,12 +1,17 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useContext, useMemo, useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
+import { Check } from "lucide-react";
+import { planCategory } from "@/lib/view/estimate";
+import { CategoryMenu } from "./category-menu";
+import { Modal } from "./modal";
+import { DemoCtx } from "./form";
 import { addDays, addMonths, dayOfWeek, eachDay, endOfMonth, formatLong, formatShort, parts, startOfMonth, type ISODate } from "@/lib/dates";
 import type { Account } from "@/lib/engine";
 import type { EventView } from "@/lib/view/dashboard";
-import { deleteEvent } from "@/app/app/actions";
+import { bulkPlans } from "@/app/app/actions";
 import { EventCard } from "./advisor";
-import { QuickAction } from "./form";
 import { Money } from "./privacy";
 import { Info } from "./info";
 import { Glyph } from "@/components/icon";
@@ -58,6 +63,26 @@ export function PlanCalendar({
   const firstPlan = views.find((v) => v.event.date >= today)?.event.date;
   const [monthIdx, setMonthIdx] = useState(() => Math.max(0, months.findIndex((m) => firstPlan && firstPlan.slice(0, 7) === m.slice(0, 7))));
   const [selected, setSelected] = useState<ISODate | null>(null);
+  // Select several plans at once: give them a category, mark them as not spending, or delete them.
+  const [picking, setPicking] = useState(false);
+  const [chosen, setChosen] = useState<Set<string>>(new Set());
+  const [catOpen, setCatOpen] = useState(false);
+  const [note, setNote] = useState<string | null>(null);
+  const [busy, start] = useTransition();
+  const router = useRouter();
+  const demo = useContext(DemoCtx);
+  const toggle = (id: string) => setChosen((c) => { const n = new Set(c); if (n.has(id)) n.delete(id); else n.add(id); return n; });
+  const endPick = () => { setPicking(false); setChosen(new Set()); setCatOpen(false); };
+  const run = (action: "category" | "notSpending" | "delete", category?: string) => {
+    if (demo) { setNote("Demo: changes aren't saved."); return endPick(); }
+    if (action === "delete" && !window.confirm(`Delete ${chosen.size === 1 ? "this plan" : `${chosen.size} plans`}? Events from your calendar stay (mark them Not spending instead).`)) return;
+    start(async () => {
+      const r = await bulkPlans([...chosen], action, category);
+      setNote(r.ok ? (action === "delete" ? `Deleted ${r.count}.` : "Done.") : "Couldn't do that.");
+      endPick();
+      router.refresh();
+    });
+  };
 
   const month = months[monthIdx] ?? months[0]!;
   const { y, m } = parts(month);
@@ -209,6 +234,12 @@ export function PlanCalendar({
             ))}
           </ul>
         )}
+        {!selected && shown.length > 0 && (
+          <div className="mb-2 flex items-center justify-between px-1.5">
+            {note ? <p className="text-[13px] text-muted" aria-live="polite">{note}</p> : <span />}
+            <button type="button" onClick={() => (picking ? endPick() : (setPicking(true), setNote(null)))} className="text-[15px] font-semibold text-brand">{picking ? "Done" : "Select"}</button>
+          </div>
+        )}
         {shown.length === 0 ? (
           <EmptyState icon="plan" title={selected ? "No plans that day" : "No plans yet"}>
             {selected ? "Add a plan and the amount above updates." : "Connect your calendars or add a plan."}
@@ -218,17 +249,21 @@ export function PlanCalendar({
             {[...groups.entries()].map(([date, list]) => (
               <section key={date} aria-label={formatLong(date)}>
                 {!selected && <h3 className="mb-2 px-1.5 text-[13px] font-semibold text-faint">{formatLong(date)}{date === addDays(today, 1) ? " · tomorrow" : date === today ? " · today" : ""}</h3>}
-                <ul className="space-y-2">
-                  {list.map((v) => (
-                    <div key={v.event.id}>
-                      <EventCard view={v} accounts={accounts} />
-                      {!v.event.sourceId && (
-                        <div className="mt-1 flex justify-end">
-                          <QuickAction action={deleteEvent} fields={{ id: v.event.id }} confirm="Delete this plan?">Delete plan</QuickAction>
-                        </div>
-                      )}
-                    </div>
-                  ))}
+                <ul className="list-group">
+                  {list.map((v) =>
+                    picking ? (
+                      <li key={v.event.id}>
+                        <button type="button" onClick={() => toggle(v.event.id)} aria-pressed={chosen.has(v.event.id)} className="press flex w-full items-center gap-3 px-4 py-3 text-left">
+                          <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 ${chosen.has(v.event.id) ? "border-brand bg-brand text-brand-ink" : "border-faint/50"}`}>{chosen.has(v.event.id) && <Check size={14} strokeWidth={3} aria-hidden />}</span>
+                          <Glyph name={planCategory(v) ?? "plan"} size="md" />
+                          <span className="min-w-0 flex-1 truncate text-[16px] font-semibold text-ink">{v.event.title}</span>
+                          {v.plannedCents > 0 && <Money cents={v.plannedCents} whole className="shrink-0 text-[16px] font-semibold tabular text-ink" />}
+                        </button>
+                      </li>
+                    ) : (
+                      <EventCard key={v.event.id} view={v} accounts={accounts} flat />
+                    ),
+                  )}
                 </ul>
               </section>
             ))}
@@ -243,6 +278,19 @@ export function PlanCalendar({
           </details>
         )}
       </div>
+      {picking && (
+        <div className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+5.5rem)] z-40 mx-auto flex max-w-md items-center gap-2 rounded-full bg-surface-3 p-1.5 pl-4 shadow-2xl lg:bottom-6">
+          <span className="min-w-0 flex-1 whitespace-nowrap text-[14px] font-semibold text-ink">{chosen.size ? `${chosen.size} selected` : "Tap plans"}</span>
+          <button type="button" disabled={!chosen.size || busy} onClick={() => setCatOpen(true)} className="press whitespace-nowrap rounded-full bg-surface-2 px-3 py-2 text-[13px] font-semibold text-ink disabled:opacity-40">Category</button>
+          <button type="button" disabled={!chosen.size || busy} onClick={() => run("notSpending")} className="press whitespace-nowrap rounded-full bg-surface-2 px-3 py-2 text-[13px] font-semibold text-ink disabled:opacity-40">Not spending</button>
+          <button type="button" disabled={!chosen.size || busy || !views.some((v) => chosen.has(v.event.id) && !v.event.sourceId)} onClick={() => run("delete")} className="press rounded-full bg-danger/15 px-3 py-2 text-[13px] font-semibold text-danger disabled:opacity-40">Delete</button>
+        </div>
+      )}
+      {catOpen && (
+        <Modal open onClose={() => setCatOpen(false)} icon="plan" title={`${chosen.size} plan${chosen.size === 1 ? "" : "s"}`} subtitle="Choose a category">
+          <CategoryMenu hidePill open onOpenChange={() => {}} value={null} direction="out" onPick={(c) => run("category", c)} />
+        </Modal>
+      )}
     </div>
   );
 }

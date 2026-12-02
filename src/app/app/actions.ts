@@ -1260,3 +1260,36 @@ export async function setPlanCategory(eventId: string, category: string): Promis
   revalidatePath("/app", "layout");
   return { ok: true };
 }
+
+/**
+ * Several plans at once: give them a category (remembered for similar titles), mark them as not
+ * spending, or delete the ones you added yourself (calendar events would come back on the next sync).
+ */
+export async function bulkPlans(ids: string[], action: "category" | "notSpending" | "delete", category?: string): Promise<{ ok: boolean; count: number }> {
+  const { supabase } = await session();
+  const list = (Array.isArray(ids) ? ids : []).filter((x) => /^[0-9a-f-]{36}$/i.test(String(x))).slice(0, 200);
+  if (!list.length) return { ok: false, count: 0 };
+  const { data: rows } = await supabase.from("calendar_events").select("id, title, source_id").in("id", list);
+  const evs = rows ?? [];
+  if (action === "category") {
+    const clean = String(category ?? "").trim().slice(0, 40);
+    if (!clean) return { ok: false, count: 0 };
+    const { error } = await supabase.from("calendar_events").update({ category: clean }).in("id", evs.map((e) => e.id));
+    if (error) return { ok: false, count: 0 };
+    for (const e of evs) {
+      const key = normalizeTitle(String(e.title));
+      if (key) await supabase.from("corrections").upsert({ kind: "preference", match_key: `plan_category:${key}`.slice(0, 200), value: { category: clean } }, { onConflict: "user_id,kind,match_key" });
+    }
+  } else if (action === "notSpending") {
+    const { error } = await supabase.from("calendar_events").update({ estimate_cents: 0, estimate_source: "user", estimate_confirmed: true, cap_cents: 0, user_corrected: true }).in("id", evs.map((e) => e.id));
+    if (error) return { ok: false, count: 0 };
+    for (const e of evs) await rememberEstimate(supabase, String(e.title), { estimateCents: 0, notSpending: true, capCents: null });
+  } else {
+    const mine = evs.filter((e) => !e.source_id).map((e) => e.id);
+    if (mine.length) await supabase.from("calendar_events").delete().in("id", mine);
+    revalidatePath("/app", "layout");
+    return { ok: true, count: mine.length };
+  }
+  revalidatePath("/app", "layout");
+  return { ok: true, count: evs.length };
+}
