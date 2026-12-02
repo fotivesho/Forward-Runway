@@ -224,13 +224,13 @@ export function EventCard({ view, compact = false, dateLabel }: { view: EventVie
             </>
           ) : (
             <>
-              {!needs && <PlanAmount view={view} />}
+              <PlanAmount view={view} needs={needs} />
               {smart && (
                 <div className="mb-3">
                   <EstimateLine e={smart} />
-                  {Math.abs(smart.cents - view.plannedCents) >= Math.max(500, view.plannedCents * 0.1) && (
+                  {(needs || Math.abs(smart.cents - view.plannedCents) >= Math.max(500, view.plannedCents * 0.1)) && (
                     <div className="mt-2 flex items-center justify-between gap-2 text-xs text-muted">
-                      <span>Planned at <Money cents={view.plannedCents} whole className="font-semibold text-ink" /></span>
+                      <span>{needs ? "Or use the estimate" : <>Planned at <Money cents={view.plannedCents} whole className="font-semibold text-ink" /></>}</span>
                       <ActionForm action={correctEvent} demoPreview demoNote={false} aria-label="Use the estimate">
                         <input type="hidden" name="eventId" value={event.id} />
                         <input type="hidden" name="estimate" value={String(smart.cents / 100)} />
@@ -242,7 +242,6 @@ export function EventCard({ view, compact = false, dateLabel }: { view: EventVie
               )}
               {(needs || (!check && advice?.suggestedDate)) && (
                 <p className="flex flex-wrap gap-1.5 text-[11px]">
-                  {needs && <span className="rounded-full bg-info/15 px-2 py-0.5 text-info">No cost yet</span>}
                   {!check && advice?.suggestedDate && <span className="rounded-full bg-info/15 px-2 py-0.5 text-info">Try after {formatShort(advice.suggestedDate)}</span>}
                 </p>
               )}
@@ -281,7 +280,7 @@ export function EventCard({ view, compact = false, dateLabel }: { view: EventVie
                   ) : undefined}
                 />
               ) : (
-                !advice?.userDecided && advice && <p className="mt-2 text-sm text-muted">{advice.reason}</p>
+                !advice?.userDecided && advice && !needs && <p className="mt-2 text-sm text-muted">{advice.reason}</p>
               )}
               {check && check.verdict === "yes" && view.checkCredit && credit !== savedCredit && (
                 <div className="mt-2 flex justify-end">
@@ -290,9 +289,11 @@ export function EventCard({ view, compact = false, dateLabel }: { view: EventVie
                   </QuickAction>
                 </div>
               )}
-              <div className="mt-2 flex justify-end">
-                <EditPlanButton view={view} />
-              </div>
+              {!needs && (
+                <div className="mt-2 flex justify-end">
+                  <EditPlanButton view={view} />
+                </div>
+              )}
             </>
           )}
         </div>
@@ -328,8 +329,8 @@ function PlanSetSummary({ view }: { view: EventView }) {
 }
 
 /** The planned amount, tap to set your own (it then counts everywhere instead of the estimate). */
-function PlanAmount({ view }: { view: EventView }) {
-  const [edit, setEdit] = useState(false);
+function PlanAmount({ view, needs = false }: { view: EventView; /** No cost yet: open, empty, ready to type. */ needs?: boolean }) {
+  const [edit, setEdit] = useState(needs);
   const e = view.event;
   if (!edit)
     return (
@@ -344,9 +345,9 @@ function PlanAmount({ view }: { view: EventView }) {
       {e.decision && <input type="hidden" name="decision" value={e.decision} />}
       {e.essential && <input type="hidden" name="essential" value="on" />}
       {e.paymentAccountId && <input type="hidden" name="paymentAccountId" value={e.paymentAccountId} />}
-      <div className="min-w-0 flex-1"><MoneyField name="estimate" label="Planned amount" defaultValue={String(Math.round(view.plannedCents / 100))} autoFocus required /></div>
+      <div className="min-w-0 flex-1"><MoneyField name="estimate" label={needs ? "What will it cost?" : "Planned amount"} defaultValue={needs ? "" : String(Math.round(view.plannedCents / 100))} autoFocus={!needs} required /></div>
       <Submit className="btn-sm" aria-label="Save amount"><Check size={15} strokeWidth={2.6} aria-hidden /></Submit>
-      <button type="button" className="btn btn-ghost btn-sm" onClick={() => setEdit(false)}>Cancel</button>
+      {!needs && <button type="button" className="btn btn-ghost btn-sm" onClick={() => setEdit(false)}>Cancel</button>}
     </ActionForm>
   );
 }
@@ -471,7 +472,9 @@ function PlanCategoryIcon({ view, large = false, className = "" }: { view: Event
   const demo = useContext(DemoCtx);
   const router = useRouter();
   const [open, setOpen] = useState(false);
-  const [shown, setShown] = useState<string | null>(planCategory(view));
+  const current = planCategory(view);
+  const [shown, setShown] = useState<string | null>(current);
+  useEffect(() => setShown(current), [current]);
   const [, start] = useTransition();
   const pick = (c: string) => {
     setOpen(false);
