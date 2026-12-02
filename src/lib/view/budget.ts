@@ -187,7 +187,17 @@ export function buildBudget(s: Snapshot, today: ISODate, plans: Array<{ title: s
   }
   for (const [c, v] of ruleBy) usual.set(c, Math.max(v, usual.get(c) ?? 0));
   // Categories your bills pay (not planned everyday purchases like a weekly grocery run).
-  const paidByBills = new Set(s.rules.filter((r) => r.active !== false && ["bill", "subscription", "loan_payment"].includes(r.kind) && !r.toAccountId).map((r) => (r.kind === "loan_payment" ? "Debt" : (r.category ?? r.name))));
+  const everydayIn = new Map<string, number>();
+  for (const t of s.transactions) {
+    if (t.direction !== "out" || t.flexible === false || t.date < addMonths(month, -3) || !t.category) continue;
+    everydayIn.set(t.category, (everydayIn.get(t.category) ?? 0) + 1);
+  }
+  const paidByBills = new Set(
+    s.rules
+      .filter((r) => r.active !== false && ["bill", "subscription", "loan_payment"].includes(r.kind) && !r.toAccountId)
+      .map((r) => (r.kind === "loan_payment" ? "Debt" : (r.category ?? r.name)))
+      .filter((c) => BILL_CATEGORIES.has(c) || (everydayIn.get(c) ?? 0) < 4),
+  );
 
   // Everyday categories: what your patterns say this month costs. Rare big costs: a monthly set-aside.
   const model = spendModel(s, today);
@@ -195,6 +205,7 @@ export function buildBudget(s: Snapshot, today: ISODate, plans: Array<{ title: s
   if (model) {
     const p = predict(model, month, endOfMonth(month));
     for (const c of p.byCategory) {
+      if (c.cents <= 0 && (usual.get(c.category) ?? 0) > 0) continue;
       usual.set(c.category, c.cents);
       basisOf.set(c.category, "pattern");
     }

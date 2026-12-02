@@ -224,7 +224,7 @@ export function CategoryReport({ cat, data, items, by = "month", periodName = mo
   const from = picked?.month ?? shown[0]!.month;
   const to = picked?.end ?? now.end;
   const list = items.filter((i) => i.date >= from && i.date <= to);
-  const rows = all ? list : list.slice(0, 8);
+  const rows = list;
   const pace = avg ? nowCents / avg : 0;
   const TrendIcon = trend == null || Math.abs(trend) < 10 ? Minus : trend > 0 ? TrendingUp : TrendingDown;
   const trendTone = trend == null || Math.abs(trend) < 10 ? "text-muted" : trend > 0 ? "text-warn" : "text-brand";
@@ -320,9 +320,6 @@ export function CategoryReport({ cat, data, items, by = "month", periodName = mo
               );
             })}
           </div>
-        )}
-        {list.length > 8 && (
-          <button type="button" onClick={() => setAll((x) => !x)} className="mt-1.5 text-xs font-semibold text-brand">{all ? "Show fewer" : `Show all ${list.length}`}</button>
         )}
       </div>
     </div>
