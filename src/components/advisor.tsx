@@ -139,6 +139,7 @@ export function EventCard({ view, compact = false, dateLabel }: { view: EventVie
   const smart = useMemo(() => {
     if (!planCtx || duplicate || estimate.source === "not_spending") return null;
     const f = readTitle(event.title, event.category);
+    if (!f.known) return null;
     const x = exploreData(planCtx.snapshot, planCtx.today);
     return estimatePlan(f, x, biasByCategory(planCtx.snapshot, planCtx.today)[f.category] ?? 1);
   }, [planCtx, event.title, event.category, duplicate, estimate.source]);

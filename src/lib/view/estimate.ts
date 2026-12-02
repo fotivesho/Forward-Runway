@@ -16,7 +16,22 @@ export interface PlanFacts {
   place?: string | null;
   /** Nights away, for trips. */
   nights?: number | null;
+  /** Dining, more exactly: a dinner costs more than a lunch, a coffee less. */
+  meal?: Meal | null;
+  /** The title said what kind of plan it is (or we know the place). False: we'd only be guessing. */
+  known?: boolean;
 }
+
+export type Meal = "dinner" | "lunch" | "brunch" | "drinks" | "dessert" | "coffee";
+/** Typical cost per person, and the band of past purchases that look like one (dollars). */
+const MEAL: Record<Meal, { per: number; band: [number, number] }> = {
+  dinner: { per: 45, band: [25, 250] },
+  drinks: { per: 30, band: [12, 150] },
+  brunch: { per: 30, band: [15, 120] },
+  lunch: { per: 18, band: [8, 45] },
+  dessert: { per: 14, band: [6, 50] },
+  coffee: { per: 6, band: [3, 20] },
+};
 
 export type Confidence = "high" | "medium" | "starter";
 
@@ -62,10 +77,18 @@ const pct = (xs: number[], p: number) => {
 };
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
 
+/** Words that say which meal (checked before the general kinds below). */
+const MEAL_WORDS: Array<[RegExp, Meal]> = [
+  [/\b(coffee|cafe|espresso|latte)\b/, "coffee"],
+  [/\b(dessert|ice cream|gelato|bakery|cake)\b/, "dessert"],
+  [/\b(brunch|breakfast)\b/, "brunch"],
+  [/\b(lunch)\b/, "lunch"],
+  [/\b(drinks|bar|wine|vin|vino|cocktails?|happy hour|pub|tavern|brewery|beers?)\b/, "drinks"],
+  [/\b(dinner|restaurant|tasting|omakase|steakhouse|steak|sushi|ramen|tapas|trattoria|italiano|italian|bistro|brasserie|grill|kitchen|osteria|pizzeria|pizza|bbq|tacos?|taqueria|mexican|thai|indian|french|korean|date night)\b/, "dinner"],
+];
+
 /** Words in a title that tell us what kind of plan it is. */
 const KIND_WORDS: Array<[RegExp, string]> = [
-  [/\b(dinner|lunch|brunch|breakfast|restaurant|drinks|bar|tapas|sushi|pizza|bbq|steak|cafe)\b/, "Dining"],
-  [/\b(coffee)\b/, "Coffee"],
   [/\b(flight|flights|trip|weekend away|getaway|hotel|airbnb|vacation|travel)\b/, "Travel"],
   [/\b(concert|show|tickets?|game|movie|theat(er|re)|festival|museum|comedy)\b/, "Entertainment"],
   [/\b(birthday|wedding|shower|party|anniversary|graduation|bachelor(ette)?)\b/, "Celebrations"],
@@ -77,10 +100,15 @@ const KIND_WORDS: Array<[RegExp, string]> = [
 
 /** "Dinner with Sam and Priya at Lucia's" → { category: Dining, people: 3, place: "lucia s" }. */
 export function readTitle(title: string, fallbackCategory?: string | null): PlanFacts {
-  const t = ` ${norm(title)} `;
-  const category = fallbackCategory || KIND_WORDS.find(([re]) => re.test(t))?.[1] || "Other";
+  // "w Sam", "w/ Sam" read as "with Sam"; "(confirmed, 2)" and "x2" as two people.
+  const raw = title.toLowerCase();
+  const t = ` ${norm(raw.replace(/\bw\/\s?/g, "with ").replace(/\bw\s+(?=[a-z])/g, "with "))} `;
+  // What the title says wins over a category guessed elsewhere ("Coffee with Bobby" is coffee).
+  const meal = MEAL_WORDS.find(([re]) => re.test(t))?.[1] ?? null;
+  const fromWords = meal ? (meal === "coffee" ? "Coffee" : "Dining") : KIND_WORDS.find(([re]) => re.test(t))?.[1] ?? null;
+  const category = fromWords || fallbackCategory || "Other";
   let people = 1;
-  const forN = t.match(/\b(?:for|party of|x)\s?(\d{1,2})\b/);
+  const forN = t.match(/\b(?:for|party of|x)\s?(\d{1,2})\b/) ?? raw.match(/[(,]\s*(\d{1,2})\s*(?:ppl|people|guests)?\s*\)/) ?? raw.match(/\b(\d{1,2})\s*(?:ppl|people|guests)\b/);
   const withPart = t.match(/\bwith ([a-z ]+?)(?: at | on | in | for |$)/);
   if (forN) people = Math.min(20, Math.max(1, Number(forN[1])));
   else if (withPart) {
@@ -90,13 +118,14 @@ export function readTitle(title: string, fallbackCategory?: string | null): Plan
   }
   const place = t.match(/\bat ([a-z0-9 ]{2,30}?)(?: on | with | for |$)/)?.[1]?.trim() ?? null;
   const nights = Number(t.match(/\b(\d)\s?nights?\b/)?.[1] ?? 0) || (/\bweekend\b/.test(t) && category === "Travel" ? 2 : null);
-  return { category, people, place, nights };
+  return { category, people, place, nights, meal: category === "Dining" || category === "Coffee" ? meal : null, known: !!fromWords || !!fallbackCategory };
 }
 
 /** The everyday spending history for one kind of plan (and one place, if we know it). */
 function history(x: ExploreData | null, f: PlanFacts): { cat: Txn[]; place: Txn[] } {
   if (!x) return { cat: [], place: [] };
-  const cat = x.txns.filter((t) => t.cat === f.category);
+  const band = f.meal ? MEAL[f.meal].band : null;
+  const cat = x.txns.filter((t) => (t.cat === f.category || (f.meal === "coffee" && t.cat === "Coffee")) && (!band || (t.c >= band[0] * 100 && t.c <= band[1] * 100)));
   const key = f.place ? norm(f.place).split(" ").filter((w) => w.length > 2) : [];
   const place = key.length ? x.txns.filter((t) => key.some((w) => norm(t.desc).includes(w))) : [];
   return { cat, place };
@@ -116,7 +145,7 @@ export function estimatePlan(f: PlanFacts, x: ExploreData | null, bias = 1): Est
   let high: Cents;
   let confidence: Confidence;
   let basedOn = 0;
-  const typical = TYPICAL[f.category] ?? TYPICAL.Other!;
+  const typical: [number, number, number] = f.meal ? [Math.round(MEAL[f.meal].per * 0.6), MEAL[f.meal].per, Math.round(MEAL[f.meal].per * 1.8)] : (TYPICAL[f.category] ?? TYPICAL.Other!);
 
   if (place.length >= 2) {
     const a = place.map((t) => t.c);
@@ -129,8 +158,8 @@ export function estimatePlan(f: PlanFacts, x: ExploreData | null, bias = 1): Est
   } else if (cat.length >= 3) {
     const a = cat.map((t) => t.c);
     per = Math.round(a.reduce((s, c) => s + c, 0) / a.length);
-    low = pct(a, 0.25);
-    high = pct(a, 0.8);
+    low = pct(a, 0.3);
+    high = pct(a, 0.75);
     confidence = cat.length >= 8 ? "high" : "medium";
     basedOn = cat.length;
     reasons.push(`Your last ${cat.length} ${f.category.toLowerCase()} purchases averaged $${Math.round(per / 100)}`);
@@ -161,8 +190,8 @@ export function estimatePlan(f: PlanFacts, x: ExploreData | null, bias = 1): Est
   if (f.category === "Travel" && f.nights) reasons.push(`${f.nights} night${f.nights === 1 ? "" : "s"} away`);
   const travelMult = f.category === "Travel" && f.nights ? Math.max(1, f.nights / 2) : 1;
   const cents = round5(per * n * travelMult);
-  const lo = round5(low * n * travelMult);
-  const hi = round5(Math.max(high, per * 1.2) * n * travelMult);
+  const lo = round5(Math.max(low, per * 0.6) * n * travelMult);
+  const hi = round5(Math.min(Math.max(high, per * 1.2), per * 1.8) * n * travelMult);
   return {
     cents,
     low: Math.min(lo, cents),

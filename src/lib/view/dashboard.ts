@@ -26,7 +26,9 @@ import {
 } from "../engine";
 import { toEngineInput, type CalendarEvent, type Snapshot } from "../data/snapshot";
 import { dayShape, leanDays } from "./day-shape";
-import { planResults } from "./actuals";
+import { biasByCategory, planResults } from "./actuals";
+import { exploreData } from "./explore";
+import { estimatePlan, readTitle } from "./estimate";
 import { findRecurring } from "./recurring";
 
 export interface EventView {
@@ -158,6 +160,12 @@ export function eventCorrections(s: Snapshot): Correction[] {
 export function buildEventViews(s: Snapshot, today: ISODate, from: ISODate, to: ISODate): EventView[] {
   const corrections = eventCorrections(s);
   const averages = categoryAverages(s, today);
+  const explore = exploreData(s, today);
+  const bias = biasByCategory(s, today);
+  const smartFor = (title: string, category: string | null) => {
+    const f = readTitle(title, category);
+    return f.known ? { f, e: estimatePlan(f, explore, bias[f.category] ?? 1) } : null;
+  };
   const sources = new Map(s.calendarSources.map((c) => [c.id, c.name]));
   const inRange = s.calendarEvents.filter((e) => !e.cancelled && !e.duplicateConfirmed && e.date >= from && e.date <= to);
   const blocked: Array<[string, string]> = [];
@@ -182,6 +190,11 @@ export function buildEventViews(s: Snapshot, today: ISODate, from: ISODate, to: 
         };
       } else {
         estimate = estimateEventCost(event.title, corrections, averages);
+        // From your history or typical amounts: use the smart estimate (the right meal, the people).
+        if (estimate.source === "your_history" || estimate.source === "typical" || estimate.source === "unknown") {
+          const sm = smartFor(event.title, estimate.category);
+          if (sm) estimate = { cents: sm.e.cents, source: sm.e.basedOn ? "your_history" : "typical", category: sm.f.category, basis: sm.e.reasons[0] ?? estimate.basis, needsInput: false };
+        }
       }
       const d = dups.get(event.id);
       return {

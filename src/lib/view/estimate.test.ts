@@ -33,3 +33,39 @@ describe("smart estimates", () => {
     expect(estimatePlan({ category: "Car", people: 3 }, null).cents).toBe(estimatePlan({ category: "Car", people: 1 }, null).cents);
   });
 });
+
+describe("plan titles from a real calendar", () => {
+  // Lunches, takeout and coffees sit next to dinners in Dining; a dinner shouldn't average them in.
+  const txns = [
+    ...[9, 11, 12, 13, 14, 15, 16, 18].map((c, i) => ({ d: `2026-11-${String(i + 1).padStart(2, "0")}`, c: c * 100, cat: "Dining", desc: "Lunch spot" })),
+    ...[55, 70, 85, 95, 120].map((c, i) => ({ d: `2026-10-${String(i + 1).padStart(2, "0")}`, c: c * 100, cat: "Dining", desc: "Restaurant" })),
+    ...[5, 6, 7].map((c, i) => ({ d: `2026-09-${String(i + 1).padStart(2, "0")}`, c: c * 100, cat: "Coffee", desc: "Cafe" })),
+    ...[40, 900, 1500].map((c, i) => ({ d: `2026-08-${String(i + 1).padStart(2, "0")}`, c: c * 100, cat: "Other", desc: "Misc" })),
+  ];
+  const x = { today: "2026-12-02", txns } as unknown as Parameters<typeof estimatePlan>[1];
+  const est = (title: string, cat: string | null = null) => estimatePlan(readTitle(title, cat), x);
+
+  it("a dinner is estimated from dinners, not lunches", () => {
+    const e = est("Casa Mono dinner 🍷");
+    expect(e.cents).toBeGreaterThanOrEqual(5_000);
+    expect(e.high / e.low).toBeLessThanOrEqual(3.1);
+  });
+
+  it("coffee is coffee, even when the calendar guessed Dining", () => {
+    const e = est("Coffee with Bobby", "Dining");
+    expect(readTitle("Coffee with Bobby", "Dining").category).toBe("Coffee");
+    expect(e.cents).toBeLessThanOrEqual(2_000);
+  });
+
+  it("restaurant and wine-bar names read as dining, with the party size", () => {
+    expect(readTitle("🍷 Grand Vin (confirmed, 2)").meal).toBe("drinks");
+    expect(readTitle("🍷 Grand Vin (confirmed, 2)").people).toBe(2);
+    expect(readTitle("Jordyn Italiano").category).toBe("Dining");
+    expect(readTitle("Dessert Night 🎄 The Waiting Room (confirmed)").meal).toBe("dessert");
+    expect(readTitle("Hang w Sam and Brian and little miss t").people).toBe(4);
+  });
+
+  it("a title with no clue isn't guessed from a catch-all bucket", () => {
+    expect(readTitle("Pottery workshop").known).toBe(false);
+  });
+});
