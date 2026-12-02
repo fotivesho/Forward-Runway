@@ -1,3 +1,4 @@
+import { planCategory } from "./estimate";
 /**
  * Everything the public landing page shows, computed by the real engine from the
  * FICTIONAL demo data. No user data is ever involved.
@@ -137,7 +138,7 @@ export function buildLanding(today: ISODate, nowIso: string): LandingData {
         suggestions: suggestAmounts(p, "Dining"),
       };
     })(),
-    budget: buildBudget(snapshot, today, m.allEvents.map((v) => ({ title: v.event.title, date: v.event.date, cents: v.advice?.capCents ?? 0, category: v.event.category }))),
+    budget: buildBudget(snapshot, today, m.allEvents.map((v) => ({ title: v.event.title, date: v.event.date, cents: v.advice?.capCents ?? 0, category: planCategory(v) }))),
     hero: {
       safeTodayCents: m.plan.todayCap.capCents,
       poolCents: m.plan.poolCents,

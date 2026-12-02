@@ -1,3 +1,4 @@
+import { planCategory } from "@/lib/view/estimate";
 import type { Transfer } from "@/lib/engine/types";
 import { PlanProvider } from "@/components/calendar-forms";
 import { Slide } from "@/components/slide";
@@ -93,7 +94,7 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
   const suggestions = findRecurring(snapshot.transactions, snapshot.rules, today, dismissed);
   // Calendar plans (with their estimated cost), shared by the month picture and the budget.
   const dash = section === "overview" ? buildDashboard(snapshot, today, 30, new Date(nowIso)) : null;
-  const plans = dash ? dash.allEvents.map((v) => ({ id: v.event.id, title: v.event.title, date: v.event.date, cents: v.advice?.capCents ?? 0, category: v.event.category })) : [];
+  const plans = dash ? dash.allEvents.map((v) => ({ id: v.event.id, title: v.event.title, date: v.event.date, cents: v.advice?.capCents ?? 0, category: planCategory(v) })) : [];
   // Per-category history for the one category pop-up used everywhere.
   const report = spendingReport(snapshot, today, 6);
   const catItems = categoryItems(snapshot, today, report[0]!.month);

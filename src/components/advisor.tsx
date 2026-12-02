@@ -137,12 +137,13 @@ export function EventCard({ view, compact = false, dateLabel }: { view: EventVie
   const planCtx = useContext(PlanCtx);
   // Smart estimate for this plan: kind and people from its title, your history, and how your past plans went.
   const smart = useMemo(() => {
-    if (!planCtx || duplicate || estimate.source === "not_spending") return null;
+    // Your own amount (or one carried over from a similar plan you set): no second guess beside it.
+    if (!planCtx || duplicate || estimate.source === "not_spending" || estimate.source === "your_correction" || estimate.source === "similar_correction" || event.capCents != null) return null;
     const f = readTitle(event.title, event.category);
     if (!f.known) return null;
     const x = exploreData(planCtx.snapshot, planCtx.today);
     return estimatePlan(f, x, biasByCategory(planCtx.snapshot, planCtx.today)[f.category] ?? 1);
-  }, [planCtx, event.title, event.category, duplicate, estimate.source]);
+  }, [planCtx, event.title, event.category, event.capCents, duplicate, estimate.source]);
   const check = view.checkCredit && credit ? view.checkCredit : (view.checkDebit ?? view.check);
   const saved = view.check;
   const other = credit ? view.checkDebit : view.checkCredit;

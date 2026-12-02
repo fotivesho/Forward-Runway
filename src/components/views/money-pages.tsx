@@ -1,3 +1,4 @@
+import { planCategory } from "@/lib/view/estimate";
 import { NoticedView } from "@/components/noticed-view";
 import { FixedCostsCard } from "@/components/views/spend";
 import { WeekdayView } from "@/components/weekday-view";
@@ -30,7 +31,7 @@ export function PatternsPage({ snapshot, today, nowIso, demo = false }: ViewProp
 
 export function BudgetPage({ snapshot, today, nowIso, demo = false }: ViewProps) {
   const m = buildDashboard(snapshot, today, 30, new Date(nowIso));
-  const plans = m.allEvents.map((v) => ({ title: v.event.title, date: v.event.date, cents: v.advice?.capCents ?? 0, category: v.event.category }));
+  const plans = m.allEvents.map((v) => ({ title: v.event.title, date: v.event.date, cents: v.advice?.capCents ?? 0, category: planCategory(v) }));
   return (
     <>
       <PageHeader title="Money" subtitle="This month's budget: where your income goes. Needs (rent, groceries), wants (eating out, shopping) and savings. Tap a category to see its spending or set your own amount." />

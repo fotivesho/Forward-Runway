@@ -221,3 +221,14 @@ function dedupe(xs: Array<{ label: string; cents: Cents }>) {
 function titleCase(s: string) {
   return s.replace(/\b[a-z]/g, (c) => c.toUpperCase()).replace(/ S\b/, "'s");
 }
+
+/**
+ * Which budget category a plan counts in: the one you chose, else the one its estimate found, else
+ * what its title says ("Dinner with Sam" → Dining). Null when there's no clue (it goes in Other).
+ */
+export function planCategory(v: { event: { title: string; category?: string | null }; estimate?: { category?: string | null } | null }): string | null {
+  if (v.event.category) return v.event.category;
+  if (v.estimate?.category && v.estimate.category !== "Not spending") return v.estimate.category;
+  const f = readTitle(v.event.title, null);
+  return f.known ? f.category : null;
+}
