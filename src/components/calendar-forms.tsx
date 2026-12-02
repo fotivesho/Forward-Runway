@@ -12,6 +12,7 @@ import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
 import { PlanImpact } from "./afford-result";
 import { Modal } from "./modal";
 import { PlanCategoryIcon } from "./plan-category-icon";
+import { EventCard } from "./advisor";
 import { formatShort } from "@/lib/dates";
 import { PlanBuilder } from "./plan-builder";
 import { ActionForm, CheckboxField, DemoCtx, Field, FileField, MoneyField, Submit } from "./form";
@@ -203,19 +204,19 @@ export function EditPlanButton({ view }: { view: EventView }) {
 /** A row that opens a plan to change it (a plain row when plans can't be changed here). */
 export function PlanEditRow({ view, className = "", children }: { view?: EventView; className?: string; children: React.ReactNode }) {
   const ctx = useContext(PlanCtx);
-  const [open, setOpen] = useState(false);
   if (!ctx || !view) return <div className={className}>{children}</div>;
   return (
-    <>
-      <button type="button" onClick={() => setOpen(true)} aria-label={`Change ${view.event.title}`} className={`press w-full text-left ${className}`}>
-        {children}
-      </button>
-      <Modal open={open} onClose={() => setOpen(false)} iconNode={<PlanCategoryIcon view={view} large />} title={view.event.title} subtitle={formatShort(view.event.date)}>
-        <PlanForm {...ctx} view={view} onDone={() => setOpen(false)} />
-      </Modal>
-    </>
+    <EventCard
+      view={view}
+      trigger={(open) => (
+        <button type="button" onClick={open} aria-label={`Change ${view.event.title}`} className={`press w-full text-left ${className}`}>
+          {children}
+        </button>
+      )}
+    />
   );
 }
+
 
 /** Makes plan pop-ups available to every plan card inside. */
 export function PlanProvider({ value, children }: { value: PlanContext; children: React.ReactNode }) {

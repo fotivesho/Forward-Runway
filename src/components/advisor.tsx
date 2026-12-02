@@ -131,7 +131,7 @@ export function QuickLog({ accounts, today }: { accounts: Account[]; today: ISOD
  * One plan, collapsed to a single line: what, when, how much, and the verdict.
  * Tap to see the full answer and change it.
  */
-export function EventCard({ view, compact = false, dateLabel }: { view: EventView; accounts?: Account[]; compact?: boolean; dateLabel?: string }) {
+export function EventCard({ view, compact = false, dateLabel, trigger }: { view: EventView; accounts?: Account[]; compact?: boolean; dateLabel?: string; /** Your own row that opens this plan's sheet (Budget, Activity). */ trigger?: (open: () => void) => React.ReactNode }) {
   const { event, estimate, advice, duplicate } = view;
   const savedCredit = !!view.creditCardId && event.paymentAccountId === view.creditCardId;
   const [credit, setCredit] = useState(savedCredit);
@@ -164,9 +164,10 @@ export function EventCard({ view, compact = false, dateLabel }: { view: EventVie
     <StatusPill tone="neutral">Duplicate?</StatusPill>
   ) : null;
   const tone = needs ? "text-info" : saved ? { yes: "text-brand", yes_with_plan: "text-warn", not_yet: "text-danger" }[saved.verdict] : "text-faint";
+  const Wrap = trigger ? "div" : "li";
   return (
-    <li className="list-none">
-      <div className="relative">
+    <Wrap className="list-none">
+      {trigger ? trigger(() => setOpen(true)) : <div className="relative">
       {compact ? (
         <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" className="flex w-full items-center gap-3 py-2 pr-9 text-left">
           <Glyph name={planCategory(view) ?? "plan"} size="sm" />
@@ -204,7 +205,7 @@ export function EventCard({ view, compact = false, dateLabel }: { view: EventVie
       </div>
       )}
       {!duplicate && <PlanMenu view={view} onOpen={() => setOpen(true)} />}
-      </div>
+      </div>}
       <Modal
         open={open}
         onClose={() => setOpen(false)}
@@ -297,7 +298,7 @@ export function EventCard({ view, compact = false, dateLabel }: { view: EventVie
           )}
         </div>
       </Modal>
-    </li>
+    </Wrap>
   );
 }
 
