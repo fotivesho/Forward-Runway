@@ -1,6 +1,6 @@
 import { calendarCoverage, type Coverage } from "../calendar/coverage";
 import { findDuplicates } from "../calendar/duplicates";
-import { estimateEventCost, type CostEstimate, type Correction } from "../calendar/estimate";
+import { estimateEventCost, normalizeTitle, similarity, type CostEstimate, type Correction } from "../calendar/estimate";
 import { addDays, diffDays, parts, startOfMonth, type ISODate } from "../dates";
 import { allocate, type Cents } from "../money";
 import {
@@ -161,6 +161,16 @@ export function buildEventViews(s: Snapshot, today: ISODate, from: ISODate, to: 
   const corrections = eventCorrections(s);
   const averages = categoryAverages(s, today);
   const explore = exploreData(s, today);
+  const catPrefs = s.corrections.filter((c) => c.kind === "preference" && c.matchKey.startsWith("plan_category:")).map((c) => ({ key: c.matchKey.slice(14), category: String((c.value as { category?: string }).category ?? "") })).filter((c) => c.category);
+  const rememberedCategory = (title: string) => {
+    const k = normalizeTitle(title);
+    let best: { category: string; s: number } | null = null;
+    for (const c of catPrefs) {
+      const sc = c.key === k ? 1 : similarity(c.key, k);
+      if (sc >= 0.6 && (!best || sc > best.s)) best = { category: c.category, s: sc };
+    }
+    return best?.category ?? null;
+  };
   const bias = biasByCategory(s, today);
   const smartFor = (title: string, category: string | null) => {
     const f = readTitle(title, category);
@@ -178,7 +188,8 @@ export function buildEventViews(s: Snapshot, today: ISODate, from: ISODate, to: 
   );
   const byId = new Map(inRange.map((e) => [e.id, e]));
   return inRange
-    .map((event) => {
+    .map((raw) => {
+      const event = raw.category ? raw : { ...raw, category: rememberedCategory(raw.title) };
       let estimate: CostEstimate;
       if (event.estimateConfirmed && event.estimateCents != null) {
         estimate = {

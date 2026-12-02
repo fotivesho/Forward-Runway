@@ -1,4 +1,7 @@
 "use client";
+import { planCategory } from "@/lib/view/estimate";
+import { CategoryMenu } from "./category-menu";
+import { setPlanCategory } from "@/app/app/actions";
 
 import { Glyph } from "@/components/icon";
 import Link from "next/link";
@@ -167,7 +170,7 @@ export function EventCard({ view, compact = false, dateLabel }: { view: EventVie
       <div className="relative">
       {compact ? (
         <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" className="flex w-full items-center gap-3 py-2 pr-9 text-left">
-          <Glyph name={event.category ?? "plan"} size="sm" />
+          <Glyph name={planCategory(view) ?? "plan"} size="sm" />
           <span className="min-w-0 flex-1">
             <span className="block truncate text-sm font-semibold leading-snug text-ink">{event.title}</span>
             <span className="block text-[11px] text-faint">
@@ -177,13 +180,14 @@ export function EventCard({ view, compact = false, dateLabel }: { view: EventVie
           {!needs && cents > 0 && <Money cents={-cents} whole sign className="text-sm font-bold tabular text-ink" />}
         </button>
       ) : (
+      <div className="flex w-full items-center rounded-[18px] bg-surface-2/60">
+      <PlanCategoryIcon view={view} className="py-3 pl-4" />
       <button
         type="button"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
-        className="press flex w-full items-center gap-3 rounded-[18px] bg-surface-2/60 py-3 pl-4 pr-11 text-left"
+        className="press flex min-w-0 flex-1 items-center gap-3 rounded-r-[18px] py-3 pl-3 pr-11 text-left"
       >
-          <Glyph name={event.category ?? "plan"} size="md" />
           <span className="min-w-0 flex-1">
             <span className="block text-[16px] font-semibold leading-snug text-ink [overflow-wrap:anywhere]">{event.title}</span>
             {(smart || event.missingFromFeed) && (
@@ -198,15 +202,16 @@ export function EventCard({ view, compact = false, dateLabel }: { view: EventVie
             {needs || (saved && !advice?.userDecided) ? <span className={`block text-[12px] font-semibold ${tone}`}>{needs ? "Needs a cost" : verdictLabel}</span> : badge}
           </span>
       </button>
+      </div>
       )}
       {!duplicate && <PlanMenu view={view} onOpen={() => setOpen(true)} />}
       </div>
       <Modal
         open={open}
         onClose={() => setOpen(false)}
-        icon="plan"
+        iconNode={<PlanCategoryIcon view={view} large />}
         title={event.title}
-        subtitle={<span className="flex flex-wrap items-center gap-2">{formatShort(event.date)}{!needs && cents > 0 && <> · <Money cents={cents} whole className="font-semibold text-ink" /></>} {badge}</span>}
+        subtitle={<>{formatShort(event.date)} · {planCategory(view) ?? "Tap the icon to choose a category"}{(needs || verdictLabel) && <> · <span className={`font-semibold ${tone}`}>{needs ? "Needs a cost" : verdictLabel}</span></>}</>}
       >
         <div>
           {duplicate ? (
@@ -235,17 +240,12 @@ export function EventCard({ view, compact = false, dateLabel }: { view: EventVie
                   )}
                 </div>
               )}
-              <p className="flex flex-wrap gap-1.5 text-[11px]">
-                {needs ? (
-                  <span className="rounded-full bg-info/15 px-2 py-0.5 text-info">No cost yet</span>
-                ) : (
-                  <>
-                    {(advice?.capCents ?? 0) > 0 && <span className="text-faint">Cap <Money cents={advice!.capCents} whole /> ·</span>}
-                    <span className="text-faint" title={estimate.basis}>{SOURCE_LABEL[estimate.source] ?? "Estimate"}</span>
-                  </>
-                )}
-                {!check && advice?.suggestedDate && <span className="rounded-full bg-info/15 px-2 py-0.5 text-info">Try after {formatShort(advice.suggestedDate)}</span>}
-              </p>
+              {(needs || (!check && advice?.suggestedDate)) && (
+                <p className="flex flex-wrap gap-1.5 text-[11px]">
+                  {needs && <span className="rounded-full bg-info/15 px-2 py-0.5 text-info">No cost yet</span>}
+                  {!check && advice?.suggestedDate && <span className="rounded-full bg-info/15 px-2 py-0.5 text-info">Try after {formatShort(advice.suggestedDate)}</span>}
+                </p>
+              )}
               {advice?.userDecided && (event.decision === "proceed" || event.decision === "cheaper" || event.decision === "skip") && (
                 <PlanSetSummary view={view} />
               )}
@@ -269,6 +269,7 @@ export function EventCard({ view, compact = false, dateLabel }: { view: EventVie
               )}
               {check && !advice?.userDecided ? (
                 <PlanImpact
+                  compact
                   check={check}
                   reservedCents={advice?.capCents ?? 0}
                   eventId={event.id}
@@ -457,6 +458,47 @@ function PlanMenu({ view, onOpen }: { view: EventView; onOpen: () => void }) {
           </div>
           {note && <p className="text-xs text-muted">{note}</p>}
         </div>
+      )}
+    </>
+  );
+}
+
+/**
+ * A plan's icon is its category: tap it to choose one (everyday, a bill, savings or debt). The choice
+ * is remembered for plans with a similar title, and Budget counts the plan in that category.
+ */
+function PlanCategoryIcon({ view, large = false, className = "" }: { view: EventView; large?: boolean; className?: string }) {
+  const demo = useContext(DemoCtx);
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const [shown, setShown] = useState<string | null>(planCategory(view));
+  const [, start] = useTransition();
+  const pick = (c: string) => {
+    setOpen(false);
+    setShown(c);
+    if (demo) return;
+    start(async () => {
+      const r = await setPlanCategory(view.event.id, c);
+      if (r.ok) router.refresh();
+      else setShown(planCategory(view));
+    });
+  };
+  return (
+    <>
+      <button
+        type="button"
+        onClick={(e) => { e.stopPropagation(); setOpen(true); }}
+        aria-label={`Category: ${shown ?? "none"}. Tap to change`}
+        className={`relative shrink-0 rounded-2xl transition active:scale-90 ${className}`}
+      >
+        <Glyph name={shown ?? "plan"} size={large ? "lg" : "md"} />
+        {!shown && <span aria-hidden className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-info text-[10px] font-bold text-surface">?</span>}
+      </button>
+      {open && (
+        <Modal open onClose={() => setOpen(false)} icon={shown ?? "plan"} title={view.event.title} subtitle="What's this plan for? Bills and savings count there in Budget.">
+          <CategoryMenu hidePill open onOpenChange={() => {}} value={shown} direction="out" onPick={pick} />
+          {demo && <p className="mt-3 text-center text-[11px] text-faint">Demo: changes show here but aren&apos;t saved.</p>}
+        </Modal>
       )}
     </>
   );

@@ -116,8 +116,13 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
           const flow = flowItems(snapshot, today, selBucket, plans);
           // Another month's budget is built as of that month (a month ahead: from your habits and what's scheduled).
           const budgetPlan = buildBudget(snapshot, isNow ? today : isFuture ? selStart : selEnd, plans);
-          const billFlow = flow.out.filter((i) => i.kind === "bill");
-          const saveFlow = flow.out.filter((i) => i.kind === "savings");
+          const PLAN_BILL = new Set(["Housing", "Utilities", "Insurance", "Subscriptions", "Fees"]);
+          const PLAN_SAVE = new Set(["Savings", "Debt"]);
+          const planIn = (set: Set<string>) => (i: FlowItem) => i.kind === "plan" && !!i.category && set.has(i.category) && (i.key.startsWith("p-") || i.key.startsWith("plan"));
+          const billPlans = flow.out.filter(planIn(PLAN_BILL));
+          const savePlans = flow.out.filter(planIn(PLAN_SAVE));
+          const billFlow = [...flow.out.filter((i) => i.kind === "bill"), ...billPlans];
+          const saveFlow = [...flow.out.filter((i) => i.kind === "savings"), ...savePlans];
           const byRule = (r: RecurringRule, list: FlowItem[]) =>
             list.filter((i) => i.key.startsWith(`r-${r.id}-`) || (i.txnId && looksLike(r, snapshot.transactions.find((t) => t.id === i.txnId)!)));
           const withMonth = (t: RuleTile, list: FlowItem[]): RuleTile => {
@@ -138,7 +143,7 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
           // Everyday: each category with its budget, what's spent, and the plans still ahead inside it.
           // Plans with no category (or one with no budget row) sit in Other.
           const mode = isFuture ? "plan" as const : isNow ? "now" as const : "past" as const;
-          const ahead = mode === "past" ? [] : flow.out.filter((i) => i.kind === "plan" && i.when === "coming");
+          const ahead = mode === "past" ? [] : flow.out.filter((i) => i.kind === "plan" && i.when === "coming" && !billPlans.includes(i) && !savePlans.includes(i));
           const cats = budgetPlan.categories.filter((c) => !c.bill && c.group !== "savings");
           const known = new Set(cats.map((c) => c.category));
           const plannedIn = (cat: string) => ahead.filter((i) => (i.category && known.has(i.category) ? i.category : "Other") === cat).map((i) => ({ id: i.key.startsWith("p-") ? i.key.slice(2) : undefined, ruleId: i.key.startsWith("r-") ? i.key.slice(2, -11) : undefined, label: i.label.replace(/ \(planned\)$/, ""), cents: i.cents, date: i.date }));
@@ -256,7 +261,8 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
                 return { label: MONTH_NAMES[Number(m.slice(5, 7)) - 1]!.slice(0, 3), cents: list.reduce((t, i) => t + i.cents, 0), done: list.filter((i) => i.when === "done").reduce((t, i) => t + i.cents, 0), now: k === 0 };
               })} />
               <ListGroup label="This month" hint="Tap an amount to change it">
-                {saveTiles.length > 0 ? <RecurringTiles layout="rows" tiles={saveTiles} accounts={accounts} today={today} edit={edit} /> : <p className="px-4 py-3 text-sm text-muted">Nothing set up yet.</p>}
+                {saveTiles.length > 0 ? <RecurringTiles layout="rows" tiles={saveTiles} accounts={accounts} today={today} edit={edit} /> : savePlans.length === 0 && <p className="px-4 py-3 text-sm text-muted">Nothing set up yet.</p>}
+                {savePlans.length > 0 && <OtherRow label="Planned" items={savePlans} sign={-1} />}
                 {hasAccounts && <AddButton row what="rule" accounts={accounts} today={today} label="Add savings or a loan payment" />}
               </ListGroup>
             </>)}

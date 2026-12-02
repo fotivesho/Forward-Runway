@@ -354,7 +354,10 @@ export function PlanImpact({
   payWith,
   preview,
   hideNote = false,
+  compact = false,
 }: {
+  /** A plan's sheet: the answer and the best option; the numbers and other options a tap away. */
+  compact?: boolean;
   /** The note is already shown above (What if's answer card). */
   hideNote?: boolean;
   check: AffordCheck;
@@ -374,6 +377,7 @@ export function PlanImpact({
   const floor = check.floorCents;
   const { title, why } = explain(check, reservedCents);
   const [chosen, setChosen] = useState<{ option: AffordCheck["action"]; payWith?: string | null; decline?: boolean } | null>(null);
+  const [more, setMore] = useState(!compact);
   const demo = useContext(DemoCtx);
   if (chosen) return <ChosenBanner chosen={chosen} demo={demo} card={check.cash.viaCard ?? null} />;
   return (
@@ -392,9 +396,11 @@ export function PlanImpact({
         </Info>
       </p>
       {!hideNote && <NoteLine note={impactNote(check)} />}
-      <ImpactTiles check={check} reservedCents={reservedCents} />
+      {more && <ImpactTiles check={check} reservedCents={reservedCents} />}
+      {!more && base.verdict === "yes" && <button type="button" onClick={() => setMore(true)} className="mt-2 text-[13px] font-semibold text-brand">See the full picture ›</button>}
       {base.verdict !== "yes" && (() => {
-        const opts = [base.action, ...base.alternatives].filter((x) => x.kind !== "none");
+        const all = [base.action, ...base.alternatives].filter((x) => x.kind !== "none");
+        const opts = more ? all : all.slice(0, 1);
         if (!opts.length) return null;
         const tint: Record<string, string> = {
           move: "border-warn/50 bg-warn/10",
@@ -408,8 +414,8 @@ export function PlanImpact({
         return (
           <div className="mt-3">
             <p className="mb-1.5 flex items-center justify-between text-sm font-bold text-ink">
-              Options
-              {preview && <span className="text-[11px] font-normal text-faint">{previewed ? <button type="button" className="underline" onClick={() => setTrying(null)}>Back to without</button> : "Tap one to see it"}</span>}
+              {more ? "Options" : "Best option"}
+              {more && preview && <span className="text-[11px] font-normal text-faint">{previewed ? <button type="button" className="underline" onClick={() => setTrying(null)}>Back to without</button> : "Tap one to see it"}</span>}
             </p>
             <ul className="grid grid-cols-[minmax(0,1fr)] gap-1.5">
               {opts.map((x, i) => (
@@ -442,7 +448,8 @@ export function PlanImpact({
               ))}
             </ul>
             {eventId && (
-              <div className="mt-2 flex justify-end">
+              <div className="mt-2 flex items-center justify-between gap-2">
+                {!more ? <button type="button" onClick={() => setMore(true)} className="text-[13px] font-semibold text-brand">See the full picture{all.length > 1 ? ` · ${all.length - 1} more option${all.length === 2 ? "" : "s"}` : ""} ›</button> : <span />}
                 <DoThis eventId={eventId} option={{ kind: "none", title: "Skip this plan", detail: "" }} decline onDone={() => setChosen({ option: { kind: "none", title: "Skip this plan", detail: "" }, decline: true })} />
               </div>
             )}

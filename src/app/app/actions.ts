@@ -1245,3 +1245,18 @@ export async function importStatement(accountId: string, text: string): Promise<
     message: `${fresh.length ? `Added ${fresh.length} transaction${fresh.length === 1 ? "" : "s"}` : "Nothing new"}${dup ? ` · ${dup} already here` : ""}${r.skipped ? ` · ${r.skipped} line${r.skipped === 1 ? "" : "s"} skipped` : ""} (${first} to ${last}).`,
   };
 }
+
+/** A plan's category (Dining, Utilities, Savings…), remembered for plans with a similar title. */
+export async function setPlanCategory(eventId: string, category: string): Promise<{ ok: boolean }> {
+  const { supabase } = await session();
+  const clean = String(category ?? "").trim().slice(0, 40);
+  if (!/^[0-9a-f-]{36}$/i.test(eventId) || !clean) return { ok: false };
+  const { data: ev } = await supabase.from("calendar_events").select("title").eq("id", eventId).maybeSingle();
+  if (!ev) return { ok: false };
+  const { error } = await supabase.from("calendar_events").update({ category: clean }).eq("id", eventId);
+  if (error) return { ok: false };
+  const key = normalizeTitle(String(ev.title));
+  if (key) await supabase.from("corrections").upsert({ kind: "preference", match_key: `plan_category:${key}`.slice(0, 200), value: { category: clean } }, { onConflict: "user_id,kind,match_key" });
+  revalidatePath("/app", "layout");
+  return { ok: true };
+}
