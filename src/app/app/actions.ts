@@ -1293,3 +1293,36 @@ export async function bulkPlans(ids: string[], action: "category" | "notSpending
   revalidatePath("/app", "layout");
   return { ok: true, count: evs.length };
 }
+
+/* -------------------------------------------- someday: things you want, no date yet */
+
+export async function addSomeday(title: string, cents: number, category: string | null): Promise<{ ok: boolean }> {
+  const { supabase } = await session();
+  const t = String(title ?? "").trim().slice(0, 120);
+  if (!t || !Number.isInteger(cents) || cents <= 0 || cents > 100_000_000) return { ok: false };
+  const { error } = await supabase.from("corrections").insert({ kind: "preference", match_key: `someday:${crypto.randomUUID()}`, value: { title: t, cents, category: category ? String(category).slice(0, 40) : null } });
+  revalidatePath("/app", "layout");
+  return { ok: !error };
+}
+
+export async function removeSomeday(id: string): Promise<{ ok: boolean }> {
+  const { supabase } = await session();
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return { ok: false };
+  await supabase.from("corrections").delete().eq("kind", "preference").eq("match_key", `someday:${id}`);
+  revalidatePath("/app", "layout");
+  return { ok: true };
+}
+
+/** Make a someday item a plan on that day (the same kind of plan as one you add yourself). */
+export async function planSomeday(id: string, date: string): Promise<{ ok: boolean }> {
+  const { supabase } = await session();
+  if (!/^[0-9a-f-]{36}$/i.test(id) || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return { ok: false };
+  const { data: row } = await supabase.from("corrections").select("value").eq("kind", "preference").eq("match_key", `someday:${id}`).maybeSingle();
+  const v = (row?.value ?? null) as { title?: string; cents?: number; category?: string | null } | null;
+  if (!v?.title || !v.cents) return { ok: false };
+  const { error } = await supabase.from("calendar_events").insert({ title: v.title, date, estimate_cents: v.cents, estimate_source: "user", estimate_confirmed: true, category: v.category ?? null, user_corrected: true });
+  if (error) return { ok: false };
+  await supabase.from("corrections").delete().eq("kind", "preference").eq("match_key", `someday:${id}`);
+  revalidatePath("/app", "layout");
+  return { ok: true };
+}

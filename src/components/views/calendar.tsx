@@ -3,6 +3,7 @@ import { accuracy, planResults } from "@/lib/view/actuals";
 import { typicalDays } from "@/lib/view/patterns";
 import { EventCard } from "@/components/advisor";
 import { AddPlanButton, PlanProvider, SyncButton } from "@/components/calendar-forms";
+import { Someday } from "@/components/someday";
 import { CalendarsLine } from "@/components/calendar-settings";
 import { Card, Disclosure, Notice, PageHeader } from "@/components/ui";
 import { PlanTabs } from "@/components/plan-tabs";
@@ -41,6 +42,17 @@ export function CalendarView({ snapshot, today, nowIso, demo = false }: ViewProp
           >
             <PlanProvider value={{ snapshot, today, nextPayday: m.nextPayday, events: m.planned, calendarIncomplete: m.coverage.incomplete }}>
               <PlanCalendar views={m.allEvents} marks={marks} baseline={m.baselineByDay} periods={m.payPeriods} today={today} end={m.forecast90.endDate} accounts={snapshot.accounts} typical={typicalDays(snapshot, today, m.forecast90.endDate)} />
+              <Someday
+                paydays={m.payPeriods.map((p) => p.start)}
+                items={snapshot.corrections.filter((c) => c.kind === "preference" && c.matchKey.startsWith("someday:")).map((c) => {
+                  const v = c.value as { title?: string; cents?: number; category?: string | null };
+                  return { id: c.matchKey.slice(8), title: String(v.title ?? ""), cents: Number(v.cents ?? 0), category: v.category ?? null };
+                }).filter((x) => x.title && x.cents > 0).concat(demo && !snapshot.corrections.some((c) => c.matchKey.startsWith("someday:")) ? [
+                  { id: "demo-1", title: "AirPods", cents: 17_900, category: "Shopping" },
+                  { id: "demo-2", title: "New couch", cents: 120_000, category: "Home" },
+                  { id: "demo-3", title: "Ski weekend", cents: 80_000, category: "Travel" },
+                ] : [])}
+              />
             </PlanProvider>
             {!demo && m.duplicates.length > 0 && (
               <div className="mt-4">
