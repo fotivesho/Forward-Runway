@@ -113,15 +113,14 @@ export function TransactionList({
     totals.set(c, (totals.get(c) ?? 0) + t.amountCents);
   }
   const chips = [...totals.entries()].sort((a, b) => b[1] - a[1]);
-  // Every other category you have transactions in (income, transfers, last month's ones…), most used
-  // first, so any of them can be picked; they show no total because nothing is in them this period.
+  // Every category you have transactions in, most used first, for the Category menu.
   const used = new Map<string, number>();
   for (const t of txns) {
     if (acct && t.accountId !== acct) continue;
     const c = t.category ?? "Other";
-    if (!totals.has(c)) used.set(c, (used.get(c) ?? 0) + 1);
+    used.set(c, (used.get(c) ?? 0) + 1);
   }
-  const moreChips = [...used.entries()].sort((a, b) => b[1] - a[1]).map(([c]) => c);
+  const allCats = [...used.entries()].sort((a, b) => b[1] - a[1]).map(([c]) => c);
   const shown = txns.filter(
     (t) =>
       (!cat || (t.category ?? "Other") === cat) &&
@@ -158,6 +157,7 @@ export function TransactionList({
       <div className="-mx-1 -mt-1 mb-3 flex gap-2 overflow-x-auto px-1 pb-0.5">
         <FilterSelect label="Account" value={acct} onChange={setAcct} options={[{ value: "", label: "All accounts", icon: "bank" }, ...accounts.filter((a) => !a.archived && txns.some((t) => t.accountId === a.id)).map((a) => ({ value: a.id, label: a.name, icon: accountGlyph(a.kind) }))]} />
         <FilterSelect label="Time" value={range} onChange={(v) => { setRange(v); setPeriod(null); }} options={[{ value: "", label: "Any time", icon: "plan" }, ...Object.entries(ranges).map(([k, v]) => ({ value: k, label: v.label, icon: "plan" }))]} />
+        <FilterSelect label="Category" value={cat ?? ""} onChange={(v) => setCat(v || null)} options={[{ value: "", label: "All categories", icon: "spend" }, ...allCats.map((c) => ({ value: c, label: c, icon: c }))]} />
         <FilterSelect label="Day of the week" value={wd} onChange={setWd} options={[{ value: "", label: "Any day", icon: "plan" }, ...[1, 2, 3, 4, 5, 6, 0].map((d) => ({ value: String(d), label: ["Sundays", "Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays"][d]!, icon: "plan" }))]} />
       </div>
       {(
@@ -168,11 +168,11 @@ export function TransactionList({
               <Glyph name={c} size="xs" bare /> {c} <Money cents={cents} whole className="font-semibold" />
             </button>
           ))}
-          {moreChips.map((c) => (
-            <button key={c} type="button" onClick={() => setCat(cat === c ? null : c)} aria-pressed={cat === c} className={chip(cat === c)}>
-              <Glyph name={c} size="xs" bare /> {c}
+          {cat && !totals.has(cat) && (
+            <button type="button" onClick={() => setCat(null)} aria-pressed className={chip(true)}>
+              <Glyph name={cat} size="xs" bare /> {cat} ✕
             </button>
-          ))}
+          )}
           <NewCategoryButton label="New" />
         </div>
       )}
