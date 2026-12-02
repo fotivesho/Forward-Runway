@@ -181,13 +181,16 @@ export function EventCard({ view, compact = false, dateLabel, trigger }: { view:
         </button>
       ) : (
       <div className="flex w-full items-center rounded-[18px] bg-surface-2/60">
-      <PlanCategoryIcon view={view} className="py-3 pl-4" />
       <button
         type="button"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
-        className="press flex min-w-0 flex-1 items-center gap-3 rounded-r-[18px] py-3 pl-3 pr-11 text-left"
+        className="press flex min-w-0 flex-1 items-center gap-3 rounded-[18px] py-3 pl-4 pr-11 text-left"
       >
+          <span className="relative shrink-0">
+            <Glyph name={planCategory(view) ?? "plan"} size="md" />
+            {!planCategory(view) && <span aria-hidden className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-info text-[10px] font-bold text-surface">?</span>}
+          </span>
           <span className="min-w-0 flex-1">
             <span className="block text-[16px] font-semibold leading-snug text-ink [overflow-wrap:anywhere]">{event.title}</span>
             {(smart || event.missingFromFeed) && (
