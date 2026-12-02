@@ -11,6 +11,8 @@ import { checkAffordability, type PlannedEvent } from "@/lib/engine";
 import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
 import { PlanImpact } from "./afford-result";
 import { Modal } from "./modal";
+import { PlanCategoryIcon } from "./plan-category-icon";
+import { formatShort } from "@/lib/dates";
 import { PlanBuilder } from "./plan-builder";
 import { ActionForm, CheckboxField, DemoCtx, Field, FileField, MoneyField, Submit } from "./form";
 
@@ -83,14 +85,33 @@ function EditPlanForm({ snapshot, today, nextPayday, events, calendarIncomplete,
   return (
     <ActionForm action={ev ? correctEvent : addManualEvent} demoPreview demoNote={false} onSuccess={onDone} className="grid gap-3" aria-label={ev ? `Change ${ev.title}` : "Add a plan"}>
       {ev && <input type="hidden" name="eventId" value={ev.id} />}
-      <Field name="title" label="What's the plan?" placeholder="Birthday dinner, concert, weekend away…" maxLength={200} required value={title} onChange={(e) => setTitle(e.target.value)} />
-      <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-3 [&_input]:min-w-0 [&_input]:w-full">
-        <Field name="date" type="date" label="When" min={today} required value={date} onChange={(e) => setDate(e.target.value)} />
-        <MoneyField name="estimate" label="About how much?" value={notSpending ? "0" : amount} disabled={notSpending} onChange={(e) => setAmount(e.target.value)} />
-      </div>
+      {ev ? (
+        <>
+          <input type="hidden" name="title" value={title} />
+          <div className="flex items-center gap-3">
+            <label className="flex min-w-0 flex-1 items-baseline gap-1 rounded-2xl bg-surface-2/70 px-4 py-3 ring-brand/50 focus-within:ring-2">
+              <span className="font-display text-[30px] leading-none text-faint">$</span>
+              <span className="sr-only">Amount</span>
+              <input name="estimate" inputMode="decimal" autoComplete="off" placeholder="0" value={notSpending ? "0" : amount} disabled={notSpending} onChange={(e) => setAmount(e.target.value)}
+                className="pill-input w-full min-w-0 border-0 bg-transparent p-0 font-display text-[36px] leading-none text-ink outline-none ring-0 placeholder:text-faint/50 focus:ring-0" />
+            </label>
+            <label className="shrink-0">
+              <span className="sr-only">Date</span>
+              <input name="date" type="date" min={today} required value={date} onChange={(e) => setDate(e.target.value)} className="input w-auto !min-h-[3.75rem] text-[15px]" />
+            </label>
+          </div>
+        </>
+      ) : (
+        <>
+          <Field name="title" label="What's the plan?" placeholder="Birthday dinner, concert, weekend away…" maxLength={200} required value={title} onChange={(e) => setTitle(e.target.value)} />
+          <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-3 [&_input]:min-w-0 [&_input]:w-full">
+            <Field name="date" type="date" label="When" min={today} required value={date} onChange={(e) => setDate(e.target.value)} />
+            <MoneyField name="estimate" label="About how much?" value={notSpending ? "0" : amount} disabled={notSpending} onChange={(e) => setAmount(e.target.value)} />
+          </div>
+        </>
+      )}
       {cards.length > 0 && (
-        <div role="group" aria-label="Pay with" className="flex flex-wrap items-center gap-2">
-          <span className="text-sm font-medium text-ink">Pay with</span>
+        <div role="group" aria-label="Pay with" className="flex w-fit rounded-full bg-surface-2/80 p-1">
           <input type="hidden" name="paymentAccountId" value={payWith} />
           {[{ id: "", name: "Debit" }, ...cards.map((c) => ({ id: c.id, name: cards.length === 1 ? "Credit" : c.name }))].map((o) => (
             <button
@@ -98,7 +119,7 @@ function EditPlanForm({ snapshot, today, nextPayday, events, calendarIncomplete,
               type="button"
               onClick={() => setPayWith(o.id)}
               aria-pressed={payWith === o.id}
-              className={`min-h-9 rounded-full border px-3.5 text-sm font-medium transition ${payWith === o.id ? "border-brand bg-brand text-brand-ink" : "border-line bg-surface text-muted hover:border-brand/60"}`}
+              className={`min-h-8 rounded-full px-4 text-sm font-semibold transition ${payWith === o.id ? "bg-brand text-brand-ink" : "text-muted"}`}
             >
               {o.name}
             </button>
@@ -106,7 +127,9 @@ function EditPlanForm({ snapshot, today, nextPayday, events, calendarIncomplete,
         </div>
       )}
       {ev && (
-        <>
+        <details className="group rounded-2xl bg-surface-2/50 px-4 py-2.5 text-sm">
+          <summary className="flex cursor-pointer list-none items-center justify-between font-semibold text-muted">More<span aria-hidden className="text-faint transition group-open:rotate-180">▾</span></summary>
+          <div className="mt-3 grid gap-3">
           <div role="group" aria-label="Your call" className="flex flex-wrap items-center gap-2">
             <span className="text-sm font-medium text-ink">Your call</span>
             <input type="hidden" name="decision" value={decision} />
@@ -122,7 +145,7 @@ function EditPlanForm({ snapshot, today, nextPayday, events, calendarIncomplete,
                 type="button"
                 onClick={() => setDecision(id!)}
                 aria-pressed={decision === id}
-                className={`min-h-9 rounded-full border px-3 text-sm font-medium transition ${decision === id ? "border-brand bg-brand text-brand-ink" : "border-line bg-surface text-muted hover:border-brand/60"}`}
+                className={`min-h-8 rounded-full px-3 text-sm font-medium transition ${decision === id ? "bg-brand font-semibold text-brand-ink" : "bg-surface-2 text-muted"}`}
               >
                 {label}
               </button>
@@ -135,28 +158,24 @@ function EditPlanForm({ snapshot, today, nextPayday, events, calendarIncomplete,
               <span>Not a spending event</span>
             </label>
           </div>
-          <CheckboxField name="rememberForSimilar" label="Remember this for similar events" defaultChecked />
-        </>
+          </div>
+          <input type="hidden" name="rememberForSimilar" value="on" />
+        </details>
       )}
       <div aria-live="polite">
         {check ? (
-          <PlanImpact check={check} />
+          <PlanImpact check={check} compact={!!ev} />
         ) : notSpending ? (
-          <p className="rounded-xl border border-dashed border-line p-3 text-sm text-muted">Nothing is set aside for it, so your everyday money stays as it is.</p>
+          <p className="text-sm text-muted">Not counted as spending.</p>
         ) : skipping ? (
-          <p className="rounded-xl border border-dashed border-line p-3 text-sm text-muted">Nothing is set aside for it{decision === "postpone" ? " on this date" : ""}; that money goes back into your daily caps.</p>
+          <p className="text-sm text-muted">Its money goes back to your days.</p>
         ) : (
-          <p className="rounded-xl border border-dashed border-line p-3 text-sm text-muted">Add an amount to see if it fits before you save it.</p>
+          null
         )}
       </div>
-      {view?.advice && view.advice.capCents > 0 && (
-        <p className="text-xs text-muted">
-          Cap now <Money cents={view.advice.capCents} className="font-semibold text-ink" />. It's worked out from your numbers and updates when you save.
-        </p>
-      )}
       <div className="flex flex-wrap items-center gap-3">
-        <Submit>{ev ? "Save changes" : title ? `Add “${short}”` : "Add plan"}</Submit>
-        {demo && <span className="text-xs text-muted">Demo: try it freely. <Link href="/login?mode=signup" className="font-semibold text-brand underline">Create your own</Link> to save plans.</span>}
+        <Submit className={ev ? "w-full" : ""}>{ev ? "Save" : title ? `Add “${short}”` : "Add plan"}</Submit>
+        {demo && !ev && <span className="text-xs text-muted">Demo: try it freely. <Link href="/login?mode=signup" className="font-semibold text-brand underline">Create your own</Link> to save plans.</span>}
       </div>
     </ActionForm>
   );
@@ -174,7 +193,7 @@ export function EditPlanButton({ view }: { view: EventView }) {
       <button type="button" className="btn btn-secondary btn-sm" onClick={() => setOpen(true)}>
         Change
       </button>
-      <Modal open={open} onClose={() => setOpen(false)} icon="📅" title={view.event.title} subtitle="Change the amount, date or how you'll pay, and see the answer before you save.">
+      <Modal open={open} onClose={() => setOpen(false)} iconNode={<PlanCategoryIcon view={view} large />} title={view.event.title} subtitle={formatShort(view.event.date)}>
         <PlanForm {...ctx} view={view} onDone={() => setOpen(false)} />
       </Modal>
     </>
@@ -191,7 +210,7 @@ export function PlanEditRow({ view, className = "", children }: { view?: EventVi
       <button type="button" onClick={() => setOpen(true)} aria-label={`Change ${view.event.title}`} className={`press w-full text-left ${className}`}>
         {children}
       </button>
-      <Modal open={open} onClose={() => setOpen(false)} icon="📅" title={view.event.title} subtitle="Change the amount, date or how you'll pay, and see the answer before you save.">
+      <Modal open={open} onClose={() => setOpen(false)} iconNode={<PlanCategoryIcon view={view} large />} title={view.event.title} subtitle={formatShort(view.event.date)}>
         <PlanForm {...ctx} view={view} onDone={() => setOpen(false)} />
       </Modal>
     </>
