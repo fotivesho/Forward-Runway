@@ -33,6 +33,7 @@ function plaidHttp(env: "sandbox" | "production", clientId: string, secret: stri
         country_codes: ["US"],
         language: "en",
         ...(plaidEnv("PLAID_REDIRECT_URI") ? { redirect_uri: plaidEnv("PLAID_REDIRECT_URI") } : {}),
+        ...(webhookUrl() ? { webhook: webhookUrl() } : {}),
       });
       return r.link_token;
     },
@@ -70,6 +71,17 @@ function plaidHttp(env: "sandbox" | "production", clientId: string, secret: stri
         throw e;
       }
     },
+    async setWebhook(accessToken, url) {
+      await call("/item/webhook/update", { access_token: accessToken, webhook: url });
+    },
+    async webhookKey(keyId) {
+      try {
+        const r = await call<{ key: JsonWebKey & { expired_at?: number | null } }>("/webhook_verification_key/get", { key_id: keyId });
+        return r.key.expired_at ? null : r.key;
+      } catch {
+        return null;
+      }
+    },
     async itemStatus(accessToken) {
       try {
         const r = await call<{ item: { error?: { error_code?: string; display_message?: string | null; error_message?: string } | null }; status?: { transactions?: { last_successful_update?: string | null; last_failed_update?: string | null } | null } | null }>("/item/get", { access_token: accessToken });
@@ -92,4 +104,12 @@ export function bankApi(): BankApi | null {
   if (mode === "off") return null;
   if (mode === "mock") return mockBank;
   return plaidHttp(mode, plaidEnv("PLAID_CLIENT_ID")!, plaidEnv("PLAID_SECRET")!);
+}
+
+/** Where Plaid sends "new transactions" notices: PLAID_WEBHOOK_URL, else the site's own address. */
+export function webhookUrl(): string | null {
+  const own = plaidEnv("PLAID_WEBHOOK_URL");
+  if (own) return own;
+  const site = process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "");
+  return site && plaidMode() === "production" ? `${site.replace(/\/$/, "")}/api/plaid/webhook` : null;
 }

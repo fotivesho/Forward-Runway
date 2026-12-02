@@ -406,3 +406,55 @@ export async function disconnectAllBanks(supabase: AppSupabaseClient, userId: st
   const { data } = await db.from("bank_connections").select("id").eq("user_id", userId);
   for (const c of data ?? []) await disconnectBank(supabase, userId, String(c.id));
 }
+
+/**
+ * Plaid says a connection has new activity (webhook). The sync itself runs as you (row-level
+ * security), so this only marks the connection; the app syncs it the next time it opens.
+ */
+export async function markBankChanged(itemId: string): Promise<boolean> {
+  const db = admin();
+  const { data: s } = await db.from("bank_secrets").select("connection_id, user_id").eq("item_id", itemId).maybeSingle();
+  if (!s) return false;
+  await db.from("corrections").upsert(
+    { user_id: s.user_id, kind: "preference", match_key: `bank_dirty:${s.connection_id}`, value: { at: new Date().toISOString() } },
+    { onConflict: "user_id,kind,match_key" },
+  );
+  return true;
+}
+
+/**
+ * When the app opens: sync each connection Plaid flagged, or that hasn't synced in a few hours.
+ * Connections made before the webhook existed are pointed at it once.
+ */
+export async function syncStale(supabase: AppSupabaseClient, userId: string, today: string): Promise<{ added: number; synced: number }> {
+  const db = admin();
+  const { data: conns } = await db.from("bank_connections").select("id, status, last_synced_at").eq("user_id", userId);
+  if (!conns?.length) return { added: 0, synced: 0 };
+  const { data: flags } = await db.from("corrections").select("match_key").eq("user_id", userId).eq("kind", "preference").or("match_key.like.bank_dirty:%,match_key.like.bank_webhook:%");
+  const has = new Set((flags ?? []).map((f) => String(f.match_key)));
+  const { webhookUrl } = await import("./client");
+  const hook = webhookUrl();
+  let added = 0;
+  let synced = 0;
+  for (const c of conns) {
+    if (c.status === "needs_reauth") continue;
+    const dirty = has.has(`bank_dirty:${c.id}`);
+    const stale = !c.last_synced_at || Date.now() - new Date(String(c.last_synced_at)).getTime() > 4 * 3600_000;
+    if (hook && !has.has(`bank_webhook:${c.id}`)) {
+      try {
+        const { data: s } = await db.from("bank_secrets").select("access_token_enc").eq("connection_id", c.id).eq("user_id", userId).maybeSingle();
+        const b = api();
+        if (s && b.setWebhook) await b.setWebhook(decryptToken(String(s.access_token_enc), key()), hook);
+        await db.from("corrections").upsert({ user_id: userId, kind: "preference", match_key: `bank_webhook:${c.id}`, value: { url: hook } }, { onConflict: "user_id,kind,match_key" });
+      } catch {
+        // Not fatal: the app still syncs when it opens.
+      }
+    }
+    if (!dirty && !stale) continue;
+    const r = await syncBank(supabase, userId, String(c.id), today);
+    synced++;
+    added += r.added ?? 0;
+    if (dirty) await db.from("corrections").delete().eq("user_id", userId).eq("kind", "preference").eq("match_key", `bank_dirty:${c.id}`);
+  }
+  return { added, synced };
+}

@@ -1,3 +1,4 @@
+import { AutoSync } from "@/components/auto-sync";
 import { ScreenFade, ScrollTitle } from "@/components/screen-motion";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -48,6 +49,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         <div className="lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-6">
           <AppNav />
           <ScrollTitle />
+          <AutoSync />
           <main id="main"><ScreenFade>{children}</ScreenFade></main>
         </div>
       </div>

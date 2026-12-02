@@ -62,6 +62,10 @@ export interface BankApi {
   refreshTransactions?(accessToken: string): Promise<boolean>;
   /** When Plaid last got new activity from the bank, and any problem it reports. */
   itemStatus?(accessToken: string): Promise<{ lastSuccess: string | null; lastFailure: string | null; error: string | null }>;
+  /** Point an existing connection at our webhook (connections made before it existed). */
+  setWebhook?(accessToken: string, url: string): Promise<void>;
+  /** Plaid's public key for checking a webhook really came from Plaid. */
+  webhookKey?(keyId: string): Promise<JsonWebKey | null>;
 }
 
 /** A Plaid API error, with Plaid's own error code (e.g. ITEM_LOGIN_REQUIRED). */

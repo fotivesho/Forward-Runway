@@ -44,4 +44,4 @@ export function plaidSetup(env: Env = process.env): { mode: PlaidMode; requested
 export const plaidMode = (env: Env = process.env): PlaidMode => plaidSetup(env).mode;
 export const plaidEnabled = () => plaidMode() !== "off";
 /** Trimmed setting values, so a stray space pasted into Vercel doesn't break anything. */
-export const plaidEnv = (name: "PLAID_CLIENT_ID" | "PLAID_SECRET" | "PLAID_TOKEN_KEY" | "PLAID_REDIRECT_URI") => clean(process.env[name]) || undefined;
+export const plaidEnv = (name: "PLAID_CLIENT_ID" | "PLAID_SECRET" | "PLAID_TOKEN_KEY" | "PLAID_REDIRECT_URI" | "PLAID_WEBHOOK_URL") => clean(process.env[name]) || undefined;

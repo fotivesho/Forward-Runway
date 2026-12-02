@@ -65,6 +65,15 @@ In production these banks send you to their website and back. To allow that:
 
 When the bank sends you back, the Accounts page reopens Plaid's window and finishes the connection.
 
+### New transactions within minutes (webhook)
+
+Plaid sends a notice when a bank has new activity. The app checks Plaid's signature, flags that
+bank, and syncs it the next time you open the app (and on open anyway if it's been 4+ hours).
+Nothing to paste: new connections get the address automatically, and older ones are switched over
+the next time the app opens. Optional: Plaid → Developers → Webhooks shows the deliveries.
+The address is `https://runwaytomorrow.com/api/plaid/webhook` (set `PLAID_WEBHOOK_URL` in Vercel only if
+the site moves to another address).
+
 ### Moving from Sandbox to your real bank
 
 1. On Accounts, use **Remove bank and its accounts** on the test bank so its fake accounts leave your forecast.

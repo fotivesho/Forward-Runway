@@ -1326,3 +1326,19 @@ export async function planSomeday(id: string, date: string): Promise<{ ok: boole
   revalidatePath("/app", "layout");
   return { ok: true };
 }
+
+/** When the app opens: sync banks Plaid flagged as having new activity, or not synced lately. */
+export async function syncOnOpen(): Promise<{ added: number }> {
+  const { supabase, user } = await session();
+  try {
+    const { plaidMode } = await import("@/lib/plaid/config");
+    if (plaidMode() === "off") return { added: 0 };
+    const { syncStale } = await import("@/lib/plaid/sync");
+    const { today } = await userToday(supabase);
+    const r = await syncStale(supabase, user.id, today);
+    if (r.synced) revalidatePath("/app", "layout");
+    return { added: r.added };
+  } catch {
+    return { added: 0 };
+  }
+}
