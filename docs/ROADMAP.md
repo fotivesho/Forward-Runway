@@ -21,7 +21,7 @@ Plaid bank sync, calendar sync, notes, own estimates, weekday views. Checks: uni
 
 0. Design pass (in progress): five rules (one hero per screen; colour only for meaning; one row shape; a few words per row; one number style). Done: Budget and its four tap-in screens, Activity, Insights, Plan, Accounts. Motion, Today and the pop-up and forms sweep done.
 1. ~~Plaid webhook + sync on open.~~ Done.
-2. New-user walkthrough and fixes. Budget: suggest a savings amount from actual spending (not built yet).
+2. ~~New-user walkthrough and fixes.~~ First pass done (empty account and 10-day bank history). Budget: suggest a savings amount from actual spending (not built yet).
 3. Wednesday setup on the MacBook (below).
 4. Speed pass (some screens recompute the whole forecast on every load).
 5. iOS wrapper (Capacitor) → TestFlight with friends.

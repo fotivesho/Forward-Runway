@@ -97,7 +97,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false }: { snapshot:
                   {daysToPayday != null && ` · payday in ${daysToPayday}d`}
                 </>
               )}
-              {incomplete && <span className="text-warn"> · some data out of date</span>}
+              {incomplete && m.coverage.status !== "none" && <span className="text-warn"> · some data out of date</span>}
             </p>
             {allowance.status === "shortfall" && allowance.shortfallDate && (
               <ShortfallFix snapshot={snapshot} m={m} cents={allowance.shortfallCents} date={allowance.shortfallDate} why={`${allowance.explanation[0] ?? ""} ${allowance.explanation[1] ?? ""}`.trim()} base={base} />

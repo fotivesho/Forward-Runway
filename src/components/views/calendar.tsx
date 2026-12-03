@@ -32,9 +32,10 @@ export function CalendarView({ snapshot, today, nowIso, demo = false }: ViewProp
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
         <div className="flex flex-col gap-4">
           {m.coverage.incomplete && (
-            <Notice tone="warn" title={m.coverage.status === "none" ? "No calendars connected" : "Calendar coverage is incomplete"}>
-              {m.coverage.notes.join(" ")} Until every calendar syncs, a buffer is held back from your daily limits.
-            </Notice>
+            <a href={`${demo ? "/demo" : "/app"}/settings#calendars`} className="press flex items-center justify-between rounded-[20px] bg-warn/10 px-4 py-3 text-[15px]">
+              <span className="font-semibold text-ink">{m.coverage.status === "none" ? "Connect your calendar" : "A calendar can't be read"}</span>
+              <span className="text-warn">›</span>
+            </a>
           )}
           <Card
             title="Your plans"

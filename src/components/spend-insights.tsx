@@ -20,8 +20,10 @@ export function CashFlowCard({ months, periods }: { months: FlowBucket[]; period
   const [sel, setSel] = useState<number | null>(null);
   const idx = sel != null && sel < data.length ? sel : data.length - 1;
   const max = Math.max(1, ...data.flatMap((b) => [b.inCents, b.outCents]));
+  const empty = months.every((b) => !b.inCents && !b.outCents);
   const b = data[idx]!;
   const net = b.inCents - b.outCents;
+  if (empty) return null;
   return (
     <section className="panel p-4 sm:p-5" aria-labelledby="flow-title">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">

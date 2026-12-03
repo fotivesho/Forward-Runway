@@ -75,7 +75,10 @@ export function BudgetHero({
   mode,
   today,
   out = 0,
+  setupHref,
 }: {
+  /** No income yet: where adding a paycheck happens. */
+  setupHref?: string;
   /** What has already gone out this month: bills paid, savings moved, everyday spent. */
   out?: number;
   month: string;
@@ -90,6 +93,17 @@ export function BudgetHero({
   const planned = bills + useSectionShift("bills") + save + useSectionShift("save") + everyday + useSectionShift("everyday");
   const left = income - planned;
   const balanced = Math.abs(left) < 500;
+  if (income === 0 && mode !== "past") {
+    return (
+      <section aria-label="This month" className="pt-1">
+        <MonthBar label={month} nav={nav} />
+        <div className="mt-6 text-center">
+          <p className="font-display text-[40px] leading-tight text-display">Start with your pay</p>
+          {setupHref && <Link href={setupHref} className="press mt-4 inline-block rounded-full bg-brand px-6 py-3 text-[15px] font-semibold text-brand-ink">Add your paycheck</Link>}
+        </div>
+      </section>
+    );
+  }
   return (
     <section aria-label="This month" className="pt-1">
       <MonthBar label={month} nav={nav} />

@@ -14,7 +14,7 @@
  *  7. Any budget you set yourself wins over the suggestion.
  * Card payments and transfers between your own accounts are never spending.
  */
-import { addDays, addMonths, daysInMonth, endOfMonth, parts, startOfMonth, type ISODate } from "../dates";
+import { addDays, addMonths, daysInMonth, diffDays, endOfMonth, parts, startOfMonth, type ISODate } from "../dates";
 import type { Cents } from "../money";
 import { ruleOccurrences, spendingByCategory } from "../engine";
 import { isNotSpending, notSpendingTxn, isRefund } from "../categories";
@@ -168,6 +168,16 @@ export function buildBudget(s: Snapshot, today: ISODate, plans: Array<{ title: s
 
   // 4. Usual month per category: average over the last full months that had any spending.
   const history = monthlyByCategory(s, today, past).filter((h) => h.byCategory.size > 0);
+  // History that starts partway through a month: that month is scaled up to a full month.
+  const firstSpend = s.transactions.filter((t) => t.direction === "out").reduce<ISODate | null>((m, t) => (!m || t.date < m ? t.date : m), null);
+  const historyDays = firstSpend ? diffDays(firstSpend, today) : 0;
+  for (const h of history) {
+    if (!firstSpend || firstSpend <= h.month || firstSpend > endOfMonth(h.month)) continue;
+    const len = diffDays(h.month, endOfMonth(h.month)) + 1;
+    const covered = diffDays(firstSpend, endOfMonth(h.month)) + 1;
+    const scale = Math.min(4, len / Math.max(1, covered));
+    for (const [c, v] of h.byCategory) h.byCategory.set(c, Math.round(v * scale));
+  }
   const [current] = monthlyByCategory(s, today, [month]);
   const usual = new Map<string, Cents>();
   // Averaged only over the months since the category first showed up: months before your
@@ -200,7 +210,7 @@ export function buildBudget(s: Snapshot, today: ISODate, plans: Array<{ title: s
   );
 
   // Everyday categories: what your patterns say this month costs. Rare big costs: a monthly set-aside.
-  const model = spendModel(s, today);
+  const model = historyDays >= 45 ? spendModel(s, today) : null;
   const basisOf = new Map<string, CategoryBudget["basis"]>();
   if (model) {
     const p = predict(model, month, endOfMonth(month));

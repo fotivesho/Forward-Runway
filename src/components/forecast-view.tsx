@@ -100,7 +100,7 @@ export function ForecastView({ snapshot, today }: { snapshot: Snapshot; today: I
           </div>
           <p className="flex items-center justify-between gap-2 border-t border-line px-4 py-2.5 text-sm">
             <span className="text-muted">On {formatShort(f.endDate)}</span>
-            <span><Money cents={end} whole className="font-semibold text-ink" /> <span className="text-xs text-faint">after {paydays.length} payday{paydays.length === 1 ? "" : "s"} and {bills.length} bills</span></span>
+            <span><Money cents={end} whole className="font-semibold text-ink" /> <span className="text-xs text-faint">after {paydays.length} payday{paydays.length === 1 ? "" : "s"} and {bills.length} bill{bills.length === 1 ? "" : "s"}</span></span>
           </p>
         </section>
 

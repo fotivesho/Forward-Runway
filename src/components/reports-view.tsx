@@ -144,7 +144,7 @@ export function ReportsView({
         </p>
       </section>}
 
-      <section className="panel p-4 sm:p-5" aria-labelledby="cats-title">
+      {rows.length > 0 && <section className="panel p-4 sm:p-5" aria-labelledby="cats-title">
         <div className="flex items-baseline justify-between gap-2">
           <h2 id="cats-title" className="text-base font-bold text-ink">Categories</h2>
           <span className="text-xs text-muted">{picked ? `${periodName(picked)} vs avg` : frac < 0.2 ? "Early in the month: your averages" : frac < 1 ? "So far vs your usual pace" : "vs avg"}</span>
@@ -169,7 +169,7 @@ export function ReportsView({
             );
           })}
         </ul>
-      </section>
+      </section>}
 
       {cat && (
         <Modal open onClose={() => setCat(null)} icon={cat} title={cat} action={<CategoryEditButton name={cat} onChanged={() => setCat(null)} />} subtitle={<>Last {range} {by === "month" ? "months" : "pay periods"}</>}>

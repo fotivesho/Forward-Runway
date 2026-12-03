@@ -220,7 +220,7 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
           const past = mode === "past";
           return (<BudgetEditsProvider lines={lines} month={{ income: incomeTotal, planned: billsTotal + saveTotal + everydayTotal }}>
             {!part && (<Slide from="auto"><div key={key} className="month-fade grid grid-cols-[minmax(0,1fr)] gap-6">
-              <BudgetHero out={billsDone + saveDone + spentTotal} month={monthTitle(selStart)} nav={navFor(null)} mode={mode} income={incomeTotal} bills={billsTotal} save={saveTotal} everyday={everydayTotal} today={dash && isNow ? { cents: dash.plan.todayCap.capCents, href: base } : undefined} />
+              <BudgetHero setupHref={href("income", key)} out={billsDone + saveDone + spentTotal} month={monthTitle(selStart)} nav={navFor(null)} mode={mode} income={incomeTotal} bills={billsTotal} save={saveTotal} everyday={everydayTotal} today={dash && isNow ? { cents: dash.plan.todayCap.capCents, href: base } : undefined} />
               <ListGroup label={past ? "That month" : "This month"}>
                 <SummaryRow href={href("income", key)} icon="income" name="Income" done={mode === "plan" ? undefined : inDone} sub={incomeTiles.length || otherIn.length ? (mode === "plan" ? progress(incomeTiles, 0, "in") : so(inDone, incomeTotal, "in", flow.in)) : "Add a paycheck"} cents={incomeTotal} />
                 <SummaryRow href={href("bills", key)} icon="bill" name="Bills" done={mode === "plan" ? undefined : billsDone} sub={mode === "plan" ? progress(billTiles, otherBills.length, "paid") : so(billsDone, billsTotal, "paid", billFlow)} cents={billsTotal} shift="bills" />
