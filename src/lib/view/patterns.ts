@@ -268,7 +268,7 @@ export function insights(s: Snapshot, today: ISODate, m: SpendModel | null = spe
     out.push({
       id: `creep-${k.cat}`, icon: "📈", stat: `+${Math.round(k.pct * 100)}%`, tone: "warn", score: 2 + k.pct,
       title: `${k.cat} is creeping up`,
-      detail: `You spent ${usd(k.a)} on this three months ago and ${usd(k.c)} last month. Small increases add up quietly, so it's worth a look before it becomes the new normal.`,
+      detail: `You spent ${usd(k.a)} on this three months ago and ${usd(k.c)} last month.`,
     });
   }
 

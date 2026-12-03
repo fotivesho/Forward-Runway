@@ -239,7 +239,7 @@ function RuleBody({ tile, onEditFrom }: { tile: RuleTile; onEditFrom: (d: ISODat
             </li>
           ))}
           {past.length === 0 && (
-            <li className="px-3 py-2 text-[11px] text-faint">From the schedule. Once the real {income ? "deposits" : "charges"} come in from your bank, they show here instead.</li>
+            <li className="px-3 py-2 text-[11px] text-faint">Expected · real {income ? "deposits" : "charges"} replace these as they arrive</li>
           )}
         </ul>
       </div>

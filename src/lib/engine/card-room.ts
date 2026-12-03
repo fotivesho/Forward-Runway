@@ -66,8 +66,8 @@ export function cardRoomFor(input: EngineInput, accountId: string, f: Forecast =
       { label: `Paychecks by ${st.dueDate.slice(5).replace("-", "/")}`, cents: paydays },
       { label: "Bills & card payments before then", cents: -bills },
       { label: "Plans before then", cents: -plansBy },
-      { label: "Everyday spending until then", cents: -Math.round(usual), note: onCard > 0 ? "usual, not counting what goes on this card" : "usual" },
-      { label: nextPay < 0 ? "Still needed in the 30 days after" : "Still needed until the next payday", cents: -Math.round(stillNeeded) },
+      { label: "Everyday until then", cents: -Math.round(usual) },
+      { label: nextPay < 0 ? "Kept for the month after" : "Kept for the days after", cents: -Math.round(stillNeeded) },
       { label: "Your cushion", cents: -f.floorCents },
     ];
     out.push({ due: st.dueDate, billCents: bill, projected: st.isProjected, lines, maxCents: lines.reduce((t, l) => t + l.cents, 0) });

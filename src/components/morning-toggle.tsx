@@ -58,7 +58,7 @@ export function MorningToggle({ demo = false }: { demo?: boolean }) {
   return (
     <div className="space-y-2">
       {state === "ios" ? (
-        <p className="text-sm text-muted">First add Runway to your Home Screen (Share → Add to Home Screen) and open it from there.</p>
+        <p className="text-sm text-muted">Add Runway to your Home Screen first (Share → Add to Home Screen).</p>
       ) : state === "unsupported" ? (
         <p className="text-sm text-muted">This browser can&apos;t show notifications from websites.</p>
       ) : state === "blocked" ? (

@@ -427,7 +427,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
         </ul>
       </Modal>
 
-      <Disclosure summary="Bigger what-ifs: a raise, a new bill, cancelling something">
+      <Disclosure summary="Bigger what-ifs">
         <ScenarioBuilder snapshot={snapshot} input={input} today={today} />
       </Disclosure>
     </div>

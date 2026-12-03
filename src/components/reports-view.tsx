@@ -233,7 +233,7 @@ export function CategoryReport({ cat, data, items, by = "month", periodName = mo
   if (drill) return <MerchantDrill txnId={drill} onBack={() => setDrill(null)} />;
   return (
     <div className="space-y-4">
-      <ul className="grid grid-cols-3 gap-2 text-center">
+      <ul className={`grid gap-2 text-center ${trend == null ? "grid-cols-2" : "grid-cols-3"}`}>
         <li className="rounded-xl bg-surface-2/60 px-1 py-2">
           <span className="block text-[11px] text-faint">This {unit}</span>
           <span className={`block font-num text-lg leading-tight ${pace > 1.1 ? "text-warn" : "text-display"}`}><Money cents={nowCents} whole /></span>
@@ -244,13 +244,13 @@ export function CategoryReport({ cat, data, items, by = "month", periodName = mo
           <span className="block font-num text-lg leading-tight text-display"><Money cents={avg} whole /></span>
           <span className="block text-[10px] text-faint">a {unit}</span>
         </li>
-        <li className="rounded-xl bg-surface-2/60 px-1 py-2">
+        {trend != null && <li className="rounded-xl bg-surface-2/60 px-1 py-2">
           <span className="block text-[11px] text-faint">Trend</span>
           <span className={`flex items-center justify-center gap-1 font-num text-lg leading-tight ${trendTone}`}>
             <TrendIcon size={16} strokeWidth={2.4} aria-hidden />{trend == null ? "—" : Math.abs(trend) < 10 ? "Steady" : trend >= 200 ? `${Math.round(trend / 100 + 1)}×` : `${Math.abs(trend)}%`}
           </span>
-          <span className="block text-[10px] text-faint">{trend == null ? "needs 4+ months" : trendLabel}</span>
-        </li>
+          <span className="block text-[10px] text-faint">{trendLabel}</span>
+        </li>}
       </ul>
 
 

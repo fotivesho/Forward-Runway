@@ -44,7 +44,7 @@ export function PlanCategoryIcon({ view, large = false, className = "" }: { view
         {!shown && <span aria-hidden className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-info text-[10px] font-bold text-surface">?</span>}
       </button>
       {open && (
-        <Modal open onClose={() => setOpen(false)} icon={shown ?? "plan"} title={view.event.title} subtitle="What's this plan for? Bills and savings count there in Budget.">
+        <Modal open onClose={() => setOpen(false)} icon={shown ?? "plan"} title={view.event.title} subtitle="Choose a category">
           <CategoryMenu hidePill open onOpenChange={() => {}} value={shown} direction="out" onPick={pick} />
           {demo && <p className="mt-3 text-center text-[11px] text-faint">Demo: changes show here but aren&apos;t saved.</p>}
         </Modal>

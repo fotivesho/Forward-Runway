@@ -124,7 +124,7 @@ export function noticed(s: Snapshot, today: ISODate, limit = 8): Noticed[] {
         id: `creep-${c}-${starts[5]}`, kind: "creep", icon: c, tone: "warn", category: c,
         title: `${c} keeps creeping up`,
         stat: `+${Math.round((last / a - 1) * 100)}%`,
-        detail: `${usd(a)} in ${MONTH[parts(starts[3]!).m - 1]}, ${usd(b)} in ${MONTH[parts(starts[4]!).m - 1]}, ${usd(last)} in ${MONTH[parts(starts[5]!).m - 1]}. Small steps up become the new normal if nobody looks.`,
+        detail: `${usd(a)} in ${MONTH[parts(starts[3]!).m - 1]}, ${usd(b)} in ${MONTH[parts(starts[4]!).m - 1]}, ${usd(last)} in ${MONTH[parts(starts[5]!).m - 1]}.`,
         impactCents: last - a, bars: barsFor(arr), avgCents: Math.round(avg), actions: [], cap: capAt(c, avg),
       });
     }
@@ -134,7 +134,7 @@ export function noticed(s: Snapshot, today: ISODate, limit = 8): Noticed[] {
         id: `win-${c}-${starts[5]}`, kind: "win", icon: c, tone: "good", category: c,
         title: `${c} down last month`,
         stat: `−${Math.round((1 - last / avg) * 100)}%`,
-        detail: `${usd(last)} in ${MONTH[parts(starts[5]!).m - 1]} against your usual ${usd(avg)}: ${usd(avg - last)} kept. Whatever you did, it worked.`,
+        detail: `${usd(last)} in ${MONTH[parts(starts[5]!).m - 1]} against your usual ${usd(avg)}: ${usd(avg - last)} kept.`,
         impactCents: avg - last, bars: barsFor(arr), avgCents: Math.round(avg), actions: [],
       });
     }
@@ -151,7 +151,7 @@ export function noticed(s: Snapshot, today: ISODate, limit = 8): Noticed[] {
         id: `unusual-${t.id}`, kind: "unusual", icon: cat(t), tone: "info", category: cat(t),
         title: `Big one: ${t.description}`,
         stat: usd(t.amountCents),
-        detail: `${formatShort(t.date)}, about ${Math.round(t.amountCents / Math.max(1, med))}× a typical ${cat(t)} charge (${usd(med)}). If it was work, reimbursed or paid from savings, exclude it and it won't count as spending.`,
+        detail: `${formatShort(t.date)}, about ${Math.round(t.amountCents / Math.max(1, med))}× a typical ${cat(t)} charge (${usd(med)}). Work or reimbursed? Exclude it.`,
         impactCents: Math.round((t.amountCents - med) / 3), txnIds: [t.id], actions: [],
         quick: [{ kind: "exclude", label: "Exclude", txnId: t.id, primary: true }, { kind: "snooze", label: "Looks right", days: 3650 }],
       });
@@ -197,7 +197,7 @@ export function noticed(s: Snapshot, today: ISODate, limit = 8): Noticed[] {
       id: `double-${t.id}-${twin.id}`, kind: "double", icon: "card", tone: "warn",
       title: `Charged twice? ${t.description}`,
       stat: usd(t.amountCents),
-      detail: `${usd(t.amountCents)} on ${formatShort(twin.date < t.date ? twin.date : t.date)} and again on ${formatShort(twin.date < t.date ? t.date : twin.date)}. If you only bought it once, ask the merchant or your bank to reverse one.`,
+      detail: `${usd(t.amountCents)} on ${formatShort(twin.date < t.date ? twin.date : t.date)} and again on ${formatShort(twin.date < t.date ? t.date : twin.date)}. Bought it once? Ask your bank to reverse one.`,
       impactCents: t.amountCents, txnIds: [t.id, twin.id], actions: [],
       quick: [{ kind: "snooze", label: "I'll check it", days: 14, primary: true }, { kind: "snooze", label: "Not a double", days: 3650 }],
     });
@@ -211,7 +211,7 @@ export function noticed(s: Snapshot, today: ISODate, limit = 8): Noticed[] {
       id: `net-${flow.start}`, kind: "net", icon: "cash", tone: "warn",
       title: `${MONTH[parts(flow.start).m - 1]} spent more than it earned`,
       stat: `−${usd(gap)}`,
-      detail: `${usd(flow.inCents)} came in and ${usd(flow.outCents - flow.savingsCents)} went out (not counting money moved to savings). The difference came from cash you already had.`,
+      detail: `${usd(flow.inCents)} came in and ${usd(flow.outCents - flow.savingsCents)} went out, not counting savings.`,
       impactCents: gap, actions: [{ label: "See the month", path: "/spend" }],
     });
   }

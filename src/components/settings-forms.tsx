@@ -69,7 +69,7 @@ export function ImportForm() {
 export function DeleteDataForm() {
   return (
     <ActionForm action={deleteAllData} className="grid gap-3" aria-label="Delete all data">
-      <Field name="confirm" label="Type DELETE to erase all accounts, plans, transactions, calendars and memory" autoComplete="off" />
+      <Field name="confirm" label="Type DELETE to erase everything" autoComplete="off" />
       <Submit variant="danger" pendingLabel="Deleting…">Delete all my data</Submit>
     </ActionForm>
   );
@@ -78,7 +78,7 @@ export function DeleteDataForm() {
 export function DeleteAccountForm() {
   return (
     <ActionForm action={deleteMyAccount} className="grid gap-3" aria-label="Delete account">
-      <Field name="confirm" label="Type DELETE MY ACCOUNT to remove your login and all data" autoComplete="off" />
+      <Field name="confirm" label="Type DELETE MY ACCOUNT" autoComplete="off" />
       <Submit variant="danger" pendingLabel="Deleting…">Delete my account</Submit>
     </ActionForm>
   );
