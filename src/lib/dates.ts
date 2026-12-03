@@ -43,14 +43,29 @@ export function daysInMonth(y: number, m: number): number {
 
 const MS_PER_DAY = 86_400_000;
 
+// Date math runs millions of times in a forecast over the same few thousand days: remember answers.
+const dayNumbers = new Map<string, number>();
+const dayStrings = new Map<number, ISODate>();
+const CACHE_MAX = 20_000;
+
 export function toDayNumber(date: ISODate): number {
+  const hit = dayNumbers.get(date);
+  if (hit !== undefined) return hit;
   const { y, m, d } = parts(date);
-  return Math.round(Date.UTC(y, m - 1, d) / MS_PER_DAY);
+  const n = Math.round(Date.UTC(y, m - 1, d) / MS_PER_DAY);
+  if (dayNumbers.size >= CACHE_MAX) dayNumbers.clear();
+  dayNumbers.set(date, n);
+  return n;
 }
 
 export function fromDayNumber(n: number): ISODate {
+  const hit = dayStrings.get(n);
+  if (hit !== undefined) return hit;
   const dt = new Date(n * MS_PER_DAY);
-  return make(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
+  const iso = make(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
+  if (dayStrings.size >= CACHE_MAX) dayStrings.clear();
+  dayStrings.set(n, iso);
+  return iso;
 }
 
 export function addDays(date: ISODate, days: number): ISODate {

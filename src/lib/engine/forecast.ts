@@ -46,7 +46,18 @@ interface BuildOptions {
  *
  * The horizon includes today: a 30-day forecast covers today and the next 29 days.
  */
+const plainForecasts = new WeakMap<EngineInput, Map<number, Forecast>>();
 export function buildForecast(input: EngineInput, horizonDays: number, options: BuildOptions = {}): Forecast {
+  // The plain forecast (no what-ifs) is asked for many times per screen with the same input: build it once.
+  if (options.extraItems?.length || options.includeGoalReserves === false) return computeForecast(input, horizonDays, options);
+  let byHorizon = plainForecasts.get(input);
+  if (!byHorizon) plainForecasts.set(input, (byHorizon = new Map()));
+  let f = byHorizon.get(horizonDays);
+  if (!f) byHorizon.set(horizonDays, (f = computeForecast(input, horizonDays, options)));
+  return f;
+}
+
+function computeForecast(input: EngineInput, horizonDays: number, options: BuildOptions): Forecast {
   const start = input.today;
   const end = addDays(start, Math.max(1, horizonDays) - 1);
   const accounts = input.accounts.filter((a) => !a.archived);

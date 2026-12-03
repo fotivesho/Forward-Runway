@@ -84,7 +84,17 @@ function paydayList(s: Snapshot, from: ISODate, to: ISODate): ISODate[] {
 }
 
 /** Learn your everyday rhythm from up to the last 90 days. Null with under three weeks of history. */
+/** Same snapshot, same day, same answer: several screens and the day plan all ask for it. */
+const models = new WeakMap<Snapshot, Map<string, SpendModel | null>>();
 export function spendModel(s: Snapshot, today: ISODate, windowDays = 90): SpendModel | null {
+  let byKey = models.get(s);
+  if (!byKey) models.set(s, (byKey = new Map()));
+  const key = `${today}:${windowDays}`;
+  if (!byKey.has(key)) byKey.set(key, learnSpendModel(s, today, windowDays));
+  return byKey.get(key)!;
+}
+
+function learnSpendModel(s: Snapshot, today: ISODate, windowDays: number): SpendModel | null {
   const end = addDays(today, -1);
   const earliest = everyday(s, addDays(today, -400), end).reduce<ISODate | null>((m, t) => (!m || t.date < m ? t.date : m), null);
   if (!earliest) return null;

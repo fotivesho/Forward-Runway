@@ -108,6 +108,9 @@ export interface AffordRequest {
 const money = (c: Cents) => (c % 100 === 0 ? "$" + (c / 100).toLocaleString("en-US") : formatCents(c));
 const range = (a: ISODate, b: ISODate) => (a === b ? formatShort(a) : `${formatShort(a)}–${formatShort(b)}`);
 
+/** The forecast and day plan without the purchase: the same for every check against one context. */
+const baseFor = new WeakMap<AffordContext, { base: Forecast; dp: ReturnType<typeof planDailySpending> }>();
+
 export function checkAffordability(ctx: AffordContext, req: AffordRequest): AffordCheck {
   const { input } = ctx;
   const reserved = Math.max(0, req.reservedCents ?? 0);
@@ -118,8 +121,13 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
   const floor = input.settings.cashFloorCents;
 
   // --- The pots: free flexible money per pay period (after plans already budgeted) ------------
-  const base = buildForecast(input, 90);
-  const dp = planDailySpending(input, base, ctx.events, { calendarIncomplete: ctx.calendarIncomplete });
+  let cached = baseFor.get(ctx);
+  if (!cached) {
+    const b = buildForecast(input, 90);
+    cached = { base: b, dp: planDailySpending(input, b, ctx.events, { calendarIncomplete: ctx.calendarIncomplete }) };
+    baseFor.set(ctx, cached);
+  }
+  const { base, dp } = cached;
   const periods = dp.allowance.periods;
   const pct = ctx.calendarIncomplete ? Math.min(50, Math.max(0, input.settings.unseenPlansBufferPct)) : 0;
   const eventsById = new Map(ctx.events.map((e) => [e.id, e]));
