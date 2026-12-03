@@ -1,0 +1,153 @@
+import Foundation
+import SwiftData
+
+// Local storage (SwiftData). Records keep plain values (raw strings for enums, ISO strings for days) so the
+// schema stays simple to migrate and ready for iCloud sync later: no unique constraints, every property
+// optional or defaulted. `EngineMapping` turns them into the engine's types.
+
+@Model
+final class AccountRecord {
+    var id: String = UUID().uuidString
+    var name: String = ""
+    var kindRaw: String = "checking"
+    var balanceCents: Int?
+    var balanceAsOfISO: String?
+    var isSpendable: Bool = true
+    var creditLimitCents: Int?
+    var statementCloseDay: Int?
+    var paymentDueDay: Int?
+    var paymentAccountId: String?
+    var payInFull: Bool = true
+    var aprBps: Int?
+    var minimumPaymentCents: Int?
+    var archived: Bool = false
+    var sortOrder: Int = 0
+
+    init(id: String, name: String, kindRaw: String, balanceCents: Int?, balanceAsOfISO: String?, isSpendable: Bool, sortOrder: Int) {
+        self.id = id
+        self.name = name
+        self.kindRaw = kindRaw
+        self.balanceCents = balanceCents
+        self.balanceAsOfISO = balanceAsOfISO
+        self.isSpendable = isSpendable
+        self.sortOrder = sortOrder
+    }
+}
+
+@Model
+final class RuleRecord {
+    var id: String = UUID().uuidString
+    var name: String = ""
+    var kindRaw: String = "bill"
+    var amountCents: Int = 0
+    var accountId: String = ""
+    var toAccountId: String?
+    var category: String?
+    var frequencyRaw: String = "monthly"
+    var startISO: String = ""
+    var endISO: String?
+    var dayOfMonth: Int?
+    var secondDayOfMonth: Int?
+    var weekendAdjustRaw: String?
+    var isEstimate: Bool = false
+    var active: Bool = true
+
+    init(id: String, name: String, kindRaw: String, amountCents: Int, accountId: String, frequencyRaw: String, startISO: String) {
+        self.id = id
+        self.name = name
+        self.kindRaw = kindRaw
+        self.amountCents = amountCents
+        self.accountId = accountId
+        self.frequencyRaw = frequencyRaw
+        self.startISO = startISO
+    }
+}
+
+@Model
+final class TransactionRecord {
+    var id: String = UUID().uuidString
+    var dateISO: String = ""
+    var amountCents: Int = 0
+    /// "in" or "out"
+    var directionRaw: String = "out"
+    var accountId: String = ""
+    var title: String = ""
+    var category: String?
+    /// "planned" or "posted"
+    var statusRaw: String = "planned"
+    var cleared: Bool = false
+
+    init(id: String, dateISO: String, amountCents: Int, directionRaw: String, accountId: String, title: String, statusRaw: String) {
+        self.id = id
+        self.dateISO = dateISO
+        self.amountCents = amountCents
+        self.directionRaw = directionRaw
+        self.accountId = accountId
+        self.title = title
+        self.statusRaw = statusRaw
+    }
+}
+
+@Model
+final class StatementRecord {
+    var id: String = UUID().uuidString
+    var accountId: String = ""
+    var closingISO: String = ""
+    var balanceCents: Int = 0
+    var minimumDueCents: Int?
+    var dueISO: String = ""
+    var paidCents: Int = 0
+    var statusRaw: String = "unpaid"
+
+    init(id: String, accountId: String, closingISO: String, balanceCents: Int, dueISO: String, paidCents: Int, statusRaw: String) {
+        self.id = id
+        self.accountId = accountId
+        self.closingISO = closingISO
+        self.balanceCents = balanceCents
+        self.dueISO = dueISO
+        self.paidCents = paidCents
+        self.statusRaw = statusRaw
+    }
+}
+
+@Model
+final class GoalRecord {
+    var id: String = UUID().uuidString
+    var name: String = ""
+    var kindRaw: String = "other"
+    var accountId: String?
+    var targetCents: Int = 0
+    var targetISO: String?
+    var monthlyContributionCents: Int?
+    var isProtected: Bool = false
+
+    init(id: String, name: String, kindRaw: String, accountId: String?, targetCents: Int) {
+        self.id = id
+        self.name = name
+        self.kindRaw = kindRaw
+        self.accountId = accountId
+        self.targetCents = targetCents
+    }
+}
+
+/// One row: your forecast preferences.
+@Model
+final class SettingsRecord {
+    var cashFloorCents: Int = 50_000
+    var everydayPerDayCents: Int = 0
+    var horizonDays: Int = 90
+    var staleAfterDays: Int = 3
+    var autoPayStatements: Bool = true
+
+    init(cashFloorCents: Int, everydayPerDayCents: Int, horizonDays: Int) {
+        self.cashFloorCents = cashFloorCents
+        self.everydayPerDayCents = everydayPerDayCents
+        self.horizonDays = horizonDays
+    }
+}
+
+enum AppSchema {
+    static let models: [any PersistentModel.Type] = [
+        AccountRecord.self, RuleRecord.self, TransactionRecord.self, StatementRecord.self, GoalRecord.self, SettingsRecord.self,
+    ]
+}

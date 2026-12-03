@@ -1,0 +1,80 @@
+# Runway Tomorrow for iPhone — plan
+
+A native SwiftUI app with the same engine as the web app, so the numbers are identical on every device.
+
+## Principles
+
+- **One engine, two languages.** `RunwayKit` is a line-for-line Swift port of `src/lib/engine`. Golden fixtures produced by the web engine (`src/lib/engine/ios-golden.test.ts`) are checked into `RunwayKit/Tests/.../Fixtures`, and the Swift tests must reproduce them exactly. If the web engine changes, that test fails until the fixtures are refreshed (`UPDATE_IOS_FIXTURES=1 npx vitest run src/lib/engine/ios-golden.test.ts`) and the Swift port is brought in line.
+- **Native, not wrapped.** SwiftUI, Swift Charts, SF Symbols, Liquid Glass, haptics, Dynamic Type, VoiceOver, Dark Mode.
+- **Same product rules as the web.** Protected funds are never suggested, budgets are never trimmed automatically, Needs/Wants groups appear only if the user created them, and demo data stays fictional.
+
+## Architecture
+
+```
+ios/
+  project.yml              XcodeGen spec (iOS 26, bundle com.runwaytomorrow.app)
+  RunwayKit/               Swift package: pure logic, no UI, no storage
+    Sources/RunwayKit      Day, Money, Models, Schedule, Forecast, Runway, SampleHousehold
+    Tests/RunwayKitTests   golden tests against the web engine + unit tests
+  RunwayTomorrow/          the app
+    App/                   entry point, root view, SwiftData container
+    Persistence/           @Model records, record → engine mapping, sample seeding
+    DesignSystem/          colours, formatting, item icons
+    Features/Forecast/     view model + views for the forecast screen
+  RunwayTomorrowTests/     view-model and storage tests
+```
+
+- **MVVM.** Views are thin; `@Observable` view models own derived state; the engine is pure value types.
+- **SwiftData** stores what the user owns (accounts, rules, transactions, statements, goals, settings). Records keep defaults on every property and no unique constraints, so iCloud sync via CloudKit can be turned on later without a migration.
+- **RunwayKit has no UI dependencies**, so widgets, an App Intent, or a watch app can use it directly.
+
+## Data models (ported)
+
+| Web (`src/lib/engine/types.ts`) | Swift (`RunwayKit`) | Stored as |
+|---|---|---|
+| Account | `Account` | `AccountRecord` |
+| RecurringRule + Schedule | `RecurringRule`, `Schedule` | `RuleRecord` |
+| OccurrenceOverride | `OccurrenceOverride` | (later) |
+| OneTimeTransaction | `OneTimeTransaction` | `TransactionRecord` |
+| Transfer | `Transfer` | (later) |
+| CardStatement | `CardStatement` | `StatementRecord` |
+| SavingsGoal | `SavingsGoal` | `GoalRecord` |
+| ForecastSettings | `ForecastSettings` | `SettingsRecord` |
+| ForecastResult / ForecastDay / Item / Issue | `Forecast`, `ForecastDay`, `ForecastItem`, `ForecastIssue` | computed |
+
+Dates are a `Day` (whole days, no time zones), money is `Cents` (`Int`), matching the web exactly.
+
+## Logic
+
+Ported in v1 (matched by golden tests):
+- `schedule.ts`: recurrence (weekly, biweekly, semimonthly, monthly, yearly, once), month-end clamping, weekend and bank-holiday adjustment.
+- `forecast.ts`: daily balances, opening balances and gaps, overrides, transfers, credit-card projection (statements, autopay, payments in transit), goal reserves, low point, first day below the cushion, completeness issues.
+- `money.ts` formatting and `dates.ts` helpers.
+
+To port later, each with golden tests:
+- `patterns.ts` (learned everyday spending): v1 uses a simple per-day amount instead.
+- Advisor and daily allowance.
+- `afford.ts` and What-if.
+- Budget and categories.
+- Card room (statements and payoff).
+- Plans and calendar.
+
+## Screens
+
+1. **Forecast (v1, built).** Days-of-runway headline, an animated Swift Charts runway you can scrub (haptic ticks, a firmer tap on days money moves, a warning when crossing the cushion), 1M/2M/3M range, three stat tiles, and Coming up.
+2. **Accounts.** Balances, freshness, add or edit, mark as cash.
+3. **Bills and pay.** Recurring rules: add, edit, skip or move one occurrence.
+4. **Activity.** Transactions, categories, multi-select actions, statement import (CSV/OFX via the Files app).
+5. **Plans.** Can I afford it, What-if, savings goals.
+6. **Budget.** Categories and spending vs plan.
+7. **Settings.** Cushion, everyday spending, iCloud sync, Face ID lock, export.
+
+## Build order
+
+- **v1 — Forecast** (this commit): engine port + golden tests, SwiftData storage seeded with a sample household, the forecast screen.
+- **v1.1 — Your own numbers:** onboarding (first account and balance), editors for accounts, rules and one-off transactions, Face ID lock.
+- **v1.2 — Activity and import:** transaction list, CSV/OFX import, categories, card statements.
+- **v1.3 — Plans:** afford/what-if, goals, everyday spending learned from history (`patterns.ts`).
+- **v1.4 — Budget.**
+- **v1.5 — Widgets and Shortcuts:** App Group store shared with a WidgetKit extension (runway days on the Home and Lock Screen), App Intents ("How many days of runway?").
+- **v2 — Sync and bank connections:** iCloud (CloudKit) sync, then sign-in, bank connections and subscriptions. Login, payments and bank links are deliberately out of v1.

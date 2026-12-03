@@ -1,0 +1,212 @@
+/**
+ * Golden fixtures for the native iPhone app (ios/RunwayKit).
+ *
+ * The Swift port of the forecast engine is tested against the exact results this engine gives on
+ * the same inputs. This file builds those inputs, runs the forecast, and keeps the fixtures in
+ * ios/RunwayKit/Tests/RunwayKitTests/Fixtures in sync:
+ *
+ *   UPDATE_IOS_FIXTURES=1 npx vitest run src/lib/engine/ios-golden.test.ts   # rewrite them
+ *   npx vitest run src/lib/engine/ios-golden.test.ts                         # fail if they drift
+ */
+import { describe, expect, test } from "vitest";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { buildForecast } from "./forecast";
+import { rawOccurrences } from "./schedule";
+import type { EngineInput, Forecast, Schedule } from "./types";
+import { addDays, eachDay, isBankHoliday, nextBusinessDay } from "../dates";
+import { formatCents } from "../money";
+import { demoSnapshot } from "../data/demo";
+import { toEngineInput } from "../data/snapshot";
+
+const DIR = join(process.cwd(), "ios/RunwayKit/Tests/RunwayKitTests/Fixtures");
+const UPDATE = process.env.UPDATE_IOS_FIXTURES === "1";
+
+function expected(f: Forecast) {
+  return {
+    startDate: f.startDate,
+    endDate: f.endDate,
+    horizonDays: f.horizonDays,
+    cashAccountIds: f.cashAccountIds,
+    startingCashCents: f.startingCashCents,
+    endingCashCents: f.endingCashCents,
+    totalInflowsCents: f.totalInflowsCents,
+    totalOutflowsCents: f.totalOutflowsCents,
+    lowest: f.lowest,
+    firstBelowFloor: f.firstBelowFloor,
+    firstNegative: f.firstNegative,
+    openingByAccount: f.openingByAccount,
+    closingByAccount: f.closingByAccount,
+    days: f.days.map((d) => ({
+      date: d.date,
+      openingCents: d.openingCents,
+      inflowsCents: d.inflowsCents,
+      outflowsCents: d.outflowsCents,
+      closingCents: d.closingCents,
+      items: d.items.map((i) => ({ id: i.id, label: i.label, kind: i.kind, cashEffectCents: i.cashEffectCents, isEstimate: i.isEstimate })),
+      nonCashItems: d.nonCashItems.map((i) => i.id),
+    })),
+    cards: f.cards.map((c) => ({
+      accountId: c.accountId,
+      currentOwedCents: c.currentOwedCents,
+      projectedChargesCents: c.projectedChargesCents,
+      statements: c.statements.map((s) => ({
+        closingDate: s.closingDate,
+        dueDate: s.dueDate,
+        payDate: s.payDate ?? null,
+        balanceCents: s.balanceCents,
+        paidOrScheduledCents: s.paidOrScheduledCents,
+        autoPaymentCents: s.autoPaymentCents,
+        isProjected: s.isProjected,
+        status: s.status,
+      })),
+    })),
+    issues: f.issues.map((i) => ({ code: i.code, severity: i.severity, makesIncomplete: i.makesIncomplete, message: i.message, accountId: i.accountId ?? null })),
+    complete: f.complete,
+  };
+}
+
+const settings = { cashFloorCents: 100_000, defaultHorizonDays: 90 as const, staleAfterDays: 3, autoPayStatements: true, unseenPlansBufferPct: 15 };
+const acct = (o: Record<string, unknown>) => ({ balanceSource: "manual", balanceUpdatedAt: null, isSpendable: false, ...o });
+
+/** Every awkward case the engine handles, in one household. */
+function edgeInput(): EngineInput {
+  const today = "2026-01-29";
+  return {
+    today,
+    settings,
+    accounts: [
+      acct({ id: "chk", name: "Checking", kind: "checking", balanceCents: 150_000, balanceAsOf: "2026-01-26", isSpendable: true }),
+      acct({ id: "chk2", name: "Joint", kind: "checking", balanceCents: 20_000, balanceAsOf: today, isSpendable: true }),
+      acct({ id: "sav", name: "Savings", kind: "savings", balanceCents: 500_000, balanceAsOf: today }),
+      acct({ id: "trip", name: "Trip fund", kind: "savings", balanceCents: 0, balanceAsOf: today }),
+      acct({ id: "card1", name: "Rewards Card", kind: "credit_card", balanceCents: 80_000, balanceAsOf: today, statementCloseDay: 31, paymentDueDay: 25, paymentAccountId: "chk", payInFull: false, aprBps: 2299 }),
+      acct({ id: "card2", name: "Store Card", kind: "credit_card", balanceCents: 30_000, balanceAsOf: today }),
+      acct({ id: "card3", name: "Travel Card", kind: "credit_card", balanceCents: 45_000, balanceAsOf: today, statementCloseDay: 10, paymentDueDay: 5, paymentAccountId: "chk2", payInFull: true }),
+      acct({ id: "loan", name: "Car loan", kind: "loan", balanceCents: 900_000, balanceAsOf: today }),
+      acct({ id: "old", name: "Old checking", kind: "checking", balanceCents: 999_999, balanceAsOf: today, isSpendable: true, archived: true }),
+    ] as EngineInput["accounts"],
+    rules: [
+      { id: "pay", name: "Paycheck", kind: "income", amountCents: 210_000, accountId: "chk", schedule: { frequency: "semimonthly", startDate: "2025-06-01", dayOfMonth: 15, secondDayOfMonth: -1, weekendAdjust: "before" } },
+      { id: "rent", name: "Rent", kind: "bill", amountCents: 140_000, accountId: "chk", category: "Housing", schedule: { frequency: "monthly", startDate: "2025-01-31", dayOfMonth: 31, weekendAdjust: "after" } },
+      { id: "gym", name: "Gym", kind: "subscription", amountCents: 4_500, accountId: "card1", schedule: { frequency: "monthly", startDate: "2025-01-30", dayOfMonth: 30 } },
+      { id: "coffee", name: "Coffee", kind: "expense", amountCents: 2_500, accountId: "card3", isEstimate: true, schedule: { frequency: "weekly", startDate: "2026-01-02" } },
+      { id: "side", name: "Side gig", kind: "income", amountCents: 30_000, accountId: "chk2", schedule: { frequency: "biweekly", startDate: "2026-01-09", endDate: "2026-03-20" } },
+      { id: "tax", name: "Tax refund", kind: "income", amountCents: 55_000, accountId: "chk", isEstimate: true, schedule: { frequency: "once", startDate: "2026-03-10" } },
+      { id: "save", name: "Savings", kind: "savings_transfer", amountCents: 25_000, accountId: "chk", toAccountId: "sav", schedule: { frequency: "monthly", startDate: "2025-01-05", dayOfMonth: 5, weekendAdjust: "after" } },
+      { id: "cardpay", name: "Card payment", kind: "card_payment", amountCents: 10_000, accountId: "chk", toAccountId: "card1", schedule: { frequency: "monthly", startDate: "2026-02-01", dayOfMonth: 22 } },
+      { id: "loanpay", name: "Car payment", kind: "loan_payment", amountCents: 32_000, accountId: "chk", toAccountId: "loan", schedule: { frequency: "monthly", startDate: "2025-01-12", dayOfMonth: 12 } },
+      { id: "paused", name: "Paused", kind: "bill", amountCents: 99_900, accountId: "chk", active: false, schedule: { frequency: "monthly", startDate: "2025-01-01", dayOfMonth: 1 } },
+      { id: "ghost", name: "Old bill", kind: "bill", amountCents: 7_700, accountId: "old", schedule: { frequency: "monthly", startDate: "2025-01-01", dayOfMonth: 3 } },
+    ],
+    overrides: [
+      { id: "o1", ruleId: "pay", originalDate: "2026-02-15", action: "modify", newDate: "2026-02-13", amountCents: 215_000 },
+      { id: "o2", ruleId: "rent", originalDate: "2026-02-28", action: "skip" },
+      { id: "o3", ruleId: "gym", originalDate: "2026-01-30", action: "posted" },
+      { id: "o4", ruleId: "rent", originalDate: "2026-03-31", action: "modify", amountCents: 145_000, note: "Rent goes up" },
+    ],
+    transactions: [
+      { id: "t1", date: "2026-02-07", amountCents: 80_000, direction: "out", accountId: "chk", description: "New laptop", status: "planned" },
+      { id: "t2", date: "2026-01-27", amountCents: 5_000, direction: "out", accountId: "chk", description: "Already in balance", status: "posted", cleared: true },
+      { id: "t3", date: "2026-01-27", amountCents: 3_000, direction: "out", accountId: "chk", description: "Lunch", status: "posted" },
+      { id: "t4", date: "2026-02-03", amountCents: 4_000, direction: "in", accountId: "card3", description: "Return", status: "planned" },
+      { id: "t5", date: "2026-01-27", amountCents: 15_000, direction: "in", accountId: "card3", description: "AUTOPAY PAYMENT - THANK YOU", status: "posted", cleared: true },
+      { id: "t6", date: "2026-01-28", amountCents: 7_000, direction: "in", accountId: "card1", description: "Payment received", status: "posted", cleared: true },
+      { id: "t7", date: "2026-01-28", amountCents: 7_000, direction: "out", accountId: "chk", description: "CARD PAYMENT", status: "posted" },
+    ],
+    transfers: [
+      { id: "x1", date: "2026-02-01", fromAccountId: "chk", toAccountId: "card3", amountCents: 20_000, note: "" },
+      { id: "x2", date: "2026-02-10", fromAccountId: "chk", toAccountId: "chk2", amountCents: 10_000, status: "planned" },
+      { id: "x3", date: "2026-03-02", fromAccountId: "sav", toAccountId: "chk", amountCents: 30_000, note: "Top up" },
+    ],
+    statements: [
+      { id: "s1", accountId: "card1", closingDate: "2025-12-31", statementBalanceCents: 60_000, minimumDueCents: 2_500, dueDate: "2026-01-25", paidCents: 10_000, status: "partial" },
+    ],
+    goals: [
+      { id: "g1", name: "Emergency", kind: "emergency", accountId: "sav", targetCents: 1_000_000, monthlyContributionCents: 20_000 },
+      { id: "g2", name: "Trip", kind: "other", accountId: "trip", targetCents: 300_000, monthlyContributionCents: 15_000 },
+      { id: "g3", name: "Someday", kind: "other", accountId: null, targetCents: 100_000 },
+    ],
+  };
+}
+
+/** A first-day user: nothing to spend from yet. */
+function emptyInput(): EngineInput {
+  return {
+    today: "2026-05-20",
+    settings,
+    accounts: [
+      acct({ id: "s", name: "Savings", kind: "savings", balanceCents: 10_000, balanceAsOf: "2026-05-20" }),
+      acct({ id: "c", name: "Card", kind: "credit_card", balanceCents: null, balanceAsOf: null }),
+    ] as EngineInput["accounts"],
+    rules: [],
+    overrides: [],
+    transactions: [],
+    transfers: [],
+    statements: [],
+    goals: [],
+  };
+}
+
+function demoInput(today: string): EngineInput {
+  const input = toEngineInput(demoSnapshot(today, `${today}T15:00:00.000Z`), today);
+  // Plans and how everyday spending is paid don't change the forecast: leave them out of the fixture.
+  return { ...input, plans: undefined, everydayPay: undefined };
+}
+
+const CASES: Array<{ name: string; input: () => EngineInput; horizon: number }> = [
+  { name: "demo-2026-12-03-90", input: () => demoInput("2026-12-03"), horizon: 90 },
+  { name: "demo-2026-12-03-30", input: () => demoInput("2026-12-03"), horizon: 30 },
+  { name: "demo-2027-02-26-60", input: () => demoInput("2027-02-26"), horizon: 60 },
+  { name: "demo-2027-07-02-90", input: () => demoInput("2027-07-02"), horizon: 90 },
+  { name: "edge-2026-01-29-90", input: edgeInput, horizon: 90 },
+  { name: "edge-2026-01-29-30", input: edgeInput, horizon: 30 },
+  { name: "empty-2026-05-20-30", input: emptyInput, horizon: 30 },
+];
+
+function sync(file: string, data: unknown) {
+  const path = join(DIR, file);
+  const text = JSON.stringify(data, null, 1) + "\n";
+  if (UPDATE) {
+    mkdirSync(DIR, { recursive: true });
+    writeFileSync(path, text);
+    return;
+  }
+  if (!existsSync(path)) return; // fixtures not generated yet in this checkout
+  expect(JSON.parse(readFileSync(path, "utf8"))).toEqual(JSON.parse(text));
+}
+
+describe("iOS golden fixtures", () => {
+  for (const c of CASES) {
+    test(c.name, () => {
+      const input = JSON.parse(JSON.stringify(c.input())) as EngineInput;
+      sync(`forecast-${c.name}.json`, { horizon: c.horizon, input, expected: expected(buildForecast(input, c.horizon)) });
+    });
+  }
+
+  test("schedules", () => {
+    const schedules: Array<{ schedule: Schedule; from: string; to: string }> = [
+      { schedule: { frequency: "monthly", startDate: "2025-01-31" }, from: "2025-01-01", to: "2025-12-31" },
+      { schedule: { frequency: "monthly", startDate: "2024-01-15", dayOfMonth: -1 }, from: "2024-01-01", to: "2024-12-31" },
+      { schedule: { frequency: "semimonthly", startDate: "2025-01-01", dayOfMonth: 30, secondDayOfMonth: 31 }, from: "2025-01-01", to: "2025-06-30" },
+      { schedule: { frequency: "semimonthly", startDate: "2025-03-10" }, from: "2025-01-01", to: "2025-06-30" },
+      { schedule: { frequency: "weekly", startDate: "2025-01-03", endDate: "2025-03-01" }, from: "2025-02-10", to: "2025-04-01" },
+      { schedule: { frequency: "biweekly", startDate: "2024-12-27" }, from: "2025-01-01", to: "2025-04-01" },
+      { schedule: { frequency: "biweekly", startDate: "2025-05-02" }, from: "2025-01-01", to: "2025-06-01" },
+      { schedule: { frequency: "once", startDate: "2025-04-01" }, from: "2025-01-01", to: "2025-06-01" },
+      { schedule: { frequency: "once", startDate: "2025-04-01" }, from: "2025-04-02", to: "2025-06-01" },
+    ];
+    sync("schedules.json", schedules.map((s) => ({ ...s, dates: rawOccurrences(s.schedule, s.from, s.to) })));
+  });
+
+  test("dates and money", () => {
+    const days = eachDay("2025-01-01", "2030-12-31");
+    const amounts = [0, 1, 99, 100, 123_456, -5, -100_000, 100_000_000, 999_999_999];
+    sync("dates-money.json", {
+      bankHolidays: days.filter(isBankHoliday),
+      nextBusinessDay: days.filter((_, i) => i % 3 === 0).slice(0, 400).map((day) => ({ day, next: nextBusinessDay(day) })),
+      addDays: ([["2024-02-28", 1], ["2024-12-31", 1], ["2025-03-01", -1], ["2000-02-28", 1], ["2100-02-28", 1], ["2026-01-29", 365], ["1969-12-31", 1]] as const).map(([from, n]) => ({ from, days: n, result: addDays(from, n) })),
+      formatCents: amounts.map((cents) => ({ cents, plain: formatCents(cents), signed: formatCents(cents, { sign: true }) })),
+    });
+  });
+});

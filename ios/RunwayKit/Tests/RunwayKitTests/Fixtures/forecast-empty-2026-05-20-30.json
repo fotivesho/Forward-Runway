@@ -1,0 +1,369 @@
+{
+ "horizon": 30,
+ "input": {
+  "today": "2026-05-20",
+  "settings": {
+   "cashFloorCents": 100000,
+   "defaultHorizonDays": 90,
+   "staleAfterDays": 3,
+   "autoPayStatements": true,
+   "unseenPlansBufferPct": 15
+  },
+  "accounts": [
+   {
+    "balanceSource": "manual",
+    "balanceUpdatedAt": null,
+    "isSpendable": false,
+    "id": "s",
+    "name": "Savings",
+    "kind": "savings",
+    "balanceCents": 10000,
+    "balanceAsOf": "2026-05-20"
+   },
+   {
+    "balanceSource": "manual",
+    "balanceUpdatedAt": null,
+    "isSpendable": false,
+    "id": "c",
+    "name": "Card",
+    "kind": "credit_card",
+    "balanceCents": null,
+    "balanceAsOf": null
+   }
+  ],
+  "rules": [],
+  "overrides": [],
+  "transactions": [],
+  "transfers": [],
+  "statements": [],
+  "goals": []
+ },
+ "expected": {
+  "startDate": "2026-05-20",
+  "endDate": "2026-06-18",
+  "horizonDays": 30,
+  "cashAccountIds": [],
+  "startingCashCents": 0,
+  "endingCashCents": 0,
+  "totalInflowsCents": 0,
+  "totalOutflowsCents": 0,
+  "lowest": {
+   "date": "2026-05-20",
+   "cents": 0
+  },
+  "firstBelowFloor": "2026-05-20",
+  "firstNegative": null,
+  "openingByAccount": {
+   "s": 10000,
+   "c": 0
+  },
+  "closingByAccount": {
+   "s": 10000,
+   "c": 0
+  },
+  "days": [
+   {
+    "date": "2026-05-20",
+    "openingCents": 0,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 0,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-05-21",
+    "openingCents": 0,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 0,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-05-22",
+    "openingCents": 0,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 0,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-05-23",
+    "openingCents": 0,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 0,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-05-24",
+    "openingCents": 0,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 0,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-05-25",
+    "openingCents": 0,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 0,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-05-26",
+    "openingCents": 0,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 0,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-05-27",
+    "openingCents": 0,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 0,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-05-28",
+    "openingCents": 0,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 0,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-05-29",
+    "openingCents": 0,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 0,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-05-30",
+    "openingCents": 0,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 0,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-05-31",
+    "openingCents": 0,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 0,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-06-01",
+    "openingCents": 0,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 0,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-06-02",
+    "openingCents": 0,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 0,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-06-03",
+    "openingCents": 0,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 0,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-06-04",
+    "openingCents": 0,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 0,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-06-05",
+    "openingCents": 0,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 0,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-06-06",
+    "openingCents": 0,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 0,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-06-07",
+    "openingCents": 0,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 0,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-06-08",
+    "openingCents": 0,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 0,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-06-09",
+    "openingCents": 0,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 0,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-06-10",
+    "openingCents": 0,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 0,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-06-11",
+    "openingCents": 0,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 0,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-06-12",
+    "openingCents": 0,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 0,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-06-13",
+    "openingCents": 0,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 0,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-06-14",
+    "openingCents": 0,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 0,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-06-15",
+    "openingCents": 0,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 0,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-06-16",
+    "openingCents": 0,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 0,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-06-17",
+    "openingCents": 0,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 0,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-06-18",
+    "openingCents": 0,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 0,
+    "items": [],
+    "nonCashItems": []
+   }
+  ],
+  "cards": [
+   {
+    "accountId": "c",
+    "currentOwedCents": 0,
+    "projectedChargesCents": 0,
+    "statements": []
+   }
+  ],
+  "issues": [
+   {
+    "code": "no_cash_account",
+    "severity": "critical",
+    "makesIncomplete": true,
+    "message": "No spendable cash account yet.",
+    "accountId": null
+   },
+   {
+    "code": "missing_balance",
+    "severity": "critical",
+    "makesIncomplete": true,
+    "message": "Card has no balance.",
+    "accountId": "c"
+   },
+   {
+    "code": "no_income",
+    "severity": "critical",
+    "makesIncomplete": true,
+    "message": "No income has been added.",
+    "accountId": null
+   }
+  ],
+  "complete": false
+ }
+}

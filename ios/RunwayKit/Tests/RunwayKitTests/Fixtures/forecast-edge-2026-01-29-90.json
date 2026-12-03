@@ -1,0 +1,1704 @@
+{
+ "horizon": 90,
+ "input": {
+  "today": "2026-01-29",
+  "settings": {
+   "cashFloorCents": 100000,
+   "defaultHorizonDays": 90,
+   "staleAfterDays": 3,
+   "autoPayStatements": true,
+   "unseenPlansBufferPct": 15
+  },
+  "accounts": [
+   {
+    "balanceSource": "manual",
+    "balanceUpdatedAt": null,
+    "isSpendable": true,
+    "id": "chk",
+    "name": "Checking",
+    "kind": "checking",
+    "balanceCents": 150000,
+    "balanceAsOf": "2026-01-26"
+   },
+   {
+    "balanceSource": "manual",
+    "balanceUpdatedAt": null,
+    "isSpendable": true,
+    "id": "chk2",
+    "name": "Joint",
+    "kind": "checking",
+    "balanceCents": 20000,
+    "balanceAsOf": "2026-01-29"
+   },
+   {
+    "balanceSource": "manual",
+    "balanceUpdatedAt": null,
+    "isSpendable": false,
+    "id": "sav",
+    "name": "Savings",
+    "kind": "savings",
+    "balanceCents": 500000,
+    "balanceAsOf": "2026-01-29"
+   },
+   {
+    "balanceSource": "manual",
+    "balanceUpdatedAt": null,
+    "isSpendable": false,
+    "id": "trip",
+    "name": "Trip fund",
+    "kind": "savings",
+    "balanceCents": 0,
+    "balanceAsOf": "2026-01-29"
+   },
+   {
+    "balanceSource": "manual",
+    "balanceUpdatedAt": null,
+    "isSpendable": false,
+    "id": "card1",
+    "name": "Rewards Card",
+    "kind": "credit_card",
+    "balanceCents": 80000,
+    "balanceAsOf": "2026-01-29",
+    "statementCloseDay": 31,
+    "paymentDueDay": 25,
+    "paymentAccountId": "chk",
+    "payInFull": false,
+    "aprBps": 2299
+   },
+   {
+    "balanceSource": "manual",
+    "balanceUpdatedAt": null,
+    "isSpendable": false,
+    "id": "card2",
+    "name": "Store Card",
+    "kind": "credit_card",
+    "balanceCents": 30000,
+    "balanceAsOf": "2026-01-29"
+   },
+   {
+    "balanceSource": "manual",
+    "balanceUpdatedAt": null,
+    "isSpendable": false,
+    "id": "card3",
+    "name": "Travel Card",
+    "kind": "credit_card",
+    "balanceCents": 45000,
+    "balanceAsOf": "2026-01-29",
+    "statementCloseDay": 10,
+    "paymentDueDay": 5,
+    "paymentAccountId": "chk2",
+    "payInFull": true
+   },
+   {
+    "balanceSource": "manual",
+    "balanceUpdatedAt": null,
+    "isSpendable": false,
+    "id": "loan",
+    "name": "Car loan",
+    "kind": "loan",
+    "balanceCents": 900000,
+    "balanceAsOf": "2026-01-29"
+   },
+   {
+    "balanceSource": "manual",
+    "balanceUpdatedAt": null,
+    "isSpendable": true,
+    "id": "old",
+    "name": "Old checking",
+    "kind": "checking",
+    "balanceCents": 999999,
+    "balanceAsOf": "2026-01-29",
+    "archived": true
+   }
+  ],
+  "rules": [
+   {
+    "id": "pay",
+    "name": "Paycheck",
+    "kind": "income",
+    "amountCents": 210000,
+    "accountId": "chk",
+    "schedule": {
+     "frequency": "semimonthly",
+     "startDate": "2025-06-01",
+     "dayOfMonth": 15,
+     "secondDayOfMonth": -1,
+     "weekendAdjust": "before"
+    }
+   },
+   {
+    "id": "rent",
+    "name": "Rent",
+    "kind": "bill",
+    "amountCents": 140000,
+    "accountId": "chk",
+    "category": "Housing",
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2025-01-31",
+     "dayOfMonth": 31,
+     "weekendAdjust": "after"
+    }
+   },
+   {
+    "id": "gym",
+    "name": "Gym",
+    "kind": "subscription",
+    "amountCents": 4500,
+    "accountId": "card1",
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2025-01-30",
+     "dayOfMonth": 30
+    }
+   },
+   {
+    "id": "coffee",
+    "name": "Coffee",
+    "kind": "expense",
+    "amountCents": 2500,
+    "accountId": "card3",
+    "isEstimate": true,
+    "schedule": {
+     "frequency": "weekly",
+     "startDate": "2026-01-02"
+    }
+   },
+   {
+    "id": "side",
+    "name": "Side gig",
+    "kind": "income",
+    "amountCents": 30000,
+    "accountId": "chk2",
+    "schedule": {
+     "frequency": "biweekly",
+     "startDate": "2026-01-09",
+     "endDate": "2026-03-20"
+    }
+   },
+   {
+    "id": "tax",
+    "name": "Tax refund",
+    "kind": "income",
+    "amountCents": 55000,
+    "accountId": "chk",
+    "isEstimate": true,
+    "schedule": {
+     "frequency": "once",
+     "startDate": "2026-03-10"
+    }
+   },
+   {
+    "id": "save",
+    "name": "Savings",
+    "kind": "savings_transfer",
+    "amountCents": 25000,
+    "accountId": "chk",
+    "toAccountId": "sav",
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2025-01-05",
+     "dayOfMonth": 5,
+     "weekendAdjust": "after"
+    }
+   },
+   {
+    "id": "cardpay",
+    "name": "Card payment",
+    "kind": "card_payment",
+    "amountCents": 10000,
+    "accountId": "chk",
+    "toAccountId": "card1",
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-02-01",
+     "dayOfMonth": 22
+    }
+   },
+   {
+    "id": "loanpay",
+    "name": "Car payment",
+    "kind": "loan_payment",
+    "amountCents": 32000,
+    "accountId": "chk",
+    "toAccountId": "loan",
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2025-01-12",
+     "dayOfMonth": 12
+    }
+   },
+   {
+    "id": "paused",
+    "name": "Paused",
+    "kind": "bill",
+    "amountCents": 99900,
+    "accountId": "chk",
+    "active": false,
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2025-01-01",
+     "dayOfMonth": 1
+    }
+   },
+   {
+    "id": "ghost",
+    "name": "Old bill",
+    "kind": "bill",
+    "amountCents": 7700,
+    "accountId": "old",
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2025-01-01",
+     "dayOfMonth": 3
+    }
+   }
+  ],
+  "overrides": [
+   {
+    "id": "o1",
+    "ruleId": "pay",
+    "originalDate": "2026-02-15",
+    "action": "modify",
+    "newDate": "2026-02-13",
+    "amountCents": 215000
+   },
+   {
+    "id": "o2",
+    "ruleId": "rent",
+    "originalDate": "2026-02-28",
+    "action": "skip"
+   },
+   {
+    "id": "o3",
+    "ruleId": "gym",
+    "originalDate": "2026-01-30",
+    "action": "posted"
+   },
+   {
+    "id": "o4",
+    "ruleId": "rent",
+    "originalDate": "2026-03-31",
+    "action": "modify",
+    "amountCents": 145000,
+    "note": "Rent goes up"
+   }
+  ],
+  "transactions": [
+   {
+    "id": "t1",
+    "date": "2026-02-07",
+    "amountCents": 80000,
+    "direction": "out",
+    "accountId": "chk",
+    "description": "New laptop",
+    "status": "planned"
+   },
+   {
+    "id": "t2",
+    "date": "2026-01-27",
+    "amountCents": 5000,
+    "direction": "out",
+    "accountId": "chk",
+    "description": "Already in balance",
+    "status": "posted",
+    "cleared": true
+   },
+   {
+    "id": "t3",
+    "date": "2026-01-27",
+    "amountCents": 3000,
+    "direction": "out",
+    "accountId": "chk",
+    "description": "Lunch",
+    "status": "posted"
+   },
+   {
+    "id": "t4",
+    "date": "2026-02-03",
+    "amountCents": 4000,
+    "direction": "in",
+    "accountId": "card3",
+    "description": "Return",
+    "status": "planned"
+   },
+   {
+    "id": "t5",
+    "date": "2026-01-27",
+    "amountCents": 15000,
+    "direction": "in",
+    "accountId": "card3",
+    "description": "AUTOPAY PAYMENT - THANK YOU",
+    "status": "posted",
+    "cleared": true
+   },
+   {
+    "id": "t6",
+    "date": "2026-01-28",
+    "amountCents": 7000,
+    "direction": "in",
+    "accountId": "card1",
+    "description": "Payment received",
+    "status": "posted",
+    "cleared": true
+   },
+   {
+    "id": "t7",
+    "date": "2026-01-28",
+    "amountCents": 7000,
+    "direction": "out",
+    "accountId": "chk",
+    "description": "CARD PAYMENT",
+    "status": "posted"
+   }
+  ],
+  "transfers": [
+   {
+    "id": "x1",
+    "date": "2026-02-01",
+    "fromAccountId": "chk",
+    "toAccountId": "card3",
+    "amountCents": 20000,
+    "note": ""
+   },
+   {
+    "id": "x2",
+    "date": "2026-02-10",
+    "fromAccountId": "chk",
+    "toAccountId": "chk2",
+    "amountCents": 10000,
+    "status": "planned"
+   },
+   {
+    "id": "x3",
+    "date": "2026-03-02",
+    "fromAccountId": "sav",
+    "toAccountId": "chk",
+    "amountCents": 30000,
+    "note": "Top up"
+   }
+  ],
+  "statements": [
+   {
+    "id": "s1",
+    "accountId": "card1",
+    "closingDate": "2025-12-31",
+    "statementBalanceCents": 60000,
+    "minimumDueCents": 2500,
+    "dueDate": "2026-01-25",
+    "paidCents": 10000,
+    "status": "partial"
+   }
+  ],
+  "goals": [
+   {
+    "id": "g1",
+    "name": "Emergency",
+    "kind": "emergency",
+    "accountId": "sav",
+    "targetCents": 1000000,
+    "monthlyContributionCents": 20000
+   },
+   {
+    "id": "g2",
+    "name": "Trip",
+    "kind": "other",
+    "accountId": "trip",
+    "targetCents": 300000,
+    "monthlyContributionCents": 15000
+   },
+   {
+    "id": "g3",
+    "name": "Someday",
+    "kind": "other",
+    "accountId": null,
+    "targetCents": 100000
+   }
+  ]
+ },
+ "expected": {
+  "startDate": "2026-01-29",
+  "endDate": "2026-04-28",
+  "horizonDays": 90,
+  "cashAccountIds": [
+   "chk",
+   "chk2"
+  ],
+  "startingCashCents": 160000,
+  "endingCashCents": 918000,
+  "totalInflowsCents": 1470000,
+  "totalOutflowsCents": 712000,
+  "lowest": {
+   "date": "2026-02-12",
+   "cents": 73000
+  },
+  "firstBelowFloor": "2026-02-12",
+  "firstNegative": null,
+  "openingByAccount": {
+   "chk": 140000,
+   "chk2": 20000,
+   "sav": 500000,
+   "trip": 0,
+   "card1": -80000,
+   "card2": -30000,
+   "card3": -45000,
+   "loan": -900000
+  },
+  "closingByAccount": {
+   "chk": 819000,
+   "chk2": 99000,
+   "sav": 545000,
+   "trip": 45000,
+   "card1": -59000,
+   "card2": 0,
+   "card3": -17500,
+   "loan": -804000
+  },
+  "days": [
+   {
+    "date": "2026-01-29",
+    "openingCents": 160000,
+    "inflowsCents": 0,
+    "outflowsCents": 15000,
+    "closingCents": 145000,
+    "items": [
+     {
+      "id": "transit:t5",
+      "label": "Travel Card payment (on its way out of checking)",
+      "kind": "card_payment",
+      "cashEffectCents": -15000,
+      "isEstimate": true
+     }
+    ],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-01-30",
+    "openingCents": 145000,
+    "inflowsCents": 210000,
+    "outflowsCents": 0,
+    "closingCents": 355000,
+    "items": [
+     {
+      "id": "rule:pay:2026-01-31",
+      "label": "Paycheck",
+      "kind": "income",
+      "cashEffectCents": 210000,
+      "isEstimate": false
+     }
+    ],
+    "nonCashItems": [
+     "rule:coffee:2026-01-30"
+    ]
+   },
+   {
+    "date": "2026-01-31",
+    "openingCents": 355000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 355000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-02-01",
+    "openingCents": 355000,
+    "inflowsCents": 0,
+    "outflowsCents": 35000,
+    "closingCents": 320000,
+    "items": [
+     {
+      "id": "goal:g2:2026-02-01",
+      "label": "Set aside for Trip",
+      "kind": "goal_reserve",
+      "cashEffectCents": -15000,
+      "isEstimate": true
+     },
+     {
+      "id": "xfer:x1",
+      "label": "Transfer to Travel Card",
+      "kind": "card_payment",
+      "cashEffectCents": -20000,
+      "isEstimate": false
+     }
+    ],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-02-02",
+    "openingCents": 320000,
+    "inflowsCents": 0,
+    "outflowsCents": 140000,
+    "closingCents": 180000,
+    "items": [
+     {
+      "id": "rule:rent:2026-01-31",
+      "label": "Rent",
+      "kind": "bill",
+      "cashEffectCents": -140000,
+      "isEstimate": false
+     }
+    ],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-02-03",
+    "openingCents": 180000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 180000,
+    "items": [],
+    "nonCashItems": [
+     "txn:t4"
+    ]
+   },
+   {
+    "date": "2026-02-04",
+    "openingCents": 180000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 180000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-02-05",
+    "openingCents": 180000,
+    "inflowsCents": 0,
+    "outflowsCents": 25000,
+    "closingCents": 155000,
+    "items": [
+     {
+      "id": "rule:save:2026-02-05",
+      "label": "Savings",
+      "kind": "savings_transfer",
+      "cashEffectCents": -25000,
+      "isEstimate": false
+     }
+    ],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-02-06",
+    "openingCents": 155000,
+    "inflowsCents": 30000,
+    "outflowsCents": 0,
+    "closingCents": 185000,
+    "items": [
+     {
+      "id": "rule:side:2026-02-06",
+      "label": "Side gig",
+      "kind": "income",
+      "cashEffectCents": 30000,
+      "isEstimate": false
+     }
+    ],
+    "nonCashItems": [
+     "rule:coffee:2026-02-06"
+    ]
+   },
+   {
+    "date": "2026-02-07",
+    "openingCents": 185000,
+    "inflowsCents": 0,
+    "outflowsCents": 80000,
+    "closingCents": 105000,
+    "items": [
+     {
+      "id": "txn:t1",
+      "label": "New laptop",
+      "kind": "expense",
+      "cashEffectCents": -80000,
+      "isEstimate": true
+     }
+    ],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-02-08",
+    "openingCents": 105000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 105000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-02-09",
+    "openingCents": 105000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 105000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-02-10",
+    "openingCents": 105000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 105000,
+    "items": [],
+    "nonCashItems": [
+     "xfer:x2"
+    ]
+   },
+   {
+    "date": "2026-02-11",
+    "openingCents": 105000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 105000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-02-12",
+    "openingCents": 105000,
+    "inflowsCents": 0,
+    "outflowsCents": 32000,
+    "closingCents": 73000,
+    "items": [
+     {
+      "id": "rule:loanpay:2026-02-12",
+      "label": "Car payment",
+      "kind": "loan_payment",
+      "cashEffectCents": -32000,
+      "isEstimate": false
+     }
+    ],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-02-13",
+    "openingCents": 73000,
+    "inflowsCents": 215000,
+    "outflowsCents": 0,
+    "closingCents": 288000,
+    "items": [
+     {
+      "id": "rule:pay:2026-02-15",
+      "label": "Paycheck",
+      "kind": "income",
+      "cashEffectCents": 215000,
+      "isEstimate": false
+     }
+    ],
+    "nonCashItems": [
+     "rule:coffee:2026-02-13"
+    ]
+   },
+   {
+    "date": "2026-02-14",
+    "openingCents": 288000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 288000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-02-15",
+    "openingCents": 288000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 288000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-02-16",
+    "openingCents": 288000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 288000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-02-17",
+    "openingCents": 288000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 288000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-02-18",
+    "openingCents": 288000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 288000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-02-19",
+    "openingCents": 288000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 288000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-02-20",
+    "openingCents": 288000,
+    "inflowsCents": 30000,
+    "outflowsCents": 0,
+    "closingCents": 318000,
+    "items": [
+     {
+      "id": "rule:side:2026-02-20",
+      "label": "Side gig",
+      "kind": "income",
+      "cashEffectCents": 30000,
+      "isEstimate": false
+     }
+    ],
+    "nonCashItems": [
+     "rule:coffee:2026-02-20"
+    ]
+   },
+   {
+    "date": "2026-02-21",
+    "openingCents": 318000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 318000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-02-22",
+    "openingCents": 318000,
+    "inflowsCents": 0,
+    "outflowsCents": 10000,
+    "closingCents": 308000,
+    "items": [
+     {
+      "id": "rule:cardpay:2026-02-22",
+      "label": "Card payment",
+      "kind": "card_payment",
+      "cashEffectCents": -10000,
+      "isEstimate": false
+     }
+    ],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-02-23",
+    "openingCents": 308000,
+    "inflowsCents": 0,
+    "outflowsCents": 30000,
+    "closingCents": 278000,
+    "items": [
+     {
+      "id": "card:card2:2026-01-28",
+      "label": "Store Card statement payment (in full)",
+      "kind": "card_payment",
+      "cashEffectCents": -30000,
+      "isEstimate": true
+     }
+    ],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-02-24",
+    "openingCents": 278000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 278000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-02-25",
+    "openingCents": 278000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 278000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-02-26",
+    "openingCents": 278000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 278000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-02-27",
+    "openingCents": 278000,
+    "inflowsCents": 210000,
+    "outflowsCents": 0,
+    "closingCents": 488000,
+    "items": [
+     {
+      "id": "rule:pay:2026-02-28",
+      "label": "Paycheck",
+      "kind": "income",
+      "cashEffectCents": 210000,
+      "isEstimate": false
+     }
+    ],
+    "nonCashItems": [
+     "rule:coffee:2026-02-27"
+    ]
+   },
+   {
+    "date": "2026-02-28",
+    "openingCents": 488000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 488000,
+    "items": [],
+    "nonCashItems": [
+     "rule:gym:2026-02-28"
+    ]
+   },
+   {
+    "date": "2026-03-01",
+    "openingCents": 488000,
+    "inflowsCents": 0,
+    "outflowsCents": 15000,
+    "closingCents": 473000,
+    "items": [
+     {
+      "id": "goal:g2:2026-03-01",
+      "label": "Set aside for Trip",
+      "kind": "goal_reserve",
+      "cashEffectCents": -15000,
+      "isEstimate": true
+     }
+    ],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-03-02",
+    "openingCents": 473000,
+    "inflowsCents": 30000,
+    "outflowsCents": 0,
+    "closingCents": 503000,
+    "items": [
+     {
+      "id": "xfer:x3",
+      "label": "Top up",
+      "kind": "transfer",
+      "cashEffectCents": 30000,
+      "isEstimate": false
+     }
+    ],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-03-03",
+    "openingCents": 503000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 503000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-03-04",
+    "openingCents": 503000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 503000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-03-05",
+    "openingCents": 503000,
+    "inflowsCents": 0,
+    "outflowsCents": 51000,
+    "closingCents": 452000,
+    "items": [
+     {
+      "id": "rule:save:2026-03-05",
+      "label": "Savings",
+      "kind": "savings_transfer",
+      "cashEffectCents": -25000,
+      "isEstimate": false
+     },
+     {
+      "id": "card:card3:2026-02-10",
+      "label": "Travel Card statement payment (in full)",
+      "kind": "card_payment",
+      "cashEffectCents": -26000,
+      "isEstimate": true
+     }
+    ],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-03-06",
+    "openingCents": 452000,
+    "inflowsCents": 30000,
+    "outflowsCents": 0,
+    "closingCents": 482000,
+    "items": [
+     {
+      "id": "rule:side:2026-03-06",
+      "label": "Side gig",
+      "kind": "income",
+      "cashEffectCents": 30000,
+      "isEstimate": false
+     }
+    ],
+    "nonCashItems": [
+     "rule:coffee:2026-03-06"
+    ]
+   },
+   {
+    "date": "2026-03-07",
+    "openingCents": 482000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 482000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-03-08",
+    "openingCents": 482000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 482000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-03-09",
+    "openingCents": 482000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 482000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-03-10",
+    "openingCents": 482000,
+    "inflowsCents": 55000,
+    "outflowsCents": 0,
+    "closingCents": 537000,
+    "items": [
+     {
+      "id": "rule:tax:2026-03-10",
+      "label": "Tax refund",
+      "kind": "income",
+      "cashEffectCents": 55000,
+      "isEstimate": true
+     }
+    ],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-03-11",
+    "openingCents": 537000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 537000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-03-12",
+    "openingCents": 537000,
+    "inflowsCents": 0,
+    "outflowsCents": 32000,
+    "closingCents": 505000,
+    "items": [
+     {
+      "id": "rule:loanpay:2026-03-12",
+      "label": "Car payment",
+      "kind": "loan_payment",
+      "cashEffectCents": -32000,
+      "isEstimate": false
+     }
+    ],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-03-13",
+    "openingCents": 505000,
+    "inflowsCents": 210000,
+    "outflowsCents": 0,
+    "closingCents": 715000,
+    "items": [
+     {
+      "id": "rule:pay:2026-03-15",
+      "label": "Paycheck",
+      "kind": "income",
+      "cashEffectCents": 210000,
+      "isEstimate": false
+     }
+    ],
+    "nonCashItems": [
+     "rule:coffee:2026-03-13"
+    ]
+   },
+   {
+    "date": "2026-03-14",
+    "openingCents": 715000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 715000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-03-15",
+    "openingCents": 715000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 715000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-03-16",
+    "openingCents": 715000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 715000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-03-17",
+    "openingCents": 715000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 715000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-03-18",
+    "openingCents": 715000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 715000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-03-19",
+    "openingCents": 715000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 715000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-03-20",
+    "openingCents": 715000,
+    "inflowsCents": 30000,
+    "outflowsCents": 0,
+    "closingCents": 745000,
+    "items": [
+     {
+      "id": "rule:side:2026-03-20",
+      "label": "Side gig",
+      "kind": "income",
+      "cashEffectCents": 30000,
+      "isEstimate": false
+     }
+    ],
+    "nonCashItems": [
+     "rule:coffee:2026-03-20"
+    ]
+   },
+   {
+    "date": "2026-03-21",
+    "openingCents": 745000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 745000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-03-22",
+    "openingCents": 745000,
+    "inflowsCents": 0,
+    "outflowsCents": 10000,
+    "closingCents": 735000,
+    "items": [
+     {
+      "id": "rule:cardpay:2026-03-22",
+      "label": "Card payment",
+      "kind": "card_payment",
+      "cashEffectCents": -10000,
+      "isEstimate": false
+     }
+    ],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-03-23",
+    "openingCents": 735000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 735000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-03-24",
+    "openingCents": 735000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 735000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-03-25",
+    "openingCents": 735000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 735000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-03-26",
+    "openingCents": 735000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 735000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-03-27",
+    "openingCents": 735000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 735000,
+    "items": [],
+    "nonCashItems": [
+     "rule:coffee:2026-03-27"
+    ]
+   },
+   {
+    "date": "2026-03-28",
+    "openingCents": 735000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 735000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-03-29",
+    "openingCents": 735000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 735000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-03-30",
+    "openingCents": 735000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 735000,
+    "items": [],
+    "nonCashItems": [
+     "rule:gym:2026-03-30"
+    ]
+   },
+   {
+    "date": "2026-03-31",
+    "openingCents": 735000,
+    "inflowsCents": 210000,
+    "outflowsCents": 145000,
+    "closingCents": 800000,
+    "items": [
+     {
+      "id": "rule:pay:2026-03-31",
+      "label": "Paycheck",
+      "kind": "income",
+      "cashEffectCents": 210000,
+      "isEstimate": false
+     },
+     {
+      "id": "rule:rent:2026-03-31",
+      "label": "Rent",
+      "kind": "bill",
+      "cashEffectCents": -145000,
+      "isEstimate": false
+     }
+    ],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-04-01",
+    "openingCents": 800000,
+    "inflowsCents": 0,
+    "outflowsCents": 15000,
+    "closingCents": 785000,
+    "items": [
+     {
+      "id": "goal:g2:2026-04-01",
+      "label": "Set aside for Trip",
+      "kind": "goal_reserve",
+      "cashEffectCents": -15000,
+      "isEstimate": true
+     }
+    ],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-04-02",
+    "openingCents": 785000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 785000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-04-03",
+    "openingCents": 785000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 785000,
+    "items": [],
+    "nonCashItems": [
+     "rule:coffee:2026-04-03"
+    ]
+   },
+   {
+    "date": "2026-04-04",
+    "openingCents": 785000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 785000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-04-05",
+    "openingCents": 785000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 785000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-04-06",
+    "openingCents": 785000,
+    "inflowsCents": 0,
+    "outflowsCents": 35000,
+    "closingCents": 750000,
+    "items": [
+     {
+      "id": "card:card3:2026-03-10",
+      "label": "Travel Card statement payment (in full)",
+      "kind": "card_payment",
+      "cashEffectCents": -10000,
+      "isEstimate": true
+     },
+     {
+      "id": "rule:save:2026-04-05",
+      "label": "Savings",
+      "kind": "savings_transfer",
+      "cashEffectCents": -25000,
+      "isEstimate": false
+     }
+    ],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-04-07",
+    "openingCents": 750000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 750000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-04-08",
+    "openingCents": 750000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 750000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-04-09",
+    "openingCents": 750000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 750000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-04-10",
+    "openingCents": 750000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 750000,
+    "items": [],
+    "nonCashItems": [
+     "rule:coffee:2026-04-10"
+    ]
+   },
+   {
+    "date": "2026-04-11",
+    "openingCents": 750000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 750000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-04-12",
+    "openingCents": 750000,
+    "inflowsCents": 0,
+    "outflowsCents": 32000,
+    "closingCents": 718000,
+    "items": [
+     {
+      "id": "rule:loanpay:2026-04-12",
+      "label": "Car payment",
+      "kind": "loan_payment",
+      "cashEffectCents": -32000,
+      "isEstimate": false
+     }
+    ],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-04-13",
+    "openingCents": 718000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 718000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-04-14",
+    "openingCents": 718000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 718000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-04-15",
+    "openingCents": 718000,
+    "inflowsCents": 210000,
+    "outflowsCents": 0,
+    "closingCents": 928000,
+    "items": [
+     {
+      "id": "rule:pay:2026-04-15",
+      "label": "Paycheck",
+      "kind": "income",
+      "cashEffectCents": 210000,
+      "isEstimate": false
+     }
+    ],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-04-16",
+    "openingCents": 928000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 928000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-04-17",
+    "openingCents": 928000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 928000,
+    "items": [],
+    "nonCashItems": [
+     "rule:coffee:2026-04-17"
+    ]
+   },
+   {
+    "date": "2026-04-18",
+    "openingCents": 928000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 928000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-04-19",
+    "openingCents": 928000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 928000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-04-20",
+    "openingCents": 928000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 928000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-04-21",
+    "openingCents": 928000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 928000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-04-22",
+    "openingCents": 928000,
+    "inflowsCents": 0,
+    "outflowsCents": 10000,
+    "closingCents": 918000,
+    "items": [
+     {
+      "id": "rule:cardpay:2026-04-22",
+      "label": "Card payment",
+      "kind": "card_payment",
+      "cashEffectCents": -10000,
+      "isEstimate": false
+     }
+    ],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-04-23",
+    "openingCents": 918000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 918000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-04-24",
+    "openingCents": 918000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 918000,
+    "items": [],
+    "nonCashItems": [
+     "rule:coffee:2026-04-24"
+    ]
+   },
+   {
+    "date": "2026-04-25",
+    "openingCents": 918000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 918000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-04-26",
+    "openingCents": 918000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 918000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-04-27",
+    "openingCents": 918000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 918000,
+    "items": [],
+    "nonCashItems": []
+   },
+   {
+    "date": "2026-04-28",
+    "openingCents": 918000,
+    "inflowsCents": 0,
+    "outflowsCents": 0,
+    "closingCents": 918000,
+    "items": [],
+    "nonCashItems": []
+   }
+  ],
+  "cards": [
+   {
+    "accountId": "card1",
+    "currentOwedCents": 80000,
+    "projectedChargesCents": 9000,
+    "statements": [
+     {
+      "closingDate": "2025-12-31",
+      "dueDate": "2026-01-25",
+      "payDate": "2026-01-29",
+      "balanceCents": 60000,
+      "paidOrScheduledCents": 10000,
+      "autoPaymentCents": 0,
+      "isProjected": false,
+      "status": "partial"
+     },
+     {
+      "closingDate": "2026-01-31",
+      "dueDate": "2026-02-25",
+      "payDate": "2026-02-25",
+      "balanceCents": 30000,
+      "paidOrScheduledCents": 10000,
+      "autoPaymentCents": 0,
+      "isProjected": true,
+      "status": "projected"
+     },
+     {
+      "closingDate": "2026-02-28",
+      "dueDate": "2026-03-25",
+      "payDate": "2026-03-25",
+      "balanceCents": 4500,
+      "paidOrScheduledCents": 4500,
+      "autoPaymentCents": 0,
+      "isProjected": true,
+      "status": "projected"
+     },
+     {
+      "closingDate": "2026-03-31",
+      "dueDate": "2026-04-25",
+      "payDate": "2026-04-27",
+      "balanceCents": 0,
+      "paidOrScheduledCents": 0,
+      "autoPaymentCents": 0,
+      "isProjected": true,
+      "status": "projected"
+     }
+    ]
+   },
+   {
+    "accountId": "card2",
+    "currentOwedCents": 30000,
+    "projectedChargesCents": 0,
+    "statements": [
+     {
+      "closingDate": "2026-01-28",
+      "dueDate": "2026-02-22",
+      "payDate": "2026-02-23",
+      "balanceCents": 30000,
+      "paidOrScheduledCents": 0,
+      "autoPaymentCents": 30000,
+      "isProjected": true,
+      "status": "projected"
+     }
+    ]
+   },
+   {
+    "accountId": "card3",
+    "currentOwedCents": 45000,
+    "projectedChargesCents": 28500,
+    "statements": [
+     {
+      "closingDate": "2026-02-10",
+      "dueDate": "2026-03-05",
+      "payDate": "2026-03-05",
+      "balanceCents": 26000,
+      "paidOrScheduledCents": 0,
+      "autoPaymentCents": 26000,
+      "isProjected": true,
+      "status": "projected"
+     },
+     {
+      "closingDate": "2026-03-10",
+      "dueDate": "2026-04-05",
+      "payDate": "2026-04-06",
+      "balanceCents": 10000,
+      "paidOrScheduledCents": 0,
+      "autoPaymentCents": 10000,
+      "isProjected": true,
+      "status": "projected"
+     },
+     {
+      "closingDate": "2026-04-10",
+      "dueDate": "2026-05-05",
+      "payDate": "2026-05-05",
+      "balanceCents": 12500,
+      "paidOrScheduledCents": 0,
+      "autoPaymentCents": 0,
+      "isProjected": true,
+      "status": "projected"
+     }
+    ]
+   }
+  ],
+  "issues": [
+   {
+    "code": "card_missing_dates",
+    "severity": "critical",
+    "makesIncomplete": true,
+    "message": "Store Card is missing its statement closing day and due day.",
+    "accountId": "card2"
+   },
+   {
+    "code": "card_no_statement",
+    "severity": "warning",
+    "makesIncomplete": true,
+    "message": "Rewards Card statement was due Jan 25 and isn't marked paid.",
+    "accountId": "card1"
+   },
+   {
+    "code": "card_no_statement",
+    "severity": "warning",
+    "makesIncomplete": false,
+    "message": "No recent Travel Card statement; the next payment is estimated from the current balance.",
+    "accountId": "card3"
+   },
+   {
+    "code": "balance_gap",
+    "severity": "info",
+    "makesIncomplete": false,
+    "message": "2 items since your last balance update are assumed to have posted.",
+    "accountId": null
+   },
+   {
+    "code": "goal_no_account",
+    "severity": "info",
+    "makesIncomplete": false,
+    "message": "Someday isn't linked to a savings account, so progress can't be tracked.",
+    "accountId": null
+   },
+   {
+    "code": "estimates_present",
+    "severity": "info",
+    "makesIncomplete": false,
+    "message": "9 cash items are estimates, not confirmed amounts.",
+    "accountId": null
+   }
+  ],
+  "complete": false
+ }
+}

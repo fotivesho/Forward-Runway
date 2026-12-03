@@ -1,0 +1,59 @@
+import Foundation
+import SwiftData
+import Testing
+import RunwayKit
+@testable import RunwayTomorrow
+
+@MainActor
+struct ForecastViewModelTests {
+    private let today = Day(iso: "2026-03-02")!
+
+    private func loaded(everyday: Cents = 4_500, horizon: Int = 90) -> ForecastViewModel {
+        let model = ForecastViewModel()
+        model.load(SampleHousehold.input(today: today), everydayPerDayCents: everyday, horizonDays: horizon)
+        return model
+    }
+
+    @Test func oneChartPointPerDay() {
+        let model = loaded()
+        #expect(model.points.count == 90)
+        #expect(model.points.first?.day == today)
+        #expect(model.summary?.horizonDays == 90)
+    }
+
+    @Test func switchingTheRangeRebuilds() {
+        let model = loaded()
+        model.setHorizon(.oneMonth)
+        #expect(model.points.count == 30)
+        #expect(model.summary?.horizonDays == 30)
+    }
+
+    @Test func scrubbingSnapsToADayInRange() {
+        let model = loaded(horizon: 30)
+        model.select(date: today.adding(days: 5).date())
+        #expect(model.selectedDay == today.adding(days: 5))
+        model.select(date: today.adding(days: 400).date())
+        #expect(model.selectedDay == today.adding(days: 29))
+        model.select(date: nil)
+        #expect(model.selectedDay == nil)
+    }
+
+    @Test func everydaySpendingIsSeparateFromBillsAndPay() throws {
+        let model = loaded(everyday: 4_500, horizon: 30)
+        let last = try #require(model.points.last)
+        #expect(last.scheduledCents - last.cents == 29 * 4_500)
+        #expect(!model.comingUp.contains { $0.sourceId == "everyday" })
+    }
+
+    @Test func storedRecordsMapToTheSameForecast() throws {
+        let container = try ModelContainer(for: Schema(AppSchema.models), configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+        let context = container.mainContext
+        SampleSeeder.seed(context, input: SampleHousehold.input(today: today), everydayPerDayCents: 0)
+        let stored = try context.fetch(FetchDescriptor<AccountRecord>())
+        let fromStore = EngineMapping.input(today: today, accounts: stored, rules: try context.fetch(FetchDescriptor<RuleRecord>()), transactions: try context.fetch(FetchDescriptor<TransactionRecord>()), statements: try context.fetch(FetchDescriptor<StatementRecord>()), goals: try context.fetch(FetchDescriptor<GoalRecord>()), settings: try context.fetch(FetchDescriptor<SettingsRecord>()).first)
+        let direct = ForecastEngine.build(SampleHousehold.input(today: today), horizonDays: 90)
+        let viaStore = ForecastEngine.build(fromStore, horizonDays: 90)
+        #expect(viaStore.days.map(\.closingCents) == direct.days.map(\.closingCents))
+        #expect(viaStore.lowest == direct.lowest)
+    }
+}

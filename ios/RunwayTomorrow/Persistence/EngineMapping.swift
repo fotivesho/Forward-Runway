@@ -1,0 +1,66 @@
+import Foundation
+import RunwayKit
+
+/// Stored records → the engine's input. Anything unreadable is skipped rather than crashing the forecast.
+enum EngineMapping {
+    static func input(
+        today: Day,
+        accounts: [AccountRecord],
+        rules: [RuleRecord],
+        transactions: [TransactionRecord],
+        statements: [StatementRecord],
+        goals: [GoalRecord],
+        settings: SettingsRecord?
+    ) -> EngineInput {
+        EngineInput(
+            today: today,
+            accounts: accounts.sorted { $0.sortOrder < $1.sortOrder }.compactMap(account),
+            rules: rules.compactMap(rule),
+            transactions: transactions.compactMap(transaction),
+            statements: statements.compactMap(statement),
+            goals: goals.compactMap(goal),
+            settings: ForecastSettings(
+                cashFloorCents: settings?.cashFloorCents ?? 50_000,
+                defaultHorizonDays: settings?.horizonDays ?? 90,
+                staleAfterDays: settings?.staleAfterDays ?? 3,
+                autoPayStatements: settings?.autoPayStatements ?? true
+            )
+        )
+    }
+
+    static func account(_ r: AccountRecord) -> Account? {
+        guard let kind = AccountKind(rawValue: r.kindRaw) else { return nil }
+        return Account(
+            id: r.id, name: r.name, kind: kind, balanceCents: r.balanceCents,
+            balanceAsOf: r.balanceAsOfISO.flatMap(Day.init(iso:)), isSpendable: r.isSpendable,
+            creditLimitCents: r.creditLimitCents, statementCloseDay: r.statementCloseDay, paymentDueDay: r.paymentDueDay,
+            paymentAccountId: r.paymentAccountId, payInFull: r.payInFull, aprBps: r.aprBps,
+            minimumPaymentCents: r.minimumPaymentCents, archived: r.archived
+        )
+    }
+
+    static func rule(_ r: RuleRecord) -> RecurringRule? {
+        guard let kind = RuleKind(rawValue: r.kindRaw), let frequency = Frequency(rawValue: r.frequencyRaw), let start = Day(iso: r.startISO) else { return nil }
+        let schedule = Schedule(
+            frequency: frequency, startDate: start, endDate: r.endISO.flatMap(Day.init(iso:)),
+            dayOfMonth: r.dayOfMonth, secondDayOfMonth: r.secondDayOfMonth,
+            weekendAdjust: r.weekendAdjustRaw.flatMap(WeekendAdjust.init(rawValue:))
+        )
+        return RecurringRule(id: r.id, name: r.name, kind: kind, amountCents: r.amountCents, accountId: r.accountId, toAccountId: r.toAccountId, category: r.category, schedule: schedule, isEstimate: r.isEstimate, active: r.active)
+    }
+
+    static func transaction(_ r: TransactionRecord) -> OneTimeTransaction? {
+        guard let date = Day(iso: r.dateISO), let direction = TxnDirection(rawValue: r.directionRaw), let status = TxnStatus(rawValue: r.statusRaw) else { return nil }
+        return OneTimeTransaction(id: r.id, date: date, amountCents: r.amountCents, direction: direction, accountId: r.accountId, description: r.title, category: r.category, status: status, cleared: r.cleared)
+    }
+
+    static func statement(_ r: StatementRecord) -> CardStatement? {
+        guard let closing = Day(iso: r.closingISO), let due = Day(iso: r.dueISO), let status = StatementStatus(rawValue: r.statusRaw) else { return nil }
+        return CardStatement(id: r.id, accountId: r.accountId, closingDate: closing, statementBalanceCents: r.balanceCents, minimumDueCents: r.minimumDueCents, dueDate: due, paidCents: r.paidCents, status: status)
+    }
+
+    static func goal(_ r: GoalRecord) -> SavingsGoal? {
+        guard let kind = GoalKind(rawValue: r.kindRaw) else { return nil }
+        return SavingsGoal(id: r.id, name: r.name, kind: kind, accountId: r.accountId, targetCents: r.targetCents, targetDate: r.targetISO.flatMap(Day.init(iso:)), monthlyContributionCents: r.monthlyContributionCents, protected: r.isProtected)
+    }
+}
