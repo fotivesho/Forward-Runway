@@ -2,10 +2,10 @@
 
 import { createContext, useContext, useEffect, useRef, useState, useTransition } from "react";
 import { CategoryMenu } from "./category-menu";
-import { Pencil, Repeat, Search, Sparkles } from "lucide-react";
+import { Check, Pencil, Repeat, Search, Sparkles } from "lucide-react";
 import { NewCategoryButton } from "./new-category";
 import { looksLike } from "@/lib/data/match";
-import { deleteRule, deleteTransaction, excludeTransaction, saveMonthEstimate, saveRule, saveTxnNote, setTransactionCategory, updateTransactionQuick } from "@/app/app/actions";
+import { bulkTransactions, deleteRule, deleteTransaction, excludeTransaction, saveMonthEstimate, saveRule, saveTxnNote, setTransactionCategory, updateTransactionQuick } from "@/app/app/actions";
 import { usePathname, useRouter } from "next/navigation";
 import { addDays, addMonths, dayOfWeek, formatLong, formatShort, type ISODate } from "@/lib/dates";
 import { describeSchedule, nextOccurrence, type Account, type OneTimeTransaction, type RecurringRule } from "@/lib/engine";
@@ -135,6 +135,29 @@ export function TransactionList({
   const inTotal = shown.filter((t) => t.direction === "in").reduce((a, t) => a + t.amountCents, 0);
   const [quick, setQuick] = useState<string | null>(null);
   const [catNow, setCatNow] = useState<Record<string, string | null>>({});
+  // Select several at once: category, leave out of spending, delete.
+  const [picking, setPicking] = useState(false);
+  const [chosen, setChosen] = useState<Set<string>>(new Set());
+  const [bulkCat, setBulkCat] = useState(false);
+  const [bulkNote, setBulkNote] = useState<string | null>(null);
+  const [bulkBusy, startBulk] = useTransition();
+  const demoMode = useContext(DemoCtx);
+  const bulkRouter = useRouter();
+  const toggleChosen = (id: string) => setChosen((c) => { const n = new Set(c); if (n.has(id)) n.delete(id); else n.add(id); return n; });
+  const endPick = () => { setPicking(false); setChosen(new Set()); setBulkCat(false); };
+  const allLeftOut = chosen.size > 0 && txns.filter((t) => chosen.has(t.id)).every((t) => t.excluded);
+  const runBulk = (what: "category" | "exclude" | "include" | "delete", category?: string) => {
+    if (demoMode) { setBulkNote("Demo: changes aren't saved."); return endPick(); }
+    if (what === "delete" && !window.confirm(`Delete ${chosen.size === 1 ? "this transaction" : `${chosen.size} transactions`}?`)) return;
+    const ids = [...chosen];
+    startBulk(async () => {
+      const res = await bulkTransactions(ids, what, category);
+      if (res.ok && what === "category") setCatNow((m) => { const n = { ...m }; for (const id of ids) n[id] = category ?? null; return n; });
+      setBulkNote(res.ok ? (what === "delete" ? `Deleted ${res.count}.` : "Done.") : "Couldn't do that.");
+      endPick();
+      bulkRouter.refresh();
+    });
+  };
   const catOf = (t: OneTimeTransaction) => (t.id in catNow ? catNow[t.id]! : t.category ?? null);
   const quickTxn = quick ? (txns.find((t) => t.id === quick) ?? null) : null;
   const current = open ? (txns.find((t) => t.id === open) ?? null) : null;
@@ -145,15 +168,17 @@ export function TransactionList({
     return <EmptyState icon="spend" title="No transactions yet" action={<a className="btn btn-primary btn-sm" href={home + "/accounts"}>Connect a bank</a>}>Connect a bank and they appear by themselves, or log one with + Add.</EmptyState>;
   }
   return (
-    <div>
+    <div className={picking ? "pb-20" : undefined}>
       <div className="mb-3 flex items-center gap-2">
         <label className="flex min-w-0 flex-1 items-center gap-2 rounded-full bg-surface-2/80 px-4 ring-brand/50 focus-within:ring-1">
           <Search size={16} className="text-faint" aria-hidden />
           <span className="sr-only">Search transactions</span>
           <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search transactions" className="pill-input min-w-0 flex-1 border-0 bg-transparent py-2.5 text-[15px] text-ink outline-none ring-0 placeholder:text-faint focus:ring-0" />
         </label>
-        {action}
+        <button type="button" onClick={() => (picking ? endPick() : (setPicking(true), setBulkNote(null)))} className="shrink-0 px-1 text-[15px] font-semibold text-brand">{picking ? "Done" : "Select"}</button>
+        {!picking && action}
       </div>
+      {bulkNote && <p className="mb-2 px-1.5 text-[13px] text-muted" aria-live="polite">{bulkNote}</p>}
       <div className="-mx-1 -mt-1 mb-3 flex gap-2 overflow-x-auto px-1 pb-0.5">
         <FilterSelect label="Account" value={acct} onChange={setAcct} options={[{ value: "", label: "All accounts", icon: "bank" }, ...accounts.filter((a) => !a.archived && txns.some((t) => t.accountId === a.id)).map((a) => ({ value: a.id, label: a.name, icon: accountGlyph(a.kind) }))]} />
         <FilterSelect label="Time" value={range} onChange={(v) => { setRange(v); setPeriod(null); }} options={[{ value: "", label: "Any time", icon: "plan" }, ...Object.entries(ranges).map(([k, v]) => ({ value: k, label: v.label, icon: "plan" }))]} />
@@ -220,7 +245,16 @@ export function TransactionList({
                 {dayOut > 0 && <Money cents={-dayOut} sign className="tabular" />}
               </h3>
               <ul className="list-group">
-                {list.map((t) => (
+                {list.map((t) => picking ? (
+                  <li key={t.id}>
+                    <button type="button" onClick={() => toggleChosen(t.id)} aria-pressed={chosen.has(t.id)} className="press flex w-full items-center gap-3 px-4 py-3 text-left">
+                      <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 ${chosen.has(t.id) ? "border-brand bg-brand text-brand-ink" : "border-faint/50"}`}>{chosen.has(t.id) && <Check size={14} strokeWidth={3} aria-hidden />}</span>
+                      <Glyph name={catOf(t) ?? (t.direction === "in" ? "income" : "spend")} size="md" />
+                      <span className="min-w-0 flex-1 truncate text-[16px] font-semibold text-ink">{t.description}</span>
+                      <Money cents={t.direction === "in" ? t.amountCents : -t.amountCents} sign tone={t.direction === "in" ? "in" : undefined} className={`shrink-0 text-[16px] font-semibold tabular ${t.direction === "in" ? "" : "text-ink"}`} />
+                    </button>
+                  </li>
+                ) : (
                   <li key={t.id} className="press flex items-center">
                     <button type="button" onClick={() => setQuick(t.id)} aria-label={`Change category of ${t.description}`} title="Change category" className="py-3 pl-4 pr-0 transition active:scale-90">
                       <Glyph name={catOf(t) ?? (t.direction === "in" ? "income" : "spend")} size="md" />
@@ -249,6 +283,19 @@ export function TransactionList({
         <button type="button" onClick={() => setDays((d) => d + 14)} className="press mt-5 w-full rounded-full bg-surface-2/80 py-3 text-sm font-semibold text-ink">
           Show older · {groups.size - days} more day{groups.size - days === 1 ? "" : "s"}
         </button>
+      )}
+      {picking && (
+        <div className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+5.5rem)] z-40 mx-auto flex max-w-md items-center gap-2 rounded-full bg-surface-3 p-1.5 pl-4 shadow-2xl lg:bottom-6">
+          <span className="min-w-0 flex-1 whitespace-nowrap text-[14px] font-semibold text-ink">{chosen.size ? `${chosen.size} selected` : "Tap to select"}</span>
+          <button type="button" disabled={!chosen.size || bulkBusy} onClick={() => setBulkCat(true)} className="press whitespace-nowrap rounded-full bg-surface-2 px-3 py-2 text-[13px] font-semibold text-ink disabled:opacity-40">Category</button>
+          <button type="button" disabled={!chosen.size || bulkBusy} onClick={() => runBulk(allLeftOut ? "include" : "exclude")} className="press whitespace-nowrap rounded-full bg-surface-2 px-3 py-2 text-[13px] font-semibold text-ink disabled:opacity-40">{allLeftOut ? "Count" : "Exclude"}</button>
+          <button type="button" disabled={!chosen.size || bulkBusy} onClick={() => runBulk("delete")} className="press rounded-full bg-danger/15 px-3 py-2 text-[13px] font-semibold text-danger disabled:opacity-40">Delete</button>
+        </div>
+      )}
+      {bulkCat && (
+        <Modal open onClose={() => setBulkCat(false)} icon="spend" title={`${chosen.size} transaction${chosen.size === 1 ? "" : "s"}`} subtitle="Choose a category">
+          <CategoryMenu hidePill open onOpenChange={() => {}} value={null} direction={txns.some((t) => chosen.has(t.id) && t.direction === "out") ? "out" : "in"} onPick={(c) => runBulk("category", c)} />
+        </Modal>
       )}
       {quickTxn && (
         <QuickCategory

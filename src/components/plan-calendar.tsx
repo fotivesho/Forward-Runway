@@ -106,7 +106,7 @@ export function PlanCalendar({
   for (const v of shown) groups.set(v.event.date, [...(groups.get(v.event.date) ?? []), v]);
 
   return (
-    <div>
+    <div className={picking ? "pb-20" : undefined}>
       <div className="rounded-2xl bg-surface-2/50 p-2 sm:p-3">
         <div className="mb-2 flex items-center justify-between">
           <button type="button" className="btn btn-ghost btn-sm" onClick={() => setMonthIdx((i) => Math.max(0, i - 1))} disabled={monthIdx === 0} aria-label="Previous month">‹</button>

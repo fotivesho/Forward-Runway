@@ -1342,3 +1342,31 @@ export async function syncOnOpen(): Promise<{ added: number }> {
     return { added: 0 };
   }
 }
+
+/** Several transactions at once: give them a category, leave them out of spending (or count them again), or delete them. */
+export async function bulkTransactions(ids: string[], action: "category" | "exclude" | "include" | "delete", category?: string): Promise<{ ok: boolean; count: number }> {
+  const { supabase } = await session();
+  const list = (Array.isArray(ids) ? ids : []).filter((x) => /^[0-9a-f-]{36}$/i.test(String(x))).slice(0, 500);
+  if (!list.length) return { ok: false, count: 0 };
+  if (action === "category") {
+    const clean = String(category ?? "").trim().slice(0, 40);
+    if (!clean) return { ok: false, count: 0 };
+    for (let i = 0; i < list.length; i += 200) {
+      const { error } = await supabase.from("transactions").update({ category: clean }).in("id", list.slice(i, i + 200));
+      if (error) return { ok: false, count: 0 };
+    }
+  } else if (action === "exclude") {
+    const { error } = await supabase.from("corrections").upsert(list.map((id) => ({ kind: "preference", match_key: `exclude_txn:${id}`, value: { on: true } })), { onConflict: "user_id,kind,match_key" });
+    if (error) return { ok: false, count: 0 };
+  } else if (action === "include") {
+    const { error } = await supabase.from("corrections").delete().eq("kind", "preference").in("match_key", list.map((id) => `exclude_txn:${id}`));
+    if (error) return { ok: false, count: 0 };
+  } else {
+    for (let i = 0; i < list.length; i += 200) {
+      const { error } = await supabase.from("transactions").delete().in("id", list.slice(i, i + 200));
+      if (error) return { ok: false, count: 0 };
+    }
+  }
+  revalidatePath("/app", "layout");
+  return { ok: true, count: list.length };
+}
