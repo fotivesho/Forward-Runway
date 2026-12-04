@@ -85,7 +85,7 @@ struct ChoiceChips<Value: Hashable>: View {
                 .font(.subheadline.weight(.semibold))
                 .padding(.horizontal, 14)
                 .padding(.vertical, 9)
-                .foregroundStyle(isOn ? Color.white : Theme.display)
+                .foregroundStyle(isOn ? Theme.onBrand : Theme.display)
                 .background(isOn ? AnyShapeStyle(Theme.brand.gradient) : AnyShapeStyle(Theme.background), in: .capsule)
                 .overlay(Capsule().strokeBorder(isOn ? Color.clear : Theme.hairline, lineWidth: 1))
         }

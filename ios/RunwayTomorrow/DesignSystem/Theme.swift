@@ -11,6 +11,9 @@ enum Theme {
     static let warn = Color(light: 0x865D00, dark: 0xE8C26A)
     static let danger = Color(light: 0xB3261E, dark: 0xFF9A90)
     static let display = Color(light: 0x1F4531, dark: 0xF1E9CF)
+    /// Text and symbols on a brand (or amber, red) fill: white on deep green in light mode, deep green-black
+    /// on the bright mint of dark mode, so it always reads.
+    static let onBrand = Color(light: 0xFFFFFF, dark: 0x0B2014)
 
     /// The page: warm paper in light mode, deep green-black in dark.
     static let background = Color(light: 0xF6F1E4, dark: 0x0E1611)

@@ -85,6 +85,7 @@ struct TodayScreen: View {
             Button { showingAfford = true } label: {
                 Label("Can I afford it?", systemImage: "cart.badge.questionmark")
                     .font(.headline)
+                    .foregroundStyle(Theme.onBrand)
                     .padding(.horizontal, 6)
             }
             .buttonStyle(.glassProminent)
@@ -125,13 +126,29 @@ struct TodayScreen: View {
     }
 
     private func notes(_ plan: DailyPlan) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            ForEach(plan.notes.filter { $0 != plan.allowance.explanation.first }, id: \.self) { note in
-                Label(note, systemImage: "info.circle")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
+        let list = plan.notes.filter { $0 != plan.allowance.explanation.first }
+        return SurfaceCard {
+            ForEach(Array(list.enumerated()), id: \.element) { i, note in
+                HStack(alignment: .top, spacing: 12) {
+                    Glyph(style: Self.noteStyle(note), size: 30)
+                    Text(note)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 0)
+                }
+                .padding(.horizontal, 14)
+                .padding(.vertical, 12)
+                if i < list.count - 1 { Divider().overlay(Theme.hairline).padding(.leading, 56) }
             }
         }
+    }
+
+    /// An icon for each kind of note: money held back, money already spent, anything else.
+    private static func noteStyle(_ note: String) -> GlyphStyle {
+        if note.contains("kept aside") { return GlyphStyle(symbol: "lock.shield.fill", tint: CategoryStyle.savings.tint) }
+        if note.contains("already spent") { return CategoryStyle.shopping }
+        return GlyphStyle(symbol: "info", tint: Theme.brand)
     }
 
     private func tone(_ s: AllowanceStatus) -> RunwayTone {
@@ -230,18 +247,18 @@ private struct DayCapsStrip: View {
         return VStack(spacing: 6) {
             Text(isToday ? "Today" : d.date.date().formatted(.dateTime.weekday(.abbreviated)))
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(isToday ? Color.white.opacity(0.85) : .secondary)
+                .foregroundStyle(isToday ? Theme.onBrand.opacity(0.85) : .secondary)
             Text(Format.dollars(d.capCents))
                 .font(.system(.headline, design: .serif).weight(.bold))
                 .monospacedDigit()
-                .foregroundStyle(isToday ? Color.white : Theme.display)
+                .foregroundStyle(isToday ? Theme.onBrand : Theme.display)
             Text(d.date.short)
                 .font(.caption2)
-                .foregroundStyle(isToday ? Color.white.opacity(0.75) : .secondary)
+                .foregroundStyle(isToday ? Theme.onBrand.opacity(0.75) : .secondary)
             if d.eventCents > 0 {
                 Image(systemName: "calendar.badge.clock")
                     .font(.caption2)
-                    .foregroundStyle(isToday ? .white : Theme.brand)
+                    .foregroundStyle(isToday ? Theme.onBrand : Theme.brand)
             }
         }
         .frame(width: 76)

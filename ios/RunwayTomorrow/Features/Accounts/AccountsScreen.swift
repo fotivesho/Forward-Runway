@@ -92,10 +92,19 @@ struct AccountsScreen: View {
         return HStack(spacing: 12) {
             Glyph(style: CategoryStyle.of(account: k))
             VStack(alignment: .leading, spacing: 2) {
-                Text(a.name)
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(.primary)
-                    .lineLimit(1)
+                HStack(spacing: 5) {
+                    Text(a.name)
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(.primary)
+                        .lineLimit(1)
+                    if !k.isLiability && !a.isSpendable {
+                        // Set aside: not counted as spendable cash.
+                        Image(systemName: "lock.fill")
+                            .font(.caption2.weight(.semibold))
+                            .foregroundStyle(.tertiary)
+                            .accessibilityLabel("Set aside")
+                    }
+                }
                 Text(detail(a, kind: k))
                     .font(.footnote)
                     .foregroundStyle(isStale(a) ? Theme.warn : .secondary)
@@ -126,11 +135,9 @@ struct AccountsScreen: View {
 
     private func detail(_ a: AccountRecord, kind: AccountKind) -> String {
         if kind == .creditCard, let due = a.paymentDueDay {
-            return "Due on the \(Format.ordinal(due)) · " + Format.updated(a.balanceAsOfISO.flatMap(Day.init(iso:)), today: today)
+            return isStale(a) ? Format.updated(a.balanceAsOfISO.flatMap(Day.init(iso:)), today: today) : "Due the \(Format.ordinal(due))"
         }
-        var text = Format.updated(a.balanceAsOfISO.flatMap(Day.init(iso:)), today: today)
-        if kind != .creditCard && kind != .loan && !a.isSpendable { text += " · set aside" }
-        return text
+        return Format.updated(a.balanceAsOfISO.flatMap(Day.init(iso:)), today: today)
     }
 
     private func isStale(_ a: AccountRecord) -> Bool {
@@ -164,6 +171,7 @@ struct EmptyPrompt: View {
             Button(action: onTap) {
                 Label(action, systemImage: "plus")
                     .font(.headline)
+                    .foregroundStyle(Theme.onBrand)
                     .padding(.horizontal, 8)
             }
             .buttonStyle(.glassProminent)

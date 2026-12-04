@@ -166,7 +166,7 @@ struct AffordSheet: View {
                             .minimumScaleFactor(0.8)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 9)
-                            .foregroundStyle(isOn ? Color.white : Theme.display)
+                            .foregroundStyle(isOn ? Theme.onBrand : Theme.display)
                             .background(isOn ? AnyShapeStyle(Theme.brand.gradient) : AnyShapeStyle(Theme.surface.opacity(0.8)), in: .capsule)
                             .overlay(Capsule().strokeBorder(isOn ? Color.clear : Theme.hairline, lineWidth: 1))
                     }
@@ -266,7 +266,7 @@ private struct VerdictHero: View {
             HStack(spacing: 14) {
                 Image(systemName: style.symbol)
                     .font(.system(size: 28, weight: .semibold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Theme.onBrand)
                     .frame(width: 56, height: 56)
                     .background(style.tint.gradient, in: .circle)
                     .shadow(color: style.tint.opacity(0.35), radius: 10, y: 4)
@@ -365,7 +365,7 @@ private struct CardTimeline: View {
         VStack(spacing: 4) {
             Image(systemName: symbol)
                 .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(strong ? Color.white : tint)
+                .foregroundStyle(strong ? Theme.onBrand : tint)
                 .frame(width: 30, height: 30)
                 .background(strong ? AnyShapeStyle(tint.gradient) : AnyShapeStyle(tint.opacity(0.14)), in: .circle)
             Text(date == today ? "Today" : date.short)
@@ -577,13 +577,13 @@ private struct PayTile: View {
                 HStack {
                     Image(systemName: ItemStyle.symbol(account: kind))
                         .font(.system(size: 15, weight: .semibold))
-                        .foregroundStyle(isOn ? Color.white : Theme.brand)
+                        .foregroundStyle(isOn ? Theme.onBrand : Theme.brand)
                         .frame(width: 30, height: 30)
-                        .background(isOn ? Color.white.opacity(0.2) : Theme.brand.opacity(0.12), in: .circle)
+                        .background(isOn ? Theme.onBrand.opacity(0.2) : Theme.brand.opacity(0.12), in: .circle)
                     Spacer()
                     if isOn {
                         Image(systemName: "checkmark.circle.fill")
-                            .foregroundStyle(.white)
+                            .foregroundStyle(Theme.onBrand)
                             .transition(.scale.combined(with: .opacity))
                     }
                 }
@@ -598,7 +598,7 @@ private struct PayTile: View {
                         .lineLimit(1)
                 }
             }
-            .foregroundStyle(isOn ? Color.white : Theme.display)
+            .foregroundStyle(isOn ? Theme.onBrand : Theme.display)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(12)
             .background(isOn ? AnyShapeStyle(Theme.brand.gradient) : AnyShapeStyle(Theme.background), in: .rect(cornerRadius: 18, style: .continuous))

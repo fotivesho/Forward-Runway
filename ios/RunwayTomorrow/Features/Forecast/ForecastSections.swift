@@ -159,7 +159,7 @@ struct HorizonSwitch: View {
                     Text(h.label)
                         .font(.subheadline.weight(.semibold))
                         .monospacedDigit()
-                        .foregroundStyle(isOn ? Color.white : Color.secondary)
+                        .foregroundStyle(isOn ? Theme.onBrand : Color.secondary)
                         .frame(maxWidth: .infinity, minHeight: 36)
                         .background {
                             if isOn {
