@@ -1,5 +1,6 @@
 import SwiftData
 import SwiftUI
+import RunwayKit
 
 @main
 struct RunwayTomorrowApp: App {
