@@ -12,6 +12,7 @@ import { describe, expect, test } from "vitest";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { buildForecast } from "./forecast";
+import { computeAllowance } from "./advisor";
 import { rawOccurrences } from "./schedule";
 import type { EngineInput, Forecast, Schedule } from "./types";
 import { addDays, eachDay, isBankHoliday, nextBusinessDay } from "../dates";
@@ -164,6 +165,24 @@ const CASES: Array<{ name: string; input: () => EngineInput; horizon: number }> 
   { name: "empty-2026-05-20-30", input: emptyInput, horizon: 30 },
 ];
 
+/** The demo household with a big purchase that pushes cash under the cushion: the shortfall path. */
+function shortInput(): EngineInput {
+  const input = demoInput("2026-12-03");
+  const checking = input.accounts.find((a) => a.kind === "checking")!;
+  return {
+    ...input,
+    transactions: [
+      ...input.transactions,
+      { id: "golden-big", date: "2026-12-10", amountCents: 450_000, direction: "out", accountId: checking.id, description: "New laptop and phone", status: "planned" },
+    ],
+  };
+}
+
+const ALLOWANCE_CASES: Array<{ name: string; input: () => EngineInput; horizon: number }> = [
+  ...CASES,
+  { name: "short-2026-12-03-60", input: shortInput, horizon: 60 },
+];
+
 function sync(file: string, data: unknown) {
   const path = join(DIR, file);
   const text = JSON.stringify(data, null, 1) + "\n";
@@ -183,6 +202,16 @@ describe("iOS golden fixtures", () => {
       sync(`forecast-${c.name}.json`, { horizon: c.horizon, input, expected: expected(buildForecast(input, c.horizon)) });
     });
   }
+
+  test("allowance", () => {
+    sync(
+      "allowance.json",
+      ALLOWANCE_CASES.map((c) => {
+        const input = JSON.parse(JSON.stringify(c.input())) as EngineInput;
+        return { name: c.name, horizon: c.horizon, input, expected: computeAllowance(buildForecast(input, c.horizon)) };
+      }),
+    );
+  });
 
   test("schedules", () => {
     const schedules: Array<{ schedule: Schedule; from: string; to: string }> = [

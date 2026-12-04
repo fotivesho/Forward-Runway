@@ -51,6 +51,7 @@ Ported in v1 (matched by golden tests):
 - `schedule.ts`: recurrence (weekly, biweekly, semimonthly, monthly, yearly, once), month-end clamping, weekend and bank-holiday adjustment.
 - `forecast.ts`: daily balances, opening balances and gaps, overrides, transfers, credit-card projection (statements, autopay, payments in transit), goal reserves, low point, first day below the cushion, completeness issues.
 - `money.ts` formatting and `dates.ts` helpers.
+- `advisor.ts` computeAllowance: safe to spend, pay periods and the daily rate each can absorb.
 
 Known gaps (the app differs from the web until these are ported):
 - Everyday spending is a fixed amount per day; the web learns it from transactions (`patterns.ts` spendModel, `everyday-cash.ts`).
