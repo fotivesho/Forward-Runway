@@ -6,6 +6,7 @@ A native SwiftUI app with the same engine as the web app, so the numbers are ide
 
 - **One engine, two languages.** `RunwayKit` is a line-for-line Swift port of `src/lib/engine`. Golden fixtures produced by the web engine (`src/lib/engine/ios-golden.test.ts`) are checked into `RunwayKit/Tests/.../Fixtures`, and the Swift tests must reproduce them exactly. If the web engine changes, that test fails until the fixtures are refreshed (`UPDATE_IOS_FIXTURES=1 npx vitest run src/lib/engine/ios-golden.test.ts`) and the Swift port is brought in line.
 - **Native, not wrapped.** SwiftUI, Swift Charts, SF Symbols, Liquid Glass, haptics, Dynamic Type, VoiceOver, Dark Mode.
+- **Same logic as the website, always.** Every number the app shows comes from a Swift port of the web's own code (engine and view logic), checked against the web's results with golden fixtures. The app may present things differently (and more beautifully), but it never calculates its own way. Where a web module isn't ported yet, the app says so in code and in this plan, and porting it comes before building new screens on top of it.
 - **Same product rules as the web.** Protected funds are never suggested, budgets are never trimmed automatically, Needs/Wants groups appear only if the user created them, and demo data stays fictional.
 
 ## Architecture
@@ -51,7 +52,12 @@ Ported in v1 (matched by golden tests):
 - `forecast.ts`: daily balances, opening balances and gaps, overrides, transfers, credit-card projection (statements, autopay, payments in transit), goal reserves, low point, first day below the cushion, completeness issues.
 - `money.ts` formatting and `dates.ts` helpers.
 
-To port later, each with golden tests:
+Known gaps (the app differs from the web until these are ported):
+- Everyday spending is a fixed amount per day; the web learns it from transactions (`patterns.ts` spendModel, `everyday-cash.ts`).
+- The editors' impact preview rebuilds the forecast directly; the web uses `scenario.ts` / `purchase.ts`.
+- The web's Today screen (daily allowance, `advisor.ts` + `dashboard.ts`) has no app equivalent yet.
+
+To port next, each with golden tests:
 - `patterns.ts` (learned everyday spending): v1 uses a simple per-day amount instead.
 - Advisor and daily allowance.
 - `afford.ts` and What-if.

@@ -240,13 +240,14 @@ private struct MonthlyBalanceCard: View {
 }
 
 extension RuleRecord {
-    /// What this costs or brings in over an average month.
+    /// What this costs or brings in over an average month. Same as the web's `monthlyEquivalent`
+    /// (src/lib/view/dashboard.ts), including its rounding.
     var monthlyCents: Cents {
         switch Frequency(rawValue: frequencyRaw) ?? .monthly {
         case .monthly: return amountCents
         case .semimonthly: return amountCents * 2
-        case .biweekly: return amountCents * 26 / 12
-        case .weekly: return amountCents * 52 / 12
+        case .biweekly: return Int((Double(amountCents * 26) / 12).rounded())
+        case .weekly: return Int((Double(amountCents * 52) / 12).rounded())
         case .once: return 0
         }
     }
