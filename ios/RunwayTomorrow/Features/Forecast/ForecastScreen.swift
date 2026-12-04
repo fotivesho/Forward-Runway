@@ -74,12 +74,9 @@ struct ForecastScreen: View {
                         onSelect: { model.select(date: $0) }
                     )
 
-                    Picker("Range", selection: horizonBinding) {
-                        ForEach(Horizon.allCases) { h in
-                            Text(h.label).tag(h)
-                        }
+                    HorizonSwitch(selection: model.horizon) { newValue in
+                        withAnimation(.smooth(duration: 0.45)) { model.setHorizon(newValue) }
                     }
-                    .pickerStyle(.segmented)
                 }
 
                 StatTiles(model: model)
@@ -110,15 +107,6 @@ struct ForecastScreen: View {
         .font(.footnote)
         .foregroundStyle(.secondary)
         .labelStyle(.titleAndIcon)
-    }
-
-    private var horizonBinding: Binding<Horizon> {
-        Binding(
-            get: { model.horizon },
-            set: { newValue in
-                withAnimation(.smooth(duration: 0.45)) { model.setHorizon(newValue) }
-            }
-        )
     }
 
     private func reload() {

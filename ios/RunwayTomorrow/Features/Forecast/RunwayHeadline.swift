@@ -9,8 +9,8 @@ struct RunwayHeadline: View {
         VStack(alignment: .leading, spacing: 6) {
             if let point = model.selectedPoint, let today = model.today {
                 scrubbing(point, today: today)
-            } else if let summary = model.summary {
-                runway(summary)
+            } else if let runway = model.runway {
+                runwayView(runway)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -20,7 +20,7 @@ struct RunwayHeadline: View {
     // MARK: Runway
 
     @ViewBuilder
-    private func runway(_ s: RunwaySummary) -> some View {
+    private func runwayView(_ s: RunwaySummary) -> some View {
         Text(eyebrow(s))
             .font(.footnote.weight(.semibold))
             .textCase(.uppercase)
@@ -65,9 +65,10 @@ struct RunwayHeadline: View {
             return "Cash runs out \(Format.shortDate(out)) unless something changes."
         }
         if let under = s.firstBelowFloor {
-            return "Then it dips under your \(cushion) cushion on \(Format.shortDate(under)). Lowest \(Format.dollars(s.lowest.cents))."
+            return "Dips under your \(cushion) cushion on \(Format.shortDate(under))."
         }
-        return "Above your \(cushion) cushion the whole way. Lowest \(Format.dollars(s.lowest.cents)) on \(Format.shortDate(s.lowest.date))."
+        if s.floorCents <= 0 { return "Cash stays positive for the next 6 months." }
+        return "Above your \(cushion) cushion for the next 6 months."
     }
 
     // MARK: Scrubbing

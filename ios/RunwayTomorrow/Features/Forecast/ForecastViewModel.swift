@@ -43,7 +43,10 @@ enum Horizon: Int, CaseIterable, Identifiable {
 @Observable
 final class ForecastViewModel {
     private(set) var horizon: Horizon = .threeMonths
+    /// The chart's range: low point, ending cash, next payday.
     private(set) var summary: RunwaySummary?
+    /// Days of runway, always over the same long horizon so the headline doesn't change with the range.
+    private(set) var runway: RunwaySummary?
     private(set) var points: [BalancePoint] = []
     private(set) var comingUp: [ForecastItem] = []
     private(set) var floorCents: Cents = 0
@@ -66,8 +69,11 @@ final class ForecastViewModel {
         return points.first { $0.day == low.date }
     }
 
+    /// How far ahead the headline looks.
+    static let runwayHorizonDays = 180
+
     var tone: RunwayTone {
-        switch summary?.tone {
+        switch runway?.tone {
         case .short: return .short
         case .tight: return .tight
         default: return .calm
@@ -78,6 +84,9 @@ final class ForecastViewModel {
         self.input = input
         self.everydayPerDayCents = everydayPerDayCents
         horizon = Horizon(rawValue: horizonDays) ?? .threeMonths
+        let days = Self.runwayHorizonDays
+        let everyday = EverydaySpending.items(input: input, perDayCents: everydayPerDayCents, horizonDays: days)
+        runway = RunwaySummary(ForecastEngine.build(input, horizonDays: days, extraItems: everyday))
         recompute()
     }
 

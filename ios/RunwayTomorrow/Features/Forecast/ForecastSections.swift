@@ -113,3 +113,43 @@ struct ComingUpList: View {
         .accessibilityElement(children: .combine)
     }
 }
+
+/// 1M / 2M / 3M: a brand-coloured pill that slides between options, on a glass track.
+struct HorizonSwitch: View {
+    let selection: Horizon
+    let onChange: (Horizon) -> Void
+
+    @Namespace private var pill
+
+    var body: some View {
+        HStack(spacing: 4) {
+            ForEach(Horizon.allCases) { h in
+                let isOn = h == selection
+                Button {
+                    onChange(h)
+                } label: {
+                    Text(h.label)
+                        .font(.subheadline.weight(.semibold))
+                        .monospacedDigit()
+                        .foregroundStyle(isOn ? Color.white : Color.secondary)
+                        .frame(maxWidth: .infinity, minHeight: 36)
+                        .background {
+                            if isOn {
+                                Capsule()
+                                    .fill(Theme.brand.gradient)
+                                    .shadow(color: Theme.brand.opacity(0.3), radius: 6, y: 2)
+                                    .matchedGeometryEffect(id: "pill", in: pill)
+                            }
+                        }
+                        .contentShape(.capsule)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(h.endLabel.replacingOccurrences(of: "In ", with: ""))
+                .accessibilityAddTraits(isOn ? .isSelected : [])
+            }
+        }
+        .padding(4)
+        .glassEffect(.regular, in: .capsule)
+        .animation(.spring(response: 0.35, dampingFraction: 0.8), value: selection)
+    }
+}

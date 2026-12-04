@@ -28,6 +28,14 @@ struct ForecastViewModelTests {
         #expect(model.summary?.horizonDays == 30)
     }
 
+    @Test func runwayHeadlineIgnoresTheChartRange() {
+        let model = loaded()
+        let before = model.runway
+        model.setHorizon(.oneMonth)
+        #expect(model.runway == before)
+        #expect(model.runway?.horizonDays == ForecastViewModel.runwayHorizonDays)
+    }
+
     @Test func scrubbingSnapsToADayInRange() {
         let model = loaded(horizon: 30)
         model.select(date: today.adding(days: 5).date())

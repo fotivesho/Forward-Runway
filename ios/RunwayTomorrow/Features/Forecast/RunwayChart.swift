@@ -24,10 +24,21 @@ struct RunwayChart: View {
         startDollars + (value - startDollars) * reveal
     }
 
-    private var domain: ClosedRange<Double> {
+    private var lineValues: [Double] {
         var values = points.map(\.dollars)
         if showScheduled { values += points.map(\.scheduledDollars) }
-        values.append(floorDollars)
+        return values
+    }
+
+    /// The cushion line only earns space when the balance comes near it; otherwise the chart zooms to the balances.
+    private var showsCushion: Bool {
+        guard floorCents > 0, let lo = lineValues.min(), let hi = lineValues.max() else { return false }
+        return lo - floorDollars < max(hi - lo, 1) * 0.5
+    }
+
+    private var domain: ClosedRange<Double> {
+        var values = lineValues
+        if showsCushion { values.append(floorDollars) }
         let lo = values.min() ?? 0
         let hi = values.max() ?? 1
         let pad = max((hi - lo) * 0.14, 50)
@@ -76,14 +87,17 @@ struct RunwayChart: View {
                 }
             }
 
-            RuleMark(y: .value("Cushion", floorDollars))
-                .foregroundStyle(Theme.warn.opacity(0.55))
-                .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 4]))
-                .annotation(position: .top, alignment: .leading, spacing: 3) {
-                    Text("Cushion \(Format.dollars(floorCents))")
-                        .font(.caption2.weight(.medium))
-                        .foregroundStyle(.secondary)
-                }
+            if showsCushion {
+                RuleMark(y: .value("Cushion", floorDollars))
+                    .foregroundStyle(Theme.warn.opacity(0.55))
+                    .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 4]))
+                    .annotation(position: .top, alignment: .leading, spacing: 3) {
+                        Text("Cushion \(Format.dollars(floorCents))")
+                            .font(.caption2.weight(.medium))
+                            .foregroundStyle(.secondary)
+                            .fixedSize()
+                    }
+            }
 
             if let selected {
                 RuleMark(x: .value("Selected", selected.date, unit: .day))
@@ -98,6 +112,7 @@ struct RunwayChart: View {
                         Text("Low \(Format.dollars(lowest.cents))")
                             .font(.caption2.weight(.semibold))
                             .foregroundStyle(.secondary)
+                            .fixedSize()
                     }
             }
         }
