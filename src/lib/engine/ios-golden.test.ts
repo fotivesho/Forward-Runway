@@ -12,11 +12,11 @@ import { describe, expect, test } from "vitest";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { buildForecast } from "./forecast";
-import { computeAllowance } from "./advisor";
+import { computeAllowance, planDailySpending, type PlannedEvent, type PlanOptions } from "./advisor";
 import { rawOccurrences } from "./schedule";
 import type { EngineInput, Forecast, Schedule } from "./types";
 import { addDays, eachDay, isBankHoliday, nextBusinessDay } from "../dates";
-import { formatCents } from "../money";
+import { allocate, formatCents, friendlyRoundDown, friendlyRoundUp } from "../money";
 import { demoSnapshot } from "../data/demo";
 import { toEngineInput } from "../data/snapshot";
 
@@ -183,6 +183,46 @@ const ALLOWANCE_CASES: Array<{ name: string; input: () => EngineInput; horizon: 
   { name: "short-2026-12-03-60", input: shortInput, horizon: 60 },
 ];
 
+/** Planned events that walk every branch of planDailySpending (fit, cheaper, postpone, skip, decided, essential, card…). */
+function eventsFor(input: EngineInput, start: string): PlannedEvent[] {
+  const card = input.accounts.find((a) => a.kind === "credit_card");
+  const day = (n: number) => addDays(start, n);
+  return [
+    { id: "ev-dinner", title: "Dinner out", date: day(2), estimateCents: 6_000, estimateConfirmed: true },
+    { id: "ev-concert", title: "Concert", date: day(3), estimateCents: 25_000, estimateConfirmed: false },
+    { id: "ev-gifts", title: "Holiday gifts", date: day(5), estimateCents: 90_000, estimateConfirmed: false },
+    { id: "ev-trip", title: "Weekend trip", date: day(9), estimateCents: 300_000, estimateConfirmed: false },
+    { id: "ev-skip", title: "Spa day", date: day(4), estimateCents: 20_000, estimateConfirmed: true, decision: "skip" },
+    { id: "ev-capped", title: "Birthday drinks", date: day(1), estimateCents: 8_000, estimateConfirmed: true, decision: "proceed", userCapCents: 3_000 },
+    { id: "ev-cheaper", title: "New coat", date: day(6), estimateCents: 30_000, estimateConfirmed: true, decision: "cheaper", userCapCents: 15_000 },
+    { id: "ev-vet", title: "Vet visit", date: day(7), estimateCents: 40_000, estimateConfirmed: true, essential: true },
+    { id: "ev-tbd", title: "Team lunch", date: day(2), estimateCents: 0, estimateConfirmed: false, needsEstimate: true },
+    { id: "ev-free", title: "Park walk", date: day(3), estimateCents: 0, estimateConfirmed: true },
+    { id: "ev-dupe", title: "Dinner out", date: day(2), estimateCents: 6_000, estimateConfirmed: true, duplicateOf: "ev-dinner" },
+    { id: "ev-card", title: "Headphones", date: day(8), estimateCents: 15_000, estimateConfirmed: true, paymentAccountId: card?.id ?? null },
+    { id: "ev-late", title: "Ski week", date: day(40), estimateCents: 120_000, estimateConfirmed: false },
+    { id: "ev-out", title: "After the window", date: day(200), estimateCents: 10_000, estimateConfirmed: false },
+  ];
+}
+
+const PLAN_CASES: Array<{ name: string; input: () => EngineInput; horizon: number; withEvents: boolean; options: (start: string) => PlanOptions }> = [
+  {
+    name: "demo-2026-12-03-incomplete",
+    input: () => demoInput("2026-12-03"),
+    horizon: 90,
+    withEvents: true,
+    options: (start) => ({
+      calendarIncomplete: true,
+      dayWeights: { [addDays(start, 0)]: 1.4, [addDays(start, 1)]: 0.6, [addDays(start, 2)]: 0, [addDays(start, 5)]: 2.25 },
+      dayReasons: { [addDays(start, 0)]: ["Payday treat"], [addDays(start, 5)]: ["Grocery run due", "Busy Tuesday"] },
+    }),
+  },
+  { name: "demo-2027-02-26-plain", input: () => demoInput("2027-02-26"), horizon: 90, withEvents: true, options: () => ({ calendarIncomplete: false }) },
+  { name: "short-2026-12-03", input: shortInput, horizon: 90, withEvents: true, options: () => ({ calendarIncomplete: false }) },
+  { name: "edge-2026-01-29", input: edgeInput, horizon: 90, withEvents: false, options: () => ({ calendarIncomplete: true }) },
+  { name: "empty-2026-05-20", input: emptyInput, horizon: 30, withEvents: false, options: () => ({ calendarIncomplete: false }) },
+];
+
 function sync(file: string, data: unknown) {
   const path = join(DIR, file);
   const text = JSON.stringify(data, null, 1) + "\n";
@@ -211,6 +251,35 @@ describe("iOS golden fixtures", () => {
         return { name: c.name, horizon: c.horizon, input, expected: computeAllowance(buildForecast(input, c.horizon)) };
       }),
     );
+  });
+
+  test("daily plan", () => {
+    sync(
+      "daily-plan.json",
+      PLAN_CASES.map((c) => {
+        const input = JSON.parse(JSON.stringify(c.input())) as EngineInput;
+        const events = c.withEvents ? eventsFor(input, input.today) : [];
+        const options = c.options(input.today);
+        return { name: c.name, horizon: c.horizon, input, events, options, expected: planDailySpending(input, buildForecast(input, c.horizon), events, options) };
+      }),
+    );
+  });
+
+  test("allocate and friendly rounding", () => {
+    const splits: Array<[number, number[]]> = [
+      [10_000, [1, 1, 1]],
+      [10_001, [1.4, 0.6, 0.1, 2.25, 1, 1, 1]],
+      [-999, [1, 2]],
+      [500, [0, 0, 0]],
+      [7, [0.1, 0.1, 0.1, 0.1]],
+      [123_457, [1.1, 0.9, 1.3, 1, 0.7]],
+      [0, [1, 2, 3]],
+    ];
+    const amounts = [0, -5, 1, 499, 500, 501, 9_999, 10_000, 10_001, 123_456];
+    sync("money-helpers.json", {
+      allocate: splits.map(([total, weights]) => ({ total, weights, result: allocate(total, weights) })),
+      friendly: amounts.map((cents) => ({ cents, up: friendlyRoundUp(cents), down: friendlyRoundDown(cents) })),
+    });
   });
 
   test("schedules", () => {

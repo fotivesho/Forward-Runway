@@ -495,7 +495,7 @@ public enum ForecastEngine {
     }
 
     /// JavaScript's Math.round: halves round up.
-    private static func jsRound(_ x: Double) -> Int {
+    static func jsRound(_ x: Double) -> Int {
         Int((x + 0.5).rounded(.down))
     }
 

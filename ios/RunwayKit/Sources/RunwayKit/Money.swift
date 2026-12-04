@@ -27,3 +27,42 @@ public enum Money {
         return out
     }
 }
+
+extension Money {
+    /// Split `total` cents into parts proportional to `weights`, using the largest-remainder method so the
+    /// parts always add back to exactly `total`. Port of `allocate` in src/lib/money.ts.
+    public static func allocate(_ total: Cents, weights: [Double]) -> [Cents] {
+        if weights.isEmpty { return [] }
+        let sumW = weights.reduce(0) { $0 + max(0, $1) }
+        let safe = sumW > 0 ? weights.map { max(0, $0) } : weights.map { _ in 1.0 }
+        let denom = sumW > 0 ? sumW : Double(weights.count)
+        let sign = total < 0 ? -1 : 1
+        let abs = Swift.abs(total)
+        let raw = safe.map { Double(abs) * $0 / denom }
+        var floors = raw.map { Int($0.rounded(.down)) }
+        var remainder = abs - floors.reduce(0, +)
+        let order = raw.enumerated()
+            .map { (i: $0.offset, frac: $0.element - $0.element.rounded(.down)) }
+            .stableSorted { a, b in a.frac != b.frac ? a.frac > b.frac : a.i < b.i }
+        var k = 0
+        while remainder > 0 {
+            floors[order[k].i] += 1
+            remainder -= 1
+            k = (k + 1) % order.count
+        }
+        return floors.map { $0 * sign }
+    }
+
+    /// Round up to a "friendly" cap: nearest $5 under $100, nearest $10 above.
+    public static func friendlyRoundUp(_ cents: Cents) -> Cents {
+        if cents <= 0 { return 0 }
+        let step = cents < 10_000 ? 500 : 1_000
+        return (cents + step - 1) / step * step
+    }
+
+    public static func friendlyRoundDown(_ cents: Cents) -> Cents {
+        if cents <= 0 { return 0 }
+        let step = cents < 10_000 ? 500 : 1_000
+        return cents / step * step
+    }
+}

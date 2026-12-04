@@ -27,6 +27,9 @@ struct RootView: View {
 
     var body: some View {
         TabView {
+            Tab("Today", systemImage: "sun.max") {
+                TodayScreen()
+            }
             Tab("Forecast", systemImage: "chart.line.uptrend.xyaxis") {
                 ForecastScreen()
             }
