@@ -6,7 +6,7 @@ import RunwayKit
 struct BalancePoint: Identifiable, Hashable {
     let day: Day
     let date: Date
-    /// Bills, pay and everyday spending.
+    /// Bills, pay and your usual everyday spending (learned from your history).
     let cents: Cents
     /// Bills and pay only, before everyday spending.
     let scheduledCents: Cents
@@ -50,7 +50,10 @@ final class ForecastViewModel {
     private(set) var points: [BalancePoint] = []
     private(set) var comingUp: [ForecastItem] = []
     private(set) var floorCents: Cents = 0
-    private(set) var everydayPerDayCents: Cents = 0
+    /// Usual everyday spending over the chart's range, learned from your history (0 without enough of it).
+    private(set) var everydayCents: Cents = 0
+    /// True once there's three weeks of history to learn everyday spending from.
+    private(set) var hasEverydayModel = false
     private(set) var issues: [ForecastIssue] = []
     /// The day being scrubbed on the chart, if any.
     private(set) var selectedDay: Day?
@@ -80,13 +83,11 @@ final class ForecastViewModel {
         }
     }
 
-    func load(_ input: EngineInput, everydayPerDayCents: Cents, horizonDays: Int) {
+    func load(_ input: EngineInput, horizonDays: Int) {
         self.input = input
-        self.everydayPerDayCents = everydayPerDayCents
         horizon = Horizon(rawValue: horizonDays) ?? .threeMonths
-        let days = Self.runwayHorizonDays
-        let everyday = EverydaySpending.items(input: input, perDayCents: everydayPerDayCents, horizonDays: days)
-        runway = RunwaySummary(ForecastEngine.build(input, horizonDays: days, extraItems: everyday))
+        let long = ForecastEngine.build(input, horizonDays: Self.runwayHorizonDays)
+        runway = RunwaySummary(long, real: RealLine.compute(input, long))
         recompute()
     }
 
@@ -113,26 +114,26 @@ final class ForecastViewModel {
     private func recompute() {
         guard let input else { return }
         let days = horizon.rawValue
-        let everyday = EverydaySpending.items(input: input, perDayCents: everydayPerDayCents, horizonDays: days)
-        let full = ForecastEngine.build(input, horizonDays: days, extraItems: everyday)
-        let scheduled = everyday.isEmpty ? full : ForecastEngine.build(input, horizonDays: days)
-        var scheduledByDay: [Day: Cents] = [:]
-        for d in scheduled.days { scheduledByDay[d.date] = d.closingCents }
+        let full = ForecastEngine.build(input, horizonDays: days)
+        // Same as the website's Plan: the forecast less your usual everyday spending, leaving cash when it really does.
+        let line = RealLine.compute(input, full)
+        everydayCents = line.everyday
+        hasEverydayModel = line.hasModel
 
-        points = full.days.map { d in
+        points = full.days.enumerated().map { i, d in
             BalancePoint(
                 day: d.date,
                 date: d.date.date(),
-                cents: d.closingCents,
-                scheduledCents: scheduledByDay[d.date] ?? d.closingCents,
-                items: d.items.filter { $0.sourceId != "everyday" }
+                cents: line.real[i],
+                scheduledCents: d.closingCents,
+                items: d.items
             )
         }
         // Cash movements plus card purchases (they move cash later, with the statement).
         comingUp = Array(full.days.flatMap { day in
             day.items + day.nonCashItems.filter { $0.kind == .cardPurchase }
-        }.filter { $0.sourceId != "everyday" }.prefix(30))
-        summary = RunwaySummary(full)
+        }.prefix(30))
+        summary = RunwaySummary(full, real: line)
         floorCents = full.floorCents
         issues = full.issues
         if let selectedDay, !points.contains(where: { $0.day == selectedDay }) { self.selectedDay = nil }

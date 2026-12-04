@@ -216,7 +216,11 @@ public struct OneTimeTransaction: Codable, Sendable, Hashable, Identifiable {
     public var excluded: Bool?
     public var note: String?
 
-    public init(id: String, date: Day, amountCents: Cents, direction: TxnDirection, accountId: String, description: String, category: String? = nil, status: TxnStatus, cleared: Bool? = nil, isEstimate: Bool? = nil, flexible: Bool? = nil, pending: Bool? = nil, externalId: String? = nil, excluded: Bool? = nil, note: String? = nil) {
+    /// Set when this charge is a calendar plan's actual cost (kept out of the learned everyday rate).
+    public var calendarEventId: String?
+
+    public init(id: String, date: Day, amountCents: Cents, direction: TxnDirection, accountId: String, description: String, category: String? = nil, status: TxnStatus, cleared: Bool? = nil, isEstimate: Bool? = nil, flexible: Bool? = nil, pending: Bool? = nil, externalId: String? = nil, excluded: Bool? = nil, note: String? = nil, calendarEventId: String? = nil) {
+        self.calendarEventId = calendarEventId
         self.id = id
         self.date = date
         self.amountCents = amountCents

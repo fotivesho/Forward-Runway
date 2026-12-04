@@ -55,13 +55,14 @@ Ported in v1 (matched by golden tests):
 - `spending.ts` spending baseline; `money.ts` allocate and friendly rounding.
 - `scenario.ts` What-if (apply adjustments, compareScenario) and `purchase.ts` Can I afford it (verdict, funding sources, protected savings only when allowed, rebuild options, card notes, steps).
 - `afford.ts` Can I afford it, as the website asks it: free spending money in the pay period when the cash leaves (the day for debit, the due date for a card), the max card bill (`card-room.ts`), when everyday spending and plans leave cash (`everyday-cash.ts`, `avgDailyCardSpend`), options with trade-offs and their previews. Protected savings are never suggested.
+- `patterns.ts` spendModel and predict (everyday spending learned from your history: a daily rate, weekday and payday lifts, big rare costs kept apart) and `real-line.ts` (the forecast less usual everyday life, the line Plan draws). The Forecast tab uses it.
+- `data/demo.ts`: the sample household is the website's demo, with the same ids and six months of history.
 
 Known gaps (the app differs from the web until these are ported):
-- Everyday spending is a fixed amount per day; the web learns it from transactions (`patterns.ts` spendModel, `everyday-cash.ts`).
 - Today tab: today's limit, status, pay period and daily caps are the web's. Not yet: lean mode, streaks, day weights from your habits (`day-shape.ts`), plans/calendar events, quick log, noticed lines.
 
 To port next, each with golden tests:
-- `patterns.ts` (learned everyday spending): v1 uses a simple per-day amount instead.
+- `day-shape.ts`, lean and streaks (Today), then the rest of `patterns.ts` (insights, rhythm, habits).
 - Budget and categories.
 - Card room (statements and payoff).
 - Plans and calendar.
@@ -74,14 +75,14 @@ To port next, each with golden tests:
 4. **Activity.** Transactions, categories, multi-select actions, statement import (CSV/OFX via the Files app).
 5. **Plans.** Can I afford it, What-if, savings goals.
 6. **Budget.** Categories and spending vs plan.
-7. **Settings.** Cushion, everyday spending, iCloud sync, Face ID lock, export.
+7. **Settings.** Cushion, iCloud sync, Face ID lock, export.
 
 ## Build order
 
 - **v1 — Forecast** (this commit): engine port + golden tests, SwiftData storage seeded with a sample household, the forecast screen.
 - **v1.1 — Your own numbers:** tabs (Forecast, Bills & pay, Accounts), editors for accounts and recurring items, clear-the-sample fresh start (done); next: one-off items, Face ID lock.
 - **v1.2 — Activity and import:** transaction list, CSV/OFX import, categories, card statements.
-- **v1.3 — Plans:** afford/what-if (Can I afford it on Today, live What-if in editors: done), goals, everyday spending learned from history (`patterns.ts`).
+- **v1.3 — Plans:** afford/what-if (Can I afford it on Today, live What-if in editors: done), goals, everyday spending learned from history (`patterns.ts`: done).
 - **v1.4 — Budget.**
 - **v1.5 — Widgets and Shortcuts:** App Group store shared with a WidgetKit extension (runway days on the Home and Lock Screen), App Intents ("How many days of runway?").
 - **v2 — Sync and bank connections:** iCloud (CloudKit) sync, then sign-in, bank connections and subscriptions. Login, payments and bank links are deliberately out of v1.

@@ -76,6 +76,14 @@ final class TransactionRecord {
     /// "planned" or "posted"
     var statusRaw: String = "planned"
     var cleared: Bool = false
+    var isEstimate: Bool?
+    /// Everyday spending you could trim (groceries, dining), as opposed to fixed costs.
+    var flexible: Bool?
+    /// Not counted as spending.
+    var excluded: Bool?
+    var note: String?
+    /// Set when this charge is a calendar plan's actual cost.
+    var calendarEventId: String?
 
     init(id: String, dateISO: String, amountCents: Int, directionRaw: String, accountId: String, title: String, statusRaw: String) {
         self.id = id

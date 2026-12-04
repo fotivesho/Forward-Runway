@@ -57,9 +57,11 @@ struct DayTests {
         let today = Day(iso: "2026-03-02")!
         let input = SampleHousehold.input(today: today)
         let plain = ForecastEngine.build(input, horizonDays: 30)
-        let extra = EverydaySpending.items(input: input, perDayCents: 4_000, horizonDays: 30)
-        let withEveryday = ForecastEngine.build(input, horizonDays: 30, extraItems: extra)
-        #expect(extra.count == 29) // from tomorrow on
-        #expect(withEveryday.endingCashCents == plain.endingCashCents - 29 * 4_000)
+        let line = RealLine.compute(input, plain)
+        #expect(line.hasModel)
+        #expect(line.everyday > 0)
+        #expect(line.real.count == plain.days.count)
+        #expect(line.real.last! < plain.endingCashCents)
+        #expect(RunwaySummary(plain, real: line).lowest.cents <= RunwaySummary(plain).lowest.cents)
     }
 }

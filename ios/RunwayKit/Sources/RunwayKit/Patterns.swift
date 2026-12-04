@@ -1,0 +1,254 @@
+import Foundation
+
+// Port of src/lib/view/patterns.ts (spendModel, predict) and the helpers it uses: mainIncome (view/spend.ts),
+// monthlyEquivalent (view/dashboard.ts) and notSpendingTxn (categories.ts). It learns your everyday rhythm from
+// past spending: a daily rate, weekday and payday multipliers, and big rare costs kept out of the rate.
+
+public struct LumpyCost: Codable, Sendable, Hashable {
+    public var category: String
+    /// Typical amount each time.
+    public var avgCents: Cents
+    /// Typical days between them.
+    public var everyDays: Int
+    public var lastDate: Day
+    /// When the next one is likely.
+    public var nextAround: Day
+    /// What to set aside each month so it never surprises you.
+    public var monthlyCents: Cents
+}
+
+public struct SpendModel: Codable, Sendable, Hashable {
+    public struct CategoryRate: Codable, Sendable, Hashable {
+        public var category: String
+        /// Not rounded, as on the web.
+        public var perDayCents: Double
+    }
+
+    public var from: Day
+    /// Days of history learned from.
+    public var days: Int
+    /// Everyday spending per day on an average day.
+    public var perDayCents: Cents
+    public var byCategory: [CategoryRate]
+    /// Multiplier per weekday (0 = Sunday). 1 = an average day.
+    public var weekday: [Double]
+    /// Multiplier for payday and the two days after.
+    public var payday: Double
+    public var paydays: [Day]
+    public var lumpy: [LumpyCost]
+    /// Categories left to the forecast (bills, repeating items) or to lumpy costs.
+    public var excluded: [String]
+}
+
+public struct Prediction: Sendable, Hashable {
+    public struct CategoryCents: Codable, Sendable, Hashable {
+        public var category: String
+        public var cents: Cents
+    }
+
+    public var totalCents: Cents
+    public var byCategory: [CategoryCents]
+    public var byDay: [Day: Cents]
+    /// Big rare costs likely in this range.
+    public var lumpy: [LumpyCost]
+}
+
+public enum Patterns {
+    /// Payday and the two days after it.
+    static let paydayWindow = 3
+    static let scheduledKinds: Set<RuleKind> = [.bill, .subscription, .loanPayment, .expense]
+    static let notSpending: Set<String> = ["Card payment", "Transfer"]
+
+    /// Not spending: a transfer, a card payment, or excluded.
+    static func notSpendingTxn(_ t: OneTimeTransaction) -> Bool {
+        (t.category.map { notSpending.contains($0) } ?? false) || t.excluded == true
+    }
+
+    /// The web's monthlyEquivalent; nil where the web returns undefined (yearly).
+    public static func monthlyEquivalent(_ rule: RecurringRule) -> Cents? {
+        switch rule.schedule.frequency {
+        case .weekly: return ForecastEngine.jsRound(Double(rule.amountCents * 52) / 12)
+        case .biweekly: return ForecastEngine.jsRound(Double(rule.amountCents * 26) / 12)
+        case .semimonthly: return rule.amountCents * 2
+        case .monthly: return rule.amountCents
+        case .once: return 0
+        default: return nil
+        }
+    }
+
+    /// Your main paycheck: the biggest repeating income.
+    public static func mainIncome(_ input: EngineInput) -> RecurringRule? {
+        let income = input.rules.filter { $0.kind == .income && $0.active != false && $0.schedule.frequency != .once }
+        // JS sorts by (b - a); undefined (NaN) compares as equal.
+        return income.stableSorted { a, b in
+            guard let x = monthlyEquivalent(a), let y = monthlyEquivalent(b) else { return false }
+            return x > y
+        }.first
+    }
+
+    static func scheduledCategories(_ input: EngineInput) -> [String] {
+        var out: [String] = []
+        for r in input.rules where r.active != false && scheduledKinds.contains(r.kind) && r.toAccountId == nil {
+            let c = r.kind == .loanPayment ? "Debt" : (r.category ?? r.name)
+            if !out.contains(c) { out.append(c) }
+        }
+        return out
+    }
+
+    /// Spending the forecast doesn't already know about: not bills, not plans, not transfers.
+    static func everyday(_ input: EngineInput, from: Day, to: Day) -> [OneTimeTransaction] {
+        let scheduled = Set(scheduledCategories(input))
+        return input.transactions.filter { t in
+            t.status == .posted && t.direction == .outflow && t.date >= from && t.date <= to
+                && (t.calendarEventId ?? "").isEmpty && !notSpendingTxn(t) && !scheduled.contains(t.category ?? "Other")
+        }
+    }
+
+    static func shrink(_ raw: Double, _ n: Int, _ k: Double = 6) -> Double {
+        min(3, max(0.3, (raw * Double(n) + k) / (Double(n) + k)))
+    }
+
+    static func paydayList(_ input: EngineInput, from: Day, to: Day) -> [Day] {
+        guard let rule = mainIncome(input) else { return [] }
+        return Scheduler.occurrences(of: rule, overrides: input.overrides, from: from, to: to).map(\.date)
+    }
+
+    /// Learn your everyday rhythm from up to the last 90 days. Nil with under three weeks of history.
+    public static func spendModel(_ input: EngineInput, today: Day, windowDays: Int = 90) -> SpendModel? {
+        let end = today.adding(days: -1)
+        guard let earliest = everyday(input, from: today.adding(days: -400), to: end).map(\.date).min() else { return nil }
+        let windowStart = end.adding(days: -(windowDays - 1))
+        let from = earliest > windowStart ? earliest : windowStart
+        let days = from.days(until: end) + 1
+        if days < 21 { return nil }
+
+        // Big, rare costs: kept out of the daily rate, predicted on their own.
+        let longFrom = today.adding(days: -365)
+        var catOrder: [String] = []
+        var byCatLong: [String: [OneTimeTransaction]] = [:]
+        for t in everyday(input, from: longFrom, to: end) {
+            let c = t.category ?? "Other"
+            if byCatLong[c] == nil { catOrder.append(c) }
+            byCatLong[c, default: []].append(t)
+        }
+        var lumpy: [LumpyCost] = []
+        var rare: [String] = []
+        for category in catOrder {
+            let list = byCatLong[category]!
+            let amounts = list.map(\.amountCents).sorted()
+            let median = amounts[amounts.count / 2]
+            if list.count > 8 || median < 10_000 { continue }
+            rare.append(category)
+            if list.count < 2 { continue }
+            let dates = Array(Set(list.map(\.date))).sorted()
+            let gaps = zip(dates, dates.dropFirst()).map { $0.days(until: $1) }
+            let everyDays = ForecastEngine.jsRound(Double(gaps.reduce(0, +)) / Double(gaps.count))
+            if everyDays < 40 { continue }
+            let avgCents = ForecastEngine.jsRound(Double(amounts.reduce(0, +)) / Double(amounts.count))
+            let lastDate = dates[dates.count - 1]
+            var nextAround = lastDate.adding(days: everyDays)
+            if nextAround < today { nextAround = today.adding(days: 7) }
+            lumpy.append(LumpyCost(category: category, avgCents: avgCents, everyDays: everyDays, lastDate: lastDate, nextAround: nextAround,
+                                   monthlyCents: ForecastEngine.jsRound(Double(avgCents) * 30.4 / Double(everyDays))))
+        }
+
+        let rareSet = Set(rare)
+        let txns = everyday(input, from: from, to: end).filter { !rareSet.contains($0.category ?? "Other") }
+        let total = txns.reduce(0) { $0 + $1.amountCents }
+        var daily: [Day: Cents] = [:]
+        var cats: [(String, Cents)] = []
+        for t in txns {
+            daily[t.date, default: 0] += t.amountCents
+            let c = t.category ?? "Other"
+            if let i = cats.firstIndex(where: { $0.0 == c }) { cats[i].1 += t.amountCents } else { cats.append((c, t.amountCents)) }
+        }
+
+        let paydays = paydayList(input, from: from.adding(days: -20), to: today.adding(days: 400))
+        func inWindow(_ d: Day) -> Bool { paydays.contains { d >= $0 && $0.days(until: d) < paydayWindow } }
+        let all = Day.range(from, through: end)
+        let normal = all.filter { !inWindow($0) }
+        func mean(_ ds: [Day]) -> Double { ds.isEmpty ? 0 : Double(ds.reduce(0) { $0 + (daily[$1] ?? 0) }) / Double(ds.count) }
+        // JS: mean(normal) || total / days || 1 (0 and NaN fall through).
+        var base = mean(normal)
+        if base == 0 || base.isNaN { base = Double(total) / Double(days) }
+        if base == 0 || base.isNaN { base = 1 }
+        let weekday = (0..<7).map { w -> Double in
+            let ds = normal.filter { $0.weekday == w }
+            return shrink(mean(ds) / base, ds.count)
+        }
+        let pdDays = all.filter(inWindow)
+        let payday = pdDays.count >= paydayWindow ? shrink(mean(pdDays) / base, pdDays.count) : 1
+
+        var excluded = scheduledCategories(input)
+        for c in rare where !excluded.contains(c) { excluded.append(c) }
+        return SpendModel(
+            from: from,
+            days: days,
+            perDayCents: ForecastEngine.jsRound(Double(total) / Double(days)),
+            byCategory: cats.map { SpendModel.CategoryRate(category: $0.0, perDayCents: Double($0.1) / Double(days)) }
+                .stableSorted { $0.perDayCents > $1.perDayCents },
+            weekday: weekday,
+            payday: payday,
+            paydays: paydays,
+            lumpy: lumpy.stableSorted { $0.nextAround < $1.nextAround },
+            excluded: excluded
+        )
+    }
+
+    static func weightOf(_ m: SpendModel, _ d: Day) -> Double {
+        m.paydays.contains { d >= $0 && $0.days(until: d) < paydayWindow } ? m.payday : m.weekday[d.weekday]
+    }
+
+    /// The average weight over the history, so predictions add up to the same total as the past.
+    static func norm(_ m: SpendModel) -> Double {
+        let ds = Day.range(m.from, through: m.from.adding(days: m.days - 1))
+        let v = ds.reduce(0.0) { $0 + weightOf(m, $1) } / Double(ds.count)
+        return v == 0 || v.isNaN ? 1 : v
+    }
+
+    /// Everyday spending you'll likely have from `start` to `end`, day by day and by category.
+    public static func predict(_ m: SpendModel, start: Day, end: Day) -> Prediction {
+        let n = norm(m)
+        var byDay: [Day: Cents] = [:]
+        var weights = 0.0
+        var total = 0
+        for d in Day.range(start, through: end) {
+            let w = weightOf(m, d) / n
+            weights += w
+            let c = ForecastEngine.jsRound(Double(m.perDayCents) * w)
+            byDay[d] = c
+            total += c
+        }
+        let byCategory = m.byCategory.map { Prediction.CategoryCents(category: $0.category, cents: ForecastEngine.jsRound($0.perDayCents * weights)) }
+            .filter { $0.cents >= 100 }
+        let lumpy = m.lumpy.filter { $0.nextAround >= start && $0.nextAround <= end }
+        return Prediction(totalCents: total, byCategory: byCategory, byDay: byDay, lumpy: lumpy)
+    }
+}
+
+// MARK: - Real line (src/lib/view/real-line.ts)
+
+/// Your cash with real life in it: the forecast minus the everyday spending you usually do, taken out of
+/// cash when it actually leaves (debit the same day, card purchases when their statement is paid).
+public struct RealLine: Sendable, Hashable {
+    /// Each forecast day's closing cash, less everyday life.
+    public var real: [Cents]
+    /// Everyday spending expected over the forecast.
+    public var everyday: Cents
+    public var low: LowPoint
+    /// False with under three weeks of history: the line is the forecast alone.
+    public var hasModel: Bool
+    public var byDay: [Day: Cents]
+
+    public static func compute(_ input: EngineInput, _ f: Forecast) -> RealLine {
+        let model = Patterns.spendModel(input, today: input.today)
+        let p = model.map { Patterns.predict($0, start: input.today, end: f.endDate) }
+        let byDay = p?.byDay ?? [:]
+        let everyday = f.days.reduce(0) { $0 + (byDay[$1.date] ?? 0) }
+        let cash = EverydayCash.compute(input, f) { byDay[$0] ?? 0 }
+        let real = f.days.indices.map { f.days[$0].closingCents - cash.cumulative[$0] }
+        var low = 0
+        for i in real.indices where real[i] < real[low] { low = i }
+        return RealLine(real: real, everyday: everyday, low: LowPoint(date: f.days[low].date, cents: real[low]), hasModel: p != nil, byDay: byDay)
+    }
+}

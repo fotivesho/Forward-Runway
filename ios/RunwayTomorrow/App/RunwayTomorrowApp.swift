@@ -43,6 +43,7 @@ struct RootView: View {
         .tint(Theme.brand)
         .task {
             guard !seeded else { return }
+            SampleSeeder.upgradeOldSample(context)
             SampleSeeder.seedIfEmpty(context)
             seeded = true
         }
@@ -58,7 +59,7 @@ struct RootView: View {
 enum PreviewStore {
     static let container: ModelContainer = {
         let container = try! ModelContainer(for: Schema(AppSchema.models), configurations: ModelConfiguration(isStoredInMemoryOnly: true))
-        SampleSeeder.seed(container.mainContext, input: SampleHousehold.input(today: .today()), everydayPerDayCents: SampleHousehold.everydayPerDayCents)
+        SampleSeeder.seed(container.mainContext, input: SampleHousehold.input(today: .today()))
         return container
     }()
 }

@@ -10,7 +10,7 @@ import { tidyLabel } from "@/lib/labels";
 import { ReasonRows } from "@/components/reason-rows";
 import { isNeedTxn } from "@/lib/view/day-shape";
 import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
-import { predict, spendModel } from "@/lib/view/patterns";
+import { realLine } from "@/lib/view/real-line";
 import { CashPath } from "./cash-path";
 import { Glyph } from "./icon";
 import { Info } from "./info";
@@ -34,15 +34,7 @@ const KIND_GLYPH: Record<string, string> = { income: "income", bill: "bill", sub
 export function ForecastView({ snapshot, today }: { snapshot: Snapshot; today: ISODate }) {
   const [horizon, setHorizon] = useState<number>(snapshot.settings.defaultHorizonDays);
   const f = useMemo(() => buildForecast(toEngineInput(snapshot, today), horizon), [snapshot, today, horizon]);
-  const model = useMemo(() => spendModel(snapshot, today), [snapshot, today]);
-  const life = useMemo(() => {
-    const p = model ? predict(model, today, f.endDate) : null;
-    const usual = f.days.reduce((t, d) => t + (p?.byDay[d.date] ?? 0), 0);
-    const cash = everydayCash(toEngineInput(snapshot, today), f, (d) => p?.byDay[d] ?? 0);
-    const real = f.days.map((d, i) => d.closingCents - cash.cumulative[i]!);
-    const low = real.reduce((b, c, i) => (c < real[b]! ? i : b), 0);
-    return { real, everyday: usual, low: { cents: real[low]!, date: f.days[low]!.date }, hasModel: !!p, byDay: p?.byDay ?? {} };
-  }, [model, f, today]);
+  const life = useMemo(() => realLine(snapshot, today, f), [snapshot, today, f]);
   if (snapshot.accounts.length === 0) return <EmptyState icon="plan" title="Your days ahead show up here" action={<a className="btn btn-primary btn-sm" href="/app/onboarding">Set up</a>}>Add your checking account and payday, and every day ahead gets a limit and a balance.</EmptyState>;
 
   const end = life.real.at(-1) ?? f.endingCashCents;

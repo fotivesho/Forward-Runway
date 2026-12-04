@@ -51,7 +51,7 @@ enum EngineMapping {
 
     static func transaction(_ r: TransactionRecord) -> OneTimeTransaction? {
         guard let date = Day(iso: r.dateISO), let direction = TxnDirection(rawValue: r.directionRaw), let status = TxnStatus(rawValue: r.statusRaw) else { return nil }
-        return OneTimeTransaction(id: r.id, date: date, amountCents: r.amountCents, direction: direction, accountId: r.accountId, description: r.title, category: r.category, status: status, cleared: r.cleared)
+        return OneTimeTransaction(id: r.id, date: date, amountCents: r.amountCents, direction: direction, accountId: r.accountId, description: r.title, category: r.category, status: status, cleared: r.cleared, isEstimate: r.isEstimate, flexible: r.flexible, excluded: r.excluded, note: r.note, calendarEventId: r.calendarEventId)
     }
 
     static func statement(_ r: StatementRecord) -> CardStatement? {

@@ -11,10 +11,26 @@ enum SampleSeeder {
         guard !defaults.bool(forKey: removedKey) else { return }
         let existing = (try? context.fetchCount(FetchDescriptor<AccountRecord>())) ?? 0
         guard existing == 0 else { return }
-        seed(context, input: SampleHousehold.input(today: today), everydayPerDayCents: SampleHousehold.everydayPerDayCents)
+        seed(context, input: SampleHousehold.input(today: today))
     }
 
-    static func seed(_ context: ModelContext, input: EngineInput, everydayPerDayCents: Int) {
+    /// The sample uses the website demo's ids; older builds used "sample-" ids.
+    static func isSample(_ id: String) -> Bool {
+        id.hasPrefix(SampleHousehold.ID.prefix) || id.hasPrefix("sample-")
+    }
+
+    /// An older build's sample (made-up spending as a fixed amount a day) is swapped for the website's demo
+    /// household, with its history, so everyday spending is learned the same way.
+    static func upgradeOldSample(_ context: ModelContext, today: Day = .today(), defaults: UserDefaults = .standard) {
+        let accounts = (try? context.fetch(FetchDescriptor<AccountRecord>())) ?? []
+        guard accounts.contains(where: { $0.id.hasPrefix("sample-") }) else { return }
+        removeRecords(context)
+        if let settings = try? context.fetch(FetchDescriptor<SettingsRecord>()).first { context.delete(settings) }
+        try? context.save()
+        seed(context, input: SampleHousehold.input(today: today))
+    }
+
+    static func seed(_ context: ModelContext, input: EngineInput) {
         for (i, a) in input.accounts.enumerated() {
             let r = AccountRecord(id: a.id, name: a.name, kindRaw: a.kind.rawValue, balanceCents: a.balanceCents, balanceAsOfISO: a.balanceAsOf?.iso, isSpendable: a.isSpendable, sortOrder: i)
             r.creditLimitCents = a.creditLimitCents
@@ -43,6 +59,11 @@ enum SampleSeeder {
             let r = TransactionRecord(id: t.id, dateISO: t.date.iso, amountCents: t.amountCents, directionRaw: t.direction.rawValue, accountId: t.accountId, title: t.description, statusRaw: t.status.rawValue)
             r.category = t.category
             r.cleared = t.cleared ?? false
+            r.isEstimate = t.isEstimate
+            r.flexible = t.flexible
+            r.excluded = t.excluded
+            r.note = t.note
+            r.calendarEventId = t.calendarEventId
             context.insert(r)
         }
         for s in input.statements {
@@ -57,22 +78,25 @@ enum SampleSeeder {
             r.isProtected = g.protected ?? false
             context.insert(r)
         }
-        context.insert(SettingsRecord(cashFloorCents: input.settings.cashFloorCents, everydayPerDayCents: everydayPerDayCents, horizonDays: 90))
+        context.insert(SettingsRecord(cashFloorCents: input.settings.cashFloorCents, everydayPerDayCents: 0, horizonDays: 90))
         try? context.save()
     }
 
     /// Clears the fictional household so you can start with your own numbers. Your settings stay.
     static func removeSample(_ context: ModelContext, defaults: UserDefaults = .standard) {
-        let isSample: (String) -> Bool = { $0.hasPrefix("sample-") }
-        for r in (try? context.fetch(FetchDescriptor<AccountRecord>())) ?? [] where isSample(r.id) { context.delete(r) }
-        for r in (try? context.fetch(FetchDescriptor<RuleRecord>())) ?? [] where isSample(r.id) { context.delete(r) }
-        for r in (try? context.fetch(FetchDescriptor<TransactionRecord>())) ?? [] where isSample(r.id) { context.delete(r) }
-        for r in (try? context.fetch(FetchDescriptor<StatementRecord>())) ?? [] where isSample(r.id) { context.delete(r) }
-        for r in (try? context.fetch(FetchDescriptor<GoalRecord>())) ?? [] where isSample(r.id) { context.delete(r) }
+        removeRecords(context)
         if let settings = try? context.fetch(FetchDescriptor<SettingsRecord>()).first {
             settings.everydayPerDayCents = 0
         }
         try? context.save()
         defaults.set(true, forKey: removedKey)
+    }
+
+    private static func removeRecords(_ context: ModelContext) {
+        for r in (try? context.fetch(FetchDescriptor<AccountRecord>())) ?? [] where isSample(r.id) { context.delete(r) }
+        for r in (try? context.fetch(FetchDescriptor<RuleRecord>())) ?? [] where isSample(r.id) { context.delete(r) }
+        for r in (try? context.fetch(FetchDescriptor<TransactionRecord>())) ?? [] where isSample(r.id) { context.delete(r) }
+        for r in (try? context.fetch(FetchDescriptor<StatementRecord>())) ?? [] where isSample(r.id) { context.delete(r) }
+        for r in (try? context.fetch(FetchDescriptor<GoalRecord>())) ?? [] where isSample(r.id) { context.delete(r) }
     }
 }

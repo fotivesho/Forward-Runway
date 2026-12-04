@@ -22,7 +22,9 @@ import type { EngineInput, Forecast, Schedule } from "./types";
 import { addDays, eachDay, isBankHoliday, nextBusinessDay } from "../dates";
 import { allocate, formatCents, friendlyRoundDown, friendlyRoundUp } from "../money";
 import { demoSnapshot } from "../data/demo";
-import { toEngineInput } from "../data/snapshot";
+import { toEngineInput, type Snapshot } from "../data/snapshot";
+import { predict, spendModel } from "../view/patterns";
+import { realLine } from "../view/real-line";
 
 const DIR = join(process.cwd(), "ios/RunwayKit/Tests/RunwayKitTests/Fixtures");
 const UPDATE = process.env.UPDATE_IOS_FIXTURES === "1";
@@ -404,6 +406,60 @@ describe("iOS golden fixtures", () => {
       input.accounts.filter((a) => a.kind === "credit_card").map((a) => ({ name, accountId: a.id, expected: cardRoomFor(input, a.id) })),
     );
     sync("afford.json", { inputs, cases, rooms });
+  });
+
+  test("demo household", () => {
+    // The app's sample household is a port of the web demo: same people, same history, same ids.
+    const todays = ["2026-12-03", "2026-12-20", "2026-12-21", "2027-01-31", "2027-02-26", "2028-02-29", "2027-07-01"];
+    sync(
+      "demo-household.json",
+      todays.map((today) => {
+        const input = JSON.parse(JSON.stringify(demoInput(today))) as EngineInput;
+        // When a balance was typed in is a clock time, not part of the household: left out.
+        return { today, input: { ...input, accounts: input.accounts.map(({ balanceUpdatedAt: _, ...a }) => a) } };
+      }),
+    );
+  });
+
+  test("everyday patterns (spend model, prediction)", () => {
+    const withLumpy = (): EngineInput => {
+      const input = demoInput("2026-12-03");
+      const extra = [
+        // A big rare cost every ~2 months: kept out of the daily rate, predicted on its own.
+        ...[300, 240, 180, 120, 60, 3].map((n, i) => ({ id: `lumpy-${i}`, date: addDays(input.today, -n), amountCents: 42_000 + i * 1_000, category: "Car repair" })),
+        // One-off big cost (rare, but no rhythm).
+        { id: "vet", date: addDays(input.today, -50), amountCents: 30_000, category: "Vet" },
+        // Kept out: a plan's actual cost, a transfer, an excluded charge.
+        { id: "plan", date: addDays(input.today, -4), amountCents: 9_000, category: "Dining", calendarEventId: "evt-1" },
+        { id: "xfer", date: addDays(input.today, -6), amountCents: 50_000, category: "Transfer" },
+        { id: "excl", date: addDays(input.today, -7), amountCents: 7_500, category: "Shopping", excluded: true },
+        { id: "nocat", date: addDays(input.today, -8), amountCents: 1_234, category: null },
+      ].map((t) => ({ ...t, direction: "out" as const, status: "posted" as const, accountId: input.accounts[0]!.id, description: t.category ?? "Thing" }));
+      return { ...input, transactions: [...input.transactions, ...extra] };
+    };
+    const cases = [
+      ...["2026-12-03", "2026-12-21", "2027-02-26", "2028-02-29"].map((today) => ({ name: `demo-${today}`, input: demoInput(today) })),
+      { name: "lumpy", input: withLumpy() },
+      { name: "short", input: shortInput() },
+      { name: "edge", input: edgeInput() },
+    ];
+    sync(
+      "patterns.json",
+      cases.map(({ name, input: raw }) => {
+        const input = JSON.parse(JSON.stringify(raw)) as EngineInput;
+        const model = spendModel(input as unknown as Snapshot, input.today);
+        const windows = model
+          ? [
+              [input.today, addDays(input.today, 13)],
+              [addDays(input.today, 1), addDays(input.today, 90)],
+              [input.today, input.today],
+            ].map(([start, end]) => ({ start, end, expected: predict(model, start!, end!) }))
+          : [];
+        const f = buildForecast(input, 90);
+        const line = realLine(input as unknown as Snapshot, input.today, f, input);
+        return { name, input, model, windows, line: { horizon: 90, real: line.real, everyday: line.everyday, low: line.low, hasModel: line.hasModel } };
+      }),
+    );
   });
 
   test("allocate and friendly rounding", () => {

@@ -8,9 +8,9 @@ import RunwayKit
 struct ForecastViewModelTests {
     private let today = Day(iso: "2026-03-02")!
 
-    private func loaded(everyday: Cents = 4_500, horizon: Int = 90) -> ForecastViewModel {
+    private func loaded(horizon: Int = 90) -> ForecastViewModel {
         let model = ForecastViewModel()
-        model.load(SampleHousehold.input(today: today), everydayPerDayCents: everyday, horizonDays: horizon)
+        model.load(SampleHousehold.input(today: today), horizonDays: horizon)
         return model
     }
 
@@ -46,29 +46,52 @@ struct ForecastViewModelTests {
         #expect(model.selectedDay == nil)
     }
 
-    @Test func everydaySpendingIsSeparateFromBillsAndPay() throws {
-        let model = loaded(everyday: 4_500, horizon: 30)
+    @Test func everydaySpendingIsLearnedLikeTheWebsite() throws {
+        let model = loaded(horizon: 30)
+        let input = SampleHousehold.input(today: today)
+        let line = RealLine.compute(input, ForecastEngine.build(input, horizonDays: 30))
+        #expect(model.hasEverydayModel)
+        #expect(model.everydayCents == line.everyday)
+        #expect(model.points.map(\.cents) == line.real)
+        #expect(model.summary?.lowest == line.low)
         let last = try #require(model.points.last)
-        #expect(last.scheduledCents - last.cents == 29 * 4_500)
-        #expect(!model.comingUp.contains { $0.sourceId == "everyday" })
+        #expect(last.cents < last.scheduledCents)
     }
 
     @Test func storedRecordsMapToTheSameForecast() throws {
         let container = try ModelContainer(for: Schema(AppSchema.models), configurations: ModelConfiguration(isStoredInMemoryOnly: true))
         let context = container.mainContext
-        SampleSeeder.seed(context, input: SampleHousehold.input(today: today), everydayPerDayCents: 0)
+        SampleSeeder.seed(context, input: SampleHousehold.input(today: today))
         let stored = try context.fetch(FetchDescriptor<AccountRecord>())
         let fromStore = EngineMapping.input(today: today, accounts: stored, rules: try context.fetch(FetchDescriptor<RuleRecord>()), transactions: try context.fetch(FetchDescriptor<TransactionRecord>()), statements: try context.fetch(FetchDescriptor<StatementRecord>()), goals: try context.fetch(FetchDescriptor<GoalRecord>()), settings: try context.fetch(FetchDescriptor<SettingsRecord>()).first)
         let direct = ForecastEngine.build(SampleHousehold.input(today: today), horizonDays: 90)
         let viaStore = ForecastEngine.build(fromStore, horizonDays: 90)
         #expect(viaStore.days.map(\.closingCents) == direct.days.map(\.closingCents))
         #expect(viaStore.lowest == direct.lowest)
+        // The history round-trips too, so everyday spending is learned the same from the store.
+        #expect(fromStore.transactions.count == SampleHousehold.input(today: today).transactions.count)
+        #expect(RealLine.compute(fromStore, viaStore) == RealLine.compute(SampleHousehold.input(today: today), direct))
+    }
+
+    @Test func anOlderSampleIsSwappedForTheWebDemo() throws {
+        let container = try ModelContainer(for: Schema(AppSchema.models), configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+        let context = container.mainContext
+        context.insert(AccountRecord(id: "sample-checking", name: "Checking", kindRaw: "checking", balanceCents: 100_000, balanceAsOfISO: today.iso, isSpendable: true, sortOrder: 0))
+        context.insert(AccountRecord(id: "mine", name: "My checking", kindRaw: "checking", balanceCents: 5_000, balanceAsOfISO: today.iso, isSpendable: true, sortOrder: 1))
+        try context.save()
+        SampleSeeder.upgradeOldSample(context, today: today)
+        let ids = Set(try context.fetch(FetchDescriptor<AccountRecord>()).map(\.id))
+        #expect(!ids.contains("sample-checking"))
+        #expect(ids.contains("mine"))
+        #expect(ids.contains(SampleHousehold.ID.checking))
+        #expect(try context.fetchCount(FetchDescriptor<TransactionRecord>()) > 100)
+        #expect(try context.fetchCount(FetchDescriptor<SettingsRecord>()) == 1)
     }
 
     @Test func clearingTheSampleLeavesAnEmptyStoreThatStaysEmpty() throws {
         let container = try ModelContainer(for: Schema(AppSchema.models), configurations: ModelConfiguration(isStoredInMemoryOnly: true))
         let context = container.mainContext
-        SampleSeeder.seed(context, input: SampleHousehold.input(today: today), everydayPerDayCents: 4_500)
+        SampleSeeder.seed(context, input: SampleHousehold.input(today: today))
         let defaults = try #require(UserDefaults(suiteName: "runway-tests-\(UUID().uuidString)"))
         SampleSeeder.removeSample(context, defaults: defaults)
         #expect(try context.fetchCount(FetchDescriptor<AccountRecord>()) == 0)

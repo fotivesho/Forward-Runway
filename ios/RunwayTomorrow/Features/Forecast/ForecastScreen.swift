@@ -21,7 +21,7 @@ struct ForecastScreen: View {
     @State private var addingAccount = false
     @State private var confirmingFreshStart = false
 
-    private var hasSample: Bool { accounts.contains { $0.id.hasPrefix("sample-") } }
+    private var hasSample: Bool { accounts.contains { SampleSeeder.isSample($0.id) } }
 
     /// Everything the forecast depends on; any edit to a record changes it and triggers a reload.
     private var engineInput: EngineInput {
@@ -34,11 +34,6 @@ struct ForecastScreen: View {
             goals: goals,
             settings: settings
         )
-    }
-
-    private struct ReloadKey: Equatable {
-        let input: EngineInput
-        let everyday: Int
     }
 
     var body: some View {
@@ -74,7 +69,7 @@ struct ForecastScreen: View {
                 Text("The fictional accounts, bills and plans are removed. Then add your own.")
             }
         }
-        .task(id: ReloadKey(input: engineInput, everyday: settings?.everydayPerDayCents ?? 0)) { reload() }
+        .task(id: engineInput) { reload() }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { today = Day.today() }
         }
@@ -95,7 +90,7 @@ struct ForecastScreen: View {
                         floorCents: model.floorCents,
                         lowest: model.lowestPoint,
                         selected: model.selectedPoint,
-                        showScheduled: model.everydayPerDayCents > 0,
+                        showScheduled: model.everydayCents > 0,
                         tint: Theme.tone(model.tone),
                         onSelect: { model.select(date: $0) }
                     )
@@ -123,8 +118,8 @@ struct ForecastScreen: View {
 
     private var footer: some View {
         VStack(alignment: .leading, spacing: 4) {
-            if model.everydayPerDayCents > 0 {
-                Label("Includes about \(Format.dollars(model.everydayPerDayCents)) a day of everyday spending. The dashed line is bills and pay only.", systemImage: "info.circle")
+            if model.everydayCents > 0 {
+                Label("Includes your usual everyday spending, about \(Format.dollars(model.everydayCents)) over this range, learned from your history. The dashed line is bills and pay only.", systemImage: "info.circle")
             }
             if hasSample {
                 Label("Sample household with fictional numbers.", systemImage: "sparkles")
@@ -136,7 +131,7 @@ struct ForecastScreen: View {
     }
 
     private func reload() {
-        model.load(engineInput, everydayPerDayCents: settings?.everydayPerDayCents ?? 0, horizonDays: model.horizon.rawValue)
+        model.load(engineInput, horizonDays: model.horizon.rawValue)
     }
 
     private func feedback(from old: Day?, to new: Day?) -> SensoryFeedback? {
@@ -149,27 +144,19 @@ struct ForecastScreen: View {
     }
 }
 
-/// Cushion and everyday spending, one tap from the toolbar.
+/// The cushion, one tap from the toolbar. Everyday spending is learned from your history, as on the website.
 struct ForecastOptionsMenu: View {
     let settings: SettingsRecord?
     let hasSample: Bool
     let onFreshStart: () -> Void
 
     private static let cushions = [0, 25_000, 50_000, 100_000, 200_000]
-    private static let everyday = [0, 2_500, 4_500, 6_500, 10_000]
 
     var body: some View {
         Menu {
             Picker("Cushion", selection: binding(\.cashFloorCents)) {
                 ForEach(Self.cushions, id: \.self) { cents in
                     Text(cents == 0 ? "No cushion" : Format.dollars(cents)).tag(cents)
-                }
-            }
-            .pickerStyle(.menu)
-
-            Picker("Everyday spending", selection: binding(\.everydayPerDayCents)) {
-                ForEach(Self.everyday, id: \.self) { cents in
-                    Text(cents == 0 ? "Don't include" : "\(Format.dollars(cents)) a day").tag(cents)
                 }
             }
             .pickerStyle(.menu)
