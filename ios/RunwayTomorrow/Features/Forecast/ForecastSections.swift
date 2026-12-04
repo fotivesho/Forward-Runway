@@ -57,6 +57,9 @@ struct StatTiles: View {
 struct ComingUpList: View {
     let items: [ForecastItem]
     let today: Day
+    @State private var expanded = false
+
+    private var shown: [ForecastItem] { expanded ? items : Array(items.prefix(8)) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -74,16 +77,38 @@ struct ComingUpList: View {
                     .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
             } else {
                 VStack(spacing: 0) {
-                    ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
+                    ForEach(Array(shown.enumerated()), id: \.element.id) { index, item in
                         row(item)
-                        if index < items.count - 1 {
+                        if index < shown.count - 1 {
                             Divider().overlay(Theme.hairline).padding(.leading, 64)
                         }
+                    }
+                    if items.count > 8 {
+                        Divider().overlay(Theme.hairline)
+                        Button {
+                            withAnimation(.snappy) { expanded.toggle() }
+                        } label: {
+                            Label(expanded ? "Show less" : "Show more", systemImage: expanded ? "chevron.up" : "chevron.down")
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(Theme.brand)
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 12)
+                                .contentShape(.rect)
+                        }
+                        .buttonStyle(.plain)
+                        .sensoryFeedback(.selection, trigger: expanded)
                     }
                 }
                 .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
             }
         }
+    }
+
+    private func caption(_ item: ForecastItem) -> String {
+        let when = Format.relative(item.date, from: today)
+        if item.kind == .cardPurchase { return when + " · on card, paid with the statement" }
+        if item.sourceId == "everyday" { return when }
+        return item.isEstimate && item.source != .oneTime ? when + " · estimate" : when
     }
 
     private func row(_ item: ForecastItem) -> some View {
@@ -98,15 +123,22 @@ struct ComingUpList: View {
                     .font(.body.weight(.semibold))
                     .foregroundStyle(.primary)
                     .lineLimit(1)
-                Text(Format.relative(item.date, from: today) + (item.isEstimate ? " · estimate" : ""))
+                Text(caption(item))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
             Spacer(minLength: 8)
-            Text(Format.signedDollars(item.cashEffectCents))
-                .font(.body.weight(.semibold))
-                .monospacedDigit()
-                .foregroundStyle(item.cashEffectCents > 0 ? Theme.inflow : .primary)
+            if item.kind == .cardPurchase {
+                Text(Format.dollars(abs(item.postings.first?.deltaCents ?? 0)))
+                    .font(.body.weight(.semibold))
+                    .monospacedDigit()
+                    .foregroundStyle(.secondary)
+            } else {
+                Text(Format.signedDollars(item.cashEffectCents))
+                    .font(.body.weight(.semibold))
+                    .monospacedDigit()
+                    .foregroundStyle(item.cashEffectCents > 0 ? Theme.inflow : .primary)
+            }
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 11)

@@ -128,7 +128,10 @@ final class ForecastViewModel {
                 items: d.items.filter { $0.sourceId != "everyday" }
             )
         }
-        comingUp = Array(full.days.flatMap(\.items).filter { $0.sourceId != "everyday" }.prefix(8))
+        // Cash movements plus card purchases (they move cash later, with the statement).
+        comingUp = Array(full.days.flatMap { day in
+            day.items + day.nonCashItems.filter { $0.kind == .cardPurchase }
+        }.filter { $0.sourceId != "everyday" }.prefix(30))
         summary = RunwaySummary(full)
         floorCents = full.floorCents
         issues = full.issues

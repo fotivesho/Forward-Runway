@@ -147,6 +147,15 @@ struct RuleEditor: View {
                 .listRowBackground(Theme.surface)
                 .tint(Theme.brand)
 
+                Section {
+                    ImpactCard { input in
+                        input.rules.removeAll { $0.id == rule?.id }
+                        if let draft = draftRule() { input.rules.append(draft) }
+                    }
+                }
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
+
                 if rule != nil {
                     Section {
                         Button(role: .destructive) { confirmingDelete = true } label: {
@@ -196,8 +205,7 @@ struct RuleEditor: View {
             record.weekendAdjustRaw = kind == .income ? WeekendAdjust.before.rawValue : nil
             context.insert(record)
         }
-        let picked = Day(nextDate)
-        let frequencyChanged = record.frequencyRaw != frequency.rawValue
+        let schedule = draftSchedule()
         record.name = name.trimmingCharacters(in: .whitespaces)
         record.kindRaw = kind.rawValue
         record.amountCents = amount.cents
@@ -207,25 +215,43 @@ struct RuleEditor: View {
         record.active = !paused
         record.frequencyRaw = frequency.rawValue
 
-        switch frequency {
-        case .semimonthly:
-            record.dayOfMonth = firstDay
-            record.secondDayOfMonth = secondDay
-            if rule == nil || frequencyChanged { record.startISO = Day.today().iso }
-        case .monthly:
-            // A new date moves the schedule; an untouched one keeps the original (e.g. "last day of the month").
-            if rule == nil || frequencyChanged || picked != originalNext {
-                record.startISO = picked.iso
-                record.dayOfMonth = picked.dayOfMonth
-            }
-            record.secondDayOfMonth = nil
-        case .weekly, .biweekly, .once:
-            if rule == nil || frequencyChanged || picked != originalNext { record.startISO = picked.iso }
-            record.dayOfMonth = nil
-            record.secondDayOfMonth = nil
-        }
+        record.startISO = schedule.start.iso
+        record.dayOfMonth = schedule.dayOfMonth
+        record.secondDayOfMonth = schedule.secondDayOfMonth
         try? context.save()
         dismiss()
+    }
+
+    /// The schedule as it will be saved. An untouched date keeps the original anchor (e.g. "last day of the month").
+    private func draftSchedule() -> (start: Day, dayOfMonth: Int?, secondDayOfMonth: Int?) {
+        let picked = Day(nextDate)
+        let frequencyChanged = rule.map { $0.frequencyRaw != frequency.rawValue } ?? true
+        let original = rule.flatMap { Day(iso: $0.startISO) } ?? Day.today()
+        let moved = frequencyChanged || picked != originalNext
+        switch frequency {
+        case .semimonthly:
+            return (frequencyChanged ? Day.today() : original, firstDay, secondDay)
+        case .monthly:
+            if moved { return (picked, picked.dayOfMonth, nil) }
+            return (original, rule?.dayOfMonth, nil)
+        case .weekly, .biweekly, .once:
+            return (moved ? picked : original, nil, nil)
+        }
+    }
+
+    /// What the forecast would use if you saved now.
+    private func draftRule() -> RecurringRule? {
+        guard amount > 0, !resolvedAccountId.isEmpty, !paused else { return nil }
+        let s = draftSchedule()
+        return RecurringRule(
+            id: rule?.id ?? "draft", name: name, kind: kind, amountCents: amount.cents, accountId: resolvedAccountId,
+            toAccountId: needsDestination && !toAccountId.isEmpty ? toAccountId : nil, category: rule?.category,
+            schedule: Schedule(
+                frequency: frequency, startDate: s.start, dayOfMonth: s.dayOfMonth, secondDayOfMonth: s.secondDayOfMonth,
+                weekendAdjust: rule.flatMap { $0.weekendAdjustRaw.flatMap(WeekendAdjust.init(rawValue:)) } ?? (kind == .income ? .before : nil)
+            ),
+            isEstimate: varies
+        )
     }
 
     private func delete() {

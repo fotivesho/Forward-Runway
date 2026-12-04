@@ -46,6 +46,10 @@ struct OneOffEditor: View {
         options.contains { $0.id == accountId } ? accountId : (options.first?.id ?? "")
     }
 
+    private var isOnCard: Bool {
+        accounts.first { $0.id == resolvedAccountId }?.kindRaw == AccountKind.creditCard.rawValue
+    }
+
     private var canSave: Bool {
         !title.trimmingCharacters(in: .whitespaces).isEmpty && amount > 0 && !resolvedAccountId.isEmpty
     }
@@ -77,6 +81,21 @@ struct OneOffEditor: View {
                     }
                 }
                 .listRowBackground(Theme.surface)
+
+                Section {
+                    ImpactCard { input in
+                        input.transactions.removeAll { $0.id == transaction?.id }
+                        guard amount > 0, !resolvedAccountId.isEmpty else { return }
+                        input.transactions.append(OneTimeTransaction(
+                            id: transaction?.id ?? "draft", date: Day(date), amountCents: amount.cents,
+                            direction: direction, accountId: resolvedAccountId, description: title, status: .planned
+                        ))
+                    }
+                } footer: {
+                    if isOnCard { Text("On a card, it's paid when that statement is due.") }
+                }
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
 
                 if transaction != nil {
                     Section {

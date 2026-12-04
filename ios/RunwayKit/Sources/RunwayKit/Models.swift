@@ -508,6 +508,11 @@ public struct CardProjection: Sendable, Hashable {
 public struct LowPoint: Sendable, Hashable {
     public var date: Day
     public var cents: Cents
+
+    public init(date: Day, cents: Cents) {
+        self.date = date
+        self.cents = cents
+    }
 }
 
 public struct Forecast: Sendable, Hashable {
