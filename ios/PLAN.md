@@ -72,7 +72,7 @@ To port later, each with golden tests:
 ## Build order
 
 - **v1 — Forecast** (this commit): engine port + golden tests, SwiftData storage seeded with a sample household, the forecast screen.
-- **v1.1 — Your own numbers:** onboarding (first account and balance), editors for accounts, rules and one-off transactions, Face ID lock.
+- **v1.1 — Your own numbers:** tabs (Forecast, Bills & pay, Accounts), editors for accounts and recurring items, clear-the-sample fresh start (done); next: one-off items, Face ID lock.
 - **v1.2 — Activity and import:** transaction list, CSV/OFX import, categories, card statements.
 - **v1.3 — Plans:** afford/what-if, goals, everyday spending learned from history (`patterns.ts`).
 - **v1.4 — Budget.**

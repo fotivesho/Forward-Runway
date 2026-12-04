@@ -17,25 +17,43 @@ struct ForecastScreen: View {
 
     private var settings: SettingsRecord? { settingsRows.first }
 
-    /// Changes whenever anything the forecast depends on changes.
-    private var reloadKey: String {
-        [
-            today.iso,
-            "\(accounts.count)", "\(rules.count)", "\(transactions.count)", "\(statements.count)", "\(goals.count)",
-            "\(settings?.cashFloorCents ?? 0)", "\(settings?.everydayPerDayCents ?? 0)",
-            accounts.map { "\($0.balanceCents ?? 0)" }.joined(separator: ","),
-        ].joined(separator: "|")
+    @Environment(\.modelContext) private var context
+    @State private var addingAccount = false
+    @State private var confirmingFreshStart = false
+
+    private var hasSample: Bool { accounts.contains { $0.id.hasPrefix("sample-") } }
+
+    /// Everything the forecast depends on; any edit to a record changes it and triggers a reload.
+    private var engineInput: EngineInput {
+        EngineMapping.input(
+            today: today,
+            accounts: accounts,
+            rules: rules,
+            transactions: transactions,
+            statements: statements,
+            goals: goals,
+            settings: settings
+        )
+    }
+
+    private struct ReloadKey: Equatable {
+        let input: EngineInput
+        let everyday: Int
     }
 
     var body: some View {
         NavigationStack {
             Group {
-                if accounts.isEmpty {
-                    ContentUnavailableView(
-                        "No accounts yet",
-                        systemImage: "banknote",
-                        description: Text("Add the account your bills come out of to see your runway.")
-                    )
+                if accounts.filter({ !$0.archived }).isEmpty {
+                    ScrollView {
+                        EmptyPrompt(
+                            symbol: "chart.line.uptrend.xyaxis",
+                            title: "See your runway",
+                            message: "Add the account your bills come out of and its balance today. Then add your pay and bills.",
+                            action: "Add account"
+                        ) { addingAccount = true }
+                        .padding(20)
+                    }
                 } else {
                     content
                 }
@@ -44,11 +62,19 @@ struct ForecastScreen: View {
             .navigationTitle("Forecast")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    ForecastOptionsMenu(settings: settings)
+                    ForecastOptionsMenu(settings: settings, hasSample: hasSample) { confirmingFreshStart = true }
                 }
             }
+            .sheet(isPresented: $addingAccount) { AccountEditor(account: nil) }
+            .confirmationDialog("Start with your own numbers?", isPresented: $confirmingFreshStart, titleVisibility: .visible) {
+                Button("Clear sample household", role: .destructive) {
+                    withAnimation { SampleSeeder.removeSample(context) }
+                }
+            } message: {
+                Text("The fictional accounts, bills and plans are removed. Then add your own.")
+            }
         }
-        .task(id: reloadKey) { reload() }
+        .task(id: ReloadKey(input: engineInput, everyday: settings?.everydayPerDayCents ?? 0)) { reload() }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { today = Day.today() }
         }
@@ -100,7 +126,7 @@ struct ForecastScreen: View {
             if model.everydayPerDayCents > 0 {
                 Label("Includes about \(Format.dollars(model.everydayPerDayCents)) a day of everyday spending. The dashed line is bills and pay only.", systemImage: "info.circle")
             }
-            if accounts.contains(where: { $0.id.hasPrefix("sample-") }) {
+            if hasSample {
                 Label("Sample household with fictional numbers.", systemImage: "sparkles")
             }
         }
@@ -110,16 +136,7 @@ struct ForecastScreen: View {
     }
 
     private func reload() {
-        let input = EngineMapping.input(
-            today: today,
-            accounts: accounts,
-            rules: rules,
-            transactions: transactions,
-            statements: statements,
-            goals: goals,
-            settings: settings
-        )
-        model.load(input, everydayPerDayCents: settings?.everydayPerDayCents ?? 0, horizonDays: model.horizon.rawValue)
+        model.load(engineInput, everydayPerDayCents: settings?.everydayPerDayCents ?? 0, horizonDays: model.horizon.rawValue)
     }
 
     private func feedback(from old: Day?, to new: Day?) -> SensoryFeedback? {
@@ -135,6 +152,8 @@ struct ForecastScreen: View {
 /// Cushion and everyday spending, one tap from the toolbar.
 struct ForecastOptionsMenu: View {
     let settings: SettingsRecord?
+    let hasSample: Bool
+    let onFreshStart: () -> Void
 
     private static let cushions = [0, 25_000, 50_000, 100_000, 200_000]
     private static let everyday = [0, 2_500, 4_500, 6_500, 10_000]
@@ -154,6 +173,13 @@ struct ForecastOptionsMenu: View {
                 }
             }
             .pickerStyle(.menu)
+
+            if hasSample {
+                Divider()
+                Button(role: .destructive, action: onFreshStart) {
+                    Label("Start with my own numbers", systemImage: "sparkles")
+                }
+            }
         } label: {
             Label("Options", systemImage: "slider.horizontal.3")
         }

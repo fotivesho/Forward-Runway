@@ -19,19 +19,29 @@ struct RunwayTomorrowApp: App {
     }
 }
 
-/// Seeds the sample household on first launch, then shows the forecast.
+/// Seeds the sample household on first launch, then shows the tabs.
 struct RootView: View {
     @Environment(\.modelContext) private var context
     @State private var seeded = false
 
     var body: some View {
-        ForecastScreen()
-            .tint(Theme.brand)
-            .task {
-                guard !seeded else { return }
-                SampleSeeder.seedIfEmpty(context)
-                seeded = true
+        TabView {
+            Tab("Forecast", systemImage: "chart.line.uptrend.xyaxis") {
+                ForecastScreen()
             }
+            Tab("Bills & pay", systemImage: "calendar") {
+                BillsScreen()
+            }
+            Tab("Accounts", systemImage: "building.columns") {
+                AccountsScreen()
+            }
+        }
+        .tint(Theme.brand)
+        .task {
+            guard !seeded else { return }
+            SampleSeeder.seedIfEmpty(context)
+            seeded = true
+        }
     }
 }
 
@@ -44,7 +54,7 @@ struct RootView: View {
 enum PreviewStore {
     static let container: ModelContainer = {
         let container = try! ModelContainer(for: Schema(AppSchema.models), configurations: ModelConfiguration(isStoredInMemoryOnly: true))
-        SampleSeeder.seedIfEmpty(container.mainContext)
+        SampleSeeder.seed(container.mainContext, input: SampleHousehold.input(today: .today()), everydayPerDayCents: SampleHousehold.everydayPerDayCents)
         return container
     }()
 }

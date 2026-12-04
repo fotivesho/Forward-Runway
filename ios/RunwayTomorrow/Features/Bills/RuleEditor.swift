@@ -1,0 +1,236 @@
+import SwiftData
+import SwiftUI
+import RunwayKit
+
+/// Add or edit something that repeats: pay, a bill, a subscription, savings.
+struct RuleEditor: View {
+    @Environment(\.modelContext) private var context
+    @Environment(\.dismiss) private var dismiss
+    @Query(filter: #Predicate<AccountRecord> { !$0.archived }, sort: \AccountRecord.sortOrder)
+    private var accounts: [AccountRecord]
+
+    let rule: RuleRecord?
+
+    @State private var amount: Decimal
+    @State private var name: String
+    @State private var kind: RuleKind
+    @State private var frequency: Frequency
+    @State private var nextDate: Date
+    @State private var firstDay: Int
+    @State private var secondDay: Int
+    @State private var accountId: String
+    @State private var toAccountId: String
+    @State private var varies: Bool
+    @State private var paused: Bool
+    @State private var confirmingDelete = false
+
+    private let originalNext: Day
+
+    init(rule: RuleRecord?) {
+        self.rule = rule
+        let today = Day.today()
+        let kind = rule.flatMap { RuleKind(rawValue: $0.kindRaw) } ?? .bill
+        let next = rule.flatMap(EngineMapping.rule).flatMap { Scheduler.next(of: $0, overrides: [], from: today)?.date } ?? today
+        originalNext = next
+        _amount = State(initialValue: Decimal(cents: rule?.amountCents ?? 0))
+        _name = State(initialValue: rule?.name ?? "")
+        _kind = State(initialValue: kind)
+        _frequency = State(initialValue: rule.flatMap { Frequency(rawValue: $0.frequencyRaw) } ?? .monthly)
+        _nextDate = State(initialValue: next.date())
+        _firstDay = State(initialValue: rule?.dayOfMonth ?? 1)
+        _secondDay = State(initialValue: rule?.secondDayOfMonth ?? 15)
+        _accountId = State(initialValue: rule?.accountId ?? "")
+        _toAccountId = State(initialValue: rule?.toAccountId ?? "")
+        _varies = State(initialValue: rule?.isEstimate ?? false)
+        _paused = State(initialValue: !(rule?.active ?? true))
+    }
+
+    private static let kinds: [Choice<RuleKind>] = [
+        Choice(value: .income, label: "Pay", symbol: ItemStyle.symbol(kind: .income, category: nil)),
+        Choice(value: .bill, label: "Bill", symbol: ItemStyle.symbol(kind: .bill, category: nil)),
+        Choice(value: .subscription, label: "Subscription", symbol: ItemStyle.symbol(kind: .subscription, category: nil)),
+        Choice(value: .savingsTransfer, label: "Savings", symbol: ItemStyle.symbol(kind: .savingsTransfer, category: nil)),
+        Choice(value: .loanPayment, label: "Loan", symbol: ItemStyle.symbol(kind: .loanPayment, category: nil)),
+    ]
+
+    private static let frequencies: [Choice<Frequency>] = [
+        Choice(value: .monthly, label: "Monthly", symbol: "calendar"),
+        Choice(value: .semimonthly, label: "Twice a month", symbol: "calendar.day.timeline.left"),
+        Choice(value: .biweekly, label: "Every 2 weeks", symbol: "arrow.trianglehead.2.clockwise"),
+        Choice(value: .weekly, label: "Weekly", symbol: "7.circle"),
+        Choice(value: .once, label: "Once", symbol: "1.circle"),
+    ]
+
+    private var isIncome: Bool { kind == .income }
+
+    /// Pay lands in cash accounts; bills can come out of cash or a card.
+    private var fromAccounts: [AccountRecord] {
+        accounts.filter { r in
+            guard let k = AccountKind(rawValue: r.kindRaw) else { return false }
+            if isIncome || kind == .savingsTransfer || kind == .loanPayment { return !k.isLiability }
+            return k != .loan
+        }
+    }
+
+    private var toAccounts: [AccountRecord] {
+        accounts.filter { r in
+            guard let k = AccountKind(rawValue: r.kindRaw) else { return false }
+            if kind == .loanPayment { return k == .loan }
+            return k == .savings || (!k.isLiability && !r.isSpendable)
+        }
+    }
+
+    private var needsDestination: Bool { kind == .savingsTransfer || kind == .loanPayment }
+
+    private var canSave: Bool {
+        !name.trimmingCharacters(in: .whitespaces).isEmpty && amount > 0 && !resolvedAccountId.isEmpty
+    }
+
+    private var resolvedAccountId: String {
+        if fromAccounts.contains(where: { $0.id == accountId }) { return accountId }
+        return fromAccounts.first?.id ?? ""
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    AmountField(caption: isIncome ? "Each payment" : "Each time", amount: $amount, tint: isIncome ? Theme.inflow : Theme.display)
+                }
+                .listRowBackground(Color.clear)
+
+                Section {
+                    TextField("Name", text: $name, prompt: Text(isIncome ? "e.g. Paycheck" : "e.g. Rent"))
+                        .font(.body.weight(.semibold))
+                    ChoiceChips(choices: Self.kinds, selection: $kind)
+                        .listRowInsets(EdgeInsets(top: 10, leading: 16, bottom: 10, trailing: 0))
+                }
+                .listRowBackground(Theme.surface)
+
+                Section("How often") {
+                    ChoiceChips(choices: Self.frequencies, selection: $frequency)
+                        .listRowInsets(EdgeInsets(top: 10, leading: 16, bottom: 10, trailing: 0))
+                    if frequency == .semimonthly {
+                        Picker(selection: $firstDay) { dayOptions } label: { Label("First", systemImage: "1.circle") }
+                        Picker(selection: $secondDay) { dayOptions } label: { Label("Second", systemImage: "2.circle") }
+                    } else {
+                        DatePicker(selection: $nextDate, displayedComponents: .date) {
+                            Label(frequency == .once ? "On" : "Next on", systemImage: "calendar")
+                        }
+                    }
+                }
+                .listRowBackground(Theme.surface)
+
+                Section {
+                    Picker(selection: $accountId) {
+                        ForEach(fromAccounts) { Text($0.name).tag($0.id) }
+                    } label: {
+                        Label(isIncome ? "Paid into" : "Paid from", systemImage: "building.columns.fill")
+                    }
+                    if needsDestination {
+                        Picker(selection: $toAccountId) {
+                            Text("Not set").tag("")
+                            ForEach(toAccounts) { Text($0.name).tag($0.id) }
+                        } label: {
+                            Label(kind == .loanPayment ? "Loan" : "Saved into", systemImage: "arrow.right.circle.fill")
+                        }
+                    }
+                    Toggle(isOn: $varies) {
+                        Label("Amount varies", systemImage: "plusminus.circle.fill")
+                    }
+                    if rule != nil {
+                        Toggle(isOn: $paused) {
+                            Label("Paused", systemImage: "pause.circle.fill")
+                        }
+                    }
+                }
+                .listRowBackground(Theme.surface)
+                .tint(Theme.brand)
+
+                if rule != nil {
+                    Section {
+                        Button(role: .destructive) { confirmingDelete = true } label: {
+                            Label("Delete", systemImage: "trash")
+                        }
+                    }
+                    .listRowBackground(Theme.surface)
+                }
+            }
+            .runwayForm()
+            .tint(Theme.brand)
+            .navigationTitle(rule == nil ? "New" : name.isEmpty ? "Edit" : name)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel", systemImage: "xmark") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Save", systemImage: "checkmark") { save() }
+                        .disabled(!canSave)
+                }
+            }
+            .confirmationDialog("Delete \(name)?", isPresented: $confirmingDelete, titleVisibility: .visible) {
+                Button("Delete", role: .destructive) { delete() }
+            } message: {
+                Text("It leaves your forecast from today on.")
+            }
+            .onAppear {
+                if accountId.isEmpty { accountId = resolvedAccountId }
+            }
+        }
+        .presentationDragIndicator(.visible)
+    }
+
+    @ViewBuilder
+    private var dayOptions: some View {
+        ForEach(1...28, id: \.self) { Text("The \(Format.ordinal($0))").tag($0) }
+        Text("Last day of the month").tag(-1)
+    }
+
+    private func save() {
+        let record: RuleRecord
+        if let rule {
+            record = rule
+        } else {
+            record = RuleRecord(id: UUID().uuidString, name: "", kindRaw: kind.rawValue, amountCents: 0, accountId: "", frequencyRaw: frequency.rawValue, startISO: Day.today().iso)
+            record.weekendAdjustRaw = kind == .income ? WeekendAdjust.before.rawValue : nil
+            context.insert(record)
+        }
+        let picked = Day(nextDate)
+        let frequencyChanged = record.frequencyRaw != frequency.rawValue
+        record.name = name.trimmingCharacters(in: .whitespaces)
+        record.kindRaw = kind.rawValue
+        record.amountCents = amount.cents
+        record.accountId = resolvedAccountId
+        record.toAccountId = needsDestination && !toAccountId.isEmpty ? toAccountId : nil
+        record.isEstimate = varies
+        record.active = !paused
+        record.frequencyRaw = frequency.rawValue
+
+        switch frequency {
+        case .semimonthly:
+            record.dayOfMonth = firstDay
+            record.secondDayOfMonth = secondDay
+            if rule == nil || frequencyChanged { record.startISO = Day.today().iso }
+        case .monthly:
+            // A new date moves the schedule; an untouched one keeps the original (e.g. "last day of the month").
+            if rule == nil || frequencyChanged || picked != originalNext {
+                record.startISO = picked.iso
+                record.dayOfMonth = picked.dayOfMonth
+            }
+            record.secondDayOfMonth = nil
+        case .weekly, .biweekly, .once:
+            if rule == nil || frequencyChanged || picked != originalNext { record.startISO = picked.iso }
+            record.dayOfMonth = nil
+            record.secondDayOfMonth = nil
+        }
+        try? context.save()
+        dismiss()
+    }
+
+    private func delete() {
+        if let rule { context.delete(rule) }
+        try? context.save()
+        dismiss()
+    }
+}

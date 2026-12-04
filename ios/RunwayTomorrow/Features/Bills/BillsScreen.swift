@@ -1,0 +1,211 @@
+import SwiftData
+import SwiftUI
+import RunwayKit
+
+/// Everything that repeats: pay coming in, bills and subscriptions going out, savings set aside.
+struct BillsScreen: View {
+    @Query(sort: \RuleRecord.name) private var rules: [RuleRecord]
+    @Query(filter: #Predicate<AccountRecord> { !$0.archived }, sort: \AccountRecord.sortOrder)
+    private var accounts: [AccountRecord]
+
+    @State private var editing: RuleRecord?
+    @State private var adding = false
+    private let today = Day.today()
+
+    private struct RuleGroup: Identifiable {
+        let title: String
+        let kinds: Set<RuleKind>
+        var id: String { title }
+    }
+
+    private static let groups = [
+        RuleGroup(title: "Money in", kinds: [.income]),
+        RuleGroup(title: "Bills", kinds: [.bill, .loanPayment, .cardPayment, .expense]),
+        RuleGroup(title: "Subscriptions", kinds: [.subscription]),
+        RuleGroup(title: "Savings and transfers", kinds: [.savingsTransfer, .transfer]),
+    ]
+
+    private var activeRules: [RuleRecord] { rules.filter(\.active) }
+    private var monthlyIn: Cents { activeRules.filter { $0.kindRaw == RuleKind.income.rawValue }.reduce(0) { $0 + $1.monthlyCents } }
+    private var monthlyOut: Cents { activeRules.filter { $0.kindRaw != RuleKind.income.rawValue }.reduce(0) { $0 + $1.monthlyCents } }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 28) {
+                    if rules.isEmpty {
+                        EmptyPrompt(
+                            symbol: "calendar.badge.plus",
+                            title: "Add your pay and bills",
+                            message: "Anything that repeats: paychecks, rent, phone, subscriptions.",
+                            action: "Add"
+                        ) { adding = true }
+                        .disabled(accounts.isEmpty)
+                    } else {
+                        MonthlyBalanceCard(inCents: monthlyIn, outCents: monthlyOut)
+                        ForEach(Self.groups) { group in
+                            let rows = rules.filter { group.kinds.contains(RuleKind(rawValue: $0.kindRaw) ?? .bill) }
+                            if !rows.isEmpty { section(group.title, rows) }
+                        }
+                    }
+                }
+                .padding(.horizontal, 20)
+                .padding(.bottom, 32)
+            }
+            .scrollIndicators(.hidden)
+            .background(Theme.background.ignoresSafeArea())
+            .navigationTitle("Bills & pay")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { adding = true } label: { Label("Add", systemImage: "plus") }
+                        .disabled(accounts.isEmpty)
+                }
+            }
+            .sheet(item: $editing) { RuleEditor(rule: $0) }
+            .sheet(isPresented: $adding) { RuleEditor(rule: nil) }
+        }
+    }
+
+    private func section(_ title: String, _ rows: [RuleRecord]) -> some View {
+        let total = rows.filter(\.active).reduce(0) { $0 + $1.monthlyCents }
+        return VStack(alignment: .leading, spacing: 10) {
+            SectionTitle(text: title, trailing: "\(Format.dollars(total))/mo")
+            SurfaceCard {
+                ForEach(Array(rows.enumerated()), id: \.element.id) { index, rule in
+                    Button { editing = rule } label: { row(rule) }
+                        .buttonStyle(.plain)
+                    if index < rows.count - 1 { RowDivider() }
+                }
+            }
+        }
+    }
+
+    private func row(_ r: RuleRecord) -> some View {
+        let kind = RuleKind(rawValue: r.kindRaw) ?? .bill
+        let isIncome = kind == .income
+        return HStack(spacing: 12) {
+            IconBadge(symbol: ItemStyle.symbol(kind: ItemKind(kind), category: r.category), tint: isIncome ? Theme.inflow : Theme.outflow)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(r.name)
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(.primary)
+                    .lineLimit(1)
+                Text(subtitle(r))
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+            }
+            Spacer(minLength: 8)
+            Text((isIncome ? "+" : "") + Format.dollars(r.amountCents) + (r.isEstimate ? "~" : ""))
+                .font(.body.weight(.semibold))
+                .monospacedDigit()
+                .foregroundStyle(isIncome ? Theme.inflow : .primary)
+            Image(systemName: "chevron.right")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.tertiary)
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
+        .opacity(r.active ? 1 : 0.5)
+        .contentShape(.rect)
+        .accessibilityElement(children: .combine)
+        .accessibilityHint("Edit")
+    }
+
+    private func subtitle(_ r: RuleRecord) -> String {
+        guard r.active else { return "Paused" }
+        let how = RuleFrequencyText.describe(r)
+        guard let rule = EngineMapping.rule(r), let next = Scheduler.next(of: rule, overrides: [], from: today) else { return how }
+        return how + " · next " + Format.relative(next.date, from: today)
+    }
+}
+
+/// Money in against money out, per month, as two numbers and one bar.
+private struct MonthlyBalanceCard: View {
+    let inCents: Cents
+    let outCents: Cents
+
+    private var left: Cents { inCents - outCents }
+    private var share: Double {
+        guard inCents > 0 else { return 1 }
+        return min(1, Double(outCents) / Double(inCents))
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .firstTextBaseline) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Left each month")
+                        .font(.footnote.weight(.semibold))
+                        .textCase(.uppercase)
+                        .tracking(0.6)
+                        .foregroundStyle(left >= 0 ? Theme.brand : Theme.danger)
+                    Text(Format.signedDollars(left))
+                        .font(.system(size: 40, weight: .bold, design: .rounded))
+                        .monospacedDigit()
+                        .foregroundStyle(left >= 0 ? Theme.display : Theme.danger)
+                        .contentTransition(.numericText(value: Double(left)))
+                }
+                Spacer()
+            }
+
+            GeometryReader { geo in
+                ZStack(alignment: .leading) {
+                    Capsule().fill(Theme.inflow.opacity(0.18))
+                    Capsule()
+                        .fill(Theme.outflow.gradient)
+                        .frame(width: max(8, geo.size.width * share))
+                }
+            }
+            .frame(height: 10)
+            .animation(.smooth, value: share)
+
+            HStack {
+                legend("In", Format.dollars(inCents), Theme.inflow)
+                Spacer()
+                legend("Out", Format.dollars(outCents), Theme.outflow)
+            }
+        }
+        .padding(18)
+        .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+        .accessibilityElement(children: .combine)
+    }
+
+    private func legend(_ title: String, _ value: String, _ color: Color) -> some View {
+        HStack(spacing: 6) {
+            Circle().fill(color).frame(width: 8, height: 8)
+            Text(title).foregroundStyle(.secondary)
+            Text(value).fontWeight(.semibold).monospacedDigit()
+        }
+        .font(.subheadline)
+    }
+}
+
+extension RuleRecord {
+    /// What this costs or brings in over an average month.
+    var monthlyCents: Cents {
+        switch Frequency(rawValue: frequencyRaw) ?? .monthly {
+        case .monthly: return amountCents
+        case .semimonthly: return amountCents * 2
+        case .biweekly: return amountCents * 26 / 12
+        case .weekly: return amountCents * 52 / 12
+        case .once: return 0
+        }
+    }
+}
+
+/// "Monthly on the 1st", "Every 2 weeks", "Twice a month".
+enum RuleFrequencyText {
+    static func describe(_ r: RuleRecord) -> String {
+        switch Frequency(rawValue: r.frequencyRaw) ?? .monthly {
+        case .monthly:
+            let day = r.dayOfMonth ?? Day(iso: r.startISO)?.dayOfMonth ?? 1
+            return "Monthly on the \(Format.ordinal(day))"
+        case .semimonthly:
+            return "The \(Format.ordinal(r.dayOfMonth ?? 1)) and \(Format.ordinal(r.secondDayOfMonth ?? 15))"
+        case .biweekly: return "Every 2 weeks"
+        case .weekly: return "Weekly"
+        case .once: return "Once"
+        }
+    }
+}

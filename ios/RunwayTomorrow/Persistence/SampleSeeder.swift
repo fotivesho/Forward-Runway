@@ -4,7 +4,11 @@ import RunwayKit
 
 /// Fills an empty store with the fictional sample household, so the first launch has a forecast to explore.
 enum SampleSeeder {
+    /// Set once the sample has been cleared, so it never comes back.
+    static let removedKey = "sampleRemoved"
+
     static func seedIfEmpty(_ context: ModelContext, today: Day = .today()) {
+        guard !UserDefaults.standard.bool(forKey: removedKey) else { return }
         let existing = (try? context.fetchCount(FetchDescriptor<AccountRecord>())) ?? 0
         guard existing == 0 else { return }
         seed(context, input: SampleHousehold.input(today: today), everydayPerDayCents: SampleHousehold.everydayPerDayCents)
@@ -55,5 +59,20 @@ enum SampleSeeder {
         }
         context.insert(SettingsRecord(cashFloorCents: input.settings.cashFloorCents, everydayPerDayCents: everydayPerDayCents, horizonDays: 90))
         try? context.save()
+    }
+
+    /// Clears the fictional household so you can start with your own numbers. Your settings stay.
+    static func removeSample(_ context: ModelContext) {
+        let isSample: (String) -> Bool = { $0.hasPrefix("sample-") }
+        for r in (try? context.fetch(FetchDescriptor<AccountRecord>())) ?? [] where isSample(r.id) { context.delete(r) }
+        for r in (try? context.fetch(FetchDescriptor<RuleRecord>())) ?? [] where isSample(r.id) { context.delete(r) }
+        for r in (try? context.fetch(FetchDescriptor<TransactionRecord>())) ?? [] where isSample(r.id) { context.delete(r) }
+        for r in (try? context.fetch(FetchDescriptor<StatementRecord>())) ?? [] where isSample(r.id) { context.delete(r) }
+        for r in (try? context.fetch(FetchDescriptor<GoalRecord>())) ?? [] where isSample(r.id) { context.delete(r) }
+        if let settings = try? context.fetch(FetchDescriptor<SettingsRecord>()).first {
+            settings.everydayPerDayCents = 0
+        }
+        try? context.save()
+        UserDefaults.standard.set(true, forKey: removedKey)
     }
 }

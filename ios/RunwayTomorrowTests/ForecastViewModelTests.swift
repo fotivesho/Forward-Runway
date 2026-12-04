@@ -64,4 +64,26 @@ struct ForecastViewModelTests {
         #expect(viaStore.days.map(\.closingCents) == direct.days.map(\.closingCents))
         #expect(viaStore.lowest == direct.lowest)
     }
+
+    @Test func clearingTheSampleLeavesAnEmptyStoreThatStaysEmpty() throws {
+        let container = try ModelContainer(for: Schema(AppSchema.models), configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+        let context = container.mainContext
+        SampleSeeder.seed(context, input: SampleHousehold.input(today: today), everydayPerDayCents: 4_500)
+        SampleSeeder.removeSample(context)
+        defer { UserDefaults.standard.removeObject(forKey: SampleSeeder.removedKey) }
+        #expect(try context.fetchCount(FetchDescriptor<AccountRecord>()) == 0)
+        #expect(try context.fetchCount(FetchDescriptor<RuleRecord>()) == 0)
+        #expect(try context.fetch(FetchDescriptor<SettingsRecord>()).first?.everydayPerDayCents == 0)
+        SampleSeeder.seedIfEmpty(context, today: today)
+        #expect(try context.fetchCount(FetchDescriptor<AccountRecord>()) == 0)
+    }
+
+    @Test func monthlyTotalsNormaliseFrequencies() {
+        let r = RuleRecord(id: "x", name: "Pay", kindRaw: "income", amountCents: 120_000, accountId: "a", frequencyRaw: "biweekly", startISO: "2026-01-02")
+        #expect(r.monthlyCents == 260_000)
+        r.frequencyRaw = "semimonthly"
+        #expect(r.monthlyCents == 240_000)
+        r.frequencyRaw = "once"
+        #expect(r.monthlyCents == 0)
+    }
 }

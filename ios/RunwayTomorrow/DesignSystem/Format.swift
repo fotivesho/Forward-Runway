@@ -48,4 +48,29 @@ enum Format {
         default: return shortDate(day)
         }
     }
+
+    /// "1st", "22nd", "last day"
+    static func ordinal(_ day: Int) -> String {
+        if day < 0 { return "last day" }
+        let suffix: String
+        switch (day % 10, day % 100) {
+        case (_, 11...13): suffix = "th"
+        case (1, _): suffix = "st"
+        case (2, _): suffix = "nd"
+        case (3, _): suffix = "rd"
+        default: suffix = "th"
+        }
+        return "\(day)\(suffix)"
+    }
+
+    /// "Updated today", "Updated 3 days ago"
+    static func updated(_ day: Day?, today: Day) -> String {
+        guard let day else { return "No balance yet" }
+        let ago = day.days(until: today)
+        switch ago {
+        case ...0: return "Updated today"
+        case 1: return "Updated yesterday"
+        default: return "Updated \(ago) days ago"
+        }
+    }
 }

@@ -1,10 +1,9 @@
 import SwiftUI
 import RunwayKit
 
-/// The SF Symbol and tint for each kind of money movement.
-extension ForecastItem {
-    var symbolName: String {
-        if sourceId == "everyday" { return "bag.fill" }
+/// One SF Symbol per kind of money movement, used everywhere money appears (forecast, bills, accounts).
+enum ItemStyle {
+    static func symbol(kind: ItemKind, category: String?) -> String {
         switch kind {
         case .income: return "arrow.down.circle.fill"
         case .bill:
@@ -19,6 +18,33 @@ extension ForecastItem {
         case .refund: return "arrow.uturn.backward.circle.fill"
         case .expense: return "cart.fill"
         }
+    }
+
+    static func symbol(account kind: AccountKind) -> String {
+        switch kind {
+        case .checking: return "building.columns.fill"
+        case .savings: return "banknote.fill"
+        case .cash: return "dollarsign.circle.fill"
+        case .creditCard: return "creditcard.fill"
+        case .loan: return "percent"
+        }
+    }
+
+    static func name(account kind: AccountKind) -> String {
+        switch kind {
+        case .checking: return "Checking"
+        case .savings: return "Savings"
+        case .cash: return "Cash"
+        case .creditCard: return "Credit card"
+        case .loan: return "Loan"
+        }
+    }
+}
+
+extension ForecastItem {
+    var symbolName: String {
+        if sourceId == "everyday" { return "bag.fill" }
+        return ItemStyle.symbol(kind: kind, category: category)
     }
 
     var tint: Color {
