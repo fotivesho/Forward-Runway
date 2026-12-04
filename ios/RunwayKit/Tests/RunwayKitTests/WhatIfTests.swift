@@ -21,7 +21,7 @@ struct WhatIfTests {
     }
 
     struct PurchaseFile: Decodable {
-        struct Case: Decodable { let name: String; let input: String; let request: PurchaseRequest; let horizon: Int; let expected: PurchasePlan }
+        struct Case: Decodable { let name: String; let input: String; let request: PurchaseRequest; let horizon: Int; let expected: PurchasePlan; let limits: PurchaseLimits }
         let inputs: [String: EngineInput]
         let cases: [Case]
     }
@@ -55,6 +55,7 @@ struct WhatIfTests {
             #expect(plan.summary == c.expected.summary, "\(c.name) summary")
             #expect(plan.steps == c.expected.steps, "\(c.name) steps")
             #expect(plan == c.expected, "\(c.name)")
+            #expect(Purchase.limits(input, c.request, horizonDays: c.horizon) == c.limits, "\(c.name) limits")
         }
     }
 }

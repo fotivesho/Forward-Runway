@@ -13,7 +13,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { buildForecast } from "./forecast";
 import { compareScenario, type Adjustment } from "./scenario";
-import { planPurchase, type PurchaseRequest } from "./purchase";
+import { planPurchase, purchaseLimits, type PurchaseRequest } from "./purchase";
 import { computeAllowance, planDailySpending, type PlannedEvent, type PlanOptions } from "./advisor";
 import { rawOccurrences } from "./schedule";
 import type { EngineInput, Forecast, Schedule } from "./types";
@@ -341,7 +341,14 @@ describe("iOS golden fixtures", () => {
           { label: "", amountCents: 75_000, date: addDays(input.today, 1), paymentAccountId: card?.id ?? null },
           { label: "Flights", amountCents: 300_000, date: addDays(input.today, 12), paymentAccountId: card?.id ?? null },
         ];
-        return reqs.map((req, i) => ({ name: `${name} #${i}`, input: name, request: req, horizon: 90, expected: planPurchase(input, req, 90) }));
+        return reqs.map((req, i) => ({
+          name: `${name} #${i}`,
+          input: name,
+          request: req,
+          horizon: 90,
+          expected: planPurchase(input, req, 90),
+          limits: purchaseLimits(input, req, 90),
+        }));
       });
     sync("purchases.json", { inputs, cases: out });
   });

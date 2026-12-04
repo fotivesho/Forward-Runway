@@ -238,3 +238,42 @@ function addMonthsFirst(date: ISODate, months: number): ISODate {
   return `${Math.floor(total / 12)}-${String((total % 12) + 1).padStart(2, "0")}-01`;
 }
 
+
+export interface PurchaseLimits {
+  /** Largest whole-dollar amount that fits from cash flow alone (verdict "fits"), on this date and account. */
+  fitsCents: Cents;
+  /** Largest whole-dollar amount that fits using unprotected savings too ("fits" or "fits_with_savings"). */
+  withSavingsCents: Cents;
+  /** On a card with a limit: credit left (limit minus what's owed now). Both amounts above are capped by it. */
+  availableCreditCents?: Cents;
+}
+
+/**
+ * The thresholds behind "Can I afford it?": how much could you spend on this day, with this account, before
+ * the answer changes. A bigger purchase only ever lowers balances, so each limit is found by binary search
+ * over whole dollars, using planPurchase itself (protected savings never count).
+ */
+export function purchaseLimits(input: EngineInput, req: PurchaseRequest, horizonDays = 90): PurchaseLimits {
+  const at = (cents: Cents) => planPurchase(input, { ...req, amountCents: cents, allowProtected: false }, horizonDays).verdict;
+  const payAcct = input.accounts.find((a) => a.id === (req.paymentAccountId ?? primaryCashAccount(input.accounts)?.id));
+  let cap = 100_000_000; // $1M
+  let availableCreditCents: Cents | undefined;
+  if (payAcct?.kind === "credit_card" && payAcct.creditLimitCents != null) {
+    availableCreditCents = Math.max(0, payAcct.creditLimitCents - Math.max(0, payAcct.balanceCents ?? 0));
+    cap = Math.min(cap, availableCreditCents);
+  }
+  const largest = (ok: (v: PurchasePlan["verdict"]) => boolean): Cents => {
+    let lo = 0; // dollars known to pass (0 always does)
+    let hi = Math.floor(cap / 100) + 1; // dollars known to fail, or just past the cap
+    if (hi > 1 && ok(at((hi - 1) * 100))) return (hi - 1) * 100;
+    while (hi - lo > 1) {
+      const mid = Math.floor((lo + hi) / 2);
+      if (ok(at(mid * 100))) lo = mid;
+      else hi = mid;
+    }
+    return lo * 100;
+  };
+  const fitsCents = largest((v) => v === "fits");
+  const withSavingsCents = largest((v) => v === "fits" || v === "fits_with_savings");
+  return { fitsCents, withSavingsCents, ...(availableCreditCents !== undefined ? { availableCreditCents } : {}) };
+}

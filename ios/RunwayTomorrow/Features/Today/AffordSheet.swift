@@ -22,6 +22,14 @@ struct AffordSheet: View {
     @State private var pickedDate = Date.now
     @State private var payWith = ""
     @State private var allowProtected = false
+    /// How much fits before the answer changes, for this day and account (computed off the main thread).
+    @State private var limits: PurchaseLimits?
+
+    private struct LimitsKey: Hashable {
+        let input: EngineInput
+        let day: Day
+        let payWith: String
+    }
 
     enum When: Hashable { case today, payday, pick }
 
@@ -91,6 +99,12 @@ struct AffordSheet: View {
             .sensoryFeedback(Self.haptic(result?.verdict), trigger: result?.verdict)
         }
         .tint(Theme.brand)
+        .task(id: LimitsKey(input: input, day: day, payWith: payWith)) {
+            let input = input
+            let request = PurchaseRequest(label: "", amountCents: 0, date: day, paymentAccountId: payWith.isEmpty ? nil : payWith)
+            let result = await Task.detached(priority: .userInitiated) { Purchase.limits(input, request) }.value
+            if !Task.isCancelled { withAnimation(.smooth) { limits = result } }
+        }
         .onAppear {
             if payWith.isEmpty {
                 payWith = payOptions.first { AccountKind(rawValue: $0.kindRaw) != .creditCard }?.id ?? ""
@@ -135,10 +149,21 @@ struct AffordSheet: View {
                 }
             }
             .sensoryFeedback(.selection, trigger: amount)
+
+            if let limits {
+                RoomBar(limits: limits, amountCents: amount.cents, isCard: isCard) { cents in
+                    withAnimation(.snappy) { amount = Decimal(cents: cents) }
+                }
+                .transition(.opacity)
+            }
         }
         .padding(18)
         .background { HeroGlow(tint: heroTint(plan)).clipShape(.rect(cornerRadius: 28, style: .continuous)) }
         .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).strokeBorder(Theme.hairline.opacity(0.6), lineWidth: 0.5))
+    }
+
+    private var isCard: Bool {
+        accounts.first { $0.id == payWith }.map { AccountKind(rawValue: $0.kindRaw) == .creditCard } ?? false
     }
 
     private func heroTint(_ plan: PurchasePlan?) -> Color {
@@ -226,6 +251,77 @@ struct AffordSheet: View {
             .textCase(.uppercase)
             .tracking(0.6)
             .foregroundStyle(.secondary)
+    }
+}
+
+/// How much room there is: green fits from cash flow, amber needs savings, red beyond. Your amount is the
+/// marker; tap a limit to use it. Numbers from the web's purchaseLimits.
+private struct RoomBar: View {
+    let limits: PurchaseLimits
+    let amountCents: Cents
+    let isCard: Bool
+    let use: (Cents) -> Void
+
+    var body: some View {
+        let top = Double(max(limits.withSavingsCents, limits.availableCreditCents ?? 0, amountCents, 1)) * 1.08
+        VStack(alignment: .leading, spacing: 10) {
+            GeometryReader { geo in
+                let w = geo.size.width
+                let x = { (c: Cents) in w * min(1, Double(c) / top) }
+                ZStack(alignment: .leading) {
+                    Capsule().fill(Theme.danger.opacity(0.25))
+                    Capsule().fill(Theme.warn.opacity(0.55)).frame(width: max(0, x(limits.withSavingsCents)))
+                    Capsule().fill(Theme.brand.gradient).frame(width: max(0, x(limits.fitsCents)))
+                    if amountCents > 0 {
+                        Circle()
+                            .fill(Theme.surface)
+                            .overlay(Circle().strokeBorder(marker, lineWidth: 3))
+                            .frame(width: 16, height: 16)
+                            .shadow(color: .black.opacity(0.15), radius: 3, y: 1)
+                            .offset(x: min(w - 16, max(0, x(amountCents) - 8)))
+                    }
+                }
+            }
+            .frame(height: 16)
+            .animation(.snappy, value: amountCents)
+
+            HStack(spacing: 8) {
+                chip(limits.fitsCents == 0 ? "Nothing spare" : "Fits \(Format.dollars(limits.fitsCents))",
+                     tint: Theme.brand, cents: limits.fitsCents)
+                if limits.withSavingsCents > limits.fitsCents {
+                    chip("With savings \(Format.dollars(limits.withSavingsCents))", tint: Theme.warn, cents: limits.withSavingsCents)
+                }
+                Spacer(minLength: 0)
+            }
+            if isCard, let credit = limits.availableCreditCents {
+                Label("\(Format.dollars(credit)) credit left", systemImage: "creditcard.fill")
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("Fits up to \(Format.dollars(limits.fitsCents)), up to \(Format.dollars(limits.withSavingsCents)) with savings")
+    }
+
+    private var marker: Color {
+        amountCents <= limits.fitsCents ? Theme.brand : amountCents <= limits.withSavingsCents ? Theme.warn : Theme.danger
+    }
+
+    private func chip(_ text: String, tint: Color, cents: Cents) -> some View {
+        Button { if cents > 0 { use(cents) } } label: {
+            HStack(spacing: 5) {
+                Circle().fill(tint).frame(width: 7, height: 7)
+                Text(text)
+                    .font(.caption.weight(.semibold))
+                    .monospacedDigit()
+                    .foregroundStyle(Theme.display)
+                    .contentTransition(.numericText())
+            }
+            .padding(.horizontal, 10)
+            .padding(.vertical, 6)
+            .background(tint.opacity(0.12), in: .capsule)
+        }
+        .buttonStyle(.plain)
     }
 }
 
