@@ -2,8 +2,10 @@ import SwiftData
 import SwiftUI
 import RunwayKit
 
-/// "Can I afford it?": the web's purchase planner (Purchase.plan) with a native feel. Protected savings are
-/// never used unless you turn that on.
+/// "Can I afford it?": the web's own check (Afford.check, a port of afford.ts). It asks whether the purchase
+/// fits in the free spending money of the pay period when the cash actually leaves (the day for debit, the
+/// statement's due date for a card), keeps cash above your cushion, and offers options with their trade-offs.
+/// Protected savings are never suggested.
 struct AffordSheet: View {
     /// Next payday, offered as a quick date.
     var payday: Day?
@@ -21,23 +23,28 @@ struct AffordSheet: View {
     @State private var when: When = .today
     @State private var pickedDate = Date.now
     @State private var payWith = ""
-    @State private var allowProtected = false
-    /// How much fits before the answer changes, for this day and account (computed off the main thread).
-    @State private var limits: PurchaseLimits?
-
-    private struct LimitsKey: Hashable {
-        let input: EngineInput
-        let day: Day
-        let payWith: String
-    }
+    @State private var check: AffordCheck?
+    /// The option being previewed, and what the answer becomes if you do it.
+    @State private var picked: AffordAction?
+    @State private var preview: AffordCheck?
 
     enum When: Hashable { case today, payday, pick }
+
+    private struct CheckKey: Hashable {
+        let input: EngineInput
+        let request: AffordRequest?
+    }
 
     private var today: Day { .today() }
 
     private var input: EngineInput {
         EngineMapping.input(today: today, accounts: accounts, rules: rules, transactions: transactions,
                             statements: statements, goals: goals, settings: settingsRows.first)
+    }
+
+    /// Same as Today: no calendars connected yet, so a small buffer is held back for plans we can't see.
+    private var context: AffordContext {
+        AffordContext(input: input, events: [], calendarIncomplete: true, nextPayday: payday)
     }
 
     private var payOptions: [AccountRecord] {
@@ -55,36 +62,30 @@ struct AffordSheet: View {
         }
     }
 
-    private var plan: PurchasePlan? {
+    private var request: AffordRequest? {
         guard amount > 0 else { return nil }
-        let request = PurchaseRequest(
-            label: label.trimmingCharacters(in: .whitespaces), amountCents: amount.cents, date: day,
-            paymentAccountId: payWith.isEmpty ? nil : payWith, allowProtected: allowProtected
-        )
-        return Purchase.plan(input, request)
+        return AffordRequest(amountCents: amount.cents, date: day, paymentAccountId: payWith.isEmpty ? nil : payWith)
     }
 
     var body: some View {
-        let result = plan
         NavigationStack {
             ScrollView {
                 VStack(spacing: 18) {
-                    amountHero(result)
+                    amountHero
                     details
-                    if let plan = result {
-                        VerdictCard(plan: plan, floorCents: input.settings.cashFloorCents, today: today, purchaseDay: day,
-                                    payName: payOptions.first { $0.id == payWith }?.name ?? "card")
+                    if let check, request != nil {
+                        VerdictHero(check: check, title: label.trimmingCharacters(in: .whitespaces))
                             .transition(.move(edge: .bottom).combined(with: .opacity))
-                        if !plan.sources.isEmpty { SourcesCard(sources: plan.sources) }
-                        // The card's timing is drawn in the verdict card, so its sentence isn't repeated here.
-                        let steps = plan.steps.filter { $0 != plan.cardNote }
-                        if !steps.isEmpty { StepsCard(steps: steps) }
+                        MoneyCard(check: check, today: today, purchaseDay: day)
+                        OptionsList(check: check, picked: picked, preview: preview) { option in
+                            pick(option)
+                        }
                     }
                 }
                 .padding(.horizontal, 16)
                 .padding(.bottom, 32)
-                .animation(.snappy, value: result?.verdict)
-                .animation(.snappy, value: result == nil)
+                .animation(.snappy, value: check?.verdict)
+                .animation(.snappy, value: check == nil)
             }
             .scrollDismissesKeyboard(.interactively)
             .scrollIndicators(.hidden)
@@ -96,14 +97,25 @@ struct AffordSheet: View {
                     Button("Done", systemImage: "checkmark") { dismiss() }
                 }
             }
-            .sensoryFeedback(Self.haptic(result?.verdict), trigger: result?.verdict)
+            .sensoryFeedback(Self.haptic(check?.verdict), trigger: check?.verdict)
         }
         .tint(Theme.brand)
-        .task(id: LimitsKey(input: input, day: day, payWith: payWith)) {
-            let input = input
-            let request = PurchaseRequest(label: "", amountCents: 0, date: day, paymentAccountId: payWith.isEmpty ? nil : payWith)
-            let result = await Task.detached(priority: .userInitiated) { Purchase.limits(input, request) }.value
-            if !Task.isCancelled { withAnimation(.smooth) { limits = result } }
+        .task(id: CheckKey(input: input, request: request)) {
+            guard let request else {
+                withAnimation(.smooth) { check = nil }
+                return
+            }
+            // A short pause so typing "1200" checks once, not four times.
+            try? await Task.sleep(for: .milliseconds(120))
+            if Task.isCancelled { return }
+            let ctx = context
+            let result = await Task.detached(priority: .userInitiated) { Afford.check(ctx, request) }.value
+            if Task.isCancelled { return }
+            withAnimation(.smooth) {
+                check = result
+                picked = nil
+                preview = nil
+            }
         }
         .onAppear {
             if payWith.isEmpty {
@@ -114,18 +126,31 @@ struct AffordSheet: View {
         .presentationBackground(Theme.background)
     }
 
-    private static func haptic(_ verdict: PurchasePlan.Verdict?) -> SensoryFeedback {
+    private func pick(_ option: AffordAction) {
+        guard let request else { return }
+        withAnimation(.snappy) {
+            if picked == option {
+                picked = nil
+                preview = nil
+            } else {
+                picked = option
+                preview = Afford.preview(context, request, option: option)
+            }
+        }
+    }
+
+    private static func haptic(_ verdict: AffordVerdict?) -> SensoryFeedback {
         switch verdict {
-        case .fits?: return .success
+        case .yes?: return .success
+        case .yesWithPlan?: return .warning
+        case .notYet?: return .error
         case nil: return .selection
-        case .fitsWithSavings?, .needsProtectedSavings?: return .warning
-        case .notCovered?: return .error
         }
     }
 
     // MARK: Amount
 
-    private func amountHero(_ plan: PurchasePlan?) -> some View {
+    private var amountHero: some View {
         VStack(spacing: 14) {
             AmountField(caption: "How much?", amount: $amount, autofocus: true)
             HStack(spacing: 8) {
@@ -149,26 +174,10 @@ struct AffordSheet: View {
                 }
             }
             .sensoryFeedback(.selection, trigger: amount)
-
-            if let limits {
-                RoomBar(limits: limits, amountCents: amount.cents, isCard: isCard) { cents in
-                    withAnimation(.snappy) { amount = Decimal(cents: cents) }
-                }
-                .transition(.opacity)
-            }
         }
         .padding(18)
-        .background { HeroGlow(tint: heroTint(plan)).clipShape(.rect(cornerRadius: 28, style: .continuous)) }
+        .background { HeroGlow(tint: VerdictHero.style(check?.verdict).tint).clipShape(.rect(cornerRadius: 28, style: .continuous)) }
         .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).strokeBorder(Theme.hairline.opacity(0.6), lineWidth: 0.5))
-    }
-
-    private var isCard: Bool {
-        accounts.first { $0.id == payWith }.map { AccountKind(rawValue: $0.kindRaw) == .creditCard } ?? false
-    }
-
-    private func heroTint(_ plan: PurchasePlan?) -> Color {
-        guard let plan else { return Theme.brand }
-        return VerdictCard.style(plan.verdict).tint
     }
 
     // MARK: Details
@@ -214,23 +223,6 @@ struct AffordSheet: View {
                 }
                 .sensoryFeedback(.selection, trigger: payWith)
             }
-
-            Divider().overlay(Theme.hairline)
-
-            Toggle(isOn: $allowProtected.animation(.snappy)) {
-                HStack(spacing: 12) {
-                    IconBadge(symbol: allowProtected ? "lock.open.fill" : "lock.fill",
-                              tint: allowProtected ? Theme.warn : .secondary, size: 34)
-                        .contentTransition(.symbolEffect(.replace))
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text("Protected savings").font(.body.weight(.semibold))
-                        Text(allowProtected ? "Can be used" : "Never touched")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                }
-            }
-            .tint(Theme.warn)
         }
         .padding(18)
         .background(Theme.surface, in: .rect(cornerRadius: 24, style: .continuous))
@@ -254,72 +246,313 @@ struct AffordSheet: View {
     }
 }
 
-/// How much room there is: green fits from cash flow, amber needs savings, red beyond. Your amount is the
-/// marker; tap a limit to use it. Numbers from the web's purchaseLimits.
-private struct RoomBar: View {
-    let limits: PurchaseLimits
-    let amountCents: Cents
-    let isCard: Bool
-    let use: (Cents) -> Void
+/// The answer, big and clear: the web's headline, and what to do.
+private struct VerdictHero: View {
+    let check: AffordCheck
+    let title: String
+
+    static func style(_ verdict: AffordVerdict?) -> (symbol: String, tint: Color) {
+        switch verdict {
+        case .yes?: ("checkmark.circle.fill", Theme.brand)
+        case .yesWithPlan?: ("arrow.triangle.branch", Theme.warn)
+        case .notYet?: ("hourglass", Theme.danger)
+        case nil: ("cart.fill", Theme.brand)
+        }
+    }
 
     var body: some View {
-        let top = Double(max(limits.withSavingsCents, limits.availableCreditCents ?? 0, amountCents, 1)) * 1.08
-        VStack(alignment: .leading, spacing: 10) {
-            GeometryReader { geo in
-                let w = geo.size.width
-                let x = { (c: Cents) in w * min(1, Double(c) / top) }
-                ZStack(alignment: .leading) {
-                    Capsule().fill(Theme.danger.opacity(0.25))
-                    Capsule().fill(Theme.warn.opacity(0.55)).frame(width: max(0, x(limits.withSavingsCents)))
-                    Capsule().fill(Theme.brand.gradient).frame(width: max(0, x(limits.fitsCents)))
-                    if amountCents > 0 {
-                        Circle()
-                            .fill(Theme.surface)
-                            .overlay(Circle().strokeBorder(marker, lineWidth: 3))
-                            .frame(width: 16, height: 16)
-                            .shadow(color: .black.opacity(0.15), radius: 3, y: 1)
-                            .offset(x: min(w - 16, max(0, x(amountCents) - 8)))
+        let style = Self.style(check.verdict)
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(spacing: 14) {
+                Image(systemName: style.symbol)
+                    .font(.system(size: 28, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .frame(width: 56, height: 56)
+                    .background(style.tint.gradient, in: .circle)
+                    .shadow(color: style.tint.opacity(0.35), radius: 10, y: 4)
+                    .contentTransition(.symbolEffect(.replace))
+                    .symbolEffect(.bounce, value: check.verdict)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(check.headline)
+                        .font(.title2.weight(.bold))
+                        .foregroundStyle(Theme.display)
+                    if !title.isEmpty {
+                        Text(title).font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
                     }
                 }
             }
-            .frame(height: 16)
-            .animation(.snappy, value: amountCents)
-
-            HStack(spacing: 8) {
-                chip(limits.fitsCents == 0 ? "Nothing spare" : "Fits \(Format.dollars(limits.fitsCents))",
-                     tint: Theme.brand, cents: limits.fitsCents)
-                if limits.withSavingsCents > limits.fitsCents {
-                    chip("With savings \(Format.dollars(limits.withSavingsCents))", tint: Theme.warn, cents: limits.withSavingsCents)
-                }
-                Spacer(minLength: 0)
-            }
-            if isCard, let credit = limits.availableCreditCents {
-                Label("\(Format.dollars(credit)) credit left", systemImage: "creditcard.fill")
-                    .font(.caption.weight(.medium))
+            VStack(alignment: .leading, spacing: 4) {
+                Text(check.action.title)
+                    .font(.headline)
+                    .foregroundStyle(Theme.display)
+                Text(check.action.detail)
+                    .font(.subheadline)
                     .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background { HeroGlow(tint: style.tint).clipShape(.rect(cornerRadius: 26, style: .continuous)) }
+        .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous).strokeBorder(style.tint.opacity(0.25), lineWidth: 1))
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("Fits up to \(Format.dollars(limits.fitsCents)), up to \(Format.dollars(limits.withSavingsCents)) with savings")
     }
+}
 
-    private var marker: Color {
-        amountCents <= limits.fitsCents ? Theme.brand : amountCents <= limits.withSavingsCents ? Theme.warn : Theme.danger
-    }
+/// Where the money comes from and when: the card bill against its max (the threshold), or this pay period's
+/// spending money; then the lowest point against your cushion.
+private struct MoneyCard: View {
+    let check: AffordCheck
+    let today: Day
+    let purchaseDay: Day
 
-    private func chip(_ text: String, tint: Color, cents: Cents) -> some View {
-        Button { if cents > 0 { use(cents) } } label: {
-            HStack(spacing: 5) {
-                Circle().fill(tint).frame(width: 7, height: 7)
-                Text(text)
-                    .font(.caption.weight(.semibold))
-                    .monospacedDigit()
-                    .foregroundStyle(Theme.display)
-                    .contentTransition(.numericText())
+    var body: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            if let card = check.card, !check.cash.beyondHorizon {
+                CardTimeline(check: check, card: card, today: today, purchaseDay: purchaseDay)
+                StatementMeter(card: card)
+            } else {
+                HStack(spacing: 10) {
+                    IconBadge(symbol: check.cash.viaCard == nil ? "banknote.fill" : "creditcard.fill", tint: Theme.outflow, size: 30)
+                    Text(cashLine)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Theme.display)
+                    Spacer()
+                }
+                SpendingMoneyMeter(room: check.room)
             }
-            .padding(.horizontal, 10)
-            .padding(.vertical, 6)
-            .background(tint.opacity(0.12), in: .capsule)
+            Divider().overlay(Theme.hairline)
+            let lows = check.lowestUsual ?? check.lowest
+            LowPointBars(before: lows.before.cents, after: lows.after.cents, afterDate: lows.after.date, floorCents: check.floorCents)
+            if let short = check.alreadyShort {
+                Label("Already \(Format.dollars(short.cents)) under your cushion on \(short.date.short) without this", systemImage: "exclamationmark.triangle.fill")
+                    .font(.caption)
+                    .foregroundStyle(Theme.warn)
+            }
+        }
+        .padding(18)
+        .background(Theme.surface, in: .rect(cornerRadius: 24, style: .continuous))
+    }
+
+    private var cashLine: String {
+        if check.cash.beyondHorizon { return "Paid on a statement after the next 90 days" }
+        return check.cash.date == today ? "Cash leaves today" : "Cash leaves \(check.cash.date.short)"
+    }
+}
+
+/// On the card → statement closes → cash leaves on the due date.
+private struct CardTimeline: View {
+    let check: AffordCheck
+    let card: AffordCheck.Card
+    let today: Day
+    let purchaseDay: Day
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 0) {
+            stop("creditcard.fill", purchaseDay, "On \(card.name)", Theme.brand)
+            connector
+            stop("doc.text.fill", card.closes, "Statement closes", Theme.warn)
+            connector
+            stop("banknote.fill", check.cash.date, "Cash leaves", Theme.outflow, strong: true)
+        }
+    }
+
+    private var connector: some View {
+        Rectangle().fill(Theme.hairline).frame(height: 2).frame(maxWidth: .infinity).padding(.top, 14)
+    }
+
+    private func stop(_ symbol: String, _ date: Day, _ caption: String, _ tint: Color, strong: Bool = false) -> some View {
+        VStack(spacing: 4) {
+            Image(systemName: symbol)
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(strong ? Color.white : tint)
+                .frame(width: 30, height: 30)
+                .background(strong ? AnyShapeStyle(tint.gradient) : AnyShapeStyle(tint.opacity(0.14)), in: .circle)
+            Text(date == today ? "Today" : date.short)
+                .font(.caption.weight(.bold))
+                .foregroundStyle(Theme.display)
+            Text(caption)
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .lineLimit(2)
+        }
+        .frame(width: 84)
+    }
+}
+
+/// The card bill: what's already headed for it, this purchase, and the max you can pay in full from cash
+/// (the web's card max). Past the max, the rest would need savings.
+private struct StatementMeter: View {
+    let card: AffordCheck.Card
+
+    var body: some View {
+        let top = Double(max(card.withCents, card.capCents, 1)) * 1.06
+        let over = card.withCents > card.capCents
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("\(card.name) bill, \(card.due.short)")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                Spacer()
+                Text(Format.dollars(card.withCents))
+                    .font(.system(.headline, design: .rounded).weight(.bold))
+                    .monospacedDigit()
+                    .foregroundStyle(over ? Theme.danger : Theme.display)
+                    .contentTransition(.numericText(value: Double(card.withCents)))
+            }
+            GeometryReader { geo in
+                let w = geo.size.width
+                let x = { (c: Cents) in w * min(1, max(0, Double(c)) / top) }
+                ZStack(alignment: .leading) {
+                    Capsule().fill(Theme.hairline.opacity(0.7))
+                    Capsule().fill((over ? Theme.danger : Theme.brand).gradient).frame(width: max(6, x(card.withCents)))
+                    Capsule().fill(Theme.display.opacity(0.25)).frame(width: max(0, x(card.usualCents)))
+                    Capsule().fill(Theme.display).frame(width: 2, height: 18).offset(x: x(card.capCents) - 1)
+                }
+            }
+            .frame(height: 12)
+            HStack(spacing: 12) {
+                legend(Theme.display.opacity(0.25), "Usual \(Format.dollars(card.usualCents))")
+                legend(over ? Theme.danger : Theme.brand, "This")
+                Spacer()
+                legend(Theme.display, "Max \(Format.dollars(card.capCents))", bar: true)
+            }
+            .font(.caption.weight(.medium))
+            .foregroundStyle(.secondary)
+        }
+        .animation(.snappy, value: card)
+    }
+
+    private func legend(_ color: Color, _ text: String, bar: Bool = false) -> some View {
+        HStack(spacing: 5) {
+            if bar { Capsule().fill(color).frame(width: 2, height: 10) } else { Circle().fill(color).frame(width: 7, height: 7) }
+            Text(text).monospacedDigit()
+        }
+    }
+}
+
+/// Spending money in the pay period when the cash leaves: before → after, and any borrowed from the next.
+private struct SpendingMoneyMeter: View {
+    let room: AffordCheck.Room
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(room.start == room.end ? "Spending money, \(room.start.short)" : "Spending money, \(room.start.short)–\(room.end.short)")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                Spacer()
+                BeforeAfter(before: room.before, after: room.after)
+            }
+            GeometryReader { geo in
+                let share = room.before > 0 ? Double(room.after) / Double(room.before) : 0
+                ZStack(alignment: .leading) {
+                    Capsule().fill(Theme.hairline.opacity(0.7))
+                    Capsule().fill(Theme.brand.opacity(0.3)).frame(width: room.before > 0 ? geo.size.width : 0)
+                    Capsule().fill(Theme.brand.gradient).frame(width: max(room.after > 0 ? 6 : 0, geo.size.width * share))
+                }
+            }
+            .frame(height: 12)
+            if room.borrowed > 0 {
+                Label("\(Format.dollars(room.borrowed)) from your next paycheck", systemImage: "arrow.uturn.backward.circle.fill")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            } else if room.shortfall > 0 {
+                Label("\(Format.dollars(room.shortfall)) more than this pay period has", systemImage: "exclamationmark.circle.fill")
+                    .font(.caption)
+                    .foregroundStyle(Theme.warn)
+            }
+        }
+        .animation(.snappy, value: room)
+    }
+}
+
+/// The ways to make it work, each with its trade-off. Tap one to see what the answer becomes.
+private struct OptionsList: View {
+    let check: AffordCheck
+    let picked: AffordAction?
+    let preview: AffordCheck?
+    let onPick: (AffordAction) -> Void
+
+    private var options: [AffordAction] {
+        check.verdict == .yes ? [] : Array(check.alternatives)
+    }
+
+    var body: some View {
+        if !options.isEmpty {
+            VStack(alignment: .leading, spacing: 12) {
+                SectionTitle(text: "Other ways")
+                VStack(spacing: 10) {
+                    ForEach(Array(options.enumerated()), id: \.offset) { _, option in
+                        row(option)
+                    }
+                }
+                Label("Protected savings are never suggested", systemImage: "lock.fill")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, 4)
+            }
+        }
+    }
+
+    static func symbol(_ kind: AffordAction.Kind) -> String {
+        switch kind {
+        case .go: "checkmark.circle.fill"
+        case .move: "arrow.left.arrow.right.circle.fill"
+        case .lean: "leaf.fill"
+        case .skipPlan: "calendar.badge.minus"
+        case .goal: "target"
+        case .cheaper: "scissors"
+        case .wait: "clock.fill"
+        case .holdOff: "pause.circle.fill"
+        }
+    }
+
+    private func row(_ option: AffordAction) -> some View {
+        let isOn = picked == option
+        return Button { onPick(option) } label: {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(alignment: .top, spacing: 12) {
+                    IconBadge(symbol: Self.symbol(option.kind), tint: Theme.brand, size: 34)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(option.title)
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Theme.display)
+                            .multilineTextAlignment(.leading)
+                        Text(option.detail)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.leading)
+                            .lineLimit(isOn ? nil : 2)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: isOn ? "chevron.up" : "chevron.down")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(.tertiary)
+                }
+                if isOn, let preview {
+                    let style = VerdictHero.style(preview.verdict)
+                    HStack(spacing: 8) {
+                        Image(systemName: style.symbol).foregroundStyle(style.tint)
+                        Text("Then: \(preview.headline)")
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(Theme.display)
+                        Spacer()
+                        Text("Low \(Format.dollars((preview.lowestUsual ?? preview.lowest).after.cents))")
+                            .font(.footnote.weight(.semibold))
+                            .monospacedDigit()
+                            .foregroundStyle(.secondary)
+                    }
+                    .padding(10)
+                    .background(style.tint.opacity(0.10), in: .rect(cornerRadius: 12, style: .continuous))
+                    .transition(.opacity.combined(with: .move(edge: .top)))
+                }
+            }
+            .padding(14)
+            .background(Theme.surface, in: .rect(cornerRadius: 20, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(isOn ? Theme.brand.opacity(0.5) : .clear, lineWidth: 1.5))
         }
         .buttonStyle(.plain)
     }
@@ -376,133 +609,6 @@ private struct PayTile: View {
     }
 }
 
-/// The answer, big and clear, with the low point before and after against your cushion.
-private struct VerdictCard: View {
-    let plan: PurchasePlan
-    let floorCents: Cents
-    let today: Day
-    let purchaseDay: Day
-    let payName: String
-
-    static func style(_ verdict: PurchasePlan.Verdict) -> (title: String, symbol: String, tint: Color) {
-        switch verdict {
-        case .fits: ("Yes, it fits", "checkmark.circle.fill", Theme.brand)
-        case .fitsWithSavings: ("Yes, with savings", "arrow.left.arrow.right.circle.fill", Theme.warn)
-        case .needsProtectedSavings: ("Only with protected savings", "lock.circle.fill", Theme.warn)
-        case .notCovered: ("Not right now", "xmark.circle.fill", Theme.danger)
-        }
-    }
-
-    var body: some View {
-        let style = Self.style(plan.verdict)
-        VStack(alignment: .leading, spacing: 16) {
-            HStack(spacing: 14) {
-                Image(systemName: style.symbol)
-                    .font(.system(size: 30, weight: .semibold))
-                    .foregroundStyle(.white)
-                    .frame(width: 56, height: 56)
-                    .background(style.tint.gradient, in: .circle)
-                    .shadow(color: style.tint.opacity(0.35), radius: 10, y: 4)
-                    .contentTransition(.symbolEffect(.replace))
-                    .symbolEffect(.bounce, value: plan.verdict)
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(style.title)
-                        .font(.title3.weight(.bold))
-                        .foregroundStyle(Theme.display)
-                    Text(plan.summary)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-            }
-
-            CashTiming(plan: plan, today: today, purchaseDay: purchaseDay, payName: payName)
-
-            LowPointBars(before: plan.baseline.lowestCents, after: plan.withPurchase.lowestCents,
-                         afterDate: plan.withPurchase.lowestDate, floorCents: floorCents)
-
-            HStack {
-                Label("Daily limit", systemImage: "calendar.day.timeline.left")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.secondary)
-                Spacer()
-                BeforeAfter(before: plan.baseline.dailyAllowanceCents, after: plan.withPurchase.dailyAllowanceCents)
-            }
-        }
-        .padding(18)
-        .background { HeroGlow(tint: style.tint).clipShape(.rect(cornerRadius: 26, style: .continuous)) }
-        .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous).strokeBorder(style.tint.opacity(0.25), lineWidth: 1))
-        .accessibilityElement(children: .combine)
-    }
-}
-
-/// When the money actually leaves your cash. Paid in cash: on the day. On a card: it lands on the
-/// statement and cash leaves on the due date (from the web's plan: cashLeavesOn, cardStatement).
-private struct CashTiming: View {
-    let plan: PurchasePlan
-    let today: Day
-    let purchaseDay: Day
-    let payName: String
-
-    var body: some View {
-        if let stmt = plan.cardStatement {
-            VStack(alignment: .leading, spacing: 10) {
-                HStack(alignment: .top, spacing: 0) {
-                    stop(symbol: "creditcard.fill", date: purchaseDay, caption: "On \(payName)", tint: Theme.brand)
-                    connector
-                    stop(symbol: "doc.text.fill", date: stmt.closingDate, caption: "Statement \(Format.dollars(stmt.balanceCents))", tint: Theme.warn)
-                    connector
-                    stop(symbol: "banknote.fill", date: stmt.dueDate, caption: "Cash leaves", tint: Theme.outflow, strong: true)
-                }
-                if let interest = stmt.monthlyInterestCents {
-                    Label("Not paid in full? About \(Format.dollars(interest))/mo interest", systemImage: "percent")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-            }
-        } else if let date = plan.cashLeavesOn {
-            HStack(spacing: 10) {
-                IconBadge(symbol: "banknote.fill", tint: Theme.outflow, size: 30)
-                Text(date == today ? "Cash leaves today" : "Cash leaves \(date.short)")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Theme.display)
-                Spacer()
-            }
-        } else {
-            Label("Paid on a statement after the next 90 days", systemImage: "creditcard.fill")
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.secondary)
-        }
-    }
-
-    private var connector: some View {
-        Rectangle()
-            .fill(Theme.hairline)
-            .frame(height: 2)
-            .frame(maxWidth: .infinity)
-            .padding(.top, 14)
-    }
-
-    private func stop(symbol: String, date: Day, caption: String, tint: Color, strong: Bool = false) -> some View {
-        VStack(spacing: 4) {
-            Image(systemName: symbol)
-                .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(strong ? Color.white : tint)
-                .frame(width: 30, height: 30)
-                .background(strong ? AnyShapeStyle(tint.gradient) : AnyShapeStyle(tint.opacity(0.14)), in: .circle)
-            Text(date.short)
-                .font(.caption.weight(.bold))
-                .foregroundStyle(Theme.display)
-            Text(caption)
-                .font(.caption2)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-                .lineLimit(2)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .frame(width: 84)
-    }
-}
 
 /// Lowest point now vs. after buying, as two bars with your cushion marked.
 private struct LowPointBars: View {
@@ -588,74 +694,3 @@ private struct BeforeAfter: View {
     }
 }
 
-/// Where the money would come from; protected funds marked with a lock.
-private struct SourcesCard: View {
-    let sources: [FundingSource]
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            SectionTitle(text: "Move from")
-            VStack(spacing: 0) {
-                ForEach(Array(sources.enumerated()), id: \.offset) { i, s in
-                    if i > 0 { RowDivider() }
-                    HStack(spacing: 12) {
-                        IconBadge(symbol: s.protected ? "lock.fill" : "banknote.fill", tint: s.protected ? Theme.warn : Theme.brand)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(s.name).font(.body.weight(.semibold)).foregroundStyle(Theme.display)
-                            Text(s.goalName.map { "\($0) · \(Format.dollars(s.availableCents)) free" } ?? "\(Format.dollars(s.availableCents)) free")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                        }
-                        Spacer()
-                        Text(Format.dollars(s.useCents))
-                            .font(.system(.headline, design: .rounded).weight(.bold))
-                            .monospacedDigit()
-                            .foregroundStyle(Theme.display)
-                    }
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 12)
-                }
-            }
-            .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
-        }
-    }
-}
-
-/// The plan as a short numbered timeline.
-private struct StepsCard: View {
-    let steps: [String]
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            SectionTitle(text: "Steps")
-            VStack(alignment: .leading, spacing: 0) {
-                ForEach(Array(steps.enumerated()), id: \.offset) { i, step in
-                    HStack(alignment: .top, spacing: 14) {
-                        VStack(spacing: 0) {
-                            Text("\(i + 1)")
-                                .font(.caption.weight(.bold))
-                                .foregroundStyle(.white)
-                                .frame(width: 26, height: 26)
-                                .background(Theme.brand.gradient, in: .circle)
-                            if i < steps.count - 1 {
-                                Rectangle()
-                                    .fill(Theme.brand.opacity(0.25))
-                                    .frame(width: 2)
-                                    .frame(minHeight: 18, maxHeight: .infinity)
-                            }
-                        }
-                        Text(step)
-                            .font(.callout)
-                            .foregroundStyle(Theme.display)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .padding(.top, 3)
-                            .padding(.bottom, i < steps.count - 1 ? 16 : 0)
-                        Spacer(minLength: 0)
-                    }
-                }
-            }
-            .padding(16)
-            .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
-        }
-    }
-}

@@ -340,8 +340,26 @@ public struct EngineInput: Codable, Sendable, Hashable {
     public var statements: [CardStatement]
     public var goals: [SavingsGoal]
     public var settings: ForecastSettings
+    /// How everyday purchases are paid: "debit", "auto" (learned from history), or a card's id. Default auto.
+    public var everydayPay: String?
+    /// Calendar plans ahead with their cost, and the card they're going on (if any).
+    public var plans: [PlanCost]?
 
-    public init(today: Day, accounts: [Account] = [], rules: [RecurringRule] = [], overrides: [OccurrenceOverride] = [], transactions: [OneTimeTransaction] = [], transfers: [Transfer] = [], statements: [CardStatement] = [], goals: [SavingsGoal] = [], settings: ForecastSettings = ForecastSettings()) {
+    public struct PlanCost: Codable, Sendable, Hashable {
+        public var date: Day
+        public var cents: Cents
+        public var paymentAccountId: String?
+
+        public init(date: Day, cents: Cents, paymentAccountId: String? = nil) {
+            self.date = date
+            self.cents = cents
+            self.paymentAccountId = paymentAccountId
+        }
+    }
+
+    public init(today: Day, accounts: [Account] = [], rules: [RecurringRule] = [], overrides: [OccurrenceOverride] = [], transactions: [OneTimeTransaction] = [], transfers: [Transfer] = [], statements: [CardStatement] = [], goals: [SavingsGoal] = [], settings: ForecastSettings = ForecastSettings(), everydayPay: String? = nil, plans: [PlanCost]? = nil) {
+        self.everydayPay = everydayPay
+        self.plans = plans
         self.today = today
         self.accounts = accounts
         self.rules = rules
@@ -505,7 +523,7 @@ public struct CardProjection: Sendable, Hashable {
     public var projectedChargesCents: Cents
 }
 
-public struct LowPoint: Sendable, Hashable {
+public struct LowPoint: Codable, Sendable, Hashable {
     public var date: Day
     public var cents: Cents
 

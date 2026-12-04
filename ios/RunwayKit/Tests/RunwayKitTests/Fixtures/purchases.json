@@ -11392,10 +11392,6 @@
     "steps": [
      "Buy on Dec 5 with Everyday Checking."
     ]
-   },
-   "limits": {
-    "fitsCents": 232700,
-    "withSavingsCents": 652700
    }
   },
   {
@@ -11445,10 +11441,6 @@
     "steps": [
      "Buy on Dec 8 with Everyday Checking."
     ]
-   },
-   "limits": {
-    "fitsCents": 320700,
-    "withSavingsCents": 740700
    }
   },
   {
@@ -11522,10 +11514,6 @@
      "Buy on Dec 23 with Everyday Checking.",
      "Rebuild with $1,400.00/month for 3 months (about $46.06 less per day of flexible spending), done by Mar 1."
     ]
-   },
-   "limits": {
-    "fitsCents": 375700,
-    "withSavingsCents": 795700
    }
   },
   {
@@ -11601,10 +11589,6 @@
      "Buy on Dec 23 with Everyday Checking.",
      "Rebuild with $2,747.50/month for 3 months (about $90.38 less per day of flexible spending), done by Mar 1."
     ]
-   },
-   "limits": {
-    "fitsCents": 375700,
-    "withSavingsCents": 795700
    }
   },
   {
@@ -11680,10 +11664,6 @@
      "Buy on Jan 2 with Everyday Checking.",
      "Rebuild with $2,300.00/month for 6 months (about $75.66 less per day of flexible spending), done by Jul 1."
     ]
-   },
-   "limits": {
-    "fitsCents": 375700,
-    "withSavingsCents": 795700
    }
   },
   {
@@ -11742,11 +11722,6 @@
      "Buy on Dec 4 with Visa Rewards.",
      "On Visa Rewards it lands on the statement closing Dec 20 and is paid in full from cash on Jan 15 (projected statement $1,535.00). If it isn't paid in full, interest is about $15.62 a month at 24.99% APR."
     ]
-   },
-   "limits": {
-    "fitsCents": 485200,
-    "withSavingsCents": 676000,
-    "availableCreditCents": 676000
    }
   },
   {
@@ -11805,11 +11780,6 @@
      "Buy on Dec 15 with Visa Rewards.",
      "On Visa Rewards it lands on the statement closing Dec 20 and is paid in full from cash on Jan 15 (projected statement $3,785.00). If it isn't paid in full, interest is about $62.48 a month at 24.99% APR."
     ]
-   },
-   "limits": {
-    "fitsCents": 485200,
-    "withSavingsCents": 676000,
-    "availableCreditCents": 676000
    }
   },
   {
@@ -11883,10 +11853,6 @@
      "Buy on Dec 5 with Everyday Checking.",
      "Even a 12-month rebuild is larger than your current daily allowance; consider spreading the purchase out."
     ]
-   },
-   "limits": {
-    "fitsCents": 0,
-    "withSavingsCents": 290700
    }
   },
   {
@@ -11960,10 +11926,6 @@
      "Buy on Dec 8 with Everyday Checking.",
      "Even a 12-month rebuild is larger than your current daily allowance; consider spreading the purchase out."
     ]
-   },
-   "limits": {
-    "fitsCents": 0,
-    "withSavingsCents": 290700
    }
   },
   {
@@ -12037,10 +11999,6 @@
      "Buy on Dec 23 with Everyday Checking.",
      "Even a 12-month rebuild is larger than your current daily allowance; consider spreading the purchase out."
     ]
-   },
-   "limits": {
-    "fitsCents": 0,
-    "withSavingsCents": 345700
    }
   },
   {
@@ -12116,10 +12074,6 @@
      "Buy on Dec 23 with Everyday Checking.",
      "Even a 12-month rebuild is larger than your current daily allowance; consider spreading the purchase out."
     ]
-   },
-   "limits": {
-    "fitsCents": 0,
-    "withSavingsCents": 345700
    }
   },
   {
@@ -12195,10 +12149,6 @@
      "Buy on Jan 2 with Everyday Checking.",
      "Even a 12-month rebuild is larger than your current daily allowance; consider spreading the purchase out."
     ]
-   },
-   "limits": {
-    "fitsCents": 0,
-    "withSavingsCents": 345700
    }
   },
   {
@@ -12281,11 +12231,6 @@
      "Even a 12-month rebuild is larger than your current daily allowance; consider spreading the purchase out.",
      "On Visa Rewards it lands on the statement closing Dec 20 and is paid in full from cash on Jan 15 (projected statement $1,535.00). If it isn't paid in full, interest is about $15.62 a month at 24.99% APR."
     ]
-   },
-   "limits": {
-    "fitsCents": 0,
-    "withSavingsCents": 455200,
-    "availableCreditCents": 676000
    }
   },
   {
@@ -12368,11 +12313,6 @@
      "Even a 12-month rebuild is larger than your current daily allowance; consider spreading the purchase out.",
      "On Visa Rewards it lands on the statement closing Dec 20 and is paid in full from cash on Jan 15 (projected statement $3,785.00). If it isn't paid in full, interest is about $62.48 a month at 24.99% APR."
     ]
-   },
-   "limits": {
-    "fitsCents": 0,
-    "withSavingsCents": 455200,
-    "availableCreditCents": 676000
    }
   },
   {
@@ -12422,10 +12362,6 @@
     "steps": [
      "Buy on Jul 4 with Everyday Checking."
     ]
-   },
-   "limits": {
-    "fitsCents": 232700,
-    "withSavingsCents": 652700
    }
   },
   {
@@ -12475,10 +12411,6 @@
     "steps": [
      "Buy on Jul 7 with Everyday Checking."
     ]
-   },
-   "limits": {
-    "fitsCents": 320700,
-    "withSavingsCents": 740700
    }
   },
   {
@@ -12552,10 +12484,6 @@
      "Buy on Jul 22 with Everyday Checking.",
      "Rebuild with $1,400.00/month for 3 months (about $46.06 less per day of flexible spending), done by Oct 1."
     ]
-   },
-   "limits": {
-    "fitsCents": 375700,
-    "withSavingsCents": 795700
    }
   },
   {
@@ -12631,10 +12559,6 @@
      "Buy on Jul 22 with Everyday Checking.",
      "Rebuild with $2,747.50/month for 3 months (about $90.38 less per day of flexible spending), done by Oct 1."
     ]
-   },
-   "limits": {
-    "fitsCents": 375700,
-    "withSavingsCents": 795700
    }
   },
   {
@@ -12710,10 +12634,6 @@
      "Buy on Aug 1 with Everyday Checking.",
      "Rebuild with $2,350.00/month for 6 months (about $77.31 less per day of flexible spending), done by Feb 1."
     ]
-   },
-   "limits": {
-    "fitsCents": 375700,
-    "withSavingsCents": 795700
    }
   },
   {
@@ -12772,11 +12692,6 @@
      "Buy on Jul 3 with Visa Rewards.",
      "On Visa Rewards it lands on the statement closing Jul 20 and is paid in full from cash on Aug 15 (projected statement $1,535.00). If it isn't paid in full, interest is about $15.62 a month at 24.99% APR."
     ]
-   },
-   "limits": {
-    "fitsCents": 485200,
-    "withSavingsCents": 676000,
-    "availableCreditCents": 676000
    }
   },
   {
@@ -12835,11 +12750,6 @@
      "Buy on Jul 14 with Visa Rewards.",
      "On Visa Rewards it lands on the statement closing Jul 20 and is paid in full from cash on Aug 15 (projected statement $3,785.00). If it isn't paid in full, interest is about $62.48 a month at 24.99% APR."
     ]
-   },
-   "limits": {
-    "fitsCents": 485200,
-    "withSavingsCents": 676000,
-    "availableCreditCents": 676000
    }
   }
  ]

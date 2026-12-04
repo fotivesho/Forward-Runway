@@ -13,7 +13,9 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { buildForecast } from "./forecast";
 import { compareScenario, type Adjustment } from "./scenario";
-import { planPurchase, purchaseLimits, type PurchaseRequest } from "./purchase";
+import { planPurchase, type PurchaseRequest } from "./purchase";
+import { checkAffordability, previewOption, type AffordContext, type AffordRequest } from "./afford";
+import { cardRoomFor } from "./card-room";
 import { computeAllowance, planDailySpending, type PlannedEvent, type PlanOptions } from "./advisor";
 import { rawOccurrences } from "./schedule";
 import type { EngineInput, Forecast, Schedule } from "./types";
@@ -347,10 +349,61 @@ describe("iOS golden fixtures", () => {
           request: req,
           horizon: 90,
           expected: planPurchase(input, req, 90),
-          limits: purchaseLimits(input, req, 90),
         }));
       });
     sync("purchases.json", { inputs, cases: out });
+  });
+
+  test("can I afford it (pay periods, card max, options)", () => {
+    // The full demo, with its calendar plans and how everyday spending is paid (they matter here).
+    const full = (today: string) => toEngineInput(demoSnapshot(today, `${today}T15:00:00.000Z`), today);
+    const withPlans = (today: string, everydayPay?: string): EngineInput => {
+      const input = full(today);
+      const card = input.accounts.find((a) => a.kind === "credit_card");
+      return {
+        ...input,
+        everydayPay: everydayPay ?? input.everydayPay,
+        plans: [
+          ...(input.plans ?? []),
+          { date: addDays(today, 4), cents: 8_000, paymentAccountId: card?.id ?? null },
+          { date: addDays(today, 9), cents: 4_000, paymentAccountId: null },
+        ],
+      };
+    };
+    const contexts: Array<{ name: string; input: EngineInput; withEvents: boolean; calendarIncomplete: boolean }> = [
+      { name: "demo", input: full("2026-12-03"), withEvents: true, calendarIncomplete: true },
+      { name: "demo-quiet", input: demoInput("2026-12-03"), withEvents: false, calendarIncomplete: false },
+      { name: "plans-debit", input: withPlans("2026-12-03", "debit"), withEvents: true, calendarIncomplete: false },
+      { name: "short", input: shortInput(), withEvents: true, calendarIncomplete: false },
+      { name: "later", input: full("2027-02-26"), withEvents: true, calendarIncomplete: true },
+    ];
+    const inputs: Record<string, { input: EngineInput; events: PlannedEvent[]; calendarIncomplete: boolean }> = {};
+    const cases = contexts.flatMap(({ name, input: raw, withEvents, calendarIncomplete }) => {
+      const input = JSON.parse(JSON.stringify(raw)) as EngineInput;
+      const events = withEvents ? eventsFor(input, input.today) : [];
+      inputs[name] = { input, events, calendarIncomplete };
+      const ctx: AffordContext = { input, events, calendarIncomplete, nextPayday: null };
+      const card = input.accounts.find((a) => a.kind === "credit_card");
+      const reqs: AffordRequest[] = [];
+      for (const amountCents of [2_500, 30_000, 120_000, 400_000, 1_500_000]) {
+        for (const days of [1, 12, 30]) {
+          reqs.push({ amountCents, date: addDays(input.today, days) });
+          if (card) reqs.push({ amountCents, date: addDays(input.today, days), paymentAccountId: card.id });
+        }
+      }
+      reqs.push({ amountCents: 25_000, date: addDays(input.today, 3), reservedCents: 25_000 });
+      reqs.push({ amountCents: 90_000, date: addDays(input.today, 5), reservedCents: 40_000 });
+      reqs.push({ amountCents: 60_000, date: addDays(input.today, 80), paymentAccountId: card?.id ?? null });
+      return reqs.map((req, i) => {
+        const check = checkAffordability(ctx, req);
+        const previews = [check.action, ...check.alternatives].map((option) => previewOption(ctx, req, option));
+        return { name: `${name} #${i}`, context: name, request: req, expected: check, previews };
+      });
+    });
+    const rooms = Object.entries(inputs).flatMap(([name, { input }]) =>
+      input.accounts.filter((a) => a.kind === "credit_card").map((a) => ({ name, accountId: a.id, expected: cardRoomFor(input, a.id) })),
+    );
+    sync("afford.json", { inputs, cases, rooms });
   });
 
   test("allocate and friendly rounding", () => {

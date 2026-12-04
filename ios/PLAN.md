@@ -54,6 +54,7 @@ Ported in v1 (matched by golden tests):
 - `advisor.ts` computeAllowance and planDailySpending: safe to spend, pay periods, today's limit, daily caps, plan advice and impacts.
 - `spending.ts` spending baseline; `money.ts` allocate and friendly rounding.
 - `scenario.ts` What-if (apply adjustments, compareScenario) and `purchase.ts` Can I afford it (verdict, funding sources, protected savings only when allowed, rebuild options, card notes, steps).
+- `afford.ts` Can I afford it, as the website asks it: free spending money in the pay period when the cash leaves (the day for debit, the due date for a card), the max card bill (`card-room.ts`), when everyday spending and plans leave cash (`everyday-cash.ts`, `avgDailyCardSpend`), options with trade-offs and their previews. Protected savings are never suggested.
 
 Known gaps (the app differs from the web until these are ported):
 - Everyday spending is a fixed amount per day; the web learns it from transactions (`patterns.ts` spendModel, `everyday-cash.ts`).
