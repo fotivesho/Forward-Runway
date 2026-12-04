@@ -90,7 +90,9 @@ struct TodayScreen: View {
             .buttonStyle(.glassProminent)
             .tint(Theme.brand)
             .padding(.top, 6)
-            .sheet(isPresented: $showingAfford) { AffordSheet() }
+            .sheet(isPresented: $showingAfford) {
+                AffordSheet(payday: a.periods.dropFirst().first(where: \.startsWithIncome)?.start)
+            }
             if a.status == .shortfall {
                 Button { showingWhy = true } label: {
                     Label("Why, and how to fix it", systemImage: "questionmark.circle.fill")
@@ -103,10 +105,9 @@ struct TodayScreen: View {
         }
         .padding(20)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(
-            LinearGradient(colors: [Theme.tone(tone(a.status)).opacity(0.12), Theme.surface], startPoint: .topLeading, endPoint: .bottomTrailing),
-            in: .rect(cornerRadius: 28, style: .continuous)
-        )
+        .background(HeroGlow(tint: Theme.tone(tone(a.status))), in: .rect(cornerRadius: 28, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).strokeBorder(Theme.hairline.opacity(0.6), lineWidth: 0.5))
+        .shadow(color: Theme.display.opacity(0.06), radius: 18, y: 8)
         .padding(.top, 4)
         .accessibilityElement(children: .combine)
     }

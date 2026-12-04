@@ -88,4 +88,14 @@ struct ForecastViewModelTests {
         r.frequencyRaw = "once"
         #expect(r.monthlyCents == 0)
     }
+
+    @Test func amountTypingKeepsAValidNumber() {
+        #expect(AmountField.sanitize("1500") == "1500")
+        #expect(AmountField.sanitize("0015") == "15")
+        #expect(AmountField.sanitize("12,5") == "12.5")
+        #expect(AmountField.sanitize("3.999") == "3.99")
+        #expect(AmountField.sanitize("1.2.3") == "1.23")
+        #expect(AmountField.sanitize(".5") == "0.5")
+        #expect(AmountField.sanitize("$1,000") == "1000")
+    }
 }
