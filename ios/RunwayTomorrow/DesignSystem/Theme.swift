@@ -34,15 +34,17 @@ enum RunwayTone {
 
 extension Color {
     /// A colour that follows light and dark mode.
-    init(light: UInt32, dark: UInt32) {
-        self.init(uiColor: UIColor { traits in
+    /// Nonisolated on purpose: SwiftUI can resolve colours on its background render thread (e.g. while
+    /// animating a mesh gradient), and a main-actor closure there crashes.
+    nonisolated init(light: UInt32, dark: UInt32) {
+        self.init(uiColor: UIColor { @Sendable traits in
             UIColor(rgb: traits.userInterfaceStyle == .dark ? dark : light)
         })
     }
 }
 
 extension UIColor {
-    convenience init(rgb: UInt32) {
+    nonisolated convenience init(rgb: UInt32) {
         self.init(
             red: CGFloat((rgb >> 16) & 0xFF) / 255,
             green: CGFloat((rgb >> 8) & 0xFF) / 255,

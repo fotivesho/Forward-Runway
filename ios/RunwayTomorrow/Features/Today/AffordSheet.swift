@@ -92,14 +92,7 @@ struct AffordSheet: View {
                     Button("Done", systemImage: "checkmark") { dismiss() }
                 }
             }
-            .sensoryFeedback(trigger: result?.verdict) { _, new in
-                switch new {
-                case .fits?: return .success
-                case .fitsWithSavings?, .needsProtectedSavings?: return .warning
-                case .notCovered?: return .error
-                case nil: return nil
-                }
-            }
+            .sensoryFeedback(Self.haptic(result?.verdict), trigger: result?.verdict)
         }
         .tint(Theme.brand)
         .onAppear {
@@ -109,6 +102,15 @@ struct AffordSheet: View {
         }
         .presentationDragIndicator(.visible)
         .presentationBackground(Theme.background)
+    }
+
+    private static func haptic(_ verdict: PurchasePlan.Verdict?) -> SensoryFeedback {
+        switch verdict {
+        case .fits?: return .success
+        case nil: return .selection
+        case .fitsWithSavings?, .needsProtectedSavings?: return .warning
+        case .notCovered?: return .error
+        }
     }
 
     // MARK: Amount
@@ -228,11 +230,17 @@ struct AffordSheet: View {
     }
 }
 
-/// One account or card to pay with: icon, name, balance.
+/// One account or card to pay with: icon, name, and what kind it is with its balance.
 private struct PayTile: View {
     let account: AccountRecord
     let isOn: Bool
     let action: () -> Void
+
+    private func caption(_ kind: AccountKind) -> String {
+        guard let cents = account.balanceCents else { return ItemStyle.name(account: kind) }
+        if kind == .creditCard { return "Credit · \(Format.dollars(cents)) owed" }
+        return "\(ItemStyle.name(account: kind)) · \(Format.dollars(cents))"
+    }
 
     var body: some View {
         let kind = AccountKind(rawValue: account.kindRaw) ?? .checking
@@ -255,7 +263,7 @@ private struct PayTile: View {
                     Text(account.name)
                         .font(.subheadline.weight(.semibold))
                         .lineLimit(1)
-                    Text(account.balanceCents.map { kind == .creditCard ? "\(Format.dollars($0)) owed" : Format.dollars($0) } ?? ItemStyle.name(account: kind))
+                    Text(caption(kind))
                         .font(.caption)
                         .monospacedDigit()
                         .opacity(0.75)
@@ -263,7 +271,7 @@ private struct PayTile: View {
                 }
             }
             .foregroundStyle(isOn ? Color.white : Theme.display)
-            .frame(width: 132, alignment: .leading)
+            .frame(width: 150, alignment: .leading)
             .padding(12)
             .background(isOn ? AnyShapeStyle(Theme.brand.gradient) : AnyShapeStyle(Theme.background), in: .rect(cornerRadius: 18, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(isOn ? Color.clear : Theme.hairline, lineWidth: 1))
