@@ -29,7 +29,7 @@ struct RunwayHeadline: View {
 
         HStack(alignment: .firstTextBaseline, spacing: 6) {
             Text(daysText(s))
-                .font(.system(size: 64, weight: .bold, design: .rounded))
+                .font(.system(size: 64, weight: .bold, design: .serif))
                 .monospacedDigit()
                 .contentTransition(.numericText(value: Double(s.daysAboveFloor ?? s.horizonDays)))
                 .foregroundStyle(Theme.display)
@@ -82,7 +82,7 @@ struct RunwayHeadline: View {
             .foregroundStyle(.secondary)
 
         Text(Format.dollars(p.cents))
-            .font(.system(size: 64, weight: .bold, design: .rounded))
+            .font(.system(size: 64, weight: .bold, design: .serif))
             .monospacedDigit()
             .contentTransition(.numericText(value: p.dollars))
             .foregroundStyle(p.cents < model.floorCents ? Theme.danger : Theme.display)

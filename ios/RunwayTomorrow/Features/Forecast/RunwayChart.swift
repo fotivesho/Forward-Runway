@@ -194,7 +194,7 @@ private struct ScrubCallout: View {
                 ForEach(point.items.prefix(2)) { item in
                     HStack(spacing: 5) {
                         Image(systemName: item.symbolName)
-                            .foregroundStyle(item.tint)
+                            .foregroundStyle(item.glyph.tint)
                         Text(Format.signedDollars(item.cashEffectCents))
                             .monospacedDigit()
                     }

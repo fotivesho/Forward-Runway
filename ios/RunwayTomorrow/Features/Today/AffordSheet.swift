@@ -396,7 +396,7 @@ private struct StatementMeter: View {
                     .foregroundStyle(.secondary)
                 Spacer()
                 Text(Format.dollars(card.withCents))
-                    .font(.system(.headline, design: .rounded).weight(.bold))
+                    .font(.system(.headline, design: .serif).weight(.bold))
                     .monospacedDigit()
                     .foregroundStyle(over ? Theme.danger : Theme.display)
                     .contentTransition(.numericText(value: Double(card.withCents)))
@@ -665,7 +665,7 @@ private struct LowPointBars: View {
             }
             .frame(height: 12)
             Text(Format.dollars(cents))
-                .font(.system(.subheadline, design: .rounded).weight(.bold))
+                .font(.system(.subheadline, design: .serif).weight(.bold))
                 .monospacedDigit()
                 .foregroundStyle(cents < 0 ? Theme.danger : Theme.display)
                 .contentTransition(.numericText(value: Double(cents)))
@@ -685,7 +685,7 @@ private struct BeforeAfter: View {
                 Image(systemName: "arrow.right").font(.caption2.weight(.bold)).foregroundStyle(.tertiary)
             }
             Text(Format.dollars(after))
-                .font(.system(.headline, design: .rounded).weight(.bold))
+                .font(.system(.headline, design: .serif).weight(.bold))
                 .foregroundStyle(after == 0 ? Theme.danger : Theme.display)
                 .contentTransition(.numericText(value: Double(after)))
         }

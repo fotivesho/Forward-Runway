@@ -73,7 +73,7 @@ struct TodayScreen: View {
                 StatusPill(status: a.status)
             }
             Text(Format.dollars(plan.todayCap.capCents))
-                .font(.system(size: 76, weight: .bold, design: .rounded))
+                .font(.system(size: 76, weight: .bold, design: .serif))
                 .monospacedDigit()
                 .foregroundStyle(a.status == .shortfall ? Theme.danger : Theme.display)
                 .contentTransition(.numericText(value: Double(plan.todayCap.capCents)))
@@ -232,7 +232,7 @@ private struct DayCapsStrip: View {
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(isToday ? Color.white.opacity(0.85) : .secondary)
             Text(Format.dollars(d.capCents))
-                .font(.system(.headline, design: .rounded).weight(.bold))
+                .font(.system(.headline, design: .serif).weight(.bold))
                 .monospacedDigit()
                 .foregroundStyle(isToday ? Color.white : Theme.display)
             Text(d.date.short)

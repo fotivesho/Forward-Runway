@@ -54,7 +54,7 @@ struct ForecastScreen: View {
                 }
             }
             .background(Theme.background.ignoresSafeArea())
-            .navigationTitle("Forecast")
+            .navigationTitle("Plan")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     ForecastOptionsMenu(settings: settings, hasSample: hasSample) { confirmingFreshStart = true }

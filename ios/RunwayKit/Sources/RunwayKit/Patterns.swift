@@ -72,7 +72,6 @@ public enum Patterns {
         case .semimonthly: return rule.amountCents * 2
         case .monthly: return rule.amountCents
         case .once: return 0
-        default: return nil
         }
     }
 

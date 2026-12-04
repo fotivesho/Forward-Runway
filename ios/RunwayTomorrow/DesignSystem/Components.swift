@@ -1,19 +1,14 @@
 import SwiftUI
 import RunwayKit
 
-/// A tinted SF Symbol in a soft circle: the leading mark on every row.
+/// A tinted SF Symbol in a soft rounded square, the same shape as every row's `Glyph`.
 struct IconBadge: View {
     let symbol: String
     let tint: Color
     var size: CGFloat = 38
 
     var body: some View {
-        Image(systemName: symbol)
-            .font(.system(size: size * 0.42, weight: .semibold))
-            .foregroundStyle(tint)
-            .frame(width: size, height: size)
-            .background(tint.opacity(0.14), in: .circle)
-            .accessibilityHidden(true)
+        Glyph(style: GlyphStyle(symbol: symbol, tint: tint), size: size)
     }
 }
 
@@ -118,10 +113,10 @@ struct AmountField: View {
                 .foregroundStyle(.secondary)
             HStack(alignment: .firstTextBaseline, spacing: 2) {
                 Text("$")
-                    .font(.system(size: 34, weight: .semibold, design: .rounded))
+                    .font(.system(size: 34, weight: .semibold, design: .serif))
                     .foregroundStyle(.secondary)
                 TextField("0", text: $text)
-                    .font(.system(size: 56, weight: .bold, design: .rounded))
+                    .font(.system(size: 56, weight: .bold, design: .serif))
                     .monospacedDigit()
                     .foregroundStyle(tint)
                     .keyboardType(.decimalPad)

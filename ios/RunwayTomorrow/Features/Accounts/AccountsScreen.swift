@@ -58,7 +58,7 @@ struct AccountsScreen: View {
                 .tracking(0.6)
                 .foregroundStyle(Theme.brand)
             Text(Format.dollars(spendableCents))
-                .font(.system(size: 52, weight: .bold, design: .rounded))
+                .font(.system(size: 52, weight: .bold, design: .serif))
                 .monospacedDigit()
                 .foregroundStyle(Theme.display)
                 .contentTransition(.numericText(value: Double(spendableCents)))
@@ -90,7 +90,7 @@ struct AccountsScreen: View {
     private func row(_ a: AccountRecord) -> some View {
         let k = kind(a)
         return HStack(spacing: 12) {
-            IconBadge(symbol: ItemStyle.symbol(account: k), tint: k.isLiability ? Theme.outflow : Theme.brand)
+            Glyph(style: CategoryStyle.of(account: k))
             VStack(alignment: .leading, spacing: 2) {
                 Text(a.name)
                     .font(.body.weight(.semibold))

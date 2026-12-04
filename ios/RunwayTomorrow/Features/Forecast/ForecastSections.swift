@@ -34,7 +34,7 @@ struct StatTiles: View {
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(.secondary)
             Text(value)
-                .font(.system(.title3, design: .rounded).weight(.bold))
+                .font(.system(.title3, design: .serif).weight(.bold))
                 .monospacedDigit()
                 .foregroundStyle(tint ?? Theme.display)
                 .contentTransition(.numericText())
@@ -113,11 +113,7 @@ struct ComingUpList: View {
 
     private func row(_ item: ForecastItem) -> some View {
         HStack(spacing: 12) {
-            Image(systemName: item.symbolName)
-                .font(.system(size: 16, weight: .semibold))
-                .foregroundStyle(item.tint)
-                .frame(width: 38, height: 38)
-                .background(item.tint.opacity(0.14), in: .circle)
+            Glyph(style: item.glyph)
             VStack(alignment: .leading, spacing: 2) {
                 Text(item.label)
                     .font(.body.weight(.semibold))

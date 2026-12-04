@@ -62,7 +62,7 @@ struct BillsScreen: View {
             }
             .scrollIndicators(.hidden)
             .background(Theme.background.ignoresSafeArea())
-            .navigationTitle("Bills & pay")
+            .navigationTitle("Money")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Menu {
@@ -111,7 +111,7 @@ struct BillsScreen: View {
     private func oneOffRow(_ t: TransactionRecord) -> some View {
         let isIn = t.directionRaw == TxnDirection.inflow.rawValue
         return HStack(spacing: 12) {
-            IconBadge(symbol: isIn ? "gift.fill" : "bag.fill", tint: isIn ? Theme.inflow : Theme.outflow)
+            Glyph(style: CategoryStyle.of(t.category) ?? (isIn ? CategoryStyle.income : CategoryStyle.other))
             VStack(alignment: .leading, spacing: 2) {
                 Text(t.title)
                     .font(.body.weight(.semibold))
@@ -141,7 +141,7 @@ struct BillsScreen: View {
         let kind = RuleKind(rawValue: r.kindRaw) ?? .bill
         let isIncome = kind == .income
         return HStack(spacing: 12) {
-            IconBadge(symbol: ItemStyle.symbol(kind: ItemKind(kind), category: r.category), tint: isIncome ? Theme.inflow : Theme.outflow)
+            Glyph(style: CategoryStyle.of(kind: ItemKind(kind), category: r.category))
             VStack(alignment: .leading, spacing: 2) {
                 Text(r.name)
                     .font(.body.weight(.semibold))
@@ -199,7 +199,7 @@ private struct MonthlyBalanceCard: View {
                         .tracking(0.6)
                         .foregroundStyle(left >= 0 ? Theme.brand : Theme.danger)
                     Text(Format.signedDollars(left))
-                        .font(.system(size: 40, weight: .bold, design: .rounded))
+                        .font(.system(size: 40, weight: .bold, design: .serif))
                         .monospacedDigit()
                         .foregroundStyle(left >= 0 ? Theme.display : Theme.danger)
                         .contentTransition(.numericText(value: Double(left)))

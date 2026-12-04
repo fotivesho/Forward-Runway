@@ -44,6 +44,11 @@ extension Color {
 }
 
 extension UIColor {
+    /// Follows light and dark mode; safe to resolve on any thread (see `Color(light:dark:)`).
+    nonisolated static func dynamic(light: UInt32, dark: UInt32) -> UIColor {
+        UIColor { @Sendable traits in UIColor(rgb: traits.userInterfaceStyle == .dark ? dark : light) }
+    }
+
     nonisolated convenience init(rgb: UInt32) {
         self.init(
             red: CGFloat((rgb >> 16) & 0xFF) / 255,
