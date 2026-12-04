@@ -11388,6 +11388,7 @@
     ],
     "protectedAvailableCents": 960000,
     "rebuild": [],
+    "cashLeavesOn": "2026-12-05",
     "steps": [
      "Buy on Dec 5 with Everyday Checking."
     ]
@@ -11436,6 +11437,7 @@
     ],
     "protectedAvailableCents": 960000,
     "rebuild": [],
+    "cashLeavesOn": "2026-12-08",
     "steps": [
      "Buy on Dec 8 with Everyday Checking."
     ]
@@ -11506,6 +11508,7 @@
       "feasible": true
      }
     ],
+    "cashLeavesOn": "2026-12-23",
     "steps": [
      "Move $4,200.00 from Emergency Savings to checking by Dec 23.",
      "Buy on Dec 23 with Everyday Checking.",
@@ -11579,6 +11582,7 @@
       "feasible": true
      }
     ],
+    "cashLeavesOn": "2026-12-23",
     "steps": [
      "Move $4,200.00 from Emergency Savings to checking by Dec 23.",
      "Move $4,042.50 from Wedding Fund to checking by Dec 23.",
@@ -11653,6 +11657,7 @@
       "feasible": true
      }
     ],
+    "cashLeavesOn": "2027-01-02",
     "steps": [
      "Move $4,200.00 from Emergency Savings to checking by Jan 2.",
      "Move $9,600.00 from Wedding Fund to checking by Jan 2.",
@@ -11706,6 +11711,13 @@
     "protectedAvailableCents": 960000,
     "rebuild": [],
     "cardNote": "On Visa Rewards it lands on the statement closing Dec 20 and is paid in full from cash on Jan 15 (projected statement $1,535.00). If it isn't paid in full, interest is about $15.62 a month at 24.99% APR.",
+    "cashLeavesOn": "2027-01-15",
+    "cardStatement": {
+     "closingDate": "2026-12-20",
+     "dueDate": "2027-01-15",
+     "balanceCents": 153500,
+     "monthlyInterestCents": 1562
+    },
     "steps": [
      "Buy on Dec 4 with Visa Rewards.",
      "On Visa Rewards it lands on the statement closing Dec 20 and is paid in full from cash on Jan 15 (projected statement $1,535.00). If it isn't paid in full, interest is about $15.62 a month at 24.99% APR."
@@ -11757,6 +11769,13 @@
     "protectedAvailableCents": 960000,
     "rebuild": [],
     "cardNote": "On Visa Rewards it lands on the statement closing Dec 20 and is paid in full from cash on Jan 15 (projected statement $3,785.00). If it isn't paid in full, interest is about $62.48 a month at 24.99% APR.",
+    "cashLeavesOn": "2027-01-15",
+    "cardStatement": {
+     "closingDate": "2026-12-20",
+     "dueDate": "2027-01-15",
+     "balanceCents": 378500,
+     "monthlyInterestCents": 6248
+    },
     "steps": [
      "Buy on Dec 15 with Visa Rewards.",
      "On Visa Rewards it lands on the statement closing Dec 20 and is paid in full from cash on Jan 15 (projected statement $3,785.00). If it isn't paid in full, interest is about $62.48 a month at 24.99% APR."
@@ -11828,6 +11847,7 @@
       "feasible": false
      }
     ],
+    "cashLeavesOn": "2026-12-05",
     "steps": [
      "Move $1,391.50 from Emergency Savings to checking by Dec 5.",
      "Buy on Dec 5 with Everyday Checking.",
@@ -11900,6 +11920,7 @@
       "feasible": false
      }
     ],
+    "cashLeavesOn": "2026-12-08",
     "steps": [
      "Move $3,692.50 from Emergency Savings to checking by Dec 8.",
      "Buy on Dec 8 with Everyday Checking.",
@@ -11972,6 +11993,7 @@
       "feasible": false
      }
     ],
+    "cashLeavesOn": "2026-12-23",
     "steps": [
      "Move $4,200.00 from Emergency Savings to checking by Dec 15.",
      "Buy on Dec 23 with Everyday Checking.",
@@ -12045,6 +12067,7 @@
       "feasible": false
      }
     ],
+    "cashLeavesOn": "2026-12-23",
     "steps": [
      "Move $4,200.00 from Emergency Savings to checking by Dec 15.",
      "Move $8,542.50 from Wedding Fund to checking by Dec 15.",
@@ -12119,6 +12142,7 @@
       "feasible": false
      }
     ],
+    "cashLeavesOn": "2027-01-02",
     "steps": [
      "Move $4,200.00 from Emergency Savings to checking by Dec 15.",
      "Move $9,600.00 from Wedding Fund to checking by Dec 15.",
@@ -12194,6 +12218,13 @@
      }
     ],
     "cardNote": "On Visa Rewards it lands on the statement closing Dec 20 and is paid in full from cash on Jan 15 (projected statement $1,535.00). If it isn't paid in full, interest is about $15.62 a month at 24.99% APR.",
+    "cashLeavesOn": "2027-01-15",
+    "cardStatement": {
+     "closingDate": "2026-12-20",
+     "dueDate": "2027-01-15",
+     "balanceCents": 153500,
+     "monthlyInterestCents": 1562
+    },
     "steps": [
      "Move $1,292.50 from Emergency Savings to checking by Dec 4.",
      "Buy on Dec 4 with Visa Rewards.",
@@ -12269,6 +12300,13 @@
      }
     ],
     "cardNote": "On Visa Rewards it lands on the statement closing Dec 20 and is paid in full from cash on Jan 15 (projected statement $3,785.00). If it isn't paid in full, interest is about $62.48 a month at 24.99% APR.",
+    "cashLeavesOn": "2027-01-15",
+    "cardStatement": {
+     "closingDate": "2026-12-20",
+     "dueDate": "2027-01-15",
+     "balanceCents": 378500,
+     "monthlyInterestCents": 6248
+    },
     "steps": [
      "Move $2,647.50 from Emergency Savings to checking by Dec 15.",
      "Buy on Dec 15 with Visa Rewards.",
@@ -12320,6 +12358,7 @@
     ],
     "protectedAvailableCents": 990000,
     "rebuild": [],
+    "cashLeavesOn": "2027-07-04",
     "steps": [
      "Buy on Jul 4 with Everyday Checking."
     ]
@@ -12368,6 +12407,7 @@
     ],
     "protectedAvailableCents": 990000,
     "rebuild": [],
+    "cashLeavesOn": "2027-07-07",
     "steps": [
      "Buy on Jul 7 with Everyday Checking."
     ]
@@ -12438,6 +12478,7 @@
       "feasible": true
      }
     ],
+    "cashLeavesOn": "2027-07-22",
     "steps": [
      "Move $4,200.00 from Emergency Savings to checking by Jul 22.",
      "Buy on Jul 22 with Everyday Checking.",
@@ -12511,6 +12552,7 @@
       "feasible": true
      }
     ],
+    "cashLeavesOn": "2027-07-22",
     "steps": [
      "Move $4,200.00 from Emergency Savings to checking by Jul 22.",
      "Move $4,042.50 from Wedding Fund to checking by Jul 22.",
@@ -12585,6 +12627,7 @@
       "feasible": true
      }
     ],
+    "cashLeavesOn": "2027-08-01",
     "steps": [
      "Move $4,200.00 from Emergency Savings to checking by Aug 1.",
      "Move $9,900.00 from Wedding Fund to checking by Aug 1.",
@@ -12638,6 +12681,13 @@
     "protectedAvailableCents": 990000,
     "rebuild": [],
     "cardNote": "On Visa Rewards it lands on the statement closing Jul 20 and is paid in full from cash on Aug 15 (projected statement $1,535.00). If it isn't paid in full, interest is about $15.62 a month at 24.99% APR.",
+    "cashLeavesOn": "2027-08-15",
+    "cardStatement": {
+     "closingDate": "2027-07-20",
+     "dueDate": "2027-08-15",
+     "balanceCents": 153500,
+     "monthlyInterestCents": 1562
+    },
     "steps": [
      "Buy on Jul 3 with Visa Rewards.",
      "On Visa Rewards it lands on the statement closing Jul 20 and is paid in full from cash on Aug 15 (projected statement $1,535.00). If it isn't paid in full, interest is about $15.62 a month at 24.99% APR."
@@ -12689,6 +12739,13 @@
     "protectedAvailableCents": 990000,
     "rebuild": [],
     "cardNote": "On Visa Rewards it lands on the statement closing Jul 20 and is paid in full from cash on Aug 15 (projected statement $3,785.00). If it isn't paid in full, interest is about $62.48 a month at 24.99% APR.",
+    "cashLeavesOn": "2027-08-15",
+    "cardStatement": {
+     "closingDate": "2027-07-20",
+     "dueDate": "2027-08-15",
+     "balanceCents": 378500,
+     "monthlyInterestCents": 6248
+    },
     "steps": [
      "Buy on Jul 14 with Visa Rewards.",
      "On Visa Rewards it lands on the statement closing Jul 20 and is paid in full from cash on Aug 15 (projected statement $3,785.00). If it isn't paid in full, interest is about $62.48 a month at 24.99% APR."

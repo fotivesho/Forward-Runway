@@ -64,7 +64,19 @@ public struct PurchasePlan: Codable, Sendable, Hashable {
     public var protectedAvailableCents: Cents
     public var rebuild: [RebuildOption]
     public var cardNote: String?
+    /// When the money actually leaves cash: the purchase day for cash, the statement's due date on a card
+    /// (nil if that's after the forecast window).
+    public var cashLeavesOn: Day?
+    /// On a card: the statement it lands on, and the interest if it isn't paid in full.
+    public var cardStatement: CardStatementInfo?
     public var steps: [String]
+
+    public struct CardStatementInfo: Codable, Sendable, Hashable {
+        public var closingDate: Day
+        public var dueDate: Day
+        public var balanceCents: Cents
+        public var monthlyInterestCents: Cents?
+    }
 }
 
 public enum Purchase {
@@ -96,6 +108,8 @@ public enum Purchase {
         let payId = req.paymentAccountId ?? ForecastEngine.primaryCashAccount(input.accounts)?.id
         let payAcct = input.accounts.first { $0.id == payId }
         var cardNote: String?
+        var cardStatement: PurchasePlan.CardStatementInfo?
+        var cashLeavesOn: Day? = req.date
         if let payAcct, payAcct.kind == .creditCard {
             let card = withP.cards.first { $0.accountId == payAcct.id }
             if let stmt = card?.statements.first(where: { $0.closingDate >= req.date }) {
@@ -103,8 +117,12 @@ public enum Purchase {
             } else {
                 cardNote = "On \(payAcct.name) it's paid on a statement after this forecast window — extend the horizon to see it."
             }
+            let stmt = card?.statements.first(where: { $0.closingDate >= req.date })
+            cashLeavesOn = stmt?.dueDate
+            if let stmt { cardStatement = .init(closingDate: stmt.closingDate, dueDate: stmt.dueDate, balanceCents: stmt.balanceCents) }
             if let apr = payAcct.aprBps, apr != 0 {
                 let monthly = ForecastEngine.jsRound(Double(req.amountCents * apr) / 10_000 / 12)
+                if cardStatement != nil { cardStatement!.monthlyInterestCents = monthly }
                 cardNote! += " If it isn't paid in full, interest is about \(Money.format(monthly)) a month at \(String(format: "%.2f", Double(apr) / 100))% APR."
             }
         }
@@ -200,7 +218,7 @@ public enum Purchase {
             baseline: .init(lowestCents: base.lowest.cents, lowestDate: base.lowest.date, dailyAllowanceCents: baseAllowance.current.dailyRateCents),
             withPurchase: .init(lowestCents: withP.lowest.cents, lowestDate: withP.lowest.date, dailyAllowanceCents: withAllowance.current.dailyRateCents),
             shortfallCents: need, transferDate: transferDate, sources: sources, protectedAvailableCents: protectedAvailable,
-            rebuild: rebuild, cardNote: cardNote, steps: steps
+            rebuild: rebuild, cardNote: cardNote, cashLeavesOn: cashLeavesOn, cardStatement: cardStatement, steps: steps
         )
     }
 

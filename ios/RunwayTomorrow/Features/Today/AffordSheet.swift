@@ -64,17 +64,13 @@ struct AffordSheet: View {
                     amountHero(result)
                     details
                     if let plan = result {
-                        VerdictCard(plan: plan, floorCents: input.settings.cashFloorCents)
+                        VerdictCard(plan: plan, floorCents: input.settings.cashFloorCents, today: today, purchaseDay: day,
+                                    payName: payOptions.first { $0.id == payWith }?.name ?? "card")
                             .transition(.move(edge: .bottom).combined(with: .opacity))
                         if !plan.sources.isEmpty { SourcesCard(sources: plan.sources) }
-                        if !plan.steps.isEmpty { StepsCard(steps: plan.steps) }
-                        if let note = plan.cardNote {
-                            Label(note, systemImage: "creditcard.fill")
-                                .font(.footnote)
-                                .foregroundStyle(.secondary)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .padding(.horizontal, 6)
-                        }
+                        // The card's timing is drawn in the verdict card, so its sentence isn't repeated here.
+                        let steps = plan.steps.filter { $0 != plan.cardNote }
+                        if !steps.isEmpty { StepsCard(steps: steps) }
                     }
                 }
                 .padding(.horizontal, 16)
@@ -164,7 +160,14 @@ struct AffordSheet: View {
             Divider().overlay(Theme.hairline)
 
             VStack(alignment: .leading, spacing: 10) {
-                fieldTitle("When", symbol: "calendar")
+                HStack {
+                    fieldTitle("When", symbol: "calendar")
+                    Spacer()
+                    Text(day == today ? "Today" : day.date().formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day()))
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(Theme.brand)
+                        .contentTransition(.numericText())
+                }
                 ChoiceChips(choices: whenChoices, selection: $when.animation(.snappy))
                 if when == .pick {
                     DatePicker("Date", selection: $pickedDate, in: Date.now..., displayedComponents: .date)
@@ -177,17 +180,13 @@ struct AffordSheet: View {
 
             VStack(alignment: .leading, spacing: 10) {
                 fieldTitle("Pay with", symbol: "wallet.bifold.fill")
-                ScrollView(.horizontal) {
-                    HStack(spacing: 10) {
-                        ForEach(payOptions) { account in
-                            PayTile(account: account, isOn: payWith == account.id) {
-                                withAnimation(.snappy) { payWith = account.id }
-                            }
+                LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
+                    ForEach(payOptions) { account in
+                        PayTile(account: account, isOn: payWith == account.id) {
+                            withAnimation(.snappy) { payWith = account.id }
                         }
                     }
-                    .padding(.vertical, 2)
                 }
-                .scrollIndicators(.hidden)
                 .sensoryFeedback(.selection, trigger: payWith)
             }
 
@@ -215,9 +214,9 @@ struct AffordSheet: View {
     private var whenChoices: [Choice<When>] {
         var choices = [Choice(value: When.today, label: "Today", symbol: "sun.max.fill")]
         if let payday, payday > today {
-            choices.append(Choice(value: .payday, label: "Payday · \(payday.short)", symbol: "arrow.down.circle.fill"))
+            choices.append(Choice(value: .payday, label: "Payday", symbol: "arrow.down.circle.fill"))
         }
-        choices.append(Choice(value: .pick, label: when == .pick ? day.short : "Pick a day", symbol: "calendar"))
+        choices.append(Choice(value: .pick, label: "Pick", symbol: "calendar"))
         return choices
     }
 
@@ -271,7 +270,7 @@ private struct PayTile: View {
                 }
             }
             .foregroundStyle(isOn ? Color.white : Theme.display)
-            .frame(width: 150, alignment: .leading)
+            .frame(maxWidth: .infinity, alignment: .leading)
             .padding(12)
             .background(isOn ? AnyShapeStyle(Theme.brand.gradient) : AnyShapeStyle(Theme.background), in: .rect(cornerRadius: 18, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(isOn ? Color.clear : Theme.hairline, lineWidth: 1))
@@ -285,6 +284,9 @@ private struct PayTile: View {
 private struct VerdictCard: View {
     let plan: PurchasePlan
     let floorCents: Cents
+    let today: Day
+    let purchaseDay: Day
+    let payName: String
 
     static func style(_ verdict: PurchasePlan.Verdict) -> (title: String, symbol: String, tint: Color) {
         switch verdict {
@@ -318,6 +320,8 @@ private struct VerdictCard: View {
                 }
             }
 
+            CashTiming(plan: plan, today: today, purchaseDay: purchaseDay, payName: payName)
+
             LowPointBars(before: plan.baseline.lowestCents, after: plan.withPurchase.lowestCents,
                          afterDate: plan.withPurchase.lowestDate, floorCents: floorCents)
 
@@ -333,6 +337,74 @@ private struct VerdictCard: View {
         .background { HeroGlow(tint: style.tint).clipShape(.rect(cornerRadius: 26, style: .continuous)) }
         .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous).strokeBorder(style.tint.opacity(0.25), lineWidth: 1))
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// When the money actually leaves your cash. Paid in cash: on the day. On a card: it lands on the
+/// statement and cash leaves on the due date (from the web's plan: cashLeavesOn, cardStatement).
+private struct CashTiming: View {
+    let plan: PurchasePlan
+    let today: Day
+    let purchaseDay: Day
+    let payName: String
+
+    var body: some View {
+        if let stmt = plan.cardStatement {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(alignment: .top, spacing: 0) {
+                    stop(symbol: "creditcard.fill", date: purchaseDay, caption: "On \(payName)", tint: Theme.brand)
+                    connector
+                    stop(symbol: "doc.text.fill", date: stmt.closingDate, caption: "Statement \(Format.dollars(stmt.balanceCents))", tint: Theme.warn)
+                    connector
+                    stop(symbol: "banknote.fill", date: stmt.dueDate, caption: "Cash leaves", tint: Theme.outflow, strong: true)
+                }
+                if let interest = stmt.monthlyInterestCents {
+                    Label("Not paid in full? About \(Format.dollars(interest))/mo interest", systemImage: "percent")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+        } else if let date = plan.cashLeavesOn {
+            HStack(spacing: 10) {
+                IconBadge(symbol: "banknote.fill", tint: Theme.outflow, size: 30)
+                Text(date == today ? "Cash leaves today" : "Cash leaves \(date.short)")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Theme.display)
+                Spacer()
+            }
+        } else {
+            Label("Paid on a statement after the next 90 days", systemImage: "creditcard.fill")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    private var connector: some View {
+        Rectangle()
+            .fill(Theme.hairline)
+            .frame(height: 2)
+            .frame(maxWidth: .infinity)
+            .padding(.top, 14)
+    }
+
+    private func stop(symbol: String, date: Day, caption: String, tint: Color, strong: Bool = false) -> some View {
+        VStack(spacing: 4) {
+            Image(systemName: symbol)
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(strong ? Color.white : tint)
+                .frame(width: 30, height: 30)
+                .background(strong ? AnyShapeStyle(tint.gradient) : AnyShapeStyle(tint.opacity(0.14)), in: .circle)
+            Text(date.short)
+                .font(.caption.weight(.bold))
+                .foregroundStyle(Theme.display)
+            Text(caption)
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .lineLimit(2)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(width: 84)
     }
 }
 

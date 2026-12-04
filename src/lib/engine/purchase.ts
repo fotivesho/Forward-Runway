@@ -44,6 +44,10 @@ export interface PurchasePlan {
   protectedAvailableCents: Cents;
   rebuild: RebuildOption[];
   cardNote?: string;
+  /** When the money actually leaves cash: the purchase day for cash, the statement's due date on a card (null if that's after the forecast window). */
+  cashLeavesOn: ISODate | null;
+  /** On a card: the statement it lands on, and the interest if it isn't paid in full. */
+  cardStatement?: { closingDate: ISODate; dueDate: ISODate; balanceCents: Cents; monthlyInterestCents?: Cents };
   steps: string[];
 }
 
@@ -84,14 +88,19 @@ export function planPurchase(input: EngineInput, req: PurchaseRequest, horizonDa
   const steps: string[] = [];
   const payAcct = input.accounts.find((a) => a.id === (req.paymentAccountId ?? primaryCashAccount(input.accounts)?.id));
   let cardNote: string | undefined;
+  let cardStatement: PurchasePlan["cardStatement"];
+  let cashLeavesOn: ISODate | null = req.date;
   if (payAcct?.kind === "credit_card") {
     const card = withP.cards.find((c) => c.accountId === payAcct.id);
     const stmt = card?.statements.find((s) => s.closingDate >= req.date);
     cardNote = stmt
       ? `On ${payAcct.name} it lands on the statement closing ${formatShort(stmt.closingDate)} and is paid in full from cash on ${formatShort(stmt.dueDate)} (projected statement ${formatCents(stmt.balanceCents)}).`
       : `On ${payAcct.name} it's paid on a statement after this forecast window — extend the horizon to see it.`;
+    cashLeavesOn = stmt?.dueDate ?? null;
+    if (stmt) cardStatement = { closingDate: stmt.closingDate, dueDate: stmt.dueDate, balanceCents: stmt.balanceCents };
     if (payAcct.aprBps) {
       const monthly = Math.round((req.amountCents * payAcct.aprBps) / 10_000 / 12);
+      if (cardStatement) cardStatement.monthlyInterestCents = monthly;
       cardNote += ` If it isn't paid in full, interest is about ${formatCents(monthly)} a month at ${(payAcct.aprBps / 100).toFixed(2)}% APR.`;
     }
   }
@@ -205,6 +214,8 @@ export function planPurchase(input: EngineInput, req: PurchaseRequest, horizonDa
     protectedAvailableCents: protectedAvailable,
     rebuild,
     cardNote,
+    cashLeavesOn,
+    cardStatement,
     steps,
   };
 }
