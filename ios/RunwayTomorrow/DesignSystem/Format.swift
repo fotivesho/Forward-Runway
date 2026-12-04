@@ -49,6 +49,16 @@ enum Format {
         }
     }
 
+    /// Short enough for a row: "Today", "Tomorrow", "Tue", "Dec 12".
+    static func soon(_ day: Day, from today: Day) -> String {
+        switch today.days(until: day) {
+        case 0: return "Today"
+        case 1: return "Tomorrow"
+        case 2...6: return day.date().formatted(.dateTime.weekday(.abbreviated))
+        default: return shortDate(day)
+        }
+    }
+
     /// "1st", "22nd", "last day"
     static func ordinal(_ day: Int) -> String {
         if day < 0 { return "last day" }

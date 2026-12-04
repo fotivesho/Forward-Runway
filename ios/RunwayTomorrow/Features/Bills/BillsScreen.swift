@@ -10,7 +10,14 @@ struct BillsScreen: View {
 
     @State private var editing: RuleRecord?
     @State private var adding = false
+    @State private var editingOneOff: TransactionRecord?
+    @State private var addingOneOff = false
+    @Query(filter: #Predicate<TransactionRecord> { $0.statusRaw == "planned" }, sort: \TransactionRecord.dateISO)
+    private var planned: [TransactionRecord]
     private let today = Day.today()
+
+    /// Planned one-offs from today on (ISO dates sort as text).
+    private var upcoming: [TransactionRecord] { planned.filter { $0.dateISO >= today.iso } }
 
     private struct RuleGroup: Identifiable {
         let title: String
@@ -33,7 +40,7 @@ struct BillsScreen: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 28) {
-                    if rules.isEmpty {
+                    if rules.isEmpty && upcoming.isEmpty {
                         EmptyPrompt(
                             symbol: "calendar.badge.plus",
                             title: "Add your pay and bills",
@@ -47,6 +54,7 @@ struct BillsScreen: View {
                             let rows = rules.filter { group.kinds.contains(RuleKind(rawValue: $0.kindRaw) ?? .bill) }
                             if !rows.isEmpty { section(group.title, rows) }
                         }
+                        if !upcoming.isEmpty { oneOffSection }
                     }
                 }
                 .padding(.horizontal, 20)
@@ -57,12 +65,19 @@ struct BillsScreen: View {
             .navigationTitle("Bills & pay")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button { adding = true } label: { Label("Add", systemImage: "plus") }
-                        .disabled(accounts.isEmpty)
+                    Menu {
+                        Button { adding = true } label: { Label("Something that repeats", systemImage: "repeat") }
+                        Button { addingOneOff = true } label: { Label("A one-off", systemImage: "1.circle") }
+                    } label: {
+                        Label("Add", systemImage: "plus")
+                    }
+                    .disabled(accounts.isEmpty)
                 }
             }
             .sheet(item: $editing) { RuleEditor(rule: $0) }
             .sheet(isPresented: $adding) { RuleEditor(rule: nil) }
+            .sheet(item: $editingOneOff) { OneOffEditor(transaction: $0) }
+            .sheet(isPresented: $addingOneOff) { OneOffEditor(transaction: nil) }
         }
     }
 
@@ -78,6 +93,48 @@ struct BillsScreen: View {
                 }
             }
         }
+    }
+
+    private var oneOffSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            SectionTitle(text: "One-offs")
+            SurfaceCard {
+                ForEach(Array(upcoming.enumerated()), id: \.element.id) { index, t in
+                    Button { editingOneOff = t } label: { oneOffRow(t) }
+                        .buttonStyle(.plain)
+                    if index < upcoming.count - 1 { RowDivider() }
+                }
+            }
+        }
+    }
+
+    private func oneOffRow(_ t: TransactionRecord) -> some View {
+        let isIn = t.directionRaw == TxnDirection.inflow.rawValue
+        return HStack(spacing: 12) {
+            IconBadge(symbol: isIn ? "gift.fill" : "bag.fill", tint: isIn ? Theme.inflow : Theme.outflow)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(t.title)
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(.primary)
+                    .lineLimit(1)
+                Text(Day(iso: t.dateISO).map { Format.soon($0, from: today) } ?? "")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 8)
+            Text((isIn ? "+" : "") + Format.dollars(t.amountCents))
+                .font(.body.weight(.semibold))
+                .monospacedDigit()
+                .foregroundStyle(isIn ? Theme.inflow : .primary)
+            Image(systemName: "chevron.right")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.tertiary)
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
+        .contentShape(.rect)
+        .accessibilityElement(children: .combine)
+        .accessibilityHint("Edit")
     }
 
     private func row(_ r: RuleRecord) -> some View {
@@ -112,11 +169,12 @@ struct BillsScreen: View {
         .accessibilityHint("Edit")
     }
 
+    /// "Dec 12 · Monthly": when it's next, then how often.
     private func subtitle(_ r: RuleRecord) -> String {
         guard r.active else { return "Paused" }
-        let how = RuleFrequencyText.describe(r)
+        let how = RuleFrequencyText.short(r)
         guard let rule = EngineMapping.rule(r), let next = Scheduler.next(of: rule, overrides: [], from: today) else { return how }
-        return how + " · next " + Format.relative(next.date, from: today)
+        return Format.soon(next.date, from: today) + " · " + how
     }
 }
 
@@ -203,6 +261,16 @@ enum RuleFrequencyText {
             return "Monthly on the \(Format.ordinal(day))"
         case .semimonthly:
             return "The \(Format.ordinal(r.dayOfMonth ?? 1)) and \(Format.ordinal(r.secondDayOfMonth ?? 15))"
+        case .biweekly: return "Every 2 weeks"
+        case .weekly: return "Weekly"
+        case .once: return "Once"
+        }
+    }
+
+    static func short(_ r: RuleRecord) -> String {
+        switch Frequency(rawValue: r.frequencyRaw) ?? .monthly {
+        case .monthly: return "Monthly"
+        case .semimonthly: return "Twice a month"
         case .biweekly: return "Every 2 weeks"
         case .weekly: return "Weekly"
         case .once: return "Once"
