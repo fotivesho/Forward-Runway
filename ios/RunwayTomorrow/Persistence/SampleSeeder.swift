@@ -7,8 +7,8 @@ enum SampleSeeder {
     /// Set once the sample has been cleared, so it never comes back.
     static let removedKey = "sampleRemoved"
 
-    static func seedIfEmpty(_ context: ModelContext, today: Day = .today()) {
-        guard !UserDefaults.standard.bool(forKey: removedKey) else { return }
+    static func seedIfEmpty(_ context: ModelContext, today: Day = .today(), defaults: UserDefaults = .standard) {
+        guard !defaults.bool(forKey: removedKey) else { return }
         let existing = (try? context.fetchCount(FetchDescriptor<AccountRecord>())) ?? 0
         guard existing == 0 else { return }
         seed(context, input: SampleHousehold.input(today: today), everydayPerDayCents: SampleHousehold.everydayPerDayCents)
@@ -62,7 +62,7 @@ enum SampleSeeder {
     }
 
     /// Clears the fictional household so you can start with your own numbers. Your settings stay.
-    static func removeSample(_ context: ModelContext) {
+    static func removeSample(_ context: ModelContext, defaults: UserDefaults = .standard) {
         let isSample: (String) -> Bool = { $0.hasPrefix("sample-") }
         for r in (try? context.fetch(FetchDescriptor<AccountRecord>())) ?? [] where isSample(r.id) { context.delete(r) }
         for r in (try? context.fetch(FetchDescriptor<RuleRecord>())) ?? [] where isSample(r.id) { context.delete(r) }
@@ -73,6 +73,6 @@ enum SampleSeeder {
             settings.everydayPerDayCents = 0
         }
         try? context.save()
-        UserDefaults.standard.set(true, forKey: removedKey)
+        defaults.set(true, forKey: removedKey)
     }
 }
