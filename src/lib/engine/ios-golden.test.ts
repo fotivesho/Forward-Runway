@@ -12,6 +12,8 @@ import { describe, expect, test } from "vitest";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { buildForecast } from "./forecast";
+import { compareScenario, type Adjustment } from "./scenario";
+import { planPurchase, type PurchaseRequest } from "./purchase";
 import { computeAllowance, planDailySpending, type PlannedEvent, type PlanOptions } from "./advisor";
 import { rawOccurrences } from "./schedule";
 import type { EngineInput, Forecast, Schedule } from "./types";
@@ -263,6 +265,85 @@ describe("iOS golden fixtures", () => {
         return { name: c.name, horizon: c.horizon, input, events, options, expected: planDailySpending(input, buildForecast(input, c.horizon), events, options) };
       }),
     );
+  });
+
+  test("what-if scenarios", () => {
+    const cases = [
+      { name: "demo", input: demoInput("2026-12-03") },
+      { name: "short", input: shortInput() },
+      { name: "edge", input: edgeInput() },
+    ];
+    const inputs: Record<string, EngineInput> = {};
+    const out = cases.flatMap(({ name, input: raw }) => {
+        const input = JSON.parse(JSON.stringify(raw)) as EngineInput;
+        inputs[name] = input;
+        const cash = input.accounts.find((a) => a.kind === "checking") ?? input.accounts[0]!;
+        const card = input.accounts.find((a) => a.kind === "credit_card");
+        const rule = input.rules.find((r) => r.kind === "bill") ?? input.rules[0];
+        const income = input.rules.find((r) => r.kind === "income");
+        const sets: Array<{ label: string; adjustments: Adjustment[] }> = [
+          { label: "nothing", adjustments: [] },
+          { label: "big buy", adjustments: [{ type: "add_one_time", date: addDays(input.today, 6), amountCents: 180_000, direction: "out", accountId: cash.id, label: "Sofa" }] },
+          { label: "bonus", adjustments: [{ type: "add_one_time", date: addDays(input.today, 3), amountCents: 50_000, direction: "in", accountId: cash.id, label: "Bonus" }] },
+          { label: "floor", adjustments: [{ type: "set_floor", cents: 150_000 }] },
+          { label: "balance", adjustments: [{ type: "set_balance", accountId: cash.id, balanceCents: 90_000 }] },
+          ...(card ? [{ label: "on card", adjustments: [{ type: "add_one_time", date: addDays(input.today, 2), amountCents: 60_000, direction: "out", accountId: card.id, label: "TV" } as Adjustment] }] : []),
+          ...(rule
+            ? [
+                { label: "cheaper bill", adjustments: [{ type: "change_rule_amount", ruleId: rule.id, amountCents: Math.round(rule.amountCents / 2) } as Adjustment] },
+                { label: "pause bill", adjustments: [{ type: "pause_rule", ruleId: rule.id } as Adjustment] },
+              ]
+            : []),
+          ...(income
+            ? [{ label: "skip pay", adjustments: [{ type: "skip_occurrence", ruleId: income.id, date: income.schedule.startDate } as Adjustment, { type: "skip_occurrence", ruleId: income.id, date: income.schedule.startDate } as Adjustment] }]
+            : []),
+          { label: "mixed", adjustments: [{ type: "set_floor", cents: 20_000 }, { type: "add_one_time", date: addDays(input.today, 1), amountCents: 12_345, direction: "out", accountId: cash.id, label: "Repairs" }, { type: "pause_rule", ruleId: "no-such-rule" }] },
+        ];
+        return sets.map(({ label, adjustments }) => {
+          const r = compareScenario(input, adjustments, 90);
+          return {
+            name: `${name}: ${label}`,
+            input: name,
+            adjustments,
+            horizon: 90,
+            expected: {
+              lowestDeltaCents: r.lowestDeltaCents,
+              endingDeltaCents: r.endingDeltaCents,
+              dailyAllowanceDeltaCents: r.dailyAllowanceDeltaCents,
+              baseDailyAllowanceCents: r.baseDailyAllowanceCents,
+              scenarioDailyAllowanceCents: r.scenarioDailyAllowanceCents,
+              scenarioLowest: r.scenario.lowest,
+              scenarioClosing: r.scenario.days.map((d) => d.closingCents),
+            },
+          };
+        });
+      });
+    sync("scenarios.json", { inputs, cases: out });
+  });
+
+  test("can I afford it", () => {
+    const cases = [
+      { name: "demo", input: demoInput("2026-12-03") },
+      { name: "short", input: shortInput() },
+      { name: "later", input: demoInput("2027-07-02") },
+    ];
+    const inputs: Record<string, EngineInput> = {};
+    const out = cases.flatMap(({ name, input: raw }) => {
+        const input = JSON.parse(JSON.stringify(raw)) as EngineInput;
+        inputs[name] = input;
+        const card = input.accounts.find((a) => a.kind === "credit_card");
+        const reqs: PurchaseRequest[] = [
+          { label: "Headphones", amountCents: 9_900, date: addDays(input.today, 2) },
+          { label: "Laptop", amountCents: 240_000, date: addDays(input.today, 5) },
+          { label: "Used car", amountCents: 1_200_000, date: addDays(input.today, 20) },
+          { label: "Used car", amountCents: 1_200_000, date: addDays(input.today, 20), allowProtected: true },
+          { label: "Roof repair", amountCents: 6_000_000, date: addDays(input.today, 30), allowProtected: true },
+          { label: "", amountCents: 75_000, date: addDays(input.today, 1), paymentAccountId: card?.id ?? null },
+          { label: "Flights", amountCents: 300_000, date: addDays(input.today, 12), paymentAccountId: card?.id ?? null },
+        ];
+        return reqs.map((req, i) => ({ name: `${name} #${i}`, input: name, request: req, horizon: 90, expected: planPurchase(input, req, 90) }));
+      });
+    sync("purchases.json", { inputs, cases: out });
   });
 
   test("allocate and friendly rounding", () => {

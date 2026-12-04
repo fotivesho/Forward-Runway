@@ -16,6 +16,7 @@ struct TodayScreen: View {
     @State private var today = Day.today()
     @State private var plan: DailyPlan?
     @State private var showingWhy = false
+    @State private var showingAfford = false
 
     private var engineInput: EngineInput {
         EngineMapping.input(today: today, accounts: accounts, rules: rules, transactions: transactions,
@@ -81,6 +82,15 @@ struct TodayScreen: View {
             Text(subline(plan))
                 .font(.callout)
                 .foregroundStyle(.secondary)
+            Button { showingAfford = true } label: {
+                Label("Can I afford it?", systemImage: "cart.badge.questionmark")
+                    .font(.headline)
+                    .padding(.horizontal, 6)
+            }
+            .buttonStyle(.glassProminent)
+            .tint(Theme.brand)
+            .padding(.top, 6)
+            .sheet(isPresented: $showingAfford) { AffordSheet() }
             if a.status == .shortfall {
                 Button { showingWhy = true } label: {
                     Label("Why, and how to fix it", systemImage: "questionmark.circle.fill")
