@@ -139,7 +139,7 @@ struct AffordSheet: View {
             .sensoryFeedback(.selection, trigger: amount)
         }
         .padding(18)
-        .background(HeroGlow(tint: heroTint(plan)), in: .rect(cornerRadius: 28, style: .continuous))
+        .background { HeroGlow(tint: heroTint(plan)).clipShape(.rect(cornerRadius: 28, style: .continuous)) }
         .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).strokeBorder(Theme.hairline.opacity(0.6), lineWidth: 0.5))
     }
 
@@ -322,7 +322,7 @@ private struct VerdictCard: View {
             }
         }
         .padding(18)
-        .background(HeroGlow(tint: style.tint), in: .rect(cornerRadius: 26, style: .continuous))
+        .background { HeroGlow(tint: style.tint).clipShape(.rect(cornerRadius: 26, style: .continuous)) }
         .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous).strokeBorder(style.tint.opacity(0.25), lineWidth: 1))
         .accessibilityElement(children: .combine)
     }
