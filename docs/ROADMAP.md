@@ -48,43 +48,40 @@ Plaid bank sync, calendar sync, notes, own estimates, weekday views. Checks: uni
 | 5 | Listing: screenshots, description, privacy label, support URL | Together |
 | 6 | TestFlight beta → App Review | You |
 
-## Pricing: free + one paid plan
+## Pricing: one plan, first month free
 
-What costs money each month: **bank connections** (Plaid, per connected bank) and **AI** (per use).
-Calendar, forecast and limits cost almost nothing. So free covers what's cheap; Plus covers what costs.
-
-| | **Free** | **Plus** |
-|---|---|---|
-| Daily limit, Today, streaks | ✓ | ✓ |
-| Calendar sync, plans priced | ✓ | ✓ |
-| What if | ✓ | ✓ |
-| Accounts | Typed in | **Bank sync** (Plaid), ~3–5 banks |
-| Insights | The top one | All, plus Your week and history |
-| Budget | This month | Plus history and trends |
-| Notifications | Morning limit | Morning, evening, Sunday recap |
-| AI (when it ships) | — | Included, fair-use cap |
+Decided Dec 2026: no free tier and no "Plus". Everyone gets the whole app, smart help included.
+The first month is free; after that you pay if it helped, and if it didn't, it isn't for you.
+Simpler to explain, nobody judges the app by a cut-down version, and every user covers their own
+bank (Plaid) and AI costs.
 
 - **Price:** competitors (Monarch, Copilot, YNAB) charge roughly $95–110/yr (verify current prices).
-  Aim a bit under: about **$6–8/month or $50–70/year**, and push annual.
+  Aim a bit under: about **$7.99/month or $59.99/year**, and push annual.
+- **Trial:** 1 month free, everything on. Apple's free trial (an "introductory offer" on the
+  subscription) starts at sign-up and renews into paid unless cancelled. Remind people 3 days before
+  it ends, with what the app did for them that month, so nobody is surprised by a charge.
+- **Smart help in the trial:** ask once during setup ("Turn on smart help?"), since it sends numbers
+  to Anthropic. Never on silently.
+- **After the trial, if they don't pay:** their data stays. The app shows one calm "Keep going" screen;
+  export and delete always work. Never hold data hostage.
+- **Website demo:** stays free and open, so people can try before signing up.
+- **Beta users:** the landing page promises "free while it's in beta… the basics stay free". Keep
+  that promise: everyone who joins in beta keeps the app free (or a founding price for life) and
+  hears about the change well ahead. Change that FAQ line when the paywall ships, not before.
 - **Floor:** check the real Plaid cost per connected bank in the dashboard; a typical user connects 2–3.
+  AI stays capped per person per month (database-enforced).
 - **Apple's cut:** 15% (Small Business Program) or 30%. Build it into the price.
-- **Trial:** 14 days of Plus with a bank connected.
-- **Beta users:** keep the promise ("free in beta, basics stay free"); founding-member pricing
-  (e.g. 50% off for life) for everyone who joins in beta.
-- **AI:** included in Plus, not a separate add-on. One price is simpler and AI improves the core.
-  If heavy use gets costly, add a **Pro / Couples** tier later (unlimited AI, more banks, shared plans).
-- **Subscriptions in the app:** Apple in-app purchase; RevenueCat makes it much easier (restore
-  purchases, trials, web and app in one place).
+- **Subscriptions:** Apple in-app purchase on iPhone (Apple requires it); RevenueCat handles trials,
+  restore purchases, and web and app subscriptions in one place.
 
 ### Pricing by phase
 
 | Phase | Product | Pricing |
 |---|---|---|
-| Now → TestFlight | Webhook, new-user walkthrough, speed pass, iOS wrapper | All free; track Plaid cost per user |
-| Private beta | Feedback polish, swipe welcome, Face ID | Free; announce founding pricing |
-| Public launch | Paywall, in-app subscriptions, restore purchases | Free + Plus, 14-day trial, founding discount |
-| +3–6 months | AI layer (needs detection, insights, "ask your money") | Included in Plus with a cap |
-| Later | Shared plans, widgets, community | Pro / Couples tier if usage justifies |
+| Now → TestFlight | Native iOS app, smart help, webhook, new-user walkthrough | All free; track Plaid and AI cost per user |
+| Private beta | Feedback polish, swipe welcome, Face ID | Free; announce the price and the beta-user deal |
+| Public launch | Paywall, in-app subscription, restore purchases, trial reminder | One plan, 1 month free |
+| Later | Shared plans, widgets, community | Couples option only if people ask for it |
 
 ## Pinned for later
 
