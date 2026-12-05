@@ -92,23 +92,22 @@ struct AccountsScreen: View {
         return HStack(spacing: 12) {
             Glyph(style: CategoryStyle.of(account: k))
             VStack(alignment: .leading, spacing: 2) {
-                HStack(spacing: 5) {
-                    Text(a.name)
-                        .font(.body.weight(.semibold))
-                        .foregroundStyle(.primary)
-                        .lineLimit(1)
+                Text(a.name)
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(.primary)
+                    .lineLimit(1)
+                HStack(spacing: 4) {
                     if !k.isLiability && !a.isSpendable {
                         // Set aside: not counted as spendable cash.
                         Image(systemName: "lock.fill")
                             .font(.caption2.weight(.semibold))
-                            .foregroundStyle(.tertiary)
                             .accessibilityLabel("Set aside")
                     }
+                    Text(detail(a, kind: k))
+                        .lineLimit(1)
                 }
-                Text(detail(a, kind: k))
-                    .font(.footnote)
-                    .foregroundStyle(isStale(a) ? Theme.warn : .secondary)
-                    .lineLimit(1)
+                .font(.footnote)
+                .foregroundStyle(isStale(a) ? Theme.warn : .secondary)
             }
             Spacer(minLength: 8)
             VStack(alignment: .trailing, spacing: 2) {

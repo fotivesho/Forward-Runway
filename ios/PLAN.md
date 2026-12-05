@@ -56,6 +56,7 @@ Ported in v1 (matched by golden tests):
 - `scenario.ts` What-if (apply adjustments, compareScenario) and `purchase.ts` Can I afford it (verdict, funding sources, protected savings only when allowed, rebuild options, card notes, steps).
 - `afford.ts` Can I afford it, as the website asks it: free spending money in the pay period when the cash leaves (the day for debit, the due date for a card), the max card bill (`card-room.ts`), when everyday spending and plans leave cash (`everyday-cash.ts`, `avgDailyCardSpend`), options with trade-offs and their previews. Protected savings are never suggested.
 - `patterns.ts` spendModel and predict (everyday spending learned from your history: a daily rate, weekday and payday lifts, big rare costs kept apart) and `real-line.ts` (the forecast less usual everyday life, the line Plan draws). The Forecast tab uses it.
+- Money · Activity (`transaction-list.tsx`): search, account and time filters, category chips with totals, days newest first. Not yet: select several, quick category, repeating marks.
 - `data/demo.ts`: the sample household is the website's demo, with the same ids and six months of history.
 
 Known gaps (the app differs from the web until these are ported):

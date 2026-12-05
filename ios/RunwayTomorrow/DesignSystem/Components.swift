@@ -222,3 +222,47 @@ extension View {
             .background(Theme.background.ignoresSafeArea())
     }
 }
+
+/// A brand pill that slides between a few options, on a glass track (like the forecast's 1M / 2M / 3M).
+struct PillOption<Value: Hashable>: Hashable {
+    let value: Value
+    let label: String
+}
+
+struct PillSwitch<Value: Hashable>: View {
+    let options: [PillOption<Value>]
+    @Binding var selection: Value
+
+    @Namespace private var pill
+
+    var body: some View {
+        HStack(spacing: 4) {
+            ForEach(options, id: \.value) { option in
+                let isOn = option.value == selection
+                Button {
+                    selection = option.value
+                } label: {
+                    Text(option.label)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(isOn ? Theme.onBrand : Color.secondary)
+                        .frame(maxWidth: .infinity, minHeight: 36)
+                        .background {
+                            if isOn {
+                                Capsule()
+                                    .fill(Theme.brand.gradient)
+                                    .shadow(color: Theme.brand.opacity(0.3), radius: 6, y: 2)
+                                    .matchedGeometryEffect(id: "pill", in: pill)
+                            }
+                        }
+                        .contentShape(.capsule)
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(isOn ? .isSelected : [])
+            }
+        }
+        .padding(4)
+        .glassEffect(.regular, in: .capsule)
+        .animation(.spring(response: 0.35, dampingFraction: 0.8), value: selection)
+        .sensoryFeedback(.selection, trigger: selection)
+    }
+}
