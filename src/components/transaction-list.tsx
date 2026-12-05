@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useRef, useState, useTransition } from "react";
 import { CategoryMenu } from "./category-menu";
-import { Check, Pencil, Repeat, Search, Sparkles } from "lucide-react";
+import { Check, Pencil, Repeat, Search, Lightbulb } from "lucide-react";
 import { NewCategoryButton } from "./new-category";
 import { looksLike } from "@/lib/data/match";
 import { bulkTransactions, deleteRule, deleteTransaction, excludeTransaction, markOneOff, saveMonthEstimate, saveRule, saveTxnNote, setTransactionCategory, updateTransactionQuick } from "@/app/app/actions";
@@ -689,7 +689,7 @@ function Insights({ txn, h, today, accountName }: { txn: OneTimeTransaction; h: 
       {st.findings.length > 0 && (
         <ul className="space-y-1">
           {st.findings.map((f) => (
-            <li key={f} className="flex items-center gap-2 text-xs text-muted"><Sparkles size={13} className="shrink-0 text-brand" aria-hidden /> {f}</li>
+            <li key={f} className="flex items-center gap-2 text-xs text-muted"><Lightbulb size={13} className="shrink-0 text-brand" aria-hidden /> {f}</li>
           ))}
         </ul>
       )}
@@ -848,7 +848,7 @@ function NextEstimate({ txn, h, label }: { txn: OneTimeTransaction; h: HistoryVi
         <span className="font-num text-lg text-display"><Money cents={own ?? h.suggestedCents ?? 0} whole /></span>
       </p>
       <p className="mt-1 flex items-center gap-1.5 text-xs text-muted">
-        <Sparkles size={12} className="shrink-0 text-brand" aria-hidden />
+        <Lightbulb size={12} className="shrink-0 text-brand" aria-hidden />
         {own != null ? <>Your estimate. We suggested <Money cents={h.suggestedCents ?? 0} whole /> from its trend.</> : <>Suggested from its trend.</>}
       </p>
       {editing ? (

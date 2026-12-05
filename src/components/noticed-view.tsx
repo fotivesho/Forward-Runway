@@ -3,7 +3,7 @@
 import { useContext, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { EyeOff, Sparkles, ThumbsDown, ThumbsUp } from "lucide-react";
+import { EyeOff, Lightbulb, ThumbsDown, ThumbsUp } from "lucide-react";
 import { capCategory, excludeTransaction, planFromInsight, rateInsight, snoozeInsight } from "@/app/app/actions";
 import { formatShort } from "@/lib/dates";
 import type { Noticed, Quick } from "@/lib/view/noticed";
@@ -33,9 +33,9 @@ export function NoticedView({ items, base, smart = false }: { items: Noticed[]; 
   if (!items.length) {
     return (
       <section aria-labelledby="noticed-title" className="space-y-3">
-        <h2 id="noticed-title" className="flex items-center gap-1.5 text-base font-bold text-ink"><Sparkles size={16} className="text-brand" aria-hidden /> Noticed</h2>
+        <h2 id="noticed-title" className="flex items-center gap-1.5 text-base font-bold text-ink"><Lightbulb size={16} className="text-brand" aria-hidden /> Noticed</h2>
         <div className="rounded-2xl border border-dashed border-line px-5 py-7 text-center">
-          <Sparkles size={26} className="mx-auto mb-3 text-brand" aria-hidden />
+          <Lightbulb size={26} className="mx-auto mb-3 text-brand" aria-hidden />
           <p className="text-base font-semibold text-ink">Insights show up here</p>
           <p className="mx-auto mt-1.5 max-w-xs text-sm text-muted">Nothing stands out right now. With a few weeks of spending, we point out habits that changed, what&apos;s run high for months and what you&apos;re doing well.</p>
         </div>
@@ -51,7 +51,7 @@ export function NoticedView({ items, base, smart = false }: { items: Noticed[]; 
   return (
     <section aria-labelledby="noticed-title" className="space-y-3">
       <h2 id="noticed-title" className="flex items-center gap-1.5 text-base font-bold text-ink">
-        <Sparkles size={16} className="text-brand" aria-hidden /> Noticed
+        <Lightbulb size={16} className="text-brand" aria-hidden /> Noticed
         <Info label="Noticed">What stands out in your money right now, ranked by the dollars at stake. Tap one for the months and charges behind it and what you can do. Tell us if it was useful: the kinds you find useful come first next time.</Info>
       </h2>
 
@@ -192,7 +192,7 @@ export function NoticedLine({ items, base }: { items: Noticed[]; base: string })
     <Link href={base + "/spend/trends"} className={`press flex items-center gap-3 rounded-[20px] p-3 ${lead.tone === "warn" ? "bg-warn/10" : lead.tone === "good" ? "bg-brand/10" : "bg-surface"}`}>
       <Glyph name={lead.icon} size="sm" />
       <span className="min-w-0 flex-1">
-        <span className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-faint"><Sparkles size={11} aria-hidden /> Noticed{items.length > 1 ? ` · ${items.length - 1} more` : ""}</span>
+        <span className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-faint"><Lightbulb size={11} aria-hidden /> Noticed{items.length > 1 ? ` · ${items.length - 1} more` : ""}</span>
         <span className="block truncate text-sm font-semibold text-ink">{lead.title}</span>
       </span>
       <span className={`shrink-0 font-num text-lg ${STAT[lead.tone]}`}>{lead.stat}</span>

@@ -48,7 +48,7 @@ describe("smart notes", () => {
     expect(out.notes.Dining).toContain(amt);
     expect(out.notes.Groceries).toBeUndefined();
     expect(out.notes["Made up"]).toBeUndefined();
-    expect(budgetNotesKey(plan)).toMatch(/^budget:2026-12-01:/);
+    expect(budgetNotesKey(plan)).toMatch(/^budget:v2:2026-12-01:/);
   });
 });
 

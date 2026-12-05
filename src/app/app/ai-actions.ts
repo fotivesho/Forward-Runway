@@ -373,7 +373,7 @@ export async function explainBudget(): Promise<AiOk<{ key: string; fresh: boolea
   const source = budgetFacts(plan, history);
   const out = await askFor(S.budgetNotes, {
     system: `${houseRules(r.snapshot)}
-The app built this month's budget from their habits and calendar. You explain it in a few words, so it feels made for them: the plans inside a category ("Priya's shower is in here"), a category set higher or lower than recent months and why, a set-aside for something that comes every few months. Never second-guess an amount or suggest cutting it.`,
+The app built this month's budget from their habits and calendar. You explain it in a few words, so it feels made for them: the plans inside a category ("Priya's shower is in here"), a category set higher or lower than recent months and why, a set-aside for something that comes every few months. Never second-guess an amount or suggest cutting it. Don't talk about money left over or unassigned; the screen already shows it.`,
     prompt: source,
     maxTokens: 2_000,
   });

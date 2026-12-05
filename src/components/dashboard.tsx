@@ -88,7 +88,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null }
             </p>
             <p className="mt-3 text-sm text-faint">
               {m.lean ? (
-                <>until {formatShort(m.lean.until)}<Info label="Lean mode">We recommend lean mode until <b>{formatShort(m.lean.until)}</b>.{m.lean.shortCents > 0 ? <> This pay period is short by <b><Money cents={m.lean.shortCents} whole /></b>.</> : null} Each day&apos;s limit is just what that day usually needs, from your history: groceries when they&apos;re due, transit on workdays, nothing for dining out or shopping. Even if savings covers the gap, staying lean refills it sooner.</Info></>
+                <>today · running lean until {formatShort(m.lean.until)}<Info label="Lean mode">We recommend lean mode until <b>{formatShort(m.lean.until)}</b>.{m.lean.shortCents > 0 ? <> This pay period is short by <b><Money cents={m.lean.shortCents} whole /></b>.</> : null} Each day&apos;s limit is just what that day usually needs, from your history: groceries when they&apos;re due, transit on workdays, nothing for dining out or shopping. Even if savings covers the gap, staying lean refills it sooner.</Info></>
               ) : allowance.status === "shortfall" ? (
                 <><Money cents={allowance.shortfallCents} whole /> short on {formatShort(allowance.shortfallDate!)}</>
               ) : (
@@ -103,10 +103,10 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null }
               <ShortfallFix snapshot={snapshot} m={m} cents={allowance.shortfallCents} date={allowance.shortfallDate} why={`${allowance.explanation[0] ?? ""} ${allowance.explanation[1] ?? ""}`.trim()} base={base} />
             )}
             {note && (
-              <p className="mt-4 flex gap-2.5 border-t border-line/70 pt-4 text-[15px] leading-snug text-ink">
-                <Sparkles size={16} aria-label="From smart help" className="mt-0.5 shrink-0 text-brand" />
-                <span>{note}</span>
-              </p>
+              <div className="mt-4 border-t border-line/70 pt-4">
+                <span className="mb-1 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-brand"><Sparkles size={12} aria-hidden /> Smart help</span>
+                <p className="text-[15px] leading-snug text-ink">{note}</p>
+              </div>
             )}
             <UpdatedAgo snapshot={snapshot} className="mt-2" />
             <div className="mt-5 flex flex-wrap items-center gap-2">

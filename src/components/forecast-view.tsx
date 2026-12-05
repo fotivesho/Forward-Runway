@@ -20,7 +20,7 @@ import { PlanTabs } from "./plan-tabs";
 import { buildDashboard } from "@/lib/view/dashboard";
 import { CardRoomView } from "./card-room";
 import { cardRoom } from "@/lib/view/card-room";
-import { ChevronDown, Sparkles } from "lucide-react";
+import { ChevronDown, Lightbulb } from "lucide-react";
 
 /** "CREDIT CARD ••8224 statement payment (in full)" reads better as "Card ••8224: statement payment (in full)". */
 const tidy = tidyLabel;
@@ -408,7 +408,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon }: 
                   {plans.length > 0 && <span className="h-1.5 w-1.5 rounded-full bg-info" aria-label="plan" />}
                   {d.items.some((i) => i.cashEffectCents > 0) && <span className="h-1.5 w-1.5 rounded-full bg-in" aria-label="money in" />}
                   {d.items.some((i) => i.cashEffectCents < 0) && <span className="h-1.5 w-1.5 rounded-full bg-out" aria-label="bill" />}
-                  {l?.reasons.some((r) => / likely/.test(r)) && <Sparkles size={11} className="text-warn" aria-label="usual trip likely" />}
+                  {l?.reasons.some((r) => / likely/.test(r)) && <Lightbulb size={11} className="text-warn" aria-label="usual trip likely" />}
                   {leanSet.has(d.date) && <span className="text-[11px] font-medium text-warn/80">lean</span>}
                   {low && <span className="shrink-0 text-[10px] font-bold uppercase text-warn">Lowest</span>}
                 </span>

@@ -62,7 +62,6 @@ export function budgetFacts(plan: BudgetPlan, history: SpendingReport): string {
   const cats = plan.categories.filter((c) => !c.bill && c.budgetCents > 0);
   const lines = [
     `Budget for ${monthName(plan.month)}. Income about ${usd(plan.incomeCents)}; savings ${usd(plan.savingsCents)}; calendar plans ${usd(plan.plansCents)}.`,
-    plan.unassignedCents < 0 ? `It doesn't all fit: ${usd(plan.unassignedCents)} over.` : `Left unassigned: ${usd(plan.unassignedCents)}.`,
     plan.plans.length ? `Plans this month: ${plan.plans.slice(0, 10).map((p) => `${p.title} (${usd(p.cents)})`).join("; ")}.` : "",
     `Everyday categories (category | budget | where it came from | plans inside | ${past.map((p) => monthName(p.month)).join(", ")}):`,
     ...cats.map((c) => `- ${c.category} | ${usd(c.budgetCents)} | ${from[c.basis]} | ${c.planCents ? usd(c.planCents) : "none"} | ${past.map((p) => usd(p.categories[c.category] ?? 0)).join(", ")}`),
@@ -71,7 +70,7 @@ export function budgetFacts(plan: BudgetPlan, history: SpendingReport): string {
 }
 
 export const budgetNotesKey = (plan: BudgetPlan) =>
-  `budget:${plan.month}:${hash(plan.categories.map((c) => `${c.category}=${c.budgetCents}`).join("|"))}`;
+  `budget:v2:${plan.month}:${hash(plan.categories.map((c) => `${c.category}=${c.budgetCents}`).join("|"))}`;
 
 export interface BudgetNotes { headline: string; notes: Array<{ category: string; note: string }> }
 
