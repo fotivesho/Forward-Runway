@@ -262,118 +262,136 @@ function HeroRow({ part, total }: { part: HeroPart; total: number }) {
 /** One block of the month map: a bill group, savings, an everyday category. */
 export type MapBlock = { key: string; label: string; cents: number; used: number; color?: string; href: string; sub?: string };
 
-/** Each kind of block keeps its hue month to month; when two on screen would match, the smaller moves to a free one. */
-const SLOT_FOR: Record<string, number> = {
-  bills: 1, save: 4, Dining: 2, Restaurants: 2, Coffee: 2, Groceries: 3, Shopping: 5, "Personal care": 5,
-  Transport: 6, Car: 6, Garage: 6, Travel: 6, Entertainment: 7, "Bars & Nightlife": 7, Fitness: 7, Gifts: 8, Celebrations: 8, Health: 8,
-};
-const CAT_SLOTS = [2, 3, 5, 6, 7, 8];
-function mapColors(blocks: MapBlock[]): Record<string, string> {
-  const used = new Set<number>();
-  const out: Record<string, string> = {};
+/**
+ * Colour families: similar spending shares a hue (food is orange, going out purple...), and each
+ * category in a family gets its own shade. Bills are always blue and savings gold.
+ */
+const FAMILIES: Array<{ id: string; label: string; slot: number; match: RegExp }> = [
+  { id: "food", label: "Food", slot: 2, match: /grocer|restaurant|dining|food|coffee|cafe|lunch|takeout|meal|snack/i },
+  { id: "fun", label: "Going out & fun", slot: 7, match: /bar|nightlife|alcohol|drink|entertain|fun|movie|concert|game|hobby|music|stream|event/i },
+  { id: "shop", label: "Shopping & you", slot: 5, match: /shop|cloth|apparel|amazon|personal|beauty|hair|care|electronic/i },
+  { id: "gifts", label: "Gifts & occasions", slot: 8, match: /gift|celebrat|party|holiday|donat|charit|wedding/i },
+  { id: "move", label: "Getting around", slot: 6, match: /transport|car|garage|gas|fuel|park|uber|lyft|transit|auto|toll/i },
+  { id: "life", label: "Health, home & travel", slot: 3, match: /./ },
+];
+const familyOf = (name: string) => FAMILIES.find((f) => f.match.test(name))!;
+
+type Shade = { base: string; n: number };
+function mapShades(blocks: MapBlock[]): Record<string, Shade> {
+  const out: Record<string, Shade> = {};
+  const seen: Record<string, number> = {};
   for (const b of [...blocks].sort((x, y) => y.cents - x.cents)) {
-    if (b.key === "more") { out[b.key] = "var(--color-faint)"; continue; }
-    const name = b.key.startsWith("cat:") ? b.key.slice(4) : b.key;
-    let slot = SLOT_FOR[name] ?? 0;
-    if (!slot || used.has(slot)) slot = CAT_SLOTS.find((k) => !used.has(k)) ?? (slot || 7);
-    used.add(slot);
-    out[b.key] = `var(--viz-${slot})`;
+    if (b.key === "bills") out[b.key] = { base: "var(--viz-1)", n: 0 };
+    else if (b.key === "save") out[b.key] = { base: "var(--viz-4)", n: 0 };
+    else {
+      const f = familyOf(b.label);
+      const n = seen[f.id] ?? 0;
+      seen[f.id] = n + 1;
+      out[b.key] = { base: `var(--viz-${f.slot})`, n: n % 4 };
+    }
   }
   return out;
 }
+/** A block's face: lighter shades for later members of a family. */
+const faceOf = (s: Shade) => `color-mix(in srgb, ${s.base} calc(var(--viz-tint) - ${s.n * 6}%), var(--color-surface))`;
+/** A swatch or bar: the family hue, stepped toward the surface for later members. */
+const inkOf = (s: Shade) => (s.n ? `color-mix(in srgb, ${s.base} ${100 - s.n * 18}%, var(--color-surface))` : s.base);
 
-type MapItem = MapBlock & { color: string; value: number; free?: boolean };
+type MapItem = MapBlock & { value: number; free?: boolean };
+
+const dollars = (c: number) => `$${Math.round(c / 100).toLocaleString("en-US")}`;
 
 /**
- * The month as a map: every dollar coming in is one box, cut into blocks by where it's committed,
- * each sized by its amount. The filled part of a block is what's already gone. Tap a block to open it.
+ * The month as a map: every dollar coming in is one box, cut into a block for bills, savings and
+ * each everyday category, sized by its amount. The bar along a block's bottom is what's gone.
  */
 function MonthMap({ blocks, free, past }: { blocks: MapBlock[]; free: number; past: boolean }) {
   const hide = useHideAmounts();
-  // Tiny categories become one "N more" block, so every block has room for a name.
-  const all = blocks.reduce((t, b) => t + b.cents, 0) + Math.max(0, free);
-  // Six everyday categories get their own block and colour; past that, or when very small, they share one.
-  const catsBySize = blocks.filter((b) => b.key.startsWith("cat:")).sort((x, y) => y.cents - x.cents);
-  const small = catsBySize.filter((b, i) => i >= CAT_SLOTS.length || b.cents < all * 0.012);
-  const merged: MapBlock[] = small.length > 1
-    ? [...blocks.filter((b) => !small.includes(b)), {
-        key: "more",
-        label: `${small.length} more`,
-        cents: small.reduce((t, b) => t + b.cents, 0),
-        used: small.reduce((t, b) => t + b.used, 0),
-        href: small[0]!.href.replace(/[?&]cat=[^&]*$/, ""),
-        sub: small.map((b) => b.label).join(", "),
-      }]
-    : blocks;
-  const hue = mapColors(merged);
-  const cats = blocks.filter((b) => b.key.startsWith("cat:"));
+  const shade = mapShades(blocks);
   const items: MapItem[] = [
-    ...merged.map((b) => ({ ...b, color: hue[b.key]!, value: b.cents })),
-    ...(free > 0 ? [{ key: "free", label: past ? "Left over" : "Free", cents: free, used: 0, color: "var(--color-brand)", href: "", value: free, free: true }] : []),
+    ...blocks.map((b) => ({ ...b, value: b.cents })),
+    ...(free > 0 ? [{ key: "free", label: past ? "Left over" : "Free", cents: free, used: 0, href: "", value: free, free: true }] : []),
   ];
   const total = items.reduce((t, i) => t + i.value, 0);
-  const layouts: Array<[string, number, number]> = [["h-[380px] sm:hidden", 1, 1.05], ["hidden h-[380px] sm:block", 2.9, 1]];
+  const cats = blocks.filter((b) => b.key.startsWith("cat:")).sort((x, y) => y.cents - x.cents);
+  const families = FAMILIES.filter((f) => cats.some((c) => familyOf(c.label).id === f.id));
+  const layouts: Array<[string, number, number, number]> = [["h-[480px] sm:hidden", 340, 480, 0], ["hidden h-[440px] sm:block", 1180, 440, 1]];
   return (
     <div className="mt-5">
-      {layouts.map(([cls, w, h]) => (
+      {layouts.map(([cls, W, H]) => (
         <div key={cls} className={`relative ${cls}`} role="list" aria-label="Where this month's money is committed">
-          {squarify(items, w, h).map((t) => {
+          {squarify(items, W, H).map((t) => {
             const i = t.item;
-            const share = i.value / Math.max(total, 1);
-            const pw = (t.w / 100) * (w === 1 ? 360 : 1180);
-            const ph = (t.h / 100) * 380;
-            const big = pw >= 96 && ph >= 86;
-            const mid = !big && pw >= 54 && ph >= 52;
+            const pw = (t.w / 100) * W;
+            const ph = (t.h / 100) * H;
+            // A name shows only where its longest word fits; otherwise the block shows just its amount.
+            const longest = Math.max(...i.label.split(/\s+/).map((w) => w.length));
+            const fits = (px: number) => longest * px <= pw - 24;
+            const tier = pw >= 120 && ph >= 96 && fits(8.6) ? 3 : pw >= 56 && ph >= 50 && fits(7.8) ? 2 : pw >= 34 && ph >= 24 ? 1 : 0;
             const level = i.free ? 0 : Math.min(1, i.used / Math.max(i.cents, 1));
             const overBy = i.free ? 0 : i.used - i.cents;
+            const sh = shade[i.key];
+            const amount = hide ? "$•••" : dollars(i.cents);
+            const aria = `${i.label}: ${dollars(i.cents)}${i.free ? "" : `, ${dollars(i.used)} gone`}`;
             const body = (
               <>
-                {!i.free && (
-                  <span aria-hidden className="absolute inset-x-0 bottom-0 h-[5px]" style={{ backgroundColor: `color-mix(in srgb, ${i.color} 30%, transparent)` }}>
-                    <span className="block h-full transition-[width] duration-700" style={{ width: `${level * 100}%`, backgroundColor: overBy > 50 ? "var(--color-danger)" : i.color }} />
+                {!i.free && sh && (
+                  <span aria-hidden className="absolute inset-x-0 bottom-0 h-[4px]" style={{ backgroundColor: `color-mix(in srgb, ${sh.base} 28%, transparent)` }}>
+                    <span className="block h-full" style={{ width: `${level * 100}%`, backgroundColor: overBy > 50 ? "var(--color-danger)" : sh.base }} />
                   </span>
                 )}
-                {(big || mid) && (
-                  <span className="relative flex h-full flex-col justify-between p-2.5 sm:p-3">
+                {tier === 3 && (
+                  <span className="relative flex h-full flex-col justify-between p-3">
                     <span className="min-w-0">
-                      <span className="block truncate text-[12px] font-semibold leading-tight text-ink sm:text-[13px]">{i.label}</span>
-                      {big && i.sub && <span className="mt-0.5 block truncate text-[11px] text-ink/60">{i.sub}</span>}
+                      <span className="line-clamp-2 text-[13px] font-semibold leading-tight text-ink">{i.label}</span>
+                      {i.sub && pw >= 150 && <span className="mt-0.5 block truncate text-[11px] text-ink/60">{i.sub}</span>}
                     </span>
                     <span className="min-w-0">
-                      <span className={`block truncate font-num leading-none ${big ? "text-[22px] sm:text-[26px]" : "text-[15px]"} ${i.free ? "text-brand" : "text-ink"}`}>{hide ? "$•••" : `$${Math.round(i.cents / 100).toLocaleString("en-US")}`}</span>
-                      {big && <span className={`mt-1 block truncate text-[11px] ${overBy > 50 ? "font-semibold text-danger" : "text-ink/60"}`}>
-                        {i.free ? (past ? "never given a job" : "no job yet") : overBy > 50 ? `$${Math.round(overBy / 100).toLocaleString("en-US")} over` : `${Math.round(share * 100)}% of the month${level > 0.02 ? ` · ${Math.round(level * 100)}% gone` : ""}`}
-                      </span>}
+                      <span className={`block font-num leading-none ${pw >= 170 ? "text-[26px]" : "text-[20px]"} ${i.free ? "text-brand" : "text-ink"}`}>{amount}</span>
+                      <span className={`mt-1 block text-[11px] leading-tight ${overBy > 50 ? "font-semibold text-danger" : "text-ink/60"}`}>
+                        {i.free ? (past ? "never given a job" : "no job yet") : overBy > 50 ? `${dollars(overBy)} over` : pw >= 170 ? `${Math.round((i.value / Math.max(total, 1)) * 100)}% of the month${level > 0.02 ? ` · ${Math.round(level * 100)}% gone` : ""}` : level > 0.02 ? `${Math.round(level * 100)}% gone` : `${Math.round((i.value / Math.max(total, 1)) * 100)}% of the month`}
+                      </span>
                     </span>
+                  </span>
+                )}
+                {tier === 2 && (
+                  <span className="relative flex h-full flex-col justify-between p-2">
+                    <span className="line-clamp-2 text-[11.5px] font-semibold leading-tight text-ink">{i.label}</span>
+                    <span className={`block font-num text-[14px] leading-none ${i.free ? "text-brand" : "text-ink"}`}>{amount}</span>
+                  </span>
+                )}
+                {tier === 1 && (
+                  <span className="relative flex h-full items-center justify-center px-0.5">
+                    <span className="truncate font-num text-[11px] text-ink/85">{amount}</span>
                   </span>
                 )}
               </>
             );
             const style = { left: `${t.x}%`, top: `${t.y}%`, width: `${t.w}%`, height: `${t.h}%` };
-            const face = i.free
-              ? "border-2 border-dashed border-brand/60 bg-brand/[0.06]"
-              : "";
-            const bg = i.free ? undefined : { backgroundColor: `color-mix(in srgb, ${i.color} var(--viz-tint), var(--color-surface))` };
-            const aria = `${i.label}: $${Math.round(i.cents / 100)}${i.free ? "" : `, $${Math.round(i.used / 100)} gone`}`;
             return (
               <div key={i.key} role="listitem" className="absolute p-[2px]" style={style}>
                 {i.free ? (
-                  <div className={`relative h-full overflow-hidden rounded-[14px] ${face}`} aria-label={aria} title={aria}>{body}</div>
+                  <div className="relative h-full overflow-hidden rounded-[12px] border-2 border-dashed border-brand/60 bg-brand/[0.06]" aria-label={aria} title={aria}>{body}</div>
                 ) : (
-                  <Link href={i.href} aria-label={aria} title={aria} className="press relative block h-full overflow-hidden rounded-[14px] transition hover:brightness-110" style={bg}>{body}</Link>
+                  <Link href={i.href} aria-label={aria} title={aria} className="press relative block h-full overflow-hidden rounded-[12px] transition hover:brightness-110" style={{ backgroundColor: sh ? faceOf(sh) : undefined }}>{body}</Link>
                 )}
               </div>
             );
           })}
         </div>
       ))}
-      <p className="mt-2 px-1 text-[11.5px] text-faint">Each block is sized by what it takes from the month. The bar along the bottom is what&apos;s already gone. Tap one to open it.</p>
+      <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 px-1 text-[11.5px] text-muted">
+        <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[3px]" style={{ backgroundColor: "var(--viz-1)" }} />Bills</span>
+        {blocks.some((b) => b.key === "save") && <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[3px]" style={{ backgroundColor: "var(--viz-4)" }} />Savings &amp; debt</span>}
+        {families.map((f) => <span key={f.id} className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[3px]" style={{ backgroundColor: `var(--viz-${f.slot})` }} />{f.label}</span>)}
+      </p>
+      <p className="mt-1.5 px-1 text-[11.5px] text-faint">Each block is sized by what it takes from the month; the bar along its bottom is what&apos;s gone. Tap one to open it.</p>
       {cats.length > 0 && (
         <>
           <p className="mt-5 px-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">Every category</p>
           <ul className="mt-1 grid grid-cols-1 gap-x-6 sm:grid-cols-2">
             {cats.map((b) => {
-              const color = small.includes(b) ? "var(--color-faint)" : hue[b.key]!;
+              const color = inkOf(shade[b.key]!);
               const over = b.used > b.cents + 50;
               const left = b.cents - b.used;
               return (
