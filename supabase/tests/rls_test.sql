@@ -179,6 +179,9 @@ select pg_temp.assert((select app.ai_take('draft')), 'first AI request is allowe
 select pg_temp.assert((select not app.ai_take('nonsense')), 'unknown AI features are refused');
 select pg_temp.assert((select app.ai_take('trips')), 'spotting trips has an allowance');
 select pg_temp.assert((select app.ai_take('insights')), 'smart insights have an allowance');
+select pg_temp.assert((select app.ai_take('today')), 'the morning note has an allowance');
+select pg_temp.assert((select app.ai_take('budget')), 'the budget in words has an allowance');
+select pg_temp.assert((select app.ai_take('categories')), 'smarter categories have an allowance');
 do $$ begin
   begin
     update app.ai_usage set count = 0;

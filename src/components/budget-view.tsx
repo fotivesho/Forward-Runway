@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Sparkles } from "lucide-react";
 import { includeCategory, saveCategorySetting } from "@/app/app/actions";
 import { formatShort } from "@/lib/dates";
 import { GROUPS, type BudgetPlan, type CategoryBudget, type CategoryItem, type SpendingReport } from "@/lib/view/budget";
@@ -81,6 +82,7 @@ export function BudgetView({
   compact = false,
   extra,
   planning,
+  smart,
 }: {
   plan: BudgetPlan;
   demo: boolean;
@@ -93,6 +95,8 @@ export function BudgetView({
   /** Planning a month ahead ("December"): budgets to set, nothing spent yet. */
   planning?: string;
   items: Record<string, CategoryItem[]>;
+  /** Smart help's words on this budget: a line on the month, and why some categories are set where they are. */
+  smart?: { headline: string | null; notes: Record<string, string> };
 }) {
   const [edit, setEdit] = useState<CategoryBudget | null>(null);
   const monthName = new Date(`${plan.month}T12:00:00Z`).toLocaleString("en-US", { month: "long", timeZone: "UTC" });
@@ -113,6 +117,12 @@ export function BudgetView({
       {compact && planning && (
         <p className="-mt-3 rounded-2xl bg-info/10 px-4 py-3 text-sm text-ink">
           <b className="font-semibold">Planning {planning}.</b> <span className="text-muted">Each category starts from your habits, with its plans inside. Tap one to set its budget.</span>
+        </p>
+      )}
+      {smart?.headline && (
+        <p className="flex gap-2.5 rounded-2xl bg-brand/[0.07] px-4 py-3.5 text-[15px] leading-snug text-ink">
+          <Sparkles size={16} aria-label="From smart help" className="mt-0.5 shrink-0 text-brand" />
+          <span>{smart.headline}</span>
         </p>
       )}
       {/* Where the month's income goes. */}
@@ -226,6 +236,12 @@ export function BudgetView({
                         <span>{planning ? (c.planCents > 0 ? <>includes <Money cents={c.planCents} whole /> of plans</> : "") : status(c, plan.progress)}</span>
                         <span>{c.basis === "pattern" ? "expected" : c.basis === "set-aside" ? "per month" : "usual"} <Money cents={c.usualCents} whole /> ›</span>
                       </span>
+                      {smart?.notes[c.category] && (
+                        <span className="mt-1 flex gap-1.5 text-xs leading-snug text-ink/80">
+                          <Sparkles size={12} aria-hidden className="mt-0.5 shrink-0 text-brand" />
+                          {smart.notes[c.category]}
+                        </span>
+                      )}
                     </button>
                   </li>
                 ))}

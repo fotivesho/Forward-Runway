@@ -7,8 +7,9 @@ import { useRouter } from "next/navigation";
 import { markOneOff } from "@/app/app/actions";
 import { formatShort } from "@/lib/dates";
 import type { OneOffGroup } from "@/lib/ai/oneoffs";
+import type { CategoryFix } from "@/lib/ai/categories";
 import {
-  askMoney, draftMessage, explainMonth, guessPlanCosts, readPlan, setSmartHelp, smartenInsights, spotOneOffs, tidyBankNames,
+  answerCategoryFix, askMoney, checkCategories, draftMessage, explainBudget, explainMonth, guessPlanCosts, morningNote, readPlan, setSmartHelp, smartenInsights, spotOneOffs, tidyBankNames,
   type Answer, type Draft, type MonthStory, type PlanDraft,
 } from "@/app/app/ai-actions";
 import { Modal } from "./modal";
@@ -35,7 +36,7 @@ export function SmartHelpSwitch({ configured, on: initial }: { configured: boole
   return (
     <div className="space-y-3">
       <ul className="space-y-1.5 text-sm text-muted">
-        {["Explains your month in plain words and answers questions about your spending.", "Reads a plan from a sentence or a photo of a bill, receipt or invite.", "Tidies bank names, guesses costs for plans you haven't priced, and drafts cancel messages."].map((t) => (
+        {["A short note each morning, your month explained in plain words, and answers to questions about your spending.", "Explains your budget, spots trips and one-offs, and suggests better categories where your bank got them wrong.", "Prices plans down to the place, reads a plan from a sentence or a photo, tidies bank names and drafts cancel messages."].map((t) => (
           <li key={t} className="flex items-start gap-2"><Check size={15} className="mt-0.5 shrink-0 text-brand" aria-hidden />{t}</li>
         ))}
       </ul>
@@ -382,4 +383,68 @@ export function SmartInsightsLoader() {
     });
   }, [router]);
   return null;
+}
+
+/** Writes a missing smart note in the background (the morning note, the budget in words), then shows it. */
+export function SmartNoteLoader({ kind }: { kind: "today" | "budget" }) {
+  const router = useRouter();
+  const asked = useRef(false);
+  useEffect(() => {
+    if (asked.current) return;
+    asked.current = true;
+    (kind === "today" ? morningNote() : explainBudget()).then((r) => {
+      // Only when something new was written, so a page can never refresh itself in a loop.
+      if (r.ok && r.data.fresh) router.refresh();
+    });
+  }, [kind, router]);
+  return null;
+}
+
+/** "Better categories?": where your bank filed a merchant oddly. Nothing moves until you say yes. */
+export function CategoryFixReview({ smart, initial }: { smart: boolean; initial: CategoryFix[] | null }) {
+  const router = useRouter();
+  const [fixes, setFixes] = useState<CategoryFix[] | null>(initial);
+  const [note, setNote] = useState<string | null>(null);
+  const [busy, start] = useTransition();
+  const asked = useRef(false);
+  useEffect(() => {
+    if (!smart || initial || asked.current) return;
+    asked.current = true;
+    checkCategories().then((r) => setFixes(r.ok ? r.data.fixes : []));
+  }, [smart, initial]);
+
+  const act = (f: CategoryFix, yes: boolean) =>
+    start(async () => {
+      setFixes((x) => (x ?? []).filter((y) => y.key !== f.key));
+      const r = await answerCategoryFix(f.key, yes ? f.to : null);
+      setNote(r.ok ? (yes ? `${f.name} is in ${f.to} now, and new charges will be too.` : "Got it. It stays where it is.") : "Couldn't save that. Try again.");
+      if (yes) router.refresh();
+    });
+
+  const open = fixes ?? [];
+  if (!open.length && !note) return null;
+  return (
+    <section className="panel p-4" aria-label="Better categories">
+      <div className="mb-1 flex items-center justify-between gap-3">
+        <p className="text-[15px] font-semibold text-ink">{open.length ? `${open.length === 1 ? "One place looks" : `${open.length} places look`} miscategorized` : "Categories"}</p>
+        <SmartTag />
+      </div>
+      {open.length > 0 && <p className="text-sm text-muted">Your bank filed these somewhere odd. Move them and your budget reads truer.</p>}
+      <ul className="mt-1 divide-y divide-line">
+        {open.map((f) => (
+          <li key={f.key} className="flex flex-wrap items-center gap-x-3 gap-y-2 py-3">
+            <div className="min-w-0 flex-1">
+              <p className="font-semibold text-ink">{f.name}</p>
+              <p className="text-xs text-muted"><span className="line-through decoration-faint/60">{f.from}</span> → <b className="font-semibold text-ink">{f.to}</b>{f.why ? ` · ${f.why}` : ""}</p>
+            </div>
+            <div className="flex gap-2">
+              <button type="button" disabled={busy} onClick={() => act(f, false)} className="btn btn-ghost btn-sm">Leave it</button>
+              <button type="button" disabled={busy} onClick={() => act(f, true)} className="btn btn-primary btn-sm">Move {f.ids.length > 1 ? `all ${f.ids.length}` : "it"}</button>
+            </div>
+          </li>
+        ))}
+      </ul>
+      {note && <p role="status" className="mt-2 text-sm text-muted">{note}</p>}
+    </section>
+  );
 }

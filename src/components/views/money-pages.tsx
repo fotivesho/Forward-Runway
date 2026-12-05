@@ -1,4 +1,3 @@
-import { planCategory } from "@/lib/view/estimate";
 import { NoticedView } from "@/components/noticed-view";
 import { FixedCostsCard } from "@/components/views/spend";
 import { WeekdayView } from "@/components/weekday-view";
@@ -12,16 +11,17 @@ import { ReportsView } from "@/components/reports-view";
 import { PageHeader } from "@/components/ui";
 import type { ViewProps } from "./types";
 import { buildDashboard } from "@/lib/view/dashboard";
-import { buildBudget, categoryItems, groupOf, spendingReport } from "@/lib/view/budget";
+import { categoryItems, groupOf, spendingReport } from "@/lib/view/budget";
 import { PatternsView } from "@/components/patterns-view";
 import { lifeSummary } from "@/lib/view/life";
 import { exploreData } from "@/lib/view/explore";
 import { aiState, savedAnswer, savedMonthStory } from "@/lib/ai/state";
-import { AskMoney, OneOffReview, SmartInsightsLoader, SmartInvite, SmartMonth } from "@/components/smart-help";
+import { AskMoney, CategoryFixReview, OneOffReview, SmartInsightsLoader, SmartInvite, SmartMonth, SmartNoteLoader } from "@/components/smart-help";
+import { applyBudgetNotes, budgetInputs, budgetNotesKey } from "@/lib/ai/notes";
 import { applySmartInsights, insightsCacheKey } from "@/lib/ai/insights";
-import type { SavedInsights } from "@/app/app/ai-actions";
+import type { SavedBudgetNotes, SavedInsights } from "@/app/app/ai-actions";
 import { confirmedOneOffs } from "@/lib/ai/oneoffs";
-import { oneOffSuggestions } from "@/app/app/ai-actions";
+import { categorySuggestions, oneOffSuggestions } from "@/app/app/ai-actions";
 
 export function PatternsPage({ snapshot, today, nowIso, demo = false }: ViewProps) {
   const m = buildDashboard(snapshot, today, 30, new Date(nowIso));
@@ -35,17 +35,22 @@ export function PatternsPage({ snapshot, today, nowIso, demo = false }: ViewProp
   );
 }
 
-export function BudgetPage({ snapshot, today, nowIso, demo = false }: ViewProps) {
-  const m = buildDashboard(snapshot, today, 30, new Date(nowIso));
-  const plans = m.allEvents.map((v) => ({ title: v.event.title, date: v.event.date, cents: v.advice?.capCents ?? 0, category: planCategory(v) }));
+export async function BudgetPage({ snapshot, today, nowIso, demo = false }: ViewProps) {
+  const { plan, history } = budgetInputs(snapshot, today, new Date(nowIso));
+  // Smart help's words on the budget, and categories your bank got wrong (only when it's on).
+  const ai = aiState(snapshot, demo).on;
+  const saved = ai ? await savedAnswer<SavedBudgetNotes>(budgetNotesKey(plan)) : null;
+  const smart = saved ? applyBudgetNotes(saved.smart, saved.source, plan) : undefined;
+  const fixes = ai ? (await categorySuggestions())?.fixes ?? null : null;
   return (
     <>
       <PageHeader title="Money" subtitle="This month's budget: where your income goes. Needs (rent, groceries), wants (eating out, shopping) and savings. Tap a category to see its spending or set your own amount." />
       <MoneyTabs base={demo ? "/demo" : "/app"} />
-      {(() => {
-        const history = spendingReport(snapshot, today, 6);
-        return <TxnDrillProvider txns={snapshot.transactions} accounts={snapshot.accounts} today={today}><BudgetView plan={buildBudget(snapshot, today, plans)} demo={demo} history={history} items={categoryItems(snapshot, today, history[0]!.month)} /></TxnDrillProvider>;
-      })()}
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
+        <TxnDrillProvider txns={snapshot.transactions} accounts={snapshot.accounts} today={today}><BudgetView plan={plan} demo={demo} history={history} items={categoryItems(snapshot, today, history[0]!.month)} smart={smart} /></TxnDrillProvider>
+        {ai && <CategoryFixReview smart initial={fixes} />}
+      </div>
+      {ai && !saved && plan.categories.length > 0 && <SmartNoteLoader kind="budget" />}
     </>
   );
 }

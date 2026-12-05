@@ -30,8 +30,11 @@ import { buildDashboard } from "@/lib/view/dashboard";
 import { deleteTransfer } from "@/app/app/actions";
 import { looksLike } from "@/lib/data/match";
 import { OtherRow } from "@/components/other-row";
-import { TidyNames } from "@/components/smart-help";
-import { aiState } from "@/lib/ai/state";
+import { CategoryFixReview, SmartNoteLoader, TidyNames } from "@/components/smart-help";
+import { Sparkles } from "lucide-react";
+import { applyBudgetNotes, budgetNotesKey } from "@/lib/ai/notes";
+import { categorySuggestions, type SavedBudgetNotes } from "@/app/app/ai-actions";
+import { aiState, savedAnswer } from "@/lib/ai/state";
 import { namesToTidy, namesTried } from "@/lib/ai/facts";
 
 
@@ -39,7 +42,7 @@ import { namesToTidy, namesTried } from "@/lib/ai/facts";
 export type BudgetPart = "income" | "bills" | "save" | "everyday";
 const PARTS: Record<BudgetPart, string> = { income: "Income", bills: "Bills", save: "Savings & debt", everyday: "Everyday" };
 
-export function SpendView({ snapshot, today, nowIso, demo = false, section = "overview", month: monthParam, part: partParam }: ViewProps & { section?: "overview" | "transactions" | "bills"; month?: string; part?: string }) {
+export async function SpendView({ snapshot, today, nowIso, demo = false, section = "overview", month: monthParam, part: partParam }: ViewProps & { section?: "overview" | "transactions" | "bills"; month?: string; part?: string }) {
   const part = section === "overview" && partParam && partParam in PARTS ? (partParam as BudgetPart) : null;
   const base = demo ? "/demo" : "/app";
   const accountName = (id?: string | null) => snapshot.accounts.find((a) => a.id === id)?.name ?? "—";
@@ -101,6 +104,14 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
   // Per-category history for the one category pop-up used everywhere.
   const report = spendingReport(snapshot, today, 6);
   const catItems = categoryItems(snapshot, today, report[0]!.month);
+  // Smart help (when it's on): the budget in words for this month, and categories your bank got wrong.
+  const ai = aiState(snapshot, demo).on;
+  const budgetSmart = ai && section === "overview" && isNow ? await (async () => {
+    const plan = buildBudget(snapshot, today, plans);
+    const saved = await savedAnswer<SavedBudgetNotes>(budgetNotesKey(plan));
+    return { saved, smart: saved ? applyBudgetNotes(saved.smart, saved.source, plan) : null };
+  })() : null;
+  const fixes = ai && (section === "transactions" || part === "everyday") ? (await categorySuggestions())?.fixes ?? null : null;
 
   return (
     <>
@@ -150,7 +161,7 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
           const cats = budgetPlan.categories.filter((c) => !c.bill && c.group !== "savings");
           const known = new Set(cats.map((c) => c.category));
           const plannedIn = (cat: string) => ahead.filter((i) => (i.category && known.has(i.category) ? i.category : "Other") === cat).map((i) => ({ id: i.key.startsWith("p-") ? i.key.slice(2) : undefined, ruleId: i.key.startsWith("r-") ? i.key.slice(2, -11) : undefined, label: i.label.replace(/ \(planned\)$/, ""), cents: i.cents, date: i.date }));
-          const rows: EverydayRow[] = cats.map((c) => ({ category: c.category, budgetCents: c.budgetCents, spentCents: c.spentCents, planned: plannedIn(c.category), group: c.group, ownGroup: c.ownGroup }));
+          const rows: EverydayRow[] = cats.map((c) => ({ category: c.category, budgetCents: c.budgetCents, spentCents: c.spentCents, planned: plannedIn(c.category), group: c.group, ownGroup: c.ownGroup, note: budgetSmart?.smart?.notes[c.category] }));
           if (!known.has("Other") && plannedIn("Other").length) {
             const pl = plannedIn("Other");
             rows.push({ category: "Other", budgetCents: pl.reduce((t, x) => t + x.cents, 0), spentCents: 0, planned: pl });
@@ -224,6 +235,13 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
           return (<BudgetEditsProvider lines={lines} month={{ income: incomeTotal, planned: billsTotal + saveTotal + everydayTotal }}>
             {!part && (<Slide from="auto"><div key={key} className="month-fade grid grid-cols-[minmax(0,1fr)] gap-6">
               <BudgetHero setupHref={href("income", key)} out={billsDone + saveDone + spentTotal} month={monthTitle(selStart)} nav={navFor(null)} mode={mode} income={incomeTotal} bills={billsTotal} save={saveTotal} everyday={everydayTotal} today={dash && isNow ? { cents: dash.plan.todayCap.capCents, href: base } : undefined} />
+              {budgetSmart?.smart?.headline && (
+                <p className="flex gap-2.5 rounded-2xl bg-brand/[0.07] px-4 py-3.5 text-[15px] leading-snug text-ink">
+                  <Sparkles size={16} aria-label="From smart help" className="mt-0.5 shrink-0 text-brand" />
+                  <span>{budgetSmart.smart.headline}</span>
+                </p>
+              )}
+              {budgetSmart && !budgetSmart.saved && <SmartNoteLoader kind="budget" />}
               <ListGroup label={past ? "That month" : "This month"}>
                 <SummaryRow href={href("income", key)} icon="income" name="Income" done={mode === "plan" ? undefined : inDone} sub={incomeTiles.length || otherIn.length ? (mode === "plan" ? progress(incomeTiles, 0, "in") : so(inDone, incomeTotal, "in", flow.in)) : "Add a paycheck"} cents={incomeTotal} />
                 <SummaryRow href={href("bills", key)} icon="bill" name="Bills" done={mode === "plan" ? undefined : billsDone} sub={mode === "plan" ? progress(billTiles, otherBills.length, "paid") : so(billsDone, billsTotal, "paid", billFlow)} cents={billsTotal} shift="bills" />
@@ -292,7 +310,8 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
         })()}
 
         {section === "transactions" && (<>
-          {aiState(snapshot, demo).on && <TidyNames count={namesToTidy(snapshot, namesTried(snapshot), 60).length} />}
+          {ai && <TidyNames count={namesToTidy(snapshot, namesTried(snapshot), 60).length} />}
+          {ai && <CategoryFixReview smart initial={fixes} />}
           <TransactionList action={hasAccounts ? <AddButton soft what="transaction" accounts={accounts} today={today} /> : undefined} txns={txns} accounts={accounts} today={today} monthStart={monthStart} report={report} catItems={catItems} categories={yourCategories} rules={snapshot.rules} />
           <ListGroup label="Transfers & card payments">
             {transfers.length === 0 && <p className="px-4 py-3 text-sm text-muted">None yet.</p>}

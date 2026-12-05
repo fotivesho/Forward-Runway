@@ -70,3 +70,28 @@ export const smartInsights = z.object({
   ).describe("The findings worth showing, most useful first. Merge findings that are one story by keeping one id and dropping the others."),
   drop: z.array(z.string()).describe("Ids to hide: repeats of another finding, or misleading given their trips and one-offs."),
 });
+
+export const todayNote = z.object({
+  note: z.string().describe("One or two short sentences for this morning: the thing worth knowing today or this week, said like a friend. Only amounts from the facts."),
+});
+
+export const budgetNotes = z.object({
+  headline: z.string().describe("One or two short sentences on what shapes this month's budget (the plans, the season, what's different). Only amounts from the facts."),
+  notes: z.array(
+    z.object({
+      category: z.string().describe("The category exactly as given."),
+      note: z.string().describe("At most 14 words: why this budget is what it is, in plain words. Only amounts from the facts."),
+    }),
+  ).describe("A note for each category worth explaining (up to 8): plans inside, a change from recent months, a set-aside. Skip ones with nothing to say."),
+});
+
+export const categoryFixes = z.object({
+  fixes: z.array(
+    z.object({
+      merchant: z.string().describe("The merchant key exactly as given."),
+      name: z.string().describe("The business as a person would say it, like 'Trader Joe's'."),
+      category: z.string().describe("The better category, one of the given ones."),
+      why: z.string().describe("At most 8 words, like 'It's a grocery store'."),
+    }),
+  ).describe("Only merchants that are clearly in the wrong category. An empty list is fine."),
+});

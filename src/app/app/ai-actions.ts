@@ -7,7 +7,7 @@ import { getAppSession } from "@/lib/data/session";
 import { addDays } from "@/lib/dates";
 import { CATEGORY_LIST } from "@/lib/categories";
 import { normalizeTitle } from "@/lib/calendar/estimate";
-import { buildEventViews } from "@/lib/view/dashboard";
+import { buildDashboard, buildEventViews } from "@/lib/view/dashboard";
 import { cleanName } from "@/lib/view/recurring";
 import { askFor, aiConfigured, type Image } from "@/lib/ai/claude";
 import { aiOnPref } from "@/lib/ai/state";
@@ -18,13 +18,15 @@ import { insightFacts, insightsCacheKey } from "@/lib/ai/insights";
 import { noticed } from "@/lib/view/noticed";
 import { plansToPrice, plansTried, usualPlaces } from "@/lib/ai/plans";
 import type { Snapshot } from "@/lib/data/snapshot";
+import { budgetFacts, budgetInputs, budgetNotesKey, todayFacts, todayNoteKey, type BudgetNotes } from "@/lib/ai/notes";
+import { checkFixes, merchantsToCheck, type CategoryFix } from "@/lib/ai/categories";
 
 /**
  * Smart help (AI). Every feature reads the app's own numbers and explains, reads or tidies; none of them
  * does money math. Each request takes one from a monthly allowance (enforced in the database), and
  * answers that don't change during the day are saved so a page view never costs a second request.
  */
-type Feature = "ask" | "explain" | "plan" | "names" | "events" | "draft" | "trips" | "insights";
+type Feature = "ask" | "explain" | "plan" | "names" | "events" | "draft" | "trips" | "insights" | "today" | "budget" | "categories";
 export type AiFail = { ok: false; reason: "setup" | "off" | "limit" | "failed"; message: string };
 export type AiOk<T> = { ok: true; data: T };
 
@@ -331,4 +333,110 @@ You turn what a money app found into the few insights a person actually wants: c
   if (!out) return fail("failed");
   await save(r, key, { smart: out, source } satisfies SavedInsights);
   return { ok: true, data: { key } };
+}
+
+/* ------------------------------------------------------------------ Smart notes */
+
+export type SavedNote = { note: string; source: string };
+export type SavedBudgetNotes = { smart: BudgetNotes; source: string };
+
+/** This morning's note on Today: the one thing worth knowing, said like a friend. Saved until the facts change. */
+export async function morningNote(): Promise<AiOk<{ key: string; fresh: boolean }> | AiFail> {
+  const pre = await ready(null);
+  if (isFail(pre)) return pre;
+  const m = buildDashboard(pre.snapshot, pre.today, 30, new Date());
+  const key = todayNoteKey(m);
+  if (await cached<SavedNote>(pre, key)) return { ok: true, data: { key, fresh: false } };
+  const r = await ready("today");
+  if (isFail(r)) return r;
+  const source = todayFacts(m);
+  const out = await askFor(S.todayNote, {
+    system: `${houseRules(r.snapshot)}
+You write the one-line note at the top of their Today screen each morning. Pick the single thing worth knowing: a payday close by, a big bill or plan this week, a tight stretch, or simply that it's an easy week. Don't restate today's limit as a number; the screen already shows it big. If nothing stands out, say it's a calm week in a fresh way.`,
+    prompt: source,
+    maxTokens: 600,
+  });
+  if (!out) return fail("failed");
+  await save(r, key, { note: out.note, source } satisfies SavedNote);
+  return { ok: true, data: { key, fresh: true } };
+}
+
+/** The budget in words: why each category is set where it is this month. Saved until the budget changes. */
+export async function explainBudget(): Promise<AiOk<{ key: string; fresh: boolean }> | AiFail> {
+  const pre = await ready(null);
+  if (isFail(pre)) return pre;
+  const { plan, history } = budgetInputs(pre.snapshot, pre.today, new Date());
+  const key = budgetNotesKey(plan);
+  if (!plan.categories.length || (await cached<SavedBudgetNotes>(pre, key))) return { ok: true, data: { key, fresh: false } };
+  const r = await ready("budget");
+  if (isFail(r)) return r;
+  const source = budgetFacts(plan, history);
+  const out = await askFor(S.budgetNotes, {
+    system: `${houseRules(r.snapshot)}
+The app built this month's budget from their habits and calendar. You explain it in a few words, so it feels made for them: the plans inside a category ("Priya's shower is in here"), a category set higher or lower than recent months and why, a set-aside for something that comes every few months. Never second-guess an amount or suggest cutting it.`,
+    prompt: source,
+    maxTokens: 2_000,
+  });
+  if (!out) return fail("failed");
+  await save(r, key, { smart: out, source } satisfies SavedBudgetNotes);
+  return { ok: true, data: { key, fresh: true } };
+}
+
+export type CategorySuggestions = { at: string; fixes: CategoryFix[] };
+const CATFIX_KEY = "catfix:v1";
+
+/** Saved category suggestions (no request), minus any you've answered since. */
+export async function categorySuggestions(): Promise<CategorySuggestions | null> {
+  const r = await ready(null);
+  if (isFail(r)) return null;
+  const saved = await cached<CategorySuggestions>(r, CATFIX_KEY);
+  if (!saved || saved.at < addDays(r.today, -14)) return null;
+  const open = new Set(merchantsToCheck(r.snapshot, r.today, 400).map((m) => `${m.key}|${m.category}`));
+  return { at: saved.at, fixes: saved.fixes.filter((f) => open.has(`${f.key}|${f.from}`)) };
+}
+
+/** Read your merchants and suggest better categories where your bank filed them oddly. Saved for two weeks. */
+export async function checkCategories(): Promise<AiOk<CategorySuggestions> | AiFail> {
+  const r = await ready("categories");
+  if (isFail(r)) return r;
+  const merchants = merchantsToCheck(r.snapshot, r.today);
+  const cats = categories(r.snapshot);
+  if (merchants.length < 3) {
+    const empty = { at: r.today, fixes: [] };
+    await save(r, CATFIX_KEY, empty);
+    return { ok: true, data: empty };
+  }
+  const out = await askFor(S.categoryFixes, {
+    system: `${houseRules(r.snapshot)}
+You check how someone's bank filed their spending. Flag only merchants that are clearly in the wrong category (a grocery store under Shopping, a gym under Entertainment, a pharmacy under Dining). If a merchant could fairly be either, leave it. Never move anything into or out of bills, transfers or savings.`,
+    prompt: `Categories: ${cats.join(", ")}.\n\nMerchants (merchant key | how it appears on the statement | current category):\n${merchants.map((m) => `${m.key} | ${m.sample} | ${m.category}`).join("\n")}`,
+    maxTokens: 3_000,
+  });
+  if (!out) return fail("failed");
+  const data = { at: r.today, fixes: checkFixes(out.fixes, merchants, cats).slice(0, 12) };
+  await save(r, CATFIX_KEY, data);
+  return { ok: true, data };
+}
+
+/** Yes to a suggestion: move that merchant's spending and remember it for new charges. No: never suggest it again. */
+export async function answerCategoryFix(key: string, to: string | null): Promise<{ ok: boolean; count?: number }> {
+  const r = await ready(null);
+  if (isFail(r)) return { ok: false };
+  const k = String(key).trim().toLowerCase().slice(0, 150);
+  if (!k) return { ok: false };
+  if (to == null) {
+    const { error } = await r.supabase.from("corrections").upsert({ kind: "preference", match_key: `catfix_no:${k}`, value: {} }, { onConflict: "user_id,kind,match_key" });
+    return { ok: !error };
+  }
+  const category = pickCategory(r.snapshot, to);
+  if (!category) return { ok: false };
+  const ids = r.snapshot.transactions.filter((t) => t.direction === "out" && cleanName(t.description) === k).map((t) => t.id);
+  for (let i = 0; i < ids.length; i += 200) {
+    const { error } = await r.supabase.from("transactions").update({ category }).in("id", ids.slice(i, i + 200));
+    if (error) return { ok: false };
+  }
+  // Saying yes makes it yours: new charges from this merchant land here too.
+  await r.supabase.from("corrections").upsert({ kind: "preference", match_key: `category_for:out:${k}`.slice(0, 200), value: { category } }, { onConflict: "user_id,kind,match_key" });
+  revalidatePath("/app", "layout");
+  return { ok: true, count: ids.length };
 }

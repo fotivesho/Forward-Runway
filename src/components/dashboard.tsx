@@ -27,7 +27,7 @@ import { Info } from "./info";
 import { Glyph } from "./icon";
 import { AddPlanButton, PlanProvider } from "./calendar-forms";
 
-export function Dashboard({ snapshot, today, nowIso, demo = false }: { snapshot: Snapshot; today: ISODate; nowIso: string; demo?: boolean }) {
+export function Dashboard({ snapshot, today, nowIso, demo = false, note = null }: { snapshot: Snapshot; today: ISODate; nowIso: string; demo?: boolean; /** This morning's note from smart help. */ note?: string | null }) {
   const now = useMemo(() => new Date(nowIso), [nowIso]);
   const m = useMemo(() => buildDashboard(snapshot, today, 30, now), [snapshot, today, now]);
   const lead = useMemo(() => noticed(snapshot, today, 4), [snapshot, today]);
@@ -101,6 +101,12 @@ export function Dashboard({ snapshot, today, nowIso, demo = false }: { snapshot:
             </p>
             {allowance.status === "shortfall" && allowance.shortfallDate && (
               <ShortfallFix snapshot={snapshot} m={m} cents={allowance.shortfallCents} date={allowance.shortfallDate} why={`${allowance.explanation[0] ?? ""} ${allowance.explanation[1] ?? ""}`.trim()} base={base} />
+            )}
+            {note && (
+              <p className="mt-4 flex gap-2.5 border-t border-line/70 pt-4 text-[15px] leading-snug text-ink">
+                <Sparkles size={16} aria-label="From smart help" className="mt-0.5 shrink-0 text-brand" />
+                <span>{note}</span>
+              </p>
             )}
             <UpdatedAgo snapshot={snapshot} className="mt-2" />
             <div className="mt-5 flex flex-wrap items-center gap-2">

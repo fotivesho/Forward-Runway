@@ -40,6 +40,8 @@ export type EverydayRow = {
   planned: Array<{ id?: string; ruleId?: string; label: string; cents: number; date: ISODate }>;
   group?: string;
   ownGroup?: boolean;
+  /** Smart help's few words on why this budget is what it is. */
+  note?: string;
 };
 
 const ARROW = "flex h-9 w-9 items-center justify-center rounded-full bg-surface-2/80 text-muted transition active:scale-95";
@@ -302,6 +304,7 @@ export function EverydayRows({
                       <span className={over > 0 ? "bg-danger" : "bg-brand"} style={{ width: `${(r.spentCents / scale) * 100}%` }} />
                       <span className={over > 0 ? "bg-danger/40" : "bg-brand/40"} style={{ width: `${(planned / scale) * 100}%` }} />
                     </span>
+                    {r.note && <span className="mt-1 block text-[13px] leading-snug text-muted">{r.note}</span>}
                     <span className="mt-1 block truncate text-[13px] text-faint">
                       {planned > 0 && <><Money cents={planned} whole /> planned · </>}
                       {over > 0 ? <span className="text-danger"><Money cents={over} whole /> over</span> : <><Money cents={r.budgetCents - used} whole /> {mode === "past" ? "unspent" : "left"}</>}
