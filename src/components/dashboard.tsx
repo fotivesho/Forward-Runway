@@ -10,6 +10,7 @@ import { NoticedLine } from "./noticed-view";
 import { StaleBanks, UpdatedAgo } from "./freshness";
 import { MorningPrompt } from "./morning-toggle";
 import { noticed } from "@/lib/view/noticed";
+import { shortfallWays } from "@/lib/view/shortfall";
 import { tidyLabel } from "@/lib/labels";
 import { ReasonRows } from "@/components/reason-rows";
 import { streak, weekRecap, type DayResult } from "@/lib/view/streak";
@@ -430,15 +431,17 @@ function ShortfallFix({ snapshot, m, cents, date, why, base }: { snapshot: Snaps
   const [open, setOpen] = useState(false);
   const [note, setNote] = useState<string | null>(null);
   const [busy, start] = useTransition();
-  const need = Math.ceil(cents / 1_000) * 1_000;
-  const protectedIds = new Set(snapshot.goals.filter((g) => g.protected).map((g) => g.accountId));
-  const savings = snapshot.accounts.filter((a) => a.kind === "savings" && !a.archived && !protectedIds.has(a.id) && (a.balanceCents ?? 0) > 0);
-  const plans = m.allEvents.filter((v) => v.event.date <= date && !v.duplicate && v.event.decision !== "skip" && (v.advice?.capCents ?? 0) > 0);
-  const plansCents = plans.reduce((t, v) => t + (v.advice?.capCents ?? 0), 0);
+  const ways = useMemo(() => {
+    const plans = m.allEvents
+      .filter((v) => v.event.date <= date && !v.duplicate && v.event.decision !== "skip" && (v.advice?.capCents ?? 0) > 0)
+      .map((v) => ({ id: v.event.id, title: v.event.title, date: v.event.date, capCents: v.advice?.capCents ?? 0 }));
+    return shortfallWays(toEngineInput(snapshot, m.today), cents, date, plans);
+  }, [snapshot, m, cents, date]);
+  const { savings, plans, plansCents } = ways;
   const move = (id: string, amt: number) =>
     start(async () => {
       if (demo) return setNote("Demo: not saved.");
-      const r = await coverShortfall(id, amt, addDays(date, -1) > m.today ? addDays(date, -1) : m.today);
+      const r = await coverShortfall(id, amt, ways.moveDate);
       if (!r.ok) return setNote(r.error ?? "Couldn't plan that.");
       setNote(`Planned: move it by ${formatShort(date)}. It's in your forecast now.`);
       router.refresh();
@@ -459,12 +462,12 @@ function ShortfallFix({ snapshot, m, cents, date, why, base }: { snapshot: Snaps
               {savings.length ? (
                 <ul className="divide-y divide-line rounded-xl border border-line">
                   {savings.map((a) => {
-                    const amt = Math.min(need, a.balanceCents ?? 0);
+                    const amt = a.amountCents;
                     return (
                       <li key={a.id} className="flex items-center gap-3 px-3 py-2">
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-ink">{a.name}</span>
-                          <span className="block text-[11px] text-muted"><Money cents={a.balanceCents ?? 0} whole /> there{amt < need ? " · covers part of it" : ""}</span>
+                          <span className="block text-[11px] text-muted"><Money cents={a.balanceCents} whole /> there{a.partial ? " · covers part of it" : ""}</span>
                         </span>
                         <button type="button" disabled={busy} onClick={() => move(a.id, amt)} className="btn btn-primary btn-sm">Move <Money cents={amt} whole /></button>
                       </li>
@@ -480,10 +483,10 @@ function ShortfallFix({ snapshot, m, cents, date, why, base }: { snapshot: Snaps
               <section>
                 <h3 className="mb-1.5 font-bold text-ink">Skip or trim plans before then <span className="font-normal text-muted">· <Money cents={plansCents} whole /></span></h3>
                 <ul className="divide-y divide-line rounded-xl border border-line">
-                  {plans.map((v) => (
-                    <li key={v.event.id} className="flex items-center justify-between gap-2 px-3 py-2">
-                      <span className="min-w-0 truncate text-ink">{v.event.title} <span className="text-[11px] text-muted">· {formatShort(v.event.date)}</span></span>
-                      <Money cents={v.advice?.capCents ?? 0} whole className="shrink-0 font-semibold" />
+                  {plans.map((p) => (
+                    <li key={p.id} className="flex items-center justify-between gap-2 px-3 py-2">
+                      <span className="min-w-0 truncate text-ink">{p.title} <span className="text-[11px] text-muted">· {formatShort(p.date)}</span></span>
+                      <Money cents={p.capCents} whole className="shrink-0 font-semibold" />
                     </li>
                   ))}
                 </ul>

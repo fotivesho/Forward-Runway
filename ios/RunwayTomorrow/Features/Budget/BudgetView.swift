@@ -13,6 +13,7 @@ struct BudgetView: View {
     @Query private var statements: [StatementRecord]
     @Query private var goals: [GoalRecord]
     @Query private var overrides: [OverrideRecord]
+    @Query private var transfers: [TransferRecord]
     @Query private var settingsRows: [SettingsRecord]
     @Query(sort: \CategoryBudgetRecord.name) private var budgets: [CategoryBudgetRecord]
 
@@ -35,7 +36,7 @@ struct BudgetView: View {
 
     private var input: EngineInput {
         EngineMapping.input(today: today, accounts: accounts, rules: rules, transactions: transactions,
-                            statements: statements, goals: goals, overrides: overrides, settings: settingsRows.first)
+                            statements: statements, goals: goals, overrides: overrides, transfers: transfers, settings: settingsRows.first)
     }
 
     private var month: BudgetMonth { Budget.month(input, month: today, own: own) }

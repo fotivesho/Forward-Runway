@@ -17,6 +17,7 @@ struct AffordSheet: View {
     @Query private var statements: [StatementRecord]
     @Query private var goals: [GoalRecord]
     @Query private var overrides: [OverrideRecord]
+    @Query private var transfers: [TransferRecord]
     @Query private var settingsRows: [SettingsRecord]
 
     @State private var amount: Decimal = 0
@@ -40,7 +41,7 @@ struct AffordSheet: View {
 
     private var input: EngineInput {
         EngineMapping.input(today: today, accounts: accounts, rules: rules, transactions: transactions,
-                            statements: statements, goals: goals, overrides: overrides, settings: settingsRows.first)
+                            statements: statements, goals: goals, overrides: overrides, transfers: transfers, settings: settingsRows.first)
     }
 
     /// Same as Today: no calendars connected yet, so a small buffer is held back for plans we can't see.

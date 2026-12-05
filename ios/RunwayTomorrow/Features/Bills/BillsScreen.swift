@@ -17,11 +17,11 @@ struct BillsScreen: View {
     @Query(filter: #Predicate<TransactionRecord> { $0.statusRaw == "planned" }, sort: \TransactionRecord.dateISO)
     private var planned: [TransactionRecord]
     @Query(sort: \TransactionRecord.dateISO, order: .reverse) private var allTransactions: [TransactionRecord]
-    @State private var part: MoneyPart = .budget
+    @AppStorage("rt.moneyPart") private var part: MoneyPart = .budget
     private let today = Day.today()
 
     /// Money's parts, as on the website: Activity, then what repeats (Budget comes later).
-    enum MoneyPart: Hashable { case budget, activity, bills }
+    enum MoneyPart: String, Hashable { case budget, activity, bills }
 
     /// Planned one-offs from today on (ISO dates sort as text).
     private var upcoming: [TransactionRecord] { planned.filter { $0.dateISO >= today.iso } }

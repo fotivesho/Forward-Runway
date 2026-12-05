@@ -11,6 +11,7 @@ enum EngineMapping {
         statements: [StatementRecord],
         goals: [GoalRecord],
         overrides: [OverrideRecord],
+        transfers: [TransferRecord],
         settings: SettingsRecord?
     ) -> EngineInput {
         EngineInput(
@@ -19,6 +20,7 @@ enum EngineMapping {
             rules: rules.compactMap(rule),
             overrides: overrides.compactMap(override),
             transactions: transactions.compactMap(transaction),
+            transfers: transfers.compactMap(transfer),
             statements: statements.compactMap(statement),
             goals: goals.compactMap(goal),
             settings: ForecastSettings(
@@ -28,6 +30,11 @@ enum EngineMapping {
                 autoPayStatements: settings?.autoPayStatements ?? true
             )
         )
+    }
+
+    static func transfer(_ r: TransferRecord) -> Transfer? {
+        guard let date = Day(iso: r.dateISO), let status = TxnStatus(rawValue: r.statusRaw), r.amountCents > 0 else { return nil }
+        return Transfer(id: r.id, date: date, fromAccountId: r.fromAccountId, toAccountId: r.toAccountId, amountCents: r.amountCents, note: r.note, cleared: r.cleared, status: status)
     }
 
     static func override(_ r: OverrideRecord) -> OccurrenceOverride? {

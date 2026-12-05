@@ -14,12 +14,13 @@ struct ImpactCard: View {
     @Query private var statements: [StatementRecord]
     @Query private var goals: [GoalRecord]
     @Query private var overrides: [OverrideRecord]
+    @Query private var transfers: [TransferRecord]
     @Query private var settingsRows: [SettingsRecord]
 
     var body: some View {
         let base = EngineMapping.input(
             today: .today(), accounts: accounts, rules: rules, transactions: transactions,
-            statements: statements, goals: goals, overrides: overrides, settings: settingsRows.first
+            statements: statements, goals: goals, overrides: overrides, transfers: transfers, settings: settingsRows.first
         )
         var draft = base
         apply(&draft)

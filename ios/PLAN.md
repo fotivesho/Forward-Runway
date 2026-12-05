@@ -94,7 +94,7 @@ The app should have everything the website has (same numbers, native look), exce
 
 1. **Transaction detail** (tap a purchase) — done: history bars, stats by period, next estimate, merchant drill, quick category (this one / all like it), rename, note, make repeating. Port `history.ts` (`txnHistory`, `itemStats`).
 2. **Bill & paycheck detail** — done: history chart of past and coming dates; skip, move or change one date; change from a date on. Port `ruleHistory`; store occurrence overrides.
-3. **Today**: tap a day for its card; streaks, weekly recap, limit log (`streak.ts`); ways to cover a shortfall; found repeats (`recurring.ts`); question card; noticed line.
+3. **Today** (in progress): ~~tap a day for its card~~ done; ~~ways to cover a shortfall (`shortfall.ts`, planned transfers)~~ done; streaks, weekly recap, limit log (`streak.ts`); found repeats (`recurring.ts`); question card; noticed line.
 4. **Insights** (Money): reports by month or pay period with the category pop-up, money in vs out (`spend.ts`), noticed (`noticed.ts`), your week, fixed costs.
 5. **Plan › Days**: day-by-day list with tap to open; card bill forecast.
 6. **Accounts**: card room and loan lines, statements and card bills, goals.

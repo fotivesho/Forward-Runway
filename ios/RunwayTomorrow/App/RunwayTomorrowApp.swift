@@ -41,19 +41,21 @@ struct RunwayTomorrowApp: App {
 struct RootView: View {
     @Environment(\.modelContext) private var context
     @State private var seeded = false
+    /// The open tab, kept so a screen can send you to another (e.g. "See your bills").
+    @AppStorage("rt.tab") private var tab = "today"
 
     var body: some View {
-        TabView {
-            Tab("Today", systemImage: "sunrise") {
+        TabView(selection: $tab) {
+            Tab("Today", systemImage: "sunrise", value: "today") {
                 TodayScreen()
             }
-            Tab("Money", systemImage: "wallet.bifold") {
+            Tab("Money", systemImage: "wallet.bifold", value: "money") {
                 BillsScreen()
             }
-            Tab("Plan", systemImage: "calendar") {
+            Tab("Plan", systemImage: "calendar", value: "plan") {
                 ForecastScreen()
             }
-            Tab("Accounts", systemImage: "building.columns") {
+            Tab("Accounts", systemImage: "building.columns", value: "accounts") {
                 AccountsScreen()
             }
         }

@@ -139,6 +139,29 @@ final class OverrideRecord {
     }
 }
 
+/// Money moved between your own accounts on a date, planned or done (e.g. from savings to cover a shortfall).
+@Model
+final class TransferRecord {
+    var id: String = UUID().uuidString
+    var dateISO: String = ""
+    var fromAccountId: String = ""
+    var toAccountId: String = ""
+    var amountCents: Int = 0
+    var note: String?
+    /// "planned" or "posted".
+    var statusRaw: String = "planned"
+    var cleared: Bool = false
+
+    init(dateISO: String, fromAccountId: String, toAccountId: String, amountCents: Int, note: String? = nil, statusRaw: String = "planned") {
+        self.dateISO = dateISO
+        self.fromAccountId = fromAccountId
+        self.toAccountId = toAccountId
+        self.amountCents = amountCents
+        self.note = note
+        self.statusRaw = statusRaw
+    }
+}
+
 @Model
 final class GoalRecord {
     var id: String = UUID().uuidString
@@ -190,6 +213,6 @@ final class CategoryBudgetRecord {
 enum AppSchema {
     static let models: [any PersistentModel.Type] = [
         AccountRecord.self, RuleRecord.self, TransactionRecord.self, StatementRecord.self, GoalRecord.self, SettingsRecord.self,
-        CategoryBudgetRecord.self, OverrideRecord.self,
+        CategoryBudgetRecord.self, OverrideRecord.self, TransferRecord.self,
     ]
 }

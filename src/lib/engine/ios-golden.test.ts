@@ -31,6 +31,7 @@ import { itemStats, txnHistory, howOften, ruleHistory, type StatPeriod } from ".
 import { ruleOccurrences } from "../engine";
 import { cleanName } from "../view/recurring";
 import { spendingReport } from "../view/budget";
+import { shortfallWays } from "../view/shortfall";
 
 const DIR = join(process.cwd(), "ios/RunwayKit/Tests/RunwayKitTests/Fixtures");
 const UPDATE = process.env.UPDATE_IOS_FIXTURES === "1";
@@ -511,6 +512,36 @@ describe("iOS golden fixtures", () => {
       };
     });
     sync("rule-history.json", cases);
+  });
+
+  test("shortfall ways", () => {
+    // "Ways to cover it": the amount rounded up, savings that can help (never a protected goal's), and when.
+    const plans = [
+      { id: "p1", title: "Concert", date: "2026-12-06", capCents: 25_000 },
+      { id: "p2", title: "Dinner out", date: "2026-12-07", capCents: 6_000 },
+    ];
+    const inputs: Array<{ name: string; input: EngineInput }> = [
+      { name: "short", input: shortInput() },
+      { name: "demo", input: demoInput("2026-12-03") },
+      { name: "edge", input: edgeInput() },
+    ];
+    // The demo again, with its first savings account behind a protected goal and another archived.
+    const guarded = demoInput("2026-12-03");
+    const sav = guarded.accounts.filter((a) => a.kind === "savings");
+    if (sav[0]) guarded.goals = [...guarded.goals, { id: "g-guard", name: "Emergency", kind: "emergency", accountId: sav[0].id, targetCents: 100_000, protected: true }];
+    guarded.accounts = [...guarded.accounts, { id: "a-old", name: "Old savings", kind: "savings", balanceCents: 500_000, balanceAsOf: guarded.today, balanceSource: "manual", balanceUpdatedAt: null, isSpendable: false, archived: true }];
+    inputs.push({ name: "guarded", input: guarded });
+    const cases = inputs.flatMap(({ name, input: raw }) => {
+      const input = JSON.parse(JSON.stringify({ ...raw, accounts: raw.accounts.map(({ balanceUpdatedAt: _, ...a }) => a), plans: undefined, everydayPay: undefined })) as EngineInput;
+      return [1_234, 50_000, 10_000_000].flatMap((cents) =>
+        [0, 1, 6].map((ahead) => {
+          const date = addDays(input.today, ahead);
+          const p = ahead === 6 ? plans : [];
+          return { name, cents, date, plans: p, input, expected: shortfallWays(input, cents, date, p) };
+        }),
+      );
+    });
+    sync("shortfall-ways.json", cases);
   });
 
   test("demo household", () => {

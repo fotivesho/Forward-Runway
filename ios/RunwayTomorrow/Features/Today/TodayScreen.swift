@@ -12,6 +12,7 @@ struct TodayScreen: View {
     @Query private var statements: [StatementRecord]
     @Query private var goals: [GoalRecord]
     @Query private var overrides: [OverrideRecord]
+    @Query private var transfers: [TransferRecord]
     @Query private var settingsRows: [SettingsRecord]
 
     @State private var today = Day.today()
@@ -23,7 +24,7 @@ struct TodayScreen: View {
 
     private var engineInput: EngineInput {
         EngineMapping.input(today: today, accounts: accounts, rules: rules, transactions: transactions,
-                            statements: statements, goals: goals, overrides: overrides, settings: settingsRows.first)
+                            statements: statements, goals: goals, overrides: overrides, transfers: transfers, settings: settingsRows.first)
     }
 
     var body: some View {
@@ -103,12 +104,16 @@ struct TodayScreen: View {
             }
             if a.status == .shortfall {
                 Button { showingWhy = true } label: {
-                    Label("Why, and how to fix it", systemImage: "questionmark.circle.fill")
+                    Label("Fix it", systemImage: "wrench.and.screwdriver.fill")
                         .font(.subheadline.weight(.semibold))
                 }
                 .buttonStyle(.glass)
                 .tint(Theme.danger)
-                .sheet(isPresented: $showingWhy) { WhySheet(lines: a.explanation) }
+                .sheet(isPresented: $showingWhy) {
+                    if let date = a.shortfallDate {
+                        ShortfallSheet(input: engineInput, cents: a.shortfallCents, date: date, why: a.explanation)
+                    }
+                }
             }
         }
         .padding(20)
@@ -334,31 +339,5 @@ private struct DayCard: View {
         .padding(16)
         .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
         .animation(.snappy, value: cap.date)
-    }
-}
-
-/// The web's plain-language explanation of a shortfall.
-private struct WhySheet: View {
-    let lines: [String]
-    @Environment(\.dismiss) private var dismiss
-
-    var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 14) {
-                    ForEach(lines, id: \.self) { Text($0).font(.body) }
-                }
-                .padding(20)
-            }
-            .background(Theme.background.ignoresSafeArea())
-            .navigationTitle("Why it's short")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Done", systemImage: "checkmark") { dismiss() }
-                }
-            }
-        }
-        .presentationDetents([.medium, .large])
     }
 }

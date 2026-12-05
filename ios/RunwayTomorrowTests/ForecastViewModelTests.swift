@@ -63,7 +63,7 @@ struct ForecastViewModelTests {
         let context = container.mainContext
         SampleSeeder.seed(context, input: SampleHousehold.input(today: today))
         let stored = try context.fetch(FetchDescriptor<AccountRecord>())
-        let fromStore = EngineMapping.input(today: today, accounts: stored, rules: try context.fetch(FetchDescriptor<RuleRecord>()), transactions: try context.fetch(FetchDescriptor<TransactionRecord>()), statements: try context.fetch(FetchDescriptor<StatementRecord>()), goals: try context.fetch(FetchDescriptor<GoalRecord>()), overrides: try context.fetch(FetchDescriptor<OverrideRecord>()), settings: try context.fetch(FetchDescriptor<SettingsRecord>()).first)
+        let fromStore = EngineMapping.input(today: today, accounts: stored, rules: try context.fetch(FetchDescriptor<RuleRecord>()), transactions: try context.fetch(FetchDescriptor<TransactionRecord>()), statements: try context.fetch(FetchDescriptor<StatementRecord>()), goals: try context.fetch(FetchDescriptor<GoalRecord>()), overrides: try context.fetch(FetchDescriptor<OverrideRecord>()), transfers: try context.fetch(FetchDescriptor<TransferRecord>()), settings: try context.fetch(FetchDescriptor<SettingsRecord>()).first)
         let direct = ForecastEngine.build(SampleHousehold.input(today: today), horizonDays: 90)
         let viaStore = ForecastEngine.build(fromStore, horizonDays: 90)
         #expect(viaStore.days.map(\.closingCents) == direct.days.map(\.closingCents))
