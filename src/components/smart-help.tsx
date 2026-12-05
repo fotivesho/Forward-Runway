@@ -186,7 +186,7 @@ export function PlanReader({ onRead }: { onRead: (p: PlanDraft) => void }) {
       if (!r.ok) return setNote(r.message);
       onRead(r.data);
       setText("");
-      setNote(`Filled in from ${image ? "your photo" : "what you wrote"}. Check it below.`);
+      setNote(r.data.estimate ? `Estimated ${r.data.cents ? `$${Math.round(r.data.cents / 100).toLocaleString("en-US")}` : ""}: ${r.data.estimate}. Change it below if you know better.` : `Filled in from ${image ? "your photo" : "what you wrote"}. Check it below.`);
     });
   return (
     <div className="rounded-2xl border border-brand/25 bg-brand/[0.06] p-3">
@@ -197,7 +197,7 @@ export function PlanReader({ onRead }: { onRead: (p: PlanDraft) => void }) {
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); if (text.trim()) run(); } }}
           maxLength={400}
-          placeholder="“Austin trip in March, $600”"
+          placeholder="“Dinner at Carbone for 4 on Friday”"
           aria-label="Describe the plan"
           className="min-w-0 flex-1 bg-transparent text-sm text-ink outline-none placeholder:text-faint"
         />

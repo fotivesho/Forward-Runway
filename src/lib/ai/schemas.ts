@@ -15,7 +15,9 @@ export const planRead = z.object({
   found: z.boolean().describe("False if there's no plan or purchase to read."),
   title: z.string().describe("A short name for it, like 'Weekend in Austin' or 'Dentist'."),
   date: z.string().describe("YYYY-MM-DD, or an empty string if no date is given or shown."),
-  amountDollars: z.number().describe("The cost in dollars, 0 if not given or shown."),
+  amountDollars: z.number().describe("The cost in dollars if given or shown. If not, your ballpark for the likely total: the actual place named (its price level), the party size, tax and tip. 0 only if it costs nothing."),
+  estimated: z.boolean().describe("True if amountDollars is your ballpark, not a number they gave or the photo shows."),
+  basis: z.string().describe("For a ballpark, at most 12 words on why, like 'Wine bar, about $70 a person, 2 people'. Otherwise empty."),
   category: z.string().describe("One of the given categories, or an empty string."),
 });
 

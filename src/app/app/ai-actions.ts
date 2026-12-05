@@ -116,7 +116,7 @@ export async function askMoney(question: string): Promise<AiOk<Answer> | AiFail>
   return { ok: true, data: { answer: out.answer, followUps: out.followUps.slice(0, 2) } };
 }
 
-export type PlanDraft = { title: string; date: string | null; cents: number | null; category: string | null };
+export type PlanDraft = { title: string; date: string | null; cents: number | null; category: string | null; estimate?: string | null };
 
 const IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
 
@@ -128,7 +128,7 @@ export async function readPlan(text: string, image?: { mediaType: string; base64
   const r = await ready("plan");
   if (isFail(r)) return r;
   const out = await askFor(S.planRead, {
-    system: `${houseRules(r.snapshot)}\nYou read a planned purchase, bill or event from what the person typed or a photo, and fill in its fields. Today is ${r.today}; turn relative dates ("next Friday", "in March") into the next matching date on or after today. For a bill, use the amount due and the due date.`,
+    system: `${houseRules(r.snapshot)}\nYou read a planned purchase, bill or event from what the person typed or a photo, and fill in its fields. Today is ${r.today}; turn relative dates ("next Friday", "in March") into the next matching date on or after today. For a bill, use the amount due and the due date. If they didn't say what it costs, give your ballpark for it (the place they named, how many people), and mark it as estimated.`,
     prompt: `Categories: ${categories(r.snapshot).join(", ")}.\n\n${t ? `They wrote: ${t}` : "Read the photo."}`,
     image: image as Image | undefined,
     maxTokens: 2_000,
@@ -136,7 +136,8 @@ export async function readPlan(text: string, image?: { mediaType: string; base64
   if (!out || !out.found) return { ok: false, reason: "failed", message: "Couldn't find a plan in that. Try adding what it is, when and about how much." };
   const date = /^\d{4}-\d{2}-\d{2}$/.test(out.date) && out.date >= r.today && out.date <= addDays(r.today, 730) ? out.date : null;
   const cents = out.amountDollars > 0 && out.amountDollars < 1_000_000 ? Math.round(out.amountDollars * 100) : null;
-  return { ok: true, data: { title: out.title.trim().slice(0, 80) || "Plan", date, cents, category: pickCategory(r.snapshot, out.category) } };
+  const estimate = out.estimated && cents ? out.basis.trim().slice(0, 90) || "Smart estimate" : null;
+  return { ok: true, data: { title: out.title.trim().slice(0, 80) || "Plan", date, cents, category: pickCategory(r.snapshot, out.category), estimate } };
 }
 
 /** How many bank names could be tidied (for the banner). */
