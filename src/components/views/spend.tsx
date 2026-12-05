@@ -12,13 +12,13 @@ import { findRecurring } from "@/lib/view/recurring";
 import { ruleHistory } from "@/lib/view/history";
 import { RecurringSuggestions } from "@/components/recurring-suggestions";
 import { Badge, Card, Disclosure, EmptyState, PageHeader } from "@/components/ui";
-import { Glyph } from "@/components/icon";
+import { Glyph, styleFor } from "@/components/icon";
 import type { ViewProps } from "./types";
 import { addDays, addMonths, diffDays, endOfMonth, formatShort, startOfMonth } from "@/lib/dates";
 import { predict, spendModel } from "@/lib/view/patterns";
 import { ruleOccurrences, type RecurringRule } from "@/lib/engine";
 import { flowItems, monthBuckets } from "@/lib/view/spend";
-import { BudgetHero, EverydayTiles, MonthCalendar, DrillHeader, DrillHero, EverydayRows, FoundRow, ListGroup, MonthLeft, SaveTrend, type EverydayRow } from "@/components/budget-screen";
+import { BudgetHero, DrillHeader, DrillHero, EverydayRows, FoundRow, ListGroup, MonthLeft, SaveTrend, type EverydayRow } from "@/components/budget-screen";
 import { BudgetEditsProvider, type BudgetLine } from "@/components/budget-edits";
 import { BillsOverview, type BillShare } from "@/components/bills-overview";
 import { monthlyEquivalent } from "@/lib/view/dashboard";
@@ -42,7 +42,7 @@ import { namesToTidy, namesTried } from "@/lib/ai/facts";
 export type BudgetPart = "income" | "bills" | "save" | "everyday";
 const PARTS: Record<BudgetPart, string> = { income: "Income", bills: "Bills", save: "Savings & debt", everyday: "Everyday" };
 
-export async function SpendView({ snapshot, today, nowIso, demo = false, section = "overview", month: monthParam, part: partParam }: ViewProps & { section?: "overview" | "transactions" | "bills"; month?: string; part?: string }) {
+export async function SpendView({ snapshot, today, nowIso, demo = false, section = "overview", month: monthParam, part: partParam, cat }: ViewProps & { section?: "overview" | "transactions" | "bills"; month?: string; part?: string; cat?: string }) {
   const part = section === "overview" && partParam && partParam in PARTS ? (partParam as BudgetPart) : null;
   const base = demo ? "/demo" : "/app";
   const accountName = (id?: string | null) => snapshot.accounts.find((a) => a.id === id)?.name ?? "—";
@@ -230,11 +230,33 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
             : mode === "now"
               ? <><Money cents={spentTotal} whole /> spent · {paceWord}</>
               : <><Money cents={spentTotal} whole /> spent{overCats.length ? <> · <span className="text-danger">{overCats.length} over</span></> : " · within budget"}</>;
+          // The month map: a few names per block, and links that open one category.
+          const topNames = (tiles: RuleTile[]) => {
+            const names = tiles.filter((t) => (t.month?.count ?? 0) > 0).sort((x, y) => (y.month!.cents - x.month!.cents)).map((t) => t.rule.name);
+            return names.length ? names.slice(0, 2).join(", ") + (names.length > 2 ? ` +${names.length - 2}` : "") : undefined;
+          };
+          const withCat = (u: string, c: string) => `${u}${u.includes("?") ? "&" : "?"}cat=${encodeURIComponent(c)}`;
           const drill = part ? { back: href(null, key), title: PARTS[part], month: monthTitle(selStart), nav: navFor(part) } : null;
           const past = mode === "past";
           return (<BudgetEditsProvider lines={lines} month={{ income: incomeTotal, planned: billsTotal + saveTotal + everydayTotal }}>
             {!part && (<Slide from="auto"><div key={key} className="month-fade grid grid-cols-[minmax(0,1fr)] gap-6">
               <BudgetHero setupHref={href("income", key)} out={billsDone + saveDone + spentTotal} month={monthTitle(selStart)} nav={navFor(null)} mode={mode} income={incomeTotal} bills={billsTotal} save={saveTotal} everyday={everydayTotal} today={dash && isNow ? { cents: dash.plan.todayCap.capCents, href: base } : undefined} monthStart={selStart} savings={accounts.filter((a) => a.kind === "savings" && !a.archived).map((a) => ({ id: a.id, name: a.name }))}
+                blocks={[
+                  ...(billsTotal > 0 ? [{ key: "bills", label: "Bills", cents: billsTotal, used: billsDone, color: "var(--color-info)", href: href("bills", key), sub: topNames(billTiles) }] : []),
+                  ...(saveTotal > 0 ? [{ key: "save", label: "Savings & debt", cents: saveTotal, used: saveDone, color: "var(--color-warn)", href: href("save", key), sub: topNames(saveTiles) }] : []),
+                  ...shown.map((r) => {
+                    const planned = r.planned.reduce((u, x) => u + x.cents, 0);
+                    return {
+                      key: `cat:${r.category}`,
+                      label: r.category,
+                      cents: r.budgetCents > 0 ? r.budgetCents : r.spentCents + planned,
+                      used: r.spentCents,
+                      color: styleFor(r.category)?.[1] ?? "#9aa7b4",
+                      href: withCat(href("everyday", key), r.category),
+                      sub: planned > 0 ? `$${Math.round(planned / 100).toLocaleString("en-US")} already planned` : undefined,
+                    };
+                  }),
+                ]}
                 incomeRow={{ href: href("income", key), sub: incomeTiles.length || otherIn.length ? (mode === "plan" ? progress(incomeTiles, 0, "in") : so(inDone, incomeTotal, "in", flow.in)) : "Add a paycheck" }}
                 parts={[
                   { key: "bills", name: "Bills", href: href("bills", key), done: mode === "plan" ? undefined : billsDone, sub: mode === "plan" ? progress(billTiles, otherBills.length, "paid") : so(billsDone, billsTotal, "paid", billFlow) },
@@ -248,8 +270,6 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
                 </div>
               )}
               {budgetSmart && !budgetSmart.saved && <SmartNoteLoader kind="budget" />}
-              <MonthCalendar start={selStart} end={selEnd} today={today} items={[...flow.in, ...billFlow, ...saveFlow, ...flow.out.filter((i) => i.kind === "plan" && !billFlow.includes(i) && !saveFlow.includes(i))].map((i) => ({ date: i.date, cents: i.cents, label: i.label.replace(/ \(planned\)$/, ""), kind: billFlow.includes(i) ? "bill" as const : saveFlow.includes(i) ? "savings" as const : i.kind }))} />
-              {mode !== "past" && <EverydayTiles rows={shown} href={href("everyday", key)} pace={mode === "now" ? dayFrac : undefined} />}
               <FoundRow suggestions={suggestions} accounts={accounts} today={today} />
             </div></Slide>)}
 
@@ -295,10 +315,10 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
               <TxnDrillProvider txns={txns} accounts={accounts} today={today}>
                 {dash ? (
                   <PlanProvider value={{ snapshot, today, nextPayday: dash.nextPayday, events: dash.planned, calendarIncomplete: dash.coverage.incomplete }}>
-                    <EverydayRows rows={shown} monthKey={edit.month} monthName={monthName} mode={mode} history={report} items={catItems} plans={Object.fromEntries(dash.allEvents.filter((v) => ahead.some((i) => i.key === `p-${v.event.id}`)).map((v) => [v.event.id, v]))} />
+                    <EverydayRows start={cat} rows={shown} monthKey={edit.month} monthName={monthName} mode={mode} history={report} items={catItems} plans={Object.fromEntries(dash.allEvents.filter((v) => ahead.some((i) => i.key === `p-${v.event.id}`)).map((v) => [v.event.id, v]))} />
                   </PlanProvider>
                 ) : (
-                  <EverydayRows rows={shown} monthKey={edit.month} monthName={monthName} mode={mode} history={report} items={catItems} />
+                  <EverydayRows start={cat} rows={shown} monthKey={edit.month} monthName={monthName} mode={mode} history={report} items={catItems} />
                 )}
               </TxnDrillProvider>
               {plannedTiles.length > 0 && (
