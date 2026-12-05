@@ -154,8 +154,21 @@ final class SettingsRecord {
     }
 }
 
+/// A monthly budget you set for one everyday category (from now on).
+@Model
+final class CategoryBudgetRecord {
+    var name: String = ""
+    var monthlyCents: Int = 0
+
+    init(name: String, monthlyCents: Int) {
+        self.name = name
+        self.monthlyCents = monthlyCents
+    }
+}
+
 enum AppSchema {
     static let models: [any PersistentModel.Type] = [
         AccountRecord.self, RuleRecord.self, TransactionRecord.self, StatementRecord.self, GoalRecord.self, SettingsRecord.self,
+        CategoryBudgetRecord.self,
     ]
 }

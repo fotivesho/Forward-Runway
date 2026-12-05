@@ -1,0 +1,465 @@
+import Foundation
+
+// A line-for-line port of the website's Budget math:
+//   src/lib/engine/spending.ts   spendingByCategory
+//   src/lib/data/match.ts        looksLike (and cleanName from view/recurring.ts)
+//   src/lib/view/spend.ts        flowItems (no calendar plans yet)
+//   src/lib/view/budget.ts       spendByBuckets, buildBudget (the parts Budget uses)
+//   src/lib/view/budget-month.ts budgetMonth
+// Checked against fixtures written by the web (src/lib/engine/ios-golden.test.ts → budget-month.json).
+
+// MARK: - Output (src/lib/view/budget-month.ts)
+
+/// One month of Budget, as the Budget tab shows it.
+public struct BudgetMonth: Codable, Sendable, Hashable {
+    public enum Mode: String, Codable, Sendable { case now, past, plan }
+
+    /// A bill or savings move this month: one line per repeating item, or a one-off.
+    public struct Line: Codable, Sendable, Hashable, Identifiable {
+        public var key: String
+        public var label: String
+        public var cents: Cents
+        /// The next date still due (nil once it's all done).
+        public var date: Day?
+        public var done: Bool
+        public var doneCents: Cents
+        public var category: String?
+        public var ruleId: String?
+        public var id: String { key }
+    }
+
+    /// Something still planned inside an everyday category.
+    public struct Planned: Codable, Sendable, Hashable, Identifiable {
+        public var key: String
+        public var label: String
+        public var cents: Cents
+        public var date: Day
+        public var id: String { key }
+    }
+
+    /// An everyday category this month.
+    public struct Category: Codable, Sendable, Hashable, Identifiable {
+        public var category: String
+        public var budgetCents: Cents
+        public var spentCents: Cents
+        public var planned: [Planned]
+        public var id: String { category }
+        public var plannedCents: Cents { planned.reduce(0) { $0 + $1.cents } }
+        /// What's truly free: the budget minus what's spent and what's already planned (negative: over).
+        public var freeCents: Cents { budgetCents - spentCents - plannedCents }
+    }
+
+    public struct Total: Codable, Sendable, Hashable {
+        public var cents: Cents
+        public var done: Cents
+    }
+
+    public struct Part: Codable, Sendable, Hashable {
+        public var cents: Cents
+        public var done: Cents
+        public var lines: [Line]
+    }
+
+    public struct Everyday: Codable, Sendable, Hashable {
+        public var cents: Cents
+        public var spent: Cents
+        public var planned: Cents
+        public var categories: [Category]
+    }
+
+    public var start: Day
+    public var end: Day
+    public var mode: Mode
+    /// How far through the month today is (0–1): 1 for a past month, 0 for one ahead.
+    public var pace: Double
+    public var income: Total
+    public var bills: Part
+    public var save: Part
+    public var everyday: Everyday
+    public var plannedCents: Cents
+    public var goneCents: Cents
+    public var freeCents: Cents
+}
+
+public enum Budget {
+    // MARK: - Categories (src/lib/categories.ts)
+
+    static let incomeCategories: Set<String> = ["Income", "Salary", "Interest", "Other"]
+    static func isNotSpending(_ category: String?) -> Bool { category.map { Patterns.notSpending.contains($0) } ?? false }
+    /// Money back under a spending category: lowers spending, isn't income.
+    static func isRefund(_ t: OneTimeTransaction) -> Bool {
+        guard t.direction == .inflow, t.excluded != true, let c = t.category, !c.isEmpty else { return false }
+        return !incomeCategories.contains(c) && !Patterns.notSpending.contains(c)
+    }
+
+    // MARK: - Spending by category (src/lib/engine/spending.ts)
+
+    struct CategoryTotal {
+        var category: String
+        var cents: Cents
+    }
+
+    static let spendingRuleKinds: Set<RuleKind> = [.bill, .subscription, .expense]
+
+    /// Spending by category in from…to (to clamped to today). Card payments, transfers, savings moves and
+    /// loan principal aren't spending.
+    static func spendingByCategory(_ input: EngineInput, from: Day, to: Day) -> [CategoryTotal] {
+        let until = to < input.today ? to : input.today
+        var accounts: [String: Account] = [:]
+        for a in input.accounts { accounts[a.id] = a }
+        var totals = Ordered()
+        func add(_ category: String?, _ cents: Cents) {
+            let trimmed = category?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            let key = trimmed.isEmpty ? "Uncategorized" : trimmed
+            totals[key] = (totals[key] ?? 0) + cents
+        }
+        for t in input.transactions {
+            if t.status != .posted || t.date < from || t.date > until { continue }
+            guard let acct = accounts[t.accountId], acct.kind != .loan, !Patterns.notSpendingTxn(t) else { continue }
+            if t.direction == .outflow { add(t.category, t.amountCents) }
+            else if acct.kind == .creditCard || isRefund(t) { add(t.category, -t.amountCents) }
+        }
+        for r in input.rules {
+            if !spendingRuleKinds.contains(r.kind) || r.destination != nil { continue }
+            let acct = accounts[r.accountId]
+            // A connected bank already shows what was actually paid.
+            if acct?.balanceSource == .bank { continue }
+            for o in Scheduler.occurrences(of: r, overrides: input.overrides, from: from.adding(days: -7), to: until.adding(days: 7)) {
+                if o.originalDate < from || o.originalDate > to || o.date > until { continue }
+                add(r.category ?? r.name, o.amountCents)
+            }
+        }
+        return totals.keys.compactMap { k in totals[k].map { CategoryTotal(category: k, cents: $0) } }
+            .filter { $0.cents != 0 }
+            .stableSorted { a, b in a.cents != b.cents ? a.cents > b.cents : a.category.localizedCompare(b.category) == .orderedAscending }
+    }
+
+    // MARK: - Matching a charge to a repeating item (src/lib/data/match.ts)
+
+    private static let stopWords: Set<String> = ["inc", "llc", "com", "www", "the", "pos", "ach", "debit", "credit", "purchase", "payment", "online"]
+
+    private static func replace(_ s: String, _ pattern: String) -> String {
+        guard let re = try? NSRegularExpression(pattern: pattern) else { return s }
+        return re.stringByReplacingMatches(in: s, range: NSRange(s.startIndex..., in: s), withTemplate: " ")
+    }
+
+    /// "AMAZON PRIME*2K4 Seattle WA 03/12" and "Amazon Prime 2K8" → "amazon prime".
+    static func cleanName(_ s: String) -> String {
+        var x = s.lowercased()
+        x = replace(x, "[*#].*$")
+        x = replace(x, "\\b\\d[\\d/.-]*\\b")
+        x = replace(x, "[^a-z& ]+")
+        let words = x.split(whereSeparator: { $0.isWhitespace }).map(String.init)
+            .filter { $0.count > 2 && !stopWords.contains($0) }
+        return words.prefix(3).joined(separator: " ").trimmingCharacters(in: .whitespaces)
+    }
+
+    static func sameName(_ a: String, _ b: String) -> Bool {
+        let ka = cleanName(a), kb = cleanName(b)
+        if !ka.isEmpty, !kb.isEmpty { return ka == kb || ka.hasPrefix(kb) || kb.hasPrefix(ka) }
+        return a.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() == b.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+    }
+
+    /// Does this charge look like that repeating item?
+    static func looksLike(_ rule: RecurringRule, _ t: OneTimeTransaction) -> Bool {
+        if t.accountId != rule.accountId { return false }
+        if t.direction != (rule.kind == .income ? .inflow : .outflow) { return false }
+        let ratio = Double(t.amountCents) / Double(max(1, rule.amountCents))
+        if sameName(t.description, rule.name) { return ratio >= 0.5 && ratio <= 2 }
+        if rule.kind == .income { return abs(ratio - 1) <= 0.03 }
+        guard let c = rule.category, !c.isEmpty else { return false }
+        return t.category == c && abs(ratio - 1) <= 0.15
+    }
+
+    // MARK: - One month's money, item by item (src/lib/view/spend.ts flowItems)
+
+    struct FlowItem: Hashable {
+        enum When { case done, coming }
+        enum Kind { case spending, bill, savings, income, plan }
+        var key: String
+        var txnId: String?
+        var date: Day
+        var label: String
+        var category: String?
+        var cents: Cents
+        var when: When
+        var kind: Kind
+    }
+
+    static let fixedCategories: Set<String> = ["Housing", "Utilities", "Insurance", "Subscriptions", "Debt"]
+
+    static func flowItems(_ input: EngineInput, start: Day, end: Day) -> (ins: [FlowItem], outs: [FlowItem]) {
+        let today = input.today
+        let bank = Set(input.accounts.filter { $0.balanceSource == .bank }.map(\.id))
+        var ins: [FlowItem] = []
+        var outs: [FlowItem] = []
+        let bills = input.rules.filter { $0.isActive && $0.kind != .income && $0.destination == nil }
+        for r in input.rules {
+            if !r.isActive || r.kind == .cardPayment || r.kind == .transfer { continue }
+            for o in Scheduler.occurrences(of: r, overrides: input.overrides, from: start, to: end) {
+                if o.date < start || o.date > end { continue }
+                if r.kind == .expense && o.date < today { continue }
+                if o.date < today && bank.contains(r.accountId) { continue }
+                if o.posted && bank.contains(r.accountId) { continue }
+                let kind: FlowItem.Kind = r.kind == .income ? .income : (r.kind == .savingsTransfer || r.kind == .loanPayment) ? .savings : r.kind == .expense ? .plan : .bill
+                let it = FlowItem(key: "r-\(r.id)-\(o.originalDate.iso)", txnId: nil, date: o.date, label: r.name, category: r.category, cents: o.amountCents,
+                                  when: o.date < today || o.posted ? .done : .coming, kind: kind)
+                if r.kind == .income { ins.append(it) } else { outs.append(it) }
+            }
+        }
+        for t in input.transactions {
+            if t.date < start || t.date > end { continue }
+            if t.status == .planned && t.date < today { continue }
+            if t.status != .planned && t.date > today { continue }
+            if Patterns.notSpendingTxn(t) { continue }
+            let refund = isRefund(t)
+            let match: RecurringRule? = t.direction == .outflow ? bills.first(where: { looksLike($0, t) }) : nil
+            let fixed = t.direction == .outflow && (fixedCategories.contains(t.category ?? "") || (match != nil && match!.kind != .expense))
+            let saving = match.map { $0.kind == .savingsTransfer || $0.kind == .loanPayment } ?? false
+            let isIncome = t.direction == .inflow && !refund
+            let it = FlowItem(key: "t-\(t.id)", txnId: t.id, date: t.date, label: refund ? "\(t.description) (refund)" : t.description, category: t.category,
+                              cents: refund ? -t.amountCents : t.amountCents, when: t.status == .planned ? .coming : .done,
+                              kind: isIncome ? .income : saving ? .savings : fixed ? .bill : .spending)
+            if isIncome { ins.append(it) } else { outs.append(it) }
+        }
+        // Newest first, as on the web (a stable sort).
+        let byDate: (FlowItem, FlowItem) -> Bool = { $0.date > $1.date }
+        return (ins.stableSorted(by: byDate), outs.stableSorted(by: byDate))
+    }
+
+    // MARK: - Spending per month (src/lib/view/budget.ts spendByBuckets, monthlyByCategory)
+
+    static func monthlyByCategory(_ input: EngineInput, months: [Day]) -> [(month: Day, byCategory: Ordered)] {
+        let today = input.today
+        let loanRules = input.rules.filter { $0.isActive && $0.kind == .loanPayment }
+        let bank = Set(input.accounts.filter { $0.balanceSource == .bank }.map(\.id))
+        return months.map { start in
+            let bucketEnd = start.endOfMonth
+            let end = bucketEnd < today ? bucketEnd : today
+            var map = Ordered()
+            if start > today { return (start, map) }
+            for t in spendingByCategory(input, from: start, to: bucketEnd) where !isNotSpending(t.category) && t.cents > 0 { map[t.category] = t.cents }
+            // Loan payments are a need too.
+            for r in loanRules {
+                if bank.contains(r.accountId) { continue }
+                let paid = Scheduler.occurrences(of: r, overrides: input.overrides, from: start.adding(days: -7), to: bucketEnd.adding(days: 7))
+                    .filter { $0.originalDate >= start && $0.originalDate <= bucketEnd && $0.date <= end }
+                    .reduce(0) { $0 + $1.amountCents }
+                if paid != 0 { map["Debt"] = (map["Debt"] ?? 0) + paid }
+            }
+            return (start, map)
+        }
+    }
+
+    // MARK: - Each category's budget (src/lib/view/budget.ts buildBudget)
+
+    struct CategoryBudget {
+        var category: String
+        var group: String
+        var budgetCents: Cents
+        var spentCents: Cents
+        var bill: Bool
+    }
+
+    static let billCategories: Set<String> = ["Housing", "Utilities", "Insurance", "Subscriptions", "Debt"]
+    static let defaultGroup: [String: String] = [
+        "Groceries": "needs", "Housing": "needs", "Utilities": "needs", "Transport": "needs", "Health": "needs", "Insurance": "needs", "Debt": "needs",
+        "Fees": "needs", "Services": "needs", "Home": "needs", "Car": "needs", "Savings": "savings",
+    ]
+
+    static let ruleByKinds: Set<RuleKind> = [.bill, .subscription, .expense, .loanPayment]
+    static let paidKinds: Set<RuleKind> = [.bill, .subscription, .loanPayment]
+
+    private static func round5(_ c: Cents) -> Cents { ForecastEngine.jsRound(Double(c) / 500) * 500 }
+
+    /// Each category's budget this month: yours if you set one, else what this month will likely cost.
+    static func categoryBudgets(_ input: EngineInput, own: [String: Cents]) -> [CategoryBudget] {
+        let today = input.today
+        let month = today.startOfMonth
+        let past = [1, 2, 3].map { month.adding(months: -$0) }
+
+        // Usual month per category: the average over the last full months that had any spending.
+        var history = monthlyByCategory(input, months: past).filter { !$0.byCategory.isEmpty }
+        let firstSpend = input.transactions.filter { $0.direction == .outflow }.map(\.date).min()
+        let historyDays = firstSpend.map { $0.days(until: today) } ?? 0
+        for i in history.indices {
+            let h = history[i]
+            guard let first = firstSpend, first > h.month, first <= h.month.endOfMonth else { continue }
+            let len = h.month.days(until: h.month.endOfMonth) + 1
+            let covered = first.days(until: h.month.endOfMonth) + 1
+            let scale = min(4, Double(len) / Double(max(1, covered)))
+            for k in h.byCategory.keys { history[i].byCategory[k] = ForecastEngine.jsRound(Double(h.byCategory[k]!) * scale) }
+        }
+        let current = monthlyByCategory(input, months: [month])[0].byCategory
+        var usual = Ordered()
+        let oldestFirst = Array(history.reversed())
+        var seen: [String] = []
+        for h in history { for k in h.byCategory.keys where !seen.contains(k) { seen.append(k) } }
+        for c in seen {
+            guard let start = oldestFirst.firstIndex(where: { ($0.byCategory[c] ?? 0) > 0 }) else { continue }
+            let months = oldestFirst[start...]
+            usual[c] = ForecastEngine.jsRound(Double(months.reduce(0) { $0 + ($1.byCategory[c] ?? 0) }) / Double(months.count))
+        }
+        // Repeating bills are what's actually coming: they set the category's month.
+        var ruleBy = Ordered()
+        for r in input.rules {
+            if !r.isActive || !ruleByKinds.contains(r.kind) || r.destination != nil { continue }
+            let cat = r.kind == .loanPayment ? "Debt" : (r.category ?? r.name)
+            ruleBy[cat] = (ruleBy[cat] ?? 0) + (Patterns.monthlyEquivalent(r) ?? 0)
+        }
+        for c in ruleBy.keys { usual[c] = max(ruleBy[c]!, usual[c] ?? 0) }
+        // Categories your bills pay (not planned everyday purchases like a weekly grocery run).
+        var everydayIn: [String: Int] = [:]
+        for t in input.transactions {
+            guard t.direction == .outflow, t.flexible != false, t.date >= month.adding(months: -3), let c = t.category, !c.isEmpty else { continue }
+            everydayIn[c, default: 0] += 1
+        }
+        let paidByBills = Set(input.rules
+            .filter { $0.isActive && paidKinds.contains($0.kind) && $0.destination == nil }
+            .map { $0.kind == .loanPayment ? "Debt" : ($0.category ?? $0.name) }
+            .filter { billCategories.contains($0) || (everydayIn[$0] ?? 0) < 4 })
+
+        // Everyday categories: what your patterns say this month costs. Rare big costs: a monthly set-aside.
+        var basisOf: [String: String] = [:]
+        if historyDays >= 45, let model = Patterns.spendModel(input, today: today) {
+            let p = Patterns.predict(model, start: month, end: month.endOfMonth)
+            for c in p.byCategory {
+                if c.cents <= 0 && (usual[c.category] ?? 0) > 0 { continue }
+                usual[c.category] = c.cents
+                basisOf[c.category] = "pattern"
+            }
+            for l in model.lumpy {
+                usual[l.category] = l.monthlyCents
+                basisOf[l.category] = "set-aside"
+            }
+        }
+        for c in ruleBy.keys where basisOf[c] != nil && ruleBy[c]! >= (usual[c] ?? 0) {
+            usual[c] = ruleBy[c]!
+            basisOf[c] = nil
+        }
+
+        var names: [String] = []
+        for k in usual.keys + current.keys + own.keys.sorted() where !names.contains(k) { names.append(k) }
+        let cats = names.filter { !isNotSpending($0) }.map { c in
+            let u = usual[c] ?? 0
+            return CategoryBudget(category: c, group: defaultGroup[c] ?? "wants", budgetCents: own[c] ?? round5(u), spentCents: current[c] ?? 0,
+                                  bill: paidByBills.contains(c) || billCategories.contains(c))
+        }
+        return cats.stableSorted { a, b in a.budgetCents != b.budgetCents ? a.budgetCents > b.budgetCents : a.spentCents > b.spentCents }
+    }
+
+    // MARK: - The month (src/lib/view/budget-month.ts)
+
+    static let billKinds: [RuleKind] = [.bill, .subscription]
+    static let saveKinds: [RuleKind] = [.loanPayment, .savingsTransfer]
+
+    /// One month of Budget. `own`: the budgets you set, by category.
+    public static func month(_ input: EngineInput, month: Day, own: [String: Cents] = [:]) -> BudgetMonth {
+        let today = input.today
+        let start = month.startOfMonth
+        let end = start.endOfMonth
+        let now = today.startOfMonth
+        let mode: BudgetMonth.Mode = start > now ? .plan : start == now ? .now : .past
+        let flow = flowItems(input, start: start, end: end)
+        // Another month's budget is built as of that month.
+        var asOf = input
+        asOf.today = mode == .now ? today : mode == .plan ? start : end
+        let cats0 = categoryBudgets(asOf, own: own)
+
+        // (No calendar plans in the app yet, so nothing moves from plans into bills or savings.)
+        let billFlow = flow.outs.filter { $0.kind == .bill }
+        let saveFlow = flow.outs.filter { $0.kind == .savings }
+
+        func byRule(_ r: RecurringRule, _ list: [FlowItem]) -> [FlowItem] {
+            list.filter { i in
+                if i.key.hasPrefix("r-\(r.id)-") { return true }
+                guard let id = i.txnId, let t = input.transactions.first(where: { $0.id == id }) else { return false }
+                return looksLike(r, t)
+            }
+        }
+        func lines(_ kinds: [RuleKind], _ list: [FlowItem]) -> [BudgetMonth.Line] {
+            var claimed = Set<String>()
+            var out: [BudgetMonth.Line] = []
+            for r in input.rules where kinds.contains(r.kind) {
+                let mine = byRule(r, list)
+                if mine.isEmpty { continue }
+                for i in mine { claimed.insert(i.key) }
+                let coming = mine.filter { $0.when == .coming }.map(\.date).sorted()
+                out.append(BudgetMonth.Line(key: r.id, label: r.name, cents: mine.reduce(0) { $0 + $1.cents },
+                                            date: coming.first, done: coming.isEmpty,
+                                            doneCents: mine.filter { $0.when == .done }.reduce(0) { $0 + $1.cents },
+                                            category: r.category, ruleId: r.id))
+            }
+            for i in list {
+                if claimed.contains(i.key) || input.rules.contains(where: { !byRule($0, [i]).isEmpty }) { continue }
+                out.append(BudgetMonth.Line(key: i.key, label: stripPlanned(i.label), cents: i.cents, date: i.when == .done ? nil : i.date,
+                                            done: i.when == .done, doneCents: i.when == .done ? i.cents : 0, category: i.category, ruleId: nil))
+            }
+            // Still due first, by date; then what's done.
+            return out.stableSorted { x, y in
+                if x.done != y.done { return !x.done }
+                let dx = x.date?.iso ?? "", dy = y.date?.iso ?? ""
+                if dx != dy { return dx < dy }
+                return x.label.localizedCompare(y.label) == .orderedAscending
+            }
+        }
+
+        // Everyday: each category with its budget, what's spent, and the plans still ahead inside it.
+        let ahead = mode == .past ? [] : flow.outs.filter { $0.kind == .plan && $0.when == .coming }
+        let cats = cats0.filter { !$0.bill && $0.group != "savings" }
+        let known = Set(cats.map(\.category))
+        func plannedIn(_ cat: String) -> [BudgetMonth.Planned] {
+            ahead.filter { i in (i.category.map { known.contains($0) } == true ? i.category! : "Other") == cat }
+                .map { BudgetMonth.Planned(key: $0.key, label: stripPlanned($0.label), cents: $0.cents, date: $0.date) }
+        }
+        var rows = cats.map { BudgetMonth.Category(category: $0.category, budgetCents: $0.budgetCents, spentCents: $0.spentCents, planned: plannedIn($0.category)) }
+        if !known.contains("Other") {
+            let pl = plannedIn("Other")
+            if !pl.isEmpty { rows.append(BudgetMonth.Category(category: "Other", budgetCents: pl.reduce(0) { $0 + $1.cents }, spentCents: 0, planned: pl)) }
+        }
+        rows = rows.stableSorted { $0.budgetCents > $1.budgetCents }
+        let categories = rows.filter { $0.budgetCents > 0 || $0.spentCents > 0 || !$0.planned.isEmpty }
+
+        func sum(_ l: [FlowItem]) -> Cents { l.reduce(0) { $0 + $1.cents } }
+        func doneOf(_ l: [FlowItem]) -> Cents { sum(l.filter { $0.when == .done }) }
+        let everydayCents = categories.reduce(0) { $0 + max($1.budgetCents, $1.spentCents + $1.plannedCents) }
+        let spent = categories.reduce(0) { $0 + $1.spentCents }
+        let income = BudgetMonth.Total(cents: sum(flow.ins), done: doneOf(flow.ins))
+        let bills = BudgetMonth.Part(cents: sum(billFlow), done: doneOf(billFlow), lines: lines(billKinds, billFlow))
+        let save = BudgetMonth.Part(cents: sum(saveFlow), done: doneOf(saveFlow), lines: lines(saveKinds, saveFlow))
+        let planned = bills.cents + save.cents + everydayCents
+        return BudgetMonth(
+            start: start, end: end, mode: mode,
+            pace: mode == .now ? Double(today.dayOfMonth) / Double(end.dayOfMonth) : mode == .past ? 1 : 0,
+            income: income, bills: bills, save: save,
+            everyday: .init(cents: everydayCents, spent: spent, planned: categories.reduce(0) { $0 + $1.plannedCents }, categories: categories),
+            plannedCents: planned,
+            goneCents: mode == .plan ? 0 : bills.done + save.done + spent,
+            freeCents: income.cents - planned
+        )
+    }
+
+    private static func stripPlanned(_ s: String) -> String {
+        s.hasSuffix(" (planned)") ? String(s.dropLast(" (planned)".count)) : s
+    }
+
+    // MARK: - A map that keeps insertion order, like a JS Map
+
+    struct Ordered {
+        private(set) var keys: [String] = []
+        private var values: [String: Cents] = [:]
+        var isEmpty: Bool { keys.isEmpty }
+        subscript(_ k: String) -> Cents? {
+            get { values[k] }
+            set {
+                if let v = newValue {
+                    if values[k] == nil { keys.append(k) }
+                    values[k] = v
+                } else if values[k] != nil {
+                    values[k] = nil
+                    keys.removeAll { $0 == k }
+                }
+            }
+        }
+    }
+}
