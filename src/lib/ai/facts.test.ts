@@ -51,7 +51,9 @@ describe("smart help facts", () => {
 
   it("labels smart help's cost guesses as guesses, and yours as yours", () => {
     const ai = estimateEventCost("Pottery class", [{ matchKey: "pottery class", estimateCents: 4_500, category: "Entertainment", ai: true }]);
-    expect(ai).toMatchObject({ cents: 4_500, source: "typical", basis: "Smart guess from the title (estimate)", needsInput: false });
+    expect(ai).toMatchObject({ cents: 4_500, source: "smart_guess", basis: "Smart guess from the title (estimate)", needsInput: false });
+    const venue = estimateEventCost("Grand Vin for 2", [{ matchKey: "grand vin", estimateCents: 14_000, category: "Dining", ai: true, basis: "Wine bar, about $70 a person, 2 people" }]);
+    expect(venue.basis).toBe("Wine bar, about $70 a person, 2 people (smart guess)");
     const mine = estimateEventCost("Pottery class", [{ matchKey: "pottery class", estimateCents: 6_000 }]);
     expect(mine.source).toBe("your_correction");
   });

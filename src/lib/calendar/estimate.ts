@@ -29,7 +29,7 @@ export function similarity(a: string, b: string): number {
   return inter / (ta.size + tb.size - inter);
 }
 
-export type EstimateSource = "your_correction" | "similar_correction" | "your_history" | "typical" | "not_spending" | "unknown";
+export type EstimateSource = "your_correction" | "similar_correction" | "your_history" | "typical" | "smart_guess" | "not_spending" | "unknown";
 
 export interface CostEstimate {
   cents: Cents;
@@ -39,6 +39,8 @@ export interface CostEstimate {
   basis: string;
   /** True when we have no basis and should ask the user. */
   needsInput: boolean;
+  /** From your own past visits to this exact place. */
+  fromPlace?: boolean;
 }
 
 export interface Correction {
@@ -50,6 +52,8 @@ export interface Correction {
   category?: string | null;
   /** A guess smart help made from the title (not something you entered). */
   ai?: boolean;
+  /** Smart help's reason, like "Grand Vin is a wine bar: about $70 a person, 2 people". */
+  basis?: string | null;
 }
 
 interface Rule {
@@ -121,7 +125,7 @@ function fromCorrection(c: Correction, source: EstimateSource, basis: string): C
   // Smart help's guess: labelled as a guess, and the first thing you change replaces it.
   if (c.ai) {
     if (c.notSpending) return { cents: 0, source: "not_spending", category: null, basis: "Smart guess: usually costs nothing", needsInput: false };
-    return { cents: c.estimateCents ?? 0, source: "typical", category: c.category ?? null, basis: "Smart guess from the title (estimate)", needsInput: c.estimateCents == null };
+    return { cents: c.estimateCents ?? 0, source: "smart_guess", category: c.category ?? null, basis: c.basis ? `${c.basis} (smart guess)` : "Smart guess from the title (estimate)", needsInput: c.estimateCents == null };
   }
   if (c.notSpending) return { cents: 0, source: "not_spending", category: null, basis: "You marked this as not a spending event", needsInput: false };
   return { cents: c.estimateCents ?? 0, source, category: c.category ?? null, basis, needsInput: c.estimateCents == null };

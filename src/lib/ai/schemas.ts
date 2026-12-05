@@ -34,7 +34,9 @@ export const eventGuesses = z.object({
     z.object({
       title: z.string().describe("Exactly as given."),
       spending: z.boolean().describe("False for things that usually cost nothing (a work call, a reminder)."),
-      dollars: z.number().describe("A typical cost for one person in the US, in whole dollars, 0 if not spending."),
+      specific: z.boolean().describe("True if you priced the actual place, venue, show or trip named, not just the kind of plan."),
+      dollars: z.number().describe("The likely total for everyone the title mentions (party size), with tax and tip, in whole dollars; 0 if not spending."),
+      basis: z.string().describe("At most 12 words, like 'Wine bar, about $70 a person, 2 people'. Empty if not spending."),
       category: z.string().describe("One of the given categories, or an empty string."),
     }),
   ),

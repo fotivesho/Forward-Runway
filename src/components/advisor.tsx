@@ -34,6 +34,7 @@ const SOURCE_LABEL: Record<string, string> = {
   similar_correction: "From a similar event you corrected",
   your_history: "From your spending history",
   typical: "Typical cost (estimate)",
+  smart_guess: "Smart guess for this place (estimate)",
   not_spending: "Not a spending event",
   unknown: "Needs your estimate",
 };

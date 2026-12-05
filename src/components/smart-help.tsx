@@ -239,12 +239,12 @@ export function GuessCosts({ count }: { count: number }) {
   return (
     <div className="panel flex items-center gap-3 p-3">
       <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand/12 text-brand"><Sparkles size={16} aria-hidden /></span>
-      <p className="min-w-0 flex-1 text-sm text-ink">{done ?? `${count} plan${count === 1 ? " has" : "s have"} no cost yet`}</p>
+      <p className="min-w-0 flex-1 text-sm text-ink">{done ?? `${count} plan${count === 1 ? "" : "s"} could get a sharper estimate`}</p>
       {!done && (
         <button type="button" disabled={busy} className="btn btn-secondary btn-sm" onClick={() => start(async () => {
           const r = await guessPlanCosts();
-          setDone(r.ok ? (r.data.guessed ? `Guessed ${r.data.guessed}. Tap any plan to change it.` : "Nothing to guess right now.") : r.message);
-        })}>{busy ? "Guessing…" : "Guess costs"}</button>
+          setDone(r.ok ? (r.data.guessed ? `Priced ${r.data.guessed} for the places you named. Tap any plan to change it.` : "Your estimates are as close as they get.") : r.message);
+        })}>{busy ? "Pricing…" : "Price them"}</button>
       )}
     </div>
   );

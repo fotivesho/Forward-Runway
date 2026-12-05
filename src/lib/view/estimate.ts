@@ -46,6 +46,8 @@ export interface Estimate {
   reasons: string[];
   /** How many past purchases it's based on (0 = typical amounts). */
   basedOn: number;
+  /** Based on your own visits to this exact place. */
+  fromPlace?: boolean;
   /** Suggestions to tap: usual, nicer, treat (already for this many people). */
   options: Array<{ label: string; cents: Cents }>;
 }
@@ -201,6 +203,7 @@ export function estimatePlan(f: PlanFacts, x: ExploreData | null, bias = 1): Est
     confidence,
     reasons,
     basedOn,
+    fromPlace: place.length >= 2,
     options: dedupe([
       { label: "Usual", cents },
       { label: "Nicer", cents: round5(Math.max(hi, cents * 1.4)) },
