@@ -23,7 +23,7 @@ import { RecurringSuggestions } from "./recurring-suggestions";
 import type { RecurringSuggestion } from "@/lib/view/recurring";
 import type { Account } from "@/lib/engine";
 import type { ISODate } from "@/lib/dates";
-import { squarify } from "@/lib/view/treemap";
+import { BudgetFunnel, type MapBlock } from "./budget-funnel";
 
 /*
  * Budget follows five rules: one hero number per screen; colour only for meaning (green good,
@@ -210,7 +210,7 @@ export function BudgetHero({
           </div>
           {left > 0 && !balanced && mode !== "past" && monthStart && <SaveTheRest cents={left} month={monthStart} accounts={savings} />}
         </div>
-        {blocks.length > 0 && <MonthMap blocks={blocks} free={left > 0 && !balanced ? left : 0} past={mode === "past"} />}
+        {blocks.length > 0 && <BudgetFunnel blocks={blocks} free={left > 0 && !balanced ? left : 0} income={income} past={mode === "past"} everydayHref={parts.find((p) => p.key === "everyday")?.href ?? ""} />}
         <ul className="mt-4 divide-y divide-line/60 border-t border-line/60 px-1">
           {incomeRow && (
             <li>
@@ -260,191 +260,7 @@ function HeroRow({ part, total }: { part: HeroPart; total: number }) {
 }
 
 /** One block of the month map: a bill group, savings, an everyday category. */
-export type MapBlock = { key: string; label: string; cents: number; used: number; color?: string; href: string; sub?: string };
-
-/**
- * Colour families: similar spending shares a hue (food is orange, going out purple...), and each
- * category in a family gets its own shade. Bills are always blue and savings gold.
- */
-const FAMILIES: Array<{ id: string; label: string; slot: number; match: RegExp }> = [
-  { id: "food", label: "Food", slot: 2, match: /grocer|restaurant|dining|food|coffee|cafe|lunch|takeout|meal|snack/i },
-  { id: "fun", label: "Going out & fun", slot: 7, match: /bar|nightlife|alcohol|drink|entertain|fun|movie|concert|game|hobby|music|stream|event/i },
-  { id: "shop", label: "Shopping & you", slot: 5, match: /shop|cloth|apparel|amazon|personal|beauty|hair|care|electronic/i },
-  { id: "gifts", label: "Gifts & occasions", slot: 8, match: /gift|celebrat|party|holiday|donat|charit|wedding/i },
-  { id: "move", label: "Getting around", slot: 6, match: /transport|car|garage|gas|fuel|park|uber|lyft|ride|transit|auto|toll/i },
-  { id: "life", label: "Health, home & travel", slot: 3, match: /./ },
-];
-const familyOf = (name: string) => FAMILIES.find((f) => f.match.test(name))!;
-
-type Shade = { base: string; n: number };
-function mapShades(blocks: MapBlock[]): Record<string, Shade> {
-  const out: Record<string, Shade> = {};
-  const seen: Record<string, number> = {};
-  for (const b of [...blocks].sort((x, y) => y.cents - x.cents)) {
-    if (b.key === "bills") out[b.key] = { base: "var(--viz-1)", n: 0 };
-    else if (b.key === "save") out[b.key] = { base: "var(--viz-4)", n: 0 };
-    else {
-      const f = familyOf(b.label);
-      const n = seen[f.id] ?? 0;
-      seen[f.id] = n + 1;
-      out[b.key] = { base: `var(--viz-${f.slot})`, n: n % 4 };
-    }
-  }
-  return out;
-}
-/** A block's face: lighter shades for later members of a family. */
-const faceOf = (s: Shade) => `color-mix(in srgb, ${s.base} calc(var(--viz-tint) - ${s.n * 6}%), var(--color-surface))`;
-/** A swatch or bar: the family hue, stepped toward the surface for later members. */
-const inkOf = (s: Shade) => (s.n ? `color-mix(in srgb, ${s.base} ${100 - s.n * 18}%, var(--color-surface))` : s.base);
-
-type MapItem = MapBlock & { value: number; free?: boolean };
-
-const dollars = (c: number) => `$${Math.round(c / 100).toLocaleString("en-US")}`;
-
-/**
- * The month as a map: every dollar coming in is one box, cut into a block for bills, savings and
- * each everyday category, sized by its amount. The bar along a block's bottom is what's gone.
- */
-function MonthMap({ blocks, free, past }: { blocks: MapBlock[]; free: number; past: boolean }) {
-  const hide = useHideAmounts();
-  const shade = mapShades(blocks);
-  const items: MapItem[] = [
-    ...blocks.map((b) => ({ ...b, value: b.cents })),
-    ...(free > 0 ? [{ key: "free", label: past ? "Left over" : "Free", cents: free, used: 0, href: "", value: free, free: true }] : []),
-  ];
-  const total = items.reduce((t, i) => t + i.value, 0);
-  const cats = blocks.filter((b) => b.key.startsWith("cat:")).sort((x, y) => y.cents - x.cents);
-  const families = FAMILIES.filter((f) => cats.some((c) => familyOf(c.label).id === f.id));
-  // The list under the map: each family, biggest first, with its categories under it.
-  const groups = families
-    .map((f) => ({ f, cats: cats.filter((c) => familyOf(c.label).id === f.id) }))
-    .sort((x, y) => y.cats.reduce((t, b) => t + b.cents, 0) - x.cats.reduce((t, b) => t + b.cents, 0));
-  const layouts: Array<[string, number, number, number]> = [["h-[480px] sm:hidden", 340, 480, 0], ["hidden h-[440px] sm:block", 1180, 440, 1]];
-  return (
-    <div className="mt-5">
-      {layouts.map(([cls, W, H]) => (
-        <div key={cls} className={`relative ${cls}`} role="list" aria-label="Where this month's money is committed">
-          {squarify(items, W, H).map((t) => {
-            const i = t.item;
-            const pw = (t.w / 100) * W;
-            const ph = (t.h / 100) * H;
-            // A name shows only where its longest word fits; otherwise the block shows just its amount.
-            const longest = Math.max(...i.label.split(/\s+/).map((w) => w.length));
-            const fits = (px: number) => longest * px <= pw - 24;
-            const tier = pw >= 120 && ph >= 96 && fits(8.6) ? 3 : pw >= 56 && ph >= 50 && fits(7.8) ? 2 : pw >= 34 && ph >= 24 ? 1 : 0;
-            const level = i.free ? 0 : Math.min(1, i.used / Math.max(i.cents, 1));
-            const overBy = i.free ? 0 : i.used - i.cents;
-            const sh = shade[i.key];
-            const amount = hide ? "$•••" : dollars(i.cents);
-            const aria = `${i.label}: ${dollars(i.cents)}${i.free ? "" : `, ${dollars(i.used)} gone`}`;
-            const body = (
-              <>
-                {!i.free && sh && (
-                  <span aria-hidden className="absolute inset-x-0 bottom-0 h-[4px]" style={{ backgroundColor: `color-mix(in srgb, ${sh.base} 28%, transparent)` }}>
-                    <span className="block h-full" style={{ width: `${level * 100}%`, backgroundColor: overBy > 50 ? "var(--color-danger)" : sh.base }} />
-                  </span>
-                )}
-                {tier === 3 && (
-                  <span className="relative flex h-full flex-col justify-between p-3">
-                    <span className="min-w-0">
-                      <span className="line-clamp-2 text-[13px] font-semibold leading-tight text-ink">{i.label}</span>
-                      {i.sub && pw >= 150 && <span className="mt-0.5 block truncate text-[11px] text-ink/60">{i.sub}</span>}
-                    </span>
-                    <span className="min-w-0">
-                      <span className={`block font-num leading-none ${pw >= 170 ? "text-[26px]" : "text-[20px]"} ${i.free ? "text-brand" : "text-ink"}`}>{amount}</span>
-                      <span className={`mt-1 block text-[11px] leading-tight ${overBy > 50 ? "font-semibold text-danger" : "text-ink/60"}`}>
-                        {i.free ? (past ? "never given a job" : "no job yet") : overBy > 50 ? `${dollars(overBy)} over` : pw >= 170 ? `${Math.round((i.value / Math.max(total, 1)) * 100)}% of the month${level > 0.02 ? ` · ${Math.round(level * 100)}% gone` : ""}` : level > 0.02 ? `${Math.round(level * 100)}% gone` : `${Math.round((i.value / Math.max(total, 1)) * 100)}% of the month`}
-                      </span>
-                    </span>
-                  </span>
-                )}
-                {tier === 2 && (
-                  <span className="relative flex h-full flex-col justify-between p-2">
-                    <span className="line-clamp-2 text-[11.5px] font-semibold leading-tight text-ink">{i.label}</span>
-                    <span className={`block font-num text-[14px] leading-none ${i.free ? "text-brand" : "text-ink"}`}>{amount}</span>
-                  </span>
-                )}
-                {tier === 1 && (
-                  <span className="relative flex h-full items-center justify-center px-0.5">
-                    <span className="truncate font-num text-[11px] text-ink/85">{amount}</span>
-                  </span>
-                )}
-              </>
-            );
-            const style = { left: `${t.x}%`, top: `${t.y}%`, width: `${t.w}%`, height: `${t.h}%` };
-            return (
-              <div key={i.key} role="listitem" className="absolute p-[2px]" style={style}>
-                {i.free ? (
-                  <div className="relative h-full overflow-hidden rounded-[12px] border-2 border-dashed border-brand/60 bg-brand/[0.06]" aria-label={aria} title={aria}>{body}</div>
-                ) : (
-                  <Link href={i.href} aria-label={aria} title={aria} className="press relative block h-full overflow-hidden rounded-[12px] transition hover:brightness-110" style={{ backgroundColor: sh ? faceOf(sh) : undefined }}>{body}</Link>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      ))}
-      <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 px-1 text-[11.5px] text-muted">
-        <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[3px]" style={{ backgroundColor: "var(--viz-1)" }} />Bills</span>
-        {blocks.some((b) => b.key === "save") && <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[3px]" style={{ backgroundColor: "var(--viz-4)" }} />Savings &amp; debt</span>}
-        {families.map((f) => <span key={f.id} className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[3px]" style={{ backgroundColor: `var(--viz-${f.slot})` }} />{f.label}</span>)}
-      </p>
-      <p className="mt-1.5 px-1 text-[11.5px] text-faint">Each block is sized by what it takes from the month; the bar along its bottom is what&apos;s gone. Tap one to open it.</p>
-      {cats.length > 0 && (
-        <>
-          <p className="mt-6 px-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">Every category</p>
-          <div className="mt-2 gap-x-8 sm:columns-2">
-            {groups.map((g) => {
-              const gTotal = g.cats.reduce((t, b) => t + b.cents, 0);
-              const gUsed = g.cats.reduce((t, b) => t + b.used, 0);
-              const gOver = gUsed > gTotal + 50;
-              return (
-                <section key={g.f.id} className="mb-5 break-inside-avoid">
-                  <div className="flex items-center gap-2.5 px-1 pb-1.5">
-                    <span className="h-3.5 w-3.5 shrink-0 rounded-[4px]" style={{ backgroundColor: `var(--viz-${g.f.slot})` }} aria-hidden />
-                    <span className="flex-1 text-[15px] font-semibold text-ink">{g.f.label}</span>
-                    <span className={`text-[12.5px] ${gOver ? "font-semibold text-danger" : "text-muted"}`}>
-                      {gOver ? <><Money cents={gUsed - gTotal} whole /> over</> : <><Money cents={gTotal - gUsed} whole /> left of <Money cents={gTotal} whole className="font-semibold text-ink" /></>}
-                    </span>
-                  </div>
-                  <span className="mx-1 mb-1 block h-[3px] overflow-hidden rounded-full" style={{ backgroundColor: `color-mix(in srgb, var(--viz-${g.f.slot}) 20%, transparent)` }} aria-hidden>
-                    <span className="block h-full rounded-full" style={{ width: `${Math.min(100, (gUsed / Math.max(gTotal, 1)) * 100)}%`, backgroundColor: gOver ? "var(--color-danger)" : `var(--viz-${g.f.slot})` }} />
-                  </span>
-                  <ul className="ml-3 border-l border-line/60 pl-3">
-                    {g.cats.map((b) => {
-                      const color = inkOf(shade[b.key]!);
-                      const over = b.used > b.cents + 50;
-                      const left = b.cents - b.used;
-                      return (
-                        <li key={b.key} className="border-b border-line/40 last:border-b-0">
-                          <Link href={b.href} className="press -mx-1 flex items-center gap-3 rounded-lg px-1 py-2.5">
-                            <span className="h-2.5 w-2.5 shrink-0 rounded-[3px]" style={{ backgroundColor: color }} aria-hidden />
-                            <span className="min-w-0 flex-1">
-                              <span className="flex items-baseline justify-between gap-2">
-                                <span className="truncate text-[14px] font-semibold text-ink">{b.label}</span>
-                                <span className={`shrink-0 text-[12.5px] ${over ? "font-semibold text-danger" : "text-muted"}`}>
-                                  {over ? <><Money cents={-left} whole /> over</> : <><Money cents={left} whole /> left of <Money cents={b.cents} whole /></>}
-                                </span>
-                              </span>
-                              <span className="mt-1.5 block h-[5px] overflow-hidden rounded-full" style={{ backgroundColor: `color-mix(in srgb, ${color} 22%, transparent)` }} aria-hidden>
-                                <span className="block h-full rounded-full" style={{ width: `${Math.min(100, (b.used / Math.max(b.cents, 1)) * 100)}%`, backgroundColor: over ? "var(--color-danger)" : color }} />
-                              </span>
-                            </span>
-                            <ChevronRight size={16} className="-mr-1 text-faint/70" aria-hidden />
-                          </Link>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </section>
-              );
-            })}
-          </div>
-        </>
-      )}
-    </div>
-  );
-}
+export type { MapBlock, MapChild } from "./budget-funnel";
 
 /** A titled list on one soft surface. */
 export function ListGroup({ label, hint, children }: { label?: string; hint?: string; children: React.ReactNode }) {
