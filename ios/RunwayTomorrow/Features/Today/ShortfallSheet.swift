@@ -18,6 +18,7 @@ struct ShortfallSheet: View {
     @AppStorage("rt.tab") private var tab = "today"
     @AppStorage("rt.moneyPart") private var moneyPart = "budget"
     @State private var note: String?
+    @State private var showWhy = false
 
     private var ways: ShortfallWays { ShortfallWays.of(input, cents: cents, date: date) }
     private var names: [String: String] { Dictionary(input.accounts.map { ($0.id, $0.name) }, uniquingKeysWith: { a, _ in a }) }
@@ -78,12 +79,19 @@ struct ShortfallSheet: View {
                 .font(.callout)
                 .foregroundStyle(.secondary)
             if !why.isEmpty {
-                VStack(alignment: .leading, spacing: 6) {
-                    ForEach(why, id: \.self) { Text($0) }
-                    Text("Bills and card payments come first, so this is what's missing to cover them.")
-                        .foregroundStyle(.secondary)
+                DisclosureGroup(isExpanded: $showWhy.animation(.smooth)) {
+                    VStack(alignment: .leading, spacing: 6) {
+                        ForEach(why, id: \.self) { Text($0) }
+                        Text("Bills and card payments come first, so this is what's missing to cover them.")
+                            .foregroundStyle(.secondary)
+                    }
+                    .font(.subheadline)
+                    .padding(.top, 8)
+                } label: {
+                    Label("Why it's short", systemImage: "questionmark.circle")
+                        .font(.subheadline.weight(.semibold))
                 }
-                .font(.subheadline)
+                .tint(Theme.danger)
                 .padding(.top, 4)
             }
         }

@@ -19,7 +19,17 @@ struct TodayScreen: View {
     @State private var plan: DailyPlan?
     @State private var forecast: Forecast?
     @State private var pickedDay: Day?
-    @State private var showingWhy = false
+    /// The shortfall being fixed, kept while the sheet is open (it stays open once fixed, to show the plan and undo).
+    @State private var fixing: Fixing?
+    @State private var removingMove: TransferRecord?
+    @Environment(\.modelContext) private var context
+
+    struct Fixing: Identifiable {
+        let cents: Cents
+        let date: Day
+        let why: [String]
+        var id: String { date.iso }
+    }
     @State private var showingAfford = false
 
     private var engineInput: EngineInput {
@@ -36,7 +46,9 @@ struct TodayScreen: View {
                         PeriodCard(plan: plan, today: today)
                         DayCapsStrip(days: plan.days, today: today, selected: Binding(get: { pickedDay ?? today }, set: { pickedDay = $0 }))
                         if let d = plan.days.first(where: { $0.date == (pickedDay ?? today) }) ?? plan.days.first {
-                            DayCard(cap: d, items: forecast?.days.first(where: { $0.date == d.date })?.items ?? [], today: today)
+                            DayCard(cap: d, items: forecast?.days.first(where: { $0.date == d.date })?.items ?? [], today: today) { it in
+                                removingMove = transfers.first { $0.id == it.sourceId }
+                            }
                         }
                         if !plan.notes.isEmpty { notes(plan) }
                     }
@@ -48,6 +60,21 @@ struct TodayScreen: View {
             .background(Theme.background.ignoresSafeArea())
             .navigationTitle("Today")
             .refreshable { today = Day.today() }
+            .sheet(item: $fixing) { f in
+                ShortfallSheet(input: engineInput, cents: f.cents, date: f.date, why: f.why)
+            }
+            .confirmationDialog(
+                removingMove.map { "Planned move of \(Format.dollars($0.amountCents))" } ?? "",
+                isPresented: Binding(get: { removingMove != nil }, set: { if !$0 { removingMove = nil } }),
+                titleVisibility: .visible
+            ) {
+                Button("Remove this move", role: .destructive) {
+                    if let t = removingMove { context.delete(t); try? context.save() }
+                    removingMove = nil
+                }
+            } message: {
+                Text("It comes out of your forecast. If you already moved it in your bank, keep it.")
+            }
         }
         .task(id: engineInput) { recompute() }
         .onChange(of: scenePhase) { _, phase in
@@ -103,17 +130,12 @@ struct TodayScreen: View {
                 AffordSheet(payday: a.periods.dropFirst().first(where: \.startsWithIncome)?.start)
             }
             if a.status == .shortfall {
-                Button { showingWhy = true } label: {
+                Button { if let date = a.shortfallDate { fixing = Fixing(cents: a.shortfallCents, date: date, why: a.explanation) } } label: {
                     Label("Fix it", systemImage: "wrench.and.screwdriver.fill")
                         .font(.subheadline.weight(.semibold))
                 }
                 .buttonStyle(.glass)
                 .tint(Theme.danger)
-                .sheet(isPresented: $showingWhy) {
-                    if let date = a.shortfallDate {
-                        ShortfallSheet(input: engineInput, cents: a.shortfallCents, date: date, why: a.explanation)
-                    }
-                }
             }
         }
         .padding(20)
@@ -295,6 +317,8 @@ private struct DayCard: View {
     let cap: DayCap
     let items: [ForecastItem]
     let today: Day
+    /// Tapping a planned move (e.g. from savings) offers to remove it.
+    var openTransfer: (ForecastItem) -> Void = { _ in }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -331,7 +355,12 @@ private struct DayCard: View {
                                 .font(.subheadline.weight(.semibold))
                                 .monospacedDigit()
                                 .foregroundStyle(it.cashEffectCents > 0 ? Theme.brand : .primary)
+                            if it.source == .transfer {
+                                Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
+                            }
                         }
+                        .contentShape(.rect)
+                        .onTapGesture { if it.source == .transfer { openTransfer(it) } }
                     }
                 }
             }
