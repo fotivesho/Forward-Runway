@@ -26,6 +26,8 @@ import { toEngineInput, type Snapshot } from "../data/snapshot";
 import { predict, spendModel } from "../view/patterns";
 import { realLine } from "../view/real-line";
 import { budgetMonth } from "../view/budget-month";
+import { categoryHistory } from "../view/category-history";
+import { spendingReport } from "../view/budget";
 
 const DIR = join(process.cwd(), "ios/RunwayKit/Tests/RunwayKitTests/Fixtures");
 const UPDATE = process.env.UPDATE_IOS_FIXTURES === "1";
@@ -433,6 +435,26 @@ describe("iOS golden fixtures", () => {
         return { today, month, ownBudgets: own, input: { ...input, accounts: input.accounts.map(({ balanceUpdatedAt: _, ...a }) => a) }, expected: budgetMonth(snap, today, month) };
       }),
     );
+  });
+
+  test("category history", () => {
+    // A category's pop-up: six months of spending, the average, this month against it, the trend.
+    const cases = ["2026-12-05", "2026-12-20", "2027-02-26"].map((today) => {
+      const demo = demoSnapshot(today, `${today}T15:00:00.000Z`);
+      const snap: Snapshot = { ...demo, calendarEvents: [], corrections: [], categorySettings: [] };
+      const input = JSON.parse(JSON.stringify({ ...toEngineInput(snap, today), plans: undefined, everydayPay: undefined })) as EngineInput;
+      const report = spendingReport(snap, today, 6);
+      const cats = [...new Set(report.flatMap((m) => Object.keys(m.categories)))].sort();
+      const frac = 0.4;
+      return {
+        today,
+        frac,
+        input: { ...input, accounts: input.accounts.map(({ balanceUpdatedAt: _, ...a }) => a) },
+        report: report.map((m) => ({ month: m.month, label: m.label, current: m.current, categories: m.categories })),
+        histories: cats.map((cat) => ({ category: cat, expected: categoryHistory(report, cat, frac) })),
+      };
+    });
+    sync("category-history.json", cases);
   });
 
   test("demo household", () => {

@@ -4,6 +4,9 @@ import { diffDays } from "@/lib/dates";
 import { useMemo, useState } from "react";
 import { formatShort } from "@/lib/dates";
 import { GROUPS, type CategoryItem, type SpendingReport } from "@/lib/view/budget";
+import { avgSince, categoryHistory, vsAverage } from "@/lib/view/category-history";
+
+const TONE = { warn: "text-warn", brand: "text-brand", muted: "text-muted" } as const;
 import type { CategoryGroup } from "@/lib/data/snapshot";
 import { Glyph } from "@/components/icon";
 import { Info } from "./info";
@@ -187,12 +190,6 @@ export function ReportsView({
 }
 
 /** A category's average, counted only from the first period it showed up (earlier ones are before your history). */
-function avgSince(periods: SpendingReport, c: string): number {
-  const first = periods.findIndex((m) => (m.categories[c] ?? 0) > 0);
-  if (first < 0) return 0;
-  const list = periods.slice(first);
-  return Math.round(list.reduce((t, m) => t + (m.categories[c] ?? 0), 0) / list.length);
-}
 
 /**
  * One category, up close: how it's trending, a bar for each period with the average as a dotted
@@ -206,25 +203,14 @@ export function CategoryReport({ cat, data, items, by = "month", periodName = mo
   const [all, setAll] = useState(false);
   const drillCtx = useTxnDrill();
   const [drill, setDrill] = useState<string | null>(null);
-  const full = data.filter((m) => !m.current);
-  const avg = avgSince(full, cat);
-  const vals = data.map((m) => m.categories[cat] ?? 0);
-  const first = vals.findIndex((v) => v > 0);
-  const shown = first < 0 ? data : data.slice(Math.min(first, Math.max(0, data.length - 3)));
-  const max = Math.max(1, avg, ...shown.map((m) => m.categories[cat] ?? 0));
+  const h = categoryHistory(data, cat, 1, by);
+  const avg = h.avgCents;
+  const shown = data.slice(data.length - h.bars.length);
+  const max = h.maxCents;
   const now = data[data.length - 1]!;
-  const nowCents = now.categories[cat] ?? 0;
-  // Trend: the last three finished periods against the three before.
-  const doneP = full.slice(Math.max(0, first));
-  const done = doneP.map((m) => m.categories[cat] ?? 0);
-  const recent = done.slice(-3);
-  const before = done.slice(-6, -3);
-  const nameOf = (m: SpendingReport[number]) => (by === "month" ? m.label : `${Number(m.month.slice(5, 7))}/${Number(m.month.slice(8))}`);
-  const spanOf = (ps: SpendingReport) => (ps.length ? (ps.length === 1 ? nameOf(ps[0]!) : `${nameOf(ps[0]!)}–${nameOf(ps[ps.length - 1]!)}`) : "");
-  const trendLabel = `${spanOf(doneP.slice(-3))} vs ${spanOf(doneP.slice(-6, -3))}`;
-  const mean = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
-  const trend = recent.length >= 2 && before.length >= 2 && mean(before) > 0 ? Math.round(((mean(recent) - mean(before)) / mean(before)) * 100) : null;
-  const top = shown.reduce((m, x) => ((x.categories[cat] ?? 0) > (m.categories[cat] ?? 0) ? x : m), shown[0]!);
+  const nowCents = h.nowCents;
+  const trend = h.trend;
+  const trendLabel = h.trendLabel;
   const unit = by === "month" ? "month" : "pay period";
   const picked = data.find((m) => m.month === pick) ?? null;
   const from = picked?.month ?? shown[0]!.month;
@@ -233,7 +219,7 @@ export function CategoryReport({ cat, data, items, by = "month", periodName = mo
   const rows = list;
   const pace = avg ? nowCents / avg : 0;
   const TrendIcon = trend == null || Math.abs(trend) < 10 ? Minus : trend > 0 ? TrendingUp : TrendingDown;
-  const trendTone = trend == null || Math.abs(trend) < 10 ? "text-muted" : trend > 0 ? "text-warn" : "text-brand";
+  const trendTone = TONE[h.trendTone];
 
   // A level deeper: one name's history, with a way back to the category.
   if (drill) return <MerchantDrill txnId={drill} onBack={() => setDrill(null)} />;
@@ -253,7 +239,7 @@ export function CategoryReport({ cat, data, items, by = "month", periodName = mo
         {trend != null && <li className="rounded-xl bg-surface-2/60 px-1 py-2">
           <span className="block text-[11px] text-faint">Trend</span>
           <span className={`flex items-center justify-center gap-1 font-num text-lg leading-tight ${trendTone}`}>
-            <TrendIcon size={16} strokeWidth={2.4} aria-hidden />{trend == null ? "—" : Math.abs(trend) < 10 ? "Steady" : trend >= 200 ? `${Math.round(trend / 100 + 1)}×` : `${Math.abs(trend)}%`}
+            <TrendIcon size={16} strokeWidth={2.4} aria-hidden />{h.trendText ?? "—"}
           </span>
           <span className="block text-[10px] text-faint">{trendLabel}</span>
         </li>}
@@ -342,18 +328,9 @@ const monthYear = (key: string) => `${MONTH_NAMES[Number(key.slice(5, 7)) - 1]} 
 /** How far from average: "+20%" in amber when higher, "−15%" in green when lower, "≈ avg" when close. */
 function VsAvg({ now, avg, small, frac = 1 }: { now: number; avg: number; small?: boolean; /** How far into the period (under 1 while it's still going). */ frac?: number }) {
   const size = small ? "text-[10px]" : "text-[11px]";
-  if (avg <= 0) return <span className={`block ${size} text-faint`}>{now > 0 ? "new" : ""}</span>;
-  if (frac < 1 && now < avg * 0.9) {
-    // Still going: compare with where you usually are by now. Too early to say in the first days.
-    if (frac < 0.2) return null;
-    const p = Math.round((now / (avg * frac) - 1) * 100);
-    if (Math.abs(p) < 10) return <span className={`block ${size} text-muted`}>on pace</span>;
-    return <span className={`block ${size} font-semibold ${p > 0 ? "text-warn" : "text-brand"}`}>{p > 0 ? "+" : "−"}{Math.min(Math.abs(p), 999)}% vs pace</span>;
-  }
-  const pct = Math.round((now / avg - 1) * 100);
-  if (Math.abs(pct) < 5) return <span className={`block ${size} text-muted`}>≈ avg</span>;
-  const shown = Math.abs(pct) >= 300 ? `${(now / avg).toFixed(0)}×` : `${pct > 0 ? "+" : "−"}${Math.abs(pct)}%`;
-  return <span className={`block ${size} font-semibold ${pct > 0 ? "text-warn" : "text-brand"}`}>{shown}</span>;
+  const v = vsAverage(now, avg, frac);
+  if (!v) return avg <= 0 ? <span className={`block ${size} text-faint`} /> : null;
+  return <span className={`block ${size} ${v.tone === "muted" ? (v.text === "new" ? "text-faint" : "text-muted") : `font-semibold ${TONE[v.tone]}`}`}>{v.text}</span>;
 }
 
 /** Today's date on this device, as YYYY-MM-DD. */

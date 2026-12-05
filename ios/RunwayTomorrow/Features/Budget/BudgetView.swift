@@ -31,11 +31,12 @@ struct BudgetView: View {
         Dictionary(budgets.map { ($0.name, $0.monthlyCents) }, uniquingKeysWith: { _, last in last })
     }
 
-    private var month: BudgetMonth {
-        let input = EngineMapping.input(today: today, accounts: accounts, rules: rules, transactions: transactions,
-                                        statements: statements, goals: goals, settings: settingsRows.first)
-        return Budget.month(input, month: today, own: own)
+    private var input: EngineInput {
+        EngineMapping.input(today: today, accounts: accounts, rules: rules, transactions: transactions,
+                            statements: statements, goals: goals, settings: settingsRows.first)
     }
+
+    private var month: BudgetMonth { Budget.month(input, month: today, own: own) }
 
     var body: some View {
         let m = month
@@ -46,14 +47,14 @@ struct BudgetView: View {
                 FoldingSection(title: "Bills", share: share(m.bills.cents, m), cents: m.bills.cents, open: $billsOpen) {
                     TriBar(spent: m.bills.done, planned: max(0, m.bills.cents - m.bills.done), budget: m.bills.cents, tint: Theme.brand.opacity(0.55))
                 } content: {
-                    lines(m.bills.lines)
+                    lines(m.bills.lines, m)
                 }
             }
             if !m.save.lines.isEmpty {
                 FoldingSection(title: "Savings & debt", share: share(m.save.cents, m), cents: m.save.cents, open: $saveOpen) {
                     TriBar(spent: m.save.done, planned: max(0, m.save.cents - m.save.done), budget: m.save.cents, tint: Theme.brand.opacity(0.55))
                 } content: {
-                    lines(m.save.lines)
+                    lines(m.save.lines, m)
                 }
             }
             FoldingSection(title: "Everyday", share: share(m.everyday.cents, m), cents: m.everyday.cents, open: $everydayOpen,
@@ -80,7 +81,8 @@ struct BudgetView: View {
         }
         .sensoryFeedback(.selection, trigger: editing)
         .sheet(item: $opened) { c in
-            CategorySheet(category: c, month: m, today: today, transactions: transactions, tone: tone(c, m)) { cents in setBudget(c.category, cents) }
+            CategorySheet(category: c, month: m, history: CategoryHistory.of(CategoryHistory.report(input), category: c.category, frac: m.pace),
+                          transactions: transactions, tone: tone(c, m)) { cents in setBudget(c.category, cents) }
                 .presentationDetents([.medium, .large])
         }
         .sheet(item: $changing) { c in
@@ -107,7 +109,7 @@ struct BudgetView: View {
         .buttonStyle(.plain)
     }
 
-    private func lines(_ lines: [BudgetMonth.Line]) -> some View {
+    private func lines(_ lines: [BudgetMonth.Line], _ m: BudgetMonth) -> some View {
         ForEach(lines) { line in
             Button(action: openBills) {
                 HStack(spacing: 12) {
@@ -116,6 +118,10 @@ struct BudgetView: View {
                         .font(.subheadline)
                         .foregroundStyle(.primary)
                         .lineLimit(1)
+                    Text(share(line.cents, m))
+                        .font(.caption)
+                        .monospacedDigit()
+                        .foregroundStyle(.tertiary)
                     Spacer(minLength: 8)
                     if line.done {
                         Label("Paid", systemImage: "checkmark")
@@ -462,18 +468,23 @@ private struct CategoryRow: View {
 private struct CategorySheet: View {
     let category: BudgetMonth.Category
     let month: BudgetMonth
-    let today: Day
+    let history: CategoryHistory
     let transactions: [TransactionRecord]
     let tone: Color
     let save: (Cents) -> Void
 
     @Environment(\.dismiss) private var dismiss
     @State private var amount: Decimal = 0
+    /// The month the list shows: this one until you tap another bar.
+    @State private var picked: Day?
+
+    private var shownMonth: Day { picked ?? month.start }
 
     private var purchases: [TransactionRecord] {
-        transactions.filter { t in
+        let start = shownMonth.iso, end = shownMonth.endOfMonth.iso
+        return transactions.filter { t in
             t.directionRaw == "out" && t.statusRaw == "posted" && t.excluded != true && (t.category ?? "Other") == category.category
-                && t.dateISO >= month.start.iso && t.dateISO <= month.end.iso
+                && t.dateISO >= start && t.dateISO <= end
         }
         .sorted { $0.dateISO > $1.dateISO }
     }
@@ -495,6 +506,10 @@ private struct CategorySheet: View {
                     .padding(18)
                     .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
 
+                    if history.bars.contains(where: { $0.cents > 0 }) {
+                        HistoryCard(history: history, picked: $picked)
+                    }
+
                     if !category.planned.isEmpty {
                         VStack(alignment: .leading, spacing: 10) {
                             SectionTitle(text: "Planned inside it", trailing: Format.dollars(category.plannedCents))
@@ -508,9 +523,10 @@ private struct CategorySheet: View {
                     }
 
                     VStack(alignment: .leading, spacing: 10) {
-                        SectionTitle(text: "This month", trailing: Format.dollars(category.spentCents))
+                        SectionTitle(text: picked.map { $0.date().formatted(.dateTime.month(.wide).year()) } ?? "This month",
+                                     trailing: Format.dollars(purchases.reduce(0) { $0 + $1.amountCents }))
                         if purchases.isEmpty {
-                            Text("Nothing spent here yet this month.")
+                            Text(picked == nil ? "Nothing spent here yet this month." : "Nothing spent here that month.")
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                                 .padding(.horizontal, 4)
@@ -570,6 +586,112 @@ private struct CategorySheet: View {
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 11)
+    }
+}
+
+/// A category over the last six months, as on the website: this month against the average, the trend,
+/// and a bar per month with the average as a dotted line. Tap a bar to list that month.
+private struct HistoryCard: View {
+    let history: CategoryHistory
+    @Binding var picked: Day?
+
+    private func color(_ tone: CategoryHistory.Tone) -> Color {
+        switch tone {
+        case .warn: Theme.warn
+        case .brand: Theme.brand
+        case .muted: .secondary
+        }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            HStack(spacing: 8) {
+                tile("This month", Format.dollars(history.nowCents), sub: history.vs?.text ?? "", subTone: history.vs?.tone ?? .muted,
+                     valueTone: (history.vs?.tone ?? .muted) == .warn ? Theme.warn : Theme.display)
+                tile("Average", Format.dollars(history.avgCents), sub: "a month", subTone: .muted, valueTone: Theme.display)
+                if let text = history.trendText {
+                    tile("Trend", text, sub: history.trendLabel, subTone: .muted, valueTone: color(history.trendTone),
+                         symbol: history.trendTone == .muted ? "minus" : (history.trend ?? 0) > 0 ? "arrow.up.right" : "arrow.down.right")
+                }
+            }
+            chart
+        }
+        .padding(16)
+        .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+    }
+
+    private func tile(_ title: String, _ value: String, sub: String, subTone: CategoryHistory.Tone, valueTone: Color, symbol: String? = nil) -> some View {
+        VStack(spacing: 3) {
+            Text(title).font(.caption2).foregroundStyle(.secondary)
+            HStack(spacing: 3) {
+                if let symbol { Image(systemName: symbol).font(.caption.weight(.bold)) }
+                Text(value).font(.headline).monospacedDigit()
+            }
+            .foregroundStyle(valueTone)
+            Text(sub)
+                .font(.caption2.weight(subTone == .muted ? .regular : .semibold))
+                .foregroundStyle(color(subTone))
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 10)
+        .background(Theme.background.opacity(0.6), in: .rect(cornerRadius: 14, style: .continuous))
+    }
+
+    private var chart: some View {
+        let height: CGFloat = 120
+        let max = CGFloat(history.maxCents)
+        return ZStack(alignment: .bottom) {
+            if history.avgCents > 0 {
+                let y = height * CGFloat(history.avgCents) / max
+                HStack(spacing: 6) {
+                    Line().stroke(Color.secondary.opacity(0.6), style: StrokeStyle(lineWidth: 1, dash: [3, 3])).frame(height: 1)
+                    Text("avg \(Format.dollars(history.avgCents))").font(.caption2).foregroundStyle(.secondary).fixedSize()
+                }
+                .offset(y: -(y + 13))
+                .frame(maxHeight: .infinity, alignment: .bottom)
+            }
+            HStack(alignment: .bottom, spacing: 8) {
+                ForEach(history.bars) { bar in
+                    let on = picked == bar.month || (picked == nil && bar.current)
+                    let hot = history.avgCents > 0 && Double(bar.cents) > Double(history.avgCents) * 1.1
+                    let tint = hot ? Theme.warn : Theme.brand
+                    Button {
+                        withAnimation(.snappy) { picked = bar.current || picked == bar.month ? nil : bar.month }
+                    } label: {
+                        VStack(spacing: 6) {
+                            Capsule()
+                                .fill(LinearGradient(colors: [tint, tint.opacity(0.5)], startPoint: .top, endPoint: .bottom))
+                                .frame(width: 22, height: Swift.max(bar.cents > 0 ? 4 : 0, height * CGFloat(bar.cents) / max))
+                                .opacity(bar.current ? 0.6 : 1)
+                                .opacity(on ? 1 : 0.45)
+                                .shadow(color: on ? tint.opacity(0.5) : .clear, radius: 6)
+                                .frame(height: height, alignment: .bottom)
+                            Text(bar.label)
+                                .font(.caption2.weight(on ? .bold : .regular))
+                                .foregroundStyle(on ? .primary : .secondary)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("\(bar.label): \(Format.dollars(bar.cents))")
+                }
+            }
+        }
+        .frame(height: height + 22)
+        .sensoryFeedback(.selection, trigger: picked)
+    }
+}
+
+/// A horizontal line across its frame.
+private struct Line: Shape {
+    func path(in rect: CGRect) -> Path {
+        var p = Path()
+        p.move(to: CGPoint(x: 0, y: rect.midY))
+        p.addLine(to: CGPoint(x: rect.maxX, y: rect.midY))
+        return p
     }
 }
 
