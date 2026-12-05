@@ -87,3 +87,18 @@ To port next, each with golden tests:
 - **v1.4 — Budget:** Money opens on Budget, as on the website: the free number and one bar of the month (gone, still planned, free), then Bills, Savings & debt and Everyday as sections that open and close, with Edit to change or add category budgets. The math is `budget-month.ts` ported line for line (`Budget.swift`), checked against `budget-month.json` Done: builds, golden tests pass on the Mac.
 - **v1.5 — Widgets and Shortcuts:** App Group store shared with a WidgetKit extension (runway days on the Home and Lock Screen), App Intents ("How many days of runway?").
 - **v2 — Sync and bank connections:** iCloud (CloudKit) sync, then sign-in, bank connections and subscriptions. Login, payments and bank links are deliberately out of v1.
+
+## Parity with the website (audit, Dec 2026)
+
+The app should have everything the website has (same numbers, native look), except login, payments, bank links and smart help. Remaining, in order:
+
+1. **Transaction detail** (tap a purchase): history bars, stats by period, next estimate, merchant drill, quick category (this one / all like it), rename, note, make repeating. Port `history.ts` (`txnHistory`, `itemStats`).
+2. **Bill & paycheck detail**: history chart of past and coming dates; skip, move or change one date; change from a date on. Port `ruleHistory`; store occurrence overrides.
+3. **Today**: tap a day for its card; streaks, weekly recap, limit log (`streak.ts`); ways to cover a shortfall; found repeats (`recurring.ts`); question card; noticed line.
+4. **Insights** (Money): reports by month or pay period with the category pop-up, money in vs out (`spend.ts`), noticed (`noticed.ts`), your week, fixed costs.
+5. **Plan › Days**: day-by-day list with tap to open; card bill forecast.
+6. **Accounts**: card room and loan lines, statements and card bills, goals.
+7. **Calendar plans**: events model, estimates, results (also makes Today's limit match when plans exist).
+8. What-if scenario builder, Budget month navigation and drill pages, transfers, bulk categorize, Settings extras, onboarding.
+
+Done: Today hero/afford/why, pay period and caps, Budget with category history, Activity list and filters, Bills & pay editors, Plan chart, Accounts list and editors.
