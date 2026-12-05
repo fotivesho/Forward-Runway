@@ -4,7 +4,7 @@ import type { OneTimeTransaction } from "../engine";
 import { isRefund, notSpendingTxn } from "../categories";
 import type { Snapshot } from "../data/snapshot";
 import type { HistBar } from "./history";
-import { insights as habitInsights, spendModel } from "./patterns";
+import { fixedCategories, insights as habitInsights, spendModel } from "./patterns";
 import { cleanName } from "./recurring";
 import { cashFlow, monthBuckets } from "./spend";
 
@@ -17,7 +17,7 @@ import { cashFlow, monthBuckets } from "./spend";
 export interface Noticed {
   id: string;
   /** What kind of thing it is (for learning which kinds you find useful). */
-  kind: "hot" | "creep" | "win" | "unusual" | "spike" | "double" | "net" | "price" | "payday" | "lumpy" | "subs" | "weekday";
+  kind: "hot" | "creep" | "pace" | "often" | "basket" | "mix" | "small" | "regular" | "win" | "unusual" | "spike" | "double" | "net" | "price" | "payday" | "lumpy" | "subs" | "weekday";
   icon: string;
   tone: "good" | "warn" | "info";
   /** A few words. */
@@ -53,6 +53,7 @@ export type Quick =
 const usd = (c: Cents) => `$${Math.round(Math.abs(c) / 100).toLocaleString("en-US")}`;
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const MONTH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const ordinal = (n: number) => `${n}${n % 10 === 1 && n !== 11 ? "st" : n % 10 === 2 && n !== 12 ? "nd" : n % 10 === 3 && n !== 13 ? "rd" : "th"}`;
 const median = (xs: number[]) => {
   if (!xs.length) return 0;
   const s = [...xs].sort((a, b) => a - b);
@@ -65,13 +66,20 @@ export function noticed(s: Snapshot, today: ISODate, limit = 8): Noticed[] {
   const out: Noticed[] = [];
   const thisMonth = startOfMonth(today);
   const { y, m, d } = parts(today);
-  const progress = d / daysInMonth(y, m);
   // Six full months back, then this one.
   const starts = [6, 5, 4, 3, 2, 1, 0].map((k) => addMonths(thisMonth, -k));
   const idx = (date: ISODate) => starts.findIndex((st) => date >= st && date <= endOfMonth(st));
   const spend = s.transactions.filter((t) => t.status === "posted" && !notSpendingTxn(t) && t.date >= starts[0]! && t.date <= today);
   const cat = (t: OneTimeTransaction) => t.category?.trim() || "Uncategorized";
+  // Fixed costs (loans, rent, bills) and big rare costs (car repairs) aren't habits: no pace or trend for them.
+  const model = spendModel(s, today);
+  const fixed = fixedCategories(s, today);
+  const rare = new Set(model?.lumpy.map((l) => l.category) ?? []);
+  const habit = (c: string) => !fixed.has(c) && !rare.has(c);
   const by = new Map<string, number[]>();
+  const counts = new Map<string, number[]>();
+  // Spent by this day of the month, each month (to compare "so far" with like for like).
+  const byNow = new Map<string, number[]>();
   for (const t of spend) {
     const i = idx(t.date);
     if (i < 0) continue;
@@ -80,8 +88,18 @@ export function noticed(s: Snapshot, today: ISODate, limit = 8): Noticed[] {
     const arr = by.get(cat(t)) ?? new Array(7).fill(0);
     arr[i] += sign * t.amountCents;
     by.set(cat(t), arr);
+    if (parts(t.date).d <= d) {
+      const e = byNow.get(cat(t)) ?? new Array(7).fill(0);
+      e[i] += sign * t.amountCents;
+      byNow.set(cat(t), e);
+    }
+    if (sign > 0) {
+      const n = counts.get(cat(t)) ?? new Array(7).fill(0);
+      n[i] += 1;
+      counts.set(cat(t), n);
+    }
   }
-  const barsFor = (arr: number[], projected?: number): HistBar[] => {
+  const barsFor = (arr: number[]): HistBar[] => {
     const first = arr.findIndex((v) => v > 0);
     return starts
       .map((st, i) => ({ st, i }))
@@ -89,60 +107,210 @@ export function noticed(s: Snapshot, today: ISODate, limit = 8): Noticed[] {
       .map(({ st, i }) => {
         const mm = parts(st).m - 1;
         return i === 6
-          ? { key: st, label: MON[mm]!, title: `${MONTH[mm]} so far`, cents: projected ?? arr[6]!, doneCents: arr[6]!, kind: "now" as const }
+          ? { key: st, label: MON[mm]!, title: `${MONTH[mm]} so far`, cents: Math.max(0, arr[6]!), doneCents: Math.max(0, arr[6]!), kind: "now" as const }
           : { key: st, label: MON[mm]!, title: MONTH[mm]!, cents: Math.max(0, arr[i]!), kind: "past" as const };
       });
   };
-  const avgOf = (arr: number[]) => {
-    const first = arr.findIndex((v) => v > 0);
-    const full = arr.slice(Math.max(0, first), 6);
-    return first >= 0 && first < 6 && full.length >= 2 ? full.reduce((a, b) => a + b, 0) / full.length : 0;
-  };
-  const budget = { label: "Set a budget", path: "/spend/budget" };
+  const monthName = (i: number) => MONTH[parts(starts[i]!).m - 1]!;
   const capAt = (c: string, avg: number) => ({ category: c, cents: Math.max(1_000, Math.round(avg / 1_000) * 1_000) });
+  const told = new Set<string>();
 
   for (const [c, arr] of by) {
-    const avg = avgOf(arr);
-    if (avg <= 0) continue;
-    // Running hot this month: on pace to land well above usual.
-    if (d >= 5 && progress < 0.97) {
-      const projected = Math.round(arr[6]! / progress);
-      if (projected >= avg * 1.3 && projected - avg >= 5_000) {
-        out.push({
-          id: `hot-${c}-${thisMonth}`, kind: "hot", icon: c, tone: "warn", category: c,
-          title: `${c} is running hot`,
-          stat: `+${Math.round((projected / avg - 1) * 100)}%`,
-          detail: `${usd(arr[6]!)} so far this month. At this pace that's about ${usd(projected)} by the end of ${MONTH[m - 1]}, against your usual ${usd(avg)}.`,
-          impactCents: projected - avg, bars: barsFor(arr, projected), avgCents: Math.round(avg), actions: [], cap: capAt(c, avg),
-        });
-      }
+    if (!habit(c)) continue;
+    const n = counts.get(c)!;
+    const first = arr.findIndex((v) => v > 0);
+    if (first < 0 || first > 5) continue;
+    const full = arr.slice(first, 6);
+    const fullN = n.slice(first, 6);
+
+    // Running hot: two or three months in a row well above what was usual before. Each of those months
+    // has a few charges, so it's a change in habit, not one big shop.
+    for (const run of [3, 2]) {
+      const before = arr.slice(first, 6 - run);
+      if (before.length < 2) continue;
+      const usual = median(before);
+      if (usual < 2_000) continue;
+      const months = arr.slice(6 - run, 6);
+      const high = months.every((v) => v >= Math.max(usual * 1.25, usual + 4_000)) && n.slice(6 - run, 6).every((k) => k >= 2);
+      if (!high) continue;
+      const extra = Math.round(months.reduce((a, b) => a + b, 0) / run - usual);
+      const list = months.map((v, k) => `${usd(v)} in ${monthName(6 - run + k)}`);
+      out.push({
+        id: `hot-${c}-${starts[5]}`, kind: "hot", icon: c, tone: "warn", category: c,
+        title: `${c} has run high for ${run} months`,
+        stat: `+${usd(extra)}/mo`,
+        detail: `${list.slice(0, -1).join(", ")} and ${list.at(-1)}. Before that it was about ${usd(usual)} a month, so this is about ${usd(extra)} a month more.`,
+        impactCents: extra, bars: barsFor(arr), avgCents: Math.round(usual), actions: [], cap: capAt(c, usual),
+      });
+      told.add(`hot-${c}`);
+      break;
     }
-    // Creeping up: three months in a row, each higher.
+
+    // Creeping up: three months in a row, each higher, from a real starting point.
     const [a, b, last] = [arr[3]!, arr[4]!, arr[5]!];
-    if (a > 0 && b >= a * 0.9 && last >= b && last >= a * 1.2 && last - a >= 3_000) {
+    if (!told.has(`hot-${c}`) && first <= 3 && a >= 5_000 && b >= a * 0.9 && last >= b && last >= a * 1.2 && last - a >= 3_000 && n.slice(3, 6).every((k) => k >= 2)) {
       out.push({
         id: `creep-${c}-${starts[5]}`, kind: "creep", icon: c, tone: "warn", category: c,
         title: `${c} keeps creeping up`,
-        stat: `+${Math.round((last / a - 1) * 100)}%`,
-        detail: `${usd(a)} in ${MONTH[parts(starts[3]!).m - 1]}, ${usd(b)} in ${MONTH[parts(starts[4]!).m - 1]}, ${usd(last)} in ${MONTH[parts(starts[5]!).m - 1]}.`,
-        impactCents: last - a, bars: barsFor(arr), avgCents: Math.round(avg), actions: [], cap: capAt(c, avg),
+        stat: `+${usd(last - a)}/mo`,
+        detail: `${usd(a)} in ${monthName(3)}, ${usd(b)} in ${monthName(4)}, ${usd(last)} in ${monthName(5)}. Up each month.`,
+        impactCents: last - a, bars: barsFor(arr), avgCents: Math.round(median(full)), actions: [], cap: capAt(c, median(full)),
       });
     }
+
+    // Ahead of usual this month, compared like for like: what you'd spent by this day in past months.
+    // Only for things you buy often, and not because of one big charge.
+    const usualN = median(fullN);
+    if (full.length >= 3 && usualN >= 5 && d >= 8 && d <= daysInMonth(y, m) - 3) {
+      const usualByNow = median(byNow.get(c)?.slice(first, 6) ?? [0]);
+      const nowList = spend.filter((t) => t.direction === "out" && t.date >= thisMonth && cat(t) === c);
+      const soFar = byNow.get(c)?.[6] ?? 0;
+      const biggest = Math.max(0, ...nowList.map((t) => t.amountCents));
+      if (soFar >= usualByNow * 1.4 && soFar - usualByNow >= 5_000 && nowList.length >= 3 && biggest <= soFar * 0.5) {
+        out.push({
+          id: `pace-${c}-${thisMonth}`, kind: "pace", icon: c, tone: "warn", category: c,
+          title: `${c} is ahead of usual`,
+          stat: `+${usd(soFar - usualByNow)}`,
+          detail: `${usd(soFar)} so far this month over ${nowList.length} charges. By the ${ordinal(d)} you've usually spent about ${usd(usualByNow)}.`,
+          impactCents: soFar - usualByNow, bars: barsFor(arr), avgCents: Math.round(median(full)), txnIds: nowList.map((t) => t.id), actions: [], cap: capAt(c, median(full)),
+        });
+      }
+    }
+
     // A win: last month well under usual.
-    if (last > 0 && last <= avg * 0.75 && avg - last >= 5_000) {
+    const usualBefore = median(arr.slice(first, 5));
+    if (arr.slice(first, 5).length >= 2 && median(n.slice(first, 5)) >= 2 && last > 0 && last <= usualBefore * 0.75 && usualBefore - last >= 5_000) {
       out.push({
         id: `win-${c}-${starts[5]}`, kind: "win", icon: c, tone: "good", category: c,
         title: `${c} down last month`,
-        stat: `−${Math.round((1 - last / avg) * 100)}%`,
-        detail: `${usd(last)} in ${MONTH[parts(starts[5]!).m - 1]} against your usual ${usd(avg)}: ${usd(avg - last)} kept.`,
-        impactCents: avg - last, bars: barsFor(arr), avgCents: Math.round(avg), actions: [],
+        stat: `−${usd(usualBefore - last)}`,
+        detail: `${usd(last)} in ${monthName(5)} against your usual ${usd(usualBefore)}: ${usd(usualBefore - last)} kept.`,
+        impactCents: usualBefore - last, bars: barsFor(arr), avgCents: Math.round(usualBefore), actions: [],
       });
     }
+  }
+
+  // Habits that changed: going more often, or each trip costing more. Last 30 days against the 90 before.
+  const outs = spend.filter((t) => t.direction === "out" && habit(cat(t)));
+  const longEnough = spend.some((t) => t.date <= addDays(today, -100));
+  if (longEnough) {
+    const recentFrom = addDays(today, -29);
+    const priorFrom = addDays(today, -119);
+    const stats = new Map<string, { now: number[]; before: number[] }>();
+    for (const t of outs) {
+      if (t.date < priorFrom) continue;
+      const e = stats.get(cat(t)) ?? { now: [], before: [] };
+      (t.date >= recentFrom ? e.now : e.before).push(t.amountCents);
+      stats.set(cat(t), e);
+    }
+    for (const [c, e] of stats) {
+      const usualN = e.before.length / 3;
+      const nowN = e.now.length;
+      const each = median(e.now);
+      const was = median(e.before);
+      // More often.
+      if (usualN >= 2 && nowN >= usualN * 1.5 && nowN - usualN >= 4) {
+        const extra = Math.round((nowN - usualN) * each);
+        if (extra >= 3_000) {
+          out.push({
+            id: `often-${c}-${today.slice(0, 7)}`, kind: "often", icon: c, tone: "warn", category: c,
+            title: `${c} more often`,
+            stat: `${nowN}×`,
+            detail: `${nowN} times in the last 30 days, against about ${Math.round(usualN)} usually. At about ${usd(each)} each, the extra ones came to ${usd(extra)}.`,
+            impactCents: extra, actions: [],
+          });
+        }
+      }
+      // Each one costs more (the typical charge, so one big shop doesn't count).
+      if (nowN >= 4 && e.before.length >= 6 && each >= was * 1.25 && each - was >= 1_000) {
+        const same = nowN <= usualN * 1.25 && nowN >= usualN * 0.75;
+        out.push({
+          id: `basket-${c}-${today.slice(0, 7)}`, kind: "basket", icon: c, tone: "warn", category: c,
+          title: `${c} costs more each time`,
+          stat: `+${usd(each - was)}`,
+          detail: `A typical one is ${usd(each)} lately, up from ${usd(was)}. ${same ? `You're going about as often (${nowN} in 30 days), so it's what's in each one that grew.` : `${nowN} in the last 30 days, against about ${Math.round(usualN)} before.`}`,
+          impactCents: Math.round((each - was) * nowN), actions: [],
+        });
+      }
+    }
+
+    // Eating out vs cooking: the share of food money going to restaurants, last 60 days against the 120 before.
+    const eatOut = /dining|restaurant|takeout|take-out|fast food|bars|nightlife|coffee|food & drink|food and drink/i;
+    const cook = /grocer|supermarket/i;
+    const share = (from: ISODate, to: ISODate) => {
+      let o = 0;
+      let g = 0;
+      for (const t of outs) {
+        if (t.date < from || t.date > to) continue;
+        if (eatOut.test(cat(t))) o += t.amountCents;
+        else if (cook.test(cat(t))) g += t.amountCents;
+      }
+      return { o, g, total: o + g, pct: o + g > 0 ? o / (o + g) : 0 };
+    };
+    const nowMix = share(addDays(today, -59), today);
+    const wasMix = share(addDays(today, -179), addDays(today, -60));
+    if (nowMix.g > 0 && wasMix.g > 0 && nowMix.total >= 20_000 && wasMix.total >= 40_000) {
+      const shift = nowMix.pct - wasMix.pct;
+      const monthly = nowMix.total / 2;
+      if (Math.abs(shift) >= 0.1) {
+        const more = shift > 0;
+        out.push({
+          id: `mix-${today.slice(0, 7)}`, kind: "mix", icon: more ? "Dining" : "Groceries", tone: more ? "warn" : "good",
+          title: more ? "Eating out more, cooking less" : "Cooking more, eating out less",
+          stat: `${Math.round(nowMix.pct * 100)}% out`,
+          detail: `${Math.round(nowMix.pct * 100)}% of your food money went to eating out in the last two months, ${more ? "up" : "down"} from ${Math.round(wasMix.pct * 100)}% before. That's about ${usd(Math.abs(shift) * monthly)} a month ${more ? "more on restaurants than your old mix" : "kept compared with your old mix"}.`,
+          impactCents: Math.round(Math.abs(shift) * monthly), actions: [],
+        });
+      }
+    }
+  }
+
+  // Small things that add up: under $20 each, last 30 days.
+  const small = outs.filter((t) => t.date > addDays(today, -30) && t.amountCents < 2_000);
+  const smallCents = small.reduce((a, t) => a + t.amountCents, 0);
+  if (small.length >= 15 && smallCents >= 15_000) {
+    const tally = new Map<string, number>();
+    for (const t of small) tally.set(cat(t), (tally.get(cat(t)) ?? 0) + 1);
+    const top = [...tally].sort((p, q) => q[1] - p[1]).slice(0, 2).map(([k, v]) => `${k.toLowerCase()} (${v})`);
+    const everyday = outs.filter((t) => t.date > addDays(today, -30)).reduce((a, t) => a + t.amountCents, 0);
+    out.push({
+      id: `small-${today.slice(0, 7)}`, kind: "small", icon: "spend", tone: "info",
+      title: `${small.length} small buys added up`,
+      stat: usd(smallCents),
+      detail: `Under $20 each, ${small.length} of them in the last 30 days, mostly ${top.join(" and ")}. That's ${Math.round((smallCents / Math.max(1, everyday)) * 100)}% of your everyday spending, and easy to miss one at a time.`,
+      impactCents: Math.round(smallCents / 4), txnIds: small.map((t) => t.id), actions: [],
+    });
+  }
+
+  // A new regular: a place you'd never been before the last two months and now go to a lot.
+  const firstSeen = new Map<string, ISODate>();
+  for (const t of s.transactions) {
+    if (t.status !== "posted" || t.direction !== "out") continue;
+    const key = cleanName(t.description);
+    if (key && (!firstSeen.has(key) || t.date < firstSeen.get(key)!)) firstSeen.set(key, t.date);
+  }
+  const regulars = new Map<string, OneTimeTransaction[]>();
+  for (const t of outs) {
+    const key = cleanName(t.description);
+    if (!key || firstSeen.get(key)! < addDays(today, -60) || !longEnough) continue;
+    regulars.set(key, [...(regulars.get(key) ?? []), t]);
+  }
+  for (const [key, list] of regulars) {
+    const total = list.reduce((a, t) => a + t.amountCents, 0);
+    if (list.length < 4 || total < 4_000) continue;
+    out.push({
+      id: `regular-${key}`, kind: "regular", icon: cat(list[0]!), tone: "info", merchant: list[0]!.description, category: cat(list[0]!),
+      title: `New regular: ${list[0]!.description}`,
+      stat: `${list.length} visits`,
+      detail: `First on ${formatShort(firstSeen.get(key)!)}, and ${list.length} times since for ${usd(total)}.`,
+      impactCents: Math.round(total / 2), txnIds: list.map((t) => t.id), actions: [],
+    });
   }
 
   // An unusually big charge in the last 30 days, for its category.
   const recentOut = spend.filter((t) => t.direction === "out" && t.date > addDays(today, -30));
   for (const t of recentOut) {
+    if (fixed.has(cat(t))) continue;
     const peers = spend.filter((x) => x.direction === "out" && cat(x) === cat(t) && x.id !== t.id).map((x) => x.amountCents);
     if (peers.length < 4) continue;
     const med = median(peers);
@@ -217,7 +385,6 @@ export function noticed(s: Snapshot, today: ISODate, limit = 8): Noticed[] {
   }
 
   // Habits from the spending model: payday splurges, big rare costs, subscriptions and their prices.
-  const model = spendModel(s, today);
   for (const h of habitInsights(s, today, model)) {
     const kind = h.id.startsWith("lumpy") ? "lumpy" : h.id.startsWith("price") ? "price" : h.id === "subs" ? "subs" : h.id === "payday" ? "payday" : h.id === "weekday" ? "weekday" : null;
     if (!kind) continue;
@@ -249,15 +416,15 @@ export function noticed(s: Snapshot, today: ISODate, limit = 8): Noticed[] {
   }
   const weight = { warn: 1, info: 0.6, good: 0.55 } as const;
   // One story per category: the strongest one.
-  const told = new Set<string>();
+  const storied = new Set<string>();
   return out
     .filter((n) => !(snoozed.get(n.id) && snoozed.get(n.id)! >= today))
     .map((n) => ({ n, score: n.impactCents * weight[n.tone] * Math.pow(1.4, Math.max(-3, Math.min(3, rating.get(n.kind) ?? 0))) }))
     .sort((a, b) => b.score - a.score)
     .filter(({ n }) => {
       if (!n.category || n.kind === "unusual" || n.kind === "double") return true;
-      if (told.has(n.category)) return false;
-      told.add(n.category);
+      if (storied.has(n.category)) return false;
+      storied.add(n.category);
       return true;
     })
     .slice(0, limit)

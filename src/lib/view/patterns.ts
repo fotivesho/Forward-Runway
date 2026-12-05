@@ -69,6 +69,46 @@ function everyday(s: Snapshot, from: ISODate, to: ISODate): OneTimeTransaction[]
   );
 }
 
+/** Words that mark a category as a fixed cost (bank categories included, like "Loans" or "Rent & Utilities"). */
+const FIXED_WORDS = /\b(loans?|mortgage|rent|insurance|utilities|subscriptions?|debt|bills?|housing|phone|internet|tuition|childcare|fees?|taxes|savings)\b/i;
+
+/**
+ * Categories that are fixed costs, not habits: a payment that's the same every month isn't "running
+ * hot" because it landed early in the month. Named that way, set up as a bill / subscription / loan,
+ * or mostly made of charges that repeat at about the same amount across months.
+ */
+export function fixedCategories(s: Snapshot, today: ISODate): Set<string> {
+  const out = new Set<string>();
+  for (const r of s.rules) {
+    if (r.active === false || r.toAccountId || !["bill", "subscription", "loan_payment"].includes(r.kind)) continue;
+    out.add(r.kind === "loan_payment" ? "Debt" : (r.category ?? r.name));
+  }
+  const from = startOfMonth(addMonths(startOfMonth(today), -6));
+  const byCat = new Map<string, Map<string, OneTimeTransaction[]>>();
+  const totals = new Map<string, number>();
+  for (const t of s.transactions) {
+    if (t.status !== "posted" || t.direction !== "out" || notSpendingTxn(t) || t.date < from || t.date > today) continue;
+    const c = t.category?.trim() || "Uncategorized";
+    if (FIXED_WORDS.test(c)) out.add(c);
+    totals.set(c, (totals.get(c) ?? 0) + t.amountCents);
+    const m = byCat.get(c) ?? new Map<string, OneTimeTransaction[]>();
+    const key = cleanName(t.description) || t.description.toLowerCase();
+    m.set(key, [...(m.get(key) ?? []), t]);
+    byCat.set(c, m);
+  }
+  for (const [c, groups] of byCat) {
+    let repeating = 0;
+    for (const list of groups.values()) {
+      const months = new Set(list.map((t) => t.date.slice(0, 7)));
+      const amounts = list.map((t) => t.amountCents);
+      // Once a month or so, at about the same amount, three months or more.
+      if (months.size >= 3 && list.length <= months.size + 1 && Math.max(...amounts) <= Math.min(...amounts) * 1.15) repeating += amounts.reduce((a, b) => a + b, 0);
+    }
+    if (repeating >= (totals.get(c) ?? 0) * 0.7) out.add(c);
+  }
+  return out;
+}
+
 function scheduledCategories(s: Snapshot): Set<string> {
   const out = new Set<string>();
   for (const r of s.rules) if (r.active !== false && SCHEDULED_KINDS.has(r.kind) && !r.toAccountId) out.add(r.kind === "loan_payment" ? "Debt" : (r.category ?? r.name));
@@ -260,7 +300,10 @@ export function insights(s: Snapshot, today: ISODate, m: SpendModel | null = spe
 
   // Creeping categories: up over the last three full months (and not down last month).
   const months = [3, 2, 1].map((k) => startOfMonth(addMonths(startOfMonth(today), -k)));
+  const fixed = fixedCategories(s, today);
+  const rare = new Set(m?.lumpy.map((l) => l.category) ?? []);
   const sums = new Map<string, number[]>();
+  const counts = new Map<string, number[]>();
   for (const t of s.transactions) {
     if (t.status !== "posted" || t.direction !== "out" || notSpendingTxn(t)) continue;
     const i = months.findIndex((mm) => t.date >= mm && t.date <= endOfMonth(mm));
@@ -269,16 +312,21 @@ export function insights(s: Snapshot, today: ISODate, m: SpendModel | null = spe
     const arr = sums.get(c) ?? [0, 0, 0];
     arr[i]! += t.amountCents;
     sums.set(c, arr);
+    const n = counts.get(c) ?? [0, 0, 0];
+    n[i]! += 1;
+    counts.set(c, n);
   }
+  // A real habit (a few charges every month, $50+ to start with), not a fixed bill or one big purchase.
   const creeping = [...sums.entries()]
-    .filter(([, [a, b, c]]) => a! > 0 && b! >= a! * 0.9 && c! >= b! && c! >= a! * 1.2 && c! - a! >= 3_000)
+    .filter(([cat]) => !fixed.has(cat) && !rare.has(cat) && counts.get(cat)!.every((n) => n >= 2))
+    .filter(([, [a, b, c]]) => a! >= 5_000 && b! >= a! * 0.9 && c! >= b! && c! >= a! * 1.2 && c! - a! >= 3_000)
     .map(([cat, [a, , c]]) => ({ cat, pct: (c! - a!) / a!, a: a!, c: c! }))
     .sort((x, y) => y.c - y.a - (x.c - x.a));
   for (const k of creeping.slice(0, 2)) {
     out.push({
-      id: `creep-${k.cat}`, icon: "📈", stat: `+${Math.round(k.pct * 100)}%`, tone: "warn", score: 2 + k.pct,
+      id: `creep-${k.cat}`, icon: "📈", stat: `+${usd(k.c - k.a)}/mo`, tone: "warn", score: 2 + Math.min(1, k.pct),
       title: `${k.cat} is creeping up`,
-      detail: `You spent ${usd(k.a)} on this three months ago and ${usd(k.c)} last month.`,
+      detail: `Up three months in a row: ${usd(k.a)}, then more, then ${usd(k.c)} last month.`,
     });
   }
 

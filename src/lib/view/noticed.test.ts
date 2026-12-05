@@ -3,6 +3,7 @@ import { demoSnapshot } from "../data/demo";
 import type { Snapshot } from "../data/snapshot";
 import type { OneTimeTransaction } from "../engine";
 import { noticed } from "./noticed";
+import { addDays } from "../dates";
 
 const today = "2026-11-25";
 const base = demoSnapshot(today, `${today}T15:00:00Z`);
@@ -24,13 +25,62 @@ describe("noticed", () => {
     }
   });
 
-  it("spots a category running hot this month, with bars as evidence", () => {
-    const pets = [3, 2, 1].flatMap((k) => [tx(`2026-${String(11 - k).padStart(2, "0")}-10`, 4_000, "Pet store", "Pets")]);
-    const now = [tx("2026-11-03", 9_000, "Pet store", "Pets"), tx("2026-11-12", 9_000, "Vet", "Pets")];
-    const hot = noticed(withTx([...pets, ...now]), today, 30).find((i) => i.kind === "hot" && i.category === "Pets");
+  const monthsBack = (k: number, day: number) => {
+    const m = 11 - k;
+    const y = m <= 0 ? 2025 : 2026;
+    return `${y}-${String(m <= 0 ? m + 12 : m).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+  };
+
+  it("calls a category hot only when it has run high for months, in dollars", () => {
+    // Pets: about $80 a month for four months, then about $200 in September and October, a few charges each.
+    const usual = [6, 5, 4, 3].flatMap((k) => [tx(monthsBack(k, 4), 4_000, "Pet store", "Pets"), tx(monthsBack(k, 18), 4_000, "Pet store", "Pets")]);
+    const high = [2, 1].flatMap((k) => [tx(monthsBack(k, 3), 9_000, "Pet store", "Pets"), tx(monthsBack(k, 12), 6_000, "Vet", "Pets"), tx(monthsBack(k, 22), 5_000, "Pet store", "Pets")]);
+    const hot = noticed(withTx([...usual, ...high]), today, 30).find((i) => i.kind === "hot" && i.category === "Pets");
     expect(hot).toBeTruthy();
-    expect(hot!.stat.startsWith("+")).toBe(true);
+    expect(hot!.title).toBe("Pets has run high for 2 months");
+    expect(hot!.stat).toBe("+$120/mo");
     expect(hot!.bars!.at(-1)!.kind).toBe("now");
+  });
+
+  it("never projects one early shop to the end of the month", () => {
+    // Groceries-like: a few trips a month, then one big run on the 5th.
+    const past = [6, 5, 4, 3, 2, 1].flatMap((k) => [3, 10, 17, 24].map((d) => tx(monthsBack(k, d), 12_000, "Market", "Pantry")));
+    const s = withTx([...past, tx("2026-12-05", 20_500, "Market", "Pantry")]);
+    const list = noticed(s, "2026-12-05", 30);
+    expect(list.some((i) => i.category === "Pantry" && i.kind !== "unusual")).toBe(false);
+  });
+
+  it("leaves fixed payments alone, however early in the month they land", () => {
+    const loan = [6, 5, 4, 3, 2, 1].map((k) => tx(monthsBack(k, 2), 16_310, "Loan servicer", "Loans"));
+    const list = noticed(withTx([...loan, tx("2026-12-02", 16_310, "Loan servicer", "Loans")]), "2026-12-05", 30);
+    expect(list.some((i) => i.category === "Loans")).toBe(false);
+  });
+
+  it("doesn't call a tiny start 'creeping up' with a giant percentage", () => {
+    const bars = [tx(monthsBack(3, 5), 300, "Bar", "Bars & Nightlife"), tx(monthsBack(3, 6), 200, "Bar", "Bars & Nightlife"), tx(monthsBack(2, 5), 9_000, "Bar", "Bars & Nightlife"), tx(monthsBack(2, 9), 9_000, "Bar", "Bars & Nightlife"), tx(monthsBack(1, 5), 23_000, "Bar", "Bars & Nightlife"), tx(monthsBack(1, 8), 23_000, "Bar", "Bars & Nightlife")];
+    const list = noticed(withTx(bars), today, 30);
+    expect(list.some((i) => i.kind === "creep" && i.category === "Bars & Nightlife")).toBe(false);
+    for (const i of list) expect(i.stat).not.toMatch(/\d{4,}%/);
+  });
+
+  it("says a frequent habit is ahead of usual by comparing like for like", () => {
+    // Coffee: about 10 a month, $5 each; this month 14 by the 12th, $8 each.
+    const past = [6, 5, 4, 3, 2, 1].flatMap((k) => [1, 4, 7, 9, 12, 15, 18, 21, 24, 27].map((d) => tx(monthsBack(k, d), 500, "Cafe", "Cafe stops")));
+    const now = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 12, 12].map((d) => tx(`2026-12-${String(d).padStart(2, "0")}`, 800, "Cafe", "Cafe stops"));
+    const pace = noticed(withTx([...past, ...now]), "2026-12-12", 30).find((i) => i.category === "Cafe stops" && i.kind === "pace");
+    expect(pace).toBeTruthy();
+    expect(pace!.detail).toContain("By the 12th you've usually spent about $25");
+  });
+
+  it("notices habits: more often, more each time, and a new regular", () => {
+    const old = [120, 110, 100, 90, 80, 70, 60, 50, 40].map((d) => tx(addDays("2026-11-25", -d), 2_000, "Noodle bar", "Takeaway"));
+    const often = Array.from({ length: 9 }, (_, i) => tx(addDays("2026-11-25", -i * 3), 2_000, "Noodle bar", "Takeaway"));
+    const pantry = [...[170, 150, 130, 110, 100, 90, 70, 60, 50, 40].map((d) => tx(addDays("2026-11-25", -d), 6_000, "Market", "Pantry")), ...[25, 18, 11, 4].map((d) => tx(addDays("2026-11-25", -d), 9_500, "Market", "Pantry"))];
+    const regular = [50, 40, 30, 20, 10].map((d) => tx(addDays("2026-11-25", -d), 1_400, "Banh Mi Corner", "Lunch spots"));
+    const list = noticed(withTx([...old, ...often, ...pantry, ...regular]), today, 40);
+    expect(list.find((i) => i.kind === "often" && i.category === "Takeaway")?.stat).toBe("9×");
+    expect(list.find((i) => i.kind === "basket" && i.category === "Pantry")?.stat).toBe("+$35");
+    expect(list.find((i) => i.kind === "regular")?.title).toBe("New regular: Banh Mi Corner");
   });
 
   it("flags the same charge twice within two days", () => {

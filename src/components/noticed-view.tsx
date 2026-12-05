@@ -35,12 +35,12 @@ export function NoticedView({ items, base }: { items: Noticed[]; base: string })
         <div className="rounded-2xl border border-dashed border-line px-5 py-7 text-center">
           <Sparkles size={26} className="mx-auto mb-3 text-brand" aria-hidden />
           <p className="text-base font-semibold text-ink">Insights show up here</p>
-          <p className="mx-auto mt-1.5 max-w-xs text-sm text-muted">Nothing stands out right now. With a few weeks of spending, we point out what&apos;s running hot, what&apos;s creeping up and what you&apos;re doing well.</p>
+          <p className="mx-auto mt-1.5 max-w-xs text-sm text-muted">Nothing stands out right now. With a few weeks of spending, we point out habits that changed, what&apos;s run high for months and what you&apos;re doing well.</p>
         </div>
         <div className="panel p-4 opacity-55" aria-hidden>
           <p className="text-[11px] font-semibold uppercase tracking-wide text-faint">Example</p>
           <p className="text-sm font-semibold text-ink">Transport down last month</p>
-          <p className="font-num text-2xl text-brand">−51%</p>
+          <p className="font-num text-2xl text-brand">−$62</p>
         </div>
       </section>
     );
