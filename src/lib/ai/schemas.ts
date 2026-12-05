@@ -1,0 +1,46 @@
+import * as z from "zod/v4";
+
+export const monthStory = z.object({
+  headline: z.string().describe("At most 8 words: the one thing to know about this month."),
+  story: z.string().describe("2 to 4 short sentences connecting what's going on, using only the given numbers."),
+  next: z.string().describe("One short, practical next step, or an empty string if nothing is needed."),
+});
+
+export const answer = z.object({
+  answer: z.string().describe("A direct answer in 1 to 5 short sentences, with the numbers that back it."),
+  followUps: z.array(z.string()).describe("Up to 2 short follow-up questions they might ask next."),
+});
+
+export const planRead = z.object({
+  found: z.boolean().describe("False if there's no plan or purchase to read."),
+  title: z.string().describe("A short name for it, like 'Weekend in Austin' or 'Dentist'."),
+  date: z.string().describe("YYYY-MM-DD, or an empty string if no date is given or shown."),
+  amountDollars: z.number().describe("The cost in dollars, 0 if not given or shown."),
+  category: z.string().describe("One of the given categories, or an empty string."),
+});
+
+export const tidyNames = z.object({
+  names: z.array(
+    z.object({
+      raw: z.string().describe("Exactly as given."),
+      name: z.string().describe("The clean business name people would recognize, like 'Blue Bottle Coffee'. Keep the raw text if unsure."),
+      category: z.string().describe("One of the given categories, or an empty string if unsure."),
+    }),
+  ),
+});
+
+export const eventGuesses = z.object({
+  events: z.array(
+    z.object({
+      title: z.string().describe("Exactly as given."),
+      spending: z.boolean().describe("False for things that usually cost nothing (a work call, a reminder)."),
+      dollars: z.number().describe("A typical cost for one person in the US, in whole dollars, 0 if not spending."),
+      category: z.string().describe("One of the given categories, or an empty string."),
+    }),
+  ),
+});
+
+export const draft = z.object({
+  subject: z.string(),
+  message: z.string().describe("A short, polite message, ready to send, with [brackets] only for details they must fill in."),
+});

@@ -173,6 +173,28 @@ update app.category_settings set monthly_budget_cents = 1;
 reset role;
 select pg_temp.assert((select monthly_budget_cents = 30000 from app.category_settings where user_id = '11111111-1111-1111-1111-111111111111'), 'bob cannot change alice''s budgets');
 
+-- Smart help: the allowance only moves through ai_take, and stops at the cap.
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
+select pg_temp.assert((select app.ai_take('draft')), 'first AI request is allowed');
+select pg_temp.assert((select not app.ai_take('nonsense')), 'unknown AI features are refused');
+do $$ begin
+  begin
+    update app.ai_usage set count = 0;
+    raise exception 'usage should not be writable';
+  exception when insufficient_privilege then null;
+  end;
+end $$;
+select app.ai_take('draft') from generate_series(1, 40);
+select pg_temp.assert((select count = 30 from app.ai_usage where feature = 'draft'), 'the allowance stops at its cap');
+select pg_temp.assert((select not app.ai_take('draft')), 'over the cap is refused');
+insert into app.ai_cache (key, value) values ('month:2026-12', '{"text":"hi"}');
+reset role;
+select pg_temp.as_user('22222222-2222-2222-2222-222222222222');
+select pg_temp.assert((select count(*) = 0 from app.ai_usage), 'bob cannot see alice''s AI usage');
+select pg_temp.assert((select count(*) = 0 from app.ai_cache), 'bob cannot see alice''s AI answers');
+select pg_temp.assert((select app.ai_take('draft')), 'bob has a separate allowance');
+reset role;
+
 -- Deleting a user cascades everything.
 delete from auth.users where id = '11111111-1111-1111-1111-111111111111';
 select pg_temp.assert((select count(*) = 0 from app.accounts where user_id = '11111111-1111-1111-1111-111111111111'),

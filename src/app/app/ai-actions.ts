@@ -1,0 +1,237 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { getUser } from "@/lib/supabase/server";
+import { getAppSession } from "@/lib/data/session";
+import { addDays } from "@/lib/dates";
+import { CATEGORY_LIST } from "@/lib/categories";
+import { normalizeTitle } from "@/lib/calendar/estimate";
+import { buildEventViews } from "@/lib/view/dashboard";
+import { cleanName } from "@/lib/view/recurring";
+import { askFor, aiConfigured, type Image } from "@/lib/ai/claude";
+import { aiOnPref } from "@/lib/ai/state";
+import { houseRules, monthFacts, moneyFacts, namesToTidy } from "@/lib/ai/facts";
+import * as S from "@/lib/ai/schemas";
+import type { Snapshot } from "@/lib/data/snapshot";
+
+/**
+ * Smart help (AI). Every feature reads the app's own numbers and explains, reads or tidies; none of them
+ * does money math. Each request takes one from a monthly allowance (enforced in the database), and
+ * answers that don't change during the day are saved so a page view never costs a second request.
+ */
+type Feature = "ask" | "explain" | "plan" | "names" | "events" | "draft";
+export type AiFail = { ok: false; reason: "setup" | "off" | "limit" | "failed"; message: string };
+export type AiOk<T> = { ok: true; data: T };
+
+const FAIL: Record<AiFail["reason"], string> = {
+  setup: "Smart help isn't set up yet.",
+  off: "Turn on smart help in Settings to use this.",
+  limit: "You've used this month's smart help for this. It resets on the 1st.",
+  failed: "Smart help couldn't answer just now. Try again in a moment.",
+};
+const fail = (reason: AiFail["reason"]): AiFail => ({ ok: false, reason, message: FAIL[reason] });
+
+async function ready(feature: Feature | null) {
+  if (!aiConfigured()) return fail("setup");
+  const { supabase, user } = await getUser();
+  if (!user) redirect("/login");
+  const { snapshot, today } = await getAppSession();
+  if (!aiOnPref(snapshot)) return fail("off");
+  if (feature) {
+    const { data, error } = await supabase.rpc("ai_take", { p_feature: feature });
+    if (error || data !== true) return fail(error ? "failed" : "limit");
+  }
+  return { supabase, snapshot, today };
+}
+type Ready = Exclude<Awaited<ReturnType<typeof ready>>, AiFail>;
+const isFail = (r: Awaited<ReturnType<typeof ready>>): r is AiFail => "ok" in r;
+
+async function cached<T>(r: Ready, key: string): Promise<T | null> {
+  const { data } = await r.supabase.from("ai_cache").select("value").eq("key", key).maybeSingle();
+  return (data?.value as T | undefined) ?? null;
+}
+async function save(r: Ready, key: string, value: unknown) {
+  await r.supabase.from("ai_cache").upsert({ key: key.slice(0, 200), value, created_at: new Date().toISOString() }, { onConflict: "user_id,key" });
+}
+
+function categories(s: Snapshot): string[] {
+  const hidden = new Set(s.hiddenCategories ?? []);
+  const own = (s.categorySettings ?? []).map((c) => c.name);
+  return [...new Set([...CATEGORY_LIST, ...own])].filter((c) => !hidden.has(c) && !["Income", "Salary", "Card payment", "Transfer", "Savings"].includes(c));
+}
+const pickCategory = (s: Snapshot, c: string) => categories(s).find((x) => x.toLowerCase() === c.trim().toLowerCase()) ?? null;
+
+/** Turn smart help on or off for this person. */
+export async function setSmartHelp(on: boolean): Promise<{ ok: boolean }> {
+  const { supabase, user } = await getUser();
+  if (!user) redirect("/login");
+  const { error } = await supabase.from("corrections").upsert({ kind: "preference", match_key: "ai_on", value: { on, at: new Date().toISOString() } }, { onConflict: "user_id,kind,match_key" });
+  revalidatePath("/app", "layout");
+  return { ok: !error };
+}
+
+export type MonthStory = { headline: string; story: string; next: string };
+
+/** "Your month, explained": what's going on, connected, in a few sentences. Saved for the day. */
+export async function explainMonth(fresh = false): Promise<AiOk<MonthStory> | AiFail> {
+  const pre = await ready(null);
+  if (isFail(pre)) return pre;
+  const key = `month:${pre.today}`;
+  if (!fresh) {
+    const hit = await cached<MonthStory>(pre, key);
+    if (hit) return { ok: true, data: hit };
+  }
+  const r = await ready("explain");
+  if (isFail(r)) return r;
+  const out = await askFor(S.monthStory, {
+    system: houseRules(r.snapshot),
+    prompt: `${monthFacts(r.snapshot, r.today)}\n\nExplain this person's month so far: connect what's going on (what's up, what's down, and why, if the facts show why) and what it means for the weeks ahead. Lead with what matters most. If things are fine, say so plainly.`,
+    maxTokens: 3_000,
+  });
+  if (!out) return fail("failed");
+  await save(r, key, out);
+  return { ok: true, data: out };
+}
+
+export type Answer = { answer: string; followUps: string[] };
+
+/** "Ask your money": a question about their own spending, answered from their numbers. */
+export async function askMoney(question: string): Promise<AiOk<Answer> | AiFail> {
+  const q = String(question).trim().slice(0, 300);
+  if (q.length < 3) return { ok: false, reason: "failed", message: "Ask a question about your money." };
+  const r = await ready("ask");
+  if (isFail(r)) return r;
+  const out = await askFor(S.answer, {
+    system: `${houseRules(r.snapshot)}\nAnswer questions about the person's own money from the facts. When adding up a few transactions is needed, list them so they can check. For "can I afford" questions, point them to the app's "Can I afford it?" check, which runs the full forecast.`,
+    prompt: `${moneyFacts(r.snapshot, r.today)}\n\nQuestion: ${q}`,
+    maxTokens: 4_000,
+    effort: "medium",
+  });
+  if (!out) return fail("failed");
+  return { ok: true, data: { answer: out.answer, followUps: out.followUps.slice(0, 2) } };
+}
+
+export type PlanDraft = { title: string; date: string | null; cents: number | null; category: string | null };
+
+const IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
+
+/** "Describe it or snap it": a plan from a sentence or a photo (a bill, a receipt, an invite). The forecast does the rest. */
+export async function readPlan(text: string, image?: { mediaType: string; base64: string }): Promise<AiOk<PlanDraft> | AiFail> {
+  const t = String(text ?? "").trim().slice(0, 400);
+  if (!t && !image) return { ok: false, reason: "failed", message: "Describe it or add a photo." };
+  if (image && (!IMAGE_TYPES.has(image.mediaType) || image.base64.length > 6_000_000)) return { ok: false, reason: "failed", message: "Use a JPEG, PNG or WebP photo under 4 MB." };
+  const r = await ready("plan");
+  if (isFail(r)) return r;
+  const out = await askFor(S.planRead, {
+    system: `${houseRules(r.snapshot)}\nYou read a planned purchase, bill or event from what the person typed or a photo, and fill in its fields. Today is ${r.today}; turn relative dates ("next Friday", "in March") into the next matching date on or after today. For a bill, use the amount due and the due date.`,
+    prompt: `Categories: ${categories(r.snapshot).join(", ")}.\n\n${t ? `They wrote: ${t}` : "Read the photo."}`,
+    image: image as Image | undefined,
+    maxTokens: 2_000,
+  });
+  if (!out || !out.found) return { ok: false, reason: "failed", message: "Couldn't find a plan in that. Try adding what it is, when and about how much." };
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(out.date) && out.date >= r.today && out.date <= addDays(r.today, 730) ? out.date : null;
+  const cents = out.amountDollars > 0 && out.amountDollars < 1_000_000 ? Math.round(out.amountDollars * 100) : null;
+  return { ok: true, data: { title: out.title.trim().slice(0, 80) || "Plan", date, cents, category: pickCategory(r.snapshot, out.category) } };
+}
+
+/** How many bank names could be tidied (for the banner). */
+export async function namesWaiting(): Promise<number> {
+  if (!aiConfigured()) return 0;
+  const { snapshot } = await getAppSession();
+  if (!aiOnPref(snapshot)) return 0;
+  return namesToTidy(snapshot, tidiedAlready(snapshot), 60).length;
+}
+function tidiedAlready(s: Snapshot): Set<string> {
+  const done = new Set<string>();
+  for (const c of s.corrections) if (c.kind === "preference" && c.matchKey.startsWith("name_tried:")) done.add(c.matchKey.slice(11));
+  return done;
+}
+
+/** Tidy bank names ("SQ *BLUE BTL 0423" → "Blue Bottle Coffee") and fill in missing categories. Yours are never changed. */
+export async function tidyBankNames(): Promise<AiOk<{ renamed: number; categorized: number }> | AiFail> {
+  const r = await ready("names");
+  if (isFail(r)) return r;
+  const raw = namesToTidy(r.snapshot, tidiedAlready(r.snapshot), 60);
+  if (!raw.length) return { ok: true, data: { renamed: 0, categorized: 0 } };
+  const out = await askFor(S.tidyNames, {
+    system: `${houseRules(r.snapshot)}\nYou turn messy bank transaction text into the clean business name a person would recognize, and pick a category when it's clear. Drop store numbers, card codes, city/state and processor prefixes (SQ *, TST*, POS). Don't guess wildly: keep the original if unsure.`,
+    prompt: `Categories: ${categories(r.snapshot).join(", ")}.\n\nNames:\n${raw.map((d) => `- ${d}`).join("\n")}`,
+    maxTokens: 8_000,
+  });
+  if (!out) return fail("failed");
+  let renamed = 0;
+  let categorized = 0;
+  const asked = new Set(raw);
+  for (const n of out.names) {
+    if (!asked.has(n.raw)) continue;
+    const name = n.name.trim().replace(/\s+/g, " ").slice(0, 120);
+    const category = pickCategory(r.snapshot, n.category);
+    const rows = r.snapshot.transactions.filter((t) => t.description.trim() === n.raw);
+    if (name && name !== n.raw) {
+      const { error } = await r.supabase.from("transactions").update({ description: name }).in("id", rows.map((t) => t.id));
+      if (!error) renamed += rows.length;
+      await r.supabase.from("corrections").upsert({ kind: "preference", match_key: `name_for:${n.raw.trim().toLowerCase().slice(0, 190)}`, value: { name, by: "ai" } }, { onConflict: "user_id,kind,match_key" });
+    }
+    // Only fill a category that's missing or "Other": a category you chose (or your bank's) stays.
+    const blank = rows.filter((t) => !t.category || t.category === "Other" || t.category === "Uncategorized");
+    if (category && blank.length) {
+      const { error } = await r.supabase.from("transactions").update({ category }).in("id", blank.map((t) => t.id));
+      if (!error) categorized += blank.length;
+      const dir = rows[0]?.direction ?? "out";
+      const key = cleanName(name || n.raw) || (name || n.raw).trim().toLowerCase();
+      const { data: has } = await r.supabase.from("corrections").select("id").eq("kind", "preference").eq("match_key", `category_for:${dir}:${key}`.slice(0, 200)).maybeSingle();
+      if (!has) await r.supabase.from("corrections").insert({ kind: "preference", match_key: `category_for:${dir}:${key}`.slice(0, 200), value: { category, by: "ai" } });
+    }
+  }
+  // Each name is tried once, so the banner doesn't keep asking about ones that are already as clean as they get.
+  await r.supabase.from("corrections").upsert(raw.map((d) => ({ kind: "preference", match_key: `name_tried:${d.toLowerCase().slice(0, 180)}`, value: {} })), { onConflict: "user_id,kind,match_key" });
+  revalidatePath("/app", "layout");
+  return { ok: true, data: { renamed, categorized } };
+}
+
+/** Plans with no basis for a cost yet ("Sam's thing", "Pottery"): a sensible guess each, labelled as a guess. */
+export async function guessPlanCosts(): Promise<AiOk<{ guessed: number }> | AiFail> {
+  const r = await ready("events");
+  if (isFail(r)) return r;
+  const unknown = buildEventViews(r.snapshot, r.today, r.today, addDays(r.today, 90)).filter((v) => !v.duplicate && v.estimate.needsInput && v.event.capCents == null && v.event.estimateCents == null);
+  const titles = [...new Set(unknown.map((v) => v.event.title.trim()))].slice(0, 40);
+  if (!titles.length) return { ok: true, data: { guessed: 0 } };
+  const out = await askFor(S.eventGuesses, {
+    system: `${houseRules(r.snapshot)}\nYou estimate what calendar events usually cost one person in the US, as a cautious, typical amount. Work items, reminders and free things cost nothing.`,
+    prompt: `Categories: ${categories(r.snapshot).join(", ")}.\n\nEvents:\n${titles.map((t) => `- ${t}`).join("\n")}`,
+    maxTokens: 4_000,
+  });
+  if (!out) return fail("failed");
+  let guessed = 0;
+  for (const g of out.events) {
+    const key = normalizeTitle(g.title);
+    if (!key || !titles.includes(g.title.trim())) continue;
+    const cents = g.spending ? Math.max(0, Math.min(500_000, Math.round(g.dollars) * 100)) : 0;
+    const value = g.spending && cents > 0 ? { estimateCents: cents, category: pickCategory(r.snapshot, g.category), ai: true } : { estimateCents: 0, notSpending: true, ai: true };
+    const { data: has } = await r.supabase.from("corrections").select("id").eq("kind", "event_estimate").eq("match_key", key.slice(0, 200)).maybeSingle();
+    if (has) continue;
+    const { error } = await r.supabase.from("corrections").insert({ kind: "event_estimate", match_key: key.slice(0, 200), value });
+    if (!error) guessed++;
+  }
+  revalidatePath("/app", "layout");
+  return { ok: true, data: { guessed } };
+}
+
+export type Draft = { subject: string; message: string };
+
+/** A ready-to-send message: cancel a subscription, or ask for the old price back. */
+export async function draftMessage(kind: "cancel" | "price", name: string, cents: number, oldCents?: number): Promise<AiOk<Draft> | AiFail> {
+  const n = String(name).trim().slice(0, 80);
+  if (!n || !Number.isFinite(cents)) return fail("failed");
+  const r = await ready("draft");
+  if (isFail(r)) return r;
+  const money = (c: number) => `$${(c / 100).toFixed(2)}`;
+  const ask =
+    kind === "cancel"
+      ? `Write a message to ${n} cancelling the subscription (${money(cents)} a month), effective at the end of the current billing period, asking for written confirmation.`
+      : `Write a message to ${n}: the price went from ${money(oldCents ?? cents)} to ${money(cents)} a month. Ask politely to keep the old price or for a loyalty offer, and say they'll cancel otherwise.`;
+  const out = await askFor(S.draft, { system: houseRules(r.snapshot), prompt: `${ask} Keep it under 120 words. Use [Your name] and [Account email] for details they fill in.`, maxTokens: 2_000 });
+  if (!out) return fail("failed");
+  return { ok: true, data: out };
+}

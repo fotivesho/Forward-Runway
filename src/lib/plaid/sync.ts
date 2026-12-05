@@ -159,6 +159,10 @@ export async function syncBank(supabase: AppSupabaseClient, userId: string, conn
     const ruleFor = new Map((nameRules ?? []).map((r) => [String(r.match_key).slice(13), String((r.value as { category?: string })?.category ?? "")]));
     const { data: renames } = await supabase.from("corrections").select("match_key, value").eq("user_id", userId).eq("kind", "category_rename");
     const renamed = new Map((renames ?? []).map((r) => [String(r.match_key), String((r.value as { to?: string })?.to ?? "")]));
+    // Names smart help tidied ("SQ *BLUE BTL 0423" → "Blue Bottle Coffee") stay tidy as new ones arrive.
+    const { data: nameFixes } = await supabase.from("corrections").select("match_key, value").eq("user_id", userId).eq("kind", "preference").like("match_key", "name_for:%");
+    const nameFor = new Map((nameFixes ?? []).map((r) => [String(r.match_key).slice(9), String((r.value as { name?: string })?.name ?? "")]));
+    const tidy = (description: string) => nameFor.get(description.trim().toLowerCase().slice(0, 190)) || description;
     const ruled = (direction: string, description: string) => ruleFor.get(`${direction}:${cleanName(description) || description.trim().toLowerCase()}`) || null;
 
     // Transactions, page by page from the last cursor. Once per connection, read the full list again
@@ -176,7 +180,7 @@ export async function syncBank(supabase: AppSupabaseClient, userId: string, conn
           return target ? transactionRow(t, target.id, target.kind) : null;
         })
         .filter((x): x is NonNullable<typeof x> => !!x)
-        .map((x) => ({ ...x, user_id: userId, category: ruled(x.direction, x.description) ?? (x.category && renamed.get(x.category)) ?? x.category }));
+        .map((x) => ({ ...x, user_id: userId, description: tidy(x.description), category: ruled(x.direction, x.description) ?? ruled(x.direction, tidy(x.description)) ?? (x.category && renamed.get(x.category)) ?? x.category }));
       const ext = rows.map((x) => x.external_id);
       const have = new Set<string>();
       for (let i = 0; i < ext.length; i += 500) {

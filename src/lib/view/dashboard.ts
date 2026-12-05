@@ -153,6 +153,7 @@ export function eventCorrections(s: Snapshot): Correction[] {
       capCents: (c.value.capCents as number | null | undefined) ?? null,
       notSpending: !!c.value.notSpending,
       category: (c.value.category as string | null | undefined) ?? null,
+      ai: !!c.value.ai,
     }));
 }
 

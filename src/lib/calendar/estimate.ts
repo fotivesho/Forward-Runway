@@ -48,6 +48,8 @@ export interface Correction {
   capCents?: Cents | null;
   notSpending?: boolean;
   category?: string | null;
+  /** A guess smart help made from the title (not something you entered). */
+  ai?: boolean;
 }
 
 interface Rule {
@@ -116,6 +118,11 @@ export function estimateEventCost(
 }
 
 function fromCorrection(c: Correction, source: EstimateSource, basis: string): CostEstimate {
+  // Smart help's guess: labelled as a guess, and the first thing you change replaces it.
+  if (c.ai) {
+    if (c.notSpending) return { cents: 0, source: "not_spending", category: null, basis: "Smart guess: usually costs nothing", needsInput: false };
+    return { cents: c.estimateCents ?? 0, source: "typical", category: c.category ?? null, basis: "Smart guess from the title (estimate)", needsInput: c.estimateCents == null };
+  }
   if (c.notSpending) return { cents: 0, source: "not_spending", category: null, basis: "You marked this as not a spending event", needsInput: false };
   return { cents: c.estimateCents ?? 0, source, category: c.category ?? null, basis, needsInput: c.estimateCents == null };
 }

@@ -20,6 +20,7 @@
     "node": ">=20"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
     "@supabase/ssr": "^0.7.0",
     "@supabase/supabase-js": "^2.119.2",
     "ical.js": "^2.2.1",
