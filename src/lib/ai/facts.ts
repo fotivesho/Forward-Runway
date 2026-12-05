@@ -123,7 +123,7 @@ export function moneyFacts(s: Snapshot, today: ISODate, recentDays = 150): strin
     .filter((t) => t.date >= addDays(today, -recentDays) && t.date <= today && t.status === "posted")
     .sort((a, b) => (a.date < b.date ? 1 : -1))
     .slice(0, 700)
-    .map((t) => `${t.date} | ${t.description} | ${t.category ?? "Uncategorized"}${notSpendingTxn(t) ? " (not counted as spending)" : ""} | ${t.direction === "in" ? "+" : "−"}${usd(t.amountCents)} | ${acct.get(t.accountId) ?? "?"}`);
+    .map((t) => `${t.date} | ${t.description} | ${t.category ?? "Uncategorized"}${notSpendingTxn(t) ? " (not counted as spending)" : ""} | ${t.direction === "in" ? "+" : "−"}${formatCents(t.amountCents)} | ${acct.get(t.accountId) ?? "?"}`);
   return [
     `Today is ${today}.`,
     "",
