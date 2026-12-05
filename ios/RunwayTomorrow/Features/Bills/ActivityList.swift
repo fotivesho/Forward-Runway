@@ -13,9 +13,12 @@ struct ActivityList: View {
     @State private var category: String?
     @State private var accountId: String?
     @State private var range: TimeRange?
+    /// Day of the week, 0 = Sunday.
+    @State private var weekday: Int?
     @State private var days = 10
 
     private static let notSpending: Set<String> = ["Card payment", "Transfer"]
+    private static let weekdayNames = ["Sundays", "Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays"]
 
     struct TimeRange: Hashable, Identifiable {
         let id: String
@@ -69,6 +72,7 @@ struct ActivityList: View {
         for t in transactions {
             guard let d = date(t), isOut(t), t.statusRaw == TxnStatus.posted.rawValue, d >= from, d <= today,
                   range?.to.map({ d <= $0 }) ?? true, accountId.map({ t.accountId == $0 }) ?? true,
+                  weekday.map({ d.weekday == $0 }) ?? true,
                   !(t.category.map { Self.notSpending.contains($0) } ?? false), t.excluded != true else { continue }
             let c = t.category ?? "Other"
             if totals[c] == nil { order.append(c) }
@@ -84,7 +88,7 @@ struct ActivityList: View {
         transactions.filter { t in
             guard let d = date(t) else { return false }
             return (category.map { (t.category ?? "Other") == $0 } ?? true) && inRange(d, range)
-                && (accountId.map { t.accountId == $0 } ?? true) && matches(t)
+                && (accountId.map { t.accountId == $0 } ?? true) && (weekday.map { d.weekday == $0 } ?? true) && matches(t)
         }
     }
 
@@ -97,7 +101,23 @@ struct ActivityList: View {
         return out
     }
 
-    private var filtered: Bool { !query.trimmingCharacters(in: .whitespaces).isEmpty || range != nil || accountId != nil }
+    private var filtered: Bool {
+        !query.trimmingCharacters(in: .whitespaces).isEmpty || range != nil || accountId != nil || weekday != nil
+    }
+
+    /// Every category you have transactions in (for the chosen account), most used first.
+    private var allCategories: [String] {
+        var count: [String: Int] = [:]
+        var order: [String] = []
+        for t in transactions where accountId.map({ t.accountId == $0 }) ?? true {
+            let c = t.category ?? "Other"
+            if count[c] == nil { order.append(c) }
+            count[c, default: 0] += 1
+        }
+        return order.enumerated()
+            .sorted { count[$0.element]! != count[$1.element]! ? count[$0.element]! > count[$1.element]! : $0.offset < $1.offset }
+            .map(\.element)
+    }
 
     // MARK: Views
 
@@ -171,6 +191,22 @@ struct ActivityList: View {
                 } label: {
                     filterLabel(range?.label ?? "Any time", symbol: "calendar", on: range != nil)
                 }
+                Menu {
+                    Button { category = nil } label: { Label("All categories", systemImage: "square.grid.2x2") }
+                    ForEach(allCategories, id: \.self) { c in
+                        Button { category = c } label: { Label(c, systemImage: (CategoryStyle.of(c) ?? CategoryStyle.other).symbol) }
+                    }
+                } label: {
+                    filterLabel(category ?? "All categories", symbol: (category.flatMap(CategoryStyle.of) ?? CategoryStyle.other).symbol, on: category != nil)
+                }
+                Menu {
+                    Button { weekday = nil } label: { Label("Any day", systemImage: "calendar") }
+                    ForEach([1, 2, 3, 4, 5, 6, 0], id: \.self) { d in
+                        Button { weekday = d } label: { Text(Self.weekdayNames[d]) }
+                    }
+                } label: {
+                    filterLabel(weekday.map { Self.weekdayNames[$0] } ?? "Any day", symbol: "calendar.day.timeline.left", on: weekday != nil)
+                }
             }
             .padding(.vertical, 2)
         }
@@ -237,7 +273,7 @@ struct ActivityList: View {
         let list = shown
         let out = list.filter(isOut).reduce(0) { $0 + $1.amountCents }
         let inn = list.filter { !isOut($0) }.reduce(0) { $0 + $1.amountCents }
-        let label = [category, accountId.map(name), range?.label, query.isEmpty ? nil : "“\(query.trimmingCharacters(in: .whitespaces))”"]
+        let label = [category, accountId.map(name), range?.label, weekday.map { Self.weekdayNames[$0] }, query.isEmpty ? nil : "“\(query.trimmingCharacters(in: .whitespaces))”"]
             .compactMap { $0 }.joined(separator: " · ")
         return HStack(spacing: 10) {
             VStack(alignment: .leading, spacing: 2) {
@@ -253,7 +289,7 @@ struct ActivityList: View {
             .font(.system(.headline, design: .serif).weight(.bold))
             .monospacedDigit()
             Button("Clear") {
-                withAnimation(.smooth) { query = ""; range = nil; accountId = nil }
+                withAnimation(.smooth) { query = ""; range = nil; accountId = nil; weekday = nil }
             }
             .font(.caption.weight(.semibold))
             .foregroundStyle(Theme.brand)
