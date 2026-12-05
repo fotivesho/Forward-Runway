@@ -686,7 +686,7 @@ private struct HistoryCard: View {
 }
 
 /// A horizontal line across its frame.
-private struct Line: Shape {
+nonisolated private struct Line: Shape {
     func path(in rect: CGRect) -> Path {
         var p = Path()
         p.move(to: CGPoint(x: 0, y: rect.midY))
