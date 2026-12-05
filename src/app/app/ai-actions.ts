@@ -86,7 +86,7 @@ export async function explainMonth(fresh = false): Promise<AiOk<MonthStory> | Ai
   if (isFail(r)) return r;
   const out = await askFor(S.monthStory, {
     system: houseRules(r.snapshot),
-    prompt: `${monthFacts(r.snapshot, r.today)}\n\nExplain this person's month so far: connect what's going on (what's up, what's down, and why, if the facts show why) and what it means for the weeks ahead. Lead with what matters most. If things are fine, say so plainly.`,
+    prompt: `${monthFacts(r.snapshot, r.today)}\n\nExplain this person's month so far: connect what's going on (what's up, what's down, and why, if the facts show why) and what it means for the weeks ahead. Lead with what matters most. If things are fine, say so plainly. Keep it to 3 or 4 short sentences. Bills are paid on their due dates, so never call a bill high because of the day of the month.`,
     maxTokens: 3_000,
   });
   if (!out) return fail("failed");

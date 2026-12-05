@@ -12,10 +12,12 @@ import { toEngineInput, type Snapshot } from "../data/snapshot";
 import { monthlyByCategory } from "../view/budget";
 import { cashFlow, monthBuckets } from "../view/spend";
 import { noticed } from "../view/noticed";
+import { fixedCategories } from "../view/patterns";
 import { realLine } from "../view/real-line";
 import { buildEventViews } from "../view/dashboard";
 
-const usd = (c: Cents) => formatCents(c).replace(/\.00$/, "");
+/** Whole dollars, as people read them ("$1,101", "−$1,101"); Claude repeats what it's given. */
+const usd = (c: Cents) => formatCents(Math.round(c / 100) * 100).replace(/\.00$/, "").replace(/^-/, "−");
 const MONTH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const monthName = (d: ISODate) => `${MONTH[parts(d).m - 1]} ${parts(d).y}`;
 
@@ -56,12 +58,17 @@ function monthSoFar(s: Snapshot, today: ISODate): string[] {
     arr[i]! += t.amountCents;
     sums.set(c, arr);
   }
-  return [...sums]
+  const fixed = fixedCategories(s, today);
+  const rows = [...sums]
     .map(([c, a]) => ({ c, now: a[3]!, usual: Math.round((a[0]! + a[1]! + a[2]!) / 3) }))
     .filter((r) => r.now > 0 || r.usual > 0)
-    .sort((x, y) => Math.max(y.now, y.usual) - Math.max(x.now, x.usual))
-    .slice(0, 12)
-    .map((r) => `- ${r.c}: ${usd(r.now)} so far (by this day it's usually about ${usd(r.usual)})`);
+    .sort((x, y) => Math.max(y.now, y.usual) - Math.max(x.now, x.usual));
+  const habits = rows.filter((r) => !fixed.has(r.c)).slice(0, 12).map((r) => `- ${r.c}: ${usd(r.now)} so far (by this day it's usually about ${usd(r.usual)})`);
+  const bills = rows.filter((r) => fixed.has(r.c) && r.now > 0).slice(0, 8).map((r) => `- ${r.c}: ${usd(r.now)} paid so far this month`);
+  return [
+    ...habits,
+    ...(bills.length ? ["", "Bills and fixed payments this month (paid on their due dates, so don't compare them by day of the month):", ...bills] : []),
+  ];
 }
 
 /** Cash ahead: the lowest point and the big dated items, from the forecast with everyday life in it. */
@@ -93,7 +100,7 @@ export function monthFacts(s: Snapshot, today: ISODate): string {
     last ? `- ${monthName(last.start)}: ${usd(last.inCents)} in, ${usd(last.outCents)} out, of which ${usd(last.savingsCents)} to savings.` : "",
     now ? `- ${monthName(now.start)} so far plus what's scheduled: ${usd(now.inCents)} in, ${usd(now.outCents)} out.` : "",
     "",
-    "Spending this month by category:",
+    "Everyday spending this month by category, against the same day in past months:",
     ...monthSoFar(s, today),
     "",
     "What the app noticed (already checked, most important first):",

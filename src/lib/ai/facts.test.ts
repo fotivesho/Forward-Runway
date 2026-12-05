@@ -19,6 +19,15 @@ describe("smart help facts", () => {
     expect(f).toContain("What the app noticed");
     expect(f).toMatch(/Lowest cash in the next 45 days: \$[\d,.]+ on 2026-/);
     expect(f).not.toMatch(/\n\n\n/);
+    expect(f).not.toMatch(/\$[\d,]+\.\d\d/); // whole dollars only
+  });
+
+  it("keeps bills out of the by-day comparison (rent isn't 'running high' on the 5th)", () => {
+    const f = monthFacts(s, today);
+    const [everyday = "", bills = ""] = f.split("Bills and fixed payments");
+    const fixedLine = /^- (Rent|Housing|Mortgage)[^\n]*/m;
+    expect(everyday.split("Ahead:")[0]).not.toMatch(/^- (Rent|Housing|Mortgage):[^\n]*usually/m);
+    if (fixedLine.test(f)) expect(bills).toMatch(fixedLine);
   });
 
   it("answers questions from balances, months, plans and transactions, without account numbers", () => {
