@@ -136,12 +136,11 @@ export function noticed(s: Snapshot, today: ISODate, limit = 8): Noticed[] {
       const high = months.every((v) => v >= Math.max(usual * 1.25, usual + 4_000)) && n.slice(6 - run, 6).every((k) => k >= 2);
       if (!high) continue;
       const extra = Math.round(months.reduce((a, b) => a + b, 0) / run - usual);
-      const list = months.map((v, k) => `${usd(v)} in ${monthName(6 - run + k)}`);
       out.push({
         id: `hot-${c}-${starts[5]}`, kind: "hot", icon: c, tone: "warn", category: c,
         title: `${c} has run high for ${run} months`,
         stat: `+${usd(extra)}/mo`,
-        detail: `${list.slice(0, -1).join(", ")} and ${list.at(-1)}. Before that it was about ${usd(usual)} a month, so this is about ${usd(extra)} a month more.`,
+        detail: `Since ${monthName(6 - run)} it's been running about ${usd(Math.round(usual) + extra)} a month, up from ${usd(usual)}. That's ${usd(extra)} more every month.`,
         impactCents: extra, bars: barsFor(arr), avgCents: Math.round(usual), actions: [], cap: capAt(c, usual),
       });
       told.add(`hot-${c}`);
@@ -155,7 +154,7 @@ export function noticed(s: Snapshot, today: ISODate, limit = 8): Noticed[] {
         id: `creep-${c}-${starts[5]}`, kind: "creep", icon: c, tone: "warn", category: c,
         title: `${c} keeps creeping up`,
         stat: `+${usd(last - a)}/mo`,
-        detail: `${usd(a)} in ${monthName(3)}, ${usd(b)} in ${monthName(4)}, ${usd(last)} in ${monthName(5)}. Up each month.`,
+        detail: `It's climbed three months running, from about ${usd(a)} in ${monthName(3)} to ${usd(last)} last month.`,
         impactCents: last - a, bars: barsFor(arr), avgCents: Math.round(median(full)), actions: [], cap: capAt(c, median(full)),
       });
     }
@@ -185,8 +184,8 @@ export function noticed(s: Snapshot, today: ISODate, limit = 8): Noticed[] {
           title: late ? `${c} is heading for a big month` : `${c} is ahead of usual`,
           stat: late ? `~${usd(projected)}` : `+${usd(soFar - usualByNow)}`,
           detail: late
-            ? `${usd(soFar)} by the ${ordinal(d)}, more than any of the last ${full.length} months by this point (usually ${usd(usualByNow)}). If the rest of ${MONTH[m - 1]} goes like a normal month, it ends near ${usd(projected)}, against your usual ${usd(usual)}.`
-            : `${usd(soFar)} so far this month over ${nowList.length} charges, more than any of the last ${full.length} months by the ${ordinal(d)}. Usually it's about ${usd(usualByNow)} by now.`,
+            ? `${usd(soFar)} already, more than you'd normally spend by the ${ordinal(d)} (about ${usd(usualByNow)}). An ordinary rest of ${MONTH[m - 1]} puts it near ${usd(projected)}, against a usual ${usd(usual)}.`
+            : `${usd(soFar)} already across ${nowList.length} charges. By now you'd usually be near ${usd(usualByNow)}.`,
           impactCents: late ? projected - Math.round(usual) : soFar - usualByNow,
           bars: barsFor(arr, late ? projected : undefined), avgCents: Math.round(usual), txnIds: nowList.map((t) => t.id), actions: [], cap: capAt(c, usual),
         });
@@ -200,7 +199,7 @@ export function noticed(s: Snapshot, today: ISODate, limit = 8): Noticed[] {
         id: `win-${c}-${starts[5]}`, kind: "win", icon: c, tone: "good", category: c,
         title: `${c} down last month`,
         stat: `−${usd(usualBefore - last)}`,
-        detail: `${usd(last)} in ${monthName(5)} against your usual ${usd(usualBefore)}: ${usd(usualBefore - last)} kept.`,
+        detail: `${usd(last)} last month, against a usual ${usd(usualBefore)}. You kept ${usd(usualBefore - last)}.`,
         impactCents: usualBefore - last, bars: barsFor(arr), avgCents: Math.round(usualBefore), actions: [],
       });
     }

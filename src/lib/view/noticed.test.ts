@@ -78,7 +78,7 @@ describe("noticed", () => {
     const pace = noticed(withTx([...past, ...now]), "2026-12-12", 30).find((i) => i.category === "Cafe stops" && i.kind === "pace");
     expect(pace).toBeTruthy();
     expect(pace!.title).toBe("Cafe stops is ahead of usual");
-    expect(pace!.detail).toContain("Usually it's about $25 by now");
+    expect(pace!.detail).toContain("By now you'd usually be near $25");
   });
 
   it("past the middle of the month, says where a real break is heading", () => {

@@ -46,6 +46,7 @@ export function ReportsView({
   const [range, setRange] = useState<6 | 12>(6);
   const [focus, setFocus] = useState<"all" | CategoryGroup>("all");
   const [cat, setCat] = useState<string | null>(null);
+  const [quietOpen, setQuietOpen] = useState(false);
   const [pick, setPick] = useState<string | null>(null); // a period's start date
   const source = by === "month" ? byMonth : byPeriod;
   const data = source.slice(-range);
@@ -150,7 +151,7 @@ export function ReportsView({
           <span className="text-xs text-muted">{picked ? `${periodName(picked)} vs avg` : frac < 0.2 ? "Early in the month: your averages" : frac < 1 ? "So far vs your usual pace" : "vs avg"}</span>
         </div>
         <ul className="mt-2 divide-y divide-line">
-          {rows.map((r) => {
+          {(quietOpen ? rows : rows.filter((r) => r.now > 0 || rows.every((x) => x.now <= 0))).map((r) => {
             return (
               <li key={r.c}>
                 <button type="button" onClick={() => setCat(r.c)} aria-haspopup="dialog" className="flex w-full items-center gap-3 rounded-lg px-1 py-2 text-left transition hover:bg-surface-2/60">
@@ -169,6 +170,11 @@ export function ReportsView({
             );
           })}
         </ul>
+        {!quietOpen && rows.some((r) => r.now <= 0) && rows.some((r) => r.now > 0) && (
+          <button type="button" onClick={() => setQuietOpen(true)} className="mt-2 w-full rounded-xl px-1 py-2 text-left text-sm font-semibold text-muted transition hover:text-ink">
+            {rows.filter((r) => r.now <= 0).length} more with nothing yet {picked ? "" : "this month"} ›
+          </button>
+        )}
       </section>}
 
       {cat && (
