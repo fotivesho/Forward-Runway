@@ -271,7 +271,7 @@ const FAMILIES: Array<{ id: string; label: string; slot: number; match: RegExp }
   { id: "fun", label: "Going out & fun", slot: 7, match: /bar|nightlife|alcohol|drink|entertain|fun|movie|concert|game|hobby|music|stream|event/i },
   { id: "shop", label: "Shopping & you", slot: 5, match: /shop|cloth|apparel|amazon|personal|beauty|hair|care|electronic/i },
   { id: "gifts", label: "Gifts & occasions", slot: 8, match: /gift|celebrat|party|holiday|donat|charit|wedding/i },
-  { id: "move", label: "Getting around", slot: 6, match: /transport|car|garage|gas|fuel|park|uber|lyft|transit|auto|toll/i },
+  { id: "move", label: "Getting around", slot: 6, match: /transport|car|garage|gas|fuel|park|uber|lyft|ride|transit|auto|toll/i },
   { id: "life", label: "Health, home & travel", slot: 3, match: /./ },
 ];
 const familyOf = (name: string) => FAMILIES.find((f) => f.match.test(name))!;
@@ -315,6 +315,10 @@ function MonthMap({ blocks, free, past }: { blocks: MapBlock[]; free: number; pa
   const total = items.reduce((t, i) => t + i.value, 0);
   const cats = blocks.filter((b) => b.key.startsWith("cat:")).sort((x, y) => y.cents - x.cents);
   const families = FAMILIES.filter((f) => cats.some((c) => familyOf(c.label).id === f.id));
+  // The list under the map: each family, biggest first, with its categories under it.
+  const groups = families
+    .map((f) => ({ f, cats: cats.filter((c) => familyOf(c.label).id === f.id) }))
+    .sort((x, y) => y.cats.reduce((t, b) => t + b.cents, 0) - x.cats.reduce((t, b) => t + b.cents, 0));
   const layouts: Array<[string, number, number, number]> = [["h-[480px] sm:hidden", 340, 480, 0], ["hidden h-[440px] sm:block", 1180, 440, 1]];
   return (
     <div className="mt-5">
@@ -388,33 +392,54 @@ function MonthMap({ blocks, free, past }: { blocks: MapBlock[]; free: number; pa
       <p className="mt-1.5 px-1 text-[11.5px] text-faint">Each block is sized by what it takes from the month; the bar along its bottom is what&apos;s gone. Tap one to open it.</p>
       {cats.length > 0 && (
         <>
-          <p className="mt-5 px-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">Every category</p>
-          <ul className="mt-1 grid grid-cols-1 gap-x-6 sm:grid-cols-2">
-            {cats.map((b) => {
-              const color = inkOf(shade[b.key]!);
-              const over = b.used > b.cents + 50;
-              const left = b.cents - b.used;
+          <p className="mt-6 px-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">Every category</p>
+          <div className="mt-2 gap-x-8 sm:columns-2">
+            {groups.map((g) => {
+              const gTotal = g.cats.reduce((t, b) => t + b.cents, 0);
+              const gUsed = g.cats.reduce((t, b) => t + b.used, 0);
+              const gOver = gUsed > gTotal + 50;
               return (
-                <li key={b.key} className="border-b border-line/50">
-                  <Link href={b.href} className="press -mx-1 flex items-center gap-3 rounded-lg px-1 py-2.5">
-                    <span className="h-3 w-3 shrink-0 rounded-[4px]" style={{ backgroundColor: color }} aria-hidden />
-                    <span className="min-w-0 flex-1">
-                      <span className="flex items-baseline justify-between gap-2">
-                        <span className="truncate text-[14px] font-semibold text-ink">{b.label}</span>
-                        <span className={`shrink-0 text-[12.5px] ${over ? "font-semibold text-danger" : "text-muted"}`}>
-                          {over ? <><Money cents={-left} whole /> over</> : <><Money cents={left} whole /> left of <Money cents={b.cents} whole /></>}
-                        </span>
-                      </span>
-                      <span className="mt-1.5 block h-[5px] overflow-hidden rounded-full" style={{ backgroundColor: `color-mix(in srgb, ${color} 22%, transparent)` }} aria-hidden>
-                        <span className="block h-full rounded-full" style={{ width: `${Math.min(100, (b.used / Math.max(b.cents, 1)) * 100)}%`, backgroundColor: over ? "var(--color-danger)" : color }} />
-                      </span>
+                <section key={g.f.id} className="mb-5 break-inside-avoid">
+                  <div className="flex items-center gap-2.5 px-1 pb-1.5">
+                    <span className="h-3.5 w-3.5 shrink-0 rounded-[4px]" style={{ backgroundColor: `var(--viz-${g.f.slot})` }} aria-hidden />
+                    <span className="flex-1 text-[15px] font-semibold text-ink">{g.f.label}</span>
+                    <span className={`text-[12.5px] ${gOver ? "font-semibold text-danger" : "text-muted"}`}>
+                      {gOver ? <><Money cents={gUsed - gTotal} whole /> over</> : <><Money cents={gTotal - gUsed} whole /> left of <Money cents={gTotal} whole className="font-semibold text-ink" /></>}
                     </span>
-                    <ChevronRight size={16} className="-mr-1 text-faint/70" aria-hidden />
-                  </Link>
-                </li>
+                  </div>
+                  <span className="mx-1 mb-1 block h-[3px] overflow-hidden rounded-full" style={{ backgroundColor: `color-mix(in srgb, var(--viz-${g.f.slot}) 20%, transparent)` }} aria-hidden>
+                    <span className="block h-full rounded-full" style={{ width: `${Math.min(100, (gUsed / Math.max(gTotal, 1)) * 100)}%`, backgroundColor: gOver ? "var(--color-danger)" : `var(--viz-${g.f.slot})` }} />
+                  </span>
+                  <ul className="ml-3 border-l border-line/60 pl-3">
+                    {g.cats.map((b) => {
+                      const color = inkOf(shade[b.key]!);
+                      const over = b.used > b.cents + 50;
+                      const left = b.cents - b.used;
+                      return (
+                        <li key={b.key} className="border-b border-line/40 last:border-b-0">
+                          <Link href={b.href} className="press -mx-1 flex items-center gap-3 rounded-lg px-1 py-2.5">
+                            <span className="h-2.5 w-2.5 shrink-0 rounded-[3px]" style={{ backgroundColor: color }} aria-hidden />
+                            <span className="min-w-0 flex-1">
+                              <span className="flex items-baseline justify-between gap-2">
+                                <span className="truncate text-[14px] font-semibold text-ink">{b.label}</span>
+                                <span className={`shrink-0 text-[12.5px] ${over ? "font-semibold text-danger" : "text-muted"}`}>
+                                  {over ? <><Money cents={-left} whole /> over</> : <><Money cents={left} whole /> left of <Money cents={b.cents} whole /></>}
+                                </span>
+                              </span>
+                              <span className="mt-1.5 block h-[5px] overflow-hidden rounded-full" style={{ backgroundColor: `color-mix(in srgb, ${color} 22%, transparent)` }} aria-hidden>
+                                <span className="block h-full rounded-full" style={{ width: `${Math.min(100, (b.used / Math.max(b.cents, 1)) * 100)}%`, backgroundColor: over ? "var(--color-danger)" : color }} />
+                              </span>
+                            </span>
+                            <ChevronRight size={16} className="-mr-1 text-faint/70" aria-hidden />
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </section>
               );
             })}
-          </ul>
+          </div>
         </>
       )}
     </div>
