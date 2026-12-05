@@ -18,9 +18,12 @@ export function AmountBox({
   tone = "ink",
   editKey,
   of = false,
+  boxed = false,
 }: {
   /** Shown as "of $400" under what's spent: small, muted, still tap to change. */
   of?: boolean;
+  /** Edit mode: looks like a field you can type in. */
+  boxed?: boolean;
   cents: number;
   /** "December": names the two choices. */
   month: string;
@@ -91,7 +94,9 @@ export function AmountBox({
           aria-label={`${label}: ${Math.round(shown / 100)} dollars, tap to change`}
           disabled={busy}
           onClick={() => { setText(String(Math.round(shown / 100))); setEditing(true); }}
-          className={of
+          className={boxed
+            ? `flex h-8 min-w-[76px] items-center justify-end rounded-lg border border-line bg-surface-2 px-2.5 text-[15px] font-semibold tabular text-ink transition active:scale-95 ${busy ? "opacity-60" : ""}`
+            : of
             ? `-mr-1 flex items-center justify-end gap-0.5 rounded-md px-1 py-0.5 text-[13px] tabular text-faint transition active:bg-surface-2 ${busy ? "opacity-60" : ""}`
             : `-mr-1.5 flex h-9 items-center justify-end rounded-lg px-1.5 text-[16px] font-semibold tabular transition active:bg-surface-2 ${tone === "danger" ? "text-danger" : "text-ink"} ${busy ? "opacity-60" : ""}`}
         >

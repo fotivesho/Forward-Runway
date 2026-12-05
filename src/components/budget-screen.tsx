@@ -478,7 +478,7 @@ function SheetBudget({ r, monthKey, monthName, mode }: { r: EverydayRow; monthKe
       <MonthLeft name={monthName} past={mode === "past"} className="-mx-4 -mt-4 mb-3 rounded-t-[20px] px-4 py-2.5" />
       <div className="flex items-center justify-between gap-3">
         <span className="text-[15px] font-semibold text-ink">Budget for {monthName}</span>
-        <AmountBox editKey={`cat:${r.category}`} label={r.category} month={monthName} cents={budget} tone={over > 0 ? "danger" : "ink"} onSave={(c, scope) => setCategoryBudget(r.category, monthKey, c, scope)} />
+        <AmountBox boxed editKey={`cat:${r.category}`} label={r.category} month={monthName} cents={budget} tone={over > 0 ? "danger" : "ink"} onSave={(c, scope) => setCategoryBudget(r.category, monthKey, c, scope)} />
       </div>
       <TriBar spent={r.spentCents} planned={planned} budget={r.budgetCents} color={over > 0 ? "var(--color-danger)" : "var(--color-brand)"} />
       <p className="mt-2 text-[13px] text-faint">
@@ -582,15 +582,63 @@ function TriBar({ spent, planned, budget, color, pace }: { spent: number; planne
   );
 }
 
-/** A bill group or savings on Budget: what's due, what's done. */
-export type FixedRow = { key: "bills" | "save"; name: string; icon: string; href: string; cents: number; done: number; sub: React.ReactNode };
+/** One bill (or savings move) inside its section on Budget. */
+export type FixedItem = { key: string; label: string; cents: number; date: ISODate | null; done: boolean; icon: string };
+
+/** Bills or savings on Budget: one section that opens to show every item. */
+export type FixedRow = { key: "bills" | "save"; name: string; href: string; cents: number; done: number; items: FixedItem[] };
+
+const pctOf = (c: number, of: number) => {
+  if (of <= 0) return "";
+  const p = (c / of) * 100;
+  return p > 0 && p < 1 ? "<1%" : `${Math.round(p)}%`;
+};
+
+/** Which sections are open, remembered on this device. */
+function useOpen(initial: Record<string, boolean>) {
+  const [open, setOpen] = useState<Record<string, boolean>>(() => {
+    try {
+      const saved = typeof window !== "undefined" ? window.localStorage.getItem("budget-open") : null;
+      return saved ? { ...initial, ...JSON.parse(saved) } : initial;
+    } catch {
+      return initial;
+    }
+  });
+  const toggle = (k: string) =>
+    setOpen((o) => {
+      const n = { ...o, [k]: !o[k] };
+      try { window.localStorage.setItem("budget-open", JSON.stringify(n)); } catch { /* private mode */ }
+      return n;
+    });
+  return [open, toggle] as const;
+}
+
+/** A section's header: name and share of income, the total, one thin bar; tap to open or close. */
+function SectionHead({ name, pct, cents, open, onToggle, bar, action }: { name: string; pct: string; cents: number; open: boolean; onToggle: () => void; bar: React.ReactNode; action?: React.ReactNode }) {
+  return (
+    <div className="flex items-center gap-2 px-4 py-3.5">
+      <button type="button" onClick={onToggle} aria-expanded={open} className="press flex min-w-0 flex-1 items-center gap-3 text-left">
+        <ChevronRight size={16} className={`shrink-0 text-faint transition-transform duration-200 ${open ? "rotate-90" : ""}`} aria-hidden />
+        <span className="min-w-0 flex-1">
+          <span className="flex items-baseline justify-between gap-3">
+            <span className="truncate text-[16px] font-semibold text-ink">{name}{pct && <span className="ml-2 text-[13px] font-medium text-faint tabular">{pct}</span>}</span>
+            <Money cents={cents} whole className="shrink-0 text-[16px] font-semibold tabular text-ink" />
+          </span>
+          {bar}
+        </span>
+      </button>
+      {action}
+    </div>
+  );
+}
 
 /**
- * Budget's list: bills and savings first, then every everyday category with what's spent, what's
- * already planned inside it and what's truly free. Colour means one thing: green on pace, amber
- * ahead of pace, red over. Tap a category to open it (and change its budget) right here.
+ * Budget's list: Bills, Savings and Everyday as sections that open and close. Each shows its share
+ * of what's coming in; inside, every bill or category in one tight row. Everyday rows show what's
+ * truly free after what's spent and what's already planned (striped), green on pace, amber ahead of
+ * pace, red over. Tap a category to open it; Edit changes every amount in place.
  */
-export function BudgetList({ fixed, rows, pace, mode, monthKey, monthName, history, items, plans, editHref }: {
+export function BudgetList({ fixed, rows, pace, mode, monthKey, monthName, history, items, plans, income }: {
   fixed: FixedRow[];
   rows: EverydayRow[];
   /** How far into the month today is (0–1); only for the month you're in. */
@@ -601,10 +649,12 @@ export function BudgetList({ fixed, rows, pace, mode, monthKey, monthName, histo
   history: SpendingReport;
   items: Record<string, CategoryItem[]>;
   plans?: Record<string, EventView>;
-  /** The everyday screen, where every amount can be changed at once. */
-  editHref: string;
+  /** What's coming in this month, for each share. */
+  income: number;
 }) {
   const [openCat, setOpenCat] = useState<string | null>(null);
+  const [editing, setEditing] = useState(false);
+  const [open, toggle] = useOpen({ bills: false, save: false, everyday: true });
   const edits = useEdits();
   const billShift = useSectionShift("bills");
   const saveShift = useSectionShift("save");
@@ -613,66 +663,78 @@ export function BudgetList({ fixed, rows, pace, mode, monthKey, monthName, histo
     budgetCents: edits[`cat:${r.category}`] ?? r.budgetCents,
     planned: r.planned.map((p) => (p.ruleId && edits[`rule:${p.ruleId}`] != null ? { ...p, cents: edits[`rule:${p.ruleId}`]! } : p)),
   }));
-  const spent = rows.reduce((t, r) => t + r.spentCents, 0);
   const budget = rows.reduce((t, r) => t + r.budgetCents, 0);
-  const open = rows.find((r) => r.category === openCat);
+  const spent = rows.reduce((t, r) => t + r.spentCents, 0);
+  const planned = rows.reduce((t, r) => t + r.planned.reduce((u, p) => u + p.cents, 0), 0);
+  const openRow = rows.find((r) => r.category === openCat);
   return (
-    <div className="space-y-6">
-      {fixed.length > 0 && (
-        <ListGroup label="Every month">
-          {fixed.map((f) => {
-            const total = f.cents + (f.key === "bills" ? billShift : saveShift);
-            const done = mode === "plan" ? 0 : f.done;
-            return (
-              <Link key={f.key} href={f.href} className="press flex items-center gap-3 px-4 py-3.5">
-                <Glyph name={f.icon} size="md" />
-                <span className="min-w-0 flex-1">
-                  <span className="flex items-baseline justify-between gap-3">
-                    <span className="truncate text-[16px] font-semibold text-ink">{f.name}</span>
-                    <Money cents={total} whole className="shrink-0 text-[16px] font-semibold tabular text-ink" />
-                  </span>
-                  <TriBar spent={done} planned={Math.max(0, total - done)} budget={total} color="var(--color-muted)" />
-                  <span className="mt-1.5 block truncate text-[13px] text-faint">{f.sub}</span>
-                </span>
-                <ChevronRight size={18} className="-mr-1 text-faint/70" aria-hidden />
-              </Link>
-            );
-          })}
-        </ListGroup>
-      )}
+    <div className="space-y-3">
+      {fixed.map((f) => {
+        const total = f.cents + (f.key === "bills" ? billShift : saveShift);
+        const done = mode === "plan" ? 0 : f.done;
+        return (
+          <div key={f.key} className="list-group overflow-hidden">
+            <SectionHead name={f.name} pct={pctOf(total, income)} cents={total} open={!!open[f.key]} onToggle={() => toggle(f.key)}
+              bar={<TriBar spent={done} planned={Math.max(0, total - done)} budget={total} color="var(--color-muted)" />} />
+            {open[f.key] && (
+              <div className="border-t border-line/60 py-1">
+                {f.items.map((i) => (
+                  <Link key={i.key} href={f.href} className="press flex items-center gap-3 px-4 py-2.5">
+                    <Glyph name={i.icon} size="sm" />
+                    <span className="min-w-0 flex-1 truncate text-[15px] text-ink">{i.label}</span>
+                    <span className={`shrink-0 text-[12.5px] ${i.done ? "text-brand" : "text-faint"}`}>{i.done ? "✓ Paid" : i.date ? formatShort(i.date) : ""}</span>
+                    <Money cents={i.cents} whole className={`w-16 shrink-0 text-right text-[15px] font-semibold tabular ${i.done ? "text-muted" : "text-ink"}`} />
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+        );
+      })}
       {rows.length > 0 && (
-        <ListGroup label="Everyday" hint={mode !== "plan" ? `${fmt(spent)} spent of ${fmt(budget)}` : undefined}>
-          {rows.map((r) => {
-            const planned = r.planned.reduce((t, p) => t + p.cents, 0);
-            const { free, isOver, hot, tone } = statusOf(r, mode, pace);
-            return (
-              <button key={r.category} type="button" onClick={() => setOpenCat(r.category)} className="press flex w-full items-center gap-3 px-4 py-3.5 text-left">
-                <Glyph name={r.category} size="md" />
-                <span className="min-w-0 flex-1">
-                  <span className="flex items-baseline justify-between gap-3">
-                    <span className="truncate text-[16px] font-semibold text-ink">{r.category}</span>
-                    <span className="shrink-0 text-[16px] font-semibold tabular" style={{ color: tone }}>
-                      <Money cents={Math.abs(free)} whole /> <span className="text-[12.5px] font-medium">{isOver ? "over" : mode === "past" ? "unspent" : "free"}</span>
-                    </span>
-                  </span>
-                  <TriBar spent={r.spentCents} planned={planned} budget={r.budgetCents} color={tone} pace={mode === "now" ? pace : undefined} />
-                  <span className="mt-1.5 block truncate text-[13px] text-faint">
-                    {mode !== "plan" && <><Money cents={r.spentCents} whole /> spent</>}
-                    {mode !== "plan" && planned > 0 && " · "}
-                    {planned > 0 && <><Money cents={planned} whole /> planned</>}
-                    {" "}of <Money cents={r.budgetCents} whole />
-                    {hot && <span className="text-warn"> · ahead of pace</span>}
-                  </span>
-                </span>
+        <div className="list-group overflow-hidden">
+          <SectionHead name="Everyday" pct={pctOf(budget, income)} cents={budget} open={!!open.everyday} onToggle={() => toggle("everyday")}
+            bar={<TriBar spent={mode === "plan" ? 0 : spent} planned={planned} budget={budget} color="var(--color-brand)" pace={mode === "now" ? pace : undefined} />}
+            action={open.everyday ? (
+              <button type="button" onClick={() => setEditing((e) => !e)} className={`press ml-1 shrink-0 rounded-full px-3 py-1.5 text-[13px] font-semibold ${editing ? "bg-brand text-brand-ink" : "bg-surface-2 text-ink"}`}>
+                {editing ? "Done" : "Edit"}
               </button>
-            );
-          })}
-        </ListGroup>
+            ) : undefined} />
+          {open.everyday && (
+            <div className="border-t border-line/60 py-1">
+              {rows.map((r) => {
+                const p = r.planned.reduce((t, x) => t + x.cents, 0);
+                const { free, isOver, tone } = statusOf(r, mode, pace);
+                return (
+                  <div key={r.category} className="flex items-center gap-3 px-4 py-2.5">
+                    <button type="button" onClick={() => setOpenCat(r.category)} className="press flex min-w-0 flex-1 items-center gap-3 text-left">
+                      <Glyph name={r.category} size="sm" />
+                      <span className="min-w-0 flex-1">
+                        <span className="flex items-baseline justify-between gap-3">
+                          <span className="truncate text-[15px] text-ink">{r.category}<span className="ml-1.5 text-[12px] text-faint tabular">{pctOf(r.budgetCents, income)}</span></span>
+                          {!editing && (
+                            <span className="shrink-0 text-[14px] font-semibold tabular" style={{ color: tone }}>
+                              <Money cents={Math.abs(free)} whole /><span className="ml-1 text-[11.5px] font-medium">{isOver ? "over" : mode === "past" ? "unspent" : "free"}</span>
+                            </span>
+                          )}
+                        </span>
+                        <span className="block [&>span]:mt-1.5 [&>span]:h-1">
+                          <TriBar spent={r.spentCents} planned={p} budget={r.budgetCents} color={tone} />
+                        </span>
+                      </span>
+                    </button>
+                    {editing && (
+                      <AmountBox boxed editKey={`cat:${r.category}`} label={r.category} month={monthName} cents={r.budgetCents} onSave={(c, scope) => setCategoryBudget(r.category, monthKey, c, scope)} />
+                    )}
+                  </div>
+                );
+              })}
+              {editing && <NewCategoryButton variant="row" label="Add a category" className="!py-2.5" />}
+            </div>
+          )}
+        </div>
       )}
-      <Link href={editHref} className="press -mt-3 flex items-center justify-center gap-1 rounded-full py-2 text-[14px] font-semibold text-brand">
-        Change amounts or add a category <ChevronRight size={16} aria-hidden />
-      </Link>
-      {open && <CategorySheet r={open} onClose={() => setOpenCat(null)} monthKey={monthKey} monthName={monthName} mode={mode} history={history} items={items} plans={plans} />}
+      {openRow && <CategorySheet r={openRow} onClose={() => setOpenCat(null)} monthKey={monthKey} monthName={monthName} mode={mode} history={history} items={items} plans={plans} />}
     </div>
   );
 }
