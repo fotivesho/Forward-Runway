@@ -13,6 +13,7 @@ import { askFor, aiConfigured, type Image } from "@/lib/ai/claude";
 import { aiOnPref } from "@/lib/ai/state";
 import { houseRules, monthFacts, moneyFacts, namesToTidy, namesTried } from "@/lib/ai/facts";
 import * as S from "@/lib/ai/schemas";
+import { checkOneOffs, dismissedOneOffs, oneOffCandidates, type OneOffGroup } from "@/lib/ai/oneoffs";
 import type { Snapshot } from "@/lib/data/snapshot";
 
 /**
@@ -20,7 +21,7 @@ import type { Snapshot } from "@/lib/data/snapshot";
  * does money math. Each request takes one from a monthly allowance (enforced in the database), and
  * answers that don't change during the day are saved so a page view never costs a second request.
  */
-type Feature = "ask" | "explain" | "plan" | "names" | "events" | "draft";
+type Feature = "ask" | "explain" | "plan" | "names" | "events" | "draft" | "trips" | "insights";
 export type AiFail = { ok: false; reason: "setup" | "off" | "limit" | "failed"; message: string };
 export type AiOk<T> = { ok: true; data: T };
 
@@ -229,4 +230,44 @@ export async function draftMessage(kind: "cancel" | "price", name: string, cents
   const out = await askFor(S.draft, { system: houseRules(r.snapshot), prompt: `${ask} Keep it under 120 words. Use [Your name] and [Account email] for details they fill in.`, maxTokens: 2_000 });
   if (!out) return fail("failed");
   return { ok: true, data: out };
+}
+
+export type OneOffSuggestions = { at: string; groups: OneOffGroup[] };
+const ONEOFF_KEY = "oneoffs:v1";
+
+/** Saved suggestions (no request). Null when there are none yet or they're over a week old. */
+export async function oneOffSuggestions(): Promise<OneOffSuggestions | null> {
+  const r = await ready(null);
+  if (isFail(r)) return null;
+  const saved = await cached<OneOffSuggestions>(r, ONEOFF_KEY);
+  if (!saved || saved.at < addDays(r.today, -7)) return null;
+  // Drop what's been confirmed or dismissed since.
+  const known = new Set(r.snapshot.transactions.filter((t) => !t.oneOff).map((t) => t.id));
+  const no = dismissedOneOffs(r.snapshot);
+  return { at: saved.at, groups: saved.groups.filter((g) => !no.has(g.key) && g.ids.every((id) => known.has(id))) };
+}
+
+/** Look through recent charges for trips and one-off buys to keep out of what's usual. Saved for a week. */
+export async function spotOneOffs(): Promise<AiOk<OneOffSuggestions> | AiFail> {
+  const r = await ready("trips");
+  if (isFail(r)) return r;
+  const { refs, lines } = oneOffCandidates(r.snapshot, r.today);
+  if (lines.length < 5) {
+    const empty = { at: r.today, groups: [] };
+    await save(r, ONEOFF_KEY, empty);
+    return { ok: true, data: empty };
+  }
+  const out = await askFor(S.oneOffs, {
+    system: `${houseRules(r.snapshot)}
+You find spending that isn't part of someone's normal life, so it doesn't skew their usual numbers:
+- Trips: several charges while away from home (hotels, flights, car rental, and meals or shops in another city or country), within a few weeks.
+- One-offs: a single big purchase that won't repeat soon (a laptop, furniture, a big online order, a repair).
+Don't group everyday habits (groceries, coffee, local restaurants, gas, rideshare at home), bills or subscriptions. Only include what you're fairly sure of; an empty list is fine.`,
+    prompt: `Charges from the last 6 months (ref | date | description | category | amount):\n${lines.join("\n")}`,
+    maxTokens: 4_000,
+  });
+  if (!out) return fail("failed");
+  const data = { at: r.today, groups: checkOneOffs(out.groups, refs, dismissedOneOffs(r.snapshot)).slice(0, 8) };
+  await save(r, ONEOFF_KEY, data);
+  return { ok: true, data };
 }

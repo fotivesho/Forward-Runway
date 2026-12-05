@@ -49,7 +49,7 @@ function monthSoFar(s: Snapshot, today: ISODate): string[] {
   const past = [3, 2, 1].map((k) => addMonths(thisMonth, -k));
   const sums = new Map<string, number[]>();
   for (const t of s.transactions) {
-    if (t.status !== "posted" || t.direction !== "out" || notSpendingTxn(t) || t.date > today) continue;
+    if (t.status !== "posted" || t.direction !== "out" || notSpendingTxn(t) || t.date > today || t.oneOff) continue;
     if (parts(t.date).d > d) continue;
     const i = t.date >= thisMonth ? 3 : past.findIndex((m) => t.date >= m && t.date <= endOfMonth(m));
     if (i < 0) continue;

@@ -17,7 +17,9 @@ import { PatternsView } from "@/components/patterns-view";
 import { lifeSummary } from "@/lib/view/life";
 import { exploreData } from "@/lib/view/explore";
 import { aiState, savedMonthStory } from "@/lib/ai/state";
-import { AskMoney, SmartInvite, SmartMonth } from "@/components/smart-help";
+import { AskMoney, OneOffReview, SmartInvite, SmartMonth } from "@/components/smart-help";
+import { confirmedOneOffs } from "@/lib/ai/oneoffs";
+import { oneOffSuggestions } from "@/app/app/ai-actions";
 
 export function PatternsPage({ snapshot, today, nowIso, demo = false }: ViewProps) {
   const m = buildDashboard(snapshot, today, 30, new Date(nowIso));
@@ -77,6 +79,8 @@ export function ReportsPage({ snapshot, today, demo = false }: ViewProps) {
 export async function TrendsPage({ snapshot, today, demo = false }: ViewProps) {
   const ai = aiState(snapshot, demo);
   const story = ai.on ? await savedMonthStory(today) : null;
+  const spotted = ai.on ? await oneOffSuggestions() : null;
+  const kept = confirmedOneOffs(snapshot);
   const byMonth = spendingReport(snapshot, today, 12, "month");
   const byPeriod = spendingReport(snapshot, today, 12, "period");
   const names = new Set([...byMonth, ...byPeriod].flatMap((x) => Object.keys(x.categories)));
@@ -91,6 +95,7 @@ export async function TrendsPage({ snapshot, today, demo = false }: ViewProps) {
           <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
             {ai.on ? <SmartMonth initial={story} /> : ai.configured ? <SmartInvite base="/app" /> : null}
             <NoticedView items={noticed(snapshot, today)} base={demo ? "/demo" : "/app"} smart={ai.on} />
+            <OneOffReview smart={ai.on} initial={spotted?.groups ?? null} confirmed={kept} demo={demo} />
             {ai.on && <AskMoney />}
             <ReportsView chart={false} today={today} byMonth={byMonth} byPeriod={byPeriod} groupOf={Object.fromEntries([...names].map((c) => [c, groupOf(c, snapshot)]))} items={categoryItems(snapshot, today, from)} />
           </div>

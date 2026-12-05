@@ -2,9 +2,13 @@
 
 import { useEffect, useRef, useState, useTransition } from "react";
 import Link from "next/link";
-import { ArrowUp, Camera, Check, Copy, RefreshCw, Sparkles, Wand2 } from "lucide-react";
+import { ArrowUp, Camera, Check, Copy, Package, Plane, RefreshCw, Sparkles, Undo2, Wand2 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { markOneOff } from "@/app/app/actions";
+import { formatShort } from "@/lib/dates";
+import type { OneOffGroup } from "@/lib/ai/oneoffs";
 import {
-  askMoney, draftMessage, explainMonth, guessPlanCosts, readPlan, setSmartHelp, tidyBankNames,
+  askMoney, draftMessage, explainMonth, guessPlanCosts, readPlan, setSmartHelp, spotOneOffs, tidyBankNames,
   type Answer, type Draft, type MonthStory, type PlanDraft,
 } from "@/app/app/ai-actions";
 import { Modal } from "./modal";
@@ -275,5 +279,93 @@ export function DraftButton({ kind, name, cents, oldCents, label }: { kind: "can
         )}
       </Modal>
     </>
+  );
+}
+
+const dollars = (c: number) => `$${Math.round(c / 100).toLocaleString("en-US")}`;
+const span = (from: string, to: string) => (from === to ? formatShort(from) : `${formatShort(from)} – ${formatShort(to)}`);
+
+/**
+ * Trips and one-off buys: smart help suggests them, you confirm, and they stop shaping what's usual
+ * (they're still spent). Below, what you've kept out, each with an undo.
+ */
+export function OneOffReview({ smart, initial, confirmed, demo = false }: {
+  smart: boolean;
+  initial: OneOffGroup[] | null;
+  confirmed: Array<{ label: string; ids: string[]; from: string; to: string; cents: number; count: number }>;
+  demo?: boolean;
+}) {
+  const router = useRouter();
+  const [groups, setGroups] = useState<OneOffGroup[] | null>(initial);
+  const [note, setNote] = useState<string | null>(null);
+  const [busy, start] = useTransition();
+  const asked = useRef(false);
+  useEffect(() => {
+    if (!smart || demo || initial || asked.current) return;
+    asked.current = true;
+    spotOneOffs().then((r) => setGroups(r.ok ? r.data.groups : []));
+  }, [smart, demo, initial]);
+
+  const act = (g: OneOffGroup, yes: boolean) =>
+    start(async () => {
+      setGroups((x) => (x ?? []).filter((y) => y.key !== g.key));
+      if (demo) return;
+      const r = yes ? await markOneOff(g.ids, g.label) : await markOneOff([], null, g.key);
+      setNote(r.ok ? (yes ? `${g.label} is kept out of your usual now.` : "Got it. It won't be suggested again.") : "Couldn't save that. Try again.");
+      router.refresh();
+    });
+  const undo = (c: { label: string; ids: string[] }) =>
+    start(async () => {
+      if (demo) return;
+      const r = await markOneOff(c.ids, null);
+      setNote(r.ok ? `${c.label} counts as usual again.` : "Couldn't save that. Try again.");
+      router.refresh();
+    });
+
+  const open = groups ?? [];
+  if (!open.length && !confirmed.length && !note) return null;
+  return (
+    <section className="space-y-3" aria-label="Trips and one-offs">
+      {open.length > 0 && (
+        <div className="panel p-4">
+          <div className="mb-1 flex items-center justify-between gap-3">
+            <p className="text-[15px] font-semibold text-ink">Not your usual?</p>
+            <SmartTag />
+          </div>
+          <p className="mb-2 text-sm text-muted">These look like a trip or a one-time buy. Keep them out, and your limits, averages and insights reflect everyday life. They still count as spent.</p>
+          <ul className="divide-y divide-line">
+            {open.map((g) => (
+              <li key={g.key} className="flex flex-wrap items-center gap-3 py-3">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-brand/12 text-brand">{g.kind === "trip" ? <Plane size={17} aria-hidden /> : <Package size={17} aria-hidden />}</span>
+                <div className="min-w-0 flex-1">
+                  <p className="font-semibold text-ink">{g.label} <span className="font-serif tabular-nums text-muted">· {dollars(g.cents)}</span></p>
+                  <p className="text-xs text-muted">{span(g.from, g.to)}{g.count > 1 ? ` · ${g.count} charges` : ""}{g.why ? ` · ${g.why}` : ""}</p>
+                </div>
+                <div className="flex gap-2">
+                  <button type="button" disabled={busy} onClick={() => act(g, false)} className="btn btn-ghost btn-sm">Not really</button>
+                  <button type="button" disabled={busy} onClick={() => act(g, true)} className="btn btn-primary btn-sm">Keep it out</button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {confirmed.length > 0 && (
+        <details className="px-1 text-sm">
+          <summary className="cursor-pointer list-none text-muted transition hover:text-ink">
+            Kept out of your usual: {confirmed.slice(0, 2).map((c) => c.label).join(", ")}{confirmed.length > 2 ? ` and ${confirmed.length - 2} more` : ""}
+          </summary>
+          <ul className="mt-2 space-y-1.5">
+            {confirmed.map((c) => (
+              <li key={c.label} className="flex items-center gap-3">
+                <span className="min-w-0 flex-1 text-ink">{c.label} <span className="text-muted">· {span(c.from, c.to)} · {dollars(c.cents)}</span></span>
+                <button type="button" disabled={busy} onClick={() => undo(c)} className="inline-flex items-center gap-1 text-xs font-semibold text-muted transition hover:text-ink"><Undo2 size={13} aria-hidden />Count as usual</button>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+      {note && <p className="px-1 text-xs text-muted" aria-live="polite">{note}</p>}
+    </section>
   );
 }

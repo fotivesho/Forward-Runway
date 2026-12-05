@@ -512,6 +512,29 @@ export async function excludeTransaction(id: string, on = true): Promise<{ ok: b
   return { ok: !error };
 }
 
+/**
+ * Mark charges as a trip or a one-off buy (label), or make them usual again (null). They still count as
+ * spent; they just stop shaping daily limits, averages and insights. `dismiss` remembers a "no".
+ */
+export async function markOneOff(ids: string[], label: string | null, dismiss?: string): Promise<{ ok: boolean }> {
+  const { supabase } = await session();
+  if (dismiss) {
+    const key = `oneoff_no:${String(dismiss).slice(0, 120)}`;
+    const { error } = await supabase.from("corrections").upsert({ kind: "preference", match_key: key, value: { at: new Date().toISOString() } }, { onConflict: "user_id,kind,match_key" });
+    revalidatePath("/app", "layout");
+    return { ok: !error };
+  }
+  const list = (Array.isArray(ids) ? ids : []).filter((x) => /^[0-9a-f-]{36}$/i.test(String(x))).slice(0, 500);
+  if (!list.length) return { ok: false };
+  const keys = list.map((id) => `oneoff_txn:${id}`);
+  const clean = label == null ? null : String(label).trim().slice(0, 60);
+  const { error } = clean
+    ? await supabase.from("corrections").upsert(keys.map((k) => ({ kind: "preference", match_key: k, value: { label: clean } })), { onConflict: "user_id,kind,match_key" })
+    : await supabase.from("corrections").delete().eq("kind", "preference").in("match_key", keys);
+  revalidatePath("/app", "layout");
+  return { ok: !error };
+}
+
 /** Your own estimate for a name's next month, in place of the suggestion (null goes back to the suggestion). */
 export async function saveMonthEstimate(name: string, cents: number | null): Promise<{ ok: boolean }> {
   const { supabase } = await session();

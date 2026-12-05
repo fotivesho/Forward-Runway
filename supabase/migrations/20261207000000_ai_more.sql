@@ -1,0 +1,34 @@
+-- Smart help, part 2: allowances for spotting trips and one-offs, and for smart insights.
+create or replace function app.ai_take(p_feature text)
+returns boolean
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  cap integer;
+  uid uuid := auth.uid();
+  m date := date_trunc('month', now())::date;
+  n integer;
+begin
+  if uid is null then return false; end if;
+  cap := case p_feature
+    when 'ask' then 100
+    when 'explain' then 60
+    when 'plan' then 80
+    when 'names' then 40
+    when 'events' then 40
+    when 'draft' then 30
+    when 'trips' then 20
+    when 'insights' then 40
+    else 0 end;
+  if cap = 0 then return false; end if;
+  insert into app.ai_usage (user_id, month, feature, count) values (uid, m, p_feature, 1)
+  on conflict (user_id, month, feature) do update set count = app.ai_usage.count + 1
+  where app.ai_usage.count < cap
+  returning count into n;
+  return n is not null;
+end;
+$$;
+revoke all on function app.ai_take(text) from public, anon;
+grant execute on function app.ai_take(text) to authenticated;

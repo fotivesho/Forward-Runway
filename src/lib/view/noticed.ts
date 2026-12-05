@@ -71,7 +71,7 @@ export function noticed(s: Snapshot, today: ISODate, limit = 8): Noticed[] {
   // Six full months back, then this one.
   const starts = [6, 5, 4, 3, 2, 1, 0].map((k) => addMonths(thisMonth, -k));
   const idx = (date: ISODate) => starts.findIndex((st) => date >= st && date <= endOfMonth(st));
-  const spend = s.transactions.filter((t) => t.status === "posted" && !notSpendingTxn(t) && t.date >= starts[0]! && t.date <= today);
+  const spend = s.transactions.filter((t) => t.status === "posted" && !t.oneOff && !notSpendingTxn(t) && t.date >= starts[0]! && t.date <= today);
   const cat = (t: OneTimeTransaction) => t.category?.trim() || "Uncategorized";
   // Fixed costs (loans, rent, bills) and big rare costs (car repairs) aren't habits: no pace or trend for them.
   const model = spendModel(s, today);

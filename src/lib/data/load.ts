@@ -22,6 +22,15 @@ import { autoPosted } from "./match";
 import { todayInZone } from "../dates";
 import { cleanName } from "../view/recurring";
 
+/** Confirmed trips and one-offs, by transaction id → label. */
+export function oneOffLabels(list: Array<{ kind: string; matchKey: string; value: unknown }>): Map<string, string> {
+  return new Map(
+    list
+      .filter((c) => c.kind === "preference" && c.matchKey.startsWith("oneoff_txn:"))
+      .map((c) => [c.matchKey.slice(11), String((c.value as { label?: string })?.label ?? "One-off").slice(0, 60)] as [string, string]),
+  );
+}
+
 export class LoadError extends Error {}
 
 /**
@@ -86,8 +95,11 @@ export async function loadSnapshot(supabase: SupabaseClient, userId?: string): P
   const monthEstimates = new Map(correctionList.filter((c) => c.kind === "preference" && c.matchKey.startsWith("estimate_for:")).map((c) => [c.matchKey.slice(13), Number((c.value as { cents?: number })?.cents ?? 0)]));
   // Your notes on transactions (kept beside them, so a bank sync never overwrites them).
   const txnNotes = new Map(correctionList.filter((c) => c.kind === "preference" && c.matchKey.startsWith("txn_note:")).map((c) => [c.matchKey.slice(9), String((c.value as { text?: string })?.text ?? "")]));
+  // Trips and one-off buys you confirmed ("oneoff_txn:<id>" → its label): spent, but not "usual".
+  const oneOffs = oneOffLabels(correctionList);
   const txnList = (txns.data ?? [])
     .map(mapTransaction)
+    .map((t) => (oneOffs.has(t.id) ? { ...t, oneOff: oneOffs.get(t.id)!, flexible: false } : t))
     .map((t) => ((t.category && excludedSet.has(t.category)) || excludedTxns.has(t.id) ? { ...t, excluded: true } : t))
     .map((t) => (txnNotes.get(t.id) ? { ...t, note: txnNotes.get(t.id) } : t))
     .map((t) => {

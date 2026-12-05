@@ -42,6 +42,14 @@ describe("noticed", () => {
     expect(hot!.bars!.at(-1)!.kind).toBe("now");
   });
 
+  it("leaves a trip you confirmed out of what's usual", () => {
+    const usual = [6, 5, 4, 3].flatMap((k) => [tx(monthsBack(k, 4), 4_000, "Pet store", "Pets"), tx(monthsBack(k, 18), 4_000, "Pet store", "Pets")]);
+    const trip = [2, 1].flatMap((k) => [tx(monthsBack(k, 3), 9_000, "Pet hotel Rome", "Pets"), tx(monthsBack(k, 12), 6_000, "Vet Rome", "Pets"), tx(monthsBack(k, 22), 5_000, "Pet store Rome", "Pets")]);
+    const hot = (list: OneTimeTransaction[]) => noticed(withTx([...usual, ...list]), today, 30).find((i) => i.kind === "hot" && i.category === "Pets");
+    expect(hot(trip)).toBeTruthy();
+    expect(hot(trip.map((t) => ({ ...t, oneOff: "Rome trip", flexible: false })))).toBeFalsy();
+  });
+
   it("never projects one early shop to the end of the month", () => {
     // Groceries-like: a few trips a month, then one big run on the 5th.
     const past = [6, 5, 4, 3, 2, 1].flatMap((k) => [3, 10, 17, 24].map((d) => tx(monthsBack(k, d), 12_000, "Market", "Pantry")));

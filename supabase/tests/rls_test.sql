@@ -177,6 +177,8 @@ select pg_temp.assert((select monthly_budget_cents = 30000 from app.category_set
 select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
 select pg_temp.assert((select app.ai_take('draft')), 'first AI request is allowed');
 select pg_temp.assert((select not app.ai_take('nonsense')), 'unknown AI features are refused');
+select pg_temp.assert((select app.ai_take('trips')), 'spotting trips has an allowance');
+select pg_temp.assert((select app.ai_take('insights')), 'smart insights have an allowance');
 do $$ begin
   begin
     update app.ai_usage set count = 0;

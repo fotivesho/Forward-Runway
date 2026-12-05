@@ -167,7 +167,9 @@ export function buildBudget(s: Snapshot, today: ISODate, plans: Array<{ title: s
   const plansCents = monthPlans.filter((p) => !p.category || isNotSpending(p.category)).reduce((t, p) => t + p.cents, 0);
 
   // 4. Usual month per category: average over the last full months that had any spending.
-  const history = monthlyByCategory(s, today, past).filter((h) => h.byCategory.size > 0);
+  // Trips and one-offs you confirmed don't make a month "usual".
+  const habitual = s.transactions.some((t) => t.oneOff) ? { ...s, transactions: s.transactions.filter((t) => !t.oneOff) } : s;
+  const history = monthlyByCategory(habitual, today, past).filter((h) => h.byCategory.size > 0);
   // History that starts partway through a month: that month is scaled up to a full month.
   const firstSpend = s.transactions.filter((t) => t.direction === "out").reduce<ISODate | null>((m, t) => (!m || t.date < m ? t.date : m), null);
   const historyDays = firstSpend ? diffDays(firstSpend, today) : 0;

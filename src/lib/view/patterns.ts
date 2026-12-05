@@ -64,6 +64,7 @@ function everyday(s: Snapshot, from: ISODate, to: ISODate): OneTimeTransaction[]
       t.date >= from &&
       t.date <= to &&
       !t.calendarEventId &&
+      !t.oneOff &&
       !notSpendingTxn(t) &&
       !scheduled.has(t.category ?? "Other"),
   );

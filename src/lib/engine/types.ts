@@ -124,6 +124,11 @@ export interface OneTimeTransaction {
   externalId?: string | null;
   /** In a category you've set as not counted (work expenses, reimbursements, a sinking fund). */
   excluded?: boolean;
+  /**
+   * Part of a trip or a one-off buy you confirmed ("Italy trip"). It still counts as money spent that
+   * month, but never shapes what's usual: daily limits, everyday estimates, averages and insights.
+   */
+  oneOff?: string;
   /** Your own note on it ("dinner with Sam, he owes me half"). */
   note?: string;
   /** Your own estimate for this name's next month (in place of the suggestion from its trend). */

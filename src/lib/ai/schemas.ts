@@ -44,3 +44,14 @@ export const draft = z.object({
   subject: z.string(),
   message: z.string().describe("A short, polite message, ready to send, with [brackets] only for details they must fill in."),
 });
+
+export const oneOffs = z.object({
+  groups: z.array(
+    z.object({
+      kind: z.enum(["trip", "one_off"]).describe("trip: several charges while away (hotel, flights, meals in another city). one_off: one big purchase that won't repeat."),
+      label: z.string().describe("A short name, like 'Italy trip' or 'New laptop'."),
+      why: z.string().describe("One short reason, like 'Hotels and restaurants in Rome, Nov 1–20'."),
+      refs: z.array(z.string()).describe("The refs (t1, t2, …) of every charge in it."),
+    }),
+  ),
+});

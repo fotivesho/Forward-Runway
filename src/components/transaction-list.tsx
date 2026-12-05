@@ -5,7 +5,7 @@ import { CategoryMenu } from "./category-menu";
 import { Check, Pencil, Repeat, Search, Sparkles } from "lucide-react";
 import { NewCategoryButton } from "./new-category";
 import { looksLike } from "@/lib/data/match";
-import { bulkTransactions, deleteRule, deleteTransaction, excludeTransaction, saveMonthEstimate, saveRule, saveTxnNote, setTransactionCategory, updateTransactionQuick } from "@/app/app/actions";
+import { bulkTransactions, deleteRule, deleteTransaction, excludeTransaction, markOneOff, saveMonthEstimate, saveRule, saveTxnNote, setTransactionCategory, updateTransactionQuick } from "@/app/app/actions";
 import { usePathname, useRouter } from "next/navigation";
 import { addDays, addMonths, dayOfWeek, formatLong, formatShort, type ISODate } from "@/lib/dates";
 import { describeSchedule, nextOccurrence, type Account, type OneTimeTransaction, type RecurringRule } from "@/lib/engine";
@@ -512,8 +512,9 @@ function TxnFooter({ txn }: { txn: OneTimeTransaction }) {
       const next = !flex;
       setFlex(next);
       if (!demo) {
-        const r = await updateTransactionQuick(txn.id, { flexible: next });
-        if (!r.ok) setFlex(!next);
+        // Off = a one-off: still spent, but it stops shaping limits, averages and insights.
+        const [r, o] = await Promise.all([updateTransactionQuick(txn.id, { flexible: next }), markOneOff([txn.id], next ? null : (txn.oneOff ?? (txn.description.trim().slice(0, 60) || "One-off")))]);
+        if (!r.ok || !o.ok) setFlex(!next);
         else router.refresh();
       }
     });
@@ -525,7 +526,7 @@ function TxnFooter({ txn }: { txn: OneTimeTransaction }) {
             <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-surface transition-all ${flex ? "left-[18px]" : "left-0.5"}`} />
           </button>
           Day-to-day
-          <Info label="Day-to-day">On: it counts as everyday spending, so it shapes your daily limits and habits. Off for one-offs like a gift card or a deposit.</Info>
+          <Info label="Day-to-day">On: it counts as everyday spending, so it shapes your daily limits, averages and insights. Off for one-offs and trips (a laptop, a hotel): still spent, just not your usual.</Info>
         </label>
       ) : <span />}
       <label className="flex items-center gap-2">
