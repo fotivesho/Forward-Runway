@@ -3,7 +3,7 @@ import { ThemeToggle } from "@/components/theme";
 import { Logo } from "@/components/logo";
 import { HeroAfford } from "@/components/landing/hero-afford";
 import { StickyDemo } from "@/components/landing/showcase";
-import { Story } from "@/components/landing/story";
+import { Difference, Story } from "@/components/landing/story";
 import { Ask } from "@/components/landing/ask";
 import { UpdatesForm } from "@/components/landing/updates-form";
 import { RevealRoot } from "@/components/landing/motion";
@@ -68,40 +68,38 @@ export default async function Landing({ searchParams }: { searchParams: Promise<
       </div>
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* ---------------------------------------------- the story, in five pictures */}
-        <section id="showcase" className="pt-12 sm:pt-20" aria-labelledby="how-title">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand sm:text-sm">How it works</p>
-          <h2 id="how-title" className="font-display mt-1 max-w-3xl text-4xl leading-tight text-display sm:text-5xl">Your calendar is your budget.</h2>
-          <p className="mt-3 max-w-2xl text-base text-muted sm:text-lg">Traditional budgets copy last month and hope. Runway starts from what&apos;s actually coming.</p>
+        {/* ---------------------------------------------- why it's different, said once */}
+        <Difference />
+
+        {/* ---------------------------------------------- the product, in three chapters */}
+        <section id="showcase" className="border-t border-line pt-6" aria-label="How it works">
           <Story d={d} />
         </section>
 
         {/* ---------------------------------------------- connect once */}
-        <section className="reveal border-t border-line py-14 sm:py-20" aria-labelledby="once-title">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand sm:text-sm">Set up once</p>
-          <h2 id="once-title" className="font-display mt-1 max-w-3xl text-4xl leading-tight text-display sm:text-6xl">Connect once. That's it.</h2>
-          <p className="mt-3 max-w-2xl text-base text-muted sm:text-lg">No spreadsheets, no categorizing, no logging every coffee. It keeps itself up to date.</p>
-          <ol className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-3">
+        <section className="reveal border-t border-line py-20 sm:py-28" aria-labelledby="once-title">
+          <h2 id="once-title" className="font-display max-w-3xl text-4xl leading-[1.05] text-display sm:text-6xl">Connect once.<br /><span className="text-faint">Then it runs itself.</span></h2>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">No spreadsheets, no categorizing, no logging every coffee.</p>
+          <ol className="mt-12 grid grid-cols-[minmax(0,1fr)] gap-10 sm:grid-cols-3 sm:gap-12">
             {[
-              { g: "bank", t: "Your bank and cards", b: "Balances, purchases and statements flow in. Read-only, through Plaid: your login never reaches us and nothing can move your money." },
+              { g: "bank", t: "Your bank and cards", b: "Read-only, through Plaid. Your login never reaches us and nothing can move your money." },
               { g: "plan", t: "Your calendars", b: "Google, iCloud or Outlook, shared ones too. Every plan gets a price and a verdict." },
-              { g: "💸", t: "Then it just runs", b: "Every morning: what's safe today, what's coming, and what your habits say you'll spend. Ask “can I afford it?” anytime." },
-            ].map((x, i) => (
-              <li key={x.t} className="relative rounded-2xl border border-line bg-surface p-5">
-                <span className="absolute right-4 top-4 font-display text-3xl leading-none text-brand/30">{i + 1}</span>
-                <Glyph name={x.g} size="lg" />
-                <span className="mt-3 block text-lg font-bold text-ink">{x.t}</span>
-                <span className="mt-1 block text-sm text-muted">{x.b}</span>
+              { g: "💸", t: "Every morning", b: "What's safe today, what's coming, and what your habits say you'll spend. Ask anything, anytime." },
+            ].map((x) => (
+              <li key={x.t} className="border-t-2 border-brand/60 pt-5">
+                <Glyph name={x.g} size="md" />
+                <span className="mt-4 block text-lg font-semibold text-ink">{x.t}</span>
+                <span className="mt-1.5 block text-[15px] leading-relaxed text-muted">{x.b}</span>
               </li>
             ))}
           </ol>
         </section>
 
         {/* ---------------------------------------------- questions, answered like a chat */}
-        <section className="reveal border-t border-line py-12 sm:py-16" aria-labelledby="ask-title">
-          <h2 id="ask-title" className="font-display text-center text-3xl leading-tight text-display sm:text-4xl">Good questions.</h2>
-          <p className="mt-2 text-center text-sm text-muted">Tap one.</p>
-          <div className="mt-6"><Ask /></div>
+        <section className="reveal border-t border-line py-20 sm:py-28" aria-labelledby="ask-title">
+          <h2 id="ask-title" className="font-display text-center text-4xl leading-tight text-display sm:text-5xl">Good questions.</h2>
+          <p className="mt-3 text-center text-base text-muted">Tap one.</p>
+          <div className="mt-10"><Ask /></div>
         </section>
       </div>
 

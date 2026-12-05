@@ -1,181 +1,213 @@
 import Link from "next/link";
-import { formatShort, formatWeekday } from "@/lib/dates";
+import { Plane, Sparkles } from "lucide-react";
+import { formatShort } from "@/lib/dates";
 import type { LandingData } from "@/lib/view/landing";
 import { Glyph } from "@/components/icon";
 import { readTitle } from "@/lib/view/estimate";
 
 const usd = (c: number) => `$${Math.round(Math.abs(c) / 100).toLocaleString("en-US")}`;
 const VERDICT = {
-  yes: { label: "Fits", cls: "bg-brand/12 text-brand", dot: "bg-brand" },
-  yes_with_plan: { label: "With a change", cls: "bg-warn/12 text-warn", dot: "bg-warn" },
-  not_yet: { label: "Not yet", cls: "bg-danger/12 text-danger", dot: "bg-danger" },
+  yes: { label: "Fits", cls: "text-brand", dot: "bg-brand" },
+  yes_with_plan: { label: "With a change", cls: "text-warn", dot: "bg-warn" },
+  not_yet: { label: "Not yet", cls: "text-danger", dot: "bg-danger" },
 } as const;
 
-/** One step: a number, a short title and line, and a picture of the real app. Alternates sides on wide screens. */
-function Step({ n, kicker, title, body, flip, children }: { n: number; kicker: string; title: string; body: React.ReactNode; flip?: boolean; children: React.ReactNode }) {
+/**
+ * The difference, said once: other apps look at the past, Runway at what's ahead. A single line
+ * across time, not a grid of boxes.
+ */
+export function Difference() {
   return (
-    <li className="reveal grid grid-cols-[minmax(0,1fr)] items-center gap-5 py-10 sm:py-14 md:grid-cols-2 md:gap-12">
-      <div className={flip ? "md:order-2" : ""}>
-        <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-brand">
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand text-[11px] font-bold text-brand-ink">{n}</span>
-          {kicker}
-        </p>
-        <h3 className="font-display mt-2 text-3xl leading-tight text-display sm:text-4xl">{title}</h3>
-        <p className="mt-2 max-w-md text-base text-muted">{body}</p>
+    <section className="reveal py-20 sm:py-32" aria-labelledby="diff-title">
+      <h2 id="diff-title" className="font-display mx-auto max-w-4xl text-center text-4xl leading-[1.08] text-display sm:text-6xl">
+        Most money apps tell you where your money <span className="text-faint">went</span>.
+        <br className="hidden sm:block" /> Runway tells you where it&apos;s <span className="text-brand">going</span>.
+      </h2>
+
+      <div className="relative mx-auto mt-14 max-w-4xl sm:mt-20" aria-hidden>
+        {/* The line: faded past, bright future. */}
+        <div className="absolute left-0 right-0 top-[7px] h-[3px] rounded-full bg-gradient-to-r from-line via-line to-brand" />
+        <div className="relative grid grid-cols-3">
+          <div>
+            <span className="block h-[17px] w-[17px] rounded-full border-[3px] border-line bg-bg" />
+            <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.12em] sm:text-xs sm:tracking-[0.14em] text-faint">Last month</p>
+            <p className="mt-1 max-w-[12rem] text-[13px] leading-snug text-faint sm:text-base">What you spent. Where every other budget starts.</p>
+          </div>
+          <div className="flex flex-col items-center text-center">
+            <span className="block h-[17px] w-[17px] rounded-full bg-brand ring-[6px] ring-brand/20" />
+            <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.12em] sm:text-xs sm:tracking-[0.14em] text-brand">Today</p>
+            <p className="mt-1 max-w-[12rem] text-[13px] leading-snug text-ink sm:text-base">What&apos;s safe to spend, right now.</p>
+          </div>
+          <div className="flex flex-col items-end text-right">
+            <span className="block h-[17px] w-[17px] rounded-full border-[3px] border-brand bg-bg" />
+            <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.12em] sm:text-xs sm:tracking-[0.14em] text-brand">The next 30 days</p>
+            <p className="mt-1 max-w-[12rem] text-[13px] leading-snug text-ink sm:text-base">Every bill, plan and habit, already counted.</p>
+          </div>
+        </div>
       </div>
-      <div className={`mx-auto w-full max-w-md ${flip ? "md:order-1" : ""}`}>{children}</div>
+    </section>
+  );
+}
+
+/** One chapter: a big number and headline, a few words, and one picture of the real app on a soft stage. */
+function Chapter({ n, title, body, flip, children }: { n: string; title: string; body: React.ReactNode; flip?: boolean; children: React.ReactNode }) {
+  return (
+    <li className="reveal grid grid-cols-[minmax(0,1fr)] items-center gap-8 py-16 sm:py-24 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20">
+      <div className={flip ? "lg:order-2" : ""}>
+        <p className="font-display text-6xl leading-none text-brand/25 sm:text-7xl">{n}</p>
+        <h3 className="font-display mt-4 text-4xl leading-[1.05] text-display sm:text-5xl">{title}</h3>
+        <div className="mt-5 max-w-md space-y-3 text-base leading-relaxed text-muted sm:text-lg">{body}</div>
+      </div>
+      <div className={flip ? "lg:order-1" : ""}>
+        <div className="stage rounded-[2rem] px-4 py-8 sm:px-10 sm:py-14" aria-hidden>
+          <div className="mx-auto max-w-md rounded-3xl bg-surface p-5 shadow-[0_1px_2px_rgba(20,40,28,0.06),0_30px_60px_-30px_rgba(20,40,28,0.45)] sm:p-6">{children}</div>
+        </div>
+      </div>
     </li>
   );
 }
 
-const Frame = ({ children }: { children: React.ReactNode }) => (
-  <div className="card p-4 shadow-[0_24px_50px_-28px_rgba(31,69,49,0.45)]" aria-hidden>{children}</div>
+const Label = ({ children }: { children: React.ReactNode }) => (
+  <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-faint">{children}</p>
 );
 
 /**
- * The idea, in five pictures: your life is messy → it gets priced → you pick the trade-off → the
- * unplanned is covered by your habits → a budget for the month ahead and a calm number each morning.
+ * The product in three chapters: your calendar, priced (down to the restaurant) → smart help that
+ * knows a trip from a habit → one calm number every morning.
  */
 export function Story({ d }: { d: LandingData }) {
-  const { calendar, priced, tradeoff } = d.story;
-  const b = d.budget;
-  const life = b.life;
-  // The app's structure, the same for everyone: bills, savings & debt, and everyday life.
-  const debt = b.categories.filter((c) => c.category === "Debt").reduce((t, c) => t + c.budgetCents, 0);
-  const groups = [
-    { k: "Bills", c: Math.max(0, life.billsCents - debt), cls: "bg-out" },
-    { k: "Savings & debt", c: b.groups.savings.budgetCents + debt, cls: "bg-warn" },
-    { k: "Everyday", c: life.everydayCents + life.plansCents + life.setAsideCents, cls: "bg-brand" },
-  ];
+  const { priced, tradeoff } = d.story;
+  const life = d.budget.life;
   const lifeTotal = Math.max(1, life.billsCents + life.plansCents + life.everydayCents + life.setAsideCents);
   const result = d.results.find((r) => r.actual && r.diffCents! < 0) ?? d.results.find((r) => r.actual);
+  const insight = d.insights[0];
 
   return (
-    <ol className="divide-y divide-line">
-      <Step n={1} kicker="Your life, as it is" title="Messy, busy, and mostly planned." body="Dinners, a shower, a concert, a trip. Your calendar already knows what's coming. Traditional budgets ignore it.">
-        <Frame>
-          <p className="mb-2 flex items-center gap-2 text-xs font-bold text-faint"><Glyph name="plan" size="xs" /> Your calendar</p>
-          <ul className="space-y-1.5">
-            {calendar.map((e) => (
-              <li key={e.title + e.date} className="flex items-center gap-3 rounded-xl bg-surface-2/60 px-3 py-2">
-                <span className="w-10 text-center leading-tight">
-                  <span className="block text-[10px] uppercase text-faint">{formatWeekday(e.date)}</span>
-                  <span className="block text-sm font-bold text-ink">{Number(e.date.slice(8))}</span>
-                </span>
-                <span className="min-w-0 truncate text-sm text-ink">{e.title}</span>
-              </li>
-            ))}
-          </ul>
-        </Frame>
-      </Step>
-
-      <Step n={2} kicker="We price it" flip title="Every plan gets a real cost." body={<>What it will likely cost <em>you</em>, from your own history, and whether it fits. After each plan it checks the real charge and gets sharper.</>}>
-        <Frame>
-          <ul className="space-y-1.5">
-            {priced.map((e) => (
-              <li key={e.title + e.date} className="flex items-center gap-3 rounded-xl bg-surface-2/60 px-3 py-2">
-                <Glyph name={readTitle(e.title).category} size="sm" />
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-semibold text-ink">{e.title}</span>
-                  <span className="block text-[11px] text-faint">{formatShort(e.date)}</span>
-                </span>
-                <span className="text-right">
-                  <span className="block text-sm font-bold tabular text-ink">~{usd(e.cents)}</span>
-                  <span className={`inline-flex items-center gap-1 rounded-full px-1.5 text-[10px] font-semibold ${VERDICT[e.verdict].cls}`}><span className={`h-1 w-1 rounded-full ${VERDICT[e.verdict].dot}`} />{VERDICT[e.verdict].label}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-          {result?.actual && (
-            <p className="mt-3 rounded-xl border border-brand/25 bg-brand/[0.07] px-3 py-2 text-xs text-ink">
-              <b>{result.title}</b>: planned {usd(result.plannedCents)}, really {usd(result.actual.cents)}.{" "}
-              <span className="font-semibold text-brand">{result.diffCents! < 0 ? `${usd(-result.diffCents!)} under ✓` : "On plan ✓"}</span>
-            </p>
-          )}
-        </Frame>
-      </Step>
-
-      {tradeoff && (
-        <Step n={3} kicker="You choose the trade-off" title="Keep the plan. Know the cost." body="When something doesn't simply fit, you don't get a lecture. You get options, and you see each one's effect before you commit.">
-          <Frame>
-            <div className="rounded-2xl bg-gradient-to-br from-[#a87708] to-[#865d00] px-4 py-3 text-white">
-              <p className="font-display text-2xl leading-none">Yes, with a plan.</p>
-              <p className="mt-1 text-xs opacity-90">{tradeoff.title} · ~{usd(tradeoff.cents)} · {formatShort(tradeoff.date)}</p>
-            </div>
-            <ul className="mt-2 space-y-1.5">
-              {tradeoff.options.map((o, i) => (
-                <li key={o} className={`flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-ink ${i === 0 ? "bg-surface ring-1 ring-warn/60" : "bg-surface-2/60"}`}>
-                  {i === 0 && <span className="text-warn">★</span>}
-                  <span className="min-w-0 flex-1 truncate">{o}</span>
-                  <span className="text-[11px] font-medium text-faint">tap to see</span>
-                </li>
-              ))}
-            </ul>
-          </Frame>
-        </Step>
-      )}
-
-      <Step n={tradeoff ? 4 : 3} kicker="And the life you don't plan" flip title="Your habits fill in the rest." body="Lunch, rides, the payday splurge. It learns your patterns in plain words and predicts the everyday spending nobody schedules.">
-        <Frame>
-          <ul className="grid grid-cols-2 gap-2">
-            {d.insights.slice(0, 4).map((i) => (
-              <li key={i.id} className={`rounded-2xl border bg-surface p-2.5 ${i.tone === "warn" ? "border-warn/50" : "border-line"}`}>
-                <Glyph name={i.icon} size="xs" />
-                <p className={`mt-1 text-base font-extrabold tabular ${i.tone === "warn" ? "text-warn" : "text-ink"}`}>{i.stat}</p>
-                <p className="text-[11px] font-bold leading-snug text-ink">{i.title}</p>
-              </li>
-            ))}
-          </ul>
-          {d.habits.length > 0 && (
-            <ul className="mt-2 flex flex-wrap gap-1.5">
-              {d.habits.map((h) => (
-                <li key={h.category} className="flex items-center gap-1.5 rounded-full border border-dashed border-line px-2.5 py-1 text-xs text-muted">
-                  <Glyph name={h.category} size="xs" bare /> {h.category} <b className="text-ink">~{usd(h.expectedCents)}</b>
-                </li>
-              ))}
-            </ul>
-          )}
-        </Frame>
-      </Step>
-
-      <Step n={tradeoff ? 5 : 4} kicker="The result" title="A budget for the month ahead." body="Built from your plans and your habits, not last month's copy. And every morning, one calm number: today's limit.">
-        <Frame>
-          <div className="flex items-end justify-between gap-3 rounded-2xl bg-gradient-to-br from-surface-3 to-surface p-3">
-            <div>
-              <p className="text-[11px] font-bold text-muted">Today&apos;s limit</p>
-              <p className="font-num text-4xl leading-none text-display">{usd(d.hero.safeTodayCents)}</p>
-            </div>
-            <p className="text-right text-[11px] text-faint">every bill, plan and<br />savings move covered</p>
-          </div>
-          <p className="mt-3 text-[11px] font-bold text-faint">This month, built from</p>
-          <div className="mt-1 flex h-2.5 overflow-hidden rounded-full bg-surface-3">
-            <span className="bg-out" style={{ width: `${(life.billsCents / lifeTotal) * 100}%` }} />
-            <span className="bg-info" style={{ width: `${(life.plansCents / lifeTotal) * 100}%` }} />
-            <span className="bg-brand" style={{ width: `${(life.everydayCents / lifeTotal) * 100}%` }} />
-            <span className="bg-warn" style={{ width: `${(life.setAsideCents / lifeTotal) * 100}%` }} />
-          </div>
-          <p className="mt-1 flex flex-wrap gap-x-3 text-[11px] text-muted">
-            <span><span className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-out" />Bills</span>
-            <span><span className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-info" />Plans</span>
-            <span><span className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-brand" />Everyday, predicted</span>
-            <span><span className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-warn" />Set aside</span>
+    <ol>
+      <Chapter
+        n="01"
+        title="Your calendar is your budget."
+        body={
+          <>
+            <p>Dinners, a concert, a weekend away. Your calendar already knows what&apos;s coming, so every plan gets a real price and a verdict before you go.</p>
+            <p>Name the place and it prices <em>that place</em>: the restaurant, the venue, how many of you. Afterwards it checks the real charge and gets sharper.</p>
+          </>
+        }
+      >
+        <Label>Coming up</Label>
+        <ul className="mt-3 divide-y divide-line">
+          <li className="flex items-center gap-3 py-3">
+            <Glyph name="Dining" size="sm" />
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-[15px] font-semibold text-ink">Dinner at Olive &amp; Ash for 2</span>
+              <span className="mt-0.5 flex items-center gap-1 text-xs text-brand"><Sparkles size={12} /> Wine bar, about $70 a person</span>
+            </span>
+            <span className="text-right">
+              <span className="block font-num text-lg leading-none text-ink">~$140</span>
+              <span className="mt-1 flex items-center justify-end gap-1 text-[11px] font-semibold text-brand"><span className="h-1.5 w-1.5 rounded-full bg-brand" />Fits</span>
+            </span>
+          </li>
+          {priced.slice(0, 3).map((e) => (
+            <li key={e.title + e.date} className="flex items-center gap-3 py-3">
+              <Glyph name={readTitle(e.title).category} size="sm" />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[15px] font-semibold text-ink">{e.title}</span>
+                <span className="mt-0.5 block text-xs text-faint">{formatShort(e.date)}</span>
+              </span>
+              <span className="text-right">
+                <span className="block font-num text-lg leading-none text-ink">~{usd(e.cents)}</span>
+                <span className={`mt-1 flex items-center justify-end gap-1 text-[11px] font-semibold ${VERDICT[e.verdict].cls}`}><span className={`h-1.5 w-1.5 rounded-full ${VERDICT[e.verdict].dot}`} />{VERDICT[e.verdict].label}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+        {result?.actual && (
+          <p className="mt-3 border-t border-line pt-3 text-xs text-muted">
+            <b className="text-ink">{result.title}</b>: planned {usd(result.plannedCents)}, really {usd(result.actual.cents)}.{" "}
+            <span className="font-semibold text-brand">{result.diffCents! < 0 ? `${usd(-result.diffCents!)} under` : "On plan"}</span>
           </p>
-          <ul className="mt-3 grid grid-cols-3 gap-1.5 text-center">
-            {groups.map((g) => (
-              <li key={g.k} className="rounded-xl bg-surface-2/60 px-1 py-2">
-                <span className={`mx-auto mb-1 block h-1.5 w-6 rounded-full ${g.cls}`} />
-                <span className="block text-[11px] text-muted">{g.k}</span>
-                <span className="block text-sm font-bold tabular text-ink">{usd(g.c)}</span>
-              </li>
-            ))}
-          </ul>
-        </Frame>
-      </Step>
+        )}
+      </Chapter>
 
-      <li className="reveal flex flex-col items-center gap-3 py-10 text-center">
-        <p className="font-display text-2xl text-display sm:text-3xl">See it with your own eyes.</p>
-        <Link href="/demo" className="btn btn-primary px-6">Try the demo →</Link>
-        <p className="text-xs text-faint">Sample money, nothing to connect. Takes a minute.</p>
+      <Chapter
+        n="02"
+        flip
+        title="It knows a trip from a habit."
+        body={
+          <>
+            <p>Smart help reads your month the way a friend would. The Austin weekend was a one-off. The Tuesday lunches are a habit.</p>
+            <p>One-offs stay out of your normal, so a single trip never throws off next month. What&apos;s left is a clear read on the life you actually live.</p>
+          </>
+        }
+      >
+        <Label>Not your usual</Label>
+        <div className="mt-3 flex items-center gap-3">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-info/15 text-info"><Plane size={17} /></span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[15px] font-semibold text-ink">Austin trip</span>
+            <span className="block text-xs text-faint">7 charges over 4 days</span>
+          </span>
+          <span className="text-right">
+            <span className="block font-num text-lg leading-none text-ink">$684</span>
+            <span className="mt-1 block text-[11px] font-semibold text-brand">Kept out ✓</span>
+          </span>
+        </div>
+
+        {d.habits.length > 0 && (
+          <>
+            <div className="mt-6"><Label>Your usual, next 7 days</Label></div>
+            <ul className="mt-2 divide-y divide-line">
+              {d.habits.slice(0, 3).map((h) => (
+                <li key={h.category} className="flex items-center gap-3 py-2.5">
+                  <Glyph name={h.category} size="xs" />
+                  <span className="flex-1 text-sm text-ink">{h.category}</span>
+                  <span className="text-xs text-faint">{h.perWeek < 1 ? "now and then" : `${Math.round(h.perWeek)}× a week`}</span>
+                  <span className="w-14 text-right font-num text-[15px] text-ink">~{usd(h.expectedCents)}</span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+
+        {insight && (
+          <p className="mt-5 flex gap-2 rounded-2xl bg-surface-2/70 px-3.5 py-3 text-sm leading-snug text-ink">
+            <Sparkles size={15} className="mt-0.5 shrink-0 text-brand" />
+            <span><b>{insight.title}</b> <span className="text-muted">{insight.stat}</span></span>
+          </p>
+        )}
+      </Chapter>
+
+      <Chapter
+        n="03"
+        title="One calm number, every morning."
+        body={
+          <>
+            <p>Bills, plans, savings and your everyday habits, all counted. What&apos;s left is today&apos;s limit. No categories to babysit.</p>
+            {tradeoff && <p>And when something doesn&apos;t fit, you get options, not a lecture, with the effect of each before you choose.</p>}
+          </>
+        }
+      >
+        <Label>Today&apos;s limit</Label>
+        <p className="mt-2 font-num text-7xl leading-none text-display sm:text-8xl">{usd(d.hero.safeTodayCents)}</p>
+        <p className="mt-3 text-sm text-muted">Every bill, plan and savings move is already covered.</p>
+        <div className="mt-7 flex h-2 overflow-hidden rounded-full bg-surface-3">
+          <span className="bg-out" style={{ width: `${(life.billsCents / lifeTotal) * 100}%` }} />
+          <span className="bg-info" style={{ width: `${(life.plansCents / lifeTotal) * 100}%` }} />
+          <span className="bg-brand" style={{ width: `${(life.everydayCents / lifeTotal) * 100}%` }} />
+          <span className="bg-warn" style={{ width: `${(life.setAsideCents / lifeTotal) * 100}%` }} />
+        </div>
+        <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-muted">
+          <span><span className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-out" />Bills</span>
+          <span><span className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-info" />Plans</span>
+          <span><span className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-brand" />Everyday, predicted</span>
+          <span><span className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-warn" />Set aside</span>
+        </p>
+      </Chapter>
+
+      <li className="reveal flex flex-col items-center gap-4 pb-8 pt-10 text-center sm:pt-16">
+        <p className="font-display text-3xl text-display sm:text-4xl">See it with your own eyes.</p>
+        <Link href="/demo" className="btn btn-primary px-7 text-base">Try the demo →</Link>
+        <p className="text-sm text-faint">Sample money, nothing to connect. Takes a minute.</p>
       </li>
     </ol>
   );

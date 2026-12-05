@@ -439,3 +439,22 @@ dialog .rounded-xl.border:not(.input):not([class*="border-dashed"]):not([class*=
 dialog .border.border-line:not(.input):not(input):not(select):not(textarea):not([class*="bg-"]) {
   background-color: color-mix(in srgb, var(--color-surface-2) 60%, transparent);
 }
+
+/* A soft, lit backdrop for one picture of the app on the landing page. */
+.stage {
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgb(255 255 255 / 0.55), transparent 60%),
+    linear-gradient(160deg, var(--color-surface-3), var(--color-surface-2));
+}
+:root[data-theme="dark"] .stage {
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgb(127 211 154 / 0.10), transparent 60%),
+    linear-gradient(160deg, var(--color-surface-3), var(--color-surface-2));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .stage {
+    background:
+      radial-gradient(120% 80% at 50% 0%, rgb(127 211 154 / 0.10), transparent 60%),
+      linear-gradient(160deg, var(--color-surface-3), var(--color-surface-2));
+  }
+}
