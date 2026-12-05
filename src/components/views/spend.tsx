@@ -234,7 +234,7 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
           const past = mode === "past";
           return (<BudgetEditsProvider lines={lines} month={{ income: incomeTotal, planned: billsTotal + saveTotal + everydayTotal }}>
             {!part && (<Slide from="auto"><div key={key} className="month-fade grid grid-cols-[minmax(0,1fr)] gap-6">
-              <BudgetHero setupHref={href("income", key)} out={billsDone + saveDone + spentTotal} month={monthTitle(selStart)} nav={navFor(null)} mode={mode} income={incomeTotal} bills={billsTotal} save={saveTotal} everyday={everydayTotal} today={dash && isNow ? { cents: dash.plan.todayCap.capCents, href: base } : undefined} />
+              <BudgetHero setupHref={href("income", key)} out={billsDone + saveDone + spentTotal} month={monthTitle(selStart)} nav={navFor(null)} mode={mode} income={incomeTotal} bills={billsTotal} save={saveTotal} everyday={everydayTotal} today={dash && isNow ? { cents: dash.plan.todayCap.capCents, href: base } : undefined} monthStart={selStart} savings={accounts.filter((a) => a.kind === "savings" && !a.archived).map((a) => ({ id: a.id, name: a.name }))} />
               {budgetSmart?.smart?.headline && (
                 <p className="flex gap-2.5 rounded-2xl bg-brand/[0.07] px-4 py-3.5 text-[15px] leading-snug text-ink">
                   <Sparkles size={16} aria-label="From smart help" className="mt-0.5 shrink-0 text-brand" />

@@ -14,7 +14,7 @@ import { parseDollars } from "@/lib/money";
 import { disconnectAllBanks } from "@/lib/plaid/sync";
 import { normalizeTitle } from "@/lib/calendar/estimate";
 import { syncSource } from "@/lib/calendar/sync";
-import { todayInZone } from "@/lib/dates";
+import { endOfMonth, startOfMonth, todayInZone } from "@/lib/dates";
 import { parseImport, MAX_IMPORT_BYTES } from "@/lib/data/import-export";
 import {
   accountSchema,
@@ -1392,4 +1392,28 @@ export async function bulkTransactions(ids: string[], action: "category" | "excl
   }
   revalidatePath("/app", "layout");
   return { ok: true, count: list.length };
+}
+
+/**
+ * Budget: "save what's left". Plans one move from checking to a savings account on the month's last
+ * day, so the money isn't left for everyday spending: the forecast and daily limits count it like any
+ * other savings move. Saying it again for the same month changes the amount instead of adding another.
+ */
+export async function saveTheRest(month: string, cents: number, toAccountId: string): Promise<{ ok: boolean; error?: string }> {
+  const { supabase } = await session();
+  if (!/^\d{4}-\d{2}-01$/.test(month) || !Number.isInteger(cents) || cents <= 0 || cents > 100_000_000 || !/^[0-9a-f-]{36}$/i.test(toAccountId)) return { ok: false, error: "Couldn't plan that." };
+  const { today } = await userToday(supabase);
+  if (month < startOfMonth(today)) return { ok: false, error: "That month is over." };
+  const { data: accts } = await supabase.from("accounts").select("id, kind, is_spendable, archived");
+  const to = accts?.find((a) => a.id === toAccountId && a.kind === "savings" && !a.archived);
+  const from = accts?.find((a) => a.is_spendable && a.kind === "checking" && !a.archived);
+  if (!to || !from) return { ok: false, error: "Couldn't find the accounts for that." };
+  const name = `Save what's left · ${new Date(`${month}T12:00:00Z`).toLocaleString("en-US", { month: "long", timeZone: "UTC" })}`;
+  const date = endOfMonth(month);
+  const row = { name, kind: "savings_transfer", amount_cents: cents, account_id: from.id, to_account_id: to.id, category: "Savings", frequency: "once", start_date: date, end_date: null, day_of_month: null, second_day_of_month: null, weekend_adjust: "none", is_estimate: false };
+  const { data: has } = await supabase.from("recurring_rules").select("id").eq("name", name).eq("start_date", date).maybeSingle();
+  const { error } = has ? await supabase.from("recurring_rules").update(row).eq("id", has.id) : await supabase.from("recurring_rules").insert(row);
+  if (error) return { ok: false, error: "Couldn't plan that. Try again." };
+  revalidatePath("/app", "layout");
+  return { ok: true };
 }

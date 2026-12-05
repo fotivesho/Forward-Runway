@@ -62,13 +62,13 @@ export function RecurringTiles({ tiles, accounts, today, layout = "tiles", edit 
                     <span className={`block truncate font-semibold text-ink ${edit ? "text-[16px]" : "text-sm"}`}>{r.name}</span>
                     {edit ? (
                       <span className="block truncate text-[13px] text-faint">
-                        {r.active === false ? "Paused" : notThisMonth ? `Next ${next ? formatShort(next) : "—"}` : month?.paid ? <span className="text-brand">✓ {isIncome ? "In" : "Paid"}</span> : month?.due ? `Due ${formatShort(month.due)}` : next ? `Next ${formatShort(next)}` : describeSchedule(r.schedule)}
+                        {r.active === false ? "Paused" : notThisMonth ? `Next ${next ? formatShort(next) : "—"}` : month?.paid ? <span className="text-brand">✓ {isIncome ? "In" : "Paid"}</span> : month?.due ? `${isIncome ? "Expected" : "Due"} ${formatShort(month.due)}` : next ? `Next ${formatShort(next)}` : describeSchedule(r.schedule)}
                         {!isIncome && (month?.count ?? 0) > 1 && <> · {month!.count}×</>}
                         {month?.changed && <span className="text-warn"> · changed</span>}
                       </span>
                     ) : (
                     <span className="block truncate text-xs text-faint">
-                      {r.active === false ? "Paused" : notThisMonth ? `Not this month · next ${next ? formatShort(next) : "—"}` : month?.paid ? <span className="text-brand">✓ {isIncome ? "In" : "Paid"} this month</span> : month?.due ? `Due ${formatShort(month.due)}` : next ? `Next ${formatShort(next)}` : describeSchedule(r.schedule)}
+                      {r.active === false ? "Paused" : notThisMonth ? `Not this month · next ${next ? formatShort(next) : "—"}` : month?.paid ? <span className="text-brand">✓ {isIncome ? "In" : "Paid"} this month</span> : month?.due ? `${isIncome ? "Expected" : "Due"} ${formatShort(month.due)}` : next ? `Next ${formatShort(next)}` : describeSchedule(r.schedule)}
                       {month?.changed && <span className="text-warn"> · changed this month</span>}
                       {edit && !isIncome && (month?.count ?? 0) > 1 && <> · {month!.count} × this</>}
                       {r.isEstimate && " · estimate"}

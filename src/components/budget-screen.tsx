@@ -7,9 +7,9 @@ import type { EventView } from "@/lib/view/dashboard";
 import { PlanEditRow } from "./calendar-forms";
 import { markBack } from "./slide";
 import { DemoCtx } from "./form";
-import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
+import { ChevronLeft, ChevronRight, PiggyBank, Plus } from "lucide-react";
 import { formatShort } from "@/lib/dates";
-import { setCategoryBudget, setRuleAmount } from "@/app/app/actions";
+import { saveTheRest, setCategoryBudget, setRuleAmount } from "@/app/app/actions";
 import type { CategoryItem, SpendingReport } from "@/lib/view/budget";
 import { GROUPS } from "@/lib/view/budget";
 import { Glyph } from "@/components/icon";
@@ -66,7 +66,94 @@ const Bar = ({ pct, tone = "brand" }: { pct: number; tone?: "brand" | "danger" }
   </div>
 );
 
-/** Budget's hero: whether every dollar has a job, one bar, and today's limit. */
+/** One ring for the month: where the income goes (bills, savings, everyday) and what has no job yet. */
+function MonthRing({ income, bills, save, everyday }: { income: number; bills: number; save: number; everyday: number }) {
+  const R = 88;
+  const C = 2 * Math.PI * R;
+  const total = Math.max(income, bills + save + everyday, 1);
+  const parts = [
+    { v: bills, cls: "text-info" },
+    { v: save, cls: "text-warn" },
+    { v: everyday, cls: "text-brand" },
+  ];
+  const GAP = 6;
+  const segs = parts.map((p, i) => ({ ...p, i, at: parts.slice(0, i).reduce((t, q) => t + (q.v / total) * C, 0), len: (p.v / total) * C }));
+  return (
+    <svg viewBox="0 0 200 200" className="absolute inset-0 h-full w-full -rotate-90" aria-hidden>
+      <circle cx="100" cy="100" r={R} fill="none" strokeWidth="10" className="stroke-surface-2" />
+      {segs.filter((p) => p.len > GAP).map((p) => (
+        <circle key={p.i} cx="100" cy="100" r={R} fill="none" strokeWidth="10" strokeLinecap="round" stroke="currentColor"
+          className={p.cls} strokeDasharray={`${p.len - GAP} ${C}`} strokeDashoffset={-p.at} />
+      ))}
+    </svg>
+  );
+}
+
+const endOfMonthIso = (m: string) => {
+  const d = new Date(`${m}T12:00:00Z`);
+  return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0, 12)).toISOString().slice(0, 10);
+};
+
+/** "Save what's left": move the unplanned money to savings at month end, so it isn't spent by default. */
+function SaveTheRest({ cents, month, accounts }: { cents: number; month: string; accounts: Array<{ id: string; name: string }> }) {
+  const router = useRouter();
+  const demo = useContext(DemoCtx);
+  const [open, setOpen] = useState(false);
+  const [amount, setAmount] = useState(Math.round(cents / 100));
+  const [to, setTo] = useState(accounts[0]?.id ?? "");
+  const [msg, setMsg] = useState<string | null>(null);
+  const [busy, start] = useTransition();
+  const monthName = new Date(`${month}T12:00:00Z`).toLocaleString("en-US", { month: "long", timeZone: "UTC" });
+  const go = () =>
+    start(async () => {
+      if (demo) {
+        setMsg("In your own account, this plans the move and your limits adjust.");
+        return;
+      }
+      const r = await saveTheRest(month, Math.round(amount * 100), to);
+      if (!r.ok) {
+        setMsg(r.error ?? "Couldn't plan that.");
+        return;
+      }
+      setOpen(false);
+      router.refresh();
+    });
+  return (
+    <>
+      <button type="button" onClick={() => { setAmount(Math.round(cents / 100)); setMsg(null); setOpen(true); }} className="press mt-4 inline-flex items-center gap-1.5 rounded-full bg-brand px-4 py-2 text-sm font-semibold text-brand-ink">
+        <PiggyBank size={16} aria-hidden /> Save it
+      </button>
+      <Modal open={open} onClose={() => setOpen(false)} title="Save what's left" subtitle={`Instead of leaving it for everyday spending, set it aside at the end of ${monthName}.`}>
+        {accounts.length === 0 ? (
+          <p className="text-sm text-muted">Add a savings account on Accounts first, then come back to send money there.</p>
+        ) : (
+          <div className="space-y-4">
+            <label className="block">
+              <span className="text-sm font-semibold text-ink">How much</span>
+              <span className="mt-1 flex items-center rounded-2xl border border-line bg-field px-4 py-3 focus-within:border-brand">
+                <span className="font-num text-2xl text-muted">$</span>
+                <input inputMode="numeric" value={amount || ""} onChange={(e) => setAmount(Math.max(0, Number(e.target.value.replace(/[^\d]/g, "")) || 0))} className="w-full bg-transparent font-num text-2xl text-ink outline-none" aria-label="Amount to save" />
+              </span>
+            </label>
+            <div>
+              <span className="text-sm font-semibold text-ink">Into</span>
+              <div className="mt-1.5 flex flex-wrap gap-2">
+                {accounts.map((a) => (
+                  <button key={a.id} type="button" onClick={() => setTo(a.id)} className={`rounded-full px-3.5 py-2 text-sm font-semibold transition ${to === a.id ? "bg-brand text-brand-ink" : "bg-surface-2 text-ink"}`}>{a.name}</button>
+                ))}
+              </div>
+            </div>
+            <p className="text-sm text-muted">We&apos;ll plan the move for {formatShort(endOfMonthIso(month))}. Your daily limits shrink a little so the money is there, and it shows under Savings &amp; debt.</p>
+            {msg && <p role="status" className="text-sm text-warn">{msg}</p>}
+            <button type="button" disabled={busy || amount <= 0 || !to} onClick={go} className="btn btn-primary w-full justify-center">{busy ? "Planning…" : `Save $${amount.toLocaleString("en-US")}`}</button>
+          </div>
+        )}
+      </Modal>
+    </>
+  );
+}
+
+/** Budget's hero: whether every dollar has a job, one ring, and today's limit. */
 export function BudgetHero({
   month,
   nav,
@@ -78,6 +165,8 @@ export function BudgetHero({
   today,
   out = 0,
   setupHref,
+  monthStart,
+  savings = [],
 }: {
   /** No income yet: where adding a paycheck happens. */
   setupHref?: string;
@@ -91,10 +180,18 @@ export function BudgetHero({
   everyday: number;
   mode: "now" | "past" | "plan";
   today?: { cents: number; href: string };
+  /** The month shown (YYYY-MM-01), for "save what's left". */
+  monthStart?: string;
+  /** Savings accounts that can take what's left. */
+  savings?: Array<{ id: string; name: string }>;
 }) {
-  const planned = bills + useSectionShift("bills") + save + useSectionShift("save") + everyday + useSectionShift("everyday");
+  const b = bills + useSectionShift("bills");
+  const sv = save + useSectionShift("save");
+  const ev = everyday + useSectionShift("everyday");
+  const planned = b + sv + ev;
   const left = income - planned;
   const balanced = Math.abs(left) < 500;
+  const over = left < 0 && !balanced;
   if (income === 0 && mode !== "past") {
     return (
       <section aria-label="This month" className="pt-1">
@@ -106,30 +203,39 @@ export function BudgetHero({
       </section>
     );
   }
+  const legend = [
+    { k: "Bills", v: b, dot: "bg-info" },
+    { k: "Savings", v: sv, dot: "bg-warn" },
+    { k: "Everyday", v: ev, dot: "bg-brand" },
+  ];
   return (
     <section aria-label="This month" className="pt-1">
       <MonthBar label={month} nav={nav} />
-      <div className="mt-4 text-center">
-        <p className={`font-display text-[54px] leading-none ${left < 0 && !balanced ? "text-danger" : "text-display"}`}>
-          {balanced ? "Balanced" : <Money cents={Math.abs(left)} whole />}
-        </p>
-        <p className="mt-2 text-[15px] text-muted">
-          {balanced ? "Every dollar has a job" : left > 0 ? (mode === "past" ? "left over" : "not planned yet") : "over your income"}
-        </p>
+      <div className="relative mx-auto mt-5 aspect-square w-[min(78vw,290px)]">
+        <MonthRing income={income} bills={b} save={sv} everyday={ev} />
+        <div className="absolute inset-0 flex flex-col items-center justify-center px-10 text-center">
+          <p className={`font-display text-[44px] leading-none ${over ? "text-danger" : "text-display"}`}>
+            {balanced ? "Balanced" : <Money cents={Math.abs(left)} whole />}
+          </p>
+          <p className="mt-2 text-[14px] leading-snug text-muted">
+            {balanced ? "Every dollar has a job" : left > 0 ? (mode === "past" ? "left over" : "free, with no job yet") : "over your income"}
+          </p>
+          <p className="mt-1 text-[12px] text-faint">of <Money cents={income} whole /> {mode === "past" ? "that came in" : "coming in"}</p>
+        </div>
       </div>
-      <div className="mx-1 mt-5 flex h-1.5 overflow-hidden rounded-full bg-surface-2" aria-hidden>
-        {mode === "now" ? (
-          <>
-            <span className={left < 0 && !balanced ? "bg-danger" : "bg-brand"} style={{ width: `${(Math.min(out, planned) / Math.max(income, planned, 1)) * 100}%` }} />
-            <span className={left < 0 && !balanced ? "bg-danger/35" : "bg-brand/35"} style={{ width: `${(Math.max(0, planned - out) / Math.max(income, planned, 1)) * 100}%` }} />
-          </>
-        ) : (
-          <span className={left < 0 && !balanced ? "bg-danger" : "bg-brand"} style={{ width: `${(planned / Math.max(income, planned, 1)) * 100}%` }} />
-        )}
-      </div>
-      <p className="mt-2.5 text-center text-[13px] text-faint">
-        {mode === "now" && <><Money cents={out} whole className="font-semibold text-ink" /> out so far · </>}
-        <Money cents={planned} whole className="font-semibold text-ink" /> planned · <Money cents={income} whole className="font-semibold text-ink" /> {mode === "past" ? "came in" : "coming in"}
+      {left > 0 && !balanced && mode !== "past" && monthStart && (
+        <div className="text-center"><SaveTheRest cents={left} month={monthStart} accounts={savings} /></div>
+      )}
+      <ul className="mx-auto mt-6 grid max-w-md grid-cols-3 gap-2 text-center">
+        {legend.map((l) => (
+          <li key={l.k}>
+            <span className="flex items-center justify-center gap-1.5 text-[12px] text-muted"><span className={`h-2 w-2 rounded-full ${l.dot}`} />{l.k}</span>
+            <Money cents={l.v} whole className="mt-0.5 block font-num text-[19px] text-ink" />
+          </li>
+        ))}
+      </ul>
+      <p className="mt-4 text-center text-[13px] text-faint">
+        {mode === "now" && <><Money cents={out} whole className="font-semibold text-ink" /> gone out so far this month</>}
         {today && (
           <Link href={today.href} className="mt-1 block font-semibold text-brand">Today&apos;s limit <Money cents={today.cents} whole /> ›</Link>
         )}
@@ -454,7 +560,7 @@ export function MonthLeft({ name, past = false, className = "" }: { name: string
   return (
     <p className={`text-[13px] ${over ? "bg-danger/10 text-danger" : "bg-brand/10 text-brand"} ${className}`} aria-live="polite">
       <span className="text-muted">{name}: </span>
-      {balanced ? <b className="font-semibold">✓ Balanced</b> : <><b className="font-semibold"><Money cents={Math.abs(left)} whole /></b> {over ? "over your income" : past ? "left over" : "not planned yet"}</>}
+      {balanced ? <b className="font-semibold">✓ Balanced</b> : <><b className="font-semibold"><Money cents={Math.abs(left)} whole /></b> {over ? "over your income" : past ? "left over" : "with no job yet"}</>}
     </p>
   );
 }
