@@ -25,6 +25,7 @@ import { demoSnapshot } from "../data/demo";
 import { toEngineInput, type Snapshot } from "../data/snapshot";
 import { predict, spendModel } from "../view/patterns";
 import { realLine } from "../view/real-line";
+import { budgetMonth } from "../view/budget-month";
 
 const DIR = join(process.cwd(), "ios/RunwayKit/Tests/RunwayKitTests/Fixtures");
 const UPDATE = process.env.UPDATE_IOS_FIXTURES === "1";
@@ -406,6 +407,32 @@ describe("iOS golden fixtures", () => {
       input.accounts.filter((a) => a.kind === "credit_card").map((a) => ({ name, accountId: a.id, expected: cardRoomFor(input, a.id) })),
     );
     sync("afford.json", { inputs, cases, rooms });
+  });
+
+  test("budget month", () => {
+    // Budget as the app has it: no calendar plans or saved preferences yet, only the budgets you set.
+    const cases: Array<{ today: string; month: string; own: Record<string, number> }> = [
+      { today: "2026-12-05", month: "2026-12-01", own: {} },
+      { today: "2026-12-05", month: "2026-12-01", own: { Dining: 50_000, Pets: 2_500 } },
+      { today: "2026-12-05", month: "2026-11-01", own: {} },
+      { today: "2026-12-05", month: "2027-01-01", own: { Groceries: 60_000 } },
+      { today: "2026-12-20", month: "2026-12-01", own: {} },
+      { today: "2027-02-26", month: "2027-02-01", own: {} },
+    ];
+    sync(
+      "budget-month.json",
+      cases.map(({ today, month, own }) => {
+        const demo = demoSnapshot(today, `${today}T15:00:00.000Z`);
+        const snap: Snapshot = {
+          ...demo,
+          calendarEvents: [],
+          corrections: [],
+          categorySettings: Object.entries(own).map(([name, cents]) => ({ name, group: "wants" as const, monthlyBudgetCents: cents })),
+        };
+        const input = JSON.parse(JSON.stringify({ ...toEngineInput(snap, today), plans: undefined, everydayPay: undefined })) as EngineInput;
+        return { today, month, ownBudgets: own, input: { ...input, accounts: input.accounts.map(({ balanceUpdatedAt: _, ...a }) => a) }, expected: budgetMonth(snap, today, month) };
+      }),
+    );
   });
 
   test("demo household", () => {

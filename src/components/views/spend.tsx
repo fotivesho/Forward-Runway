@@ -26,6 +26,7 @@ import type { HistBar } from "@/lib/view/history";
 import type { FlowItem } from "@/lib/view/spend";
 import { BudgetView } from "@/components/budget-view";
 import { buildBudget, categoryItems, spendingReport } from "@/lib/view/budget";
+import { budgetMonth, type MonthLine } from "@/lib/view/budget-month";
 import { buildDashboard } from "@/lib/view/dashboard";
 import { deleteTransfer } from "@/app/app/actions";
 import { looksLike } from "@/lib/data/match";
@@ -223,11 +224,9 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
               {dash ? <PlanProvider value={{ snapshot, today, nextPayday: dash.nextPayday, events: dash.planned, calendarIncomplete: dash.coverage.incomplete }}>{node}</PlanProvider> : node}
             </TxnDrillProvider>
           );
-          // Each bill or savings move this month, for its section on Budget: unpaid first, by date.
-          const itemsOf = (tiles: RuleTile[], others: FlowItem[]) => [
-            ...tiles.filter((t) => (t.month?.count ?? 0) > 0).map((t) => ({ key: t.rule.id, label: t.rule.name, cents: t.month!.cents, date: t.month!.due, done: t.month!.paid, icon: t.rule.category ?? "bill" })),
-            ...others.map((i) => ({ key: i.key, label: i.label.replace(/ \(planned\)$/, ""), cents: i.cents, date: i.date, done: i.when === "done", icon: i.category ?? "bill" })),
-          ].sort((x, y) => Number(x.done) - Number(y.done) || (x.date ?? "").localeCompare(y.date ?? ""));
+          // Bills and savings line by line (the same math the iPhone app ports).
+          const bm = budgetMonth(snapshot, today, selStart, plans);
+          const linesFor = (lines: MonthLine[]) => lines.map((l) => ({ key: l.key, label: l.label, cents: l.cents, date: l.date, done: l.done, icon: l.category ?? "bill" }));
           const dotsOf = (list: FlowItem[]) => list.map((i) => ({ date: i.date, cents: i.cents, label: i.label.replace(/ \(planned\)$/, ""), done: i.when === "done" }));
           const stage = { start: selStart, end: selEnd, today, monthName, past: mode === "past" };
           const plannedEveryday = shown.reduce((t, r) => t + r.planned.reduce((u, x) => u + x.cents, 0), 0);
@@ -245,8 +244,8 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
               {budgetSmart && !budgetSmart.saved && <SmartNoteLoader kind="budget" />}
               {sheetCtx(<BudgetList
                 fixed={[
-                  ...(billsTotal > 0 || billTiles.length ? [{ key: "bills" as const, name: "Bills", href: href("bills", key), cents: billsTotal, done: billsDone, items: itemsOf(billTiles, otherBills) }] : []),
-                  ...((saveTiles.length > 0 || saveFlow.length > 0) ? [{ key: "save" as const, name: "Savings & debt", href: href("save", key), cents: saveTotal, done: saveDone, items: itemsOf(saveTiles, savePlans.filter((i) => !snapshot.rules.some((r) => byRule(r, [i]).length))) }] : []),
+                  ...(billsTotal > 0 || billTiles.length ? [{ key: "bills" as const, name: "Bills", href: href("bills", key), cents: billsTotal, done: billsDone, items: linesFor(bm.bills.lines) }] : []),
+                  ...((saveTiles.length > 0 || saveFlow.length > 0) ? [{ key: "save" as const, name: "Savings & debt", href: href("save", key), cents: saveTotal, done: saveDone, items: linesFor(bm.save.lines) }] : []),
                 ]}
                 rows={shown} pace={mode === "now" ? dayFrac : undefined} mode={mode} monthKey={edit.month} monthName={monthName} history={report} items={catItems} plans={planViews} income={incomeTotal} />)}
               <FoundRow suggestions={suggestions} accounts={accounts} today={today} />

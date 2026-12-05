@@ -1,0 +1,150 @@
+/**
+ * One month of Budget, as the Budget tab shows it: what's coming in, every bill and savings move
+ * (done or still due), every everyday category with what's spent, what's already planned inside it
+ * and what's truly free, and the month's totals (gone, still planned, free).
+ *
+ * Pure and deterministic. The iPhone app ports this line for line (ios/RunwayKit Budget.swift) and is
+ * checked against fixtures written from it (src/lib/engine/ios-golden.test.ts).
+ */
+import { endOfMonth, startOfMonth, type ISODate } from "../dates";
+import type { Cents } from "../money";
+import type { RecurringRule } from "../engine";
+import type { Snapshot } from "../data/snapshot";
+import { looksLike } from "../data/match";
+import { buildBudget } from "./budget";
+import { flowItems, type FlowItem } from "./spend";
+
+/** A bill or savings move this month: one line per repeating item (all its dates together), or a one-off. */
+export interface MonthLine {
+  key: string;
+  label: string;
+  cents: Cents;
+  /** The next date still due (null once it's all done). */
+  date: ISODate | null;
+  done: boolean;
+  /** What's already gone out of it. */
+  doneCents: Cents;
+  category: string | null;
+  /** Set for a repeating item. */
+  ruleId?: string;
+}
+
+/** An everyday category this month. */
+export interface MonthCategory {
+  category: string;
+  budgetCents: Cents;
+  spentCents: Cents;
+  /** Plans still ahead inside it (calendar plans, planned one-offs, repeating everyday buys). */
+  planned: Array<{ key: string; label: string; cents: Cents; date: ISODate }>;
+}
+
+export interface BudgetMonth {
+  start: ISODate;
+  end: ISODate;
+  /** The month you're in, one that's over, or one ahead. */
+  mode: "now" | "past" | "plan";
+  /** How far through the month today is (0–1): 1 for a past month, 0 for one ahead. */
+  pace: number;
+  income: { cents: Cents; done: Cents };
+  bills: { cents: Cents; done: Cents; lines: MonthLine[] };
+  save: { cents: Cents; done: Cents; lines: MonthLine[] };
+  everyday: { cents: Cents; spent: Cents; planned: Cents; categories: MonthCategory[] };
+  /** Bills + savings + everyday. */
+  plannedCents: Cents;
+  /** What's already gone out: bills paid, savings moved, everyday spent (0 for a month ahead). */
+  goneCents: Cents;
+  /** Income minus everything planned (negative: more planned than coming in). */
+  freeCents: Cents;
+}
+
+const PLAN_BILL = new Set(["Housing", "Utilities", "Insurance", "Subscriptions", "Fees"]);
+const PLAN_SAVE = new Set(["Savings", "Debt"]);
+const BILL_KINDS: RecurringRule["kind"][] = ["bill", "subscription"];
+const SAVE_KINDS: RecurringRule["kind"][] = ["loan_payment", "savings_transfer"];
+
+export function budgetMonth(
+  s: Snapshot,
+  today: ISODate,
+  month: ISODate,
+  plans: Array<{ id: string; title: string; date: ISODate; cents: Cents; category?: string | null }> = [],
+): BudgetMonth {
+  const start = startOfMonth(month);
+  const end = endOfMonth(start);
+  const now = startOfMonth(today);
+  const mode: BudgetMonth["mode"] = start > now ? "plan" : start === now ? "now" : "past";
+  const flow = flowItems(s, today, { label: "", start, end, current: mode === "now" }, plans);
+  // Another month's budget is built as of that month (a month ahead: from your habits and what's scheduled).
+  const plan = buildBudget(s, mode === "now" ? today : mode === "plan" ? start : end, plans);
+
+  // Calendar plans for bills or savings belong with them, not with everyday spending.
+  const planIn = (set: Set<string>) => (i: FlowItem) => i.kind === "plan" && !!i.category && set.has(i.category) && (i.key.startsWith("p-") || i.key.startsWith("plan"));
+  const billPlans = flow.out.filter(planIn(PLAN_BILL));
+  const savePlans = flow.out.filter(planIn(PLAN_SAVE));
+  const billFlow = [...flow.out.filter((i) => i.kind === "bill"), ...billPlans];
+  const saveFlow = [...flow.out.filter((i) => i.kind === "savings"), ...savePlans];
+
+  // A repeating item's dates this month, and real charges that look like it.
+  const byRule = (r: RecurringRule, list: FlowItem[]) =>
+    list.filter((i) => i.key.startsWith(`r-${r.id}-`) || (!!i.txnId && looksLike(r, s.transactions.find((t) => t.id === i.txnId)!)));
+  const linesOf = (kinds: RecurringRule["kind"][], list: FlowItem[]): MonthLine[] => {
+    const claimed = new Set<string>();
+    const lines: MonthLine[] = [];
+    for (const r of s.rules) {
+      if (!kinds.includes(r.kind)) continue;
+      const mine = byRule(r, list);
+      if (!mine.length) continue;
+      for (const i of mine) claimed.add(i.key);
+      const coming = mine.filter((i) => i.when === "coming").map((i) => i.date).sort();
+      lines.push({
+        key: r.id, ruleId: r.id, label: r.name, category: r.category ?? null,
+        cents: mine.reduce((t, i) => t + i.cents, 0),
+        doneCents: mine.filter((i) => i.when === "done").reduce((t, i) => t + i.cents, 0),
+        date: coming[0] ?? null, done: coming.length === 0,
+      });
+    }
+    for (const i of list) {
+      if (claimed.has(i.key) || s.rules.some((r) => byRule(r, [i]).length > 0)) continue;
+      lines.push({ key: i.key, label: i.label.replace(/ \(planned\)$/, ""), category: i.category, cents: i.cents, doneCents: i.when === "done" ? i.cents : 0, date: i.when === "done" ? null : i.date, done: i.when === "done" });
+    }
+    // Still due first, by date; then what's done.
+    return lines.sort((x, y) => Number(x.done) - Number(y.done) || (x.date ?? "").localeCompare(y.date ?? "") || x.label.localeCompare(y.label));
+  };
+
+  // Everyday: each category with its budget, what's spent, and the plans still ahead inside it.
+  // Plans with no category (or one with no budget row) sit in Other.
+  const ahead = mode === "past" ? [] : flow.out.filter((i) => i.kind === "plan" && i.when === "coming" && !billPlans.includes(i) && !savePlans.includes(i));
+  const cats = plan.categories.filter((c) => !c.bill && c.group !== "savings");
+  const known = new Set(cats.map((c) => c.category));
+  const plannedIn = (cat: string) =>
+    ahead.filter((i) => (i.category && known.has(i.category) ? i.category : "Other") === cat).map((i) => ({ key: i.key, label: i.label.replace(/ \(planned\)$/, ""), cents: i.cents, date: i.date }));
+  const rows: MonthCategory[] = cats.map((c) => ({ category: c.category, budgetCents: c.budgetCents, spentCents: c.spentCents, planned: plannedIn(c.category) }));
+  if (!known.has("Other") && plannedIn("Other").length) {
+    const pl = plannedIn("Other");
+    rows.push({ category: "Other", budgetCents: pl.reduce((t, x) => t + x.cents, 0), spentCents: 0, planned: pl });
+  }
+  rows.sort((x, y) => y.budgetCents - x.budgetCents);
+  const categories = rows.filter((r) => r.budgetCents > 0 || r.spentCents > 0 || r.planned.length > 0);
+  const plannedOf = (r: MonthCategory) => r.planned.reduce((t, x) => t + x.cents, 0);
+
+  const sum = (list: FlowItem[]) => list.reduce((t, i) => t + i.cents, 0);
+  const doneOf = (list: FlowItem[]) => sum(list.filter((i) => i.when === "done"));
+  const everydayCents = categories.reduce((t, r) => t + Math.max(r.budgetCents, r.spentCents + plannedOf(r)), 0);
+  const spent = categories.reduce((t, r) => t + r.spentCents, 0);
+  const income = { cents: sum(flow.in), done: doneOf(flow.in) };
+  const bills = { cents: sum(billFlow), done: doneOf(billFlow), lines: linesOf(BILL_KINDS, billFlow) };
+  const save = { cents: sum(saveFlow), done: doneOf(saveFlow), lines: linesOf(SAVE_KINDS, saveFlow) };
+  const plannedCents = bills.cents + save.cents + everydayCents;
+  return {
+    start,
+    end,
+    mode,
+    pace: mode === "now" ? Number(today.slice(8)) / Number(end.slice(8)) : mode === "past" ? 1 : 0,
+    income,
+    bills,
+    save,
+    everyday: { cents: everydayCents, spent, planned: categories.reduce((t, r) => t + plannedOf(r), 0), categories },
+    plannedCents,
+    goneCents: mode === "plan" ? 0 : bills.done + save.done + spent,
+    freeCents: income.cents - plannedCents,
+  };
+}
