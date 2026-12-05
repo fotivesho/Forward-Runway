@@ -51,6 +51,7 @@ struct RuleDetail: View {
                         if let picked = h.bars.first(where: { $0.key == selected }), picked.kind == .ahead, let o = picked.occurrence {
                             dateCard(o)
                         }
+                        if !skipped.isEmpty { skippedCard }
                         everyTime(h)
                     }
                     Button(role: .destructive) { confirmingStop = true } label: {
@@ -200,8 +201,10 @@ struct RuleDetail: View {
 
     private func skip(_ o: History.Ref) {
         for r in existing(o) { context.delete(r) }
-        context.insert(OverrideRecord(ruleId: record.id, originalDateISO: o.originalDate.iso, actionRaw: OverrideAction.skip.rawValue))
-        try? context.save()
+        withAnimation(.snappy) {
+            context.insert(OverrideRecord(ruleId: record.id, originalDateISO: o.originalDate.iso, actionRaw: OverrideAction.skip.rawValue))
+            try? context.save()
+        }
         selected = nil
         DispatchQueue.main.async { selected = history?.bars.first { $0.kind == .ahead }?.key }
     }
@@ -219,6 +222,52 @@ struct RuleDetail: View {
     private func reset(_ o: History.Ref) {
         for r in existing(o) { context.delete(r) }
         try? context.save()
+    }
+
+    // MARK: Skipped
+
+    /// Dates you skipped (from a week back on): they drop out of the bars, so they're listed here to undo.
+    private var skipped: [OverrideRecord] {
+        let from = today.adding(days: -7).iso
+        return overrideRows
+            .filter { $0.ruleId == record.id && $0.actionRaw == OverrideAction.skip.rawValue && $0.originalDateISO >= from }
+            .sorted { $0.originalDateISO < $1.originalDateISO }
+    }
+
+    private var skippedCard: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Skipped").font(.footnote.weight(.semibold)).foregroundStyle(.secondary).padding(.horizontal, 4)
+            SurfaceCard {
+                ForEach(Array(skipped.enumerated()), id: \.element.id) { i, o in
+                    HStack(spacing: 10) {
+                        Image(systemName: "forward.end.fill").font(.caption).foregroundStyle(Theme.warn)
+                        Text(Day(iso: o.originalDateISO).map(Format.shortDate) ?? o.originalDateISO)
+                            .font(.subheadline.weight(.semibold))
+                            .strikethrough(color: .secondary)
+                        Text("won't be counted").font(.caption).foregroundStyle(.secondary)
+                        Spacer(minLength: 8)
+                        Button {
+                            withAnimation(.snappy) {
+                                context.delete(o)
+                                try? context.save()
+                            }
+                        } label: {
+                            Label("Undo", systemImage: "arrow.uturn.backward")
+                                .font(.footnote.weight(.semibold))
+                                .padding(.horizontal, 12)
+                                .padding(.vertical, 6)
+                                .background(Theme.brand.opacity(0.15), in: .capsule)
+                                .foregroundStyle(Theme.brand)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 10)
+                    if i < skipped.count - 1 { Divider().overlay(Theme.hairline).padding(.leading, 16) }
+                }
+            }
+        }
+        .transition(.opacity.combined(with: .move(edge: .top)))
     }
 
     // MARK: Every time
