@@ -69,7 +69,24 @@ describe("noticed", () => {
     const now = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 12, 12].map((d) => tx(`2026-12-${String(d).padStart(2, "0")}`, 800, "Cafe", "Cafe stops"));
     const pace = noticed(withTx([...past, ...now]), "2026-12-12", 30).find((i) => i.category === "Cafe stops" && i.kind === "pace");
     expect(pace).toBeTruthy();
-    expect(pace!.detail).toContain("By the 12th you've usually spent about $25");
+    expect(pace!.title).toBe("Cafe stops is ahead of usual");
+    expect(pace!.detail).toContain("Usually it's about $25 by now");
+  });
+
+  it("past the middle of the month, says where a real break is heading", () => {
+    const past = [6, 5, 4, 3, 2, 1].flatMap((k) => [1, 4, 7, 9, 12, 15, 18, 21, 24, 27].map((d) => tx(monthsBack(k, d), 500, "Cafe", "Cafe stops")));
+    const now = Array.from({ length: 16 }, (_, i) => tx(`2026-12-${String(i + 1).padStart(2, "0")}`, 700, "Cafe", "Cafe stops"));
+    const pace = noticed(withTx([...past, ...now]), "2026-12-18", 30).find((i) => i.category === "Cafe stops" && i.kind === "pace");
+    expect(pace!.title).toBe("Cafe stops is heading for a big month");
+    // $112 so far plus a normal rest of the month (3 more at $5), not today's pace stretched out ($217).
+    expect(pace!.stat).toBe("~$127");
+    expect(pace!.bars!.at(-1)!.title).toBe("December, likely");
+  });
+
+  it("stays quiet mid-month when it's within the usual range", () => {
+    const past = [6, 5, 4, 3, 2, 1].flatMap((k) => [1, 4, 7, 9, 12, 15, 18, 21, 24, 27].map((d) => tx(monthsBack(k, d), k === 3 ? 900 : 500, "Cafe", "Cafe stops")));
+    const now = [1, 4, 7, 9, 12, 15, 17].map((d) => tx(`2026-12-${String(d).padStart(2, "0")}`, 800, "Cafe", "Cafe stops"));
+    expect(noticed(withTx([...past, ...now]), "2026-12-18", 30).some((i) => i.category === "Cafe stops" && i.kind === "pace")).toBe(false);
   });
 
   it("notices habits: more often, more each time, and a new regular", () => {

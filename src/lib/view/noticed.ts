@@ -99,7 +99,7 @@ export function noticed(s: Snapshot, today: ISODate, limit = 8): Noticed[] {
       counts.set(cat(t), n);
     }
   }
-  const barsFor = (arr: number[]): HistBar[] => {
+  const barsFor = (arr: number[], projected?: number): HistBar[] => {
     const first = arr.findIndex((v) => v > 0);
     return starts
       .map((st, i) => ({ st, i }))
@@ -107,7 +107,7 @@ export function noticed(s: Snapshot, today: ISODate, limit = 8): Noticed[] {
       .map(({ st, i }) => {
         const mm = parts(st).m - 1;
         return i === 6
-          ? { key: st, label: MON[mm]!, title: `${MONTH[mm]} so far`, cents: Math.max(0, arr[6]!), doneCents: Math.max(0, arr[6]!), kind: "now" as const }
+          ? { key: st, label: MON[mm]!, title: projected ? `${MONTH[mm]}, likely` : `${MONTH[mm]} so far`, cents: Math.max(0, projected ?? arr[6]!), doneCents: Math.max(0, arr[6]!), kind: "now" as const }
           : { key: st, label: MON[mm]!, title: MONTH[mm]!, cents: Math.max(0, arr[i]!), kind: "past" as const };
       });
   };
@@ -158,21 +158,35 @@ export function noticed(s: Snapshot, today: ISODate, limit = 8): Noticed[] {
       });
     }
 
-    // Ahead of usual this month, compared like for like: what you'd spent by this day in past months.
-    // Only for things you buy often, and not because of one big charge.
+    // This month against past months, like for like: what you'd spent by this same day. Only for things
+    // you buy often, never because of one big charge, and only when it's beyond anything in recent months
+    // (a real break from your trend, not a normal swing).
     const usualN = median(fullN);
-    if (full.length >= 3 && usualN >= 5 && d >= 8 && d <= daysInMonth(y, m) - 3) {
-      const usualByNow = median(byNow.get(c)?.slice(first, 6) ?? [0]);
+    const monthEnd = daysInMonth(y, m);
+    if (full.length >= 3 && usualN >= 4 && d >= 8 && d <= monthEnd - 2) {
+      const pastByNow = byNow.get(c)?.slice(first, 6) ?? [0];
+      const usualByNow = median(pastByNow);
+      const highestByNow = Math.max(...pastByNow);
       const nowList = spend.filter((t) => t.direction === "out" && t.date >= thisMonth && cat(t) === c);
       const soFar = byNow.get(c)?.[6] ?? 0;
       const biggest = Math.max(0, ...nowList.map((t) => t.amountCents));
-      if (soFar >= usualByNow * 1.4 && soFar - usualByNow >= 5_000 && nowList.length >= 3 && biggest <= soFar * 0.5) {
+      const breaks = soFar > highestByNow && soFar >= usualByNow * 1.3 && soFar - usualByNow >= 5_000 && nowList.length >= 3 && biggest <= soFar * 0.5;
+      if (breaks) {
+        const usual = median(full);
+        // Past the middle of the month: say where it's heading. What's left is what you usually spend in
+        // the rest of a month (not today's pace stretched out), so one busy week doesn't inflate it.
+        const rest = median(full.map((v, k) => Math.max(0, v - pastByNow[k]!)));
+        const projected = Math.round(soFar + rest);
+        const late = d * 2 >= monthEnd && projected >= usual * 1.25 && projected - usual >= 5_000;
         out.push({
           id: `pace-${c}-${thisMonth}`, kind: "pace", icon: c, tone: "warn", category: c,
-          title: `${c} is ahead of usual`,
-          stat: `+${usd(soFar - usualByNow)}`,
-          detail: `${usd(soFar)} so far this month over ${nowList.length} charges. By the ${ordinal(d)} you've usually spent about ${usd(usualByNow)}.`,
-          impactCents: soFar - usualByNow, bars: barsFor(arr), avgCents: Math.round(median(full)), txnIds: nowList.map((t) => t.id), actions: [], cap: capAt(c, median(full)),
+          title: late ? `${c} is heading for a big month` : `${c} is ahead of usual`,
+          stat: late ? `~${usd(projected)}` : `+${usd(soFar - usualByNow)}`,
+          detail: late
+            ? `${usd(soFar)} by the ${ordinal(d)}, more than any of the last ${full.length} months by this point (usually ${usd(usualByNow)}). If the rest of ${MONTH[m - 1]} goes like a normal month, it ends near ${usd(projected)}, against your usual ${usd(usual)}.`
+            : `${usd(soFar)} so far this month over ${nowList.length} charges, more than any of the last ${full.length} months by the ${ordinal(d)}. Usually it's about ${usd(usualByNow)} by now.`,
+          impactCents: late ? projected - Math.round(usual) : soFar - usualByNow,
+          bars: barsFor(arr, late ? projected : undefined), avgCents: Math.round(usual), txnIds: nowList.map((t) => t.id), actions: [], cap: capAt(c, usual),
         });
       }
     }
@@ -343,6 +357,9 @@ export function noticed(s: Snapshot, today: ISODate, limit = 8): Noticed[] {
   for (const [key, e] of merchants) {
     const usualCount = e.before / 3;
     const nowCents = e.now.reduce((a, t) => a + t.amountCents, 0);
+    // Already told as this category's pace or frequency.
+    const cat0 = e.now[0] ? cat(e.now[0]) : "";
+    if (out.some((n) => n.category === cat0 && (n.kind === "pace" || n.kind === "often"))) continue;
     if (e.now.length >= 4 && e.now.length >= usualCount * 2 && nowCents >= 5_000) {
       out.push({
         id: `spike-${key}-${thisMonth}`, kind: "spike", icon: e.now[0]!.category ?? "spend", tone: "warn", merchant: e.name, category: e.now[0]!.category ?? undefined,
@@ -360,6 +377,9 @@ export function noticed(s: Snapshot, today: ISODate, limit = 8): Noticed[] {
     if (t.amountCents < 500 || seen.has(t.id)) continue;
     const twin = recentOut.find((x) => x.id !== t.id && !seen.has(x.id) && x.amountCents === t.amountCents && cleanName(x.description) === cleanName(t.description) && Math.abs(diffDays(x.date, t.date)) <= 2);
     if (!twin) continue;
+    // A habit at a set price (the same coffee most days) isn't a double charge.
+    const same = spend.filter((x) => x.direction === "out" && x.amountCents === t.amountCents && cleanName(x.description) === cleanName(t.description) && x.date > addDays(today, -90));
+    if (same.length > 3) continue;
     seen.add(t.id).add(twin.id);
     out.push({
       id: `double-${t.id}-${twin.id}`, kind: "double", icon: "card", tone: "warn",
