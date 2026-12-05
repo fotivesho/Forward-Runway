@@ -241,7 +241,7 @@ export function BudgetHero({
 /** One part of the month in the hero's list: its colour, a few words, the amount. */
 export type HeroPart = { key: "bills" | "save" | "everyday"; name: string; href: string; done?: number; sub: React.ReactNode };
 
-const PART_COLOR: Record<HeroPart["key"], string> = { bills: "var(--color-info)", save: "var(--color-warn)", everyday: "var(--color-brand)" };
+const PART_COLOR: Record<HeroPart["key"], string> = { bills: "var(--viz-1)", save: "var(--viz-4)", everyday: "var(--color-brand)" };
 
 function HeroRow({ part, total }: { part: HeroPart; total: number }) {
   return (
@@ -260,9 +260,29 @@ function HeroRow({ part, total }: { part: HeroPart; total: number }) {
 }
 
 /** One block of the month map: a bill group, savings, an everyday category. */
-export type MapBlock = { key: string; label: string; cents: number; used: number; color: string; href: string; sub?: string };
+export type MapBlock = { key: string; label: string; cents: number; used: number; color?: string; href: string; sub?: string };
 
-type MapItem = MapBlock & { value: number; free?: boolean };
+/** Each kind of block keeps its hue month to month; when two on screen would match, the smaller moves to a free one. */
+const SLOT_FOR: Record<string, number> = {
+  bills: 1, save: 4, Dining: 2, Restaurants: 2, Coffee: 2, Groceries: 3, Shopping: 5, "Personal care": 5,
+  Transport: 6, Car: 6, Garage: 6, Travel: 6, Entertainment: 7, "Bars & Nightlife": 7, Fitness: 7, Gifts: 8, Celebrations: 8, Health: 8,
+};
+const CAT_SLOTS = [2, 3, 5, 6, 7, 8];
+function mapColors(blocks: MapBlock[]): Record<string, string> {
+  const used = new Set<number>();
+  const out: Record<string, string> = {};
+  for (const b of [...blocks].sort((x, y) => y.cents - x.cents)) {
+    if (b.key === "more") { out[b.key] = "var(--color-faint)"; continue; }
+    const name = b.key.startsWith("cat:") ? b.key.slice(4) : b.key;
+    let slot = SLOT_FOR[name] ?? 0;
+    if (!slot || used.has(slot)) slot = CAT_SLOTS.find((k) => !used.has(k)) ?? (slot || 7);
+    used.add(slot);
+    out[b.key] = `var(--viz-${slot})`;
+  }
+  return out;
+}
+
+type MapItem = MapBlock & { color: string; value: number; free?: boolean };
 
 /**
  * The month as a map: every dollar coming in is one box, cut into blocks by where it's committed,
@@ -272,20 +292,23 @@ function MonthMap({ blocks, free, past }: { blocks: MapBlock[]; free: number; pa
   const hide = useHideAmounts();
   // Tiny categories become one "N more" block, so every block has room for a name.
   const all = blocks.reduce((t, b) => t + b.cents, 0) + Math.max(0, free);
-  const small = blocks.filter((b) => b.key.startsWith("cat:") && b.cents < all * 0.04);
+  // Six everyday categories get their own block and colour; past that, or when very small, they share one.
+  const catsBySize = blocks.filter((b) => b.key.startsWith("cat:")).sort((x, y) => y.cents - x.cents);
+  const small = catsBySize.filter((b, i) => i >= CAT_SLOTS.length || b.cents < all * 0.012);
   const merged: MapBlock[] = small.length > 1
     ? [...blocks.filter((b) => !small.includes(b)), {
         key: "more",
         label: `${small.length} more`,
         cents: small.reduce((t, b) => t + b.cents, 0),
         used: small.reduce((t, b) => t + b.used, 0),
-        color: "#9aa7b4",
         href: small[0]!.href.replace(/[?&]cat=[^&]*$/, ""),
         sub: small.map((b) => b.label).join(", "),
       }]
     : blocks;
+  const hue = mapColors(merged);
+  const cats = blocks.filter((b) => b.key.startsWith("cat:"));
   const items: MapItem[] = [
-    ...merged.map((b) => ({ ...b, value: b.cents })),
+    ...merged.map((b) => ({ ...b, color: hue[b.key]!, value: b.cents })),
     ...(free > 0 ? [{ key: "free", label: past ? "Left over" : "Free", cents: free, used: 0, color: "var(--color-brand)", href: "", value: free, free: true }] : []),
   ];
   const total = items.reduce((t, i) => t + i.value, 0);
@@ -305,7 +328,11 @@ function MonthMap({ blocks, free, past }: { blocks: MapBlock[]; free: number; pa
             const overBy = i.free ? 0 : i.used - i.cents;
             const body = (
               <>
-                {!i.free && <span aria-hidden className="absolute inset-x-0 bottom-0 transition-[height] duration-700" style={{ height: `${level * 100}%`, backgroundColor: `color-mix(in srgb, ${overBy > 50 ? "var(--color-danger)" : i.color} 62%, transparent)` }} />}
+                {!i.free && (
+                  <span aria-hidden className="absolute inset-x-0 bottom-0 h-[5px]" style={{ backgroundColor: `color-mix(in srgb, ${i.color} 30%, transparent)` }}>
+                    <span className="block h-full transition-[width] duration-700" style={{ width: `${level * 100}%`, backgroundColor: overBy > 50 ? "var(--color-danger)" : i.color }} />
+                  </span>
+                )}
                 {(big || mid) && (
                   <span className="relative flex h-full flex-col justify-between p-2.5 sm:p-3">
                     <span className="min-w-0">
@@ -326,7 +353,7 @@ function MonthMap({ blocks, free, past }: { blocks: MapBlock[]; free: number; pa
             const face = i.free
               ? "border-2 border-dashed border-brand/60 bg-brand/[0.06]"
               : "";
-            const bg = i.free ? undefined : { backgroundColor: `color-mix(in srgb, ${i.color} 26%, var(--color-surface))` };
+            const bg = i.free ? undefined : { backgroundColor: `color-mix(in srgb, ${i.color} var(--viz-tint), var(--color-surface))` };
             const aria = `${i.label}: $${Math.round(i.cents / 100)}${i.free ? "" : `, $${Math.round(i.used / 100)} gone`}`;
             return (
               <div key={i.key} role="listitem" className="absolute p-[2px]" style={style}>
@@ -340,7 +367,38 @@ function MonthMap({ blocks, free, past }: { blocks: MapBlock[]; free: number; pa
           })}
         </div>
       ))}
-      <p className="mt-2 px-1 text-[11.5px] text-faint">Each block is sized by what it takes from the month. The filled part is what&apos;s already gone. Tap one to open it.</p>
+      <p className="mt-2 px-1 text-[11.5px] text-faint">Each block is sized by what it takes from the month. The bar along the bottom is what&apos;s already gone. Tap one to open it.</p>
+      {cats.length > 0 && (
+        <>
+          <p className="mt-5 px-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">Every category</p>
+          <ul className="mt-1 grid grid-cols-1 gap-x-6 sm:grid-cols-2">
+            {cats.map((b) => {
+              const color = small.includes(b) ? "var(--color-faint)" : hue[b.key]!;
+              const over = b.used > b.cents + 50;
+              const left = b.cents - b.used;
+              return (
+                <li key={b.key} className="border-b border-line/50">
+                  <Link href={b.href} className="press -mx-1 flex items-center gap-3 rounded-lg px-1 py-2.5">
+                    <span className="h-3 w-3 shrink-0 rounded-[4px]" style={{ backgroundColor: color }} aria-hidden />
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-baseline justify-between gap-2">
+                        <span className="truncate text-[14px] font-semibold text-ink">{b.label}</span>
+                        <span className={`shrink-0 text-[12.5px] ${over ? "font-semibold text-danger" : "text-muted"}`}>
+                          {over ? <><Money cents={-left} whole /> over</> : <><Money cents={left} whole /> left of <Money cents={b.cents} whole /></>}
+                        </span>
+                      </span>
+                      <span className="mt-1.5 block h-[5px] overflow-hidden rounded-full" style={{ backgroundColor: `color-mix(in srgb, ${color} 22%, transparent)` }} aria-hidden>
+                        <span className="block h-full rounded-full" style={{ width: `${Math.min(100, (b.used / Math.max(b.cents, 1)) * 100)}%`, backgroundColor: over ? "var(--color-danger)" : color }} />
+                      </span>
+                    </span>
+                    <ChevronRight size={16} className="-mr-1 text-faint/70" aria-hidden />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      )}
     </div>
   );
 }

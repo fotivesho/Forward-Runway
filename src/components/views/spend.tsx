@@ -12,7 +12,7 @@ import { findRecurring } from "@/lib/view/recurring";
 import { ruleHistory } from "@/lib/view/history";
 import { RecurringSuggestions } from "@/components/recurring-suggestions";
 import { Badge, Card, Disclosure, EmptyState, PageHeader } from "@/components/ui";
-import { Glyph, styleFor } from "@/components/icon";
+import { Glyph } from "@/components/icon";
 import type { ViewProps } from "./types";
 import { addDays, addMonths, diffDays, endOfMonth, formatShort, startOfMonth } from "@/lib/dates";
 import { predict, spendModel } from "@/lib/view/patterns";
@@ -242,8 +242,8 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
             {!part && (<Slide from="auto"><div key={key} className="month-fade grid grid-cols-[minmax(0,1fr)] gap-6">
               <BudgetHero setupHref={href("income", key)} out={billsDone + saveDone + spentTotal} month={monthTitle(selStart)} nav={navFor(null)} mode={mode} income={incomeTotal} bills={billsTotal} save={saveTotal} everyday={everydayTotal} today={dash && isNow ? { cents: dash.plan.todayCap.capCents, href: base } : undefined} monthStart={selStart} savings={accounts.filter((a) => a.kind === "savings" && !a.archived).map((a) => ({ id: a.id, name: a.name }))}
                 blocks={[
-                  ...(billsTotal > 0 ? [{ key: "bills", label: "Bills", cents: billsTotal, used: billsDone, color: "var(--color-info)", href: href("bills", key), sub: topNames(billTiles) }] : []),
-                  ...(saveTotal > 0 ? [{ key: "save", label: "Savings & debt", cents: saveTotal, used: saveDone, color: "var(--color-warn)", href: href("save", key), sub: topNames(saveTiles) }] : []),
+                  ...(billsTotal > 0 ? [{ key: "bills", label: "Bills", cents: billsTotal, used: billsDone, href: href("bills", key), sub: topNames(billTiles) }] : []),
+                  ...(saveTotal > 0 ? [{ key: "save", label: "Savings & debt", cents: saveTotal, used: saveDone, href: href("save", key), sub: topNames(saveTiles) }] : []),
                   ...shown.map((r) => {
                     const planned = r.planned.reduce((u, x) => u + x.cents, 0);
                     return {
@@ -251,7 +251,6 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
                       label: r.category,
                       cents: r.budgetCents > 0 ? r.budgetCents : r.spentCents + planned,
                       used: r.spentCents,
-                      color: styleFor(r.category)?.[1] ?? "#9aa7b4",
                       href: withCat(href("everyday", key), r.category),
                       sub: planned > 0 ? `$${Math.round(planned / 100).toLocaleString("en-US")} already planned` : undefined,
                     };
