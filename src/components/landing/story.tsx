@@ -76,7 +76,7 @@ const Label = ({ children }: { children: React.ReactNode }) => (
  * knows a trip from a habit → one calm number every morning.
  */
 export function Story({ d }: { d: LandingData }) {
-  const { priced, tradeoff } = d.story;
+  const { priced } = d.story;
   const life = d.budget.life;
   const lifeTotal = Math.max(1, life.billsCents + life.plansCents + life.everydayCents + life.setAsideCents);
   const result = d.results.find((r) => r.actual && r.diffCents! < 0) ?? d.results.find((r) => r.actual);
@@ -129,9 +129,49 @@ export function Story({ d }: { d: LandingData }) {
         )}
       </Chapter>
 
+      {d.scenario && (
+        <Chapter
+          n="02"
+          flip
+          title="Ask before you spend."
+          body={
+            <>
+              <p>&ldquo;Can I afford a weekend in Asheville?&rdquo; Ask it the way you&apos;d say it. Smart help prices the actual trip, then the forecast runs it against every bill, paycheck and plan you have.</p>
+              <p>You get a straight answer, what it does to the weeks after, and your options if it&apos;s tight. Try a what-if before you book anything, not after.</p>
+            </>
+          }
+        >
+          <div className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-brand px-4 py-2.5 text-[15px] font-medium text-brand-ink">{d.scenario.ask}</div>
+          <p className="mt-3 flex items-center gap-1.5 text-xs text-brand"><Sparkles size={12} /> Smart estimate: about {usd(d.scenario.cents)} for 2 nights, meals and gas</p>
+          <p className={`font-display mt-4 text-4xl leading-none ${d.scenario.verdict === "yes" ? "text-brand" : d.scenario.verdict === "not_yet" ? "text-danger" : "text-warn"}`}>{d.scenario.headline}</p>
+          <dl className="mt-5 divide-y divide-line border-y border-line">
+            <div className="flex items-baseline justify-between gap-3 py-3">
+              <dt className="text-sm text-muted">Free to spend until {formatShort(d.scenario.room.end)}</dt>
+              <dd className="font-num text-lg text-ink"><span className="mr-1.5 text-sm text-faint line-through">{usd(d.scenario.room.before)}</span>{usd(d.scenario.room.after)}</dd>
+            </div>
+            <div className="flex items-baseline justify-between gap-3 py-3">
+              <dt className="text-sm text-muted">Lowest balance, {formatShort(d.scenario.lowest.date)}</dt>
+              <dd className="font-num text-lg text-ink"><span className="mr-1.5 text-sm text-faint line-through">{usd(d.scenario.lowest.before)}</span>{usd(d.scenario.lowest.after)}</dd>
+            </div>
+          </dl>
+          {d.scenario.options.length > 0 && (
+            <>
+              <div className="mt-5"><Label>Ways to make it work</Label></div>
+              <ul className="mt-2 space-y-1.5">
+                {d.scenario.options.map((o, i) => (
+                  <li key={o} className={`flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-ink ${i === 0 ? "bg-warn/10 ring-1 ring-warn/40" : "bg-surface-2/70"}`}>
+                    {i === 0 && <span className="text-warn">★</span>}
+                    <span className="min-w-0 flex-1 truncate">{o}</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </Chapter>
+      )}
+
       <Chapter
-        n="02"
-        flip
+        n="03"
         title="It knows a trip from a habit."
         body={
           <>
@@ -178,12 +218,12 @@ export function Story({ d }: { d: LandingData }) {
       </Chapter>
 
       <Chapter
-        n="03"
+        n="04"
+        flip
         title="One calm number, every morning."
         body={
           <>
             <p>Bills, plans, savings and your everyday habits, all counted. What&apos;s left is today&apos;s limit. No categories to babysit.</p>
-            {tradeoff && <p>And when something doesn&apos;t fit, you get options, not a lecture, with the effect of each before you choose.</p>}
           </>
         }
       >

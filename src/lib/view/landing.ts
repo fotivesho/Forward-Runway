@@ -8,6 +8,9 @@ import type { Cents } from "../money";
 import { demoSnapshot } from "../data/demo";
 import type { Snapshot } from "../data/snapshot";
 import type { PlannedEvent } from "../engine/advisor";
+import { checkAffordability } from "../engine/afford";
+import { toEngineInput } from "../data/snapshot";
+import { dayOfWeek, formatShort } from "../dates";
 import { buildDashboard, type DashboardModel } from "./dashboard";
 import { buildBudget, type BudgetPlan } from "./budget";
 import { everydayHabits, insights, type Habit, type Insight } from "./patterns";
@@ -65,6 +68,17 @@ export interface LandingData {
     priced: Array<{ title: string; date: ISODate; cents: Cents; verdict: "yes" | "yes_with_plan" | "not_yet" }>;
     tradeoff: { title: string; date: ISODate; cents: Cents; options: string[] } | null;
   };
+  /** "Can I afford it?" for one specific sample plan, answered by the real engine. */
+  scenario: {
+    ask: string;
+    date: ISODate;
+    cents: Cents;
+    verdict: "yes" | "yes_with_plan" | "not_yet";
+    headline: string;
+    room: { before: Cents; after: Cents; end: ISODate };
+    lowest: { before: Cents; after: Cents; date: ISODate };
+    options: string[];
+  } | null;
   /** The guided planner, filled in for one sample dinner. */
   planner: {
     period: { start: ISODate; end: ISODate; freeCents: Cents; perDayCents: Cents };
@@ -94,9 +108,29 @@ export function buildLanding(today: ISODate, nowIso: string): LandingData {
   const nextStatement = card?.projection?.statements.find((s) => s.isProjected);
   const wedding = m.goals.find((g) => g.goal.kind === "wedding");
 
+  // A specific plan, priced the way smart help would: a weekend away for two, two Saturdays out.
+  const scenario = (() => {
+    const ctx = { input: toEngineInput(snapshot, today), events: m.planned, calendarIncomplete: m.coverage.incomplete, nextPayday: m.nextPayday };
+    const date = addDays(today, ((6 - dayOfWeek(today) + 7) % 7 || 7) + 7);
+    const tries = [72_000, 95_000, 120_000, 60_000].map((cents) => ({ cents, c: checkAffordability(ctx, { amountCents: cents, date }) }));
+    const pick = tries.find((t) => t.c.verdict === "yes_with_plan") ?? tries[0]!;
+    const c = pick.c;
+    return {
+      ask: "A weekend in Asheville for two, " + formatShort(date) + "?",
+      date,
+      cents: pick.cents,
+      verdict: c.verdict,
+      headline: c.headline,
+      room: { before: c.room.before, after: c.room.after, end: c.room.end },
+      lowest: { before: c.lowest.before.cents, after: c.lowest.after.cents, date: c.lowest.after.date },
+      options: [c.action, ...c.alternatives].filter((a) => a.kind !== "none").map((a) => a.title).slice(0, 3),
+    };
+  })();
+
   return {
     today,
     snapshot,
+    scenario,
     afford: { events: m.planned, calendarIncomplete: m.coverage.incomplete },
     overview: { cash: m.cash, savings: m.savings, goals: m.goals, cards: m.cards, loans: m.loans },
     story: (() => {

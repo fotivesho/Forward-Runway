@@ -48,7 +48,7 @@ export default async function Landing({ searchParams }: { searchParams: Promise<
               Budgets look back. <span className="text-[#ddefbf]">Runway looks ahead.</span>
             </h1>
             <p className="fade-up mt-4 max-w-xl text-base leading-relaxed text-[#b9cbb4] sm:mt-6 sm:text-xl" style={{ animationDelay: "240ms" }}>
-              {APP_NAME} turns the life you&apos;ve planned and the habits you haven&apos;t into a budget for the month ahead. Know what&apos;s safe to spend, before you spend it.
+              {APP_NAME} turns the life you&apos;ve planned and the habits you haven&apos;t into a budget for the month ahead. Ask &ldquo;can I afford it?&rdquo; about anything, down to the restaurant, and know before you spend.
             </p>
           </div>
           <div className="fade-up lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center" style={{ animationDelay: "200ms" }}>
