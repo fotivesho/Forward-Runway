@@ -11,7 +11,6 @@ import { ChevronLeft, ChevronRight, PiggyBank, Plus } from "lucide-react";
 import { formatShort } from "@/lib/dates";
 import { saveTheRest, setCategoryBudget, setRuleAmount } from "@/app/app/actions";
 import type { CategoryItem, SpendingReport } from "@/lib/view/budget";
-import { GROUPS } from "@/lib/view/budget";
 import { Glyph } from "@/components/icon";
 import { AmountBox } from "./amount-box";
 import { useEdited, useEdits, useMonthLeft, useSectionShift, type BudgetSectionId } from "./budget-edits";
@@ -342,9 +341,12 @@ export function EverydayRows({
   items,
   plans = {},
   start,
+  pace,
 }: {
-  /** A category to open right away (tapped on the month map). */
+  /** A category to open right away. */
   start?: string;
+  /** How far into the month today is (0–1). */
+  pace?: number;
   /** Plans by id, so each one can be opened and changed. */
   plans?: Record<string, EventView>;
   rows: EverydayRow[];
@@ -361,54 +363,47 @@ export function EverydayRows({
     budgetCents: edits[`cat:${r.category}`] ?? r.budgetCents,
     planned: r.planned.map((p) => (p.ruleId && edits[`rule:${p.ruleId}`] != null ? { ...p, cents: edits[`rule:${p.ruleId}`]! } : p)),
   }));
-  const grouped = rows.some((r) => r.ownGroup);
-  const sections = grouped
-    ? GROUPS.filter((g) => g.id !== "savings").map((g) => ({ id: g.id, label: g.label, rows: rows.filter((r) => r.group === g.id) })).filter((g) => g.rows.length)
-    : [{ id: "all", label: "By category", rows }];
   const open = rows.find((r) => r.category === openCat);
   return (
     <div className="space-y-6">
-      {sections.map((sec, k) => (
-        <ListGroup key={sec.id} label={sec.label} hint={k === 0 ? (mode === "plan" ? "Planned of budget" : "Spent of budget") : undefined}>
-          {sec.rows.map((r) => {
-            const planned = r.planned.reduce((t, p) => t + p.cents, 0);
-            const used = r.spentCents + planned;
-            const over = used - r.budgetCents;
-            const scale = Math.max(r.budgetCents, used, 1);
-            return (
-              <div key={r.category} className="flex items-center gap-3 px-4 py-3">
-                <button type="button" onClick={() => setOpenCat(r.category)} className="flex min-w-0 flex-1 items-center gap-3 text-left">
-                  <Glyph name={r.category} size="md" />
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[16px] font-semibold text-ink">{r.category}</span>
-                    <span className="mt-1.5 flex h-1 overflow-hidden rounded-full bg-surface-2" aria-hidden>
-                      <span className={over > 0 ? "bg-danger" : "bg-brand"} style={{ width: `${(r.spentCents / scale) * 100}%` }} />
-                      <span className={over > 0 ? "bg-danger/40" : "bg-brand/40"} style={{ width: `${(planned / scale) * 100}%` }} />
-                    </span>
-                    {r.note && <span className="mt-1 block text-[13px] leading-snug text-muted">{r.note}</span>}
-                    <span className="mt-1 block truncate text-[13px] text-faint">
-                      {planned > 0 && <><Money cents={planned} whole /> planned · </>}
-                      {over > 0 ? <span className="text-danger"><Money cents={over} whole /> over</span> : <><Money cents={r.budgetCents - used} whole /> {mode === "past" ? "unspent" : "left"}</>}
-                    </span>
+      <ListGroup label="Every category" hint="Tap an amount to change it">
+        {rows.map((r) => {
+          const planned = r.planned.reduce((t, p) => t + p.cents, 0);
+          const { free, isOver, hot, tone } = statusOf(r, mode, pace);
+          return (
+            <div key={r.category} className="flex items-center gap-3 px-4 py-3.5">
+              <button type="button" onClick={() => setOpenCat(r.category)} className="press flex min-w-0 flex-1 items-center gap-3 text-left">
+                <Glyph name={r.category} size="md" />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[16px] font-semibold text-ink">{r.category}</span>
+                  <TriBar spent={r.spentCents} planned={planned} budget={r.budgetCents} color={tone} pace={mode === "now" ? pace : undefined} />
+                  {r.note && <span className="mt-1.5 block text-[13px] leading-snug text-muted">{r.note}</span>}
+                  <span className="mt-1.5 block truncate text-[13px] text-faint">
+                    {mode !== "plan" && <><Money cents={r.spentCents} whole /> spent</>}
+                    {mode !== "plan" && planned > 0 && " · "}
+                    {planned > 0 && <><Money cents={planned} whole /> planned</>}
+                    {hot && <span className="text-warn"> · ahead of pace</span>}
                   </span>
-                </button>
-                <span className="flex shrink-0 flex-col items-end">
-                  <Money cents={mode === "plan" ? used : r.spentCents} whole className={`text-[16px] font-semibold tabular ${r.spentCents > r.budgetCents + 50 ? "text-danger" : "text-ink"}`} />
-                  <AmountBox
-                    of
-                    editKey={`cat:${r.category}`}
-                    label={r.category}
-                    month={monthName}
-                    cents={r.budgetCents}
-                    onSave={(c, scope) => setCategoryBudget(r.category, monthKey, c, scope)}
-                  />
                 </span>
-              </div>
-            );
-          })}
-          {k === sections.length - 1 && <NewCategoryButton variant="row" label="Add a category" />}
-        </ListGroup>
-      ))}
+              </button>
+              <span className="flex shrink-0 flex-col items-end">
+                <span className="text-[16px] font-semibold tabular" style={{ color: tone }}>
+                  <Money cents={Math.abs(free)} whole /> <span className="text-[12.5px] font-medium">{isOver ? "over" : mode === "past" ? "unspent" : "free"}</span>
+                </span>
+                <AmountBox
+                  of
+                  editKey={`cat:${r.category}`}
+                  label={r.category}
+                  month={monthName}
+                  cents={r.budgetCents}
+                  onSave={(c, scope) => setCategoryBudget(r.category, monthKey, c, scope)}
+                />
+              </span>
+            </div>
+          );
+        })}
+        <NewCategoryButton variant="row" label="Add a category" />
+      </ListGroup>
       {open && <CategorySheet r={open} onClose={() => setOpenCat(null)} monthKey={monthKey} monthName={monthName} mode={mode} history={history} items={items} plans={plans} />}
     </div>
   );
@@ -618,10 +613,6 @@ export function BudgetList({ fixed, rows, pace, mode, monthKey, monthName, histo
     budgetCents: edits[`cat:${r.category}`] ?? r.budgetCents,
     planned: r.planned.map((p) => (p.ruleId && edits[`rule:${p.ruleId}`] != null ? { ...p, cents: edits[`rule:${p.ruleId}`]! } : p)),
   }));
-  const grouped = rows.some((r) => r.ownGroup);
-  const sections = grouped
-    ? GROUPS.filter((g) => g.id !== "savings").map((g) => ({ id: g.id, label: g.label, rows: rows.filter((r) => r.group === g.id) })).filter((g) => g.rows.length)
-    : [{ id: "all", label: "Everyday", rows }];
   const spent = rows.reduce((t, r) => t + r.spentCents, 0);
   const budget = rows.reduce((t, r) => t + r.budgetCents, 0);
   const open = rows.find((r) => r.category === openCat);
@@ -649,14 +640,11 @@ export function BudgetList({ fixed, rows, pace, mode, monthKey, monthName, histo
           })}
         </ListGroup>
       )}
-      {sections.map((sec, k) => (
-        <ListGroup key={sec.id} label={sec.label} hint={k === 0 && mode !== "plan" ? `${fmt(spent)} spent of ${fmt(budget)}` : undefined}>
-          {sec.rows.map((r) => {
+      {rows.length > 0 && (
+        <ListGroup label="Everyday" hint={mode !== "plan" ? `${fmt(spent)} spent of ${fmt(budget)}` : undefined}>
+          {rows.map((r) => {
             const planned = r.planned.reduce((t, p) => t + p.cents, 0);
-            const free = r.budgetCents - r.spentCents - planned;
-            const isOver = free < -50;
-            const hot = !isOver && mode === "now" && pace != null && r.spentCents > r.budgetCents * pace + Math.max(2500, r.budgetCents * 0.1);
-            const tone = isOver ? "var(--color-danger)" : hot ? "var(--color-warn)" : "var(--color-brand)";
+            const { free, isOver, hot, tone } = statusOf(r, mode, pace);
             return (
               <button key={r.category} type="button" onClick={() => setOpenCat(r.category)} className="press flex w-full items-center gap-3 px-4 py-3.5 text-left">
                 <Glyph name={r.category} size="md" />
@@ -680,11 +668,127 @@ export function BudgetList({ fixed, rows, pace, mode, monthKey, monthName, histo
             );
           })}
         </ListGroup>
-      ))}
+      )}
       <Link href={editHref} className="press -mt-3 flex items-center justify-center gap-1 rounded-full py-2 text-[14px] font-semibold text-brand">
         Change amounts or add a category <ChevronRight size={16} aria-hidden />
       </Link>
       {open && <CategorySheet r={open} onClose={() => setOpenCat(null)} monthKey={monthKey} monthName={monthName} mode={mode} history={history} items={items} plans={plans} />}
+    </div>
+  );
+}
+
+/** One category's standing: what's truly free, and its colour (green on pace, amber ahead of pace, red over). */
+function statusOf(r: EverydayRow, mode: "now" | "past" | "plan", pace?: number) {
+  const planned = r.planned.reduce((t, p) => t + p.cents, 0);
+  const free = r.budgetCents - r.spentCents - planned;
+  const isOver = free < -50;
+  const hot = !isOver && mode === "now" && pace != null && r.spentCents > r.budgetCents * pace + Math.max(2500, r.budgetCents * 0.1);
+  const tone = isOver ? "var(--color-danger)" : hot ? "var(--color-warn)" : "var(--color-brand)";
+  return { free, isOver, hot, tone };
+}
+
+/** Something landing on a day of the month, for a drill screen's timeline. */
+export type DayDot = { date: ISODate; cents: number; label: string; done: boolean };
+
+/**
+ * The top of Bills, Savings, Income and Everyday: the same language as Budget's hero.
+ * One number, one bar (done solid, still to come striped, free dashed), and the month as a line
+ * with each bill or plan on its day, so you see what's behind you and what's still coming.
+ */
+export function DrillStage({ eyebrow, big, caption, done, total, free = 0, doneWord, stillWord, section, dots = [], start, end, today, monthName, past }: {
+  eyebrow: string;
+  /** Which amount is the big number. */
+  big: "still" | "done" | "free" | "total";
+  caption: React.ReactNode;
+  done: number;
+  total: number;
+  /** Budgeted but not planned (Everyday). */
+  free?: number;
+  doneWord: string;
+  stillWord: string;
+  section?: BudgetSectionId;
+  dots?: DayDot[];
+  start: ISODate;
+  end: ISODate;
+  today: ISODate;
+  monthName: string;
+  past: boolean;
+}) {
+  const moved = useSectionShift(section ?? "bills");
+  const shift = section ? moved : 0;
+  const all = total + shift;
+  free = section === "everyday" ? Math.max(0, free + shift) : free;
+  const still = Math.max(0, all - done - free);
+  const cents = { still, done, free, total: all }[big];
+  const scale = Math.max(done + still + free, 1);
+  const seg = (c: number) => ({ flexGrow: c / scale, flexBasis: 0, minWidth: c > 0 ? 6 : 0 });
+  return (
+    <section className="stage overflow-hidden rounded-[28px] p-5 pt-6 shadow-[0_1px_2px_rgba(20,40,28,0.06),0_12px_32px_-18px_rgba(20,40,28,0.35)] sm:p-7">
+      <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">{eyebrow}</p>
+      <p className="font-display mt-2 text-[46px] leading-[0.95] text-display sm:text-[56px]"><Money cents={cents} whole /></p>
+      <p className="mt-2.5 text-[13px] leading-snug text-muted">{caption}</p>
+      <div className="mt-6 flex h-3 gap-[3px]" aria-hidden>
+        {done > 0 && <span className="rounded-full bg-brand" style={seg(done)} />}
+        {still > 0 && <span className="planned-fill rounded-full" style={{ ...seg(still), ["--c" as string]: "var(--color-brand)" }} />}
+        {free > 0 && <span className="rounded-full border border-dashed border-brand/60" style={seg(free)} />}
+        {done + still + free === 0 && <span className="flex-1 rounded-full bg-surface-2" />}
+      </div>
+      <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[12.5px] text-muted">
+        {done > 0 && <Key swatch={<span className="h-2.5 w-2.5 rounded-[3px] bg-brand" />}><Money cents={done} whole className="font-semibold text-ink" /> {doneWord}</Key>}
+        {still > 0 && <Key swatch={<span className="planned-fill h-2.5 w-2.5 rounded-[3px]" style={{ ["--c" as string]: "var(--color-brand)" }} />}><Money cents={still} whole className="font-semibold text-ink" /> {stillWord}</Key>}
+        {free > 0 && <Key swatch={<span className="h-2.5 w-2.5 rounded-[3px] border border-dashed border-brand/70" />}><Money cents={free} whole className="font-semibold text-ink" /> {past ? "unspent" : "free"}</Key>}
+      </p>
+      {dots.length > 0 && <MonthLine dots={dots} start={start} end={end} today={today} past={past} />}
+      <MonthLeft name={monthName} past={past} className="mt-5 -mx-1 rounded-full px-3 py-1.5" />
+    </section>
+  );
+}
+
+/** The month as a line: each day's bills or plans as a dot sized by amount; filled once done. */
+function MonthLine({ dots, start, end, today, past }: { dots: DayDot[]; start: ISODate; end: ISODate; today: ISODate; past: boolean }) {
+  const days = Number(end.slice(8));
+  const byDay = new Map<number, DayDot[]>();
+  for (const d of dots) {
+    if (d.date < start || d.date > end) continue;
+    const n = Number(d.date.slice(8));
+    byDay.set(n, [...(byDay.get(n) ?? []), d]);
+  }
+  const max = Math.max(...[...byDay.values()].map((l) => l.reduce((t, d) => t + d.cents, 0)), 1);
+  const at = (n: number) => `${((n - 0.5) / days) * 100}%`;
+  const todayN = !past && today >= start && today <= end ? Number(today.slice(8)) : null;
+  const next = [...byDay.entries()].filter(([, l]) => l.some((d) => !d.done)).sort((x, y) => x[0] - y[0])[0];
+  return (
+    <div className="mt-6">
+      <div className="relative h-10">
+        <span className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-line" aria-hidden />
+        {todayN != null && <span className="absolute top-1/2 h-px -translate-y-1/2 bg-brand/70" style={{ left: 0, width: at(todayN) }} aria-hidden />}
+        {[...byDay.entries()].map(([n, list]) => {
+          const sum = list.reduce((t, d) => t + d.cents, 0);
+          const size = 10 + Math.round(Math.sqrt(sum / max) * 14);
+          const allDone = list.every((d) => d.done);
+          return (
+            <span
+              key={n}
+              title={`${formatShort(list[0]!.date)}: ${list.map((d) => d.label).join(", ")} · ${fmt(sum)}`}
+              className={`absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full ${allDone ? "bg-brand" : "border-2 border-brand bg-surface"}`}
+              style={{ left: at(n), width: size, height: size }}
+            />
+          );
+        })}
+        {todayN != null && (
+          <span className="absolute -top-1 bottom-[-2px] w-0.5 -translate-x-1/2 rounded-full bg-ink/70" style={{ left: at(todayN) }} aria-hidden />
+        )}
+      </div>
+      <div className="relative mt-1 h-4 text-[11px] text-faint">
+        <span className="absolute left-0">{formatShort(start)}</span>
+        {todayN != null && todayN > 4 && todayN < days - 4 && <span className="absolute -translate-x-1/2 font-semibold text-ink" style={{ left: at(todayN) }}>Today</span>}
+        <span className="absolute right-0">{formatShort(end)}</span>
+      </div>
+      {next && (
+        <p className="mt-2 text-[13px] text-muted">
+          Next: <span className="font-semibold text-ink">{next[1].filter((d) => !d.done).map((d) => d.label).join(", ")}</span> · {formatShort(next[1][0]!.date)} · <Money cents={next[1].filter((d) => !d.done).reduce((t, d) => t + d.cents, 0)} whole />
+        </p>
+      )}
     </div>
   );
 }

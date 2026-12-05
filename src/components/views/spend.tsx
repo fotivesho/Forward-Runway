@@ -18,7 +18,7 @@ import { addDays, addMonths, diffDays, endOfMonth, formatShort, startOfMonth } f
 import { predict, spendModel } from "@/lib/view/patterns";
 import { ruleOccurrences, type RecurringRule } from "@/lib/engine";
 import { flowItems, monthBuckets } from "@/lib/view/spend";
-import { BudgetHero, BudgetList, DrillHeader, DrillHero, EverydayRows, FoundRow, ListGroup, MonthLeft, SaveTrend, type EverydayRow } from "@/components/budget-screen";
+import { BudgetHero, BudgetList, DrillHeader, DrillStage, EverydayRows, FoundRow, ListGroup, SaveTrend, type EverydayRow } from "@/components/budget-screen";
 import { BudgetEditsProvider, type BudgetLine } from "@/components/budget-edits";
 import { BillsOverview, type BillShare } from "@/components/bills-overview";
 import { monthlyEquivalent } from "@/lib/view/dashboard";
@@ -223,6 +223,9 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
               {dash ? <PlanProvider value={{ snapshot, today, nextPayday: dash.nextPayday, events: dash.planned, calendarIncomplete: dash.coverage.incomplete }}>{node}</PlanProvider> : node}
             </TxnDrillProvider>
           );
+          const dotsOf = (list: FlowItem[]) => list.map((i) => ({ date: i.date, cents: i.cents, label: i.label.replace(/ \(planned\)$/, ""), done: i.when === "done" }));
+          const stage = { start: selStart, end: selEnd, today, monthName, past: mode === "past" };
+          const plannedEveryday = shown.reduce((t, r) => t + r.planned.reduce((u, x) => u + x.cents, 0), 0);
           const drill = part ? { back: href(null, key), title: PARTS[part], month: monthTitle(selStart), nav: navFor(part) } : null;
           return (<BudgetEditsProvider lines={lines} month={{ income: incomeTotal, planned: billsTotal + saveTotal + everydayTotal }}>
             {!part && (<Slide from="auto"><div key={key} className="month-fade grid grid-cols-[minmax(0,1fr)] gap-6">
@@ -246,10 +249,9 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
 
             {part && drill && (<Slide key={part} from="right"><div key={key} className="month-fade grid grid-cols-[minmax(0,1fr)] gap-6">
             <DrillHeader {...drill} />
-            <MonthLeft name={monthName} past={mode === "past"} className="-mb-2 rounded-full px-4 py-2" />
 
             {part === "income" && (<>
-              <DrillHero {...(mode === "plan" ? { cents: incomeTotal, caption: "coming in this month" } : { cents: inDone, of: incomeTotal, caption: "in of" })} />
+              <DrillStage {...stage} eyebrow={mode === "plan" ? "Coming in" : mode === "past" ? "Came in" : "Still coming in"} big={mode === "now" ? "still" : "total"} caption={mode === "now" ? <><Money cents={inDone} whole className="font-semibold text-ink" /> in so far of <Money cents={incomeTotal} whole className="font-semibold text-ink" /></> : `in ${monthName}`} done={mode === "plan" ? 0 : inDone} total={incomeTotal} doneWord="in" stillWord="coming" dots={dotsOf(flow.in)} />
               <ListGroup>
                 {incomeTiles.length ? <RecurringTiles layout="rows" tiles={incomeTiles} accounts={accounts} today={today} edit={edit} /> : <p className="px-4 py-3 text-sm text-muted">No paychecks yet. Add one, or connect your bank.</p>}
                 {otherIn.length > 0 && <OtherRow label="Other money in" items={otherIn} sign={1} />}
@@ -258,7 +260,7 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
             </>)}
 
             {part === "bills" && (<>
-              <DrillHero section="bills" {...(mode === "plan" ? { cents: billsTotal, caption: "in bills this month" } : { cents: billsDone, of: billsTotal, caption: "paid of" })} />
+              <DrillStage {...stage} section="bills" eyebrow={mode === "now" ? "Still to pay" : "Bills"} big={mode === "now" ? "still" : "total"} caption={mode === "now" ? <><Money cents={billsDone} whole className="font-semibold text-ink" /> paid of <Money cents={billsTotal} whole className="font-semibold text-ink" /></> : `in bills in ${monthName}`} done={mode === "plan" ? 0 : billsDone} total={billsTotal} doneWord="paid" stillWord="still due" dots={dotsOf(billFlow)} />
               <ListGroup label="This month" hint="Tap an amount to change it">
                 {billTiles.length > 0 ? <RecurringTiles layout="rows" tiles={billTiles} accounts={accounts} today={today} edit={edit} /> : <p className="px-4 py-3 text-sm text-muted">No bills yet.</p>}
                 {otherBills.length > 0 && <OtherRow label="Other bills" items={otherBills} sign={-1} />}
@@ -268,7 +270,7 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
             </>)}
 
             {part === "save" && (<>
-              <DrillHero section="save" {...(mode === "plan" ? { cents: saveTotal, caption: "to savings and debt this month" } : { cents: saveDone, of: saveTotal, caption: "done of" })} />
+              <DrillStage {...stage} section="save" eyebrow={mode === "now" ? "Still to move" : "Savings & debt"} big={mode === "now" ? "still" : "total"} caption={mode === "now" ? <><Money cents={saveDone} whole className="font-semibold text-ink" /> done of <Money cents={saveTotal} whole className="font-semibold text-ink" /></> : `to savings and debt in ${monthName}`} done={mode === "plan" ? 0 : saveDone} total={saveTotal} doneWord="done" stillWord="still to move" dots={dotsOf(saveFlow)} />
               <SaveTrend months={[-5, -4, -3, -2, -1, 0].map((k) => {
                 const m = addMonths(selStart, k);
                 const list = flowItems(snapshot, today, { label: "", start: m, end: endOfMonth(m), current: m === monthStart }).out.filter((i) => i.kind === "savings");
@@ -282,8 +284,8 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
             </>)}
 
             {part === "everyday" && (<>
-              <DrillHero cents={spentTotal} of={everydayTotal} section="everyday" caption="spent of" />
-              {sheetCtx(<EverydayRows start={cat} rows={shown} monthKey={edit.month} monthName={monthName} mode={mode} history={report} items={catItems} plans={planViews} />)}
+              <DrillStage {...stage} section="everyday" eyebrow={mode === "past" ? "Unspent" : "Free to spend"} big="free" caption={<>{mode !== "plan" && <><Money cents={spentTotal} whole className="font-semibold text-ink" /> spent · </>}<Money cents={plannedEveryday} whole className="font-semibold text-ink" /> planned · of <Money cents={everydayTotal} whole className="font-semibold text-ink" /></>} done={mode === "plan" ? 0 : spentTotal} total={everydayTotal} free={Math.max(0, everydayTotal - spentTotal - plannedEveryday)} doneWord="spent" stillWord="planned" dots={dotsOf(ahead)} />
+              {sheetCtx(<EverydayRows start={cat} pace={mode === "now" ? dayFrac : undefined} rows={shown} monthKey={edit.month} monthName={monthName} mode={mode} history={report} items={catItems} plans={planViews} />)}
               {plannedTiles.length > 0 && (
                 <ListGroup label="Repeating everyday buys">
                   <RecurringTiles layout="rows" tiles={plannedTiles} accounts={accounts} today={today} edit={edit} />
