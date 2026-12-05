@@ -92,7 +92,7 @@ To port next, each with golden tests:
 
 The app should have everything the website has (same numbers, native look), except login, payments, bank links and smart help. Remaining, in order:
 
-1. **Transaction detail** (tap a purchase): history bars, stats by period, next estimate, merchant drill, quick category (this one / all like it), rename, note, make repeating. Port `history.ts` (`txnHistory`, `itemStats`).
+1. **Transaction detail** (tap a purchase) — built, awaiting first Mac build: history bars, stats by period, next estimate, merchant drill, quick category (this one / all like it), rename, note, make repeating. Port `history.ts` (`txnHistory`, `itemStats`).
 2. **Bill & paycheck detail**: history chart of past and coming dates; skip, move or change one date; change from a date on. Port `ruleHistory`; store occurrence overrides.
 3. **Today**: tap a day for its card; streaks, weekly recap, limit log (`streak.ts`); ways to cover a shortfall; found repeats (`recurring.ts`); question card; noticed line.
 4. **Insights** (Money): reports by month or pay period with the category pop-up, money in vs out (`spend.ts`), noticed (`noticed.ts`), your week, fixed costs.

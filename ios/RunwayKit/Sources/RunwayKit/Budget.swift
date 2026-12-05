@@ -161,7 +161,7 @@ public enum Budget {
     }
 
     /// Does this charge look like that repeating item?
-    static func looksLike(_ rule: RecurringRule, _ t: OneTimeTransaction) -> Bool {
+    public static func looksLike(_ rule: RecurringRule, _ t: OneTimeTransaction) -> Bool {
         if t.accountId != rule.accountId { return false }
         if t.direction != (rule.kind == .income ? .inflow : .outflow) { return false }
         let ratio = Double(t.amountCents) / Double(max(1, rule.amountCents))

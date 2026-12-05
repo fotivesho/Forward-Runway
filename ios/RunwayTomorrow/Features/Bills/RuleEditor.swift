@@ -26,20 +26,29 @@ struct RuleEditor: View {
 
     private let originalNext: Day
 
-    init(rule: RuleRecord?) {
+    /// A new repeating item filled in from something that already happened ("Make repeating").
+    struct Prefill {
+        var name: String
+        var amountCents: Cents
+        var kind: RuleKind
+        var accountId: String
+        var next: Day
+    }
+
+    init(rule: RuleRecord?, prefill: Prefill? = nil) {
         self.rule = rule
         let today = Day.today()
-        let kind = rule.flatMap { RuleKind(rawValue: $0.kindRaw) } ?? .bill
-        let next = rule.flatMap(EngineMapping.rule).flatMap { Scheduler.next(of: $0, overrides: [], from: today)?.date } ?? today
+        let kind = rule.flatMap { RuleKind(rawValue: $0.kindRaw) } ?? prefill?.kind ?? .bill
+        let next = rule.flatMap(EngineMapping.rule).flatMap { Scheduler.next(of: $0, overrides: [], from: today)?.date } ?? prefill?.next ?? today
         originalNext = next
-        _amount = State(initialValue: Decimal(cents: rule?.amountCents ?? 0))
-        _name = State(initialValue: rule?.name ?? "")
+        _amount = State(initialValue: Decimal(cents: rule?.amountCents ?? prefill?.amountCents ?? 0))
+        _name = State(initialValue: rule?.name ?? prefill?.name ?? "")
         _kind = State(initialValue: kind)
         _frequency = State(initialValue: rule.flatMap { Frequency(rawValue: $0.frequencyRaw) } ?? .monthly)
         _nextDate = State(initialValue: next.date())
-        _firstDay = State(initialValue: rule?.dayOfMonth ?? 1)
+        _firstDay = State(initialValue: rule?.dayOfMonth ?? prefill?.next.dayOfMonth ?? 1)
         _secondDay = State(initialValue: rule?.secondDayOfMonth ?? 15)
-        _accountId = State(initialValue: rule?.accountId ?? "")
+        _accountId = State(initialValue: rule?.accountId ?? prefill?.accountId ?? "")
         _toAccountId = State(initialValue: rule?.toAccountId ?? "")
         _varies = State(initialValue: rule?.isEstimate ?? false)
         _paused = State(initialValue: !(rule?.active ?? true))

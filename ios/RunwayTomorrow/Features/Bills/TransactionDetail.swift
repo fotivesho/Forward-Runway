@@ -1,0 +1,479 @@
+import SwiftData
+import SwiftUI
+import RunwayKit
+
+/// One purchase or deposit, opened, as on the website (transaction-list.tsx TxnBody): its category (this one or
+/// all like it), whether it repeats, everything with its name over time (stats by period, a bar per month or per
+/// charge, what's expected next) and a note. The numbers are History (src/lib/view/history.ts).
+struct TransactionDetail: View {
+    @Environment(\.modelContext) private var context
+    @Environment(\.dismiss) private var dismiss
+
+    let record: TransactionRecord
+    let all: [TransactionRecord]
+    let accounts: [AccountRecord]
+    let rules: [RuleRecord]
+    let today: Day
+
+    @State private var period: History.Period = .all
+    @State private var selected: String?
+    @State private var showAll = false
+    @State private var askCategory: String?
+    @State private var note = ""
+    @State private var editing = false
+    @State private var repeating = false
+    @State private var showRule: RuleRecord?
+
+    private var txn: OneTimeTransaction? { EngineMapping.transaction(record) }
+    private var txns: [OneTimeTransaction] { all.compactMap(EngineMapping.transaction) }
+    private var history: History.Summary? { txn.flatMap { History.of($0, in: txns, today: today) } }
+    private var isIn: Bool { record.directionRaw == "in" }
+    private var style: GlyphStyle { CategoryStyle.of(record.category) ?? (isIn ? CategoryStyle.income : CategoryStyle.other) }
+    private var tint: Color { isIn ? Theme.brand : style.tint }
+
+    /// Others with the same name: changing the category asks whether to change just this one or all of them.
+    private var sameName: [TransactionRecord] {
+        all.filter { $0.directionRaw == record.directionRaw && History.sameThing($0.title, record.title) }
+    }
+
+    /// The active repeating item this charge belongs to, if any.
+    private var rule: RuleRecord? {
+        guard let txn else { return nil }
+        return rules.first { r in r.active && EngineMapping.rule(r).map { Budget.looksLike($0, txn) } == true }
+    }
+
+    /// Frequent day-to-day things are already predicted from your habits; anything else can repeat.
+    private var canRepeat: Bool {
+        rule == nil && record.category != "Card payment" && !(record.flexible != false && history?.unit == .month)
+    }
+
+    private func accountName(_ id: String) -> String { accounts.first { $0.id == id }?.name ?? "" }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 22) {
+                    header
+                    if let h = history {
+                        insights(h)
+                    } else {
+                        firstTime
+                    }
+                    noteField
+                    Button { editing = true } label: {
+                        Label("Amount, date or name", systemImage: "pencil")
+                            .font(.subheadline.weight(.semibold))
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 14)
+                            .background(Theme.surface, in: .rect(cornerRadius: 16, style: .continuous))
+                    }
+                    .buttonStyle(.plain)
+                    .foregroundStyle(Theme.brand)
+                }
+                .padding(20)
+            }
+            .background(Theme.background.ignoresSafeArea())
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
+            }
+            .onAppear {
+                note = record.note ?? ""
+                if let h = history {
+                    selected = h.bars.first { $0.kind == .now }?.key ?? h.bars.first { $0.key == record.id }?.key ?? h.bars.last { $0.kind == .past }?.key
+                }
+            }
+            .onDisappear(perform: saveNote)
+            .sheet(isPresented: $editing) { OneOffEditor(transaction: record) }
+            .sheet(isPresented: $repeating) { RuleEditor(rule: nil, prefill: prefill) }
+            .sheet(item: $showRule) { RuleEditor(rule: $0) }
+            .confirmationDialog("Change the category", isPresented: Binding(get: { askCategory != nil }, set: { if !$0 { askCategory = nil } }), titleVisibility: .visible) {
+                if let c = askCategory {
+                    Button("Just this one") { setCategory(c, all: false) }
+                    Button("All \(sameName.count) “\(record.title)”") { setCategory(c, all: true) }
+                }
+            } message: {
+                Text("Others have the same name. Change them too, and new ones will follow.")
+            }
+        }
+    }
+
+    // MARK: Header
+
+    private var header: some View {
+        VStack(spacing: 14) {
+            Glyph(style: style, size: 56)
+            VStack(spacing: 4) {
+                Text(record.title)
+                    .font(.system(.title2, design: .serif).weight(.bold))
+                    .foregroundStyle(Theme.display)
+                    .multilineTextAlignment(.center)
+                Text("\(isIn ? "+" : "−")\(Format.exact(record.amountCents))")
+                    .font(.system(size: 40, weight: .bold, design: .serif))
+                    .monospacedDigit()
+                    .foregroundStyle(isIn ? Theme.brand : Theme.display)
+                Text([Day(iso: record.dateISO).map(Format.shortDate), accountName(record.accountId)].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · "))
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+            HStack(spacing: 8) {
+                categoryMenu
+                if let rule {
+                    pill("Repeating", symbol: "repeat", on: true) { showRule = rule }
+                } else if canRepeat {
+                    pill(history?.everyDays != nil ? "Repeats?" : "Make repeating", symbol: "repeat", on: false) { repeating = true }
+                }
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 24)
+        .padding(.horizontal, 16)
+        .background {
+            HeroGlow(tint: tint).clipShape(.rect(cornerRadius: 28, style: .continuous))
+        }
+    }
+
+    private func pill(_ text: String, symbol: String, on: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Label(text, systemImage: symbol)
+                .font(.subheadline.weight(.semibold))
+                .padding(.horizontal, 14)
+                .padding(.vertical, 8)
+                .background(on ? AnyShapeStyle(Theme.brand.opacity(0.18)) : AnyShapeStyle(Theme.surface), in: .capsule)
+                .foregroundStyle(on ? Theme.brand : Theme.display)
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var categories: [String] {
+        let yours = Set(all.compactMap(\.category))
+        let base = isIn ? ["Salary", "Income", "Transfer"] :
+            ["Groceries", "Dining", "Coffee", "Shopping", "Transport", "Car", "Entertainment", "Gifts", "Personal care",
+             "Health", "Travel", "Home", "Housing", "Utilities", "Subscriptions", "Insurance", "Fitness", "Fees", "Services",
+             "Debt", "Savings", "Card payment", "Transfer"]
+        return base + yours.subtracting(base).sorted()
+    }
+
+    private var categoryMenu: some View {
+        Menu {
+            ForEach(categories, id: \.self) { c in
+                Button {
+                    pick(c)
+                } label: {
+                    Label(c, systemImage: (CategoryStyle.of(c) ?? CategoryStyle.other).symbol)
+                }
+            }
+        } label: {
+            HStack(spacing: 6) {
+                Image(systemName: style.symbol).foregroundStyle(style.tint)
+                Text(record.category ?? "Category")
+                Image(systemName: "chevron.up.chevron.down").font(.caption2.weight(.bold)).foregroundStyle(.secondary)
+            }
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(Theme.display)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 8)
+            .background(Theme.surface, in: .capsule)
+        }
+    }
+
+    private func pick(_ c: String) {
+        guard c != record.category else { return }
+        if sameName.count > 1 { askCategory = c } else { setCategory(c, all: false) }
+    }
+
+    private func setCategory(_ c: String, all everyOne: Bool) {
+        for t in everyOne ? sameName : [record] { t.category = c }
+        try? context.save()
+        askCategory = nil
+    }
+
+    // MARK: Over time
+
+    private func insights(_ h: History.Summary) -> some View {
+        let items = h.items ?? []
+        let st = History.stats(items, period, today: today)
+        let now = h.bars.first { $0.kind == .now }
+        let ratio = now.flatMap { n in h.perMonthCents.map { $0 > 0 ? Double(n.cents) / Double($0) : 1 } } ?? 1
+        let picked = h.bars.first { $0.key == selected }
+        let monthPick = h.unit == .month && picked != nil && picked?.kind != .ahead ? picked.map { String($0.key.prefix(7)) } : nil
+        let rows = Array(items.filter { i in monthPick.map { i.date.iso.hasPrefix($0) } ?? History.inPeriod(i.date, period, today: today) }.reversed())
+        let shown = showAll ? rows : Array(rows.prefix(6))
+        return VStack(alignment: .leading, spacing: 14) {
+            HStack {
+                Text("Over time").font(.title3.weight(.bold)).foregroundStyle(Theme.display)
+                Spacer()
+                Menu {
+                    ForEach(History.Period.allCases) { p in
+                        Button { withAnimation(.snappy) { period = p } } label: {
+                            if p == period { Label(p.label, systemImage: "checkmark") } else { Text(p.label) }
+                        }
+                    }
+                } label: {
+                    HStack(spacing: 4) {
+                        Text(period.label)
+                        Image(systemName: "chevron.down").font(.caption2.weight(.bold))
+                    }
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Theme.display)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 6)
+                    .background(Theme.surface, in: .capsule)
+                }
+            }
+            .padding(.horizontal, 4)
+
+            VStack(alignment: .leading, spacing: 16) {
+                if st.count == 0 {
+                    Text("Nothing in this period.").font(.subheadline).foregroundStyle(.secondary)
+                } else {
+                    HStack(spacing: 8) {
+                        StatTile(title: "Average", value: Format.dollars(st.avgCents), sub: "each time")
+                        StatTile(title: "Total", value: Format.dollars(st.totalCents), sub: "\(st.count) \(st.count == 1 ? "time" : "times")")
+                        if h.unit == .month && period == .all {
+                            StatTile(title: "This month", value: "~\(Format.dollars(now?.cents ?? 0))", sub: "usually \(Format.dollars(h.perMonthCents ?? 0))",
+                                     tone: ratio > 1.15 ? Theme.warn : ratio < 0.85 ? Theme.brand : Theme.display)
+                        } else if let next = h.nextDate {
+                            StatTile(title: "Next", value: Format.shortDate(next), sub: h.often?.lowercased() ?? "likely")
+                        } else if let t = st.trendPct {
+                            StatTile(title: "Trend", value: "\(t > 0 ? "↑" : t < 0 ? "↓" : "")\(abs(t))%", sub: "last 3 vs before",
+                                     tone: t >= 10 ? Theme.warn : t <= -10 ? Theme.brand : Theme.display)
+                        } else {
+                            StatTile(title: "How often", value: h.often ?? "Now & then", sub: "")
+                        }
+                    }
+                }
+                if !st.findings.isEmpty {
+                    VStack(alignment: .leading, spacing: 6) {
+                        ForEach(st.findings, id: \.self) { f in
+                            Label { Text(f) } icon: { Image(systemName: "lightbulb.fill").foregroundStyle(Theme.brand) }
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
+                HistoryBars(bars: h.bars, tint: tint, selected: $selected)
+                if let picked, picked.kind == .ahead {
+                    Text("Expected \(picked.title.replacingOccurrences(of: ", expected", with: "")): about **\(Format.dollars(picked.cents))**, from your history.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+                Text(h.unit == .month ? "By month. Tap a month to list it." : "Each time it showed up. Striped bars are what we expect next.")
+                    .font(.caption)
+                    .foregroundStyle(.tertiary)
+            }
+            .padding(16)
+            .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+
+            VStack(alignment: .leading, spacing: 8) {
+                Text("\(monthPick != nil ? "In \(picked?.title ?? "")" : "Every time") · \(rows.count)")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, 4)
+                SurfaceCard {
+                    ForEach(Array(shown.enumerated()), id: \.element.id) { i, item in
+                        HStack(spacing: 10) {
+                            Text(Format.shortDate(item.date)).font(.subheadline.weight(.semibold))
+                            Text(accountName(item.accountId) + (item.id == record.id ? " · this one" : ""))
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                                .lineLimit(1)
+                            Spacer(minLength: 8)
+                            Text("\(isIn ? "+" : "−")\(Format.exact(item.cents))")
+                                .font(.subheadline.weight(.semibold))
+                                .monospacedDigit()
+                                .foregroundStyle(isIn ? Theme.brand : .primary)
+                        }
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 11)
+                        .background(item.id == record.id || item.id == selected ? Theme.brand.opacity(0.08) : .clear)
+                        if i < shown.count - 1 { Divider().overlay(Theme.hairline).padding(.leading, 16) }
+                    }
+                }
+                if rows.count > 6 {
+                    Button(showAll ? "Show fewer" : "Show all \(rows.count)") { withAnimation(.snappy) { showAll.toggle() } }
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(Theme.brand)
+                        .padding(.horizontal, 4)
+                }
+            }
+        }
+    }
+
+    // MARK: First time
+
+    /// No history of its own yet, so its category's month gives the context (the website's FirstTime).
+    private var firstTime: some View {
+        let cat = record.category
+        let month = today.startOfMonth
+        func total(_ m: Day) -> Cents {
+            all.filter { t in
+                t.category == cat && t.directionRaw == record.directionRaw && t.statusRaw == "posted" && t.excluded != true
+                    && t.dateISO.hasPrefix(String(m.iso.prefix(7)))
+            }
+            .reduce(0) { $0 + $1.amountCents }
+        }
+        let now = total(month)
+        let past = [1, 2, 3].map { total(month.adding(months: -$0)) }.filter { $0 > 0 }
+        let usual = past.isEmpty ? 0 : ForecastEngine.jsRound(Double(past.reduce(0, +)) / Double(past.count))
+        let scale = Double(max(now, usual, 1))
+        return VStack(alignment: .leading, spacing: 12) {
+            Text("First time at **\(record.title)**. Its history starts with the next one.")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+            if let cat, now > 0 {
+                VStack(alignment: .leading, spacing: 10) {
+                    HStack(alignment: .firstTextBaseline) {
+                        Text("\(cat) this month").font(.subheadline.weight(.semibold))
+                        Spacer()
+                        Text(Format.dollars(now)).font(.subheadline.weight(.semibold)).monospacedDigit()
+                        if usual > 0 { Text("· usually \(Format.dollars(usual))").font(.footnote).foregroundStyle(.secondary) }
+                    }
+                    GeometryReader { geo in
+                        ZStack(alignment: .leading) {
+                            Capsule().fill(Theme.hairline)
+                            Capsule().fill(usual > 0 && Double(now) > Double(usual) * 1.1 ? Theme.warn : Theme.brand)
+                                .frame(width: geo.size.width * Double(now) / scale)
+                            if usual > 0 {
+                                Capsule().fill(Color.primary.opacity(0.5)).frame(width: 2, height: 14)
+                                    .offset(x: geo.size.width * Double(usual) / scale - 1)
+                            }
+                        }
+                    }
+                    .frame(height: 8)
+                    if usual > 0 {
+                        Text(Double(now) > Double(usual) * 1.1 ? "\(Format.dollars(now - usual)) over your usual \(cat.lowercased()) month"
+                             : Double(now) < Double(usual) * 0.9 ? "\(Format.dollars(usual - now)) under your usual so far" : "About your usual")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                .padding(16)
+                .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+            }
+        }
+    }
+
+    // MARK: Note
+
+    private var noteField: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Note").font(.footnote.weight(.semibold)).foregroundStyle(.secondary).padding(.horizontal, 4)
+            TextField("Who it was with, what it was for", text: $note, axis: .vertical)
+                .lineLimit(1...4)
+                .padding(14)
+                .background(Theme.surface, in: .rect(cornerRadius: 16, style: .continuous))
+                .onSubmit(saveNote)
+        }
+    }
+
+    private func saveNote() {
+        let clean = note.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard clean != (record.note ?? "") else { return }
+        record.note = clean.isEmpty ? nil : clean
+        try? context.save()
+    }
+
+    // MARK: Make repeating
+
+    private var prefill: RuleEditor.Prefill {
+        let kind: RuleKind = isIn ? .income
+            : record.category == "Subscriptions" ? .subscription
+            : record.category == "Debt" ? .loanPayment
+            : record.category == "Savings" ? .savingsTransfer : .bill
+        let last = Day(iso: record.dateISO) ?? today
+        var next = history?.nextDate ?? last.adding(months: 1)
+        while next <= today { next = next.adding(months: 1) }
+        return RuleEditor.Prefill(name: record.title, amountCents: history?.usualCents ?? record.amountCents, kind: kind,
+                                  accountId: record.accountId, next: next)
+    }
+}
+
+/// A small stat: a label, a value, a line under it.
+private struct StatTile: View {
+    let title: String
+    let value: String
+    let sub: String
+    var tone: Color = Theme.display
+
+    var body: some View {
+        VStack(spacing: 3) {
+            Text(title).font(.caption2).foregroundStyle(.secondary)
+            Text(value).font(.headline).monospacedDigit().foregroundStyle(tone).lineLimit(1).minimumScaleFactor(0.7)
+            Text(sub).font(.caption2).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.7)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 10)
+        .background(Theme.background.opacity(0.6), in: .rect(cornerRadius: 14, style: .continuous))
+    }
+}
+
+/// Bars over time: what happened (solid), this month so far and the rest (solid, then striped), what's
+/// expected next (striped). Tapping one shows its amount and lists it below; it changes nothing.
+private struct HistoryBars: View {
+    let bars: [History.Bar]
+    let tint: Color
+    @Binding var selected: String?
+
+    var body: some View {
+        let height: CGFloat = 120
+        let top = CGFloat(max(1, bars.map(\.cents).max() ?? 1))
+        let picked = bars.first { $0.key == selected }
+        VStack(alignment: .leading, spacing: 10) {
+            if let picked {
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                    Text(picked.title).font(.footnote.weight(.semibold)).foregroundStyle(.secondary)
+                    Text(picked.kind == .ahead ? "~\(Format.dollars(picked.cents))" : Format.dollars(picked.cents))
+                        .font(.headline).monospacedDigit().foregroundStyle(Theme.display)
+                    if picked.kind == .now, let done = picked.doneCents {
+                        Text("\(Format.dollars(done)) so far").font(.footnote).foregroundStyle(.secondary)
+                    }
+                }
+                .contentTransition(.numericText())
+            }
+            HStack(alignment: .bottom, spacing: 8) {
+                ForEach(bars) { bar in
+                    let on = bar.key == selected
+                    Button {
+                        withAnimation(.snappy) { selected = bar.key }
+                    } label: {
+                        VStack(spacing: 6) {
+                            column(bar, h: max(bar.cents > 0 ? 4 : 0, height * CGFloat(bar.cents) / top))
+                                .frame(width: 22)
+                                .opacity(selected == nil || on ? 1 : 0.45)
+                                .shadow(color: on ? tint.opacity(0.45) : .clear, radius: 6)
+                                .frame(height: height, alignment: .bottom)
+                            Text(bar.label)
+                                .font(.caption2.weight(on ? .bold : .regular))
+                                .foregroundStyle(on ? .primary : .secondary)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.7)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("\(bar.title): \(Format.dollars(bar.cents))")
+                }
+            }
+            .sensoryFeedback(.selection, trigger: selected)
+        }
+    }
+
+    @ViewBuilder private func column(_ bar: History.Bar, h: CGFloat) -> some View {
+        switch bar.kind {
+        case .past:
+            Capsule().fill(LinearGradient(colors: [tint, tint.opacity(0.55)], startPoint: .top, endPoint: .bottom)).frame(height: h)
+        case .ahead:
+            StripedCapsule(tint: tint).opacity(0.7).frame(height: h)
+        case .now:
+            let done = CGFloat(bar.doneCents ?? 0)
+            let doneH = bar.cents > 0 ? h * done / CGFloat(bar.cents) : 0
+            VStack(spacing: 2) {
+                if h - doneH > 2 { StripedCapsule(tint: tint).frame(height: h - doneH - 2) }
+                if doneH > 0 { Capsule().fill(tint).frame(height: doneH) }
+            }
+            .frame(height: h, alignment: .bottom)
+        }
+    }
+}

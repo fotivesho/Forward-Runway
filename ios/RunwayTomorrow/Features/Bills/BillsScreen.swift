@@ -11,6 +11,7 @@ struct BillsScreen: View {
     @State private var editing: RuleRecord?
     @State private var adding = false
     @State private var editingOneOff: TransactionRecord?
+    @State private var opened: TransactionRecord?
     @State private var addingOneOff = false
     @Query(filter: #Predicate<TransactionRecord> { $0.statusRaw == "planned" }, sort: \TransactionRecord.dateISO)
     private var planned: [TransactionRecord]
@@ -49,7 +50,9 @@ struct BillsScreen: View {
                     if part == .budget {
                         BudgetView(today: today) { withAnimation(.smooth) { part = .bills } }
                     } else if part == .activity {
-                        ActivityList(transactions: allTransactions, accounts: accounts, today: today) { editingOneOff = $0 }
+                        ActivityList(transactions: allTransactions, accounts: accounts, today: today) { t in
+                            if t.statusRaw == "posted" { opened = t } else { editingOneOff = t }
+                        }
                     } else if rules.isEmpty && upcoming.isEmpty {
                         EmptyPrompt(
                             symbol: "calendar.badge.plus",
@@ -87,6 +90,10 @@ struct BillsScreen: View {
             .sheet(item: $editing) { RuleEditor(rule: $0) }
             .sheet(isPresented: $adding) { RuleEditor(rule: nil) }
             .sheet(item: $editingOneOff) { OneOffEditor(transaction: $0) }
+            .sheet(item: $opened) { t in
+                TransactionDetail(record: t, all: allTransactions, accounts: accounts, rules: rules, today: today)
+                    .presentationDetents([.large])
+            }
             .sheet(isPresented: $addingOneOff) { OneOffEditor(transaction: nil) }
         }
     }

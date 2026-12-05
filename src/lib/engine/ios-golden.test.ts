@@ -27,6 +27,8 @@ import { predict, spendModel } from "../view/patterns";
 import { realLine } from "../view/real-line";
 import { budgetMonth } from "../view/budget-month";
 import { categoryHistory } from "../view/category-history";
+import { itemStats, txnHistory, howOften, type StatPeriod } from "../view/history";
+import { cleanName } from "../view/recurring";
 import { spendingReport } from "../view/budget";
 
 const DIR = join(process.cwd(), "ios/RunwayKit/Tests/RunwayKitTests/Fixtures");
@@ -455,6 +457,30 @@ describe("iOS golden fixtures", () => {
       };
     });
     sync("category-history.json", cases);
+  });
+
+  test("transaction history", () => {
+    // Tapping a purchase: everything with its name, by month or charge by charge, and the stats over a period.
+    const periods: StatPeriod[] = ["all", "90d", "year", "lastYear"];
+    const cases = ["2026-12-05", "2026-12-20", "2027-02-26"].map((today) => {
+      const txns = demoSnapshot(today, `${today}T15:00:00.000Z`).transactions;
+      const seen = new Set<string>();
+      const anchors = txns.filter((t) => {
+        const k = `${t.direction}:${cleanName(t.description) || t.description.toLowerCase()}`;
+        if (t.status !== "posted" || seen.has(k)) return false;
+        seen.add(k);
+        return true;
+      });
+      return {
+        today,
+        transactions: JSON.parse(JSON.stringify(txns.map(({ monthEstimateCents: _, ...t }) => t))),
+        histories: anchors.map((t) => {
+          const h = txnHistory(t, txns, today);
+          return { txnId: t.id, expected: h, stats: h ? periods.map((period) => ({ period, expected: itemStats(h.items ?? [], period, today) })) : [] };
+        }),
+      };
+    });
+    sync("txn-history.json", { cases, often: [1, 2, 3.5, 5, 7, 9, 14, 20, 30, 45, 90, 365, 500].map((d) => ({ days: d, expected: howOften(d) })) });
   });
 
   test("demo household", () => {
