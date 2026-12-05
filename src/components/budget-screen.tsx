@@ -8,22 +8,21 @@ import { PlanEditRow } from "./calendar-forms";
 import { markBack } from "./slide";
 import { DemoCtx } from "./form";
 import { ChevronLeft, ChevronRight, PiggyBank, Plus } from "lucide-react";
-import { addDays, dayOfWeek, formatShort } from "@/lib/dates";
+import { formatShort } from "@/lib/dates";
 import { saveTheRest, setCategoryBudget, setRuleAmount } from "@/app/app/actions";
 import type { CategoryItem, SpendingReport } from "@/lib/view/budget";
 import { GROUPS } from "@/lib/view/budget";
-import { Glyph, styleFor } from "@/components/icon";
+import { Glyph } from "@/components/icon";
 import { AmountBox } from "./amount-box";
 import { useEdited, useEdits, useMonthLeft, useSectionShift, type BudgetSectionId } from "./budget-edits";
 import { Modal } from "./modal";
-import { Money, useHideAmounts } from "./privacy";
+import { Money } from "./privacy";
 import { CategoryReport } from "./reports-view";
 import { NewCategoryButton } from "./new-category";
 import { RecurringSuggestions } from "./recurring-suggestions";
 import type { RecurringSuggestion } from "@/lib/view/recurring";
 import type { Account } from "@/lib/engine";
 import type { ISODate } from "@/lib/dates";
-import { BudgetFunnel, type MapBlock } from "./budget-funnel";
 
 /*
  * Budget follows five rules: one hero number per screen; colour only for meaning (green good,
@@ -145,16 +144,10 @@ export function BudgetHero({
   setupHref,
   monthStart,
   savings = [],
-  parts = [],
   incomeRow,
-  blocks = [],
 }: {
-  /** The month map: where the money is committed, block by block. */
-  blocks?: MapBlock[];
-  /** Bills, savings and everyday: each a ring and a row. */
-  parts?: HeroPart[];
-  /** Income's row: where it opens and a few words. */
-  incomeRow?: { href: string; sub: React.ReactNode };
+  /** Where income opens. */
+  incomeRow?: { href: string };
   /** No income yet: where adding a paycheck happens. */
   setupHref?: string;
   /** What has already gone out this month: bills paid, savings moved, everyday spent. */
@@ -190,7 +183,6 @@ export function BudgetHero({
       </section>
     );
   }
-  const shiftOf: Record<HeroPart["key"], number> = { bills: b, save: sv, everyday: ev };
   return (
     <section aria-label="This month" className="pt-1">
       <MonthBar label={month} nav={nav} />
@@ -204,29 +196,15 @@ export function BudgetHero({
               {balanced ? "Balanced" : <Money cents={Math.abs(left)} whole />}
             </p>
             <p className="mt-2.5 text-[13px] leading-snug text-muted">
-              of <Money cents={income} whole className="font-semibold text-ink" /> {mode === "past" ? "that came in" : "coming in"}
-              {mode === "now" && out > 0 && <> · <Money cents={out} whole className="font-semibold text-ink" /> gone out so far</>}
+              of{" "}
+              {incomeRow ? (
+                <Link href={incomeRow.href} className="press inline-flex items-center font-semibold text-ink underline decoration-line underline-offset-4"><Money cents={income} whole />&nbsp;{mode === "past" ? "that came in" : "coming in"}<ChevronRight size={14} aria-hidden /></Link>
+              ) : <><Money cents={income} whole className="font-semibold text-ink" /> {mode === "past" ? "that came in" : "coming in"}</>}
             </p>
           </div>
           {left > 0 && !balanced && mode !== "past" && monthStart && <SaveTheRest cents={left} month={monthStart} accounts={savings} />}
         </div>
-        {blocks.length > 0 && <BudgetFunnel blocks={blocks} free={left > 0 && !balanced ? left : 0} income={income} past={mode === "past"} everydayHref={parts.find((p) => p.key === "everyday")?.href ?? ""} />}
-        <ul className="mt-4 divide-y divide-line/60 border-t border-line/60 px-1">
-          {incomeRow && (
-            <li>
-              <Link href={incomeRow.href} className="press -mx-2 flex items-center gap-3 rounded-xl px-2 py-3">
-                <span className="h-3 w-3 shrink-0 rounded-[4px] border-2 border-brand" aria-hidden />
-                <span className="min-w-0 flex-1">
-                  <span className="block text-[15px] font-semibold text-ink">Income</span>
-                  <span className="block truncate text-[12.5px] text-muted">{incomeRow.sub}</span>
-                </span>
-                <Money cents={income} whole className="font-num text-[17px] text-ink" />
-                <ChevronRight size={17} className="-mr-1 text-faint/70" aria-hidden />
-              </Link>
-            </li>
-          )}
-          {parts.map((p) => <HeroRow key={p.key} part={p} total={shiftOf[p.key]} />)}
-        </ul>
+        <MonthStack gone={mode === "plan" ? 0 : out} planned={planned} free={Math.max(0, left)} over={over ? -left : 0} past={mode === "past"} />
       </div>
       {today && (
         <Link href={today.href} className="press mt-3 flex items-center justify-between rounded-2xl bg-brand/10 px-4 py-3">
@@ -237,30 +215,6 @@ export function BudgetHero({
     </section>
   );
 }
-
-/** One part of the month in the hero's list: its colour, a few words, the amount. */
-export type HeroPart = { key: "bills" | "save" | "everyday"; name: string; href: string; done?: number; sub: React.ReactNode };
-
-const PART_COLOR: Record<HeroPart["key"], string> = { bills: "var(--viz-1)", save: "var(--viz-4)", everyday: "var(--color-brand)" };
-
-function HeroRow({ part, total }: { part: HeroPart; total: number }) {
-  return (
-    <li>
-      <Link href={part.href} className="press -mx-2 flex items-center gap-3 rounded-xl px-2 py-3">
-        <span className="h-3 w-3 shrink-0 rounded-[4px]" style={{ backgroundColor: PART_COLOR[part.key] }} aria-hidden />
-        <span className="min-w-0 flex-1">
-          <span className="block text-[15px] font-semibold text-ink">{part.name}</span>
-          <span className="block truncate text-[12.5px] text-muted">{part.sub}</span>
-        </span>
-        <Money cents={total} whole className="font-num text-[17px] text-ink" />
-        <ChevronRight size={17} className="-mr-1 text-faint/70" aria-hidden />
-      </Link>
-    </li>
-  );
-}
-
-/** One block of the month map: a bill group, savings, an everyday category. */
-export type { MapBlock, MapChild } from "./budget-funnel";
 
 /** A titled list on one soft surface. */
 export function ListGroup({ label, hint, children }: { label?: string; hint?: string; children: React.ReactNode }) {
@@ -455,40 +409,54 @@ export function EverydayRows({
           {k === sections.length - 1 && <NewCategoryButton variant="row" label="Add a category" />}
         </ListGroup>
       ))}
-      {open && (
-        <Modal open onClose={() => setOpenCat(null)} icon={open.category} title={open.category} subtitle={monthName}>
-          <div className="space-y-5">
-            <SheetBudget r={open} monthKey={monthKey} monthName={monthName} mode={mode} />
-            {open.planned.length > 0 && (
-              <ListGroup label="Planned inside it" hint={`Total ${"$" + Math.round(open.planned.reduce((t, p) => t + p.cents, 0) / 100).toLocaleString("en-US")}`}>
-                {repeatGroups(open.planned).map((g) => (
-                  <div key={g.ruleId} className="flex items-center gap-3 px-4 py-3">
-                    <Glyph name={open.category} size="md" />
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[16px] font-semibold text-ink">{g.label}</span>
-                      <span className="block truncate text-[13px] text-faint">{g.dates.length}× in {monthName} · <Money cents={g.cents * g.dates.length} whole /></span>
-                    </span>
-                    <AmountBox editKey={`rule:${g.ruleId}`} label={`${g.label}, each time`} month={monthName} cents={g.cents} onSave={(c, scope) => setRuleAmount(g.ruleId, monthKey, c, scope)} />
-                  </div>
-                ))}
-                {open.planned.filter((p) => !p.ruleId).map((p) => (
-                  <PlanEditRow key={(p.id ?? p.label) + p.date} view={p.id ? plans[p.id] : undefined} className="flex items-center gap-3 px-4 py-3">
-                    <Glyph name={open.category} size="md" />
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[16px] font-semibold text-ink">{p.label}</span>
-                      <span className="block text-[13px] text-faint">{formatShort(p.date)}</span>
-                    </span>
-                    <Money cents={p.cents} whole className="text-[16px] font-semibold tabular text-ink" />
-                    {p.id && plans[p.id] && <ChevronRight size={18} className="-mr-1 text-faint/70" aria-hidden />}
-                  </PlanEditRow>
-                ))}
-              </ListGroup>
-            )}
-            <CategoryReport cat={open.category} data={history} items={items[open.category] ?? []} />
-          </div>
-        </Modal>
-      )}
+      {open && <CategorySheet r={open} onClose={() => setOpenCat(null)} monthKey={monthKey} monthName={monthName} mode={mode} history={history} items={items} plans={plans} />}
     </div>
+  );
+}
+
+/** One category, opened: its budget (change it here), what's planned inside it, and its history. */
+export function CategorySheet({ r: open, onClose, monthKey, monthName, mode, history, items, plans = {} }: {
+  r: EverydayRow;
+  onClose: () => void;
+  monthKey: string;
+  monthName: string;
+  mode: "now" | "past" | "plan";
+  history: SpendingReport;
+  items: Record<string, CategoryItem[]>;
+  plans?: Record<string, EventView>;
+}) {
+  return (
+    <Modal open onClose={onClose} icon={open.category} title={open.category} subtitle={monthName}>
+      <div className="space-y-5">
+        <SheetBudget r={open} monthKey={monthKey} monthName={monthName} mode={mode} />
+        {open.planned.length > 0 && (
+          <ListGroup label="Planned inside it" hint={`Total ${"$" + Math.round(open.planned.reduce((t, p) => t + p.cents, 0) / 100).toLocaleString("en-US")}`}>
+            {repeatGroups(open.planned).map((g) => (
+              <div key={g.ruleId} className="flex items-center gap-3 px-4 py-3">
+                <Glyph name={open.category} size="md" />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[16px] font-semibold text-ink">{g.label}</span>
+                  <span className="block truncate text-[13px] text-faint">{g.dates.length}× in {monthName} · <Money cents={g.cents * g.dates.length} whole /></span>
+                </span>
+                <AmountBox editKey={`rule:${g.ruleId}`} label={`${g.label}, each time`} month={monthName} cents={g.cents} onSave={(c, scope) => setRuleAmount(g.ruleId, monthKey, c, scope)} />
+              </div>
+            ))}
+            {open.planned.filter((p) => !p.ruleId).map((p) => (
+              <PlanEditRow key={(p.id ?? p.label) + p.date} view={p.id ? plans[p.id] : undefined} className="flex items-center gap-3 px-4 py-3">
+                <Glyph name={open.category} size="md" />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[16px] font-semibold text-ink">{p.label}</span>
+                  <span className="block text-[13px] text-faint">{formatShort(p.date)}</span>
+                </span>
+                <Money cents={p.cents} whole className="text-[16px] font-semibold tabular text-ink" />
+                {p.id && plans[p.id] && <ChevronRight size={18} className="-mr-1 text-faint/70" aria-hidden />}
+              </PlanEditRow>
+            ))}
+          </ListGroup>
+        )}
+        <CategoryReport cat={open.category} data={history} items={items[open.category] ?? []} />
+      </div>
+    </Modal>
   );
 }
 
@@ -502,7 +470,6 @@ function SheetBudget({ r, monthKey, monthName, mode }: { r: EverydayRow; monthKe
   const planned = r.planned.reduce((t, p) => t + p.cents, 0);
   const used = r.spentCents + planned;
   const over = used - budget;
-  const scale = Math.max(budget, used, 1);
   const fit = () => {
     edited.set?.(used);
     if (demo) return;
@@ -518,10 +485,7 @@ function SheetBudget({ r, monthKey, monthName, mode }: { r: EverydayRow; monthKe
         <span className="text-[15px] font-semibold text-ink">Budget for {monthName}</span>
         <AmountBox editKey={`cat:${r.category}`} label={r.category} month={monthName} cents={budget} tone={over > 0 ? "danger" : "ink"} onSave={(c, scope) => setCategoryBudget(r.category, monthKey, c, scope)} />
       </div>
-      <span className="mt-3 flex h-1.5 overflow-hidden rounded-full bg-surface-2" aria-hidden>
-        <span className={over > 0 ? "bg-danger" : "bg-brand"} style={{ width: `${(r.spentCents / scale) * 100}%` }} />
-        <span className={over > 0 ? "bg-danger/40" : "bg-brand/40"} style={{ width: `${(planned / scale) * 100}%` }} />
-      </span>
+      <TriBar spent={r.spentCents} planned={planned} budget={r.budgetCents} color={over > 0 ? "var(--color-danger)" : "var(--color-brand)"} />
       <p className="mt-2 text-[13px] text-faint">
         {mode === "plan" && r.spentCents === 0 ? "Nothing spent yet" : <>Spent <Money cents={r.spentCents} whole className="font-semibold text-ink" /></>}
         {planned > 0 && <> · Planned <Money cents={planned} whole className="font-semibold text-ink" /></>}
@@ -586,160 +550,141 @@ export function MonthLeft({ name, past = false, className = "" }: { name: string
   );
 }
 
-/** One thing landing on a day of the month: money in, a bill, a savings move, a plan. */
-export type StripItem = { date: ISODate; cents: number; label: string; kind: "income" | "bill" | "savings" | "plan" | "spending" };
-
-const KIND_COLOR: Record<StripItem["kind"], string> = { income: "var(--color-brand)", bill: "var(--color-info)", savings: "var(--color-warn)", plan: "#b49cf7", spending: "var(--color-faint)" };
-const KIND_WORD: Record<StripItem["kind"], [string, string]> = { income: ["payday", "paydays"], bill: ["bill", "bills"], savings: ["savings move", "savings moves"], plan: ["plan", "plans"], spending: ["", ""] };
-
-const short = (cents: number) => {
-  const d = Math.abs(cents) / 100;
-  return d >= 1000 ? `$${(d / 1000).toFixed(d >= 10000 ? 0 : 1).replace(/\.0$/, "")}k` : `$${Math.round(d)}`;
-};
-
-/**
- * The month as a calendar: paydays glow green, days with bills, savings moves and plans are tinted
- * by how much leaves. Past days fade; tap a day to see what lands on it.
- */
-export function MonthCalendar({ start, end, today, items }: { start: ISODate; end: ISODate; today: ISODate; items: StripItem[] }) {
-  const hide = useHideAmounts();
-  const days: ISODate[] = [];
-  for (let d = start; d <= end; d = addDays(d, 1)) days.push(d);
-  const byDay = new Map<ISODate, StripItem[]>();
-  for (const it of items) if (it.kind !== "spending" && it.cents > 0) byDay.set(it.date, [...(byDay.get(it.date) ?? []), it]);
-  const inOf = (d: ISODate) => (byDay.get(d) ?? []).filter((i) => i.kind === "income").reduce((t, i) => t + i.cents, 0);
-  const outOf = (d: ISODate) => (byDay.get(d) ?? []).filter((i) => i.kind !== "income").reduce((t, i) => t + i.cents, 0);
-  const maxOut = Math.max(1, ...days.map(outOf));
-  const firstBusy = days.find((d) => d >= today && (byDay.get(d)?.length ?? 0) > 0) ?? days.find((d) => (byDay.get(d)?.length ?? 0) > 0) ?? null;
-  const [pick, setPick] = useState<ISODate | null>(firstBusy);
-  const picked = pick ? byDay.get(pick) ?? [] : [];
-  const lead = dayOfWeek(start);
-  const monthName = new Date(`${start}T12:00:00Z`).toLocaleString("en-US", { month: "long", timeZone: "UTC" });
-  const counts = (["income", "bill", "savings", "plan"] as const)
-    .map((k) => ({ k, n: k === "income" ? days.filter((d) => inOf(d) > 0).length : items.filter((i) => i.kind === k && i.cents > 0).length }))
-    .filter((c) => c.n > 0);
-  const dayIn = pick ? inOf(pick) : 0;
-  const dayOut = pick ? outOf(pick) : 0;
+/** The month in one bar: what's gone out, what's still planned (striped), and what's free. */
+function MonthStack({ gone, planned, free, over, past }: { gone: number; planned: number; free: number; over: number; past: boolean }) {
+  const still = Math.max(0, planned - gone);
+  const scale = Math.max(gone + still + free, 1);
+  const seg = (c: number) => ({ flexGrow: c / scale, flexBasis: 0, minWidth: c > 0 ? 6 : 0 });
   return (
-    <section aria-label={`${monthName}, day by day`} className="rounded-[28px] bg-surface p-4 shadow-[0_1px_2px_rgba(20,40,28,0.05)] sm:p-6">
-      <p className="font-display text-[22px] leading-tight text-display">{monthName}, day by day</p>
-      <p className="mt-2 flex flex-wrap gap-1.5">
-        {counts.map((c) => (
-          <span key={c.k} className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-semibold text-ink" style={{ backgroundColor: `color-mix(in srgb, ${KIND_COLOR[c.k]} 16%, transparent)` }}>
-            <span className="h-2 w-2 rounded-full" style={{ backgroundColor: KIND_COLOR[c.k] }} />
-            {c.n} {KIND_WORD[c.k][c.n === 1 ? 0 : 1]}
-          </span>
-        ))}
+    <div className="mt-6 px-1">
+      <div className="flex h-3 gap-[3px]" role="img" aria-label={`${fmt(gone)} gone, ${fmt(still)} still planned, ${fmt(free)} free`}>
+        {gone > 0 && <span className="rounded-full bg-brand" style={seg(gone)} />}
+        {still > 0 && <span className="planned-fill rounded-full" style={{ ...seg(still), ["--c" as string]: "var(--color-brand)" }} />}
+        {free > 0 && <span className="rounded-full border border-dashed border-brand/60" style={seg(free)} />}
+      </div>
+      <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[12.5px] text-muted">
+        {gone > 0 && <Key swatch={<span className="h-2.5 w-2.5 rounded-[3px] bg-brand" />}><Money cents={gone} whole className="font-semibold text-ink" /> gone</Key>}
+        {still > 0 && <Key swatch={<span className="planned-fill h-2.5 w-2.5 rounded-[3px]" style={{ ["--c" as string]: "var(--color-brand)" }} />}><Money cents={still} whole className="font-semibold text-ink" /> still planned</Key>}
+        {free > 0 && <Key swatch={<span className="h-2.5 w-2.5 rounded-[3px] border border-dashed border-brand/70" />}><Money cents={free} whole className="font-semibold text-ink" /> {past ? "left over" : "free"}</Key>}
+        {over > 0 && <span className="font-semibold text-danger"><Money cents={over} whole /> more planned than coming in</span>}
       </p>
-      <div className="mt-4 grid grid-cols-7 gap-1 text-center text-[11px] font-semibold text-faint sm:gap-2" aria-hidden>
-        {["S", "M", "T", "W", "T", "F", "S"].map((w, i) => <span key={i}>{w}</span>)}
-      </div>
-      <div className="mt-1.5 grid grid-cols-7 gap-1 sm:gap-2" role="list">
-        {Array.from({ length: lead }, (_, i) => <span key={`b${i}`} aria-hidden />)}
-        {days.map((d) => {
-          const list = byDay.get(d) ?? [];
-          const up = inOf(d);
-          const down = outOf(d);
-          const past = d < today;
-          const isToday = d === today;
-          const on = d === pick;
-          const lead = up > 0 ? "income" : (list.slice().sort((x, y) => y.cents - x.cents)[0]?.kind ?? null);
-          const strength = up > 0 ? 26 : down > 0 ? 9 + Math.round(Math.sqrt(down / maxOut) * 24) : 0;
-          const kinds = [...new Set(list.map((i) => i.kind))];
-          return (
-            <button key={d} type="button" role="listitem" onClick={() => setPick(d)}
-              aria-label={`${formatShort(d)}: ${list.map((i) => i.label).join(", ") || "nothing scheduled"}`}
-              aria-pressed={on}
-              className={`relative flex aspect-[4/5] min-w-0 flex-col justify-between rounded-xl p-1 text-left transition sm:aspect-auto sm:h-[84px] sm:rounded-2xl sm:p-2 ${past ? "opacity-45" : ""} ${on ? "ring-2 ring-ink/70" : ""}`}
-              style={{ backgroundColor: lead ? `color-mix(in srgb, ${KIND_COLOR[lead]} ${strength}%, transparent)` : "color-mix(in srgb, var(--color-surface-2) 60%, transparent)" }}>
-              <span className="flex items-start justify-between">
-                <span className={`flex h-5 min-w-5 items-center justify-center rounded-full text-[11px] font-semibold sm:text-[12px] ${isToday ? "bg-ink px-1 text-surface" : "text-ink/80"}`}>{Number(d.slice(8))}</span>
-                <span className="hidden gap-0.5 pt-1 sm:flex">
-                  {kinds.map((k) => <span key={k} className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: KIND_COLOR[k] }} />)}
-                </span>
-              </span>
-              {(up > 0 || down > 0) && (
-                <span className={`block truncate text-[9.5px] font-semibold leading-tight tabular sm:text-[12px] ${up > 0 ? "text-brand" : "text-ink/75"}`}>
-                  {hide ? "•••" : up > 0 ? `+${short(up)}` : `−${short(down)}`}
-                </span>
-              )}
-              {list[0] && <span className="hidden truncate text-[10.5px] text-muted sm:block">{list[0].label}{list.length > 1 ? ` +${list.length - 1}` : ""}</span>}
-            </button>
-          );
-        })}
-      </div>
-      <div className="mt-4 min-h-[3.5rem] rounded-2xl bg-surface-2/60 px-4 py-3">
-        {pick ? (
-          <>
-            <p className="flex items-baseline justify-between gap-2">
-              <span className="text-[13px] font-semibold text-ink">{formatShort(pick)}{pick === today ? " · today" : ""}</span>
-              {(dayIn > 0 || dayOut > 0) && (
-                <span className="text-[12px] text-muted">
-                  {dayIn > 0 && <><Money cents={dayIn} whole className="font-semibold text-brand" /> in</>}
-                  {dayIn > 0 && dayOut > 0 && " · "}
-                  {dayOut > 0 && <><Money cents={dayOut} whole className="font-semibold text-ink" /> out</>}
-                </span>
-              )}
-            </p>
-            {picked.length ? (
-              <ul className="mt-2 space-y-1.5">
-                {picked.map((i, k) => (
-                  <li key={k} className="flex items-center gap-2.5 text-[14px] text-ink">
-                    <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: KIND_COLOR[i.kind] }} />
-                    <span className="min-w-0 flex-1 truncate">{i.label}</span>
-                    <Money cents={i.kind === "income" ? i.cents : -i.cents} whole className={`font-semibold tabular ${i.kind === "income" ? "text-brand" : ""}`} />
-                  </li>
-                ))}
-              </ul>
-            ) : <p className="mt-1 text-sm text-faint">Nothing scheduled. Just everyday spending.</p>}
-          </>
-        ) : <p className="text-sm text-faint">Tap a day to see what lands on it.</p>}
-      </div>
-    </section>
+    </div>
   );
 }
 
-/** Everyday at a glance: each category in its own colour, what's left, and a bar of spent, planned and pace. */
-export function EverydayTiles({ rows, href, pace }: { rows: EverydayRow[]; href: string; pace?: number }) {
-  const top = rows.filter((r) => r.budgetCents > 0).slice(0, 6);
-  if (top.length < 2) return null;
+const fmt = (c: number) => "$" + Math.round(c / 100).toLocaleString("en-US");
+const Key = ({ swatch, children }: { swatch: React.ReactNode; children: React.ReactNode }) => <span className="inline-flex items-center gap-1.5">{swatch}<span>{children}</span></span>;
+
+/** Spent (solid), planned (striped), the rest empty; a tick for where today is in the month. */
+function TriBar({ spent, planned, budget, color, pace }: { spent: number; planned: number; budget: number; color: string; pace?: number }) {
+  const scale = Math.max(budget, spent + planned, 1);
   return (
-    <section aria-label="Everyday at a glance">
-      <p className="list-label flex justify-between gap-2"><span>Everyday at a glance</span><Link href={href} className="font-semibold text-brand">All ›</Link></p>
-      <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
-        {top.map((r) => {
-          const color = styleFor(r.category)?.[1] ?? "#9aa7b4";
-          const planned = r.planned.reduce((t, x) => t + x.cents, 0);
-          const used = r.spentCents + planned;
-          const over = used > r.budgetCents + 50;
-          const spentPct = Math.min(1, r.spentCents / Math.max(1, r.budgetCents));
-          const planPct = Math.min(1 - spentPct, planned / Math.max(1, r.budgetCents));
-          const left = r.budgetCents - used;
-          return (
-            <li key={r.category}>
-              <Link href={href} className="press relative block overflow-hidden rounded-[22px] bg-surface p-3.5 shadow-[0_1px_2px_rgba(20,40,28,0.05)] sm:p-4">
-                <span aria-hidden className="pointer-events-none absolute inset-0" style={{ background: `radial-gradient(130% 90% at 0% 0%, color-mix(in srgb, ${color} 22%, transparent), transparent 65%)` }} />
-                <span className="relative flex items-center gap-2">
-                  <Glyph name={r.category} size="sm" />
-                  <span className="min-w-0 truncate text-[13px] font-semibold text-ink/85">{r.category}</span>
+    <span className="relative mt-2 flex h-1.5 gap-[2px] rounded-full bg-surface-2" aria-hidden>
+      {spent > 0 && <span className="rounded-full" style={{ width: `${(spent / scale) * 100}%`, minWidth: 4, backgroundColor: color }} />}
+      {planned > 0 && <span className="planned-fill rounded-full" style={{ width: `${(planned / scale) * 100}%`, minWidth: 4, ["--c" as string]: color }} />}
+      {pace != null && pace > 0 && pace < 1 && <span className="absolute -top-[3px] h-3 w-0.5 rounded-full bg-ink/50" style={{ left: `${pace * (budget / scale) * 100}%` }} />}
+    </span>
+  );
+}
+
+/** A bill group or savings on Budget: what's due, what's done. */
+export type FixedRow = { key: "bills" | "save"; name: string; icon: string; href: string; cents: number; done: number; sub: React.ReactNode };
+
+/**
+ * Budget's list: bills and savings first, then every everyday category with what's spent, what's
+ * already planned inside it and what's truly free. Colour means one thing: green on pace, amber
+ * ahead of pace, red over. Tap a category to open it (and change its budget) right here.
+ */
+export function BudgetList({ fixed, rows, pace, mode, monthKey, monthName, history, items, plans, editHref }: {
+  fixed: FixedRow[];
+  rows: EverydayRow[];
+  /** How far into the month today is (0–1); only for the month you're in. */
+  pace?: number;
+  mode: "now" | "past" | "plan";
+  monthKey: string;
+  monthName: string;
+  history: SpendingReport;
+  items: Record<string, CategoryItem[]>;
+  plans?: Record<string, EventView>;
+  /** The everyday screen, where every amount can be changed at once. */
+  editHref: string;
+}) {
+  const [openCat, setOpenCat] = useState<string | null>(null);
+  const edits = useEdits();
+  const billShift = useSectionShift("bills");
+  const saveShift = useSectionShift("save");
+  rows = rows.map((r) => ({
+    ...r,
+    budgetCents: edits[`cat:${r.category}`] ?? r.budgetCents,
+    planned: r.planned.map((p) => (p.ruleId && edits[`rule:${p.ruleId}`] != null ? { ...p, cents: edits[`rule:${p.ruleId}`]! } : p)),
+  }));
+  const grouped = rows.some((r) => r.ownGroup);
+  const sections = grouped
+    ? GROUPS.filter((g) => g.id !== "savings").map((g) => ({ id: g.id, label: g.label, rows: rows.filter((r) => r.group === g.id) })).filter((g) => g.rows.length)
+    : [{ id: "all", label: "Everyday", rows }];
+  const spent = rows.reduce((t, r) => t + r.spentCents, 0);
+  const budget = rows.reduce((t, r) => t + r.budgetCents, 0);
+  const open = rows.find((r) => r.category === openCat);
+  return (
+    <div className="space-y-6">
+      {fixed.length > 0 && (
+        <ListGroup label="Every month">
+          {fixed.map((f) => {
+            const total = f.cents + (f.key === "bills" ? billShift : saveShift);
+            const done = mode === "plan" ? 0 : f.done;
+            return (
+              <Link key={f.key} href={f.href} className="press flex items-center gap-3 px-4 py-3.5">
+                <Glyph name={f.icon} size="md" />
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-baseline justify-between gap-3">
+                    <span className="truncate text-[16px] font-semibold text-ink">{f.name}</span>
+                    <Money cents={total} whole className="shrink-0 text-[16px] font-semibold tabular text-ink" />
+                  </span>
+                  <TriBar spent={done} planned={Math.max(0, total - done)} budget={total} color="var(--color-muted)" />
+                  <span className="mt-1.5 block truncate text-[13px] text-faint">{f.sub}</span>
                 </span>
-                <span className={`font-display relative mt-3 block text-[28px] leading-none sm:text-[32px] ${over ? "text-danger" : "text-display"}`}>
-                  <Money cents={Math.abs(left)} whole />
-                </span>
-                <span className="relative mt-1 block text-[12px] text-muted">
-                  {over ? "over budget" : <>left of <Money cents={r.budgetCents} whole /></>}
-                </span>
-                <span className="relative mt-3 block h-2 overflow-hidden rounded-full" style={{ backgroundColor: `color-mix(in srgb, ${color} 16%, transparent)` }} aria-hidden>
-                  <span className="absolute inset-y-0 left-0 rounded-full" style={{ width: `${spentPct * 100}%`, backgroundColor: over ? "var(--color-danger)" : color }} />
-                  {planPct > 0 && <span className="absolute inset-y-0" style={{ left: `${spentPct * 100}%`, width: `${planPct * 100}%`, backgroundImage: `repeating-linear-gradient(135deg, ${over ? "var(--color-danger)" : color} 0 3px, transparent 3px 6px)`, opacity: 0.7 }} />}
-                  {pace != null && <span className="absolute inset-y-0 w-[2px] bg-ink/55" style={{ left: `${pace * 100}%` }} />}
-                </span>
+                <ChevronRight size={18} className="-mr-1 text-faint/70" aria-hidden />
               </Link>
-            </li>
-          );
-        })}
-      </ul>
-      {pace != null && <p className="mt-2 px-1 text-[11.5px] text-faint">Solid is spent, striped is already planned, and the tick is where an even pace would be today.</p>}
-    </section>
+            );
+          })}
+        </ListGroup>
+      )}
+      {sections.map((sec, k) => (
+        <ListGroup key={sec.id} label={sec.label} hint={k === 0 && mode !== "plan" ? `${fmt(spent)} spent of ${fmt(budget)}` : undefined}>
+          {sec.rows.map((r) => {
+            const planned = r.planned.reduce((t, p) => t + p.cents, 0);
+            const free = r.budgetCents - r.spentCents - planned;
+            const isOver = free < -50;
+            const hot = !isOver && mode === "now" && pace != null && r.spentCents > r.budgetCents * pace + Math.max(2500, r.budgetCents * 0.1);
+            const tone = isOver ? "var(--color-danger)" : hot ? "var(--color-warn)" : "var(--color-brand)";
+            return (
+              <button key={r.category} type="button" onClick={() => setOpenCat(r.category)} className="press flex w-full items-center gap-3 px-4 py-3.5 text-left">
+                <Glyph name={r.category} size="md" />
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-baseline justify-between gap-3">
+                    <span className="truncate text-[16px] font-semibold text-ink">{r.category}</span>
+                    <span className="shrink-0 text-[16px] font-semibold tabular" style={{ color: tone }}>
+                      <Money cents={Math.abs(free)} whole /> <span className="text-[12.5px] font-medium">{isOver ? "over" : mode === "past" ? "unspent" : "free"}</span>
+                    </span>
+                  </span>
+                  <TriBar spent={r.spentCents} planned={planned} budget={r.budgetCents} color={tone} pace={mode === "now" ? pace : undefined} />
+                  <span className="mt-1.5 block truncate text-[13px] text-faint">
+                    {mode !== "plan" && <><Money cents={r.spentCents} whole /> spent</>}
+                    {mode !== "plan" && planned > 0 && " · "}
+                    {planned > 0 && <><Money cents={planned} whole /> planned</>}
+                    {" "}of <Money cents={r.budgetCents} whole />
+                    {hot && <span className="text-warn"> · ahead of pace</span>}
+                  </span>
+                </span>
+              </button>
+            );
+          })}
+        </ListGroup>
+      ))}
+      <Link href={editHref} className="press -mt-3 flex items-center justify-center gap-1 rounded-full py-2 text-[14px] font-semibold text-brand">
+        Change amounts or add a category <ChevronRight size={16} aria-hidden />
+      </Link>
+      {open && <CategorySheet r={open} onClose={() => setOpenCat(null)} monthKey={monthKey} monthName={monthName} mode={mode} history={history} items={items} plans={plans} />}
+    </div>
   );
 }

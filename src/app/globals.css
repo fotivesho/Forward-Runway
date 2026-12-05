@@ -459,36 +459,6 @@ dialog .border.border-line:not(.input):not(input):not(select):not(textarea):not(
   }
 }
 
-/* The month map's categorical colours: eight distinct hues, checked for colour blindness, each stepped for its mode. */
-:root {
-  --viz-1: #257de0; --viz-2: #f47230; --viz-3: #00b894; --viz-4: #f2a600;
-  --viz-5: #ee7fac; --viz-6: #008a17; --viz-7: #6a4ce2; --viz-8: #ec4647;
-  --viz-tint: 30%;
-}
-:root[data-theme="dark"] {
-  --viz-1: #338ced; --viz-2: #e76624; --viz-3: #00a888; --viz-4: #d28e05;
-  --viz-5: #e24d8b; --viz-6: #0aac23; --viz-7: #9887ef; --viz-8: #eb6263;
-  --viz-tint: 38%;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --viz-1: #338ced; --viz-2: #e76624; --viz-3: #00a888; --viz-4: #d28e05;
-    --viz-5: #e24d8b; --viz-6: #0aac23; --viz-7: #9887ef; --viz-8: #eb6263;
-    --viz-tint: 38%;
-  }
-}
 
-/* The month map: a block grows from where you tapped it to fill the map; back out, the month settles in. */
-@keyframes map-zoom-in {
-  from { transform: translate(var(--zx), var(--zy)) scale(var(--zw), var(--zh)); opacity: 0.25; }
-  to { transform: none; opacity: 1; }
-}
-@keyframes map-zoom-out { from { transform: scale(1.06); opacity: 0; } to { transform: none; opacity: 1; } }
-.map-zoom-in { transform-origin: 0 0; animation: map-zoom-in 420ms cubic-bezier(0.2, 0.8, 0.2, 1); }
-.map-zoom-out { animation: map-zoom-out 300ms ease-out; }
-@media (prefers-reduced-motion: reduce) { .map-zoom-in, .map-zoom-out { animation: none; } }
-
-/* Budget funnel: each new bar slides down out of the one above it. */
-@keyframes funnel-row-in { from { opacity: 0; transform: translateY(-10px) scaleY(0.92); } to { opacity: 1; transform: none; } }
-.funnel-row-in { transform-origin: top center; animation: funnel-row-in 380ms cubic-bezier(0.2, 0.8, 0.2, 1); }
-@media (prefers-reduced-motion: reduce) { .funnel-row-in { animation: none; } }
+/* Already planned, not yet gone: stripes in the row's colour (set --c). */
+.planned-fill { background-image: repeating-linear-gradient(135deg, var(--c) 0 2px, color-mix(in srgb, var(--c) 30%, transparent) 2px 5px); }
