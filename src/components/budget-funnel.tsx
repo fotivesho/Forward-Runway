@@ -55,7 +55,9 @@ const pct = (part: number, whole: number) => {
   return p > 0 && p < 1 ? "<1%" : `${Math.round(p)}%`;
 };
 /** A shade of a hue: later siblings step toward the surface so neighbours stay apart. */
-const shadeOf = (base: string, n: number) => (n ? `color-mix(in srgb, ${base} ${100 - (n % 4) * 17}%, var(--color-surface))` : base);
+/** Siblings alternate darker and lighter steps of the hue, so neighbours never look alike. */
+const STEPS = ["", "color-mix(in srgb, BASE 55%, var(--color-surface))", "color-mix(in srgb, BASE 72%, var(--color-ink))", "color-mix(in srgb, BASE 35%, var(--color-surface))", "color-mix(in srgb, BASE 55%, var(--color-ink))", "color-mix(in srgb, BASE 75%, var(--color-surface))"];
+const shadeOf = (base: string, n: number) => (n % STEPS.length ? STEPS[n % STEPS.length]!.replace("BASE", base) : base);
 const byCents = (a: { cents: number }, b: { cents: number }) => b.cents - a.cents;
 
 function insides(kids: MapChild[] | undefined, base: string, word: string): Node[] | undefined {
@@ -149,23 +151,37 @@ function Bar({ node, selected, onPick, depth }: { node: Node; selected: string |
   );
 }
 
-/** The flare under a picked block, widening to the full bar below it. */
-function Flare({ node, selected }: { node: Node; selected: string }) {
+/** Every block of a bar by name in one line under it, so even slivers are named; each one taps like its block. */
+function Names({ node, selected, onPick }: { node: Node; selected: string | null; onPick: (key: string) => void }) {
+  const kids = node.children ?? [];
+  const total = kids.reduce((t, k) => t + k.cents, 0);
+  return (
+    <p className="mt-2 flex flex-wrap gap-x-1 gap-y-1">
+      {kids.map((k) => {
+        const outlined = k.kind === "free" || k.kind === "left";
+        const on = selected === k.key;
+        return (
+          <button key={k.key} type="button" onClick={() => onPick(k.key)} aria-pressed={on}
+            className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[12px] transition ${on ? "bg-ink/10 font-semibold text-ink" : "text-muted hover:bg-ink/5 hover:text-ink"}`}>
+            <span className={`h-2 w-2 shrink-0 rounded-full ${outlined ? "border border-dashed border-brand" : ""}`} style={outlined ? undefined : { backgroundColor: k.color }} aria-hidden />
+            {k.label} <span className="font-semibold text-ink/80">{pct(k.cents, total)}</span>
+          </button>
+        );
+      })}
+    </p>
+  );
+}
+
+/** Where a picked block sits along its bar (0–100), so the panel below can point up at it. */
+function centerOf(node: Node, key: string) {
   const kids = node.children ?? [];
   const total = kids.reduce((t, k) => t + k.cents, 0);
   let before = 0;
   for (const k of kids) {
-    if (k.key === selected) break;
+    if (k.key === key) return ((before + k.cents / 2) / Math.max(total, 1)) * 100;
     before += k.cents;
   }
-  const pick = kids.find((k) => k.key === selected);
-  if (!pick) return null;
-  const l = (before / Math.max(total, 1)) * 100;
-  const r = ((before + pick.cents) / Math.max(total, 1)) * 100;
-  return (
-    <div aria-hidden className="h-7 transition-[clip-path] duration-500 ease-out sm:h-9"
-      style={{ clipPath: `polygon(${l}% 0, ${r}% 0, 100% 100%, 0 100%)`, background: `linear-gradient(to bottom, color-mix(in srgb, ${pick.color} 45%, transparent), color-mix(in srgb, ${pick.color} 10%, transparent))` }} />
-  );
+  return 50;
 }
 
 /** The funnel, from a starting node down the picked path, with the deepest level listed under it. */
@@ -188,9 +204,12 @@ function Funnel({ root, start, rootOf }: { root: Node; start: string[]; /** The 
   return (
     <div>
       {rows.map(({ node: n, pick }, d) => {
-        const sel = pick ? n.children?.find((c) => c.key === pick) : null;
         return (
-          <div key={n.key} className={d ? "funnel-row-in" : ""}>
+          <div key={n.key} className={d ? "funnel-row-in relative mt-3 rounded-2xl p-3 sm:p-4" : ""} style={d ? { backgroundColor: `color-mix(in srgb, ${n.color} 12%, transparent)` } : undefined}>
+            {d > 0 && (
+              <span aria-hidden className="absolute -top-[9px] h-0 w-0 -translate-x-1/2 border-x-[9px] border-b-[9px] border-x-transparent transition-[left] duration-500"
+                style={{ left: `clamp(18px, ${centerOf(rows[d - 1]!.node, n.key)}%, calc(100% - 18px))`, borderBottomColor: `color-mix(in srgb, ${n.color} 12%, transparent)` }} />
+            )}
             <div className="mb-2 flex items-start gap-2 px-0.5">
               {d > 0 && <span className="mt-[5px] h-2.5 w-2.5 shrink-0 rounded-[3px]" style={{ backgroundColor: n.color }} aria-hidden />}
               <span className="min-w-0 flex-1 text-[13px] leading-snug text-muted">
@@ -202,7 +221,8 @@ function Funnel({ root, start, rootOf }: { root: Node; start: string[]; /** The 
               {d > 0 && n.href && <Link href={n.href} className="shrink-0 text-[13px] font-semibold text-brand">Open ›</Link>}
             </div>
             <Bar node={n} selected={pick} depth={d} onPick={(k) => pickAt(d, k)} />
-            {sel && sel.children?.length ? <Flare node={n} selected={sel.key} /> : <div className="h-3" />}
+            <Names node={n} selected={pick} onPick={(k) => pickAt(d, k)} />
+            <div className="h-1" />
           </div>
         );
       })}
