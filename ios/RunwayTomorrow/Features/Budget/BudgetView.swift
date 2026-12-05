@@ -44,14 +44,14 @@ struct BudgetView: View {
                 .padding(.bottom, 10)
             if !m.bills.lines.isEmpty {
                 FoldingSection(title: "Bills", share: share(m.bills.cents, m), cents: m.bills.cents, open: $billsOpen) {
-                    TriBar(spent: m.bills.done, planned: max(0, m.bills.cents - m.bills.done), budget: m.bills.cents, tint: .secondary)
+                    TriBar(spent: m.bills.done, planned: max(0, m.bills.cents - m.bills.done), budget: m.bills.cents, tint: Theme.brand.opacity(0.55))
                 } content: {
                     lines(m.bills.lines)
                 }
             }
             if !m.save.lines.isEmpty {
                 FoldingSection(title: "Savings & debt", share: share(m.save.cents, m), cents: m.save.cents, open: $saveOpen) {
-                    TriBar(spent: m.save.done, planned: max(0, m.save.cents - m.save.done), budget: m.save.cents, tint: .secondary)
+                    TriBar(spent: m.save.done, planned: max(0, m.save.cents - m.save.done), budget: m.save.cents, tint: Theme.brand.opacity(0.55))
                 } content: {
                     lines(m.save.lines)
                 }
@@ -485,9 +485,12 @@ private struct CategorySheet: View {
                     VStack(alignment: .leading, spacing: 10) {
                         AmountField(caption: "Budget for \(month.start.date().formatted(.dateTime.month(.wide)))", amount: $amount, tint: Theme.display)
                         TriBar(spent: category.spentCents, planned: category.plannedCents, budget: category.budgetCents, tint: tone, pace: month.mode == .now ? month.pace : nil, height: 8)
-                        Text("Spent **\(Format.dollars(category.spentCents))** · Planned **\(Format.dollars(category.plannedCents))** · **\(Format.dollars(abs(category.freeCents)))** \(category.freeCents < -50 ? "over" : "free")")
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
+                        HStack(spacing: 0) {
+                            stat("Spent", category.spentCents, .primary)
+                            if category.plannedCents > 0 { stat("Planned", category.plannedCents, .primary) }
+                            stat(category.freeCents < -50 ? "Over" : "Free", abs(category.freeCents), tone)
+                        }
+                        .padding(.top, 6)
                     }
                     .padding(18)
                     .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
@@ -538,6 +541,19 @@ private struct CategorySheet: View {
             }
             .onAppear { amount = Decimal(cents: category.budgetCents) }
         }
+    }
+
+    private func stat(_ label: String, _ cents: Cents, _ color: Color) -> some View {
+        VStack(spacing: 3) {
+            Text(Format.dollars(cents))
+                .font(.title3.weight(.semibold))
+                .monospacedDigit()
+                .foregroundStyle(color)
+            Text(label)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity)
     }
 
     private func row(title: String, sub: String, cents: Cents, exact: Bool = false) -> some View {
