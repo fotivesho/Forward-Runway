@@ -258,6 +258,8 @@ export interface Insight {
   /** The rest, behind ⓘ. */
   detail: string;
   tone: "good" | "warn" | "info";
+  /** A subscription whose price went up: what it was and is (for "ask for the old price"). */
+  price?: { name: string; cents: number; oldCents: number };
 }
 
 const usd = (c: Cents) => `$${Math.round(c / 100).toLocaleString("en-US")}`;
@@ -350,6 +352,7 @@ export function insights(s: Snapshot, today: ISODate, m: SpendModel | null = spe
       out.push({
         id: `price-${cleanName(last.description)}`, icon: "🔺", stat: `+$${((last.amountCents - first.amountCents) / 100).toFixed(2)}`, tone: "warn", score: 2.5,
         title: `${last.description} went up`,
+        price: { name: last.description, cents: last.amountCents, oldCents: first.amountCents },
         detail: `This charge used to be $${(first.amountCents / 100).toFixed(2)} and is now $${(last.amountCents / 100).toFixed(2)} a month. Subscription prices often rise without notice. If you don't use it much anymore, cancelling saves that every month.`,
       });
     }

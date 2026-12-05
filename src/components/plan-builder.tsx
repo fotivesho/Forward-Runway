@@ -17,6 +17,9 @@ import { ActionForm, DemoCtx, Submit } from "./form";
 import { Glyph } from "./icon";
 import { Info } from "./info";
 import { Money } from "./privacy";
+import { useSmart } from "./smart-ctx";
+import { PlanReader } from "./smart-help";
+import type { PlanDraft } from "@/app/app/ai-actions";
 
 const KINDS = ["Dining", "Entertainment", "Celebrations", "Travel", "Gifts", "Shopping", "Personal care", "Home", "Health", "Car", "Other"];
 const PLACEHOLDER: Record<string, string> = {
@@ -67,6 +70,22 @@ export function PlanBuilder({ snapshot, today, nextPayday, events, calendarIncom
     if (estimate && !amountTouched) setAmount(String(estimate.cents / 100));
   }, [estimate, amountTouched]);
   const answerRef = useRef<HTMLDivElement>(null);
+  const smart = useSmart();
+  // Smart help read the plan from words or a photo: fill in what it found; everything stays editable.
+  const [readDate, setReadDate] = useState<ISODate | null>(null);
+  const fillFrom = (p: PlanDraft) => {
+    setCat(p.category && KINDS.includes(p.category) ? p.category : p.category === "Groceries" || p.category === "Coffee" ? "Dining" : "Other");
+    setTitle(p.title);
+    if (p.cents) {
+      setAmount(String(p.cents / 100));
+      setAmountTouched(true);
+    }
+    if (p.date) {
+      const i = periods.findIndex((x) => p.date! >= x.start && p.date! <= x.end);
+      if (i >= 0) setPi(i);
+      setReadDate(p.date);
+    }
+  };
 
   // What this paycheck already has to cover.
   const committed = useMemo(() => {
@@ -89,9 +108,14 @@ export function PlanBuilder({ snapshot, today, nextPayday, events, calendarIncom
   useEffect(() => {
     if (!days.length) return;
     // Default to the first weekend day in the period (most plans happen then), else the first day.
+    if (readDate && days.includes(readDate)) {
+      setDate(readDate);
+      setReadDate(null);
+      return;
+    }
     if (!date || !days.includes(date)) setDate(days.find((d) => dayOfWeek(d) === 5 || dayOfWeek(d) === 6) ?? days[0]!);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [days]);
+  }, [days, readDate]);
 
   const ctx = useMemo(() => ({ input: toEngineInput(snapshot, today), events, calendarIncomplete, nextPayday }), [snapshot, today, events, calendarIncomplete, nextPayday]);
   const cents = parseDollars(useDeferredValue(amount));
@@ -108,6 +132,8 @@ export function PlanBuilder({ snapshot, today, nextPayday, events, calendarIncom
       <input type="hidden" name="estimate" value={amount} />
       <input type="hidden" name="paymentAccountId" value={payWith} />
       <input type="hidden" name="category" value={cat ?? ""} />
+
+      {smart && <PlanReader onRead={fillFrom} />}
 
       {/* 1. Which paycheck: what you have, what's committed, what's free */}
       {period && committed && (

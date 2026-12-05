@@ -1,5 +1,6 @@
 import "server-only";
 import type { Snapshot } from "../data/snapshot";
+import { getUser } from "../supabase/server";
 import { aiConfigured } from "./claude";
 
 /**
@@ -19,4 +20,12 @@ export const aiOnPref = (s: Pick<Snapshot, "corrections">) =>
 export function aiState(s: Snapshot, demo = false): AiState {
   if (demo) return { configured: false, on: false };
   return { configured: aiConfigured(), on: aiConfigured() && aiOnPref(s) };
+}
+
+/** Today's saved "month, explained" (if it was written already), so it shows with the page. */
+export async function savedMonthStory(today: string): Promise<{ headline: string; story: string; next: string } | null> {
+  const { supabase, user } = await getUser();
+  if (!user) return null;
+  const { data } = await supabase.from("ai_cache").select("value").eq("key", `month:${today}`).maybeSingle();
+  return (data?.value as { headline: string; story: string; next: string } | undefined) ?? null;
 }

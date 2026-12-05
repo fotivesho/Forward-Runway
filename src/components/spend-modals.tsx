@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { deleteRule, setOverride, setRuleAmount, toggleRule } from "@/app/app/actions";
 import { AmountBox } from "./amount-box";
+import { DraftButton } from "./smart-help";
+import { useSmart } from "./smart-ctx";
 import { formatShort, type ISODate } from "@/lib/dates";
 import { describeSchedule, type Account, type Occurrence, type RecurringRule } from "@/lib/engine";
 import { RuleForm, TransactionForm, TransferForm } from "./entity-forms";
@@ -170,6 +172,7 @@ export function RecurringTiles({ tiles, accounts, today, layout = "tiles", edit 
 /** Inside a repeating item: the chart (past solid, ahead dashed), the picked date's actions, details folded away. */
 /** A repeating item: the chart (the selected amount is the one big number), then every time, newest first. */
 function RuleBody({ tile, onEditFrom }: { tile: RuleTile; onEditFrom: (d: ISODate) => void }) {
+  const smart = useSmart();
   const { rule, history } = tile;
   const bars = history?.bars ?? [];
   const income = rule.kind === "income";
@@ -243,6 +246,9 @@ function RuleBody({ tile, onEditFrom }: { tile: RuleTile; onEditFrom: (d: ISODat
           )}
         </ul>
       </div>
+      {smart && rule.kind === "subscription" && (
+        <div className="flex justify-center"><DraftButton kind="cancel" name={rule.name} cents={rule.amountCents} /></div>
+      )}
       <div className="flex justify-center">
         <QuickAction action={deleteRule} fields={{ id: rule.id }} variant="ghost" confirm={`Stop “${rule.name}” repeating? It won't be counted ahead anymore. Past transactions stay.`}>
           <span className="text-xs text-muted">Stop repeating</span>

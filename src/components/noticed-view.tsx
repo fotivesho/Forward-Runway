@@ -16,6 +16,8 @@ import { Modal } from "./modal";
 import { Money } from "./privacy";
 import { useTxnDrill } from "./txn-drill";
 import { MerchantDrill } from "./transaction-list";
+import { DraftButton } from "./smart-help";
+import { useSmart } from "./smart-ctx";
 
 const STAT = { good: "text-brand", warn: "text-warn", info: "text-display" } as const;
 const WASH = { good: "from-brand/15", warn: "from-warn/15", info: "from-info/12" } as const;
@@ -26,7 +28,7 @@ const RING = { good: "border-brand/40", warn: "border-warn/45", info: "border-li
  * there; the rest a tap away. Each opens with the bars and charges behind it, what to do about it,
  * and whether it was useful.
  */
-export function NoticedView({ items, base }: { items: Noticed[]; base: string }) {
+export function NoticedView({ items, base, smart = false }: { items: Noticed[]; base: string; smart?: boolean }) {
   const [open, setOpen] = useState<Noticed | null>(null);
   if (!items.length) {
     return (
@@ -72,6 +74,7 @@ export function NoticedView({ items, base }: { items: Noticed[]; base: string })
         <div className="flex flex-wrap items-center gap-2 px-5 pb-4 pt-2">
           {lead!.cap && <CapButton cap={lead!.cap} />}
           {lead!.quick?.map((q) => <QuickButton key={q.label} n={lead!} q={q} base={base} />)}
+          {smart && lead!.price && <DraftButton kind="price" name={lead!.price.name} cents={lead!.price.cents} oldCents={lead!.price.oldCents} />}
           {lead!.actions.map((a) => <Link key={a.path} href={base + a.path} className="btn btn-secondary btn-sm">{a.label}</Link>)}
           <button type="button" onClick={() => setOpen(lead!)} className="btn btn-ghost btn-sm">The details</button>
         </div>
@@ -99,6 +102,7 @@ export function NoticedView({ items, base }: { items: Noticed[]; base: string })
 
 /** One insight, in full: the number, why, the evidence, what to do, and was it useful. */
 function NoticedModal({ n, base, onClose }: { n: Noticed; base: string; onClose: () => void }) {
+  const smart = useSmart();
   const demo = useContext(DemoCtx);
   const router = useRouter();
   const drill = useTxnDrill();
@@ -154,10 +158,11 @@ function NoticedModal({ n, base, onClose }: { n: Noticed; base: string; onClose:
               </ul>
             </div>
           )}
-          {(n.actions.length > 0 || n.cap || n.quick?.length) && (
+          {(n.actions.length > 0 || n.cap || n.quick?.length || (smart && n.price)) && (
             <div className="flex flex-wrap gap-2">
               {n.cap && <CapButton cap={n.cap} />}
               {n.quick?.map((q) => <QuickButton key={q.label} n={n} q={q} base={base} onDone={onClose} />)}
+              {smart && n.price && <DraftButton kind="price" name={n.price.name} cents={n.price.cents} oldCents={n.price.oldCents} />}
               {n.actions.map((a) => <Link key={a.path} href={base + a.path} className="btn btn-primary btn-sm">{a.label}</Link>)}
             </div>
           )}

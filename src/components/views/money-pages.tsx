@@ -16,6 +16,8 @@ import { buildBudget, categoryItems, groupOf, spendingReport } from "@/lib/view/
 import { PatternsView } from "@/components/patterns-view";
 import { lifeSummary } from "@/lib/view/life";
 import { exploreData } from "@/lib/view/explore";
+import { aiState, savedMonthStory } from "@/lib/ai/state";
+import { AskMoney, SmartInvite, SmartMonth } from "@/components/smart-help";
 
 export function PatternsPage({ snapshot, today, nowIso, demo = false }: ViewProps) {
   const m = buildDashboard(snapshot, today, 30, new Date(nowIso));
@@ -72,7 +74,9 @@ export function ReportsPage({ snapshot, today, demo = false }: ViewProps) {
 }
 
 /** Trends: how your spending is changing (by month or pay period), your habits, and money in versus out. */
-export function TrendsPage({ snapshot, today, demo = false }: ViewProps) {
+export async function TrendsPage({ snapshot, today, demo = false }: ViewProps) {
+  const ai = aiState(snapshot, demo);
+  const story = ai.on ? await savedMonthStory(today) : null;
   const byMonth = spendingReport(snapshot, today, 12, "month");
   const byPeriod = spendingReport(snapshot, today, 12, "period");
   const names = new Set([...byMonth, ...byPeriod].flatMap((x) => Object.keys(x.categories)));
@@ -85,7 +89,9 @@ export function TrendsPage({ snapshot, today, demo = false }: ViewProps) {
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
         <TxnDrillProvider txns={snapshot.transactions} accounts={snapshot.accounts} today={today}>
           <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
-            <NoticedView items={noticed(snapshot, today)} base={demo ? "/demo" : "/app"} />
+            {ai.on ? <SmartMonth initial={story} /> : ai.configured ? <SmartInvite base="/app" /> : null}
+            <NoticedView items={noticed(snapshot, today)} base={demo ? "/demo" : "/app"} smart={ai.on} />
+            {ai.on && <AskMoney />}
             <ReportsView chart={false} today={today} byMonth={byMonth} byPeriod={byPeriod} groupOf={Object.fromEntries([...names].map((c) => [c, groupOf(c, snapshot)]))} items={categoryItems(snapshot, today, from)} />
           </div>
         </TxnDrillProvider>

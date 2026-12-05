@@ -13,6 +13,8 @@ import { Logo } from "@/components/logo";
 import { BankAutoSync } from "@/components/bank-auto-sync";
 import { CategoryStylesProvider } from "@/components/custom-glyph";
 import { plaidMode } from "@/lib/plaid/config";
+import { SmartProvider } from "@/components/smart-ctx";
+import { aiState } from "@/lib/ai/state";
 
 const iconBtn = "flex h-8 w-8 items-center justify-center rounded-full text-muted transition hover:bg-surface-2 hover:text-ink";
 
@@ -24,6 +26,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const hide = snapshot.profile.hideAmounts;
   return (
     <PrivacyProvider hide={hide}>
+     <SmartProvider on={aiState(snapshot).on}>
      <CategoryStylesProvider hidden={snapshot.hiddenCategories ?? []} styles={Object.fromEntries((snapshot.categorySettings ?? []).filter((c) => c.icon || c.color).map((c) => [c.name, { icon: c.icon, color: c.color }]))}>
       {plaidMode() !== "off" && <BankAutoSync />}
       <div className="mx-auto min-h-dvh max-w-7xl px-4 pb-32 pt-4 sm:px-6 lg:pb-10">
@@ -54,6 +57,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         </div>
       </div>
      </CategoryStylesProvider>
+     </SmartProvider>
     </PrivacyProvider>
   );
 }

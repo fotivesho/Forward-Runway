@@ -11,6 +11,24 @@ import { addDays, dayOfWeek } from "../dates";
 import { spentOn } from "../engine/spending";
 import { toEngineInput, type Snapshot } from "../data/snapshot";
 import { streak, weekRecap } from "../view/streak";
+import { askFor } from "../ai/claude";
+import { aiOnPref } from "../ai/state";
+import { houseRules, monthFacts } from "../ai/facts";
+import * as z from "zod/v4";
+
+const recapLine = z.object({ body: z.string().describe("One or two short sentences, under 160 characters.") });
+
+/** Sundays, with smart help on: the week in a sentence, written from the same numbers. Falls back to the plain recap. */
+async function smartRecap(s: Snapshot, today: string, plain: { title: string; body: string }): Promise<{ title: string; body: string }> {
+  if (dayOfWeek(today) !== 0 || !aiOnPref(s) || !plain.title.startsWith("Your week")) return plain;
+  const w = weekRecap(s, today);
+  const out = await askFor(recapLine, {
+    system: houseRules(s),
+    prompt: `${monthFacts(s, today)}\n\nThis week: ${w.under} of ${w.days.length} days under the daily limit; spent ${usd(w.spentCents)} against ${usd(w.limitCents)}.\n\nWrite the body of a Sunday-evening notification: how the week went and the one thing worth knowing for next week. No greeting.`,
+    maxTokens: 1_500,
+  });
+  return out?.body ? { title: plain.title, body: out.body.slice(0, 180) } : plain;
+}
 
 /**
  * The morning number: once a day, to each device that turned it on, "Today's limit: $56" and the
@@ -114,8 +132,9 @@ export async function sendEveningNotes(): Promise<{ users: number; sent: number 
       const key = `evening_sent:${today}`;
       const { data: done } = await db.from("corrections").select("id").eq("user_id", userId).eq("kind", "preference").eq("match_key", key).maybeSingle();
       if (done) continue;
-      const msg = eveningMessage(snapshot, today);
-      if (!msg) continue;
+      const plain = eveningMessage(snapshot, today);
+      if (!plain) continue;
+      const msg = await smartRecap(snapshot, today, plain);
       for (const s of list) {
         try {
           await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, JSON.stringify({ ...msg, url: "/app" }), { TTL: 3 * 3600 });

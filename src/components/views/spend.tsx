@@ -30,6 +30,9 @@ import { buildDashboard } from "@/lib/view/dashboard";
 import { deleteTransfer } from "@/app/app/actions";
 import { looksLike } from "@/lib/data/match";
 import { OtherRow } from "@/components/other-row";
+import { TidyNames } from "@/components/smart-help";
+import { aiState } from "@/lib/ai/state";
+import { namesToTidy, namesTried } from "@/lib/ai/facts";
 
 
 /** Spend: what repeats (tiles), cash flow, then every transaction with its category. Edits open in pop-ups. */
@@ -289,6 +292,7 @@ export function SpendView({ snapshot, today, nowIso, demo = false, section = "ov
         })()}
 
         {section === "transactions" && (<>
+          {aiState(snapshot, demo).on && <TidyNames count={namesToTidy(snapshot, namesTried(snapshot), 60).length} />}
           <TransactionList action={hasAccounts ? <AddButton soft what="transaction" accounts={accounts} today={today} /> : undefined} txns={txns} accounts={accounts} today={today} monthStart={monthStart} report={report} catItems={catItems} categories={yourCategories} rules={snapshot.rules} />
           <ListGroup label="Transfers & card payments">
             {transfers.length === 0 && <p className="px-4 py-3 text-sm text-muted">None yet.</p>}

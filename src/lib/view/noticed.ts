@@ -42,6 +42,8 @@ export interface Noticed {
   cap?: { category: string; cents: Cents };
   /** One-tap answers right on the insight (exclude a charge, add it as a plan, hide it). */
   quick?: Quick[];
+  /** A subscription price rise: smart help can draft the "keep my old price" message. */
+  price?: { name: string; cents: number; oldCents: number };
 }
 
 export type Quick =
@@ -419,7 +421,7 @@ export function noticed(s: Snapshot, today: ISODate, limit = 8): Noticed[] {
     out.push({
       id: h.id, kind, icon: kind === "price" || kind === "subs" ? "Subscriptions" : kind === "lumpy" ? (lumpy?.category ?? "save") : kind === "payday" ? "income" : "plan",
       tone: h.tone, title: h.title, stat: h.stat, detail: h.detail, impactCents: Math.round(impact),
-      actions: kind === "subs" ? [{ label: "See your bills", path: "/spend#bills" }] : [], quick,
+      actions: kind === "subs" ? [{ label: "See your bills", path: "/spend#bills" }] : [], quick, ...(h.price ? { price: h.price } : {}),
     });
   }
 

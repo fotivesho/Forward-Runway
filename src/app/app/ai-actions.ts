@@ -11,7 +11,7 @@ import { buildEventViews } from "@/lib/view/dashboard";
 import { cleanName } from "@/lib/view/recurring";
 import { askFor, aiConfigured, type Image } from "@/lib/ai/claude";
 import { aiOnPref } from "@/lib/ai/state";
-import { houseRules, monthFacts, moneyFacts, namesToTidy } from "@/lib/ai/facts";
+import { houseRules, monthFacts, moneyFacts, namesToTidy, namesTried } from "@/lib/ai/facts";
 import * as S from "@/lib/ai/schemas";
 import type { Snapshot } from "@/lib/data/snapshot";
 
@@ -140,19 +140,14 @@ export async function namesWaiting(): Promise<number> {
   if (!aiConfigured()) return 0;
   const { snapshot } = await getAppSession();
   if (!aiOnPref(snapshot)) return 0;
-  return namesToTidy(snapshot, tidiedAlready(snapshot), 60).length;
-}
-function tidiedAlready(s: Snapshot): Set<string> {
-  const done = new Set<string>();
-  for (const c of s.corrections) if (c.kind === "preference" && c.matchKey.startsWith("name_tried:")) done.add(c.matchKey.slice(11));
-  return done;
+  return namesToTidy(snapshot, namesTried(snapshot), 60).length;
 }
 
 /** Tidy bank names ("SQ *BLUE BTL 0423" → "Blue Bottle Coffee") and fill in missing categories. Yours are never changed. */
 export async function tidyBankNames(): Promise<AiOk<{ renamed: number; categorized: number }> | AiFail> {
   const r = await ready("names");
   if (isFail(r)) return r;
-  const raw = namesToTidy(r.snapshot, tidiedAlready(r.snapshot), 60);
+  const raw = namesToTidy(r.snapshot, namesTried(r.snapshot), 60);
   if (!raw.length) return { ok: true, data: { renamed: 0, categorized: 0 } };
   const out = await askFor(S.tidyNames, {
     system: `${houseRules(r.snapshot)}\nYou turn messy bank transaction text into the clean business name a person would recognize, and pick a category when it's clear. Drop store numbers, card codes, city/state and processor prefixes (SQ *, TST*, POS). Don't guess wildly: keep the original if unsure.`,

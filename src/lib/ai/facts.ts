@@ -159,3 +159,10 @@ export function namesToTidy(s: Snapshot, already: Set<string>, limit = 60): stri
   }
   return [...count].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, limit).map(([d]) => d);
 }
+
+/** Names smart help already tried (lowercased), so it doesn't keep offering ones that are as clean as they get. */
+export function namesTried(s: Pick<Snapshot, "corrections">): Set<string> {
+  const done = new Set<string>();
+  for (const c of s.corrections) if (c.kind === "preference" && c.matchKey.startsWith("name_tried:")) done.add(c.matchKey.slice(11));
+  return done;
+}

@@ -8,6 +8,8 @@ import { CalendarsLine } from "@/components/calendar-settings";
 import { Card, Disclosure, Notice, PageHeader } from "@/components/ui";
 import { PlanTabs } from "@/components/plan-tabs";
 import type { ViewProps } from "./types";
+import { GuessCosts } from "@/components/smart-help";
+import { aiState } from "@/lib/ai/state";
 import { buildDashboard } from "@/lib/view/dashboard";
 import { PlanCalendar, type DayMark } from "@/components/plan-calendar";
 
@@ -37,6 +39,7 @@ export function CalendarView({ snapshot, today, nowIso, demo = false }: ViewProp
               <span className="text-warn">›</span>
             </a>
           )}
+          {aiState(snapshot, demo).on && <GuessCosts count={new Set(m.allEvents.filter((v) => !v.duplicate && v.estimate.needsInput && v.event.capCents == null && v.event.estimateCents == null && v.event.date >= today).map((v) => v.event.title.trim())).size} />}
           <Card
             title="Your plans"
             action={<AddPlanButton openFromUrl snapshot={snapshot} today={today} nextPayday={m.nextPayday} events={m.planned} calendarIncomplete={m.coverage.incomplete} />}
