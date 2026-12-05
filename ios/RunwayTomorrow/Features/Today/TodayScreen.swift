@@ -16,6 +16,8 @@ struct TodayScreen: View {
 
     @State private var today = Day.today()
     @State private var plan: DailyPlan?
+    @State private var forecast: Forecast?
+    @State private var pickedDay: Day?
     @State private var showingWhy = false
     @State private var showingAfford = false
 
@@ -31,7 +33,10 @@ struct TodayScreen: View {
                     if let plan {
                         hero(plan)
                         PeriodCard(plan: plan, today: today)
-                        DayCapsStrip(days: plan.days, today: today)
+                        DayCapsStrip(days: plan.days, today: today, selected: Binding(get: { pickedDay ?? today }, set: { pickedDay = $0 }))
+                        if let d = plan.days.first(where: { $0.date == (pickedDay ?? today) }) ?? plan.days.first {
+                            DayCard(cap: d, items: forecast?.days.first(where: { $0.date == d.date })?.items ?? [], today: today)
+                        }
                         if !plan.notes.isEmpty { notes(plan) }
                     }
                 }
@@ -55,6 +60,7 @@ struct TodayScreen: View {
         // calendars connected yet, so a small buffer is held back for plans we can't see.
         let forecast = ForecastEngine.build(input, horizonDays: 90)
         withAnimation(.smooth) {
+            self.forecast = forecast
             plan = Advisor.planDailySpending(input, forecast: forecast, events: [], options: PlanOptions(calendarIncomplete: true))
         }
     }
@@ -227,6 +233,7 @@ private struct PeriodCard: View {
 private struct DayCapsStrip: View {
     let days: [DayCap]
     let today: Day
+    @Binding var selected: Day
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -234,7 +241,10 @@ private struct DayCapsStrip: View {
             ScrollView(.horizontal) {
                 HStack(spacing: 10) {
                     ForEach(days, id: \.date) { day in
-                        tile(day)
+                        Button {
+                            withAnimation(.snappy) { selected = day.date }
+                        } label: { tile(day) }
+                        .buttonStyle(.plain)
                     }
                 }
                 .padding(.vertical, 2)
@@ -265,7 +275,65 @@ private struct DayCapsStrip: View {
         .frame(width: 76)
         .padding(.vertical, 12)
         .background(isToday ? AnyShapeStyle(Theme.brand.gradient) : AnyShapeStyle(Theme.surface), in: .rect(cornerRadius: 18, style: .continuous))
+        .overlay {
+            if d.date == selected {
+                RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(isToday ? Theme.onBrand.opacity(0.6) : Theme.brand, lineWidth: 2)
+            }
+        }
         .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(d.date == selected ? .isSelected : [])
+    }
+}
+
+/// The picked day, as on the website's day card: what's left (or to spend) that day, why, and what moves money then.
+private struct DayCard: View {
+    let cap: DayCap
+    let items: [ForecastItem]
+    let today: Day
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(cap.date == today ? "Today" : cap.date.date().formatted(.dateTime.weekday(.wide).month(.abbreviated).day()))
+                    .font(.headline)
+                Spacer()
+                Text(Format.dollars(cap.capCents))
+                    .font(.system(.title2, design: .serif).weight(.bold))
+                    .monospacedDigit()
+                    .foregroundStyle(Theme.display)
+                    .contentTransition(.numericText())
+                Text(cap.date == today || cap.spentCents > 0 ? "left" : "to spend")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+            ForEach(cap.reasons ?? [], id: \.self) { r in
+                Label { Text(r) } icon: { Image(systemName: "info.circle").foregroundStyle(Theme.brand) }
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+            if items.isEmpty {
+                Text("No bills or paydays this day.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            } else {
+                VStack(spacing: 8) {
+                    ForEach(items, id: \.id) { it in
+                        HStack(spacing: 10) {
+                            Glyph(style: CategoryStyle.of(kind: it.kind, category: it.category), size: 28)
+                            Text(it.label).font(.subheadline).lineLimit(2)
+                            Spacer(minLength: 8)
+                            Text("\(it.cashEffectCents > 0 ? "+" : it.cashEffectCents < 0 ? "−" : "")\(Format.dollars(abs(it.cashEffectCents)))")
+                                .font(.subheadline.weight(.semibold))
+                                .monospacedDigit()
+                                .foregroundStyle(it.cashEffectCents > 0 ? Theme.brand : .primary)
+                        }
+                    }
+                }
+            }
+        }
+        .padding(16)
+        .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+        .animation(.snappy, value: cap.date)
     }
 }
 
