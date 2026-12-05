@@ -1,22 +1,22 @@
 "use client";
 
-import { useContext, useState, useTransition } from "react";
+import { useContext, useEffect, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { EventView } from "@/lib/view/dashboard";
 import { PlanEditRow } from "./calendar-forms";
 import { markBack } from "./slide";
 import { DemoCtx } from "./form";
-import { ChevronLeft, ChevronRight, PiggyBank, Plus } from "lucide-react";
-import { addDays, formatShort } from "@/lib/dates";
+import { ArrowDownLeft, ChevronLeft, ChevronRight, PiggyBank, Plus } from "lucide-react";
+import { addDays, dayOfWeek, formatShort } from "@/lib/dates";
 import { saveTheRest, setCategoryBudget, setRuleAmount } from "@/app/app/actions";
 import type { CategoryItem, SpendingReport } from "@/lib/view/budget";
 import { GROUPS } from "@/lib/view/budget";
-import { Glyph } from "@/components/icon";
+import { Glyph, styleFor } from "@/components/icon";
 import { AmountBox } from "./amount-box";
 import { useEdited, useEdits, useMonthLeft, useSectionShift, type BudgetSectionId } from "./budget-edits";
 import { Modal } from "./modal";
-import { Money } from "./privacy";
+import { Money, useHideAmounts } from "./privacy";
 import { CategoryReport } from "./reports-view";
 import { NewCategoryButton } from "./new-category";
 import { RecurringSuggestions } from "./recurring-suggestions";
@@ -66,29 +66,6 @@ const Bar = ({ pct, tone = "brand" }: { pct: number; tone?: "brand" | "danger" }
   </div>
 );
 
-/** One ring for the month: where the income goes (bills, savings, everyday) and what has no job yet. */
-function MonthRing({ income, bills, save, everyday }: { income: number; bills: number; save: number; everyday: number }) {
-  const R = 88;
-  const C = 2 * Math.PI * R;
-  const total = Math.max(income, bills + save + everyday, 1);
-  const parts = [
-    { v: bills, cls: "text-info" },
-    { v: save, cls: "text-warn" },
-    { v: everyday, cls: "text-brand" },
-  ];
-  const GAP = 6;
-  const segs = parts.map((p, i) => ({ ...p, i, at: parts.slice(0, i).reduce((t, q) => t + (q.v / total) * C, 0), len: (p.v / total) * C }));
-  return (
-    <svg viewBox="0 0 200 200" className="absolute inset-0 h-full w-full -rotate-90" aria-hidden>
-      <circle cx="100" cy="100" r={R} fill="none" strokeWidth="10" className="stroke-surface-2" />
-      {segs.filter((p) => p.len > GAP).map((p) => (
-        <circle key={p.i} cx="100" cy="100" r={R} fill="none" strokeWidth="10" strokeLinecap="round" stroke="currentColor"
-          className={p.cls} strokeDasharray={`${p.len - GAP} ${C}`} strokeDashoffset={-p.at} />
-      ))}
-    </svg>
-  );
-}
-
 const endOfMonthIso = (m: string) => {
   const d = new Date(`${m}T12:00:00Z`);
   return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0, 12)).toISOString().slice(0, 10);
@@ -120,7 +97,7 @@ function SaveTheRest({ cents, month, accounts }: { cents: number; month: string;
     });
   return (
     <>
-      <button type="button" onClick={() => { setAmount(Math.round(cents / 100)); setMsg(null); setOpen(true); }} className="press mt-4 inline-flex items-center gap-1.5 rounded-full bg-brand px-4 py-2 text-sm font-semibold text-brand-ink">
+      <button type="button" onClick={() => { setAmount(Math.round(cents / 100)); setMsg(null); setOpen(true); }} className="press mt-4 inline-flex items-center gap-1.5 rounded-full bg-brand px-4 py-2 text-sm font-semibold text-brand-ink shadow-[0_6px_16px_-8px_var(--color-brand)]">
         <PiggyBank size={16} aria-hidden /> Save it
       </button>
       <Modal open={open} onClose={() => setOpen(false)} title="Save what's left" subtitle={`Instead of leaving it for everyday spending, set it aside at the end of ${monthName}.`}>
@@ -167,7 +144,13 @@ export function BudgetHero({
   setupHref,
   monthStart,
   savings = [],
+  parts = [],
+  incomeRow,
 }: {
+  /** Bills, savings and everyday: each a ring and a row. */
+  parts?: HeroPart[];
+  /** Income's row: where it opens and a few words. */
+  incomeRow?: { href: string; sub: React.ReactNode };
   /** No income yet: where adding a paycheck happens. */
   setupHref?: string;
   /** What has already gone out this month: bills paid, savings moved, everyday spent. */
@@ -203,44 +186,115 @@ export function BudgetHero({
       </section>
     );
   }
-  const legend = [
-    { k: "Bills", v: b, dot: "bg-info" },
-    { k: "Savings", v: sv, dot: "bg-warn" },
-    { k: "Everyday", v: ev, dot: "bg-brand" },
-  ];
+  const shiftOf: Record<HeroPart["key"], number> = { bills: b, save: sv, everyday: ev };
+  const ringParts = parts.filter((p) => p.key !== "save" || shiftOf.save > 0 || (p.done ?? 0) > 0);
+  const rings = ringParts.map((p) => {
+    const total = shiftOf[p.key];
+    const pct = mode === "plan" ? total / Math.max(income, 1) : (p.done ?? 0) / Math.max(total, 1);
+    return { key: p.key, pct, over: mode !== "plan" && (p.done ?? 0) > total + 50 };
+  });
   return (
     <section aria-label="This month" className="pt-1">
       <MonthBar label={month} nav={nav} />
-      <div className="relative mx-auto mt-5 aspect-square w-[min(78vw,290px)]">
-        <MonthRing income={income} bills={b} save={sv} everyday={ev} />
-        <div className="absolute inset-0 flex flex-col items-center justify-center px-10 text-center">
-          <p className={`font-display text-[44px] leading-none ${over ? "text-danger" : "text-display"}`}>
-            {balanced ? "Balanced" : <Money cents={Math.abs(left)} whole />}
-          </p>
-          <p className="mt-2 text-[14px] leading-snug text-muted">
-            {balanced ? "Every dollar has a job" : left > 0 ? (mode === "past" ? "left over" : "free, with no job yet") : "over your income"}
-          </p>
-          <p className="mt-1 text-[12px] text-faint">of <Money cents={income} whole /> {mode === "past" ? "that came in" : "coming in"}</p>
+      <div className="stage mt-4 overflow-hidden rounded-[28px] px-5 pb-2 pt-6 shadow-[0_1px_2px_rgba(20,40,28,0.06),0_12px_32px_-18px_rgba(20,40,28,0.35)] sm:px-8 sm:pt-8">
+        <div className="flex items-center gap-4 sm:gap-10">
+          <div className="min-w-0 flex-1">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
+              {balanced ? "Every dollar has a job" : left > 0 ? (mode === "past" ? "Left over" : "Free, no job yet") : "Over your income"}
+            </p>
+            <p className={`font-display mt-2 text-[46px] leading-[0.95] sm:text-[68px] ${over ? "text-danger" : "text-display"}`}>
+              {balanced ? "Balanced" : <Money cents={Math.abs(left)} whole />}
+            </p>
+            <p className="mt-2.5 text-[13px] leading-snug text-muted">
+              of <Money cents={income} whole className="font-semibold text-ink" /> {mode === "past" ? "that came in" : "coming in"}
+              {mode === "now" && out > 0 && <><br className="sm:hidden" /><span className="hidden sm:inline"> · </span><Money cents={out} whole className="font-semibold text-ink" /> gone out so far</>}
+            </p>
+            {left > 0 && !balanced && mode !== "past" && monthStart && <SaveTheRest cents={left} month={monthStart} accounts={savings} />}
+          </div>
+          <div className="relative h-[132px] w-[132px] shrink-0 sm:h-[210px] sm:w-[210px]">
+            <ActivityRings rings={rings} />
+          </div>
         </div>
+        <ul className="mt-6 divide-y divide-line/60 border-t border-line/60">
+          {incomeRow && (
+            <li>
+              <Link href={incomeRow.href} className="press -mx-2 flex items-center gap-3 rounded-xl px-2 py-3">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand/15 text-brand"><ArrowDownLeft size={16} aria-hidden /></span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[15px] font-semibold text-ink">Income</span>
+                  <span className="block truncate text-[12.5px] text-muted">{incomeRow.sub}</span>
+                </span>
+                <Money cents={income} whole className="font-num text-[17px] text-ink" />
+                <ChevronRight size={17} className="-mr-1 text-faint/70" aria-hidden />
+              </Link>
+            </li>
+          )}
+          {parts.map((p) => <HeroRow key={p.key} part={p} total={shiftOf[p.key]} mode={mode} />)}
+        </ul>
       </div>
-      {left > 0 && !balanced && mode !== "past" && monthStart && (
-        <div className="text-center"><SaveTheRest cents={left} month={monthStart} accounts={savings} /></div>
+      {today && (
+        <Link href={today.href} className="press mt-3 flex items-center justify-between rounded-2xl bg-brand/10 px-4 py-3">
+          <span className="text-[14px] text-ink">You can spend <b className="font-semibold">today</b></span>
+          <span className="flex items-center gap-1 font-num text-[18px] text-brand"><Money cents={today.cents} whole /><ChevronRight size={17} aria-hidden /></span>
+        </Link>
       )}
-      <ul className="mx-auto mt-6 grid max-w-md grid-cols-3 gap-2 text-center">
-        {legend.map((l) => (
-          <li key={l.k}>
-            <span className="flex items-center justify-center gap-1.5 text-[12px] text-muted"><span className={`h-2 w-2 rounded-full ${l.dot}`} />{l.k}</span>
-            <Money cents={l.v} whole className="mt-0.5 block font-num text-[19px] text-ink" />
-          </li>
-        ))}
-      </ul>
-      <p className="mt-4 text-center text-[13px] text-faint">
-        {mode === "now" && <><Money cents={out} whole className="font-semibold text-ink" /> gone out so far this month</>}
-        {today && (
-          <Link href={today.href} className="mt-1 block font-semibold text-brand">Today&apos;s limit <Money cents={today.cents} whole /> ›</Link>
-        )}
-      </p>
     </section>
+  );
+}
+
+/** One part of the month inside the hero: its ring colour, a few words, the amount. */
+export type HeroPart = { key: "bills" | "save" | "everyday"; name: string; href: string; done?: number; sub: React.ReactNode };
+
+const RING_TONE: Record<HeroPart["key"], string> = { bills: "text-info", save: "text-warn", everyday: "text-brand" };
+
+function HeroRow({ part, total, mode }: { part: HeroPart; total: number; mode: "now" | "past" | "plan" }) {
+  const pct = mode === "plan" ? null : Math.round(((part.done ?? 0) / Math.max(total, 1)) * 100);
+  return (
+    <li>
+      <Link href={part.href} className="press -mx-2 flex items-center gap-3 rounded-xl px-2 py-3">
+        <span className={`relative flex h-8 w-8 shrink-0 items-center justify-center ${RING_TONE[part.key]}`}>
+          <svg viewBox="0 0 32 32" className="absolute inset-0 -rotate-90" aria-hidden>
+            <circle cx="16" cy="16" r="12" fill="none" strokeWidth="4" stroke="currentColor" opacity="0.18" />
+            {pct != null && pct > 0 && <circle cx="16" cy="16" r="12" fill="none" strokeWidth="4" strokeLinecap="round" stroke="currentColor" strokeDasharray={`${Math.max(0.01, Math.min(1, pct / 100)) * 75.4} 75.4`} />}
+            {pct == null && <circle cx="16" cy="16" r="12" fill="none" strokeWidth="4" stroke="currentColor" />}
+          </svg>
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-[15px] font-semibold text-ink">{part.name}</span>
+          <span className="block truncate text-[12.5px] text-muted">{part.sub}</span>
+        </span>
+        <Money cents={total} whole className="font-num text-[17px] text-ink" />
+        <ChevronRight size={17} className="-mr-1 text-faint/70" aria-hidden />
+      </Link>
+    </li>
+  );
+}
+
+/** Three rings, one inside the next: how far through bills, savings and everyday the month is. */
+function ActivityRings({ rings }: { rings: Array<{ key: HeroPart["key"]; pct: number; over: boolean }> }) {
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setShown(true), 60);
+    return () => clearTimeout(t);
+  }, []);
+  const W = 15;
+  const STEP = W + 4;
+  return (
+    <svg viewBox="0 0 200 200" className="absolute inset-0 h-full w-full -rotate-90" aria-hidden>
+      {rings.map((r, i) => {
+        const R = 92 - W / 2 - i * STEP;
+        const C = 2 * Math.PI * R;
+        const pct = shown ? Math.min(1, Math.max(0, r.pct)) : 0;
+        return (
+          <g key={r.key} className={r.over ? "text-danger" : RING_TONE[r.key]}>
+            <circle cx="100" cy="100" r={R} fill="none" strokeWidth={W} stroke="currentColor" opacity="0.16" />
+            {r.pct > 0.004 && <circle cx="100" cy="100" r={R} fill="none" strokeWidth={W} strokeLinecap="round" stroke="currentColor"
+              strokeDasharray={`${Math.max(0.001, pct * C)} ${C}`}
+              style={{ transition: "stroke-dasharray 1100ms cubic-bezier(.2,.8,.2,1)", transitionDelay: `${i * 120}ms`, filter: "drop-shadow(0 0 5px color-mix(in srgb, currentColor 45%, transparent))" }} />}
+          </g>
+        );
+      })}
+    </svg>
   );
 }
 
@@ -568,76 +622,103 @@ export function MonthLeft({ name, past = false, className = "" }: { name: string
 /** One thing landing on a day of the month: money in, a bill, a savings move, a plan. */
 export type StripItem = { date: ISODate; cents: number; label: string; kind: "income" | "bill" | "savings" | "plan" | "spending" };
 
-const STRIP_TONE: Record<StripItem["kind"], string> = { income: "bg-brand", bill: "bg-info", savings: "bg-warn", plan: "bg-[#b49cf7]", spending: "bg-faint/50" };
+const KIND_COLOR: Record<StripItem["kind"], string> = { income: "var(--color-brand)", bill: "var(--color-info)", savings: "var(--color-warn)", plan: "#b49cf7", spending: "var(--color-faint)" };
+const KIND_WORD: Record<StripItem["kind"], [string, string]> = { income: ["payday", "paydays"], bill: ["bill", "bills"], savings: ["savings move", "savings moves"], plan: ["plan", "plans"], spending: ["", ""] };
+
+const short = (cents: number) => {
+  const d = Math.abs(cents) / 100;
+  return d >= 1000 ? `$${(d / 1000).toFixed(d >= 10000 ? 0 : 1).replace(/\.0$/, "")}k` : `$${Math.round(d)}`;
+};
 
 /**
- * The month, day by day: money coming in rises above the line, bills, savings and plans hang below it.
- * Past days fade; tap a day to see what lands on it.
+ * The month as a calendar: paydays glow green, days with bills, savings moves and plans are tinted
+ * by how much leaves. Past days fade; tap a day to see what lands on it.
  */
-export function MonthStrip({ start, end, today, items }: { start: ISODate; end: ISODate; today: ISODate; items: StripItem[] }) {
+export function MonthCalendar({ start, end, today, items }: { start: ISODate; end: ISODate; today: ISODate; items: StripItem[] }) {
+  const hide = useHideAmounts();
   const days: ISODate[] = [];
   for (let d = start; d <= end; d = addDays(d, 1)) days.push(d);
   const byDay = new Map<ISODate, StripItem[]>();
   for (const it of items) if (it.kind !== "spending" && it.cents > 0) byDay.set(it.date, [...(byDay.get(it.date) ?? []), it]);
   const inOf = (d: ISODate) => (byDay.get(d) ?? []).filter((i) => i.kind === "income").reduce((t, i) => t + i.cents, 0);
   const outOf = (d: ISODate) => (byDay.get(d) ?? []).filter((i) => i.kind !== "income").reduce((t, i) => t + i.cents, 0);
-  // Square-root scale: rent still stands out, and a $40 bill is still visible.
-  const maxIn = Math.sqrt(Math.max(1, ...days.map(inOf)));
-  const maxOut = Math.sqrt(Math.max(1, ...days.map(outOf)));
-  const firstBusy = days.find((d) => d >= today && (byDay.get(d)?.length ?? 0) > 0) ?? null;
+  const maxOut = Math.max(1, ...days.map(outOf));
+  const firstBusy = days.find((d) => d >= today && (byDay.get(d)?.length ?? 0) > 0) ?? days.find((d) => (byDay.get(d)?.length ?? 0) > 0) ?? null;
   const [pick, setPick] = useState<ISODate | null>(firstBusy);
   const picked = pick ? byDay.get(pick) ?? [] : [];
+  const lead = dayOfWeek(start);
+  const monthName = new Date(`${start}T12:00:00Z`).toLocaleString("en-US", { month: "long", timeZone: "UTC" });
+  const counts = (["income", "bill", "savings", "plan"] as const)
+    .map((k) => ({ k, n: k === "income" ? days.filter((d) => inOf(d) > 0).length : items.filter((i) => i.kind === k && i.cents > 0).length }))
+    .filter((c) => c.n > 0);
+  const dayIn = pick ? inOf(pick) : 0;
+  const dayOut = pick ? outOf(pick) : 0;
   return (
-    <section aria-label="Your month, day by day" className="rounded-3xl bg-surface p-4 shadow-[0_1px_2px_rgba(20,40,28,0.05)] sm:p-5">
-      <div className="flex items-baseline justify-between gap-2">
-        <p className="text-[15px] font-semibold text-ink">Your month, day by day</p>
-        <p className="flex gap-3 text-[11px] text-muted">
-          <span><span className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-brand" />In</span>
-          <span><span className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-info" />Bills</span>
-          <span><span className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-warn" />Savings</span>
-          <span><span className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-[#b49cf7]" />Plans</span>
-        </p>
+    <section aria-label={`${monthName}, day by day`} className="rounded-[28px] bg-surface p-4 shadow-[0_1px_2px_rgba(20,40,28,0.05)] sm:p-6">
+      <p className="font-display text-[22px] leading-tight text-display">{monthName}, day by day</p>
+      <p className="mt-2 flex flex-wrap gap-1.5">
+        {counts.map((c) => (
+          <span key={c.k} className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-semibold text-ink" style={{ backgroundColor: `color-mix(in srgb, ${KIND_COLOR[c.k]} 16%, transparent)` }}>
+            <span className="h-2 w-2 rounded-full" style={{ backgroundColor: KIND_COLOR[c.k] }} />
+            {c.n} {KIND_WORD[c.k][c.n === 1 ? 0 : 1]}
+          </span>
+        ))}
+      </p>
+      <div className="mt-4 grid grid-cols-7 gap-1 text-center text-[11px] font-semibold text-faint sm:gap-2" aria-hidden>
+        {["S", "M", "T", "W", "T", "F", "S"].map((w, i) => <span key={i}>{w}</span>)}
       </div>
-      <div className="relative isolate mt-4 flex h-36 items-stretch gap-[3px]" role="list">
+      <div className="mt-1.5 grid grid-cols-7 gap-1 sm:gap-2" role="list">
+        {Array.from({ length: lead }, (_, i) => <span key={`b${i}`} aria-hidden />)}
         {days.map((d) => {
           const list = byDay.get(d) ?? [];
           const up = inOf(d);
+          const down = outOf(d);
           const past = d < today;
+          const isToday = d === today;
           const on = d === pick;
+          const lead = up > 0 ? "income" : (list.slice().sort((x, y) => y.cents - x.cents)[0]?.kind ?? null);
+          const strength = up > 0 ? 26 : down > 0 ? 9 + Math.round(Math.sqrt(down / maxOut) * 24) : 0;
+          const kinds = [...new Set(list.map((i) => i.kind))];
           return (
-            <button key={d} type="button" role="listitem" onClick={() => setPick(d)} aria-label={`${formatShort(d)}: ${list.map((i) => i.label).join(", ") || "nothing scheduled"}`}
-              className={`group relative flex min-w-0 flex-1 flex-col items-center ${past ? "opacity-45" : ""}`}>
-              <span className="flex h-1/2 w-full flex-col justify-end">
-                {up > 0 && <span className="mx-auto w-full max-w-[14px] rounded-t-md bg-brand" style={{ height: `${Math.max(12, (Math.sqrt(up) / maxIn) * 100)}%` }} />}
+            <button key={d} type="button" role="listitem" onClick={() => setPick(d)}
+              aria-label={`${formatShort(d)}: ${list.map((i) => i.label).join(", ") || "nothing scheduled"}`}
+              aria-pressed={on}
+              className={`relative flex aspect-[4/5] min-w-0 flex-col justify-between rounded-xl p-1 text-left transition sm:aspect-auto sm:h-[84px] sm:rounded-2xl sm:p-2 ${past ? "opacity-45" : ""} ${on ? "ring-2 ring-ink/70" : ""}`}
+              style={{ backgroundColor: lead ? `color-mix(in srgb, ${KIND_COLOR[lead]} ${strength}%, transparent)` : "color-mix(in srgb, var(--color-surface-2) 60%, transparent)" }}>
+              <span className="flex items-start justify-between">
+                <span className={`flex h-5 min-w-5 items-center justify-center rounded-full text-[11px] font-semibold sm:text-[12px] ${isToday ? "bg-ink px-1 text-surface" : "text-ink/80"}`}>{Number(d.slice(8))}</span>
+                <span className="hidden gap-0.5 pt-1 sm:flex">
+                  {kinds.map((k) => <span key={k} className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: KIND_COLOR[k] }} />)}
+                </span>
               </span>
-              <span className={`h-px w-full ${d === today ? "bg-ink" : "bg-line"}`} />
-              <span className="flex h-1/2 w-full flex-col">
-                {(() => {
-                  const outs = list.filter((i) => i.kind !== "income");
-                  const total = outs.reduce((t, i) => t + i.cents, 0);
-                  const h = total > 0 ? Math.max(12, (Math.sqrt(total) / maxOut) * 100) : 0;
-                  return outs.map((i, k) => (
-                    <span key={k} className={`mx-auto w-full max-w-[14px] ${STRIP_TONE[i.kind]} ${k === 0 ? "" : "mt-px"} last:rounded-b-md`} style={{ height: `${(h * i.cents) / total}%` }} />
-                  ));
-                })()}
-              </span>
-              {on && <span className="absolute -inset-x-[1px] -inset-y-1 -z-10 rounded-md bg-brand/12" />}
-              <span className={`absolute -bottom-5 text-[10px] tabular ${d === today ? "font-bold text-ink" : "text-faint"}`}>
-                {d === today ? "Today" : [1, 8, 15, 22].includes(Number(d.slice(8))) || d === end ? Number(d.slice(8)) : ""}
-              </span>
+              {(up > 0 || down > 0) && (
+                <span className={`block truncate text-[9.5px] font-semibold leading-tight tabular sm:text-[12px] ${up > 0 ? "text-brand" : "text-ink/75"}`}>
+                  {hide ? "•••" : up > 0 ? `+${short(up)}` : `−${short(down)}`}
+                </span>
+              )}
+              {list[0] && <span className="hidden truncate text-[10.5px] text-muted sm:block">{list[0].label}{list.length > 1 ? ` +${list.length - 1}` : ""}</span>}
             </button>
           );
         })}
       </div>
-      <div className="mt-8 min-h-[3.5rem] border-t border-line pt-3">
+      <div className="mt-4 min-h-[3.5rem] rounded-2xl bg-surface-2/60 px-4 py-3">
         {pick ? (
           <>
-            <p className="text-xs font-semibold text-muted">{formatShort(pick)}{pick === today ? " · today" : pick < today ? "" : ""}</p>
+            <p className="flex items-baseline justify-between gap-2">
+              <span className="text-[13px] font-semibold text-ink">{formatShort(pick)}{pick === today ? " · today" : ""}</span>
+              {(dayIn > 0 || dayOut > 0) && (
+                <span className="text-[12px] text-muted">
+                  {dayIn > 0 && <><Money cents={dayIn} whole className="font-semibold text-brand" /> in</>}
+                  {dayIn > 0 && dayOut > 0 && " · "}
+                  {dayOut > 0 && <><Money cents={dayOut} whole className="font-semibold text-ink" /> out</>}
+                </span>
+              )}
+            </p>
             {picked.length ? (
-              <ul className="mt-1 space-y-1">
+              <ul className="mt-2 space-y-1.5">
                 {picked.map((i, k) => (
-                  <li key={k} className="flex items-center gap-2 text-sm text-ink">
-                    <span className={`h-2 w-2 shrink-0 rounded-full ${STRIP_TONE[i.kind]}`} />
+                  <li key={k} className="flex items-center gap-2.5 text-[14px] text-ink">
+                    <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: KIND_COLOR[i.kind] }} />
                     <span className="min-w-0 flex-1 truncate">{i.label}</span>
                     <Money cents={i.kind === "income" ? i.cents : -i.cents} whole className={`font-semibold tabular ${i.kind === "income" ? "text-brand" : ""}`} />
                   </li>
@@ -651,17 +732,16 @@ export function MonthStrip({ start, end, today, items }: { start: ISODate; end: 
   );
 }
 
-/** Everyday at a glance: each category as a small ring of spent (and planned) against its budget. */
+/** Everyday at a glance: each category in its own colour, what's left, and a bar of spent, planned and pace. */
 export function EverydayTiles({ rows, href, pace }: { rows: EverydayRow[]; href: string; pace?: number }) {
   const top = rows.filter((r) => r.budgetCents > 0).slice(0, 6);
   if (top.length < 2) return null;
-  const R = 19;
-  const C = 2 * Math.PI * R;
   return (
     <section aria-label="Everyday at a glance">
       <p className="list-label flex justify-between gap-2"><span>Everyday at a glance</span><Link href={href} className="font-semibold text-brand">All ›</Link></p>
-      <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+      <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
         {top.map((r) => {
+          const color = styleFor(r.category)?.[1] ?? "#9aa7b4";
           const planned = r.planned.reduce((t, x) => t + x.cents, 0);
           const used = r.spentCents + planned;
           const over = used > r.budgetCents + 50;
@@ -670,27 +750,29 @@ export function EverydayTiles({ rows, href, pace }: { rows: EverydayRow[]; href:
           const left = r.budgetCents - used;
           return (
             <li key={r.category}>
-              <Link href={href} className="press flex items-center gap-3 rounded-2xl bg-surface p-3 shadow-[0_1px_2px_rgba(20,40,28,0.05)]">
-                <span className="relative h-12 w-12 shrink-0">
-                  <svg viewBox="0 0 48 48" className="h-12 w-12 -rotate-90" aria-hidden>
-                    <circle cx="24" cy="24" r={R} fill="none" strokeWidth="5" className="stroke-surface-2" />
-                    {planPct > 0 && <circle cx="24" cy="24" r={R} fill="none" strokeWidth="5" stroke="currentColor" className={over ? "text-danger/40" : "text-brand/35"} strokeDasharray={`${planPct * C} ${C}`} strokeDashoffset={-spentPct * C} />}
-                    <circle cx="24" cy="24" r={R} fill="none" strokeWidth="5" strokeLinecap="round" stroke="currentColor" className={over ? "text-danger" : "text-brand"} strokeDasharray={`${Math.max(0.001, spentPct * C)} ${C}`} />
-                    {pace != null && <circle cx="24" cy="24" r={R} fill="none" strokeWidth="7" stroke="currentColor" className="text-ink/60" strokeDasharray={`1.2 ${C}`} strokeDashoffset={-pace * C} />}
-                  </svg>
-                  <span className="absolute inset-0 flex items-center justify-center"><Glyph name={r.category} size="xs" bare /></span>
+              <Link href={href} className="press relative block overflow-hidden rounded-[22px] bg-surface p-3.5 shadow-[0_1px_2px_rgba(20,40,28,0.05)] sm:p-4">
+                <span aria-hidden className="pointer-events-none absolute inset-0" style={{ background: `radial-gradient(130% 90% at 0% 0%, color-mix(in srgb, ${color} 22%, transparent), transparent 65%)` }} />
+                <span className="relative flex items-center gap-2">
+                  <Glyph name={r.category} size="sm" />
+                  <span className="min-w-0 truncate text-[13px] font-semibold text-ink/85">{r.category}</span>
                 </span>
-                <span className="min-w-0">
-                  <span className="block truncate text-[14px] font-semibold text-ink">{r.category}</span>
-                  <span className={`block text-[12px] ${over ? "text-danger" : "text-muted"}`}>
-                    {over ? <><Money cents={-left} whole /> over</> : <><Money cents={left} whole /> left</>}
-                  </span>
+                <span className={`font-display relative mt-3 block text-[28px] leading-none sm:text-[32px] ${over ? "text-danger" : "text-display"}`}>
+                  <Money cents={Math.abs(left)} whole />
+                </span>
+                <span className="relative mt-1 block text-[12px] text-muted">
+                  {over ? "over budget" : <>left of <Money cents={r.budgetCents} whole /></>}
+                </span>
+                <span className="relative mt-3 block h-2 overflow-hidden rounded-full" style={{ backgroundColor: `color-mix(in srgb, ${color} 16%, transparent)` }} aria-hidden>
+                  <span className="absolute inset-y-0 left-0 rounded-full" style={{ width: `${spentPct * 100}%`, backgroundColor: over ? "var(--color-danger)" : color }} />
+                  {planPct > 0 && <span className="absolute inset-y-0" style={{ left: `${spentPct * 100}%`, width: `${planPct * 100}%`, backgroundImage: `repeating-linear-gradient(135deg, ${over ? "var(--color-danger)" : color} 0 3px, transparent 3px 6px)`, opacity: 0.7 }} />}
+                  {pace != null && <span className="absolute inset-y-0 w-[2px] bg-ink/55" style={{ left: `${pace * 100}%` }} />}
                 </span>
               </Link>
             </li>
           );
         })}
       </ul>
+      {pace != null && <p className="mt-2 px-1 text-[11.5px] text-faint">Solid is spent, striped is already planned, and the tick is where an even pace would be today.</p>}
     </section>
   );
 }

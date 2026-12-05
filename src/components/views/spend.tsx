@@ -18,7 +18,7 @@ import { addDays, addMonths, diffDays, endOfMonth, formatShort, startOfMonth } f
 import { predict, spendModel } from "@/lib/view/patterns";
 import { ruleOccurrences, type RecurringRule } from "@/lib/engine";
 import { flowItems, monthBuckets } from "@/lib/view/spend";
-import { BudgetHero, EverydayTiles, MonthStrip, DrillHeader, DrillHero, EverydayRows, FoundRow, ListGroup, MonthLeft, SaveTrend, SummaryRow, type EverydayRow } from "@/components/budget-screen";
+import { BudgetHero, EverydayTiles, MonthCalendar, DrillHeader, DrillHero, EverydayRows, FoundRow, ListGroup, MonthLeft, SaveTrend, type EverydayRow } from "@/components/budget-screen";
 import { BudgetEditsProvider, type BudgetLine } from "@/components/budget-edits";
 import { BillsOverview, type BillShare } from "@/components/bills-overview";
 import { monthlyEquivalent } from "@/lib/view/dashboard";
@@ -234,7 +234,13 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
           const past = mode === "past";
           return (<BudgetEditsProvider lines={lines} month={{ income: incomeTotal, planned: billsTotal + saveTotal + everydayTotal }}>
             {!part && (<Slide from="auto"><div key={key} className="month-fade grid grid-cols-[minmax(0,1fr)] gap-6">
-              <BudgetHero setupHref={href("income", key)} out={billsDone + saveDone + spentTotal} month={monthTitle(selStart)} nav={navFor(null)} mode={mode} income={incomeTotal} bills={billsTotal} save={saveTotal} everyday={everydayTotal} today={dash && isNow ? { cents: dash.plan.todayCap.capCents, href: base } : undefined} monthStart={selStart} savings={accounts.filter((a) => a.kind === "savings" && !a.archived).map((a) => ({ id: a.id, name: a.name }))} />
+              <BudgetHero setupHref={href("income", key)} out={billsDone + saveDone + spentTotal} month={monthTitle(selStart)} nav={navFor(null)} mode={mode} income={incomeTotal} bills={billsTotal} save={saveTotal} everyday={everydayTotal} today={dash && isNow ? { cents: dash.plan.todayCap.capCents, href: base } : undefined} monthStart={selStart} savings={accounts.filter((a) => a.kind === "savings" && !a.archived).map((a) => ({ id: a.id, name: a.name }))}
+                incomeRow={{ href: href("income", key), sub: incomeTiles.length || otherIn.length ? (mode === "plan" ? progress(incomeTiles, 0, "in") : so(inDone, incomeTotal, "in", flow.in)) : "Add a paycheck" }}
+                parts={[
+                  { key: "bills", name: "Bills", href: href("bills", key), done: mode === "plan" ? undefined : billsDone, sub: mode === "plan" ? progress(billTiles, otherBills.length, "paid") : so(billsDone, billsTotal, "paid", billFlow) },
+                  ...((saveTiles.length > 0 || saveFlow.length > 0) ? [{ key: "save" as const, name: "Savings & debt", href: href("save", key), done: mode === "plan" ? undefined : saveDone, sub: mode === "plan" ? progress(saveTiles, 0, "done") : so(saveDone, saveTotal, "done", saveFlow) }] : []),
+                  { key: "everyday", name: "Everyday", href: href("everyday", key), done: mode === "plan" ? undefined : spentTotal, sub: everydayNow },
+                ]} />
               {budgetSmart?.smart?.headline && (
                 <div className="rounded-2xl bg-brand/[0.07] px-4 py-3.5">
                   <span className="mb-1 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-brand"><Sparkles size={12} aria-hidden /> Smart help</span>
@@ -242,13 +248,7 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
                 </div>
               )}
               {budgetSmart && !budgetSmart.saved && <SmartNoteLoader kind="budget" />}
-              <MonthStrip start={selStart} end={selEnd} today={today} items={[...flow.in, ...billFlow, ...saveFlow, ...flow.out.filter((i) => i.kind === "plan" && !billFlow.includes(i) && !saveFlow.includes(i))].map((i) => ({ date: i.date, cents: i.cents, label: i.label.replace(/ \(planned\)$/, ""), kind: billFlow.includes(i) ? "bill" as const : saveFlow.includes(i) ? "savings" as const : i.kind }))} />
-              <ListGroup label={past ? "That month" : "This month"}>
-                <SummaryRow href={href("income", key)} icon="income" name="Income" done={mode === "plan" ? undefined : inDone} sub={incomeTiles.length || otherIn.length ? (mode === "plan" ? progress(incomeTiles, 0, "in") : so(inDone, incomeTotal, "in", flow.in)) : "Add a paycheck"} cents={incomeTotal} />
-                <SummaryRow href={href("bills", key)} icon="bill" name="Bills" done={mode === "plan" ? undefined : billsDone} sub={mode === "plan" ? progress(billTiles, otherBills.length, "paid") : so(billsDone, billsTotal, "paid", billFlow)} cents={billsTotal} shift="bills" />
-                {(saveTiles.length > 0 || saveFlow.length > 0) && <SummaryRow href={href("save", key)} icon="save" name="Savings & debt" done={mode === "plan" ? undefined : saveDone} sub={mode === "plan" ? progress(saveTiles, 0, "done") : so(saveDone, saveTotal, "done", saveFlow)} cents={saveTotal} shift="save" />}
-                <SummaryRow href={href("everyday", key)} icon="Shopping" name="Everyday" done={mode === "plan" ? undefined : spentTotal} pace={mode === "now" ? dayFrac : undefined} sub={everydayNow} cents={everydayTotal} shift="everyday" />
-              </ListGroup>
+              <MonthCalendar start={selStart} end={selEnd} today={today} items={[...flow.in, ...billFlow, ...saveFlow, ...flow.out.filter((i) => i.kind === "plan" && !billFlow.includes(i) && !saveFlow.includes(i))].map((i) => ({ date: i.date, cents: i.cents, label: i.label.replace(/ \(planned\)$/, ""), kind: billFlow.includes(i) ? "bill" as const : saveFlow.includes(i) ? "savings" as const : i.kind }))} />
               {mode !== "past" && <EverydayTiles rows={shown} href={href("everyday", key)} pace={mode === "now" ? dayFrac : undefined} />}
               <FoundRow suggestions={suggestions} accounts={accounts} today={today} />
             </div></Slide>)}
