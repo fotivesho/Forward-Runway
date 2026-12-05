@@ -55,3 +55,14 @@ export const oneOffs = z.object({
     }),
   ),
 });
+
+export const smartInsights = z.object({
+  items: z.array(
+    z.object({
+      id: z.string().describe("The id exactly as given."),
+      title: z.string().describe("At most 8 words: what's going on, in plain words."),
+      detail: z.string().describe("1 or 2 short sentences: what it means for them, using only amounts that appear in the facts."),
+    }),
+  ).describe("The findings worth showing, most useful first. Merge findings that are one story by keeping one id and dropping the others."),
+  drop: z.array(z.string()).describe("Ids to hide: repeats of another finding, or misleading given their trips and one-offs."),
+});

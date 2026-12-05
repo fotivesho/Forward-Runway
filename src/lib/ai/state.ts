@@ -29,3 +29,11 @@ export async function savedMonthStory(today: string): Promise<{ headline: string
   const { data } = await supabase.from("ai_cache").select("value").eq("key", `month:${today}`).maybeSingle();
   return (data?.value as { headline: string; story: string; next: string } | undefined) ?? null;
 }
+
+/** Any saved smart help answer by key (no request). */
+export async function savedAnswer<T>(key: string): Promise<T | null> {
+  const { supabase, user } = await getUser();
+  if (!user) return null;
+  const { data } = await supabase.from("ai_cache").select("value").eq("key", key).maybeSingle();
+  return (data?.value as T | undefined) ?? null;
+}

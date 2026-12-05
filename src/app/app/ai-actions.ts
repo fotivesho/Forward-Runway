@@ -13,7 +13,9 @@ import { askFor, aiConfigured, type Image } from "@/lib/ai/claude";
 import { aiOnPref } from "@/lib/ai/state";
 import { houseRules, monthFacts, moneyFacts, namesToTidy, namesTried } from "@/lib/ai/facts";
 import * as S from "@/lib/ai/schemas";
-import { checkOneOffs, dismissedOneOffs, oneOffCandidates, type OneOffGroup } from "@/lib/ai/oneoffs";
+import { checkOneOffs, confirmedOneOffs, dismissedOneOffs, oneOffCandidates, type OneOffGroup } from "@/lib/ai/oneoffs";
+import { insightFacts, insightsCacheKey } from "@/lib/ai/insights";
+import { noticed } from "@/lib/view/noticed";
 import type { Snapshot } from "@/lib/data/snapshot";
 
 /**
@@ -104,7 +106,7 @@ export async function askMoney(question: string): Promise<AiOk<Answer> | AiFail>
   const r = await ready("ask");
   if (isFail(r)) return r;
   const out = await askFor(S.answer, {
-    system: `${houseRules(r.snapshot)}\nAnswer questions about the person's own money from the facts. When adding up a few transactions is needed, list them so they can check. For "can I afford" questions, point them to the app's "Can I afford it?" check, which runs the full forecast.`,
+    system: `${houseRules(r.snapshot)}\nAnswer questions about the person's own money from the facts. When adding up a few transactions is needed, list them so they can check. For "can I afford" questions, point them to the app's "Can I afford it?" check, which runs the full forecast. For "how much will this cost" questions, lead with your ballpark (a range and a likely total), then compare it with what they've planned for it, if anything.`,
     prompt: `${moneyFacts(r.snapshot, r.today)}\n\nQuestion: ${q}`,
     maxTokens: 4_000,
     effort: "medium",
@@ -270,4 +272,39 @@ Don't group everyday habits (groceries, coffee, local restaurants, gas, rideshar
   const data = { at: r.today, groups: checkOneOffs(out.groups, refs, dismissedOneOffs(r.snapshot)).slice(0, 8) };
   await save(r, ONEOFF_KEY, data);
   return { ok: true, data };
+}
+
+export type SavedInsights = { smart: { items: Array<{ id: string; title: string; detail: string }>; drop: string[] }; source: string };
+
+/** The day's insight list, keyed by what's in it (a new finding means a fresh read). */
+export async function insightsKey(): Promise<string | null> {
+  const r = await ready(null);
+  if (isFail(r)) return null;
+  return insightsCacheKey(r.today, noticed(r.snapshot, r.today));
+}
+
+/** Smart insights: read the engine's findings together and say them better. Saved for the day. */
+export async function smartenInsights(): Promise<AiOk<{ key: string }> | AiFail> {
+  const pre = await ready(null);
+  if (isFail(pre)) return pre;
+  const items = noticed(pre.snapshot, pre.today);
+  const key = insightsCacheKey(pre.today, items);
+  if (!items.length || (await cached<SavedInsights>(pre, key))) return { ok: true, data: { key } };
+  const r = await ready("insights");
+  if (isFail(r)) return r;
+  const pending = (await oneOffSuggestions())?.groups ?? [];
+  const source = insightFacts(items, confirmedOneOffs(r.snapshot), pending);
+  const out = await askFor(S.smartInsights, {
+    system: `${houseRules(r.snapshot)}
+You turn what a money app found into the few insights a person actually wants: clear, specific, in order of what matters to them.
+- Keep the app's numbers exactly; never compute new ones.
+- If a finding is really about a trip or one-off (theirs, or one waiting to be confirmed), say so, or drop it if it's misleading.
+- Merge findings that tell one story. Drop repeats. Keep good news when it's real.
+- No advice to cut a budget as if decided, no shaming.`,
+    prompt: source,
+    maxTokens: 3_000,
+  });
+  if (!out) return fail("failed");
+  await save(r, key, { smart: out, source } satisfies SavedInsights);
+  return { ok: true, data: { key } };
 }

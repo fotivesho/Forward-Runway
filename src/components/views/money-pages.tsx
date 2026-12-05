@@ -16,8 +16,10 @@ import { buildBudget, categoryItems, groupOf, spendingReport } from "@/lib/view/
 import { PatternsView } from "@/components/patterns-view";
 import { lifeSummary } from "@/lib/view/life";
 import { exploreData } from "@/lib/view/explore";
-import { aiState, savedMonthStory } from "@/lib/ai/state";
-import { AskMoney, OneOffReview, SmartInvite, SmartMonth } from "@/components/smart-help";
+import { aiState, savedAnswer, savedMonthStory } from "@/lib/ai/state";
+import { AskMoney, OneOffReview, SmartInsightsLoader, SmartInvite, SmartMonth } from "@/components/smart-help";
+import { applySmartInsights, insightsCacheKey } from "@/lib/ai/insights";
+import type { SavedInsights } from "@/app/app/ai-actions";
 import { confirmedOneOffs } from "@/lib/ai/oneoffs";
 import { oneOffSuggestions } from "@/app/app/ai-actions";
 
@@ -81,6 +83,9 @@ export async function TrendsPage({ snapshot, today, demo = false }: ViewProps) {
   const story = ai.on ? await savedMonthStory(today) : null;
   const spotted = ai.on ? await oneOffSuggestions() : null;
   const kept = confirmedOneOffs(snapshot);
+  const found = noticed(snapshot, today);
+  const smartSaved = ai.on ? await savedAnswer<SavedInsights>(insightsCacheKey(today, found)) : null;
+  const shown = applySmartInsights(found, smartSaved?.smart ?? null, smartSaved?.source ?? "");
   const byMonth = spendingReport(snapshot, today, 12, "month");
   const byPeriod = spendingReport(snapshot, today, 12, "period");
   const names = new Set([...byMonth, ...byPeriod].flatMap((x) => Object.keys(x.categories)));
@@ -94,7 +99,8 @@ export async function TrendsPage({ snapshot, today, demo = false }: ViewProps) {
         <TxnDrillProvider txns={snapshot.transactions} accounts={snapshot.accounts} today={today}>
           <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
             {ai.on ? <SmartMonth initial={story} /> : ai.configured ? <SmartInvite base="/app" /> : null}
-            <NoticedView items={noticed(snapshot, today)} base={demo ? "/demo" : "/app"} smart={ai.on} />
+            <NoticedView items={shown} base={demo ? "/demo" : "/app"} smart={ai.on} />
+            {ai.on && !smartSaved && found.length > 0 && <SmartInsightsLoader />}
             <OneOffReview smart={ai.on} initial={spotted?.groups ?? null} confirmed={kept} demo={demo} />
             {ai.on && <AskMoney />}
             <ReportsView chart={false} today={today} byMonth={byMonth} byPeriod={byPeriod} groupOf={Object.fromEntries([...names].map((c) => [c, groupOf(c, snapshot)]))} items={categoryItems(snapshot, today, from)} />

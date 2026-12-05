@@ -8,7 +8,7 @@ import { markOneOff } from "@/app/app/actions";
 import { formatShort } from "@/lib/dates";
 import type { OneOffGroup } from "@/lib/ai/oneoffs";
 import {
-  askMoney, draftMessage, explainMonth, guessPlanCosts, readPlan, setSmartHelp, spotOneOffs, tidyBankNames,
+  askMoney, draftMessage, explainMonth, guessPlanCosts, readPlan, setSmartHelp, smartenInsights, spotOneOffs, tidyBankNames,
   type Answer, type Draft, type MonthStory, type PlanDraft,
 } from "@/app/app/ai-actions";
 import { Modal } from "./modal";
@@ -368,4 +368,18 @@ export function OneOffReview({ smart, initial, confirmed, demo = false }: {
       {note && <p className="px-1 text-xs text-muted" aria-live="polite">{note}</p>}
     </section>
   );
+}
+
+/** Asks smart help to read today's insights together, then shows its version (once a day). */
+export function SmartInsightsLoader() {
+  const router = useRouter();
+  const asked = useRef(false);
+  useEffect(() => {
+    if (asked.current) return;
+    asked.current = true;
+    smartenInsights().then((r) => {
+      if (r.ok) router.refresh();
+    });
+  }, [router]);
+  return null;
 }
