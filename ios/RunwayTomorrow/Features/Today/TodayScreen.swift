@@ -11,6 +11,7 @@ struct TodayScreen: View {
     @Query private var transactions: [TransactionRecord]
     @Query private var statements: [StatementRecord]
     @Query private var goals: [GoalRecord]
+    @Query private var overrides: [OverrideRecord]
     @Query private var settingsRows: [SettingsRecord]
 
     @State private var today = Day.today()
@@ -20,7 +21,7 @@ struct TodayScreen: View {
 
     private var engineInput: EngineInput {
         EngineMapping.input(today: today, accounts: accounts, rules: rules, transactions: transactions,
-                            statements: statements, goals: goals, settings: settingsRows.first)
+                            statements: statements, goals: goals, overrides: overrides, settings: settingsRows.first)
     }
 
     var body: some View {

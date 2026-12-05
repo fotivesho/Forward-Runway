@@ -12,6 +12,7 @@ struct BudgetView: View {
     @Query private var transactions: [TransactionRecord]
     @Query private var statements: [StatementRecord]
     @Query private var goals: [GoalRecord]
+    @Query private var overrides: [OverrideRecord]
     @Query private var settingsRows: [SettingsRecord]
     @Query(sort: \CategoryBudgetRecord.name) private var budgets: [CategoryBudgetRecord]
 
@@ -26,6 +27,7 @@ struct BudgetView: View {
     @State private var opened: BudgetMonth.Category?
     @State private var changing: BudgetMonth.Category?
     @State private var adding = false
+    @State private var openedRule: RuleRecord?
 
     private var own: [String: Cents] {
         Dictionary(budgets.map { ($0.name, $0.monthlyCents) }, uniquingKeysWith: { _, last in last })
@@ -33,7 +35,7 @@ struct BudgetView: View {
 
     private var input: EngineInput {
         EngineMapping.input(today: today, accounts: accounts, rules: rules, transactions: transactions,
-                            statements: statements, goals: goals, settings: settingsRows.first)
+                            statements: statements, goals: goals, overrides: overrides, settings: settingsRows.first)
     }
 
     private var month: BudgetMonth { Budget.month(input, month: today, own: own) }
@@ -89,6 +91,7 @@ struct BudgetView: View {
             BudgetAmountSheet(title: c.category, cents: c.budgetCents) { cents in setBudget(c.category, cents) }
                 .presentationDetents([.height(320)])
         }
+        .sheet(item: $openedRule) { RuleDetail(record: $0, today: today) }
         .sheet(isPresented: $adding) {
             NewCategorySheet { name, cents in setBudget(name, cents) }
                 .presentationDetents([.height(420)])
@@ -111,7 +114,9 @@ struct BudgetView: View {
 
     private func lines(_ lines: [BudgetMonth.Line], _ m: BudgetMonth) -> some View {
         ForEach(lines) { line in
-            Button(action: openBills) {
+            Button {
+                if let id = line.ruleId, let r = rules.first(where: { $0.id == id }) { openedRule = r } else { openBills() }
+            } label: {
                 HStack(spacing: 12) {
                     Glyph(style: CategoryStyle.of(line.category) ?? CategoryStyle.bill, size: 30)
                     Text(line.label)

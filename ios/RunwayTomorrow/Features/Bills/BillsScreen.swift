@@ -12,6 +12,7 @@ struct BillsScreen: View {
     @State private var adding = false
     @State private var editingOneOff: TransactionRecord?
     @State private var opened: TransactionRecord?
+    @State private var openedRule: RuleRecord?
     @State private var addingOneOff = false
     @Query(filter: #Predicate<TransactionRecord> { $0.statusRaw == "planned" }, sort: \TransactionRecord.dateISO)
     private var planned: [TransactionRecord]
@@ -90,6 +91,7 @@ struct BillsScreen: View {
             .sheet(item: $editing) { RuleEditor(rule: $0) }
             .sheet(isPresented: $adding) { RuleEditor(rule: nil) }
             .sheet(item: $editingOneOff) { OneOffEditor(transaction: $0) }
+            .sheet(item: $openedRule) { RuleDetail(record: $0, today: today) }
             .sheet(item: $opened) { t in
                 TransactionDetail(record: t, all: allTransactions, accounts: accounts, rules: rules, today: today)
                     .presentationDetents([.large])
@@ -104,7 +106,7 @@ struct BillsScreen: View {
             SectionTitle(text: title, trailing: "\(Format.dollars(total))/mo")
             SurfaceCard {
                 ForEach(Array(rows.enumerated()), id: \.element.id) { index, rule in
-                    Button { editing = rule } label: { row(rule) }
+                    Button { openedRule = rule } label: { row(rule) }
                         .buttonStyle(.plain)
                     if index < rows.count - 1 { RowDivider() }
                 }
@@ -151,7 +153,7 @@ struct BillsScreen: View {
         .padding(.vertical, 12)
         .contentShape(.rect)
         .accessibilityElement(children: .combine)
-        .accessibilityHint("Edit")
+        .accessibilityHint("Open")
     }
 
     private func row(_ r: RuleRecord) -> some View {
@@ -183,7 +185,7 @@ struct BillsScreen: View {
         .opacity(r.active ? 1 : 0.5)
         .contentShape(.rect)
         .accessibilityElement(children: .combine)
-        .accessibilityHint("Edit")
+        .accessibilityHint("Open")
     }
 
     /// "Dec 12 · Monthly": when it's next, then how often.

@@ -390,7 +390,7 @@ struct TransactionDetail: View {
 }
 
 /// A small stat: a label, a value, a line under it.
-private struct StatTile: View {
+struct StatTile: View {
     let title: String
     let value: String
     let sub: String
@@ -410,7 +410,7 @@ private struct StatTile: View {
 
 /// Bars over time: what happened (solid), this month so far and the rest (solid, then striped), what's
 /// expected next (striped). Tapping one shows its amount and lists it below; it changes nothing.
-private struct HistoryBars: View {
+struct HistoryBars: View {
     let bars: [History.Bar]
     let tint: Color
     @Binding var selected: String?

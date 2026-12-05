@@ -118,6 +118,27 @@ final class StatementRecord {
     }
 }
 
+/// One date of a repeating item changed by hand: skipped, or moved and/or a different amount.
+@Model
+final class OverrideRecord {
+    var id: String = UUID().uuidString
+    var ruleId: String = ""
+    /// The scheduled date before weekend adjustment: which occurrence this is.
+    var originalDateISO: String = ""
+    /// "skip" or "modify".
+    var actionRaw: String = "modify"
+    var newDateISO: String?
+    var amountCents: Int?
+
+    init(ruleId: String, originalDateISO: String, actionRaw: String, newDateISO: String? = nil, amountCents: Int? = nil) {
+        self.ruleId = ruleId
+        self.originalDateISO = originalDateISO
+        self.actionRaw = actionRaw
+        self.newDateISO = newDateISO
+        self.amountCents = amountCents
+    }
+}
+
 @Model
 final class GoalRecord {
     var id: String = UUID().uuidString
@@ -169,6 +190,6 @@ final class CategoryBudgetRecord {
 enum AppSchema {
     static let models: [any PersistentModel.Type] = [
         AccountRecord.self, RuleRecord.self, TransactionRecord.self, StatementRecord.self, GoalRecord.self, SettingsRecord.self,
-        CategoryBudgetRecord.self,
+        CategoryBudgetRecord.self, OverrideRecord.self,
     ]
 }

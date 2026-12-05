@@ -14,7 +14,17 @@ public enum History {
         public var kind: Kind
         /// For "now": the part already spent.
         public var doneCents: Cents?
+        /// For a repeating item's coming date: which occurrence it is.
+        public var occurrence: Ref?
         public var id: String { key }
+    }
+
+    /// A repeating item's coming date, as a bar carries it.
+    public struct Ref: Codable, Sendable, Hashable {
+        public var originalDate: Day
+        public var date: Day
+        public var amountCents: Cents
+        public var overridden: Bool
     }
 
     public struct Item: Codable, Sendable, Hashable, Identifiable {
@@ -223,6 +233,45 @@ public enum History {
                     often: regular ? (roughlyMonthly ? "About monthly" : howOften(Double(gap))) : nil,
                     nextDate: regular ? nextKey.flatMap { Day(iso: String($0.dropFirst(6))) } : nil,
                     totalCents: same.reduce(0) { $0 + $1.amountCents })
+    }
+
+    static let lookback: [Frequency: Int] = [.weekly: 42, .biweekly: 84, .semimonthly: 90, .monthly: 180]
+
+    /// A repeating item: its last few dates (the real charge when we can find it, else the scheduled amount)
+    /// and the next few ahead, each one a bar you can tap to skip or change.
+    public static func of(rule: RecurringRule, txns: [OneTimeTransaction], overrides: [OccurrenceOverride], today: Day,
+                          ahead: [Scheduler.Occurrence]) -> Summary {
+        let look = lookback[rule.schedule.frequency] ?? 400
+        let real = Array(txns
+            .filter { $0.date <= today && $0.date > today.adding(days: -look) && Budget.looksLike(rule, $0) }
+            .stableSorted { $0.date < $1.date }
+            .suffix(6))
+        var bars: [Bar]
+        let count: Int
+        if !real.isEmpty {
+            bars = real.map { Bar(key: "p-\($0.id)", label: short($0.date), title: short($0.date), cents: $0.amountCents, kind: .past) }
+            count = real.count
+        } else {
+            // Nothing found yet: the schedule's own past dates.
+            let from = rule.schedule.startDate > today.adding(days: -look) ? rule.schedule.startDate : today.adding(days: -look)
+            let pastOcc = from < today ? Array(Scheduler.occurrences(of: rule, overrides: overrides, from: from, to: today.adding(days: -1)).suffix(6)) : []
+            bars = pastOcc.map { Bar(key: "p-\($0.originalDate.iso)", label: short($0.date), title: short($0.date), cents: $0.amountCents, kind: .past) }
+            count = pastOcc.count
+        }
+        // Coming up: the dates not already paid.
+        for o in ahead.filter({ $0.date >= today && !$0.posted }).prefix(4) {
+            bars.append(Bar(key: "a-\(o.originalDate.iso)", label: short(o.date), title: short(o.date), cents: o.amountCents, kind: .ahead,
+                            occurrence: Ref(originalDate: o.originalDate, date: o.date, amountCents: o.amountCents, overridden: o.overridden)))
+        }
+        let amounts = bars.map(\.cents)
+        return Summary(items: real.map(item), bars: compact(bars), unit: .charge, count: count, usualCents: median(amounts),
+                       totalCents: amounts.reduce(0, +))
+    }
+
+    /// The dates the web reads ahead for a repeating item: a week back to two months on.
+    public static func of(rule: RecurringRule, txns: [OneTimeTransaction], overrides: [OccurrenceOverride], today: Day) -> Summary {
+        of(rule: rule, txns: txns, overrides: overrides, today: today,
+           ahead: Scheduler.occurrences(of: rule, overrides: overrides, from: today.adding(days: -7), to: today.adding(days: 60)))
     }
 
     /// Under the bars: "9/7", "9/21": the month is always there, and short.

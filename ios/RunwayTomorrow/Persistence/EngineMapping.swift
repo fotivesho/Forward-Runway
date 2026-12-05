@@ -10,12 +10,14 @@ enum EngineMapping {
         transactions: [TransactionRecord],
         statements: [StatementRecord],
         goals: [GoalRecord],
+        overrides: [OverrideRecord],
         settings: SettingsRecord?
     ) -> EngineInput {
         EngineInput(
             today: today,
             accounts: accounts.sorted { $0.sortOrder < $1.sortOrder }.compactMap(account),
             rules: rules.compactMap(rule),
+            overrides: overrides.compactMap(override),
             transactions: transactions.compactMap(transaction),
             statements: statements.compactMap(statement),
             goals: goals.compactMap(goal),
@@ -26,6 +28,12 @@ enum EngineMapping {
                 autoPayStatements: settings?.autoPayStatements ?? true
             )
         )
+    }
+
+    static func override(_ r: OverrideRecord) -> OccurrenceOverride? {
+        guard let original = Day(iso: r.originalDateISO), let action = OverrideAction(rawValue: r.actionRaw) else { return nil }
+        return OccurrenceOverride(id: r.id, ruleId: r.ruleId, originalDate: original, action: action,
+                                  newDate: r.newDateISO.flatMap { Day(iso: $0) }, amountCents: r.amountCents)
     }
 
     static func account(_ r: AccountRecord) -> Account? {

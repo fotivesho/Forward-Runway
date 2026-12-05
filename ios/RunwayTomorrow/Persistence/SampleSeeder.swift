@@ -98,5 +98,6 @@ enum SampleSeeder {
         for r in (try? context.fetch(FetchDescriptor<TransactionRecord>())) ?? [] where isSample(r.id) { context.delete(r) }
         for r in (try? context.fetch(FetchDescriptor<StatementRecord>())) ?? [] where isSample(r.id) { context.delete(r) }
         for r in (try? context.fetch(FetchDescriptor<GoalRecord>())) ?? [] where isSample(r.id) { context.delete(r) }
+        for r in (try? context.fetch(FetchDescriptor<OverrideRecord>())) ?? [] where isSample(r.ruleId) { context.delete(r) }
     }
 }

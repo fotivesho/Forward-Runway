@@ -27,7 +27,8 @@ import { predict, spendModel } from "../view/patterns";
 import { realLine } from "../view/real-line";
 import { budgetMonth } from "../view/budget-month";
 import { categoryHistory } from "../view/category-history";
-import { itemStats, txnHistory, howOften, type StatPeriod } from "../view/history";
+import { itemStats, txnHistory, howOften, ruleHistory, type StatPeriod } from "../view/history";
+import { ruleOccurrences } from "../engine";
 import { cleanName } from "../view/recurring";
 import { spendingReport } from "../view/budget";
 
@@ -481,6 +482,35 @@ describe("iOS golden fixtures", () => {
       };
     });
     sync("txn-history.json", { cases, often: [1, 2, 3.5, 5, 7, 9, 14, 20, 30, 45, 90, 365, 500].map((d) => ({ days: d, expected: howOften(d) })) });
+  });
+
+  test("rule history", () => {
+    // Tapping a bill or paycheck: its last few dates and the next few, with one date skipped and one changed.
+    const cases = ["2026-12-05", "2026-12-20", "2027-02-26"].map((today) => {
+      const snap = demoSnapshot(today, `${today}T15:00:00.000Z`);
+      const rules = snap.rules.filter((r) => r.active !== false);
+      // Skip the second rule's next date, change the third's amount and move it two days.
+      const next = (i: number) => ruleOccurrences(rules[i]!, [], today, addDays(today, 60))[0]!;
+      const overrides = [
+        ...snap.overrides,
+        { id: "ov-skip", ruleId: rules[1]!.id, originalDate: next(1).originalDate, action: "skip" as const },
+        { id: "ov-mod", ruleId: rules[2]!.id, originalDate: next(2).originalDate, action: "modify" as const, newDate: addDays(next(2).date, 2), amountCents: 12_345 },
+      ];
+      return {
+        today,
+        rules: JSON.parse(JSON.stringify(rules)),
+        overrides: JSON.parse(JSON.stringify(overrides)),
+        transactions: JSON.parse(JSON.stringify(snap.transactions.map(({ monthEstimateCents: _, ...t }) => t))),
+        histories: rules.map((r) => {
+          const h = ruleHistory(r, snap.transactions, overrides, today, ruleOccurrences(r, overrides, addDays(today, -7), addDays(today, 60)));
+          return {
+            ruleId: r.id,
+            expected: { ...h, bars: h.bars.map(({ occurrence: o, ...b }) => (o ? { ...b, occurrence: { originalDate: o.originalDate, date: o.date, amountCents: o.amountCents, overridden: o.overridden } } : b)) },
+          };
+        }),
+      };
+    });
+    sync("rule-history.json", cases);
   });
 
   test("demo household", () => {

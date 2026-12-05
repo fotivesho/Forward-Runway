@@ -10,6 +10,7 @@ struct ForecastScreen: View {
     @Query private var transactions: [TransactionRecord]
     @Query private var statements: [StatementRecord]
     @Query private var goals: [GoalRecord]
+    @Query private var overrides: [OverrideRecord]
     @Query private var settingsRows: [SettingsRecord]
 
     @State private var model = ForecastViewModel()
@@ -31,7 +32,7 @@ struct ForecastScreen: View {
             rules: rules,
             transactions: transactions,
             statements: statements,
-            goals: goals,
+            goals: goals, overrides: overrides,
             settings: settings
         )
     }
