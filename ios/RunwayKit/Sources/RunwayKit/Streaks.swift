@@ -99,7 +99,7 @@ extension SampleHousehold {
         (1...14).reversed().map { k in
             let date = input.today.adding(days: -k)
             let spent = input.transactions
-                .filter { $0.date == date && $0.direction == .outflow && $0.flexible != false && $0.status == .posted }
+                .filter { $0.date == date && $0.direction == .out && $0.flexible != false && $0.status == .posted }
                 .reduce(0) { $0 + $1.amountCents }
             let cents = k == 9 ? max(0, spent - 2_400) : spent + 1_500 + ((k * 737) % 2_500)
             return LimitLog(date: date, cents: cents, lean: k == 4 || k == 11)
