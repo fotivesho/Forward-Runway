@@ -370,6 +370,10 @@ extension DayLimits {
     public struct CapDay: Sendable, Hashable {
         public var cap: DayCap
         public var estimate: Bool
+        public init(cap: DayCap, estimate: Bool) {
+            self.cap = cap
+            self.estimate = estimate
+        }
     }
 
     /// dashboard.ts capDays: this pay period's firm days, then each later day's everyday limit plus what its
