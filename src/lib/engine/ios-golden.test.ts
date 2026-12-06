@@ -32,6 +32,7 @@ import { ruleOccurrences } from "../engine";
 import { cleanName } from "../view/recurring";
 import { spendingReport } from "../view/budget";
 import { shortfallWays } from "../view/shortfall";
+import { pickQuestion } from "../view/dashboard";
 import { limitLogs, streakOf, weekRecapOf } from "../view/streak";
 
 const DIR = join(process.cwd(), "ios/RunwayKit/Tests/RunwayKitTests/Fixtures");
@@ -569,6 +570,30 @@ describe("iOS golden fixtures", () => {
       }));
     });
     sync("streaks.json", cases);
+  });
+
+  test("one question", () => {
+    // Today's "one question": the most important thing missing, asked once.
+    const today = "2026-12-03";
+    const demo = () => demoInput(today);
+    const variants: Array<{ name: string; input: EngineInput }> = [
+      { name: "demo", input: demo() },
+      { name: "stale", input: (() => { const i = demo(); i.accounts = i.accounts.map((a) => ({ ...a, balanceAsOf: addDays(today, -12) })); return i; })() },
+      { name: "no-income", input: (() => { const i = demo(); i.rules = i.rules.filter((r) => r.kind !== "income"); return i; })() },
+      { name: "missing-balance", input: (() => { const i = demo(); i.accounts = i.accounts.map((a, k) => (k === 0 ? { ...a, balanceCents: null } : a)); return i; })() },
+      { name: "card-dates", input: (() => { const i = demo(); i.accounts = i.accounts.map((a) => (a.kind === "credit_card" ? { ...a, statementCloseDay: null, paymentDueDay: null } : a)); return i; })() },
+      { name: "no-accounts", input: (() => { const i = demo(); i.accounts = []; return i; })() },
+      { name: "edge", input: edgeInput() },
+      { name: "empty", input: emptyInput() },
+      { name: "short", input: shortInput() },
+    ];
+    sync(
+      "question.json",
+      variants.map(({ name, input: raw }) => {
+        const input = JSON.parse(JSON.stringify({ ...raw, accounts: raw.accounts.map(({ balanceUpdatedAt: _, ...a }) => a), plans: undefined, everydayPay: undefined })) as EngineInput;
+        return { name, input, expected: pickQuestion(buildForecast(input, 90).issues, [], input.today) };
+      }),
+    );
   });
 
   test("demo household", () => {

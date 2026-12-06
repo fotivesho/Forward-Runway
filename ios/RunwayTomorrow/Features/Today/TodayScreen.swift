@@ -46,6 +46,10 @@ struct TodayScreen: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
+                    if let question = forecast.flatMap({ Question.pick($0.issues) }) {
+                        QuestionCard(question: question, accounts: accounts, today: today)
+                            .id(question.key)
+                    }
                     if let plan {
                         hero(plan)
                         PeriodCard(plan: plan, today: today)
