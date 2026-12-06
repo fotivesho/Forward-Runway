@@ -64,15 +64,19 @@ struct ChoiceChips<Value: Hashable>: View {
     @Binding var selection: Value
 
     var body: some View {
-        ScrollView(.horizontal) {
-            HStack(spacing: 8) {
-                ForEach(choices) { choice in
-                    chip(choice)
+        ScrollViewReader { proxy in
+            ScrollView(.horizontal) {
+                HStack(spacing: 8) {
+                    ForEach(choices) { choice in
+                        chip(choice).id(choice.value)
+                    }
                 }
+                .padding(.vertical, 2)
             }
-            .padding(.vertical, 2)
+            .scrollIndicators(.hidden)
+            // The chosen one is always in view when the editor opens (a card's chip sits past the edge).
+            .onAppear { proxy.scrollTo(selection, anchor: .center) }
         }
-        .scrollIndicators(.hidden)
         .sensoryFeedback(.selection, trigger: selection)
     }
 

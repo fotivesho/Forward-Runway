@@ -16,7 +16,7 @@ struct AccountsScreen: View {
     @Query private var settingsRows: [SettingsRecord]
     @AppStorage("rt.tab") private var tab = "accounts"
 
-    @State private var editing: AccountRecord?
+    @State private var opened: AccountRecord?
     @State private var adding = false
     @State private var today = Day.today()
     @State private var model: Model?
@@ -35,6 +35,8 @@ struct AccountsScreen: View {
     }
 
     private var active: [AccountRecord] { accounts.filter { !$0.archived } }
+    private var archived: [AccountRecord] { accounts.filter(\.archived) }
+    @Environment(\.modelContext) private var context
 
     var body: some View {
         NavigationStack {
@@ -52,6 +54,7 @@ struct AccountsScreen: View {
                         accountGroups(model)
                         if !model.goals.isEmpty { goalSection(model) }
                     }
+                    if !archived.isEmpty { archivedSection }
                 }
                 .padding(.horizontal, 20)
                 .padding(.bottom, 32)
@@ -64,7 +67,7 @@ struct AccountsScreen: View {
                     Button { adding = true } label: { Label("Add account", systemImage: "plus") }
                 }
             }
-            .sheet(item: $editing) { AccountEditor(account: $0) }
+            .sheet(item: $opened) { AccountDetail(account: $0) }
             .sheet(isPresented: $adding) { AccountEditor(account: nil) }
             .task(id: engineInput) {
                 let input = engineInput
@@ -94,7 +97,7 @@ struct AccountsScreen: View {
             SectionTitle(text: title)
             SurfaceCard {
                 ForEach(Array(rows.enumerated()), id: \.element.record.id) { index, row in
-                    Button { editing = row.record } label: {
+                    Button { opened = row.record } label: {
                         AccountRow(account: row.record, kind: kind(row.record), line: row.line, today: today)
                     }
                     .buttonStyle(.plain)
@@ -113,7 +116,7 @@ struct AccountsScreen: View {
             SectionTitle(text: "Goals")
             SurfaceCard {
                 ForEach(Array(rows.enumerated()), id: \.element.record.id) { index, row in
-                    Button { editing = active.first { $0.id == row.record.accountId } } label: {
+                    Button { opened = active.first { $0.id == row.record.accountId } } label: {
                         GoalRow(goal: row.record, line: row.line)
                     }
                     .buttonStyle(.plain)
@@ -124,6 +127,43 @@ struct AccountsScreen: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, 4)
+        }
+    }
+
+    // MARK: Archived
+
+    /// Out of the forecast, kept with their history: one tap brings one back.
+    private var archivedSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            SectionTitle(text: "Archived")
+            SurfaceCard {
+                ForEach(Array(archived.enumerated()), id: \.element.id) { index, a in
+                    HStack(spacing: 12) {
+                        Glyph(style: CategoryStyle.of(account: kind(a)))
+                            .opacity(0.6)
+                        Text(a.name)
+                            .font(.body.weight(.semibold))
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                        Spacer(minLength: 8)
+                        Button {
+                            withAnimation(.snappy) { a.archived = false }
+                            try? context.save()
+                        } label: {
+                            Label("Restore", systemImage: "arrow.uturn.backward")
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(Theme.brand)
+                                .padding(.horizontal, 12)
+                                .padding(.vertical, 7)
+                                .background(Theme.brand.opacity(0.12), in: .capsule)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 12)
+                    if index < archived.count - 1 { RowDivider() }
+                }
+            }
         }
     }
 
@@ -256,19 +296,9 @@ private struct AccountRow: View {
         HStack(spacing: 12) {
             Glyph(style: CategoryStyle.of(account: kind))
             VStack(alignment: .leading, spacing: 4) {
-                HStack(spacing: 6) {
-                    Text(account.name)
-                        .font(.body.weight(.semibold))
-                        .lineLimit(1)
-                    if account.isSpendable && kind != .creditCard {
-                        Text("Daily spending")
-                            .font(.caption2.weight(.semibold))
-                            .foregroundStyle(Theme.brand)
-                            .padding(.horizontal, 6)
-                            .padding(.vertical, 2)
-                            .background(Theme.brand.opacity(0.12), in: .capsule)
-                    }
-                }
+                Text(account.name)
+                    .font(.body.weight(.semibold))
+                    .lineLimit(1)
                 sub
                     .font(.footnote)
                     .lineLimit(1)
@@ -296,7 +326,7 @@ private struct AccountRow: View {
         .padding(.vertical, 12)
         .contentShape(.rect)
         .accessibilityElement(children: .combine)
-        .accessibilityHint("Edit")
+        .accessibilityHint("Opens the account")
     }
 
     /// As the website: a card's next bill against what fits, its unpaid bill, a loan's next payment,
@@ -316,6 +346,9 @@ private struct AccountRow: View {
             Label("Update balance", systemImage: "arrow.clockwise")
                 .fontWeight(.semibold)
                 .foregroundStyle(Theme.warn)
+        } else if account.isSpendable && kind != .creditCard {
+            Text("\(Text("Daily spending").fontWeight(.semibold).foregroundStyle(Theme.brand)) · \(Format.updated(account.balanceAsOfISO.flatMap(Day.init(iso:)), today: today))")
+                .foregroundStyle(.secondary)
         } else {
             Text(Format.updated(account.balanceAsOfISO.flatMap(Day.init(iso:)), today: today))
                 .foregroundStyle(.secondary)

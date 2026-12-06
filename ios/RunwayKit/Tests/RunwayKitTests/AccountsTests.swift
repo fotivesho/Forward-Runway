@@ -10,6 +10,28 @@ struct AccountsTests {
         let netWorth: NetWorth
         let accounts: [AccountLine]
         let goals: [GoalLine]
+        let bills: [Card]
+    }
+
+    struct Card: Decodable {
+        let accountId: String
+        let bills: [Bill]
+    }
+
+    /// The web's bill is the room plus three fields, flat.
+    struct Bill: Decodable {
+        let room: CardRoomResult
+        let closes: Day?
+        let from: Day?
+        let onCard: Cents
+        enum K: String, CodingKey { case closes, from, onCard }
+        init(from d: Decoder) throws {
+            room = try CardRoomResult(from: d)
+            let c = try d.container(keyedBy: K.self)
+            closes = try c.decodeIfPresent(Day.self, forKey: .closes)
+            from = try c.decodeIfPresent(Day.self, forKey: .from)
+            onCard = try c.decode(Cents.self, forKey: .onCard)
+        }
     }
 
     @Test("Net worth, account lines and goal pace match the website")
@@ -28,6 +50,13 @@ struct AccountsTests {
                 #expect(a.id == b.id && a.balance == b.balance && a.next == b.next, "\(c.name) goal \(b.id)")
                 #expect(abs(a.pct - b.pct) < 1e-9, "\(c.name) goal pct \(b.id)")
                 #expect((a.reach == nil) == (b.reach == nil) && abs((a.reach ?? 0) - (b.reach ?? 0)) < 1e-6, "\(c.name) goal reach \(b.id)")
+            }
+            for card in c.bills {
+                let mine = CardBill.all(c.input, accountId: card.accountId)
+                #expect(mine.count == card.bills.count, "\(c.name) bills")
+                for (a, b) in zip(mine, card.bills) {
+                    #expect(a.room == b.room && a.closes == b.closes && a.from == b.from && a.onCard == b.onCard, "\(c.name) bill \(b.room.due.iso)")
+                }
             }
         }
     }

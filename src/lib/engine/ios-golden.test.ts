@@ -41,6 +41,7 @@ import { cashFlow, monthBuckets, payPeriodBuckets } from "../view/spend";
 import { fixedCosts, weekdayShape } from "../view/insights";
 import { confirmedOneOffs } from "../view/one-offs";
 import { pastWeekdays, planDays } from "../view/plan-days";
+import { cardBills } from "../view/card-room";
 import { accountLines, goalLines, netWorth } from "../view/accounts";
 
 const DIR = join(process.cwd(), "ios/RunwayKit/Tests/RunwayKitTests/Fixtures");
@@ -607,6 +608,7 @@ describe("iOS golden fixtures", () => {
         netWorth: netWorth(snap, today, f),
         accounts: JSON.parse(JSON.stringify(accountLines(snap, today))),
         goals: goalLines(snap, today, f),
+        bills: snap.accounts.filter((a) => a.kind === "credit_card").map((a) => ({ accountId: a.id, bills: cardBills(snap, today, a.id) })),
       };
     });
     sync("accounts.json", cases);

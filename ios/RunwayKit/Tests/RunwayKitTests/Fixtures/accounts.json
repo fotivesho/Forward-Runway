@@ -3866,6 +3866,91 @@
     "reach": null,
     "next": null
    }
+  ],
+  "bills": [
+   {
+    "accountId": "00000000-0000-4000-8000-000000000004",
+    "bills": [
+     {
+      "due": "2026-12-15",
+      "billCents": 86000,
+      "projected": false,
+      "lines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 12/15",
+        "cents": 250000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -63250
+       },
+       {
+        "label": "Plans before then",
+        "cents": 0
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -17859
+       },
+       {
+        "label": "Kept for the days after",
+        "cents": -25046
+       },
+       {
+        "label": "Your cushion",
+        "cents": -50000
+       }
+      ],
+      "maxCents": 377845,
+      "closes": "2026-11-20",
+      "from": "2026-11-21",
+      "onCard": 86000
+     },
+     {
+      "due": "2027-01-15",
+      "billCents": 140594,
+      "projected": true,
+      "lines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 01/15",
+        "cents": 750000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -420250
+       },
+       {
+        "label": "Plans before then",
+        "cents": 0
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -66277
+       },
+       {
+        "label": "Kept for the days after",
+        "cents": -20813
+       },
+       {
+        "label": "Your cushion",
+        "cents": -50000
+       }
+      ],
+      "maxCents": 476660,
+      "closes": "2026-12-20",
+      "from": "2026-11-21",
+      "onCard": 38000
+     }
+    ]
+   }
   ]
  },
  {
@@ -7744,6 +7829,91 @@
     "reach": null,
     "next": null
    }
+  ],
+  "bills": [
+   {
+    "accountId": "00000000-0000-4000-8000-000000000004",
+    "bills": [
+     {
+      "due": "2027-01-15",
+      "billCents": 129811,
+      "projected": true,
+      "lines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 01/15",
+        "cents": 500000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -258250
+       },
+       {
+        "label": "Plans before then",
+        "cents": 0
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -41549
+       },
+       {
+        "label": "Kept for the days after",
+        "cents": -22496
+       },
+       {
+        "label": "Your cushion",
+        "cents": -50000
+       }
+      ],
+      "maxCents": 411705,
+      "closes": "2026-12-20",
+      "from": "2026-11-21",
+      "onCard": 124000
+     },
+     {
+      "due": "2027-02-15",
+      "billCents": 199572,
+      "projected": true,
+      "lines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 02/15",
+        "cents": 1000000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -653250
+       },
+       {
+        "label": "Plans before then",
+        "cents": 0
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -98807
+       },
+       {
+        "label": "Kept for the days after",
+        "cents": -1231
+       },
+       {
+        "label": "Your cushion",
+        "cents": -50000
+       }
+      ],
+      "maxCents": 480712,
+      "closes": "2027-01-20",
+      "from": "2026-12-21",
+      "onCard": 0
+     }
+    ]
+   }
   ]
  },
  {
@@ -11613,6 +11783,91 @@
     "reach": null,
     "next": null
    }
+  ],
+  "bills": [
+   {
+    "accountId": "00000000-0000-4000-8000-000000000004",
+    "bills": [
+     {
+      "due": "2027-03-15",
+      "billCents": 86000,
+      "projected": false,
+      "lines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 03/15",
+        "cents": 250000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -258250
+       },
+       {
+        "label": "Plans before then",
+        "cents": 0
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -28905
+       },
+       {
+        "label": "Kept for the days after",
+        "cents": 0
+       },
+       {
+        "label": "Your cushion",
+        "cents": -50000
+       }
+      ],
+      "maxCents": 196845,
+      "closes": "2027-02-20",
+      "from": "2027-02-21",
+      "onCard": 86000
+     },
+     {
+      "due": "2027-04-15",
+      "billCents": 187262,
+      "projected": true,
+      "lines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 04/15",
+        "cents": 1000000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -615250
+       },
+       {
+        "label": "Plans before then",
+        "cents": 0
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -77324
+       },
+       {
+        "label": "Kept for the days after",
+        "cents": -31859
+       },
+       {
+        "label": "Your cushion",
+        "cents": -50000
+       }
+      ],
+      "maxCents": 509567,
+      "closes": "2027-03-20",
+      "from": "2027-02-21",
+      "onCard": 38000
+     }
+    ]
+   }
   ]
  },
  {
@@ -15481,6 +15736,91 @@
     "pct": 70,
     "reach": null,
     "next": null
+   }
+  ],
+  "bills": [
+   {
+    "accountId": "00000000-0000-4000-8000-000000000004",
+    "bills": [
+     {
+      "due": "2026-12-15",
+      "billCents": 86000,
+      "projected": false,
+      "lines": [
+       {
+        "label": "Cash now",
+        "cents": 30000
+       },
+       {
+        "label": "Paychecks by 12/15",
+        "cents": 250000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -63250
+       },
+       {
+        "label": "Plans before then",
+        "cents": 0
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -17859
+       },
+       {
+        "label": "Kept for the days after",
+        "cents": -25046
+       },
+       {
+        "label": "Your cushion",
+        "cents": -50000
+       }
+      ],
+      "maxCents": 123845,
+      "closes": "2026-11-20",
+      "from": "2026-11-21",
+      "onCard": 86000
+     },
+     {
+      "due": "2027-01-15",
+      "billCents": 140594,
+      "projected": true,
+      "lines": [
+       {
+        "label": "Cash now",
+        "cents": 30000
+       },
+       {
+        "label": "Paychecks by 01/15",
+        "cents": 750000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -420250
+       },
+       {
+        "label": "Plans before then",
+        "cents": 0
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -66277
+       },
+       {
+        "label": "Kept for the days after",
+        "cents": -20813
+       },
+       {
+        "label": "Your cushion",
+        "cents": -50000
+       }
+      ],
+      "maxCents": 222660,
+      "closes": "2026-12-20",
+      "from": "2026-11-21",
+      "onCard": 38000
+     }
+    ]
    }
   ]
  },
@@ -19352,6 +19692,91 @@
     "reach": null,
     "next": null
    }
+  ],
+  "bills": [
+   {
+    "accountId": "00000000-0000-4000-8000-000000000004",
+    "bills": [
+     {
+      "due": "2026-12-15",
+      "billCents": 86000,
+      "projected": false,
+      "lines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 12/15",
+        "cents": 250000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -63250
+       },
+       {
+        "label": "Plans before then",
+        "cents": 0
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -17859
+       },
+       {
+        "label": "Kept for the days after",
+        "cents": -25046
+       },
+       {
+        "label": "Your cushion",
+        "cents": -50000
+       }
+      ],
+      "maxCents": 377845,
+      "closes": "2026-11-20",
+      "from": "2026-11-21",
+      "onCard": 86000
+     },
+     {
+      "due": "2027-01-15",
+      "billCents": 140594,
+      "projected": true,
+      "lines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 01/15",
+        "cents": 750000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -420250
+       },
+       {
+        "label": "Plans before then",
+        "cents": 0
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -66277
+       },
+       {
+        "label": "Kept for the days after",
+        "cents": -20813
+       },
+       {
+        "label": "Your cushion",
+        "cents": -50000
+       }
+      ],
+      "maxCents": 476660,
+      "closes": "2026-12-20",
+      "from": "2026-11-21",
+      "onCard": 38000
+     }
+    ]
+   }
   ]
  },
  {
@@ -23221,6 +23646,91 @@
     "pct": 23.333333333333332,
     "reach": null,
     "next": null
+   }
+  ],
+  "bills": [
+   {
+    "accountId": "00000000-0000-4000-8000-000000000004",
+    "bills": [
+     {
+      "due": "2027-07-15",
+      "billCents": 86000,
+      "projected": false,
+      "lines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 07/15",
+        "cents": 250000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -63250
+       },
+       {
+        "label": "Plans before then",
+        "cents": 0
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -22093
+       },
+       {
+        "label": "Kept for the days after",
+        "cents": -20812
+       },
+       {
+        "label": "Your cushion",
+        "cents": -50000
+       }
+      ],
+      "maxCents": 377845,
+      "closes": "2027-06-20",
+      "from": "2027-06-21",
+      "onCard": 86000
+     },
+     {
+      "due": "2027-08-15",
+      "billCents": 164752,
+      "projected": true,
+      "lines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 08/15",
+        "cents": 750000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -420250
+       },
+       {
+        "label": "Plans before then",
+        "cents": 0
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -73090
+       },
+       {
+        "label": "Kept for the days after",
+        "cents": 0
+       },
+       {
+        "label": "Your cushion",
+        "cents": -50000
+       }
+      ],
+      "maxCents": 490660,
+      "closes": "2027-07-20",
+      "from": "2027-06-21",
+      "onCard": 38000
+     }
+    ]
    }
   ]
  }

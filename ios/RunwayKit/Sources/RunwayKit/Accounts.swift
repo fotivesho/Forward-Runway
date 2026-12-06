@@ -129,3 +129,38 @@ public struct GoalLine: Codable, Sendable, Hashable, Identifiable {
     /// dashboard.ts monthlyEquivalent (0 for one-time; never undefined).
     static func dashboardMonthly(_ r: RecurringRule) -> Cents { Patterns.monthlyEquivalent(r) ?? 0 }
 }
+
+/// A card's bill (src/lib/view/card-room.ts cardBills): the bill against the most you can pay from cash on
+/// its due date, when its statement closes, and how much of it is already on the card.
+public struct CardBill: Codable, Sendable, Hashable, Identifiable {
+    public var room: CardRoomResult
+    /// When its statement closes (nil when the forecast doesn't know).
+    public var closes: Day?
+    /// The day after the previous statement closed: where its spending starts.
+    public var from: Day?
+    /// What's on the card for it already (the open statement only; a closed bill is all on it).
+    public var onCard: Cents
+    public var id: Day { room.due }
+
+    public static func all(_ input: EngineInput, accountId: String) -> [CardBill] {
+        let today = input.today
+        let f = ForecastEngine.build(input, horizonDays: 90)
+        let rooms = CardRoom.forCard(input, accountId: accountId, forecast: f)
+        let proj = f.cards.first { $0.accountId == accountId }
+        let stmts = proj?.statements ?? []
+        // What's already on the card for the statement that hasn't closed yet.
+        let prev = input.statements.filter { $0.accountId == accountId && $0.closingDate <= today }.stableSorted { $0.closingDate > $1.closingDate }.first
+        let onCardNow = max(0, (proj?.currentOwedCents ?? 0) - (prev.map { $0.status != .paid ? $0.statementBalanceCents - $0.paidCents : 0 } ?? 0))
+        var openTaken = false
+        var prevClose = prev?.closingDate
+        return rooms.map { r in
+            let closes = stmts.first { $0.dueDate == r.due }?.closingDate
+            let from = prevClose.map { $0.adding(days: 1) }
+            if let closes { prevClose = closes }
+            if !r.projected { return CardBill(room: r, closes: closes, from: from, onCard: r.billCents) }
+            let isOpen = !openTaken && (closes == nil || closes! >= today)
+            if isOpen { openTaken = true }
+            return CardBill(room: r, closes: closes, from: from, onCard: isOpen ? min(onCardNow, r.billCents) : 0)
+        }
+    }
+}

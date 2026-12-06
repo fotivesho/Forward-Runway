@@ -3,9 +3,8 @@
 import { useMemo, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { addDays, formatShort, type ISODate } from "@/lib/dates";
-import { buildForecast } from "@/lib/engine";
-import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
-import { cardRoom } from "@/lib/view/card-room";
+import type { Snapshot } from "@/lib/data/snapshot";
+import { cardBills } from "@/lib/view/card-room";
 import { Glyph } from "@/components/icon";
 import { Money } from "./privacy";
 
@@ -17,27 +16,7 @@ const STRIPES = (c: string) => `repeating-linear-gradient(135deg, ${c} 0 4px, co
  */
 export function CardBills({ snapshot, today, accountId }: { snapshot: Snapshot; today: ISODate; accountId: string }) {
   const card = snapshot.accounts.find((a) => a.id === accountId);
-  const data = useMemo(() => {
-    const rooms = cardRoom(snapshot, today, accountId);
-    const f = buildForecast(toEngineInput(snapshot, today), 90);
-    const proj = f.cards.find((c) => c.accountId === accountId);
-    const stmts = proj?.statements ?? [];
-    // What's already on the card for the statement that hasn't closed yet.
-    const prev = snapshot.statements.filter((st) => st.accountId === accountId && st.closingDate <= today).sort((a, b) => (a.closingDate < b.closingDate ? 1 : -1))[0];
-    const onCardNow = Math.max(0, (proj?.currentOwedCents ?? 0) - (prev && prev.status !== "paid" ? prev.statementBalanceCents - prev.paidCents : 0));
-    let openTaken = false;
-    let prevClose: ISODate | null = prev?.closingDate ?? null;
-    return rooms.map((r) => {
-      const st = stmts.find((x) => x.dueDate === r.due);
-      const closes = st?.closingDate ?? null;
-      const from = prevClose ? addDays(prevClose, 1) : null;
-      if (closes) prevClose = closes;
-      if (!r.projected) return { ...r, closes, from, onCard: r.billCents };
-      const isOpen = !openTaken && (!closes || closes >= today);
-      if (isOpen) openTaken = true;
-      return { ...r, closes, from, onCard: isOpen ? Math.min(onCardNow, r.billCents) : 0 };
-    });
-  }, [snapshot, today, accountId]);
+  const data = useMemo(() => cardBills(snapshot, today, accountId), [snapshot, today, accountId]);
   const [open, setOpen] = useState<string | null>(null);
   if (!card || data.length === 0) return null;
   const payFrom = snapshot.accounts.find((a) => a.id === card.paymentAccountId)?.name ?? "checking";
