@@ -384,7 +384,7 @@ private struct PastWeekdaysChart: View {
 }
 
 /// A straight horizontal line, for the dashed limit.
-private struct Line: Shape {
+nonisolated private struct Line: Shape {
     func path(in rect: CGRect) -> Path {
         Path { p in
             p.move(to: CGPoint(x: rect.minX, y: rect.midY))
