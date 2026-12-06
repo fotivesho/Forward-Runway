@@ -360,7 +360,7 @@ private struct DayCapsStrip: View {
                 if days.count > 7 {
                     PillSwitch(options: [PillOption(value: "7", label: "7d"), PillOption(value: "30", label: "30d"), PillOption(value: "90", label: "90d")],
                                selection: $span)
-                        .fixedSize()
+                        .frame(width: 176)
                 }
             }
             ScrollView(.horizontal) {
