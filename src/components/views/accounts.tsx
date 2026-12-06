@@ -13,14 +13,12 @@ import { addDays, diffDays, formatShort } from "@/lib/dates";
 import { archiveAccount, deleteAccount, deleteGoal, deleteStatement, markStatementPaid } from "@/app/app/actions";
 import { ReplaceWithBankForm } from "@/components/replace-with-bank";
 import { BankAccountPanel } from "@/components/bank-account-panel";
-import { avgDailyCardSpend, buildForecast, everydayCash, everydayPaySplit, ruleOccurrences } from "@/lib/engine";
+import { avgDailyCardSpend, buildForecast, everydayPaySplit } from "@/lib/engine";
 import { buildDashboard } from "@/lib/view/dashboard";
 import { toEngineInput } from "@/lib/data/snapshot";
 import Link from "next/link";
-import { cardRoom } from "@/lib/view/card-room";
-import { monthlyEquivalent } from "@/lib/view/dashboard";
 import { Glyph } from "@/components/icon";
-import { predict, spendModel } from "@/lib/view/patterns";
+import { accountLines, goalLines, netWorth } from "@/lib/view/accounts";
 
 const SOURCE = { manual: "Entered by you", statement: "from a statement", import: "imported", onboarding: "from setup", bank: "From your bank" } as const;
 
@@ -43,34 +41,10 @@ export function AccountsView({
     const h = Math.round((nowMs - Date.parse(iso)) / 3_600_000);
     return h < 1 ? "just now" : h < 48 ? `${h}h ago` : `${Math.round(h / 24)}d ago`;
   };
-  const isStale = (a: (typeof active)[number]) => {
-    const age = a.balanceAsOf ? diffDays(a.balanceAsOf, today) : null;
-    return age == null || age > (a.kind === "credit_card" ? Math.max(7, snapshot.settings.staleAfterDays) : a.isSpendable ? snapshot.settings.staleAfterDays : 30);
-  };
-
-  // Totals for the picture at the top.
-  const sum = (f: (a: (typeof active)[number]) => boolean) => active.filter(f).reduce((t, a) => t + (a.balanceCents ?? 0), 0);
-  const cash = sum((a) => a.isSpendable && fam(a.kind) === "cash");
-  const saved = sum((a) => !a.isSpendable && fam(a.kind) === "cash");
-  const cardsOwed = sum((a) => a.kind === "credit_card");
-  const loans = sum((a) => a.kind === "loan");
-  const assets = cash + saved;
-  const owed = cardsOwed + loans;
+  // Totals for the picture at the top, and the lowest your cash gets in the next month.
+  const worth = netWorth(snapshot, today, forecast);
+  const { cash, saved, cardsOwed, loans, assets, owed } = worth;
   const scale = Math.max(1, assets, owed);
-
-  // Cash ahead: scheduled only, and with usual everyday life on top.
-  const path = (() => {
-    const days = forecast.days.slice(0, 61);
-    if (days.length < 2 || !active.some((a) => a.isSpendable)) return null;
-    const model = spendModel(snapshot, today);
-    const p = model ? predict(model, today, days[days.length - 1]!.date) : null;
-    const cash = p ? everydayCash(input, forecast, (d) => p.byDay[d] ?? 0) : null;
-    return {
-      dates: days.map((d) => d.date),
-      scheduled: days.map((d) => d.closingCents),
-      real: cash ? days.map((d, i) => d.closingCents - cash.cumulative[i]!) : null,
-    };
-  })();
 
   // The same card spending at your daily limits (what Today and Day by day show): each day's limit,
   // times the share of everyday spending that goes on this card.
@@ -156,29 +130,22 @@ export function AccountsView({
   const ICON = { checking: "💳", savings: "🛟", cash: "💵", credit_card: "💳", loan: "🏦" } as const;
   // Accounts that hold a goal show once, as the goal.
   const goalAccounts = new Set(snapshot.goals.map((g) => g.accountId).filter(Boolean));
+  const lineOf = new Map(accountLines(snapshot, today).map((l) => [l.id, l]));
   const tiles: AccountTile[] = active.filter((a) => !goalAccounts.has(a.id)).map((a) => {
-    const owedSide = a.kind === "credit_card" || a.kind === "loan";
-    const latest = snapshot.statements.filter((st) => st.accountId === a.id).sort((x, y) => (x.closingDate < y.closingDate ? 1 : -1))[0];
-    const stale = isStale(a);
-    const used = a.kind === "credit_card" && a.creditLimitCents ? ((a.balanceCents ?? 0) / a.creditLimitCents) * 100 : null;
-    const room = a.kind === "credit_card" ? cardRoom(snapshot, today, a.id)[0] : undefined;
-    // A loan's next payment: the repeating payment that goes to it (or is named for it).
-    const loanRule = a.kind === "loan" ? snapshot.rules.find((r) => r.active !== false && r.kind === "loan_payment" && (r.toAccountId === a.id || r.accountId === a.id)) ?? snapshot.rules.find((r) => r.active !== false && r.kind === "loan_payment") : undefined;
-    const loanOcc = loanRule ? ruleOccurrences(loanRule, snapshot.overrides, today, addDays(today, 62)).find((o) => o.date >= today) : undefined;
-    const loanNext = loanOcc ? { cents: loanOcc.amountCents, date: loanOcc.date } : null;
+    const { stale, usedPct: used, room, unpaid, loanNext } = lineOf.get(a.id)!;
     return {
       id: a.id,
       name: a.name,
       icon: a.kind === "checking" ? "🏦" : a.kind === "loan" ? "Debt" : ICON[a.kind],
-      cents: a.balanceCents == null ? null : owedSide ? -a.balanceCents : a.balanceCents,
+      cents: lineOf.get(a.id)!.cents,
       tag: a.isSpendable && a.kind !== "credit_card" ? "Daily spending" : a.bankConnectionId ? "Bank" : undefined,
       warn: stale && !a.bankConnectionId,
       bar: used != null ? { pct: used, tone: used > 70 ? "bad" : used > 30 ? "warn" : "good" } : undefined,
       sub:
         a.kind === "credit_card" && room
           ? <>{formatShort(room.due)} bill <Money cents={room.billCents} whole /> · {room.maxCents >= room.billCents ? <span className="text-brand">✓ fits</span> : <span className="text-warn"><Money cents={room.billCents - room.maxCents} whole /> over</span>}</>
-          : a.kind === "credit_card" && latest && latest.status !== "paid"
-          ? <>bill <Money cents={latest.statementBalanceCents - latest.paidCents} whole /> · {formatShort(latest.dueDate)}</>
+          : unpaid
+          ? <>bill <Money cents={unpaid.cents} whole /> · {formatShort(unpaid.due)}</>
           : a.kind === "loan" && loanNext
             ? <>next <Money cents={loanNext.cents} whole /> · {formatShort(loanNext.date)}</>
           : stale && !a.bankConnectionId
@@ -188,9 +155,9 @@ export function AccountsView({
     };
   });
 
+  const goalLine = new Map(goalLines(snapshot, today, forecast).map((l) => [l.id, l]));
   const goalTiles: AccountTile[] = snapshot.goals.map((g) => {
-    const bal = g.accountId ? (forecast.openingByAccount[g.accountId] ?? 0) : 0;
-    const pct = g.targetCents ? (bal / g.targetCents) * 100 : 0;
+    const { balance: bal, pct, reach, next: occ } = goalLine.get(g.id)!;
     return {
       id: `goal-${g.id}`,
       name: g.name,
@@ -200,15 +167,11 @@ export function AccountsView({
       tag: g.protected !== false ? "Protected" : undefined,
       sub: (() => {
         // Its pace: the next move into it, and whether the moves get there by the target date.
-        const move = g.accountId ? snapshot.rules.find((r) => r.active !== false && r.kind === "savings_transfer" && r.toAccountId === g.accountId) : undefined;
-        const occ = move ? ruleOccurrences(move, snapshot.overrides, today, addDays(today, 62)).find((o) => o.date >= today) : undefined;
-        const months = g.targetDate ? Math.max(0, diffDays(today, g.targetDate) / 30.4) : null;
-        const reach = move && months != null ? bal + monthlyEquivalent(move) * months : null;
         const pace = reach == null ? null : reach >= g.targetCents ? <span className="text-brand">on track</span> : <span className="text-warn"><Money cents={g.targetCents - reach} whole /> short</span>;
         return (
           <>
             {Math.round(pct)}% of <Money cents={g.targetCents} whole />
-            {pace ? <> · <span className="font-semibold">{pace}</span></> : g.targetDate ? ` · by ${formatShort(g.targetDate)}` : occ ? <> · next <Money cents={occ.amountCents} whole /> {formatShort(occ.date)}</> : null}
+            {pace ? <> · <span className="font-semibold">{pace}</span></> : g.targetDate ? ` · by ${formatShort(g.targetDate)}` : occ ? <> · next <Money cents={occ.cents} whole /> {formatShort(occ.date)}</> : null}
           </>
         );
       })(),
@@ -271,15 +234,13 @@ export function AccountsView({
             ))}
           </ul>
           </div>
-          {path && (() => {
+          {worth.lowAhead && (() => {
             // The same "lowest ahead" Plan leads with: the next 30 days, with your usual everyday spending.
-            const line = (path.real ?? path.scheduled).slice(0, 31);
-            const k = line.reduce((b, v, idx) => (v < line[b]! ? idx : b), 0);
-            const low = line[k]!;
+            const { cents: low, date: lowDate } = worth.lowAhead;
             const under = low < snapshot.settings.cashFloorCents;
             return (
               <Link href={`${demo ? "/demo" : "/app"}/plan`} className="flex items-center justify-between gap-3 border-t border-line px-4 py-3 text-sm transition hover:bg-surface-2/50 sm:px-5">
-                <span className="text-muted">Lowest ahead <Money cents={low} whole className={`font-semibold ${under ? "text-warn" : "text-ink"}`} /> <span className="text-faint">· {formatShort(path.dates[k]!)}</span></span>
+                <span className="text-muted">Lowest ahead <Money cents={low} whole className={`font-semibold ${under ? "text-warn" : "text-ink"}`} /> <span className="text-faint">· {formatShort(lowDate)}</span></span>
                 <span className="text-xs font-semibold text-brand">Plan ›</span>
               </Link>
             );

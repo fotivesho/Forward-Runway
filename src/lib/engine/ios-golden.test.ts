@@ -41,6 +41,7 @@ import { cashFlow, monthBuckets, payPeriodBuckets } from "../view/spend";
 import { fixedCosts, weekdayShape } from "../view/insights";
 import { confirmedOneOffs } from "../view/one-offs";
 import { pastWeekdays, planDays } from "../view/plan-days";
+import { accountLines, goalLines, netWorth } from "../view/accounts";
 
 const DIR = join(process.cwd(), "ios/RunwayKit/Tests/RunwayKitTests/Fixtures");
 const UPDATE = process.env.UPDATE_IOS_FIXTURES === "1";
@@ -571,6 +572,44 @@ describe("iOS golden fixtures", () => {
       };
     });
     sync("plan-days.json", cases);
+  });
+
+  test("accounts", () => {
+    // Accounts at a glance: net worth, the lowest ahead, a line per account (card bill vs what fits,
+    // loan's next payment, stale balance) and each goal's pace.
+    const variant = (s: Snapshot, today: string, kind: string): Snapshot => {
+      if (kind === "low") return { ...s, accounts: s.accounts.map((a) => (a.kind === "checking" ? { ...a, balanceCents: 30_000 } : a)) };
+      if (kind === "goals")
+        return {
+          ...s,
+          // A goal with a date it reaches, one it falls short of, and an unprotected one; a card with a limit; an old balance.
+          goals: s.goals.map((g, i) => ({ ...g, targetDate: addDays(today, i === 0 ? 400 : 60), targetCents: i === 0 ? g.targetCents : g.targetCents * 3, protected: i === 1 ? false : g.protected })),
+          accounts: s.accounts.map((a) => (a.kind === "credit_card" ? { ...a, creditLimitCents: 500_000 } : a.kind === "savings" ? { ...a, balanceAsOf: addDays(today, -45) } : a)),
+        };
+      return s;
+    };
+    const cases = [
+      { today: "2026-12-05", kind: "plain" },
+      { today: "2026-12-20", kind: "plain" },
+      { today: "2027-02-26", kind: "plain" },
+      { today: "2026-12-05", kind: "low" },
+      { today: "2026-12-05", kind: "goals" },
+      { today: "2027-07-02", kind: "goals" },
+    ].map(({ today, kind }) => {
+      const demo = demoSnapshot(today, `${today}T15:00:00.000Z`);
+      const snap = variant({ ...demo, calendarEvents: [], calendarSources: [], corrections: [], categorySettings: [] }, today, kind);
+      const input = toEngineInput(snap, today);
+      const f = buildForecast(input, 90);
+      const clean = JSON.parse(JSON.stringify({ ...input, plans: undefined, everydayPay: undefined })) as EngineInput;
+      return {
+        name: `${today} ${kind}`,
+        input: { ...clean, accounts: clean.accounts.map(({ balanceUpdatedAt: _, ...a }) => a) },
+        netWorth: netWorth(snap, today, f),
+        accounts: JSON.parse(JSON.stringify(accountLines(snap, today))),
+        goals: goalLines(snap, today, f),
+      };
+    });
+    sync("accounts.json", cases);
   });
 
   test("one-offs", () => {

@@ -1,0 +1,131 @@
+import Foundation
+
+// Port of src/lib/view/accounts.ts: what you have and what you owe, the lowest your cash gets in the
+// next month, and one short line per account and goal.
+
+public struct NetWorth: Codable, Sendable, Hashable {
+    public struct Low: Codable, Sendable, Hashable {
+        public var cents: Cents
+        public var date: Day
+    }
+
+    /// Spendable cash.
+    public var cash: Cents
+    /// Cash set aside (savings).
+    public var saved: Cents
+    public var cardsOwed: Cents
+    public var loans: Cents
+    public var assets: Cents
+    public var owed: Cents
+    /// The lowest your cash gets in the next 30 days, with your usual everyday spending (as Plan leads with).
+    public var lowAhead: Low?
+
+    public static func of(_ input: EngineInput, forecast: Forecast) -> NetWorth {
+        let active = input.accounts.filter { $0.archived != true }
+        func fam(_ k: AccountKind) -> String { k == .creditCard ? "card" : k == .loan ? "loan" : "cash" }
+        func sum(_ f: (Account) -> Bool) -> Cents { active.filter(f).reduce(0) { $0 + ($1.balanceCents ?? 0) } }
+        let cash = sum { $0.isSpendable && fam($0.kind) == "cash" }
+        let saved = sum { !$0.isSpendable && fam($0.kind) == "cash" }
+        let cardsOwed = sum { $0.kind == .creditCard }
+        let loans = sum { $0.kind == .loan }
+        var lowAhead: Low?
+        let days = Array(forecast.days.prefix(61))
+        if days.count >= 2 && active.contains(where: \.isSpendable) {
+            let p = Patterns.spendModel(input, today: input.today).map { Patterns.predict($0, start: input.today, end: days[days.count - 1].date) }
+            let spent = p.map { p in EverydayCash.compute(input, forecast) { p.byDay[$0] ?? 0 } }
+            let line = Array((spent.map { s in days.enumerated().map { $1.closingCents - s.cumulative[$0] } } ?? days.map(\.closingCents)).prefix(31))
+            var k = 0
+            for i in line.indices where line[i] < line[k] { k = i }
+            lowAhead = Low(cents: line[k], date: days[k].date)
+        }
+        return NetWorth(cash: cash, saved: saved, cardsOwed: cardsOwed, loans: loans, assets: cash + saved, owed: cardsOwed + loans, lowAhead: lowAhead)
+    }
+}
+
+public enum AccountsView {
+    /// A balance you entered that's old enough to update (cards weekly, savings and loans monthly).
+    public static func isStale(_ a: Account, today: Day, staleAfterDays: Int) -> Bool {
+        guard let asOf = a.balanceAsOf else { return true }
+        let age = asOf.days(until: today)
+        return age > (a.kind == .creditCard ? max(7, staleAfterDays) : a.isSpendable ? staleAfterDays : 30)
+    }
+}
+
+public struct AccountLine: Codable, Sendable, Hashable, Identifiable {
+    public struct Due: Codable, Sendable, Hashable {
+        public var cents: Cents
+        public var due: Day
+    }
+
+    public struct Next: Codable, Sendable, Hashable {
+        public var cents: Cents
+        public var date: Day
+    }
+
+    public var id: String
+    /// Owed shows as negative.
+    public var cents: Cents?
+    public var stale: Bool
+    /// How much of a card's limit is used, 0–100+.
+    public var usedPct: Double?
+    /// A card's next bill against the most you can pay from cash on its due date.
+    public var room: CardRoomResult?
+    /// A card's latest statement still to pay.
+    public var unpaid: Due?
+    /// A loan's next payment.
+    public var loanNext: Next?
+
+    /// One line per active account that doesn't hold a goal (those show once, as the goal).
+    public static func all(_ input: EngineInput) -> [AccountLine] {
+        let today = input.today
+        let goalAccounts = Set(input.goals.compactMap(\.accountId).filter { !$0.isEmpty })
+        return input.accounts.filter { $0.archived != true && !goalAccounts.contains($0.id) }.map { a in
+            let owedSide = a.kind == .creditCard || a.kind == .loan
+            let latest = input.statements.filter { $0.accountId == a.id }.stableSorted { $0.closingDate > $1.closingDate }.first
+            let room = a.kind == .creditCard ? CardRoom.forCard(input, accountId: a.id).first : nil
+            // A loan's next payment: the repeating payment that goes to it (or is named for it).
+            let loanRule = a.kind == .loan
+                ? input.rules.first { $0.active != false && $0.kind == .loanPayment && ($0.toAccountId == a.id || $0.accountId == a.id) }
+                    ?? input.rules.first { $0.active != false && $0.kind == .loanPayment }
+                : nil
+            let loanOcc = loanRule.flatMap { r in Scheduler.occurrences(of: r, overrides: input.overrides, from: today, to: today.adding(days: 62)).first { $0.date >= today } }
+            return AccountLine(
+                id: a.id,
+                cents: a.balanceCents.map { owedSide ? -$0 : $0 },
+                stale: AccountsView.isStale(a, today: today, staleAfterDays: input.settings.staleAfterDays),
+                usedPct: a.kind == .creditCard && (a.creditLimitCents ?? 0) != 0 ? Double(a.balanceCents ?? 0) / Double(a.creditLimitCents!) * 100 : nil,
+                room: room,
+                unpaid: a.kind == .creditCard && latest != nil && latest!.status != .paid ? Due(cents: latest!.statementBalanceCents - latest!.paidCents, due: latest!.dueDate) : nil,
+                loanNext: loanOcc.map { Next(cents: $0.amountCents, date: $0.date) }
+            )
+        }
+    }
+}
+
+public struct GoalLine: Codable, Sendable, Hashable, Identifiable {
+    public var id: String
+    public var balance: Cents
+    public var pct: Double
+    /// Where the regular moves get it by the target date (nil without both).
+    public var reach: Double?
+    /// The next move into it.
+    public var next: AccountLine.Next?
+
+    /// Each goal's progress and pace: the next move into it, and whether the moves get there by the target date.
+    public static func all(_ input: EngineInput, forecast: Forecast) -> [GoalLine] {
+        let today = input.today
+        return input.goals.map { g in
+            let balance = g.accountId.map { forecast.openingByAccount[$0] ?? 0 } ?? 0
+            let move = g.accountId.flatMap { id in input.rules.first { $0.active != false && $0.kind == .savingsTransfer && $0.toAccountId == id } }
+            let occ = move.flatMap { r in Scheduler.occurrences(of: r, overrides: input.overrides, from: today, to: today.adding(days: 62)).first { $0.date >= today } }
+            let months = g.targetDate.map { max(0, Double(today.days(until: $0)) / 30.4) }
+            var reach: Double?
+            if let move, let months { reach = Double(balance) + Double(dashboardMonthly(move)) * months }
+            return GoalLine(id: g.id, balance: balance, pct: g.targetCents != 0 ? Double(balance) / Double(g.targetCents) * 100 : 0,
+                            reach: reach, next: occ.map { AccountLine.Next(cents: $0.amountCents, date: $0.date) })
+        }
+    }
+
+    /// dashboard.ts monthlyEquivalent (0 for one-time; never undefined).
+    static func dashboardMonthly(_ r: RecurringRule) -> Cents { Patterns.monthlyEquivalent(r) ?? 0 }
+}
