@@ -1760,6 +1760,612 @@
    "desc": "Osteria Nove"
   }
  ],
+ "profiles": [
+  {
+   "cat": "Dining",
+   "profile": {
+    "cat": "Dining",
+    "count": 128,
+    "perWeek": 5.005586592178771,
+    "perWeekCents": 16972,
+    "avgCents": 3391,
+    "lowCents": 1950,
+    "highCents": 4600,
+    "treatCents": 5425,
+    "months": [
+     {
+      "month": "2026-07-01",
+      "cents": 61625,
+      "current": false
+     },
+     {
+      "month": "2026-08-01",
+      "cents": 78250,
+      "current": false
+     },
+     {
+      "month": "2026-09-01",
+      "cents": 68075,
+      "current": false
+     },
+     {
+      "month": "2026-10-01",
+      "cents": 78225,
+      "current": false
+     },
+     {
+      "month": "2026-11-01",
+      "cents": 82445,
+      "current": false
+     },
+     {
+      "month": "2026-12-01",
+      "cents": 9120,
+      "current": true
+     }
+    ],
+    "trendPct": 0.2110907087770841,
+    "weekday": [
+     13650,
+     14705,
+     40185,
+     31325,
+     71525,
+     36225,
+     226375
+    ],
+    "busiestDow": 6,
+    "next30Cents": 72736,
+    "oneLessPerMonthCents": 14581,
+    "top": [
+     {
+      "desc": "Dining",
+      "cents": 173725,
+      "n": 47
+     },
+     {
+      "desc": "Dinner out",
+      "cents": 107225,
+      "n": 25
+     },
+     {
+      "desc": "Takeout",
+      "cents": 93125,
+      "n": 25
+     }
+    ]
+   }
+  },
+  {
+   "cat": "Groceries",
+   "profile": {
+    "cat": "Groceries",
+    "count": 39,
+    "perWeek": 1.5251396648044693,
+    "perWeekCents": 10289,
+    "avgCents": 6746,
+    "lowCents": 5725,
+    "highCents": 7875,
+    "treatCents": 8575,
+    "months": [
+     {
+      "month": "2026-07-01",
+      "cents": 69875,
+      "current": false
+     },
+     {
+      "month": "2026-08-01",
+      "cents": 58700,
+      "current": false
+     },
+     {
+      "month": "2026-09-01",
+      "cents": 34075,
+      "current": false
+     },
+     {
+      "month": "2026-10-01",
+      "cents": 52425,
+      "current": false
+     },
+     {
+      "month": "2026-11-01",
+      "cents": 27300,
+      "current": false
+     },
+     {
+      "month": "2026-12-01",
+      "cents": 0,
+      "current": true
+     }
+    ],
+    "trendPct": -0.1988261188554659,
+    "weekday": [
+     19675,
+     46250,
+     57450,
+     38825,
+     22175,
+     43550,
+     35175
+    ],
+    "busiestDow": 2,
+    "next30Cents": 44095,
+    "oneLessPerMonthCents": 29008,
+    "top": [
+     {
+      "desc": "Groceries",
+      "cents": 263100,
+      "n": 39
+     }
+    ]
+   }
+  },
+  {
+   "cat": "Shopping",
+   "profile": {
+    "cat": "Shopping",
+    "count": 51,
+    "perWeek": 1.994413407821229,
+    "perWeekCents": 9726,
+    "avgCents": 4876,
+    "lowCents": 3850,
+    "highCents": 6025,
+    "treatCents": 6900,
+    "months": [
+     {
+      "month": "2026-07-01",
+      "cents": 34400,
+      "current": false
+     },
+     {
+      "month": "2026-08-01",
+      "cents": 27550,
+      "current": false
+     },
+     {
+      "month": "2026-09-01",
+      "cents": 38775,
+      "current": false
+     },
+     {
+      "month": "2026-10-01",
+      "cents": 41425,
+      "current": false
+     },
+     {
+      "month": "2026-11-01",
+      "cents": 69025,
+      "current": false
+     },
+     {
+      "month": "2026-12-01",
+      "cents": 0,
+      "current": true
+     }
+    ],
+    "trendPct": 0.7801418439716312,
+    "weekday": [
+     54500,
+     7950,
+     17825,
+     88375,
+     14425,
+     49025,
+     16600
+    ],
+    "busiestDow": 3,
+    "next30Cents": 41682,
+    "oneLessPerMonthCents": 20967,
+    "top": [
+     {
+      "desc": "Shopping",
+      "cents": 248700,
+      "n": 51
+     }
+    ]
+   }
+  },
+  {
+   "cat": "Transport",
+   "profile": {
+    "cat": "Transport",
+    "count": 24,
+    "perWeek": 0.9385474860335195,
+    "perWeekCents": 2315,
+    "avgCents": 2467,
+    "lowCents": 2050,
+    "highCents": 3000,
+    "treatCents": 3125,
+    "months": [
+     {
+      "month": "2026-07-01",
+      "cents": 9125,
+      "current": false
+     },
+     {
+      "month": "2026-08-01",
+      "cents": 9300,
+      "current": false
+     },
+     {
+      "month": "2026-09-01",
+      "cents": 15625,
+      "current": false
+     },
+     {
+      "month": "2026-10-01",
+      "cents": 9725,
+      "current": false
+     },
+     {
+      "month": "2026-11-01",
+      "cents": 5600,
+      "current": false
+     },
+     {
+      "month": "2026-12-01",
+      "cents": 0,
+      "current": true
+     }
+    ],
+    "trendPct": -0.6416,
+    "weekday": [
+     10650,
+     11350,
+     3125,
+     11650,
+     14625,
+     0,
+     7800
+    ],
+    "busiestDow": 4,
+    "next30Cents": 9922,
+    "oneLessPerMonthCents": 0,
+    "top": [
+     {
+      "desc": "Transport",
+      "cents": 59200,
+      "n": 24
+     }
+    ]
+   }
+  },
+  {
+   "cat": "Car",
+   "profile": {
+    "cat": "Car",
+    "count": 2,
+    "perWeek": 0.0782122905027933,
+    "perWeekCents": 2229,
+    "avgCents": 28500,
+    "lowCents": 26000,
+    "highCents": 31000,
+    "treatCents": 31000,
+    "months": [
+     {
+      "month": "2026-07-01",
+      "cents": 26000,
+      "current": false
+     },
+     {
+      "month": "2026-08-01",
+      "cents": 0,
+      "current": false
+     },
+     {
+      "month": "2026-09-01",
+      "cents": 0,
+      "current": false
+     },
+     {
+      "month": "2026-10-01",
+      "cents": 31000,
+      "current": false
+     },
+     {
+      "month": "2026-11-01",
+      "cents": 0,
+      "current": false
+     },
+     {
+      "month": "2026-12-01",
+      "cents": 0,
+      "current": true
+     }
+    ],
+    "trendPct": null,
+    "weekday": [
+     0,
+     26000,
+     0,
+     0,
+     0,
+     0,
+     31000
+    ],
+    "busiestDow": 6,
+    "next30Cents": 9553,
+    "oneLessPerMonthCents": 0,
+    "top": [
+     {
+      "desc": "Auto service",
+      "cents": 31000,
+      "n": 1
+     },
+     {
+      "desc": "Tire shop",
+      "cents": 26000,
+      "n": 1
+     }
+    ]
+   }
+  },
+  {
+   "cat": "Coffee",
+   "profile": {
+    "cat": "Coffee",
+    "count": 41,
+    "perWeek": 1.6033519553072624,
+    "perWeekCents": 1039,
+    "avgCents": 648,
+    "lowCents": 525,
+    "highCents": 750,
+    "treatCents": 875,
+    "months": [
+     {
+      "month": "2026-07-01",
+      "cents": 5875,
+      "current": false
+     },
+     {
+      "month": "2026-08-01",
+      "cents": 3175,
+      "current": false
+     },
+     {
+      "month": "2026-09-01",
+      "cents": 2625,
+      "current": false
+     },
+     {
+      "month": "2026-10-01",
+      "cents": 3650,
+      "current": false
+     },
+     {
+      "month": "2026-11-01",
+      "cents": 7400,
+      "current": false
+     },
+     {
+      "month": "2026-12-01",
+      "cents": 0,
+      "current": true
+     }
+    ],
+    "trendPct": 1.819047619047619,
+    "weekday": [
+     3775,
+     3250,
+     2950,
+     4650,
+     5700,
+     2325,
+     3925
+    ],
+    "busiestDow": 4,
+    "next30Cents": 4454,
+    "oneLessPerMonthCents": 2786,
+    "top": [
+     {
+      "desc": "Coffee",
+      "cents": 26575,
+      "n": 41
+     }
+    ]
+   }
+  },
+  {
+   "cat": "Subscriptions",
+   "profile": {
+    "cat": "Subscriptions",
+    "count": 6,
+    "perWeek": 0.23463687150837986,
+    "perWeekCents": 266,
+    "avgCents": 1133,
+    "lowCents": 1100,
+    "highCents": 1200,
+    "treatCents": 1200,
+    "months": [
+     {
+      "month": "2026-07-01",
+      "cents": 1100,
+      "current": false
+     },
+     {
+      "month": "2026-08-01",
+      "cents": 1100,
+      "current": false
+     },
+     {
+      "month": "2026-09-01",
+      "cents": 1100,
+      "current": false
+     },
+     {
+      "month": "2026-10-01",
+      "cents": 1200,
+      "current": false
+     },
+     {
+      "month": "2026-11-01",
+      "cents": 1200,
+      "current": false
+     },
+     {
+      "month": "2026-12-01",
+      "cents": 0,
+      "current": true
+     }
+    ],
+    "trendPct": 0.09090909090909091,
+    "weekday": [
+     1100,
+     1100,
+     1200,
+     1100,
+     1200,
+     1100,
+     0
+    ],
+    "busiestDow": 2,
+    "next30Cents": 1140,
+    "oneLessPerMonthCents": 0,
+    "top": [
+     {
+      "desc": "Music app",
+      "cents": 6800,
+      "n": 6
+     }
+    ]
+   }
+  },
+  {
+   "cat": "Personal care",
+   "profile": {
+    "cat": "Personal care",
+    "count": 1,
+    "perWeek": 0.03910614525139665,
+    "perWeekCents": 176,
+    "avgCents": 4500,
+    "lowCents": 4500,
+    "highCents": 4500,
+    "treatCents": 4500,
+    "months": [
+     {
+      "month": "2026-07-01",
+      "cents": 0,
+      "current": false
+     },
+     {
+      "month": "2026-08-01",
+      "cents": 0,
+      "current": false
+     },
+     {
+      "month": "2026-09-01",
+      "cents": 0,
+      "current": false
+     },
+     {
+      "month": "2026-10-01",
+      "cents": 0,
+      "current": false
+     },
+     {
+      "month": "2026-11-01",
+      "cents": 4500,
+      "current": false
+     },
+     {
+      "month": "2026-12-01",
+      "cents": 0,
+      "current": true
+     }
+    ],
+    "trendPct": null,
+    "weekday": [
+     0,
+     0,
+     4500,
+     0,
+     0,
+     0,
+     0
+    ],
+    "busiestDow": 2,
+    "next30Cents": 754,
+    "oneLessPerMonthCents": 0,
+    "top": [
+     {
+      "desc": "Salon Verde",
+      "cents": 4500,
+      "n": 1
+     }
+    ]
+   }
+  },
+  {
+   "cat": "Entertainment",
+   "profile": {
+    "cat": "Entertainment",
+    "count": 1,
+    "perWeek": 0.03910614525139665,
+    "perWeekCents": 151,
+    "avgCents": 3850,
+    "lowCents": 3850,
+    "highCents": 3850,
+    "treatCents": 3850,
+    "months": [
+     {
+      "month": "2026-07-01",
+      "cents": 0,
+      "current": false
+     },
+     {
+      "month": "2026-08-01",
+      "cents": 0,
+      "current": false
+     },
+     {
+      "month": "2026-09-01",
+      "cents": 0,
+      "current": false
+     },
+     {
+      "month": "2026-10-01",
+      "cents": 0,
+      "current": false
+     },
+     {
+      "month": "2026-11-01",
+      "cents": 3850,
+      "current": false
+     },
+     {
+      "month": "2026-12-01",
+      "cents": 0,
+      "current": true
+     }
+    ],
+    "trendPct": null,
+    "weekday": [
+     0,
+     0,
+     3850,
+     0,
+     0,
+     0,
+     0
+    ],
+    "busiestDow": 2,
+    "next30Cents": 645,
+    "oneLessPerMonthCents": 0,
+    "top": [
+     {
+      "desc": "Cineplex",
+      "cents": 3850,
+      "n": 1
+     }
+    ]
+   }
+  },
+  {
+   "cat": "Nope",
+   "profile": null
+  }
+ ],
  "reads": [
   {
    "title": "Dinner with Sam",

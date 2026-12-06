@@ -56,6 +56,7 @@ struct PlanEstimatesTests {
     struct File: Decodable {
         let today: Day
         let explore: [SpendTxn]
+        let profiles: [ProfileCase]
         let reads: [Read]
         let pairs: [Pair]
         let extra: [Extra]
@@ -63,6 +64,25 @@ struct PlanEstimatesTests {
         let averages: [String: Cents]
         let duplicates: Dups
         let views: [Views]
+    }
+
+    struct ProfileCase: Decodable {
+        let cat: String
+        let profile: CategoryProfile?
+    }
+
+    @Test("A category's profile matches the website")
+    func profiles() throws {
+        let f = try Fixtures.load(File.self, "plan-estimates")
+        #expect(f.profiles.count > 3)
+        for c in f.profiles {
+            let mine = SmartEstimate.profileCategory(f.explore, today: f.today, c.cat)
+            guard var want = c.profile, var got = mine else { #expect(mine == nil && c.profile == nil, "\(c.cat)"); continue }
+            #expect(abs(got.perWeek - want.perWeek) < 1e-9, "\(c.cat) per week")
+            #expect(abs((got.trendPct ?? 0) - (want.trendPct ?? 0)) < 1e-9 && (got.trendPct == nil) == (want.trendPct == nil), "\(c.cat) trend")
+            got.perWeek = 0; want.perWeek = 0; got.trendPct = nil; want.trendPct = nil
+            #expect(got == want, "\(c.cat)")
+        }
     }
 
     @Test("Reading a plan's title and estimating it match the website")

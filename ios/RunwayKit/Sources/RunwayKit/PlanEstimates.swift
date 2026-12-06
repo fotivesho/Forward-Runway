@@ -826,3 +826,81 @@ public enum EventViews {
         }
     }
 }
+
+// MARK: - One category, profiled (view/explore.ts profileCategory)
+
+public struct CategoryProfile: Codable, Sendable, Hashable {
+    public struct Month: Codable, Sendable, Hashable {
+        public var month: Day
+        public var cents: Cents
+        public var current: Bool
+    }
+    public struct Top: Codable, Sendable, Hashable {
+        public var desc: String
+        public var cents: Cents
+        public var n: Int
+    }
+
+    public var cat: String
+    public var count: Int
+    public var perWeek: Double
+    public var perWeekCents: Cents
+    public var avgCents: Cents
+    /// Typical range: the middle half of purchases.
+    public var lowCents: Cents
+    public var highCents: Cents
+    public var treatCents: Cents
+    public var months: [Month]
+    /// Change over the last three full months.
+    public var trendPct: Double?
+    public var weekday: [Cents]
+    public var busiestDow: Int?
+    /// Likely next 30 days at your usual pace.
+    public var next30Cents: Cents
+    /// What one fewer purchase a week would free up per month.
+    public var oneLessPerMonthCents: Cents
+    public var top: [Top]
+}
+
+extension SmartEstimate {
+    /// profileCategory without the payday share: how much and how often you spend on one category.
+    /// `txns` is `spending(input)`, oldest first.
+    public static func profileCategory(_ txns: [SpendTxn], today: Day, _ cat: String) -> CategoryProfile? {
+        let list = txns.filter { $0.cat == cat }
+        guard !list.isEmpty else { return nil }
+        let amounts = list.map(\.c)
+        let total = amounts.reduce(0, +)
+        let from = txns.first?.d ?? today
+        let span = Double(max(1, from.days(until: today.adding(days: -1)) + 1))
+        let w = span / 7
+        let thisMonth = today.startOfMonth
+        let months = (0..<6).map { i -> CategoryProfile.Month in
+            let m = thisMonth.adding(months: i - 5)
+            let end = m.endOfMonth
+            return CategoryProfile.Month(month: m, cents: list.filter { $0.d >= m && $0.d <= end }.reduce(0) { $0 + $1.c }, current: m == thisMonth)
+        }
+        let full = Array(months.filter { !$0.current }.suffix(3))
+        let trendPct: Double? = full.count == 3 && full[0].cents > 0 ? Double(full[2].cents - full[0].cents) / Double(full[0].cents) : nil
+        let weekday = (0..<7).map { d in list.filter { $0.d.weekday == d }.reduce(0) { $0 + $1.c } }
+        let mx = weekday.max() ?? 0
+        var order: [String] = []
+        var tops: [String: (c: Cents, n: Int)] = [:]
+        for t in list {
+            let trimmed = t.desc.trimmingCharacters(in: .whitespacesAndNewlines)
+            let k = trimmed.isEmpty ? cat : trimmed
+            if tops[k] == nil { order.append(k) }
+            let e = tops[k] ?? (0, 0)
+            tops[k] = (e.c + t.c, e.n + 1)
+        }
+        let avg = ForecastEngine.jsRound(Double(total) / Double(list.count))
+        let perWeek = Double(list.count) / w
+        return CategoryProfile(
+            cat: cat, count: list.count, perWeek: perWeek, perWeekCents: ForecastEngine.jsRound(Double(total) / w), avgCents: avg,
+            lowCents: pct(amounts, 0.25), highCents: pct(amounts, 0.75), treatCents: pct(amounts, 0.92), months: months, trendPct: trendPct,
+            weekday: weekday, busiestDow: mx > 0 ? weekday.firstIndex(of: mx) : nil,
+            next30Cents: ForecastEngine.jsRound(Double(total) / span * 30),
+            oneLessPerMonthCents: perWeek >= 1 ? ForecastEngine.jsRound(Double(avg) * 4.3) : 0,
+            top: Array(order.map { CategoryProfile.Top(desc: $0, cents: tops[$0]!.c, n: tops[$0]!.n) }.stableSorted { $0.cents > $1.cents }.prefix(3))
+        )
+    }
+}

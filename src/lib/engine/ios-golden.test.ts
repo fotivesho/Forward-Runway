@@ -46,7 +46,7 @@ import { cardBills } from "../view/card-room";
 import { accountLines, goalLines, netWorth } from "../view/accounts";
 import { buildEventViews, categoryAverages, eventCorrections } from "../view/dashboard";
 import { estimatePlan, planCategory, readTitle } from "../view/estimate";
-import { exploreData } from "../view/explore";
+import { categoryList, exploreData, profileCategory } from "../view/explore";
 import { biasByCategory, planResults } from "../view/actuals";
 import { estimateEventCost, normalizeTitle, similarity } from "../calendar/estimate";
 import { findDuplicates } from "../calendar/duplicates";
@@ -718,6 +718,12 @@ describe("iOS golden fixtures", () => {
     sync("plan-estimates.json", {
       today,
       explore: x.txns,
+      profiles: [...categoryList(x).map((c) => c.cat), "Nope"].map((cat) => {
+        const p = profileCategory(x, cat);
+        if (!p) return { cat, profile: null };
+        const { paydayShare: _, ...rest } = p;
+        return { cat, profile: rest };
+      }),
       reads, pairs, extra, corrections, averages, duplicates,
       views: [views(snap), views(busy)],
     });

@@ -246,6 +246,9 @@ struct PlanBuilder: View {
             }
             .sensoryFeedback(.selection, trigger: kind)
             if let kind {
+                profileCard(kind)
+                    .id(kind)
+                    .transition(.opacity.combined(with: .move(edge: .top)))
                 HStack(spacing: 12) {
                     IconBadge(symbol: "pencil", tint: Theme.brand, size: 34)
                     TextField("Name it (optional)", text: $title, prompt: Text("Name it: \(Self.placeholder[kind] ?? "What is it?")").foregroundStyle(.tertiary))
@@ -254,17 +257,56 @@ struct PlanBuilder: View {
                 }
                 .padding(14)
                 .background(Theme.surface, in: .rect(cornerRadius: 18, style: .continuous))
-                if let c = committed {
-                    let same = c.plans.filter { $0.event.category == kind }
-                    if !same.isEmpty {
-                        Label("Already planned this pay period: " + same.map { "\($0.event.title) (\(Format.dollars($0.plannedCents)))" }.joined(separator: ", "),
-                              systemImage: "calendar")
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
-                    }
-                }
             }
         }
+    }
+
+    private static let dowShort = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+
+    /// What you usually spend on this kind of plan (plan-builder.tsx, from explore.ts profileCategory), and
+    /// what's already planned of it this pay period.
+    private func profileCard(_ kind: String) -> some View {
+        let p = SmartEstimate.profileCategory(SmartEstimate.spending(state.input), today: today, kind)
+        let same = committed?.plans.filter { $0.event.category == kind } ?? []
+        return VStack(alignment: .leading, spacing: 6) {
+            if let p, p.count >= 3 {
+                let often = p.perWeek >= 0.9 ? ", about \(Self.times(p.perWeek))× a week." : "."
+                Text("You usually spend \(Text(Format.dollars(p.avgCents)).bold()) each time on \(kind.lowercased())\(often)")
+                    .font(.subheadline)
+                    .foregroundStyle(Theme.display)
+                Text(Self.usually(p))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            } else {
+                Text("No \(kind.lowercased()) history yet, so here are typical amounts to start from.")
+                    .font(.subheadline)
+                    .foregroundStyle(Theme.display)
+            }
+            if !same.isEmpty {
+                Text("Already planned this pay period: " + same.map { "\($0.event.title) (\(Format.dollars($0.plannedCents)))" }.joined(separator: ", "))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .padding(.top, 2)
+            }
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.brand.opacity(0.08), in: .rect(cornerRadius: 18, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(Theme.brand.opacity(0.25), lineWidth: 1))
+    }
+
+    /// "Usually $25–$60 · most on Fris · up 18% lately"
+    private static func usually(_ p: CategoryProfile) -> String {
+        var s = "Usually \(Format.dollars(p.lowCents))–\(Format.dollars(p.highCents))"
+        if let d = p.busiestDow { s += " · most on \(dowShort[d])s" }
+        if let t = p.trendPct, abs(t) > 0.1 { s += " · \(t > 0 ? "up" : "down") \(abs(ForecastEngine.jsRound(t * 100)))% lately" }
+        return s
+    }
+
+    /// 1.0 → "1", 2.34 → "2.3" (toFixed(1) without a trailing .0).
+    private static func times(_ x: Double) -> String {
+        let s = String(format: "%.1f", x)
+        return s.hasSuffix(".0") ? String(s.dropLast(2)) : s
     }
 
     // MARK: 3 · When and how much
