@@ -123,7 +123,7 @@ struct PlanBuilder: View {
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 4)
                     }
-                    .buttonStyle(.glassProminent)
+                    .buttonStyle(.brand)
                     .tint(Theme.brand)
                     .disabled(date == nil)
                 }

@@ -68,7 +68,7 @@ struct PlanCalendarView: View {
                 Button(action: add) {
                     Label("Add", systemImage: "plus").font(.subheadline.weight(.semibold))
                 }
-                .buttonStyle(.glassProminent)
+                .buttonStyle(.brand)
                 .tint(Theme.brand)
             }
             monthGrid
@@ -575,7 +575,7 @@ struct SomedaySheet: View {
                             .font(.headline)
                             .frame(maxWidth: .infinity, minHeight: 34)
                     }
-                    .buttonStyle(.glassProminent)
+                    .buttonStyle(.brand)
                     .tint(Theme.brand)
                 }
                 Button(role: .destructive) {

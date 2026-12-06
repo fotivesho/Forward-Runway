@@ -501,7 +501,7 @@ struct EmptyPrompt: View {
                     .foregroundStyle(Theme.onBrand)
                     .padding(.horizontal, 8)
             }
-            .buttonStyle(.glassProminent)
+            .buttonStyle(.brand)
             .controlSize(.large)
             .padding(.top, 4)
         }

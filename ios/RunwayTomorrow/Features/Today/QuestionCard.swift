@@ -80,7 +80,7 @@ struct QuestionCard: View {
                     Button { saveBalance(account) } label: {
                         Text("Save").font(.headline).foregroundStyle(Theme.onBrand).frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.glassProminent)
+                    .buttonStyle(.brand)
                     .tint(Theme.brand)
                 }
             } else {
@@ -110,7 +110,7 @@ struct QuestionCard: View {
                 .foregroundStyle(Theme.onBrand)
                 .padding(.horizontal, 4)
         }
-        .buttonStyle(.glassProminent)
+        .buttonStyle(.brand)
         .tint(Theme.brand)
     }
 

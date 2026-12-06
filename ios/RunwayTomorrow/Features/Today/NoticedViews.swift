@@ -421,7 +421,7 @@ struct NoticedActions: View {
         if primary {
             Button(action: action) { Text(title).foregroundStyle(Theme.onBrand) }
                 .font(.subheadline.weight(.semibold))
-                .buttonStyle(.glassProminent)
+                .buttonStyle(.brand)
                 .tint(Theme.brand)
         } else {
             Button(title, action: action)

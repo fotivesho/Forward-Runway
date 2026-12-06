@@ -117,7 +117,7 @@ private struct PlanDetail: View {
                                     .font(.headline)
                                     .frame(maxWidth: .infinity)
                             }
-                            .buttonStyle(.glassProminent)
+                            .buttonStyle(.brand)
                             .tint(Theme.brand)
                         }
                     } else if !decided, let a = view.advice, !view.needsCost {
@@ -200,7 +200,7 @@ private struct PlanDetail: View {
                 Button { PlanStore.setCost(event, cents: amount.cents) } label: {
                     Label("Save cost", systemImage: "checkmark").font(.headline)
                 }
-                .buttonStyle(.glassProminent)
+                .buttonStyle(.brand)
                 .tint(Theme.brand)
                 .disabled(amount <= 0)
             }
@@ -226,7 +226,7 @@ private struct PlanDetail: View {
                         } label: {
                             Label("Save", systemImage: "checkmark").font(.headline)
                         }
-                        .buttonStyle(.glassProminent)
+                        .buttonStyle(.brand)
                         .tint(Theme.brand)
                     }
                 }
@@ -337,7 +337,7 @@ private struct PlanDetail: View {
                     PlanStore.setDuplicate(event.id, of: dup.ofId, same: true)
                     close()
                 }
-                .buttonStyle(.glassProminent)
+                .buttonStyle(.brand)
                 .tint(Theme.brand)
                 Button("Different") { PlanStore.setDuplicate(event.id, of: dup.ofId, same: false) }
                     .buttonStyle(.glass)
@@ -431,7 +431,7 @@ private struct PlanDetail: View {
                 } label: {
                     Text(moveTo.map { "Move to \(Format.shortDate($0))" } ?? "Pick a day").font(.headline)
                 }
-                .buttonStyle(.glassProminent)
+                .buttonStyle(.brand)
                 .tint(Theme.brand)
                 .disabled(moveTo == nil)
             }

@@ -77,7 +77,7 @@ struct RuleDetail: View {
                                     .foregroundStyle(Theme.onBrand)
                                     .padding(.horizontal, 4)
                             }
-                            .buttonStyle(.glassProminent)
+                            .buttonStyle(.brand)
                             .tint(Theme.brand)
                         }
                         .frame(maxWidth: .infinity)

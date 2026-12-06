@@ -202,7 +202,7 @@ struct TodayScreen: View {
                     .foregroundStyle(Theme.onBrand)
                     .padding(.horizontal, 6)
             }
-            .buttonStyle(.glassProminent)
+            .buttonStyle(.brand)
             .tint(Theme.brand)
             .padding(.top, 6)
             .sheet(isPresented: $showingAfford) {

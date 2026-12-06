@@ -270,3 +270,28 @@ struct PillSwitch<Value: Hashable>: View {
         .sensoryFeedback(.selection, trigger: selection)
     }
 }
+
+/// The main action: a brand pill with dark-on-mint (or white-on-green) text, readable in light and dark mode.
+/// Replaces the system's prominent glass, whose light text washes out on the mint brand colour in dark mode.
+struct BrandButtonStyle: ButtonStyle {
+    @Environment(\.isEnabled) private var isEnabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .fontWeight(.semibold)
+            .foregroundStyle(Theme.onBrand)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 10)
+            .background(Theme.brand.gradient, in: .capsule)
+            .shadow(color: Theme.brand.opacity(isEnabled ? 0.3 : 0), radius: 8, y: 3)
+            .opacity(isEnabled ? 1 : 0.4)
+            .scaleEffect(configuration.isPressed ? 0.97 : 1)
+            .brightness(configuration.isPressed ? -0.05 : 0)
+            .animation(.snappy(duration: 0.15), value: configuration.isPressed)
+            .contentShape(.capsule)
+    }
+}
+
+extension ButtonStyle where Self == BrandButtonStyle {
+    static var brand: BrandButtonStyle { BrandButtonStyle() }
+}

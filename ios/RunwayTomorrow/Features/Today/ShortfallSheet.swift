@@ -131,7 +131,7 @@ struct ShortfallSheet: View {
                                     .font(.subheadline.weight(.semibold))
                                     .foregroundStyle(Theme.onBrand)
                             }
-                            .buttonStyle(.glassProminent)
+                            .buttonStyle(.brand)
                             .tint(Theme.brand)
                             .disabled(ways.toAccountId == nil)
                         }
