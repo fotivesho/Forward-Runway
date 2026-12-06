@@ -77,6 +77,7 @@ struct RootView: View {
             guard !seeded else { return }
             SampleSeeder.upgradeOldSample(context)
             SampleSeeder.seedIfEmpty(context)
+            SampleSeeder.seedLimitLogs(context)
             seeded = true
         }
     }

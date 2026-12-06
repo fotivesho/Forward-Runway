@@ -30,6 +30,22 @@ enum SampleSeeder {
         seed(context, input: SampleHousehold.input(today: today))
     }
 
+    /// The sample's last two weeks of mornings, as the website demo has them, so streaks show from the start.
+    /// Runs once, for a sample seeded before streaks existed (or just now).
+    static func seedLimitLogs(_ context: ModelContext, today: Day = .today(), defaults: UserDefaults = .standard) {
+        guard !defaults.bool(forKey: removedKey), !defaults.bool(forKey: "sampleLimitLogs") else { return }
+        let accounts = (try? context.fetch(FetchDescriptor<AccountRecord>())) ?? []
+        guard accounts.contains(where: { isSample($0.id) }) else { return }
+        let input = EngineMapping.input(
+            today: today, accounts: accounts,
+            rules: [],
+            transactions: (try? context.fetch(FetchDescriptor<TransactionRecord>())) ?? [],
+            statements: [], goals: [], overrides: [], transfers: [], settings: nil
+        )
+        LimitLogStore.merge(SampleHousehold.limitLogs(input), defaults: defaults)
+        defaults.set(true, forKey: "sampleLimitLogs")
+    }
+
     static func seed(_ context: ModelContext, input: EngineInput) {
         for (i, a) in input.accounts.enumerated() {
             let r = AccountRecord(id: a.id, name: a.name, kindRaw: a.kind.rawValue, balanceCents: a.balanceCents, balanceAsOfISO: a.balanceAsOf?.iso, isSpendable: a.isSpendable, sortOrder: i)

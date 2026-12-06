@@ -1,6 +1,7 @@
 import { addDays, dayOfWeek, type ISODate } from "../dates";
 import type { Cents } from "../money";
 import { spentOn } from "../engine/spending";
+import type { EngineInput } from "../engine/types";
 import { toEngineInput, type Snapshot } from "../data/snapshot";
 
 /**
@@ -28,13 +29,18 @@ export function limitLogs(s: Snapshot): Map<ISODate, { cents: Cents; lean: boole
   return out;
 }
 
+export type LimitLogs = Map<ISODate, { cents: Cents; lean: boolean }>;
+
 /** The last `days` finished days that have a limit written down, newest last. */
 export function dayResults(s: Snapshot, today: ISODate, days = 28): DayResult[] {
-  const logs = limitLogs(s);
-  const input = toEngineInput(s, today);
+  return dayResultsOf(toEngineInput(s, today), limitLogs(s), days);
+}
+
+/** The same, from the engine's input (its `today`) and the logs: what the iPhone app runs. */
+export function dayResultsOf(input: EngineInput, logs: LimitLogs, days = 28): DayResult[] {
   const out: DayResult[] = [];
   for (let k = days; k >= 1; k--) {
-    const date = addDays(today, -k);
+    const date = addDays(input.today, -k);
     const log = logs.get(date);
     if (!log) continue;
     const spent = spentOn(input, date);
@@ -55,7 +61,12 @@ export interface Streak {
 }
 
 export function streak(s: Snapshot, today: ISODate): Streak {
-  const results = dayResults(s, today, 60);
+  return streakOf(toEngineInput(s, today), limitLogs(s));
+}
+
+export function streakOf(input: EngineInput, logs: LimitLogs): Streak {
+  const today = input.today;
+  const results = dayResultsOf(input, logs, 60);
   // Counting back from yesterday; a day with nothing written down (the app wasn't opened) ends the run quietly.
   const byDate = new Map(results.map((r) => [r.date, r]));
   let run = 0;
@@ -74,11 +85,23 @@ export function streak(s: Snapshot, today: ISODate): Streak {
   return { run, recentUnder: recent.filter((r) => r.under).length, recentOf: recent.length, best, results };
 }
 
+export interface WeekRecap {
+  from: ISODate;
+  days: DayResult[];
+  under: number;
+  spentCents: Cents;
+  limitCents: Cents;
+}
+
 /** This week, Monday to today: days under, spent vs limits, for the Sunday recap. */
-export function weekRecap(s: Snapshot, today: ISODate) {
+export function weekRecap(s: Snapshot, today: ISODate): WeekRecap {
+  return weekRecapOf(toEngineInput(s, today), limitLogs(s));
+}
+
+export function weekRecapOf(input: EngineInput, logs: LimitLogs): WeekRecap {
+  const today = input.today;
   const monday = addDays(today, -((dayOfWeek(today) + 6) % 7));
-  const results = dayResults(s, today, 7).filter((r) => r.date >= monday);
-  const input = toEngineInput(s, today);
+  const results = dayResultsOf(input, logs, 7).filter((r) => r.date >= monday);
   const todaySpent = spentOn(input, today);
   return {
     from: monday,
