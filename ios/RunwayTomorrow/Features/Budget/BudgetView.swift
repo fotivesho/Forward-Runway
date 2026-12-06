@@ -597,7 +597,7 @@ private struct CategorySheet: View {
 
 /// A category over the last six months, as on the website: this month against the average, the trend,
 /// and a bar per month with the average as a dotted line. Tap a bar to list that month.
-private struct HistoryCard: View {
+struct HistoryCard: View {
     let history: CategoryHistory
     @Binding var picked: Day?
 

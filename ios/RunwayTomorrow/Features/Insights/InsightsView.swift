@@ -23,6 +23,9 @@ struct InsightsView: View {
         var fixed: FixedCosts?
         var months: [FlowBucket] = []
         var periods: [FlowBucket]?
+        /// The last six months by category, and everything counted in each.
+        var report: [SpendingMonth] = []
+        var items: [String: [CategoryItem]] = [:]
     }
 
     @State private var cards: Cards?
@@ -44,6 +47,7 @@ struct InsightsView: View {
                     SectionTitle(text: "Noticed")
                     NoticedSection(items: cards.noticed, today: today)
                 }
+                CategoriesCard(report: cards.report, items: cards.items, today: today)
                 WeekCard(days: cards.week)
                 if let fixed = cards.fixed { FixedCostsCard(fixed: fixed) }
                 CashFlowCard(months: cards.months, periods: cards.periods)
@@ -60,12 +64,15 @@ struct InsightsView: View {
             let built = await Task.detached(priority: .userInitiated) {
                 let today = input.today
                 let periods = CashFlow.payPeriodBuckets(input, today: today)
+                let report = CategoryHistory.report(input)
                 return Cards(
                     noticed: Noticed.of(input, today: today, snoozed: memory.snoozed, ratings: memory.ratings),
                     week: Insights.weekdayShape(input.transactions, today: today),
                     fixed: Insights.fixedCosts(input),
                     months: CashFlow.of(input, today: today, buckets: CashFlow.monthBuckets(today)),
-                    periods: periods.map { CashFlow.of(input, today: today, buckets: $0) }
+                    periods: periods.map { CashFlow.of(input, today: today, buckets: $0) },
+                    report: report,
+                    items: report.first.map { Budget.categoryItems(input, from: $0.month) } ?? [:]
                 )
             }.value
             withAnimation(.smooth) { cards = built }
@@ -459,5 +466,182 @@ private struct CashFlowCard: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel("\(d.label): \(Format.dollars(d.inCents)) in, \(Format.dollars(d.outCents)) out")
+    }
+}
+
+// MARK: - Categories
+
+/// Each category this month against its average, biggest first; quiet ones a tap away.
+private struct CategoriesCard: View {
+    let report: [SpendingMonth]
+    let items: [String: [CategoryItem]]
+    let today: Day
+
+    struct Opened: Identifiable {
+        let c: String
+        var id: String { c }
+    }
+
+    @State private var showQuiet = false
+    @State private var opened: Opened?
+
+    var body: some View {
+        if let last = report.last {
+            let frac = CategoryHistory.frac(last, today: today)
+            let rows = CategoryHistory.rows(report, target: last)
+            let quiet = rows.filter { $0.now <= 0 }
+            let shown = showQuiet || quiet.count == rows.count ? rows : rows.filter { $0.now > 0 }
+            if !rows.isEmpty {
+                VStack(alignment: .leading, spacing: 10) {
+                    HStack(alignment: .firstTextBaseline) {
+                        Text("Categories").font(.title3.weight(.bold)).foregroundStyle(Theme.display)
+                        Spacer()
+                        Text(frac < 0.2 ? "Early in the month: your averages" : frac < 1 ? "So far vs your usual pace" : "vs avg")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    SurfaceCard {
+                        ForEach(Array(shown.enumerated()), id: \.element.id) { i, r in
+                            if i > 0 { Divider().padding(.leading, 66) }
+                            Button { opened = Opened(c: r.c) } label: { row(r, frac: frac) }
+                                .buttonStyle(.plain)
+                        }
+                        if !showQuiet && !quiet.isEmpty && quiet.count < rows.count {
+                            Divider()
+                            Button { withAnimation(.smooth) { showQuiet = true } } label: {
+                                HStack {
+                                    Text("\(quiet.count) more with nothing yet this month")
+                                    Spacer()
+                                    Image(systemName: "chevron.down")
+                                }
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(.secondary)
+                                .padding(16)
+                                .contentShape(.rect)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                }
+                .sheet(item: $opened) { o in
+                    CategoryTrendSheet(category: o.c, report: report, items: items[o.c] ?? [], today: today)
+                }
+            }
+        }
+    }
+
+    private func row(_ r: CategoryHistory.Row, frac: Double) -> some View {
+        let vs = CategoryHistory.versus(r.now, r.avg, frac: frac)
+        return HStack(spacing: 12) {
+            Glyph(style: CategoryStyle.of(r.c) ?? CategoryStyle.other, size: 38)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(r.c).font(.body.weight(.semibold)).lineLimit(1)
+                Text("avg \(Format.dollars(r.avg)) a month").font(.caption).foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 8)
+            VStack(alignment: .trailing, spacing: 2) {
+                Text(Format.dollars(r.now)).font(.body.weight(.semibold)).monospacedDigit()
+                if let vs {
+                    Text(vs.text)
+                        .font(.caption2.weight(vs.tone == .muted ? .regular : .semibold))
+                        .foregroundStyle(vs.tone == .warn ? Theme.warn : vs.tone == .brand ? Theme.brand : Color.secondary)
+                }
+            }
+            Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 11)
+        .contentShape(.rect)
+    }
+}
+
+/// One category, up close, as the website's category pop-up: this month, the average and the trend,
+/// a bar per month, and everything counted in it, month by month. Tap a bar to list just that month.
+private struct CategoryTrendSheet: View {
+    let category: String
+    let report: [SpendingMonth]
+    let items: [CategoryItem]
+    let today: Day
+
+    @Environment(\.dismiss) private var dismiss
+    @Query(sort: \TransactionRecord.dateISO, order: .reverse) private var transactions: [TransactionRecord]
+    @Query(sort: \AccountRecord.sortOrder) private var accounts: [AccountRecord]
+    @Query private var rules: [RuleRecord]
+    @State private var picked: Day?
+
+    private static let monthNames = Noticed.monthNames
+
+    var body: some View {
+        let last = report[report.count - 1]
+        let history = CategoryHistory.of(report, category: category, frac: CategoryHistory.frac(last, today: today))
+        let from = picked ?? history.bars.first?.month ?? last.month
+        let to = picked?.endOfMonth ?? last.month.endOfMonth
+        let list = items.filter { $0.date >= from && $0.date <= to }
+        let months = Array(Set(list.map { $0.date.startOfMonth })).sorted(by: >)
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 22) {
+                    HistoryCard(history: history, picked: $picked)
+                    if list.isEmpty {
+                        Text("Nothing here.").font(.subheadline).foregroundStyle(.secondary)
+                    }
+                    ForEach(months, id: \.self) { m in
+                        let these = list.filter { $0.date.startOfMonth == m }
+                        VStack(alignment: .leading, spacing: 8) {
+                            SectionTitle(text: "\(Self.monthNames[m.month - 1]) \(String(m.year))", trailing: Format.dollars(these.reduce(0) { $0 + $1.cents }))
+                            SurfaceCard {
+                                ForEach(Array(these.enumerated()), id: \.offset) { i, it in
+                                    if i > 0 { Divider().padding(.leading, 16) }
+                                    itemRow(it)
+                                }
+                            }
+                        }
+                    }
+                }
+                .padding(20)
+            }
+            .scrollIndicators(.hidden)
+            .background(Theme.background.ignoresSafeArea())
+            .navigationTitle(category)
+            .navigationBarTitleDisplayMode(.inline)
+            .navigationDestination(for: TransactionRecord.self) { t in
+                TransactionDetail(record: t, all: transactions, accounts: accounts, rules: rules, today: today)
+            }
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done", systemImage: "checkmark") { dismiss() }
+                }
+            }
+        }
+        .presentationDetents([.large])
+    }
+
+    @ViewBuilder private func itemRow(_ it: CategoryItem) -> some View {
+        let record = it.txnId.flatMap { id in transactions.first { $0.id == id } }
+        let content = HStack(spacing: 10) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(it.label).font(.subheadline.weight(.medium)).lineLimit(1)
+                Text("\(it.date.short) · \(it.account)\(it.repeating ? " · repeating" : "")\(it.pending == true ? " · pending" : "")")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+            }
+            Spacer(minLength: 8)
+            Text(Format.signedDollars(-it.cents))
+                .font(.subheadline.weight(.semibold))
+                .monospacedDigit()
+                .foregroundStyle(it.cents < 0 ? Theme.inflow : Theme.outflow)
+            if record != nil {
+                Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
+            }
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 11)
+        .contentShape(.rect)
+        if let record {
+            NavigationLink(value: record) { content }.buttonStyle(.plain)
+        } else {
+            content
+        }
     }
 }
