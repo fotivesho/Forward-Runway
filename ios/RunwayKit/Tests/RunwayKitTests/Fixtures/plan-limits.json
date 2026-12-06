@@ -4484,6 +4484,1074 @@
     "perDayCents": 125000
    }
   ],
+  "capDays": [
+   {
+    "date": "2026-12-05",
+    "baseCents": 13672,
+    "eventCents": 0,
+    "capCents": 13672,
+    "spentCents": 1250,
+    "remainingCents": 13672,
+    "eventIds": [],
+    "reasons": [
+     "Saturdays run high",
+     "Groceries likely: last time was 5 days ago, usually every 4",
+     "Usually: Dining $96 · Shopping $17"
+    ]
+   },
+   {
+    "date": "2026-12-06",
+    "baseCents": 4170,
+    "eventCents": 7000,
+    "capCents": 11170,
+    "spentCents": 0,
+    "remainingCents": 11170,
+    "eventIds": [
+     "00000000-0000-4000-e000-000000000001"
+    ],
+    "reasons": [
+     "Usually: Shopping $30"
+    ]
+   },
+   {
+    "date": "2026-12-07",
+    "baseCents": 3185,
+    "eventCents": 0,
+    "capCents": 3185,
+    "spentCents": 0,
+    "remainingCents": 3185,
+    "eventIds": [],
+    "reasons": [
+     "Mondays run quiet"
+    ]
+   },
+   {
+    "date": "2026-12-08",
+    "baseCents": 4061,
+    "eventCents": 0,
+    "capCents": 4061,
+    "spentCents": 0,
+    "remainingCents": 4061,
+    "eventIds": [],
+    "reasons": [
+     "Usually: Dining $8"
+    ]
+   },
+   {
+    "date": "2026-12-09",
+    "baseCents": 12034,
+    "eventCents": 0,
+    "capCents": 12034,
+    "spentCents": 0,
+    "remainingCents": 12034,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-10",
+    "baseCents": 6557,
+    "eventCents": 8000,
+    "capCents": 14557,
+    "spentCents": 0,
+    "remainingCents": 14557,
+    "eventIds": [
+     "00000000-0000-4000-e000-000000000003"
+    ],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-11",
+    "baseCents": 6557,
+    "eventCents": 0,
+    "capCents": 6557,
+    "spentCents": 0,
+    "remainingCents": 6557,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-12",
+    "baseCents": 9223,
+    "eventCents": 0,
+    "capCents": 9223,
+    "spentCents": 0,
+    "remainingCents": 9223,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-13",
+    "baseCents": 9960,
+    "eventCents": 8000,
+    "capCents": 17960,
+    "spentCents": 0,
+    "remainingCents": 17960,
+    "eventIds": [
+     "00000000-0000-4000-e000-000000000004"
+    ],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-14",
+    "baseCents": 3424,
+    "eventCents": 0,
+    "capCents": 3424,
+    "spentCents": 0,
+    "remainingCents": 3424,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-15",
+    "baseCents": 4367,
+    "eventCents": 0,
+    "capCents": 4367,
+    "spentCents": 0,
+    "remainingCents": 4367,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-16",
+    "baseCents": 4277,
+    "eventCents": 0,
+    "capCents": 4277,
+    "spentCents": 0,
+    "remainingCents": 4277,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-17",
+    "baseCents": 9053,
+    "eventCents": 0,
+    "capCents": 9053,
+    "spentCents": 0,
+    "remainingCents": 9053,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-18",
+    "baseCents": 3863,
+    "eventCents": 0,
+    "capCents": 3863,
+    "spentCents": 0,
+    "remainingCents": 3863,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-19",
+    "baseCents": 9223,
+    "eventCents": 0,
+    "capCents": 9223,
+    "spentCents": 0,
+    "remainingCents": 9223,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-20",
+    "baseCents": 4483,
+    "eventCents": 0,
+    "capCents": 4483,
+    "spentCents": 0,
+    "remainingCents": 4483,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-21",
+    "baseCents": 8901,
+    "eventCents": 0,
+    "capCents": 8901,
+    "spentCents": 0,
+    "remainingCents": 8901,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-22",
+    "baseCents": 4367,
+    "eventCents": 0,
+    "capCents": 4367,
+    "spentCents": 0,
+    "remainingCents": 4367,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-23",
+    "baseCents": 8107,
+    "eventCents": 0,
+    "capCents": 8107,
+    "spentCents": 0,
+    "remainingCents": 8107,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-24",
+    "baseCents": 8107,
+    "eventCents": 0,
+    "capCents": 8107,
+    "spentCents": 0,
+    "remainingCents": 8107,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-25",
+    "baseCents": 14880,
+    "eventCents": 0,
+    "capCents": 14880,
+    "spentCents": 0,
+    "remainingCents": 14880,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-26",
+    "baseCents": 11404,
+    "eventCents": 0,
+    "capCents": 11404,
+    "spentCents": 0,
+    "remainingCents": 11404,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-27",
+    "baseCents": 5543,
+    "eventCents": 0,
+    "capCents": 5543,
+    "spentCents": 0,
+    "remainingCents": 5543,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-28",
+    "baseCents": 4233,
+    "eventCents": 0,
+    "capCents": 4233,
+    "spentCents": 0,
+    "remainingCents": 4233,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-29",
+    "baseCents": 12172,
+    "eventCents": 0,
+    "capCents": 12172,
+    "spentCents": 0,
+    "remainingCents": 12172,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-30",
+    "baseCents": 5289,
+    "eventCents": 0,
+    "capCents": 5289,
+    "spentCents": 0,
+    "remainingCents": 5289,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-31",
+    "baseCents": 4422,
+    "eventCents": 0,
+    "capCents": 4422,
+    "spentCents": 0,
+    "remainingCents": 4422,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-01",
+    "baseCents": 4777,
+    "eventCents": 0,
+    "capCents": 4777,
+    "spentCents": 0,
+    "remainingCents": 4777,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-02",
+    "baseCents": 18176,
+    "eventCents": 0,
+    "capCents": 18176,
+    "spentCents": 0,
+    "remainingCents": 18176,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-03",
+    "baseCents": 5543,
+    "eventCents": 0,
+    "capCents": 5543,
+    "spentCents": 0,
+    "remainingCents": 5543,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-04",
+    "baseCents": 4233,
+    "eventCents": 0,
+    "capCents": 4233,
+    "spentCents": 0,
+    "remainingCents": 4233,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-05",
+    "baseCents": 5399,
+    "eventCents": 0,
+    "capCents": 5399,
+    "spentCents": 0,
+    "remainingCents": 5399,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-06",
+    "baseCents": 7000,
+    "eventCents": 0,
+    "capCents": 7000,
+    "spentCents": 0,
+    "remainingCents": 7000,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Wednesdays",
+     "Groceries $65 · due, usually every 4 days"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-07",
+    "baseCents": 500,
+    "eventCents": 0,
+    "capCents": 500,
+    "spentCents": 0,
+    "remainingCents": 500,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Thursdays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-08",
+    "baseCents": 0,
+    "eventCents": 0,
+    "capCents": 0,
+    "spentCents": 0,
+    "remainingCents": 0,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only. Nothing routine today"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-09",
+    "baseCents": 400,
+    "eventCents": 0,
+    "capCents": 400,
+    "spentCents": 0,
+    "remainingCents": 400,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $4 · usual for Saturdays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-10",
+    "baseCents": 7000,
+    "eventCents": 0,
+    "capCents": 7000,
+    "spentCents": 0,
+    "remainingCents": 7000,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Sundays",
+     "Groceries $65 · due, usually every 4 days"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-11",
+    "baseCents": 600,
+    "eventCents": 0,
+    "capCents": 600,
+    "spentCents": 0,
+    "remainingCents": 600,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $6 · usual for Mondays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-12",
+    "baseCents": 0,
+    "eventCents": 120000,
+    "capCents": 120000,
+    "spentCents": 0,
+    "remainingCents": 120000,
+    "eventIds": [
+     "00000000-0000-4000-e000-000000000011"
+    ],
+    "reasons": [
+     "Lean: needs only. Nothing routine today"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-13",
+    "baseCents": 500,
+    "eventCents": 0,
+    "capCents": 500,
+    "spentCents": 0,
+    "remainingCents": 500,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Wednesdays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-14",
+    "baseCents": 7000,
+    "eventCents": 0,
+    "capCents": 7000,
+    "spentCents": 0,
+    "remainingCents": 7000,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Thursdays",
+     "Groceries $65 · due, usually every 4 days"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-15",
+    "baseCents": 0,
+    "eventCents": 0,
+    "capCents": 0,
+    "spentCents": 0,
+    "remainingCents": 0,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only. Nothing routine today"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-16",
+    "baseCents": 400,
+    "eventCents": 0,
+    "capCents": 400,
+    "spentCents": 0,
+    "remainingCents": 400,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $4 · usual for Saturdays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-17",
+    "baseCents": 500,
+    "eventCents": 0,
+    "capCents": 500,
+    "spentCents": 0,
+    "remainingCents": 500,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Sundays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-18",
+    "baseCents": 7100,
+    "eventCents": 30000,
+    "capCents": 37100,
+    "spentCents": 0,
+    "remainingCents": 37100,
+    "eventIds": [
+     "00000000-0000-4000-e000-000000000007"
+    ],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $6 · usual for Mondays",
+     "Groceries $65 · due, usually every 4 days"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-19",
+    "baseCents": 0,
+    "eventCents": 0,
+    "capCents": 0,
+    "spentCents": 0,
+    "remainingCents": 0,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only. Nothing routine today"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-20",
+    "baseCents": 5616,
+    "eventCents": 0,
+    "capCents": 5616,
+    "spentCents": 0,
+    "remainingCents": 5616,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-21",
+    "baseCents": 5616,
+    "eventCents": 0,
+    "capCents": 5616,
+    "spentCents": 0,
+    "remainingCents": 5616,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-22",
+    "baseCents": 10308,
+    "eventCents": 4500,
+    "capCents": 14808,
+    "spentCents": 0,
+    "remainingCents": 14808,
+    "eventIds": [
+     "00000000-0000-4000-e000-000000000009"
+    ],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-23",
+    "baseCents": 7900,
+    "eventCents": 0,
+    "capCents": 7900,
+    "spentCents": 0,
+    "remainingCents": 7900,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-24",
+    "baseCents": 3840,
+    "eventCents": 0,
+    "capCents": 3840,
+    "spentCents": 0,
+    "remainingCents": 3840,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-25",
+    "baseCents": 2933,
+    "eventCents": 30000,
+    "capCents": 32933,
+    "spentCents": 0,
+    "remainingCents": 32933,
+    "eventIds": [
+     "00000000-0000-4000-e000-000000000010"
+    ],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-26",
+    "baseCents": 8432,
+    "eventCents": 0,
+    "capCents": 8432,
+    "spentCents": 0,
+    "remainingCents": 8432,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-27",
+    "baseCents": 3664,
+    "eventCents": 0,
+    "capCents": 3664,
+    "spentCents": 0,
+    "remainingCents": 3664,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-28",
+    "baseCents": 3063,
+    "eventCents": 0,
+    "capCents": 3063,
+    "spentCents": 0,
+    "remainingCents": 3063,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-29",
+    "baseCents": 3309,
+    "eventCents": 0,
+    "capCents": 3309,
+    "spentCents": 0,
+    "remainingCents": 3309,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-30",
+    "baseCents": 12592,
+    "eventCents": 0,
+    "capCents": 12592,
+    "spentCents": 0,
+    "remainingCents": 12592,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-31",
+    "baseCents": 3840,
+    "eventCents": 0,
+    "capCents": 3840,
+    "spentCents": 0,
+    "remainingCents": 3840,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-01",
+    "baseCents": 2933,
+    "eventCents": 0,
+    "capCents": 2933,
+    "spentCents": 0,
+    "remainingCents": 2933,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-02",
+    "baseCents": 3740,
+    "eventCents": 0,
+    "capCents": 3740,
+    "spentCents": 0,
+    "remainingCents": 3740,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-03",
+    "baseCents": 14033,
+    "eventCents": 0,
+    "capCents": 14033,
+    "spentCents": 0,
+    "remainingCents": 14033,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-04",
+    "baseCents": 7646,
+    "eventCents": 0,
+    "capCents": 7646,
+    "spentCents": 0,
+    "remainingCents": 7646,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-05",
+    "baseCents": 7646,
+    "eventCents": 0,
+    "capCents": 7646,
+    "spentCents": 0,
+    "remainingCents": 7646,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-06",
+    "baseCents": 10755,
+    "eventCents": 0,
+    "capCents": 10755,
+    "spentCents": 0,
+    "remainingCents": 10755,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-07",
+    "baseCents": 11615,
+    "eventCents": 0,
+    "capCents": 11615,
+    "spentCents": 0,
+    "remainingCents": 11615,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-08",
+    "baseCents": 3993,
+    "eventCents": 0,
+    "capCents": 3993,
+    "spentCents": 0,
+    "remainingCents": 3993,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-09",
+    "baseCents": 5092,
+    "eventCents": 0,
+    "capCents": 5092,
+    "spentCents": 0,
+    "remainingCents": 5092,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-10",
+    "baseCents": 4988,
+    "eventCents": 0,
+    "capCents": 4988,
+    "spentCents": 0,
+    "remainingCents": 4988,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-11",
+    "baseCents": 10558,
+    "eventCents": 0,
+    "capCents": 10558,
+    "spentCents": 0,
+    "remainingCents": 10558,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-12",
+    "baseCents": 4506,
+    "eventCents": 0,
+    "capCents": 4506,
+    "spentCents": 0,
+    "remainingCents": 4506,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-13",
+    "baseCents": 10755,
+    "eventCents": 0,
+    "capCents": 10755,
+    "spentCents": 0,
+    "remainingCents": 10755,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-14",
+    "baseCents": 5228,
+    "eventCents": 0,
+    "capCents": 5228,
+    "spentCents": 0,
+    "remainingCents": 5228,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-15",
+    "baseCents": 10380,
+    "eventCents": 0,
+    "capCents": 10380,
+    "spentCents": 0,
+    "remainingCents": 10380,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-16",
+    "baseCents": 5092,
+    "eventCents": 0,
+    "capCents": 5092,
+    "spentCents": 0,
+    "remainingCents": 5092,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-17",
+    "baseCents": 8107,
+    "eventCents": 0,
+    "capCents": 8107,
+    "spentCents": 0,
+    "remainingCents": 8107,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-18",
+    "baseCents": 8107,
+    "eventCents": 0,
+    "capCents": 8107,
+    "spentCents": 0,
+    "remainingCents": 8107,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-19",
+    "baseCents": 14880,
+    "eventCents": 0,
+    "capCents": 14880,
+    "spentCents": 0,
+    "remainingCents": 14880,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-20",
+    "baseCents": 11404,
+    "eventCents": 0,
+    "capCents": 11404,
+    "spentCents": 0,
+    "remainingCents": 11404,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-21",
+    "baseCents": 5543,
+    "eventCents": 0,
+    "capCents": 5543,
+    "spentCents": 0,
+    "remainingCents": 5543,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-22",
+    "baseCents": 4233,
+    "eventCents": 0,
+    "capCents": 4233,
+    "spentCents": 0,
+    "remainingCents": 4233,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-23",
+    "baseCents": 12172,
+    "eventCents": 0,
+    "capCents": 12172,
+    "spentCents": 0,
+    "remainingCents": 12172,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-24",
+    "baseCents": 5289,
+    "eventCents": 0,
+    "capCents": 5289,
+    "spentCents": 0,
+    "remainingCents": 5289,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-25",
+    "baseCents": 4422,
+    "eventCents": 0,
+    "capCents": 4422,
+    "spentCents": 0,
+    "remainingCents": 4422,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-26",
+    "baseCents": 4777,
+    "eventCents": 0,
+    "capCents": 4777,
+    "spentCents": 0,
+    "remainingCents": 4777,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-27",
+    "baseCents": 18176,
+    "eventCents": 0,
+    "capCents": 18176,
+    "spentCents": 0,
+    "remainingCents": 18176,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-28",
+    "baseCents": 5543,
+    "eventCents": 0,
+    "capCents": 5543,
+    "spentCents": 0,
+    "remainingCents": 5543,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-03-01",
+    "baseCents": 4233,
+    "eventCents": 0,
+    "capCents": 4233,
+    "spentCents": 0,
+    "remainingCents": 4233,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-03-02",
+    "baseCents": 5399,
+    "eventCents": 0,
+    "capCents": 5399,
+    "spentCents": 0,
+    "remainingCents": 5399,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-03-03",
+    "baseCents": 161826,
+    "eventCents": 0,
+    "capCents": 161826,
+    "spentCents": 0,
+    "remainingCents": 161826,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-03-04",
+    "baseCents": 88173,
+    "eventCents": 0,
+    "capCents": 88173,
+    "spentCents": 0,
+    "remainingCents": 88173,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   }
+  ],
   "views": [
    {
     "id": "00000000-0000-4000-e000-000000000001",
@@ -11547,6 +12615,1082 @@
     "end": "2027-03-04",
     "freeCents": 250000,
     "perDayCents": 125000
+   }
+  ],
+  "capDays": [
+   {
+    "date": "2026-12-05",
+    "baseCents": 5770,
+    "eventCents": 2500,
+    "capCents": 8270,
+    "spentCents": 1250,
+    "remainingCents": 8270,
+    "eventIds": [
+     "y8"
+    ],
+    "reasons": [
+     "Saturdays run high",
+     "Groceries likely: last time was 5 days ago, usually every 4",
+     "Usually: Dining $96 · Shopping $17"
+    ]
+   },
+   {
+    "date": "2026-12-06",
+    "baseCents": 1760,
+    "eventCents": 7000,
+    "capCents": 8760,
+    "spentCents": 0,
+    "remainingCents": 8760,
+    "eventIds": [
+     "00000000-0000-4000-e000-000000000001"
+    ],
+    "reasons": [
+     "Usually: Shopping $30"
+    ]
+   },
+   {
+    "date": "2026-12-07",
+    "baseCents": 1344,
+    "eventCents": 12000,
+    "capCents": 13344,
+    "spentCents": 0,
+    "remainingCents": 13344,
+    "eventIds": [
+     "y2"
+    ],
+    "reasons": [
+     "Mondays run quiet"
+    ]
+   },
+   {
+    "date": "2026-12-08",
+    "baseCents": 1714,
+    "eventCents": 0,
+    "capCents": 1714,
+    "spentCents": 0,
+    "remainingCents": 1714,
+    "eventIds": [],
+    "reasons": [
+     "Usually: Dining $8"
+    ]
+   },
+   {
+    "date": "2026-12-09",
+    "baseCents": 12034,
+    "eventCents": 0,
+    "capCents": 12034,
+    "spentCents": 0,
+    "remainingCents": 12034,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-10",
+    "baseCents": 6557,
+    "eventCents": 8000,
+    "capCents": 14557,
+    "spentCents": 0,
+    "remainingCents": 14557,
+    "eventIds": [
+     "00000000-0000-4000-e000-000000000003"
+    ],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-11",
+    "baseCents": 6557,
+    "eventCents": 0,
+    "capCents": 6557,
+    "spentCents": 0,
+    "remainingCents": 6557,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-12",
+    "baseCents": 9223,
+    "eventCents": 0,
+    "capCents": 9223,
+    "spentCents": 0,
+    "remainingCents": 9223,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-13",
+    "baseCents": 9960,
+    "eventCents": 8000,
+    "capCents": 17960,
+    "spentCents": 0,
+    "remainingCents": 17960,
+    "eventIds": [
+     "00000000-0000-4000-e000-000000000004"
+    ],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-14",
+    "baseCents": 3424,
+    "eventCents": 0,
+    "capCents": 3424,
+    "spentCents": 0,
+    "remainingCents": 3424,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-15",
+    "baseCents": 4367,
+    "eventCents": 0,
+    "capCents": 4367,
+    "spentCents": 0,
+    "remainingCents": 4367,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-16",
+    "baseCents": 4277,
+    "eventCents": 0,
+    "capCents": 4277,
+    "spentCents": 0,
+    "remainingCents": 4277,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-17",
+    "baseCents": 9053,
+    "eventCents": 0,
+    "capCents": 9053,
+    "spentCents": 0,
+    "remainingCents": 9053,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-18",
+    "baseCents": 3863,
+    "eventCents": 0,
+    "capCents": 3863,
+    "spentCents": 0,
+    "remainingCents": 3863,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-19",
+    "baseCents": 9223,
+    "eventCents": 0,
+    "capCents": 9223,
+    "spentCents": 0,
+    "remainingCents": 9223,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-20",
+    "baseCents": 4483,
+    "eventCents": 0,
+    "capCents": 4483,
+    "spentCents": 0,
+    "remainingCents": 4483,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-21",
+    "baseCents": 8901,
+    "eventCents": 0,
+    "capCents": 8901,
+    "spentCents": 0,
+    "remainingCents": 8901,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-22",
+    "baseCents": 4367,
+    "eventCents": 0,
+    "capCents": 4367,
+    "spentCents": 0,
+    "remainingCents": 4367,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-23",
+    "baseCents": 3775,
+    "eventCents": 0,
+    "capCents": 3775,
+    "spentCents": 0,
+    "remainingCents": 3775,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-24",
+    "baseCents": 3775,
+    "eventCents": 0,
+    "capCents": 3775,
+    "spentCents": 0,
+    "remainingCents": 3775,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-25",
+    "baseCents": 6929,
+    "eventCents": 60000,
+    "capCents": 66929,
+    "spentCents": 0,
+    "remainingCents": 66929,
+    "eventIds": [
+     "y5"
+    ],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-26",
+    "baseCents": 5310,
+    "eventCents": 0,
+    "capCents": 5310,
+    "spentCents": 0,
+    "remainingCents": 5310,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-27",
+    "baseCents": 2581,
+    "eventCents": 0,
+    "capCents": 2581,
+    "spentCents": 0,
+    "remainingCents": 2581,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-28",
+    "baseCents": 1971,
+    "eventCents": 0,
+    "capCents": 1971,
+    "spentCents": 0,
+    "remainingCents": 1971,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-29",
+    "baseCents": 5668,
+    "eventCents": 0,
+    "capCents": 5668,
+    "spentCents": 0,
+    "remainingCents": 5668,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-30",
+    "baseCents": 2463,
+    "eventCents": 0,
+    "capCents": 2463,
+    "spentCents": 0,
+    "remainingCents": 2463,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-31",
+    "baseCents": 2059,
+    "eventCents": 0,
+    "capCents": 2059,
+    "spentCents": 0,
+    "remainingCents": 2059,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-01",
+    "baseCents": 2224,
+    "eventCents": 0,
+    "capCents": 2224,
+    "spentCents": 0,
+    "remainingCents": 2224,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-02",
+    "baseCents": 8464,
+    "eventCents": 0,
+    "capCents": 8464,
+    "spentCents": 0,
+    "remainingCents": 8464,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-03",
+    "baseCents": 2581,
+    "eventCents": 0,
+    "capCents": 2581,
+    "spentCents": 0,
+    "remainingCents": 2581,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-04",
+    "baseCents": 1971,
+    "eventCents": 0,
+    "capCents": 1971,
+    "spentCents": 0,
+    "remainingCents": 1971,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-05",
+    "baseCents": 2514,
+    "eventCents": 0,
+    "capCents": 2514,
+    "spentCents": 0,
+    "remainingCents": 2514,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-06",
+    "baseCents": 7000,
+    "eventCents": 0,
+    "capCents": 7000,
+    "spentCents": 0,
+    "remainingCents": 7000,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Wednesdays",
+     "Groceries $65 · due, usually every 4 days"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-07",
+    "baseCents": 500,
+    "eventCents": 0,
+    "capCents": 500,
+    "spentCents": 0,
+    "remainingCents": 500,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Thursdays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-08",
+    "baseCents": 0,
+    "eventCents": 0,
+    "capCents": 0,
+    "spentCents": 0,
+    "remainingCents": 0,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only. Nothing routine today"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-09",
+    "baseCents": 400,
+    "eventCents": 0,
+    "capCents": 400,
+    "spentCents": 0,
+    "remainingCents": 400,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $4 · usual for Saturdays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-10",
+    "baseCents": 7000,
+    "eventCents": 0,
+    "capCents": 7000,
+    "spentCents": 0,
+    "remainingCents": 7000,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Sundays",
+     "Groceries $65 · due, usually every 4 days"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-11",
+    "baseCents": 600,
+    "eventCents": 0,
+    "capCents": 600,
+    "spentCents": 0,
+    "remainingCents": 600,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $6 · usual for Mondays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-12",
+    "baseCents": 0,
+    "eventCents": 120000,
+    "capCents": 120000,
+    "spentCents": 0,
+    "remainingCents": 120000,
+    "eventIds": [
+     "00000000-0000-4000-e000-000000000011"
+    ],
+    "reasons": [
+     "Lean: needs only. Nothing routine today"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-13",
+    "baseCents": 500,
+    "eventCents": 0,
+    "capCents": 500,
+    "spentCents": 0,
+    "remainingCents": 500,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Wednesdays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-14",
+    "baseCents": 7000,
+    "eventCents": 45000,
+    "capCents": 52000,
+    "spentCents": 0,
+    "remainingCents": 52000,
+    "eventIds": [
+     "y6"
+    ],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Thursdays",
+     "Groceries $65 · due, usually every 4 days"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-15",
+    "baseCents": 0,
+    "eventCents": 0,
+    "capCents": 0,
+    "spentCents": 0,
+    "remainingCents": 0,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only. Nothing routine today"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-16",
+    "baseCents": 400,
+    "eventCents": 0,
+    "capCents": 400,
+    "spentCents": 0,
+    "remainingCents": 400,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $4 · usual for Saturdays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-17",
+    "baseCents": 500,
+    "eventCents": 0,
+    "capCents": 500,
+    "spentCents": 0,
+    "remainingCents": 500,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Sundays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-18",
+    "baseCents": 7100,
+    "eventCents": 30000,
+    "capCents": 37100,
+    "spentCents": 0,
+    "remainingCents": 37100,
+    "eventIds": [
+     "00000000-0000-4000-e000-000000000007"
+    ],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $6 · usual for Mondays",
+     "Groceries $65 · due, usually every 4 days"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-19",
+    "baseCents": 0,
+    "eventCents": 0,
+    "capCents": 0,
+    "spentCents": 0,
+    "remainingCents": 0,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only. Nothing routine today"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-20",
+    "baseCents": 5616,
+    "eventCents": 0,
+    "capCents": 5616,
+    "spentCents": 0,
+    "remainingCents": 5616,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-21",
+    "baseCents": 5616,
+    "eventCents": 0,
+    "capCents": 5616,
+    "spentCents": 0,
+    "remainingCents": 5616,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-22",
+    "baseCents": 10308,
+    "eventCents": 4500,
+    "capCents": 14808,
+    "spentCents": 0,
+    "remainingCents": 14808,
+    "eventIds": [
+     "00000000-0000-4000-e000-000000000009"
+    ],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-23",
+    "baseCents": 7900,
+    "eventCents": 0,
+    "capCents": 7900,
+    "spentCents": 0,
+    "remainingCents": 7900,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-24",
+    "baseCents": 3840,
+    "eventCents": 0,
+    "capCents": 3840,
+    "spentCents": 0,
+    "remainingCents": 3840,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-25",
+    "baseCents": 2933,
+    "eventCents": 30000,
+    "capCents": 32933,
+    "spentCents": 0,
+    "remainingCents": 32933,
+    "eventIds": [
+     "00000000-0000-4000-e000-000000000010"
+    ],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-26",
+    "baseCents": 8432,
+    "eventCents": 0,
+    "capCents": 8432,
+    "spentCents": 0,
+    "remainingCents": 8432,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-27",
+    "baseCents": 3664,
+    "eventCents": 0,
+    "capCents": 3664,
+    "spentCents": 0,
+    "remainingCents": 3664,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-28",
+    "baseCents": 3063,
+    "eventCents": 0,
+    "capCents": 3063,
+    "spentCents": 0,
+    "remainingCents": 3063,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-29",
+    "baseCents": 3309,
+    "eventCents": 0,
+    "capCents": 3309,
+    "spentCents": 0,
+    "remainingCents": 3309,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-30",
+    "baseCents": 12592,
+    "eventCents": 0,
+    "capCents": 12592,
+    "spentCents": 0,
+    "remainingCents": 12592,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-31",
+    "baseCents": 3840,
+    "eventCents": 0,
+    "capCents": 3840,
+    "spentCents": 0,
+    "remainingCents": 3840,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-01",
+    "baseCents": 2933,
+    "eventCents": 0,
+    "capCents": 2933,
+    "spentCents": 0,
+    "remainingCents": 2933,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-02",
+    "baseCents": 3740,
+    "eventCents": 0,
+    "capCents": 3740,
+    "spentCents": 0,
+    "remainingCents": 3740,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-03",
+    "baseCents": 14033,
+    "eventCents": 0,
+    "capCents": 14033,
+    "spentCents": 0,
+    "remainingCents": 14033,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-04",
+    "baseCents": 7646,
+    "eventCents": 0,
+    "capCents": 7646,
+    "spentCents": 0,
+    "remainingCents": 7646,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-05",
+    "baseCents": 7646,
+    "eventCents": 0,
+    "capCents": 7646,
+    "spentCents": 0,
+    "remainingCents": 7646,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-06",
+    "baseCents": 10755,
+    "eventCents": 0,
+    "capCents": 10755,
+    "spentCents": 0,
+    "remainingCents": 10755,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-07",
+    "baseCents": 11615,
+    "eventCents": 0,
+    "capCents": 11615,
+    "spentCents": 0,
+    "remainingCents": 11615,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-08",
+    "baseCents": 3993,
+    "eventCents": 0,
+    "capCents": 3993,
+    "spentCents": 0,
+    "remainingCents": 3993,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-09",
+    "baseCents": 5092,
+    "eventCents": 0,
+    "capCents": 5092,
+    "spentCents": 0,
+    "remainingCents": 5092,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-10",
+    "baseCents": 4988,
+    "eventCents": 0,
+    "capCents": 4988,
+    "spentCents": 0,
+    "remainingCents": 4988,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-11",
+    "baseCents": 10558,
+    "eventCents": 0,
+    "capCents": 10558,
+    "spentCents": 0,
+    "remainingCents": 10558,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-12",
+    "baseCents": 4506,
+    "eventCents": 0,
+    "capCents": 4506,
+    "spentCents": 0,
+    "remainingCents": 4506,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-13",
+    "baseCents": 10755,
+    "eventCents": 0,
+    "capCents": 10755,
+    "spentCents": 0,
+    "remainingCents": 10755,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-14",
+    "baseCents": 5228,
+    "eventCents": 0,
+    "capCents": 5228,
+    "spentCents": 0,
+    "remainingCents": 5228,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-15",
+    "baseCents": 10380,
+    "eventCents": 0,
+    "capCents": 10380,
+    "spentCents": 0,
+    "remainingCents": 10380,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-16",
+    "baseCents": 5092,
+    "eventCents": 0,
+    "capCents": 5092,
+    "spentCents": 0,
+    "remainingCents": 5092,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-17",
+    "baseCents": 8107,
+    "eventCents": 0,
+    "capCents": 8107,
+    "spentCents": 0,
+    "remainingCents": 8107,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-18",
+    "baseCents": 8107,
+    "eventCents": 0,
+    "capCents": 8107,
+    "spentCents": 0,
+    "remainingCents": 8107,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-19",
+    "baseCents": 14880,
+    "eventCents": 0,
+    "capCents": 14880,
+    "spentCents": 0,
+    "remainingCents": 14880,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-20",
+    "baseCents": 11404,
+    "eventCents": 0,
+    "capCents": 11404,
+    "spentCents": 0,
+    "remainingCents": 11404,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-21",
+    "baseCents": 5543,
+    "eventCents": 0,
+    "capCents": 5543,
+    "spentCents": 0,
+    "remainingCents": 5543,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-22",
+    "baseCents": 4233,
+    "eventCents": 0,
+    "capCents": 4233,
+    "spentCents": 0,
+    "remainingCents": 4233,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-23",
+    "baseCents": 12172,
+    "eventCents": 0,
+    "capCents": 12172,
+    "spentCents": 0,
+    "remainingCents": 12172,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-24",
+    "baseCents": 5289,
+    "eventCents": 0,
+    "capCents": 5289,
+    "spentCents": 0,
+    "remainingCents": 5289,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-25",
+    "baseCents": 4422,
+    "eventCents": 0,
+    "capCents": 4422,
+    "spentCents": 0,
+    "remainingCents": 4422,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-26",
+    "baseCents": 4777,
+    "eventCents": 0,
+    "capCents": 4777,
+    "spentCents": 0,
+    "remainingCents": 4777,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-27",
+    "baseCents": 18176,
+    "eventCents": 0,
+    "capCents": 18176,
+    "spentCents": 0,
+    "remainingCents": 18176,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-28",
+    "baseCents": 5543,
+    "eventCents": 0,
+    "capCents": 5543,
+    "spentCents": 0,
+    "remainingCents": 5543,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-03-01",
+    "baseCents": 4233,
+    "eventCents": 0,
+    "capCents": 4233,
+    "spentCents": 0,
+    "remainingCents": 4233,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-03-02",
+    "baseCents": 5399,
+    "eventCents": 0,
+    "capCents": 5399,
+    "spentCents": 0,
+    "remainingCents": 5399,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-03-03",
+    "baseCents": 161826,
+    "eventCents": 0,
+    "capCents": 161826,
+    "spentCents": 0,
+    "remainingCents": 161826,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-03-04",
+    "baseCents": 88173,
+    "eventCents": 0,
+    "capCents": 88173,
+    "spentCents": 0,
+    "remainingCents": 88173,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
    }
   ],
   "views": [
@@ -20356,6 +22500,1374 @@
     "end": "2027-03-04",
     "freeCents": 0,
     "perDayCents": 0
+   }
+  ],
+  "capDays": [
+   {
+    "date": "2026-12-05",
+    "baseCents": 5650,
+    "eventCents": 2500,
+    "capCents": 8150,
+    "spentCents": 1250,
+    "remainingCents": 8150,
+    "eventIds": [
+     "y8"
+    ],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $4 · usual for Saturdays",
+     "Groceries $65 · due, usually every 4 days"
+    ],
+    "lean": true
+   },
+   {
+    "date": "2026-12-06",
+    "baseCents": 500,
+    "eventCents": 7000,
+    "capCents": 7500,
+    "spentCents": 0,
+    "remainingCents": 7500,
+    "eventIds": [
+     "00000000-0000-4000-e000-000000000001"
+    ],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Sundays"
+    ],
+    "lean": true
+   },
+   {
+    "date": "2026-12-07",
+    "baseCents": 600,
+    "eventCents": 12000,
+    "capCents": 12600,
+    "spentCents": 0,
+    "remainingCents": 12600,
+    "eventIds": [
+     "y2"
+    ],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $6 · usual for Mondays"
+    ],
+    "lean": true
+   },
+   {
+    "date": "2026-12-08",
+    "baseCents": 0,
+    "eventCents": 0,
+    "capCents": 0,
+    "spentCents": 0,
+    "remainingCents": 0,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only. Nothing routine today"
+    ],
+    "lean": true
+   },
+   {
+    "date": "2026-12-09",
+    "baseCents": 7000,
+    "eventCents": 0,
+    "capCents": 7000,
+    "spentCents": 0,
+    "remainingCents": 7000,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Wednesdays",
+     "Groceries $65 · due, usually every 4 days"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-10",
+    "baseCents": 500,
+    "eventCents": 8000,
+    "capCents": 8500,
+    "spentCents": 0,
+    "remainingCents": 8500,
+    "eventIds": [
+     "00000000-0000-4000-e000-000000000003"
+    ],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Thursdays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-11",
+    "baseCents": 0,
+    "eventCents": 0,
+    "capCents": 0,
+    "spentCents": 0,
+    "remainingCents": 0,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only. Nothing routine today"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-12",
+    "baseCents": 400,
+    "eventCents": 0,
+    "capCents": 400,
+    "spentCents": 0,
+    "remainingCents": 400,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $4 · usual for Saturdays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-13",
+    "baseCents": 7000,
+    "eventCents": 8000,
+    "capCents": 15000,
+    "spentCents": 0,
+    "remainingCents": 15000,
+    "eventIds": [
+     "00000000-0000-4000-e000-000000000004"
+    ],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Sundays",
+     "Groceries $65 · due, usually every 4 days"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-14",
+    "baseCents": 600,
+    "eventCents": 0,
+    "capCents": 600,
+    "spentCents": 0,
+    "remainingCents": 600,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $6 · usual for Mondays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-15",
+    "baseCents": 0,
+    "eventCents": 0,
+    "capCents": 0,
+    "spentCents": 0,
+    "remainingCents": 0,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only. Nothing routine today"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-16",
+    "baseCents": 500,
+    "eventCents": 0,
+    "capCents": 500,
+    "spentCents": 0,
+    "remainingCents": 500,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Wednesdays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-17",
+    "baseCents": 7000,
+    "eventCents": 0,
+    "capCents": 7000,
+    "spentCents": 0,
+    "remainingCents": 7000,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Thursdays",
+     "Groceries $65 · due, usually every 4 days"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-18",
+    "baseCents": 0,
+    "eventCents": 0,
+    "capCents": 0,
+    "spentCents": 0,
+    "remainingCents": 0,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only. Nothing routine today"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-19",
+    "baseCents": 400,
+    "eventCents": 0,
+    "capCents": 400,
+    "spentCents": 0,
+    "remainingCents": 400,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $4 · usual for Saturdays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-20",
+    "baseCents": 500,
+    "eventCents": 0,
+    "capCents": 500,
+    "spentCents": 0,
+    "remainingCents": 500,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Sundays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-21",
+    "baseCents": 7100,
+    "eventCents": 0,
+    "capCents": 7100,
+    "spentCents": 0,
+    "remainingCents": 7100,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $6 · usual for Mondays",
+     "Groceries $65 · due, usually every 4 days"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-22",
+    "baseCents": 0,
+    "eventCents": 0,
+    "capCents": 0,
+    "spentCents": 0,
+    "remainingCents": 0,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only. Nothing routine today"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-23",
+    "baseCents": 500,
+    "eventCents": 0,
+    "capCents": 500,
+    "spentCents": 0,
+    "remainingCents": 500,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Wednesdays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-24",
+    "baseCents": 500,
+    "eventCents": 0,
+    "capCents": 500,
+    "spentCents": 0,
+    "remainingCents": 500,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Thursdays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-25",
+    "baseCents": 6500,
+    "eventCents": 60000,
+    "capCents": 66500,
+    "spentCents": 0,
+    "remainingCents": 66500,
+    "eventIds": [
+     "y5"
+    ],
+    "reasons": [
+     "Lean: needs only",
+     "Groceries $65 · due, usually every 4 days"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-26",
+    "baseCents": 400,
+    "eventCents": 0,
+    "capCents": 400,
+    "spentCents": 0,
+    "remainingCents": 400,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $4 · usual for Saturdays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-27",
+    "baseCents": 500,
+    "eventCents": 0,
+    "capCents": 500,
+    "spentCents": 0,
+    "remainingCents": 500,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Sundays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-28",
+    "baseCents": 600,
+    "eventCents": 0,
+    "capCents": 600,
+    "spentCents": 0,
+    "remainingCents": 600,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $6 · usual for Mondays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-29",
+    "baseCents": 6500,
+    "eventCents": 0,
+    "capCents": 6500,
+    "spentCents": 0,
+    "remainingCents": 6500,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Groceries $65 · due, usually every 4 days"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-30",
+    "baseCents": 500,
+    "eventCents": 0,
+    "capCents": 500,
+    "spentCents": 0,
+    "remainingCents": 500,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Wednesdays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-31",
+    "baseCents": 500,
+    "eventCents": 0,
+    "capCents": 500,
+    "spentCents": 0,
+    "remainingCents": 500,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Thursdays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-01",
+    "baseCents": 0,
+    "eventCents": 0,
+    "capCents": 0,
+    "spentCents": 0,
+    "remainingCents": 0,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only. Nothing routine today"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-02",
+    "baseCents": 6900,
+    "eventCents": 0,
+    "capCents": 6900,
+    "spentCents": 0,
+    "remainingCents": 6900,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $4 · usual for Saturdays",
+     "Groceries $65 · due, usually every 4 days"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-03",
+    "baseCents": 500,
+    "eventCents": 0,
+    "capCents": 500,
+    "spentCents": 0,
+    "remainingCents": 500,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Sundays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-04",
+    "baseCents": 600,
+    "eventCents": 0,
+    "capCents": 600,
+    "spentCents": 0,
+    "remainingCents": 600,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $6 · usual for Mondays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-05",
+    "baseCents": 0,
+    "eventCents": 0,
+    "capCents": 0,
+    "spentCents": 0,
+    "remainingCents": 0,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only. Nothing routine today"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-06",
+    "baseCents": 7000,
+    "eventCents": 0,
+    "capCents": 7000,
+    "spentCents": 0,
+    "remainingCents": 7000,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Wednesdays",
+     "Groceries $65 · due, usually every 4 days"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-07",
+    "baseCents": 500,
+    "eventCents": 0,
+    "capCents": 500,
+    "spentCents": 0,
+    "remainingCents": 500,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Thursdays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-08",
+    "baseCents": 0,
+    "eventCents": 0,
+    "capCents": 0,
+    "spentCents": 0,
+    "remainingCents": 0,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only. Nothing routine today"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-09",
+    "baseCents": 400,
+    "eventCents": 0,
+    "capCents": 400,
+    "spentCents": 0,
+    "remainingCents": 400,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $4 · usual for Saturdays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-10",
+    "baseCents": 7000,
+    "eventCents": 0,
+    "capCents": 7000,
+    "spentCents": 0,
+    "remainingCents": 7000,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Sundays",
+     "Groceries $65 · due, usually every 4 days"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-11",
+    "baseCents": 600,
+    "eventCents": 0,
+    "capCents": 600,
+    "spentCents": 0,
+    "remainingCents": 600,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $6 · usual for Mondays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-12",
+    "baseCents": 0,
+    "eventCents": 120000,
+    "capCents": 120000,
+    "spentCents": 0,
+    "remainingCents": 120000,
+    "eventIds": [
+     "00000000-0000-4000-e000-000000000011"
+    ],
+    "reasons": [
+     "Lean: needs only. Nothing routine today"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-13",
+    "baseCents": 500,
+    "eventCents": 0,
+    "capCents": 500,
+    "spentCents": 0,
+    "remainingCents": 500,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Wednesdays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-14",
+    "baseCents": 7000,
+    "eventCents": 45000,
+    "capCents": 52000,
+    "spentCents": 0,
+    "remainingCents": 52000,
+    "eventIds": [
+     "y6"
+    ],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Thursdays",
+     "Groceries $65 · due, usually every 4 days"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-15",
+    "baseCents": 0,
+    "eventCents": 0,
+    "capCents": 0,
+    "spentCents": 0,
+    "remainingCents": 0,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only. Nothing routine today"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-16",
+    "baseCents": 400,
+    "eventCents": 0,
+    "capCents": 400,
+    "spentCents": 0,
+    "remainingCents": 400,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $4 · usual for Saturdays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-17",
+    "baseCents": 500,
+    "eventCents": 0,
+    "capCents": 500,
+    "spentCents": 0,
+    "remainingCents": 500,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Sundays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-18",
+    "baseCents": 7100,
+    "eventCents": 30000,
+    "capCents": 37100,
+    "spentCents": 0,
+    "remainingCents": 37100,
+    "eventIds": [
+     "00000000-0000-4000-e000-000000000007"
+    ],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $6 · usual for Mondays",
+     "Groceries $65 · due, usually every 4 days"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-19",
+    "baseCents": 0,
+    "eventCents": 0,
+    "capCents": 0,
+    "spentCents": 0,
+    "remainingCents": 0,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only. Nothing routine today"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-20",
+    "baseCents": 500,
+    "eventCents": 0,
+    "capCents": 500,
+    "spentCents": 0,
+    "remainingCents": 500,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Wednesdays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-21",
+    "baseCents": 500,
+    "eventCents": 0,
+    "capCents": 500,
+    "spentCents": 0,
+    "remainingCents": 500,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Thursdays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-22",
+    "baseCents": 6500,
+    "eventCents": 4500,
+    "capCents": 11000,
+    "spentCents": 0,
+    "remainingCents": 11000,
+    "eventIds": [
+     "00000000-0000-4000-e000-000000000009"
+    ],
+    "reasons": [
+     "Lean: needs only",
+     "Groceries $65 · due, usually every 4 days"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-23",
+    "baseCents": 400,
+    "eventCents": 0,
+    "capCents": 400,
+    "spentCents": 0,
+    "remainingCents": 400,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $4 · usual for Saturdays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-24",
+    "baseCents": 500,
+    "eventCents": 0,
+    "capCents": 500,
+    "spentCents": 0,
+    "remainingCents": 500,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Sundays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-25",
+    "baseCents": 600,
+    "eventCents": 30000,
+    "capCents": 30600,
+    "spentCents": 0,
+    "remainingCents": 30600,
+    "eventIds": [
+     "00000000-0000-4000-e000-000000000010"
+    ],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $6 · usual for Mondays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-26",
+    "baseCents": 6500,
+    "eventCents": 0,
+    "capCents": 6500,
+    "spentCents": 0,
+    "remainingCents": 6500,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Groceries $65 · due, usually every 4 days"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-27",
+    "baseCents": 500,
+    "eventCents": 0,
+    "capCents": 500,
+    "spentCents": 0,
+    "remainingCents": 500,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Wednesdays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-28",
+    "baseCents": 500,
+    "eventCents": 0,
+    "capCents": 500,
+    "spentCents": 0,
+    "remainingCents": 500,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Thursdays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-29",
+    "baseCents": 0,
+    "eventCents": 0,
+    "capCents": 0,
+    "spentCents": 0,
+    "remainingCents": 0,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only. Nothing routine today"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-30",
+    "baseCents": 6900,
+    "eventCents": 0,
+    "capCents": 6900,
+    "spentCents": 0,
+    "remainingCents": 6900,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $4 · usual for Saturdays",
+     "Groceries $65 · due, usually every 4 days"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-31",
+    "baseCents": 500,
+    "eventCents": 0,
+    "capCents": 500,
+    "spentCents": 0,
+    "remainingCents": 500,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Sundays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-01",
+    "baseCents": 600,
+    "eventCents": 0,
+    "capCents": 600,
+    "spentCents": 0,
+    "remainingCents": 600,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $6 · usual for Mondays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-02",
+    "baseCents": 0,
+    "eventCents": 0,
+    "capCents": 0,
+    "spentCents": 0,
+    "remainingCents": 0,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only. Nothing routine today"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-03",
+    "baseCents": 7000,
+    "eventCents": 0,
+    "capCents": 7000,
+    "spentCents": 0,
+    "remainingCents": 7000,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Wednesdays",
+     "Groceries $65 · due, usually every 4 days"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-04",
+    "baseCents": 500,
+    "eventCents": 0,
+    "capCents": 500,
+    "spentCents": 0,
+    "remainingCents": 500,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Thursdays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-05",
+    "baseCents": 0,
+    "eventCents": 0,
+    "capCents": 0,
+    "spentCents": 0,
+    "remainingCents": 0,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only. Nothing routine today"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-06",
+    "baseCents": 400,
+    "eventCents": 0,
+    "capCents": 400,
+    "spentCents": 0,
+    "remainingCents": 400,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $4 · usual for Saturdays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-07",
+    "baseCents": 7000,
+    "eventCents": 0,
+    "capCents": 7000,
+    "spentCents": 0,
+    "remainingCents": 7000,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Sundays",
+     "Groceries $65 · due, usually every 4 days"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-08",
+    "baseCents": 600,
+    "eventCents": 0,
+    "capCents": 600,
+    "spentCents": 0,
+    "remainingCents": 600,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $6 · usual for Mondays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-09",
+    "baseCents": 0,
+    "eventCents": 0,
+    "capCents": 0,
+    "spentCents": 0,
+    "remainingCents": 0,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only. Nothing routine today"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-10",
+    "baseCents": 500,
+    "eventCents": 0,
+    "capCents": 500,
+    "spentCents": 0,
+    "remainingCents": 500,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Wednesdays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-11",
+    "baseCents": 7000,
+    "eventCents": 0,
+    "capCents": 7000,
+    "spentCents": 0,
+    "remainingCents": 7000,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Thursdays",
+     "Groceries $65 · due, usually every 4 days"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-12",
+    "baseCents": 0,
+    "eventCents": 0,
+    "capCents": 0,
+    "spentCents": 0,
+    "remainingCents": 0,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only. Nothing routine today"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-13",
+    "baseCents": 400,
+    "eventCents": 0,
+    "capCents": 400,
+    "spentCents": 0,
+    "remainingCents": 400,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $4 · usual for Saturdays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-14",
+    "baseCents": 500,
+    "eventCents": 0,
+    "capCents": 500,
+    "spentCents": 0,
+    "remainingCents": 500,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Sundays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-15",
+    "baseCents": 7100,
+    "eventCents": 0,
+    "capCents": 7100,
+    "spentCents": 0,
+    "remainingCents": 7100,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $6 · usual for Mondays",
+     "Groceries $65 · due, usually every 4 days"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-16",
+    "baseCents": 0,
+    "eventCents": 0,
+    "capCents": 0,
+    "spentCents": 0,
+    "remainingCents": 0,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only. Nothing routine today"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-17",
+    "baseCents": 500,
+    "eventCents": 0,
+    "capCents": 500,
+    "spentCents": 0,
+    "remainingCents": 500,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Wednesdays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-18",
+    "baseCents": 500,
+    "eventCents": 0,
+    "capCents": 500,
+    "spentCents": 0,
+    "remainingCents": 500,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Thursdays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-19",
+    "baseCents": 6500,
+    "eventCents": 0,
+    "capCents": 6500,
+    "spentCents": 0,
+    "remainingCents": 6500,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Groceries $65 · due, usually every 4 days"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-20",
+    "baseCents": 400,
+    "eventCents": 0,
+    "capCents": 400,
+    "spentCents": 0,
+    "remainingCents": 400,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $4 · usual for Saturdays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-21",
+    "baseCents": 500,
+    "eventCents": 0,
+    "capCents": 500,
+    "spentCents": 0,
+    "remainingCents": 500,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Sundays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-22",
+    "baseCents": 600,
+    "eventCents": 0,
+    "capCents": 600,
+    "spentCents": 0,
+    "remainingCents": 600,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $6 · usual for Mondays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-23",
+    "baseCents": 6500,
+    "eventCents": 0,
+    "capCents": 6500,
+    "spentCents": 0,
+    "remainingCents": 6500,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Groceries $65 · due, usually every 4 days"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-24",
+    "baseCents": 500,
+    "eventCents": 0,
+    "capCents": 500,
+    "spentCents": 0,
+    "remainingCents": 500,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Wednesdays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-25",
+    "baseCents": 500,
+    "eventCents": 0,
+    "capCents": 500,
+    "spentCents": 0,
+    "remainingCents": 500,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Thursdays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-26",
+    "baseCents": 0,
+    "eventCents": 0,
+    "capCents": 0,
+    "spentCents": 0,
+    "remainingCents": 0,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only. Nothing routine today"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-27",
+    "baseCents": 6900,
+    "eventCents": 0,
+    "capCents": 6900,
+    "spentCents": 0,
+    "remainingCents": 6900,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $4 · usual for Saturdays",
+     "Groceries $65 · due, usually every 4 days"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-28",
+    "baseCents": 500,
+    "eventCents": 0,
+    "capCents": 500,
+    "spentCents": 0,
+    "remainingCents": 500,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Sundays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-03-01",
+    "baseCents": 600,
+    "eventCents": 0,
+    "capCents": 600,
+    "spentCents": 0,
+    "remainingCents": 600,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $6 · usual for Mondays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-03-02",
+    "baseCents": 0,
+    "eventCents": 0,
+    "capCents": 0,
+    "spentCents": 0,
+    "remainingCents": 0,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only. Nothing routine today"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-03-03",
+    "baseCents": 7000,
+    "eventCents": 0,
+    "capCents": 7000,
+    "spentCents": 0,
+    "remainingCents": 7000,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Wednesdays",
+     "Groceries $65 · due, usually every 4 days"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-03-04",
+    "baseCents": 500,
+    "eventCents": 0,
+    "capCents": 500,
+    "spentCents": 0,
+    "remainingCents": 500,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Thursdays"
+    ],
+    "lean": true,
+    "estimate": true
    }
   ],
   "views": [
@@ -30242,6 +33754,1082 @@
     "end": "2027-03-04",
     "freeCents": 212500,
     "perDayCents": 106250
+   }
+  ],
+  "capDays": [
+   {
+    "date": "2026-12-05",
+    "baseCents": 3147,
+    "eventCents": 2500,
+    "capCents": 5647,
+    "spentCents": 1250,
+    "remainingCents": 5647,
+    "eventIds": [
+     "y8"
+    ],
+    "reasons": [
+     "Saturdays run high",
+     "Groceries likely: last time was 5 days ago, usually every 4",
+     "Usually: Dining $96 · Shopping $17"
+    ]
+   },
+   {
+    "date": "2026-12-06",
+    "baseCents": 960,
+    "eventCents": 7000,
+    "capCents": 7960,
+    "spentCents": 0,
+    "remainingCents": 7960,
+    "eventIds": [
+     "00000000-0000-4000-e000-000000000001"
+    ],
+    "reasons": [
+     "Usually: Shopping $30"
+    ]
+   },
+   {
+    "date": "2026-12-07",
+    "baseCents": 733,
+    "eventCents": 12000,
+    "capCents": 12733,
+    "spentCents": 0,
+    "remainingCents": 12733,
+    "eventIds": [
+     "y2"
+    ],
+    "reasons": [
+     "Mondays run quiet"
+    ]
+   },
+   {
+    "date": "2026-12-08",
+    "baseCents": 935,
+    "eventCents": 0,
+    "capCents": 935,
+    "spentCents": 0,
+    "remainingCents": 935,
+    "eventIds": [],
+    "reasons": [
+     "Usually: Dining $8"
+    ]
+   },
+   {
+    "date": "2026-12-09",
+    "baseCents": 9929,
+    "eventCents": 0,
+    "capCents": 9929,
+    "spentCents": 0,
+    "remainingCents": 9929,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-10",
+    "baseCents": 5410,
+    "eventCents": 8000,
+    "capCents": 13410,
+    "spentCents": 0,
+    "remainingCents": 13410,
+    "eventIds": [
+     "00000000-0000-4000-e000-000000000003"
+    ],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-11",
+    "baseCents": 5410,
+    "eventCents": 0,
+    "capCents": 5410,
+    "spentCents": 0,
+    "remainingCents": 5410,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-12",
+    "baseCents": 7609,
+    "eventCents": 0,
+    "capCents": 7609,
+    "spentCents": 0,
+    "remainingCents": 7609,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-13",
+    "baseCents": 8218,
+    "eventCents": 8000,
+    "capCents": 16218,
+    "spentCents": 0,
+    "remainingCents": 16218,
+    "eventIds": [
+     "00000000-0000-4000-e000-000000000004"
+    ],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-14",
+    "baseCents": 2825,
+    "eventCents": 0,
+    "capCents": 2825,
+    "spentCents": 0,
+    "remainingCents": 2825,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-15",
+    "baseCents": 3603,
+    "eventCents": 0,
+    "capCents": 3603,
+    "spentCents": 0,
+    "remainingCents": 3603,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-16",
+    "baseCents": 3529,
+    "eventCents": 0,
+    "capCents": 3529,
+    "spentCents": 0,
+    "remainingCents": 3529,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-17",
+    "baseCents": 7470,
+    "eventCents": 0,
+    "capCents": 7470,
+    "spentCents": 0,
+    "remainingCents": 7470,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-18",
+    "baseCents": 3188,
+    "eventCents": 0,
+    "capCents": 3188,
+    "spentCents": 0,
+    "remainingCents": 3188,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-19",
+    "baseCents": 7609,
+    "eventCents": 0,
+    "capCents": 7609,
+    "spentCents": 0,
+    "remainingCents": 7609,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-20",
+    "baseCents": 3699,
+    "eventCents": 0,
+    "capCents": 3699,
+    "spentCents": 0,
+    "remainingCents": 3699,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-21",
+    "baseCents": 7344,
+    "eventCents": 0,
+    "capCents": 7344,
+    "spentCents": 0,
+    "remainingCents": 7344,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-22",
+    "baseCents": 3603,
+    "eventCents": 0,
+    "capCents": 3603,
+    "spentCents": 0,
+    "remainingCents": 3603,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-23",
+    "baseCents": 2559,
+    "eventCents": 0,
+    "capCents": 2559,
+    "spentCents": 0,
+    "remainingCents": 2559,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-24",
+    "baseCents": 2559,
+    "eventCents": 0,
+    "capCents": 2559,
+    "spentCents": 0,
+    "remainingCents": 2559,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-25",
+    "baseCents": 4697,
+    "eventCents": 60000,
+    "capCents": 64697,
+    "spentCents": 0,
+    "remainingCents": 64697,
+    "eventIds": [
+     "y5"
+    ],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-26",
+    "baseCents": 3600,
+    "eventCents": 0,
+    "capCents": 3600,
+    "spentCents": 0,
+    "remainingCents": 3600,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-27",
+    "baseCents": 1750,
+    "eventCents": 0,
+    "capCents": 1750,
+    "spentCents": 0,
+    "remainingCents": 1750,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-28",
+    "baseCents": 1336,
+    "eventCents": 0,
+    "capCents": 1336,
+    "spentCents": 0,
+    "remainingCents": 1336,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-29",
+    "baseCents": 3842,
+    "eventCents": 0,
+    "capCents": 3842,
+    "spentCents": 0,
+    "remainingCents": 3842,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-30",
+    "baseCents": 1669,
+    "eventCents": 0,
+    "capCents": 1669,
+    "spentCents": 0,
+    "remainingCents": 1669,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2026-12-31",
+    "baseCents": 1396,
+    "eventCents": 0,
+    "capCents": 1396,
+    "spentCents": 0,
+    "remainingCents": 1396,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-01",
+    "baseCents": 1508,
+    "eventCents": 0,
+    "capCents": 1508,
+    "spentCents": 0,
+    "remainingCents": 1508,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-02",
+    "baseCents": 5738,
+    "eventCents": 0,
+    "capCents": 5738,
+    "spentCents": 0,
+    "remainingCents": 5738,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-03",
+    "baseCents": 1750,
+    "eventCents": 0,
+    "capCents": 1750,
+    "spentCents": 0,
+    "remainingCents": 1750,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-04",
+    "baseCents": 1336,
+    "eventCents": 0,
+    "capCents": 1336,
+    "spentCents": 0,
+    "remainingCents": 1336,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-05",
+    "baseCents": 1704,
+    "eventCents": 0,
+    "capCents": 1704,
+    "spentCents": 0,
+    "remainingCents": 1704,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-06",
+    "baseCents": 7000,
+    "eventCents": 0,
+    "capCents": 7000,
+    "spentCents": 0,
+    "remainingCents": 7000,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Wednesdays",
+     "Groceries $65 · due, usually every 4 days"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-07",
+    "baseCents": 500,
+    "eventCents": 0,
+    "capCents": 500,
+    "spentCents": 0,
+    "remainingCents": 500,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Thursdays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-08",
+    "baseCents": 0,
+    "eventCents": 0,
+    "capCents": 0,
+    "spentCents": 0,
+    "remainingCents": 0,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only. Nothing routine today"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-09",
+    "baseCents": 400,
+    "eventCents": 0,
+    "capCents": 400,
+    "spentCents": 0,
+    "remainingCents": 400,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $4 · usual for Saturdays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-10",
+    "baseCents": 7000,
+    "eventCents": 0,
+    "capCents": 7000,
+    "spentCents": 0,
+    "remainingCents": 7000,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Sundays",
+     "Groceries $65 · due, usually every 4 days"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-11",
+    "baseCents": 600,
+    "eventCents": 0,
+    "capCents": 600,
+    "spentCents": 0,
+    "remainingCents": 600,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $6 · usual for Mondays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-12",
+    "baseCents": 0,
+    "eventCents": 120000,
+    "capCents": 120000,
+    "spentCents": 0,
+    "remainingCents": 120000,
+    "eventIds": [
+     "00000000-0000-4000-e000-000000000011"
+    ],
+    "reasons": [
+     "Lean: needs only. Nothing routine today"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-13",
+    "baseCents": 500,
+    "eventCents": 0,
+    "capCents": 500,
+    "spentCents": 0,
+    "remainingCents": 500,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Wednesdays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-14",
+    "baseCents": 7000,
+    "eventCents": 45000,
+    "capCents": 52000,
+    "spentCents": 0,
+    "remainingCents": 52000,
+    "eventIds": [
+     "y6"
+    ],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Thursdays",
+     "Groceries $65 · due, usually every 4 days"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-15",
+    "baseCents": 0,
+    "eventCents": 0,
+    "capCents": 0,
+    "spentCents": 0,
+    "remainingCents": 0,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only. Nothing routine today"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-16",
+    "baseCents": 400,
+    "eventCents": 0,
+    "capCents": 400,
+    "spentCents": 0,
+    "remainingCents": 400,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $4 · usual for Saturdays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-17",
+    "baseCents": 500,
+    "eventCents": 0,
+    "capCents": 500,
+    "spentCents": 0,
+    "remainingCents": 500,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $5 · usual for Sundays"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-18",
+    "baseCents": 7100,
+    "eventCents": 30000,
+    "capCents": 37100,
+    "spentCents": 0,
+    "remainingCents": 37100,
+    "eventIds": [
+     "00000000-0000-4000-e000-000000000007"
+    ],
+    "reasons": [
+     "Lean: needs only",
+     "Transport $6 · usual for Mondays",
+     "Groceries $65 · due, usually every 4 days"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-19",
+    "baseCents": 0,
+    "eventCents": 0,
+    "capCents": 0,
+    "spentCents": 0,
+    "remainingCents": 0,
+    "eventIds": [],
+    "reasons": [
+     "Lean: needs only. Nothing routine today"
+    ],
+    "lean": true,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-20",
+    "baseCents": 4400,
+    "eventCents": 0,
+    "capCents": 4400,
+    "spentCents": 0,
+    "remainingCents": 4400,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-21",
+    "baseCents": 4400,
+    "eventCents": 0,
+    "capCents": 4400,
+    "spentCents": 0,
+    "remainingCents": 4400,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-22",
+    "baseCents": 8076,
+    "eventCents": 4500,
+    "capCents": 12576,
+    "spentCents": 0,
+    "remainingCents": 12576,
+    "eventIds": [
+     "00000000-0000-4000-e000-000000000009"
+    ],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-23",
+    "baseCents": 6190,
+    "eventCents": 0,
+    "capCents": 6190,
+    "spentCents": 0,
+    "remainingCents": 6190,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-24",
+    "baseCents": 3008,
+    "eventCents": 0,
+    "capCents": 3008,
+    "spentCents": 0,
+    "remainingCents": 3008,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-25",
+    "baseCents": 2298,
+    "eventCents": 30000,
+    "capCents": 32298,
+    "spentCents": 0,
+    "remainingCents": 32298,
+    "eventIds": [
+     "00000000-0000-4000-e000-000000000010"
+    ],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-26",
+    "baseCents": 6606,
+    "eventCents": 0,
+    "capCents": 6606,
+    "spentCents": 0,
+    "remainingCents": 6606,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-27",
+    "baseCents": 2870,
+    "eventCents": 0,
+    "capCents": 2870,
+    "spentCents": 0,
+    "remainingCents": 2870,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-28",
+    "baseCents": 2400,
+    "eventCents": 0,
+    "capCents": 2400,
+    "spentCents": 0,
+    "remainingCents": 2400,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-29",
+    "baseCents": 2593,
+    "eventCents": 0,
+    "capCents": 2593,
+    "spentCents": 0,
+    "remainingCents": 2593,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-30",
+    "baseCents": 9865,
+    "eventCents": 0,
+    "capCents": 9865,
+    "spentCents": 0,
+    "remainingCents": 9865,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-01-31",
+    "baseCents": 3008,
+    "eventCents": 0,
+    "capCents": 3008,
+    "spentCents": 0,
+    "remainingCents": 3008,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-01",
+    "baseCents": 2298,
+    "eventCents": 0,
+    "capCents": 2298,
+    "spentCents": 0,
+    "remainingCents": 2298,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-02",
+    "baseCents": 2930,
+    "eventCents": 0,
+    "capCents": 2930,
+    "spentCents": 0,
+    "remainingCents": 2930,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-03",
+    "baseCents": 11928,
+    "eventCents": 0,
+    "capCents": 11928,
+    "spentCents": 0,
+    "remainingCents": 11928,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-04",
+    "baseCents": 6499,
+    "eventCents": 0,
+    "capCents": 6499,
+    "spentCents": 0,
+    "remainingCents": 6499,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-05",
+    "baseCents": 6499,
+    "eventCents": 0,
+    "capCents": 6499,
+    "spentCents": 0,
+    "remainingCents": 6499,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-06",
+    "baseCents": 9142,
+    "eventCents": 0,
+    "capCents": 9142,
+    "spentCents": 0,
+    "remainingCents": 9142,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-07",
+    "baseCents": 9873,
+    "eventCents": 0,
+    "capCents": 9873,
+    "spentCents": 0,
+    "remainingCents": 9873,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-08",
+    "baseCents": 3394,
+    "eventCents": 0,
+    "capCents": 3394,
+    "spentCents": 0,
+    "remainingCents": 3394,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-09",
+    "baseCents": 4328,
+    "eventCents": 0,
+    "capCents": 4328,
+    "spentCents": 0,
+    "remainingCents": 4328,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-10",
+    "baseCents": 4240,
+    "eventCents": 0,
+    "capCents": 4240,
+    "spentCents": 0,
+    "remainingCents": 4240,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-11",
+    "baseCents": 8974,
+    "eventCents": 0,
+    "capCents": 8974,
+    "spentCents": 0,
+    "remainingCents": 8974,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-12",
+    "baseCents": 3830,
+    "eventCents": 0,
+    "capCents": 3830,
+    "spentCents": 0,
+    "remainingCents": 3830,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-13",
+    "baseCents": 9142,
+    "eventCents": 0,
+    "capCents": 9142,
+    "spentCents": 0,
+    "remainingCents": 9142,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-14",
+    "baseCents": 4444,
+    "eventCents": 0,
+    "capCents": 4444,
+    "spentCents": 0,
+    "remainingCents": 4444,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-15",
+    "baseCents": 8823,
+    "eventCents": 0,
+    "capCents": 8823,
+    "spentCents": 0,
+    "remainingCents": 8823,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-16",
+    "baseCents": 4328,
+    "eventCents": 0,
+    "capCents": 4328,
+    "spentCents": 0,
+    "remainingCents": 4328,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-17",
+    "baseCents": 6891,
+    "eventCents": 0,
+    "capCents": 6891,
+    "spentCents": 0,
+    "remainingCents": 6891,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-18",
+    "baseCents": 6891,
+    "eventCents": 0,
+    "capCents": 6891,
+    "spentCents": 0,
+    "remainingCents": 6891,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-19",
+    "baseCents": 12648,
+    "eventCents": 0,
+    "capCents": 12648,
+    "spentCents": 0,
+    "remainingCents": 12648,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-20",
+    "baseCents": 9693,
+    "eventCents": 0,
+    "capCents": 9693,
+    "spentCents": 0,
+    "remainingCents": 9693,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-21",
+    "baseCents": 4712,
+    "eventCents": 0,
+    "capCents": 4712,
+    "spentCents": 0,
+    "remainingCents": 4712,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-22",
+    "baseCents": 3598,
+    "eventCents": 0,
+    "capCents": 3598,
+    "spentCents": 0,
+    "remainingCents": 3598,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-23",
+    "baseCents": 10346,
+    "eventCents": 0,
+    "capCents": 10346,
+    "spentCents": 0,
+    "remainingCents": 10346,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-24",
+    "baseCents": 4495,
+    "eventCents": 0,
+    "capCents": 4495,
+    "spentCents": 0,
+    "remainingCents": 4495,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-25",
+    "baseCents": 3759,
+    "eventCents": 0,
+    "capCents": 3759,
+    "spentCents": 0,
+    "remainingCents": 3759,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-26",
+    "baseCents": 4061,
+    "eventCents": 0,
+    "capCents": 4061,
+    "spentCents": 0,
+    "remainingCents": 4061,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-27",
+    "baseCents": 15450,
+    "eventCents": 0,
+    "capCents": 15450,
+    "spentCents": 0,
+    "remainingCents": 15450,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-02-28",
+    "baseCents": 4712,
+    "eventCents": 0,
+    "capCents": 4712,
+    "spentCents": 0,
+    "remainingCents": 4712,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-03-01",
+    "baseCents": 3598,
+    "eventCents": 0,
+    "capCents": 3598,
+    "spentCents": 0,
+    "remainingCents": 3598,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-03-02",
+    "baseCents": 4589,
+    "eventCents": 0,
+    "capCents": 4589,
+    "spentCents": 0,
+    "remainingCents": 4589,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-03-03",
+    "baseCents": 137552,
+    "eventCents": 0,
+    "capCents": 137552,
+    "spentCents": 0,
+    "remainingCents": 137552,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
+   },
+   {
+    "date": "2027-03-04",
+    "baseCents": 74947,
+    "eventCents": 0,
+    "capCents": 74947,
+    "spentCents": 0,
+    "remainingCents": 74947,
+    "eventIds": [],
+    "lean": false,
+    "estimate": true
    }
   ],
   "views": [

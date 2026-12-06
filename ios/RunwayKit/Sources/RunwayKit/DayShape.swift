@@ -364,3 +364,29 @@ public struct DayLimits: Sendable {
                          events: events, planned: planned, payPeriods: payPeriods)
     }
 }
+
+extension DayLimits {
+    /// One day in Today's strip: a firm limit this pay period, or a later estimate.
+    public struct CapDay: Sendable, Hashable {
+        public var cap: DayCap
+        public var estimate: Bool
+    }
+
+    /// dashboard.ts capDays: this pay period's firm days, then each later day's everyday limit plus what its
+    /// plans set aside (an estimate until that pay period starts).
+    public func capDays() -> [CapDay] {
+        let firm = plan.days.map { CapDay(cap: $0, estimate: false) }
+        let lastFirm = plan.days.last?.date ?? forecast90.startDate
+        let shown = events.filter { $0.duplicate == nil }
+        let later = forecast90.days.compactMap { d -> CapDay? in
+            guard d.date > lastFirm, let base = baselineByDay[d.date.iso] else { return nil }
+            let plans = shown.filter { $0.event.date == d.date && ($0.advice?.capCents ?? 0) > 0 }
+            let eventCents = plans.reduce(0) { $0 + ($1.advice?.capCents ?? 0) }
+            return CapDay(cap: DayCap(date: d.date, baseCents: base, eventCents: eventCents, capCents: base + eventCents, spentCents: 0,
+                                      remainingCents: base + eventCents, eventIds: plans.map(\.event.id), reasons: leanReasons[d.date.iso],
+                                      lean: leanDates.contains(d.date)),
+                          estimate: true)
+        }
+        return firm + later
+    }
+}

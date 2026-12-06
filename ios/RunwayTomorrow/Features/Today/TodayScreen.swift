@@ -21,6 +21,8 @@ struct TodayScreen: View {
     @State private var plan: DailyPlan?
     /// Your plans with their advice and answers (the website's dashboard events).
     @State private var plans: [EventView] = []
+    /// This pay period's days, then later days as estimates (the website's day-by-day strip).
+    @State private var capDays: [DayLimits.CapDay] = []
     @State private var openPlan: EventView?
     @State private var addingPlan = false
     @State private var forecast: Forecast?
@@ -83,10 +85,13 @@ struct TodayScreen: View {
                             WeekRecapCard(week: Streaks.weekRecap(engineInput, logs: logs), today: today, win: recapWin)
                         }
                         NoticedLine(items: noticed.prefix(4).filter { $0.id != recapWin?.id }) { showingNoticed = true }
-                        DayCapsStrip(days: plan.days, today: today, selected: Binding(get: { pickedDay ?? today }, set: { pickedDay = $0 }))
+                        DayCapsStrip(days: capDays.isEmpty ? plan.days.map { DayLimits.CapDay(cap: $0, estimate: false) } : capDays, today: today,
+                                     selected: Binding(get: { pickedDay ?? today }, set: { pickedDay = $0 }))
                         StreakRow(past: Array(run.results.suffix(7)), best: run.best)
-                        if let d = plan.days.first(where: { $0.date == (pickedDay ?? today) }) ?? plan.days.first {
-                            DayCard(cap: d, items: forecast?.days.first(where: { $0.date == d.date })?.items ?? [], today: today,
+                        if let picked = capDays.first(where: { $0.cap.date == (pickedDay ?? today) })
+                            ?? plan.days.first.map({ DayLimits.CapDay(cap: $0, estimate: false) }) {
+                            let d = picked.cap
+                            DayCard(cap: d, estimate: picked.estimate, items: forecast?.days.first(where: { $0.date == d.date })?.items ?? [], today: today,
                                     plans: plans.filter { $0.event.date == d.date && !$0.isFree }, openPlan: { openPlan = $0 }) { it in
                                 removingMove = transfers.first { $0.id == it.sourceId }
                             }
@@ -154,6 +159,7 @@ struct TodayScreen: View {
             self.forecast = limits.forecast90
             plan = limits.plan
             plans = limits.events.filter { $0.duplicate == nil }
+            capDays = limits.capDays()
         }
         if let plan { logToday(plan) }
     }
@@ -337,20 +343,31 @@ private struct PeriodCard: View {
     }
 }
 
-/// Each day's limit until payday, today first.
+/// Each day's limit, today first: this pay period's firm limits, then later days as faded estimates
+/// (the website's DailyCaps), 7, 30 or 90 days at a time.
 private struct DayCapsStrip: View {
-    let days: [DayCap]
+    let days: [DayLimits.CapDay]
     let today: Day
     @Binding var selected: Day
+    @AppStorage("rt.capSpan") private var span = "7"
+
+    private var shown: ArraySlice<DayLimits.CapDay> { days.prefix(Int(span) ?? 7) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            SectionTitle(text: "Day by day")
+            HStack {
+                SectionTitle(text: "Day by day")
+                if days.count > 7 {
+                    PillSwitch(options: [PillOption(value: "7", label: "7d"), PillOption(value: "30", label: "30d"), PillOption(value: "90", label: "90d")],
+                               selection: $span)
+                        .fixedSize()
+                }
+            }
             ScrollView(.horizontal) {
-                HStack(spacing: 10) {
-                    ForEach(days, id: \.date) { day in
+                LazyHStack(spacing: 10) {
+                    ForEach(shown, id: \.cap.date) { day in
                         Button {
-                            withAnimation(.snappy) { selected = day.date }
+                            withAnimation(.snappy) { selected = day.cap.date }
                         } label: { tile(day) }
                         .buttonStyle(.plain)
                     }
@@ -358,11 +375,24 @@ private struct DayCapsStrip: View {
                 .padding(.vertical, 2)
             }
             .scrollIndicators(.hidden)
+            .onChange(of: span) {
+                if !shown.contains(where: { $0.cap.date == selected }) { selected = today }
+            }
+            if shown.contains(where: \.estimate) {
+                HStack(spacing: 12) {
+                    Text("Faded days are estimates until their pay period starts.")
+                    Spacer(minLength: 0)
+                }
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            }
         }
     }
 
-    private func tile(_ d: DayCap) -> some View {
+    private func tile(_ day: DayLimits.CapDay) -> some View {
+        let d = day.cap
         let isToday = d.date == today
+        let isSelected = d.date == selected
         return VStack(spacing: 6) {
             Text(isToday ? "Today" : d.date.date().formatted(.dateTime.weekday(.abbreviated)))
                 .font(.caption.weight(.semibold))
@@ -374,28 +404,31 @@ private struct DayCapsStrip: View {
             Text(d.date.short)
                 .font(.caption2)
                 .foregroundStyle(isToday ? Theme.onBrand.opacity(0.75) : .secondary)
-            if d.eventCents > 0 {
-                Image(systemName: "calendar.badge.clock")
-                    .font(.caption2)
-                    .foregroundStyle(isToday ? Theme.onBrand : Theme.brand)
+            HStack(spacing: 4) {
+                if d.eventCents > 0 { Circle().fill(isToday ? Theme.onBrand : Theme.info).frame(width: 6, height: 6) }
+                if d.lean == true { Circle().fill(Theme.warn).frame(width: 6, height: 6) }
             }
+            .frame(height: 6)
         }
         .frame(width: 76)
         .padding(.vertical, 12)
         .background(isToday ? AnyShapeStyle(Theme.brand.gradient) : AnyShapeStyle(Theme.surface), in: .rect(cornerRadius: 18, style: .continuous))
         .overlay {
-            if d.date == selected {
+            if isSelected {
                 RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(isToday ? Theme.onBrand.opacity(0.6) : Theme.brand, lineWidth: 2)
             }
         }
+        .opacity(day.estimate && !isSelected ? 0.55 : 1)
         .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(d.date == selected ? .isSelected : [])
+        .accessibilityLabel(Text("\(d.date.short), \(Format.dollars(d.capCents))\(day.estimate ? ", estimate" : "")\(d.eventCents > 0 ? ", has plans" : "")\(d.lean == true ? ", needs only" : "")"))
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }
 
 /// The picked day, as on the website's day card: what's left (or to spend) that day, why, and what moves money then.
 private struct DayCard: View {
     let cap: DayCap
+    var estimate = false
     let items: [ForecastItem]
     let today: Day
     /// That day's plans, each opening its own pop-up.
@@ -417,6 +450,11 @@ private struct DayCard: View {
                     .contentTransition(.numericText())
                 Text(cap.date == today || cap.spentCents > 0 ? "left" : "to spend")
                     .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+            if estimate {
+                Label("An estimate: it firms up when this pay period starts.", systemImage: "sparkles")
+                    .font(.footnote)
                     .foregroundStyle(.secondary)
             }
             ForEach(cap.reasons ?? [], id: \.self) { r in

@@ -517,3 +517,24 @@ export function pickQuestion(issues: ForecastIssue[], events: EventView[], today
   }
   return null;
 }
+
+/**
+ * Today's daily limits, as far ahead as the forecast goes: this pay period's are firm; after payday
+ * they're a first look (estimate) from the same engine: what that period frees up, shaped by your
+ * habits (or lean, with needs only), plus any plan's set-aside that day.
+ */
+export function capDays(m: Pick<DashboardModel, "plan" | "forecast90" | "baselineByDay" | "allEvents" | "leanReasons" | "leanDates">, today: ISODate) {
+  const firm = m.plan.days;
+  const lastFirm = firm[firm.length - 1]?.date ?? today;
+  const later = m.forecast90.days
+    .filter((d) => d.date > lastFirm && m.baselineByDay[d.date] != null)
+    .map((d) => {
+      const plans = m.allEvents.filter((v) => v.event.date === d.date && (v.advice?.capCents ?? 0) > 0);
+      const eventCents = plans.reduce((t, v) => t + (v.advice?.capCents ?? 0), 0);
+      const base = m.baselineByDay[d.date]!;
+      return { date: d.date, baseCents: base, eventCents, capCents: base + eventCents, spentCents: 0, remainingCents: base + eventCents, eventIds: plans.map((v) => v.event.id), reasons: m.leanReasons[d.date], lean: m.leanDates.includes(d.date), estimate: true };
+    });
+  const days: Array<(typeof firm)[number] & { estimate?: boolean }> = [...firm, ...later];
+  return days;
+}
+

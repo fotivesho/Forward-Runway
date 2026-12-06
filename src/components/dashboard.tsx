@@ -20,7 +20,7 @@ import { addDays, dayOfWeek, diffDays, formatShort, formatWeekday, type ISODate 
 import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
 import { predict, spendModel } from "@/lib/view/patterns";
 import { everydayCash } from "@/lib/engine";
-import { buildDashboard } from "@/lib/view/dashboard";
+import { buildDashboard, capDays } from "@/lib/view/dashboard";
 import { EventCard, QuestionCard, QuickLog } from "./advisor";
 import { CountUpMoney, Money } from "./privacy";
 import { Card, EmptyState, StatusPill } from "./ui";
@@ -245,19 +245,7 @@ function PlanCheckins({ items }: { items: ReturnType<typeof buildDashboard>["che
 
 /** The week's daily limits: the selected day is unmistakable, the amounts scan at a glance. */
 function DailyCaps({ m, today, past = [], best = 0 }: { m: ReturnType<typeof buildDashboard>; today: ISODate; past?: DayResult[]; best?: number }) {
-  // This pay period's limits are firm; after payday they're a first look (~) from the same
-  // engine: what that period frees up, shaped by your habits (or lean, with needs only).
-  const firm = m.plan.days;
-  const lastFirm = firm[firm.length - 1]?.date ?? today;
-  const later = m.forecast90.days
-    .filter((d) => d.date > lastFirm && m.baselineByDay[d.date] != null)
-    .map((d) => {
-      const plans = m.allEvents.filter((v) => v.event.date === d.date && (v.advice?.capCents ?? 0) > 0);
-      const eventCents = plans.reduce((t, v) => t + (v.advice?.capCents ?? 0), 0);
-      const base = m.baselineByDay[d.date]!;
-      return { date: d.date, baseCents: base, eventCents, capCents: base + eventCents, spentCents: 0, remainingCents: base + eventCents, eventIds: plans.map((v) => v.event.id), reasons: m.leanReasons[d.date], lean: m.leanDates.includes(d.date), estimate: true };
-    });
-  const days: Array<(typeof firm)[number] & { estimate?: boolean }> = [...firm, ...later];
+  const days = capDays(m, today);
   const [span, setSpan] = useState<7 | 30 | 90>(7);
   const [selected, setSelected] = useState<ISODate | null>(days[0]?.date ?? null);
   const visible = days.slice(0, span);

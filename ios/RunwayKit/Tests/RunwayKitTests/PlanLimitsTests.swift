@@ -28,7 +28,18 @@ struct PlanLimitsTests {
         let baselineByDay: [String: Cents]
         let leanDates: [Day]
         let payPeriods: [DayLimits.PayPeriodFree]
+        let capDays: [CapDayRow]
         let views: [View]
+    }
+
+    struct CapDayRow: Decodable {
+        let cap: DayCap
+        let estimate: Bool
+        init(from decoder: Decoder) throws {
+            cap = try DayCap(from: decoder)
+            enum K: String, CodingKey { case estimate }
+            estimate = try decoder.container(keyedBy: K.self).decodeIfPresent(Bool.self, forKey: .estimate) ?? false
+        }
     }
 
     @Test("Plans in daily limits match the website")
@@ -44,6 +55,13 @@ struct PlanLimitsTests {
             #expect(mine.baselineByDay == c.baselineByDay, "\(c.name) baseline")
             #expect(mine.leanDates == Set(c.leanDates), "\(c.name) lean dates")
             #expect(mine.payPeriods == c.payPeriods, "\(c.name) pay periods")
+            let caps = mine.capDays()
+            #expect(caps.count == c.capDays.count, "\(c.name) cap days")
+            for (a, b) in zip(caps, c.capDays) {
+                var want = b.cap
+                if b.estimate { want.lean = want.lean ?? false }
+                #expect(a.cap == want && a.estimate == b.estimate, "\(c.name) cap day \(b.cap.date)")
+            }
             #expect(mine.events.count == c.views.count, "\(c.name) views")
             for w in c.views {
                 guard let v = mine.events.first(where: { $0.id == w.id }) else { Issue.record("\(c.name) missing \(w.id)"); continue }

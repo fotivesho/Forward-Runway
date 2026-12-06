@@ -33,7 +33,7 @@ import { cleanName } from "../view/recurring";
 import { categoryItems, spendingReport } from "../view/budget";
 import { categoryRows, periodFrac } from "../view/category-history";
 import { shortfallWays } from "../view/shortfall";
-import { buildDashboard, pickQuestion } from "../view/dashboard";
+import { buildDashboard, capDays, pickQuestion } from "../view/dashboard";
 import { dayShape, leanDays } from "../view/day-shape";
 import { limitLogs, streakOf, weekRecapOf } from "../view/streak";
 import { noticed } from "../view/noticed";
@@ -766,6 +766,7 @@ describe("iOS golden fixtures", () => {
         baselineByDay: m.baselineByDay,
         leanDates: m.leanDates,
         payPeriods: m.payPeriods,
+        capDays: capDays(m, today),
         views: [...m.allEvents, ...m.duplicates].map((v) => ({ id: v.event.id, duplicate: !!v.duplicate, advice: v.advice ?? null, check: v.check ?? null, checkDebit: v.checkDebit ?? null, checkCredit: v.checkCredit ?? null, creditCardId: v.creditCardId ?? null })),
       };
     }));
