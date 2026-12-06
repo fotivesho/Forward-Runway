@@ -70,6 +70,7 @@ struct PlanCalendarView: View {
             monthGrid
             if let selected { dayPanel(selected) }
             list
+            SomedayCard(state: state)
             if !state.duplicates.isEmpty { duplicates }
             PlanResultsCard(state: state)
         }
@@ -386,5 +387,188 @@ struct PlanResultsCard: View {
             }
         }
         .padding(14)
+    }
+}
+
+
+// MARK: Someday
+
+/// Things you want with a price and no date (someday.tsx): each shows the first day it fits, checked the same
+/// way as a plan, and one tap makes it a plan on that day.
+struct SomedayCard: View {
+    let state: PlanState
+    @State private var open: SomedayItem?
+    @State private var adding = false
+
+    static func when(_ d: Day?, today: Day) -> String {
+        guard let d else { return "Not in the next 3 months" }
+        return d == today ? "Fits now" : "Fits \(d.short)"
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionTitle(text: "Someday")
+            SurfaceCard {
+                ForEach(state.someday) { it in
+                    Button { open = it } label: { row(it) }
+                        .buttonStyle(.plain)
+                    RowDivider()
+                }
+                Button { adding = true } label: {
+                    HStack(spacing: 12) {
+                        Image(systemName: "plus")
+                            .font(.system(size: 16, weight: .bold))
+                            .foregroundStyle(Theme.brand)
+                            .frame(width: 38, height: 38)
+                            .background(Theme.brand.opacity(0.15), in: .rect(cornerRadius: 12, style: .continuous))
+                        Text("Something you want")
+                            .font(.body.weight(.semibold))
+                            .foregroundStyle(Theme.brand)
+                        Spacer()
+                    }
+                    .padding(14)
+                    .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+            }
+            Text("Things you want with a price and no date. We check when each one fits, the same way as a plan.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .padding(.horizontal, 4)
+        }
+        .sheet(item: $open) { it in SomedaySheet(item: it, fits: state.somedayFits[it.id], today: state.today) }
+        .sheet(isPresented: $adding) { AddSomedaySheet() }
+    }
+
+    private func row(_ it: SomedayItem) -> some View {
+        let fit = state.somedayFits[it.id]
+        return HStack(spacing: 12) {
+            Glyph(style: CategoryStyle.of(it.category) ?? CategoryStyle.plan)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(it.title)
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(.primary)
+                    .lineLimit(1)
+                Label(Self.when(fit, today: state.today), systemImage: fit == nil ? "hourglass" : "checkmark.circle.fill")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(fit == nil ? AnyShapeStyle(.secondary) : AnyShapeStyle(Theme.brand))
+            }
+            Spacer(minLength: 8)
+            Text(Format.dollars(it.cents))
+                .font(.body.weight(.semibold))
+                .monospacedDigit()
+            Image(systemName: "chevron.right")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.tertiary)
+        }
+        .padding(14)
+        .contentShape(.rect)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// One wish: its price, when it fits, and "Plan it" on that day.
+struct SomedaySheet: View {
+    let item: SomedayItem
+    let fits: Day?
+    let today: Day
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        VStack(spacing: 18) {
+            Glyph(style: CategoryStyle.of(item.category) ?? CategoryStyle.plan, size: 52)
+                .padding(.top, 28)
+            VStack(spacing: 6) {
+                Text(item.title)
+                    .font(.title3.weight(.bold))
+                    .foregroundStyle(Theme.display)
+                    .multilineTextAlignment(.center)
+                Text(SomedayCard.when(fits, today: today))
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(fits == nil ? AnyShapeStyle(.secondary) : AnyShapeStyle(Theme.brand))
+            }
+            Text(Format.dollars(item.cents))
+                .font(.system(size: 48, weight: .bold, design: .serif))
+                .monospacedDigit()
+                .foregroundStyle(Theme.display)
+            if fits == nil {
+                Text("It doesn't fit in the next 3 months without going under your floor. We'll keep checking.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+            }
+            Spacer(minLength: 0)
+            VStack(spacing: 10) {
+                if let fits {
+                    Button {
+                        PlanStore.planSomeday(item.id, on: fits)
+                        dismiss()
+                    } label: {
+                        Text("Plan it \(fits == today ? "today" : fits.short)")
+                            .font(.headline)
+                            .frame(maxWidth: .infinity, minHeight: 34)
+                    }
+                    .buttonStyle(.glassProminent)
+                    .tint(Theme.brand)
+                }
+                Button(role: .destructive) {
+                    PlanStore.removeSomeday(item.id)
+                    dismiss()
+                } label: {
+                    Text("Remove").font(.subheadline.weight(.semibold))
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(.secondary)
+                .padding(.vertical, 6)
+            }
+        }
+        .padding(.horizontal, 24)
+        .padding(.bottom, 16)
+        .presentationDetents([.height(fits == nil ? 440 : 420)])
+        .presentationBackground(Theme.background)
+    }
+}
+
+/// Add a wish: what it is and its price.
+struct AddSomedaySheet: View {
+    @State private var title = ""
+    @State private var amount: Decimal = 0
+    @Environment(\.dismiss) private var dismiss
+
+    private var cents: Cents { amount.cents }
+    private var ready: Bool { !title.trimmingCharacters(in: .whitespaces).isEmpty && cents > 0 }
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 20) {
+                AmountField(caption: "Price", amount: $amount, autofocus: true)
+                TextField("What is it?", text: $title, prompt: Text("New couch, AirPods, a ski weekend…").foregroundStyle(.tertiary))
+                    .font(.body.weight(.semibold))
+                    .padding(14)
+                    .background(Theme.surface, in: .rect(cornerRadius: 16, style: .continuous))
+                    .submitLabel(.done)
+                Text("No date needed: we'll show the first day it fits.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                Spacer()
+            }
+            .padding(20)
+            .background(Theme.background.ignoresSafeArea())
+            .navigationTitle("Someday")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel", systemImage: "xmark") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Add", systemImage: "checkmark") {
+                        PlanStore.addSomeday(title: title, cents: cents)
+                        dismiss()
+                    }
+                    .disabled(!ready)
+                }
+            }
+        }
+        .presentationDetents([.medium])
     }
 }

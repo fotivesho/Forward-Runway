@@ -5552,6 +5552,197 @@
     "estimate": true
    }
   ],
+  "nextPayday": "2026-12-09",
+  "planned": [
+   {
+    "id": "00000000-0000-4000-e000-000000000001",
+    "title": "Dinner with Sam",
+    "date": "2026-12-06",
+    "estimateCents": 7000,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000002",
+    "title": "Team sync",
+    "date": "2026-12-07",
+    "estimateCents": 0,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000003",
+    "title": "Bridal shower for Priya",
+    "date": "2026-12-10",
+    "estimateCents": 8000,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000004",
+    "title": "Concert: The Midnight Owls",
+    "date": "2026-12-13",
+    "estimateCents": 8000,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000006",
+    "title": "Cake tasting",
+    "date": "2026-12-16",
+    "estimateCents": 0,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000008",
+    "title": "Pottery workshop",
+    "date": "2026-12-21",
+    "estimateCents": 0,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": true
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000011",
+    "title": "Flights to Mia's wedding",
+    "date": "2027-01-12",
+    "estimateCents": 120000,
+    "estimateConfirmed": true,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000007",
+    "title": "Weekend trip to the lake",
+    "date": "2027-01-18",
+    "estimateCents": 30000,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000009",
+    "title": "Birthday dinner for Maya",
+    "date": "2027-01-22",
+    "estimateCents": 4500,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000010",
+    "title": "Weekend getaway to the coast",
+    "date": "2027-01-25",
+    "estimateCents": 30000,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   }
+  ],
+  "someday": {
+   "items": [
+    {
+     "id": "demo-1",
+     "title": "AirPods",
+     "cents": 17900,
+     "category": "Shopping"
+    },
+    {
+     "id": "demo-2",
+     "title": "New couch",
+     "cents": 120000,
+     "category": "Home"
+    },
+    {
+     "id": "demo-3",
+     "title": "Ski weekend",
+     "cents": 80000,
+     "category": "Travel"
+    },
+    {
+     "id": "x1",
+     "title": "Book",
+     "cents": 2000,
+     "category": null
+    },
+    {
+     "id": "x2",
+     "title": "Laptop",
+     "cents": 250000,
+     "category": "Shopping"
+    }
+   ],
+   "paydays": [
+    "2026-12-05",
+    "2026-12-09",
+    "2026-12-23",
+    "2027-01-06",
+    "2027-01-20",
+    "2027-02-03",
+    "2027-02-17",
+    "2027-03-03"
+   ],
+   "fits": {
+    "demo-1": "2026-12-05",
+    "demo-2": "2026-12-23",
+    "demo-3": "2026-12-09",
+    "x1": "2026-12-05",
+    "x2": null
+   },
+   "sorted": [
+    "x1",
+    "demo-1",
+    "demo-3",
+    "demo-2",
+    "x2"
+   ]
+  },
   "views": [
    {
     "id": "00000000-0000-4000-e000-000000000001",
@@ -13693,6 +13884,301 @@
     "estimate": true
    }
   ],
+  "nextPayday": "2026-12-09",
+  "planned": [
+   {
+    "id": "y8",
+    "title": "Lunch with Jo",
+    "date": "2026-12-05",
+    "estimateCents": 2500,
+    "estimateConfirmed": true,
+    "userCapCents": null,
+    "decision": "proceed",
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "y1",
+    "title": "Dinner w/ Sam 7pm",
+    "date": "2026-12-06",
+    "estimateCents": 7000,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": "00000000-0000-4000-e000-000000000001",
+    "needsEstimate": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000001",
+    "title": "Dinner with Sam",
+    "date": "2026-12-06",
+    "estimateCents": 7000,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "y2",
+    "title": "Concert: The Midnight Owls",
+    "date": "2026-12-07",
+    "estimateCents": 8000,
+    "estimateConfirmed": false,
+    "userCapCents": 12000,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": "00000000-0000-4000-8000-000000000004",
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000002",
+    "title": "Team sync",
+    "date": "2026-12-07",
+    "estimateCents": 0,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "y7",
+    "title": "Board meeting",
+    "date": "2026-12-08",
+    "estimateCents": 0,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "y3",
+    "title": "Brunch for 4",
+    "date": "2026-12-09",
+    "estimateCents": 16500,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": "skip",
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000003",
+    "title": "Bridal shower for Priya",
+    "date": "2026-12-10",
+    "estimateCents": 8000,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000004",
+    "title": "Concert: The Midnight Owls",
+    "date": "2026-12-13",
+    "estimateCents": 8000,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "y4",
+    "title": "Weekend trip to the lake",
+    "date": "2026-12-13",
+    "estimateCents": 30000,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": "postpone",
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000006",
+    "title": "Cake tasting",
+    "date": "2026-12-16",
+    "estimateCents": 0,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000008",
+    "title": "Pottery workshop",
+    "date": "2026-12-21",
+    "estimateCents": 0,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": true
+   },
+   {
+    "id": "y5",
+    "title": "Flights to Mia's wedding",
+    "date": "2026-12-25",
+    "estimateCents": 60000,
+    "estimateConfirmed": true,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000011",
+    "title": "Flights to Mia's wedding",
+    "date": "2027-01-12",
+    "estimateCents": 120000,
+    "estimateConfirmed": true,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "y6",
+    "title": "Hotel 3 nights in Denver",
+    "date": "2027-01-14",
+    "estimateCents": 45000,
+    "estimateConfirmed": true,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000007",
+    "title": "Weekend trip to the lake",
+    "date": "2027-01-18",
+    "estimateCents": 30000,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000009",
+    "title": "Birthday dinner for Maya",
+    "date": "2027-01-22",
+    "estimateCents": 4500,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000010",
+    "title": "Weekend getaway to the coast",
+    "date": "2027-01-25",
+    "estimateCents": 30000,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   }
+  ],
+  "someday": {
+   "items": [
+    {
+     "id": "demo-1",
+     "title": "AirPods",
+     "cents": 17900,
+     "category": "Shopping"
+    },
+    {
+     "id": "demo-2",
+     "title": "New couch",
+     "cents": 120000,
+     "category": "Home"
+    },
+    {
+     "id": "demo-3",
+     "title": "Ski weekend",
+     "cents": 80000,
+     "category": "Travel"
+    },
+    {
+     "id": "x1",
+     "title": "Book",
+     "cents": 2000,
+     "category": null
+    },
+    {
+     "id": "x2",
+     "title": "Laptop",
+     "cents": 250000,
+     "category": "Shopping"
+    }
+   ],
+   "paydays": [
+    "2026-12-05",
+    "2026-12-09",
+    "2026-12-23",
+    "2027-01-06",
+    "2027-01-20",
+    "2027-02-03",
+    "2027-02-17",
+    "2027-03-03"
+   ],
+   "fits": {
+    "demo-1": "2026-12-05",
+    "demo-2": "2027-02-03",
+    "demo-3": "2026-12-09",
+    "x1": "2026-12-05",
+    "x2": null
+   },
+   "sorted": [
+    "x1",
+    "demo-1",
+    "demo-3",
+    "demo-2",
+    "x2"
+   ]
+  },
   "views": [
    {
     "id": "y8",
@@ -23870,6 +24356,301 @@
     "estimate": true
    }
   ],
+  "nextPayday": "2026-12-09",
+  "planned": [
+   {
+    "id": "y8",
+    "title": "Lunch with Jo",
+    "date": "2026-12-05",
+    "estimateCents": 2500,
+    "estimateConfirmed": true,
+    "userCapCents": null,
+    "decision": "proceed",
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "y1",
+    "title": "Dinner w/ Sam 7pm",
+    "date": "2026-12-06",
+    "estimateCents": 7000,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": "00000000-0000-4000-e000-000000000001",
+    "needsEstimate": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000001",
+    "title": "Dinner with Sam",
+    "date": "2026-12-06",
+    "estimateCents": 7000,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "y2",
+    "title": "Concert: The Midnight Owls",
+    "date": "2026-12-07",
+    "estimateCents": 8000,
+    "estimateConfirmed": false,
+    "userCapCents": 12000,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": "00000000-0000-4000-8000-000000000004",
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000002",
+    "title": "Team sync",
+    "date": "2026-12-07",
+    "estimateCents": 0,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "y7",
+    "title": "Board meeting",
+    "date": "2026-12-08",
+    "estimateCents": 0,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "y3",
+    "title": "Brunch for 4",
+    "date": "2026-12-09",
+    "estimateCents": 16500,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": "skip",
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000003",
+    "title": "Bridal shower for Priya",
+    "date": "2026-12-10",
+    "estimateCents": 8000,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000004",
+    "title": "Concert: The Midnight Owls",
+    "date": "2026-12-13",
+    "estimateCents": 8000,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "y4",
+    "title": "Weekend trip to the lake",
+    "date": "2026-12-13",
+    "estimateCents": 30000,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": "postpone",
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000006",
+    "title": "Cake tasting",
+    "date": "2026-12-16",
+    "estimateCents": 0,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000008",
+    "title": "Pottery workshop",
+    "date": "2026-12-21",
+    "estimateCents": 0,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": true
+   },
+   {
+    "id": "y5",
+    "title": "Flights to Mia's wedding",
+    "date": "2026-12-25",
+    "estimateCents": 60000,
+    "estimateConfirmed": true,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000011",
+    "title": "Flights to Mia's wedding",
+    "date": "2027-01-12",
+    "estimateCents": 120000,
+    "estimateConfirmed": true,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "y6",
+    "title": "Hotel 3 nights in Denver",
+    "date": "2027-01-14",
+    "estimateCents": 45000,
+    "estimateConfirmed": true,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000007",
+    "title": "Weekend trip to the lake",
+    "date": "2027-01-18",
+    "estimateCents": 30000,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000009",
+    "title": "Birthday dinner for Maya",
+    "date": "2027-01-22",
+    "estimateCents": 4500,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000010",
+    "title": "Weekend getaway to the coast",
+    "date": "2027-01-25",
+    "estimateCents": 30000,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   }
+  ],
+  "someday": {
+   "items": [
+    {
+     "id": "demo-1",
+     "title": "AirPods",
+     "cents": 17900,
+     "category": "Shopping"
+    },
+    {
+     "id": "demo-2",
+     "title": "New couch",
+     "cents": 120000,
+     "category": "Home"
+    },
+    {
+     "id": "demo-3",
+     "title": "Ski weekend",
+     "cents": 80000,
+     "category": "Travel"
+    },
+    {
+     "id": "x1",
+     "title": "Book",
+     "cents": 2000,
+     "category": null
+    },
+    {
+     "id": "x2",
+     "title": "Laptop",
+     "cents": 250000,
+     "category": "Shopping"
+    }
+   ],
+   "paydays": [
+    "2026-12-05",
+    "2026-12-09",
+    "2026-12-23",
+    "2027-01-06",
+    "2027-01-20",
+    "2027-02-03",
+    "2027-02-17",
+    "2027-03-03"
+   ],
+   "fits": {
+    "demo-1": null,
+    "demo-2": null,
+    "demo-3": null,
+    "x1": null,
+    "x2": null
+   },
+   "sorted": [
+    "x1",
+    "demo-1",
+    "demo-3",
+    "demo-2",
+    "x2"
+   ]
+  },
   "views": [
    {
     "id": "y8",
@@ -34832,6 +35613,301 @@
     "estimate": true
    }
   ],
+  "nextPayday": "2026-12-09",
+  "planned": [
+   {
+    "id": "y8",
+    "title": "Lunch with Jo",
+    "date": "2026-12-05",
+    "estimateCents": 2500,
+    "estimateConfirmed": true,
+    "userCapCents": null,
+    "decision": "proceed",
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "y1",
+    "title": "Dinner w/ Sam 7pm",
+    "date": "2026-12-06",
+    "estimateCents": 7000,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": "00000000-0000-4000-e000-000000000001",
+    "needsEstimate": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000001",
+    "title": "Dinner with Sam",
+    "date": "2026-12-06",
+    "estimateCents": 7000,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "y2",
+    "title": "Concert: The Midnight Owls",
+    "date": "2026-12-07",
+    "estimateCents": 8000,
+    "estimateConfirmed": false,
+    "userCapCents": 12000,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": "00000000-0000-4000-8000-000000000004",
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000002",
+    "title": "Team sync",
+    "date": "2026-12-07",
+    "estimateCents": 0,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "y7",
+    "title": "Board meeting",
+    "date": "2026-12-08",
+    "estimateCents": 0,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "y3",
+    "title": "Brunch for 4",
+    "date": "2026-12-09",
+    "estimateCents": 16500,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": "skip",
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000003",
+    "title": "Bridal shower for Priya",
+    "date": "2026-12-10",
+    "estimateCents": 8000,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000004",
+    "title": "Concert: The Midnight Owls",
+    "date": "2026-12-13",
+    "estimateCents": 8000,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "y4",
+    "title": "Weekend trip to the lake",
+    "date": "2026-12-13",
+    "estimateCents": 30000,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": "postpone",
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000006",
+    "title": "Cake tasting",
+    "date": "2026-12-16",
+    "estimateCents": 0,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000008",
+    "title": "Pottery workshop",
+    "date": "2026-12-21",
+    "estimateCents": 0,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": true
+   },
+   {
+    "id": "y5",
+    "title": "Flights to Mia's wedding",
+    "date": "2026-12-25",
+    "estimateCents": 60000,
+    "estimateConfirmed": true,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000011",
+    "title": "Flights to Mia's wedding",
+    "date": "2027-01-12",
+    "estimateCents": 120000,
+    "estimateConfirmed": true,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "y6",
+    "title": "Hotel 3 nights in Denver",
+    "date": "2027-01-14",
+    "estimateCents": 45000,
+    "estimateConfirmed": true,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000007",
+    "title": "Weekend trip to the lake",
+    "date": "2027-01-18",
+    "estimateCents": 30000,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000009",
+    "title": "Birthday dinner for Maya",
+    "date": "2027-01-22",
+    "estimateCents": 4500,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000010",
+    "title": "Weekend getaway to the coast",
+    "date": "2027-01-25",
+    "estimateCents": 30000,
+    "estimateConfirmed": false,
+    "userCapCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "needsEstimate": false
+   }
+  ],
+  "someday": {
+   "items": [
+    {
+     "id": "demo-1",
+     "title": "AirPods",
+     "cents": 17900,
+     "category": "Shopping"
+    },
+    {
+     "id": "demo-2",
+     "title": "New couch",
+     "cents": 120000,
+     "category": "Home"
+    },
+    {
+     "id": "demo-3",
+     "title": "Ski weekend",
+     "cents": 80000,
+     "category": "Travel"
+    },
+    {
+     "id": "x1",
+     "title": "Book",
+     "cents": 2000,
+     "category": null
+    },
+    {
+     "id": "x2",
+     "title": "Laptop",
+     "cents": 250000,
+     "category": "Shopping"
+    }
+   ],
+   "paydays": [
+    "2026-12-05",
+    "2026-12-09",
+    "2026-12-23",
+    "2027-01-06",
+    "2027-01-20",
+    "2027-02-03",
+    "2027-02-17",
+    "2027-03-03"
+   ],
+   "fits": {
+    "demo-1": "2026-12-05",
+    "demo-2": "2027-02-03",
+    "demo-3": "2026-12-09",
+    "x1": "2026-12-05",
+    "x2": null
+   },
+   "sorted": [
+    "x1",
+    "demo-1",
+    "demo-3",
+    "demo-2",
+    "x2"
+   ]
+  },
   "views": [
    {
     "id": "y8",

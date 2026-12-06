@@ -29,7 +29,17 @@ struct PlanLimitsTests {
         let leanDates: [Day]
         let payPeriods: [DayLimits.PayPeriodFree]
         let capDays: [CapDayRow]
+        let nextPayday: Day?
+        let planned: [PlannedEvent]
+        let someday: SomedayCase
         let views: [View]
+    }
+
+    struct SomedayCase: Decodable {
+        let items: [SomedayItem]
+        let paydays: [Day]
+        let fits: [String: Day?]
+        let sorted: [String]
     }
 
     struct CapDayRow: Decodable {
@@ -55,6 +65,12 @@ struct PlanLimitsTests {
             #expect(mine.baselineByDay == c.baselineByDay, "\(c.name) baseline")
             #expect(mine.leanDates == Set(c.leanDates), "\(c.name) lean dates")
             #expect(mine.payPeriods == c.payPeriods, "\(c.name) pay periods")
+            #expect(mine.planned == c.planned, "\(c.name) planned")
+            let ctx = AffordContext(input: c.input.withPlans(c.events), events: mine.planned, calendarIncomplete: c.calendarIncomplete, nextPayday: c.nextPayday)
+            let fits = Someday.fits(ctx, c.someday.items, paydays: mine.payPeriods.map(\.start), today: c.input.today)
+            #expect(c.someday.paydays == mine.payPeriods.map(\.start), "\(c.name) someday paydays")
+            #expect(fits == c.someday.fits.compactMapValues { $0 }, "\(c.name) someday fits")
+            #expect(Someday.sorted(c.someday.items, fits).map(\.id) == c.someday.sorted, "\(c.name) someday order")
             let caps = mine.capDays()
             #expect(caps.count == c.capDays.count, "\(c.name) cap days")
             for (a, b) in zip(caps, c.capDays) {

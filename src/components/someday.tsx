@@ -3,8 +3,8 @@
 import { useContext, useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Check, Plus } from "lucide-react";
-import { addDays, formatShort, type ISODate } from "@/lib/dates";
-import { checkAffordability } from "@/lib/engine";
+import { formatShort, type ISODate } from "@/lib/dates";
+import { somedayFits, somedaySorted, type SomedayItem } from "@/lib/view/someday";
 import { toEngineInput } from "@/lib/data/snapshot";
 import { readTitle } from "@/lib/view/estimate";
 import { addSomeday, planSomeday, removeSomeday } from "@/app/app/actions";
@@ -14,7 +14,7 @@ import { Glyph } from "@/components/icon";
 import { Modal } from "./modal";
 import { Money } from "./privacy";
 
-export type SomedayItem = { id: string; title: string; cents: number; category: string | null };
+export type { SomedayItem };
 
 /**
  * Someday: things you want with a price and no date. Each one shows the first day it fits, checked
@@ -35,13 +35,10 @@ export function Someday({ items: initial, paydays }: { items: SomedayItem[]; pay
   const fits = useMemo(() => {
     if (!ctx) return {} as Record<string, ISODate | null>;
     const c = { input: toEngineInput(ctx.snapshot, ctx.today), events: ctx.events, calendarIncomplete: ctx.calendarIncomplete, nextPayday: ctx.nextPayday };
-    const days = [ctx.today, ...paydays.filter((d) => d > ctx.today && d <= addDays(ctx.today, 85))];
-    const out: Record<string, ISODate | null> = {};
-    for (const it of items) out[it.id] = days.find((d) => checkAffordability(c, { amountCents: it.cents, date: d }).verdict === "yes") ?? null;
-    return out;
+    return somedayFits(c, items, paydays, ctx.today);
   }, [ctx, items, paydays]);
   const when = (d: ISODate | null | undefined) => (d == null ? "Not in the next 3 months" : d === ctx?.today ? "Fits now" : `Fits ${formatShort(d)}`);
-  const sorted = [...items].sort((a, b) => (fits[a.id] ?? "9") < (fits[b.id] ?? "9") ? -1 : (fits[a.id] ?? "9") > (fits[b.id] ?? "9") ? 1 : a.cents - b.cents);
+  const sorted = somedaySorted(items, fits);
 
   const add = () => {
     const cents = Math.round(Number(amount.replace(/[^0-9.]/g, "")) * 100);

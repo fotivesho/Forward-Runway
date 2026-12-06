@@ -7,12 +7,29 @@ import RunwayKit
 nonisolated struct PlanBook: Codable, Hashable, Sendable {
     var events: [CalendarEvent] = []
     var corrections: [CorrectionRow] = []
+    /// Things you want with a price and no date yet (the website keeps them as "someday:" preferences).
+    var someday: [SomedayItem] = []
+
+    init(events: [CalendarEvent] = [], corrections: [CorrectionRow] = [], someday: [SomedayItem] = []) {
+        self.events = events
+        self.corrections = corrections
+        self.someday = someday
+    }
+
+    /// Lists saved before one existed read as empty.
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        events = try c.decodeIfPresent([CalendarEvent].self, forKey: .events) ?? []
+        corrections = try c.decodeIfPresent([CorrectionRow].self, forKey: .corrections) ?? []
+        someday = try c.decodeIfPresent([SomedayItem].self, forKey: .someday) ?? []
+    }
 }
 
 enum PlanStore {
     static let key = "plans"
     /// Set once the sample's plans have been added, so they're added only once.
     static let sampleKey = "samplePlans"
+    static let sampleSomedayKey = "sampleSomeday"
 
     nonisolated static func decode(_ data: Data) -> PlanBook {
         (try? JSONDecoder().decode(PlanBook.self, from: data)) ?? PlanBook()
@@ -157,6 +174,34 @@ enum PlanStore {
         }
     }
 
+    // MARK: Someday (actions.ts addSomeday, removeSomeday, planSomeday)
+
+    static func addSomeday(title: String, cents: Cents) {
+        let t = String(title.trimmingCharacters(in: .whitespacesAndNewlines).prefix(120))
+        guard !t.isEmpty, cents > 0, cents <= 100_000_000 else { return }
+        let facts = SmartEstimate.readTitle(t)
+        update { $0.someday.append(SomedayItem(id: UUID().uuidString.lowercased(), title: t, cents: cents, category: facts.known == true ? facts.category : nil)) }
+    }
+
+    static func removeSomeday(_ id: String) {
+        update { $0.someday.removeAll { $0.id == id } }
+    }
+
+    /// Make it a plan on that day, the same kind of plan as one you add yourself.
+    static func planSomeday(_ id: String, on date: Day) {
+        update { book in
+            guard let it = book.someday.first(where: { $0.id == id }) else { return }
+            var e = CalendarEvent(id: UUID().uuidString.lowercased(), date: date, title: it.title)
+            e.estimateCents = it.cents
+            e.estimateSource = "user"
+            e.estimateConfirmed = true
+            e.category = it.category
+            e.userCorrected = true
+            book.events.append(e)
+            book.someday.removeAll { $0.id == id }
+        }
+    }
+
     // MARK: Sample
 
     /// The sample household's plans, once (also for a sample seeded before plans existed).
@@ -171,10 +216,25 @@ enum PlanStore {
         defaults.set(true, forKey: sampleKey)
     }
 
+    /// The sample's wish list, once (the website demo's, with sample ids so removing the sample removes them).
+    static func seedSampleSomeday(hasSample: Bool, defaults: UserDefaults = .standard) {
+        guard hasSample, !defaults.bool(forKey: SampleSeeder.removedKey), !defaults.bool(forKey: sampleSomedayKey) else { return }
+        update(defaults) { book in
+            for (i, it) in Someday.demo.enumerated() {
+                let id = SampleHousehold.ID.prefix + "5000-00000000000\(i + 1)"
+                if !book.someday.contains(where: { $0.id == id }) {
+                    book.someday.append(SomedayItem(id: id, title: it.title, cents: it.cents, category: it.category))
+                }
+            }
+        }
+        defaults.set(true, forKey: sampleSomedayKey)
+    }
+
     static func removeSample(_ defaults: UserDefaults = .standard) {
         update(defaults) { book in
             book.events.removeAll { SampleSeeder.isSample($0.id) }
             book.corrections.removeAll { SampleSeeder.isSample($0.id) }
+            book.someday.removeAll { SampleSeeder.isSample($0.id) }
         }
     }
 }

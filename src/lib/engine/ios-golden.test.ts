@@ -34,6 +34,7 @@ import { categoryItems, spendingReport } from "../view/budget";
 import { categoryRows, periodFrac } from "../view/category-history";
 import { shortfallWays } from "../view/shortfall";
 import { buildDashboard, capDays, pickQuestion } from "../view/dashboard";
+import { DEMO_SOMEDAY, somedayFits, somedaySorted } from "../view/someday";
 import { dayShape, leanDays } from "../view/day-shape";
 import { limitLogs, streakOf, weekRecapOf } from "../view/streak";
 import { noticed } from "../view/noticed";
@@ -767,6 +768,13 @@ describe("iOS golden fixtures", () => {
         leanDates: m.leanDates,
         payPeriods: m.payPeriods,
         capDays: capDays(m, today),
+        nextPayday: m.nextPayday,
+        planned: m.planned,
+        someday: (() => {
+          const items = [...DEMO_SOMEDAY, { id: "x1", title: "Book", cents: 2_000, category: null }, { id: "x2", title: "Laptop", cents: 250_000, category: "Shopping" }];
+          const fits = somedayFits({ input: toEngineInput(s, today), events: m.planned, calendarIncomplete: m.coverage.incomplete, nextPayday: m.nextPayday }, items, m.payPeriods.map((p) => p.start), today);
+          return { items, paydays: m.payPeriods.map((p) => p.start), fits, sorted: somedaySorted(items, fits).map((i) => i.id) };
+        })(),
         views: [...m.allEvents, ...m.duplicates].map((v) => ({ id: v.event.id, duplicate: !!v.duplicate, advice: v.advice ?? null, check: v.check ?? null, checkDebit: v.checkDebit ?? null, checkCredit: v.checkCredit ?? null, creditCardId: v.creditCardId ?? null })),
       };
     }));

@@ -9,6 +9,9 @@ nonisolated struct PlanState: Sendable {
     let book: PlanBook
     let limits: DayLimits
     let nextPayday: Day?
+    /// Your wish list, soonest to fit first, and the first day each one fits.
+    var someday: [SomedayItem] = []
+    var somedayFits: [String: Day] = [:]
 
     var today: Day { input.today }
     /// Plans as the advisor sees them, duplicates left out.
@@ -27,7 +30,13 @@ nonisolated struct PlanState: Sendable {
     nonisolated static func build(_ input: EngineInput, _ book: PlanBook) -> PlanState {
         let limits = PlanStore.limits(input, book)
         let nextPayday = limits.forecast90.days.first { $0.date > input.today && $0.items.contains { $0.kind == .income && $0.cashEffectCents > 0 } }?.date
-        return PlanState(input: input, book: book, limits: limits, nextPayday: nextPayday)
+        var state = PlanState(input: input, book: book, limits: limits, nextPayday: nextPayday)
+        if !book.someday.isEmpty {
+            let fits = Someday.fits(state.context(), book.someday, paydays: limits.payPeriods.map(\.start), today: input.today)
+            state.somedayFits = fits
+            state.someday = Someday.sorted(book.someday, fits)
+        }
+        return state
     }
 }
 

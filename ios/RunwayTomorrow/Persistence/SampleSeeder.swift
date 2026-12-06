@@ -50,6 +50,7 @@ enum SampleSeeder {
     static func seedPlans(_ context: ModelContext, today: Day = .today(), defaults: UserDefaults = .standard) {
         let accounts = (try? context.fetch(FetchDescriptor<AccountRecord>())) ?? []
         PlanStore.seedSample(today: today, hasSample: accounts.contains { isSample($0.id) }, defaults: defaults)
+        PlanStore.seedSampleSomeday(hasSample: accounts.contains { isSample($0.id) }, defaults: defaults)
     }
 
     static func seed(_ context: ModelContext, input: EngineInput) {
