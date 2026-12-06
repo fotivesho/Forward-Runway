@@ -54,15 +54,35 @@ struct RuleDetail: View {
                         if !skipped.isEmpty { skippedCard }
                         everyTime(h)
                     }
-                    Button(role: .destructive) { confirmingStop = true } label: {
-                        Text(record.active ? "Stop repeating" : "Paused")
-                            .font(.subheadline)
-                            .frame(maxWidth: .infinity)
+                    if record.active {
+                        Button(role: .destructive) { confirmingStop = true } label: {
+                            Text("Stop repeating")
+                                .font(.subheadline)
+                                .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.plain)
+                        .foregroundStyle(.secondary)
+                        .padding(.top, 4)
+                    } else {
+                        VStack(spacing: 10) {
+                            Label("Paused: not in your forecast", systemImage: "pause.circle.fill")
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                            Button {
+                                record.active = true
+                                try? context.save()
+                            } label: {
+                                Label("Start repeating again", systemImage: "play.fill")
+                                    .font(.headline)
+                                    .foregroundStyle(Theme.onBrand)
+                                    .padding(.horizontal, 4)
+                            }
+                            .buttonStyle(.glassProminent)
+                            .tint(Theme.brand)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.top, 4)
                     }
-                    .buttonStyle(.plain)
-                    .foregroundStyle(.secondary)
-                    .disabled(!record.active)
-                    .padding(.top, 4)
                 }
                 .padding(20)
             }
