@@ -267,7 +267,7 @@ struct PlanBuilder: View {
     /// what's already planned of it this pay period.
     private func profileCard(_ kind: String) -> some View {
         let p = SmartEstimate.profileCategory(SmartEstimate.spending(state.input), today: today, kind)
-        let same = committed?.plans.filter { $0.event.category == kind } ?? []
+        let same = committed?.plans.filter { $0.category == kind && $0.plannedCents > 0 } ?? []
         return VStack(alignment: .leading, spacing: 6) {
             if let p, p.count >= 3 {
                 let often = p.perWeek >= 0.9 ? ", about \(Self.times(p.perWeek))× a week." : "."

@@ -9,7 +9,7 @@ import { checkAffordability, previewOption, type PlannedEvent } from "@/lib/engi
 import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
 import { buildDashboard } from "@/lib/view/dashboard";
 import { DOW_SHORT, exploreData, profileCategory } from "@/lib/view/explore";
-import { estimatePlan, readTitle } from "@/lib/view/estimate";
+import { estimatePlan, planCategory, readTitle } from "@/lib/view/estimate";
 import { biasByCategory } from "@/lib/view/actuals";
 import { EstimateLine, PeopleStepper } from "./estimate-ui";
 import { PlanImpact } from "./afford-result";
@@ -121,7 +121,7 @@ export function PlanBuilder({ snapshot, today, nextPayday, events, calendarIncom
   const cents = parseDollars(useDeferredValue(amount));
   const req = cents && cents > 0 && date && isISODate(date) ? { amountCents: cents, date, paymentAccountId: payWith || null } : null;
   const check = useMemo(() => (req && req.amountCents <= 5_000_000 ? checkAffordability(ctx, req) : null), [ctx, req?.amountCents, req?.date, req?.paymentAccountId]); // eslint-disable-line react-hooks/exhaustive-deps
-  const sameKind = cat && period ? m.allEvents.filter((v) => v.event.category === cat && v.event.date >= period.start && v.event.date <= period.end && v.plannedCents > 0) : [];
+  const sameKind = cat && period ? m.allEvents.filter((v) => planCategory(v) === cat && v.event.date >= period.start && v.event.date <= period.end && v.plannedCents > 0) : [];
   const name = title.trim() || (cat ? `${cat === "Other" ? "Plan" : cat} plan` : "");
   const chip = (on: boolean) => `shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition ${on ? "bg-brand text-brand-ink shadow" : "bg-surface-2 text-muted hover:text-ink"}`;
 
