@@ -475,3 +475,38 @@ private struct GoalRow: View {
         return Text(head)
     }
 }
+
+/// A friendly empty state with one clear next step.
+struct EmptyPrompt: View {
+    let symbol: String
+    let title: String
+    let message: String
+    let action: String
+    let onTap: () -> Void
+
+    var body: some View {
+        VStack(spacing: 14) {
+            IconBadge(symbol: symbol, tint: Theme.brand, size: 64)
+            Text(title)
+                .font(.title3.weight(.bold))
+                .foregroundStyle(Theme.display)
+            Text(message)
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+            Button(action: onTap) {
+                Label(action, systemImage: "plus")
+                    .font(.headline)
+                    .foregroundStyle(Theme.onBrand)
+                    .padding(.horizontal, 8)
+            }
+            .buttonStyle(.glassProminent)
+            .controlSize(.large)
+            .padding(.top, 4)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 32)
+        .padding(.horizontal, 20)
+        .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
+    }
+}
