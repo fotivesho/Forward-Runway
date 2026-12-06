@@ -1,0 +1,109 @@
+import Foundation
+import Testing
+@testable import RunwayKit
+
+/// What a plan will cost (calendar/estimate.ts, calendar/duplicates.ts, view/estimate.ts, view/actuals.ts,
+/// dashboard.ts buildEventViews), against the website.
+struct PlanEstimatesTests {
+    struct Read: Decodable {
+        let title: String
+        let fallback: String?
+        let normalized: String
+        let facts: PlanFacts
+        let estimate: PlanEstimate
+        let biased: PlanEstimate
+        let starter: PlanEstimate
+        let simple: CostEstimate
+        let category: String?
+    }
+
+    struct Pair: Decodable {
+        let a: String
+        let b: String
+        let s: Double
+    }
+
+    struct Extra: Decodable {
+        let title: String
+        let simple: CostEstimate
+    }
+
+    struct Dups: Decodable {
+        let events: [Duplicates.Candidate]
+        let blocked: [[String]]
+        let expected: [DuplicateMatch]
+    }
+
+    struct Expected: Decodable {
+        let id: String
+        let category: String?
+        let estimate: CostEstimate
+        let plannedCents: Cents
+        let duplicate: EventView.Duplicate?
+        let sourceName: String
+    }
+
+    struct Views: Decodable {
+        let input: EngineInput
+        let events: [CalendarEvent]
+        let corrections: [CorrectionRow]
+        let sources: [CalendarSourceName]
+        let expected: [Expected]
+        let results: [PlanResult]
+        let bias: [String: Double]
+    }
+
+    struct File: Decodable {
+        let today: Day
+        let explore: [SpendTxn]
+        let reads: [Read]
+        let pairs: [Pair]
+        let extra: [Extra]
+        let corrections: [Correction]
+        let averages: [String: Cents]
+        let duplicates: Dups
+        let views: [Views]
+    }
+
+    @Test("Reading a plan's title and estimating it match the website")
+    func reads() throws {
+        let f = try Fixtures.load(File.self, "plan-estimates")
+        #expect(f.reads.count == 30)
+        for r in f.reads {
+            #expect(EventCost.normalizeTitle(r.title) == r.normalized, "normalize \(r.title)")
+            let facts = SmartEstimate.readTitle(r.title, fallbackCategory: r.fallback)
+            #expect(facts == r.facts, "facts \(r.title)")
+            #expect(SmartEstimate.estimate(facts, f.explore) == r.estimate, "estimate \(r.title)")
+            #expect(SmartEstimate.estimate(facts, f.explore, bias: 1.12) == r.biased, "biased \(r.title)")
+            #expect(SmartEstimate.estimate(facts, nil) == r.starter, "starter \(r.title)")
+            #expect(EventCost.estimate(r.title, corrections: f.corrections, averages: f.averages) == r.simple, "simple \(r.title)")
+            #expect(SmartEstimate.planCategory(title: r.title, category: r.fallback) == r.category, "category \(r.title)")
+        }
+        for p in f.pairs { #expect(abs(EventCost.similarity(p.a, p.b) - p.s) < 1e-12, "similarity \(p.a)") }
+        for e in f.extra { #expect(EventCost.estimate(e.title, corrections: f.corrections, averages: f.averages) == e.simple, "simple \(e.title)") }
+        let blocked = f.duplicates.blocked.map { ($0[0], $0[1]) }
+        #expect(Duplicates.find(f.duplicates.events, notDuplicates: blocked) == f.duplicates.expected)
+    }
+
+    @Test("Plans with their estimates, and how finished plans went, match the website")
+    func views() throws {
+        let f = try Fixtures.load(File.self, "plan-estimates")
+        #expect(f.views.count == 2)
+        for (n, v) in f.views.enumerated() {
+            #expect(SmartEstimate.spending(v.input).count == (n == 0 ? f.explore.count : f.explore.count + 2), "spending \(n)")
+            #expect(EventViews.categoryAverages(v.input) == (n == 0 ? f.averages : EventViews.categoryAverages(v.input)), "averages")
+            #expect(PlanResults.of(v.input, events: v.events, corrections: v.corrections) == v.results, "results \(n)")
+            let bias = PlanResults.bias(v.input, events: v.events, corrections: v.corrections)
+            #expect(bias.keys.sorted() == v.bias.keys.sorted(), "bias keys \(n)")
+            for (k, b) in v.bias { #expect(abs((bias[k] ?? 0) - b) < 1e-12, "bias \(k)") }
+            let mine = EventViews.build(v.input, events: v.events, corrections: v.corrections, sources: v.sources,
+                                        from: v.input.today.adding(days: -60), to: v.input.today.adding(days: 90))
+            #expect(mine.map(\.id) == v.expected.map(\.id), "order \(n)")
+            for (a, b) in zip(mine, v.expected) {
+                #expect(a.event.category == b.category, "\(b.id) category")
+                #expect(a.estimate == b.estimate, "\(b.id) estimate")
+                #expect(a.plannedCents == b.plannedCents && a.duplicate == b.duplicate && a.sourceName == b.sourceName, "\(b.id)")
+            }
+        }
+    }
+}

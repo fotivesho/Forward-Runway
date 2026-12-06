@@ -43,6 +43,12 @@ import { confirmedOneOffs } from "../view/one-offs";
 import { pastWeekdays, planDays } from "../view/plan-days";
 import { cardBills } from "../view/card-room";
 import { accountLines, goalLines, netWorth } from "../view/accounts";
+import { buildEventViews, categoryAverages, eventCorrections } from "../view/dashboard";
+import { estimatePlan, planCategory, readTitle } from "../view/estimate";
+import { exploreData } from "../view/explore";
+import { biasByCategory, planResults } from "../view/actuals";
+import { estimateEventCost, normalizeTitle, similarity } from "../calendar/estimate";
+import { findDuplicates } from "../calendar/duplicates";
 
 const DIR = join(process.cwd(), "ios/RunwayKit/Tests/RunwayKitTests/Fixtures");
 const UPDATE = process.env.UPDATE_IOS_FIXTURES === "1";
@@ -616,6 +622,104 @@ describe("iOS golden fixtures", () => {
       };
     });
     sync("accounts.json", cases);
+  });
+
+
+  test("plan estimates", () => {
+    // What a plan will cost: reading its title, the smart estimate from your history, the simple
+    // estimate from corrections and typical amounts, duplicates, and how finished plans went.
+    const today = "2026-12-05";
+    const snap = demoSnapshot(today, `${today}T15:00:00.000Z`);
+    const x = exploreData(snap, today);
+    const titles: Array<[string, string | null]> = [
+      ["Dinner with Sam", null], ["Dinner w/ Sam and Priya at Lucia's", null], ["Lunch w Jo", null], ["Coffee with Bobby", "Dining"],
+      ["Brunch for 4", null], ["Drinks (confirmed, 3)", null], ["Team sync", null], ["Bridal shower for Priya", null],
+      ["Concert: The Midnight Owls", null], ["Weekend trip to the lake", null], ["Flights to Mia's wedding", null],
+      ["Hotel 3 nights in Denver", null], ["Pottery workshop", null], ["Pottery workshop", "Entertainment"], ["Haircut", null],
+      ["Oil change", null], ["Dentist 9:30am", null], ["Gift for mom", null], ["Dinner with friends at Osteria Nove", null],
+      ["Birthday dinner for Maya", null], ["Sushi party of 6", null], ["Movie night", null], ["Groceries at Costco", null],
+      ["Vet appointment", null], ["Happy hour w/ the team", null], ["Getaway weekend", null], ["Dinner at Osteria Nove", null],
+      ["Dessert x2", null], ["Gym class", null], ["", null],
+    ];
+    const corrections = [
+      ...eventCorrections(snap),
+      { matchKey: "pottery workshop", estimateCents: 9_000, category: "Entertainment" },
+      { matchKey: "wine bar", ai: true, estimateCents: 14_000, category: "Dining", basis: "Grand Vin is a wine bar: about $70 a person, 2 people" },
+      { matchKey: "yoga retreat", ai: true, notSpending: true },
+      { matchKey: "board meeting", notSpending: true },
+    ];
+    const averages = categoryAverages(snap, today);
+    const reads = titles.map(([title, fb]) => {
+      const facts = readTitle(title, fb);
+      return {
+        title, fallback: fb, normalized: normalizeTitle(title), facts,
+        estimate: estimatePlan(facts, x), biased: estimatePlan(facts, x, 1.12), starter: estimatePlan(facts, null),
+        simple: estimateEventCost(title, corrections, averages),
+        category: planCategory({ event: { title, category: fb } }),
+      };
+    });
+    const pairs = [["Dinner with Sam", "dinner sam 7pm"], ["Brunch with Sam", "Dinner with Sam"], ["Wine bar with Jo", "wine bar"], ["Q3 board meeting", "board meeting"], ["", "x"]].map(([a, b]) => ({ a, b, s: similarity(a!, b!) }));
+    const extra = ["Grand Vin wine bar", "Yoga retreat", "Board meeting", "Pottery workshop!"].map((title) => ({ title, simple: estimateEventCost(title, corrections, averages) }));
+    // Duplicates: same day, similar title, a day apart on two calendars, and a pair you said are different.
+    const dupInput = [
+      { id: "a", title: "Dinner with Sam", date: "2026-12-10", sourceId: "p" },
+      { id: "b", title: "Dinner w/ Sam 7pm", date: "2026-12-10", sourceId: "s" },
+      { id: "c", title: "Flight to Denver", date: "2026-12-12", sourceId: "p" },
+      { id: "d", title: "Flight to Denver", date: "2026-12-13", sourceId: "s" },
+      { id: "e", title: "Flight to Denver", date: "2026-12-14", sourceId: "s" },
+      { id: "f", title: "Lunch", date: "2026-12-15", sourceId: "p", userCorrected: true },
+      { id: "g", title: "Lunch", date: "2026-12-15", sourceId: "p" },
+      { id: "h", title: "Yoga", date: "2026-12-16", sourceId: "p" },
+      { id: "i", title: "Yoga", date: "2026-12-16", sourceId: "s" },
+    ];
+    const duplicates = { events: dupInput, blocked: [["h", "i"]], expected: findDuplicates(dupInput, [["h", "i"]]) };
+    // Event views on the demo, plus a duplicate, a cancelled plan, a remembered category and an exact correction.
+    const ev = (id: string, date: string, title: string, more: Partial<Snapshot["calendarEvents"][number]> = {}) => ({
+      ...snap.calendarEvents[0]!, id, date, title, sourceId: snap.calendarEvents[0]!.sourceId, estimateCents: null, estimateSource: null, estimateConfirmed: false, category: null, capCents: null, decision: null, duplicateOf: null, duplicateConfirmed: false, notDuplicateOf: [], cancelled: false, userCorrected: false, ...more,
+    });
+    const views = (s: Snapshot) => ({
+      input: (() => {
+        const clean = JSON.parse(JSON.stringify({ ...toEngineInput(s, today), plans: undefined, everydayPay: undefined })) as EngineInput;
+        return { ...clean, accounts: clean.accounts.map(({ balanceUpdatedAt: _, ...a }) => a) };
+      })(),
+      events: s.calendarEvents,
+      corrections: s.corrections.filter((c) => c.kind !== "preference" || c.matchKey.startsWith("plan_")),
+      sources: s.calendarSources.map((c) => ({ id: c.id, name: c.name })),
+      expected: buildEventViews(s, today, addDays(today, -60), addDays(today, 90)).map((v) => ({ id: v.event.id, category: v.event.category, estimate: v.estimate, plannedCents: v.plannedCents, duplicate: v.duplicate, sourceName: v.sourceName })),
+      results: planResults(s, today),
+      bias: biasByCategory(s, today),
+    });
+    const busy: Snapshot = {
+      ...snap,
+      calendarEvents: [
+        ...snap.calendarEvents,
+        ev("x1", addDays(today, 1), "Dinner w/ Sam 7pm", { sourceId: snap.calendarSources[1]!.id }),
+        ev("x2", addDays(today, 3), "Drinks with Lee", { cancelled: true }),
+        ev("x3", addDays(today, 6), "Pottery class", {}),
+        ev("x4", addDays(today, 9), "Pottery workshop", { capCents: 5_000 }),
+        ev("x5", addDays(today, 12), "Coffee with Bobby", { sourceId: null }),
+        ev("x6", addDays(today, 14), "Lunch with Jo", { estimateCents: 2_500, estimateConfirmed: true }),
+        // Finished plans that ran over, so estimates for this kind are adjusted.
+        ev("x7", addDays(today, -6), "Dinner at Bistro Lune", { estimateCents: 6_000, estimateConfirmed: true, category: "Dining" }),
+        ev("x8", addDays(today, -13), "Dinner at Bistro Lune", { estimateCents: 6_000, estimateConfirmed: true, category: "Dining" }),
+      ],
+      transactions: [
+        ...snap.transactions,
+        { id: "bl1", date: addDays(today, -6), amountCents: 7_900, direction: "out", accountId: snap.accounts[0]!.id, description: "BISTRO LUNE", category: "Dining", status: "posted" },
+        { id: "bl2", date: addDays(today, -12), amountCents: 7_400, direction: "out", accountId: snap.accounts[0]!.id, description: "Bistro Lune", category: "Dining", status: "posted" },
+      ] as Snapshot["transactions"],
+      corrections: [
+        ...snap.corrections,
+        { id: "c-pref", kind: "preference", matchKey: "plan_category:pottery class", value: { category: "Hobbies" }, updatedAt: `${today}T00:00:00.000Z` },
+        { id: "c-check", kind: "preference", matchKey: "plan_check:e21", value: { ok: false }, updatedAt: `${today}T00:00:00.000Z` },
+      ],
+    };
+    sync("plan-estimates.json", {
+      today,
+      explore: x.txns,
+      reads, pairs, extra, corrections, averages, duplicates,
+      views: [views(snap), views(busy)],
+    });
   });
 
   test("one-offs", () => {
