@@ -482,7 +482,7 @@ private struct AddChangeSheet: View {
             Menu {
                 Picker("Item", selection: $ruleId) {
                     ForEach(rules, id: \.id) { r in
-                        Label("\(r.name) · \(Format.dollars(r.amountCents))", systemImage: CategoryStyle.symbol(kind: ItemKind(r.kind), category: r.category))
+                        Label("\(r.name) · \(Format.dollars(r.amountCents))", systemImage: CategoryStyle.of(kind: ItemKind(r.kind), category: r.category).symbol)
                             .tag(r.id)
                     }
                 }
