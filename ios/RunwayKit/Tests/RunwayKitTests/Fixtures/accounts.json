@@ -19582,6 +19582,16 @@
      "targetCents": 1800000,
      "protected": false,
      "targetDate": "2027-02-03"
+    },
+    {
+     "id": "00000000-0000-4000-c000-0000000000aa",
+     "name": "Down payment",
+     "kind": "other",
+     "accountId": null,
+     "targetCents": 4000000,
+     "targetDate": "2027-08-02",
+     "monthlyContributionCents": 150000,
+     "protected": true
     }
    ],
    "settings": {
@@ -19691,6 +19701,16 @@
     "pct": 23.333333333333332,
     "reach": null,
     "next": null
+   },
+   {
+    "id": "00000000-0000-4000-c000-0000000000aa",
+    "balance": 0,
+    "pct": 0,
+    "reach": 1184210.5263157897,
+    "next": {
+     "cents": 150000,
+     "date": "2027-01-01"
+    }
    }
   ],
   "bills": [
@@ -23537,6 +23557,16 @@
      "targetCents": 1800000,
      "protected": false,
      "targetDate": "2027-08-31"
+    },
+    {
+     "id": "00000000-0000-4000-c000-0000000000aa",
+     "name": "Down payment",
+     "kind": "other",
+     "accountId": null,
+     "targetCents": 4000000,
+     "targetDate": "2028-02-27",
+     "monthlyContributionCents": 150000,
+     "protected": true
     }
    ],
    "settings": {
@@ -23646,6 +23676,16 @@
     "pct": 23.333333333333332,
     "reach": null,
     "next": null
+   },
+   {
+    "id": "00000000-0000-4000-c000-0000000000aa",
+    "balance": 0,
+    "pct": 0,
+    "reach": 1184210.5263157897,
+    "next": {
+     "cents": 150000,
+     "date": "2027-08-01"
+    }
    }
   ],
   "bills": [

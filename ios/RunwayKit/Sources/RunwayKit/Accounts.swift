@@ -112,17 +112,25 @@ public struct GoalLine: Codable, Sendable, Hashable, Identifiable {
     public var next: AccountLine.Next?
 
     /// Each goal's progress and pace: the next move into it, and whether the moves get there by the target date.
+    /// With no repeating transfer into it, the goal's planned monthly amount is the pace (the forecast sets it
+    /// aside on the 1st).
     public static func all(_ input: EngineInput, forecast: Forecast) -> [GoalLine] {
         let today = input.today
         return input.goals.map { g in
             let balance = g.accountId.map { forecast.openingByAccount[$0] ?? 0 } ?? 0
             let move = g.accountId.flatMap { id in input.rules.first { $0.active != false && $0.kind == .savingsTransfer && $0.toAccountId == id } }
             let occ = move.flatMap { r in Scheduler.occurrences(of: r, overrides: input.overrides, from: today, to: today.adding(days: 62)).first { $0.date >= today } }
+            let planned = move != nil ? 0 : (g.monthlyContributionCents ?? 0)
             let months = g.targetDate.map { max(0, Double(today.days(until: $0)) / 30.4) }
+            let perMonth: Cents? = move.map(dashboardMonthly) ?? (planned > 0 ? planned : nil)
+            // The next 1st, as the forecast's set-aside.
+            var first = today.adding(days: 1)
+            while first.dayOfMonth != 1 { first = first.adding(days: 1) }
             var reach: Double?
-            if let move, let months { reach = Double(balance) + Double(dashboardMonthly(move)) * months }
+            if let perMonth, let months { reach = Double(balance) + Double(perMonth) * months }
+            let next = occ.map { AccountLine.Next(cents: $0.amountCents, date: $0.date) } ?? (planned > 0 ? AccountLine.Next(cents: planned, date: first) : nil)
             return GoalLine(id: g.id, balance: balance, pct: g.targetCents != 0 ? Double(balance) / Double(g.targetCents) * 100 : 0,
-                            reach: reach, next: occ.map { AccountLine.Next(cents: $0.amountCents, date: $0.date) })
+                            reach: reach, next: next)
         }
     }
 

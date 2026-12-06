@@ -584,7 +584,11 @@ describe("iOS golden fixtures", () => {
         return {
           ...s,
           // A goal with a date it reaches, one it falls short of, and an unprotected one; a card with a limit; an old balance.
-          goals: s.goals.map((g, i) => ({ ...g, targetDate: addDays(today, i === 0 ? 400 : 60), targetCents: i === 0 ? g.targetCents : g.targetCents * 3, protected: i === 1 ? false : g.protected })),
+          // …and one with only a planned monthly amount, held nowhere yet.
+          goals: [
+            ...s.goals.map((g, i) => ({ ...g, targetDate: addDays(today, i === 0 ? 400 : 60), targetCents: i === 0 ? g.targetCents : g.targetCents * 3, protected: i === 1 ? false : g.protected })),
+            { id: "00000000-0000-4000-c000-0000000000aa", name: "Down payment", kind: "other", accountId: null, targetCents: 4_000_000, targetDate: addDays(today, 240), monthlyContributionCents: 150_000, protected: true },
+          ],
           accounts: s.accounts.map((a) => (a.kind === "credit_card" ? { ...a, creditLimitCents: 500_000 } : a.kind === "savings" ? { ...a, balanceAsOf: addDays(today, -45) } : a)),
         };
       return s;

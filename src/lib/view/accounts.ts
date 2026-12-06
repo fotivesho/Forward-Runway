@@ -105,19 +105,28 @@ export interface GoalLine {
   next: { cents: Cents; date: ISODate } | null;
 }
 
-/** Each goal's progress and pace: the next move into it, and whether the moves get there by the target date. */
+/**
+ * Each goal's progress and pace: the next move into it, and whether the moves get there by the target date.
+ * With no repeating transfer into it, the goal's planned monthly amount is the pace (the forecast sets it
+ * aside on the 1st).
+ */
 export function goalLines(s: Snapshot, today: ISODate, forecast: Forecast): GoalLine[] {
   return s.goals.map((g: Goal) => {
     const balance = g.accountId ? (forecast.openingByAccount[g.accountId] ?? 0) : 0;
     const move = g.accountId ? s.rules.find((r) => r.active !== false && r.kind === "savings_transfer" && r.toAccountId === g.accountId) : undefined;
     const occ = move ? ruleOccurrences(move, s.overrides, today, addDays(today, 62)).find((o) => o.date >= today) : undefined;
+    const planned = move ? 0 : (g.monthlyContributionCents ?? 0);
     const months = g.targetDate ? Math.max(0, diffDays(today, g.targetDate) / 30.4) : null;
+    const perMonth = move ? monthlyEquivalent(move) : planned > 0 ? planned : null;
+    // The next 1st, as the forecast's set-aside.
+    let first = addDays(today, 1);
+    while (first.slice(8) !== "01") first = addDays(first, 1);
     return {
       id: g.id,
       balance,
       pct: g.targetCents ? (balance / g.targetCents) * 100 : 0,
-      reach: move && months != null ? balance + monthlyEquivalent(move) * months : null,
-      next: occ ? { cents: occ.amountCents, date: occ.date } : null,
+      reach: perMonth != null && months != null ? balance + perMonth * months : null,
+      next: occ ? { cents: occ.amountCents, date: occ.date } : planned > 0 ? { cents: planned, date: first } : null,
     };
   });
 }
