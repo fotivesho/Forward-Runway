@@ -434,7 +434,8 @@ private struct GoalRow: View {
                 sub
                     .font(.footnote)
                     .foregroundStyle(.secondary)
-                    .lineLimit(1)
+                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
                 GeometryReader { geo in
                     Capsule()
                         .fill(Theme.brand)
@@ -460,51 +461,17 @@ private struct GoalRow: View {
         .accessibilityElement(children: .combine)
     }
 
-    /// "38% of $25,000 · on track", "$1,200 short", "by Jun 1", or the next move.
+    /// "38% of $25,000 · on track" or "… · $1,200 short by Jun 1"; two lines when it doesn't fit.
     private var sub: Text {
         let head = "\(Int(line.pct.rounded()))% of \(Format.dollars(goal.targetCents))"
+        let by = goal.targetISO.flatMap(Day.init(iso:)).map { " by \(Format.shortDate($0))" } ?? ""
         if let reach = line.reach {
             let ok = reach >= Double(goal.targetCents)
-            let pace = ok ? "on track" : "\(Format.dollars(Cents((Double(goal.targetCents) - reach).rounded()))) short"
+            let pace = ok ? "on track" : "\(Format.dollars(Cents((Double(goal.targetCents) - reach).rounded()))) short\(by)"
             return Text("\(head) · \(Text(pace).fontWeight(.semibold).foregroundStyle(ok ? Theme.brand : Theme.warn))")
         }
-        if let target = goal.targetISO.flatMap(Day.init(iso:)) { return Text("\(head) · by \(Format.shortDate(target))") }
+        if !by.isEmpty { return Text("\(head) ·\(by)") }
         if let next = line.next { return Text("\(head) · next \(Format.dollars(next.cents)) \(Format.shortDate(next.date))") }
         return Text(head)
-    }
-}
-
-/// A friendly empty state with one clear next step.
-struct EmptyPrompt: View {
-    let symbol: String
-    let title: String
-    let message: String
-    let action: String
-    let onTap: () -> Void
-
-    var body: some View {
-        VStack(spacing: 14) {
-            IconBadge(symbol: symbol, tint: Theme.brand, size: 64)
-            Text(title)
-                .font(.title3.weight(.bold))
-                .foregroundStyle(Theme.display)
-            Text(message)
-                .font(.callout)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-            Button(action: onTap) {
-                Label(action, systemImage: "plus")
-                    .font(.headline)
-                    .foregroundStyle(Theme.onBrand)
-                    .padding(.horizontal, 8)
-            }
-            .buttonStyle(.glassProminent)
-            .controlSize(.large)
-            .padding(.top, 4)
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 32)
-        .padding(.horizontal, 20)
-        .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
     }
 }
