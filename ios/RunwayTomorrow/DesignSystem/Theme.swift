@@ -10,6 +10,8 @@ enum Theme {
     static let outflow = Color(light: 0xA8502A, dark: 0xF0A37A)
     static let warn = Color(light: 0x865D00, dark: 0xE8C26A)
     static let danger = Color(light: 0xB3261E, dark: 0xFF9A90)
+    /// Savings and other money set aside (charts only; never a status).
+    static let info = Color(light: 0x2F6690, dark: 0x8EC3EA)
     static let display = Color(light: 0x1F4531, dark: 0xF1E9CF)
     /// Text and symbols on a brand (or amber, red) fill: white on deep green in light mode, deep green-black
     /// on the bright mint of dark mode, so it always reads.
