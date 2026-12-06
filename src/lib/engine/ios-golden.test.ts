@@ -38,6 +38,7 @@ import { limitLogs, streakOf, weekRecapOf } from "../view/streak";
 import { noticed } from "../view/noticed";
 import { cashFlow, monthBuckets, payPeriodBuckets } from "../view/spend";
 import { fixedCosts, weekdayShape } from "../view/insights";
+import { confirmedOneOffs } from "../view/one-offs";
 
 const DIR = join(process.cwd(), "ios/RunwayKit/Tests/RunwayKitTests/Fixtures");
 const UPDATE = process.env.UPDATE_IOS_FIXTURES === "1";
@@ -254,6 +255,22 @@ function sync(file: string, data: unknown) {
   expect(JSON.parse(readFileSync(path, "utf8"))).toEqual(JSON.parse(text));
 }
 
+/** Demo data with a confirmed trip and a one-time buy, as the website loads them (labelled, not day-to-day). */
+function withTrips(s: Snapshot): Snapshot {
+  const out = s.transactions.filter((t) => t.status === "posted" && t.direction === "out" && t.date.startsWith("2026-11"));
+  const big = out.reduce<(typeof out)[number] | null>((m, t) => (!m || t.amountCents > m.amountCents ? t : m), null);
+  return {
+    ...s,
+    transactions: s.transactions.map((t) =>
+      t.status === "posted" && t.date >= "2026-10-10" && t.date <= "2026-10-13"
+        ? { ...t, oneOff: "Weekend away", flexible: false }
+        : big && t.id === big.id
+          ? { ...t, oneOff: "New laptop", flexible: false }
+          : t,
+    ),
+  };
+}
+
 describe("iOS golden fixtures", () => {
   for (const c of CASES) {
     test(c.name, () => {
@@ -423,18 +440,20 @@ describe("iOS golden fixtures", () => {
 
   test("budget month", () => {
     // Budget as the app has it: no calendar plans or saved preferences yet, only the budgets you set.
-    const cases: Array<{ today: string; month: string; own: Record<string, number> }> = [
+    const cases: Array<{ today: string; month: string; own: Record<string, number>; trips?: boolean }> = [
       { today: "2026-12-05", month: "2026-12-01", own: {} },
       { today: "2026-12-05", month: "2026-12-01", own: { Dining: 50_000, Pets: 2_500 } },
       { today: "2026-12-05", month: "2026-11-01", own: {} },
       { today: "2026-12-05", month: "2027-01-01", own: { Groceries: 60_000 } },
       { today: "2026-12-20", month: "2026-12-01", own: {} },
       { today: "2027-02-26", month: "2027-02-01", own: {} },
+      { today: "2026-12-05", month: "2026-12-01", own: {}, trips: true },
     ];
     sync(
       "budget-month.json",
-      cases.map(({ today, month, own }) => {
-        const demo = demoSnapshot(today, `${today}T15:00:00.000Z`);
+      cases.map(({ today, month, own, trips }) => {
+        const plain = demoSnapshot(today, `${today}T15:00:00.000Z`);
+        const demo = trips ? withTrips(plain) : plain;
         const snap: Snapshot = {
           ...demo,
           calendarEvents: [],
@@ -485,6 +504,19 @@ describe("iOS golden fixtures", () => {
       };
     });
     sync("category-trends.json", cases);
+  });
+
+  test("one-offs", () => {
+    // Trips and one-offs you kept out of your usual, newest first, each with an undo.
+    const demo = (today: string) => withTrips(demoSnapshot(today, `${today}T15:00:00.000Z`)).transactions;
+    const tie = (id: string, date: string, cents: number, label: string, direction: "out" | "in" = "out") =>
+      ({ id, date, amountCents: cents, direction, accountId: "a", description: id, status: "posted", oneOff: label }) as Snapshot["transactions"][number];
+    const cases = [
+      { name: "demo", transactions: demo("2026-12-05") },
+      { name: "none", transactions: demoSnapshot("2026-12-05", "2026-12-05T15:00:00.000Z").transactions },
+      { name: "ties and refunds", transactions: [tie("x1", "2026-05-02", 9_000, "Gift"), tie("y1", "2026-05-01", 40_000, "Trip"), tie("y2", "2026-05-02", 3_000, "Trip", "in"), tie("z1", "2026-04-20", 12_500, "Couch")] },
+    ].map(({ name, transactions }) => ({ name, transactions: JSON.parse(JSON.stringify(transactions.map(({ monthEstimateCents: _, ...t }) => t))), expected: confirmedOneOffs({ transactions }) }));
+    sync("one-offs.json", cases);
   });
 
   test("transaction history", () => {

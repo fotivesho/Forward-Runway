@@ -84,6 +84,8 @@ final class TransactionRecord {
     var note: String?
     /// Set when this charge is a calendar plan's actual cost.
     var calendarEventId: String?
+    /// A trip or one-time buy you kept out of your usual (its label): still spent, just not everyday.
+    var oneOff: String?
 
     init(id: String, dateISO: String, amountCents: Int, directionRaw: String, accountId: String, title: String, statusRaw: String) {
         self.id = id

@@ -279,7 +279,10 @@ public enum Budget {
         let past = [1, 2, 3].map { month.adding(months: -$0) }
 
         // Usual month per category: the average over the last full months that had any spending.
-        var history = monthlyByCategory(input, months: past).filter { !$0.byCategory.isEmpty }
+        // Trips and one-offs you confirmed don't make a month "usual".
+        var habitual = input
+        habitual.transactions = input.transactions.filter { ($0.oneOff ?? "").isEmpty }
+        var history = monthlyByCategory(habitual, months: past).filter { !$0.byCategory.isEmpty }
         let firstSpend = input.transactions.filter { $0.direction == .outflow }.map(\.date).min()
         let historyDays = firstSpend.map { $0.days(until: today) } ?? 0
         for i in history.indices {

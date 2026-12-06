@@ -26,6 +26,8 @@ struct InsightsView: View {
         /// The last six months by category, and everything counted in each.
         var report: [SpendingMonth] = []
         var items: [String: [CategoryItem]] = [:]
+        /// Trips and one-offs you kept out of your usual.
+        var kept: [ConfirmedOneOff] = []
     }
 
     @State private var cards: Cards?
@@ -47,6 +49,7 @@ struct InsightsView: View {
                     SectionTitle(text: "Noticed")
                     NoticedSection(items: cards.noticed, today: today)
                 }
+                if !cards.kept.isEmpty { KeptOutCard(kept: cards.kept) }
                 CategoriesCard(report: cards.report, items: cards.items, today: today)
                 WeekCard(days: cards.week)
                 if let fixed = cards.fixed { FixedCostsCard(fixed: fixed) }
@@ -72,7 +75,8 @@ struct InsightsView: View {
                     months: CashFlow.of(input, today: today, buckets: CashFlow.monthBuckets(today)),
                     periods: periods.map { CashFlow.of(input, today: today, buckets: $0) },
                     report: report,
-                    items: report.first.map { Budget.categoryItems(input, from: $0.month) } ?? [:]
+                    items: report.first.map { Budget.categoryItems(input, from: $0.month) } ?? [:],
+                    kept: OneOffs.confirmed(input.transactions)
                 )
             }.value
             withAnimation(.smooth) { cards = built }
@@ -466,6 +470,94 @@ private struct CashFlowCard: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel("\(d.label): \(Format.dollars(d.inCents)) in, \(Format.dollars(d.outCents)) out")
+    }
+}
+
+// MARK: - Trips and one-offs
+
+/// Trips and one-off buys you kept out of your usual (turn off "Day-to-day" on a charge), each with an undo.
+/// They still count as spent; they just stop shaping limits, averages and insights.
+private struct KeptOutCard: View {
+    let kept: [ConfirmedOneOff]
+
+    @Environment(\.modelContext) private var context
+    @Query private var transactions: [TransactionRecord]
+    @State private var open = false
+    @State private var note: String?
+
+    private var summary: String {
+        let names = kept.prefix(2).map(\.label).joined(separator: ", ")
+        return kept.count > 2 ? "\(names) and \(kept.count - 2) more" : names
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            SurfaceCard {
+                Button { withAnimation(.smooth) { open.toggle() } } label: {
+                    HStack(spacing: 12) {
+                        Glyph(style: GlyphStyle(symbol: "airplane", tint: Theme.brand), size: 38)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Kept out of your usual").font(.body.weight(.semibold))
+                            Text(summary).font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                        }
+                        Spacer(minLength: 8)
+                        Image(systemName: "chevron.down")
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(.tertiary)
+                            .rotationEffect(.degrees(open ? 180 : 0))
+                    }
+                    .padding(16)
+                    .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                if open {
+                    ForEach(kept) { c in
+                        Divider().padding(.leading, 16)
+                        HStack(spacing: 10) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(c.label).font(.subheadline.weight(.semibold)).lineLimit(1)
+                                Text("\(c.from == c.to ? c.from.short : "\(c.from.short) – \(c.to.short)")\(c.count > 1 ? " · \(c.count) charges" : "")")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                            Spacer(minLength: 8)
+                            Text(Format.dollars(c.cents)).font(.subheadline.weight(.semibold)).monospacedDigit()
+                            Button { undo(c) } label: {
+                                Label("Count as usual", systemImage: "arrow.uturn.backward")
+                                    .labelStyle(.iconOnly)
+                                    .font(.footnote.weight(.semibold))
+                                    .frame(width: 34, height: 34)
+                                    .background(Theme.brand.opacity(0.12), in: .circle)
+                                    .foregroundStyle(Theme.brand)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel("Count \(c.label) as usual")
+                        }
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 10)
+                    }
+                    Text("Still spent, just not shaping your limits, averages and insights. ↺ counts one as usual again.")
+                        .font(.caption)
+                        .foregroundStyle(.tertiary)
+                        .padding(.horizontal, 16)
+                        .padding(.bottom, 14)
+                }
+            }
+            if let note {
+                Text(note).font(.caption).foregroundStyle(.secondary).padding(.horizontal, 4)
+            }
+        }
+    }
+
+    private func undo(_ c: ConfirmedOneOff) {
+        let ids = Set(c.ids)
+        // Back to day-to-day, as if the switch on the charge were turned on again.
+        for t in transactions where ids.contains(t.id) {
+            t.oneOff = nil
+            if t.flexible == false { t.flexible = nil }
+        }
+        try? context.save()
+        withAnimation(.smooth) { note = "\(c.label) counts as usual again." }
     }
 }
 

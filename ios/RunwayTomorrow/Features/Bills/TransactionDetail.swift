@@ -60,6 +60,7 @@ struct TransactionDetail: View {
                         firstTime
                     }
                     noteField
+                    if !isIn { dayToDay }
                     Button { editing = true } label: {
                         Label("Amount, date or name", systemImage: "pencil")
                             .font(.subheadline.weight(.semibold))
@@ -365,6 +366,45 @@ struct TransactionDetail: View {
                 .background(Theme.surface, in: .rect(cornerRadius: 16, style: .continuous))
                 .onSubmit(saveNote)
         }
+    }
+
+    /// On: everyday spending that shapes your limits, averages and insights. Off for a trip or a one-time buy
+    /// (a laptop, a hotel): still spent, just not your usual. Same as the website's switch.
+    private var dayToDay: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Toggle(isOn: Binding(get: { record.oneOff == nil && record.flexible != false }, set: setDayToDay)) {
+                Label {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Day-to-day").font(.subheadline.weight(.semibold))
+                        Text(record.oneOff.map { "Kept out of your usual as “\($0)”" } ?? "Counts toward your limits, averages and insights")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                } icon: {
+                    Image(systemName: record.oneOff == nil ? "cart.fill" : "airplane").foregroundStyle(Theme.brand)
+                }
+            }
+            .tint(Theme.brand)
+            .padding(14)
+            .background(Theme.surface, in: .rect(cornerRadius: 16, style: .continuous))
+            Text("Turn off for a trip or a one-time buy. It still counts as spent.")
+                .font(.caption)
+                .foregroundStyle(.tertiary)
+                .padding(.horizontal, 4)
+        }
+    }
+
+    private func setDayToDay(_ on: Bool) {
+        withAnimation(.snappy) {
+            record.flexible = on
+            if on {
+                record.oneOff = nil
+            } else if record.oneOff == nil {
+                let name = String(record.title.trimmingCharacters(in: .whitespacesAndNewlines).prefix(60))
+                record.oneOff = name.isEmpty ? "One-off" : name
+            }
+        }
+        try? context.save()
     }
 
     private func saveNote() {

@@ -20,7 +20,7 @@ import { AskMoney, CategoryFixReview, OneOffReview, SmartInsightsLoader, SmartIn
 import { applyBudgetNotes, budgetInputs, budgetNotesKey } from "@/lib/ai/notes";
 import { applySmartInsights, insightsCacheKey } from "@/lib/ai/insights";
 import type { SavedBudgetNotes, SavedInsights } from "@/app/app/ai-actions";
-import { confirmedOneOffs } from "@/lib/ai/oneoffs";
+import { confirmedOneOffs } from "@/lib/view/one-offs";
 import { categorySuggestions, oneOffSuggestions } from "@/app/app/ai-actions";
 
 export function PatternsPage({ snapshot, today, nowIso, demo = false }: ViewProps) {
