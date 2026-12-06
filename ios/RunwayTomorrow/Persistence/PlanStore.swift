@@ -174,6 +174,52 @@ enum PlanStore {
         }
     }
 
+    // MARK: Several at once (actions.ts bulkPlans)
+
+    enum Bulk { case category(String), notSpending, delete }
+
+    /// Give several plans a category (remembered for similar titles), mark them as not spending, or delete the
+    /// ones you added yourself (calendar events stay: mark them Not spending instead). Returns how many changed.
+    @discardableResult
+    static func bulk(_ ids: Set<String>, _ action: Bulk) -> Int {
+        var count = 0
+        update { book in
+            let idx = book.events.indices.filter { ids.contains(book.events[$0].id) }
+            switch action {
+            case .category(let raw):
+                let clean = String(raw.trimmingCharacters(in: .whitespaces).prefix(40))
+                guard !clean.isEmpty else { return }
+                for i in idx {
+                    book.events[i].category = clean
+                    let key = EventCost.normalizeTitle(book.events[i].title)
+                    guard !key.isEmpty else { continue }
+                    let match = String("plan_category:\(key)".prefix(200))
+                    if let j = book.corrections.firstIndex(where: { $0.kind == "preference" && $0.matchKey == match }) {
+                        book.corrections[j].value = .init(category: clean)
+                    } else {
+                        book.corrections.append(CorrectionRow(id: UUID().uuidString.lowercased(), kind: "preference", matchKey: match, value: .init(category: clean)))
+                    }
+                }
+                count = idx.count
+            case .notSpending:
+                for i in idx {
+                    book.events[i].estimateCents = 0
+                    book.events[i].estimateSource = "user"
+                    book.events[i].estimateConfirmed = true
+                    book.events[i].capCents = 0
+                    book.events[i].userCorrected = true
+                    remember(&book, title: book.events[i].title, .init(estimateCents: 0, notSpending: true))
+                }
+                count = idx.count
+            case .delete:
+                let mine = Set(idx.filter { book.events[$0].sourceId == nil }.map { book.events[$0].id })
+                book.events.removeAll { mine.contains($0.id) }
+                count = mine.count
+            }
+        }
+        return count
+    }
+
     // MARK: Someday (actions.ts addSomeday, removeSomeday, planSomeday)
 
     static func addSomeday(title: String, cents: Cents) {

@@ -11,6 +11,10 @@ struct PlanCalendarView: View {
     @State private var monthIndex: Int?
     @State private var selected: Day?
     @State private var open: EventView?
+    /// Select several plans at once: give them a category, mark them as not spending, or delete them.
+    @State private var picking = false
+    @State private var chosen: Set<String> = []
+    @State private var note: String?
 
     struct Mark: Hashable {
         enum Kind { case income, bill, move }
@@ -75,6 +79,14 @@ struct PlanCalendarView: View {
             PlanResultsCard(state: state)
         }
         .sheet(item: $open) { v in PlanSheet(viewId: v.id) }
+        .sheet(isPresented: $picking, onDismiss: { chosen = [] }) {
+            BulkPlanBar(chosen: $chosen, canDelete: views.contains { chosen.contains($0.id) && $0.event.sourceId == nil }) { message in
+                withAnimation(.snappy) {
+                    note = message.isEmpty ? nil : message
+                    picking = false
+                }
+            }
+        }
         .animation(.snappy, value: selected)
         .sensoryFeedback(.selection, trigger: selected)
     }
@@ -252,6 +264,26 @@ struct PlanCalendarView: View {
             if let i = groups.firstIndex(where: { $0.0 == v.event.date }) { groups[i].1.append(v) } else { groups.append((v.event.date, [v])) }
         }
         return VStack(alignment: .leading, spacing: 16) {
+            if selected == nil && !shown.isEmpty {
+                HStack {
+                    if let note {
+                        Label(note, systemImage: "checkmark.circle.fill")
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(Theme.brand)
+                            .transition(.opacity)
+                    }
+                    Spacer()
+                    Button(picking ? "Done" : "Select") {
+                        withAnimation(.snappy) {
+                            note = nil
+                            picking.toggle()
+                        }
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .buttonStyle(.glass)
+                    .tint(Theme.brand)
+                }
+            }
             if shown.isEmpty {
                 Button(action: add) {
                     HStack(spacing: 12) {
@@ -280,8 +312,12 @@ struct PlanCalendarView: View {
                     SurfaceCard {
                         ForEach(Array(list.enumerated()), id: \.element.id) { i, v in
                             if i > 0 { RowDivider() }
-                            Button { open = v } label: { PlanLine(view: v, today: today, showDate: false).padding(14) }
-                                .buttonStyle(.plain)
+                            if picking {
+                                pickRow(v)
+                            } else {
+                                Button { open = v } label: { PlanLine(view: v, today: today, showDate: false).padding(14) }
+                                    .buttonStyle(.plain)
+                            }
                         }
                     }
                 }
@@ -301,6 +337,37 @@ struct PlanCalendarView: View {
                 .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
             }
         }
+    }
+
+    private func pickRow(_ v: EventView) -> some View {
+        let on = chosen.contains(v.id)
+        return Button {
+            withAnimation(.snappy) {
+                if on { chosen.remove(v.id) } else { chosen.insert(v.id) }
+            }
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: on ? "checkmark.circle.fill" : "circle")
+                    .font(.title3)
+                    .foregroundStyle(on ? AnyShapeStyle(Theme.brand) : AnyShapeStyle(.tertiary))
+                    .contentTransition(.symbolEffect(.replace))
+                Glyph(style: v.glyph, size: 34)
+                Text(v.event.title)
+                    .font(.body.weight(.semibold))
+                    .lineLimit(1)
+                Spacer(minLength: 8)
+                if v.plannedCents > 0 {
+                    Text(Format.dollars(v.plannedCents))
+                        .font(.body.weight(.semibold))
+                        .monospacedDigit()
+                }
+            }
+            .padding(14)
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .sensoryFeedback(.selection, trigger: on)
+        .accessibilityAddTraits(on ? .isSelected : [])
     }
 
     private var duplicates: some View {
@@ -570,5 +637,122 @@ struct AddSomedaySheet: View {
             }
         }
         .presentationDetents([.medium])
+    }
+}
+
+
+// MARK: Several at once
+
+/// The panel while selecting plans (plan-calendar.tsx's bar): it floats over the list, so you can keep tapping
+/// plans behind it.
+private struct BulkPlanBar: View {
+    @Binding var chosen: Set<String>
+    let canDelete: Bool
+    let done: (String) -> Void
+    @State private var choosingCategory = false
+    @State private var confirmingDelete = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack {
+                Text(chosen.isEmpty ? "Tap plans" : "\(chosen.count) selected")
+                    .font(.headline)
+                    .contentTransition(.numericText())
+                Spacer()
+                Button("Done") { done("") }
+                    .font(.subheadline.weight(.semibold))
+                    .tint(Theme.brand)
+            }
+            HStack(spacing: 8) {
+                action("Category", "tag") { choosingCategory = true }
+                action("Not spending", "minus.circle") {
+                    let n = PlanStore.bulk(chosen, .notSpending)
+                    done("\(n) marked not spending")
+                }
+                Button(role: .destructive) { confirmingDelete = true } label: {
+                    Label("Delete", systemImage: "trash")
+                        .font(.subheadline.weight(.semibold))
+                        .frame(maxWidth: .infinity, minHeight: 30)
+                }
+                .buttonStyle(.glass)
+                .tint(Theme.danger)
+                .disabled(chosen.isEmpty || !canDelete)
+            }
+            .labelStyle(.titleOnly)
+        }
+        .padding(20)
+        .presentationDetents([.height(140)])
+        .presentationBackgroundInteraction(.enabled)
+        .interactiveDismissDisabled()
+        .animation(.snappy, value: chosen.count)
+        .confirmationDialog(chosen.count == 1 ? "Delete this plan?" : "Delete \(chosen.count) plans?", isPresented: $confirmingDelete, titleVisibility: .visible) {
+            Button("Delete", role: .destructive) {
+                let n = PlanStore.bulk(chosen, .delete)
+                done("Deleted \(n)")
+            }
+        } message: {
+            Text("Plans from your calendar stay (mark them Not spending instead).")
+        }
+        .sheet(isPresented: $choosingCategory) {
+            CategoryPickSheet(count: chosen.count) { c in
+                let n = PlanStore.bulk(chosen, .category(c))
+                done("\(n) moved to \(c)")
+            }
+        }
+    }
+
+    private func action(_ title: String, _ symbol: String, _ run: @escaping () -> Void) -> some View {
+        Button(action: run) {
+            Label(title, systemImage: symbol)
+                .font(.subheadline.weight(.semibold))
+                .lineLimit(1)
+                .minimumScaleFactor(0.85)
+                .frame(maxWidth: .infinity, minHeight: 30)
+        }
+        .buttonStyle(.glass)
+        .tint(Theme.display)
+        .disabled(chosen.isEmpty)
+    }
+}
+
+/// Choose one category for the selected plans (the same kinds as adding a plan).
+private struct CategoryPickSheet: View {
+    let count: Int
+    let pick: (String) -> Void
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("\(count) plan\(count == 1 ? "" : "s")").font(.title3.weight(.bold)).foregroundStyle(Theme.display)
+                Text("Choose a category. Similar plans will get it too.").font(.footnote).foregroundStyle(.secondary)
+            }
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8) {
+                ForEach(PlanBuilder.kinds, id: \.self) { k in
+                    let style = k == "Other" ? CategoryStyle.plan : (CategoryStyle.of(k) ?? CategoryStyle.plan)
+                    Button {
+                        dismiss()
+                        pick(k)
+                    } label: {
+                        VStack(spacing: 6) {
+                            Glyph(style: style, size: 34)
+                            Text(PlanBuilder.label[k] ?? k)
+                                .font(.caption2.weight(.semibold))
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.8)
+                                .foregroundStyle(Theme.display)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 10)
+                        .background(Theme.surface, in: .rect(cornerRadius: 18, style: .continuous))
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(20)
+        .presentationDetents([.medium])
+        .presentationBackground(Theme.background)
     }
 }

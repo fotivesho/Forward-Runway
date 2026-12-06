@@ -27,7 +27,7 @@ struct AddPlanSheet: View {
     }
 }
 
-private struct PlanBuilder: View {
+struct PlanBuilder: View {
     let state: PlanState
     let done: () -> Void
 
