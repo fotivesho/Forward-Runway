@@ -40,6 +40,7 @@ import { noticed } from "../view/noticed";
 import { cashFlow, monthBuckets, payPeriodBuckets } from "../view/spend";
 import { fixedCosts, weekdayShape } from "../view/insights";
 import { confirmedOneOffs } from "../view/one-offs";
+import { pastWeekdays, planDays } from "../view/plan-days";
 
 const DIR = join(process.cwd(), "ios/RunwayKit/Tests/RunwayKitTests/Fixtures");
 const UPDATE = process.env.UPDATE_IOS_FIXTURES === "1";
@@ -538,6 +539,38 @@ describe("iOS golden fixtures", () => {
       };
     });
     sync("day-limits.json", cases);
+  });
+
+  test("plan days", () => {
+    // Plan › Days: each day's limit and where you land, the lowest day, the move below your cushion,
+    // and how each weekday usually went.
+    const lowCash = (s: Snapshot): Snapshot => ({ ...s, accounts: s.accounts.map((a) => (a.kind === "checking" ? { ...a, balanceCents: 30_000 } : a)) });
+    const cases = [
+      { today: "2026-12-05", low: false, horizon: 30 },
+      { today: "2026-12-05", low: false, horizon: 90 },
+      { today: "2026-12-20", low: false, horizon: 60 },
+      { today: "2027-02-26", low: false, horizon: 30 },
+      { today: "2026-12-05", low: true, horizon: 30 },
+      { today: "2027-02-26", low: true, horizon: 90 },
+    ].map(({ today, low, horizon }) => {
+      const demo = demoSnapshot(today, `${today}T15:00:00.000Z`);
+      const plain: Snapshot = { ...demo, calendarEvents: [], calendarSources: [], corrections: [], categorySettings: [] };
+      const snap = low ? lowCash(plain) : plain;
+      const input = toEngineInput(snap, today);
+      const f = buildForecast(input, horizon);
+      const life = realLine(snap, today, f, input);
+      const m = buildDashboard(snap, today, 30, new Date(`${today}T15:00:00.000Z`));
+      const pd = planDays(snap, input, f, life.real, m);
+      const clean = JSON.parse(JSON.stringify({ ...input, plans: undefined, everydayPay: undefined })) as EngineInput;
+      return {
+        name: `${today} ${horizon}d${low ? " low" : ""}`,
+        horizon,
+        input: { ...clean, accounts: clean.accounts.map(({ balanceUpdatedAt: _, ...a }) => a) },
+        expected: pd,
+        weekdays: pd.rows.filter((r) => r.limit).slice(0, 10).map((r) => ({ date: r.date, everydayLimit: r.everydayLimit, expected: pastWeekdays(snap, today, r.date, r.everydayLimit) })),
+      };
+    });
+    sync("plan-days.json", cases);
   });
 
   test("one-offs", () => {

@@ -1,0 +1,40 @@
+import Foundation
+import Testing
+@testable import RunwayKit
+
+/// Plan › Days (src/lib/view/plan-days.ts), against the web.
+struct PlanDaysTests {
+    struct Weekday: Decodable {
+        let date: Day
+        let everydayLimit: Cents
+        let expected: PastWeekdays?
+    }
+
+    struct Case: Decodable {
+        let name: String
+        let horizon: Int
+        let input: EngineInput
+        let expected: PlanDays
+        let weekdays: [Weekday]
+    }
+
+    @Test("Day by day matches the website")
+    func days() throws {
+        let cases = try Fixtures.load([Case].self, "plan-days")
+        #expect(cases.count == 6)
+        for c in cases {
+            let f = ForecastEngine.build(c.input, horizonDays: c.horizon)
+            let real = RealLine.compute(c.input, f).real
+            let mine = PlanDays.of(c.input, f, real: real, limits: DayLimits.of(c.input))
+            #expect(mine.limitsLow == c.expected.limitsLow, "\(c.name) low")
+            #expect(mine.need == c.expected.need && mine.firstUnder == c.expected.firstUnder && mine.moveBy == c.expected.moveBy, "\(c.name) move")
+            #expect(mine.from == c.expected.from, "\(c.name) from")
+            #expect(mine.short == c.expected.short, "\(c.name) short")
+            #expect(mine.rows.count == c.expected.rows.count, "\(c.name) rows")
+            for (a, b) in zip(mine.rows, c.expected.rows) { #expect(a == b, "\(c.name) \(b.date.iso)") }
+            for w in c.weekdays {
+                #expect(PastWeekdays.of(c.input.transactions, today: c.input.today, date: w.date, everydayLimit: w.everydayLimit) == w.expected, "\(c.name) weekday \(w.date.iso)")
+            }
+        }
+    }
+}
