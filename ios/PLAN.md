@@ -94,7 +94,7 @@ The app should have everything the website has (same numbers, native look), exce
 
 1. **Transaction detail** (tap a purchase) — done: history bars, stats by period, next estimate, merchant drill, quick category (this one / all like it), rename, note, make repeating. Port `history.ts` (`txnHistory`, `itemStats`).
 2. **Bill & paycheck detail** — done: history chart of past and coming dates; skip, move or change one date; change from a date on. Port `ruleHistory`; store occurrence overrides.
-3. **Today** (in progress): ~~tap a day for its card~~ done; ~~ways to cover a shortfall (`shortfall.ts`, planned transfers)~~ done; ~~streaks, weekly recap, limit log (`streak.ts`)~~ done (recap still lacks its "win" line and next week's tightest day: need noticed.ts and everyday-cash.ts); found repeats (`recurring.ts`); question card; noticed line.
+3. **Today** (in progress): ~~tap a day for its card~~ done; ~~ways to cover a shortfall (`shortfall.ts`, planned transfers)~~ done; streaks, weekly recap, limit log (`streak.ts`); found repeats (`recurring.ts`); question card; noticed line.
 4. **Insights** (Money): reports by month or pay period with the category pop-up, money in vs out (`spend.ts`), noticed (`noticed.ts`), your week, fixed costs.
 5. **Plan › Days**: day-by-day list with tap to open; card bill forecast.
 6. **Accounts**: card room and loan lines, statements and card bills, goals.
@@ -102,7 +102,3 @@ The app should have everything the website has (same numbers, native look), exce
 8. What-if scenario builder, Budget month navigation and drill pages, transfers, bulk categorize, Settings extras, onboarding.
 
 Done: Today hero/afford/why, pay period and caps, Budget with category history, Activity list and filters, Bills & pay editors, Plan chart, Accounts list and editors.
-
-## Later (noted, not started)
-
-- **Name the "ask about your money" assistant** (working name: *Tower*, as in "ask Tower" / cleared for takeoff; check the name is free first). Make it stand out: always one tap away on every screen, an "Ask Tower" bar on Today with situational starter questions, merge with "Can I afford it?", and its own landing-page section. Website first, then iPhone (needs login/AI there).

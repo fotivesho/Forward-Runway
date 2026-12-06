@@ -13,7 +13,6 @@ struct TodayScreen: View {
     @Query private var goals: [GoalRecord]
     @Query private var overrides: [OverrideRecord]
     @Query private var transfers: [TransferRecord]
-    @Query(sort: \LimitLogRecord.dateISO) private var limitLogs: [LimitLogRecord]
     @Query private var settingsRows: [SettingsRecord]
 
     @State private var today = Day.today()
@@ -33,12 +32,6 @@ struct TodayScreen: View {
     }
     @State private var showingAfford = false
 
-    private var logs: [LimitLog] {
-        limitLogs.compactMap { r in Day(iso: r.dateISO).map { LimitLog(date: $0, cents: r.cents, lean: r.lean) } }
-    }
-    /// Days under your limit, from the mornings written down (Streaks.streak, as the website).
-    private var run: Streaks.Streak { Streaks.streak(engineInput, logs: logs) }
-
     private var engineInput: EngineInput {
         EngineMapping.input(today: today, accounts: accounts, rules: rules, transactions: transactions,
                             statements: statements, goals: goals, overrides: overrides, transfers: transfers, settings: settingsRows.first)
@@ -51,11 +44,7 @@ struct TodayScreen: View {
                     if let plan {
                         hero(plan)
                         PeriodCard(plan: plan, today: today)
-                        if today.weekday == 0 {
-                            WeekRecapCard(week: Streaks.weekRecap(engineInput, logs: logs), today: today)
-                        }
                         DayCapsStrip(days: plan.days, today: today, selected: Binding(get: { pickedDay ?? today }, set: { pickedDay = $0 }))
-                        StreakRow(past: Array(run.results.suffix(7)), best: run.best)
                         if let d = plan.days.first(where: { $0.date == (pickedDay ?? today) }) ?? plan.days.first {
                             DayCard(cap: d, items: forecast?.days.first(where: { $0.date == d.date })?.items ?? [], today: today) { it in
                                 removingMove = transfers.first { $0.id == it.sourceId }
@@ -102,14 +91,6 @@ struct TodayScreen: View {
             self.forecast = forecast
             plan = Advisor.planDailySpending(input, forecast: forecast, events: [], options: PlanOptions(calendarIncomplete: true))
         }
-        if let plan { logToday(plan) }
-    }
-
-    /// Writes down this morning's limit once a day, so tomorrow can tell whether you stayed under (as the website does).
-    private func logToday(_ plan: DailyPlan) {
-        guard !limitLogs.contains(where: { $0.dateISO == today.iso }) else { return }
-        context.insert(LimitLogRecord(dateISO: today.iso, cents: max(0, plan.todayCap.capCents + plan.todayCap.spentCents)))
-        try? context.save()
     }
 
     // MARK: Hero
@@ -124,7 +105,7 @@ struct TodayScreen: View {
                     .tracking(0.6)
                     .foregroundStyle(.secondary)
                 Spacer()
-                StatusPill(status: a.status, run: run)
+                StatusPill(status: a.status)
             }
             Text(Format.dollars(plan.todayCap.capCents))
                 .font(.system(size: 76, weight: .bold, design: .serif))
@@ -216,20 +197,12 @@ struct TodayScreen: View {
 /// On track / Tight / Shortfall, like the web's status pill.
 private struct StatusPill: View {
     let status: AllowanceStatus
-    var run: Streaks.Streak?
 
     var body: some View {
-        // As the website: a run of days under comes first, then how the last ten went, then the status.
-        let (text, symbol, color): (String, String, Color) = if let run, run.run >= 2 {
-            ("\(run.run) days under", "checkmark.circle.fill", Theme.brand)
-        } else if let run, run.recentOf >= 5, run.recentUnder < run.recentOf {
-            ("\(run.recentUnder) of the last \(run.recentOf)", "checkmark.circle.fill", Theme.brand)
-        } else {
-            switch status {
-            case .ok: ("On track", "checkmark.circle.fill", Theme.brand)
-            case .tight: ("Tight", "exclamationmark.circle.fill", Theme.warn)
-            case .shortfall: ("Shortfall", "xmark.octagon.fill", Theme.danger)
-            }
+        let (text, symbol, color): (String, String, Color) = switch status {
+        case .ok: ("On track", "checkmark.circle.fill", Theme.brand)
+        case .tight: ("Tight", "exclamationmark.circle.fill", Theme.warn)
+        case .shortfall: ("Shortfall", "xmark.octagon.fill", Theme.danger)
         }
         Label(text, systemImage: symbol)
             .font(.caption.weight(.bold))
