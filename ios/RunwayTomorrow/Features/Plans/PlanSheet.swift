@@ -1,5 +1,6 @@
 import SwiftUI
 import RunwayKit
+import SwiftData
 
 /// One plan, opened (advisor.tsx EventCard's pop-up): what it costs, the same answer as "Can I afford it?"
 /// paid by debit or card, the other ways to make it work, and moving, skipping, changing or deleting it.
