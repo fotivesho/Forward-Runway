@@ -1,0 +1,288 @@
+import Foundation
+
+// Port of src/lib/view/day-shape.ts (dueTrips, dayShape, leanDays, weekdayHabits) and of the part of
+// src/lib/view/dashboard.ts buildDashboard that turns them into daily limits (no calendar plans yet).
+// How each day ahead is likely to go, from your own habits, so daily limits follow real life.
+
+public struct DueTrip: Codable, Sendable, Hashable {
+    public var category: String
+    /// The day it's likely (today when it's overdue).
+    public var date: Day
+    public var cents: Cents
+    public var everyDays: Int
+    public var lastDate: Day
+    public var overdue: Bool
+}
+
+public struct DayShapeResult: Codable, Sendable, Hashable {
+    /// Relative weight per day (1 = an average day), keyed by ISO date.
+    public var weights: [String: Double]
+    /// Plain-words reasons a day is higher or lower than usual.
+    public var reasons: [String: [String]]
+}
+
+public struct LeanDay: Codable, Sendable, Hashable {
+    public var cents: Cents
+    public var reasons: [String]
+}
+
+public struct WeekdayHabit: Sendable, Hashable {
+    public var cat: String
+    public var cents: Double
+    public var seen: Int
+}
+
+public enum DayShape {
+    static let routine: Set<String> = ["Groceries", "Transport", "Car", "Personal care", "Health", "Home", "Fitness", "Services"]
+    static let wd = ["Sundays", "Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays"]
+
+    /// The upper middle value (day-shape.ts's own median).
+    static func median(_ xs: [Double]) -> Double {
+        let s = xs.sorted()
+        return s.isEmpty ? 0 : s[s.count / 2]
+    }
+
+    static func eachDay(_ from: Day, _ to: Day) -> [Day] {
+        var out: [Day] = []
+        var d = from
+        while d <= to {
+            out.append(d)
+            d = d.adding(days: 1)
+        }
+        return out
+    }
+
+    /// Everyday things you do every few days (groceries, gas, a haircut), and when each is next due.
+    public static func dueTrips(_ input: EngineInput, today: Day, until: Day) -> [DueTrip] {
+        let from = today.adding(days: -120)
+        var byCat = Ordered<Ordered<Int>>()
+        for t in input.transactions {
+            if t.status != .posted || t.direction != .outflow || t.date < from || t.date >= today
+                || !(t.calendarEventId ?? "").isEmpty || Patterns.notSpendingTxn(t) { continue }
+            let c = t.category ?? "Other"
+            // Routine needs you restock on a rhythm; wants (shopping, dining out) aren't "due".
+            if !routine.contains(c) { continue }
+            var days = byCat[c] ?? Ordered()
+            days[t.date.iso] = (days[t.date.iso] ?? 0) + t.amountCents
+            byCat[c] = days
+        }
+        var out: [DueTrip] = []
+        for (category, days) in byCat.pairs {
+            let dates = days.keys.sorted().compactMap { Day(iso: $0) }
+            if dates.count < 4 { continue }
+            let gaps = (1..<dates.count).map { dates[$0 - 1].days(until: dates[$0]) }
+            let every = Int(median(gaps.map(Double.init)))
+            // Trips, not daily habits (coffee) and not rare one-offs.
+            if every < 3 || every > 35 { continue }
+            let near = gaps.filter { Double(abs($0 - every)) <= max(2, Double(every) * 0.5) }.count
+            if Double(near) < Double(gaps.count) * 0.6 { continue }
+            let cents = Int(median(days.pairs.map { Double($0.1) }))
+            let last = dates[dates.count - 1]
+            var next = last.adding(days: every)
+            let overdue = next < today
+            if overdue { next = today }
+            var d = next
+            var first = true
+            while d <= until {
+                out.append(DueTrip(category: category, date: d, cents: cents, everyDays: every, lastDate: last, overdue: overdue && first))
+                d = d.adding(days: every)
+                first = false
+            }
+        }
+        return out
+    }
+
+    public static func dayShape(_ input: EngineInput, today: Day, until: Day) -> DayShapeResult? {
+        guard let m = Patterns.spendModel(input, today: today), m.perDayCents > 0 else { return nil }
+        let trips = dueTrips(input, today: today, until: until)
+        // The usual daily amount already includes these trips spread out; take them out, then put them on their day.
+        let tripCats = Set(trips.map(\.category))
+        let tripShare = min(0.8, m.byCategory.filter { tripCats.contains($0.category) }.reduce(0.0) { $0 + $1.perDayCents } / Double(m.perDayCents))
+        var expected = Ordered<Double>()
+        var reasons: [String: [String]] = [:]
+        let usual = weekdayHabits(input, today: today) { _ in true }
+        for d in eachDay(today, until) {
+            let t = Patterns.typicalDay(m, d)
+            let onDay = trips.filter { $0.date == d }
+            expected[d.iso] = Double(t.cents) * (1 - tripShare) + Double(onDay.reduce(0) { $0 + $1.cents })
+            var why: [String] = []
+            if let w = t.why, let first = w.first { why.append(first.uppercased() + w.dropFirst()) }
+            for x in onDay {
+                let ago = x.lastDate.days(until: today)
+                why.append(x.overdue ? "\(x.category) likely: last time was \(ago) days ago, usually every \(x.everyDays)" : "\(x.category) likely (about every \(x.everyDays) days)")
+            }
+            // What this weekday's money usually goes to (habits only), so the limit has a picture.
+            let top = (usual[d.weekday] ?? []).filter { h in !onDay.contains { $0.category == h.cat } }.prefix(3)
+            if !top.isEmpty { why.append("Usually: " + top.map { "\($0.cat) $\(ForecastEngine.jsRound($0.cents / 100))" }.joined(separator: " · ")) }
+            if !why.isEmpty { reasons[d.iso] = why }
+        }
+        let vals = expected.pairs.map(\.1)
+        var avg = vals.reduce(0, +) / Double(max(1, vals.count))
+        if avg == 0 || avg.isNaN { avg = 1 }
+        // Mostly your pattern (weekends and payday where you really spend), a little even so a quiet day isn't zero.
+        var weights: [String: Double] = [:]
+        for (d, v) in expected.pairs { weights[d] = 0.2 + 0.8 * (v / avg) }
+        return DayShapeResult(weights: weights, reasons: reasons)
+    }
+
+    /// Lean days: what each day ahead needs, and nothing else. Routine trips land on the day they're due;
+    /// every other need follows the weekday (its average there over the last 12 weeks), and a one-off big
+    /// need (a car repair) is trimmed so it can't inflate every week.
+    public static func leanDays(_ input: EngineInput, today: Day, until: Day) -> [String: LeanDay] {
+        let from = today.adding(days: -84)
+        let needs = input.transactions.filter {
+            $0.status == .posted && $0.direction == .outflow && $0.date >= from && $0.date < today && ($0.calendarEventId ?? "").isEmpty
+                && $0.flexible != false && $0.excluded != true && !Patterns.notSpendingTxn($0) && Insights.isNeedTxn($0)
+        }
+        let trips = dueTrips(input, today: today, until: until).filter { Insights.isNeedCategory($0.category) }
+        let tripCats = Set(trips.map(\.category))
+        func label(_ t: OneTimeTransaction) -> String { (t.category ?? "").isEmpty ? "Needs" : t.category! }
+        // Per need, per weekday: what each of those days came to.
+        var days = Ordered<Ordered<Int>>()
+        for t in needs {
+            if tripCats.contains(t.category ?? "") { continue }
+            let k = "\(label(t))|\(t.date.weekday)"
+            var m = days[k] ?? Ordered()
+            m[t.date.iso] = (m[t.date.iso] ?? 0) + t.amountCents
+            days[k] = m
+        }
+        let weeks = 12.0
+        // A need is routine when it happened on 3+ days in the last 12 weeks (any weekday). Each day it
+        // happened is trimmed to 3× its usual size, so one big repair doesn't count as a habit.
+        var byCat = Ordered<[Double]>()
+        for (k, m) in days.pairs {
+            let cat = String(k.split(separator: "|", omittingEmptySubsequences: false)[0])
+            byCat[cat] = (byCat[cat] ?? []) + m.pairs.map { Double($0.1) }
+        }
+        var habits: [(cat: String, wd: Int, cents: Double, seen: Int)] = []
+        for (k, m) in days.pairs {
+            let parts = k.split(separator: "|", omittingEmptySubsequences: false)
+            let cat = String(parts[0]), wd = Int(parts[1]) ?? 0
+            let all = byCat[cat]!
+            if all.count < 3 { continue }
+            let cap = median(all) * 3
+            let cents = m.pairs.reduce(0.0) { $0 + min(Double($1.1), cap) } / weeks
+            if cents >= 100 { habits.append((cat: cat, wd: wd, cents: cents, seen: m.keys.count)) }
+        }
+        func usd(_ c: Double) -> String { "$\(ForecastEngine.jsRound(c / 100))" }
+        var out: [String: LeanDay] = [:]
+        for d in eachDay(today, until) {
+            let w = d.weekday
+            var cents = 0.0
+            var reasons: [String] = []
+            for h in habits.filter({ $0.wd == w }).stableSorted(by: { $0.cents > $1.cents }) {
+                cents += h.cents
+                reasons.append("\(h.cat) \(usd(h.cents)) · usual for \(wd[w])")
+            }
+            for t in trips where t.date == d {
+                cents += Double(t.cents)
+                reasons.append("\(t.category) \(usd(Double(t.cents))) · due, usually every \(t.everyDays) days")
+            }
+            out[d.iso] = LeanDay(cents: ForecastEngine.jsRound(cents / 100) * 100,
+                                 reasons: reasons.isEmpty ? ["Lean: needs only. Nothing routine today"] : ["Lean: needs only"] + reasons)
+        }
+        return out
+    }
+
+    /// Your everyday habits by weekday: a category counts on a weekday when it happened on that weekday in
+    /// at least 4 of the last 12 weeks, at its typical (median) amount scaled by how often. Biggest first.
+    public static func weekdayHabits(_ input: EngineInput, today: Day, keep: (String) -> Bool) -> [Int: [WeekdayHabit]] {
+        let from = today.adding(days: -84)
+        let bills: Set<String> = ["Housing", "Utilities", "Insurance", "Subscriptions", "Debt", "Savings", "Fees"]
+        var days = Ordered<Ordered<Int>>()
+        for t in input.transactions {
+            let c = t.category ?? "Other"
+            if t.status != .posted || t.direction != .outflow || t.date < from || t.date >= today || !(t.calendarEventId ?? "").isEmpty
+                || t.flexible == false || Patterns.notSpendingTxn(t) || bills.contains(c) || !keep(c) { continue }
+            let k = "\(c)|\(t.date.weekday)"
+            var m = days[k] ?? Ordered()
+            m[t.date.iso] = (m[t.date.iso] ?? 0) + t.amountCents
+            days[k] = m
+        }
+        var out: [Int: [WeekdayHabit]] = [:]
+        for (k, m) in days.pairs {
+            if m.keys.count < 4 { continue }
+            let parts = k.split(separator: "|", omittingEmptySubsequences: false)
+            let cat = String(parts[0]), wd = Int(parts[1]) ?? 0
+            let cents = median(m.pairs.map { Double($0.1) }) * min(1, Double(m.keys.count) / 12)
+            if cents < 100 { continue }
+            out[wd, default: []].append(WeekdayHabit(cat: cat, cents: cents, seen: m.keys.count))
+        }
+        for k in out.keys { out[k] = out[k]!.stableSorted { $0.cents > $1.cents } }
+        return out
+    }
+}
+
+/// Daily limits as Today and Plan show them (dashboard.ts buildDashboard, with no calendar plans yet):
+/// this pay period's days from the advisor, shaped by your habits; each later pay period's days as a
+/// first look; and lean days (needs only) wherever nothing is free.
+public struct DayLimits: Sendable {
+    public var plan: DailyPlan
+    /// Each day's everyday limit (before plans), keyed by ISO date, for every day of the 90-day forecast.
+    public var baselineByDay: [String: Cents]
+    public var leanDates: Set<Day>
+    public var leanReasons: [String: [String]]
+    public var forecast90: Forecast
+
+    public static func of(_ input: EngineInput) -> DayLimits {
+        let today = input.today
+        let forecast90 = ForecastEngine.build(input, horizonDays: 90)
+        // No calendars connected yet: upcoming plans are unknown, so a buffer is held back for them.
+        let calendarIncomplete = true
+        let shape = DayShape.dayShape(input, today: today, until: forecast90.endDate)
+        let leanMap = DayShape.leanDays(input, today: today, until: forecast90.endDate)
+        var leanDates = Set<Day>()
+        var plan = Advisor.planDailySpending(input, forecast: forecast90, events: [],
+                                             options: PlanOptions(calendarIncomplete: calendarIncomplete, dayWeights: shape?.weights, dayReasons: shape?.reasons))
+        // With no plans, each day's limit is its everyday money.
+        for i in plan.days.indices {
+            plan.days[i].eventCents = 0
+            plan.days[i].eventIds = []
+            plan.days[i].capCents = plan.days[i].baseCents
+            plan.days[i].remainingCents = plan.days[i].capCents
+        }
+
+        var baselineByDay: [String: Cents] = [:]
+        let pct = calendarIncomplete ? min(50, max(0, input.settings.unseenPlansBufferPct)) : 0
+        for (i, p) in plan.allowance.periods.enumerated() where i > 0 {
+            let pool = p.budgetCents - ForecastEngine.jsRound(Double(p.budgetCents * pct) / 100)
+            let free = max(0, pool)
+            // Shaped by your weekday rhythm too (weekends where you really spend), and lean when nothing's free.
+            var ds: [Day] = []
+            var d = p.start
+            while d <= p.end && d <= forecast90.endDate {
+                ds.append(d)
+                d = d.adding(days: 1)
+            }
+            let lean = free < 100 * ds.count
+            let w = ds.map { max(0.1, shape?.weights[$0.iso] ?? 1) }
+            var tw = w.reduce(0, +)
+            if tw == 0 { tw = 1 }
+            for (k, d) in ds.enumerated() {
+                baselineByDay[d.iso] = lean ? (leanMap[d.iso]?.cents ?? 0) : Int((Double(free) * w[k] / tw).rounded(.down))
+                if lean { leanDates.insert(d) }
+            }
+        }
+        // This pay period with nothing free (under $1 a day): lean days, needs only, instead of $0.
+        let curFree = plan.days.reduce(0) { $0 + $1.baseCents }
+        if !plan.days.isEmpty && curFree < 100 * plan.days.count {
+            for i in plan.days.indices {
+                let d = plan.days[i]
+                let l = leanMap[d.date.iso]
+                let spent = d.date == today ? d.spentCents : 0
+                plan.days[i].baseCents = max(0, (l?.cents ?? 0) - spent)
+                plan.days[i].capCents = plan.days[i].baseCents + plan.days[i].eventCents
+                plan.days[i].remainingCents = plan.days[i].capCents
+                plan.days[i].reasons = l?.reasons
+                plan.days[i].lean = true
+                leanDates.insert(d.date)
+            }
+        }
+        for d in plan.days { baselineByDay[d.date.iso] = d.baseCents }
+        // On the website, today's cap is the first day itself, so it follows these changes.
+        if let first = plan.days.first { plan.todayCap = first }
+        var leanReasons: [String: [String]] = [:]
+        for d in leanDates { leanReasons[d.iso] = leanMap[d.iso]?.reasons ?? [] }
+        return DayLimits(plan: plan, baselineByDay: baselineByDay, leanDates: leanDates, leanReasons: leanReasons, forecast90: forecast90)
+    }
+}

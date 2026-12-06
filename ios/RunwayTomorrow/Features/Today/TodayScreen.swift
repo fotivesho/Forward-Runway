@@ -3,7 +3,7 @@ import SwiftUI
 import RunwayKit
 
 /// Today's limit: what you can spend today with every bill, card payment and savings move still covered
-/// until payday. The numbers come from the web's own advisor (Advisor.planDailySpending).
+/// until payday. The numbers come from the web's own advisor (DayLimits.of: Advisor.planDailySpending shaped by DayShape).
 struct TodayScreen: View {
     @Environment(\.scenePhase) private var scenePhase
     @Query(sort: \AccountRecord.sortOrder) private var accounts: [AccountRecord]
@@ -127,12 +127,13 @@ struct TodayScreen: View {
 
     private func recompute() {
         let input = engineInput
-        // Same as the web: a 90-day forecast without everyday spending (the caps are what fund it), and no
-        // calendars connected yet, so a small buffer is held back for plans we can't see.
-        let forecast = ForecastEngine.build(input, horizonDays: 90)
+        // Same as the web: a 90-day forecast without everyday spending (the caps are what fund it), no
+        // calendars connected yet (a small buffer is held back for plans we can't see), each day shaped by
+        // your habits, and lean days (needs only) when nothing is free.
+        let limits = DayLimits.of(input)
         withAnimation(.smooth) {
-            self.forecast = forecast
-            plan = Advisor.planDailySpending(input, forecast: forecast, events: [], options: PlanOptions(calendarIncomplete: true))
+            self.forecast = limits.forecast90
+            plan = limits.plan
         }
         if let plan { logToday(plan) }
     }

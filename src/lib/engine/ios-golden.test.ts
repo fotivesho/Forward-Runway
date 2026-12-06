@@ -33,7 +33,8 @@ import { cleanName } from "../view/recurring";
 import { categoryItems, spendingReport } from "../view/budget";
 import { categoryRows, periodFrac } from "../view/category-history";
 import { shortfallWays } from "../view/shortfall";
-import { pickQuestion } from "../view/dashboard";
+import { buildDashboard, pickQuestion } from "../view/dashboard";
+import { dayShape, leanDays } from "../view/day-shape";
 import { limitLogs, streakOf, weekRecapOf } from "../view/streak";
 import { noticed } from "../view/noticed";
 import { cashFlow, monthBuckets, payPeriodBuckets } from "../view/spend";
@@ -504,6 +505,39 @@ describe("iOS golden fixtures", () => {
       };
     });
     sync("category-trends.json", cases);
+  });
+
+  test("day limits", () => {
+    // Daily limits as Today and Plan show them, with no calendars yet: shaped by your weekday habits and
+    // due trips, the pay periods after this one, and lean days (needs only) when nothing is free.
+    const lowCash = (s: Snapshot): Snapshot => ({ ...s, accounts: s.accounts.map((a) => (a.kind === "checking" ? { ...a, balanceCents: 30_000 } : a)) });
+    const cases = [
+      { today: "2026-12-05", low: false },
+      { today: "2026-12-20", low: false },
+      { today: "2027-02-26", low: false },
+      { today: "2027-07-02", low: false },
+      { today: "2026-12-05", low: true },
+      { today: "2027-02-26", low: true },
+    ].map(({ today, low }) => {
+      const demo = demoSnapshot(today, `${today}T15:00:00.000Z`);
+      const plain: Snapshot = { ...demo, calendarEvents: [], calendarSources: [], corrections: [], categorySettings: [] };
+      const snap = low ? lowCash(plain) : plain;
+      const input = JSON.parse(JSON.stringify({ ...toEngineInput(snap, today), plans: undefined, everydayPay: undefined })) as EngineInput;
+      const m = buildDashboard(snap, today, 30, new Date(`${today}T15:00:00.000Z`));
+      const until = m.forecast90.endDate;
+      return {
+        name: `${today}${low ? " low" : ""}`,
+        input: { ...input, accounts: input.accounts.map(({ balanceUpdatedAt: _, ...a }) => a) },
+        shape: dayShape(snap, today, until),
+        lean: leanDays(snap, today, until),
+        days: m.plan.days,
+        todayCap: m.plan.todayCap,
+        baselineByDay: m.baselineByDay,
+        leanDates: m.leanDates,
+        leanReasons: m.leanReasons,
+      };
+    });
+    sync("day-limits.json", cases);
   });
 
   test("one-offs", () => {
