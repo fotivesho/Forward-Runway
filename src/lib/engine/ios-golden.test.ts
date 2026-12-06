@@ -35,6 +35,8 @@ import { shortfallWays } from "../view/shortfall";
 import { pickQuestion } from "../view/dashboard";
 import { limitLogs, streakOf, weekRecapOf } from "../view/streak";
 import { noticed } from "../view/noticed";
+import { cashFlow, monthBuckets, payPeriodBuckets } from "../view/spend";
+import { fixedCosts, weekdayShape } from "../view/insights";
 
 const DIR = join(process.cwd(), "ios/RunwayKit/Tests/RunwayKitTests/Fixtures");
 const UPDATE = process.env.UPDATE_IOS_FIXTURES === "1";
@@ -642,6 +644,31 @@ describe("iOS golden fixtures", () => {
         ];
         const expected = noticed({ ...input, corrections } as unknown as Snapshot, input.today, limit);
         return { name, input, snoozed, rating, limit, expected: JSON.parse(JSON.stringify(expected)) };
+      }),
+    );
+  });
+
+  test("insights cards", () => {
+    // Trends: money in vs out (by month and pay period), your week, and where fixed money goes.
+    const variants: Array<{ name: string; input: EngineInput }> = [
+      ...["2026-12-03", "2026-12-21", "2027-02-26", "2027-07-02"].map((today) => ({ name: `demo-${today}`, input: demoInput(today) })),
+      { name: "edge", input: edgeInput() },
+      { name: "empty", input: emptyInput() },
+    ];
+    sync(
+      "insights.json",
+      variants.map(({ name, input: raw }) => {
+        const input = JSON.parse(JSON.stringify({ ...raw, accounts: raw.accounts.map(({ balanceUpdatedAt: _, ...a }) => a), plans: undefined, everydayPay: undefined })) as EngineInput;
+        const s = input as unknown as Snapshot;
+        const periods = payPeriodBuckets(s, input.today);
+        return JSON.parse(JSON.stringify({
+          name,
+          input,
+          months: cashFlow(s, input.today, monthBuckets(input.today)),
+          periods: periods ? cashFlow(s, input.today, periods) : null,
+          weekday: weekdayShape(input.transactions, input.today),
+          fixed: fixedCosts(s, input.today),
+        }));
       }),
     );
   });

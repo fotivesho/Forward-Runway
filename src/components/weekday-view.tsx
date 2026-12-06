@@ -3,16 +3,14 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import { addDays, dayOfWeek, type ISODate } from "@/lib/dates";
+import type { ISODate } from "@/lib/dates";
 import type { OneTimeTransaction } from "@/lib/engine";
-import { notSpendingTxn } from "@/lib/categories";
-import { isNeedTxn } from "@/lib/view/day-shape";
+import { weekdayShape } from "@/lib/view/insights";
 import { Glyph } from "@/components/icon";
 import { Info } from "./info";
 import { Money } from "./privacy";
 
 const NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-const ORDER = [1, 2, 3, 4, 5, 6, 0];
 const GOLD = "#d6a136";
 
 /**
@@ -21,24 +19,7 @@ const GOLD = "#d6a136";
  * those days in Activity.
  */
 export function WeekdayView({ txns, today, base }: { txns: OneTimeTransaction[]; today: ISODate; base: string }) {
-  const days = useMemo(() => {
-    const counts = (t: OneTimeTransaction) => t.status === "posted" && t.direction === "out" && t.flexible !== false && !t.calendarEventId && !t.excluded && !notSpendingTxn(t);
-    const from = addDays(today, -84);
-    const recent = txns.filter((t) => t.date >= from && t.date < today && counts(t));
-    return ORDER.map((wd) => {
-      const dates: ISODate[] = [];
-      for (let d = addDays(today, -1); d >= from; d = addDays(d, -1)) if (dayOfWeek(d) === wd) dates.push(d);
-      const on = recent.filter((t) => dayOfWeek(t.date) === wd);
-      const totals = dates.map((d) => on.filter((t) => t.date === d).reduce((a, t) => a + t.amountCents, 0)).sort((a, b) => a - b);
-      const mid = totals.length ? (totals.length % 2 ? totals[(totals.length - 1) / 2]! : Math.round((totals[totals.length / 2 - 1]! + totals[totals.length / 2]!) / 2)) : 0;
-      const all = on.reduce((a, t) => a + t.amountCents, 0);
-      const needs = on.filter((t) => isNeedTxn(t)).reduce((a, t) => a + t.amountCents, 0);
-      const byCat = new Map<string, number>();
-      for (const t of on) byCat.set(t.category ?? "Other", (byCat.get(t.category ?? "Other") ?? 0) + t.amountCents);
-      const top = [...byCat.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([c, v]) => ({ c, per: Math.round(v / Math.max(1, dates.length)) }));
-      return { wd, typical: mid, needShare: all ? needs / all : 0, active: totals.filter((x) => x > 0).length, of: dates.length, top };
-    });
-  }, [txns, today]);
+  const days = useMemo(() => weekdayShape(txns, today), [txns, today]);
   const [sel, setSel] = useState<number | null>(null);
   if (days.every((d) => d.active === 0)) return null;
   const max = Math.max(...days.map((d) => d.typical), 1);

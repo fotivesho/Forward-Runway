@@ -1,5 +1,7 @@
 "use client";
 
+import type { BillShare } from "@/lib/view/insights";
+
 import { useState } from "react";
 import { formatShort } from "@/lib/dates";
 import type { HistBar } from "@/lib/view/history";
@@ -9,15 +11,7 @@ import { HistoryChart } from "./history-chart";
 import { Info } from "./info";
 import { Money } from "./privacy";
 
-export interface BillShare {
-  name: string;
-  category: string | null;
-  monthlyCents: number;
-  kind: "bill" | "savings" | "debt" | "card";
-  /** Charged to a card: already inside that card's bill, so not added again. */
-  onCard?: boolean;
-  note?: string;
-}
+export type { BillShare } from "@/lib/view/insights";
 
 /**
  * Where the fixed money goes, two ways: as a share of a month's income (each bill a slice of it,

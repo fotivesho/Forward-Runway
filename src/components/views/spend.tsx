@@ -20,9 +20,8 @@ import { ruleOccurrences, type RecurringRule } from "@/lib/engine";
 import { flowItems, monthBuckets } from "@/lib/view/spend";
 import { BudgetHero, BudgetList, DrillHeader, DrillStage, EverydayRows, FoundRow, ListGroup, SaveTrend, type EverydayRow } from "@/components/budget-screen";
 import { BudgetEditsProvider, type BudgetLine } from "@/components/budget-edits";
-import { BillsOverview, type BillShare } from "@/components/bills-overview";
-import { monthlyEquivalent } from "@/lib/view/dashboard";
-import type { HistBar } from "@/lib/view/history";
+import { BillsOverview } from "@/components/bills-overview";
+import { fixedCosts } from "@/lib/view/insights";
 import type { FlowItem } from "@/lib/view/spend";
 import { BudgetView } from "@/components/budget-view";
 import { buildBudget, categoryItems, spendingReport } from "@/lib/view/budget";
@@ -330,23 +329,9 @@ const monthTitle = (d: string) => `${MONTH_NAMES[Number(d.slice(5, 7)) - 1]} ${d
 
 /** How fixed costs compare: each repeating item as a share of a month's income, and over time (for Insights). */
 export function FixedCostsCard({ snapshot, today }: { snapshot: ViewProps["snapshot"]; today: ViewProps["today"] }) {
-  const accounts = snapshot.accounts;
-  const live = snapshot.rules.filter((r) => r.active !== false && r.kind !== "card_payment" && r.kind !== "transfer");
-  const incomeCents = live.filter((r) => r.kind === "income").reduce((t, r) => t + monthlyEquivalent(r), 0);
-  const bills: BillShare[] = live.filter((r) => r.kind !== "income" && r.kind !== "expense").map((r) => ({ name: r.name, category: r.category ?? null, monthlyCents: monthlyEquivalent(r), kind: r.kind === "savings_transfer" ? "savings" : r.kind === "loan_payment" ? "debt" : "bill", note: accounts.find((a) => a.id === r.accountId)?.kind === "credit_card" && !r.toAccountId ? "on card" : undefined }));
-  if (!bills.length) return null;
-  const months = monthBuckets(today);
-  const next = [1, 2].map((k) => { const m = addMonths(startOfMonth(today), k); return { label: MONTH_NAMES[Number(m.slice(5, 7)) - 1]!.slice(0, 3), start: m, end: endOfMonth(m), current: false }; });
-  const byMonth: Record<string, FlowItem[]> = {};
-  const bars: HistBar[] = [...months, ...next].map((b) => {
-    const list = flowItems(snapshot, today, b).out.filter((i) => i.kind === "bill" || i.kind === "savings");
-    byMonth[b.start] = list;
-    const total = list.reduce((t, i) => t + i.cents, 0);
-    const done = list.filter((i) => i.when === "done").reduce((t, i) => t + i.cents, 0);
-    const kind = b.current ? "now" : b.start > today ? "ahead" : "past";
-    return { key: b.start, label: b.label, title: `${MONTH_NAMES[Number(b.start.slice(5, 7)) - 1]} ${b.start.slice(0, 4)}`, cents: total, kind, doneCents: kind === "now" ? done : undefined };
-  });
-  return <BillsOverview incomeCents={incomeCents} bills={bills} months={bars} byMonth={byMonth} />;
+  const f = fixedCosts(snapshot, today);
+  if (!f) return null;
+  return <BillsOverview incomeCents={f.incomeCents} bills={f.bills} months={f.bars} byMonth={f.byMonth} />;
 }
 
 /** One transfer: from → to, its date, the amount, and delete. */

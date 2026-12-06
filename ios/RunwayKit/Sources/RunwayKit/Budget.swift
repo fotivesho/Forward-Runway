@@ -173,17 +173,17 @@ public enum Budget {
 
     // MARK: - One month's money, item by item (src/lib/view/spend.ts flowItems)
 
-    struct FlowItem: Hashable {
-        enum When { case done, coming }
-        enum Kind { case spending, bill, savings, income, plan }
-        var key: String
-        var txnId: String?
-        var date: Day
-        var label: String
-        var category: String?
-        var cents: Cents
-        var when: When
-        var kind: Kind
+    public struct FlowItem: Hashable, Sendable {
+        public enum When: Sendable { case done, coming }
+        public enum Kind: Sendable { case spending, bill, savings, income, plan }
+        public var key: String
+        public var txnId: String?
+        public var date: Day
+        public var label: String
+        public var category: String?
+        public var cents: Cents
+        public var when: When
+        public var kind: Kind
     }
 
     static let fixedCategories: Set<String> = ["Housing", "Utilities", "Insurance", "Subscriptions", "Debt"]
