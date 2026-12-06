@@ -1,0 +1,377 @@
+import SwiftData
+import SwiftUI
+import RunwayKit
+
+/// Plan › Days, as on the website: every day ahead, one quiet line each (the day, its limit, and where your
+/// balance lands if you keep to your limits). Tap a day for the rest: why the limit is what it is, bills
+/// and paychecks, how your last six of that weekday went, and where you'd land at your usual pace.
+/// Every number comes from PlanDays (the web's plan-days.ts).
+struct DayByDayCard: View {
+    let days: PlanDays
+    let forecastDays: [BalancePoint]
+    let floorCents: Cents
+    let today: Day
+    let transactions: [OneTimeTransaction]
+
+    @Environment(\.modelContext) private var context
+    @Query(sort: \AccountRecord.sortOrder) private var accounts: [AccountRecord]
+    @AppStorage("rt.low") private var lowMemory = Data()
+    @State private var open: Day?
+    @State private var all = false
+    @State private var showInfo = false
+    @State private var slip: Cents?
+    @State private var moved: String?
+
+    private var shown: [PlanDayRow] {
+        if all { return days.rows }
+        let short = Set(days.short)
+        return days.rows.filter { short.contains($0.date) }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("Day by day").font(.title3.weight(.bold)).foregroundStyle(Theme.display)
+                Button { showInfo = true } label: {
+                    Image(systemName: "info.circle").font(.footnote).foregroundStyle(.secondary)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("About day by day")
+                Spacer()
+            }
+            .padding(.horizontal, 4)
+            if let slip, abs(slip) >= 2_500 {
+                Text("\(slip < 0 ? "↓" : "↑") Your low point is \(Format.dollars(abs(slip))) \(slip < 0 ? "lower" : "higher") than last time\(slip < 0 ? ": spending ran over your limits" : "")")
+                    .font(.caption)
+                    .foregroundStyle(slip < 0 ? Theme.warn : Theme.brand)
+                    .padding(.horizontal, 4)
+            }
+            VStack(spacing: 0) {
+                HStack {
+                    Text("DAY")
+                    Spacer()
+                    Text("LIMIT").frame(width: 70, alignment: .trailing)
+                    Text("END OF DAY").frame(width: 96, alignment: .trailing)
+                }
+                .font(.caption2.weight(.semibold))
+                .foregroundStyle(.tertiary)
+                .padding(.horizontal, 16)
+                .padding(.top, 12)
+                .padding(.bottom, 6)
+                ForEach(Array(shown.enumerated()), id: \.element.id) { i, r in
+                    if i > 0 { Divider().overlay(Theme.hairline).padding(.leading, 16) }
+                    row(r)
+                    if r.moveHere { moveLine }
+                    if open == r.date { detail(r).transition(.opacity.combined(with: .move(edge: .top))) }
+                }
+                if days.rows.count > 14 {
+                    Divider().overlay(Theme.hairline)
+                    Button { withAnimation(.snappy) { all.toggle() } } label: {
+                        Label(all ? "Show fewer" : "Show all \(days.rows.count) days", systemImage: all ? "chevron.up" : "chevron.down")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Theme.brand)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 12)
+                            .contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+        }
+        .sensoryFeedback(.selection, trigger: open)
+        .onAppear(perform: rememberLow)
+        .alert("Day by day", isPresented: $showInfo) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("Each day's limit (a reasonable most to spend that day, the same as on Today) and your checking balance at the end of the day if you keep to your limits, after bills, paychecks and plans. Card purchases count when their statement is paid. Tap a day to see how your last few of that weekday went, and where you'd end up at your usual pace. Limits after your next payday are a first look (~).")
+        }
+    }
+
+    // MARK: Row
+
+    private func row(_ r: PlanDayRow) -> some View {
+        let isOpen = open == r.date
+        return Button {
+            withAnimation(.snappy) { open = isOpen ? nil : r.date }
+        } label: {
+            HStack(spacing: 8) {
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack(spacing: 5) {
+                        Text(r.date == today ? "Today" : Self.weekday(r.date))
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(r.date == today ? Theme.brand : .primary)
+                        Text(Format.shortDate(r.date)).font(.caption).foregroundStyle(.secondary)
+                        if r.hasIn { dot(Theme.inflow) }
+                        if r.hasOut { dot(Theme.outflow) }
+                        if r.tripLikely {
+                            Image(systemName: "lightbulb.fill").font(.system(size: 10)).foregroundStyle(Theme.warn)
+                                .accessibilityLabel("usual trip likely")
+                        }
+                        if r.lean { Text("lean").font(.caption2.weight(.medium)).foregroundStyle(Theme.warn.opacity(0.85)) }
+                        if r.low {
+                            Text("LOWEST").font(.system(size: 9, weight: .heavy)).foregroundStyle(Theme.warn)
+                        }
+                    }
+                    .lineLimit(1)
+                    if let label = r.label {
+                        Text(label).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                    }
+                }
+                Spacer(minLength: 4)
+                VStack(alignment: .trailing, spacing: 0) {
+                    if let l = r.limit {
+                        Text("\(l.firm ? "" : "~")\(Format.dollars(l.cents))")
+                            .font(.system(.body, design: .serif).weight(.semibold))
+                            .monospacedDigit()
+                            .foregroundStyle(Theme.display)
+                        if l.spent > 0 { Text("left").font(.caption2).foregroundStyle(.tertiary) }
+                    } else {
+                        Text("—").foregroundStyle(.tertiary)
+                    }
+                }
+                .frame(width: 70, alignment: .trailing)
+                HStack(spacing: 4) {
+                    if let land = r.land {
+                        Text(Format.dollars(land))
+                            .font(.caption.weight(.medium))
+                            .monospacedDigit()
+                            .foregroundStyle(land < floorCents ? Theme.warn : Color.secondary)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
+                    }
+                    Image(systemName: "chevron.down")
+                        .font(.caption2.weight(.semibold))
+                        .foregroundStyle(.tertiary)
+                        .rotationEffect(.degrees(isOpen ? 180 : 0))
+                }
+                .frame(width: 96, alignment: .trailing)
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 10)
+            .background(r.low ? Theme.warn.opacity(0.1) : .clear)
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint(isOpen ? "Closes this day" : "Opens this day")
+    }
+
+    private func dot(_ c: Color) -> some View {
+        Circle().fill(c).frame(width: 6, height: 6)
+    }
+
+    private static let weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+    private static let longWeekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+    private static func weekday(_ d: Day) -> String { weekdays[d.weekday] }
+
+    // MARK: Below the cushion
+
+    private var moveLine: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "exclamationmark.triangle.fill").font(.caption)
+            Text("Below your cushion · move \(Format.dollars(days.need))\(days.from.map { " from \($0.name)" } ?? "") by \(Format.shortDate(days.moveBy))")
+                .font(.caption)
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 4)
+            if let moved {
+                Text(moved).font(.caption.weight(.semibold)).foregroundStyle(Theme.brand)
+            } else if days.from != nil {
+                Button("Plan it", action: planMove)
+                    .font(.caption.weight(.semibold))
+                    .buttonStyle(.borderedProminent)
+                    .tint(Theme.brand)
+                    .controlSize(.small)
+            }
+        }
+        .foregroundStyle(Theme.warn)
+        .padding(.horizontal, 16)
+        .padding(.bottom, 10)
+    }
+
+    /// Same as the website: a planned move from that savings account to checking, on the day it's needed.
+    private func planMove() {
+        guard let from = days.from else { return }
+        let live = accounts.filter { !$0.archived }
+        guard let to = live.first(where: { $0.isSpendable && $0.kindRaw == "checking" }) ?? live.first(where: { $0.isSpendable && $0.kindRaw != "savings" }) else {
+            moved = "Couldn't find checking"
+            return
+        }
+        let date = days.moveBy >= today ? days.moveBy : today
+        context.insert(TransferRecord(dateISO: date.iso, fromAccountId: from.id, toAccountId: to.id, amountCents: days.need, note: "Cover the shortfall"))
+        try? context.save()
+        withAnimation(.smooth) { moved = "✓ Planned" }
+    }
+
+    // MARK: Detail
+
+    private func detail(_ r: PlanDayRow) -> some View {
+        let items = forecastDays.first { $0.day == r.date }?.items ?? []
+        return VStack(alignment: .leading, spacing: 12) {
+            if let l = r.limit, l.spent > 0 {
+                HStack(spacing: 6) {
+                    Text("Limit \(Format.dollars(l.cents + l.spent))")
+                    Text("·").foregroundStyle(.tertiary)
+                    Text("spent \(Format.dollars(l.spent))")
+                    Text("·").foregroundStyle(.tertiary)
+                    Text("\(Format.dollars(l.cents)) left").foregroundStyle(Theme.brand).fontWeight(.semibold)
+                }
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+            }
+            if let l = r.limit {
+                let reasons = l.reasons.filter { !$0.hasPrefix("Usually") }
+                if !reasons.isEmpty {
+                    VStack(alignment: .leading, spacing: 4) {
+                        ForEach(reasons, id: \.self) { why in
+                            Label(why, systemImage: why.contains(" likely") ? "lightbulb" : why.hasPrefix("Lean") ? "leaf" : "circle.fill")
+                                .labelStyle(ReasonLabelStyle())
+                        }
+                    }
+                }
+            }
+            if items.isEmpty && r.plans.isEmpty {
+                Text("Nothing scheduled. Just everyday life.").font(.caption).foregroundStyle(.secondary)
+            }
+            if !items.isEmpty {
+                VStack(spacing: 6) {
+                    ForEach(items) { it in
+                        HStack(spacing: 10) {
+                            Glyph(style: it.glyph, size: 26)
+                            Text(it.label).font(.subheadline).lineLimit(2)
+                            Spacer(minLength: 6)
+                            Text(Format.signedDollars(it.cashEffectCents))
+                                .font(.subheadline.weight(.semibold))
+                                .monospacedDigit()
+                                .foregroundStyle(it.cashEffectCents > 0 ? Theme.inflow : .primary)
+                        }
+                    }
+                }
+            }
+            if r.limit != nil, let past = PastWeekdays.of(transactions, today: today, date: r.date, everydayLimit: r.everydayLimit) {
+                Divider().overlay(Theme.hairline)
+                PastWeekdaysChart(past: past, limit: r.everydayLimit, name: Self.longWeekdays[r.date.weekday])
+            }
+            if let usual = r.usualLand, let land = r.land, land - usual >= 1_000 {
+                Text("At your usual pace you'd end the day at \(Text(Format.dollars(usual)).fontWeight(.semibold).foregroundStyle(usual < floorCents ? Theme.warn : Color.secondary))")
+                    .font(.caption)
+                    .foregroundStyle(.tertiary)
+            }
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.background.opacity(0.6), in: .rect(cornerRadius: 18, style: .continuous))
+        .padding(.horizontal, 10)
+        .padding(.bottom, 10)
+    }
+
+    // MARK: Slipping
+
+    /// How the low point at your limits moved since you last looked (yesterday or before), as on the website.
+    private func rememberLow() {
+        struct Saved: Codable {
+            struct Prev: Codable { var date: String; var low: Int }
+            var date: String
+            var low: Int
+            var prev: Prev?
+        }
+        let low = days.limitsLow.cents
+        let saved = try? JSONDecoder().decode(Saved.self, from: lowMemory)
+        let prev: Saved.Prev? = saved.flatMap { $0.date == today.iso ? $0.prev : Saved.Prev(date: $0.date, low: $0.low) }
+        if let prev { slip = low - prev.low }
+        lowMemory = (try? JSONEncoder().encode(Saved(date: today.iso, low: low, prev: prev))) ?? Data()
+    }
+}
+
+/// A reason line: a small icon, then the words.
+private struct ReasonLabelStyle: LabelStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            configuration.icon.font(.system(size: 9)).foregroundStyle(Theme.brand)
+            configuration.title.font(.footnote).foregroundStyle(.secondary)
+        }
+    }
+}
+
+/// Your last six of a weekday: needs (green) and extras (gold) each time, against the day's everyday limit.
+private struct PastWeekdaysChart: View {
+    let past: PastWeekdays
+    let limit: Cents
+    let name: String
+
+    private static let extras = Color(light: 0xB7822A, dark: 0xD6A136)
+    private let barHeight: CGFloat = 64
+
+    private func frac(_ c: Cents) -> CGFloat { CGFloat(min(1, Double(c) / past.scale)) }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text("Your last 6 \(name)s").font(.footnote.weight(.semibold))
+                Spacer()
+                legend(Theme.brand, "needs")
+                legend(Self.extras, "extras")
+            }
+            ZStack(alignment: .bottomLeading) {
+                // The limit line, where the day's everyday money tops out.
+                Rectangle()
+                    .fill(.secondary.opacity(0.5))
+                    .frame(height: 1)
+                    .offset(y: -barHeight * frac(limit) - 16)
+                    .overlay(alignment: .leading) {
+                        Text("limit \(Format.dollars(limit))")
+                            .font(.system(size: 9, weight: .semibold))
+                            .foregroundStyle(.secondary)
+                            .padding(.horizontal, 4)
+                            .background(Theme.surface, in: .rect(cornerRadius: 4))
+                            .offset(y: -barHeight * frac(limit) - 26)
+                    }
+                HStack(alignment: .bottom, spacing: 8) {
+                    ForEach(past.days) { d in
+                        VStack(spacing: 3) {
+                            Text(ForecastEngine.jsRound(Double(d.total) / 100) > 0 ? "$\(ForecastEngine.jsRound(Double(d.total) / 100))" : "–")
+                                .font(.system(size: 9, weight: Double(d.total) > past.scale ? .bold : .regular))
+                                .monospacedDigit()
+                                .foregroundStyle(.secondary)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.7)
+                            bar(d).frame(height: barHeight, alignment: .bottom)
+                            Text("\(d.date.month)/\(d.date.dayOfMonth)").font(.system(size: 9)).foregroundStyle(.tertiary)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel("\(Format.shortDate(d.date)): \(Format.dollars(d.total)), needs \(Format.dollars(d.needs))")
+                    }
+                }
+            }
+            HStack {
+                Text("Typical \(name) \(Text(Format.dollars(past.typical)).fontWeight(.semibold).foregroundStyle(Color.primary))")
+                    .foregroundStyle(.secondary)
+                Spacer()
+                Text("within the limit \(past.within) of 6").foregroundStyle(.tertiary)
+            }
+            .font(.caption)
+        }
+    }
+
+    private func bar(_ d: PastWeekdays.Entry) -> some View {
+        let h = d.total > 0 ? max(6, barHeight * frac(d.total)) : 2
+        let needH = d.total > 0 ? h * CGFloat(d.needs) / CGFloat(d.total) : 0
+        return VStack(spacing: 0) {
+            Spacer(minLength: 0)
+            VStack(spacing: 0) {
+                Self.extras.frame(height: max(0, h - needH))
+                Theme.brand.frame(height: needH)
+            }
+            .frame(width: 16, height: h)
+            .background(Theme.hairline)
+            .clipShape(.capsule)
+        }
+    }
+
+    private func legend(_ c: Color, _ text: String) -> some View {
+        HStack(spacing: 3) {
+            RoundedRectangle(cornerRadius: 2).fill(c).frame(width: 7, height: 7)
+            Text(text).font(.caption2).foregroundStyle(.secondary)
+        }
+    }
+}

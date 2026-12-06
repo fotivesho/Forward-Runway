@@ -57,10 +57,15 @@ final class ForecastViewModel {
     private(set) var issues: [ForecastIssue] = []
     /// The day being scrubbed on the chart, if any.
     private(set) var selectedDay: Day?
+    /// Day by day: each day's limit and where you land (the website's Plan › Days).
+    private(set) var planDays: PlanDays?
+    private var limits: DayLimits?
 
     private var input: EngineInput?
 
     var today: Day? { input?.today }
+    /// For each day's weekday history.
+    var transactions: [OneTimeTransaction] { input?.transactions ?? [] }
 
     var selectedPoint: BalancePoint? {
         guard let selectedDay else { return nil }
@@ -86,6 +91,7 @@ final class ForecastViewModel {
     func load(_ input: EngineInput, horizonDays: Int) {
         self.input = input
         horizon = Horizon(rawValue: horizonDays) ?? .threeMonths
+        limits = DayLimits.of(input)
         let long = ForecastEngine.build(input, horizonDays: Self.runwayHorizonDays)
         runway = RunwaySummary(long, real: RealLine.compute(input, long))
         recompute()
@@ -136,6 +142,7 @@ final class ForecastViewModel {
         summary = RunwaySummary(full, real: line)
         floorCents = full.floorCents
         issues = full.issues
+        planDays = limits.map { PlanDays.of(input, full, real: line.real, limits: $0) }
         if let selectedDay, !points.contains(where: { $0.day == selectedDay }) { self.selectedDay = nil }
     }
 }
