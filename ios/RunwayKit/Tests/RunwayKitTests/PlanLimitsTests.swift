@@ -1,0 +1,57 @@
+import Foundation
+import Testing
+@testable import RunwayKit
+
+/// Daily limits with your plans set aside, and each plan's "Can I afford it?" (dashboard.ts), against the web.
+struct PlanLimitsTests {
+    struct View: Decodable {
+        let id: String
+        let duplicate: Bool
+        let advice: EventAdvice?
+        let check: AffordCheck?
+        let checkDebit: AffordCheck?
+        let checkCredit: AffordCheck?
+        let creditCardId: String?
+    }
+
+    struct Case: Decodable {
+        let name: String
+        let input: EngineInput
+        let events: [CalendarEvent]
+        let corrections: [CorrectionRow]
+        let sources: [CalendarSourceName]
+        let calendarIncomplete: Bool
+        let plans: [EngineInput.PlanCost]
+        let days: [DayCap]
+        let todayCap: DayCap
+        let advice: [EventAdvice]
+        let baselineByDay: [String: Cents]
+        let leanDates: [Day]
+        let views: [View]
+    }
+
+    @Test("Plans in daily limits match the website")
+    func limits() throws {
+        let cases = try Fixtures.load([Case].self, "plan-limits")
+        #expect(cases.count == 4)
+        for c in cases {
+            #expect(c.input.withPlans(c.events).plans == c.plans, "\(c.name) plans")
+            let mine = DayLimits.of(c.input, events: c.events, corrections: c.corrections, sources: c.sources, calendarIncomplete: c.calendarIncomplete)
+            #expect(mine.plan.advice == c.advice, "\(c.name) advice")
+            #expect(mine.plan.days == c.days, "\(c.name) days")
+            #expect(mine.plan.todayCap == c.todayCap, "\(c.name) today")
+            #expect(mine.baselineByDay == c.baselineByDay, "\(c.name) baseline")
+            #expect(mine.leanDates == Set(c.leanDates), "\(c.name) lean dates")
+            #expect(mine.events.count == c.views.count, "\(c.name) views")
+            for w in c.views {
+                guard let v = mine.events.first(where: { $0.id == w.id }) else { Issue.record("\(c.name) missing \(w.id)"); continue }
+                #expect((v.duplicate != nil) == w.duplicate, "\(c.name) \(w.id) duplicate")
+                #expect(v.advice == w.advice, "\(c.name) \(w.id) advice")
+                #expect(v.check == w.check, "\(c.name) \(w.id) check")
+                #expect(v.checkDebit == w.checkDebit, "\(c.name) \(w.id) debit")
+                #expect(v.checkCredit == w.checkCredit, "\(c.name) \(w.id) credit")
+                #expect(v.creditCardId == w.creditCardId, "\(c.name) \(w.id) card")
+            }
+        }
+    }
+}

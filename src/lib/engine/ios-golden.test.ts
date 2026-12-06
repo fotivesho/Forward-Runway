@@ -722,6 +722,54 @@ describe("iOS golden fixtures", () => {
     });
   });
 
+  test("plan limits", () => {
+    // Daily limits with your plans: each plan set aside at what you plan to spend, the rest of the everyday
+    // money reshaped around them, later pay periods with plans reserved, and each plan's "Can I afford it?".
+    const today = "2026-12-05";
+    const now = new Date(`${today}T15:00:00.000Z`);
+    const snap = demoSnapshot(today, `${today}T15:00:00.000Z`);
+    const card = snap.accounts.find((a) => a.kind === "credit_card")!;
+    const ev = (id: string, date: string, title: string, more: Partial<Snapshot["calendarEvents"][number]> = {}) => ({
+      ...snap.calendarEvents[0]!, id, date, title, sourceId: snap.calendarEvents[0]!.sourceId, estimateCents: null, estimateSource: null, estimateConfirmed: false, category: null, capCents: null, decision: null, duplicateOf: null, duplicateConfirmed: false, notDuplicateOf: [], cancelled: false, userCorrected: false, paymentAccountId: null, ...more,
+    });
+    const busy: Snapshot = {
+      ...snap,
+      calendarEvents: [
+        ...snap.calendarEvents,
+        ev("y1", addDays(today, 1), "Dinner w/ Sam 7pm", { sourceId: snap.calendarSources[1]!.id }),
+        ev("y2", addDays(today, 2), "Concert: The Midnight Owls", { capCents: 12_000, paymentAccountId: card.id }),
+        ev("y3", addDays(today, 4), "Brunch for 4", { decision: "skip" }),
+        ev("y4", addDays(today, 8), "Weekend trip to the lake", { decision: "postpone" }),
+        ev("y5", addDays(today, 20), "Flights to Mia's wedding", { estimateCents: 60_000, estimateConfirmed: true }),
+        ev("y6", addDays(today, 40), "Hotel 3 nights in Denver", { estimateCents: 45_000, estimateConfirmed: true }),
+        ev("y7", addDays(today, 3), "Board meeting", { estimateSource: "not_spending", estimateCents: 0 }),
+        ev("y8", addDays(today, 0), "Lunch with Jo", { estimateCents: 2_500, estimateConfirmed: true, decision: "proceed" }),
+      ],
+    };
+    const lowCash = (s: Snapshot): Snapshot => ({ ...s, accounts: s.accounts.map((a) => (a.kind === "checking" ? { ...a, balanceCents: 30_000 } : a)) });
+    const noCals = (s: Snapshot): Snapshot => ({ ...s, calendarSources: [] });
+    const cases = [["demo", snap], ["busy", busy], ["busy low", lowCash(busy)], ["busy no calendars", noCals(busy)]] as const;
+    sync("plan-limits.json", cases.map(([name, s]) => {
+      const clean = JSON.parse(JSON.stringify({ ...toEngineInput(s, today), plans: undefined, everydayPay: undefined })) as EngineInput;
+      const m = buildDashboard(s, today, 30, now);
+      return {
+        name,
+        input: { ...clean, accounts: clean.accounts.map(({ balanceUpdatedAt: _, ...a }) => a) },
+        events: s.calendarEvents,
+        corrections: s.corrections.filter((c) => c.kind !== "preference" || c.matchKey.startsWith("plan_")),
+        sources: s.calendarSources.map((c) => ({ id: c.id, name: c.name })),
+        calendarIncomplete: m.coverage.incomplete,
+        plans: toEngineInput(s, today).plans,
+        days: m.plan.days,
+        todayCap: m.plan.todayCap,
+        advice: m.plan.advice,
+        baselineByDay: m.baselineByDay,
+        leanDates: m.leanDates,
+        views: [...m.allEvents, ...m.duplicates].map((v) => ({ id: v.event.id, duplicate: !!v.duplicate, advice: v.advice ?? null, check: v.check ?? null, checkDebit: v.checkDebit ?? null, checkCredit: v.checkCredit ?? null, creditCardId: v.creditCardId ?? null })),
+      };
+    }));
+  });
+
   test("one-offs", () => {
     // Trips and one-offs you kept out of your usual, newest first, each with an undo.
     const demo = (today: string) => withTrips(demoSnapshot(today, `${today}T15:00:00.000Z`)).transactions;

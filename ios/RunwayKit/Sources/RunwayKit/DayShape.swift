@@ -223,30 +223,93 @@ public struct DayLimits: Sendable {
     public var leanDates: Set<Day>
     public var leanReasons: [String: [String]]
     public var forecast90: Forecast
+    /// Plans from today to the end of the forecast, with their advice and "Can I afford it?" answer
+    /// (duplicates included, marked).
+    public var events: [EventView] = []
+    public var planned: [PlannedEvent] = []
 
-    public static func of(_ input: EngineInput) -> DayLimits {
+    /// dashboard.ts buildDashboard's limits: the advisor's plan with your plans set aside at what you plan to
+    /// spend, everyday money shaped by your habits, later pay periods, and lean days when nothing's free.
+    /// Without calendars connected, upcoming plans are unknown and a buffer is held back for them.
+    public static func of(_ base: EngineInput, events cal: [CalendarEvent] = [], corrections: [CorrectionRow] = [],
+                          sources: [CalendarSourceName] = [], calendarIncomplete: Bool = true) -> DayLimits {
+        let input = cal.isEmpty ? base : base.withPlans(cal)
         let today = input.today
         let forecast90 = ForecastEngine.build(input, horizonDays: 90)
-        // No calendars connected yet: upcoming plans are unknown, so a buffer is held back for them.
-        let calendarIncomplete = true
+        var events = cal.isEmpty ? [] : EventViews.build(input, events: cal, corrections: corrections, sources: sources, from: today, to: forecast90.endDate)
+        let planned = events.map { v in
+            PlannedEvent(id: v.event.id, title: v.event.title, date: v.event.date, estimateCents: v.estimate.cents, estimateConfirmed: v.event.estimateConfirmed,
+                         userCapCents: v.event.capCents, decision: v.event.decision, essential: v.event.essential, paymentAccountId: v.event.paymentAccountId,
+                         duplicateOf: v.duplicate?.ofId, needsEstimate: v.estimate.needsInput)
+        }
         let shape = DayShape.dayShape(input, today: today, until: forecast90.endDate)
         let leanMap = DayShape.leanDays(input, today: today, until: forecast90.endDate)
         var leanDates = Set<Day>()
-        var plan = Advisor.planDailySpending(input, forecast: forecast90, events: [],
+        var plan = Advisor.planDailySpending(input, forecast: forecast90, events: planned,
                                              options: PlanOptions(calendarIncomplete: calendarIncomplete, dayWeights: shape?.weights, dayReasons: shape?.reasons))
-        // With no plans, each day's limit is its everyday money.
-        for i in plan.days.indices {
-            plan.days[i].eventCents = 0
-            plan.days[i].eventIds = []
-            plan.days[i].capCents = plan.days[i].baseCents
-            plan.days[i].remainingCents = plan.days[i].capCents
+        // The advisor's own set-aside per plan (the affordability check keeps it, so it can still say "tight").
+        var suggestedCap: [String: Cents] = [:]
+        for a in plan.advice { suggestedCap[a.eventId] = a.capCents }
+        // A plan counts at what you plan to spend, everywhere (the cash forecast already does), not at the
+        // advisor's suggested cap: that suggestion still shows as its status. On the website each plan's
+        // advice is the advisor's own object, so this changes the plan's advice too.
+        var adviceIndex: [String: Int] = [:]
+        for (i, a) in plan.advice.enumerated() where adviceIndex[a.eventId] == nil { adviceIndex[a.eventId] = i }
+        for v in events where v.duplicate == nil {
+            guard let i = adviceIndex[v.event.id] else { continue }
+            let d = v.event.decision
+            plan.advice[i].capCents = d == .skip || d == .postpone ? 0 : max(plan.advice[i].capCents, v.plannedCents)
+        }
+        for k in events.indices { events[k].advice = adviceIndex[events[k].event.id].map { plan.advice[$0] } }
+        do {
+            var byDate: [Day: (cents: Cents, ids: [String])] = [:]
+            for v in events {
+                guard let a = v.advice, v.duplicate == nil else { continue }
+                var e = byDate[v.event.date] ?? (0, [])
+                e.cents += a.capCents
+                if a.capCents > 0 { e.ids.append(v.event.id) }
+                byDate[v.event.date] = e
+            }
+            let extra = plan.days.reduce(0) { $0 + max(0, (byDate[$1.date]?.cents ?? 0) - $1.eventCents) }
+            let baseTotal = plan.days.reduce(0) { $0 + $1.baseCents }
+            // What the plans now take comes out of the everyday money, in the same shape.
+            let bases = extra > 0 ? Money.allocate(max(0, baseTotal - extra), weights: plan.days.map { Double(max(1, $0.baseCents)) }) : plan.days.map(\.baseCents)
+            for i in plan.days.indices {
+                let e = byDate[plan.days[i].date]
+                plan.days[i].baseCents = bases[i]
+                plan.days[i].eventCents = e?.cents ?? 0
+                plan.days[i].eventIds = e?.ids ?? []
+                plan.days[i].capCents = plan.days[i].baseCents + plan.days[i].eventCents
+                plan.days[i].remainingCents = plan.days[i].capCents
+            }
+        }
+
+        // Each plan gets the same answer as "Can I afford it?", with its own cap already set aside.
+        if !events.isEmpty {
+            let nextPayday = forecast90.days.first { $0.date > today && $0.items.contains { $0.kind == .income && $0.cashEffectCents > 0 } }?.date
+            let ctx = AffordContext(input: input, events: planned, calendarIncomplete: calendarIncomplete, nextPayday: nextPayday)
+            let mainCard = input.accounts.first { $0.kind == .creditCard && $0.archived != true }
+            for k in events.indices {
+                let v = events[k]
+                if v.duplicate != nil || v.plannedCents <= 0 || v.event.decision == .skip { continue }
+                let reserved = suggestedCap[v.event.id] ?? 0
+                let payCard = input.accounts.first { $0.id == v.event.paymentAccountId && $0.kind == .creditCard }
+                events[k].checkDebit = Afford.check(ctx, AffordRequest(amountCents: v.plannedCents, date: v.event.date, paymentAccountId: payCard != nil ? nil : v.event.paymentAccountId, reservedCents: reserved))
+                let card = payCard ?? mainCard
+                events[k].creditCardId = card?.id
+                events[k].checkCredit = card.map { Afford.check(ctx, AffordRequest(amountCents: v.plannedCents, date: v.event.date, paymentAccountId: $0.id, reservedCents: reserved)) }
+                events[k].check = payCard != nil ? events[k].checkCredit : events[k].checkDebit
+            }
         }
 
         var baselineByDay: [String: Cents] = [:]
         let pct = calendarIncomplete ? min(50, max(0, input.settings.unseenPlansBufferPct)) : 0
+        var capOf: [String: Cents] = [:]
+        for a in plan.advice { capOf[a.eventId] = a.capCents }
         for (i, p) in plan.allowance.periods.enumerated() where i > 0 {
             let pool = p.budgetCents - ForecastEngine.jsRound(Double(p.budgetCents * pct) / 100)
-            let free = max(0, pool)
+            let reserved = planned.filter { ($0.duplicateOf ?? "").isEmpty && $0.date >= p.start && $0.date <= p.end }.reduce(0) { $0 + (capOf[$1.id] ?? 0) }
+            let free = max(0, pool - reserved)
             // Shaped by your weekday rhythm too (weekends where you really spend), and lean when nothing's free.
             var ds: [Day] = []
             var d = p.start
@@ -283,6 +346,7 @@ public struct DayLimits: Sendable {
         if let first = plan.days.first { plan.todayCap = first }
         var leanReasons: [String: [String]] = [:]
         for d in leanDates { leanReasons[d.iso] = leanMap[d.iso]?.reasons ?? [] }
-        return DayLimits(plan: plan, baselineByDay: baselineByDay, leanDates: leanDates, leanReasons: leanReasons, forecast90: forecast90)
+        return DayLimits(plan: plan, baselineByDay: baselineByDay, leanDates: leanDates, leanReasons: leanReasons, forecast90: forecast90,
+                         events: events, planned: planned)
     }
 }

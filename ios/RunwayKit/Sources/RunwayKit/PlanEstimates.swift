@@ -719,7 +719,27 @@ public struct EventView: Codable, Sendable, Hashable, Identifiable {
     public var plannedCents: Cents
     public var duplicate: Duplicate?
     public var sourceName: String
+    /// The advisor's advice for it (with its cap at what you plan to spend).
+    public var advice: EventAdvice? = nil
+    /// The same answer "Can I afford it?" gives (nil for duplicates, free and skipped plans).
+    public var check: AffordCheck? = nil
+    /// The same answer paid by debit and by your main credit card, to compare.
+    public var checkDebit: AffordCheck? = nil
+    public var checkCredit: AffordCheck? = nil
+    public var creditCardId: String? = nil
     public var id: String { event.id }
+}
+
+public extension EngineInput {
+    /// snapshot.ts toEngineInput's plans: what each plan ahead costs, and the card it goes on.
+    func withPlans(_ events: [CalendarEvent]) -> EngineInput {
+        var copy = self
+        copy.plans = events
+            .filter { !$0.cancelled && ($0.duplicateOf ?? "").isEmpty && $0.date >= today && $0.decision != .skip && $0.decision != .postpone && $0.estimateSource != "not_spending" }
+            .map { PlanCost(date: $0.date, cents: max(0, $0.capCents ?? $0.estimateCents ?? 0), paymentAccountId: $0.paymentAccountId) }
+            .filter { $0.cents > 0 }
+        return copy
+    }
 }
 
 public enum EventViews {
