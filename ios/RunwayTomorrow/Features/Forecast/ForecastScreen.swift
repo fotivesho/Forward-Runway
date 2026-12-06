@@ -23,7 +23,7 @@ struct ForecastScreen: View {
     @Environment(\.modelContext) private var context
     @State private var addingAccount = false
     @State private var addingPlan = false
-    /// Plan's two views, as the website's tabs: Days (the forecast and each day) and Calendar (your plans).
+    /// Plan's views, as the website's tabs: Days (the forecast and each day), Calendar (your plans) and What if.
     @AppStorage("rt.planView") private var section = "days"
     @State private var confirmingFreshStart = false
 
@@ -94,9 +94,14 @@ struct ForecastScreen: View {
     private var content: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 28) {
-                PillSwitch(options: [PillOption(value: "days", label: "Days"), PillOption(value: "calendar", label: "Calendar")],
+                PillSwitch(options: [PillOption(value: "days", label: "Days"), PillOption(value: "calendar", label: "Calendar"),
+                                     PillOption(value: "whatif", label: "What if")],
                            selection: $section.animation(.snappy))
-                if section == "calendar" {
+                if section == "whatif" {
+                    WhatIfView(input: engineInput,
+                               payday: model.limits?.plan.allowance.periods.dropFirst().first(where: \.startsWithIncome)?.start)
+                        .transition(.opacity)
+                } else if section == "calendar" {
                     PlanStateReader { state in
                         PlanCalendarView(state: state) { addingPlan = true }
                     }
