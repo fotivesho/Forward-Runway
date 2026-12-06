@@ -17,6 +17,8 @@ struct AccountsScreen: View {
     @AppStorage("rt.tab") private var tab = "accounts"
 
     @State private var opened: AccountRecord?
+    @State private var editingGoal: GoalRecord?
+    @State private var addingGoal = false
     @State private var adding = false
     @State private var today = Day.today()
     @State private var model: Model?
@@ -52,7 +54,7 @@ struct AccountsScreen: View {
                     } else if let model {
                         NetWorthCard(worth: model.worth, floor: model.floor) { tab = "plan" }
                         accountGroups(model)
-                        if !model.goals.isEmpty { goalSection(model) }
+                        goalSection(model)
                     }
                     if !archived.isEmpty { archivedSection }
                 }
@@ -68,6 +70,8 @@ struct AccountsScreen: View {
                 }
             }
             .sheet(item: $opened) { AccountDetail(account: $0) }
+            .sheet(item: $editingGoal) { GoalEditor(goal: $0) }
+            .sheet(isPresented: $addingGoal) { GoalEditor(goal: nil) }
             .sheet(isPresented: $adding) { AccountEditor(account: nil) }
             .task(id: engineInput) {
                 let input = engineInput
@@ -113,20 +117,50 @@ struct AccountsScreen: View {
         let byId = Dictionary(goals.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
         let rows = m.goals.compactMap { l in byId[l.id].map { (record: $0, line: l) } }
         return VStack(alignment: .leading, spacing: 10) {
-            SectionTitle(text: "Goals")
+            HStack(alignment: .firstTextBaseline) {
+                SectionTitle(text: "Goals")
+                Spacer()
+                Button { addingGoal = true } label: {
+                    Label("Goal", systemImage: "plus")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Theme.brand)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 6)
+                        .background(Theme.brand.opacity(0.12), in: .capsule)
+                }
+                .buttonStyle(.plain)
+            }
             SurfaceCard {
+                if rows.isEmpty {
+                    Button { addingGoal = true } label: {
+                        HStack(spacing: 12) {
+                            IconBadge(symbol: "target", tint: Theme.brand)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Save for something").font(.body.weight(.semibold))
+                                Text("A trip, a wedding, an emergency fund.").font(.footnote).foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                        }
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 12)
+                        .contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
+                }
                 ForEach(Array(rows.enumerated()), id: \.element.record.id) { index, row in
-                    Button { opened = active.first { $0.id == row.record.accountId } } label: {
+                    Button { editingGoal = row.record } label: {
                         GoalRow(goal: row.record, line: row.line)
                     }
                     .buttonStyle(.plain)
                     if index < rows.count - 1 { RowDivider() }
                 }
             }
-            Text("\(Image(systemName: "lock.fill")) Protected goals are never suggested to cover anything else.")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .padding(.horizontal, 4)
+            if rows.contains(where: { $0.record.isProtected }) {
+                Text("\(Image(systemName: "lock.fill")) Protected goals are never suggested to cover anything else.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, 4)
+            }
         }
     }
 

@@ -1,0 +1,179 @@
+import SwiftData
+import SwiftUI
+import RunwayKit
+
+/// Add or edit a goal, as the website's goal form: what it's for, where the money is held, the target
+/// (and when by), what you add each month, and whether it's protected.
+struct GoalEditor: View {
+    @Environment(\.modelContext) private var context
+    @Environment(\.dismiss) private var dismiss
+    @Query(filter: #Predicate<AccountRecord> { !$0.archived }, sort: \AccountRecord.sortOrder)
+    private var accounts: [AccountRecord]
+
+    let goal: GoalRecord?
+
+    @State private var name: String
+    @State private var kind: GoalKind
+    @State private var accountId: String
+    @State private var target: Decimal
+    @State private var hasDate: Bool
+    @State private var date: Date
+    @State private var monthly: Decimal
+    @State private var isProtected: Bool
+    @State private var confirmingDelete = false
+    @State private var openedAccount: AccountRecord?
+
+    init(goal: GoalRecord?) {
+        self.goal = goal
+        _name = State(initialValue: goal?.name ?? "")
+        _kind = State(initialValue: goal.flatMap { GoalKind(rawValue: $0.kindRaw) } ?? .wedding)
+        _accountId = State(initialValue: goal?.accountId ?? "")
+        _target = State(initialValue: Decimal(cents: goal?.targetCents ?? 0))
+        let day = goal?.targetISO.flatMap(Day.init(iso:))
+        _hasDate = State(initialValue: day != nil)
+        _date = State(initialValue: (day ?? Day.today().adding(days: 365)).date())
+        _monthly = State(initialValue: Decimal(cents: goal?.monthlyContributionCents ?? 0))
+        // New goals start protected, as on the website.
+        _isProtected = State(initialValue: goal?.isProtected ?? true)
+    }
+
+    private static let kinds: [Choice<GoalKind>] = [
+        Choice(value: .wedding, label: "Wedding", symbol: "heart.fill"),
+        Choice(value: .emergency, label: "Emergency fund", symbol: "lifepreserver.fill"),
+        Choice(value: .debt, label: "Debt payoff", symbol: "arrow.down.right.circle.fill"),
+        Choice(value: .other, label: "Other", symbol: "target"),
+    ]
+
+    /// Goal money sits in cash or savings, never a card or loan.
+    private var holders: [AccountRecord] {
+        accounts.filter { !(AccountKind(rawValue: $0.kindRaw) ?? .checking).isLiability }
+    }
+
+    private var held: AccountRecord? { holders.first { $0.id == accountId } }
+
+    private var canSave: Bool { !name.trimmingCharacters(in: .whitespaces).isEmpty && target.cents >= 1 }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    AmountField(caption: "Target", amount: $target, autofocus: goal == nil)
+                }
+                .listRowBackground(Color.clear)
+
+                Section {
+                    TextField("Goal", text: $name, prompt: Text("e.g. Wedding"))
+                        .font(.body.weight(.semibold))
+                        .submitLabel(.done)
+                        .onChange(of: name) { _, new in if new.count > 60 { name = String(new.prefix(60)) } }
+                    ChoiceChips(choices: Self.kinds, selection: $kind)
+                        .listRowInsets(EdgeInsets(top: 10, leading: 16, bottom: 10, trailing: 0))
+                }
+                .listRowBackground(Theme.surface)
+
+                Section {
+                    Picker(selection: $accountId) {
+                        Text("Not linked yet").tag("")
+                        ForEach(holders) { Text($0.name).tag($0.id) }
+                    } label: {
+                        Label("Held in", systemImage: "building.columns.fill")
+                    }
+                    if let held {
+                        Button { openedAccount = held } label: {
+                            LabeledContent {
+                                Text(held.balanceCents.map(Format.dollars) ?? "—").monospacedDigit()
+                            } label: {
+                                Label("Update its balance", systemImage: "arrow.clockwise")
+                            }
+                        }
+                    }
+                } footer: {
+                    Text("Keep goal money in its own savings account, so it's never mistaken for money you can spend.")
+                }
+                .listRowBackground(Theme.surface)
+
+                Section {
+                    Toggle(isOn: $hasDate.animation(.snappy)) {
+                        Label("Target date", systemImage: "flag.checkered")
+                    }
+                    if hasDate {
+                        DatePicker(selection: $date, displayedComponents: .date) {
+                            Label("By", systemImage: "calendar")
+                        }
+                    }
+                    LabeledContent {
+                        TextField("Optional", value: $monthly, format: .currency(code: "USD").precision(.fractionLength(0...2)))
+                            .keyboardType(.decimalPad)
+                            .multilineTextAlignment(.trailing)
+                    } label: {
+                        Label("Each month", systemImage: "arrow.triangle.2.circlepath")
+                    }
+                } footer: {
+                    Text("How much you'll add each month. It's set aside for you automatically, unless a repeating transfer already does it.")
+                }
+                .listRowBackground(Theme.surface)
+
+                Section {
+                    Toggle(isOn: $isProtected) {
+                        Label("Protect this money", systemImage: "lock.fill")
+                    }
+                } footer: {
+                    Text("When on, the app will never suggest using this money to pay for something else, even if you're short.")
+                }
+                .listRowBackground(Theme.surface)
+
+                if goal != nil {
+                    Section {
+                        Button(role: .destructive) { confirmingDelete = true } label: {
+                            Label("Delete goal", systemImage: "trash")
+                        }
+                    }
+                    .listRowBackground(Theme.surface)
+                }
+            }
+            .runwayForm()
+            .tint(Theme.brand)
+            .navigationTitle(goal == nil ? "New goal" : "Edit goal")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel", systemImage: "xmark") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Save", systemImage: "checkmark") { save() }
+                        .disabled(!canSave)
+                }
+            }
+            .confirmationDialog("Delete this goal?", isPresented: $confirmingDelete, titleVisibility: .visible) {
+                Button("Delete goal", role: .destructive) {
+                    if let goal { context.delete(goal) }
+                    try? context.save()
+                    dismiss()
+                }
+            } message: {
+                Text("The account and its money stay.")
+            }
+            .sheet(item: $openedAccount) { AccountDetail(account: $0) }
+        }
+        .presentationDragIndicator(.visible)
+    }
+
+    private func save() {
+        let record: GoalRecord
+        if let goal {
+            record = goal
+        } else {
+            record = GoalRecord(id: UUID().uuidString, name: "", kindRaw: kind.rawValue, accountId: nil, targetCents: 0)
+            context.insert(record)
+        }
+        record.name = name.trimmingCharacters(in: .whitespaces)
+        record.kindRaw = kind.rawValue
+        record.accountId = accountId.isEmpty ? nil : accountId
+        record.targetCents = target.cents
+        record.targetISO = hasDate ? Day(date).iso : nil
+        record.monthlyContributionCents = monthly > 0 ? monthly.cents : nil
+        record.isProtected = isProtected
+        try? context.save()
+        dismiss()
+    }
+}

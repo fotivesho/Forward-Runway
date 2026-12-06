@@ -243,6 +243,8 @@ struct AccountDetail: View {
                 Text("Due \(due.map(Format.shortDate) ?? "?") · closed \(Day(iso: st.closingISO).map(Format.shortDate) ?? "?")")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
             }
             Spacer(minLength: 8)
             Text(badge.0)
