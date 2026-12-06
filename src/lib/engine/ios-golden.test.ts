@@ -765,6 +765,7 @@ describe("iOS golden fixtures", () => {
         advice: m.plan.advice,
         baselineByDay: m.baselineByDay,
         leanDates: m.leanDates,
+        payPeriods: m.payPeriods,
         views: [...m.allEvents, ...m.duplicates].map((v) => ({ id: v.event.id, duplicate: !!v.duplicate, advice: v.advice ?? null, check: v.check ?? null, checkDebit: v.checkDebit ?? null, checkCredit: v.checkCredit ?? null, creditCardId: v.creditCardId ?? null })),
       };
     }));

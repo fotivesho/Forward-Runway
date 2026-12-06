@@ -150,3 +150,58 @@ public enum SampleHousehold {
         )
     }
 }
+
+/// The demo's plans (demo.ts calendarEvents and its plan corrections): a few weeks of dinners, a concert,
+/// trips and a wedding ahead, and five finished plans for "How your plans went". All fictional.
+public extension SampleHousehold {
+    enum Calendar {
+        public static let personal = "00000000-0000-4000-8000-0000000000c1"
+        public static let shared = "00000000-0000-4000-8000-0000000000c2"
+        public static let sources = [CalendarSourceName(id: personal, name: "Personal"), CalendarSourceName(id: shared, name: "Shared with Jordan")]
+    }
+
+    static func eventId(_ key: Int) -> String { "00000000-0000-4000-e000-0000000000\(pad(key, 2))" }
+
+    static func plans(today: Day) -> [CalendarEvent] {
+        func ev(_ k: Int, _ source: String, _ days: Int, _ title: String) -> CalendarEvent {
+            CalendarEvent(id: eventId(k), sourceId: source, date: today.adding(days: days), title: title)
+        }
+        var out = [
+            ev(1, Calendar.personal, 1, "Dinner with Sam"),
+            ev(2, Calendar.personal, 2, "Team sync"),
+            ev(3, Calendar.shared, 5, "Bridal shower for Priya"),
+            ev(4, Calendar.personal, 8, "Concert: The Midnight Owls"),
+            ev(6, Calendar.shared, 11, "Cake tasting"),
+            ev(7, Calendar.personal, 44, "Weekend trip to the lake"),
+            ev(8, Calendar.personal, 16, "Pottery workshop"),
+            ev(9, Calendar.shared, 48, "Birthday dinner for Maya"),
+            ev(10, Calendar.personal, 51, "Weekend getaway to the coast"),
+        ]
+        var wedding = ev(11, Calendar.shared, 38, "Flights to Mia's wedding")
+        wedding.estimateCents = 120_000
+        wedding.estimateConfirmed = true
+        wedding.estimateSource = "user"
+        out.append(wedding)
+        let done: [(Int, Int, String, Cents, String)] = [
+            (20, 4, "Dinner with Jordan at Osteria Nove", 8_500, "Dining"),
+            (21, 11, "Movie night", 4_000, "Entertainment"),
+            (22, 18, "Brunch with Sam", 6_000, "Dining"),
+            (23, 25, "Haircut", 4_500, "Personal care"),
+            (24, 33, "Birthday drinks for Lee", 7_000, "Dining"),
+        ]
+        for (k, ago, title, cents, category) in done {
+            var e = ev(k, Calendar.personal, -ago, title)
+            e.estimateCents = cents
+            e.estimateConfirmed = true
+            e.estimateSource = "user"
+            e.category = category
+            out.append(e)
+        }
+        return out
+    }
+
+    static let planCorrections: [CorrectionRow] = [
+        CorrectionRow(id: "00000000-0000-4000-d000-000000000001", kind: "event_estimate", matchKey: "dinner sam", value: .init(estimateCents: 7_000)),
+        CorrectionRow(id: "00000000-0000-4000-d000-000000000002", kind: "event_estimate", matchKey: "cake tasting", value: .init(estimateCents: 0, notSpending: true)),
+    ]
+}

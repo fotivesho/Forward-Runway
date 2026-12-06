@@ -15,9 +15,14 @@ struct TodayScreen: View {
     @Query private var transfers: [TransferRecord]
     @AppStorage(LimitLogStore.key) private var logsData = Data()
     @Query private var settingsRows: [SettingsRecord]
+    @AppStorage(PlanStore.key) private var plansData = Data()
 
     @State private var today = Day.today()
     @State private var plan: DailyPlan?
+    /// Your plans with their advice and answers (the website's dashboard events).
+    @State private var plans: [EventView] = []
+    @State private var openPlan: EventView?
+    @State private var addingPlan = false
     @State private var forecast: Forecast?
     @State private var pickedDay: Day?
     /// The shortfall being fixed, kept while the sheet is open (it stays open once fixed, to show the plan and undo).
@@ -39,6 +44,11 @@ struct TodayScreen: View {
     @AppStorage("rt.tab") private var tab = "today"
 
     /// What to recompute "noticed" on: your money, and what you've said about insights.
+    nonisolated private struct LimitsKey: Equatable {
+        let input: EngineInput
+        let plans: Data
+    }
+
     nonisolated private struct NoticedKey: Equatable {
         let input: EngineInput
         let memory: Data
@@ -55,7 +65,7 @@ struct TodayScreen: View {
 
     private var engineInput: EngineInput {
         EngineMapping.input(today: today, accounts: accounts, rules: rules, transactions: transactions,
-                            statements: statements, goals: goals, overrides: overrides, transfers: transfers, settings: settingsRows.first)
+                            statements: statements, goals: goals, overrides: overrides, transfers: transfers, settings: settingsRows.first, plans: PlanStore.decode(plansData).events)
     }
 
     var body: some View {
@@ -76,10 +86,13 @@ struct TodayScreen: View {
                         DayCapsStrip(days: plan.days, today: today, selected: Binding(get: { pickedDay ?? today }, set: { pickedDay = $0 }))
                         StreakRow(past: Array(run.results.suffix(7)), best: run.best)
                         if let d = plan.days.first(where: { $0.date == (pickedDay ?? today) }) ?? plan.days.first {
-                            DayCard(cap: d, items: forecast?.days.first(where: { $0.date == d.date })?.items ?? [], today: today) { it in
+                            DayCard(cap: d, items: forecast?.days.first(where: { $0.date == d.date })?.items ?? [], today: today,
+                                    plans: plans.filter { $0.event.date == d.date && !$0.isFree }, openPlan: { openPlan = $0 }) { it in
                                 removingMove = transfers.first { $0.id == it.sourceId }
                             }
                         }
+                        UpcomingPlansCard(plans: plans.filter { $0.event.date >= today && $0.event.date <= today.adding(days: 30) && !$0.isFree },
+                                          today: today, open: { openPlan = $0 }, add: { addingPlan = true })
                         if !plan.notes.isEmpty { notes(plan) }
                     }
                 }
@@ -94,6 +107,12 @@ struct TodayScreen: View {
                 NoticedSheet(items: noticed, today: today)
             }
             .onChange(of: tab) { showingNoticed = false }
+            .sheet(item: $openPlan) { v in
+                PlanSheet(viewId: v.id)
+            }
+            .sheet(isPresented: $addingPlan) {
+                AddPlanSheet()
+            }
             .sheet(item: $fixing) { f in
                 ShortfallSheet(input: engineInput, cents: f.cents, date: f.date, why: f.why)
             }
@@ -110,7 +129,7 @@ struct TodayScreen: View {
                 Text("It comes out of your forecast. If you already moved it in your bank, keep it.")
             }
         }
-        .task(id: engineInput) { recompute() }
+        .task(id: LimitsKey(input: engineInput, plans: plansData)) { recompute() }
         .task(id: NoticedKey(input: engineInput, memory: noticedData)) {
             // Reading months of history takes a moment: done off the main thread.
             let input = engineInput
@@ -130,10 +149,11 @@ struct TodayScreen: View {
         // Same as the web: a 90-day forecast without everyday spending (the caps are what fund it), no
         // calendars connected yet (a small buffer is held back for plans we can't see), each day shaped by
         // your habits, and lean days (needs only) when nothing is free.
-        let limits = DayLimits.of(input)
+        let limits = PlanStore.limits(input, PlanStore.decode(plansData))
         withAnimation(.smooth) {
             self.forecast = limits.forecast90
             plan = limits.plan
+            plans = limits.events.filter { $0.duplicate == nil }
         }
         if let plan { logToday(plan) }
     }
@@ -378,6 +398,9 @@ private struct DayCard: View {
     let cap: DayCap
     let items: [ForecastItem]
     let today: Day
+    /// That day's plans, each opening its own pop-up.
+    var plans: [EventView] = []
+    var openPlan: (EventView) -> Void = { _ in }
     /// Tapping a planned move (e.g. from savings) offers to remove it.
     var openTransfer: (ForecastItem) -> Void = { _ in }
 
@@ -401,8 +424,16 @@ private struct DayCard: View {
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
-            if items.isEmpty {
-                Text("No bills or paydays this day.")
+            if !plans.isEmpty {
+                VStack(spacing: 8) {
+                    ForEach(plans) { v in
+                        Button { openPlan(v) } label: { PlanLine(view: v, today: today, showDate: false, size: 28) }
+                            .buttonStyle(.plain)
+                    }
+                }
+            }
+            if items.isEmpty && plans.isEmpty {
+                Text("No bills, paydays or plans this day.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             } else {

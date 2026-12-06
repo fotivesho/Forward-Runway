@@ -4434,6 +4434,56 @@
    "2027-01-18",
    "2027-01-19"
   ],
+  "payPeriods": [
+   {
+    "start": "2026-12-05",
+    "end": "2026-12-08",
+    "freeCents": 25088,
+    "perDayCents": 4061
+   },
+   {
+    "start": "2026-12-09",
+    "end": "2026-12-22",
+    "freeCents": 96294,
+    "perDayCents": 6878
+   },
+   {
+    "start": "2026-12-23",
+    "end": "2027-01-05",
+    "freeCents": 112294,
+    "perDayCents": 8021
+   },
+   {
+    "start": "2027-01-06",
+    "end": "2027-01-19",
+    "freeCents": 0,
+    "perDayCents": 0
+   },
+   {
+    "start": "2027-01-20",
+    "end": "2027-02-02",
+    "freeCents": 77794,
+    "perDayCents": 5556
+   },
+   {
+    "start": "2027-02-03",
+    "end": "2027-02-16",
+    "freeCents": 112294,
+    "perDayCents": 8021
+   },
+   {
+    "start": "2027-02-17",
+    "end": "2027-03-02",
+    "freeCents": 112294,
+    "perDayCents": 8021
+   },
+   {
+    "start": "2027-03-03",
+    "end": "2027-03-04",
+    "freeCents": 250000,
+    "perDayCents": 125000
+   }
+  ],
   "views": [
    {
     "id": "00000000-0000-4000-e000-000000000001",
@@ -11448,6 +11498,56 @@
    "2027-01-17",
    "2027-01-18",
    "2027-01-19"
+  ],
+  "payPeriods": [
+   {
+    "start": "2026-12-05",
+    "end": "2026-12-08",
+    "freeCents": 10588,
+    "perDayCents": 1714
+   },
+   {
+    "start": "2026-12-09",
+    "end": "2026-12-22",
+    "freeCents": 96294,
+    "perDayCents": 6878
+   },
+   {
+    "start": "2026-12-23",
+    "end": "2027-01-05",
+    "freeCents": 52294,
+    "perDayCents": 3735
+   },
+   {
+    "start": "2027-01-06",
+    "end": "2027-01-19",
+    "freeCents": 0,
+    "perDayCents": 0
+   },
+   {
+    "start": "2027-01-20",
+    "end": "2027-02-02",
+    "freeCents": 77794,
+    "perDayCents": 5556
+   },
+   {
+    "start": "2027-02-03",
+    "end": "2027-02-16",
+    "freeCents": 112294,
+    "perDayCents": 8021
+   },
+   {
+    "start": "2027-02-17",
+    "end": "2027-03-02",
+    "freeCents": 112294,
+    "perDayCents": 8021
+   },
+   {
+    "start": "2027-03-03",
+    "end": "2027-03-04",
+    "freeCents": 250000,
+    "perDayCents": 125000
+   }
   ],
   "views": [
    {
@@ -20207,6 +20307,56 @@
    "2026-12-06",
    "2026-12-07",
    "2026-12-08"
+  ],
+  "payPeriods": [
+   {
+    "start": "2026-12-05",
+    "end": "2026-12-08",
+    "freeCents": 6750,
+    "perDayCents": 0
+   },
+   {
+    "start": "2026-12-09",
+    "end": "2026-12-22",
+    "freeCents": 0,
+    "perDayCents": 0
+   },
+   {
+    "start": "2026-12-23",
+    "end": "2027-01-05",
+    "freeCents": 0,
+    "perDayCents": 0
+   },
+   {
+    "start": "2027-01-06",
+    "end": "2027-01-19",
+    "freeCents": 0,
+    "perDayCents": 0
+   },
+   {
+    "start": "2027-01-20",
+    "end": "2027-02-02",
+    "freeCents": 0,
+    "perDayCents": 0
+   },
+   {
+    "start": "2027-02-03",
+    "end": "2027-02-16",
+    "freeCents": 0,
+    "perDayCents": 0
+   },
+   {
+    "start": "2027-02-17",
+    "end": "2027-03-02",
+    "freeCents": 0,
+    "perDayCents": 0
+   },
+   {
+    "start": "2027-03-03",
+    "end": "2027-03-04",
+    "freeCents": 0,
+    "perDayCents": 0
+   }
   ],
   "views": [
    {
@@ -30043,6 +30193,56 @@
    "2027-01-17",
    "2027-01-18",
    "2027-01-19"
+  ],
+  "payPeriods": [
+   {
+    "start": "2026-12-05",
+    "end": "2026-12-08",
+    "freeCents": 5775,
+    "perDayCents": 935
+   },
+   {
+    "start": "2026-12-09",
+    "end": "2026-12-22",
+    "freeCents": 79450,
+    "perDayCents": 5675
+   },
+   {
+    "start": "2026-12-23",
+    "end": "2027-01-05",
+    "freeCents": 35450,
+    "perDayCents": 2532
+   },
+   {
+    "start": "2027-01-06",
+    "end": "2027-01-19",
+    "freeCents": 0,
+    "perDayCents": 0
+   },
+   {
+    "start": "2027-01-20",
+    "end": "2027-02-02",
+    "freeCents": 60950,
+    "perDayCents": 4353
+   },
+   {
+    "start": "2027-02-03",
+    "end": "2027-02-16",
+    "freeCents": 95450,
+    "perDayCents": 6817
+   },
+   {
+    "start": "2027-02-17",
+    "end": "2027-03-02",
+    "freeCents": 95450,
+    "perDayCents": 6817
+   },
+   {
+    "start": "2027-03-03",
+    "end": "2027-03-04",
+    "freeCents": 212500,
+    "perDayCents": 106250
+   }
   ],
   "views": [
    {

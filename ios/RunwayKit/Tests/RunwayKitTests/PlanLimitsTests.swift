@@ -27,6 +27,7 @@ struct PlanLimitsTests {
         let advice: [EventAdvice]
         let baselineByDay: [String: Cents]
         let leanDates: [Day]
+        let payPeriods: [DayLimits.PayPeriodFree]
         let views: [View]
     }
 
@@ -42,6 +43,7 @@ struct PlanLimitsTests {
             #expect(mine.plan.todayCap == c.todayCap, "\(c.name) today")
             #expect(mine.baselineByDay == c.baselineByDay, "\(c.name) baseline")
             #expect(mine.leanDates == Set(c.leanDates), "\(c.name) lean dates")
+            #expect(mine.payPeriods == c.payPeriods, "\(c.name) pay periods")
             #expect(mine.events.count == c.views.count, "\(c.name) views")
             for w in c.views {
                 guard let v = mine.events.first(where: { $0.id == w.id }) else { Issue.record("\(c.name) missing \(w.id)"); continue }
@@ -53,5 +55,13 @@ struct PlanLimitsTests {
                 #expect(v.creditCardId == w.creditCardId, "\(c.name) \(w.id) card")
             }
         }
+    }
+
+    @Test("The sample's plans are the website demo's")
+    func samplePlans() throws {
+        let demo = try Fixtures.load([Case].self, "plan-limits")[0]
+        #expect(SampleHousehold.plans(today: demo.input.today) == demo.events)
+        #expect(SampleHousehold.planCorrections == demo.corrections)
+        #expect(SampleHousehold.Calendar.sources == demo.sources)
     }
 }

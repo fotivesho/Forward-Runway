@@ -236,6 +236,20 @@ struct DayByDayCard: View {
             if items.isEmpty && r.plans.isEmpty {
                 Text("Nothing scheduled. Just everyday life.").font(.caption).foregroundStyle(.secondary)
             }
+            if !r.plans.isEmpty {
+                VStack(spacing: 6) {
+                    ForEach(r.plans, id: \.id) { p in
+                        HStack(spacing: 10) {
+                            Glyph(style: CategoryStyle.plan, size: 26)
+                            Text(p.title).font(.subheadline).lineLimit(2)
+                            Spacer(minLength: 6)
+                            Text(Format.signedDollars(-p.cents))
+                                .font(.subheadline.weight(.semibold))
+                                .monospacedDigit()
+                        }
+                    }
+                }
+            }
             if !items.isEmpty {
                 VStack(spacing: 6) {
                     ForEach(items) { it in

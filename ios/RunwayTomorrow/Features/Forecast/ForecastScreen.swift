@@ -13,6 +13,7 @@ struct ForecastScreen: View {
     @Query private var overrides: [OverrideRecord]
     @Query private var transfers: [TransferRecord]
     @Query private var settingsRows: [SettingsRecord]
+    @AppStorage(PlanStore.key) private var plansData = Data()
 
     @State private var model = ForecastViewModel()
     @State private var today = Day.today()
@@ -21,9 +22,17 @@ struct ForecastScreen: View {
 
     @Environment(\.modelContext) private var context
     @State private var addingAccount = false
+    @State private var addingPlan = false
+    /// Plan's two views, as the website's tabs: Days (the forecast and each day) and Calendar (your plans).
+    @AppStorage("rt.planView") private var section = "days"
     @State private var confirmingFreshStart = false
 
     private var hasSample: Bool { accounts.contains { SampleSeeder.isSample($0.id) } }
+
+    nonisolated private struct ReloadKey: Equatable {
+        let input: EngineInput
+        let plans: Data
+    }
 
     /// Everything the forecast depends on; any edit to a record changes it and triggers a reload.
     private var engineInput: EngineInput {
@@ -34,7 +43,8 @@ struct ForecastScreen: View {
             transactions: transactions,
             statements: statements,
             goals: goals, overrides: overrides, transfers: transfers,
-            settings: settings
+            settings: settings,
+            plans: PlanStore.decode(plansData).events
         )
     }
 
@@ -63,6 +73,7 @@ struct ForecastScreen: View {
                 }
             }
             .sheet(isPresented: $addingAccount) { AccountEditor(account: nil) }
+            .sheet(isPresented: $addingPlan) { AddPlanSheet() }
             .confirmationDialog("Start with your own numbers?", isPresented: $confirmingFreshStart, titleVisibility: .visible) {
                 Button("Clear sample household", role: .destructive) {
                     withAnimation { SampleSeeder.removeSample(context) }
@@ -71,7 +82,7 @@ struct ForecastScreen: View {
                 Text("The fictional accounts, bills and plans are removed. Then add your own.")
             }
         }
-        .task(id: engineInput) { reload() }
+        .task(id: ReloadKey(input: engineInput, plans: plansData)) { reload() }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { today = Day.today() }
         }
@@ -83,34 +94,16 @@ struct ForecastScreen: View {
     private var content: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 28) {
-                RunwayHeadline(model: model)
-                    .padding(.top, 4)
-
-                VStack(spacing: 18) {
-                    RunwayChart(
-                        points: model.points,
-                        floorCents: model.floorCents,
-                        lowest: model.lowestPoint,
-                        selected: model.selectedPoint,
-                        showScheduled: model.everydayCents > 0,
-                        tint: Theme.tone(model.tone),
-                        onSelect: { model.select(date: $0) }
-                    )
-
-                    HorizonSwitch(selection: model.horizon) { newValue in
-                        withAnimation(.smooth(duration: 0.45)) { model.setHorizon(newValue) }
+                PillSwitch(options: [PillOption(value: "days", label: "Days"), PillOption(value: "calendar", label: "Calendar")],
+                           selection: $section.animation(.snappy))
+                if section == "calendar" {
+                    PlanStateReader { state in
+                        PlanCalendarView(state: state) { addingPlan = true }
                     }
+                    .transition(.opacity)
+                } else {
+                    days
                 }
-
-                StatTiles(model: model)
-
-                if let days = model.planDays, let today = model.today {
-                    DayByDayCard(days: days, forecastDays: model.points, floorCents: model.floorCents, today: today, transactions: model.transactions)
-                }
-
-                ComingUpList(items: model.comingUp, today: today)
-
-                footer
             }
             .padding(.horizontal, 20)
             .padding(.bottom, 32)
@@ -120,6 +113,37 @@ struct ForecastScreen: View {
             today = Day.today()
             reload()
         }
+    }
+
+    @ViewBuilder private var days: some View {
+            RunwayHeadline(model: model)
+                .padding(.top, 4)
+
+            VStack(spacing: 18) {
+                RunwayChart(
+                    points: model.points,
+                    floorCents: model.floorCents,
+                    lowest: model.lowestPoint,
+                    selected: model.selectedPoint,
+                    showScheduled: model.everydayCents > 0,
+                    tint: Theme.tone(model.tone),
+                    onSelect: { model.select(date: $0) }
+                )
+
+                HorizonSwitch(selection: model.horizon) { newValue in
+                    withAnimation(.smooth(duration: 0.45)) { model.setHorizon(newValue) }
+                }
+            }
+
+            StatTiles(model: model)
+
+            if let days = model.planDays, let today = model.today {
+                DayByDayCard(days: days, forecastDays: model.points, floorCents: model.floorCents, today: today, transactions: model.transactions)
+            }
+
+            ComingUpList(items: model.comingUp, today: today)
+
+            footer
     }
 
     private var footer: some View {
@@ -137,7 +161,7 @@ struct ForecastScreen: View {
     }
 
     private func reload() {
-        model.load(engineInput, horizonDays: model.horizon.rawValue)
+        model.load(engineInput, horizonDays: model.horizon.rawValue, plans: PlanStore.decode(plansData))
     }
 
     private func feedback(from old: Day?, to new: Day?) -> SensoryFeedback? {

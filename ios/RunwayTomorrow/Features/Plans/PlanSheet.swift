@@ -1,0 +1,550 @@
+import SwiftUI
+import RunwayKit
+
+/// One plan, opened (advisor.tsx EventCard's pop-up): what it costs, the same answer as "Can I afford it?"
+/// paid by debit or card, the other ways to make it work, and moving, skipping, changing or deleting it.
+struct PlanSheet: View {
+    let viewId: String
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            PlanStateReader { state in
+                if let v = state.limits.events.first(where: { $0.id == viewId }) {
+                    PlanDetail(view: v, state: state) { dismiss() }
+                } else {
+                    ContentUnavailableView("This plan is gone", systemImage: "calendar.badge.minus", description: Text("It was deleted or has passed."))
+                }
+            }
+            .background(Theme.background.ignoresSafeArea())
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done", systemImage: "checkmark") { dismiss() }
+                }
+            }
+        }
+        .tint(Theme.brand)
+        .presentationDragIndicator(.visible)
+        .presentationBackground(Theme.background)
+    }
+}
+
+private struct PlanDetail: View {
+    let view: EventView
+    let state: PlanState
+    let close: () -> Void
+
+    @State private var credit: Bool
+    @State private var amount: Decimal = 0
+    @State private var editingAmount = false
+    @State private var picked: AffordAction?
+    @State private var preview: AffordCheck?
+    @State private var moving = false
+    @State private var moveTo: Day?
+    @State private var pickedMoveDate = Date.now
+    @State private var confirmingDelete = false
+
+    init(view: EventView, state: PlanState, close: @escaping () -> Void) {
+        self.view = view
+        self.state = state
+        self.close = close
+        _credit = State(initialValue: view.creditCardId != nil && view.event.paymentAccountId == view.creditCardId)
+    }
+
+    private var event: CalendarEvent { view.event }
+    private var today: Day { state.today }
+    private var decided: Bool { view.advice?.userDecided == true }
+    private var savedCredit: Bool { view.creditCardId != nil && event.paymentAccountId == view.creditCardId }
+
+    /// The answer for how you'd pay: the card's when you pick credit, else debit's.
+    private var check: AffordCheck? {
+        view.checkCredit != nil && credit ? view.checkCredit : (view.checkDebit ?? view.check)
+    }
+
+    private var other: AffordCheck? { credit ? view.checkDebit : view.checkCredit }
+
+    private static func rank(_ v: AffordVerdict) -> Int {
+        switch v {
+        case .yes: 0
+        case .yesWithPlan: 1
+        case .notYet: 2
+        }
+    }
+
+    /// A likely cost from your own spending, unless you set the amount yourself.
+    private var smart: PlanEstimate? {
+        let own: Set<EstimateSource> = [.notSpending, .yourCorrection, .similarCorrection]
+        if view.duplicate != nil || own.contains(view.estimate.source) || event.capCents != nil { return nil }
+        let f = SmartEstimate.readTitle(event.title, fallbackCategory: event.category)
+        guard f.known == true else { return nil }
+        let bias = PlanResults.bias(state.input, events: state.book.events, corrections: state.book.corrections)[f.category] ?? 1
+        return SmartEstimate.estimate(f, SmartEstimate.spending(state.input), bias: bias)
+    }
+
+    private var request: AffordRequest {
+        AffordRequest(amountCents: view.plannedCents, date: event.date, paymentAccountId: view.checkCredit != nil && credit ? view.creditCardId : nil,
+                      reservedCents: view.advice?.capCents ?? 0)
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                header
+                if let dup = view.duplicate {
+                    duplicateCard(dup)
+                } else {
+                    if view.needsCost { needCost } else { plannedAmount }
+                    if let smart, !view.needsCost, abs(smart.cents - view.plannedCents) >= max(500, view.plannedCents / 10) {
+                        EstimateCard(estimate: smart)
+                        Button { PlanStore.setCost(event, cents: smart.cents) } label: {
+                            Label("Use ~\(Format.dollars(smart.cents))", systemImage: "wand.and.stars")
+                                .font(.subheadline.weight(.semibold))
+                        }
+                        .buttonStyle(.glass)
+                    }
+                    if decided, event.decision == .proceed || event.decision == .cheaper || event.decision == .skip {
+                        setSummary
+                    }
+                    if let check, !decided {
+                        if view.checkCredit != nil { payWith }
+                        VerdictHero(check: check, title: "")
+                        MoneyCard(check: check, today: today, purchaseDay: event.date)
+                        OptionsList(check: check, picked: picked, preview: preview) { pick($0) }
+                        if check.verdict == .yes && view.checkCredit != nil && credit != savedCredit {
+                            Button { PlanStore.go(event.id, paymentAccountId: credit ? view.creditCardId : nil) } label: {
+                                Label("Pay with \(credit ? "credit" : "debit")", systemImage: credit ? "creditcard.fill" : "banknote.fill")
+                                    .font(.headline)
+                                    .frame(maxWidth: .infinity)
+                            }
+                            .buttonStyle(.glassProminent)
+                            .tint(Theme.brand)
+                        }
+                    } else if !decided, let a = view.advice, !view.needsCost {
+                        Text(a.reason).font(.subheadline).foregroundStyle(.secondary)
+                    }
+                    actions
+                    if moving { moveCard }
+                }
+            }
+            .padding(.horizontal, 16)
+            .padding(.bottom, 32)
+            .animation(.snappy, value: moving)
+            .animation(.snappy, value: credit)
+        }
+        .scrollIndicators(.hidden)
+        .scrollDismissesKeyboard(.interactively)
+        .sensoryFeedback(.selection, trigger: credit)
+        .confirmationDialog("Delete “\(event.title)”?", isPresented: $confirmingDelete, titleVisibility: .visible) {
+            Button("Delete plan", role: .destructive) {
+                PlanStore.delete(event.id)
+                close()
+            }
+        }
+        .onChange(of: credit) {
+            picked = nil
+            preview = nil
+        }
+    }
+
+    private func pick(_ option: AffordAction) {
+        withAnimation(.snappy) {
+            if picked == option {
+                picked = nil
+                preview = nil
+            } else {
+                picked = option
+                preview = Afford.preview(state.context(), request, option: option)
+            }
+        }
+    }
+
+    // MARK: Header
+
+    private var header: some View {
+        HStack(spacing: 14) {
+            Glyph(style: view.glyph, size: 56)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(event.title)
+                    .font(.title2.weight(.bold))
+                    .foregroundStyle(Theme.display)
+                    .fixedSize(horizontal: false, vertical: true)
+                HStack(spacing: 4) {
+                    Text(Format.weekdayDate(event.date))
+                    if let c = view.category { Text("· \(c)") }
+                    if !view.needsCost, let label = view.verdictLabel {
+                        Text("·")
+                        Text(label).fontWeight(.semibold).foregroundStyle(view.tint)
+                    }
+                }
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+            }
+        }
+        .padding(.top, 4)
+    }
+
+    // MARK: Cost
+
+    /// No cost yet: type it big, or tap the likely amount.
+    private var needCost: some View {
+        VStack(spacing: 14) {
+            AmountField(caption: "What will it cost?", amount: $amount, autofocus: true)
+            HStack(spacing: 10) {
+                if let smart {
+                    Button { PlanStore.setCost(event, cents: smart.cents) } label: {
+                        Text("Likely ~\(Format.dollars(smart.cents))").font(.subheadline.weight(.semibold))
+                    }
+                    .buttonStyle(.glass)
+                }
+                Button { PlanStore.setCost(event, cents: amount.cents) } label: {
+                    Label("Save cost", systemImage: "checkmark").font(.headline)
+                }
+                .buttonStyle(.glassProminent)
+                .tint(Theme.brand)
+                .disabled(amount <= 0)
+            }
+            Text("Enter 0 if it won't cost anything.").font(.footnote).foregroundStyle(.secondary)
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity)
+        .background { HeroGlow(tint: Theme.info).clipShape(.rect(cornerRadius: 26, style: .continuous)) }
+    }
+
+    /// The planned amount; tap to set your own (it then counts everywhere instead of the estimate).
+    private var plannedAmount: some View {
+        Group {
+            if editingAmount {
+                VStack(spacing: 12) {
+                    AmountField(caption: "Planned amount", amount: $amount, autofocus: true)
+                    HStack {
+                        Button("Cancel") { editingAmount = false }
+                            .buttonStyle(.glass)
+                        Button {
+                            PlanStore.setCost(event, cents: amount.cents)
+                            editingAmount = false
+                        } label: {
+                            Label("Save", systemImage: "checkmark").font(.headline)
+                        }
+                        .buttonStyle(.glassProminent)
+                        .tint(Theme.brand)
+                    }
+                }
+                .padding(16)
+                .frame(maxWidth: .infinity)
+                .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+            } else {
+                Button {
+                    amount = Decimal(cents: view.plannedCents)
+                    editingAmount = true
+                } label: {
+                    HStack {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Planned" + (event.estimateConfirmed ? " · set by you" : ""))
+                                .font(.footnote.weight(.semibold))
+                                .foregroundStyle(.secondary)
+                            Text(view.estimate.basis)
+                                .font(.caption)
+                                .foregroundStyle(.tertiary)
+                                .lineLimit(2)
+                        }
+                        Spacer()
+                        Text(Format.dollars(view.plannedCents))
+                            .font(.system(size: 30, weight: .bold, design: .serif))
+                            .monospacedDigit()
+                            .foregroundStyle(Theme.display)
+                        Image(systemName: "pencil").foregroundStyle(.tertiary)
+                    }
+                    .padding(16)
+                    .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .animation(.snappy, value: editingAmount)
+    }
+
+    // MARK: Paying
+
+    /// The card this plan's credit answer uses.
+    private var cardChoice: [(id: String, name: String)] {
+        guard let id = view.creditCardId else { return [] }
+        let name = state.cards.first(where: { $0.id == id })?.name ?? "Credit"
+        return [(id: id, name: name)]
+    }
+
+    private var payWith: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            PayWithSwitch(cards: cardChoice, selection: Binding(get: { credit ? (view.creditCardId ?? "") : "" }, set: { credit = !$0.isEmpty }))
+            if let other, let check, Self.rank(other.verdict) < Self.rank(check.verdict) {
+                Button { credit.toggle() } label: {
+                    Label("\(other.verdict == .yes ? "You're good" : "Doable") on \(credit ? "debit" : "credit")", systemImage: "sparkles")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(PlanTone.color(other.verdict))
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 5)
+                        .background(PlanTone.color(other.verdict).opacity(0.12), in: .capsule)
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+
+    // MARK: Decided
+
+    /// A plan you've decided on: what was set up for it, and Undo.
+    private var setSummary: some View {
+        let skipped = event.decision == .skip
+        let card = state.input.accounts.first { $0.id == event.paymentAccountId && $0.kind == .creditCard }
+        return VStack(alignment: .leading, spacing: 8) {
+            Label(skipped ? "Plan skipped" : "Plan set", systemImage: skipped ? "forward.end.fill" : "checkmark.seal.fill")
+                .font(.headline)
+                .foregroundStyle(skipped ? Theme.display : Theme.brand)
+            VStack(alignment: .leading, spacing: 3) {
+                if skipped {
+                    Text("• Its money is back in everyday spending")
+                } else {
+                    Text("• Paying with \(card?.name ?? "debit")")
+                }
+                if event.decision == .cheaper, let a = view.advice { Text("• Capped at \(Format.dollars(a.capCents))") }
+                if let c = view.check, !skipped {
+                    Text("Now: \(c.verdict == .yes ? "you're good" : c.verdict == .yesWithPlan ? "still tight" : "still short")")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+            }
+            .font(.subheadline)
+            HStack {
+                Spacer()
+                Button("Undo") { PlanStore.undo(event.id) }
+                    .buttonStyle(.glass)
+            }
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background((skipped ? Theme.surface : Theme.brand.opacity(0.08)), in: .rect(cornerRadius: 20, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(skipped ? Theme.hairline : Theme.brand.opacity(0.4), lineWidth: 1))
+    }
+
+    // MARK: Duplicate
+
+    private func duplicateCard(_ dup: EventView.Duplicate) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Same as “\(dup.ofTitle)”? Counted once.")
+                .font(.body)
+            Text(dup.reason).font(.footnote).foregroundStyle(.secondary)
+            HStack {
+                Button("Same, hide it") {
+                    PlanStore.setDuplicate(event.id, of: dup.ofId, same: true)
+                    close()
+                }
+                .buttonStyle(.glassProminent)
+                .tint(Theme.brand)
+                Button("Different") { PlanStore.setDuplicate(event.id, of: dup.ofId, same: false) }
+                    .buttonStyle(.glass)
+            }
+        }
+        .padding(16)
+        .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+    }
+
+    // MARK: Actions
+
+    private var actions: some View {
+        HStack(spacing: 10) {
+            NavigationLink {
+                PlanEditor(view: view, state: state)
+            } label: {
+                actionTile("Change", "slider.horizontal.3", Theme.brand)
+            }
+            Button { moving.toggle() } label: { actionTile("Move", "calendar", Theme.info) }
+            if event.decision != .skip {
+                Button { PlanStore.skip(event.id) } label: { actionTile("Skip", "forward.end.fill", Theme.warn) }
+            }
+            Button { confirmingDelete = true } label: { actionTile("Delete", "trash", Theme.danger) }
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func actionTile(_ title: String, _ symbol: String, _ tint: Color) -> some View {
+        VStack(spacing: 6) {
+            Image(systemName: symbol)
+                .font(.system(size: 18, weight: .semibold))
+                .foregroundStyle(tint)
+                .frame(width: 40, height: 40)
+                .background(tint.opacity(0.14), in: .circle)
+            Text(title).font(.caption.weight(.semibold)).foregroundStyle(Theme.display)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 10)
+        .background(Theme.surface, in: .rect(cornerRadius: 18, style: .continuous))
+    }
+
+    // MARK: Move
+
+    private var moveChoices: [(Day, String)] {
+        var out: [(Day, String)] = []
+        let week = event.date.adding(days: 7)
+        if week > today { out.append((week, Format.shortDate(week))) }
+        if let pay = state.nextPayday, pay > event.date { out.append((pay, "\(Format.shortDate(pay)) · payday")) }
+        let two = event.date.adding(days: 14)
+        out.append((two, Format.shortDate(two)))
+        var seen = Set<Day>()
+        return out.filter { seen.insert($0.0).inserted }.sorted { $0.0 < $1.0 }
+    }
+
+    /// The answer for the new date, the same check the plan itself gets.
+    private var moveAnswer: AffordCheck? {
+        guard let moveTo, view.plannedCents > 0 else { return nil }
+        return Afford.check(state.context(without: event.id),
+                            AffordRequest(amountCents: view.plannedCents, date: moveTo, paymentAccountId: event.paymentAccountId))
+    }
+
+    private var moveCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Move “\(event.title)” to").font(.subheadline.weight(.semibold))
+            ChoiceChips(
+                choices: moveChoices.map { Choice(value: $0.0, label: $0.1, symbol: "calendar") },
+                selection: Binding(get: { moveTo ?? Day(iso: "1970-01-01")! }, set: { moveTo = $0 })
+            )
+            DatePicker("Pick a day", selection: Binding(get: { moveTo?.date() ?? pickedMoveDate }, set: { pickedMoveDate = $0; moveTo = max(today, Day($0)) }),
+                       in: today.date()..., displayedComponents: .date)
+                .font(.subheadline)
+            if let a = moveAnswer, let moveTo {
+                HStack(spacing: 6) {
+                    Text("On \(Format.shortDate(moveTo)):").foregroundStyle(.secondary)
+                    Text(a.verdict == .yes ? "You're good" : a.verdict == .yesWithPlan ? "Doable" : "Not yet")
+                        .fontWeight(.semibold)
+                        .foregroundStyle(PlanTone.color(a.verdict))
+                }
+                .font(.subheadline)
+            }
+            HStack {
+                Button("Cancel") {
+                    moving = false
+                    moveTo = nil
+                }
+                .buttonStyle(.glass)
+                Button {
+                    if let moveTo { PlanStore.move(event, to: moveTo) }
+                    moving = false
+                    moveTo = nil
+                } label: {
+                    Text(moveTo.map { "Move to \(Format.shortDate($0))" } ?? "Pick a day").font(.headline)
+                }
+                .buttonStyle(.glassProminent)
+                .tint(Theme.brand)
+                .disabled(moveTo == nil)
+            }
+        }
+        .padding(16)
+        .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+        .transition(.opacity.combined(with: .move(edge: .top)))
+    }
+}
+
+/// Change a plan (calendar-forms.tsx EditPlanForm): name, date, amount, how you pay, your call, and whether
+/// it can be skipped or costs nothing. The answer updates as you change it; the plan itself is left out.
+struct PlanEditor: View {
+    let view: EventView
+    let state: PlanState
+    @Environment(\.dismiss) private var dismiss
+
+    @State private var title: String
+    @State private var date: Date
+    @State private var amount: Decimal
+    @State private var payWith: String
+    @State private var decision: Recommendation?
+    @State private var essential: Bool
+    @State private var notSpending: Bool
+
+    init(view: EventView, state: PlanState) {
+        self.view = view
+        self.state = state
+        let e = view.event
+        _title = State(initialValue: e.title)
+        _date = State(initialValue: max(e.date, state.today).date())
+        _amount = State(initialValue: !view.estimate.needsInput && view.estimate.cents > 0 ? Decimal(cents: view.estimate.cents) : 0)
+        _payWith = State(initialValue: state.cards.contains { $0.id == e.paymentAccountId } ? (e.paymentAccountId ?? "") : "")
+        _decision = State(initialValue: e.decision)
+        _essential = State(initialValue: e.essential)
+        _notSpending = State(initialValue: view.estimate.source == .notSpending)
+    }
+
+    private var day: Day { max(state.today, Day(date)) }
+    private var skipping: Bool { decision == .skip || decision == .postpone }
+
+    private var check: AffordCheck? {
+        guard !notSpending, !skipping, amount > 0, amount.cents <= 5_000_000 else { return nil }
+        return Afford.check(state.context(without: view.id), AffordRequest(amountCents: amount.cents, date: day, paymentAccountId: payWith.isEmpty ? nil : payWith))
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                VStack(spacing: 16) {
+                    AmountField(caption: notSpending ? "Not spending" : "Amount", amount: $amount, tint: notSpending ? .secondary : Theme.display)
+                        .disabled(notSpending)
+                    if !state.cards.isEmpty {
+                        PayWithSwitch(cards: state.cards, selection: $payWith)
+                    }
+                }
+                .padding(18)
+                .background { HeroGlow(tint: check.map { PlanTone.color($0.verdict) } ?? Theme.brand).clipShape(.rect(cornerRadius: 26, style: .continuous)) }
+
+                VStack(alignment: .leading, spacing: 14) {
+                    HStack(spacing: 12) {
+                        Glyph(style: view.glyph, size: 34)
+                        TextField("Name", text: $title).font(.body.weight(.semibold))
+                    }
+                    Divider().overlay(Theme.hairline)
+                    DatePicker(selection: $date, in: state.today.date()..., displayedComponents: .date) {
+                        Label("When", systemImage: "calendar").font(.subheadline.weight(.semibold))
+                    }
+                    Divider().overlay(Theme.hairline)
+                    VStack(alignment: .leading, spacing: 8) {
+                        Label("Your call", systemImage: "hand.raised.fill").font(.subheadline.weight(.semibold))
+                        ChoiceChips(choices: [
+                            Choice(value: Recommendation?.none, label: "Auto", symbol: "sparkles"),
+                            Choice(value: .proceed, label: "Go", symbol: "checkmark.circle.fill"),
+                            Choice(value: .cheaper, label: "Cheaper", symbol: "scissors"),
+                            Choice(value: .postpone, label: "Later", symbol: "clock.fill"),
+                            Choice(value: .skip, label: "Skip", symbol: "forward.end.fill"),
+                        ], selection: $decision)
+                    }
+                    Divider().overlay(Theme.hairline)
+                    Toggle(isOn: $essential) { Label("Can't skip this", systemImage: "lock.fill").font(.subheadline.weight(.semibold)) }
+                    Toggle(isOn: $notSpending) { Label("Not a spending event", systemImage: "nosign").font(.subheadline.weight(.semibold)) }
+                }
+                .tint(Theme.brand)
+                .padding(18)
+                .background(Theme.surface, in: .rect(cornerRadius: 24, style: .continuous))
+
+                if let check {
+                    VerdictHero(check: check, title: title)
+                    MoneyCard(check: check, today: state.today, purchaseDay: day)
+                } else if notSpending {
+                    Label("Not counted as spending.", systemImage: "nosign").font(.subheadline).foregroundStyle(.secondary)
+                } else if skipping {
+                    Label("Its money goes back to your days.", systemImage: "arrow.uturn.backward").font(.subheadline).foregroundStyle(.secondary)
+                }
+            }
+            .padding(.horizontal, 16)
+            .padding(.bottom, 32)
+            .animation(.snappy, value: check?.verdict)
+        }
+        .scrollIndicators(.hidden)
+        .scrollDismissesKeyboard(.interactively)
+        .background(Theme.background.ignoresSafeArea())
+        .navigationTitle("Change plan")
+        .toolbar {
+            ToolbarItem(placement: .confirmationAction) {
+                Button("Save", systemImage: "checkmark") {
+                    PlanStore.correct(view.id, title: title, date: day, estimate: amount > 0 ? amount.cents : nil, notSpending: notSpending,
+                                      decision: decision, essential: essential, paymentAccountId: payWith.isEmpty ? nil : payWith)
+                    dismiss()
+                }
+                .disabled(title.trimmingCharacters(in: .whitespaces).isEmpty)
+            }
+        }
+    }
+}

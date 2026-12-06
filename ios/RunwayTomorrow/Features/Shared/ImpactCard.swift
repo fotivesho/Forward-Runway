@@ -16,11 +16,12 @@ struct ImpactCard: View {
     @Query private var overrides: [OverrideRecord]
     @Query private var transfers: [TransferRecord]
     @Query private var settingsRows: [SettingsRecord]
+    @AppStorage(PlanStore.key) private var plansData = Data()
 
     var body: some View {
         let base = EngineMapping.input(
             today: .today(), accounts: accounts, rules: rules, transactions: transactions,
-            statements: statements, goals: goals, overrides: overrides, transfers: transfers, settings: settingsRows.first
+            statements: statements, goals: goals, overrides: overrides, transfers: transfers, settings: settingsRows.first, plans: PlanStore.decode(plansData).events
         )
         var draft = base
         apply(&draft)

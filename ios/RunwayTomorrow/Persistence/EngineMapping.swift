@@ -12,9 +12,10 @@ enum EngineMapping {
         goals: [GoalRecord],
         overrides: [OverrideRecord],
         transfers: [TransferRecord],
-        settings: SettingsRecord?
+        settings: SettingsRecord?,
+        plans: [CalendarEvent] = []
     ) -> EngineInput {
-        EngineInput(
+        let input = EngineInput(
             today: today,
             accounts: accounts.sorted { $0.sortOrder < $1.sortOrder }.compactMap(account),
             rules: rules.compactMap(rule),
@@ -30,6 +31,8 @@ enum EngineMapping {
                 autoPayStatements: settings?.autoPayStatements ?? true
             )
         )
+        // Your plans count in the forecast, as on the website (toEngineInput's plans).
+        return plans.isEmpty ? input : input.withPlans(plans)
     }
 
     static func transfer(_ r: TransferRecord) -> Transfer? {

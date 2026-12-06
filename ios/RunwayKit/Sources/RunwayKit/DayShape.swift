@@ -227,6 +227,15 @@ public struct DayLimits: Sendable {
     /// (duplicates included, marked).
     public var events: [EventView] = []
     public var planned: [PlannedEvent] = []
+    /// Each later pay period's free everyday money (after bills, savings and plans) and what that is per day.
+    public var payPeriods: [PayPeriodFree] = []
+
+    public struct PayPeriodFree: Codable, Sendable, Hashable {
+        public var start: Day
+        public var end: Day
+        public var freeCents: Cents
+        public var perDayCents: Cents
+    }
 
     /// dashboard.ts buildDashboard's limits: the advisor's plan with your plans set aside at what you plan to
     /// spend, everyday money shaped by your habits, later pay periods, and lean days when nothing's free.
@@ -305,11 +314,13 @@ public struct DayLimits: Sendable {
         var baselineByDay: [String: Cents] = [:]
         let pct = calendarIncomplete ? min(50, max(0, input.settings.unseenPlansBufferPct)) : 0
         var capOf: [String: Cents] = [:]
+        var payPeriods: [PayPeriodFree] = []
         for a in plan.advice { capOf[a.eventId] = a.capCents }
         for (i, p) in plan.allowance.periods.enumerated() where i > 0 {
             let pool = p.budgetCents - ForecastEngine.jsRound(Double(p.budgetCents * pct) / 100)
             let reserved = planned.filter { ($0.duplicateOf ?? "").isEmpty && $0.date >= p.start && $0.date <= p.end }.reduce(0) { $0 + (capOf[$1.id] ?? 0) }
             let free = max(0, pool - reserved)
+            payPeriods.append(PayPeriodFree(start: p.start, end: p.end, freeCents: free, perDayCents: Int((Double(free) / Double(max(1, p.days))).rounded(.down))))
             // Shaped by your weekday rhythm too (weekends where you really spend), and lean when nothing's free.
             var ds: [Day] = []
             var d = p.start
@@ -342,11 +353,14 @@ public struct DayLimits: Sendable {
             }
         }
         for d in plan.days { baselineByDay[d.date.iso] = d.baseCents }
+        if let first = plan.days.first, let last = plan.days.last {
+            payPeriods.insert(PayPeriodFree(start: first.date, end: last.date, freeCents: plan.days.reduce(0) { $0 + $1.baseCents }, perDayCents: last.baseCents), at: 0)
+        }
         // On the website, today's cap is the first day itself, so it follows these changes.
         if let first = plan.days.first { plan.todayCap = first }
         var leanReasons: [String: [String]] = [:]
         for d in leanDates { leanReasons[d.iso] = leanMap[d.iso]?.reasons ?? [] }
         return DayLimits(plan: plan, baselineByDay: baselineByDay, leanDates: leanDates, leanReasons: leanReasons, forecast90: forecast90,
-                         events: events, planned: planned)
+                         events: events, planned: planned, payPeriods: payPeriods)
     }
 }

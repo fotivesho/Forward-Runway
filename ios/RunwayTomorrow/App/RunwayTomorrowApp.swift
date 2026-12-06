@@ -78,6 +78,7 @@ struct RootView: View {
             SampleSeeder.upgradeOldSample(context)
             SampleSeeder.seedIfEmpty(context)
             SampleSeeder.seedLimitLogs(context)
+            SampleSeeder.seedPlans(context)
             seeded = true
         }
     }

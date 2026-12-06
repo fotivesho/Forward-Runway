@@ -19,6 +19,7 @@ struct AffordSheet: View {
     @Query private var overrides: [OverrideRecord]
     @Query private var transfers: [TransferRecord]
     @Query private var settingsRows: [SettingsRecord]
+    @AppStorage(PlanStore.key) private var plansData = Data()
 
     @State private var amount: Decimal = 0
     @State private var label = ""
@@ -41,12 +42,14 @@ struct AffordSheet: View {
 
     private var input: EngineInput {
         EngineMapping.input(today: today, accounts: accounts, rules: rules, transactions: transactions,
-                            statements: statements, goals: goals, overrides: overrides, transfers: transfers, settings: settingsRows.first)
+                            statements: statements, goals: goals, overrides: overrides, transfers: transfers, settings: settingsRows.first, plans: PlanStore.decode(plansData).events)
     }
 
     /// Same as Today: no calendars connected yet, so a small buffer is held back for plans we can't see.
+    /// Your plans already have their slice of each pay period.
     private var context: AffordContext {
-        AffordContext(input: input, events: [], calendarIncomplete: true, nextPayday: payday)
+        AffordContext(input: input, events: PlanStore.limits(input, PlanStore.decode(plansData)).planned,
+                      calendarIncomplete: PlanStore.calendarIncomplete, nextPayday: payday)
     }
 
     private var payOptions: [AccountRecord] {
@@ -249,7 +252,7 @@ struct AffordSheet: View {
 }
 
 /// The answer, big and clear: the web's headline, and what to do.
-private struct VerdictHero: View {
+struct VerdictHero: View {
     let check: AffordCheck
     let title: String
 
@@ -303,7 +306,7 @@ private struct VerdictHero: View {
 
 /// Where the money comes from and when: the card bill against its max (the threshold), or this pay period's
 /// spending money; then the lowest point against your cushion.
-private struct MoneyCard: View {
+struct MoneyCard: View {
     let check: AffordCheck
     let today: Day
     let purchaseDay: Day
@@ -471,7 +474,7 @@ private struct SpendingMoneyMeter: View {
 }
 
 /// The ways to make it work, each with its trade-off. Tap one to see what the answer becomes.
-private struct OptionsList: View {
+struct OptionsList: View {
     let check: AffordCheck
     let picked: AffordAction?
     let preview: AffordCheck?

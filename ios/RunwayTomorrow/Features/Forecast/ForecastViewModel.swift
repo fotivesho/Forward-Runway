@@ -59,7 +59,8 @@ final class ForecastViewModel {
     private(set) var selectedDay: Day?
     /// Day by day: each day's limit and where you land (the website's Plan › Days).
     private(set) var planDays: PlanDays?
-    private var limits: DayLimits?
+    /// The limits with your plans set aside, and each plan's answer.
+    private(set) var limits: DayLimits?
 
     private var input: EngineInput?
 
@@ -88,10 +89,10 @@ final class ForecastViewModel {
         }
     }
 
-    func load(_ input: EngineInput, horizonDays: Int) {
+    func load(_ input: EngineInput, horizonDays: Int, plans book: PlanBook = PlanBook()) {
         self.input = input
         horizon = Horizon(rawValue: horizonDays) ?? .threeMonths
-        limits = DayLimits.of(input)
+        limits = PlanStore.limits(input, book)
         let long = ForecastEngine.build(input, horizonDays: Self.runwayHorizonDays)
         runway = RunwaySummary(long, real: RealLine.compute(input, long))
         recompute()
@@ -142,7 +143,9 @@ final class ForecastViewModel {
         summary = RunwaySummary(full, real: line)
         floorCents = full.floorCents
         issues = full.issues
-        planDays = limits.map { PlanDays.of(input, full, real: line.real, limits: $0) }
+        planDays = limits.map { m in
+            PlanDays.of(input, full, real: line.real, limits: m, plans: m.events.filter { $0.duplicate == nil }.map(DayPlan.init))
+        }
         if let selectedDay, !points.contains(where: { $0.day == selectedDay }) { self.selectedDay = nil }
     }
 }

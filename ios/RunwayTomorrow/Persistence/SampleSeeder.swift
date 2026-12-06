@@ -46,6 +46,12 @@ enum SampleSeeder {
         defaults.set(true, forKey: "sampleLimitLogs")
     }
 
+    /// The sample's plans (the website demo's), once.
+    static func seedPlans(_ context: ModelContext, today: Day = .today(), defaults: UserDefaults = .standard) {
+        let accounts = (try? context.fetch(FetchDescriptor<AccountRecord>())) ?? []
+        PlanStore.seedSample(today: today, hasSample: accounts.contains { isSample($0.id) }, defaults: defaults)
+    }
+
     static func seed(_ context: ModelContext, input: EngineInput) {
         for (i, a) in input.accounts.enumerated() {
             let r = AccountRecord(id: a.id, name: a.name, kindRaw: a.kind.rawValue, balanceCents: a.balanceCents, balanceAsOfISO: a.balanceAsOf?.iso, isSpendable: a.isSpendable, sortOrder: i)
@@ -105,6 +111,7 @@ enum SampleSeeder {
             settings.everydayPerDayCents = 0
         }
         try? context.save()
+        PlanStore.removeSample(defaults)
         defaults.set(true, forKey: removedKey)
     }
 

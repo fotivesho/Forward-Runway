@@ -15,6 +15,7 @@ struct BudgetView: View {
     @Query private var overrides: [OverrideRecord]
     @Query private var transfers: [TransferRecord]
     @Query private var settingsRows: [SettingsRecord]
+    @AppStorage(PlanStore.key) private var plansData = Data()
     @Query(sort: \CategoryBudgetRecord.name) private var budgets: [CategoryBudgetRecord]
 
     let today: Day
@@ -36,7 +37,7 @@ struct BudgetView: View {
 
     private var input: EngineInput {
         EngineMapping.input(today: today, accounts: accounts, rules: rules, transactions: transactions,
-                            statements: statements, goals: goals, overrides: overrides, transfers: transfers, settings: settingsRows.first)
+                            statements: statements, goals: goals, overrides: overrides, transfers: transfers, settings: settingsRows.first, plans: PlanStore.decode(plansData).events)
     }
 
     private var month: BudgetMonth { Budget.month(input, month: today, own: own) }

@@ -1,0 +1,81 @@
+import SwiftData
+import SwiftUI
+import RunwayKit
+
+/// Everything a plan screen needs, worked out once off the main thread: your money with your plans in it,
+/// the limits with each plan set aside, and the context "Can I afford it?" uses (dashboard.ts PlanCtx).
+nonisolated struct PlanState: Sendable {
+    let input: EngineInput
+    let book: PlanBook
+    let limits: DayLimits
+    let nextPayday: Day?
+
+    var today: Day { input.today }
+    /// Plans as the advisor sees them, duplicates left out.
+    var views: [EventView] { limits.events.filter { $0.duplicate == nil } }
+    var duplicates: [EventView] { limits.events.filter { $0.duplicate != nil } }
+    var cards: [(id: String, name: String)] {
+        input.accounts.filter { $0.kind == .creditCard && $0.archived != true }.map { ($0.id, $0.name) }
+    }
+
+    /// The afford check's context; leave a plan out to check it as if it were new (changing or moving it).
+    func context(without id: String? = nil) -> AffordContext {
+        AffordContext(input: input, events: id == nil ? limits.planned : limits.planned.filter { $0.id != id },
+                      calendarIncomplete: PlanStore.calendarIncomplete, nextPayday: nextPayday)
+    }
+
+    nonisolated static func build(_ input: EngineInput, _ book: PlanBook) -> PlanState {
+        let limits = PlanStore.limits(input, book)
+        let nextPayday = limits.forecast90.days.first { $0.date > input.today && $0.items.contains { $0.kind == .income && $0.cashEffectCents > 0 } }?.date
+        return PlanState(input: input, book: book, limits: limits, nextPayday: nextPayday)
+    }
+}
+
+/// Reads your records and plans, and hands the content a fresh PlanState whenever either changes.
+struct PlanStateReader<Content: View>: View {
+    @ViewBuilder let content: (PlanState) -> Content
+
+    @Query(sort: \AccountRecord.sortOrder) private var accounts: [AccountRecord]
+    @Query private var rules: [RuleRecord]
+    @Query private var transactions: [TransactionRecord]
+    @Query private var statements: [StatementRecord]
+    @Query private var goals: [GoalRecord]
+    @Query private var overrides: [OverrideRecord]
+    @Query private var transfers: [TransferRecord]
+    @Query private var settingsRows: [SettingsRecord]
+    @AppStorage(PlanStore.key) private var plansData = Data()
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var today = Day.today()
+    @State private var state: PlanState?
+
+    nonisolated private struct Key: Equatable {
+        let input: EngineInput
+        let plans: Data
+    }
+
+    private var input: EngineInput {
+        EngineMapping.input(today: today, accounts: accounts, rules: rules, transactions: transactions, statements: statements,
+                            goals: goals, overrides: overrides, transfers: transfers, settings: settingsRows.first,
+                            plans: PlanStore.decode(plansData).events)
+    }
+
+    var body: some View {
+        Group {
+            if let state {
+                content(state)
+            } else {
+                ProgressView().frame(maxWidth: .infinity, minHeight: 200)
+            }
+        }
+        .task(id: Key(input: input, plans: plansData)) {
+            let snapshot = self.input
+            let book = PlanStore.decode(plansData)
+            let next = await Task.detached(priority: .userInitiated) { PlanState.build(snapshot, book) }.value
+            if Task.isCancelled { return }
+            withAnimation(.smooth) { state = next }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { today = Day.today() }
+        }
+    }
+}

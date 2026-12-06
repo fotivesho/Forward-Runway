@@ -20,6 +20,21 @@ public struct DayPlan: Codable, Sendable, Hashable {
     public var cents: Cents
     public var capCents: Cents
     public var plannedCents: Cents
+
+    public init(id: String, date: Day, title: String, cents: Cents, capCents: Cents, plannedCents: Cents) {
+        self.id = id
+        self.date = date
+        self.title = title
+        self.cents = cents
+        self.capCents = capCents
+        self.plannedCents = plannedCents
+    }
+
+    /// A plan as Day by day lists it (forecast-view.tsx): at the advisor's set-aside, else its estimate.
+    public init(_ v: EventView) {
+        self.init(id: v.event.id, date: v.event.date, title: v.event.title, cents: v.advice?.capCents ?? v.estimate.cents,
+                  capCents: v.advice?.capCents ?? 0, plannedCents: v.plannedCents)
+    }
 }
 
 public struct PlanDayRow: Codable, Sendable, Hashable, Identifiable {
