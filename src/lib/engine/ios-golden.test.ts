@@ -34,6 +34,7 @@ import { spendingReport } from "../view/budget";
 import { shortfallWays } from "../view/shortfall";
 import { pickQuestion } from "../view/dashboard";
 import { limitLogs, streakOf, weekRecapOf } from "../view/streak";
+import { noticed } from "../view/noticed";
 
 const DIR = join(process.cwd(), "ios/RunwayKit/Tests/RunwayKitTests/Fixtures");
 const UPDATE = process.env.UPDATE_IOS_FIXTURES === "1";
@@ -592,6 +593,55 @@ describe("iOS golden fixtures", () => {
       variants.map(({ name, input: raw }) => {
         const input = JSON.parse(JSON.stringify({ ...raw, accounts: raw.accounts.map(({ balanceUpdatedAt: _, ...a }) => a), plans: undefined, everydayPay: undefined })) as EngineInput;
         return { name, input, expected: pickQuestion(buildForecast(input, 90).issues, [], input.today) };
+      }),
+    );
+  });
+
+  test("noticed", () => {
+    // "Noticed": the few things worth knowing about your spending, ranked by the dollars at stake.
+    const busy = (): EngineInput => {
+      const input = demoInput("2026-12-21");
+      const t0 = input.today;
+      const acct = input.accounts.find((a) => a.kind === "checking")!.id;
+      const extra: Array<{ id: string; date: string; amountCents: number; category: string; description: string; oneOff?: string }> = [];
+      // Coffee: about five a month before, then twenty this month (pace, small buys, a new regular).
+      for (let k = 0; k < 3; k++) for (let j = 0; j < 5; j++) extra.push({ id: `cof-old-${k}-${j}`, date: addDays("2026-09-03", k * 30 + j * 5), amountCents: 500, category: "Coffee", description: "Old Cafe" });
+      for (let j = 0; j < 20; j++) extra.push({ id: `cof-${j}`, date: addDays("2026-12-01", j), amountCents: 900, category: "Coffee", description: `Bean There #${100 + j}` });
+      // Pet: same visits, each one costs more (basket).
+      for (let k = 0; k < 3; k++) for (let j = 0; j < 2; j++) extra.push({ id: `pet-old-${k}-${j}`, date: addDays("2026-08-28", k * 30 + j * 10), amountCents: 3_000, category: "Pet", description: "Pet Shop" });
+      for (let j = 0; j < 4; j++) extra.push({ id: `pet-${j}`, date: addDays(t0, -4 - j * 6), amountCents: 5_000 + j * 100, category: "Pet", description: "Pet Shop" });
+      // An unusually big dinner, and the same charge twice.
+      extra.push({ id: "big-dinner", date: addDays(t0, -5), amountCents: 40_000, category: "Dining", description: "Chez Fancy" });
+      extra.push({ id: "dbl-1", date: addDays(t0, -3), amountCents: 8_900, category: "Shopping", description: "Electronics Hub" });
+      extra.push({ id: "dbl-2", date: addDays(t0, -2), amountCents: 8_900, category: "Shopping", description: "Electronics Hub" });
+      // A new regular (somewhere you'd never been), and an old shop you're suddenly in a lot.
+      for (let j = 0; j < 4; j++) extra.push({ id: `gym-${j}`, date: addDays("2026-10-28", j * 9), amountCents: 2_000, category: "Hobbies", description: "Clay Studio" });
+      extra.push({ id: "book-old", date: "2026-10-05", amountCents: 1_500, category: "Books", description: "Book Nook" });
+      for (let j = 0; j < 5; j++) extra.push({ id: `book-${j}`, date: addDays("2026-12-02", j * 3), amountCents: 1_500 + j * 10, category: "Books", description: "Book Nook" });
+      // Last month spent more than it earned; a trip that never shapes what's usual.
+      extra.push({ id: "sofa", date: "2026-11-05", amountCents: 900_000, category: "Furniture", description: "Sofa World" });
+      for (let j = 0; j < 6; j++) extra.push({ id: `trip-${j}`, date: addDays(t0, -10 - j), amountCents: 2_500 + j, category: "Dining", description: "Trattoria", oneOff: "Italy trip" });
+      const txns = extra.map((t) => ({ ...t, direction: "out" as const, status: "posted" as const, accountId: acct }));
+      return { ...input, transactions: [...input.transactions, ...txns] };
+    };
+    const variants: Array<{ name: string; input: EngineInput; snoozed?: Record<string, string>; rating?: Record<string, number>; limit?: number }> = [
+      ...["2026-12-03", "2026-12-15", "2026-12-21", "2027-01-20", "2027-02-26", "2027-04-12", "2027-07-02", "2028-02-29"].map((today) => ({ name: `demo-${today}`, input: demoInput(today) })),
+      { name: "busy", input: busy(), limit: 30 },
+      { name: "busy-8", input: busy() },
+      { name: "tuned", input: demoInput("2026-12-03"), snoozed: { "mix-2026-12": "2026-12-31", "subs": "2026-11-30" }, rating: { win: 2, lumpy: -4, payday: 1 }, limit: 30 },
+      { name: "edge", input: edgeInput() },
+      { name: "empty", input: emptyInput() },
+    ];
+    sync(
+      "noticed.json",
+      variants.map(({ name, input: raw, snoozed = {}, rating = {}, limit = 8 }) => {
+        const input = JSON.parse(JSON.stringify({ ...raw, accounts: raw.accounts.map(({ balanceUpdatedAt: _, ...a }) => a), plans: undefined, everydayPay: undefined })) as EngineInput;
+        const corrections = [
+          ...Object.entries(snoozed).map(([id, until]) => ({ kind: "preference", matchKey: `insight_snooze:${id}`, value: { until } })),
+          ...Object.entries(rating).flatMap(([kind, n]) => Array.from({ length: Math.abs(n) }, () => ({ kind: "preference", matchKey: `insight_rating:${kind}`, value: { kind, useful: n > 0 } }))),
+        ];
+        const expected = noticed({ ...input, corrections } as unknown as Snapshot, input.today, limit);
+        return { name, input, snoozed, rating, limit, expected: JSON.parse(JSON.stringify(expected)) };
       }),
     );
   });

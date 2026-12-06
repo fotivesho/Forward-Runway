@@ -99,7 +99,7 @@ public enum Patterns {
         let scheduled = Set(scheduledCategories(input))
         return input.transactions.filter { t in
             t.status == .posted && t.direction == .outflow && t.date >= from && t.date <= to
-                && (t.calendarEventId ?? "").isEmpty && !notSpendingTxn(t) && !scheduled.contains(t.category ?? "Other")
+                && (t.calendarEventId ?? "").isEmpty && (t.oneOff ?? "").isEmpty && !notSpendingTxn(t) && !scheduled.contains(t.category ?? "Other")
         }
     }
 

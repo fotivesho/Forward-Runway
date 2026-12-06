@@ -215,12 +215,16 @@ public struct OneTimeTransaction: Codable, Sendable, Hashable, Identifiable {
     public var externalId: String?
     public var excluded: Bool?
     public var note: String?
+    /// Part of a trip or a one-off buy you confirmed ("Italy trip"): still money spent, but it never
+    /// shapes what's usual (limits, estimates, averages, insights).
+    public var oneOff: String?
 
     /// Set when this charge is a calendar plan's actual cost (kept out of the learned everyday rate).
     public var calendarEventId: String?
 
-    public init(id: String, date: Day, amountCents: Cents, direction: TxnDirection, accountId: String, description: String, category: String? = nil, status: TxnStatus, cleared: Bool? = nil, isEstimate: Bool? = nil, flexible: Bool? = nil, pending: Bool? = nil, externalId: String? = nil, excluded: Bool? = nil, note: String? = nil, calendarEventId: String? = nil) {
+    public init(id: String, date: Day, amountCents: Cents, direction: TxnDirection, accountId: String, description: String, category: String? = nil, status: TxnStatus, cleared: Bool? = nil, isEstimate: Bool? = nil, flexible: Bool? = nil, pending: Bool? = nil, externalId: String? = nil, excluded: Bool? = nil, note: String? = nil, calendarEventId: String? = nil, oneOff: String? = nil) {
         self.calendarEventId = calendarEventId
+        self.oneOff = oneOff
         self.id = id
         self.date = date
         self.amountCents = amountCents
