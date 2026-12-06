@@ -32,6 +32,22 @@ struct TodayScreen: View {
         var id: String { date.iso }
     }
     @State private var showingAfford = false
+    /// Everything noticed (up to eight, as the website's Trends); Today leads with the first few.
+    @State private var noticed: [Noticed] = []
+    @State private var showingNoticed = false
+    @AppStorage(NoticedStore.key) private var noticedData = Data()
+    @AppStorage("rt.tab") private var tab = "today"
+
+    /// What to recompute "noticed" on: your money, and what you've said about insights.
+    nonisolated private struct NoticedKey: Equatable {
+        let input: EngineInput
+        let memory: Data
+    }
+
+    /// Sundays: the week's win sits in the recap, so it isn't told twice.
+    private var recapWin: Noticed? {
+        today.weekday == 0 ? noticed.prefix(6).first { $0.tone == "good" } : nil
+    }
 
     private var logs: [LimitLog] { LimitLogStore.decode(logsData) }
     /// Days under your limit, from the mornings written down (Streaks.streak, as the website).
@@ -54,8 +70,9 @@ struct TodayScreen: View {
                         hero(plan)
                         PeriodCard(plan: plan, today: today)
                         if today.weekday == 0 {
-                            WeekRecapCard(week: Streaks.weekRecap(engineInput, logs: logs), today: today)
+                            WeekRecapCard(week: Streaks.weekRecap(engineInput, logs: logs), today: today, win: recapWin)
                         }
+                        NoticedLine(items: noticed.prefix(4).filter { $0.id != recapWin?.id }) { showingNoticed = true }
                         DayCapsStrip(days: plan.days, today: today, selected: Binding(get: { pickedDay ?? today }, set: { pickedDay = $0 }))
                         StreakRow(past: Array(run.results.suffix(7)), best: run.best)
                         if let d = plan.days.first(where: { $0.date == (pickedDay ?? today) }) ?? plan.days.first {
@@ -73,6 +90,10 @@ struct TodayScreen: View {
             .background(Theme.background.ignoresSafeArea())
             .navigationTitle("Today")
             .refreshable { today = Day.today() }
+            .sheet(isPresented: $showingNoticed) {
+                NoticedSheet(items: noticed, today: today)
+            }
+            .onChange(of: tab) { showingNoticed = false }
             .sheet(item: $fixing) { f in
                 ShortfallSheet(input: engineInput, cents: f.cents, date: f.date, why: f.why)
             }
@@ -90,6 +111,15 @@ struct TodayScreen: View {
             }
         }
         .task(id: engineInput) { recompute() }
+        .task(id: NoticedKey(input: engineInput, memory: noticedData)) {
+            // Reading months of history takes a moment: done off the main thread.
+            let input = engineInput
+            let memory = NoticedStore.decode(noticedData)
+            let found = await Task.detached(priority: .userInitiated) {
+                Noticed.of(input, today: input.today, snoozed: memory.snoozed, ratings: memory.ratings)
+            }.value
+            withAnimation(.smooth) { noticed = found }
+        }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { today = Day.today() }
         }

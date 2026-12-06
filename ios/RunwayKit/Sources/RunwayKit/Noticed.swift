@@ -436,3 +436,22 @@ public struct Noticed: Codable, Sendable, Hashable, Identifiable {
         public init() {}
     }
 }
+
+extension Noticed.Bar {
+    /// The same bar in the shape the app's history chart draws.
+    public var historyBar: History.Bar {
+        History.Bar(key: key, label: label, title: title, cents: cents, kind: kind == "now" ? .now : .past, doneCents: doneCents, occurrence: nil)
+    }
+}
+
+extension Noticed.Memory {
+    /// Hide one until `days` from today (the web's snoozeInsight).
+    public mutating func snooze(_ id: String, days: Int, today: Day) {
+        snoozed[id] = today.adding(days: days).iso
+    }
+
+    /// "Useful?" yes or no: kinds you find useful rank higher next time.
+    public mutating func rate(_ kind: String, useful: Bool) {
+        ratings[kind, default: 0] += useful ? 1 : -1
+    }
+}

@@ -1,0 +1,466 @@
+import SwiftData
+import SwiftUI
+import RunwayKit
+
+// "Noticed", as on the website (noticed-view.tsx): the few things worth knowing about your spending,
+// ranked by the dollars at stake. Today shows the lead one as a single line; it opens the full list,
+// and each one opens with the months and charges behind it, what to do about it, and "Useful?".
+// What's noticed comes from the web's own logic (Noticed.of).
+
+enum NoticedStyle {
+    static func tint(_ n: Noticed) -> Color {
+        switch n.tone {
+        case "good": Theme.brand
+        case "warn": Theme.warn
+        default: Theme.display
+        }
+    }
+
+    /// A category's own icon, or the web's names for the rest.
+    static func glyph(_ n: Noticed) -> GlyphStyle {
+        if let known = CategoryStyle.of(n.icon) { return known }
+        switch n.icon {
+        case "card": return CategoryStyle.card
+        case "cash": return CategoryStyle.wallet
+        case "income": return CategoryStyle.income
+        case "plan": return CategoryStyle.plan
+        case "save": return CategoryStyle.savings
+        case "spend": return GlyphStyle(symbol: "sparkles", tint: Theme.brand)
+        default: return CategoryStyle.other
+        }
+    }
+}
+
+// MARK: - The line on Today
+
+/// The one thing worth knowing, a tap from the rest.
+struct NoticedLine: View {
+    let items: [Noticed]
+    let open: () -> Void
+
+    var body: some View {
+        if let lead = items.first {
+            let tint = NoticedStyle.tint(lead)
+            Button(action: open) {
+                HStack(spacing: 12) {
+                    Glyph(style: NoticedStyle.glyph(lead), size: 36)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Label(items.count > 1 ? "Noticed · \(items.count - 1) more" : "Noticed", systemImage: "lightbulb.fill")
+                            .font(.caption2.weight(.bold))
+                            .textCase(.uppercase)
+                            .tracking(0.5)
+                            .foregroundStyle(.secondary)
+                        Text(lead.title)
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(.primary)
+                            .lineLimit(1)
+                    }
+                    Spacer(minLength: 6)
+                    Text(lead.stat)
+                        .font(.system(.title3, design: .serif).weight(.bold))
+                        .monospacedDigit()
+                        .foregroundStyle(tint)
+                        .lineLimit(1)
+                    Image(systemName: "chevron.right")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.tertiary)
+                }
+                .padding(14)
+                .background(lead.tone == "info" ? Theme.surface : tint.opacity(0.11), in: .rect(cornerRadius: 22, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(tint.opacity(lead.tone == "info" ? 0 : 0.22), lineWidth: 0.5))
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint("Opens everything noticed")
+        }
+    }
+}
+
+// MARK: - The full list
+
+struct NoticedSheet: View {
+    let items: [Noticed]
+    let today: Day
+
+    @Environment(\.dismiss) private var dismiss
+    @State private var path = NavigationPath()
+    @State private var showingInfo = false
+
+    var body: some View {
+        NavigationStack(path: $path) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    if let lead = items.first {
+                        LeadCard(n: lead, today: today) { path.append(lead) }
+                        if items.count > 1 {
+                            SurfaceCard {
+                                ForEach(Array(items.dropFirst().enumerated()), id: \.element.id) { i, n in
+                                    if i > 0 { Divider().padding(.leading, 62) }
+                                    NavigationLink(value: n) { row(n) }
+                                        .buttonStyle(.plain)
+                                }
+                            }
+                        }
+                    } else {
+                        empty
+                    }
+                }
+                .padding(20)
+            }
+            .scrollIndicators(.hidden)
+            .background(Theme.background.ignoresSafeArea())
+            .navigationTitle("Noticed")
+            .navigationBarTitleDisplayMode(.inline)
+            .navigationDestination(for: Noticed.self) { NoticedDetail(n: $0, today: today) }
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button("About", systemImage: "info.circle") { showingInfo = true }
+                        .popover(isPresented: $showingInfo) {
+                            Text("What stands out in your money right now, ranked by the dollars at stake. Tap one for the months and charges behind it and what you can do. Say if it was useful: the kinds you find useful come first next time.")
+                                .font(.footnote)
+                                .padding()
+                                .frame(width: 290)
+                                .presentationCompactAdaptation(.popover)
+                        }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done", systemImage: "checkmark") { dismiss() }
+                }
+            }
+        }
+    }
+
+    private func row(_ n: Noticed) -> some View {
+        HStack(spacing: 12) {
+            Glyph(style: NoticedStyle.glyph(n), size: 34)
+            Text(n.title)
+                .font(.subheadline.weight(.semibold))
+                .lineLimit(2)
+                .multilineTextAlignment(.leading)
+            Spacer(minLength: 8)
+            Text(n.stat)
+                .font(.system(.body, design: .serif).weight(.bold))
+                .monospacedDigit()
+                .foregroundStyle(NoticedStyle.tint(n))
+            Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 12)
+        .contentShape(.rect)
+    }
+
+    private var empty: some View {
+        VStack(spacing: 10) {
+            Image(systemName: "lightbulb.max.fill").font(.largeTitle).foregroundStyle(Theme.brand)
+            Text("Insights show up here").font(.headline)
+            Text("Nothing stands out right now. With a few weeks of spending, we point out habits that changed, what's run high for months and what you're doing well.")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+        }
+        .padding(28)
+        .frame(maxWidth: .infinity)
+        .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+    }
+}
+
+/// The lead one, large, with its evidence right there.
+private struct LeadCard: View {
+    let n: Noticed
+    let today: Day
+    let details: () -> Void
+    @State private var selected: String?
+
+    var body: some View {
+        let tint = NoticedStyle.tint(n)
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .top, spacing: 12) {
+                Glyph(style: NoticedStyle.glyph(n), size: 44)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(n.title)
+                        .font(.system(.title3, design: .serif).weight(.bold))
+                        .foregroundStyle(Theme.display)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text(n.stat)
+                        .font(.system(size: 46, weight: .bold, design: .serif))
+                        .monospacedDigit()
+                        .foregroundStyle(tint)
+                        .minimumScaleFactor(0.6)
+                        .lineLimit(1)
+                }
+            }
+            Text(n.detail)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            if let bars = n.bars, bars.count > 1 {
+                HistoryBars(bars: bars.map(\.historyBar), tint: n.tone == "good" ? Theme.brand : Theme.outflow, selected: $selected)
+            }
+            NoticedActions(n: n, today: today)
+            Button("The details", systemImage: "chevron.right", action: details)
+                .font(.subheadline.weight(.semibold))
+                .buttonStyle(.glass)
+        }
+        .padding(20)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background {
+            LinearGradient(colors: [tint.opacity(0.16), Theme.surface], startPoint: .topLeading, endPoint: .bottomTrailing)
+                .clipShape(.rect(cornerRadius: 26, style: .continuous))
+        }
+        .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous).strokeBorder(tint.opacity(0.25), lineWidth: 0.5))
+    }
+}
+
+// MARK: - One, in full
+
+/// One insight, in full: the number, why, the evidence, what to do, and was it useful.
+struct NoticedDetail: View {
+    let n: Noticed
+    let today: Day
+
+    @Environment(\.dismiss) private var dismiss
+    @Query(sort: \TransactionRecord.dateISO, order: .reverse) private var transactions: [TransactionRecord]
+    @Query(sort: \AccountRecord.sortOrder) private var accounts: [AccountRecord]
+    @Query private var rules: [RuleRecord]
+    @AppStorage(NoticedStore.key) private var memoryData = Data()
+    @State private var selected: String?
+    @State private var rated: Bool?
+
+    /// The charges behind it: the ones it names, or this month's (or the picked month's) in its category or at its merchant.
+    private var evidence: [TransactionRecord] {
+        if let ids = n.txnIds, !ids.isEmpty {
+            let wanted = Set(ids)
+            return transactions.filter { wanted.contains($0.id) }
+        }
+        let month = String((selected ?? today.startOfMonth.iso).prefix(7))
+        return Array(transactions.filter { t in
+            guard t.directionRaw == "out", t.statusRaw == "posted", t.dateISO.hasPrefix(month) else { return false }
+            if let m = n.merchant { return History.sameThing(t.title, m) }
+            if let c = n.category { return (t.category ?? "") == c }
+            return false
+        }.prefix(12))
+    }
+
+    private var accountNames: [String: String] { Dictionary(accounts.map { ($0.id, $0.name) }, uniquingKeysWith: { a, _ in a }) }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                VStack(alignment: .leading, spacing: 10) {
+                    HStack(spacing: 12) {
+                        Glyph(style: NoticedStyle.glyph(n), size: 44)
+                        Text(n.stat)
+                            .font(.system(size: 44, weight: .bold, design: .serif))
+                            .monospacedDigit()
+                            .foregroundStyle(NoticedStyle.tint(n))
+                            .minimumScaleFactor(0.6)
+                            .lineLimit(1)
+                    }
+                    Text(n.detail)
+                        .font(.body)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                if let bars = n.bars, bars.count > 1 {
+                    HistoryBars(bars: bars.map(\.historyBar), tint: n.tone == "good" ? Theme.brand : Theme.outflow, selected: $selected)
+                        .padding(16)
+                        .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+                }
+                if !evidence.isEmpty { charges }
+                NoticedActions(n: n, today: today) { dismiss() }
+                feedback
+            }
+            .padding(20)
+        }
+        .scrollIndicators(.hidden)
+        .background(Theme.background.ignoresSafeArea())
+        .navigationTitle(n.title)
+        .navigationBarTitleDisplayMode(.inline)
+        .navigationDestination(for: TransactionRecord.self) { t in
+            TransactionDetail(record: t, all: transactions, accounts: accounts, rules: rules, today: today)
+        }
+    }
+
+    private var charges: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            SectionTitle(text: n.txnIds?.isEmpty == false ? "The charges" : selected != nil ? "That month" : "This month")
+            SurfaceCard {
+                ForEach(Array(evidence.enumerated()), id: \.element.id) { i, t in
+                    if i > 0 { Divider().padding(.leading, 16) }
+                    NavigationLink(value: t) {
+                        HStack(spacing: 10) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(t.title).font(.subheadline.weight(.medium)).lineLimit(1)
+                                Text("\(Day(iso: t.dateISO)?.short ?? t.dateISO) · \(accountNames[t.accountId] ?? "")")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                            Spacer(minLength: 8)
+                            Text("−\(Format.dollars(t.amountCents))")
+                                .font(.subheadline.weight(.semibold))
+                                .monospacedDigit()
+                                .foregroundStyle(Theme.outflow)
+                            Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
+                        }
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 11)
+                        .contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+    }
+
+    private var feedback: some View {
+        HStack(spacing: 10) {
+            if let rated {
+                Label(rated ? "Thanks: more like this first." : "Got it: fewer like this.", systemImage: "checkmark.circle.fill")
+                    .foregroundStyle(Theme.brand)
+            } else {
+                Text("Useful?").foregroundStyle(.secondary)
+                Button { rate(true) } label: { Image(systemName: "hand.thumbsup") }
+                    .buttonStyle(.glass)
+                    .accessibilityLabel("Useful")
+                Button { rate(false) } label: { Image(systemName: "hand.thumbsdown") }
+                    .buttonStyle(.glass)
+                    .accessibilityLabel("Not useful")
+            }
+            Spacer()
+            Button("Hide 30 days", systemImage: "eye.slash") {
+                var memory = NoticedStore.decode(memoryData)
+                memory.snooze(n.id, days: 30, today: today)
+                memoryData = NoticedStore.encode(memory)
+                dismiss()
+            }
+            .foregroundStyle(.secondary)
+        }
+        .font(.footnote.weight(.semibold))
+        .padding(.top, 10)
+        .overlay(alignment: .top) { Rectangle().fill(Theme.hairline).frame(height: 0.5) }
+        .sensoryFeedback(.success, trigger: rated)
+    }
+
+    private func rate(_ useful: Bool) {
+        var memory = NoticedStore.decode(memoryData)
+        memory.rate(n.kind, useful: useful)
+        memoryData = NoticedStore.encode(memory)
+        withAnimation(.smooth) { rated = useful }
+    }
+}
+
+// MARK: - What to do about it
+
+/// The one-tap answers on an insight: cap the category, exclude the charge, plan for it, say it's fine,
+/// or go where it's fixed. Each one, once done, hides the insight (as on the website).
+struct NoticedActions: View {
+    let n: Noticed
+    let today: Day
+    var done: (() -> Void)? = nil
+
+    @Environment(\.modelContext) private var context
+    @Query private var budgets: [CategoryBudgetRecord]
+    @Query private var transactions: [TransactionRecord]
+    @Query(sort: \AccountRecord.sortOrder) private var accounts: [AccountRecord]
+    @AppStorage(NoticedStore.key) private var memoryData = Data()
+    @AppStorage("rt.tab") private var tab = "today"
+    @AppStorage("rt.moneyPart") private var moneyPart = "budget"
+    @State private var note: String?
+
+    private var cashAccount: AccountRecord? {
+        accounts.first { $0.isSpendable && !$0.archived && $0.kindRaw == AccountKind.checking.rawValue }
+            ?? accounts.first { $0.isSpendable && !$0.archived }
+    }
+
+    var body: some View {
+        if let note {
+            Label(note, systemImage: "checkmark.circle.fill")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Theme.brand)
+                .transition(.opacity)
+        } else if hasAny {
+            ScrollView(.horizontal) {
+                HStack(spacing: 8) {
+                    if let cap = n.cap {
+                        button("Cap \(cap.category) at \(Format.dollars(cap.cents))", primary: true) { setCap(cap) }
+                    }
+                    ForEach(quicks, id: \.label) { q in
+                        button(q.label, primary: q.primary == true) { run(q) }
+                    }
+                    ForEach(n.actions, id: \.path) { a in
+                        button(a.label, primary: false) { go(a.path) }
+                    }
+                }
+                .padding(.vertical, 2)
+            }
+            .scrollIndicators(.hidden)
+        }
+    }
+
+    /// A plan needs an account to come out of; without one, that answer isn't offered.
+    private var quicks: [Noticed.Quick] {
+        (n.quick ?? []).filter { $0.kind != "plan" || cashAccount != nil }
+    }
+
+    private var hasAny: Bool { n.cap != nil || !quicks.isEmpty || !n.actions.isEmpty }
+
+    @ViewBuilder private func button(_ title: String, primary: Bool, _ action: @escaping () -> Void) -> some View {
+        if primary {
+            Button(action: action) { Text(title).foregroundStyle(Theme.onBrand) }
+                .font(.subheadline.weight(.semibold))
+                .buttonStyle(.glassProminent)
+                .tint(Theme.brand)
+        } else {
+            Button(title, action: action)
+                .font(.subheadline.weight(.semibold))
+                .buttonStyle(.glass)
+        }
+    }
+
+    private func setCap(_ cap: Noticed.Cap) {
+        if let row = budgets.first(where: { $0.name == cap.category }) {
+            row.monthlyCents = cap.cents
+        } else {
+            context.insert(CategoryBudgetRecord(name: cap.category, monthlyCents: cap.cents))
+        }
+        try? context.save()
+        withAnimation(.smooth) { note = "\(cap.category) capped at \(Format.dollars(cap.cents))" }
+    }
+
+    private func run(_ q: Noticed.Quick) {
+        switch q.kind {
+        case "link":
+            go(q.path ?? "")
+            return
+        case "exclude":
+            guard let id = q.txnId, let t = transactions.first(where: { $0.id == id }) else { return }
+            t.excluded = true
+            try? context.save()
+            finish("Excluded from spending", days: 3650)
+        case "plan":
+            guard let p = q.plan, let account = cashAccount else { return }
+            // A planned one-off: it's in your forecast from now on.
+            let r = TransactionRecord(id: UUID().uuidString, dateISO: p.date.iso, amountCents: p.cents, directionRaw: "out",
+                                      accountId: account.id, title: p.title, statusRaw: TxnStatus.planned.rawValue)
+            r.category = p.category
+            r.isEstimate = true
+            context.insert(r)
+            try? context.save()
+            finish("Added as a plan on \(p.date.short)", days: 3650)
+        default:
+            finish("Got it", days: q.days ?? 30)
+        }
+    }
+
+    private func finish(_ message: String, days: Int) {
+        var memory = NoticedStore.decode(memoryData)
+        memory.snooze(n.id, days: days, today: today)
+        memoryData = NoticedStore.encode(memory)
+        withAnimation(.smooth) { note = message }
+        done?()
+    }
+
+    /// The web's paths, on the phone: bills and the month live under Money.
+    private func go(_ path: String) {
+        moneyPart = path.contains("bills") ? "bills" : "budget"
+        tab = "money"
+    }
+}

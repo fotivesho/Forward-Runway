@@ -60,6 +60,7 @@ Ported in v1 (matched by golden tests):
 - `data/demo.ts`: the sample household is the website's demo, with the same ids and six months of history.
 
 Known gaps (the app differs from the web until these are ported):
+- RunwayKit tests also run on Linux: install the Swift toolchain into /opt/swift and `swift test` in ios/RunwayKit.
 - Today tab: today's limit, status, pay period and daily caps are the web's. Not yet: lean mode, streaks, day weights from your habits (`day-shape.ts`), plans/calendar events, quick log, noticed lines.
 
 To port next, each with golden tests:
@@ -94,8 +95,8 @@ The app should have everything the website has (same numbers, native look), exce
 
 1. **Transaction detail** (tap a purchase) — done: history bars, stats by period, next estimate, merchant drill, quick category (this one / all like it), rename, note, make repeating. Port `history.ts` (`txnHistory`, `itemStats`).
 2. **Bill & paycheck detail** — done: history chart of past and coming dates; skip, move or change one date; change from a date on. Port `ruleHistory`; store occurrence overrides.
-3. **Today** (in progress): ~~tap a day for its card~~ done; ~~ways to cover a shortfall (`shortfall.ts`, planned transfers)~~ done; ~~streaks, weekly recap, limit log (`streak.ts`)~~ done (recap still lacks its "win" line and next week's tightest day: need noticed.ts and everyday-cash.ts); ~~question card~~ done (`Question.pick`); found repeats (`recurring.ts`) waits for bank import (nothing to find in hand-entered data); noticed line.
-4. **Insights** (Money): reports by month or pay period with the category pop-up, money in vs out (`spend.ts`), noticed (`noticed.ts`), your week, fixed costs.
+3. **Today** (in progress): ~~tap a day for its card~~ done; ~~ways to cover a shortfall (`shortfall.ts`, planned transfers)~~ done; ~~streaks, weekly recap, limit log (`streak.ts`)~~ done (recap has its "win" line; next week's tightest day still needs everyday-cash.ts); ~~question card~~ done (`Question.pick`); found repeats (`recurring.ts`) waits for bank import (nothing to find in hand-entered data); ~~noticed line~~ done (`Noticed.of`, with its full list, detail, cap/exclude/plan/hide and "Useful?"). Today's parity is complete apart from found repeats.
+4. **Insights** (Money): reports by month or pay period with the category pop-up, money in vs out (`spend.ts`, `CashFlow` ported), noticed (ported; reuse `NoticedSheet`), your week, fixed costs (`Patterns.fixedCategories` ported).
 5. **Plan › Days**: day-by-day list with tap to open; card bill forecast.
 6. **Accounts**: card room and loan lines, statements and card bills, goals.
 7. **Calendar plans**: events model, estimates, results (also makes Today's limit match when plans exist).

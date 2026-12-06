@@ -82,6 +82,8 @@ struct StreakRow: View {
 struct WeekRecapCard: View {
     let week: Streaks.WeekRecap
     let today: Day
+    /// The week's good news from "noticed", if any.
+    var win: Noticed? = nil
 
     private let letters = ["M", "T", "W", "T", "F", "S", "S"]
 
@@ -122,6 +124,18 @@ struct WeekRecapCard: View {
                         }
                     }
                     .font(.caption)
+                }
+                if let win {
+                    HStack(spacing: 8) {
+                        Text(win.title).font(.subheadline).foregroundStyle(.primary)
+                        Spacer(minLength: 8)
+                        Text(win.stat)
+                            .font(.system(.subheadline, design: .serif).weight(.bold))
+                            .monospacedDigit()
+                            .foregroundStyle(Theme.brand)
+                    }
+                    .padding(.top, 10)
+                    .overlay(alignment: .top) { Rectangle().fill(Theme.hairline).frame(height: 0.5) }
                 }
             }
             .padding(18)
