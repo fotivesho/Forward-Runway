@@ -5,6 +5,7 @@
  * Pure. The iPhone app ports this line for line (ios/RunwayKit CategoryHistory.swift), checked against
  * fixtures from src/lib/engine/ios-golden.test.ts.
  */
+import { diffDays } from "../dates";
 import type { Cents } from "../money";
 import type { SpendingReport } from "./budget";
 
@@ -81,4 +82,33 @@ export function categoryHistory(data: SpendingReport, cat: string, frac = 1, by:
     trendLabel: `${spanOf(doneP.slice(-3))} vs ${spanOf(doneP.slice(-6, -3))}`,
     maxCents: Math.max(1, avg, ...shown.map((m) => m.categories[cat] ?? 0)),
   };
+}
+
+export interface CategoryRow {
+  c: string;
+  /** Average of the finished periods, from the first with spending. */
+  avg: Cents;
+  /** In the target period. */
+  now: Cents;
+  /** Across all the periods shown. */
+  total: Cents;
+}
+
+/**
+ * The Categories list on Reports and Trends: every category in the periods shown, with its amount in
+ * the target period (the picked one or the latest) against its average, biggest first.
+ */
+export function categoryRows(data: SpendingReport, target: SpendingReport[number], inGroup: (c: string) => boolean = () => true): CategoryRow[] {
+  const full = data.filter((m) => !m.current);
+  const names = new Set<string>();
+  for (const m of data) for (const c of Object.keys(m.categories)) if (inGroup(c)) names.add(c);
+  return [...names]
+    .map((c) => ({ c, avg: avgSince(full, c), now: target.categories[c] ?? 0, total: data.reduce((t, m) => t + (m.categories[c] ?? 0), 0) }))
+    .sort((a, b) => b.now - a.now || b.total - a.total || (a.c < b.c ? -1 : a.c > b.c ? 1 : 0));
+}
+
+/** How far into a period `today` is: 1 once it's over (or for a past one). */
+export function periodFrac(p: { month: string; end: string; current: boolean } | undefined, today?: string): number {
+  if (!p?.current || !today) return 1;
+  return Math.min(1, (diffDays(p.month, today) + 1) / (diffDays(p.month, p.end) + 1));
 }

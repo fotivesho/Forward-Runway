@@ -4,7 +4,7 @@ import { diffDays } from "@/lib/dates";
 import { useMemo, useState } from "react";
 import { formatShort } from "@/lib/dates";
 import { GROUPS, type CategoryItem, type SpendingReport } from "@/lib/view/budget";
-import { avgSince, categoryHistory, vsAverage } from "@/lib/view/category-history";
+import { categoryHistory, categoryRows, periodFrac, vsAverage } from "@/lib/view/category-history";
 
 const TONE = { warn: "text-warn", brand: "text-brand", muted: "text-muted" } as const;
 import type { CategoryGroup } from "@/lib/data/snapshot";
@@ -69,19 +69,12 @@ export function ReportsView({
   // Categories: amounts for the picked period (or the latest), against the average.
   // How far into the period you are (1 once it's over, or for a past one you picked).
   const target0 = picked ?? data[data.length - 1];
-  const frac = target0?.current && today ? Math.min(1, (diffDays(target0.month, today) + 1) / (diffDays(target0.month, target0.end) + 1)) : 1;
-  const rows = useMemo(() => {
-    const names = new Set<string>();
-    for (const m of data) for (const c of Object.keys(m.categories)) if (inGroup(c)) names.add(c);
-    const target = picked ?? data[data.length - 1]!;
-    return [...names]
-      .map((c) => {
-        const avg = avgSince(full, c);
-        return { c, avg, now: target.categories[c] ?? 0, total: data.reduce((t, m) => t + (m.categories[c] ?? 0), 0) };
-      })
-      .sort((a, b) => b.now - a.now || b.total - a.total);
+  const frac = periodFrac(target0, today);
+  const rows = useMemo(
+    () => (target0 ? categoryRows(data, target0, inGroup) : []),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data, full, focus, groupOf, picked]);
+    [data, focus, groupOf, picked],
+  );
 
   const title = focus === "all" ? "Spending by group" : GROUPS.find((g) => g.id === focus)!.label;
   const periodName = (m: SpendingReport[number]) => (by === "month" ? `${m.label} ${m.month.slice(0, 4)}` : m.label);

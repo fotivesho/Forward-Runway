@@ -30,7 +30,8 @@ import { categoryHistory } from "../view/category-history";
 import { itemStats, txnHistory, howOften, ruleHistory, type StatPeriod } from "../view/history";
 import { ruleOccurrences } from "../engine";
 import { cleanName } from "../view/recurring";
-import { spendingReport } from "../view/budget";
+import { categoryItems, spendingReport } from "../view/budget";
+import { categoryRows, periodFrac } from "../view/category-history";
 import { shortfallWays } from "../view/shortfall";
 import { pickQuestion } from "../view/dashboard";
 import { limitLogs, streakOf, weekRecapOf } from "../view/streak";
@@ -464,6 +465,26 @@ describe("iOS golden fixtures", () => {
       };
     });
     sync("category-history.json", cases);
+  });
+
+  test("category trends", () => {
+    // Trends' Categories list (each category this month against its average) and a category's items.
+    const cases = ["2026-12-05", "2026-12-20", "2027-02-26", "2027-07-02"].map((today) => {
+      const demo = demoSnapshot(today, `${today}T15:00:00.000Z`);
+      const snap: Snapshot = { ...demo, calendarEvents: [], corrections: [], categorySettings: [] };
+      const input = JSON.parse(JSON.stringify({ ...toEngineInput(snap, today), plans: undefined, everydayPay: undefined })) as EngineInput;
+      const report = spendingReport(snap, today, 6);
+      const last = report[report.length - 1]!;
+      return {
+        today,
+        input: { ...input, accounts: input.accounts.map(({ balanceUpdatedAt: _, ...a }) => a) },
+        frac: periodFrac(last, today),
+        rows: categoryRows(report, last),
+        pickedRows: categoryRows(report, report[1]!),
+        items: JSON.parse(JSON.stringify(categoryItems(snap, today, report[0]!.month))),
+      };
+    });
+    sync("category-trends.json", cases);
   });
 
   test("transaction history", () => {

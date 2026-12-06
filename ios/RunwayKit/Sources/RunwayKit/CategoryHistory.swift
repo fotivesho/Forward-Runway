@@ -110,3 +110,85 @@ public struct CategoryHistory: Codable, Sendable, Hashable {
         )
     }
 }
+
+// MARK: - Trends' Categories list (src/lib/view/category-history.ts categoryRows, periodFrac)
+
+extension CategoryHistory {
+    public struct Row: Codable, Sendable, Hashable, Identifiable {
+        public var c: String
+        public var avg: Cents
+        public var now: Cents
+        public var total: Cents
+        public var id: String { c }
+    }
+
+    /// Every category in the months shown, with its amount in `target` against its average, biggest first.
+    public static func rows(_ data: [SpendingMonth], target: SpendingMonth) -> [Row] {
+        let full = data.filter { !$0.current }
+        let names = Set(data.flatMap { $0.categories.keys })
+        return names.map { c in
+            Row(c: c, avg: avgSince(full, c), now: target.categories[c] ?? 0, total: data.reduce(0) { $0 + ($1.categories[c] ?? 0) })
+        }
+        .sorted { a, b in
+            if a.now != b.now { return a.now > b.now }
+            if a.total != b.total { return a.total > b.total }
+            return a.c < b.c
+        }
+    }
+
+    /// How far into a month `today` is: 1 once it's over.
+    public static func frac(_ m: SpendingMonth, today: Day) -> Double {
+        guard m.current else { return 1 }
+        return min(1, Double(m.month.days(until: today) + 1) / Double(m.month.days(until: m.month.endOfMonth) + 1))
+    }
+}
+
+// MARK: - Everything counted in each category (src/lib/view/budget.ts categoryItems)
+
+public struct CategoryItem: Codable, Sendable, Hashable {
+    public var date: Day
+    public var label: String
+    /// Positive = spent; negative = a refund.
+    public var cents: Cents
+    public var account: String
+    /// From a repeating bill rather than a logged transaction.
+    public var repeating: Bool
+    public var pending: Bool?
+    public var txnId: String?
+}
+
+extension Budget {
+    /// Newest first, from `fromDate` (or January 1, whichever is earlier) to today: logged spending, card
+    /// refunds, and repeating bills on accounts no bank updates.
+    public static func categoryItems(_ input: EngineInput, from fromDate: Day) -> [String: [CategoryItem]] {
+        let today = input.today
+        let jan1 = Day(year: today.year, month: 1, day: 1)
+        let from = fromDate < jan1 ? fromDate : jan1
+        var out: [String: [CategoryItem]] = [:]
+        let acct = Dictionary(input.accounts.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        for t in input.transactions {
+            if t.status != .posted || t.date < from || t.date > today || Patterns.notSpendingTxn(t) { continue }
+            guard let a = acct[t.accountId], a.kind != .loan else { continue }
+            let cat = Noticed.cat(t)
+            if t.direction == .outflow {
+                out[cat, default: []].append(CategoryItem(date: t.date, label: t.description, cents: t.amountCents, account: a.name, repeating: false, pending: t.pending, txnId: t.id))
+            } else if a.kind == .creditCard || isRefund(t) {
+                out[cat, default: []].append(CategoryItem(date: t.date, label: "\(t.description) (refund)", cents: -t.amountCents, account: a.name, repeating: false, txnId: t.id))
+            }
+        }
+        for r in input.rules {
+            if r.active == false || (r.toAccountId != nil && r.kind != .loanPayment) { continue }
+            if ![.bill, .subscription, .expense, .loanPayment].contains(r.kind) { continue }
+            guard let a = acct[r.accountId], a.balanceSource != .bank else { continue }
+            let cat = r.kind == .loanPayment ? "Debt" : (r.category ?? r.name)
+            for o in Scheduler.occurrences(of: r, overrides: input.overrides, from: from.adding(days: -7), to: today.adding(days: 7)) {
+                if o.originalDate < from || o.date > today { continue }
+                let paid = String(format: "%02d/%02d", o.date.month, o.date.dayOfMonth)
+                out[cat, default: []].append(CategoryItem(date: o.originalDate, label: o.date != o.originalDate ? "\(r.name) (paid \(paid))" : r.name,
+                                                          cents: o.amountCents, account: a.name, repeating: true))
+            }
+        }
+        for k in out.keys { out[k] = out[k]!.stableSorted { $0.date > $1.date } }
+        return out
+    }
+}
