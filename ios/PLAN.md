@@ -102,3 +102,7 @@ The app should have everything the website has (same numbers, native look), exce
 8. What-if scenario builder, Budget month navigation and drill pages, transfers, bulk categorize, Settings extras, onboarding.
 
 Done: Today hero/afford/why, pay period and caps, Budget with category history, Activity list and filters, Bills & pay editors, Plan chart, Accounts list and editors.
+
+## Later (noted, not started)
+
+- **Name the "ask about your money" assistant** (working name: *Tower*, as in "ask Tower" / cleared for takeoff; check the name is free first). Make it stand out: always one tap away on every screen, an "Ask Tower" bar on Today with situational starter questions, merge with "Can I afford it?", and its own landing-page section. Website first, then iPhone (needs login/AI there).
