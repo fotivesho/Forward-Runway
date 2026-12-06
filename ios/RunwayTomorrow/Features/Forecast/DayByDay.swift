@@ -176,11 +176,15 @@ struct DayByDayCard: View {
             if let moved {
                 Text(moved).font(.caption.weight(.semibold)).foregroundStyle(Theme.brand)
             } else if days.from != nil {
-                Button("Plan it", action: planMove)
-                    .font(.caption.weight(.semibold))
-                    .buttonStyle(.borderedProminent)
-                    .tint(Theme.brand)
-                    .controlSize(.small)
+                Button(action: planMove) {
+                    Text("Plan it")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(Theme.onBrand)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 6)
+                        .background(Theme.brand.gradient, in: .capsule)
+                }
+                .buttonStyle(.plain)
             }
         }
         .foregroundStyle(Theme.warn)
