@@ -162,6 +162,20 @@ final class TransferRecord {
     }
 }
 
+/// One morning's limit, written down once a day so the next day can tell whether you stayed under.
+@Model
+final class LimitLogRecord {
+    var dateISO: String = ""
+    var cents: Int = 0
+    var lean: Bool = false
+
+    init(dateISO: String, cents: Int, lean: Bool = false) {
+        self.dateISO = dateISO
+        self.cents = cents
+        self.lean = lean
+    }
+}
+
 @Model
 final class GoalRecord {
     var id: String = UUID().uuidString
@@ -213,6 +227,6 @@ final class CategoryBudgetRecord {
 enum AppSchema {
     static let models: [any PersistentModel.Type] = [
         AccountRecord.self, RuleRecord.self, TransactionRecord.self, StatementRecord.self, GoalRecord.self, SettingsRecord.self,
-        CategoryBudgetRecord.self, OverrideRecord.self, TransferRecord.self,
+        CategoryBudgetRecord.self, OverrideRecord.self, TransferRecord.self, LimitLogRecord.self,
     ]
 }

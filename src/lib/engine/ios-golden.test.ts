@@ -32,6 +32,7 @@ import { ruleOccurrences } from "../engine";
 import { cleanName } from "../view/recurring";
 import { spendingReport } from "../view/budget";
 import { shortfallWays } from "../view/shortfall";
+import { limitLogs, streakOf, weekRecapOf } from "../view/streak";
 
 const DIR = join(process.cwd(), "ios/RunwayKit/Tests/RunwayKitTests/Fixtures");
 const UPDATE = process.env.UPDATE_IOS_FIXTURES === "1";
@@ -542,6 +543,32 @@ describe("iOS golden fixtures", () => {
       );
     });
     sync("shortfall-ways.json", cases);
+  });
+
+  test("streaks and the weekly recap", () => {
+    // Each morning's limit against what was spent: the run, the last days, the best, and the week so far.
+    const cases = ["2026-11-25", "2026-11-29", "2026-12-06", "2026-12-20"].flatMap((today) => {
+      const demo = demoSnapshot(today, `${today}T15:00:00.000Z`);
+      const snap: Snapshot = { ...demo, calendarEvents: [] };
+      const input = JSON.parse(JSON.stringify({ ...toEngineInput(snap, today), plans: undefined, everydayPay: undefined })) as EngineInput;
+      const clean = { ...input, accounts: input.accounts.map(({ balanceUpdatedAt: _, ...a }) => a) } as unknown as EngineInput;
+      const all = limitLogs(snap);
+      // The same days with one morning missing (the app wasn't opened), which ends a run.
+      const gap = new Map(all);
+      gap.delete(addDays(today, -3));
+      return [
+        { name: "all", logs: all },
+        { name: "gap", logs: gap },
+      ].map(({ name, logs }) => ({
+        name,
+        today,
+        input: clean,
+        logs: [...logs].sort(([a], [b]) => (a < b ? -1 : 1)).map(([date, v]) => ({ date, cents: v.cents, lean: v.lean })),
+        streak: streakOf(clean, logs),
+        week: weekRecapOf(clean, logs),
+      }));
+    });
+    sync("streaks.json", cases);
   });
 
   test("demo household", () => {
