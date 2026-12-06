@@ -568,6 +568,7 @@ private struct CategoryTrendSheet: View {
     @Query(sort: \AccountRecord.sortOrder) private var accounts: [AccountRecord]
     @Query private var rules: [RuleRecord]
     @State private var picked: Day?
+    @State private var openedRule: RuleRecord?
 
     private static let monthNames = Noticed.monthNames
 
@@ -614,10 +615,12 @@ private struct CategoryTrendSheet: View {
             }
         }
         .presentationDetents([.large])
+        .sheet(item: $openedRule) { RuleDetail(record: $0, today: today) }
     }
 
     @ViewBuilder private func itemRow(_ it: CategoryItem) -> some View {
         let record = it.txnId.flatMap { id in transactions.first { $0.id == id } }
+        let rule = it.ruleId.flatMap { id in rules.first { $0.id == id } }
         let content = HStack(spacing: 10) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(it.label).font(.subheadline.weight(.medium)).lineLimit(1)
@@ -631,7 +634,7 @@ private struct CategoryTrendSheet: View {
                 .font(.subheadline.weight(.semibold))
                 .monospacedDigit()
                 .foregroundStyle(it.cents < 0 ? Theme.inflow : Theme.outflow)
-            if record != nil {
+            if record != nil || rule != nil {
                 Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
             }
         }
@@ -640,6 +643,8 @@ private struct CategoryTrendSheet: View {
         .contentShape(.rect)
         if let record {
             NavigationLink(value: record) { content }.buttonStyle(.plain)
+        } else if let rule {
+            Button { openedRule = rule } label: { content }.buttonStyle(.plain)
         } else {
             content
         }

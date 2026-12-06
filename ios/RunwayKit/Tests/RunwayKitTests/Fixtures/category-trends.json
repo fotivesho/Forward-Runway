@@ -6242,7 +6242,8 @@
      "label": "Streaming",
      "cents": 1799,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000005"
     },
     {
      "date": "2026-10-27",
@@ -6257,7 +6258,8 @@
      "label": "Streaming",
      "cents": 1799,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000005"
     },
     {
      "date": "2026-09-27",
@@ -6272,7 +6274,8 @@
      "label": "Streaming",
      "cents": 1799,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000005"
     },
     {
      "date": "2026-08-28",
@@ -6287,7 +6290,8 @@
      "label": "Streaming",
      "cents": 1799,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000005"
     },
     {
      "date": "2026-07-29",
@@ -6302,7 +6306,8 @@
      "label": "Streaming",
      "cents": 1799,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000005"
     },
     {
      "date": "2026-06-29",
@@ -6317,14 +6322,16 @@
      "label": "Streaming",
      "cents": 1799,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000005"
     },
     {
      "date": "2026-05-22",
      "label": "Streaming",
      "cents": 1799,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000005"
     }
    ],
    "Entertainment": [
@@ -6353,49 +6360,56 @@
      "label": "Rent",
      "cents": 165000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000002"
     },
     {
      "date": "2026-11-01",
      "label": "Rent (paid 10/30)",
      "cents": 165000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000002"
     },
     {
      "date": "2026-10-01",
      "label": "Rent",
      "cents": 165000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000002"
     },
     {
      "date": "2026-09-01",
      "label": "Rent",
      "cents": 165000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000002"
     },
     {
      "date": "2026-08-01",
      "label": "Rent (paid 07/31)",
      "cents": 165000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000002"
     },
     {
      "date": "2026-07-01",
      "label": "Rent",
      "cents": 165000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000002"
     },
     {
      "date": "2026-06-01",
      "label": "Rent",
      "cents": 165000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000002"
     }
    ],
    "Utilities": [
@@ -6404,84 +6418,96 @@
      "label": "Electric & gas",
      "cents": 14000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000003"
     },
     {
      "date": "2026-11-08",
      "label": "Phone",
      "cents": 6500,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000004"
     },
     {
      "date": "2026-10-18",
      "label": "Electric & gas",
      "cents": 14000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000003"
     },
     {
      "date": "2026-10-08",
      "label": "Phone",
      "cents": 6500,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000004"
     },
     {
      "date": "2026-09-18",
      "label": "Electric & gas",
      "cents": 14000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000003"
     },
     {
      "date": "2026-09-08",
      "label": "Phone",
      "cents": 6500,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000004"
     },
     {
      "date": "2026-08-18",
      "label": "Electric & gas",
      "cents": 14000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000003"
     },
     {
      "date": "2026-08-08",
      "label": "Phone",
      "cents": 6500,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000004"
     },
     {
      "date": "2026-07-18",
      "label": "Electric & gas",
      "cents": 14000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000003"
     },
     {
      "date": "2026-07-08",
      "label": "Phone",
      "cents": 6500,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000004"
     },
     {
      "date": "2026-06-18",
      "label": "Electric & gas",
      "cents": 14000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000003"
     },
     {
      "date": "2026-06-08",
      "label": "Phone",
      "cents": 6500,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000004"
     }
    ],
    "Fitness": [
@@ -6490,49 +6516,56 @@
      "label": "Gym",
      "cents": 4000,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000006"
     },
     {
      "date": "2026-11-03",
      "label": "Gym",
      "cents": 4000,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000006"
     },
     {
      "date": "2026-10-03",
      "label": "Gym",
      "cents": 4000,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000006"
     },
     {
      "date": "2026-09-03",
      "label": "Gym",
      "cents": 4000,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000006"
     },
     {
      "date": "2026-08-03",
      "label": "Gym",
      "cents": 4000,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000006"
     },
     {
      "date": "2026-07-03",
      "label": "Gym",
      "cents": 4000,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000006"
     },
     {
      "date": "2026-06-03",
      "label": "Gym",
      "cents": 4000,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000006"
     }
    ],
    "Debt": [
@@ -6541,42 +6574,48 @@
      "label": "Car loan payment",
      "cents": 32000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000007"
     },
     {
      "date": "2026-10-12",
      "label": "Car loan payment",
      "cents": 32000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000007"
     },
     {
      "date": "2026-09-12",
      "label": "Car loan payment",
      "cents": 32000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000007"
     },
     {
      "date": "2026-08-12",
      "label": "Car loan payment",
      "cents": 32000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000007"
     },
     {
      "date": "2026-07-12",
      "label": "Car loan payment",
      "cents": 32000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000007"
     },
     {
      "date": "2026-06-12",
      "label": "Car loan payment",
      "cents": 32000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000007"
     }
    ]
   }
@@ -12844,7 +12883,8 @@
      "label": "Streaming",
      "cents": 1799,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000005"
     },
     {
      "date": "2026-11-11",
@@ -12859,7 +12899,8 @@
      "label": "Streaming",
      "cents": 1799,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000005"
     },
     {
      "date": "2026-10-12",
@@ -12874,7 +12915,8 @@
      "label": "Streaming",
      "cents": 1799,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000005"
     },
     {
      "date": "2026-09-12",
@@ -12889,7 +12931,8 @@
      "label": "Streaming",
      "cents": 1799,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000005"
     },
     {
      "date": "2026-08-13",
@@ -12904,7 +12947,8 @@
      "label": "Streaming",
      "cents": 1799,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000005"
     },
     {
      "date": "2026-07-14",
@@ -12919,7 +12963,8 @@
      "label": "Streaming",
      "cents": 1799,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000005"
     }
    ],
    "Entertainment": [
@@ -12948,42 +12993,48 @@
      "label": "Rent",
      "cents": 165000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000002"
     },
     {
      "date": "2026-11-01",
      "label": "Rent (paid 10/30)",
      "cents": 165000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000002"
     },
     {
      "date": "2026-10-01",
      "label": "Rent",
      "cents": 165000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000002"
     },
     {
      "date": "2026-09-01",
      "label": "Rent",
      "cents": 165000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000002"
     },
     {
      "date": "2026-08-01",
      "label": "Rent (paid 07/31)",
      "cents": 165000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000002"
     },
     {
      "date": "2026-07-01",
      "label": "Rent",
      "cents": 165000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000002"
     }
    ],
    "Utilities": [
@@ -12992,98 +13043,112 @@
      "label": "Electric & gas",
      "cents": 14000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000003"
     },
     {
      "date": "2026-12-08",
      "label": "Phone",
      "cents": 6500,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000004"
     },
     {
      "date": "2026-11-18",
      "label": "Electric & gas",
      "cents": 14000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000003"
     },
     {
      "date": "2026-11-08",
      "label": "Phone",
      "cents": 6500,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000004"
     },
     {
      "date": "2026-10-18",
      "label": "Electric & gas",
      "cents": 14000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000003"
     },
     {
      "date": "2026-10-08",
      "label": "Phone",
      "cents": 6500,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000004"
     },
     {
      "date": "2026-09-18",
      "label": "Electric & gas",
      "cents": 14000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000003"
     },
     {
      "date": "2026-09-08",
      "label": "Phone",
      "cents": 6500,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000004"
     },
     {
      "date": "2026-08-18",
      "label": "Electric & gas",
      "cents": 14000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000003"
     },
     {
      "date": "2026-08-08",
      "label": "Phone",
      "cents": 6500,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000004"
     },
     {
      "date": "2026-07-18",
      "label": "Electric & gas",
      "cents": 14000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000003"
     },
     {
      "date": "2026-07-08",
      "label": "Phone",
      "cents": 6500,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000004"
     },
     {
      "date": "2026-06-18",
      "label": "Electric & gas",
      "cents": 14000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000003"
     },
     {
      "date": "2026-06-08",
      "label": "Phone",
      "cents": 6500,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000004"
     }
    ],
    "Fitness": [
@@ -13092,49 +13157,56 @@
      "label": "Gym",
      "cents": 4000,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000006"
     },
     {
      "date": "2026-11-03",
      "label": "Gym",
      "cents": 4000,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000006"
     },
     {
      "date": "2026-10-03",
      "label": "Gym",
      "cents": 4000,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000006"
     },
     {
      "date": "2026-09-03",
      "label": "Gym",
      "cents": 4000,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000006"
     },
     {
      "date": "2026-08-03",
      "label": "Gym",
      "cents": 4000,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000006"
     },
     {
      "date": "2026-07-03",
      "label": "Gym",
      "cents": 4000,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000006"
     },
     {
      "date": "2026-06-03",
      "label": "Gym",
      "cents": 4000,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000006"
     }
    ],
    "Debt": [
@@ -13143,49 +13215,56 @@
      "label": "Car loan payment",
      "cents": 32000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000007"
     },
     {
      "date": "2026-11-12",
      "label": "Car loan payment",
      "cents": 32000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000007"
     },
     {
      "date": "2026-10-12",
      "label": "Car loan payment",
      "cents": 32000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000007"
     },
     {
      "date": "2026-09-12",
      "label": "Car loan payment",
      "cents": 32000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000007"
     },
     {
      "date": "2026-08-12",
      "label": "Car loan payment",
      "cents": 32000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000007"
     },
     {
      "date": "2026-07-12",
      "label": "Car loan payment",
      "cents": 32000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000007"
     },
     {
      "date": "2026-06-12",
      "label": "Car loan payment",
      "cents": 32000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000007"
     }
    ]
   }
@@ -19409,7 +19488,8 @@
      "label": "Streaming",
      "cents": 1799,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000005"
     },
     {
      "date": "2027-02-17",
@@ -19424,7 +19504,8 @@
      "label": "Streaming",
      "cents": 1799,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000005"
     },
     {
      "date": "2027-01-18",
@@ -19439,7 +19520,8 @@
      "label": "Streaming",
      "cents": 1799,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000005"
     },
     {
      "date": "2026-12-19",
@@ -19454,7 +19536,8 @@
      "label": "Streaming",
      "cents": 1799,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000005"
     },
     {
      "date": "2026-11-19",
@@ -19469,7 +19552,8 @@
      "label": "Streaming",
      "cents": 1799,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000005"
     },
     {
      "date": "2026-10-20",
@@ -19484,7 +19568,8 @@
      "label": "Streaming",
      "cents": 1799,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000005"
     },
     {
      "date": "2026-09-20",
@@ -19521,42 +19606,48 @@
      "label": "Rent",
      "cents": 165000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000002"
     },
     {
      "date": "2027-01-01",
      "label": "Rent",
      "cents": 165000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000002"
     },
     {
      "date": "2026-12-01",
      "label": "Rent",
      "cents": 165000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000002"
     },
     {
      "date": "2026-11-01",
      "label": "Rent (paid 10/30)",
      "cents": 165000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000002"
     },
     {
      "date": "2026-10-01",
      "label": "Rent",
      "cents": 165000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000002"
     },
     {
      "date": "2026-09-01",
      "label": "Rent",
      "cents": 165000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000002"
     }
    ],
    "Utilities": [
@@ -19565,84 +19656,96 @@
      "label": "Electric & gas",
      "cents": 14000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000003"
     },
     {
      "date": "2027-02-08",
      "label": "Phone",
      "cents": 6500,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000004"
     },
     {
      "date": "2027-01-18",
      "label": "Electric & gas",
      "cents": 14000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000003"
     },
     {
      "date": "2027-01-08",
      "label": "Phone",
      "cents": 6500,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000004"
     },
     {
      "date": "2026-12-18",
      "label": "Electric & gas",
      "cents": 14000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000003"
     },
     {
      "date": "2026-12-08",
      "label": "Phone",
      "cents": 6500,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000004"
     },
     {
      "date": "2026-11-18",
      "label": "Electric & gas",
      "cents": 14000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000003"
     },
     {
      "date": "2026-11-08",
      "label": "Phone",
      "cents": 6500,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000004"
     },
     {
      "date": "2026-10-18",
      "label": "Electric & gas",
      "cents": 14000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000003"
     },
     {
      "date": "2026-10-08",
      "label": "Phone",
      "cents": 6500,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000004"
     },
     {
      "date": "2026-09-18",
      "label": "Electric & gas",
      "cents": 14000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000003"
     },
     {
      "date": "2026-09-08",
      "label": "Phone",
      "cents": 6500,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000004"
     }
    ],
    "Fitness": [
@@ -19651,42 +19754,48 @@
      "label": "Gym",
      "cents": 4000,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000006"
     },
     {
      "date": "2027-01-03",
      "label": "Gym",
      "cents": 4000,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000006"
     },
     {
      "date": "2026-12-03",
      "label": "Gym",
      "cents": 4000,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000006"
     },
     {
      "date": "2026-11-03",
      "label": "Gym",
      "cents": 4000,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000006"
     },
     {
      "date": "2026-10-03",
      "label": "Gym",
      "cents": 4000,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000006"
     },
     {
      "date": "2026-09-03",
      "label": "Gym",
      "cents": 4000,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000006"
     }
    ],
    "Debt": [
@@ -19695,42 +19804,48 @@
      "label": "Car loan payment",
      "cents": 32000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000007"
     },
     {
      "date": "2027-01-12",
      "label": "Car loan payment",
      "cents": 32000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000007"
     },
     {
      "date": "2026-12-12",
      "label": "Car loan payment",
      "cents": 32000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000007"
     },
     {
      "date": "2026-11-12",
      "label": "Car loan payment",
      "cents": 32000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000007"
     },
     {
      "date": "2026-10-12",
      "label": "Car loan payment",
      "cents": 32000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000007"
     },
     {
      "date": "2026-09-12",
      "label": "Car loan payment",
      "cents": 32000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000007"
     }
    ]
   }
@@ -25978,7 +26093,8 @@
      "label": "Streaming",
      "cents": 1799,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000005"
     },
     {
      "date": "2027-05-24",
@@ -25993,7 +26109,8 @@
      "label": "Streaming",
      "cents": 1799,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000005"
     },
     {
      "date": "2027-04-24",
@@ -26008,7 +26125,8 @@
      "label": "Streaming",
      "cents": 1799,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000005"
     },
     {
      "date": "2027-03-25",
@@ -26023,7 +26141,8 @@
      "label": "Streaming",
      "cents": 1799,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000005"
     },
     {
      "date": "2027-02-23",
@@ -26038,7 +26157,8 @@
      "label": "Streaming",
      "cents": 1799,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000005"
     },
     {
      "date": "2027-01-24",
@@ -26053,7 +26173,8 @@
      "label": "Streaming",
      "cents": 1799,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000005"
     }
    ],
    "Entertainment": [
@@ -26082,49 +26203,56 @@
      "label": "Rent",
      "cents": 165000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000002"
     },
     {
      "date": "2027-06-01",
      "label": "Rent",
      "cents": 165000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000002"
     },
     {
      "date": "2027-05-01",
      "label": "Rent (paid 04/30)",
      "cents": 165000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000002"
     },
     {
      "date": "2027-04-01",
      "label": "Rent",
      "cents": 165000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000002"
     },
     {
      "date": "2027-03-01",
      "label": "Rent",
      "cents": 165000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000002"
     },
     {
      "date": "2027-02-01",
      "label": "Rent",
      "cents": 165000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000002"
     },
     {
      "date": "2027-01-01",
      "label": "Rent",
      "cents": 165000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000002"
     }
    ],
    "Utilities": [
@@ -26133,84 +26261,96 @@
      "label": "Electric & gas",
      "cents": 14000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000003"
     },
     {
      "date": "2027-06-08",
      "label": "Phone",
      "cents": 6500,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000004"
     },
     {
      "date": "2027-05-18",
      "label": "Electric & gas",
      "cents": 14000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000003"
     },
     {
      "date": "2027-05-08",
      "label": "Phone",
      "cents": 6500,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000004"
     },
     {
      "date": "2027-04-18",
      "label": "Electric & gas",
      "cents": 14000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000003"
     },
     {
      "date": "2027-04-08",
      "label": "Phone",
      "cents": 6500,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000004"
     },
     {
      "date": "2027-03-18",
      "label": "Electric & gas",
      "cents": 14000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000003"
     },
     {
      "date": "2027-03-08",
      "label": "Phone",
      "cents": 6500,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000004"
     },
     {
      "date": "2027-02-18",
      "label": "Electric & gas",
      "cents": 14000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000003"
     },
     {
      "date": "2027-02-08",
      "label": "Phone",
      "cents": 6500,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000004"
     },
     {
      "date": "2027-01-18",
      "label": "Electric & gas",
      "cents": 14000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000003"
     },
     {
      "date": "2027-01-08",
      "label": "Phone",
      "cents": 6500,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000004"
     }
    ],
    "Fitness": [
@@ -26219,42 +26359,48 @@
      "label": "Gym",
      "cents": 4000,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000006"
     },
     {
      "date": "2027-05-03",
      "label": "Gym",
      "cents": 4000,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000006"
     },
     {
      "date": "2027-04-03",
      "label": "Gym",
      "cents": 4000,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000006"
     },
     {
      "date": "2027-03-03",
      "label": "Gym",
      "cents": 4000,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000006"
     },
     {
      "date": "2027-02-03",
      "label": "Gym",
      "cents": 4000,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000006"
     },
     {
      "date": "2027-01-03",
      "label": "Gym",
      "cents": 4000,
      "account": "Visa Rewards",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000006"
     }
    ],
    "Debt": [
@@ -26263,42 +26409,48 @@
      "label": "Car loan payment",
      "cents": 32000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000007"
     },
     {
      "date": "2027-05-12",
      "label": "Car loan payment",
      "cents": 32000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000007"
     },
     {
      "date": "2027-04-12",
      "label": "Car loan payment",
      "cents": 32000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000007"
     },
     {
      "date": "2027-03-12",
      "label": "Car loan payment",
      "cents": 32000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000007"
     },
     {
      "date": "2027-02-12",
      "label": "Car loan payment",
      "cents": 32000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000007"
     },
     {
      "date": "2027-01-12",
      "label": "Car loan payment",
      "cents": 32000,
      "account": "Everyday Checking",
-     "repeating": true
+     "repeating": true,
+     "ruleId": "00000000-0000-4000-a000-000000000007"
     }
    ]
   }

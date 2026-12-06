@@ -355,6 +355,8 @@ export interface CategoryItem {
   pending?: boolean;
   /** The transaction behind it, to drill into that name's history. */
   txnId?: string;
+  /** The repeating bill behind it, to open that bill. */
+  ruleId?: string;
 }
 
 /**
@@ -385,7 +387,7 @@ export function categoryItems(s: Snapshot, today: ISODate, fromDate: ISODate): R
     for (const o of ruleOccurrences(r, s.overrides, addDays(from, -7), addDays(today, 7))) {
       if (o.originalDate < from || o.date > today) continue;
       // Listed under the month it's for (the scheduled date), matching the budget and reports.
-      add(cat, { date: o.originalDate, label: o.date !== o.originalDate ? `${r.name} (paid ${o.date.slice(5).replace('-', '/')})` : r.name, cents: o.amountCents, account: a.name, repeating: true });
+      add(cat, { date: o.originalDate, label: o.date !== o.originalDate ? `${r.name} (paid ${o.date.slice(5).replace('-', '/')})` : r.name, cents: o.amountCents, account: a.name, repeating: true, ruleId: r.id });
     }
   }
   for (const list of Object.values(out)) list.sort((x, y) => (x.date < y.date ? 1 : x.date > y.date ? -1 : 0));

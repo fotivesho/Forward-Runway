@@ -155,6 +155,8 @@ public struct CategoryItem: Codable, Sendable, Hashable {
     public var repeating: Bool
     public var pending: Bool?
     public var txnId: String?
+    /// The repeating bill behind it, to open that bill.
+    public var ruleId: String? = nil
 }
 
 extension Budget {
@@ -185,7 +187,7 @@ extension Budget {
                 if o.originalDate < from || o.date > today { continue }
                 let paid = String(format: "%02d/%02d", o.date.month, o.date.dayOfMonth)
                 out[cat, default: []].append(CategoryItem(date: o.originalDate, label: o.date != o.originalDate ? "\(r.name) (paid \(paid))" : r.name,
-                                                          cents: o.amountCents, account: a.name, repeating: true))
+                                                          cents: o.amountCents, account: a.name, repeating: true, ruleId: r.id))
             }
         }
         for k in out.keys { out[k] = out[k]!.stableSorted { $0.date > $1.date } }
