@@ -6,10 +6,23 @@ import RunwayKit
 @main
 struct RunwayTomorrowApp: App {
     private let container: ModelContainer = {
+        let schema = Schema(AppSchema.models)
         do {
-            return try ModelContainer(for: Schema(AppSchema.models))
+            return try ModelContainer(for: schema)
         } catch {
-            fatalError("Couldn't open Runway's storage: \(error)")
+            // Storage that can't be opened (e.g. an older shape that won't upgrade) would leave a black screen.
+            // There's no sign-in or sync yet, so start fresh: the sample household comes back on its own.
+            print("Runway: storage couldn't open, starting fresh: \(error)")
+            let base = URL.applicationSupportDirectory.appending(path: "default.store")
+            for suffix in ["", "-shm", "-wal"] {
+                try? FileManager.default.removeItem(at: URL(fileURLWithPath: base.path + suffix))
+            }
+            UserDefaults.standard.removeObject(forKey: "sampleLimitLogs")
+            do {
+                return try ModelContainer(for: schema)
+            } catch {
+                fatalError("Couldn't open Runway's storage: \(error)")
+            }
         }
     }()
 
