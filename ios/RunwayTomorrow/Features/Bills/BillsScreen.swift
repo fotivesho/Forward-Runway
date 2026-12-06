@@ -20,8 +20,8 @@ struct BillsScreen: View {
     @AppStorage("rt.moneyPart") private var part: MoneyPart = .budget
     private let today = Day.today()
 
-    /// Money's parts, as on the website: Activity, then what repeats (Budget comes later).
-    enum MoneyPart: String, Hashable { case budget, activity, bills }
+    /// Money's parts, as on the website: Budget, Activity, Insights, then what repeats.
+    enum MoneyPart: String, Hashable { case budget, activity, insights, bills }
 
     /// Planned one-offs from today on (ISO dates sort as text).
     private var upcoming: [TransactionRecord] { planned.filter { $0.dateISO >= today.iso } }
@@ -47,13 +47,15 @@ struct BillsScreen: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 28) {
-                    PillSwitch(options: [PillOption(value: MoneyPart.budget, label: "Budget"), PillOption(value: .activity, label: "Activity"), PillOption(value: .bills, label: "Bills & pay")], selection: $part.animation(.smooth))
+                    PillSwitch(options: [PillOption(value: MoneyPart.budget, label: "Budget"), PillOption(value: .activity, label: "Activity"), PillOption(value: .insights, label: "Insights"), PillOption(value: .bills, label: "Bills")], selection: $part.animation(.smooth))
                     if part == .budget {
                         BudgetView(today: today) { withAnimation(.smooth) { part = .bills } }
                     } else if part == .activity {
                         ActivityList(transactions: allTransactions, accounts: accounts, today: today) { t in
                             if t.statusRaw == "posted" { opened = t } else { editingOneOff = t }
                         }
+                    } else if part == .insights {
+                        InsightsView(today: today)
                     } else if rules.isEmpty && upcoming.isEmpty {
                         EmptyPrompt(
                             symbol: "calendar.badge.plus",

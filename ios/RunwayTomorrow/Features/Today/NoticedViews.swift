@@ -86,29 +86,13 @@ struct NoticedSheet: View {
     let today: Day
 
     @Environment(\.dismiss) private var dismiss
-    @State private var path = NavigationPath()
     @State private var showingInfo = false
 
     var body: some View {
-        NavigationStack(path: $path) {
+        NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    if let lead = items.first {
-                        LeadCard(n: lead, today: today) { path.append(lead) }
-                        if items.count > 1 {
-                            SurfaceCard {
-                                ForEach(Array(items.dropFirst().enumerated()), id: \.element.id) { i, n in
-                                    if i > 0 { Divider().padding(.leading, 62) }
-                                    NavigationLink(value: n) { row(n) }
-                                        .buttonStyle(.plain)
-                                }
-                            }
-                        }
-                    } else {
-                        empty
-                    }
-                }
-                .padding(20)
+                NoticedSection(items: items, today: today)
+                    .padding(20)
             }
             .scrollIndicators(.hidden)
             .background(Theme.background.ignoresSafeArea())
@@ -129,6 +113,32 @@ struct NoticedSheet: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done", systemImage: "checkmark") { dismiss() }
                 }
+            }
+        }
+    }
+}
+
+/// Everything noticed: the lead one large, the rest a tap away. Each opens with NavigationLink
+/// (the screen showing it registers `navigationDestination(for: Noticed.self)`).
+struct NoticedSection: View {
+    let items: [Noticed]
+    let today: Day
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            if let lead = items.first {
+                LeadCard(n: lead, today: today)
+                if items.count > 1 {
+                    SurfaceCard {
+                        ForEach(Array(items.dropFirst().enumerated()), id: \.element.id) { i, n in
+                            if i > 0 { Divider().padding(.leading, 62) }
+                            NavigationLink(value: n) { row(n) }
+                                .buttonStyle(.plain)
+                        }
+                    }
+                }
+            } else {
+                empty
             }
         }
     }
@@ -171,7 +181,6 @@ struct NoticedSheet: View {
 private struct LeadCard: View {
     let n: Noticed
     let today: Day
-    let details: () -> Void
     @State private var selected: String?
 
     var body: some View {
@@ -200,9 +209,11 @@ private struct LeadCard: View {
                 HistoryBars(bars: bars.map(\.historyBar), tint: n.tone == "good" ? Theme.brand : Theme.outflow, selected: $selected)
             }
             NoticedActions(n: n, today: today)
-            Button("The details", systemImage: "chevron.right", action: details)
-                .font(.subheadline.weight(.semibold))
-                .buttonStyle(.glass)
+            NavigationLink(value: n) {
+                Label("The details", systemImage: "chevron.right")
+                    .font(.subheadline.weight(.semibold))
+            }
+            .buttonStyle(.glass)
         }
         .padding(20)
         .frame(maxWidth: .infinity, alignment: .leading)
