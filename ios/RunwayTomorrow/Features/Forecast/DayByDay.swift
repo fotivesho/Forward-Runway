@@ -310,43 +310,39 @@ private struct PastWeekdaysChart: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text("Your last 6 \(name)s").font(.footnote.weight(.semibold))
+                Text("Your last 6 \(name)s").font(.footnote.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.8)
                 Spacer()
+                HStack(spacing: 3) {
+                    Line().stroke(.secondary, style: StrokeStyle(lineWidth: 1, dash: [3, 2])).frame(width: 10, height: 1)
+                    Text("limit \(Format.dollars(limit))").font(.caption2).foregroundStyle(.secondary)
+                }
                 legend(Theme.brand, "needs")
                 legend(Self.extras, "extras")
             }
-            ZStack(alignment: .bottomLeading) {
-                // The limit line, where the day's everyday money tops out.
-                Rectangle()
-                    .fill(.secondary.opacity(0.5))
-                    .frame(height: 1)
-                    .offset(y: -barHeight * frac(limit) - 16)
-                    .overlay(alignment: .leading) {
-                        Text("limit \(Format.dollars(limit))")
-                            .font(.system(size: 9, weight: .semibold))
-                            .foregroundStyle(.secondary)
-                            .padding(.horizontal, 4)
-                            .background(Theme.surface, in: .rect(cornerRadius: 4))
-                            .offset(y: -barHeight * frac(limit) - 26)
+            VStack(spacing: 3) {
+                columns { d in
+                    Text(ForecastEngine.jsRound(Double(d.total) / 100) > 0 ? "$\(ForecastEngine.jsRound(Double(d.total) / 100))" : "–")
+                        .font(.system(size: 9, weight: Double(d.total) > past.scale ? .bold : .regular))
+                        .monospacedDigit()
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                }
+                // The bars, with the day's everyday limit as a dashed line across them.
+                columns { d in bar(d) }
+                    .frame(height: barHeight)
+                    .overlay(alignment: .bottom) {
+                        Line()
+                            .stroke(.secondary.opacity(0.7), style: StrokeStyle(lineWidth: 1, dash: [3, 3]))
+                            .frame(height: 1)
+                            .offset(y: -barHeight * frac(limit))
                     }
-                HStack(alignment: .bottom, spacing: 8) {
-                    ForEach(past.days) { d in
-                        VStack(spacing: 3) {
-                            Text(ForecastEngine.jsRound(Double(d.total) / 100) > 0 ? "$\(ForecastEngine.jsRound(Double(d.total) / 100))" : "–")
-                                .font(.system(size: 9, weight: Double(d.total) > past.scale ? .bold : .regular))
-                                .monospacedDigit()
-                                .foregroundStyle(.secondary)
-                                .lineLimit(1)
-                                .minimumScaleFactor(0.7)
-                            bar(d).frame(height: barHeight, alignment: .bottom)
-                            Text("\(d.date.month)/\(d.date.dayOfMonth)").font(.system(size: 9)).foregroundStyle(.tertiary)
-                        }
-                        .frame(maxWidth: .infinity)
-                        .accessibilityElement(children: .ignore)
-                        .accessibilityLabel("\(Format.shortDate(d.date)): \(Format.dollars(d.total)), needs \(Format.dollars(d.needs))")
-                    }
+                columns { d in
+                    Text("\(d.date.month)/\(d.date.dayOfMonth)").font(.system(size: 9)).foregroundStyle(.tertiary)
                 }
             }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(past.days.map { "\(Format.shortDate($0.date)): \(Format.dollars($0.total))" }.joined(separator: ", "))
             HStack {
                 Text("Typical \(name) \(Text(Format.dollars(past.typical)).fontWeight(.semibold).foregroundStyle(Color.primary))")
                     .foregroundStyle(.secondary)
@@ -354,6 +350,13 @@ private struct PastWeekdaysChart: View {
                 Text("within the limit \(past.within) of 6").foregroundStyle(.tertiary)
             }
             .font(.caption)
+        }
+    }
+
+    /// One cell per day, evenly spaced, so the amounts, bars and dates line up.
+    private func columns<C: View>(@ViewBuilder _ cell: @escaping (PastWeekdays.Entry) -> C) -> some View {
+        HStack(alignment: .bottom, spacing: 8) {
+            ForEach(past.days) { d in cell(d).frame(maxWidth: .infinity) }
         }
     }
 
@@ -376,6 +379,16 @@ private struct PastWeekdaysChart: View {
         HStack(spacing: 3) {
             RoundedRectangle(cornerRadius: 2).fill(c).frame(width: 7, height: 7)
             Text(text).font(.caption2).foregroundStyle(.secondary)
+        }
+    }
+}
+
+/// A straight horizontal line, for the dashed limit.
+private struct Line: Shape {
+    func path(in rect: CGRect) -> Path {
+        Path { p in
+            p.move(to: CGPoint(x: rect.minX, y: rect.midY))
+            p.addLine(to: CGPoint(x: rect.maxX, y: rect.midY))
         }
     }
 }
