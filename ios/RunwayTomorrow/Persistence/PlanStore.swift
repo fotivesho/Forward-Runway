@@ -1,5 +1,6 @@
 import Foundation
 import RunwayKit
+import SwiftData
 
 /// Your plans and what you've told the app about their costs: a small list kept in the app's settings
 /// (like the daily-limit log), not the main store. The actions match the website's (actions.ts:
@@ -126,12 +127,75 @@ enum PlanStore {
         }
     }
 
-    /// applyPlanOption "undo": back to the app's suggestion.
-    static func undo(_ id: String) {
+    /// applyPlanOption "undo": back to the app's suggestion, and the savings moves planned for it removed.
+    static func undo(_ id: String, context: ModelContext? = nil) {
+        var title: String?
         update { book in
             guard let i = book.events.firstIndex(where: { $0.id == id }) else { return }
             book.events[i].decision = nil
+            title = book.events[i].title
         }
+        if let context, let title {
+            let note = moveNote(title)
+            let planned = (try? context.fetch(FetchDescriptor<TransferRecord>())) ?? []
+            for t in planned where t.statusRaw == "planned" && t.note == note { context.delete(t) }
+            try? context.save()
+        }
+    }
+
+    /// The note on a savings move planned for a plan (the website's "For <title>").
+    static func moveNote(_ title: String) -> String { "For \(title.prefix(100))" }
+
+    /// applyPlanOption with one of a plan's other ways: savings moves (planned transfers into the account that
+    /// pays for it), other plans skipped, a lower cap or a new date; then it's going ahead, paid this way.
+    static func apply(_ event: CalendarEvent, _ option: AffordAction, paymentAccountId: String?, accounts: [Account], today: Day, context: ModelContext) {
+        let a = option.apply ?? AffordAction.Apply()
+        if let moves = a.moves, !moves.isEmpty {
+            let pay = accounts.first { $0.id == paymentAccountId }
+            let payTarget: Account? = pay.flatMap { p in
+                p.kind == .creditCard ? accounts.first { $0.id == p.paymentAccountId } : (p.isSpendable ? p : nil)
+            }
+            let target = payTarget
+                ?? accounts.first { $0.isSpendable && $0.kind == .checking && $0.archived != true }
+                ?? accounts.first { $0.isSpendable && $0.archived != true }
+            if let target {
+                let date = a.date.map { $0 >= today ? $0 : today } ?? today
+                for m in moves where m.fromAccountId != target.id && m.cents > 0 && m.cents <= 100_000_000 {
+                    guard accounts.first(where: { $0.id == m.fromAccountId })?.kind == .savings else { continue }
+                    context.insert(TransferRecord(dateISO: date.iso, fromAccountId: m.fromAccountId, toAccountId: target.id, amountCents: m.cents,
+                                                  note: moveNote(event.title)))
+                }
+                try? context.save()
+            }
+        }
+        update { book in
+            for id in (a.skipEventIds ?? []).prefix(5) where id != event.id {
+                guard let j = book.events.firstIndex(where: { $0.id == id }) else { continue }
+                book.events[j].decision = .skip
+                book.events[j].userCorrected = true
+            }
+            guard let i = book.events.firstIndex(where: { $0.id == event.id }) else { return }
+            book.events[i].decision = .proceed
+            book.events[i].userCorrected = true
+            if let cap = a.capCents, cap > 0 {
+                book.events[i].decision = .cheaper
+                book.events[i].capCents = cap
+            }
+            if let d = a.newDate { book.events[i].date = d }
+            book.events[i].paymentAccountId = paymentAccountId
+        }
+    }
+
+    /// "This will plan a $410 transfer from savings on Dec 9, cap it at $60. Go ahead?" (afford-result.tsx confirmText)
+    static func confirmText(_ option: AffordAction) -> String {
+        var parts: [String] = []
+        let total = (option.apply?.moves ?? []).reduce(0) { $0 + $1.cents }
+        if total > 0 { parts.append("plan a \(Format.dollars(total)) transfer from savings" + (option.apply?.date.map { " on \($0.short)" } ?? "")) }
+        if let n = option.apply?.skipEventIds?.count, n > 0 { parts.append("skip \(n == 1 ? "the other plan" : "those plans")") }
+        if let c = option.apply?.capCents, c > 0 { parts.append("cap it at \(Format.dollars(c))") }
+        if let d = option.apply?.newDate { parts.append("move it to \(d.short)") }
+        if parts.isEmpty { parts.append("keep it and spend lighter until then") }
+        return "This will \(parts.joined(separator: ", ")). Go ahead?"
     }
 
     /// applyPlanOption "go": going ahead, paid this way (nil is debit).

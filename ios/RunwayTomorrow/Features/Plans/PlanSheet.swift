@@ -44,6 +44,8 @@ private struct PlanDetail: View {
     @State private var moveTo: Day?
     @State private var pickedMoveDate = Date.now
     @State private var confirmingDelete = false
+    @State private var confirmingOption = false
+    @Environment(\.modelContext) private var context
 
     init(view: EventView, state: PlanState, close: @escaping () -> Void) {
         self.view = view
@@ -111,6 +113,23 @@ private struct PlanDetail: View {
                         VerdictHero(check: check, title: "")
                         MoneyCard(check: check, today: today, purchaseDay: event.date)
                         OptionsList(check: check, picked: picked, preview: preview) { pick($0) }
+                        if let picked, picked.kind != .holdOff {
+                            Button { confirmingOption = true } label: {
+                                Label("Do this", systemImage: "checkmark")
+                                    .font(.headline)
+                                    .frame(maxWidth: .infinity)
+                            }
+                            .buttonStyle(.brand)
+                            .transition(.opacity.combined(with: .scale(scale: 0.96)))
+                            .confirmationDialog(PlanStore.confirmText(picked), isPresented: $confirmingOption, titleVisibility: .visible) {
+                                Button("Go ahead") {
+                                    PlanStore.apply(event, picked, paymentAccountId: credit ? view.creditCardId : nil,
+                                                    accounts: state.input.accounts, today: today, context: context)
+                                    self.picked = nil
+                                    preview = nil
+                                }
+                            }
+                        }
                         if check.verdict == .yes && view.checkCredit != nil && credit != savedCredit {
                             Button { PlanStore.go(event.id, paymentAccountId: credit ? view.creditCardId : nil) } label: {
                                 Label("Pay with \(credit ? "credit" : "debit")", systemImage: credit ? "creditcard.fill" : "banknote.fill")
@@ -296,6 +315,8 @@ private struct PlanDetail: View {
     private var setSummary: some View {
         let skipped = event.decision == .skip
         let card = state.input.accounts.first { $0.id == event.paymentAccountId && $0.kind == .creditCard }
+        let note = PlanStore.moveNote(event.title)
+        let moved = state.input.transfers.filter { $0.note == note && $0.status != .posted }.reduce(0) { $0 + $1.amountCents }
         return VStack(alignment: .leading, spacing: 8) {
             Label(skipped ? "Plan skipped" : "Plan set", systemImage: skipped ? "forward.end.fill" : "checkmark.seal.fill")
                 .font(.headline)
@@ -306,6 +327,7 @@ private struct PlanDetail: View {
                 } else {
                     Text("• Paying with \(card?.name ?? "debit")")
                 }
+                if moved > 0 { Text("• \(Format.dollars(moved)) from savings scheduled") }
                 if event.decision == .cheaper, let a = view.advice { Text("• Capped at \(Format.dollars(a.capCents))") }
                 if let c = view.check, !skipped {
                     Text("Now: \(c.verdict == .yes ? "you're good" : c.verdict == .yesWithPlan ? "still tight" : "still short")")
@@ -315,7 +337,7 @@ private struct PlanDetail: View {
             .font(.subheadline)
             HStack {
                 Spacer()
-                Button("Undo") { PlanStore.undo(event.id) }
+                Button("Undo") { PlanStore.undo(event.id, context: context) }
                     .buttonStyle(.glass)
             }
         }
