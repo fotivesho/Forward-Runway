@@ -19,8 +19,6 @@ struct BudgetView: View {
     @Query(sort: \CategoryBudgetRecord.name) private var budgets: [CategoryBudgetRecord]
 
     let today: Day
-    /// Opens Bills & pay, where repeating items are changed.
-    var openBills: () -> Void = {}
 
     @AppStorage("budget.open.bills") private var billsOpen = false
     @AppStorage("budget.open.save") private var saveOpen = false
@@ -29,7 +27,11 @@ struct BudgetView: View {
     @State private var opened: BudgetMonth.Category?
     @State private var changing: BudgetMonth.Category?
     @State private var adding = false
-    @State private var openedRule: RuleRecord?
+    /// The month shown, in months from this one (as on the website: up to 12 back, 3 ahead).
+    @State private var offset = 0
+    @State private var forward = true
+    @State private var drill: BudgetPart?
+    @State private var addingPay = false
 
     private var own: [String: Cents] {
         Dictionary(budgets.map { ($0.name, $0.monthlyCents) }, uniquingKeysWith: { _, last in last })
@@ -40,25 +42,61 @@ struct BudgetView: View {
                             statements: statements, goals: goals, overrides: overrides, transfers: transfers, settings: settingsRows.first, plans: PlanStore.decode(plansData).events)
     }
 
-    private var month: BudgetMonth { Budget.month(input, month: today, own: own) }
+    private var shownStart: Day { today.startOfMonth.adding(months: offset) }
+    private var month: BudgetMonth { Budget.month(input, month: shownStart, own: own) }
 
     var body: some View {
         let m = month
         VStack(alignment: .leading, spacing: 14) {
-            BudgetHero(month: m)
-                .padding(.bottom, 10)
+            MonthBar(offset: $offset, forward: $forward, start: shownStart)
+            monthBody(m)
+                .id(offset)
+                .transition(.push(from: forward ? .trailing : .leading))
+        }
+        .clipped()
+        .sensoryFeedback(.selection, trigger: editing)
+        .sensoryFeedback(.selection, trigger: offset)
+        .navigationDestination(item: $drill) { part in
+            BudgetDrill(part: part, month: m, input: input, offset: $offset, forward: $forward, rules: rules, accounts: accounts, today: today)
+        }
+        .sheet(isPresented: $addingPay) { RuleEditor(rule: nil, prefill: .blank(.income, accounts: accounts, today: today)) }
+        .sheet(item: $opened) { c in
+            CategorySheet(category: c, month: m, history: CategoryHistory.of(CategoryHistory.report(input), category: c.category, frac: m.pace),
+                          transactions: transactions, tone: tone(c, m)) { cents in setBudget(c.category, cents) }
+                .presentationDetents([.medium, .large])
+        }
+        .sheet(item: $changing) { c in
+            BudgetAmountSheet(title: c.category, cents: c.budgetCents) { cents in setBudget(c.category, cents) }
+                .presentationDetents([.height(320)])
+        }
+        .sheet(isPresented: $adding) {
+            NewCategorySheet { name, cents in setBudget(name, cents) }
+                .presentationDetents([.height(420)])
+        }
+    }
+
+    @ViewBuilder private func monthBody(_ m: BudgetMonth) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Group {
+                if m.income.cents == 0 && m.mode != .past {
+                    StartWithPay { addingPay = true }
+                } else {
+                    BudgetHero(month: m) { drill = .income }
+                }
+            }
+            .padding(.bottom, 10)
             if !m.bills.lines.isEmpty {
                 FoldingSection(title: "Bills", share: share(m.bills.cents, m), cents: m.bills.cents, open: $billsOpen) {
                     TriBar(spent: m.bills.done, planned: max(0, m.bills.cents - m.bills.done), budget: m.bills.cents, tint: Theme.brand.opacity(0.55))
                 } content: {
-                    lines(m.bills.lines, m)
+                    lines(m.bills.lines, m, .bills)
                 }
             }
             if !m.save.lines.isEmpty {
                 FoldingSection(title: "Savings & debt", share: share(m.save.cents, m), cents: m.save.cents, open: $saveOpen) {
                     TriBar(spent: m.save.done, planned: max(0, m.save.cents - m.save.done), budget: m.save.cents, tint: Theme.brand.opacity(0.55))
                 } content: {
-                    lines(m.save.lines, m)
+                    lines(m.save.lines, m, .save)
                 }
             }
             FoldingSection(title: "Everyday", share: share(m.everyday.cents, m), cents: m.everyday.cents, open: $everydayOpen,
@@ -83,21 +121,6 @@ struct BudgetView: View {
                 }
             }
         }
-        .sensoryFeedback(.selection, trigger: editing)
-        .sheet(item: $opened) { c in
-            CategorySheet(category: c, month: m, history: CategoryHistory.of(CategoryHistory.report(input), category: c.category, frac: m.pace),
-                          transactions: transactions, tone: tone(c, m)) { cents in setBudget(c.category, cents) }
-                .presentationDetents([.medium, .large])
-        }
-        .sheet(item: $changing) { c in
-            BudgetAmountSheet(title: c.category, cents: c.budgetCents) { cents in setBudget(c.category, cents) }
-                .presentationDetents([.height(320)])
-        }
-        .sheet(item: $openedRule) { RuleDetail(record: $0, today: today) }
-        .sheet(isPresented: $adding) {
-            NewCategorySheet { name, cents in setBudget(name, cents) }
-                .presentationDetents([.height(420)])
-        }
     }
 
     private var editButton: some View {
@@ -114,11 +137,9 @@ struct BudgetView: View {
         .buttonStyle(.plain)
     }
 
-    private func lines(_ lines: [BudgetMonth.Line], _ m: BudgetMonth) -> some View {
+    private func lines(_ lines: [BudgetMonth.Line], _ m: BudgetMonth, _ part: BudgetPart) -> some View {
         ForEach(lines) { line in
-            Button {
-                if let id = line.ruleId, let r = rules.first(where: { $0.id == id }) { openedRule = r } else { openBills() }
-            } label: {
+            Button { drill = part } label: {
                 HStack(spacing: 12) {
                     Glyph(style: CategoryStyle.of(line.category) ?? CategoryStyle.bill, size: 30)
                     Text(line.label)
@@ -183,6 +204,8 @@ struct BudgetView: View {
 /// The free number and the month in one bar: gone (solid), still planned (striped), free (dashed).
 private struct BudgetHero: View {
     let month: BudgetMonth
+    /// Opens Income.
+    var openIncome: () -> Void = {}
 
     var body: some View {
         let free = month.freeCents
@@ -202,10 +225,21 @@ private struct BudgetHero: View {
                 .foregroundStyle(over ? Theme.danger : Theme.display)
                 .contentTransition(.numericText())
                 .padding(.top, 6)
-            Text("of **\(Format.dollars(month.income.cents))** \(month.mode == .past ? "that came in" : "coming in")")
+            Button(action: openIncome) {
+                HStack(spacing: 3) {
+                    Text("of")
+                    Text("\(Format.dollars(month.income.cents)) \(month.mode == .past ? "that came in" : "coming in")")
+                        .underline(color: Theme.hairline)
+                        .fontWeight(.semibold)
+                        .foregroundStyle(.primary)
+                    Image(systemName: "chevron.right").font(.caption.weight(.semibold))
+                }
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
-                .padding(.top, 4)
+                .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+            .padding(.top, 4)
             MonthStack(gone: month.goneCents, still: still, free: freePart)
                 .frame(height: 12)
                 .padding(.top, 22)
@@ -764,6 +798,546 @@ private struct NewCategorySheet: View {
                     }
                     .disabled(name.trimmingCharacters(in: .whitespaces).isEmpty || amount <= 0)
                 }
+            }
+        }
+    }
+}
+
+// MARK: - Months
+
+/// Budget's parts that open their own page, as on the website (?part=income|bills|save).
+enum BudgetPart: String, Hashable, Identifiable {
+    case income, bills, save
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .income: "Income"
+        case .bills: "Bills"
+        case .save: "Savings & debt"
+        }
+    }
+}
+
+/// The month you're looking at, with arrows to step back (up to a year) or ahead (up to three months),
+/// and a way back to this month. The same bar sits on every page inside Budget.
+struct MonthBar: View {
+    @Binding var offset: Int
+    @Binding var forward: Bool
+    let start: Day
+    var align: HorizontalAlignment = .center
+
+    static let back = -12
+    static let ahead = 3
+
+    var body: some View {
+        VStack(alignment: align, spacing: 4) {
+            HStack(spacing: 8) {
+                arrow("chevron.left", by: -1, enabled: offset > Self.back, label: "Previous month")
+                if align == .center { Spacer(minLength: 0) }
+                Text(start.date().formatted(.dateTime.month(.wide).year()))
+                    .font(.headline)
+                    .foregroundStyle(Theme.display)
+                    .contentTransition(.numericText(countsDown: !forward))
+                    .frame(minWidth: 150)
+                if align == .center { Spacer(minLength: 0) }
+                arrow("chevron.right", by: 1, enabled: offset < Self.ahead, label: "Next month")
+            }
+            if offset != 0 {
+                Button {
+                    step(-offset)
+                } label: {
+                    Text("Back to this month")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(Theme.brand)
+                }
+                .buttonStyle(.plain)
+                .transition(.opacity.combined(with: .scale(scale: 0.9)))
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: align == .center ? .center : .leading)
+        .animation(.snappy, value: offset)
+    }
+
+    private func arrow(_ symbol: String, by: Int, enabled: Bool, label: String) -> some View {
+        Button { step(by) } label: {
+            Image(systemName: symbol)
+                .font(.subheadline.weight(.bold))
+                .foregroundStyle(enabled ? Theme.display : Color.secondary.opacity(0.4))
+                .frame(width: 36, height: 36)
+                .glassEffect(.regular.interactive(), in: .circle)
+        }
+        .buttonStyle(.plain)
+        .disabled(!enabled)
+        .accessibilityLabel(label)
+    }
+
+    private func step(_ by: Int) {
+        forward = by > 0
+        withAnimation(.smooth(duration: 0.35)) { offset = min(Self.ahead, max(Self.back, offset + by)) }
+    }
+}
+
+/// A month with no pay set up yet: the one thing to do first.
+private struct StartWithPay: View {
+    let add: () -> Void
+
+    var body: some View {
+        VStack(spacing: 14) {
+            IconBadge(symbol: "banknote.fill", tint: Theme.brand, size: 52)
+            Text("Start with your pay")
+                .font(.system(size: 32, weight: .bold, design: .serif))
+                .foregroundStyle(Theme.display)
+            Text("Budget works from what comes in: add your paycheck and every dollar gets a job.")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+            Button("Add your paycheck", action: add)
+                .buttonStyle(.brand)
+                .padding(.top, 4)
+        }
+        .padding(24)
+        .frame(maxWidth: .infinity)
+        .background {
+            HeroGlow(tint: Theme.brand)
+                .clipShape(.rect(cornerRadius: 28, style: .continuous))
+        }
+    }
+}
+
+extension RuleEditor.Prefill {
+    /// An empty new item of one kind (Add a paycheck, Add a bill...).
+    static func blank(_ kind: RuleKind, accounts: [AccountRecord], today: Day) -> Self {
+        let spend = accounts.first(where: { !$0.archived && $0.isSpendable }) ?? accounts.first(where: { !$0.archived })
+        return .init(name: "", amountCents: 0, kind: kind, accountId: spend?.id ?? "", next: today)
+    }
+}
+
+// MARK: - Inside Budget: Income, Bills, Savings & debt
+
+/// One part of the month on its own page (budget-screen.tsx DrillHeader + DrillStage, spend.tsx part=...):
+/// one big number, the month as a bar and as a line with each item on its day, then every item.
+private struct BudgetDrill: View {
+    let part: BudgetPart
+    let month: BudgetMonth
+    let input: EngineInput
+    @Binding var offset: Int
+    @Binding var forward: Bool
+    let rules: [RuleRecord]
+    let accounts: [AccountRecord]
+    let today: Day
+
+    @State private var openedRule: RuleRecord?
+    @State private var adding = false
+
+    private var section: BudgetMonth.Part {
+        switch part {
+        case .income: month.income
+        case .bills: month.bills
+        case .save: month.save
+        }
+    }
+
+    /// Everything landing this month in this part (the same items Budget.month adds up).
+    private var items: [Budget.FlowItem] {
+        let flow = Budget.flowItems(input, start: month.start, end: month.end)
+        switch part {
+        case .income: return flow.ins
+        case .bills: return flow.outs.filter { $0.kind == .bill }
+        case .save: return flow.outs.filter { $0.kind == .savings }
+        }
+    }
+
+    private var monthName: String { month.start.date().formatted(.dateTime.month(.wide)) }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 24) {
+                MonthBar(offset: $offset, forward: $forward, start: month.start, align: .leading)
+                VStack(alignment: .leading, spacing: 24) {
+                    DrillStage(part: part, month: month, section: section, dots: items.map { MonthDot(date: $0.date, cents: $0.cents, label: stripPlanned($0.label), done: $0.when == .done) },
+                               today: today, monthName: monthName)
+                    if part == .save { SaveTrend(input: input, month: month.start) }
+                    list
+                }
+                .id(offset)
+                .transition(.push(from: forward ? .trailing : .leading))
+            }
+            .padding(.horizontal, 20)
+            .padding(.bottom, 32)
+        }
+        .scrollIndicators(.hidden)
+        .background(Theme.background.ignoresSafeArea())
+        .navigationTitle(part.title)
+        .sensoryFeedback(.selection, trigger: offset)
+        .sheet(item: $openedRule) { RuleDetail(record: $0, today: today) }
+        .sheet(isPresented: $adding) { RuleEditor(rule: nil, prefill: .blank(newKind, accounts: accounts, today: today)) }
+    }
+
+    private var newKind: RuleKind {
+        switch part {
+        case .income: .income
+        case .bills: .bill
+        case .save: .savingsTransfer
+        }
+    }
+
+    private var addLabel: String {
+        switch part {
+        case .income: "Add a paycheck"
+        case .bills: "Add a bill"
+        case .save: "Add savings or a loan payment"
+        }
+    }
+
+    private var list: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            SectionTitle(text: month.mode == .now ? "This month" : monthName, trailing: part == .income ? nil : "Tap one to change it")
+            SurfaceCard {
+                if section.lines.isEmpty {
+                    Text(part == .income ? "No paychecks yet. Add one, or connect your bank." : part == .bills ? "No bills yet." : "Nothing set up yet.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(16)
+                    RowDivider()
+                }
+                ForEach(section.lines) { line in
+                    let rule = line.ruleId.flatMap { id in rules.first(where: { $0.id == id }) }
+                    Button { openedRule = rule } label: { row(line) }
+                        .buttonStyle(.plain)
+                        .disabled(rule == nil)
+                    RowDivider()
+                }
+                Button { adding = true } label: {
+                    HStack(spacing: 12) {
+                        Image(systemName: "plus")
+                            .font(.subheadline.weight(.bold))
+                            .foregroundStyle(Theme.brand)
+                            .frame(width: 34, height: 34)
+                            .background(Theme.brand.opacity(0.15), in: .rect(cornerRadius: 10, style: .continuous))
+                        Text(addLabel)
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Theme.brand)
+                        Spacer()
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 11)
+                    .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                .disabled(accounts.isEmpty)
+            }
+        }
+    }
+
+    private func row(_ line: BudgetMonth.Line) -> some View {
+        HStack(spacing: 12) {
+            Glyph(style: CategoryStyle.of(line.category) ?? (part == .income ? CategoryStyle.income : CategoryStyle.bill), size: 34)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(line.label)
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(.primary)
+                    .lineLimit(1)
+                Group {
+                    if line.done {
+                        Label(part == .income ? "In" : part == .bills ? "Paid" : "Done", systemImage: "checkmark")
+                            .foregroundStyle(Theme.brand)
+                    } else if let d = line.date {
+                        Text(line.doneCents > 0 ? "\(Format.dollars(line.doneCents)) so far · next \(Format.shortDate(d))" : Format.shortDate(d))
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                .font(.caption.weight(.medium))
+            }
+            Spacer(minLength: 8)
+            Text(Format.dollars(line.cents))
+                .font(.subheadline.weight(.semibold))
+                .monospacedDigit()
+                .foregroundStyle(line.done ? .secondary : .primary)
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
+        .contentShape(.rect)
+    }
+
+    private func stripPlanned(_ s: String) -> String {
+        s.hasSuffix(" (planned)") ? String(s.dropLast(" (planned)".count)) : s
+    }
+}
+
+/// Something landing on a day of the month, for a page's month line.
+private struct MonthDot: Hashable {
+    let date: Day
+    let cents: Cents
+    let label: String
+    let done: Bool
+}
+
+/// The top of Income, Bills and Savings: one number, one bar (done solid, still to come striped),
+/// the month as a line with each item on its day, and what's left of the whole month.
+private struct DrillStage: View {
+    let part: BudgetPart
+    let month: BudgetMonth
+    let section: BudgetMonth.Part
+    let dots: [MonthDot]
+    let today: Day
+    let monthName: String
+
+    var body: some View {
+        let now = month.mode == .now
+        let done = month.mode == .plan ? 0 : section.done
+        let still = max(0, section.cents - done)
+        VStack(alignment: .leading, spacing: 0) {
+            Text(eyebrow)
+                .font(.caption.weight(.semibold))
+                .textCase(.uppercase)
+                .tracking(1.6)
+                .foregroundStyle(.secondary)
+            Text(Format.dollars(now ? still : section.cents))
+                .font(.system(size: 48, weight: .bold, design: .serif))
+                .monospacedDigit()
+                .foregroundStyle(Theme.display)
+                .contentTransition(.numericText())
+                .padding(.top, 6)
+            Group {
+                if now {
+                    Text("**\(Format.dollars(done))** \(words.done) so far of **\(Format.dollars(section.cents))**")
+                } else {
+                    Text(caption)
+                }
+            }
+            .font(.subheadline)
+            .foregroundStyle(.secondary)
+            .padding(.top, 4)
+
+            DoneBar(done: done, still: still)
+                .frame(height: 12)
+                .padding(.top, 22)
+            HStack(spacing: 14) {
+                if done > 0 { key(solid: true, "\(Format.dollars(done)) \(words.done)") }
+                if still > 0 { key(solid: false, "\(Format.dollars(still)) \(words.still)") }
+            }
+            .padding(.top, 12)
+
+            if !dots.isEmpty {
+                MonthLine(dots: dots, start: month.start, end: month.end, today: today, past: month.mode == .past)
+                    .padding(.top, 22)
+            }
+            monthLeft
+                .padding(.top, 18)
+        }
+        .padding(22)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background {
+            HeroGlow(tint: Theme.brand)
+                .clipShape(.rect(cornerRadius: 28, style: .continuous))
+        }
+        .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).strokeBorder(Theme.hairline.opacity(0.6), lineWidth: 1))
+    }
+
+    private var eyebrow: String {
+        switch (part, month.mode) {
+        case (.income, .plan): "Coming in"
+        case (.income, .past): "Came in"
+        case (.income, .now): "Still coming in"
+        case (.bills, .now): "Still to pay"
+        case (.bills, _): "Bills"
+        case (.save, .now): "Still to move"
+        case (.save, _): "Savings & debt"
+        }
+    }
+
+    private var caption: String {
+        switch part {
+        case .income: "in \(monthName)"
+        case .bills: "in bills in \(monthName)"
+        case .save: "to savings and debt in \(monthName)"
+        }
+    }
+
+    private var words: (done: String, still: String) {
+        switch part {
+        case .income: ("in", "coming")
+        case .bills: ("paid", "still due")
+        case .save: ("done", "still to move")
+        }
+    }
+
+    private func key(solid: Bool, _ text: String) -> some View {
+        HStack(spacing: 6) {
+            Group {
+                if solid { RoundedRectangle(cornerRadius: 3).fill(Theme.brand) } else { StripedCapsule(tint: Theme.brand, corner: 3) }
+            }
+            .frame(width: 10, height: 10)
+            Text(text)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+        }
+    }
+
+    /// "December: $120 with no job yet" / "$756 over your income" / "Balanced": the whole month.
+    private var monthLeft: some View {
+        let left = month.freeCents
+        let balanced = abs(left) < 500
+        let over = left < 0 && !balanced
+        let tint = over ? Theme.danger : Theme.brand
+        return HStack(spacing: 4) {
+            Text("\(monthName):").foregroundStyle(.secondary)
+            if balanced {
+                Label("Balanced", systemImage: "checkmark").fontWeight(.semibold)
+            } else {
+                Text(Format.dollars(abs(left))).fontWeight(.semibold)
+                Text(over ? "over your income" : month.mode == .past ? "left over" : "with no job yet")
+            }
+        }
+        .font(.footnote)
+        .foregroundStyle(tint)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 7)
+        .background(tint.opacity(0.12), in: .capsule)
+    }
+}
+
+/// Done (solid) and still to come (striped), sized by amount.
+private struct DoneBar: View {
+    let done: Cents
+    let still: Cents
+
+    var body: some View {
+        GeometryReader { geo in
+            let total = CGFloat(max(1, done + still))
+            let gap: CGFloat = done > 0 && still > 0 ? 3 : 0
+            HStack(spacing: gap) {
+                if done > 0 { Capsule().fill(Theme.brand).frame(width: max(6, (geo.size.width - gap) * CGFloat(done) / total)) }
+                if still > 0 { StripedCapsule(tint: Theme.brand) }
+                if done + still == 0 { Capsule().fill(Theme.hairline) }
+            }
+        }
+    }
+}
+
+/// The month as a line: each day's items as a dot sized by amount, filled once done; today marked.
+private struct MonthLine: View {
+    let dots: [MonthDot]
+    let start: Day
+    let end: Day
+    let today: Day
+    let past: Bool
+
+    var body: some View {
+        let days = end.dayOfMonth
+        let byDay = Dictionary(grouping: dots.filter { $0.date >= start && $0.date <= end }, by: \.date.dayOfMonth)
+        let max = byDay.values.map { $0.reduce(0) { $0 + $1.cents } }.max().map { Swift.max($0, 1) } ?? 1
+        let todayN: Int? = !past && today >= start && today <= end ? today.dayOfMonth : nil
+        let next = byDay.filter { $0.value.contains { !$0.done } }.min { $0.key < $1.key }
+        VStack(alignment: .leading, spacing: 6) {
+            GeometryReader { geo in
+                let at: (Int) -> CGFloat = { n in geo.size.width * (CGFloat(n) - 0.5) / CGFloat(days) }
+                let mid = geo.size.height / 2
+                ZStack(alignment: .topLeading) {
+                    Rectangle().fill(Theme.hairline).frame(height: 1).offset(y: mid)
+                    if let todayN {
+                        Rectangle().fill(Theme.brand.opacity(0.7)).frame(width: at(todayN), height: 1).offset(y: mid)
+                    }
+                    ForEach(byDay.keys.sorted(), id: \.self) { n in
+                        let list = byDay[n]!
+                        let sum = list.reduce(0) { $0 + $1.cents }
+                        let size = 10 + (Double(sum) / Double(max)).squareRoot() * 14
+                        let allDone = list.allSatisfy(\.done)
+                        Circle()
+                            .fill(allDone ? Theme.brand : Theme.surface)
+                            .overlay(Circle().strokeBorder(Theme.brand, lineWidth: allDone ? 0 : 2))
+                            .frame(width: size, height: size)
+                            .position(x: at(n), y: mid)
+                    }
+                    if let todayN {
+                        Capsule().fill(Color.primary.opacity(0.7))
+                            .frame(width: 2, height: geo.size.height + 4)
+                            .position(x: at(todayN), y: mid)
+                    }
+                }
+            }
+            .frame(height: 36)
+            HStack {
+                Text(Format.shortDate(start))
+                Spacer()
+                if let todayN, todayN > 4, todayN < days - 4 {
+                    Text("Today").fontWeight(.semibold).foregroundStyle(.primary)
+                    Spacer()
+                }
+                Text(Format.shortDate(end))
+            }
+            .font(.caption2)
+            .foregroundStyle(.tertiary)
+            if let next {
+                let open = next.value.filter { !$0.done }
+                Text("Next: **\(open.map(\.label).joined(separator: ", "))** · \(Format.shortDate(open[0].date)) · \(Format.dollars(open.reduce(0) { $0 + $1.cents }))")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
+                    .padding(.top, 4)
+            }
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// Saved and paid down, month by month: solid for what's done, lighter for what's still to come.
+private struct SaveTrend: View {
+    let input: EngineInput
+    let month: Day
+
+    private struct Bar: Identifiable {
+        let start: Day
+        let cents: Cents
+        let done: Cents
+        let now: Bool
+        var id: Day { start }
+    }
+
+    var body: some View {
+        let bars = (-5...0).map { k -> Bar in
+            let m = month.adding(months: k)
+            let list = Budget.flowItems(input, start: m, end: m.endOfMonth).outs.filter { $0.kind == .savings }
+            return Bar(start: m, cents: list.reduce(0) { $0 + $1.cents }, done: list.filter { $0.when == .done }.reduce(0) { $0 + $1.cents }, now: k == 0)
+        }
+        let top = CGFloat(max(1, bars.map(\.cents).max() ?? 1))
+        let past = bars.filter { !$0.now && $0.cents > 0 }
+        let avg = past.isEmpty ? 0 : past.reduce(0) { $0 + $1.cents } / past.count
+        VStack(alignment: .leading, spacing: 10) {
+            SectionTitle(text: "By month", trailing: avg > 0 ? "Average \(Format.dollars(avg))" : nil)
+            SurfaceCard {
+                HStack(alignment: .bottom, spacing: 8) {
+                    ForEach(bars) { b in
+                        VStack(spacing: 6) {
+                            Text(Format.dollars(b.cents))
+                                .font(.caption2)
+                                .monospacedDigit()
+                                .foregroundStyle(.tertiary)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.7)
+                            ZStack(alignment: .bottom) {
+                                RoundedRectangle(cornerRadius: 8, style: .continuous).fill(Theme.hairline.opacity(0.5))
+                                VStack(spacing: 0) {
+                                    if b.now && b.cents > b.done {
+                                        Rectangle().fill(Theme.brand.opacity(0.35)).frame(height: 96 * CGFloat(b.cents - b.done) / top)
+                                    }
+                                    Rectangle().fill(Theme.brand).frame(height: 96 * CGFloat(b.now ? b.done : b.cents) / top)
+                                }
+                                .clipShape(.rect(cornerRadius: 8, style: .continuous))
+                            }
+                            .frame(maxWidth: 36)
+                            .frame(height: 96)
+                            Text(b.start.date().formatted(.dateTime.month(.abbreviated)))
+                                .font(.caption.weight(b.now ? .semibold : .regular))
+                                .foregroundStyle(b.now ? .primary : .tertiary)
+                        }
+                        .frame(maxWidth: .infinity)
+                    }
+                }
+                .padding(16)
             }
         }
     }

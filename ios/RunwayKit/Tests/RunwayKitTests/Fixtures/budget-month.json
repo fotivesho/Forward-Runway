@@ -3775,7 +3775,19 @@
    "pace": 0.16129032258064516,
    "income": {
     "cents": 500000,
-    "done": 0
+    "done": 0,
+    "lines": [
+     {
+      "key": "00000000-0000-4000-a000-000000000001",
+      "ruleId": "00000000-0000-4000-a000-000000000001",
+      "label": "Paycheck",
+      "category": "Salary",
+      "cents": 500000,
+      "doneCents": 0,
+      "date": "2026-12-09",
+      "done": false
+     }
+    ]
    },
    "bills": {
     "cents": 192398,
@@ -7733,7 +7745,19 @@
    "pace": 0.16129032258064516,
    "income": {
     "cents": 500000,
-    "done": 0
+    "done": 0,
+    "lines": [
+     {
+      "key": "00000000-0000-4000-a000-000000000001",
+      "ruleId": "00000000-0000-4000-a000-000000000001",
+      "label": "Paycheck",
+      "category": "Salary",
+      "cents": 500000,
+      "doneCents": 0,
+      "date": "2026-12-09",
+      "done": false
+     }
+    ]
    },
    "bills": {
     "cents": 192398,
@@ -11694,7 +11718,19 @@
    "pace": 1,
    "income": {
     "cents": 500000,
-    "done": 500000
+    "done": 500000,
+    "lines": [
+     {
+      "key": "00000000-0000-4000-a000-000000000001",
+      "ruleId": "00000000-0000-4000-a000-000000000001",
+      "label": "Paycheck",
+      "category": "Salary",
+      "cents": 500000,
+      "doneCents": 500000,
+      "date": null,
+      "done": true
+     }
+    ]
    },
    "bills": {
     "cents": 27499,
@@ -15616,7 +15652,19 @@
    "pace": 0,
    "income": {
     "cents": 500000,
-    "done": 0
+    "done": 0,
+    "lines": [
+     {
+      "key": "00000000-0000-4000-a000-000000000001",
+      "ruleId": "00000000-0000-4000-a000-000000000001",
+      "label": "Paycheck",
+      "category": "Salary",
+      "cents": 500000,
+      "doneCents": 0,
+      "date": "2027-01-06",
+      "done": false
+     }
+    ]
    },
    "bills": {
     "cents": 192398,
@@ -19583,7 +19631,19 @@
    "pace": 0.6451612903225806,
    "income": {
     "cents": 500000,
-    "done": 250000
+    "done": 250000,
+    "lines": [
+     {
+      "key": "00000000-0000-4000-a000-000000000001",
+      "ruleId": "00000000-0000-4000-a000-000000000001",
+      "label": "Paycheck",
+      "category": "Salary",
+      "cents": 500000,
+      "doneCents": 250000,
+      "date": "2026-12-24",
+      "done": false
+     }
+    ]
    },
    "bills": {
     "cents": 192499,
@@ -23526,7 +23586,19 @@
    "pace": 0.9285714285714286,
    "income": {
     "cents": 500000,
-    "done": 500000
+    "done": 500000,
+    "lines": [
+     {
+      "key": "00000000-0000-4000-a000-000000000001",
+      "ruleId": "00000000-0000-4000-a000-000000000001",
+      "label": "Paycheck",
+      "category": "Salary",
+      "cents": 500000,
+      "doneCents": 500000,
+      "date": null,
+      "done": true
+     }
+    ]
    },
    "bills": {
     "cents": 192499,
@@ -27470,7 +27542,19 @@
    "pace": 0.16129032258064516,
    "income": {
     "cents": 500000,
-    "done": 0
+    "done": 0,
+    "lines": [
+     {
+      "key": "00000000-0000-4000-a000-000000000001",
+      "ruleId": "00000000-0000-4000-a000-000000000001",
+      "label": "Paycheck",
+      "category": "Salary",
+      "cents": 500000,
+      "doneCents": 0,
+      "date": "2026-12-09",
+      "done": false
+     }
+    ]
    },
    "bills": {
     "cents": 192398,

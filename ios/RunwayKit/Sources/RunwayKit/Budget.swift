@@ -72,7 +72,8 @@ public struct BudgetMonth: Codable, Sendable, Hashable {
     public var mode: Mode
     /// How far through the month today is (0–1): 1 for a past month, 0 for one ahead.
     public var pace: Double
-    public var income: Total
+    /// What comes in: one line per paycheck (all its dates together), or a one-off deposit.
+    public var income: Part
     public var bills: Part
     public var save: Part
     public var everyday: Everyday
@@ -188,7 +189,7 @@ public enum Budget {
 
     static let fixedCategories: Set<String> = ["Housing", "Utilities", "Insurance", "Subscriptions", "Debt"]
 
-    static func flowItems(_ input: EngineInput, start: Day, end: Day) -> (ins: [FlowItem], outs: [FlowItem]) {
+    public static func flowItems(_ input: EngineInput, start: Day, end: Day) -> (ins: [FlowItem], outs: [FlowItem]) {
         let today = input.today
         let bank = Set(input.accounts.filter { $0.balanceSource == .bank }.map(\.id))
         var ins: [FlowItem] = []
@@ -427,7 +428,7 @@ public enum Budget {
         func doneOf(_ l: [FlowItem]) -> Cents { sum(l.filter { $0.when == .done }) }
         let everydayCents = categories.reduce(0) { $0 + max($1.budgetCents, $1.spentCents + $1.plannedCents) }
         let spent = categories.reduce(0) { $0 + $1.spentCents }
-        let income = BudgetMonth.Total(cents: sum(flow.ins), done: doneOf(flow.ins))
+        let income = BudgetMonth.Part(cents: sum(flow.ins), done: doneOf(flow.ins), lines: lines([.income], flow.ins))
         let bills = BudgetMonth.Part(cents: sum(billFlow), done: doneOf(billFlow), lines: lines(billKinds, billFlow))
         let save = BudgetMonth.Part(cents: sum(saveFlow), done: doneOf(saveFlow), lines: lines(saveKinds, saveFlow))
         let planned = bills.cents + save.cents + everydayCents

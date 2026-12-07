@@ -14,7 +14,7 @@ import { looksLike } from "../data/match";
 import { buildBudget } from "./budget";
 import { flowItems, type FlowItem } from "./spend";
 
-/** A bill or savings move this month: one line per repeating item (all its dates together), or a one-off. */
+/** A paycheck, bill or savings move this month: one line per repeating item (all its dates together), or a one-off. */
 export interface MonthLine {
   key: string;
   label: string;
@@ -45,7 +45,8 @@ export interface BudgetMonth {
   mode: "now" | "past" | "plan";
   /** How far through the month today is (0–1): 1 for a past month, 0 for one ahead. */
   pace: number;
-  income: { cents: Cents; done: Cents };
+  /** What comes in: one line per paycheck (all its dates together), or a one-off deposit. */
+  income: { cents: Cents; done: Cents; lines: MonthLine[] };
   bills: { cents: Cents; done: Cents; lines: MonthLine[] };
   save: { cents: Cents; done: Cents; lines: MonthLine[] };
   everyday: { cents: Cents; spent: Cents; planned: Cents; categories: MonthCategory[] };
@@ -130,7 +131,7 @@ export function budgetMonth(
   const doneOf = (list: FlowItem[]) => sum(list.filter((i) => i.when === "done"));
   const everydayCents = categories.reduce((t, r) => t + Math.max(r.budgetCents, r.spentCents + plannedOf(r)), 0);
   const spent = categories.reduce((t, r) => t + r.spentCents, 0);
-  const income = { cents: sum(flow.in), done: doneOf(flow.in) };
+  const income = { cents: sum(flow.in), done: doneOf(flow.in), lines: linesOf(["income"], flow.in) };
   const bills = { cents: sum(billFlow), done: doneOf(billFlow), lines: linesOf(BILL_KINDS, billFlow) };
   const save = { cents: sum(saveFlow), done: doneOf(saveFlow), lines: linesOf(SAVE_KINDS, saveFlow) };
   const plannedCents = bills.cents + save.cents + everydayCents;

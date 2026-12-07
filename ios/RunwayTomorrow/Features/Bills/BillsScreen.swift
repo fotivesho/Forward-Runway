@@ -49,7 +49,7 @@ struct BillsScreen: View {
                 VStack(alignment: .leading, spacing: 28) {
                     PillSwitch(options: [PillOption(value: MoneyPart.budget, label: "Budget"), PillOption(value: .activity, label: "Activity"), PillOption(value: .insights, label: "Insights"), PillOption(value: .bills, label: "Bills")], selection: $part.animation(.smooth))
                     if part == .budget {
-                        BudgetView(today: today) { withAnimation(.smooth) { part = .bills } }
+                        BudgetView(today: today)
                     } else if part == .activity {
                         ActivityList(transactions: allTransactions, accounts: accounts, today: today) { t in
                             if t.statusRaw == "posted" { opened = t } else { editingOneOff = t }
