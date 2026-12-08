@@ -1257,11 +1257,15 @@ private struct MonthGrid: View {
         let lead = start.weekday % 7
         let next = byDay.filter { $0.value.contains { !$0.done } }.min { $0.key < $1.key }
         VStack(alignment: .leading, spacing: 12) {
-            LazyVGrid(columns: cols, spacing: 6) {
+            // Weekday letters in their own row: in the same grid their ids would clash with the days'.
+            LazyVGrid(columns: cols, spacing: 0) {
                 ForEach(Array(["S", "M", "T", "W", "T", "F", "S"].enumerated()), id: \.offset) { _, d in
                     Text(d).font(.caption2.weight(.semibold)).foregroundStyle(.tertiary)
                 }
-                ForEach(0..<lead, id: \.self) { _ in Color.clear.frame(height: 30) }
+            }
+            LazyVGrid(columns: cols, spacing: 6) {
+                // Blanks before the 1st (negative ids, so they never clash with the days).
+                ForEach(-lead..<0, id: \.self) { _ in Color.clear.frame(height: 30) }
                 ForEach(1...end.dayOfMonth, id: \.self) { n in
                     cell(n, items: byDay[n] ?? [])
                 }
