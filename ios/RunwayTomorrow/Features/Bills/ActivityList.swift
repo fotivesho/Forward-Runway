@@ -1,3 +1,4 @@
+import SwiftData
 import SwiftUI
 import RunwayKit
 
@@ -349,5 +350,244 @@ struct ActivityList: View {
         .contentShape(.rect)
         .accessibilityElement(children: .combine)
         .accessibilityHint("Edit")
+    }
+}
+
+// MARK: - Transfers & card payments
+
+/// Money moved between your own accounts (spend.tsx "Transfers & card payments"): newest first, five
+/// at a time, tap one to change it; paying off a card is a transfer to the card.
+struct TransfersSection: View {
+    let transfers: [TransferRecord]
+    let accounts: [AccountRecord]
+
+    @State private var editing: TransferRecord?
+    @State private var adding = false
+    @State private var showAll = false
+
+    private var sorted: [TransferRecord] { transfers.sorted { $0.dateISO > $1.dateISO } }
+
+    var body: some View {
+        let list = sorted
+        let shown = showAll ? Array(list.prefix(100)) : Array(list.prefix(5))
+        VStack(alignment: .leading, spacing: 10) {
+            SectionTitle(text: "Transfers & card payments")
+            SurfaceCard {
+                if list.isEmpty {
+                    Text("None yet. Moving money to savings or paying off a card goes here.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(16)
+                    RowDivider()
+                }
+                ForEach(shown) { t in
+                    Button { editing = t } label: { row(t) }
+                        .buttonStyle(.plain)
+                    RowDivider()
+                }
+                if list.count > 5 {
+                    Button {
+                        withAnimation(.smooth) { showAll.toggle() }
+                    } label: {
+                        HStack {
+                            Text(showAll ? "Show fewer" : "Show \(list.count - 5) more")
+                            Spacer()
+                            Image(systemName: "chevron.down").rotationEffect(.degrees(showAll ? 180 : 0))
+                        }
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Theme.brand)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 12)
+                        .contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
+                    RowDivider()
+                }
+                Button { adding = true } label: {
+                    HStack(spacing: 12) {
+                        Image(systemName: "plus")
+                            .font(.subheadline.weight(.bold))
+                            .foregroundStyle(Theme.brand)
+                            .frame(width: 34, height: 34)
+                            .background(Theme.brand.opacity(0.15), in: .rect(cornerRadius: 10, style: .continuous))
+                        Text("Add a transfer")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Theme.brand)
+                        Spacer()
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 11)
+                    .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                .disabled(accounts.filter { !$0.archived }.count < 2)
+            }
+        }
+        .sheet(item: $editing) { TransferEditor(transfer: $0) }
+        .sheet(isPresented: $adding) { TransferEditor(transfer: nil) }
+    }
+
+    private func name(_ id: String) -> String { accounts.first { $0.id == id }?.name ?? "—" }
+
+    private func row(_ t: TransferRecord) -> some View {
+        let toCard = accounts.first { $0.id == t.toAccountId }.map { AccountKind(rawValue: $0.kindRaw)?.isLiability == true } ?? false
+        return HStack(spacing: 12) {
+            Glyph(style: toCard ? CategoryStyle.card : CategoryStyle.transfer, size: 34)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("\(name(t.fromAccountId)) → \(name(t.toAccountId))")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.primary)
+                    .lineLimit(1)
+                HStack(spacing: 6) {
+                    Text(Day(iso: t.dateISO).map(Format.shortDate) ?? t.dateISO)
+                    if t.statusRaw == "planned" { Text("Planned").foregroundStyle(Theme.brand) }
+                    if let note = t.note, !note.isEmpty { Text("· \(note)").lineLimit(1) }
+                }
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 8)
+            Text(Format.dollars(t.amountCents))
+                .font(.subheadline.weight(.semibold))
+                .monospacedDigit()
+                .foregroundStyle(.primary)
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
+        .contentShape(.rect)
+    }
+}
+
+/// Add or change a transfer (entity-forms.tsx TransferForm): from a cash account to any other account
+/// (choose a card to record paying it off), the amount, the day, planned or done, and whether the
+/// balances you entered already include it.
+struct TransferEditor: View {
+    @Environment(\.modelContext) private var context
+    @Environment(\.dismiss) private var dismiss
+    @Query(filter: #Predicate<AccountRecord> { !$0.archived }, sort: \AccountRecord.sortOrder)
+    private var accounts: [AccountRecord]
+
+    let transfer: TransferRecord?
+
+    @State private var amount: Decimal
+    @State private var fromId: String
+    @State private var toId: String
+    @State private var date: Date
+    @State private var note: String
+    @State private var done: Bool
+    @State private var cleared: Bool
+    @State private var confirmingDelete = false
+
+    init(transfer: TransferRecord?) {
+        self.transfer = transfer
+        _amount = State(initialValue: Decimal(cents: transfer?.amountCents ?? 0))
+        _fromId = State(initialValue: transfer?.fromAccountId ?? "")
+        _toId = State(initialValue: transfer?.toAccountId ?? "")
+        _date = State(initialValue: (transfer.flatMap { Day(iso: $0.dateISO) } ?? Day.today()).date())
+        _note = State(initialValue: transfer?.note ?? "")
+        _done = State(initialValue: transfer?.statusRaw == "posted")
+        _cleared = State(initialValue: transfer?.cleared ?? false)
+    }
+
+    /// Money leaves cash, never a card or a loan.
+    private var fromOptions: [AccountRecord] {
+        accounts.filter { AccountKind(rawValue: $0.kindRaw)?.isLiability != true }
+    }
+
+    private var from: String { fromOptions.contains { $0.id == fromId } ? fromId : (fromOptions.first?.id ?? "") }
+    private var to: String { accounts.contains { $0.id == toId } && toId != from ? toId : (accounts.first { $0.id != from }?.id ?? "") }
+    private var toCard: Bool { accounts.first { $0.id == to }.map { AccountKind(rawValue: $0.kindRaw)?.isLiability == true } ?? false }
+
+    private var canSave: Bool { amount > 0 && !from.isEmpty && !to.isEmpty && from != to }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    AmountField(caption: toCard ? "Paying off" : "Moving", amount: $amount, tint: Theme.display)
+                }
+                .listRowBackground(Color.clear)
+
+                Section {
+                    Picker(selection: Binding(get: { from }, set: { fromId = $0 })) {
+                        ForEach(fromOptions) { Text($0.name).tag($0.id) }
+                    } label: {
+                        Label("From", systemImage: "arrow.up.right.circle.fill")
+                    }
+                    Picker(selection: Binding(get: { to }, set: { toId = $0 })) {
+                        ForEach(accounts.filter { $0.id != from }) { Text($0.name).tag($0.id) }
+                    } label: {
+                        Label("To", systemImage: "arrow.down.left.circle.fill")
+                    }
+                } footer: {
+                    Text("To record paying off a credit card, choose the card under To.")
+                }
+                .listRowBackground(Theme.surface)
+
+                Section {
+                    DatePicker(selection: $date, displayedComponents: .date) {
+                        Label("On", systemImage: "calendar")
+                    }
+                    Toggle(isOn: $done) { Label("Already done", systemImage: "checkmark.circle.fill") }
+                    Toggle(isOn: $cleared) { Label("Already in the balances I entered", systemImage: "equal.circle.fill") }
+                    TextField("Note (optional)", text: $note)
+                        .onChange(of: note) { _, v in if v.count > 120 { note = String(v.prefix(120)) } }
+                }
+                .listRowBackground(Theme.surface)
+
+                if transfer != nil {
+                    Section {
+                        Button(role: .destructive) { confirmingDelete = true } label: {
+                            Label("Delete transfer", systemImage: "trash")
+                        }
+                    }
+                    .listRowBackground(Theme.surface)
+                }
+            }
+            .runwayForm()
+            .tint(Theme.brand)
+            .navigationTitle(transfer == nil ? "New transfer" : "Transfer")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel", systemImage: "xmark") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Save", systemImage: "checkmark") { save() }
+                        .disabled(!canSave)
+                }
+            }
+            .confirmationDialog("Delete this transfer?", isPresented: $confirmingDelete, titleVisibility: .visible) {
+                Button("Delete", role: .destructive) { delete() }
+            }
+        }
+        .presentationDragIndicator(.visible)
+    }
+
+    private func save() {
+        let record: TransferRecord
+        if let transfer {
+            record = transfer
+        } else {
+            record = TransferRecord(dateISO: "", fromAccountId: "", toAccountId: "", amountCents: 0)
+            context.insert(record)
+        }
+        record.amountCents = amount.cents
+        record.fromAccountId = from
+        record.toAccountId = to
+        record.dateISO = Day(date).iso
+        let trimmed = note.trimmingCharacters(in: .whitespaces)
+        record.note = trimmed.isEmpty ? nil : trimmed
+        record.statusRaw = done ? "posted" : "planned"
+        record.cleared = cleared
+        try? context.save()
+        dismiss()
+    }
+
+    private func delete() {
+        if let transfer { context.delete(transfer) }
+        try? context.save()
+        dismiss()
     }
 }

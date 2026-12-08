@@ -14,6 +14,8 @@ struct BillsScreen: View {
     @State private var opened: TransactionRecord?
     @State private var openedRule: RuleRecord?
     @State private var addingOneOff = false
+    @State private var addingTransfer = false
+    @Query private var transfers: [TransferRecord]
     @Query(filter: #Predicate<TransactionRecord> { $0.statusRaw == "planned" }, sort: \TransactionRecord.dateISO)
     private var planned: [TransactionRecord]
     @Query(sort: \TransactionRecord.dateISO, order: .reverse) private var allTransactions: [TransactionRecord]
@@ -54,6 +56,7 @@ struct BillsScreen: View {
                         ActivityList(transactions: allTransactions, accounts: accounts, today: today) { t in
                             if t.statusRaw == "posted" { opened = t } else { editingOneOff = t }
                         }
+                        TransfersSection(transfers: transfers, accounts: accounts)
                     } else if part == .insights {
                         InsightsView(today: today)
                     } else if rules.isEmpty && upcoming.isEmpty {
@@ -84,6 +87,7 @@ struct BillsScreen: View {
                     Menu {
                         Button { adding = true } label: { Label("Something that repeats", systemImage: "repeat") }
                         Button { addingOneOff = true } label: { Label("A one-off", systemImage: "1.circle") }
+                        Button { addingTransfer = true } label: { Label("A transfer or card payment", systemImage: "arrow.left.arrow.right") }
                     } label: {
                         Label("Add", systemImage: "plus")
                     }
@@ -99,6 +103,7 @@ struct BillsScreen: View {
                     .presentationDetents([.large])
             }
             .sheet(isPresented: $addingOneOff) { OneOffEditor(transaction: nil) }
+            .sheet(isPresented: $addingTransfer) { TransferEditor(transfer: nil) }
         }
     }
 
