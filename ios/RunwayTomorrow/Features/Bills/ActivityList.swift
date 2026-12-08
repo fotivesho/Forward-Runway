@@ -8,6 +8,10 @@ struct ActivityList: View {
     let transactions: [TransactionRecord]
     let accounts: [AccountRecord]
     let today: Day
+    /// Select several: owned by Money, which pins the bar above the tab bar.
+    @Binding var picking: Bool
+    @Binding var chosen: Set<String>
+    @Binding var bulkNote: String?
     let onOpen: (TransactionRecord) -> Void
 
     @State private var query = ""
@@ -17,10 +21,6 @@ struct ActivityList: View {
     /// Day of the week, 0 = Sunday.
     @State private var weekday: Int?
     @State private var days = 10
-    // Select several (transaction-list.tsx picking): change their category, leave them out, or delete them.
-    @State private var picking = false
-    @State private var chosen: Set<String> = []
-    @State private var bulkNote: String?
 
     private static let notSpending: Set<String> = ["Card payment", "Transfer"]
     private static let weekdayNames = ["Sundays", "Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays"]
@@ -176,14 +176,7 @@ struct ActivityList: View {
         .animation(.smooth(duration: 0.25), value: category)
         .sensoryFeedback(.selection, trigger: category)
         .sensoryFeedback(.selection, trigger: chosen)
-        .sheet(isPresented: $picking, onDismiss: { chosen = [] }) {
-            BulkTxnBar(chosen: $chosen, transactions: transactions) { message in
-                withAnimation(.snappy) {
-                    bulkNote = message.isEmpty ? nil : message
-                    picking = false
-                }
-            }
-        }
+
     }
 
     private var searchField: some View {
@@ -415,9 +408,9 @@ enum TxnCategories {
     }
 }
 
-/// The bar while selecting (transaction-list.tsx's floating bar): how many, then Category, Exclude
-/// (or Count again, when every one chosen is left out) and Delete.
-private struct BulkTxnBar: View {
+/// The bar while selecting (transaction-list.tsx's floating bar): a slim pill with how many, then
+/// Category, Exclude (or Count again, when every one chosen is left out), Delete and Done.
+struct BulkTxnBar: View {
     @Environment(\.modelContext) private var context
     @Binding var chosen: Set<String>
     let transactions: [TransactionRecord]
@@ -430,40 +423,35 @@ private struct BulkTxnBar: View {
     private var allLeftOut: Bool { !chosen.isEmpty && picked.allSatisfy { $0.excluded == true } }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack {
-                Text(chosen.isEmpty ? "Tap to select" : "\(chosen.count) selected")
-                    .font(.headline)
-                    .contentTransition(.numericText())
-                Spacer()
-                Button("Done") { done("") }
+        HStack(spacing: 4) {
+            Text(chosen.isEmpty ? "Tap to select" : "\(chosen.count) selected")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Theme.display)
+                .contentTransition(.numericText())
+                .lineLimit(1)
+                .padding(.leading, 14)
+            Spacer(minLength: 6)
+            icon("tag", "Category") { choosingCategory = true }
+            icon(allLeftOut ? "eye" : "eye.slash", allLeftOut ? "Count again" : "Exclude") {
+                let on = !allLeftOut
+                let list = picked
+                for t in list { t.excluded = on ? true : nil }
+                try? context.save()
+                done(on ? "\(list.count) left out of your spending" : "\(list.count) counted again")
+            }
+            icon("trash", "Delete", tint: Theme.danger) { confirmingDelete = true }
+            Button { done("") } label: {
+                Text("Done")
                     .font(.subheadline.weight(.semibold))
-                    .tint(Theme.brand)
+                    .foregroundStyle(Theme.onBrand)
+                    .padding(.horizontal, 14)
+                    .frame(height: 36)
+                    .background(Theme.brand.gradient, in: .capsule)
             }
-            HStack(spacing: 8) {
-                action("Category", "tag") { choosingCategory = true }
-                action(allLeftOut ? "Count" : "Exclude", allLeftOut ? "plus.circle" : "minus.circle") {
-                    let on = !allLeftOut
-                    let list = picked
-                    for t in list { t.excluded = on ? true : nil }
-                    try? context.save()
-                    done(on ? "\(list.count) left out of your spending" : "\(list.count) counted again")
-                }
-                Button(role: .destructive) { confirmingDelete = true } label: {
-                    Label("Delete", systemImage: "trash")
-                        .font(.subheadline.weight(.semibold))
-                        .frame(maxWidth: .infinity, minHeight: 30)
-                }
-                .buttonStyle(.glass)
-                .tint(Theme.danger)
-                .disabled(chosen.isEmpty)
-            }
-            .labelStyle(.titleOnly)
+            .buttonStyle(.plain)
         }
-        .padding(20)
-        .presentationDetents([.height(140)])
-        .presentationBackgroundInteraction(.enabled)
-        .interactiveDismissDisabled()
+        .padding(5)
+        .glassEffect(.regular, in: .capsule)
         .animation(.snappy, value: chosen.count)
         .confirmationDialog(chosen.count == 1 ? "Delete this transaction?" : "Delete \(chosen.count) transactions?", isPresented: $confirmingDelete, titleVisibility: .visible) {
             Button("Delete", role: .destructive) {
@@ -484,15 +472,17 @@ private struct BulkTxnBar: View {
         }
     }
 
-    private func action(_ title: String, _ symbol: String, _ run: @escaping () -> Void) -> some View {
+    private func icon(_ symbol: String, _ label: String, tint: Color = Theme.display, _ run: @escaping () -> Void) -> some View {
         Button(action: run) {
-            Label(title, systemImage: symbol)
+            Image(systemName: symbol)
                 .font(.subheadline.weight(.semibold))
-                .lineLimit(1)
-                .frame(maxWidth: .infinity, minHeight: 30)
+                .foregroundStyle(chosen.isEmpty ? Color.secondary.opacity(0.4) : tint)
+                .frame(width: 38, height: 36)
+                .contentShape(.rect)
         }
-        .buttonStyle(.glass)
+        .buttonStyle(.plain)
         .disabled(chosen.isEmpty)
+        .accessibilityLabel(label)
     }
 }
 

@@ -15,6 +15,9 @@ struct BillsScreen: View {
     @State private var openedRule: RuleRecord?
     @State private var addingOneOff = false
     @State private var addingTransfer = false
+    @State private var picking = false
+    @State private var chosen: Set<String> = []
+    @State private var bulkNote: String?
     @Query private var transfers: [TransferRecord]
     @Query(filter: #Predicate<TransactionRecord> { $0.statusRaw == "planned" }, sort: \TransactionRecord.dateISO)
     private var planned: [TransactionRecord]
@@ -53,7 +56,7 @@ struct BillsScreen: View {
                     if part == .budget {
                         BudgetView(today: today)
                     } else if part == .activity {
-                        ActivityList(transactions: allTransactions, accounts: accounts, today: today) { t in
+                        ActivityList(transactions: allTransactions, accounts: accounts, today: today, picking: $picking, chosen: $chosen, bulkNote: $bulkNote) { t in
                             if t.statusRaw == "posted" { opened = t } else { editingOneOff = t }
                         }
                         TransfersSection(transfers: transfers, accounts: accounts)
@@ -80,6 +83,21 @@ struct BillsScreen: View {
                 .padding(.bottom, 32)
             }
             .scrollIndicators(.hidden)
+            .safeAreaInset(edge: .bottom) {
+                if picking && part == .activity {
+                    BulkTxnBar(chosen: $chosen, transactions: allTransactions) { message in
+                        withAnimation(.snappy) {
+                            bulkNote = message.isEmpty ? nil : message
+                            picking = false
+                            chosen = []
+                        }
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 6)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                }
+            }
+            .onChange(of: part) { _, _ in picking = false; chosen = [] }
             .background(Theme.background.ignoresSafeArea())
             .navigationTitle("Money")
             .toolbar {
