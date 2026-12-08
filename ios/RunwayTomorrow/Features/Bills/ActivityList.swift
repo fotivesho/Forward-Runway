@@ -435,12 +435,13 @@ struct TransfersSection: View {
         return HStack(spacing: 12) {
             Glyph(style: toCard ? CategoryStyle.card : CategoryStyle.transfer, size: 34)
             VStack(alignment: .leading, spacing: 2) {
-                Text("\(name(t.fromAccountId)) → \(name(t.toAccountId))")
+                Text(toCard ? "Paid \(name(t.toAccountId))" : "To \(name(t.toAccountId))")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.primary)
                     .lineLimit(1)
                 HStack(spacing: 6) {
-                    Text(Day(iso: t.dateISO).map(Format.shortDate) ?? t.dateISO)
+                    Text("From \(name(t.fromAccountId)) · \(Day(iso: t.dateISO).map(Format.shortDate) ?? t.dateISO)")
+                        .lineLimit(1)
                     if t.statusRaw == "planned" { Text("Planned").foregroundStyle(Theme.brand) }
                     if let note = t.note, !note.isEmpty { Text("· \(note)").lineLimit(1) }
                 }
@@ -459,9 +460,9 @@ struct TransfersSection: View {
     }
 }
 
-/// Add or change a transfer (entity-forms.tsx TransferForm): from a cash account to any other account
-/// (choose a card to record paying it off), the amount, the day, planned or done, and whether the
-/// balances you entered already include it.
+/// Add or change a transfer (entity-forms.tsx TransferForm): the amount, then the route as two account
+/// cards (money leaves cash; choose a card under To to record paying it off), when, planned or done,
+/// and whether the balances you entered already include it.
 struct TransferEditor: View {
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
@@ -478,6 +479,7 @@ struct TransferEditor: View {
     @State private var done: Bool
     @State private var cleared: Bool
     @State private var confirmingDelete = false
+    @State private var swaps = 0
 
     init(transfer: TransferRecord?) {
         self.transfer = transfer
@@ -490,80 +492,210 @@ struct TransferEditor: View {
         _cleared = State(initialValue: transfer?.cleared ?? false)
     }
 
-    /// Money leaves cash, never a card or a loan.
-    private var fromOptions: [AccountRecord] {
-        accounts.filter { AccountKind(rawValue: $0.kindRaw)?.isLiability != true }
-    }
+    private func kind(_ a: AccountRecord) -> AccountKind { AccountKind(rawValue: a.kindRaw) ?? .checking }
 
+    /// Money leaves cash, never a card or a loan.
+    private var fromOptions: [AccountRecord] { accounts.filter { !kind($0).isLiability } }
     private var from: String { fromOptions.contains { $0.id == fromId } ? fromId : (fromOptions.first?.id ?? "") }
     private var to: String { accounts.contains { $0.id == toId } && toId != from ? toId : (accounts.first { $0.id != from }?.id ?? "") }
-    private var toCard: Bool { accounts.first { $0.id == to }.map { AccountKind(rawValue: $0.kindRaw)?.isLiability == true } ?? false }
-
+    private var toAccount: AccountRecord? { accounts.first { $0.id == to } }
+    private var toCard: Bool { toAccount.map { kind($0).isLiability } ?? false }
     private var canSave: Bool { amount > 0 && !from.isEmpty && !to.isEmpty && from != to }
 
     var body: some View {
         NavigationStack {
-            Form {
-                Section {
-                    AmountField(caption: toCard ? "Paying off" : "Moving", amount: $amount, tint: Theme.display)
-                }
-                .listRowBackground(Color.clear)
-
-                Section {
-                    Picker(selection: Binding(get: { from }, set: { fromId = $0 })) {
-                        ForEach(fromOptions) { Text($0.name).tag($0.id) }
-                    } label: {
-                        Label("From", systemImage: "arrow.up.right.circle.fill")
-                    }
-                    Picker(selection: Binding(get: { to }, set: { toId = $0 })) {
-                        ForEach(accounts.filter { $0.id != from }) { Text($0.name).tag($0.id) }
-                    } label: {
-                        Label("To", systemImage: "arrow.down.left.circle.fill")
-                    }
-                } footer: {
-                    Text("To record paying off a credit card, choose the card under To.")
-                }
-                .listRowBackground(Theme.surface)
-
-                Section {
-                    DatePicker(selection: $date, displayedComponents: .date) {
-                        Label("On", systemImage: "calendar")
-                    }
-                    Toggle(isOn: $done) { Label("Already done", systemImage: "checkmark.circle.fill") }
-                    Toggle(isOn: $cleared) { Label("Already in the balances I entered", systemImage: "equal.circle.fill") }
-                    TextField("Note (optional)", text: $note)
-                        .onChange(of: note) { _, v in if v.count > 120 { note = String(v.prefix(120)) } }
-                }
-                .listRowBackground(Theme.surface)
-
-                if transfer != nil {
-                    Section {
+            ScrollView {
+                VStack(spacing: 22) {
+                    AmountField(caption: toCard ? "Paying off" : "Moving", amount: $amount, autofocus: transfer == nil)
+                        .padding(.top, 8)
+                    route
+                    when
+                    balancesCard
+                    noteField
+                    if transfer != nil {
                         Button(role: .destructive) { confirmingDelete = true } label: {
                             Label("Delete transfer", systemImage: "trash")
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(Theme.danger)
                         }
+                        .buttonStyle(.plain)
+                        .padding(.top, 4)
                     }
-                    .listRowBackground(Theme.surface)
                 }
+                .padding(.horizontal, 20)
+                .padding(.bottom, 24)
             }
-            .runwayForm()
-            .tint(Theme.brand)
-            .navigationTitle(transfer == nil ? "New transfer" : "Transfer")
+            .scrollDismissesKeyboard(.interactively)
+            .background(Theme.background.ignoresSafeArea())
+            .safeAreaInset(edge: .bottom) {
+                Button(action: save) {
+                    Text(saveLabel)
+                        .font(.headline)
+                        .frame(maxWidth: .infinity, minHeight: 30)
+                }
+                .buttonStyle(.brand)
+                .disabled(!canSave)
+                .padding(.horizontal, 20)
+                .padding(.vertical, 10)
+                .background(.bar)
+            }
+            .navigationTitle(transfer == nil ? "Move money" : "Transfer")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel", systemImage: "xmark") { dismiss() }
                 }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Save", systemImage: "checkmark") { save() }
-                        .disabled(!canSave)
-                }
             }
             .confirmationDialog("Delete this transfer?", isPresented: $confirmingDelete, titleVisibility: .visible) {
                 Button("Delete", role: .destructive) { delete() }
             }
+            .sensoryFeedback(.impact(weight: .light), trigger: swaps)
         }
+        .tint(Theme.brand)
         .presentationDragIndicator(.visible)
     }
+
+    private var saveLabel: String {
+        if transfer != nil { return "Save changes" }
+        guard amount > 0 else { return toCard ? "Pay off card" : "Move money" }
+        return toCard ? "Pay \(Format.dollars(amount.cents)) to \(toAccount?.name ?? "the card")" : "Move \(Format.dollars(amount.cents))"
+    }
+
+    // MARK: Route
+
+    /// From and To as two cards, joined by a swap button.
+    private var route: some View {
+        VStack(spacing: 0) {
+            accountCard("From", id: from, options: fromOptions) { fromId = $0 }
+            Divider().overlay(Theme.hairline).padding(.leading, 70)
+            accountCard("To", id: to, options: accounts.filter { $0.id != from }) { toId = $0 }
+        }
+        .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+        .overlay(alignment: .trailing) {
+            Button(action: swap) {
+                Image(systemName: "arrow.up.arrow.down")
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(canSwap ? Theme.brand : Color.secondary.opacity(0.4))
+                    .frame(width: 38, height: 38)
+                    .glassEffect(.regular.interactive(), in: .circle)
+                    .rotationEffect(.degrees(Double(swaps) * 180))
+            }
+            .buttonStyle(.plain)
+            .disabled(!canSwap)
+            .padding(.trailing, 54)
+            .accessibilityLabel("Swap from and to")
+        }
+    }
+
+    /// Swapping is only possible when the destination is cash too (money never leaves a card here).
+    private var canSwap: Bool { !toCard && !to.isEmpty }
+
+    private func swap() {
+        let f = from, t = to
+        withAnimation(.snappy) {
+            fromId = t
+            toId = f
+            swaps += 1
+        }
+    }
+
+    private func accountCard(_ title: String, id: String, options: [AccountRecord], set: @escaping (String) -> Void) -> some View {
+        let a = accounts.first { $0.id == id }
+        return Menu {
+            ForEach(options) { o in
+                Button { set(o.id) } label: {
+                    Label(o.name, systemImage: CategoryStyle.of(account: kind(o)).symbol)
+                }
+            }
+        } label: {
+            HStack(spacing: 14) {
+                Glyph(style: a.map { CategoryStyle.of(account: kind($0)) } ?? CategoryStyle.transfer, size: 42)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title.uppercased())
+                        .font(.caption2.weight(.semibold))
+                        .tracking(1.2)
+                        .foregroundStyle(.secondary)
+                    Text(a?.name ?? "Choose an account")
+                        .font(.headline)
+                        .foregroundStyle(Theme.display)
+                        .lineLimit(1)
+                    if let b = a?.balanceCents {
+                        Text(kind(a!).isLiability ? "\(Format.dollars(b)) owed" : "\(Format.dollars(b)) now")
+                            .font(.caption)
+                            .monospacedDigit()
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                Spacer(minLength: 60)
+                Image(systemName: "chevron.up.chevron.down")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 14)
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+    }
+
+    // MARK: When
+
+    private var when: some View {
+        let today = Day.today()
+        let picked = Day(date)
+        return VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 8) {
+                chip("Today", on: picked == today) { date = today.date() }
+                chip("Tomorrow", on: picked == today.adding(days: 1)) { date = today.adding(days: 1).date() }
+                Spacer(minLength: 0)
+                DatePicker("Date", selection: $date, displayedComponents: .date)
+                    .labelsHidden()
+            }
+            PillSwitch(options: [PillOption(value: false, label: "Planned"), PillOption(value: true, label: "Already done")], selection: $done.animation(.snappy))
+        }
+        .padding(16)
+        .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+    }
+
+    private func chip(_ label: String, on: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: { withAnimation(.snappy) { action() } }) {
+            Text(label)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(on ? Theme.onBrand : Theme.display)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 8)
+                .background(on ? AnyShapeStyle(Theme.brand.gradient) : AnyShapeStyle(Theme.background), in: .capsule)
+        }
+        .buttonStyle(.plain)
+    }
+
+    // MARK: Balances and note
+
+    private var balancesCard: some View {
+        Toggle(isOn: $cleared) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Already in my balances")
+                    .font(.subheadline.weight(.semibold))
+                Text("Turn on if the balances you entered already show this move, so it isn't counted twice.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding(16)
+        .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+    }
+
+    private var noteField: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "text.bubble").foregroundStyle(.secondary)
+            TextField("Add a note", text: $note, prompt: Text("Add a note, like Rent buffer").foregroundStyle(.tertiary))
+                .onChange(of: note) { _, v in if v.count > 120 { note = String(v.prefix(120)) } }
+        }
+        .padding(16)
+        .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+    }
+
+    // MARK: Saving
 
     private func save() {
         let record: TransferRecord
