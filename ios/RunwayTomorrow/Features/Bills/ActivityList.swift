@@ -17,6 +17,10 @@ struct ActivityList: View {
     /// Day of the week, 0 = Sunday.
     @State private var weekday: Int?
     @State private var days = 10
+    // Select several (transaction-list.tsx picking): change their category, leave them out, or delete them.
+    @State private var picking = false
+    @State private var chosen: Set<String> = []
+    @State private var bulkNote: String?
 
     private static let notSpending: Set<String> = ["Card payment", "Transfer"]
     private static let weekdayNames = ["Sundays", "Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays"]
@@ -124,7 +128,26 @@ struct ActivityList: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            searchField
+            HStack(spacing: 10) {
+                searchField
+                if !transactions.isEmpty {
+                    Button(picking ? "Done" : "Select") {
+                        withAnimation(.snappy) {
+                            picking.toggle()
+                            chosen = []
+                            if picking { bulkNote = nil }
+                        }
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Theme.brand)
+                }
+            }
+            if let bulkNote {
+                Label(bulkNote, systemImage: "checkmark.circle.fill")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Theme.brand)
+                    .transition(.opacity)
+            }
             filters
             if !chips.isEmpty || category != nil { categoryChips }
             if filtered { summary }
@@ -152,6 +175,15 @@ struct ActivityList: View {
         }
         .animation(.smooth(duration: 0.25), value: category)
         .sensoryFeedback(.selection, trigger: category)
+        .sensoryFeedback(.selection, trigger: chosen)
+        .sheet(isPresented: $picking, onDismiss: { chosen = [] }) {
+            BulkTxnBar(chosen: $chosen, transactions: transactions) { message in
+                withAnimation(.snappy) {
+                    bulkNote = message.isEmpty ? nil : message
+                    picking = false
+                }
+            }
+        }
     }
 
     private var searchField: some View {
@@ -313,11 +345,19 @@ struct ActivityList: View {
             .padding(.horizontal, 6)
             SurfaceCard {
                 ForEach(Array(list.enumerated()), id: \.element.id) { i, t in
-                    Button { onOpen(t) } label: { row(t) }
+                    Button {
+                        if picking { toggle(t.id) } else { onOpen(t) }
+                    } label: { row(t) }
                         .buttonStyle(.plain)
                     if i < list.count - 1 { RowDivider() }
                 }
             }
+        }
+    }
+
+    private func toggle(_ id: String) {
+        withAnimation(.snappy(duration: 0.2)) {
+            if chosen.contains(id) { chosen.remove(id) } else { chosen.insert(id) }
         }
     }
 
@@ -327,6 +367,13 @@ struct ActivityList: View {
         let detail = [t.category != t.title ? (t.category ?? "Uncategorized") : nil, name(t.accountId),
                       t.statusRaw == TxnStatus.planned.rawValue ? "planned" : nil].compactMap { $0 }.joined(separator: " · ")
         return HStack(spacing: 12) {
+            if picking {
+                Image(systemName: chosen.contains(t.id) ? "checkmark.circle.fill" : "circle")
+                    .font(.title3)
+                    .foregroundStyle(chosen.contains(t.id) ? Theme.brand : Color.secondary.opacity(0.5))
+                    .contentTransition(.symbolEffect(.replace))
+                    .transition(.move(edge: .leading).combined(with: .opacity))
+            }
             Glyph(style: style)
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 5) {
@@ -350,6 +397,146 @@ struct ActivityList: View {
         .contentShape(.rect)
         .accessibilityElement(children: .combine)
         .accessibilityHint("Edit")
+    }
+}
+
+// MARK: - Select several
+
+/// The categories offered for a purchase or a deposit: the usual ones, then any of your own.
+enum TxnCategories {
+    static let spending = ["Groceries", "Dining", "Coffee", "Shopping", "Transport", "Car", "Entertainment", "Gifts", "Personal care",
+                           "Health", "Travel", "Home", "Housing", "Utilities", "Subscriptions", "Insurance", "Fitness", "Fees", "Services",
+                           "Debt", "Savings", "Card payment", "Transfer"]
+    static let income = ["Salary", "Income", "Transfer"]
+
+    static func list(moneyIn: Bool, yours: Set<String>) -> [String] {
+        let base = moneyIn ? income : spending
+        return base + yours.subtracting(base).sorted()
+    }
+}
+
+/// The bar while selecting (transaction-list.tsx's floating bar): how many, then Category, Exclude
+/// (or Count again, when every one chosen is left out) and Delete.
+private struct BulkTxnBar: View {
+    @Environment(\.modelContext) private var context
+    @Binding var chosen: Set<String>
+    let transactions: [TransactionRecord]
+    let done: (String) -> Void
+
+    @State private var choosingCategory = false
+    @State private var confirmingDelete = false
+
+    private var picked: [TransactionRecord] { transactions.filter { chosen.contains($0.id) } }
+    private var allLeftOut: Bool { !chosen.isEmpty && picked.allSatisfy { $0.excluded == true } }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack {
+                Text(chosen.isEmpty ? "Tap to select" : "\(chosen.count) selected")
+                    .font(.headline)
+                    .contentTransition(.numericText())
+                Spacer()
+                Button("Done") { done("") }
+                    .font(.subheadline.weight(.semibold))
+                    .tint(Theme.brand)
+            }
+            HStack(spacing: 8) {
+                action("Category", "tag") { choosingCategory = true }
+                action(allLeftOut ? "Count" : "Exclude", allLeftOut ? "plus.circle" : "minus.circle") {
+                    let on = !allLeftOut
+                    let list = picked
+                    for t in list { t.excluded = on ? true : nil }
+                    try? context.save()
+                    done(on ? "\(list.count) left out of your spending" : "\(list.count) counted again")
+                }
+                Button(role: .destructive) { confirmingDelete = true } label: {
+                    Label("Delete", systemImage: "trash")
+                        .font(.subheadline.weight(.semibold))
+                        .frame(maxWidth: .infinity, minHeight: 30)
+                }
+                .buttonStyle(.glass)
+                .tint(Theme.danger)
+                .disabled(chosen.isEmpty)
+            }
+            .labelStyle(.titleOnly)
+        }
+        .padding(20)
+        .presentationDetents([.height(140)])
+        .presentationBackgroundInteraction(.enabled)
+        .interactiveDismissDisabled()
+        .animation(.snappy, value: chosen.count)
+        .confirmationDialog(chosen.count == 1 ? "Delete this transaction?" : "Delete \(chosen.count) transactions?", isPresented: $confirmingDelete, titleVisibility: .visible) {
+            Button("Delete", role: .destructive) {
+                let list = picked
+                for t in list { context.delete(t) }
+                try? context.save()
+                done("Deleted \(list.count)")
+            }
+        }
+        .sheet(isPresented: $choosingCategory) {
+            TxnCategorySheet(count: chosen.count, moneyIn: !picked.contains { $0.directionRaw == TxnDirection.outflow.rawValue },
+                             yours: Set(transactions.compactMap(\.category))) { c in
+                let list = picked
+                for t in list { t.category = c }
+                try? context.save()
+                done("\(list.count) moved to \(c)")
+            }
+        }
+    }
+
+    private func action(_ title: String, _ symbol: String, _ run: @escaping () -> Void) -> some View {
+        Button(action: run) {
+            Label(title, systemImage: symbol)
+                .font(.subheadline.weight(.semibold))
+                .lineLimit(1)
+                .frame(maxWidth: .infinity, minHeight: 30)
+        }
+        .buttonStyle(.glass)
+        .disabled(chosen.isEmpty)
+    }
+}
+
+/// Pick one category for several transactions: a grid of the usual ones and yours.
+private struct TxnCategorySheet: View {
+    let count: Int
+    let moneyIn: Bool
+    let yours: Set<String>
+    let pick: (String) -> Void
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("\(count) transaction\(count == 1 ? "" : "s")").font(.title3.weight(.bold)).foregroundStyle(Theme.display)
+                    Text("Choose a category").font(.footnote).foregroundStyle(.secondary)
+                }
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8) {
+                    ForEach(TxnCategories.list(moneyIn: moneyIn, yours: yours), id: \.self) { c in
+                        Button {
+                            dismiss()
+                            pick(c)
+                        } label: {
+                            VStack(spacing: 6) {
+                                Glyph(style: CategoryStyle.of(c) ?? CategoryStyle.other, size: 34)
+                                Text(c)
+                                    .font(.caption2.weight(.semibold))
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.75)
+                                    .foregroundStyle(Theme.display)
+                            }
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 10)
+                            .background(Theme.surface, in: .rect(cornerRadius: 18, style: .continuous))
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+            .padding(20)
+        }
+        .presentationDetents([.medium, .large])
+        .presentationBackground(Theme.background)
     }
 }
 

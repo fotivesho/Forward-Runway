@@ -147,12 +147,7 @@ struct TransactionDetail: View {
     }
 
     private var categories: [String] {
-        let yours = Set(all.compactMap(\.category))
-        let base = isIn ? ["Salary", "Income", "Transfer"] :
-            ["Groceries", "Dining", "Coffee", "Shopping", "Transport", "Car", "Entertainment", "Gifts", "Personal care",
-             "Health", "Travel", "Home", "Housing", "Utilities", "Subscriptions", "Insurance", "Fitness", "Fees", "Services",
-             "Debt", "Savings", "Card payment", "Transfer"]
-        return base + yours.subtracting(base).sorted()
+        TxnCategories.list(moneyIn: isIn, yours: Set(all.compactMap(\.category)))
     }
 
     private var categoryMenu: some View {
