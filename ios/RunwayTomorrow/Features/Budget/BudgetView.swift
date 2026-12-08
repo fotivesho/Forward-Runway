@@ -1141,7 +1141,9 @@ private struct DrillStage: View {
             .padding(.top, 12)
 
             if !dots.isEmpty {
-                MonthLine(dots: dots, start: month.start, end: month.end, today: today, past: month.mode == .past)
+                MonthGrid(dots: dots, start: month.start, end: month.end, today: today,
+                          doneWord: part == .income ? "Came in" : part == .bills ? "Paid" : "Done",
+                          stillWord: part == .income ? "Still coming" : part == .bills ? "Still due" : "Still to move")
                     .padding(.top, 22)
             }
             monthLeft
@@ -1238,69 +1240,76 @@ private struct DoneBar: View {
     }
 }
 
-/// The month as a line: each day's items as a dot sized by amount, filled once done; today marked.
-private struct MonthLine: View {
+/// The month as a small calendar: a mark on each day money lands (filled once it's done, a ring while it's
+/// still coming), today circled, then the next one in words.
+private struct MonthGrid: View {
     let dots: [MonthDot]
     let start: Day
     let end: Day
     let today: Day
-    let past: Bool
+    let doneWord: String
+    let stillWord: String
+
+    private let cols = Array(repeating: GridItem(.flexible(), spacing: 0), count: 7)
 
     var body: some View {
-        let days = end.dayOfMonth
         let byDay = Dictionary(grouping: dots.filter { $0.date >= start && $0.date <= end }, by: \.date.dayOfMonth)
-        let max = byDay.values.map { $0.reduce(0) { $0 + $1.cents } }.max().map { Swift.max($0, 1) } ?? 1
-        let todayN: Int? = !past && today >= start && today <= end ? today.dayOfMonth : nil
+        let lead = start.weekday % 7
         let next = byDay.filter { $0.value.contains { !$0.done } }.min { $0.key < $1.key }
-        VStack(alignment: .leading, spacing: 6) {
-            GeometryReader { geo in
-                let at: (Int) -> CGFloat = { n in geo.size.width * (CGFloat(n) - 0.5) / CGFloat(days) }
-                let mid = geo.size.height / 2
-                ZStack(alignment: .topLeading) {
-                    Rectangle().fill(Theme.hairline).frame(height: 1).offset(y: mid)
-                    if let todayN {
-                        Rectangle().fill(Theme.brand.opacity(0.7)).frame(width: at(todayN), height: 1).offset(y: mid)
-                    }
-                    ForEach(byDay.keys.sorted(), id: \.self) { n in
-                        let list = byDay[n]!
-                        let sum = list.reduce(0) { $0 + $1.cents }
-                        let size = 10 + (Double(sum) / Double(max)).squareRoot() * 14
-                        let allDone = list.allSatisfy(\.done)
-                        Circle()
-                            .fill(allDone ? Theme.brand : Theme.surface)
-                            .overlay(Circle().strokeBorder(Theme.brand, lineWidth: allDone ? 0 : 2))
-                            .frame(width: size, height: size)
-                            .position(x: at(n), y: mid)
-                    }
-                    if let todayN {
-                        Capsule().fill(Color.primary.opacity(0.7))
-                            .frame(width: 2, height: geo.size.height + 4)
-                            .position(x: at(todayN), y: mid)
-                    }
+        VStack(alignment: .leading, spacing: 12) {
+            LazyVGrid(columns: cols, spacing: 6) {
+                ForEach(Array(["S", "M", "T", "W", "T", "F", "S"].enumerated()), id: \.offset) { _, d in
+                    Text(d).font(.caption2.weight(.semibold)).foregroundStyle(.tertiary)
+                }
+                ForEach(0..<lead, id: \.self) { _ in Color.clear.frame(height: 30) }
+                ForEach(1...end.dayOfMonth, id: \.self) { n in
+                    cell(n, items: byDay[n] ?? [])
                 }
             }
-            .frame(height: 36)
-            HStack {
-                Text(Format.shortDate(start))
-                Spacer()
-                if let todayN, todayN > 4, todayN < days - 4 {
-                    Text("Today").fontWeight(.semibold).foregroundStyle(.primary)
-                    Spacer()
-                }
-                Text(Format.shortDate(end))
+            HStack(spacing: 14) {
+                legend(filled: true, doneWord)
+                legend(filled: false, stillWord)
+                Spacer(minLength: 0)
             }
-            .font(.caption2)
-            .foregroundStyle(.tertiary)
             if let next {
                 let open = next.value.filter { !$0.done }
-                Text("Next: **\(open.map(\.label).joined(separator: ", "))** · \(Format.shortDate(open[0].date)) · \(Format.dollars(open.reduce(0) { $0 + $1.cents }))")
+                Text("Next: **\(open.map(\.label).joined(separator: ", "))**, \(Format.shortDate(open[0].date)), \(Format.dollars(open.reduce(0) { $0 + $1.cents }))")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .lineLimit(2)
-                    .padding(.top, 4)
             }
         }
-        .accessibilityElement(children: .combine)
+    }
+
+    private func cell(_ n: Int, items: [MonthDot]) -> some View {
+        let day = Day(year: start.year, month: start.month, day: n)
+        let isToday = day == today
+        let past = day < today
+        let done = !items.isEmpty && items.allSatisfy(\.done)
+        return Text("\(n)")
+            .font(.footnote.weight(items.isEmpty ? .regular : .bold))
+            .monospacedDigit()
+            .foregroundStyle(done ? AnyShapeStyle(Theme.onBrand) : items.isEmpty ? (past ? AnyShapeStyle(.tertiary) : AnyShapeStyle(.secondary)) : AnyShapeStyle(Theme.brand))
+            .frame(width: 30, height: 30)
+            .background {
+                if done { Circle().fill(Theme.brand) }
+                else if !items.isEmpty { Circle().strokeBorder(Theme.brand, lineWidth: 2) }
+            }
+            .overlay {
+                if isToday { Circle().strokeBorder(Color.primary.opacity(0.6), style: StrokeStyle(lineWidth: 1.5, dash: [3, 2])).padding(-3) }
+            }
+            .frame(maxWidth: .infinity)
+            .accessibilityLabel(items.isEmpty ? "\(n)" : "\(n): \(items.map(\.label).joined(separator: ", ")), \(Format.dollars(items.reduce(0) { $0 + $1.cents }))")
+    }
+
+    private func legend(filled: Bool, _ text: String) -> some View {
+        HStack(spacing: 6) {
+            Group {
+                if filled { Circle().fill(Theme.brand) } else { Circle().strokeBorder(Theme.brand, lineWidth: 2) }
+            }
+            .frame(width: 11, height: 11)
+            Text(text).font(.caption).foregroundStyle(.secondary)
+        }
     }
 }
 
