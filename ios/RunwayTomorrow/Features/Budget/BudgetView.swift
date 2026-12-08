@@ -57,7 +57,7 @@ struct BudgetView: View {
         .sensoryFeedback(.selection, trigger: editing)
         .sensoryFeedback(.selection, trigger: offset)
         .navigationDestination(item: $drill) { part in
-            BudgetDrill(part: part, month: m, input: input, offset: $offset, forward: $forward, rules: rules, accounts: accounts, today: today)
+            BudgetDrill(part: part, offset: $offset, forward: $forward, today: today)
         }
         .sheet(isPresented: $addingPay) { RuleEditor(rule: nil, prefill: .blank(.income, accounts: accounts, today: today)) }
         .sheet(item: $opened) { c in
@@ -919,18 +919,36 @@ extension RuleEditor.Prefill {
 /// one big number, the month as a bar and as a line with each item on its day, then every item.
 private struct BudgetDrill: View {
     let part: BudgetPart
-    let month: BudgetMonth
-    let input: EngineInput
     @Binding var offset: Int
     @Binding var forward: Bool
-    let rules: [RuleRecord]
-    let accounts: [AccountRecord]
     let today: Day
+
+    // Its own data, so the month follows the arrows on this page too.
+    @Query(sort: \AccountRecord.sortOrder) private var accounts: [AccountRecord]
+    @Query private var rules: [RuleRecord]
+    @Query private var transactions: [TransactionRecord]
+    @Query private var statements: [StatementRecord]
+    @Query private var goals: [GoalRecord]
+    @Query private var overrides: [OverrideRecord]
+    @Query private var transfers: [TransferRecord]
+    @Query private var settingsRows: [SettingsRecord]
+    @AppStorage(PlanStore.key) private var plansData = Data()
+    @Query(sort: \CategoryBudgetRecord.name) private var budgets: [CategoryBudgetRecord]
+
+    private var input: EngineInput {
+        EngineMapping.input(today: today, accounts: accounts, rules: rules, transactions: transactions,
+                            statements: statements, goals: goals, overrides: overrides, transfers: transfers, settings: settingsRows.first, plans: PlanStore.decode(plansData).events)
+    }
+
+    private var month: BudgetMonth {
+        let own = Dictionary(budgets.map { ($0.name, $0.monthlyCents) }, uniquingKeysWith: { _, last in last })
+        return Budget.month(input, month: today.startOfMonth.adding(months: offset), own: own)
+    }
 
     @State private var openedRule: RuleRecord?
     @State private var adding = false
 
-    private var section: BudgetMonth.Part {
+    private func section(_ month: BudgetMonth) -> BudgetMonth.Part {
         switch part {
         case .income: month.income
         case .bills: month.bills
@@ -939,7 +957,7 @@ private struct BudgetDrill: View {
     }
 
     /// Everything landing this month in this part (the same items Budget.month adds up).
-    private var items: [Budget.FlowItem] {
+    private func items(_ month: BudgetMonth) -> [Budget.FlowItem] {
         let flow = Budget.flowItems(input, start: month.start, end: month.end)
         switch part {
         case .income: return flow.ins
@@ -948,17 +966,19 @@ private struct BudgetDrill: View {
         }
     }
 
-    private var monthName: String { month.start.date().formatted(.dateTime.month(.wide)) }
+    private func monthName(_ month: BudgetMonth) -> String { month.start.date().formatted(.dateTime.month(.wide)) }
 
     var body: some View {
+        let month = self.month
+        let section = self.section(month)
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
                 MonthBar(offset: $offset, forward: $forward, start: month.start, align: .leading)
                 VStack(alignment: .leading, spacing: 24) {
-                    DrillStage(part: part, month: month, section: section, dots: items.map { MonthDot(date: $0.date, cents: $0.cents, label: stripPlanned($0.label), done: $0.when == .done) },
-                               today: today, monthName: monthName)
+                    DrillStage(part: part, month: month, section: section, dots: items(month).map { MonthDot(date: $0.date, cents: $0.cents, label: stripPlanned($0.label), done: $0.when == .done) },
+                               today: today, monthName: monthName(month))
                     if part == .save { SaveTrend(input: input, month: month.start) }
-                    list
+                    list(month, section)
                 }
                 .id(offset)
                 .transition(.push(from: forward ? .trailing : .leading))
@@ -990,9 +1010,9 @@ private struct BudgetDrill: View {
         }
     }
 
-    private var list: some View {
+    private func list(_ month: BudgetMonth, _ section: BudgetMonth.Part) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            SectionTitle(text: month.mode == .now ? "This month" : monthName, trailing: part == .income ? nil : "Tap one to change it")
+            SectionTitle(text: month.mode == .now ? "This month" : monthName(month), trailing: part == .income ? nil : "Tap one to change it")
             SurfaceCard {
                 if section.lines.isEmpty {
                     Text(part == .income ? "No paychecks yet. Add one, or connect your bank." : part == .bills ? "No bills yet." : "Nothing set up yet.")
