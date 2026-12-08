@@ -557,7 +557,8 @@ struct TransferEditor: View {
 
     private var saveLabel: String {
         if transfer != nil { return "Save changes" }
-        guard amount > 0 else { return toCard ? "Pay off card" : "Move money" }
+        let loan = toAccount.map { kind($0) == .loan } ?? false
+        guard amount > 0 else { return toCard ? (loan ? "Pay toward loan" : "Pay off card") : "Move money" }
         return toCard ? "Pay \(Format.dollars(amount.cents)) to \(toAccount?.name ?? "the card")" : "Move \(Format.dollars(amount.cents))"
     }
 
