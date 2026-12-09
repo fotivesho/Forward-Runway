@@ -366,7 +366,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon }: 
                   {r.lean && <span className="text-[11px] font-medium text-warn/80">lean</span>}
                   {low && <span className="shrink-0 text-[10px] font-bold uppercase text-warn">Lowest</span>}
                 </span>
-                {label && <span className="line-clamp-2 text-[11px] text-muted [overflow-wrap:anywhere]">{label}</span>}
+                {label && <span className="line-clamp-2 text-[11px] text-muted break-words">{label}</span>}
 
                 </span>
                 <span className="w-16 text-right font-num text-base leading-tight text-display">

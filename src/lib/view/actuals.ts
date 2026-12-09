@@ -43,8 +43,9 @@ export function planResults(s: Snapshot, today: ISODate, days = 60): PlanResult[
     .filter((e) => !e.cancelled && !e.duplicateOf && e.decision !== "skip" && e.date >= from && e.date < today)
     .sort((a, b) => (a.date < b.date ? -1 : 1));
   // Your answers to "How did it go?": a confirmed match, or a charge that wasn't it.
-  const checks = new Map<string, { ok?: boolean; txnId?: string }>();
-  for (const c of s.corrections) if (c.kind === "preference" && c.matchKey.startsWith("plan_check:")) checks.set(c.matchKey.slice(11), c.value as { ok?: boolean; txnId?: string });
+  // `not`: every charge you said wasn't it, so it keeps looking (the real one may not have posted yet).
+  const checks = new Map<string, { ok?: boolean; txnId?: string; not?: string[] }>();
+  for (const c of s.corrections) if (c.kind === "preference" && c.matchKey.startsWith("plan_check:")) checks.set(c.matchKey.slice(11), c.value as { ok?: boolean; txnId?: string; not?: string[] });
   for (const e of events) {
     const planned = e.capCents ?? e.estimateCents;
     const check = checks.get(e.id);
@@ -55,6 +56,7 @@ export function planResults(s: Snapshot, today: ISODate, days = 60): PlanResult[
     let best: { id: string; score: number; cents: Cents; description: string; date: ISODate } | null = null;
     for (const t of s.transactions) {
       if (check?.ok === false && check.txnId === t.id) continue;
+      if (check?.not?.includes(t.id)) continue;
       if (check?.ok === true && check.txnId && check.txnId !== t.id) continue;
       if (used.has(t.id) || t.status !== "posted" || t.direction !== "out" || notSpendingTxn(t)) continue;
       const gap = diffDays(e.date, t.date);

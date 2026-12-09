@@ -348,6 +348,23 @@ export async function checkPlan(eventId: string, ok: boolean, txnId: string | nu
   return { ok: true };
 }
 
+/**
+ * "How your plans went": that charge wasn't it. Every charge you rule out is remembered, so it keeps
+ * looking (the real one may not have posted yet). With no charge: you didn't spend on it at all.
+ */
+export async function unmatchPlan(eventId: string, txnId: string | null): Promise<{ ok: boolean }> {
+  const { supabase } = await session();
+  if (!/^[0-9a-f-]{36}$/i.test(eventId) || (txnId && !/^[0-9a-f-]{36}$/i.test(txnId))) return { ok: false };
+  const key = `plan_check:${eventId}`;
+  const { data } = await supabase.from("corrections").select("value").eq("kind", "preference").eq("match_key", key).maybeSingle();
+  const was = (data?.value ?? {}) as { not?: string[] };
+  const not = txnId ? [...new Set([...(was.not ?? []), txnId])].slice(-20) : was.not;
+  const { error } = await supabase.from("corrections").upsert({ kind: "preference", match_key: key, value: { ok: false, txnId, ...(not?.length ? { not } : {}) } }, { onConflict: "user_id,kind,match_key" });
+  if (error) return { ok: false };
+  revalidatePath("/app", "layout");
+  return { ok: true };
+}
+
 /** Add the repeating items you ticked in "We found what repeats" (and remember the review is done). */
 export async function addFoundRepeats(keys: string[]): Promise<{ ok: boolean; added: number }> {
   const { supabase } = await session();
@@ -475,12 +492,14 @@ export async function snoozeInsight(id: string, days = 30): Promise<{ ok: boolea
   return { ok: !error };
 }
 
-/** "Not today" on a likely trip (groceries, a haircut): it moves to the next day; you can say it again then. */
-export async function laterTrip(category: string, date: string): Promise<{ ok: boolean }> {
+/**
+ * "Not today" on a likely trip (groceries, a haircut): it starts again on `until` (tomorrow, a day you
+ * pick, or a whole rhythm later to skip this one). You can say it again then.
+ */
+export async function laterTrip(category: string, until: string): Promise<{ ok: boolean }> {
   const { supabase } = await session();
   const cat = String(category).trim().slice(0, 80);
-  if (!cat || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return { ok: false };
-  const until = new Date(Date.parse(date) + 86_400_000).toISOString().slice(0, 10);
+  if (!cat || !/^\d{4}-\d{2}-\d{2}$/.test(until)) return { ok: false };
   const { error } = await supabase.from("corrections").upsert({ kind: "preference", match_key: `trip_later:${cat}`, value: { until } }, { onConflict: "user_id,kind,match_key" });
   revalidatePath("/app", "layout");
   return { ok: !error };

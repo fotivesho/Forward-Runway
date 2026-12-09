@@ -712,16 +712,22 @@ describe("iOS golden fixtures", () => {
         // Finished plans that ran over, so estimates for this kind are adjusted.
         ev("x7", addDays(today, -6), "Dinner at Bistro Lune", { estimateCents: 6_000, estimateConfirmed: true, category: "Dining" }),
         ev("x8", addDays(today, -13), "Dinner at Bistro Lune", { estimateCents: 6_000, estimateConfirmed: true, category: "Dining" }),
+        // Two charges you said weren't it: the third one matches.
+        ev("x9", addDays(today, -3), "Dinner at Casa Verde", { estimateCents: 8_000, estimateConfirmed: true, category: "Dining" }),
       ],
       transactions: [
         ...snap.transactions,
         { id: "bl1", date: addDays(today, -6), amountCents: 7_900, direction: "out", accountId: snap.accounts[0]!.id, description: "BISTRO LUNE", category: "Dining", status: "posted" },
         { id: "bl2", date: addDays(today, -12), amountCents: 7_400, direction: "out", accountId: snap.accounts[0]!.id, description: "Bistro Lune", category: "Dining", status: "posted" },
+        { id: "cv1", date: addDays(today, -3), amountCents: 8_200, direction: "out", accountId: snap.accounts[0]!.id, description: "CASA VERDE", category: "Dining", status: "posted" },
+        { id: "cv2", date: addDays(today, -3), amountCents: 7_000, direction: "out", accountId: snap.accounts[0]!.id, description: "Casa Verde NYC", category: "Dining", status: "posted" },
+        { id: "cv3", date: addDays(today, -2), amountCents: 9_100, direction: "out", accountId: snap.accounts[0]!.id, description: "Corner Bar", category: "Dining", status: "posted" },
       ] as Snapshot["transactions"],
       corrections: [
         ...snap.corrections,
         { id: "c-pref", kind: "preference", matchKey: "plan_category:pottery class", value: { category: "Hobbies" }, updatedAt: `${today}T00:00:00.000Z` },
         { id: "c-check", kind: "preference", matchKey: "plan_check:e21", value: { ok: false }, updatedAt: `${today}T00:00:00.000Z` },
+        { id: "c-not", kind: "preference", matchKey: "plan_check:x9", value: { ok: false, txnId: "cv2", not: ["cv1", "cv2"] }, updatedAt: `${today}T00:00:00.000Z` },
       ],
     };
     sync("plan-estimates.json", {

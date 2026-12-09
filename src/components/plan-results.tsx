@@ -3,6 +3,7 @@ import type { Accuracy, PlanResult } from "@/lib/view/actuals";
 import { Glyph } from "./icon";
 import { Info } from "./info";
 import { Money } from "./privacy";
+import { PlanResultMenu } from "./plan-result-menu";
 
 /** Finished plans: planned vs what they really cost, and how close the estimates get. */
 export function PlanResults({ results, acc, limit = 5, accLimit = 3 }: { results: PlanResult[]; acc: Accuracy[]; limit?: number; accLimit?: number }) {
@@ -31,7 +32,7 @@ export function PlanResults({ results, acc, limit = 5, accLimit = 3 }: { results
               <Glyph name={r.category} size="sm" />
               <span className="min-w-0 flex-1">
                 <span className="block text-sm font-semibold leading-snug text-ink">{r.title}</span>
-                <span className="block text-[11px] text-faint">{formatShort(r.date)} · matched {r.actual!.description}</span>
+                <span className="block text-[11px] text-faint">{formatShort(r.date)} · {r.confirmed ? "✓ " : "matched "}{r.actual!.description}</span>
               </span>
               <span className="text-right">
                 <Money cents={r.actual!.cents} whole className="block text-sm font-bold tabular text-ink" />
@@ -39,6 +40,7 @@ export function PlanResults({ results, acc, limit = 5, accLimit = 3 }: { results
                   {close ? "on plan ✓" : d > 0 ? <>+<Money cents={d} whole /> over</> : <><Money cents={-d} whole /> under ✓</>}
                 </span>
               </span>
+              <PlanResultMenu eventId={r.eventId} txnId={r.actual!.txnId} title={r.title} confirmed={!!r.confirmed} />
             </li>
           );
         })}

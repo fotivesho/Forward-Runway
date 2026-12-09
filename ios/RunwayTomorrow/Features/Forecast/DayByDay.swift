@@ -321,7 +321,17 @@ struct ReasonRows: View {
         var note: String?
         var cents: Cents?
         var trip = false
+        /// How often it usually comes (days), so "Skip this time" can jump to the next usual one.
+        var every: Int?
     }
+
+    /// A trip whose "Pick a day" sheet is open.
+    private struct Picking: Identifiable {
+        var cat: String
+        var id: String { cat }
+    }
+    @State private var picking: Picking?
+    @State private var pickDay = Date()
 
     private static func dollars(_ s: String) -> Cents { (Int(s.replacingOccurrences(of: ",", with: "")) ?? 0) * 100 }
 
@@ -335,14 +345,14 @@ struct ReasonRows: View {
         }
         if let m = RowRX.match("^(.+?) \\$([\\d,]+) · usual for (\\w+?)s$", r) { return [Row(cat: m[1]!, name: m[1]!, note: "usual \(m[3]!)", cents: dollars(m[2]!))] }
         if let m = RowRX.match("^(.+?) \\$([\\d,]+) · (?:due, usually|likely, you go about) every (\\d+) days$", r) {
-            return [Row(cat: m[1]!, name: m[1]!, note: "likely · about every \(m[3]!) days", cents: dollars(m[2]!), trip: true)]
+            return [Row(cat: m[1]!, name: m[1]!, note: "likely · about every \(m[3]!) days", cents: dollars(m[2]!), trip: true, every: Int(m[3]!))]
         }
         if let m = RowRX.match("^Small needs \\$([\\d,]+) · (.+)$", r) { return [Row(cat: "Groceries", name: "Small needs", note: m[2]!, cents: dollars(m[1]!))] }
         if let m = RowRX.match("^(.+?) \\$([\\d,]+) · (.+)$", r) { return [Row(cat: m[1]!, name: m[1]!, note: m[3]!, cents: dollars(m[2]!))] }
         if let m = RowRX.match("^(.+?) likely: last time was (\\d+) days ago, usually every (\\d+)$", r) {
-            return [Row(cat: m[1]!, name: "\(m[1]!) likely", note: "it's been \(m[2]!) days · usually every \(m[3]!)", trip: true)]
+            return [Row(cat: m[1]!, name: "\(m[1]!) likely", note: "it's been \(m[2]!) days · usually every \(m[3]!)", trip: true, every: Int(m[3]!))]
         }
-        if let m = RowRX.match("^(.+?) likely \\(about every (\\d+) days\\)$", r) { return [Row(cat: m[1]!, name: "\(m[1]!) likely", note: "about every \(m[2]!) days", trip: true)] }
+        if let m = RowRX.match("^(.+?) likely \\(about every (\\d+) days\\)$", r) { return [Row(cat: m[1]!, name: "\(m[1]!) likely", note: "about every \(m[2]!) days", trip: true, every: Int(m[2]!))] }
         return []
     }
 
@@ -376,18 +386,28 @@ struct ReasonRows: View {
                     }
                     Spacer(minLength: 6)
                     if x.trip, let date {
-                        Button {
-                            withAnimation(.smooth) { TripLaterStore.later(x.cat, on: date, today: today) }
-                            laterData = UserDefaults.standard.data(forKey: TripLaterStore.key) ?? Data()
+                        Menu {
+                            Button("Tomorrow", systemImage: "arrow.right") { later(x.cat, until: date.adding(days: 1)) }
+                            Button("Pick a day…", systemImage: "calendar") {
+                                pickDay = date.adding(days: 1).date()
+                                picking = Picking(cat: x.cat)
+                            }
+                            if let every = x.every, every > 1 {
+                                let next = date.adding(days: every)
+                                Button("Skip this time · next ~\(next.short)", systemImage: "forward.end") { later(x.cat, until: next) }
+                            }
                         } label: {
-                            Text("Not today")
-                                .font(.caption.weight(.semibold))
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 5)
-                                .glassEffect(.regular.interactive(), in: .capsule)
+                            HStack(spacing: 3) {
+                                Text("Not today")
+                                Image(systemName: "chevron.down").font(.caption2.weight(.bold))
+                            }
+                            .font(.caption.weight(.semibold))
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 5)
+                            .glassEffect(.regular.interactive(), in: .capsule)
                         }
                         .buttonStyle(.plain)
-                        .accessibilityHint("Moves \(x.cat.lowercased()) to the next day")
+                        .accessibilityHint("Move \(x.cat.lowercased()) to another day or skip it this time")
                     }
                     if let c = x.cents {
                         Text(Format.dollars(c)).font(.subheadline.weight(.semibold)).monospacedDigit().foregroundStyle(.secondary)
@@ -397,6 +417,47 @@ struct ReasonRows: View {
             ForEach(loose, id: \.self) { r in
                 Label(r, systemImage: "circle.fill").labelStyle(ReasonLabelStyle())
             }
+        }
+        .sheet(item: $picking) { p in
+            if let date {
+                PickTripDay(category: p.cat, from: date.adding(days: 1), day: $pickDay) {
+                    later(p.cat, until: Day(pickDay))
+                    picking = nil
+                }
+                .presentationDetents([.medium, .large])
+            }
+        }
+    }
+}
+
+extension ReasonRows {
+    /// actions.ts laterTrip: not expected before `until`.
+    fileprivate func later(_ cat: String, until: Day) {
+        withAnimation(.smooth) { TripLaterStore.later(cat, until: until, today: today) }
+        laterData = UserDefaults.standard.data(forKey: TripLaterStore.key) ?? Data()
+    }
+}
+
+/// "Pick a day" for a likely trip: a calendar from the day after.
+private struct PickTripDay: View {
+    let category: String
+    let from: Day
+    @Binding var day: Date
+    let done: () -> Void
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            DatePicker("Day", selection: $day, in: from.date()..., displayedComponents: .date)
+                .datePickerStyle(.graphical)
+                .tint(Theme.brand)
+                .padding(.horizontal)
+                .navigationTitle("\(category) on…")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) { Button("Cancel", role: .cancel) { dismiss() } }
+                    ToolbarItem(placement: .confirmationAction) { Button("Move", action: done) }
+                }
         }
     }
 }

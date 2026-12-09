@@ -95,9 +95,12 @@ public struct CorrectionRow: Codable, Sendable, Hashable, Identifiable {
         /// plan_check: you confirmed the match (true) or said it wasn't it (false).
         public var ok: Bool?
         public var txnId: String?
+        /// plan_check: every charge you said wasn't it, so it keeps looking (the real one may not have posted yet).
+        public var not: [String]?
 
         public init(estimateCents: Cents? = nil, capCents: Cents? = nil, notSpending: Bool? = nil, category: String? = nil,
-                    ai: Bool? = nil, basis: String? = nil, ok: Bool? = nil, txnId: String? = nil) {
+                    ai: Bool? = nil, basis: String? = nil, ok: Bool? = nil, txnId: String? = nil, not: [String]? = nil) {
+            self.not = not
             self.estimateCents = estimateCents
             self.capCents = capCents
             self.notSpending = notSpending
@@ -681,6 +684,7 @@ public enum PlanResults {
             var best: (id: String, score: Double, cents: Cents, description: String, date: Day)?
             for t in input.transactions {
                 if check?.ok == false && check?.txnId == t.id { continue }
+                if check?.not?.contains(t.id) == true { continue }
                 if check?.ok == true, let id = check?.txnId, id != t.id { continue }
                 if used.contains(t.id) || t.status != .posted || t.direction != .outflow || Patterns.notSpendingTxn(t) { continue }
                 let gap = e.date.days(until: t.date)

@@ -173,7 +173,7 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
         <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" className="flex w-full items-center gap-3 py-2 pr-9 text-left">
           <Glyph name={planCategory(view) ?? "plan"} size="sm" />
           <span className="min-w-0 flex-1">
-            <span className="line-clamp-2 text-sm font-semibold leading-snug text-ink [overflow-wrap:anywhere]">{event.title}</span>
+            <span className="line-clamp-2 text-sm font-semibold leading-snug text-ink break-words">{event.title}</span>
             <span className="block text-[11px] text-faint">
               {dateLabel ?? formatShort(event.date)} · <span className={`font-semibold ${tone}`}>{needs ? "Needs a cost" : verdictLabel || "Plan"}</span>
             </span>

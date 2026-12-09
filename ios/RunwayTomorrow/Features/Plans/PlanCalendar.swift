@@ -443,7 +443,7 @@ struct PlanResultsCard: View {
             Glyph(style: CategoryStyle.of(r.category) ?? CategoryStyle.plan, size: 34)
             VStack(alignment: .leading, spacing: 2) {
                 Text(r.title).font(.subheadline.weight(.semibold)).lineLimit(2)
-                Text("\(Format.shortDate(r.date)) · matched \(r.actual?.description ?? "")").font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                Text("\(Format.shortDate(r.date)) · \(r.confirmed == true ? "✓" : "matched") \(r.actual?.description ?? "")").font(.caption).foregroundStyle(.secondary).lineLimit(1)
             }
             Spacer(minLength: 8)
             VStack(alignment: .trailing, spacing: 2) {
@@ -451,6 +451,25 @@ struct PlanResultsCard: View {
                 Text(close ? "on plan ✓" : d > 0 ? "+\(Format.dollars(d)) over" : "\(Format.dollars(-d)) under ✓")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(close || d < 0 ? Theme.brand : Theme.warn)
+            }
+            if let txn = r.actual?.txnId {
+                Menu {
+                    if r.confirmed != true {
+                        Button("That's the charge", systemImage: "checkmark") { withAnimation(.smooth) { PlanStore.checkPlan(r.eventId, txnId: txn) } }
+                    }
+                    Button("Not this charge · keeps looking", systemImage: "arrow.uturn.backward") {
+                        withAnimation(.smooth) { PlanStore.unmatchPlan(r.eventId, txnId: txn) }
+                    }
+                    Divider()
+                    Button("I didn't spend on it", systemImage: "nosign") { withAnimation(.smooth) { PlanStore.unmatchPlan(r.eventId, txnId: nil) } }
+                } label: {
+                    Image(systemName: "ellipsis")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                        .frame(width: 30, height: 30)
+                        .contentShape(.rect)
+                }
+                .accessibilityLabel("Is this the charge for \(r.title)?")
             }
         }
         .padding(14)

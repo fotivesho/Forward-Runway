@@ -227,6 +227,32 @@ enum PlanStore {
         update { book in book.events.removeAll { $0.id == id } }
     }
 
+    /// actions.ts checkPlan: "That's the charge" for a finished plan.
+    static func checkPlan(_ eventId: String, txnId: String) {
+        setCheck(eventId) { _ in .init(ok: true, txnId: txnId) }
+    }
+
+    /// actions.ts unmatchPlan: that charge wasn't it. Every charge you rule out is remembered, so it keeps
+    /// looking (the real one may not have posted yet). With no charge: you didn't spend on it at all.
+    static func unmatchPlan(_ eventId: String, txnId: String?) {
+        setCheck(eventId) { was in
+            var not = was?.not ?? []
+            if let txnId, !not.contains(txnId) { not.append(txnId) }
+            return .init(ok: false, txnId: txnId, not: not.isEmpty ? Array(not.suffix(20)) : nil)
+        }
+    }
+
+    private static func setCheck(_ eventId: String, _ value: (CorrectionRow.Value?) -> CorrectionRow.Value) {
+        let key = "plan_check:\(eventId)"
+        update { book in
+            if let i = book.corrections.firstIndex(where: { $0.kind == "preference" && $0.matchKey == key }) {
+                book.corrections[i].value = value(book.corrections[i].value)
+            } else {
+                book.corrections.append(CorrectionRow(id: UUID().uuidString.lowercased(), kind: "preference", matchKey: key, value: value(nil)))
+            }
+        }
+    }
+
     /// rememberEstimate: the cost for plans with this name (one per name).
     private static func remember(_ book: inout PlanBook, title: String, _ value: CorrectionRow.Value) {
         let key = EventCost.normalizeTitle(title)
@@ -363,10 +389,11 @@ enum TripLaterStore {
         decode(defaults.data(forKey: key) ?? Data())
     }
 
-    /// actions.ts laterTrip: it moves to the day after; you can say it again then. Ones already past are dropped.
-    static func later(_ category: String, on date: Day, today: Day, _ defaults: UserDefaults = .standard) {
+    /// actions.ts laterTrip: it's not expected before `until` (tomorrow, a day you pick, or skipped to its next
+    /// usual time); you can say it again then. Ones already past are dropped.
+    static func later(_ category: String, until: Day, today: Day, _ defaults: UserDefaults = .standard) {
         var all = load(defaults).filter { $0.value > today }
-        all[category] = date.adding(days: 1)
+        all[category] = until
         let raw = all.mapValues(\.iso)
         defaults.set((try? JSONEncoder().encode(raw)) ?? Data(), forKey: key)
     }

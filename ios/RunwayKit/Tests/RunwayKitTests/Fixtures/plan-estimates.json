@@ -13987,6 +13987,36 @@
       "description": "Bistro Lune",
       "category": "Dining",
       "status": "posted"
+     },
+     {
+      "id": "cv1",
+      "date": "2026-12-02",
+      "amountCents": 8200,
+      "direction": "out",
+      "accountId": "00000000-0000-4000-8000-000000000001",
+      "description": "CASA VERDE",
+      "category": "Dining",
+      "status": "posted"
+     },
+     {
+      "id": "cv2",
+      "date": "2026-12-02",
+      "amountCents": 7000,
+      "direction": "out",
+      "accountId": "00000000-0000-4000-8000-000000000001",
+      "description": "Casa Verde NYC",
+      "category": "Dining",
+      "status": "posted"
+     },
+     {
+      "id": "cv3",
+      "date": "2026-12-03",
+      "amountCents": 9100,
+      "direction": "out",
+      "accountId": "00000000-0000-4000-8000-000000000001",
+      "description": "Corner Bar",
+      "category": "Dining",
+      "status": "posted"
      }
     ],
     "transfers": [],
@@ -14536,6 +14566,28 @@
      "notDuplicateOf": [],
      "missingFromFeed": false,
      "userCorrected": false
+    },
+    {
+     "id": "x9",
+     "sourceId": "00000000-0000-4000-8000-0000000000c1",
+     "externalUid": "e1",
+     "date": "2026-12-02",
+     "title": "Dinner at Casa Verde",
+     "location": null,
+     "cancelled": false,
+     "estimateCents": 8000,
+     "estimateSource": null,
+     "estimateConfirmed": true,
+     "category": "Dining",
+     "capCents": null,
+     "decision": null,
+     "essential": false,
+     "paymentAccountId": null,
+     "duplicateOf": null,
+     "duplicateConfirmed": false,
+     "notDuplicateOf": [],
+     "missingFromFeed": false,
+     "userCorrected": false
     }
    ],
    "corrections": [
@@ -14573,6 +14625,20 @@
      "matchKey": "plan_check:e21",
      "value": {
       "ok": false
+     },
+     "updatedAt": "2026-12-05T00:00:00.000Z"
+    },
+    {
+     "id": "c-not",
+     "kind": "preference",
+     "matchKey": "plan_check:x9",
+     "value": {
+      "ok": false,
+      "txnId": "cv2",
+      "not": [
+       "cv1",
+       "cv2"
+      ]
      },
      "updatedAt": "2026-12-05T00:00:00.000Z"
     }
@@ -14683,6 +14749,20 @@
       "needsInput": false
      },
      "plannedCents": 8500,
+     "duplicate": null,
+     "sourceName": "Personal"
+    },
+    {
+     "id": "x9",
+     "category": "Dining",
+     "estimate": {
+      "cents": 8000,
+      "source": "your_correction",
+      "category": "Dining",
+      "basis": "You set this amount",
+      "needsInput": false
+     },
+     "plannedCents": 8000,
      "duplicate": null,
      "sourceName": "Personal"
     },
@@ -14881,14 +14961,14 @@
      "id": "00000000-0000-4000-e000-000000000009",
      "category": null,
      "estimate": {
-      "cents": 4500,
+      "cents": 5000,
       "source": "your_history",
       "category": "Dining",
-      "basis": "Your last 89 dining purchases averaged $43",
+      "basis": "Your last 92 dining purchases averaged $45",
       "needsInput": false,
       "fromPlace": false
      },
-     "plannedCents": 4500,
+     "plannedCents": 5000,
      "duplicate": null,
      "sourceName": "Shared with Jordan"
     },
@@ -14909,6 +14989,21 @@
     }
    ],
    "results": [
+    {
+     "eventId": "x9",
+     "title": "Dinner at Casa Verde",
+     "date": "2026-12-02",
+     "category": "Dining",
+     "plannedCents": 8000,
+     "actual": {
+      "cents": 9100,
+      "description": "Corner Bar",
+      "date": "2026-12-03",
+      "txnId": "cv3"
+     },
+     "confirmed": false,
+     "diffCents": 1100
+    },
     {
      "eventId": "00000000-0000-4000-e000-000000000020",
      "title": "Dinner with Jordan at Osteria Nove",
@@ -15016,7 +15111,7 @@
     }
    ],
    "bias": {
-    "Dining": 1.0729411764705883
+    "Dining": 1.1375
    }
   }
  ]

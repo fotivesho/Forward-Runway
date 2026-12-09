@@ -4,7 +4,7 @@ import { Sparkles } from "lucide-react";
 
 import Link from "next/link";
 import { useContext, useEffect, useMemo, useState, useTransition } from "react";
-import { addFoundRepeats, checkPlan, coverShortfall, logLimit } from "@/app/app/actions";
+import { addFoundRepeats, checkPlan, coverShortfall, logLimit, unmatchPlan } from "@/app/app/actions";
 import { Modal } from "./modal";
 import { NoticedLine } from "./noticed-view";
 import { StaleBanks, UpdatedAgo } from "./freshness";
@@ -206,8 +206,8 @@ function PlanCheckins({ items }: { items: ReturnType<typeof buildDashboard>["che
   const [busy, start] = useTransition();
   const answer = (r: (typeof items)[number], ok: boolean | null) =>
     start(async () => {
-      if (!demo) await checkPlan(r.eventId, ok !== false, ok === null ? null : r.actual!.txnId);
-      setDone((d) => ({ ...d, [r.eventId]: ok === true ? "Thanks: estimates for plans like this will follow it." : ok === false ? "Got it: that charge isn't counted for it." : "Got it: nothing spent." }));
+      if (!demo) await (ok === true ? checkPlan(r.eventId, true, r.actual!.txnId) : unmatchPlan(r.eventId, ok === false ? r.actual!.txnId : null));
+      setDone((d) => ({ ...d, [r.eventId]: ok === true ? "Thanks: estimates for plans like this will follow it." : ok === false ? "Got it: it'll look for the real charge." : "Got it: nothing spent." }));
     });
   return (
     <section className="panel p-4" aria-labelledby="checkin-title">

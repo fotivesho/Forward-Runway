@@ -110,7 +110,7 @@ struct PlanEstimatesTests {
         let f = try Fixtures.load(File.self, "plan-estimates")
         #expect(f.views.count == 2)
         for (n, v) in f.views.enumerated() {
-            #expect(SmartEstimate.spending(v.input).count == (n == 0 ? f.explore.count : f.explore.count + 2), "spending \(n)")
+            #expect(SmartEstimate.spending(v.input).count == (n == 0 ? f.explore.count : f.explore.count + 5), "spending \(n)")
             #expect(EventViews.categoryAverages(v.input) == (n == 0 ? f.averages : EventViews.categoryAverages(v.input)), "averages")
             #expect(PlanResults.of(v.input, events: v.events, corrections: v.corrections) == v.results, "results \(n)")
             let bias = PlanResults.bias(v.input, events: v.events, corrections: v.corrections)
