@@ -201,7 +201,7 @@ export async function guessPlanCosts(): Promise<AiOk<{ guessed: number }> | AiFa
   const places = usualPlaces(r.snapshot, r.today);
   const out = await askFor(S.eventGuesses, {
     system: `${houseRules(r.snapshot)}
-You price someone's upcoming plans from their calendar. When a plan names a place (a restaurant, bar, venue, hotel, show or destination), price that actual place from what you know about it: its price level and what people typically spend there, with tax and tip, for everyone the title mentions ("for 2", "with Sam and Priya" = 3). If you don't know the place, use what the name suggests (a wine bar, a steakhouse) and the city they likely live in, and set specific to false. Work items, reminders and free things cost nothing.`,
+You price someone's upcoming plans from their calendar. When a plan names a place (a restaurant, bar, venue, hotel, show or destination), price that actual place from what you know about it: its price level and what people typically spend there, with tax and tip, for everyone the title mentions ("for 2", "with Sam and Priya" = 3). If you don't know the place, use what the name suggests (a wine bar, a steakhouse) and the city they likely live in, and set specific to false. Work items, reminders and free things cost nothing. A meal cooked at home (named by what's in it, like "chicken, broccoli & rice", or "cook dinner") costs nothing extra: their usual groceries already count it.`,
     prompt: [
       `Their time zone: ${r.snapshot.profile.timezone || "America/New_York"}.`,
       places.length ? `Places they often spend (to tell which city they're in): ${places.join(", ")}.` : "",

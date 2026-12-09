@@ -26,6 +26,7 @@ import {
 } from "../engine";
 import { toEngineInput, type CalendarEvent, type Snapshot } from "../data/snapshot";
 import { dayShape, leanDays } from "./day-shape";
+import { spendModel } from "./patterns";
 import { biasByCategory, planResults } from "./actuals";
 import { exploreData } from "./explore";
 import { estimatePlan, readTitle } from "./estimate";
@@ -103,7 +104,17 @@ export interface DashboardModel {
   /** Recent plans with a likely charge, for "How did it go?". */
   checkins: import("./actuals").PlanResult[];
   /** The money's run short: limits are needs only until `until`. */
-  lean: { until: ISODate; shortCents: Cents } | null;
+  lean: {
+    until: ISODate;
+    shortCents: Cents;
+    /** The biggest payment before your tightest day: what makes it lean. */
+    cause: { label: string; cents: Cents; date: ISODate } | null;
+    /** About how much more cash would bring back limits at your usual pace (0 when we can't tell). */
+    moveCents: Cents;
+    /** Where it could come from (never a protected goal's account), and by when. */
+    from: { id: string; name: string } | null;
+    moveBy: ISODate;
+  } | null;
   leanDates: ISODate[];
   leanReasons: Record<ISODate, string[]>;
   found: import("./recurring").RecurringSuggestion[];
@@ -442,9 +453,7 @@ export function buildDashboard(s: Snapshot, today: ISODate, horizon: number, now
     nextPayday,
     // Plans from the last ten days with a charge we think was theirs, waiting for a yes or no.
     // Lean mode: from today until the first day that isn't short.
-    lean: leanDates.has(today)
-      ? { until: forecast90.days.find((d) => d.date > today && !leanDates.has(d.date))?.date ?? forecast90.endDate, shortCents: plan.allowance.shortfallCents }
-      : null,
+    lean: leanDates.has(today) ? leanWhy(s, today, forecast90, plan.allowance.shortfallCents, forecast90.days.find((d) => d.date > today && !leanDates.has(d.date))?.date ?? forecast90.endDate) : null,
     leanDates: [...leanDates],
     leanReasons: Object.fromEntries([...leanDates].map((d) => [d, leanMap[d]?.reasons ?? []])),
     checkins: planResults(s, today, 10).filter((r) => r.actual && !r.confirmed).slice(0, 3),
@@ -455,6 +464,37 @@ export function buildDashboard(s: Snapshot, today: ISODate, horizon: number, now
         : [],
     baselineByDay,
     payPeriods,
+  };
+}
+
+/**
+ * Why it's lean, in plain words: the biggest payment up to your tightest day, and about how much
+ * more cash would let every day until then run at your usual pace with your cushion intact.
+ */
+function leanWhy(s: Snapshot, today: ISODate, f: ReturnType<typeof buildForecast>, shortCents: Cents, until: ISODate): NonNullable<DashboardModel["lean"]> {
+  const days = f.days;
+  let low = 0;
+  days.forEach((d, i) => {
+    if (d.closingCents < days[low]!.closingCents) low = i;
+  });
+  const big = days
+    .slice(0, low + 1)
+    .flatMap((d) => d.items.filter((it) => it.cashEffectCents < 0))
+    .sort((a, b) => a.cashEffectCents - b.cashEffectCents)[0];
+  const pace = spendModel(s, today)?.perDayCents ?? 0;
+  const slack = days[low]!.closingCents - f.floorCents;
+  const moveCents = pace > 0 ? Math.max(0, Math.ceil((pace * (low + 1) - slack) / 5_000) * 5_000) : 0;
+  const protectedIds = new Set(s.goals.filter((g) => g.protected).map((g) => g.accountId));
+  const from = s.accounts
+    .filter((a) => a.kind === "savings" && !a.archived && !protectedIds.has(a.id) && (a.balanceCents ?? 0) > 0)
+    .sort((a, b) => (b.balanceCents ?? 0) - (a.balanceCents ?? 0))[0];
+  return {
+    until,
+    shortCents,
+    cause: big ? { label: big.label, cents: -big.cashEffectCents, date: big.date } : null,
+    moveCents,
+    from: from ? { id: from.id, name: from.name } : null,
+    moveBy: big && big.date > today ? addDays(big.date, -1) : today,
   };
 }
 

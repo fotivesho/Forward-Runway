@@ -15,6 +15,8 @@ import { ReplaceWithBankForm } from "@/components/replace-with-bank";
 import { BankAccountPanel } from "@/components/bank-account-panel";
 import { avgDailyCardSpend, buildForecast, everydayPaySplit } from "@/lib/engine";
 import { buildDashboard } from "@/lib/view/dashboard";
+import { cardBillToCome } from "@/lib/view/plan-days";
+import type { ISODate } from "@/lib/dates";
 import { toEngineInput } from "@/lib/data/snapshot";
 import Link from "next/link";
 import { Glyph } from "@/components/icon";
@@ -49,22 +51,8 @@ export function AccountsView({
   // The same card spending at your daily limits (what Today and Day by day show): each day's limit,
   // times the share of everyday spending that goes on this card.
   const dash = active.some((a) => a.kind === "credit_card" && a.bankConnectionId) ? buildDashboard(snapshot, today, 30) : null;
-  const split = dash ? everydayPaySplit(input) : [];
-  const limitOn = (d: string): number => {
-    if (!dash) return 0;
-    const c = dash.plan.days.find((x) => x.date === d);
-    if (c) return c.capCents;
-    const base = dash.baselineByDay[d];
-    if (base == null) return 0;
-    return base + dash.allEvents.filter((v) => v.event.date === d).reduce((t, v) => t + (v.advice?.capCents ?? 0), 0);
-  };
-  const atLimits = (accountId: string, closing: string): number | null => {
-    const share = split.find((x) => x.accountId === accountId)?.share ?? 0;
-    if (!dash || share <= 0) return null;
-    let t = 0;
-    for (let d = today; d < closing; d = addDays(d, 1)) t += limitOn(d) * share;
-    return Math.round(t);
-  };
+  const atLimits = (accountId: string, dueDate: string): number | null =>
+    dash && everydayPaySplit(input).some((x) => x.accountId === accountId) ? cardBillToCome(input, dash.forecast90, dash, accountId, dueDate as ISODate) : null;
 
   const detailFor = (a: (typeof active)[number]) => {
     const statements = snapshot.statements.filter((st) => st.accountId === a.id).sort((x, y) => (x.closingDate < y.closingDate ? 1 : -1));
@@ -75,7 +63,7 @@ export function AccountsView({
       return (
         <div className="grid gap-4">
           {a.kind === "credit_card" && <CardBills snapshot={snapshot} today={today} accountId={a.id} />}
-          <BankAccountPanel account={a} statements={statements} transactions={snapshot.transactions} projection={projection} usualCardSpendCents={usual} limitCardSpendCents={next ? atLimits(a.id, next.closingDate) : null} today={today} nowMs={nowMs} />
+          <BankAccountPanel account={a} statements={statements} transactions={snapshot.transactions} projection={projection} usualCardSpendCents={usual} limitCardSpendCents={next ? atLimits(a.id, next.dueDate) : null} today={today} nowMs={nowMs} />
         </div>
       );
     }

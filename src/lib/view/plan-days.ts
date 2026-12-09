@@ -66,6 +66,27 @@ export interface PlanDays {
   from: { id: string; name: string } | null;
   /** The short list: two weeks, plus the lowest day when it's further out. */
   short: ISODate[];
+  /**
+   * A card bill not yet closed, at your limits: what's on it now and scheduled (the forecast item),
+   * plus the everyday spending and plans that go on it before it closes. By forecast item id.
+   * End of day already counts all of it on the day it's paid; this makes the bill's line say so.
+   */
+  cardAtLimits: Record<string, { onCard: Cents; toCome: Cents }>;
+}
+
+/** What goes on a card's bill (due that day) at your limits: everyday spending and plans before it closes. */
+const cardToCome = (cash: ReturnType<typeof everydayCash>) => (accountId: string, dueDate: ISODate): Cents => {
+  const key = `${accountId}|${dueDate}`;
+  return Math.round((cash.onStatement.get(key) ?? 0) + (cash.plansOnStatement.get(key) ?? 0));
+};
+
+/**
+ * The same for the account screen: one card's bill at your limits, on top of what's on it now and
+ * scheduled. Exactly what Day by day takes from cash on the due date.
+ */
+export function cardBillToCome(input: EngineInput, f: Forecast, m: { plan: DailyPlan; baselineByDay: Record<ISODate, Cents> }, accountId: string, dueDate: ISODate): Cents {
+  const baseOn = (d: ISODate) => m.plan.days.find((x) => x.date === d)?.baseCents ?? m.baselineByDay[d] ?? 0;
+  return cardToCome(everydayCash(input, f, baseOn))(accountId, dueDate);
 }
 
 export function planDays(
@@ -131,7 +152,18 @@ export function planDays(
   // The short list always shows the lowest day, even when it's further out.
   const lowIdx = f.days.findIndex((d) => d.date === limitsLow[0]);
   const short = (lowIdx >= 14 ? [...f.days.slice(0, 13), f.days[lowIdx]!] : f.days.slice(0, 14)).map((d) => d.date);
+  const cardAtLimits: Record<string, { onCard: Cents; toCome: Cents }> = {};
+  const toComeOn = cardToCome(cash);
+  for (const c of f.cards) {
+    for (const st of c.statements) {
+      const toCome = toComeOn(c.accountId, st.dueDate);
+      const id = `card:${c.accountId}:${st.closingDate}`;
+      const item = f.days.flatMap((d) => d.items).find((it) => it.id === id);
+      if (item && toCome > 0) cardAtLimits[id] = { onCard: -item.cashEffectCents, toCome };
+    }
+  }
   return {
+    cardAtLimits,
     rows,
     limitsLow: { date: limitsLow[0], cents: limitsLow[1] },
     need,

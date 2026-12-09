@@ -6,7 +6,7 @@ import { Glyph } from "@/components/icon";
 import Link from "next/link";
 import { useContext, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { applyPlanOption, correctEvent, deleteEvent, saveRule, saveTransaction, setEventDuplicate, updateBalance } from "@/app/app/actions";
+import { applyPlanOption, bulkPlans, correctEvent, deleteEvent, saveRule, saveTransaction, setEventDuplicate, updateBalance } from "@/app/app/actions";
 import { addDays, formatShort, type ISODate } from "@/lib/dates";
 import { checkAffordability, previewOption, type Account } from "@/lib/engine";
 import { toEngineInput } from "@/lib/data/snapshot";
@@ -173,7 +173,7 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
         <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" className="flex w-full items-center gap-3 py-2 pr-9 text-left">
           <Glyph name={planCategory(view) ?? "plan"} size="sm" />
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-sm font-semibold leading-snug text-ink">{event.title}</span>
+            <span className="line-clamp-2 text-sm font-semibold leading-snug text-ink [overflow-wrap:anywhere]">{event.title}</span>
             <span className="block text-[11px] text-faint">
               {dateLabel ?? formatShort(event.date)} · <span className={`font-semibold ${tone}`}>{needs ? "Needs a cost" : verdictLabel || "Plan"}</span>
             </span>
@@ -411,13 +411,15 @@ function PlanMenu({ view, onOpen }: { view: EventView; onOpen: () => void }) {
       setDate(null);
       router.refresh();
     });
-  const act = (what: "skip" | "delete") => {
+  const act = (what: "skip" | "delete" | "free") => {
     setMenu(false);
     if (what === "delete" && !window.confirm(`Delete “${event.title}”?`)) return;
     start(async () => {
       if (demo) return setNote("Demo: not saved.");
       const f = new FormData();
-      if (what === "skip") {
+      if (what === "free") {
+        await bulkPlans([event.id], "notSpending");
+      } else if (what === "skip") {
         f.set("eventId", event.id);
         f.set("kind", "decline");
         await applyPlanOption(f);
@@ -436,6 +438,7 @@ function PlanMenu({ view, onOpen }: { view: EventView; onOpen: () => void }) {
         {menu && (
           <div role="menu" className="pop-in absolute right-0 top-full z-30 mt-1 w-56 overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_18px_40px_-12px_rgba(0,0,0,0.55)]">
             <button type="button" role="menuitem" className={item} onClick={() => { setMenu(false); onOpen(); }}>✎ Change amount</button>
+            <button type="button" role="menuitem" disabled={busy} className={item} onClick={() => act("free")}>🏠 Costs nothing</button>
             <button type="button" role="menuitem" className={item} onClick={() => { setMenu(false); setMoving(true); }}>📅 Move date</button>
             <button type="button" role="menuitem" className={item} onClick={() => { setMenu(false); onOpen(); }}>💳 Pay with card or debit</button>
             <button type="button" role="menuitem" disabled={busy} className={`${item} border-t border-line`} onClick={() => act("skip")}>⏭ Skip this plan</button>

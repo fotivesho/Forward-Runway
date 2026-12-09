@@ -26,6 +26,17 @@ const median = (xs: number[]) => {
   return s.length ? s[Math.floor(s.length / 2)]! : 0;
 };
 
+/** "Not today" on a likely trip: corrections "trip_later:<category>" → { until }, while still ahead. */
+export function tripLater(s: Pick<Snapshot, "corrections">, today: ISODate): Map<string, ISODate> {
+  const out = new Map<string, ISODate>();
+  for (const c of s.corrections) {
+    if (c.kind !== "preference" || !c.matchKey.startsWith("trip_later:")) continue;
+    const until = (c.value as { until?: string } | null)?.until;
+    if (typeof until === "string" && until > today) out.set(c.matchKey.slice(11), until as ISODate);
+  }
+  return out;
+}
+
 /** Everyday things you do every few days (groceries, gas, a haircut), and when each is next due. */
 export function dueTrips(s: Snapshot, today: ISODate, until: ISODate): DueTrip[] {
   const from = addDays(today, -120);
@@ -39,6 +50,7 @@ export function dueTrips(s: Snapshot, today: ISODate, until: ISODate): DueTrip[]
     days.set(t.date, (days.get(t.date) ?? 0) + t.amountCents);
     byCat.set(c, days);
   }
+  const later = tripLater(s, today);
   const out: DueTrip[] = [];
   for (const [category, days] of byCat) {
     const dates = [...days.keys()].sort();
@@ -52,8 +64,14 @@ export function dueTrips(s: Snapshot, today: ISODate, until: ISODate): DueTrip[]
     const cents = median([...days.values()]);
     const last = dates[dates.length - 1]!;
     let next = addDays(last, every);
-    const overdue = next < today;
+    let overdue = next < today;
     if (overdue) next = today;
+    // "Not today": you said it isn't happening until then, so it starts there instead.
+    const wait = later.get(category);
+    if (wait && next < wait) {
+      next = wait;
+      overdue = false;
+    }
     for (let d = next, first = true; d <= until; d = addDays(d, every), first = false) {
       out.push({ category, date: d, cents, everyDays: every, lastDate: last, overdue: overdue && first });
     }
@@ -117,6 +135,8 @@ export function isNeedCategory(category: string | null | undefined): boolean {
 export function isNeedTxn(t: { category?: string | null; description: string }): boolean {
   return isNeedCategory(t.category) || NEED_MERCHANT.test(t.description);
 }
+/** Needs under this much a day are grouped as "Small needs". */
+const SMALL_NEED = 1_000;
 const WD = ["Sundays", "Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays"];
 
 /**
@@ -164,13 +184,21 @@ export function leanDays(s: Snapshot, today: ISODate, until: ISODate): Record<IS
     const w = dayOfWeek(d);
     let cents = 0;
     const reasons: string[] = [];
+    // Small needs (under $10 each) are one line, so a lean day isn't a list of $3 crumbs.
+    const small: typeof habits = [];
     for (const h of habits.filter((x) => x.wd === w).sort((a, b) => b.cents - a.cents)) {
       cents += h.cents;
-      reasons.push(`${h.cat} ${usd(h.cents)} · usual for ${WD[w]}`);
+      if (h.cents < SMALL_NEED) small.push(h);
+      else reasons.push(`${h.cat} ${usd(h.cents)} · usual for ${WD[w]}`);
+    }
+    if (small.length === 1) reasons.push(`${small[0]!.cat} ${usd(small[0]!.cents)} · usual for ${WD[w]}`);
+    else if (small.length > 1) {
+      const sum = small.reduce((a, h) => a + h.cents, 0);
+      reasons.push(`Small needs ${usd(sum)} · ${small.map((h) => `${h.cat.toLowerCase()} ${usd(h.cents)}`).join(", ")}`);
     }
     for (const t of trips.filter((x) => x.date === d)) {
       cents += t.cents;
-      reasons.push(`${t.category} ${usd(t.cents)} · due, usually every ${t.everyDays} days`);
+      reasons.push(`${t.category} ${usd(t.cents)} · likely, you go about every ${t.everyDays} days`);
     }
     out[d] = { cents: Math.round(cents / 100) * 100, reasons: reasons.length ? ["Lean: needs only", ...reasons] : ["Lean: needs only. Nothing routine today"] };
   }

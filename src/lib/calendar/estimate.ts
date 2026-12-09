@@ -56,6 +56,25 @@ export interface Correction {
   basis?: string | null;
 }
 
+export const HOME_COOKED_BASIS = "Cooking at home: your groceries already count it";
+
+const COOK = /\b(cook|cooking|cooked|home ?cooked|homemade|home made|meal ?prep|leftovers|make dinner|making dinner|dinner at home|lunch at home|eat in|eating in|recipe)\b/;
+const MEAL = /\b(dinner|lunch|breakfast|brunch|supper|meal)\b/;
+const FOOD = /\b(chicken|broccoli|rice|pasta|salmon|steak|beef|pork|tofu|eggs?|potato(es)?|veggies|vegetables|salad|beans|quinoa|shrimp|soup|noodles|tacos|curry|stir ?fry|chili|lentils|spinach|fish|turkey|burgers?)\b/g;
+
+/**
+ * Cooking at home: says so ("cook dinner", "homemade pizza", "meal prep"), or a meal named by what's
+ * in it ("Dinner for two: chicken, broccoli & rice") with no place to go ("at Carbone", "@ Nobu").
+ */
+export function homeCooked(title: string): boolean {
+  const t = title.toLowerCase();
+  if (/\b(restaurant|takeout|take out|delivery|order in|doordash|uber ?eats|grubhub|seamless)\b/.test(t)) return false;
+  if (COOK.test(t)) return true;
+  if (/(\bat\s+[a-z]|@)/.test(t) && !/\bat home\b/.test(t)) return false;
+  const foods = new Set(t.match(FOOD) ?? []);
+  return foods.size >= 2 || (foods.size >= 1 && MEAL.test(t) && /[:,]/.test(t));
+}
+
 interface Rule {
   re: RegExp;
   category: string;
@@ -99,6 +118,9 @@ export function estimateEventCost(
 ): CostEstimate {
   const key = normalizeTitle(title);
   const exact = corrections.find((c) => c.matchKey === key);
+  if (exact && !exact.ai) return fromCorrection(exact, "your_correction", "Your earlier correction for this event");
+  // Cooking at home costs nothing extra: your usual groceries already count it (a smart guess doesn't override that).
+  if (homeCooked(title)) return { cents: 0, source: "not_spending", category: null, basis: HOME_COOKED_BASIS, needsInput: false };
   if (exact) return fromCorrection(exact, "your_correction", "Your earlier correction for this event");
   let best: { c: Correction; s: number } | null = null;
   for (const c of corrections) {

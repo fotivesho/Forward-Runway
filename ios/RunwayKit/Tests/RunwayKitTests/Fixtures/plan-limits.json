@@ -4860,7 +4860,7 @@
     "reasons": [
      "Lean: needs only",
      "Transport $5 · usual for Wednesdays",
-     "Groceries $65 · due, usually every 4 days"
+     "Groceries $65 · likely, you go about every 4 days"
     ],
     "lean": true,
     "estimate": true
@@ -4920,7 +4920,7 @@
     "reasons": [
      "Lean: needs only",
      "Transport $5 · usual for Sundays",
-     "Groceries $65 · due, usually every 4 days"
+     "Groceries $65 · likely, you go about every 4 days"
     ],
     "lean": true,
     "estimate": true
@@ -4982,7 +4982,7 @@
     "reasons": [
      "Lean: needs only",
      "Transport $5 · usual for Thursdays",
-     "Groceries $65 · due, usually every 4 days"
+     "Groceries $65 · likely, you go about every 4 days"
     ],
     "lean": true,
     "estimate": true
@@ -5044,7 +5044,7 @@
     "reasons": [
      "Lean: needs only",
      "Transport $6 · usual for Mondays",
-     "Groceries $65 · due, usually every 4 days"
+     "Groceries $65 · likely, you go about every 4 days"
     ],
     "lean": true,
     "estimate": true
@@ -13190,7 +13190,7 @@
     "reasons": [
      "Lean: needs only",
      "Transport $5 · usual for Wednesdays",
-     "Groceries $65 · due, usually every 4 days"
+     "Groceries $65 · likely, you go about every 4 days"
     ],
     "lean": true,
     "estimate": true
@@ -13250,7 +13250,7 @@
     "reasons": [
      "Lean: needs only",
      "Transport $5 · usual for Sundays",
-     "Groceries $65 · due, usually every 4 days"
+     "Groceries $65 · likely, you go about every 4 days"
     ],
     "lean": true,
     "estimate": true
@@ -13314,7 +13314,7 @@
     "reasons": [
      "Lean: needs only",
      "Transport $5 · usual for Thursdays",
-     "Groceries $65 · due, usually every 4 days"
+     "Groceries $65 · likely, you go about every 4 days"
     ],
     "lean": true,
     "estimate": true
@@ -13376,7 +13376,7 @@
     "reasons": [
      "Lean: needs only",
      "Transport $6 · usual for Mondays",
-     "Groceries $65 · due, usually every 4 days"
+     "Groceries $65 · likely, you go about every 4 days"
     ],
     "lean": true,
     "estimate": true
@@ -22479,7 +22479,7 @@
     "reasons": [
      "Lean: needs only",
      "Transport $4 · usual for Saturdays",
-     "Groceries $65 · due, usually every 4 days"
+     "Groceries $65 · likely, you go about every 4 days"
     ],
     "lean": true
    },
@@ -22542,7 +22542,7 @@
    "reasons": [
     "Lean: needs only",
     "Transport $4 · usual for Saturdays",
-    "Groceries $65 · due, usually every 4 days"
+    "Groceries $65 · likely, you go about every 4 days"
    ],
    "lean": true
   },
@@ -23002,7 +23002,7 @@
     "reasons": [
      "Lean: needs only",
      "Transport $4 · usual for Saturdays",
-     "Groceries $65 · due, usually every 4 days"
+     "Groceries $65 · likely, you go about every 4 days"
     ],
     "lean": true
    },
@@ -23062,7 +23062,7 @@
     "reasons": [
      "Lean: needs only",
      "Transport $5 · usual for Wednesdays",
-     "Groceries $65 · due, usually every 4 days"
+     "Groceries $65 · likely, you go about every 4 days"
     ],
     "lean": true,
     "estimate": true
@@ -23126,7 +23126,7 @@
     "reasons": [
      "Lean: needs only",
      "Transport $5 · usual for Sundays",
-     "Groceries $65 · due, usually every 4 days"
+     "Groceries $65 · likely, you go about every 4 days"
     ],
     "lean": true,
     "estimate": true
@@ -23186,7 +23186,7 @@
     "reasons": [
      "Lean: needs only",
      "Transport $5 · usual for Thursdays",
-     "Groceries $65 · due, usually every 4 days"
+     "Groceries $65 · likely, you go about every 4 days"
     ],
     "lean": true,
     "estimate": true
@@ -23246,7 +23246,7 @@
     "reasons": [
      "Lean: needs only",
      "Transport $6 · usual for Mondays",
-     "Groceries $65 · due, usually every 4 days"
+     "Groceries $65 · likely, you go about every 4 days"
     ],
     "lean": true,
     "estimate": true
@@ -23307,7 +23307,7 @@
     ],
     "reasons": [
      "Lean: needs only",
-     "Groceries $65 · due, usually every 4 days"
+     "Groceries $65 · likely, you go about every 4 days"
     ],
     "lean": true,
     "estimate": true
@@ -23367,7 +23367,7 @@
     "eventIds": [],
     "reasons": [
      "Lean: needs only",
-     "Groceries $65 · due, usually every 4 days"
+     "Groceries $65 · likely, you go about every 4 days"
     ],
     "lean": true,
     "estimate": true
@@ -23427,7 +23427,7 @@
     "reasons": [
      "Lean: needs only",
      "Transport $4 · usual for Saturdays",
-     "Groceries $65 · due, usually every 4 days"
+     "Groceries $65 · likely, you go about every 4 days"
     ],
     "lean": true,
     "estimate": true
@@ -23487,7 +23487,7 @@
     "reasons": [
      "Lean: needs only",
      "Transport $5 · usual for Wednesdays",
-     "Groceries $65 · due, usually every 4 days"
+     "Groceries $65 · likely, you go about every 4 days"
     ],
     "lean": true,
     "estimate": true
@@ -23547,7 +23547,7 @@
     "reasons": [
      "Lean: needs only",
      "Transport $5 · usual for Sundays",
-     "Groceries $65 · due, usually every 4 days"
+     "Groceries $65 · likely, you go about every 4 days"
     ],
     "lean": true,
     "estimate": true
@@ -23611,7 +23611,7 @@
     "reasons": [
      "Lean: needs only",
      "Transport $5 · usual for Thursdays",
-     "Groceries $65 · due, usually every 4 days"
+     "Groceries $65 · likely, you go about every 4 days"
     ],
     "lean": true,
     "estimate": true
@@ -23673,7 +23673,7 @@
     "reasons": [
      "Lean: needs only",
      "Transport $6 · usual for Mondays",
-     "Groceries $65 · due, usually every 4 days"
+     "Groceries $65 · likely, you go about every 4 days"
     ],
     "lean": true,
     "estimate": true
@@ -23734,7 +23734,7 @@
     ],
     "reasons": [
      "Lean: needs only",
-     "Groceries $65 · due, usually every 4 days"
+     "Groceries $65 · likely, you go about every 4 days"
     ],
     "lean": true,
     "estimate": true
@@ -23796,7 +23796,7 @@
     "eventIds": [],
     "reasons": [
      "Lean: needs only",
-     "Groceries $65 · due, usually every 4 days"
+     "Groceries $65 · likely, you go about every 4 days"
     ],
     "lean": true,
     "estimate": true
@@ -23856,7 +23856,7 @@
     "reasons": [
      "Lean: needs only",
      "Transport $4 · usual for Saturdays",
-     "Groceries $65 · due, usually every 4 days"
+     "Groceries $65 · likely, you go about every 4 days"
     ],
     "lean": true,
     "estimate": true
@@ -23916,7 +23916,7 @@
     "reasons": [
      "Lean: needs only",
      "Transport $5 · usual for Wednesdays",
-     "Groceries $65 · due, usually every 4 days"
+     "Groceries $65 · likely, you go about every 4 days"
     ],
     "lean": true,
     "estimate": true
@@ -23976,7 +23976,7 @@
     "reasons": [
      "Lean: needs only",
      "Transport $5 · usual for Sundays",
-     "Groceries $65 · due, usually every 4 days"
+     "Groceries $65 · likely, you go about every 4 days"
     ],
     "lean": true,
     "estimate": true
@@ -24036,7 +24036,7 @@
     "reasons": [
      "Lean: needs only",
      "Transport $5 · usual for Thursdays",
-     "Groceries $65 · due, usually every 4 days"
+     "Groceries $65 · likely, you go about every 4 days"
     ],
     "lean": true,
     "estimate": true
@@ -24096,7 +24096,7 @@
     "reasons": [
      "Lean: needs only",
      "Transport $6 · usual for Mondays",
-     "Groceries $65 · due, usually every 4 days"
+     "Groceries $65 · likely, you go about every 4 days"
     ],
     "lean": true,
     "estimate": true
@@ -24155,7 +24155,7 @@
     "eventIds": [],
     "reasons": [
      "Lean: needs only",
-     "Groceries $65 · due, usually every 4 days"
+     "Groceries $65 · likely, you go about every 4 days"
     ],
     "lean": true,
     "estimate": true
@@ -24215,7 +24215,7 @@
     "eventIds": [],
     "reasons": [
      "Lean: needs only",
-     "Groceries $65 · due, usually every 4 days"
+     "Groceries $65 · likely, you go about every 4 days"
     ],
     "lean": true,
     "estimate": true
@@ -24275,7 +24275,7 @@
     "reasons": [
      "Lean: needs only",
      "Transport $4 · usual for Saturdays",
-     "Groceries $65 · due, usually every 4 days"
+     "Groceries $65 · likely, you go about every 4 days"
     ],
     "lean": true,
     "estimate": true
@@ -24335,7 +24335,7 @@
     "reasons": [
      "Lean: needs only",
      "Transport $5 · usual for Wednesdays",
-     "Groceries $65 · due, usually every 4 days"
+     "Groceries $65 · likely, you go about every 4 days"
     ],
     "lean": true,
     "estimate": true
@@ -34919,7 +34919,7 @@
     "reasons": [
      "Lean: needs only",
      "Transport $5 · usual for Wednesdays",
-     "Groceries $65 · due, usually every 4 days"
+     "Groceries $65 · likely, you go about every 4 days"
     ],
     "lean": true,
     "estimate": true
@@ -34979,7 +34979,7 @@
     "reasons": [
      "Lean: needs only",
      "Transport $5 · usual for Sundays",
-     "Groceries $65 · due, usually every 4 days"
+     "Groceries $65 · likely, you go about every 4 days"
     ],
     "lean": true,
     "estimate": true
@@ -35043,7 +35043,7 @@
     "reasons": [
      "Lean: needs only",
      "Transport $5 · usual for Thursdays",
-     "Groceries $65 · due, usually every 4 days"
+     "Groceries $65 · likely, you go about every 4 days"
     ],
     "lean": true,
     "estimate": true
@@ -35105,7 +35105,7 @@
     "reasons": [
      "Lean: needs only",
      "Transport $6 · usual for Mondays",
-     "Groceries $65 · due, usually every 4 days"
+     "Groceries $65 · likely, you go about every 4 days"
     ],
     "lean": true,
     "estimate": true

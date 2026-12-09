@@ -366,7 +366,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon }: 
                   {r.lean && <span className="text-[11px] font-medium text-warn/80">lean</span>}
                   {low && <span className="shrink-0 text-[10px] font-bold uppercase text-warn">Lowest</span>}
                 </span>
-                {label && <span className="block truncate text-[11px] text-muted">{label}</span>}
+                {label && <span className="line-clamp-2 text-[11px] text-muted [overflow-wrap:anywhere]">{label}</span>}
 
                 </span>
                 <span className="w-16 text-right font-num text-base leading-tight text-display">
@@ -388,7 +388,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon }: 
                       <span><Money cents={l.cents} whole className="font-semibold text-brand" /> left</span>
                     </p>
                   )}
-                  {l && <ReasonRows reasons={l.reasons.filter((r) => !/^Usually/.test(r))} />}
+                  {l && <ReasonRows reasons={l.reasons.filter((r) => !/^Usually/.test(r))} date={d.date} />}
                   {marks === 0 && <p className="text-xs text-muted">Nothing scheduled. Just everyday life.</p>}
                   {plans.length > 0 && (
                     <ul className="space-y-1">
@@ -402,12 +402,27 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon }: 
                   )}
                   {d.items.length > 0 && (
                     <ul className="space-y-1">
-                      {d.items.map((it) => (
-                        <li key={it.id} className="flex items-center justify-between gap-2">
-                          <span className="flex min-w-0 items-start gap-2"><Glyph name={it.cashEffectCents > 0 ? "income" : (KIND_GLYPH[it.kind] ?? it.category ?? "bill")} size="xs" /><span className="text-ink [overflow-wrap:anywhere]">{tidy(it.label)}</span></span>
-                          <Money cents={it.cashEffectCents} sign tone="auto" className="shrink-0 font-semibold" />
-                        </li>
-                      ))}
+                      {d.items.map((it) => {
+                        // A card bill that hasn't closed: at your limits, like the end of day.
+                        const card = pd.cardAtLimits[it.id];
+                        return (
+                          <li key={it.id} className="flex items-center justify-between gap-2">
+                            <span className="flex min-w-0 items-start gap-2"><Glyph name={it.cashEffectCents > 0 ? "income" : (KIND_GLYPH[it.kind] ?? it.category ?? "bill")} size="xs" />
+                              <span className="min-w-0">
+                                <span className="block text-ink [overflow-wrap:anywhere]">{tidy(it.label)}</span>
+                                {card && (
+                                  <span className="block text-[11px] text-faint">
+                                    <Money cents={card.onCard} whole /> on it now + ~<Money cents={card.toCome} whole /> at your limits until it closes
+                                  </span>
+                                )}
+                              </span>
+                            </span>
+                            {card
+                              ? <span className="shrink-0 font-semibold text-out">~<Money cents={-(card.onCard + card.toCome)} sign whole /></span>
+                              : <Money cents={it.cashEffectCents} sign tone="auto" className="shrink-0 font-semibold" />}
+                          </li>
+                        );
+                      })}
                     </ul>
                   )}
                   {l && <PastWeekdays snapshot={snapshot} today={today} date={d.date} everydayLimit={r.everydayLimit} />}

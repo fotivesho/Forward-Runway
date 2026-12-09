@@ -100,6 +100,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null }
               )}
               {incomplete && m.coverage.status !== "none" && <span className="text-warn"> · some data out of date</span>}
             </p>
+            {m.lean && allowance.status !== "shortfall" && <LeanWhy lean={m.lean} demo={demo} />}
             {allowance.status === "shortfall" && allowance.shortfallDate && (
               <ShortfallFix snapshot={snapshot} m={m} cents={allowance.shortfallCents} date={allowance.shortfallDate} why={`${allowance.explanation[0] ?? ""} ${allowance.explanation[1] ?? ""}`.trim()} base={base} />
             )}
@@ -248,6 +249,8 @@ function DailyCaps({ m, today, past = [], best = 0 }: { m: ReturnType<typeof bui
   const days = capDays(m, today);
   const [span, setSpan] = useState<7 | 30 | 90>(7);
   const [selected, setSelected] = useState<ISODate | null>(days[0]?.date ?? null);
+  const [pick, setPick] = useState<ISODate | null>(null);
+  const picked = past.find((r) => r.date === pick) ?? null;
   const visible = days.slice(0, span);
   const sel = days.find((d) => d.date === selected) ?? null;
   const fday = sel ? m.forecast90.days.find((d) => d.date === sel.date) : undefined;
@@ -299,9 +302,12 @@ function DailyCaps({ m, today, past = [], best = 0 }: { m: ReturnType<typeof bui
           <span className="text-[11px] text-faint">{past.length >= 3 ? `Last ${past.length}` : "Streak"}</span>
           <ol className="flex flex-1 gap-1">
             {past.map((r) => (
-              <li key={r.date} title={`${formatShort(r.date)}: spent ${Math.round(r.spentCents / 100)} of ${Math.round(r.limitCents / 100)}`}
-                className={`flex h-6 flex-1 items-center justify-center rounded-md text-[10px] font-bold ${r.under ? (r.lean ? "bg-warn/20 text-warn" : "bg-brand/15 text-brand") : "bg-out/15 text-out"}`}>
-                {r.under ? "✓" : `+${Math.round((r.spentCents - r.limitCents) / 100)}`}
+              <li key={r.date} className="flex flex-1">
+                <button type="button" onClick={() => setPick(pick === r.date ? null : r.date)} aria-pressed={pick === r.date}
+                  aria-label={`${formatShort(r.date)}: spent ${Math.round(r.spentCents / 100)} of ${Math.round(r.limitCents / 100)}`}
+                  className={`flex h-6 flex-1 items-center justify-center rounded-md text-[10px] font-bold transition ${r.under ? (r.lean ? "bg-warn/20 text-warn" : "bg-brand/15 text-brand") : "bg-out/15 text-out"} ${pick === r.date ? "ring-2 ring-current/60" : ""}`}>
+                  {r.under ? "✓" : `+${Math.round((r.spentCents - r.limitCents) / 100)}`}
+                </button>
               </li>
             ))}
             {/* Until there's a week of days: today (it counts tomorrow), then the days still to come. */}
@@ -316,8 +322,54 @@ function DailyCaps({ m, today, past = [], best = 0 }: { m: ReturnType<typeof bui
           <Info label="Your last days">A ✓ is a day you stayed under that morning&apos;s limit (gold: a lean day kept). Bills, plans already set aside and excluded charges don&apos;t count. A day over is spread across the next ones, and a single day never resets the count.</Info>
         </div>
       )}
+      {picked && (
+        <p className="fade-up mt-2 flex flex-wrap items-baseline gap-x-1.5 rounded-xl bg-surface-2/60 px-3 py-2 text-[13px] text-muted">
+          <span className="font-semibold text-ink">{formatWeekday(picked.date)} {formatShort(picked.date)}</span>
+          <span className="text-faint">·</span>
+          <span>limit <Money cents={picked.limitCents} whole className="font-semibold text-ink" /></span>
+          <span className="text-faint">·</span>
+          <span>spent <Money cents={picked.spentCents} whole className="font-semibold text-ink" /></span>
+          <span className="text-faint">·</span>
+          {picked.under
+            ? <span className={picked.lean ? "font-semibold text-warn" : "font-semibold text-brand"}><Money cents={picked.limitCents - picked.spentCents} whole /> under{picked.lean ? " · lean day kept" : ""}</span>
+            : <span className="font-semibold text-out"><Money cents={picked.spentCents - picked.limitCents} whole /> over</span>}
+        </p>
+      )}
       {sel && <DayCard sel={sel} fday={fday} planById={planById} today={today} />}
     </section>
+  );
+}
+
+/**
+ * Why it's lean, in one line: the payment that takes the room, and how much more cash would bring
+ * back limits at your usual pace. One tap plans that move from savings (it shows in the forecast).
+ */
+function LeanWhy({ lean, demo }: { lean: NonNullable<ReturnType<typeof buildDashboard>["lean"]>; demo: boolean }) {
+  const router = useRouter();
+  const [busy, start] = useTransition();
+  const [done, setDone] = useState<string | null>(null);
+  if (!lean.cause) return null;
+  const move = () =>
+    start(async () => {
+      if (demo) return setDone("Demo: not saved.");
+      const r = await coverShortfall(lean.from!.id, lean.moveCents, lean.moveBy);
+      if (!r.ok) return setDone(r.error ?? "Couldn't plan that.");
+      setDone(`Planned for ${formatShort(lean.moveBy)}. It's in your forecast now.`);
+      router.refresh();
+    });
+  return (
+    <div className="mt-3 rounded-2xl bg-warn/[0.07] px-3.5 py-2.5 text-[13px] leading-snug text-muted">
+      <p>
+        <span className="font-semibold text-ink">Why lean:</span> {tidyLabel(lean.cause.label)} (<Money cents={lean.cause.cents} whole className="font-semibold text-ink" />) on {formatShort(lean.cause.date)} takes almost all your cash.
+        {lean.moveCents > 0 && <> About <Money cents={lean.moveCents} whole className="font-semibold text-ink" /> more would bring back limits at your usual pace.</>}
+      </p>
+      {lean.moveCents > 0 && lean.from && !done && (
+        <button type="button" disabled={busy} onClick={move} className="mt-2 rounded-full border border-warn/40 px-3 py-1 text-xs font-semibold text-ink transition hover:bg-warn/10">
+          Move <Money cents={lean.moveCents} whole /> from {lean.from.name} by {formatShort(lean.moveBy)}
+        </button>
+      )}
+      {done && <p className="mt-1.5 text-xs text-brand" aria-live="polite">{done}</p>}
+    </div>
   );
 }
 
@@ -348,7 +400,7 @@ function DayCard({
           <Money cents={sel.capCents} className="font-num text-2xl text-display" /> <span className="text-faint">{sel.date === today || sel.spentCents > 0 ? "left" : "to spend"}</span>
         </span>
       </p>
-      <ReasonRows reasons={sel.reasons} className="mt-2" compact />
+      <ReasonRows reasons={sel.reasons} className="mt-2" compact date={sel.date} />
       {items.length > 0 && (
         <ul className="mt-2 space-y-1">
           {items.map((it) => (

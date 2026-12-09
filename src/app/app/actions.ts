@@ -475,6 +475,17 @@ export async function snoozeInsight(id: string, days = 30): Promise<{ ok: boolea
   return { ok: !error };
 }
 
+/** "Not today" on a likely trip (groceries, a haircut): it moves to the next day; you can say it again then. */
+export async function laterTrip(category: string, date: string): Promise<{ ok: boolean }> {
+  const { supabase } = await session();
+  const cat = String(category).trim().slice(0, 80);
+  if (!cat || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return { ok: false };
+  const until = new Date(Date.parse(date) + 86_400_000).toISOString().slice(0, 10);
+  const { error } = await supabase.from("corrections").upsert({ kind: "preference", match_key: `trip_later:${cat}`, value: { until } }, { onConflict: "user_id,kind,match_key" });
+  revalidatePath("/app", "layout");
+  return { ok: !error };
+}
+
 /** "Noticed": was this useful? Kinds you like rank higher, ones you don't, lower (and it's a record to learn from). */
 export async function rateInsight(id: string, kind: string, useful: boolean, title: string): Promise<{ ok: boolean }> {
   const { supabase } = await session();

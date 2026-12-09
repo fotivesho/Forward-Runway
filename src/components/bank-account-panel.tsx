@@ -129,24 +129,21 @@ export function BankAccountPanel({
               <Money cents={since} />
             </Row>
             {next && (
-              <>
-                <Row label="Expected by closing" sub={`Usual card spending until ${formatShort(next.closingDate)}`}>
-                  ~<Money cents={usualCardSpendCents} whole />
-                  {saves && <span className="block text-[11px] font-semibold text-brand">~<Money cents={limitCardSpendCents!} whole /> at your limits</span>}
-                </Row>
-                <Row label="Estimated statement" sub={`Closes ${formatShort(next.closingDate)} · due ${formatShort(next.dueDate)}`}>
+              saves ? (
+                <>
+                  <Row label="Bill at your limits" sub={`What Day by day counts · closes ${formatShort(next.closingDate)}, due ${formatShort(next.dueDate)}`}>
+                    <span className="font-semibold text-brand">~<Money cents={next.balanceCents + limitCardSpendCents!} whole /></span>
+                    <Info label="At your limits">What&apos;s on the card now and scheduled, plus each day&apos;s limit (the one on Today and in Day by day) times the share of your everyday spending that usually goes on this card, until the statement closes. Day by day takes this from cash on the due date.</Info>
+                  </Row>
+                  <Row label="At your usual pace" sub={`If you keep spending like recent weeks · ${"$"}${Math.round((usualCardSpendCents - limitCardSpendCents!) / 100).toLocaleString("en-US")} more`}>
+                    ~<Money cents={next.balanceCents + usualCardSpendCents} whole />
+                  </Row>
+                </>
+              ) : (
+                <Row label="Estimated statement" sub={`Usual card spending until it closes ${formatShort(next.closingDate)} · due ${formatShort(next.dueDate)}`}>
                   ~<Money cents={next.balanceCents + usualCardSpendCents} whole />
                 </Row>
-                {saves && (
-                  <div className="mt-1 flex items-center justify-between gap-2 rounded-lg bg-brand/[0.08] px-2.5 py-1.5 text-xs">
-                    <span className="flex items-center text-muted">
-                      Stick to your limits
-                      <Info label="At your limits">Each day&apos;s limit (the one on Today and in Day by day), times the share of your everyday spending that usually goes on this card, until the statement closes. The estimate above stays at your usual pace: it&apos;s what the bill will likely be, and what the max and the forecast use.</Info>
-                    </span>
-                    <span className="tabular"><span className="font-semibold text-brand">~<Money cents={next.balanceCents + limitCardSpendCents!} whole /></span> <span className="text-faint">· <Money cents={usualCardSpendCents - limitCardSpendCents!} whole /> less</span></span>
-                  </div>
-                )}
-              </>
+              )
             )}
           </dl>
         </section>

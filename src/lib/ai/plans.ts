@@ -6,7 +6,7 @@
 import { addDays, type ISODate } from "../dates";
 import type { Snapshot } from "../data/snapshot";
 import type { EventView } from "../view/dashboard";
-import { normalizeTitle } from "../calendar/estimate";
+import { homeCooked, normalizeTitle } from "../calendar/estimate";
 import { cleanName } from "../view/recurring";
 
 /** Words that only say what kind of plan it is; anything else in a title is something to price. */
@@ -31,7 +31,7 @@ export function plansToPrice(views: EventView[], today: ISODate, tried: Set<stri
   return views.filter((v) => {
     const t = v.event.title.trim();
     const key = normalizeTitle(t);
-    if (v.duplicate || v.event.date < today || v.event.capCents != null || v.event.estimateConfirmed || seen.has(key) || tried.has(key)) return false;
+    if (v.duplicate || homeCooked(t) || v.event.date < today || v.event.capCents != null || v.event.estimateConfirmed || seen.has(key) || tried.has(key)) return false;
     const s = v.estimate.source;
     const open = v.estimate.needsInput || ((s === "typical" || s === "your_history") && !v.estimate.fromPlace && namesSomething(t));
     if (open) seen.add(key);
