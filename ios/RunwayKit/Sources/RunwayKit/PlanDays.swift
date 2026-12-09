@@ -81,6 +81,26 @@ public struct PlanDays: Codable, Sendable, Hashable {
     public var from: From?
     /// The short list: two weeks, plus the lowest day when it's further out.
     public var short: [Day]
+    /// A card bill not yet closed, at your limits: what's on it now and scheduled (the forecast item), plus
+    /// the everyday spending and plans that go on it before it closes. By forecast item id.
+    public var cardAtLimits: [String: CardBill] = [:]
+
+    public struct CardBill: Codable, Sendable, Hashable {
+        public var onCard: Cents
+        public var toCome: Cents
+    }
+
+    /// What goes on a card's bill (due that day) at your limits: everyday spending and plans before it closes.
+    static func toCome(_ cash: EverydayCash.Result, _ accountId: String, _ dueDate: Day) -> Cents {
+        let k = EverydayCash.key(accountId, dueDate)
+        return ForecastEngine.jsRound((cash.onStatement[k] ?? 0) + (cash.plansOnStatement[k] ?? 0))
+    }
+
+    /// plan-days.ts cardBillToCome: one card's bill at your limits, on top of what's on it now and scheduled.
+    public static func cardBillToCome(_ input: EngineInput, _ f: Forecast, limits m: DayLimits, accountId: String, dueDate: Day) -> Cents {
+        func baseOn(_ d: Day) -> Cents { m.plan.days.first { $0.date == d }?.baseCents ?? m.baselineByDay[d.iso] ?? 0 }
+        return toCome(EverydayCash.compute(input, f, perDay: baseOn), accountId, dueDate)
+    }
 
     public static func of(_ input: EngineInput, _ f: Forecast, real: [Cents], limits m: DayLimits, plans: [DayPlan] = []) -> PlanDays {
         let today = input.today
@@ -150,8 +170,17 @@ public struct PlanDays: Codable, Sendable, Hashable {
         // The short list always shows the lowest day, even when it's further out.
         let lowIdx = f.days.firstIndex { $0.date == low.0 } ?? -1
         let short = (lowIdx >= 14 ? Array(f.days.prefix(13)) + [f.days[lowIdx]] : Array(f.days.prefix(14))).map(\.date)
+        var cardAtLimits: [String: CardBill] = [:]
+        let items = f.days.flatMap(\.items)
+        for c in f.cards {
+            for st in c.statements {
+                let more = toCome(cash, c.accountId, st.dueDate)
+                let id = "card:\(c.accountId):\(st.closingDate.iso)"
+                if let item = items.first(where: { $0.id == id }), more > 0 { cardAtLimits[id] = CardBill(onCard: -item.cashEffectCents, toCome: more) }
+            }
+        }
         return PlanDays(rows: rows, limitsLow: Low(date: low.0, cents: Int(low.1)), need: need, firstUnder: firstUnder, moveBy: moveBy,
-                        from: fromAcct.map { From(id: $0.id, name: $0.name) }, short: short)
+                        from: fromAcct.map { From(id: $0.id, name: $0.name) }, short: short, cardAtLimits: cardAtLimits)
     }
 }
 

@@ -491,10 +491,11 @@ function leanWhy(s: Snapshot, today: ISODate, f: ReturnType<typeof buildForecast
   return {
     until,
     shortCents,
-    cause: big ? { label: big.label, cents: -big.cashEffectCents, date: big.date } : null,
+    // Only a payment worth naming (a $12 lunch on a tight day isn't the reason).
+    cause: big && -big.cashEffectCents >= 5_000 ? { label: big.label, cents: -big.cashEffectCents, date: big.date } : null,
     moveCents,
     from: from ? { id: from.id, name: from.name } : null,
-    moveBy: big && big.date > today ? addDays(big.date, -1) : today,
+    moveBy: big && -big.cashEffectCents >= 5_000 && big.date > today ? addDays(big.date, -1) : today,
   };
 }
 

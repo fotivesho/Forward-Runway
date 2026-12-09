@@ -35,7 +35,7 @@ import { categoryRows, periodFrac } from "../view/category-history";
 import { shortfallWays } from "../view/shortfall";
 import { buildDashboard, capDays, pickQuestion } from "../view/dashboard";
 import { DEMO_SOMEDAY, somedayFits, somedaySorted } from "../view/someday";
-import { dayShape, leanDays } from "../view/day-shape";
+import { dayShape, dueTrips, leanDays } from "../view/day-shape";
 import { limitLogs, streakOf, weekRecapOf } from "../view/streak";
 import { noticed } from "../view/noticed";
 import { cashFlow, monthBuckets, payPeriodBuckets } from "../view/spend";
@@ -528,16 +528,24 @@ describe("iOS golden fixtures", () => {
       { today: "2027-07-02", low: false },
       { today: "2026-12-05", low: true },
       { today: "2027-02-26", low: true },
-    ].map(({ today, low }) => {
+      // "Not today" on the first likely trip: it moves two days on.
+      { today: "2026-12-05", low: true, later: true },
+      { today: "2026-12-20", low: false, later: true },
+    ].map(({ today, low, later }) => {
       const demo = demoSnapshot(today, `${today}T15:00:00.000Z`);
       const plain: Snapshot = { ...demo, calendarEvents: [], calendarSources: [], corrections: [], categorySettings: [] };
-      const snap = low ? lowCash(plain) : plain;
+      const trip = later ? dueTrips(plain, today, addDays(today, 30))[0] : undefined;
+      const moved: Record<string, string> = trip ? { [trip.category]: addDays(trip.date, 2) } : {};
+      const withLater: Snapshot = { ...plain, corrections: Object.entries(moved).map(([cat, until], k) => ({ id: `00000000-0000-4000-e000-${String(k).padStart(12, "0")}`, kind: "preference" as const, matchKey: `trip_later:${cat}`, value: { until }, updatedAt: `${today}T15:00:00.000Z` })) };
+      const snap = low ? lowCash(withLater) : withLater;
       const input = JSON.parse(JSON.stringify({ ...toEngineInput(snap, today), plans: undefined, everydayPay: undefined })) as EngineInput;
       const m = buildDashboard(snap, today, 30, new Date(`${today}T15:00:00.000Z`));
       const until = m.forecast90.endDate;
       return {
-        name: `${today}${low ? " low" : ""}`,
+        name: `${today}${low ? " low" : ""}${later ? " later" : ""}`,
         input: { ...input, accounts: input.accounts.map(({ balanceUpdatedAt: _, ...a }) => a) },
+        later: moved,
+        leanWhy: m.lean,
         shape: dayShape(snap, today, until),
         lean: leanDays(snap, today, until),
         days: m.plan.days,
@@ -648,6 +656,7 @@ describe("iOS golden fixtures", () => {
       { matchKey: "wine bar", ai: true, estimateCents: 14_000, category: "Dining", basis: "Grand Vin is a wine bar: about $70 a person, 2 people" },
       { matchKey: "yoga retreat", ai: true, notSpending: true },
       { matchKey: "board meeting", notSpending: true },
+      { matchKey: "dinner two chicken broccoli rice", ai: true, estimateCents: 1_000, category: "Groceries" },
     ];
     const averages = categoryAverages(snap, today);
     const reads = titles.map(([title, fb]) => {
@@ -660,7 +669,7 @@ describe("iOS golden fixtures", () => {
       };
     });
     const pairs = [["Dinner with Sam", "dinner sam 7pm"], ["Brunch with Sam", "Dinner with Sam"], ["Wine bar with Jo", "wine bar"], ["Q3 board meeting", "board meeting"], ["", "x"]].map(([a, b]) => ({ a, b, s: similarity(a!, b!) }));
-    const extra = ["Grand Vin wine bar", "Yoga retreat", "Board meeting", "Pottery workshop!"].map((title) => ({ title, simple: estimateEventCost(title, corrections, averages) }));
+    const extra = ["Grand Vin wine bar", "Yoga retreat", "Board meeting", "Pottery workshop!", "Dinner for two: chicken, broccoli & rice", "Cook dinner", "Meal prep Sunday", "Steak dinner at Keens", "Sushi delivery", "Chicken fried rice: Foti dinner + Jordyn portion", "Salmon and rice at home", "Tacos @ Los Mariscos"].map((title) => ({ title, simple: estimateEventCost(title, corrections, averages) }));
     // Duplicates: same day, similar title, a day apart on two calendars, and a pair you said are different.
     const dupInput = [
       { id: "a", title: "Dinner with Sam", date: "2026-12-10", sourceId: "p" },

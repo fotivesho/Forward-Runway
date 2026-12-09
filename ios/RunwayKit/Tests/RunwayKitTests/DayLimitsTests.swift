@@ -6,7 +6,9 @@ import Testing
 struct DayLimitsTests {
     struct Case: Decodable {
         let name: String
-        let input: EngineInput
+        var input: EngineInput
+        let later: [String: Day]
+        let leanWhy: DayLimits.LeanWhy?
         let shape: DayShapeResult?
         let lean: [String: LeanDay]
         let days: [DayCap]
@@ -19,8 +21,9 @@ struct DayLimitsTests {
     @Test("Daily limits match the website")
     func limits() throws {
         let cases = try Fixtures.load([Case].self, "day-limits")
-        #expect(cases.count == 6)
-        for c in cases {
+        #expect(cases.count == 8)
+        for var c in cases {
+            c.input.tripLater = c.later
             let until = ForecastEngine.build(c.input, horizonDays: 90).endDate
             let shape = DayShape.dayShape(c.input, today: c.input.today, until: until)
             #expect(shape?.reasons == c.shape?.reasons, "\(c.name) reasons")
@@ -37,6 +40,7 @@ struct DayLimitsTests {
             #expect(mine.baselineByDay == c.baselineByDay, "\(c.name) baseline")
             #expect(mine.leanDates == Set(c.leanDates), "\(c.name) lean dates")
             #expect(mine.leanReasons == c.leanReasons, "\(c.name) lean reasons")
+            #expect(mine.lean == c.leanWhy, "\(c.name) why lean")
         }
     }
 }

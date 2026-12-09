@@ -30,6 +30,7 @@ struct PlanDaysTests {
             #expect(mine.need == c.expected.need && mine.firstUnder == c.expected.firstUnder && mine.moveBy == c.expected.moveBy, "\(c.name) move")
             #expect(mine.from == c.expected.from, "\(c.name) from")
             #expect(mine.short == c.expected.short, "\(c.name) short")
+            #expect(mine.cardAtLimits == c.expected.cardAtLimits, "\(c.name) card bills at your limits")
             #expect(mine.rows.count == c.expected.rows.count, "\(c.name) rows")
             for (a, b) in zip(mine.rows, c.expected.rows) { #expect(a == b, "\(c.name) \(b.date.iso)") }
             for w in c.weekdays {

@@ -352,6 +352,9 @@ public struct EngineInput: Codable, Sendable, Hashable {
     public var everydayPay: String?
     /// Calendar plans ahead with their cost, and the card they're going on (if any).
     public var plans: [PlanCost]?
+    /// "Not today" on a likely trip: category → the day it starts again (the web keeps these as
+    /// corrections "trip_later:<category>"; the phone keeps them with its own settings).
+    public var tripLater: [String: Day]?
 
     public struct PlanCost: Codable, Sendable, Hashable {
         public var date: Day

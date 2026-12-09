@@ -263,13 +263,31 @@ public enum EventCost {
         ("\\b(vet|grooming)\\b", "Pets", 9_000),
     ]
 
+    public static let homeCookedBasis = "Cooking at home: your groceries already count it"
+    static let cook = "\\b(cook|cooking|cooked|home ?cooked|homemade|home made|meal ?prep|leftovers|make dinner|making dinner|dinner at home|lunch at home|eat in|eating in|recipe)\\b"
+    static let meal = "\\b(dinner|lunch|breakfast|brunch|supper|meal)\\b"
+    static let food = "\\b(chicken|broccoli|rice|pasta|salmon|steak|beef|pork|tofu|eggs?|potato(es)?|veggies|vegetables|salad|beans|quinoa|shrimp|soup|noodles|tacos|curry|stir ?fry|chili|lentils|spinach|fish|turkey|burgers?)\\b"
+
+    /// estimate.ts homeCooked: says so ("cook dinner", "homemade pizza", "meal prep"), or a meal named by
+    /// what's in it ("Dinner for two: chicken, broccoli & rice") with no place to go ("at Carbone", "@ Nobu").
+    public static func homeCooked(_ title: String) -> Bool {
+        let t = title.lowercased()
+        if RX.test("\\b(restaurant|takeout|take out|delivery|order in|doordash|uber ?eats|grubhub|seamless)\\b", t) { return false }
+        if RX.test(cook, t) { return true }
+        if RX.test("(\\bat\\s+[a-z]|@)", t) && !RX.test("\\bat home\\b", t) { return false }
+        let foods = Set(RX.re(food).matches(in: t, range: NSRange(t.startIndex..., in: t)).compactMap { Range($0.range, in: t).map { String(t[$0]) } })
+        return foods.count >= 2 || (foods.count >= 1 && RX.test(meal, t) && RX.test("[:,]", t))
+    }
+
     /// Your own correction for this title, one for a very similar title, your average for the matching
     /// kind of plan, then a typical amount. Unknown plans get $0 and ask.
     public static func estimate(_ title: String, corrections: [Correction], averages: [String: Cents] = [:]) -> CostEstimate {
         let key = normalizeTitle(title)
-        if let exact = corrections.first(where: { $0.matchKey == key }) {
-            return fromCorrection(exact, .yourCorrection, "Your earlier correction for this event")
-        }
+        let exact = corrections.first(where: { $0.matchKey == key })
+        if let exact, exact.ai != true { return fromCorrection(exact, .yourCorrection, "Your earlier correction for this event") }
+        // Cooking at home costs nothing extra: your usual groceries already count it (a smart guess doesn't override that).
+        if homeCooked(title) { return CostEstimate(cents: 0, source: .notSpending, category: nil, basis: homeCookedBasis, needsInput: false) }
+        if let exact { return fromCorrection(exact, .yourCorrection, "Your earlier correction for this event") }
         var best: (c: Correction, s: Double)?
         for c in corrections {
             let s = similarity(c.matchKey, key)

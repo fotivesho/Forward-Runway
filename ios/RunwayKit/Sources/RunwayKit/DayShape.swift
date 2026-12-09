@@ -34,6 +34,8 @@ public struct WeekdayHabit: Sendable, Hashable {
 
 public enum DayShape {
     static let routine: Set<String> = ["Groceries", "Transport", "Car", "Personal care", "Health", "Home", "Fitness", "Services"]
+    /// Needs under this much a day are grouped as "Small needs".
+    static let smallNeed = 1_000.0
     static let wd = ["Sundays", "Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays"]
 
     /// The upper middle value (day-shape.ts's own median).
@@ -66,6 +68,7 @@ public enum DayShape {
             days[t.date.iso] = (days[t.date.iso] ?? 0) + t.amountCents
             byCat[c] = days
         }
+        let later = (input.tripLater ?? [:]).filter { $0.value > today }
         var out: [DueTrip] = []
         for (category, days) in byCat.pairs {
             let dates = days.keys.sorted().compactMap { Day(iso: $0) }
@@ -79,8 +82,13 @@ public enum DayShape {
             let cents = Int(median(days.pairs.map { Double($0.1) }))
             let last = dates[dates.count - 1]
             var next = last.adding(days: every)
-            let overdue = next < today
+            var overdue = next < today
             if overdue { next = today }
+            // "Not today": you said it isn't happening until then, so it starts there instead.
+            if let wait = later[category], next < wait {
+                next = wait
+                overdue = false
+            }
             var d = next
             var first = true
             while d <= until {
@@ -170,13 +178,21 @@ public enum DayShape {
             let w = d.weekday
             var cents = 0.0
             var reasons: [String] = []
+            // Small needs (under $10 each) are one line, so a lean day isn't a list of $3 crumbs.
+            var small: [(cat: String, wd: Int, cents: Double, seen: Int)] = []
             for h in habits.filter({ $0.wd == w }).stableSorted(by: { $0.cents > $1.cents }) {
                 cents += h.cents
-                reasons.append("\(h.cat) \(usd(h.cents)) · usual for \(wd[w])")
+                if h.cents < smallNeed { small.append(h) } else { reasons.append("\(h.cat) \(usd(h.cents)) · usual for \(wd[w])") }
+            }
+            if small.count == 1 {
+                reasons.append("\(small[0].cat) \(usd(small[0].cents)) · usual for \(wd[w])")
+            } else if small.count > 1 {
+                let sum = small.reduce(0.0) { $0 + $1.cents }
+                reasons.append("Small needs \(usd(sum)) · " + small.map { "\($0.cat.lowercased()) \(usd($0.cents))" }.joined(separator: ", "))
             }
             for t in trips where t.date == d {
                 cents += Double(t.cents)
-                reasons.append("\(t.category) \(usd(Double(t.cents))) · due, usually every \(t.everyDays) days")
+                reasons.append("\(t.category) \(usd(Double(t.cents))) · likely, you go about every \(t.everyDays) days")
             }
             out[d.iso] = LeanDay(cents: ForecastEngine.jsRound(cents / 100) * 100,
                                  reasons: reasons.isEmpty ? ["Lean: needs only. Nothing routine today"] : ["Lean: needs only"] + reasons)
@@ -229,6 +245,53 @@ public struct DayLimits: Sendable {
     public var planned: [PlannedEvent] = []
     /// Each later pay period's free everyday money (after bills, savings and plans) and what that is per day.
     public var payPeriods: [PayPeriodFree] = []
+    /// When today is lean: until when, and why (dashboard.ts's lean).
+    public var lean: LeanWhy? = nil
+
+    /// dashboard.ts leanWhy: the biggest payment up to your tightest day, and about how much more cash
+    /// would let every day until then run at your usual pace with your cushion intact.
+    public struct LeanWhy: Codable, Sendable, Hashable {
+        public struct Cause: Codable, Sendable, Hashable {
+            public var label: String
+            public var cents: Cents
+            public var date: Day
+        }
+        public struct From: Codable, Sendable, Hashable {
+            public var id: String
+            public var name: String
+        }
+        public var until: Day
+        public var shortCents: Cents
+        /// The biggest payment before your tightest day (only one worth naming: $50 or more).
+        public var cause: Cause?
+        /// About how much more cash would bring back limits at your usual pace (0 when we can't tell).
+        public var moveCents: Cents
+        /// Where it could come from (never a protected goal's account), and by when.
+        public var from: From?
+        public var moveBy: Day
+
+        static func of(_ input: EngineInput, f: Forecast, shortCents: Cents, until: Day) -> LeanWhy {
+            let today = input.today
+            let days = f.days
+            var low = 0
+            for (i, d) in days.enumerated() where d.closingCents < days[low].closingCents { low = i }
+            let big = days.prefix(low + 1).flatMap { $0.items.filter { $0.cashEffectCents < 0 } }
+                .stableSorted { $0.cashEffectCents < $1.cashEffectCents }.first
+            let pace = Patterns.spendModel(input, today: today)?.perDayCents ?? 0
+            let slack = days[low].closingCents - f.floorCents
+            let moveCents = pace > 0 ? max(0, Int((Double(pace * (low + 1) - slack) / 5_000).rounded(.up)) * 5_000) : 0
+            let protectedIds = Set(input.goals.filter { $0.protected == true }.compactMap(\.accountId))
+            let from = input.accounts
+                .filter { $0.kind == .savings && $0.archived != true && !protectedIds.contains($0.id) && ($0.balanceCents ?? 0) > 0 }
+                .stableSorted { ($0.balanceCents ?? 0) > ($1.balanceCents ?? 0) }.first
+            // Only a payment worth naming (a $12 lunch on a tight day isn't the reason).
+            let named = big.flatMap { -$0.cashEffectCents >= 5_000 ? $0 : nil }
+            return LeanWhy(until: until, shortCents: shortCents,
+                           cause: named.map { Cause(label: $0.label, cents: -$0.cashEffectCents, date: $0.date) },
+                           moveCents: moveCents, from: from.map { From(id: $0.id, name: $0.name) },
+                           moveBy: named.map { $0.date > today ? $0.date.adding(days: -1) : today } ?? today)
+        }
+    }
 
     public struct PayPeriodFree: Codable, Sendable, Hashable {
         public var start: Day
@@ -360,8 +423,12 @@ public struct DayLimits: Sendable {
         if let first = plan.days.first { plan.todayCap = first }
         var leanReasons: [String: [String]] = [:]
         for d in leanDates { leanReasons[d.iso] = leanMap[d.iso]?.reasons ?? [] }
+        let lean = leanDates.contains(today)
+            ? LeanWhy.of(input, f: forecast90, shortCents: plan.allowance.shortfallCents,
+                         until: forecast90.days.first { $0.date > today && !leanDates.contains($0.date) }?.date ?? forecast90.endDate)
+            : nil
         return DayLimits(plan: plan, baselineByDay: baselineByDay, leanDates: leanDates, leanReasons: leanReasons, forecast90: forecast90,
-                         events: events, planned: planned, payPeriods: payPeriods)
+                         events: events, planned: planned, payPeriods: payPeriods, lean: lean)
     }
 }
 

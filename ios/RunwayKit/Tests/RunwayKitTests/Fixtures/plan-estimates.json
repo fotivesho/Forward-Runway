@@ -5597,6 +5597,86 @@
     "basis": "Your earlier correction for this event",
     "needsInput": false
    }
+  },
+  {
+   "title": "Dinner for two: chicken, broccoli & rice",
+   "simple": {
+    "cents": 0,
+    "source": "not_spending",
+    "category": null,
+    "basis": "Cooking at home: your groceries already count it",
+    "needsInput": false
+   }
+  },
+  {
+   "title": "Cook dinner",
+   "simple": {
+    "cents": 0,
+    "source": "not_spending",
+    "category": null,
+    "basis": "Cooking at home: your groceries already count it",
+    "needsInput": false
+   }
+  },
+  {
+   "title": "Meal prep Sunday",
+   "simple": {
+    "cents": 0,
+    "source": "not_spending",
+    "category": null,
+    "basis": "Cooking at home: your groceries already count it",
+    "needsInput": false
+   }
+  },
+  {
+   "title": "Steak dinner at Keens",
+   "simple": {
+    "cents": 3632,
+    "source": "your_history",
+    "category": "Dining",
+    "basis": "Your average dining spend",
+    "needsInput": false
+   }
+  },
+  {
+   "title": "Sushi delivery",
+   "simple": {
+    "cents": 0,
+    "source": "unknown",
+    "category": null,
+    "basis": "No basis for an estimate yet",
+    "needsInput": true
+   }
+  },
+  {
+   "title": "Chicken fried rice: Foti dinner + Jordyn portion",
+   "simple": {
+    "cents": 0,
+    "source": "not_spending",
+    "category": null,
+    "basis": "Cooking at home: your groceries already count it",
+    "needsInput": false
+   }
+  },
+  {
+   "title": "Salmon and rice at home",
+   "simple": {
+    "cents": 0,
+    "source": "not_spending",
+    "category": null,
+    "basis": "Cooking at home: your groceries already count it",
+    "needsInput": false
+   }
+  },
+  {
+   "title": "Tacos @ Los Mariscos",
+   "simple": {
+    "cents": 0,
+    "source": "unknown",
+    "category": null,
+    "basis": "No basis for an estimate yet",
+    "needsInput": true
+   }
   }
  ],
  "corrections": [
@@ -5638,6 +5718,12 @@
   {
    "matchKey": "board meeting",
    "notSpending": true
+  },
+  {
+   "matchKey": "dinner two chicken broccoli rice",
+   "ai": true,
+   "estimateCents": 1000,
+   "category": "Groceries"
   }
  ],
  "averages": {
