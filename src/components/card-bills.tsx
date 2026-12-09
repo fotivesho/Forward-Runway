@@ -5,6 +5,9 @@ import { ChevronDown } from "lucide-react";
 import { addDays, formatShort, type ISODate } from "@/lib/dates";
 import type { Snapshot } from "@/lib/data/snapshot";
 import { cardBills } from "@/lib/view/card-room";
+import { buildDashboard } from "@/lib/view/dashboard";
+import { cardBillToCome } from "@/lib/view/plan-days";
+import { toEngineInput } from "@/lib/data/snapshot";
 import { Glyph } from "@/components/icon";
 import { Money } from "./privacy";
 
@@ -17,6 +20,21 @@ const STRIPES = (c: string) => `repeating-linear-gradient(135deg, ${c} 0 4px, co
 export function CardBills({ snapshot, today, accountId }: { snapshot: Snapshot; today: ISODate; accountId: string }) {
   const card = snapshot.accounts.find((a) => a.id === accountId);
   const data = useMemo(() => cardBills(snapshot, today, accountId), [snapshot, today, accountId]);
+  // Each bill that hasn't closed, at your limits: what Day by day takes from cash on its due date.
+  const atLimits = useMemo(() => {
+    const out = new Map<string, number>();
+    if (!data.some((r) => r.projected)) return out;
+    const dash = buildDashboard(snapshot, today, 30);
+    const input = toEngineInput(snapshot, today);
+    const stmts = dash.forecast90.cards.find((c) => c.accountId === accountId)?.statements ?? [];
+    for (const r of data) {
+      const st = stmts.find((x) => x.dueDate === r.due);
+      if (!r.projected || !st) continue;
+      const more = cardBillToCome(input, dash.forecast90, dash, accountId, r.due);
+      if (more > 0) out.set(r.due, st.balanceCents + more);
+    }
+    return out;
+  }, [data, snapshot, today, accountId]);
   const [open, setOpen] = useState<string | null>(null);
   if (!card || data.length === 0) return null;
   const payFrom = snapshot.accounts.find((a) => a.id === card.paymentAccountId)?.name ?? "checking";
@@ -72,6 +90,12 @@ export function CardBills({ snapshot, today, accountId }: { snapshot: Snapshot; 
                       <Line label={r.onCard > 0 ? "On the card now" : "On it so far"} cents={r.onCard} />
                       <Line label={`Your usual card spending and bills, ${r.onCard > 0 || !r.from ? "to" : `${formatShort(r.from)} –`} ${r.closes ? formatShort(r.closes) : "the close"}`} cents={r.billCents - r.onCard} sign />
                       <Line label="Expected bill" cents={r.billCents} total />
+                      {atLimits.has(r.due) && atLimits.get(r.due)! < r.billCents - 1_000 && (
+                        <p className="flex items-center justify-between gap-2 rounded-lg bg-brand/[0.08] px-2.5 py-1.5 text-xs">
+                          <span className="text-muted">At your limits · what Day by day counts</span>
+                          <span className="font-semibold tabular text-brand">~<Money cents={atLimits.get(r.due)!} whole /></span>
+                        </p>
+                      )}
                     </>
                   ) : (
                     <Line label="This bill" cents={r.billCents} total />

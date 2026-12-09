@@ -348,3 +348,26 @@ enum PlanStore {
         }
     }
 }
+
+/// "Not today" on a likely trip (groceries, a haircut): category → the day it starts again. The website keeps
+/// these as corrections "trip_later:<category>"; the phone keeps them here, and every forecast reads them.
+enum TripLaterStore {
+    static let key = "tripLater"
+
+    nonisolated static func decode(_ data: Data) -> [String: Day] {
+        let raw = (try? JSONDecoder().decode([String: String].self, from: data)) ?? [:]
+        return raw.compactMapValues { Day(iso: $0) }
+    }
+
+    static func load(_ defaults: UserDefaults = .standard) -> [String: Day] {
+        decode(defaults.data(forKey: key) ?? Data())
+    }
+
+    /// actions.ts laterTrip: it moves to the day after; you can say it again then. Ones already past are dropped.
+    static func later(_ category: String, on date: Day, today: Day, _ defaults: UserDefaults = .standard) {
+        var all = load(defaults).filter { $0.value > today }
+        all[category] = date.adding(days: 1)
+        let raw = all.mapValues(\.iso)
+        defaults.set((try? JSONEncoder().encode(raw)) ?? Data(), forKey: key)
+    }
+}

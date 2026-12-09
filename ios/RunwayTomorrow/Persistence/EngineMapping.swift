@@ -15,7 +15,7 @@ enum EngineMapping {
         settings: SettingsRecord?,
         plans: [CalendarEvent] = []
     ) -> EngineInput {
-        let input = EngineInput(
+        var input = EngineInput(
             today: today,
             accounts: accounts.sorted { $0.sortOrder < $1.sortOrder }.compactMap(account),
             rules: rules.compactMap(rule),
@@ -31,6 +31,9 @@ enum EngineMapping {
                 autoPayStatements: settings?.autoPayStatements ?? true
             )
         )
+        // "Not today" on a likely trip, as the website's trip_later corrections.
+        let later = TripLaterStore.load().filter { $0.value > today }
+        if !later.isEmpty { input.tripLater = later }
         // Your plans count in the forecast, as on the website (toEngineInput's plans).
         return plans.isEmpty ? input : input.withPlans(plans)
     }

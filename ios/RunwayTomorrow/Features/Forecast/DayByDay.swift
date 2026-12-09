@@ -1,3 +1,4 @@
+import Foundation
 import SwiftData
 import SwiftUI
 import RunwayKit
@@ -115,7 +116,7 @@ struct DayByDayCard: View {
                     }
                     .lineLimit(1)
                     if let label = r.label {
-                        Text(label).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                        Text(label).font(.caption).foregroundStyle(.secondary).lineLimit(2)
                     }
                 }
                 Spacer(minLength: 4)
@@ -224,14 +225,7 @@ struct DayByDayCard: View {
             }
             if let l = r.limit {
                 let reasons = l.reasons.filter { !$0.hasPrefix("Usually") }
-                if !reasons.isEmpty {
-                    VStack(alignment: .leading, spacing: 4) {
-                        ForEach(reasons, id: \.self) { why in
-                            Label(why, systemImage: why.contains(" likely") ? "lightbulb" : why.hasPrefix("Lean") ? "leaf" : "circle.fill")
-                                .labelStyle(ReasonLabelStyle())
-                        }
-                    }
-                }
+                if !reasons.isEmpty { ReasonRows(reasons: reasons, date: r.date, today: today) }
             }
             if items.isEmpty && r.plans.isEmpty {
                 Text("Nothing scheduled. Just everyday life.").font(.caption).foregroundStyle(.secondary)
@@ -253,14 +247,24 @@ struct DayByDayCard: View {
             if !items.isEmpty {
                 VStack(spacing: 6) {
                     ForEach(items) { it in
+                        // A card bill that hasn't closed: at your limits, like the end of day.
+                        let card = days.cardAtLimits[it.id]
                         HStack(spacing: 10) {
                             Glyph(style: it.glyph, size: 26)
-                            Text(it.label).font(.subheadline).lineLimit(2)
+                            VStack(alignment: .leading, spacing: 1) {
+                                Text(it.label).font(.subheadline).lineLimit(2)
+                                if let card {
+                                    Text("\(Format.dollars(card.onCard)) on it now + ~\(Format.dollars(card.toCome)) at your limits until it closes")
+                                        .font(.caption2)
+                                        .foregroundStyle(.secondary)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                }
+                            }
                             Spacer(minLength: 6)
-                            Text(Format.signedDollars(it.cashEffectCents))
+                            Text(card.map { "~" + Format.signedDollars(-($0.onCard + $0.toCome)) } ?? Format.signedDollars(it.cashEffectCents))
                                 .font(.subheadline.weight(.semibold))
                                 .monospacedDigit()
-                                .foregroundStyle(it.cashEffectCents > 0 ? Theme.inflow : .primary)
+                                .foregroundStyle(it.cashEffectCents > 0 ? Theme.inflow : card != nil ? Theme.outflow : .primary)
                         }
                     }
                 }
@@ -297,6 +301,112 @@ struct DayByDayCard: View {
         let prev: Saved.Prev? = saved.flatMap { $0.date == today.iso ? $0.prev : Saved.Prev(date: $0.date, low: $0.low) }
         if let prev { slip = low - prev.low }
         lowMemory = (try? JSONEncoder().encode(Saved(date: today.iso, low: low, prev: prev))) ?? Data()
+    }
+}
+
+/// Why a day's limit is what it is (the website's ReasonRows): each line as a row with its category's
+/// symbol, a few words and the amount. A lean day says so once. A likely trip (groceries, a haircut) isn't
+/// a bill: "Not today" moves it to the next day.
+struct ReasonRows: View {
+    let reasons: [String]
+    /// The day: its likely trips get "Not today".
+    var date: Day?
+    var today: Day = Day.today()
+    var compact = false
+    @AppStorage(TripLaterStore.key) private var laterData = Data()
+
+    struct Row: Hashable {
+        var cat: String
+        var name: String
+        var note: String?
+        var cents: Cents?
+        var trip = false
+    }
+
+    private static func dollars(_ s: String) -> Cents { (Int(s.replacingOccurrences(of: ",", with: "")) ?? 0) * 100 }
+
+    /// reason-rows.tsx parse.
+    static func parse(_ r: String) -> [Row] {
+        if let m = RowRX.match("^Usually: (.+)$", r) {
+            return m[1]!.components(separatedBy: " · ").compactMap { x in
+                guard let k = RowRX.match("^(.+?) \\$([\\d,]+)$", x) else { return nil }
+                return Row(cat: k[1]!, name: k[1]!, note: "usually", cents: dollars(k[2]!))
+            }
+        }
+        if let m = RowRX.match("^(.+?) \\$([\\d,]+) · usual for (\\w+?)s$", r) { return [Row(cat: m[1]!, name: m[1]!, note: "usual \(m[3]!)", cents: dollars(m[2]!))] }
+        if let m = RowRX.match("^(.+?) \\$([\\d,]+) · (?:due, usually|likely, you go about) every (\\d+) days$", r) {
+            return [Row(cat: m[1]!, name: m[1]!, note: "likely · about every \(m[3]!) days", cents: dollars(m[2]!), trip: true)]
+        }
+        if let m = RowRX.match("^Small needs \\$([\\d,]+) · (.+)$", r) { return [Row(cat: "Groceries", name: "Small needs", note: m[2]!, cents: dollars(m[1]!))] }
+        if let m = RowRX.match("^(.+?) \\$([\\d,]+) · (.+)$", r) { return [Row(cat: m[1]!, name: m[1]!, note: m[3]!, cents: dollars(m[2]!))] }
+        if let m = RowRX.match("^(.+?) likely: last time was (\\d+) days ago, usually every (\\d+)$", r) {
+            return [Row(cat: m[1]!, name: "\(m[1]!) likely", note: "it's been \(m[2]!) days · usually every \(m[3]!)", trip: true)]
+        }
+        if let m = RowRX.match("^(.+?) likely \\(about every (\\d+) days\\)$", r) { return [Row(cat: m[1]!, name: "\(m[1]!) likely", note: "about every \(m[2]!) days", trip: true)] }
+        return []
+    }
+
+    var body: some View {
+        let lean = reasons.contains { $0.hasPrefix("Lean: needs only") }
+        let rest = reasons.filter { !$0.hasPrefix("Lean: needs only") }
+        let rows = rest.flatMap(Self.parse)
+        let loose = rest.filter { Self.parse($0).isEmpty }
+        VStack(alignment: .leading, spacing: 8) {
+            if lean {
+                HStack(spacing: 8) {
+                    Text("Lean day")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(Theme.warn)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 3)
+                        .background(Theme.warn.opacity(0.15), in: .capsule)
+                    Text(rows.isEmpty ? "needs only · nothing routine today" : "needs only")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            ForEach(rows, id: \.self) { x in
+                HStack(spacing: 10) {
+                    Glyph(style: CategoryStyle.of(x.cat) ?? CategoryStyle.of(kind: .expense, category: x.cat), size: 26)
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(x.name).font(.subheadline).foregroundStyle(.primary)
+                        if let note = x.note, !compact || x.name == "Small needs" {
+                            Text(note).font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                        }
+                    }
+                    Spacer(minLength: 6)
+                    if x.trip, let date {
+                        Button {
+                            withAnimation(.smooth) { TripLaterStore.later(x.cat, on: date, today: today) }
+                            laterData = UserDefaults.standard.data(forKey: TripLaterStore.key) ?? Data()
+                        } label: {
+                            Text("Not today")
+                                .font(.caption.weight(.semibold))
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 5)
+                                .glassEffect(.regular.interactive(), in: .capsule)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityHint("Moves \(x.cat.lowercased()) to the next day")
+                    }
+                    if let c = x.cents {
+                        Text(Format.dollars(c)).font(.subheadline.weight(.semibold)).monospacedDigit().foregroundStyle(.secondary)
+                    }
+                }
+            }
+            ForEach(loose, id: \.self) { r in
+                Label(r, systemImage: "circle.fill").labelStyle(ReasonLabelStyle())
+            }
+        }
+    }
+}
+
+/// JS-style regex matching for the reason rows (the same patterns as reason-rows.tsx).
+enum RowRX {
+    static func match(_ p: String, _ s: String) -> [String?]? {
+        guard let re = try? NSRegularExpression(pattern: p),
+              let m = re.firstMatch(in: s, range: NSRange(s.startIndex..., in: s)) else { return nil }
+        return (0..<m.numberOfRanges).map { i in Range(m.range(at: i), in: s).map { String(s[$0]) } }
     }
 }
 

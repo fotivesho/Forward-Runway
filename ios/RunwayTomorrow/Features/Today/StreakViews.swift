@@ -52,10 +52,27 @@ struct StreakRow: View {
                 }
             }
             if let r = picked {
-                Text("\(r.date.date().formatted(.dateTime.weekday(.wide))), \(r.date.short): spent \(Format.dollars(r.spentCents)) of \(Format.dollars(r.limitCents))")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .transition(.opacity)
+                let diff = abs(r.limitCents - r.spentCents)
+                HStack(spacing: 6) {
+                    Text("\(r.date.date().formatted(.dateTime.weekday(.abbreviated))) \(r.date.short)").fontWeight(.semibold).foregroundStyle(.primary)
+                    Text("·").foregroundStyle(.tertiary)
+                    Text("limit \(Text(Format.dollars(r.limitCents)).fontWeight(.semibold).foregroundStyle(.primary))")
+                    Text("·").foregroundStyle(.tertiary)
+                    Text("spent \(Text(Format.dollars(r.spentCents)).fontWeight(.semibold).foregroundStyle(.primary))")
+                    Text("·").foregroundStyle(.tertiary)
+                    Text(r.under ? "\(Format.dollars(diff)) under\(r.lean ? " · lean day kept" : "")" : "\(Format.dollars(diff)) over")
+                        .fontWeight(.semibold)
+                        .foregroundStyle(r.under ? (r.lean ? Theme.warn : Theme.brand) : Theme.outflow)
+                }
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Theme.surface, in: .rect(cornerRadius: 12, style: .continuous))
+                .transition(.opacity)
             }
         }
         .accessibilityElement(children: .contain)

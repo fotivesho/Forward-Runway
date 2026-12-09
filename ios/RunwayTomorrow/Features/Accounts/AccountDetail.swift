@@ -21,6 +21,8 @@ struct AccountDetail: View {
 
     @State private var today = Day.today()
     @State private var bills: [CardBill] = []
+    /// Each bill that hasn't closed, at your limits (due date → bill): what Day by day takes from cash then.
+    @State private var atLimits: [Day: Cents] = [:]
     @State private var openBill: Day?
     @State private var newBalance: Decimal = 0
     @State private var balanceSaved = false
@@ -78,7 +80,22 @@ struct AccountDetail: View {
             .task(id: engineInput) {
                 guard kind == .creditCard else { return }
                 let input = engineInput
-                withAnimation(.snappy) { bills = CardBill.all(input, accountId: account.id) }
+                let all = CardBill.all(input, accountId: account.id)
+                // As the website's card bills: the dashboard's limits, then each open bill at those limits.
+                var limits: [Day: Cents] = [:]
+                if all.contains(where: { $0.room.projected }) {
+                    let m = PlanStore.limits(input, PlanStore.decode(plansData))
+                    let stmts = m.forecast90.cards.first { $0.accountId == account.id }?.statements ?? []
+                    for b in all where b.room.projected {
+                        guard let st = stmts.first(where: { $0.dueDate == b.room.due }) else { continue }
+                        let more = PlanDays.cardBillToCome(input, m.forecast90, limits: m, accountId: account.id, dueDate: b.room.due)
+                        if more > 0 { limits[b.room.due] = st.balanceCents + more }
+                    }
+                }
+                withAnimation(.snappy) {
+                    bills = all
+                    atLimits = limits
+                }
             }
             .onAppear { newBalance = Decimal(cents: account.balanceCents ?? 0) }
         }
@@ -191,7 +208,7 @@ struct AccountDetail: View {
                     .padding(.top, 14)
                 ForEach(bills) { bill in
                     Divider().overlay(Theme.hairline).padding(.top, 14)
-                    CardBillRow(bill: bill, open: openBill == bill.id) {
+                    CardBillRow(bill: bill, open: openBill == bill.id, atLimits: atLimits[bill.id]) {
                         withAnimation(.snappy) { openBill = openBill == bill.id ? nil : bill.id }
                     }
                     .padding(.horizontal, 16)
@@ -344,6 +361,8 @@ struct AccountDetail: View {
 private struct CardBillRow: View {
     let bill: CardBill
     let open: Bool
+    /// The bill at your limits (what Day by day counts), when it's open and lower than your usual pace.
+    var atLimits: Cents?
     let toggle: () -> Void
 
     private var r: CardRoomResult { bill.room }
@@ -438,6 +457,17 @@ private struct CardBillRow: View {
                 let span = bill.onCard > 0 || bill.from == nil ? "to" : "\(Format.shortDate(bill.from!)) –"
                 SumLine(label: "Your usual card spending and bills, \(span) \(bill.closes.map(Format.shortDate) ?? "the close")", cents: r.billCents - bill.onCard, sign: true)
                 SumLine(label: "Expected bill", cents: r.billCents, total: true)
+                if let at = atLimits, at < r.billCents - 1_000 {
+                    HStack {
+                        Text("At your limits · what Day by day counts").foregroundStyle(.secondary)
+                        Spacer(minLength: 8)
+                        Text("~" + Format.dollars(at)).fontWeight(.semibold).monospacedDigit().foregroundStyle(Theme.brand)
+                    }
+                    .font(.caption)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
+                    .background(Theme.brand.opacity(0.08), in: .rect(cornerRadius: 10, style: .continuous))
+                }
             } else {
                 SumLine(label: "This bill", cents: r.billCents, total: true)
             }

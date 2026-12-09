@@ -380,6 +380,10 @@ private struct PlanDetail: View {
                 actionTile("Change", "slider.horizontal.3", Theme.brand)
             }
             Button { moving.toggle() } label: { actionTile("Move", "calendar", Theme.info) }
+            if view.plannedCents > 0 {
+                // "Costs nothing" (cooking at home, a free event): $0, remembered for similar plans.
+                Button { _ = PlanStore.bulk([event.id], .notSpending) } label: { actionTile("No cost", "house.fill", CategoryStyle.groceries.tint) }
+            }
             if event.decision != .skip {
                 Button { PlanStore.skip(event.id) } label: { actionTile("Skip", "forward.end.fill", Theme.warn) }
             }

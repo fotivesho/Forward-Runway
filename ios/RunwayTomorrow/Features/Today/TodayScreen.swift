@@ -23,6 +23,9 @@ struct TodayScreen: View {
     @State private var plans: [EventView] = []
     /// This pay period's days, then later days as estimates (the website's day-by-day strip).
     @State private var capDays: [DayLimits.CapDay] = []
+    @State private var lean: DayLimits.LeanWhy?
+    /// "Not today" on a likely trip: changing it re-reads the forecast.
+    @AppStorage(TripLaterStore.key) private var tripLaterData = Data()
     @State private var openPlan: EventView?
     @State private var addingPlan = false
     @State private var forecast: Forecast?
@@ -66,7 +69,8 @@ struct TodayScreen: View {
     private var run: Streaks.Streak { Streaks.streak(engineInput, logs: logs) }
 
     private var engineInput: EngineInput {
-        EngineMapping.input(today: today, accounts: accounts, rules: rules, transactions: transactions,
+        _ = tripLaterData // re-read when "Not today" moves a trip
+        return EngineMapping.input(today: today, accounts: accounts, rules: rules, transactions: transactions,
                             statements: statements, goals: goals, overrides: overrides, transfers: transfers, settings: settingsRows.first, plans: PlanStore.decode(plansData).events)
     }
 
@@ -80,6 +84,9 @@ struct TodayScreen: View {
                     }
                     if let plan {
                         hero(plan)
+                        if let lean, lean.cause != nil, plan.allowance.status != .shortfall {
+                            LeanWhyCard(lean: lean, today: today)
+                        }
                         PeriodCard(plan: plan, today: today)
                         if today.weekday == 0 {
                             WeekRecapCard(week: Streaks.weekRecap(engineInput, logs: logs), today: today, win: recapWin)
@@ -160,6 +167,7 @@ struct TodayScreen: View {
             plan = limits.plan
             plans = limits.events.filter { $0.duplicate == nil }
             capDays = limits.capDays()
+            lean = limits.lean
         }
         if let plan { logToday(plan) }
     }
@@ -231,6 +239,7 @@ struct TodayScreen: View {
         if a.status == .shortfall, let date = a.shortfallDate {
             return "\(Format.dollars(a.shortfallCents)) short on \(date.short)"
         }
+        if let lean { return "today · running lean until \(lean.until.short)" }
         var text = "\(Format.dollars(plan.poolCents)) left to \(a.current.end.short)"
         if let next = a.periods.dropFirst().first(where: \.startsWithIncome) {
             text += " · payday in \(today.days(until: next.start))d"
@@ -457,10 +466,8 @@ private struct DayCard: View {
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
-            ForEach(cap.reasons ?? [], id: \.self) { r in
-                Label { Text(r) } icon: { Image(systemName: "info.circle").foregroundStyle(Theme.brand) }
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
+            if let reasons = cap.reasons, !reasons.isEmpty {
+                ReasonRows(reasons: reasons, date: cap.date, today: today, compact: true)
             }
             if !plans.isEmpty {
                 VStack(spacing: 8) {
@@ -498,5 +505,61 @@ private struct DayCard: View {
         .padding(16)
         .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
         .animation(.snappy, value: cap.date)
+    }
+}
+
+/// Why it's lean, in one line (the website's LeanWhy): the payment that takes the room, and how much more
+/// cash would bring back limits at your usual pace. One tap plans that move from savings into checking.
+private struct LeanWhyCard: View {
+    let lean: DayLimits.LeanWhy
+    let today: Day
+    @Environment(\.modelContext) private var context
+    @Query(sort: \AccountRecord.sortOrder) private var accounts: [AccountRecord]
+    @State private var done: String?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .top, spacing: 12) {
+                Glyph(style: GlyphStyle(symbol: "leaf.fill", tint: Theme.warn), size: 30)
+                if let cause = lean.cause {
+                    Text("\(Text("Why lean: ").fontWeight(.semibold).foregroundStyle(.primary))\(cause.label) (\(Text(Format.dollars(cause.cents)).fontWeight(.semibold).foregroundStyle(.primary))) on \(cause.date.short) takes almost all your cash.\(lean.moveCents > 0 ? " About \(Format.dollars(lean.moveCents)) more would bring back limits at your usual pace." : "")")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            if let done {
+                Label(done, systemImage: "checkmark.circle.fill")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(Theme.brand)
+            } else if lean.moveCents > 0, let from = lean.from {
+                Button(action: move) {
+                    Text("Move \(Format.dollars(lean.moveCents)) from \(from.name) by \(lean.moveBy.short)")
+                        .font(.footnote.weight(.semibold))
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 8)
+                        .glassEffect(.regular.tint(Theme.warn.opacity(0.18)).interactive(), in: .capsule)
+                }
+                .buttonStyle(.plain)
+                .padding(.leading, 42)
+            }
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.warn.opacity(0.08), in: .rect(cornerRadius: 20, style: .continuous))
+    }
+
+    /// As the website's coverShortfall: a planned move from that savings account to checking, in your forecast.
+    private func move() {
+        guard let from = lean.from else { return }
+        let live = accounts.filter { !$0.archived }
+        guard let to = live.first(where: { $0.isSpendable && $0.kindRaw == "checking" }) ?? live.first(where: { $0.isSpendable && $0.kindRaw != "savings" }) else {
+            done = "Couldn't find checking"
+            return
+        }
+        let date = lean.moveBy >= today ? lean.moveBy : today
+        context.insert(TransferRecord(dateISO: date.iso, fromAccountId: from.id, toAccountId: to.id, amountCents: lean.moveCents, note: "Cover the shortfall"))
+        try? context.save()
+        withAnimation(.smooth) { done = "Planned for \(date.short). It's in your forecast now." }
     }
 }
