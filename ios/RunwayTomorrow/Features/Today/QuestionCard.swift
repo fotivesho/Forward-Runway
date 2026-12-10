@@ -66,6 +66,9 @@ struct QuestionCard: View {
             }
         }
         .sheet(item: $editingAccount) { AccountEditor(account: $0) }
+        .onAppear {
+            if question.kind == .balance, amount == 0, let cents = account?.balanceCents { amount = Decimal(cents: cents) }
+        }
         .sheet(isPresented: $addingAccount) { AccountEditor(account: nil) }
     }
 
@@ -75,6 +78,14 @@ struct QuestionCard: View {
             if let account {
                 VStack(spacing: 12) {
                     AmountField(caption: account.kindRaw == AccountKind.creditCard.rawValue ? "Amount owed" : "Current balance", amount: $amount, tint: Theme.display)
+                    // The last balance you saved, ready to confirm or change (an empty box read like "$0").
+                    if account.balanceCents != nil, let iso = account.balanceAsOfISO, let saved = Day(iso: iso) {
+                        Text("Last saved \(saved.short). Still right? Just save. Otherwise type what it says now.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
+                            .frame(maxWidth: .infinity)
+                    }
                     DatePicker("As of (start of day)", selection: $asOf, in: ...Date(), displayedComponents: .date)
                         .font(.subheadline)
                     Button { saveBalance(account) } label: {

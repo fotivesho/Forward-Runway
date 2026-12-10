@@ -8,6 +8,7 @@ import { useContext, useEffect, useMemo, useRef, useState, useTransition } from 
 import { useRouter } from "next/navigation";
 import { applyPlanOption, bulkPlans, correctEvent, deleteEvent, saveRule, saveTransaction, setEventDuplicate, updateBalance } from "@/app/app/actions";
 import { addDays, formatShort, type ISODate } from "@/lib/dates";
+import { centsToInput } from "@/lib/money";
 import { checkAffordability, previewOption, type Account } from "@/lib/engine";
 import { toEngineInput } from "@/lib/data/snapshot";
 import type { EventView, Question } from "@/lib/view/dashboard";
@@ -54,7 +55,14 @@ export function QuestionCard({ question, accounts, today }: { question: Question
         {question.kind === "balance" && account && (
           <ActionForm action={updateBalance} className="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end" aria-label={`Update ${account.name} balance`}>
             <input type="hidden" name="accountId" value={account.id} />
-            <MoneyField name="balance" label={account.kind === "credit_card" ? "Amount owed" : "Current balance"} required />
+            <MoneyField
+              name="balance"
+              label={account.kind === "credit_card" ? "Amount owed" : "Current balance"}
+              required
+              // The last balance you saved, ready to confirm or change (an empty box read like "$0").
+              defaultValue={account.balanceCents != null ? centsToInput(account.balanceCents) : undefined}
+              hint={account.balanceCents != null && account.balanceAsOf ? `Last saved ${formatShort(account.balanceAsOf)}. Still right? Just save. Otherwise type what it says now.` : undefined}
+            />
             <Field name="balanceAsOf" type="date" label="As of (start of day)" defaultValue={today} required />
             <Submit>Save</Submit>
           </ActionForm>
