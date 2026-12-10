@@ -9790,7 +9790,7 @@
      "title": "Flights to Mia's wedding",
      "location": null,
      "cancelled": false,
-     "estimateCents": 120000,
+     "estimateCents": 180000,
      "estimateSource": "user",
      "estimateConfirmed": true,
      "category": null,
@@ -10107,13 +10107,13 @@
      "id": "00000000-0000-4000-e000-000000000011",
      "category": null,
      "estimate": {
-      "cents": 120000,
+      "cents": 180000,
       "source": "your_correction",
       "category": null,
       "basis": "You set this amount",
       "needsInput": false
      },
-     "plannedCents": 120000,
+     "plannedCents": 180000,
      "duplicate": null,
      "sourceName": "Shared with Jordan"
     },
@@ -14267,7 +14267,7 @@
      "title": "Flights to Mia's wedding",
      "location": null,
      "cancelled": false,
-     "estimateCents": 120000,
+     "estimateCents": 180000,
      "estimateSource": "user",
      "estimateConfirmed": true,
      "category": null,
@@ -14932,13 +14932,13 @@
      "id": "00000000-0000-4000-e000-000000000011",
      "category": null,
      "estimate": {
-      "cents": 120000,
+      "cents": 180000,
       "source": "your_correction",
       "category": null,
       "basis": "You set this amount",
       "needsInput": false
      },
-     "plannedCents": 120000,
+     "plannedCents": 180000,
      "duplicate": null,
      "sourceName": "Shared with Jordan"
     },

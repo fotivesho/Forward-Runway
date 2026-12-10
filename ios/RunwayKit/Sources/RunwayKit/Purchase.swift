@@ -95,9 +95,9 @@ public enum Purchase {
 
     public static func plan(_ input: EngineInput, _ req: PurchaseRequest, horizonDays: Int = 90) -> PurchasePlan {
         let base = ForecastEngine.build(input, horizonDays: horizonDays)
-        let baseAllowance = Advisor.computeAllowance(base)
+        let baseAllowance = Advisor.computeAllowance(base, split: EverydayCash.paySplit(input))
         let withP = ForecastEngine.build(input, horizonDays: horizonDays, extraItems: [item(input, req)])
-        let withAllowance = Advisor.computeAllowance(withP)
+        let withAllowance = Advisor.computeAllowance(withP, split: EverydayCash.paySplit(input))
         let floor = input.settings.cashFloorCents
         let shortfall = max(0, floor - withP.lowest.cents)
         let baseShort = max(0, floor - base.lowest.cents)

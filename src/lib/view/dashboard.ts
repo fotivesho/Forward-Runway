@@ -5,7 +5,10 @@ import { addDays, diffDays, parts, startOfMonth, type ISODate } from "../dates";
 import { allocate, type Cents } from "../money";
 import {
   buildForecast,
+  computeAllowance,
+  everydayPaySplit,
   isCash,
+  type PaySplit,
   planDailySpending,
   ruleOccurrences,
   spendingByCategory,
@@ -453,7 +456,7 @@ export function buildDashboard(s: Snapshot, today: ISODate, horizon: number, now
     nextPayday,
     // Plans from the last ten days with a charge we think was theirs, waiting for a yes or no.
     // Lean mode: from today until the first day that isn't short.
-    lean: leanDates.has(today) ? leanWhy(s, today, forecast90, plan.allowance.shortfallCents, forecast90.days.find((d) => d.date > today && !leanDates.has(d.date))?.date ?? forecast90.endDate) : null,
+    lean: leanDates.has(today) ? leanWhy(s, today, forecast90, plan.allowance.shortfallCents, forecast90.days.find((d) => d.date > today && !leanDates.has(d.date))?.date ?? forecast90.endDate, plan.allowance.bindDate, everydayPaySplit(input)) : null,
     leanDates: [...leanDates],
     leanReasons: Object.fromEntries([...leanDates].map((d) => [d, leanMap[d]?.reasons ?? []])),
     checkins: planResults(s, today, 10).filter((r) => r.actual && !r.confirmed).slice(0, 3),
@@ -471,19 +474,32 @@ export function buildDashboard(s: Snapshot, today: ISODate, horizon: number, now
  * Why it's lean, in plain words: the biggest payment up to your tightest day, and about how much
  * more cash would let every day until then run at your usual pace with your cushion intact.
  */
-function leanWhy(s: Snapshot, today: ISODate, f: ReturnType<typeof buildForecast>, shortCents: Cents, until: ISODate): NonNullable<DashboardModel["lean"]> {
+function leanWhy(s: Snapshot, today: ISODate, f: ReturnType<typeof buildForecast>, shortCents: Cents, until: ISODate, bindDate: ISODate, split: PaySplit): NonNullable<DashboardModel["lean"]> {
   const days = f.days;
-  let low = 0;
-  days.forEach((d, i) => {
-    if (d.closingCents < days[low]!.closingCents) low = i;
-  });
+  // The bill today's limit has to leave room for (with card spending paid on its bill's due date).
+  const low = Math.max(0, days.findIndex((d) => d.date === bindDate));
   const big = days
     .slice(0, low + 1)
     .flatMap((d) => d.items.filter((it) => it.cashEffectCents < 0))
     .sort((a, b) => a.cashEffectCents - b.cashEffectCents)[0];
+  const named = big && -big.cashEffectCents >= 5_000 ? big : null;
+  const moveBy = named && named.date > today ? addDays(named.date, -1) : today;
+  // The smallest move (in $50s) by that day that brings this pay period back to your usual pace.
   const pace = spendModel(s, today)?.perDayCents ?? 0;
-  const slack = days[low]!.closingCents - f.floorCents;
-  const moveCents = pace > 0 ? Math.max(0, Math.ceil((pace * (low + 1) - slack) / 5_000) * 5_000) : 0;
+  const rateWith = (x: number) =>
+    computeAllowance({ ...f, days: days.map((d) => (d.date >= moveBy ? { ...d, closingCents: d.closingCents + x } : d)) }, split).current.dailyRateCents;
+  let moveCents = 0;
+  if (pace > 0 && rateWith(0) < pace) {
+    let lo = 0;
+    let hi = 1;
+    while (hi < 4_000 && rateWith(hi * 5_000) < pace) hi *= 2;
+    while (hi - lo > 1) {
+      const mid = Math.floor((lo + hi) / 2);
+      if (rateWith(mid * 5_000) >= pace) hi = mid;
+      else lo = mid;
+    }
+    moveCents = rateWith(hi * 5_000) >= pace ? hi * 5_000 : 0;
+  }
   const protectedIds = new Set(s.goals.filter((g) => g.protected).map((g) => g.accountId));
   const from = s.accounts
     .filter((a) => a.kind === "savings" && !a.archived && !protectedIds.has(a.id) && (a.balanceCents ?? 0) > 0)
@@ -492,10 +508,10 @@ function leanWhy(s: Snapshot, today: ISODate, f: ReturnType<typeof buildForecast
     until,
     shortCents,
     // Only a payment worth naming (a $12 lunch on a tight day isn't the reason).
-    cause: big && -big.cashEffectCents >= 5_000 ? { label: big.label, cents: -big.cashEffectCents, date: big.date } : null,
+    cause: named ? { label: named.label, cents: -named.cashEffectCents, date: named.date } : null,
     moveCents,
     from: from ? { id: from.id, name: from.name } : null,
-    moveBy: big && -big.cashEffectCents >= 5_000 && big.date > today ? addDays(big.date, -1) : today,
+    moveBy,
   };
 }
 

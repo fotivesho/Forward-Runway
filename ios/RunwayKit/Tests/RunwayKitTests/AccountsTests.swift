@@ -16,6 +16,7 @@ struct AccountsTests {
     struct Card: Decodable {
         let accountId: String
         let bills: [Bill]
+        let `guard`: CardGuard?
     }
 
     /// The web's bill is the room plus three fields, flat.
@@ -57,6 +58,7 @@ struct AccountsTests {
                 for (a, b) in zip(mine, card.bills) {
                     #expect(a.room == b.room && a.closes == b.closes && a.from == b.from && a.onCard == b.onCard, "\(c.name) bill \(b.room.due.iso)")
                 }
+                #expect(CardGuard.of(mine, today: c.input.today) == card.`guard`, "\(c.name) guard")
             }
         }
     }

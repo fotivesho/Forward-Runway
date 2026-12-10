@@ -16,6 +16,7 @@ import { compareScenario, type Adjustment } from "./scenario";
 import { planPurchase, type PurchaseRequest } from "./purchase";
 import { checkAffordability, previewOption, type AffordContext, type AffordRequest } from "./afford";
 import { cardRoomFor } from "./card-room";
+import { everydayPaySplit } from "./everyday-cash";
 import { computeAllowance, planDailySpending, type PlannedEvent, type PlanOptions } from "./advisor";
 import { rawOccurrences } from "./schedule";
 import type { EngineInput, Forecast, Schedule } from "./types";
@@ -42,7 +43,7 @@ import { cashFlow, monthBuckets, payPeriodBuckets } from "../view/spend";
 import { fixedCosts, weekdayShape } from "../view/insights";
 import { confirmedOneOffs } from "../view/one-offs";
 import { pastWeekdays, planDays } from "../view/plan-days";
-import { cardBills } from "../view/card-room";
+import { cardBills, cardGuard } from "../view/card-room";
 import { accountLines, goalLines, netWorth } from "../view/accounts";
 import { buildEventViews, categoryAverages, eventCorrections } from "../view/dashboard";
 import { estimatePlan, planCategory, readTitle } from "../view/estimate";
@@ -209,9 +210,26 @@ function shortInput(): EngineInput {
   };
 }
 
+/** A bill that's already set takes nearly all the cash before payday (cash flow), while the card still has room. */
+function crunchInput(amountCents: number): () => EngineInput {
+  return () => {
+    const input = demoInput("2026-12-03");
+    const checking = input.accounts.find((a) => a.kind === "checking")!;
+    return {
+      ...input,
+      transactions: [
+        ...input.transactions,
+        { id: "golden-crunch", date: "2026-12-12", amountCents, direction: "out", accountId: checking.id, description: "Card statement (last month)", status: "planned" },
+      ],
+    };
+  };
+}
+
 const ALLOWANCE_CASES: Array<{ name: string; input: () => EngineInput; horizon: number }> = [
   ...CASES,
   { name: "short-2026-12-03-60", input: shortInput, horizon: 60 },
+  { name: "crunch-card-room", input: crunchInput(250_000), horizon: 90 },
+  { name: "crunch-card-first", input: crunchInput(320_000), horizon: 90 },
 ];
 
 /** Planned events that walk every branch of planDailySpending (fit, cheaper, postpone, skip, decided, essential, card…). */
@@ -295,7 +313,7 @@ describe("iOS golden fixtures", () => {
       "allowance.json",
       ALLOWANCE_CASES.map((c) => {
         const input = JSON.parse(JSON.stringify(c.input())) as EngineInput;
-        return { name: c.name, horizon: c.horizon, input, expected: computeAllowance(buildForecast(input, c.horizon)) };
+        return { name: c.name, horizon: c.horizon, input, expected: computeAllowance(buildForecast(input, c.horizon), everydayPaySplit(input)) };
       }),
     );
   });
@@ -627,7 +645,7 @@ describe("iOS golden fixtures", () => {
         netWorth: netWorth(snap, today, f),
         accounts: JSON.parse(JSON.stringify(accountLines(snap, today))),
         goals: goalLines(snap, today, f),
-        bills: snap.accounts.filter((a) => a.kind === "credit_card").map((a) => ({ accountId: a.id, bills: cardBills(snap, today, a.id) })),
+        bills: snap.accounts.filter((a) => a.kind === "credit_card").map((a) => ({ accountId: a.id, bills: cardBills(snap, today, a.id), guard: cardGuard(cardBills(snap, today, a.id), today) })),
       };
     });
     sync("accounts.json", cases);

@@ -3917,71 +3917,71 @@
     "safeToSpendCents": 232750,
     "shortfallCents": 0,
     "shortfallDate": null,
-    "sustainableDailyCents": 9850,
+    "sustainableDailyCents": 10576,
     "periods": [
      {
       "start": "2026-12-03",
       "end": "2026-12-06",
       "days": 4,
       "startsWithIncome": false,
-      "dailyRateCents": 9863,
-      "budgetCents": 39452
+      "dailyRateCents": 10579,
+      "budgetCents": 42316
      },
      {
       "start": "2026-12-07",
       "end": "2026-12-20",
       "days": 14,
       "startsWithIncome": true,
-      "dailyRateCents": 9850,
-      "budgetCents": 137900
+      "dailyRateCents": 10576,
+      "budgetCents": 148064
      },
      {
       "start": "2026-12-21",
       "end": "2027-01-03",
       "days": 14,
       "startsWithIncome": true,
-      "dailyRateCents": 9850,
-      "budgetCents": 137900
+      "dailyRateCents": 10576,
+      "budgetCents": 148064
      },
      {
       "start": "2027-01-04",
       "end": "2027-01-17",
       "days": 14,
       "startsWithIncome": true,
-      "dailyRateCents": 9850,
-      "budgetCents": 137900
+      "dailyRateCents": 10576,
+      "budgetCents": 148064
      },
      {
       "start": "2027-01-18",
       "end": "2027-01-31",
       "days": 14,
       "startsWithIncome": true,
-      "dailyRateCents": 9850,
-      "budgetCents": 137900
+      "dailyRateCents": 10576,
+      "budgetCents": 148064
      },
      {
       "start": "2027-02-01",
       "end": "2027-02-14",
       "days": 14,
       "startsWithIncome": true,
-      "dailyRateCents": 9850,
-      "budgetCents": 137900
+      "dailyRateCents": 10576,
+      "budgetCents": 148064
      },
      {
       "start": "2027-02-15",
       "end": "2027-02-28",
       "days": 14,
       "startsWithIncome": true,
-      "dailyRateCents": 9850,
-      "budgetCents": 137900
+      "dailyRateCents": 10576,
+      "budgetCents": 148064
      },
      {
       "start": "2027-03-01",
       "end": "2027-03-02",
       "days": 2,
       "startsWithIncome": true,
-      "dailyRateCents": 42500,
-      "budgetCents": 85000
+      "dailyRateCents": 10576,
+      "budgetCents": 21152
      }
     ],
     "current": {
@@ -3989,24 +3989,118 @@
      "end": "2026-12-06",
      "days": 4,
      "startsWithIncome": false,
-     "dailyRateCents": 9863,
-     "budgetCents": 39452
+     "dailyRateCents": 10579,
+     "budgetCents": 42316
     },
     "explanation": [
      "Lowest projected cash is $2,827.50 on Dec 3, $2,327.50 above your floor.",
-     "This pay period (Dec 3–Dec 6) can absorb $394.52 of flexible spending while every bill, card payment and savings transfer still clears."
-    ]
+     "This pay period (Dec 3–Dec 6) can absorb $423.16 of flexible spending while every bill, card payment and savings transfer still clears."
+    ],
+    "cardFirst": null,
+    "cashRoomCents": [
+     246022,
+     261282,
+     279014,
+     299871,
+     356220,
+     356220,
+     356220,
+     356220,
+     356220,
+     356220,
+     356220,
+     356220,
+     356220,
+     356220,
+     356220,
+     356220,
+     361331,
+     366701,
+     294426,
+     294426,
+     294426,
+     294426,
+     294426,
+     294426,
+     294426,
+     294426,
+     294426,
+     294426,
+     294426,
+     294426,
+     294426,
+     294426,
+     287410,
+     287410,
+     287410,
+     287410,
+     287410,
+     287410,
+     287410,
+     287410,
+     287410,
+     287410,
+     287410,
+     287410,
+     290832,
+     294426,
+     415051,
+     415051,
+     415051,
+     415051,
+     415051,
+     415051,
+     415051,
+     415051,
+     415051,
+     415051,
+     415051,
+     415051,
+     415051,
+     415051,
+     326111,
+     326111,
+     326111,
+     326111,
+     326111,
+     326111,
+     326111,
+     326111,
+     326111,
+     326111,
+     326111,
+     326111,
+     326111,
+     326111,
+     322715,
+     322715,
+     322715,
+     322715,
+     326111,
+     326111,
+     326111,
+     326111,
+     326111,
+     326111,
+     326111,
+     326111,
+     326111,
+     326111,
+     371816,
+     null
+    ],
+    "bindDate": "2027-03-02"
    },
-   "poolCents": 33534,
-   "bufferCents": 5918,
+   "poolCents": 35969,
+   "bufferCents": 6347,
    "days": [
     {
      "date": "2026-12-03",
-     "baseCents": 11080,
+     "baseCents": 12179,
      "eventCents": 0,
-     "capCents": 11080,
+     "capCents": 12179,
      "spentCents": 1250,
-     "remainingCents": 11080,
+     "remainingCents": 12179,
      "eventIds": [],
      "reasons": [
       "Payday treat"
@@ -4014,22 +4108,22 @@
     },
     {
      "date": "2026-12-04",
-     "baseCents": 4749,
+     "baseCents": 5220,
      "eventCents": 3000,
-     "capCents": 7749,
+     "capCents": 8220,
      "spentCents": 0,
-     "remainingCents": 7749,
+     "remainingCents": 8220,
      "eventIds": [
       "ev-capped"
      ]
     },
     {
      "date": "2026-12-05",
-     "baseCents": 791,
+     "baseCents": 870,
      "eventCents": 6000,
-     "capCents": 6791,
+     "capCents": 6870,
      "spentCents": 0,
-     "remainingCents": 6791,
+     "remainingCents": 6870,
      "eventIds": [
       "ev-dinner",
       "ev-tbd"
@@ -4037,11 +4131,11 @@
     },
     {
      "date": "2026-12-06",
-     "baseCents": 7914,
+     "baseCents": 8700,
      "eventCents": 0,
-     "capCents": 7914,
+     "capCents": 8700,
      "spentCents": 0,
-     "remainingCents": 7914,
+     "remainingCents": 8700,
      "eventIds": [
       "ev-concert",
       "ev-free"
@@ -4128,8 +4222,8 @@
      "recommendation": "postpone",
      "capCents": 0,
      "estimateCents": 25000,
-     "suggestedDate": "2026-12-21",
-     "reason": "Doesn't fit before payday (only $124.22 free). It fits on or after Dec 21.",
+     "suggestedDate": "2026-12-07",
+     "reason": "Doesn't fit before payday (only $148.57 free). It fits on or after Dec 7.",
      "impacts": [
       "Lowest projected cash goes from $2,827.50 to $2,577.50.",
       "Put toward Car Loan (6.90% APR) instead, it would save about $17.25 in interest over a year.",
@@ -4161,10 +4255,11 @@
     },
     {
      "eventId": "ev-card",
-     "recommendation": "proceed",
-     "capCents": 15000,
+     "recommendation": "postpone",
+     "capCents": 0,
      "estimateCents": 15000,
-     "reason": "Fits this pay period. Keep it under $150.00.",
+     "suggestedDate": "2026-12-21",
+     "reason": "Doesn't fit before payday (only $34.62 free). It fits on or after Dec 21.",
      "impacts": [
       "On Visa Rewards: lands on the statement closing Dec 20, paid from checking Jan 15. Cash isn't touched until then.",
       "Lowest projected cash goes from $2,827.50 to $2,827.50.",
@@ -4189,9 +4284,9 @@
     {
      "eventId": "ev-late",
      "recommendation": "cheaper",
-     "capCents": 74000,
+     "capCents": 83000,
      "estimateCents": 120000,
-     "reason": "Only $740.00 fits this period (estimate $1,200.00). A cheaper version keeps you on track.",
+     "reason": "Only $830.00 fits this period (estimate $1,200.00). A cheaper version keeps you on track.",
      "impacts": [
       "Lowest projected cash goes from $2,827.50 to $2,827.50.",
       "Put toward Car Loan (6.90% APR) instead, it would save about $82.80 in interest over a year.",
@@ -4216,18 +4311,18 @@
    },
    "todayCap": {
     "date": "2026-12-03",
-    "baseCents": 11080,
+    "baseCents": 12179,
     "eventCents": 0,
-    "capCents": 11080,
+    "capCents": 12179,
     "spentCents": 1250,
-    "remainingCents": 11080,
+    "remainingCents": 12179,
     "eventIds": [],
     "reasons": [
      "Payday treat"
     ]
    },
    "notes": [
-    "$59.18 is kept aside this pay period, just in case. Some of your calendars aren't connected or didn't sync, so there may be plans we can't see yet.",
+    "$63.47 is kept aside this pay period, just in case. Some of your calendars aren't connected or didn't sync, so there may be plans we can't see yet.",
     "You've already spent $12.50 today. The number shown is what's left for the rest of today."
    ]
   }
@@ -8123,71 +8218,71 @@
     "safeToSpendCents": 37750,
     "shortfallCents": 0,
     "shortfallDate": null,
-    "sustainableDailyCents": 7763,
+    "sustainableDailyCents": 10452,
     "periods": [
      {
       "start": "2027-02-26",
       "end": "2027-03-01",
       "days": 4,
       "startsWithIncome": false,
-      "dailyRateCents": 7767,
-      "budgetCents": 31068
+      "dailyRateCents": 10470,
+      "budgetCents": 41880
      },
      {
       "start": "2027-03-02",
       "end": "2027-03-15",
       "days": 14,
       "startsWithIncome": true,
-      "dailyRateCents": 7763,
-      "budgetCents": 108682
+      "dailyRateCents": 10452,
+      "budgetCents": 146328
      },
      {
       "start": "2027-03-16",
       "end": "2027-03-29",
       "days": 14,
       "startsWithIncome": true,
-      "dailyRateCents": 8168,
-      "budgetCents": 114352
+      "dailyRateCents": 10452,
+      "budgetCents": 146328
      },
      {
       "start": "2027-03-30",
       "end": "2027-04-12",
       "days": 14,
       "startsWithIncome": true,
-      "dailyRateCents": 7763,
-      "budgetCents": 108682
+      "dailyRateCents": 10452,
+      "budgetCents": 146328
      },
      {
       "start": "2027-04-13",
       "end": "2027-04-26",
       "days": 14,
       "startsWithIncome": true,
-      "dailyRateCents": 7763,
-      "budgetCents": 108682
+      "dailyRateCents": 10452,
+      "budgetCents": 146328
      },
      {
       "start": "2027-04-27",
       "end": "2027-05-10",
       "days": 14,
       "startsWithIncome": true,
-      "dailyRateCents": 7763,
-      "budgetCents": 108682
+      "dailyRateCents": 10452,
+      "budgetCents": 146328
      },
      {
       "start": "2027-05-11",
       "end": "2027-05-24",
       "days": 14,
       "startsWithIncome": true,
-      "dailyRateCents": 7900,
-      "budgetCents": 110600
+      "dailyRateCents": 10452,
+      "budgetCents": 146328
      },
      {
       "start": "2027-05-25",
       "end": "2027-05-26",
       "days": 2,
       "startsWithIncome": true,
-      "dailyRateCents": 125002,
-      "budgetCents": 250004
+      "dailyRateCents": 10452,
+      "budgetCents": 20904
      }
     ],
     "current": {
@@ -8195,44 +8290,138 @@
      "end": "2027-03-01",
      "days": 4,
      "startsWithIncome": false,
-     "dailyRateCents": 7767,
-     "budgetCents": 31068
+     "dailyRateCents": 10470,
+     "budgetCents": 41880
     },
     "explanation": [
      "Lowest projected cash is $877.50 on Mar 1, $377.50 above your floor.",
-     "This pay period (Feb 26–Mar 1) can absorb $310.68 of flexible spending while every bill, card payment and savings transfer still clears."
-    ]
+     "This pay period (Feb 26–Mar 1) can absorb $418.80 of flexible spending while every bill, card payment and savings transfer still clears."
+    ],
+    "cardFirst": null,
+    "cashRoomCents": [
+     36298,
+     36298,
+     36298,
+     36298,
+     122723,
+     122723,
+     122723,
+     122723,
+     122723,
+     122723,
+     122723,
+     122723,
+     122723,
+     122723,
+     122723,
+     122723,
+     122723,
+     122723,
+     337463,
+     337463,
+     337463,
+     341298,
+     345289,
+     349448,
+     353784,
+     358309,
+     363036,
+     367979,
+     369897,
+     369897,
+     369897,
+     369897,
+     248828,
+     248828,
+     248828,
+     248828,
+     248828,
+     248828,
+     248828,
+     248828,
+     248828,
+     248828,
+     248828,
+     248828,
+     248828,
+     248828,
+     106810,
+     106810,
+     106810,
+     106810,
+     106810,
+     106810,
+     106810,
+     106810,
+     106810,
+     106810,
+     106810,
+     106810,
+     106810,
+     106810,
+     45776,
+     45776,
+     45776,
+     45776,
+     45776,
+     45776,
+     45776,
+     45776,
+     45776,
+     45776,
+     45776,
+     45776,
+     45776,
+     45776,
+     45776,
+     45776,
+     45776,
+     45776,
+     45776,
+     45776,
+     45776,
+     45776,
+     45776,
+     45776,
+     45776,
+     45776,
+     45776,
+     45776,
+     323169,
+     null
+    ],
+    "bindDate": "2027-05-26"
    },
-   "poolCents": 31068,
+   "poolCents": 41880,
    "bufferCents": 0,
    "days": [
     {
      "date": "2027-02-26",
-     "baseCents": 5517,
+     "baseCents": 3220,
      "eventCents": 0,
-     "capCents": 5517,
+     "capCents": 3220,
      "spentCents": 1250,
-     "remainingCents": 5517,
+     "remainingCents": 3220,
      "eventIds": []
     },
     {
      "date": "2027-02-27",
-     "baseCents": 5517,
+     "baseCents": 3220,
      "eventCents": 3000,
-     "capCents": 8517,
+     "capCents": 6220,
      "spentCents": 0,
-     "remainingCents": 8517,
+     "remainingCents": 6220,
      "eventIds": [
       "ev-capped"
      ]
     },
     {
      "date": "2027-02-28",
-     "baseCents": 5517,
+     "baseCents": 3220,
      "eventCents": 6000,
-     "capCents": 11517,
+     "capCents": 9220,
      "spentCents": 0,
-     "remainingCents": 11517,
+     "remainingCents": 9220,
      "eventIds": [
       "ev-dinner",
       "ev-tbd"
@@ -8240,11 +8429,11 @@
     },
     {
      "date": "2027-03-01",
-     "baseCents": 5517,
-     "eventCents": 0,
-     "capCents": 5517,
+     "baseCents": 3220,
+     "eventCents": 20000,
+     "capCents": 23220,
      "spentCents": 0,
-     "remainingCents": 5517,
+     "remainingCents": 23220,
      "eventIds": [
       "ev-concert",
       "ev-free"
@@ -8328,11 +8517,10 @@
     },
     {
      "eventId": "ev-concert",
-     "recommendation": "postpone",
-     "capCents": 0,
+     "recommendation": "cheaper",
+     "capCents": 20000,
      "estimateCents": 25000,
-     "suggestedDate": "2027-03-16",
-     "reason": "Doesn't fit before payday (only $99.28 free). It fits on or after Mar 16.",
+     "reason": "Only $200.00 fits this period (estimate $250.00). A cheaper version keeps you on track.",
      "impacts": [
       "Lowest projected cash goes from $877.50 to $627.50.",
       "Put toward Car Loan (6.90% APR) instead, it would save about $17.25 in interest over a year.",
@@ -8354,8 +8542,8 @@
      "recommendation": "postpone",
      "capCents": 0,
      "estimateCents": 90000,
-     "suggestedDate": "2027-05-25",
-     "reason": "Doesn't fit before payday (only $111.92 free). It fits on or after May 25.",
+     "suggestedDate": "2027-03-16",
+     "reason": "Doesn't fit before payday (only $488.38 free). It fits on or after Mar 16.",
      "impacts": [
       "Lowest projected cash goes from $877.50 to $877.50.",
       "Put toward Car Loan (6.90% APR) instead, it would save about $62.10 in interest over a year.",
@@ -8365,10 +8553,10 @@
     },
     {
      "eventId": "ev-card",
-     "recommendation": "cheaper",
-     "capCents": 11000,
+     "recommendation": "proceed",
+     "capCents": 15000,
      "estimateCents": 15000,
-     "reason": "Only $110.00 fits this period (estimate $150.00). A cheaper version keeps you on track.",
+     "reason": "Fits this pay period. Keep it under $150.00.",
      "impacts": [
       "On Visa Rewards: lands on the statement closing Mar 20, paid from checking Apr 15. Cash isn't touched until then.",
       "Lowest projected cash goes from $877.50 to $877.50.",
@@ -8392,11 +8580,10 @@
     },
     {
      "eventId": "ev-late",
-     "recommendation": "postpone",
-     "capCents": 0,
+     "recommendation": "cheaper",
+     "capCents": 103000,
      "estimateCents": 120000,
-     "suggestedDate": "2027-05-25",
-     "reason": "Doesn't fit before payday (only $661.92 free). It fits on or after May 25.",
+     "reason": "Only $1,030.00 fits this period (estimate $1,200.00). A cheaper version keeps you on track.",
      "impacts": [
       "Lowest projected cash goes from $877.50 to $877.50.",
       "Put toward Car Loan (6.90% APR) instead, it would save about $82.80 in interest over a year.",
@@ -8421,11 +8608,11 @@
    },
    "todayCap": {
     "date": "2027-02-26",
-    "baseCents": 5517,
+    "baseCents": 3220,
     "eventCents": 0,
-    "capCents": 5517,
+    "capCents": 3220,
     "spentCents": 1250,
-    "remainingCents": 5517,
+    "remainingCents": 3220,
     "eventIds": []
    },
    "notes": [
@@ -12341,75 +12528,75 @@
   },
   "expected": {
    "allowance": {
-    "status": "shortfall",
+    "status": "tight",
     "safeToSpendCents": 0,
     "shortfallCents": 129250,
     "shortfallDate": "2026-12-18",
-    "sustainableDailyCents": 0,
+    "sustainableDailyCents": 1958,
     "periods": [
      {
       "start": "2026-12-03",
       "end": "2026-12-06",
       "days": 4,
       "startsWithIncome": false,
-      "dailyRateCents": 0,
-      "budgetCents": 0
+      "dailyRateCents": 1959,
+      "budgetCents": 7836
      },
      {
       "start": "2026-12-07",
       "end": "2026-12-20",
       "days": 14,
       "startsWithIncome": true,
-      "dailyRateCents": 0,
-      "budgetCents": 0
+      "dailyRateCents": 1958,
+      "budgetCents": 27412
      },
      {
       "start": "2026-12-21",
       "end": "2027-01-03",
       "days": 14,
       "startsWithIncome": true,
-      "dailyRateCents": 0,
-      "budgetCents": 0
+      "dailyRateCents": 24879,
+      "budgetCents": 348306
      },
      {
       "start": "2027-01-04",
       "end": "2027-01-17",
       "days": 14,
       "startsWithIncome": true,
-      "dailyRateCents": 0,
-      "budgetCents": 0
+      "dailyRateCents": 1958,
+      "budgetCents": 27412
      },
      {
       "start": "2027-01-18",
       "end": "2027-01-31",
       "days": 14,
       "startsWithIncome": true,
-      "dailyRateCents": 0,
-      "budgetCents": 0
+      "dailyRateCents": 1962,
+      "budgetCents": 27468
      },
      {
       "start": "2027-02-01",
       "end": "2027-02-14",
       "days": 14,
       "startsWithIncome": true,
-      "dailyRateCents": 0,
-      "budgetCents": 0
+      "dailyRateCents": 2292,
+      "budgetCents": 32088
      },
      {
       "start": "2027-02-15",
       "end": "2027-02-28",
       "days": 14,
       "startsWithIncome": true,
-      "dailyRateCents": 0,
-      "budgetCents": 0
+      "dailyRateCents": 1958,
+      "budgetCents": 27412
      },
      {
       "start": "2027-03-01",
       "end": "2027-03-02",
       "days": 2,
       "startsWithIncome": true,
-      "dailyRateCents": 0,
-      "budgetCents": 0
+      "dailyRateCents": 1959,
+      "budgetCents": 3918
      }
     ],
     "current": {
@@ -12417,44 +12604,142 @@
      "end": "2026-12-06",
      "days": 4,
      "startsWithIncome": false,
-     "dailyRateCents": 0,
-     "budgetCents": 0
+     "dailyRateCents": 1959,
+     "budgetCents": 7836
     },
     "explanation": [
-     "Even if you spend nothing extra, your account is on track to drop $1,292.50 below your $500.00 cushion on Dec 18. Mainly New laptop and phone ($4,500.00 on Dec 10) and Visa Rewards statement payment (in full) ($860.00 on Dec 15), before your next income on Dec 21.",
-     "So everyday spending is set to $0 for now, to protect your bills. To fix it: move money from savings, pay less on a card this month, push back a bill, or add income. What if shows the options."
-    ]
+     "Your account is on track to drop $1,292.50 below your $500.00 cushion on Dec 18. Mainly New laptop and phone ($4,500.00 on Dec 10) and Visa Rewards statement payment (in full) ($860.00 on Dec 15), before your next income on Dec 21. Move that much in before then.",
+     "That's cash flow, not spending: what you put on your card now is paid later, so your limits stay at what next month's card bill can take.",
+     "Your cash is set aside for bills until Dec 18: put everyday spending on your card until then. It's paid later, from later paychecks."
+    ],
+    "cardFirst": {
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "until": "2026-12-18"
+    },
+    "cashRoomCents": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     85000,
+     null
+    ],
+    "bindDate": "2027-01-15"
    },
-   "poolCents": 0,
+   "poolCents": 7836,
    "bufferCents": 0,
    "days": [
     {
      "date": "2026-12-03",
-     "baseCents": 0,
+     "baseCents": 1209,
      "eventCents": 0,
-     "capCents": 0,
+     "capCents": 1209,
      "spentCents": 1250,
-     "remainingCents": 0,
+     "remainingCents": 1209,
      "eventIds": []
     },
     {
      "date": "2026-12-04",
-     "baseCents": 0,
+     "baseCents": 1209,
      "eventCents": 3000,
-     "capCents": 3000,
+     "capCents": 4209,
      "spentCents": 0,
-     "remainingCents": 3000,
+     "remainingCents": 4209,
      "eventIds": [
       "ev-capped"
      ]
     },
     {
      "date": "2026-12-05",
-     "baseCents": 0,
+     "baseCents": 1209,
      "eventCents": 0,
-     "capCents": 0,
+     "capCents": 1209,
      "spentCents": 0,
-     "remainingCents": 0,
+     "remainingCents": 1209,
      "eventIds": [
       "ev-dinner",
       "ev-tbd"
@@ -12462,11 +12747,11 @@
     },
     {
      "date": "2026-12-06",
-     "baseCents": 0,
+     "baseCents": 1209,
      "eventCents": 0,
-     "capCents": 0,
+     "capCents": 1209,
      "spentCents": 0,
-     "remainingCents": 0,
+     "remainingCents": 1209,
      "eventIds": [
       "ev-concert",
       "ev-free"
@@ -12528,10 +12813,11 @@
     },
     {
      "eventId": "ev-dinner",
-     "recommendation": "skip",
+     "recommendation": "postpone",
      "capCents": 0,
      "estimateCents": 6000,
-     "reason": "Cash is projected to fall below your floor. Skipping keeps bills and card payments covered.",
+     "suggestedDate": "2026-12-21",
+     "reason": "Doesn't fit before payday (only $0.00 free). It fits on or after Dec 21.",
      "impacts": [
       "Lowest projected cash goes from −$792.50 to −$852.50 — below your floor.",
       "Put toward Car Loan (6.90% APR) instead, it would save about $4.14 in interest over a year.",
@@ -12550,10 +12836,11 @@
     },
     {
      "eventId": "ev-concert",
-     "recommendation": "skip",
+     "recommendation": "postpone",
      "capCents": 0,
      "estimateCents": 25000,
-     "reason": "Cash is projected to fall below your floor. Skipping keeps bills and card payments covered.",
+     "suggestedDate": "2026-12-21",
+     "reason": "Doesn't fit before payday (only $0.00 free). It fits on or after Dec 21.",
      "impacts": [
       "Lowest projected cash goes from −$792.50 to −$1,042.50 — below your floor.",
       "Put toward Car Loan (6.90% APR) instead, it would save about $17.25 in interest over a year.",
@@ -12572,10 +12859,11 @@
     },
     {
      "eventId": "ev-gifts",
-     "recommendation": "skip",
+     "recommendation": "postpone",
      "capCents": 0,
      "estimateCents": 90000,
-     "reason": "Cash is projected to fall below your floor. Skipping keeps bills and card payments covered.",
+     "suggestedDate": "2026-12-21",
+     "reason": "Doesn't fit before payday (only $0.00 free). It fits on or after Dec 21.",
      "impacts": [
       "Lowest projected cash goes from −$792.50 to −$1,692.50 — below your floor.",
       "Put toward Car Loan (6.90% APR) instead, it would save about $62.10 in interest over a year.",
@@ -12585,10 +12873,11 @@
     },
     {
      "eventId": "ev-card",
-     "recommendation": "skip",
+     "recommendation": "postpone",
      "capCents": 0,
      "estimateCents": 15000,
-     "reason": "Cash is projected to fall below your floor. Skipping keeps bills and card payments covered.",
+     "suggestedDate": "2026-12-21",
+     "reason": "Doesn't fit before payday (only $0.00 free). It fits on or after Dec 21.",
      "impacts": [
       "On Visa Rewards: lands on the statement closing Dec 20, paid from checking Jan 15. Cash isn't touched until then.",
       "Lowest projected cash goes from −$792.50 to −$792.50 — below your floor.",
@@ -12602,7 +12891,7 @@
      "recommendation": "skip",
      "capCents": 0,
      "estimateCents": 300000,
-     "reason": "Cash is projected to fall below your floor. Skipping keeps bills and card payments covered.",
+     "reason": "At $3,000.00 it doesn't fit in any pay period in this forecast without cutting into bills, card payments or savings.",
      "impacts": [
       "Lowest projected cash goes from −$792.50 to −$3,792.50 — below your floor.",
       "Put toward Car Loan (6.90% APR) instead, it would save about $207.00 in interest over a year.",
@@ -12615,7 +12904,7 @@
      "recommendation": "skip",
      "capCents": 0,
      "estimateCents": 120000,
-     "reason": "Cash is projected to fall below your floor. Skipping keeps bills and card payments covered.",
+     "reason": "At $1,200.00 it doesn't fit in any pay period in this forecast without cutting into bills, card payments or savings.",
      "impacts": [
       "Lowest projected cash goes from −$792.50 to −$792.50 — below your floor.",
       "Put toward Car Loan (6.90% APR) instead, it would save about $82.80 in interest over a year.",
@@ -12640,15 +12929,14 @@
    },
    "todayCap": {
     "date": "2026-12-03",
-    "baseCents": 0,
+    "baseCents": 1209,
     "eventCents": 0,
-    "capCents": 0,
+    "capCents": 1209,
     "spentCents": 1250,
-    "remainingCents": 0,
+    "remainingCents": 1209,
     "eventIds": []
    },
    "notes": [
-    "Even if you spend nothing extra, your account is on track to drop $1,292.50 below your $500.00 cushion on Dec 18. Mainly New laptop and phone ($4,500.00 on Dec 10) and Visa Rewards statement payment (in full) ($860.00 on Dec 15), before your next income on Dec 21.",
     "You've already spent $12.50 today. The number shown is what's left for the rest of today."
    ]
   }
@@ -13113,8 +13401,8 @@
       "end": "2026-02-19",
       "days": 7,
       "startsWithIncome": true,
-      "dailyRateCents": 0,
-      "budgetCents": 0
+      "dailyRateCents": 25428,
+      "budgetCents": 177996
      },
      {
       "start": "2026-02-20",
@@ -13129,40 +13417,40 @@
       "end": "2026-03-05",
       "days": 7,
       "startsWithIncome": true,
-      "dailyRateCents": 0,
-      "budgetCents": 0
+      "dailyRateCents": 24857,
+      "budgetCents": 173999
      },
      {
       "start": "2026-03-06",
       "end": "2026-03-09",
       "days": 4,
       "startsWithIncome": true,
-      "dailyRateCents": 0,
-      "budgetCents": 0
+      "dailyRateCents": 7501,
+      "budgetCents": 30004
      },
      {
       "start": "2026-03-10",
       "end": "2026-03-12",
       "days": 3,
       "startsWithIncome": true,
-      "dailyRateCents": 0,
-      "budgetCents": 0
+      "dailyRateCents": 7667,
+      "budgetCents": 23001
      },
      {
       "start": "2026-03-13",
       "end": "2026-03-19",
       "days": 7,
       "startsWithIncome": true,
-      "dailyRateCents": 0,
-      "budgetCents": 0
+      "dailyRateCents": 30000,
+      "budgetCents": 210000
      },
      {
       "start": "2026-03-20",
       "end": "2026-03-30",
       "days": 11,
       "startsWithIncome": true,
-      "dailyRateCents": 0,
-      "budgetCents": 0
+      "dailyRateCents": 272,
+      "budgetCents": 2992
      },
      {
       "start": "2026-03-31",
@@ -13177,8 +13465,8 @@
       "end": "2026-04-28",
       "days": 14,
       "startsWithIncome": true,
-      "dailyRateCents": 0,
-      "budgetCents": 0
+      "dailyRateCents": 14286,
+      "budgetCents": 200004
      }
     ],
     "current": {
@@ -13192,7 +13480,101 @@
     "explanation": [
      "Even if you spend nothing extra, your account is on track to drop $270.00 below your $1,000.00 cushion on Feb 12. Mainly Rent ($1,400.00 on Feb 2) and New laptop ($800.00 on Feb 7), before your next income on Feb 13.",
      "So everyday spending is set to $0 for now, to protect your bills. To fix it: move money from savings, pay less on a card this month, push back a bill, or add income. What if shows the options."
-    ]
+    ],
+    "cardFirst": null,
+    "cashRoomCents": [
+     null,
+     186666,
+     186666,
+     186666,
+     186666,
+     280000,
+     559999,
+     null,
+     7000,
+     7000,
+     8750,
+     11666,
+     17500,
+     34999,
+     null,
+     189667,
+     192001,
+     195503,
+     201338,
+     213010,
+     248023,
+     null,
+     9,
+     9,
+     9,
+     9,
+     14,
+     27,
+     null,
+     210757,
+     210757,
+     210757,
+     293010,
+     352516,
+     531033,
+     null,
+     30005,
+     30006,
+     30008,
+     null,
+     71000,
+     119000,
+     null,
+     209999,
+     209999,
+     209999,
+     209999,
+     209999,
+     209999,
+     null,
+     26378,
+     26378,
+     26378,
+     29718,
+     34173,
+     40409,
+     49764,
+     65354,
+     96536,
+     190079,
+     null,
+     60,
+     60,
+     60,
+     60,
+     60,
+     60,
+     60,
+     60,
+     60,
+     60,
+     60,
+     60,
+     60,
+     120,
+     null,
+     200013,
+     200013,
+     200013,
+     200013,
+     200013,
+     200013,
+     200013,
+     200013,
+     200015,
+     200018,
+     200022,
+     200031,
+     200060,
+     null
+    ],
+    "bindDate": "2026-02-12"
    },
    "poolCents": 0,
    "bufferCents": 0,
@@ -13325,7 +13707,41 @@
     "explanation": [
      "Even if you spend nothing extra, your account is on track to drop $1,000.00 below your $1,000.00 cushion on May 20.",
      "So everyday spending is set to $0 for now, to protect your bills. To fix it: move money from savings, pay less on a card this month, push back a bill, or add income. What if shows the options."
-    ]
+    ],
+    "cardFirst": null,
+    "cashRoomCents": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     null,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     null,
+     0,
+     null
+    ],
+    "bindDate": "2026-05-20"
    },
    "poolCents": 0,
    "bufferCents": 0,

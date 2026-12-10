@@ -1,6 +1,7 @@
 import { formatShort, type ISODate } from "../dates";
 import { formatCents, type Cents } from "../money";
 import { computeAllowance } from "./advisor";
+import { everydayPaySplit } from "./everyday-cash";
 import { buildForecast, primaryCashAccount } from "./forecast";
 import type { EngineInput, ForecastItem } from "./types";
 
@@ -75,10 +76,10 @@ export function purchaseItem(input: EngineInput, req: PurchaseRequest): Forecast
  */
 export function planPurchase(input: EngineInput, req: PurchaseRequest, horizonDays = 90): PurchasePlan {
   const base = buildForecast(input, horizonDays);
-  const baseAllowance = computeAllowance(base);
+  const baseAllowance = computeAllowance(base, everydayPaySplit(input));
   const item = purchaseItem(input, req);
   const withP = buildForecast(input, horizonDays, { extraItems: [item] });
-  const withAllowance = computeAllowance(withP);
+  const withAllowance = computeAllowance(withP, everydayPaySplit(input));
   const floor = input.settings.cashFloorCents;
   const shortfall = Math.max(0, floor - withP.lowest.cents);
   const baseShort = Math.max(0, floor - base.lowest.cents);

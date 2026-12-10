@@ -188,7 +188,7 @@ export function demoSnapshot(today: ISODate, nowIso: string): Snapshot {
       demoEvent("e9", ID.calShared, inDays(48), "Birthday dinner for Maya"),
       demoEvent("e10", ID.calPersonal, inDays(51), "Weekend getaway to the coast"),
       // A bigger plan that doesn't simply fit, so the demo shows what "with a plan" looks like.
-      { ...demoEvent("e11", ID.calShared, inDays(38), "Flights to Mia's wedding"), estimateCents: 120_000, estimateConfirmed: true, estimateSource: "user" as const },
+      { ...demoEvent("e11", ID.calShared, inDays(38), "Flights to Mia's wedding"), estimateCents: 180_000, estimateConfirmed: true, estimateSource: "user" as const },
       // Finished plans, so "How your plans went" can match them to real charges.
       ...([
         ["e20", 4, "Dinner with Jordan at Osteria Nove", 8_500, "Dining"],

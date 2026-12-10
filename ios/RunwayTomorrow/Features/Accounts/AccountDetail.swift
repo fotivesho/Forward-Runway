@@ -515,7 +515,7 @@ private struct SumLine: View {
 }
 
 /// Diagonal stripes for money still to come.
-private struct StripeFill: View {
+struct StripeFill: View {
     let color: Color
 
     var body: some View {

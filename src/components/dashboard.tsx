@@ -26,6 +26,7 @@ import { CountUpMoney, Money } from "./privacy";
 import { Card, EmptyState, StatusPill } from "./ui";
 import { Info } from "./info";
 import { Glyph } from "./icon";
+import { CardGuards } from "./card-guard";
 import { AddPlanButton, PlanProvider } from "./calendar-forms";
 
 export function Dashboard({ snapshot, today, nowIso, demo = false, note = null }: { snapshot: Snapshot; today: ISODate; nowIso: string; demo?: boolean; /** This morning's note from smart help. */ note?: string | null }) {
@@ -100,8 +101,17 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null }
               )}
               {incomplete && m.coverage.status !== "none" && <span className="text-warn"> · some data out of date</span>}
             </p>
-            {m.lean && allowance.status !== "shortfall" && <LeanWhy lean={m.lean} demo={demo} />}
-            {allowance.status === "shortfall" && allowance.shortfallDate && (
+            {allowance.cardFirst && (
+              <p className="mt-3 flex items-start gap-2 rounded-2xl bg-info/[0.08] px-3.5 py-2.5 text-[13px] leading-snug text-muted">
+                <Glyph name="card" size="sm" />
+                <span>
+                  <b className="text-ink">Pay by card until {formatShort(allowance.cardFirst.until)}.</b> Your cash is set aside for bills until then. What you put on{" "}
+                  {accounts.find((a) => a.id === allowance.cardFirst!.accountId)?.name ?? "your card"} is paid next month, from later paychecks.
+                </span>
+              </p>
+            )}
+            {m.lean && !allowance.shortfallDate && <LeanWhy lean={m.lean} demo={demo} />}
+            {allowance.shortfallDate && (
               <ShortfallFix snapshot={snapshot} m={m} cents={allowance.shortfallCents} date={allowance.shortfallDate} why={`${allowance.explanation[0] ?? ""} ${allowance.explanation[1] ?? ""}`.trim()} base={base} />
             )}
             {note && (
@@ -119,6 +129,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null }
         </section>
 
         <LimitLogger cents={Math.max(0, plan.todayCap.capCents + plan.todayCap.spentCents)} lean={!!m.lean} demo={demo} />
+        <CardGuards snapshot={snapshot} today={today} base={base} />
         {dayOfWeek(today) === 0 && <WeekRecap snapshot={snapshot} today={today} m={m} win={recapWin} />}
         <StaleBanks snapshot={snapshot} base={base} />
         <NoticedLine items={recapWin ? lead.filter((n) => n.id !== recapWin.id) : lead} base={base} />

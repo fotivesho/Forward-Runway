@@ -270,26 +270,47 @@ public struct DayLimits: Sendable {
         public var from: From?
         public var moveBy: Day
 
-        static func of(_ input: EngineInput, f: Forecast, shortCents: Cents, until: Day) -> LeanWhy {
+        static func of(_ input: EngineInput, f: Forecast, shortCents: Cents, until: Day, bindDate: Day, split: [EverydayCash.Share]) -> LeanWhy {
             let today = input.today
             let days = f.days
-            var low = 0
-            for (i, d) in days.enumerated() where d.closingCents < days[low].closingCents { low = i }
+            // The bill today's limit has to leave room for (with card spending paid on its bill's due date).
+            let low = max(0, days.firstIndex { $0.date == bindDate } ?? -1)
             let big = days.prefix(low + 1).flatMap { $0.items.filter { $0.cashEffectCents < 0 } }
                 .stableSorted { $0.cashEffectCents < $1.cashEffectCents }.first
+            // Only a payment worth naming (a $12 lunch on a tight day isn't the reason).
+            let named = big.flatMap { -$0.cashEffectCents >= 5_000 ? $0 : nil }
+            let moveBy = named.map { $0.date > today ? $0.date.adding(days: -1) : today } ?? today
+            // The smallest move (in $50s) by that day that brings this pay period back to your usual pace.
             let pace = Patterns.spendModel(input, today: today)?.perDayCents ?? 0
-            let slack = days[low].closingCents - f.floorCents
-            let moveCents = pace > 0 ? max(0, Int((Double(pace * (low + 1) - slack) / 5_000).rounded(.up)) * 5_000) : 0
+            func rateWith(_ x: Int) -> Cents {
+                var g = f
+                g.days = days.map { d in
+                    guard d.date >= moveBy else { return d }
+                    var e = d
+                    e.closingCents += x
+                    return e
+                }
+                return Advisor.computeAllowance(g, split: split).current.dailyRateCents
+            }
+            var moveCents = 0
+            if pace > 0 && rateWith(0) < pace {
+                var lo = 0
+                var hi = 1
+                while hi < 4_000 && rateWith(hi * 5_000) < pace { hi *= 2 }
+                while hi - lo > 1 {
+                    let mid = (lo + hi) / 2
+                    if rateWith(mid * 5_000) >= pace { hi = mid } else { lo = mid }
+                }
+                moveCents = rateWith(hi * 5_000) >= pace ? hi * 5_000 : 0
+            }
             let protectedIds = Set(input.goals.filter { $0.protected == true }.compactMap(\.accountId))
             let from = input.accounts
                 .filter { $0.kind == .savings && $0.archived != true && !protectedIds.contains($0.id) && ($0.balanceCents ?? 0) > 0 }
                 .stableSorted { ($0.balanceCents ?? 0) > ($1.balanceCents ?? 0) }.first
-            // Only a payment worth naming (a $12 lunch on a tight day isn't the reason).
-            let named = big.flatMap { -$0.cashEffectCents >= 5_000 ? $0 : nil }
             return LeanWhy(until: until, shortCents: shortCents,
                            cause: named.map { Cause(label: $0.label, cents: -$0.cashEffectCents, date: $0.date) },
                            moveCents: moveCents, from: from.map { From(id: $0.id, name: $0.name) },
-                           moveBy: named.map { $0.date > today ? $0.date.adding(days: -1) : today } ?? today)
+                           moveBy: moveBy)
         }
     }
 
@@ -425,7 +446,8 @@ public struct DayLimits: Sendable {
         for d in leanDates { leanReasons[d.iso] = leanMap[d.iso]?.reasons ?? [] }
         let lean = leanDates.contains(today)
             ? LeanWhy.of(input, f: forecast90, shortCents: plan.allowance.shortfallCents,
-                         until: forecast90.days.first { $0.date > today && !leanDates.contains($0.date) }?.date ?? forecast90.endDate)
+                         until: forecast90.days.first { $0.date > today && !leanDates.contains($0.date) }?.date ?? forecast90.endDate,
+                         bindDate: plan.allowance.bindDate, split: EverydayCash.paySplit(input))
             : nil
         return DayLimits(plan: plan, baselineByDay: baselineByDay, leanDates: leanDates, leanReasons: leanReasons, forecast90: forecast90,
                          events: events, planned: planned, payPeriods: payPeriods, lean: lean)

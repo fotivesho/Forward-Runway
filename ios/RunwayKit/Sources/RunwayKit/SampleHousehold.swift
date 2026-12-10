@@ -178,7 +178,7 @@ public extension SampleHousehold {
             ev(10, Calendar.personal, 51, "Weekend getaway to the coast"),
         ]
         var wedding = ev(11, Calendar.shared, 38, "Flights to Mia's wedding")
-        wedding.estimateCents = 120_000
+        wedding.estimateCents = 180_000
         wedding.estimateConfirmed = true
         wedding.estimateSource = "user"
         out.append(wedding)

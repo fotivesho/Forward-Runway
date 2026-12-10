@@ -1,4 +1,4 @@
-import { addDays, type ISODate } from "../dates";
+import { addDays, diffDays, type ISODate } from "../dates";
 import { buildForecast, cardRoomFor, type CardRoomResult } from "../engine";
 import { toEngineInput, type Snapshot } from "../data/snapshot";
 
@@ -44,4 +44,46 @@ export function cardBills(s: Snapshot, today: ISODate, accountId: string): CardB
     if (isOpen) openTaken = true;
     return { ...r, closes, from, onCard: isOpen ? Math.min(onCardNow, r.billCents) : 0 };
   });
+}
+
+export interface CardGuard {
+  due: ISODate;
+  closes: ISODate | null;
+  /** On the card for this bill already. */
+  onCardCents: number;
+  /** Still to come before it closes: your usual card spending, card bills and plans on it. */
+  comingCents: number;
+  /** The bill at that pace. */
+  billCents: number;
+  /** The most your cash and paychecks can pay on its due date without savings. */
+  maxCents: number;
+  /** max − bill: room to spare (positive) or over (negative). */
+  gapCents: number;
+  /** Days until it closes, today included (null when we don't know the close). */
+  daysLeft: number | null;
+  /** The gap spread over those days: a day's extra room, or how much less a day keeps savings out of it. */
+  perDayCents: number | null;
+}
+
+/**
+ * The spending guardrail for a card: the bill that's still open (what you buy now lands on it) against the
+ * most you can pay without savings. Under it, you're on track; over it, spending less until it closes
+ * keeps savings out of it.
+ */
+export function cardGuard(bills: CardBill[], today: ISODate): CardGuard | null {
+  const b = bills.find((x) => x.projected && (!x.closes || x.closes >= today));
+  if (!b) return null;
+  const daysLeft = b.closes ? diffDays(today, b.closes) + 1 : null;
+  const gap = b.maxCents - b.billCents;
+  return {
+    due: b.due,
+    closes: b.closes,
+    onCardCents: b.onCard,
+    comingCents: Math.max(0, b.billCents - b.onCard),
+    billCents: b.billCents,
+    maxCents: b.maxCents,
+    gapCents: gap,
+    daysLeft,
+    perDayCents: daysLeft ? Math.floor(Math.abs(gap) / daysLeft) : null,
+  };
 }

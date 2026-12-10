@@ -1,6 +1,7 @@
 import type { ISODate } from "../dates";
 import type { Cents } from "../money";
 import { computeAllowance } from "./advisor";
+import { everydayPaySplit } from "./everyday-cash";
 import { buildForecast } from "./forecast";
 import type { EngineInput, Forecast, TxnDirection } from "./types";
 
@@ -85,8 +86,8 @@ export interface ScenarioComparison {
 export function compareScenario(input: EngineInput, adjustments: Adjustment[], horizonDays: number): ScenarioComparison {
   const base = buildForecast(input, horizonDays);
   const scenario = buildForecast(applyScenario(input, adjustments), horizonDays);
-  const ba = computeAllowance(base).current.dailyRateCents;
-  const sa = computeAllowance(scenario).current.dailyRateCents;
+  const ba = computeAllowance(base, everydayPaySplit(input)).current.dailyRateCents;
+  const sa = computeAllowance(scenario, everydayPaySplit(applyScenario(input, adjustments))).current.dailyRateCents;
   return {
     base,
     scenario,

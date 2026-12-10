@@ -11356,16 +11356,16 @@
    "horizon": 90,
    "expected": {
     "verdict": "fits",
-    "summary": "Covered by cash flow. Your daily allowance goes from $98.63 to $97.40 this pay period.",
+    "summary": "Covered by cash flow. Your daily allowance goes from $105.79 to $104.69 this pay period.",
     "baseline": {
      "lowestCents": 282750,
      "lowestDate": "2026-12-03",
-     "dailyAllowanceCents": 9863
+     "dailyAllowanceCents": 10579
     },
     "withPurchase": {
      "lowestCents": 272850,
      "lowestDate": "2026-12-05",
-     "dailyAllowanceCents": 9740
+     "dailyAllowanceCents": 10469
     },
     "shortfallCents": 0,
     "transferDate": null,
@@ -11405,16 +11405,16 @@
    "horizon": 90,
    "expected": {
     "verdict": "fits",
-    "summary": "Covered by cash flow. Your daily allowance goes from $98.63 to $42.43 this pay period.",
+    "summary": "Covered by cash flow. Your daily allowance goes from $105.79 to $79.19 this pay period.",
     "baseline": {
      "lowestCents": 282750,
      "lowestDate": "2026-12-03",
-     "dailyAllowanceCents": 9863
+     "dailyAllowanceCents": 10579
     },
     "withPurchase": {
      "lowestCents": 130750,
      "lowestDate": "2026-12-18",
-     "dailyAllowanceCents": 4243
+     "dailyAllowanceCents": 7919
     },
     "shortfallCents": 0,
     "transferDate": null,
@@ -11458,7 +11458,7 @@
     "baseline": {
      "lowestCents": 282750,
      "lowestDate": "2026-12-03",
-     "dailyAllowanceCents": 9863
+     "dailyAllowanceCents": 10579
     },
     "withPurchase": {
      "lowestCents": -774250,
@@ -11532,7 +11532,7 @@
     "baseline": {
      "lowestCents": 282750,
      "lowestDate": "2026-12-03",
-     "dailyAllowanceCents": 9863
+     "dailyAllowanceCents": 10579
     },
     "withPurchase": {
      "lowestCents": -774250,
@@ -11607,7 +11607,7 @@
     "baseline": {
      "lowestCents": 282750,
      "lowestDate": "2026-12-03",
-     "dailyAllowanceCents": 9863
+     "dailyAllowanceCents": 10579
     },
     "withPurchase": {
      "lowestCents": -5574250,
@@ -11678,16 +11678,16 @@
    "horizon": 90,
    "expected": {
     "verdict": "fits",
-    "summary": "Covered by cash flow. Your daily allowance goes from $98.63 to $89.23 this pay period.",
+    "summary": "Covered by cash flow. Your daily allowance goes from $105.79 to $97.60 this pay period.",
     "baseline": {
      "lowestCents": 282750,
      "lowestDate": "2026-12-03",
-     "dailyAllowanceCents": 9863
+     "dailyAllowanceCents": 10579
     },
     "withPurchase": {
      "lowestCents": 282750,
      "lowestDate": "2026-12-03",
-     "dailyAllowanceCents": 8923
+     "dailyAllowanceCents": 9760
     },
     "shortfallCents": 0,
     "transferDate": null,
@@ -11736,16 +11736,16 @@
    "horizon": 90,
    "expected": {
     "verdict": "fits",
-    "summary": "Covered by cash flow. Your daily allowance goes from $98.63 to $40.29 this pay period.",
+    "summary": "Covered by cash flow. Your daily allowance goes from $105.79 to $72.60 this pay period.",
     "baseline": {
      "lowestCents": 282750,
      "lowestDate": "2026-12-03",
-     "dailyAllowanceCents": 9863
+     "dailyAllowanceCents": 10579
     },
     "withPurchase": {
      "lowestCents": 235250,
      "lowestDate": "2027-01-15",
-     "dailyAllowanceCents": 4029
+     "dailyAllowanceCents": 7260
     },
     "shortfallCents": 0,
     "transferDate": null,
@@ -11797,12 +11797,12 @@
     "baseline": {
      "lowestCents": -79250,
      "lowestDate": "2026-12-18",
-     "dailyAllowanceCents": 0
+     "dailyAllowanceCents": 1959
     },
     "withPurchase": {
      "lowestCents": -89150,
      "lowestDate": "2026-12-18",
-     "dailyAllowanceCents": 0
+     "dailyAllowanceCents": 1409
     },
     "shortfallCents": 139150,
     "transferDate": "2026-12-05",
@@ -11830,28 +11830,28 @@
       "monthlyCents": 46384,
       "dailyImpactCents": 1526,
       "doneBy": "2027-03-01",
-      "feasible": false
+      "feasible": true
      },
      {
       "months": 6,
       "monthlyCents": 23192,
       "dailyImpactCents": 763,
       "doneBy": "2027-06-01",
-      "feasible": false
+      "feasible": true
      },
      {
       "months": 12,
       "monthlyCents": 11596,
       "dailyImpactCents": 382,
       "doneBy": "2027-12-01",
-      "feasible": false
+      "feasible": true
      }
     ],
     "cashLeavesOn": "2026-12-05",
     "steps": [
      "Move $1,391.50 from Emergency Savings to checking by Dec 5.",
      "Buy on Dec 5 with Everyday Checking.",
-     "Even a 12-month rebuild is larger than your current daily allowance; consider spreading the purchase out."
+     "Rebuild with $463.84/month for 3 months (about $15.26 less per day of flexible spending), done by Mar 1."
     ]
    }
   },
@@ -11870,7 +11870,7 @@
     "baseline": {
      "lowestCents": -79250,
      "lowestDate": "2026-12-18",
-     "dailyAllowanceCents": 0
+     "dailyAllowanceCents": 1959
     },
     "withPurchase": {
      "lowestCents": -319250,
@@ -11917,14 +11917,14 @@
       "monthlyCents": 30771,
       "dailyImpactCents": 1013,
       "doneBy": "2027-12-01",
-      "feasible": false
+      "feasible": true
      }
     ],
     "cashLeavesOn": "2026-12-08",
     "steps": [
      "Move $3,692.50 from Emergency Savings to checking by Dec 8.",
      "Buy on Dec 8 with Everyday Checking.",
-     "Even a 12-month rebuild is larger than your current daily allowance; consider spreading the purchase out."
+     "Rebuild with $307.71/month for 12 months (about $10.13 less per day of flexible spending), done by Dec 1."
     ]
    }
   },
@@ -11943,7 +11943,7 @@
     "baseline": {
      "lowestCents": -79250,
      "lowestDate": "2026-12-18",
-     "dailyAllowanceCents": 0
+     "dailyAllowanceCents": 1959
     },
     "withPurchase": {
      "lowestCents": -1224250,
@@ -11990,14 +11990,14 @@
       "monthlyCents": 35000,
       "dailyImpactCents": 1152,
       "doneBy": "2027-12-01",
-      "feasible": false
+      "feasible": true
      }
     ],
     "cashLeavesOn": "2026-12-23",
     "steps": [
      "Move $4,200.00 from Emergency Savings to checking by Dec 15.",
      "Buy on Dec 23 with Everyday Checking.",
-     "Even a 12-month rebuild is larger than your current daily allowance; consider spreading the purchase out."
+     "Rebuild with $350.00/month for 12 months (about $11.52 less per day of flexible spending), done by Dec 1."
     ]
    }
   },
@@ -12017,7 +12017,7 @@
     "baseline": {
      "lowestCents": -79250,
      "lowestDate": "2026-12-18",
-     "dailyAllowanceCents": 0
+     "dailyAllowanceCents": 1959
     },
     "withPurchase": {
      "lowestCents": -1224250,
@@ -12092,7 +12092,7 @@
     "baseline": {
      "lowestCents": -79250,
      "lowestDate": "2026-12-18",
-     "dailyAllowanceCents": 0
+     "dailyAllowanceCents": 1959
     },
     "withPurchase": {
      "lowestCents": -6024250,
@@ -12167,7 +12167,7 @@
     "baseline": {
      "lowestCents": -79250,
      "lowestDate": "2026-12-18",
-     "dailyAllowanceCents": 0
+     "dailyAllowanceCents": 1959
     },
     "withPurchase": {
      "lowestCents": -79250,
@@ -12200,21 +12200,21 @@
       "monthlyCents": 43084,
       "dailyImpactCents": 1418,
       "doneBy": "2027-03-01",
-      "feasible": false
+      "feasible": true
      },
      {
       "months": 6,
       "monthlyCents": 21542,
       "dailyImpactCents": 709,
       "doneBy": "2027-06-01",
-      "feasible": false
+      "feasible": true
      },
      {
       "months": 12,
       "monthlyCents": 10771,
       "dailyImpactCents": 355,
       "doneBy": "2027-12-01",
-      "feasible": false
+      "feasible": true
      }
     ],
     "cardNote": "On Visa Rewards it lands on the statement closing Dec 20 and is paid in full from cash on Jan 15 (projected statement $1,535.00). If it isn't paid in full, interest is about $15.62 a month at 24.99% APR.",
@@ -12228,7 +12228,7 @@
     "steps": [
      "Move $1,292.50 from Emergency Savings to checking by Dec 4.",
      "Buy on Dec 4 with Visa Rewards.",
-     "Even a 12-month rebuild is larger than your current daily allowance; consider spreading the purchase out.",
+     "Rebuild with $430.84/month for 3 months (about $14.18 less per day of flexible spending), done by Mar 1.",
      "On Visa Rewards it lands on the statement closing Dec 20 and is paid in full from cash on Jan 15 (projected statement $1,535.00). If it isn't paid in full, interest is about $15.62 a month at 24.99% APR."
     ]
    }
@@ -12249,7 +12249,7 @@
     "baseline": {
      "lowestCents": -79250,
      "lowestDate": "2026-12-18",
-     "dailyAllowanceCents": 0
+     "dailyAllowanceCents": 1959
     },
     "withPurchase": {
      "lowestCents": -214750,
@@ -12289,14 +12289,14 @@
       "monthlyCents": 44125,
       "dailyImpactCents": 1452,
       "doneBy": "2027-06-01",
-      "feasible": false
+      "feasible": true
      },
      {
       "months": 12,
       "monthlyCents": 22063,
       "dailyImpactCents": 726,
       "doneBy": "2027-12-01",
-      "feasible": false
+      "feasible": true
      }
     ],
     "cardNote": "On Visa Rewards it lands on the statement closing Dec 20 and is paid in full from cash on Jan 15 (projected statement $3,785.00). If it isn't paid in full, interest is about $62.48 a month at 24.99% APR.",
@@ -12310,7 +12310,7 @@
     "steps": [
      "Move $2,647.50 from Emergency Savings to checking by Dec 15.",
      "Buy on Dec 15 with Visa Rewards.",
-     "Even a 12-month rebuild is larger than your current daily allowance; consider spreading the purchase out.",
+     "Rebuild with $441.25/month for 6 months (about $14.52 less per day of flexible spending), done by Jun 1.",
      "On Visa Rewards it lands on the statement closing Dec 20 and is paid in full from cash on Jan 15 (projected statement $3,785.00). If it isn't paid in full, interest is about $62.48 a month at 24.99% APR."
     ]
    }
@@ -12326,16 +12326,16 @@
    "horizon": 90,
    "expected": {
     "verdict": "fits",
-    "summary": "Covered by cash flow. Your daily allowance goes from $100.65 to $99.35 this pay period.",
+    "summary": "Covered by cash flow. Your daily allowance goes from $127.60 to $126.50 this pay period.",
     "baseline": {
      "lowestCents": 282750,
      "lowestDate": "2027-07-02",
-     "dailyAllowanceCents": 10065
+     "dailyAllowanceCents": 12760
     },
     "withPurchase": {
      "lowestCents": 272850,
      "lowestDate": "2027-07-04",
-     "dailyAllowanceCents": 9935
+     "dailyAllowanceCents": 12650
     },
     "shortfallCents": 0,
     "transferDate": null,
@@ -12375,16 +12375,16 @@
    "horizon": 90,
    "expected": {
     "verdict": "fits",
-    "summary": "Covered by cash flow. Your daily allowance goes from $100.65 to $42.43 this pay period.",
+    "summary": "Covered by cash flow. Your daily allowance goes from $127.60 to $94.27 this pay period.",
     "baseline": {
      "lowestCents": 282750,
      "lowestDate": "2027-07-02",
-     "dailyAllowanceCents": 10065
+     "dailyAllowanceCents": 12760
     },
     "withPurchase": {
      "lowestCents": 130750,
      "lowestDate": "2027-07-18",
-     "dailyAllowanceCents": 4243
+     "dailyAllowanceCents": 9427
     },
     "shortfallCents": 0,
     "transferDate": null,
@@ -12428,7 +12428,7 @@
     "baseline": {
      "lowestCents": 282750,
      "lowestDate": "2027-07-02",
-     "dailyAllowanceCents": 10065
+     "dailyAllowanceCents": 12760
     },
     "withPurchase": {
      "lowestCents": -774250,
@@ -12502,7 +12502,7 @@
     "baseline": {
      "lowestCents": 282750,
      "lowestDate": "2027-07-02",
-     "dailyAllowanceCents": 10065
+     "dailyAllowanceCents": 12760
     },
     "withPurchase": {
      "lowestCents": -774250,
@@ -12577,7 +12577,7 @@
     "baseline": {
      "lowestCents": 282750,
      "lowestDate": "2027-07-02",
-     "dailyAllowanceCents": 10065
+     "dailyAllowanceCents": 12760
     },
     "withPurchase": {
      "lowestCents": -5574250,
@@ -12648,16 +12648,16 @@
    "horizon": 90,
    "expected": {
     "verdict": "fits",
-    "summary": "Covered by cash flow. Your daily allowance goes from $100.65 to $89.23 this pay period.",
+    "summary": "Covered by cash flow. Your daily allowance goes from $127.60 to $119.19 this pay period.",
     "baseline": {
      "lowestCents": 282750,
      "lowestDate": "2027-07-02",
-     "dailyAllowanceCents": 10065
+     "dailyAllowanceCents": 12760
     },
     "withPurchase": {
      "lowestCents": 282750,
      "lowestDate": "2027-07-02",
-     "dailyAllowanceCents": 8923
+     "dailyAllowanceCents": 11919
     },
     "shortfallCents": 0,
     "transferDate": null,
@@ -12706,16 +12706,16 @@
    "horizon": 90,
    "expected": {
     "verdict": "fits",
-    "summary": "Covered by cash flow. Your daily allowance goes from $100.65 to $40.29 this pay period.",
+    "summary": "Covered by cash flow. Your daily allowance goes from $127.60 to $94.19 this pay period.",
     "baseline": {
      "lowestCents": 282750,
      "lowestDate": "2027-07-02",
-     "dailyAllowanceCents": 10065
+     "dailyAllowanceCents": 12760
     },
     "withPurchase": {
      "lowestCents": 235250,
      "lowestDate": "2027-08-16",
-     "dailyAllowanceCents": 4029
+     "dailyAllowanceCents": 9419
     },
     "shortfallCents": 0,
     "transferDate": null,

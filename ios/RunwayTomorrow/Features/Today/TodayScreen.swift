@@ -24,6 +24,8 @@ struct TodayScreen: View {
     /// This pay period's days, then later days as estimates (the website's day-by-day strip).
     @State private var capDays: [DayLimits.CapDay] = []
     @State private var lean: DayLimits.LeanWhy?
+    /// Each card's open bill against the most your paychecks can pay (the website's CardGuards).
+    @State private var guards: [CardGuardCard.Item] = []
     /// "Not today" on a likely trip: changing it re-reads the forecast.
     @AppStorage(TripLaterStore.key) private var tripLaterData = Data()
     @State private var openPlan: EventView?
@@ -84,9 +86,10 @@ struct TodayScreen: View {
                     }
                     if let plan {
                         hero(plan)
-                        if let lean, lean.cause != nil, plan.allowance.status != .shortfall {
+                        if let lean, lean.cause != nil, plan.allowance.shortfallDate == nil {
                             LeanWhyCard(lean: lean, today: today)
                         }
+                        if !guards.isEmpty { CardGuardCard(items: guards) }
                         PeriodCard(plan: plan, today: today)
                         if today.weekday == 0 {
                             WeekRecapCard(week: Streaks.weekRecap(engineInput, logs: logs), today: today, win: recapWin)
@@ -168,6 +171,10 @@ struct TodayScreen: View {
             plans = limits.events.filter { $0.duplicate == nil }
             capDays = limits.capDays()
             lean = limits.lean
+            guards = input.accounts.filter { $0.kind == .creditCard && $0.archived != true }.compactMap { a in
+                CardGuard.of(CardBill.all(input, accountId: a.id), today: input.today)
+                    .flatMap { $0.billCents > 0 ? CardGuardCard.Item(id: a.id, name: a.name, guard: $0) : nil }
+            }.prefix(2).map { $0 }
         }
         if let plan { logToday(plan) }
     }
@@ -204,6 +211,19 @@ struct TodayScreen: View {
             Text(subline(plan))
                 .font(.callout)
                 .foregroundStyle(.secondary)
+            if let first = a.cardFirst {
+                let name = accounts.first { $0.id == first.accountId }?.name ?? "your card"
+                Label {
+                    Text("\(Text("Pay by card until \(first.until.short).").fontWeight(.semibold).foregroundStyle(.primary)) Your cash is set aside for bills until then. What you put on \(name) is paid next month, from later paychecks.")
+                } icon: {
+                    Image(systemName: "creditcard.fill").foregroundStyle(Theme.info)
+                }
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .padding(12)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Theme.info.opacity(0.1), in: .rect(cornerRadius: 16, style: .continuous))
+            }
             Button { showingAfford = true } label: {
                 Label("Can I afford it?", systemImage: "cart.badge.questionmark")
                     .font(.headline)
@@ -216,9 +236,12 @@ struct TodayScreen: View {
             .sheet(isPresented: $showingAfford) {
                 AffordSheet(payday: a.periods.dropFirst().first(where: \.startsWithIncome)?.start)
             }
-            if a.status == .shortfall {
-                Button { if let date = a.shortfallDate { fixing = Fixing(cents: a.shortfallCents, date: date, why: a.explanation) } } label: {
-                    Label("Fix it", systemImage: "wrench.and.screwdriver.fill")
+            if let date = a.shortfallDate {
+                // A dip below your cushion is cash flow: moving money in fixes it (it only zeroes the limit when
+                // spending would deepen it).
+                Button { fixing = Fixing(cents: a.shortfallCents, date: date, why: a.explanation) } label: {
+                    Label(a.status == .shortfall ? "Fix it" : "Cash dips \(Format.dollars(a.shortfallCents)) below your cushion \(date.short) · cover it",
+                          systemImage: "wrench.and.screwdriver.fill")
                         .font(.subheadline.weight(.semibold))
                 }
                 .buttonStyle(.glass)
@@ -561,5 +584,129 @@ private struct LeanWhyCard: View {
         context.insert(TransferRecord(dateISO: date.iso, fromAccountId: from.id, toAccountId: to.id, amountCents: lean.moveCents, note: "Cover the shortfall"))
         try? context.save()
         withAnimation(.smooth) { done = "Planned for \(date.short). It's in your forecast now." }
+    }
+}
+
+/// The spending guardrail (the website's CardGuards): what you buy on a card now is paid next month, so the
+/// question is whether that bill stays within what your paychecks can pay without savings. One bar per card:
+/// on it so far, still coming at your usual pace (and plans), against the most you can pay.
+struct CardGuardCard: View {
+    struct Item: Identifiable, Equatable {
+        let id: String
+        let name: String
+        let `guard`: CardGuard
+    }
+
+    let items: [Item]
+    @AppStorage("rt.tab") private var tab = "today"
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .firstTextBaseline) {
+                SectionTitle(text: "Next card bill")
+                Button("How it adds up") { tab = "accounts" }
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Theme.brand)
+            }
+            VStack(spacing: 0) {
+                ForEach(Array(items.enumerated()), id: \.element.id) { i, it in
+                    if i > 0 { Divider().overlay(Theme.hairline) }
+                    row(it)
+                }
+            }
+            .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+        }
+    }
+
+    private func row(_ it: Item) -> some View {
+        let g = it.guard
+        let fits = g.gapCents >= 0
+        let tight = fits && Double(g.gapCents) < Double(g.maxCents) * 0.05
+        let tone = !fits ? Theme.danger : tight ? Theme.warn : Theme.brand
+        return VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 12) {
+                Glyph(style: CategoryStyle.card, size: 38)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(it.name).font(.subheadline.weight(.semibold)).lineLimit(1)
+                    Text("Due \(g.due.short)" + (g.closes.map { " · what you buy until \($0.short) goes on it" } ?? ""))
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(2)
+                }
+                Spacer(minLength: 6)
+                Label(!fits ? "Over" : tight ? "Tight" : "On track", systemImage: !fits ? "exclamationmark.triangle.fill" : tight ? "minus.circle.fill" : "checkmark.circle.fill")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(tone)
+                    .padding(.horizontal, 9)
+                    .padding(.vertical, 4)
+                    .background(tone.opacity(0.14), in: .capsule)
+            }
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                Text("~" + Format.dollars(g.billCents))
+                    .font(.system(size: 30, weight: .bold, design: .serif))
+                    .monospacedDigit()
+                    .foregroundStyle(Theme.display)
+                Text("of \(Format.dollars(max(0, g.maxCents))) you can pay")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+            bar(g, tone: tone)
+            HStack(spacing: 14) {
+                legend(Circle().fill(tone), "\(Format.dollars(g.onCardCents)) on it")
+                legend(StripeFill(color: tone).clipShape(Circle()), "~\(Format.dollars(g.comingCents)) coming")
+                legend(Capsule().fill(Color.primary.opacity(0.7)).frame(width: 2), "most without savings")
+            }
+            .font(.caption)
+            .foregroundStyle(.secondary)
+            Group {
+                if fits {
+                    Text("\(Text("✓ \(Format.dollars(g.gapCents)) to spare").fontWeight(.semibold).foregroundStyle(.primary)) at your usual pace. Your paychecks pay it in full on \(g.due.short), without savings.")
+                } else if let per = g.perDayCents, let closes = g.closes {
+                    Text("\(Text("\(Format.dollars(-g.gapCents)) more than your paychecks can pay").fontWeight(.semibold).foregroundStyle(.primary)) on \(g.due.short). Spend about \(Text("\(Format.dollars(per)) a day less").fontWeight(.semibold).foregroundStyle(.primary)) on it until \(closes.short) to keep savings out of it.")
+                } else {
+                    Text("\(Text("\(Format.dollars(-g.gapCents)) more than your paychecks can pay").fontWeight(.semibold).foregroundStyle(.primary)) on \(g.due.short). Spending less on it keeps savings out of it.")
+                }
+            }
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+            .padding(12)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background((fits ? Theme.brand : Theme.danger).opacity(0.08), in: .rect(cornerRadius: 14, style: .continuous))
+        }
+        .padding(16)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func legend(_ mark: some View, _ text: String) -> some View {
+        HStack(spacing: 5) {
+            mark.frame(width: 8, height: 8)
+            Text(text).monospacedDigit().lineLimit(1)
+        }
+    }
+
+    private func bar(_ g: CardGuard, tone: Color) -> some View {
+        GeometryReader { geo in
+            let scale = Double(max(g.billCents, g.maxCents, 1)) * 1.04
+            let w = geo.size.width
+            let on = w * Double(max(0, g.onCardCents)) / scale
+            let coming = w * Double(max(0, g.comingCents)) / scale
+            ZStack(alignment: .leading) {
+                Capsule().fill(Theme.hairline.opacity(0.6))
+                HStack(spacing: 0) {
+                    Rectangle().fill(tone).frame(width: on)
+                    StripeFill(color: tone).frame(width: coming)
+                }
+                .clipShape(.capsule)
+                if g.maxCents > 0 {
+                    Capsule().fill(Color.primary.opacity(0.7))
+                        .frame(width: 2.5, height: 22)
+                        .offset(x: min(w, w * Double(g.maxCents) / scale) - 1.25)
+                }
+            }
+            .frame(height: 12)
+            .frame(maxHeight: .infinity)
+        }
+        .frame(height: 22)
+        .accessibilityHidden(true)
     }
 }

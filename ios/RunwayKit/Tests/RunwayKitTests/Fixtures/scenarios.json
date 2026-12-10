@@ -8000,8 +8000,8 @@
     "lowestDeltaCents": 0,
     "endingDeltaCents": 0,
     "dailyAllowanceDeltaCents": 0,
-    "baseDailyAllowanceCents": 9863,
-    "scenarioDailyAllowanceCents": 9863,
+    "baseDailyAllowanceCents": 10579,
+    "scenarioDailyAllowanceCents": 10579,
     "scenarioLowest": {
      "date": "2026-12-03",
      "cents": 282750
@@ -8117,9 +8117,9 @@
    "expected": {
     "lowestDeltaCents": -92000,
     "endingDeltaCents": -180000,
-    "dailyAllowanceDeltaCents": -3745,
-    "baseDailyAllowanceCents": 9863,
-    "scenarioDailyAllowanceCents": 6118,
+    "dailyAllowanceDeltaCents": -2000,
+    "baseDailyAllowanceCents": 10579,
+    "scenarioDailyAllowanceCents": 8579,
     "scenarioLowest": {
      "date": "2026-12-18",
      "cents": 190750
@@ -8235,9 +8235,9 @@
    "expected": {
     "lowestDeltaCents": 0,
     "endingDeltaCents": 50000,
-    "dailyAllowanceDeltaCents": 577,
-    "baseDailyAllowanceCents": 9863,
-    "scenarioDailyAllowanceCents": 10440,
+    "dailyAllowanceDeltaCents": 572,
+    "baseDailyAllowanceCents": 10579,
+    "scenarioDailyAllowanceCents": 11151,
     "scenarioLowest": {
      "date": "2026-12-03",
      "cents": 282750
@@ -8349,9 +8349,9 @@
    "expected": {
     "lowestDeltaCents": 0,
     "endingDeltaCents": 0,
-    "dailyAllowanceDeltaCents": -1488,
-    "baseDailyAllowanceCents": 9863,
-    "scenarioDailyAllowanceCents": 8375,
+    "dailyAllowanceDeltaCents": -1114,
+    "baseDailyAllowanceCents": 10579,
+    "scenarioDailyAllowanceCents": 9465,
     "scenarioLowest": {
      "date": "2026-12-03",
      "cents": 282750
@@ -8464,9 +8464,9 @@
    "expected": {
     "lowestDeltaCents": -194000,
     "endingDeltaCents": -194000,
-    "dailyAllowanceDeltaCents": -4179,
-    "baseDailyAllowanceCents": 9863,
-    "scenarioDailyAllowanceCents": 5684,
+    "dailyAllowanceDeltaCents": -2146,
+    "baseDailyAllowanceCents": 10579,
+    "scenarioDailyAllowanceCents": 8433,
     "scenarioLowest": {
      "date": "2026-12-03",
      "cents": 88750
@@ -8582,9 +8582,9 @@
    "expected": {
     "lowestDeltaCents": 0,
     "endingDeltaCents": -60000,
-    "dailyAllowanceDeltaCents": -678,
-    "baseDailyAllowanceCents": 9863,
-    "scenarioDailyAllowanceCents": 9185,
+    "dailyAllowanceDeltaCents": -660,
+    "baseDailyAllowanceCents": 10579,
+    "scenarioDailyAllowanceCents": 9919,
     "scenarioLowest": {
      "date": "2026-12-03",
      "cents": 282750
@@ -8697,9 +8697,9 @@
    "expected": {
     "lowestDeltaCents": 0,
     "endingDeltaCents": 247500,
-    "dailyAllowanceDeltaCents": 1875,
-    "baseDailyAllowanceCents": 9863,
-    "scenarioDailyAllowanceCents": 11738,
+    "dailyAllowanceDeltaCents": 2750,
+    "baseDailyAllowanceCents": 10579,
+    "scenarioDailyAllowanceCents": 13329,
     "scenarioLowest": {
      "date": "2026-12-03",
      "cents": 282750
@@ -8811,9 +8811,9 @@
    "expected": {
     "lowestDeltaCents": 0,
     "endingDeltaCents": 495000,
-    "dailyAllowanceDeltaCents": 3750,
-    "baseDailyAllowanceCents": 9863,
-    "scenarioDailyAllowanceCents": 13613,
+    "dailyAllowanceDeltaCents": 5500,
+    "baseDailyAllowanceCents": 10579,
+    "scenarioDailyAllowanceCents": 16079,
     "scenarioLowest": {
      "date": "2026-12-03",
      "cents": 282750
@@ -8932,8 +8932,8 @@
     "lowestDeltaCents": 0,
     "endingDeltaCents": 0,
     "dailyAllowanceDeltaCents": 0,
-    "baseDailyAllowanceCents": 9863,
-    "scenarioDailyAllowanceCents": 9863,
+    "baseDailyAllowanceCents": 10579,
+    "scenarioDailyAllowanceCents": 10579,
     "scenarioLowest": {
      "date": "2026-12-03",
      "cents": 282750
@@ -9057,9 +9057,9 @@
    "expected": {
     "lowestDeltaCents": -12345,
     "endingDeltaCents": -12345,
-    "dailyAllowanceDeltaCents": 192,
-    "baseDailyAllowanceCents": 9863,
-    "scenarioDailyAllowanceCents": 10055,
+    "dailyAllowanceDeltaCents": 199,
+    "baseDailyAllowanceCents": 10579,
+    "scenarioDailyAllowanceCents": 10778,
     "scenarioLowest": {
      "date": "2026-12-04",
      "cents": 270405
@@ -9167,8 +9167,8 @@
     "lowestDeltaCents": 0,
     "endingDeltaCents": 0,
     "dailyAllowanceDeltaCents": 0,
-    "baseDailyAllowanceCents": 0,
-    "scenarioDailyAllowanceCents": 0,
+    "baseDailyAllowanceCents": 1959,
+    "scenarioDailyAllowanceCents": 1959,
     "scenarioLowest": {
      "date": "2026-12-18",
      "cents": -79250
@@ -9284,8 +9284,8 @@
    "expected": {
     "lowestDeltaCents": -180000,
     "endingDeltaCents": -180000,
-    "dailyAllowanceDeltaCents": 0,
-    "baseDailyAllowanceCents": 0,
+    "dailyAllowanceDeltaCents": -1959,
+    "baseDailyAllowanceCents": 1959,
     "scenarioDailyAllowanceCents": 0,
     "scenarioLowest": {
      "date": "2026-12-18",
@@ -9402,9 +9402,9 @@
    "expected": {
     "lowestDeltaCents": 50000,
     "endingDeltaCents": 50000,
-    "dailyAllowanceDeltaCents": 0,
-    "baseDailyAllowanceCents": 0,
-    "scenarioDailyAllowanceCents": 0,
+    "dailyAllowanceDeltaCents": 2777,
+    "baseDailyAllowanceCents": 1959,
+    "scenarioDailyAllowanceCents": 4736,
     "scenarioLowest": {
      "date": "2026-12-18",
      "cents": -29250
@@ -9516,8 +9516,8 @@
    "expected": {
     "lowestDeltaCents": 0,
     "endingDeltaCents": 0,
-    "dailyAllowanceDeltaCents": 0,
-    "baseDailyAllowanceCents": 0,
+    "dailyAllowanceDeltaCents": -1959,
+    "baseDailyAllowanceCents": 1959,
     "scenarioDailyAllowanceCents": 0,
     "scenarioLowest": {
      "date": "2026-12-18",
@@ -9631,8 +9631,8 @@
    "expected": {
     "lowestDeltaCents": -194000,
     "endingDeltaCents": -194000,
-    "dailyAllowanceDeltaCents": 0,
-    "baseDailyAllowanceCents": 0,
+    "dailyAllowanceDeltaCents": -1959,
+    "baseDailyAllowanceCents": 1959,
     "scenarioDailyAllowanceCents": 0,
     "scenarioLowest": {
      "date": "2026-12-18",
@@ -9749,8 +9749,8 @@
    "expected": {
     "lowestDeltaCents": 0,
     "endingDeltaCents": -60000,
-    "dailyAllowanceDeltaCents": 0,
-    "baseDailyAllowanceCents": 0,
+    "dailyAllowanceDeltaCents": -1959,
+    "baseDailyAllowanceCents": 1959,
     "scenarioDailyAllowanceCents": 0,
     "scenarioLowest": {
      "date": "2026-12-18",
@@ -9864,9 +9864,9 @@
    "expected": {
     "lowestDeltaCents": 0,
     "endingDeltaCents": 247500,
-    "dailyAllowanceDeltaCents": 0,
-    "baseDailyAllowanceCents": 0,
-    "scenarioDailyAllowanceCents": 0,
+    "dailyAllowanceDeltaCents": 4585,
+    "baseDailyAllowanceCents": 1959,
+    "scenarioDailyAllowanceCents": 6544,
     "scenarioLowest": {
      "date": "2026-12-18",
      "cents": -79250
@@ -9978,9 +9978,9 @@
    "expected": {
     "lowestDeltaCents": 0,
     "endingDeltaCents": 495000,
-    "dailyAllowanceDeltaCents": 0,
-    "baseDailyAllowanceCents": 0,
-    "scenarioDailyAllowanceCents": 0,
+    "dailyAllowanceDeltaCents": 9120,
+    "baseDailyAllowanceCents": 1959,
+    "scenarioDailyAllowanceCents": 11079,
     "scenarioLowest": {
      "date": "2026-12-18",
      "cents": -79250
@@ -10099,8 +10099,8 @@
     "lowestDeltaCents": 0,
     "endingDeltaCents": 0,
     "dailyAllowanceDeltaCents": 0,
-    "baseDailyAllowanceCents": 0,
-    "scenarioDailyAllowanceCents": 0,
+    "baseDailyAllowanceCents": 1959,
+    "scenarioDailyAllowanceCents": 1959,
     "scenarioLowest": {
      "date": "2026-12-18",
      "cents": -79250
@@ -10224,9 +10224,9 @@
    "expected": {
     "lowestDeltaCents": -12345,
     "endingDeltaCents": -12345,
-    "dailyAllowanceDeltaCents": 0,
-    "baseDailyAllowanceCents": 0,
-    "scenarioDailyAllowanceCents": 0,
+    "dailyAllowanceDeltaCents": 980,
+    "baseDailyAllowanceCents": 1959,
+    "scenarioDailyAllowanceCents": 2939,
     "scenarioLowest": {
      "date": "2026-12-18",
      "cents": -91595

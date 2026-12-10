@@ -172,3 +172,36 @@ public struct CardBill: Codable, Sendable, Hashable, Identifiable {
         }
     }
 }
+
+/// The spending guardrail for a card (card-room.ts cardGuard): the bill that's still open (what you buy now
+/// lands on it) against the most you can pay without savings. Under it, you're on track; over it, spending
+/// less until it closes keeps savings out of it.
+public struct CardGuard: Codable, Sendable, Hashable {
+    public var due: Day
+    public var closes: Day?
+    /// On the card for this bill already.
+    public var onCardCents: Cents
+    /// Still to come before it closes: your usual card spending, card bills and plans on it.
+    public var comingCents: Cents
+    /// The bill at that pace.
+    public var billCents: Cents
+    /// The most your cash and paychecks can pay on its due date without savings.
+    public var maxCents: Cents
+    /// max − bill: room to spare (positive) or over (negative).
+    public var gapCents: Cents
+    /// Days until it closes, today included (nil when we don't know the close).
+    public var daysLeft: Int?
+    /// The gap spread over those days: a day's extra room, or how much less a day keeps savings out of it.
+    public var perDayCents: Cents?
+
+    public static func of(_ bills: [CardBill], today: Day) -> CardGuard? {
+        guard let b = bills.first(where: { $0.room.projected && ($0.closes == nil || $0.closes! >= today) }) else { return nil }
+        let daysLeft = b.closes.map { today.days(until: $0) + 1 }
+        let gap = b.room.maxCents - b.room.billCents
+        return CardGuard(
+            due: b.room.due, closes: b.closes, onCardCents: b.onCard, comingCents: max(0, b.room.billCents - b.onCard),
+            billCents: b.room.billCents, maxCents: b.room.maxCents, gapCents: gap, daysLeft: daysLeft,
+            perDayCents: daysLeft.flatMap { $0 != 0 ? abs(gap) / $0 : nil }
+        )
+    }
+}

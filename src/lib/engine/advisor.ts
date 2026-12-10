@@ -1,5 +1,6 @@
 import { addDays, diffDays, formatShort, type ISODate } from "../dates";
 import { allocate, formatCents, friendlyRoundDown, friendlyRoundUp, type Cents } from "../money";
+import { everydayPaySplit } from "./everyday-cash";
 import { spendingBaseline, spentOn, type SpendingBaseline } from "./spending";
 import type { EngineInput, Forecast } from "./types";
 
@@ -23,7 +24,10 @@ export interface Allowance {
   status: AllowanceStatus;
   /** Most you could spend today without any future day dropping below your floor. */
   safeToSpendCents: Cents;
-  /** How far below the floor the forecast goes before any flexible spending (0 if none). */
+  /**
+   * How far cash dips below the floor before any flexible spending (0 if none). A cash-flow problem:
+   * it's fixed by moving money in, and only cuts spending when spending would deepen it.
+   */
   shortfallCents: Cents;
   shortfallDate: ISODate | null;
   /** Even daily rate you could sustain every day of the horizon. */
@@ -31,18 +35,131 @@ export interface Allowance {
   periods: PayPeriod[];
   current: PayPeriod;
   explanation: string[];
+  /**
+   * Your cash is held for a bill until this day, but your card has room: put everyday spending on the
+   * card until then (it's paid later, from later paychecks), and the limits assume you do.
+   */
+  cardFirst?: { accountId: string; until: ISODate } | null;
+  /**
+   * Per forecast day: the most a debit purchase that day can be, taken out of that pay period's
+   * everyday money, without any later day going below the floor. Everyday money you'd put on a card
+   * isn't in your account until its bill, so swapping it for cash now can dip below it first.
+   * (null: no limit beyond the pay period's own money.)
+   */
+  cashRoomCents: Array<Cents | null>;
+  /** The day that holds today's limit down: the bill everyday spending has to leave room for. */
+  bindDate: ISODate;
+}
+
+/** How everyday spending is paid: each card's share; the rest is debit (leaves cash that day). */
+export type PaySplit = Array<{ accountId: string; share: number }>;
+
+/**
+ * When a dollar of everyday spending on each day leaves cash: debit the same day, a card's share on
+ * the pay date of the statement it lands on (the forecast's last day, if that's past it).
+ */
+function spendTiming(forecast: Forecast, split: PaySplit) {
+  const days = forecast.days;
+  const index = new Map(days.map((d, i) => [d.date, i]));
+  const debit = Math.max(0, 1 - split.reduce((t, x) => t + x.share, 0));
+  const cards = split.map((x) => {
+    const sts = forecast.cards.find((c) => c.accountId === x.accountId)?.statements ?? [];
+    const pay = days.map((d) => {
+      const st = sts.find((st) => st.closingDate >= d.date);
+      const j = st ? index.get(st.payDate ?? st.dueDate) : undefined;
+      // Paid after the forecast ends: count it on the last day, so it still has to fit.
+      return j ?? days.length - 1;
+    });
+    return { share: x.share, pay };
+  });
+  /** Cash out by day k from spending 1¢ a day on days a..b. */
+  return (a: number, b: number, k: number): number => {
+    let w = debit * Math.max(0, Math.min(b, k) - a + 1);
+    for (const c of cards) {
+      let n = 0;
+      for (let j = a; j <= b; j++) if (c.pay[j]! <= k) n++;
+      w += c.share * n;
+    }
+    return w;
+  };
+}
+
+interface Split {
+  aStar: number;
+  periods: PayPeriod[];
+  /** The day that holds this period's rate down. */
+  bind: number;
+  room: Array<number | null>;
+}
+
+function splitPeriods(forecast: Forecast, slack: number[], bounds: Array<[number, number, boolean]>, split: PaySplit): Split | null {
+  const days = forecast.days;
+  const n = days.length;
+  const W = spendTiming(forecast, split);
+  let aStar = Number.POSITIVE_INFINITY;
+  for (let k = 0; k < n; k++) {
+    const w = W(0, n - 1, k);
+    if (w > 0) aStar = Math.min(aStar, Math.floor(slack[k]! / w));
+  }
+  if (!Number.isFinite(aStar)) return null;
+  aStar = Math.max(0, aStar);
+
+  const spentBefore = new Array<number>(n).fill(0); // cash out by day k from earlier periods
+  const periods: PayPeriod[] = [];
+  let bind = 0;
+  for (const [pi, [a, b, inc]] of bounds.entries()) {
+    const len = b - a + 1;
+    let rate = Number.POSITIVE_INFINITY;
+    for (let k = a; k < n; k++) {
+      const w = W(a, b, k);
+      if (w <= 0) continue;
+      const room = slack[k]! - spentBefore[k]! - aStar * W(b + 1, n - 1, k); // later days reserved at a*
+      const r = Math.floor(room / w);
+      if (r < rate) {
+        rate = r;
+        if (pi === 0) bind = k;
+      }
+    }
+    rate = Number.isFinite(rate) ? Math.max(aStar, Math.max(0, rate)) : aStar;
+    for (let k = a; k < n; k++) spentBefore[k]! += rate * W(a, b, k);
+    periods.push({
+      start: days[a]!.date,
+      end: days[b]!.date,
+      days: len,
+      startsWithIncome: inc,
+      dailyRateCents: rate,
+      budgetCents: rate * len,
+    });
+  }
+  // A debit purchase of X in period [a,b] in place of X of its everyday money: by day k, cash is down
+  // X·(1 − share of that money already out by k), and has to stay within what's left over at k.
+  const room = new Array<number | null>(n).fill(null);
+  for (const [a, b] of bounds) {
+    const len = b - a + 1;
+    let low = Number.POSITIVE_INFINITY;
+    for (let k = n - 1; k >= a; k--) {
+      const gone = 1 - W(a, b, k) / len;
+      if (gone > 1e-9) low = Math.min(low, Math.max(0, slack[k]! - spentBefore[k]!) / gone);
+      if (k <= b) room[k] = Number.isFinite(low) ? Math.floor(low) : null;
+    }
+  }
+  return { aStar, periods, bind, room };
 }
 
 /**
  * Split flexible money across pay periods.
  *
- * slack(d) = closing(d) − floor. The sustainable rate a* is the largest daily
- * amount that, spent every day from today, keeps every day ≥ floor:
- *   a* = min_d slack(d) / (days elapsed through d).
- * Each pay period then gets the largest rate that still leaves a* per day for
- * every later day, so near-term money never borrows from a later bill.
+ * slack(d) = closing(d) − floor. Everyday spending leaves cash when it's really paid: debit the same
+ * day, card purchases on their statement's pay date. The sustainable rate a* is the largest daily
+ * amount that, spent every day from today, keeps every day ≥ floor. Each pay period then gets the
+ * largest rate that still leaves a* per day for every later day, so near-term money never borrows
+ * from a later bill.
+ *
+ * So a card bill that's already set (last month's statement) is a cash-flow matter: if it takes your
+ * cash below the floor, that's fixed by moving money in, and spending you put on the card now is
+ * limited by next month's bill instead: what your paychecks can pay without savings.
  */
-export function computeAllowance(forecast: Forecast): Allowance {
+export function computeAllowance(forecast: Forecast, split: PaySplit = []): Allowance {
   const floor = forecast.floorCents;
   const days = forecast.days;
   const slack = days.map((d) => d.closingCents - floor);
@@ -68,25 +185,33 @@ export function computeAllowance(forecast: Forecast): Allowance {
     bounds = bounds.filter(([a, b]) => b >= a);
   }
 
-  if (minSlack < 0) {
-    const periods = bounds.map(([a, b, inc]) => ({
-      start: days[a]!.date,
-      end: days[b]!.date,
-      days: b - a + 1,
-      startsWithIncome: inc,
-      dailyRateCents: 0,
-      budgetCents: 0,
-    }));
-    // Name the biggest payments that cause it, so the shortfall isn't a mystery.
-    const outs = days
-      .slice(0, minIdx + 1)
-      .flatMap((d) => d.items.filter((it) => it.cashEffectCents < 0))
-      .sort((x, y) => x.cashEffectCents - y.cashEffectCents)
-      .slice(0, 2);
-    const nextIncome = days.slice(minIdx + 1).find((d) => d.items.some((it) => it.kind === "income" && it.cashEffectCents > 0));
-    const cause = outs.length
-      ? ` Mainly ${outs.map((it) => `${it.label} (${formatCents(-it.cashEffectCents)} on ${formatShort(it.date)})`).join(" and ")}${nextIncome ? `, before your next income on ${formatShort(nextIncome.date)}` : ""}.`
-      : "";
+  let res = splitPeriods(forecast, slack, bounds, split) ?? splitPeriods(forecast, slack, bounds, [])!;
+  // Cash is held for a bill, but the card has room: spending on the card until then keeps limits.
+  let cardFirst: Allowance["cardFirst"] = null;
+  const main = [...split].sort((x, y) => y.share - x.share)[0];
+  if (main && split.reduce((t, x) => t + x.share, 0) < 0.999) {
+    const onCard = splitPeriods(forecast, slack, bounds, [{ accountId: main.accountId, share: 1 }]);
+    const now = res.periods[0]!.dailyRateCents;
+    if (onCard && onCard.periods[0]!.dailyRateCents >= now + 500 && onCard.periods[0]!.dailyRateCents >= now * 1.2) {
+      cardFirst = { accountId: main.accountId, until: days[res.bind]!.date };
+      res = onCard;
+    }
+  }
+  const { aStar, periods } = res;
+  const current = periods[0]!;
+
+  // Name the biggest payments behind the lowest point, so it isn't a mystery.
+  const outs = days
+    .slice(0, minIdx + 1)
+    .flatMap((d) => d.items.filter((it) => it.cashEffectCents < 0))
+    .sort((x, y) => x.cashEffectCents - y.cashEffectCents)
+    .slice(0, 2);
+  const nextIncome = days.slice(minIdx + 1).find((d) => d.items.some((it) => it.kind === "income" && it.cashEffectCents > 0));
+  const cause = outs.length
+    ? ` Mainly ${outs.map((it) => `${it.label} (${formatCents(-it.cashEffectCents)} on ${formatShort(it.date)})`).join(" and ")}${nextIncome ? `, before your next income on ${formatShort(nextIncome.date)}` : ""}.`
+    : "";
+
+  if (minSlack < 0 && current.dailyRateCents === 0) {
     explanation.push(
       `Even if you spend nothing extra, your account is on track to drop ${formatCents(-minSlack)} below your ${formatCents(floor)} cushion on ${formatShort(days[minIdx]!.date)}.${cause}`,
       "So everyday spending is set to $0 for now, to protect your bills. To fix it: move money from savings, pay less on a card this month, push back a bill, or add income. What if shows the options.",
@@ -98,54 +223,41 @@ export function computeAllowance(forecast: Forecast): Allowance {
       shortfallDate: days[minIdx]!.date,
       sustainableDailyCents: 0,
       periods,
-      current: periods[0]!,
+      current,
       explanation,
+      cardFirst,
+      cashRoomCents: res.room,
+      bindDate: days[res.bind]!.date,
     };
   }
 
-  let aStar = Number.POSITIVE_INFINITY;
-  slack.forEach((s, k) => {
-    aStar = Math.min(aStar, Math.floor(s / (k + 1)));
-  });
-
-  const spentBefore = new Array<number>(days.length).fill(0); // cumulative allocations from earlier periods through day k
-  const periods: PayPeriod[] = [];
-  for (const [a, b, inc] of bounds) {
-    const n = b - a + 1;
-    let rate = Number.POSITIVE_INFINITY;
-    for (let k = a; k < days.length; k++) {
-      const elapsedInPeriod = Math.min(k - a + 1, n);
-      const after = Math.max(0, k - b); // later days reserved at a*
-      const room = slack[k]! - spentBefore[k]! - aStar * after;
-      rate = Math.min(rate, Math.floor(room / elapsedInPeriod));
-    }
-    rate = Math.max(aStar, Math.max(0, rate));
-    for (let k = a; k < days.length; k++) spentBefore[k]! += rate * Math.min(k - a + 1, n);
-    periods.push({
-      start: days[a]!.date,
-      end: days[b]!.date,
-      days: n,
-      startsWithIncome: inc,
-      dailyRateCents: rate,
-      budgetCents: rate * n,
-    });
-  }
-
-  const current = periods[0]!;
   const status: AllowanceStatus = current.dailyRateCents < 1_500 || minSlack < floor * 0.25 ? "tight" : "ok";
-  explanation.push(
-    `Lowest projected cash is ${formatCents(days[minIdx]!.closingCents)} on ${formatShort(days[minIdx]!.date)}, ${formatCents(minSlack)} above your floor.`,
-    `This pay period (${formatShort(current.start)}–${formatShort(current.end)}) can absorb ${formatCents(current.budgetCents)} of flexible spending while every bill, card payment and savings transfer still clears.`,
-  );
+  if (minSlack < 0) {
+    explanation.push(
+      `Your account is on track to drop ${formatCents(-minSlack)} below your ${formatCents(floor)} cushion on ${formatShort(days[minIdx]!.date)}.${cause} Move that much in before then.`,
+      `That's cash flow, not spending: what you put on your card now is paid later, so your limits stay at what next month's card bill can take.`,
+    );
+  } else {
+    explanation.push(
+      `Lowest projected cash is ${formatCents(days[minIdx]!.closingCents)} on ${formatShort(days[minIdx]!.date)}, ${formatCents(minSlack)} above your floor.`,
+      `This pay period (${formatShort(current.start)}–${formatShort(current.end)}) can absorb ${formatCents(current.budgetCents)} of flexible spending while every bill, card payment and savings transfer still clears.`,
+    );
+  }
+  if (cardFirst) {
+    explanation.push(`Your cash is set aside for bills until ${formatShort(cardFirst.until)}: put everyday spending on your card until then. It's paid later, from later paychecks.`);
+  }
   return {
     status,
-    safeToSpendCents: minSlack,
-    shortfallCents: 0,
-    shortfallDate: null,
+    safeToSpendCents: Math.max(0, minSlack),
+    shortfallCents: Math.max(0, -minSlack),
+    shortfallDate: minSlack < 0 ? days[minIdx]!.date : null,
     sustainableDailyCents: aStar,
     periods,
     current,
     explanation,
+    cardFirst,
+    cashRoomCents: res.room,
+    bindDate: days[res.bind]!.date,
   };
 }
 
@@ -231,7 +343,7 @@ export function planDailySpending(
   events: PlannedEvent[],
   options: PlanOptions,
 ): DailyPlan {
-  const allowance = computeAllowance(forecast);
+  const allowance = computeAllowance(forecast, everydayPaySplit(input));
   const baseline = spendingBaseline(input);
   const notes: string[] = [];
   const active = events

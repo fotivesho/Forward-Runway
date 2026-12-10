@@ -116,8 +116,8 @@ public enum WhatIf {
     public static func compare(base input: EngineInput, scenario changed: EngineInput, horizonDays: Int) -> ScenarioComparison {
         let base = ForecastEngine.build(input, horizonDays: horizonDays)
         let scenario = ForecastEngine.build(changed, horizonDays: horizonDays)
-        let ba = Advisor.computeAllowance(base).current.dailyRateCents
-        let sa = Advisor.computeAllowance(scenario).current.dailyRateCents
+        let ba = Advisor.computeAllowance(base, split: EverydayCash.paySplit(input)).current.dailyRateCents
+        let sa = Advisor.computeAllowance(scenario, split: EverydayCash.paySplit(changed)).current.dailyRateCents
         return ScenarioComparison(
             base: base, scenario: scenario,
             lowestDeltaCents: scenario.lowest.cents - base.lowest.cents,

@@ -3949,7 +3949,18 @@
       "from": "2026-11-21",
       "onCard": 38000
      }
-    ]
+    ],
+    "guard": {
+     "due": "2027-01-15",
+     "closes": "2026-12-20",
+     "onCardCents": 38000,
+     "comingCents": 102594,
+     "billCents": 140594,
+     "maxCents": 476660,
+     "gapCents": 336066,
+     "daysLeft": 16,
+     "perDayCents": 21004
+    }
    }
   ]
  },
@@ -7912,7 +7923,18 @@
       "from": "2026-12-21",
       "onCard": 0
      }
-    ]
+    ],
+    "guard": {
+     "due": "2027-01-15",
+     "closes": "2026-12-20",
+     "onCardCents": 124000,
+     "comingCents": 5811,
+     "billCents": 129811,
+     "maxCents": 411705,
+     "gapCents": 281894,
+     "daysLeft": 1,
+     "perDayCents": 281894
+    }
    }
   ]
  },
@@ -11866,7 +11888,18 @@
       "from": "2027-02-21",
       "onCard": 38000
      }
-    ]
+    ],
+    "guard": {
+     "due": "2027-04-15",
+     "closes": "2027-03-20",
+     "onCardCents": 38000,
+     "comingCents": 149262,
+     "billCents": 187262,
+     "maxCents": 509567,
+     "gapCents": 322305,
+     "daysLeft": 23,
+     "perDayCents": 14013
+    }
    }
   ]
  },
@@ -15820,7 +15853,18 @@
       "from": "2026-11-21",
       "onCard": 38000
      }
-    ]
+    ],
+    "guard": {
+     "due": "2027-01-15",
+     "closes": "2026-12-20",
+     "onCardCents": 38000,
+     "comingCents": 102594,
+     "billCents": 140594,
+     "maxCents": 222660,
+     "gapCents": 82066,
+     "daysLeft": 16,
+     "perDayCents": 5129
+    }
    }
   ]
  },
@@ -19795,7 +19839,18 @@
       "from": "2026-11-21",
       "onCard": 38000
      }
-    ]
+    ],
+    "guard": {
+     "due": "2027-01-15",
+     "closes": "2026-12-20",
+     "onCardCents": 38000,
+     "comingCents": 102594,
+     "billCents": 140594,
+     "maxCents": 476660,
+     "gapCents": 336066,
+     "daysLeft": 16,
+     "perDayCents": 21004
+    }
    }
   ]
  },
@@ -23770,7 +23825,18 @@
       "from": "2027-06-21",
       "onCard": 38000
      }
-    ]
+    ],
+    "guard": {
+     "due": "2027-08-15",
+     "closes": "2027-07-20",
+     "onCardCents": 38000,
+     "comingCents": 126752,
+     "billCents": 164752,
+     "maxCents": 490660,
+     "gapCents": 325908,
+     "daysLeft": 19,
+     "perDayCents": 17153
+    }
    }
   ]
  }

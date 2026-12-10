@@ -399,8 +399,13 @@ public enum Afford {
                 card!.capLines = reserved != 0 ? r.lines + [CardRoomLine(label: "Already set aside for this plan", cents: reserved)] : r.lines
             }
         }
-        let shortfall = onCard ? max(0, card!.withCents - card!.capCents) : max(0, amt - pot.free)
-        var room = AffordCheck.Room(start: pot.start, end: pot.end, before: pot.free, after: max(0, pot.free - amt), shortfall: shortfall, borrowed: 0)
+        // In cash it also has to fit the cash that's spare that day: everyday spending on a card is paid later,
+        // so the money in the pot isn't all in your account yet.
+        let di = base.days.firstIndex { $0.date == req.date }
+        let spareCash = payAcct?.kind == .creditCard || di == nil ? pot.free : (dp.allowance.cashRoomCents[di!] ?? pot.free)
+        let free = min(pot.free, spareCash)
+        let shortfall = onCard ? max(0, card!.withCents - card!.capCents) : max(0, amt - free)
+        var room = AffordCheck.Room(start: pot.start, end: pot.end, before: free, after: max(0, free - amt), shortfall: shortfall, borrowed: 0)
         let lowest = AffordCheck.Lows(before: base.lowest, after: withPurchase.lowest)
         let lowestUsual = AffordCheck.Lows(before: usualLow(input, base), after: usualLow(input, withPurchase))
 
@@ -421,7 +426,7 @@ public enum Afford {
         // Fits in this period's free money and keeps cash above the floor.
         if shortfall == 0 && floorShort == 0 {
             let daysLeft = max(1, max(pot.start, input.today).days(until: pot.end) + 1)
-            let left = pot.free - amt
+            let left = free - amt
             if onCard, let card {
                 let typicalText = card.typicalCents > 0
                     ? " That already counts about \(money(ForecastEngine.jsRound(Double(card.typicalCents) / 100) * 100)) of your normal card spending (groceries, gas, lunch) before the statement closes \(card.closes.short)."
@@ -565,7 +570,7 @@ public enum Afford {
         }
 
         // 6. Cut it down to what fits as is.
-        let fitsAsIs = onCard ? card!.capCents - card!.usualCents : reserved + min(pot.free, max(0, base.lowest.cents - floor))
+        let fitsAsIs = onCard ? card!.capCents - card!.usualCents : reserved + min(free, max(0, base.lowest.cents - floor))
         let cheaper = Money.friendlyRoundDown(max(0, fitsAsIs))
         if cheaper >= 500 && cheaper < req.amountCents {
             let why = onCard

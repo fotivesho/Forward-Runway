@@ -14,10 +14,11 @@ struct AllowanceTests {
     @Test("Allowance matches the web")
     func matchesTheWeb() throws {
         let cases = try Fixtures.load([Case].self, "allowance")
-        #expect(cases.count >= 8)
+        #expect(cases.count >= 10)
+        #expect(cases.contains { $0.expected.cardFirst != nil })
         #expect(cases.contains { $0.expected.status == .shortfall } && cases.contains { $0.expected.status != .shortfall })
         for c in cases {
-            let actual = Advisor.computeAllowance(ForecastEngine.build(c.input, horizonDays: c.horizon))
+            let actual = Advisor.computeAllowance(ForecastEngine.build(c.input, horizonDays: c.horizon), split: EverydayCash.paySplit(c.input))
             #expect(actual == c.expected, "\(c.name)")
         }
     }
