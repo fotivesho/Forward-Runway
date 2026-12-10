@@ -20,6 +20,7 @@ import { plansToPrice, plansTried, usualPlaces } from "@/lib/ai/plans";
 import type { Snapshot } from "@/lib/data/snapshot";
 import { budgetFacts, budgetInputs, budgetNotesKey, guardFacts, guardNoteKey, todayFacts, todayNoteKey, weekFacts, weekNoteKey, type BudgetNotes } from "@/lib/ai/notes";
 import { checkFixes, merchantsToCheck, type CategoryFix } from "@/lib/ai/categories";
+import { trendFacts, trendsKey, type TrendsRead } from "@/lib/ai/trends";
 import { checkMatches, matchCandidates, matchFacts, openMatches, type PlanMatch } from "@/lib/ai/match";
 
 /**
@@ -523,4 +524,29 @@ You match someone's finished plans to the card or bank charge that paid for them
   const data = { at: r.today, matches: checkMatches(out.matches, plans) };
   await save(r, MATCH_KEY, data);
   return { ok: true, data };
+}
+
+/* ------------------------------------------------------------------ Your trends, read */
+
+export type SavedTrends = { smart: TrendsRead; source: string };
+
+/** Six months of trends and patterns, read together: a summary, what stands out, a few ideas. Saved for the month. */
+export async function readTrends(): Promise<AiOk<{ key: string; fresh: boolean }> | AiFail> {
+  const pre = await ready(null);
+  if (isFail(pre)) return pre;
+  const source = trendFacts(pre.snapshot, pre.today);
+  if (!source) return { ok: true, data: { key: "", fresh: false } };
+  const key = trendsKey(source, pre.today);
+  if (await cached<SavedTrends>(pre, key)) return { ok: true, data: { key, fresh: false } };
+  const r = await ready("trends");
+  if (isFail(r)) return r;
+  const out = await askFor(S.trendsRead, {
+    system: `${houseRules(r.snapshot)}
+You read someone's last few months of money the way a thoughtful friend would: the big picture first, then the trends and patterns that are real (a category rising or falling over several months, one that's steady, a weekday or payday rhythm, money in vs out), then a couple of small ideas they might like. Trust the numbers exactly as given; never compute new ones (no new totals, averages or percentages). One unusual month isn't a trend. Lead with what's going well when something is. Ideas are optional and kind: planning ahead, noticing a habit, setting something aside for a cost that comes back. Never tell them to cut a budget.`,
+    prompt: source,
+    maxTokens: 2_500,
+  });
+  if (!out) return fail("failed");
+  await save(r, key, { smart: out, source } satisfies SavedTrends);
+  return { ok: true, data: { key, fresh: true } };
 }

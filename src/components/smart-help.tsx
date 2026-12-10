@@ -2,16 +2,17 @@
 
 import { useEffect, useRef, useState, useTransition } from "react";
 import Link from "next/link";
-import { ArrowUp, Camera, Check, Copy, Package, Plane, RefreshCw, Sparkles, Undo2, Wand2 } from "lucide-react";
+import { ArrowUp, Camera, Check, Copy, Lightbulb, Minus, Package, Plane, RefreshCw, Repeat, Sparkles, TrendingDown, TrendingUp, Trophy, Undo2, Wand2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { checkPlan, markOneOff, unmatchPlan } from "@/app/app/actions";
 import type { PlanMatch } from "@/lib/ai/match";
+import type { TrendsRead } from "@/lib/ai/trends";
 import { Glyph } from "./icon";
 import { formatShort } from "@/lib/dates";
 import type { OneOffGroup } from "@/lib/ai/oneoffs";
 import type { CategoryFix } from "@/lib/ai/categories";
 import {
-  answerCategoryFix, askMoney, checkCategories, draftMessage, explainBudget, explainMonth, guardrailNote, guessPlanCosts, matchPlans, matchSuggestions, morningNote, weekNote, readPlan, setSmartHelp, smartenInsights, spotOneOffs, tidyBankNames,
+  answerCategoryFix, askMoney, checkCategories, draftMessage, explainBudget, explainMonth, guardrailNote, guessPlanCosts, matchPlans, matchSuggestions, morningNote, readTrends, weekNote, readPlan, setSmartHelp, smartenInsights, spotOneOffs, tidyBankNames,
   type Answer, type Draft, type MonthStory, type PlanDraft,
 } from "@/app/app/ai-actions";
 import { Modal } from "./modal";
@@ -388,13 +389,13 @@ export function SmartInsightsLoader() {
 }
 
 /** Writes a missing smart note in the background (the morning note, the budget in words), then shows it. */
-export function SmartNoteLoader({ kind }: { kind: "today" | "budget" | "guard" | "week" }) {
+export function SmartNoteLoader({ kind }: { kind: "today" | "budget" | "guard" | "week" | "trends" }) {
   const router = useRouter();
   const asked = useRef(false);
   useEffect(() => {
     if (asked.current) return;
     asked.current = true;
-    (kind === "today" ? morningNote() : kind === "guard" ? guardrailNote() : kind === "week" ? weekNote() : explainBudget()).then((r) => {
+    (kind === "today" ? morningNote() : kind === "guard" ? guardrailNote() : kind === "week" ? weekNote() : kind === "trends" ? readTrends() : explainBudget()).then((r) => {
       // Only when something new was written, so a page can never refresh itself in a loop.
       if (r.ok && r.data.fresh) router.refresh();
     });
@@ -511,6 +512,61 @@ export function PlanMatchReview() {
         })}
       </ul>
       {note && <p role="status" className="mt-2 text-sm text-muted">{note}</p>}
+    </section>
+  );
+}
+
+const TREND_LOOK: Record<TrendsRead["observations"][number]["kind"], { Icon: typeof Sparkles; tone: string; label: string }> = {
+  up: { Icon: TrendingUp, tone: "bg-warn/12 text-warn", label: "Rising" },
+  down: { Icon: TrendingDown, tone: "bg-brand/12 text-brand", label: "Easing" },
+  steady: { Icon: Minus, tone: "bg-info/12 text-info", label: "Steady" },
+  pattern: { Icon: Repeat, tone: "bg-info/12 text-info", label: "Pattern" },
+  win: { Icon: Trophy, tone: "bg-brand/12 text-brand", label: "Going well" },
+};
+
+/** "Your trends, read": a summary of the last few months, the trends and patterns behind it, and a few gentle ideas. */
+export function SmartTrends({ read }: { read: TrendsRead }) {
+  return (
+    <section className="panel overflow-hidden p-0" aria-labelledby="trends-read-title">
+      <div className="bg-gradient-to-br from-brand/[0.10] via-transparent to-transparent p-5">
+        <div className="flex items-center justify-between gap-3">
+          <h2 id="trends-read-title" className="text-sm font-bold text-muted">Your trends, read</h2>
+          <SmartTag />
+        </div>
+        <p className="mt-2 font-display text-[21px] leading-snug text-ink">{read.summary}</p>
+      </div>
+      {read.observations.length > 0 && (
+        <ul className="divide-y divide-line px-5">
+          {read.observations.map((o, i) => {
+            const look = TREND_LOOK[o.kind] ?? TREND_LOOK.pattern;
+            return (
+              <li key={i} className="flex items-start gap-3 py-3.5">
+                <span className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${look.tone}`}><look.Icon size={17} aria-hidden /></span>
+                <span className="min-w-0 flex-1">
+                  <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                    <span className="text-[15px] font-semibold leading-snug text-ink">{o.title}</span>
+                    {o.category && <span className="inline-flex items-center gap-1 text-[11px] text-faint"><Glyph name={o.category} size="xs" bare />{o.category}</span>}
+                  </span>
+                  <span className="mt-0.5 block text-[13px] leading-snug text-muted">{o.detail}</span>
+                </span>
+                <span className="sr-only">{look.label}</span>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      {read.suggestions.length > 0 && (
+        <div className="border-t border-line bg-surface-2/50 px-5 py-4">
+          <p className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-faint"><Lightbulb size={12} aria-hidden /> Ideas, if you like</p>
+          <ul className="space-y-2.5">
+            {read.suggestions.map((x, i) => (
+              <li key={i} className="text-[13px] leading-snug">
+                <span className="font-semibold text-ink">{x.title}.</span> <span className="text-muted">{x.detail}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </section>
   );
 }

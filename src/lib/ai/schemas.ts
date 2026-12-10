@@ -114,3 +114,21 @@ export const planMatches = z.object({
     }),
   ).describe("Only plans where one charge clearly fits. Leave a plan out when none does; an empty list is fine."),
 });
+
+export const trendsRead = z.object({
+  summary: z.string().describe("2 short sentences: the big picture of their last few months, kindly. Only amounts from the facts."),
+  observations: z.array(
+    z.object({
+      kind: z.enum(["up", "down", "steady", "pattern", "win"]).describe("up/down: a category trending; steady: reliably the same; pattern: a rhythm (a weekday, payday); win: something going well."),
+      title: z.string().describe("At most 8 words, like 'Groceries up three months running'."),
+      detail: z.string().describe("1 short sentence with the numbers behind it, only amounts from the facts."),
+      category: z.string().describe("The category it's about, exactly as given, or an empty string."),
+    }),
+  ).describe("3 to 5 trends and patterns worth knowing, most useful first. Skip what's obvious or tiny."),
+  suggestions: z.array(
+    z.object({
+      title: z.string().describe("At most 8 words: a gentle idea, like 'Plan Friday dinners ahead'."),
+      detail: z.string().describe("1 short sentence on why it might help, only amounts from the facts."),
+    }),
+  ).describe("Up to 3 small, optional ideas tied to what you saw. Never tell them to cut a budget, never shame. An empty list is fine."),
+});

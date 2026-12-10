@@ -16,10 +16,11 @@ import { PatternsView } from "@/components/patterns-view";
 import { lifeSummary } from "@/lib/view/life";
 import { exploreData } from "@/lib/view/explore";
 import { aiState, savedAnswer, savedMonthStory } from "@/lib/ai/state";
-import { AskMoney, CategoryFixReview, OneOffReview, SmartInsightsLoader, SmartInvite, SmartMonth, SmartNoteLoader } from "@/components/smart-help";
+import { AskMoney, CategoryFixReview, OneOffReview, SmartInsightsLoader, SmartInvite, SmartMonth, SmartNoteLoader, SmartTrends } from "@/components/smart-help";
 import { applyBudgetNotes, budgetInputs, budgetNotesKey } from "@/lib/ai/notes";
 import { applySmartInsights, insightsCacheKey } from "@/lib/ai/insights";
-import type { SavedBudgetNotes, SavedInsights } from "@/app/app/ai-actions";
+import type { SavedBudgetNotes, SavedInsights, SavedTrends } from "@/app/app/ai-actions";
+import { applyTrends, trendFacts, trendsKey } from "@/lib/ai/trends";
 import { confirmedOneOffs } from "@/lib/view/one-offs";
 import { categorySuggestions, oneOffSuggestions } from "@/app/app/ai-actions";
 
@@ -91,6 +92,10 @@ export async function TrendsPage({ snapshot, today, demo = false }: ViewProps) {
   const found = noticed(snapshot, today);
   const smartSaved = ai.on ? await savedAnswer<SavedInsights>(insightsCacheKey(today, found)) : null;
   const shown = applySmartInsights(found, smartSaved?.smart ?? null, smartSaved?.source ?? "");
+  // Your trends, read: once a month, from six months of the engine's numbers.
+  const trendSource = ai.on ? trendFacts(snapshot, today) : null;
+  const trendSaved = trendSource ? await savedAnswer<SavedTrends>(trendsKey(trendSource, today)) : null;
+  const trends = trendSaved ? applyTrends(trendSaved.smart, trendSaved.source) : null;
   const byMonth = spendingReport(snapshot, today, 12, "month");
   const byPeriod = spendingReport(snapshot, today, 12, "period");
   const names = new Set([...byMonth, ...byPeriod].flatMap((x) => Object.keys(x.categories)));
@@ -104,6 +109,8 @@ export async function TrendsPage({ snapshot, today, demo = false }: ViewProps) {
         <TxnDrillProvider txns={snapshot.transactions} accounts={snapshot.accounts} today={today}>
           <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
             {ai.on ? <SmartMonth initial={story} /> : ai.configured ? <SmartInvite base="/app" /> : null}
+            {trends && <SmartTrends read={trends} />}
+            {trendSource && !trendSaved && <SmartNoteLoader kind="trends" />}
             <NoticedView items={shown} base={demo ? "/demo" : "/app"} smart={ai.on} />
             {ai.on && !smartSaved && found.length > 0 && <SmartInsightsLoader />}
             <OneOffReview smart={ai.on} initial={spotted?.groups ?? null} confirmed={kept} demo={demo} />
