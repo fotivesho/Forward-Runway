@@ -4,12 +4,14 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { ArrowUp, Camera, Check, Copy, Package, Plane, RefreshCw, Sparkles, Undo2, Wand2 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { markOneOff } from "@/app/app/actions";
+import { checkPlan, markOneOff, unmatchPlan } from "@/app/app/actions";
+import type { PlanMatch } from "@/lib/ai/match";
+import { Glyph } from "./icon";
 import { formatShort } from "@/lib/dates";
 import type { OneOffGroup } from "@/lib/ai/oneoffs";
 import type { CategoryFix } from "@/lib/ai/categories";
 import {
-  answerCategoryFix, askMoney, checkCategories, draftMessage, explainBudget, explainMonth, guardrailNote, guessPlanCosts, morningNote, weekNote, readPlan, setSmartHelp, smartenInsights, spotOneOffs, tidyBankNames,
+  answerCategoryFix, askMoney, checkCategories, draftMessage, explainBudget, explainMonth, guardrailNote, guessPlanCosts, matchPlans, matchSuggestions, morningNote, weekNote, readPlan, setSmartHelp, smartenInsights, spotOneOffs, tidyBankNames,
   type Answer, type Draft, type MonthStory, type PlanDraft,
 } from "@/app/app/ai-actions";
 import { Modal } from "./modal";
@@ -443,6 +445,70 @@ export function CategoryFixReview({ smart, initial }: { smart: boolean; initial:
             </div>
           </li>
         ))}
+      </ul>
+      {note && <p role="status" className="mt-2 text-sm text-muted">{note}</p>}
+    </section>
+  );
+}
+
+/**
+ * "Was it this charge?": for finished plans the app couldn't match by name, smart help's best guess at
+ * the charge that paid for it, and why. Nothing is matched until you say so.
+ */
+export function PlanMatchReview() {
+  const router = useRouter();
+  const [items, setItems] = useState<PlanMatch[] | null>(null);
+  const [note, setNote] = useState<string | null>(null);
+  const [busy, start] = useTransition();
+  const asked = useRef(false);
+  useEffect(() => {
+    if (asked.current) return;
+    asked.current = true;
+    matchSuggestions().then((saved) => {
+      if (saved) return setItems(saved.matches);
+      matchPlans().then((r) => setItems(r.ok ? r.data.matches : []));
+    });
+  }, []);
+  const act = (m: PlanMatch, yes: boolean) =>
+    start(async () => {
+      setItems((x) => (x ?? []).filter((y) => y.eventId !== m.eventId));
+      const r = yes ? await checkPlan(m.eventId, true, m.txnId) : await unmatchPlan(m.eventId, m.txnId);
+      setNote(r.ok ? (yes ? `Matched: ${m.title} cost ${dollars(m.cents)}.` : "Got it. It'll keep looking.") : "Couldn't save that. Try again.");
+      router.refresh();
+    });
+  const open = items ?? [];
+  if (!open.length && !note) return null;
+  return (
+    <section className="panel p-4" aria-label="Smart matches">
+      <div className="mb-1 flex items-center justify-between gap-3">
+        <p className="text-[15px] font-semibold text-ink">{open.length ? `Was it this charge?` : "Plans"}</p>
+        <SmartTag />
+      </div>
+      {open.length > 0 && <p className="text-sm text-muted">These plans didn&apos;t match a charge by name. Here&apos;s our best guess for each.</p>}
+      <ul className="mt-1 divide-y divide-line">
+        {open.map((m) => {
+          const d = m.cents - m.plannedCents;
+          return (
+            <li key={m.eventId} className="py-3">
+              <p className="font-semibold text-ink">{m.title} <span className="text-xs font-normal text-faint">· {formatShort(m.date)} · planned {dollars(m.plannedCents)}</span></p>
+              <div className="mt-1.5 flex items-center gap-3 rounded-2xl bg-surface-2/70 px-3 py-2">
+                <Glyph name="card" size="sm" />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-sm text-ink">{m.description}</span>
+                  <span className="block text-[11px] text-faint">{formatShort(m.txnDate)}{m.why ? ` · ${m.why}` : ""}</span>
+                </span>
+                <span className="text-right">
+                  <span className="block font-num text-sm font-bold text-ink">{dollars(m.cents)}</span>
+                  <span className={`block text-[11px] font-semibold ${d > 0 ? "text-warn" : "text-brand"}`}>{Math.abs(d) < 100 ? "on plan" : d > 0 ? `+${dollars(d)} over` : `${dollars(-d)} under`}</span>
+                </span>
+              </div>
+              <div className="mt-2 flex justify-end gap-2">
+                <button type="button" disabled={busy} onClick={() => act(m, false)} className="btn btn-ghost btn-sm">Not this one</button>
+                <button type="button" disabled={busy} onClick={() => act(m, true)} className="btn btn-primary btn-sm">That&apos;s it</button>
+              </div>
+            </li>
+          );
+        })}
       </ul>
       {note && <p role="status" className="mt-2 text-sm text-muted">{note}</p>}
     </section>

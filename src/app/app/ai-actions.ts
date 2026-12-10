@@ -20,6 +20,7 @@ import { plansToPrice, plansTried, usualPlaces } from "@/lib/ai/plans";
 import type { Snapshot } from "@/lib/data/snapshot";
 import { budgetFacts, budgetInputs, budgetNotesKey, guardFacts, guardNoteKey, todayFacts, todayNoteKey, weekFacts, weekNoteKey, type BudgetNotes } from "@/lib/ai/notes";
 import { checkFixes, merchantsToCheck, type CategoryFix } from "@/lib/ai/categories";
+import { checkMatches, matchCandidates, matchFacts, openMatches, type PlanMatch } from "@/lib/ai/match";
 
 /**
  * Smart help (AI). Every feature reads the app's own numbers and explains, reads or tidies; none of them
@@ -484,4 +485,42 @@ export async function answerCategoryFix(key: string, to: string | null): Promise
   await r.supabase.from("corrections").upsert({ kind: "preference", match_key: `category_for:out:${k}`.slice(0, 200), value: { category } }, { onConflict: "user_id,kind,match_key" });
   revalidatePath("/app", "layout");
   return { ok: true, count: ids.length };
+}
+
+/* ------------------------------------------------------------------ Smart plan matching */
+
+export type MatchSuggestions = { at: string; matches: PlanMatch[] };
+const MATCH_KEY = "planmatch:v1";
+
+/** Saved match suggestions (no request), minus the ones answered or matched since. */
+export async function matchSuggestions(): Promise<MatchSuggestions | null> {
+  const r = await ready(null);
+  if (isFail(r)) return null;
+  const saved = await cached<MatchSuggestions>(r, MATCH_KEY);
+  if (!saved || saved.at < addDays(r.today, -3)) return null;
+  return { at: saved.at, matches: openMatches(saved.matches, r.snapshot, r.today) };
+}
+
+/** For finished plans the app couldn't match: which nearby charge it most likely was. Saved for a few days. */
+export async function matchPlans(): Promise<AiOk<MatchSuggestions> | AiFail> {
+  const pre = await ready(null);
+  if (isFail(pre)) return pre;
+  const plans = matchCandidates(pre.snapshot, pre.today);
+  if (!plans.length) {
+    const empty = { at: pre.today, matches: [] };
+    await save(pre, MATCH_KEY, empty);
+    return { ok: true, data: empty };
+  }
+  const r = await ready("match");
+  if (isFail(r)) return r;
+  const out = await askFor(S.planMatches, {
+    system: `${houseRules(r.snapshot)}
+You match someone's finished plans to the card or bank charge that paid for them. Bank text rarely looks like the plan: a restaurant's legal name, a payment processor prefix (SQ *, TST*), an airline for a trip, a ticket site for a show. Pick a charge only when it clearly fits the plan (the kind of place, the date, an amount close to what was planned). If none clearly fits, leave the plan out.`,
+    prompt: `Plans (ref | title @ place | date | planned | category), each followed by charges around it (ref | date | description | category | amount):\n${matchFacts(plans)}`,
+    maxTokens: 2_000,
+  });
+  if (!out) return fail("failed");
+  const data = { at: r.today, matches: checkMatches(out.matches, plans) };
+  await save(r, MATCH_KEY, data);
+  return { ok: true, data };
 }

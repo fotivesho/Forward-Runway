@@ -9,7 +9,7 @@ import { CalendarsLine } from "@/components/calendar-settings";
 import { Card, Disclosure, Notice, PageHeader } from "@/components/ui";
 import { PlanTabs } from "@/components/plan-tabs";
 import type { ViewProps } from "./types";
-import { GuessCosts } from "@/components/smart-help";
+import { GuessCosts, PlanMatchReview } from "@/components/smart-help";
 import { plansToPrice, plansTried } from "@/lib/ai/plans";
 import { aiState } from "@/lib/ai/state";
 import { buildDashboard } from "@/lib/view/dashboard";
@@ -68,6 +68,7 @@ export function CalendarView({ snapshot, today, nowIso, demo = false }: ViewProp
           </Card>
         </div>
         <div className="flex flex-col gap-4">
+          {aiState(snapshot, demo).on && <PlanMatchReview />}
           {(() => {
             const r = planResults(snapshot, today);
             return <PlanResults results={r} acc={accuracy(r)} />;

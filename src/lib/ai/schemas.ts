@@ -104,3 +104,13 @@ export const weekNote = z.object({
   headline: z.string().describe("At most 8 words: how the week went, kindly."),
   note: z.string().describe("2 or 3 short sentences: what stood out this week and what's coming next week. Only amounts from the facts."),
 });
+
+export const planMatches = z.object({
+  matches: z.array(
+    z.object({
+      plan: z.string().describe("The plan's ref (p1, p2, …) exactly as given."),
+      charge: z.string().describe("The ref (c1, c2, …) of the charge it most likely was, from that plan's own list."),
+      why: z.string().describe("At most 12 words, like 'Delta flight, booked 3 weeks before the wedding'."),
+    }),
+  ).describe("Only plans where one charge clearly fits. Leave a plan out when none does; an empty list is fine."),
+});
