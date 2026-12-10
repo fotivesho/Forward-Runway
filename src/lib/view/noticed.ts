@@ -7,6 +7,7 @@ import type { HistBar } from "./history";
 import { fixedCategories, insights as habitInsights, spendModel } from "./patterns";
 import { cleanName } from "./recurring";
 import { cashFlow, monthBuckets } from "./spend";
+import { moneyChanges } from "./changes";
 
 /**
  * "Noticed": the engine that reads your money and tells you the few things worth knowing, ranked
@@ -17,7 +18,7 @@ import { cashFlow, monthBuckets } from "./spend";
 export interface Noticed {
   id: string;
   /** What kind of thing it is (for learning which kinds you find useful). */
-  kind: "hot" | "creep" | "pace" | "often" | "basket" | "mix" | "small" | "regular" | "win" | "unusual" | "spike" | "double" | "net" | "price" | "payday" | "lumpy" | "subs" | "weekday";
+  kind: "hot" | "creep" | "pace" | "often" | "basket" | "mix" | "small" | "regular" | "win" | "unusual" | "spike" | "double" | "net" | "price" | "payday" | "lumpy" | "subs" | "weekday" | "pay" | "newcharge";
   icon: string;
   tone: "good" | "warn" | "info";
   /** A few words. */
@@ -421,6 +422,17 @@ export function noticed(s: Snapshot, today: ISODate, limit = 8): Noticed[] {
       id: h.id, kind, icon: kind === "price" || kind === "subs" ? "Subscriptions" : kind === "lumpy" ? (lumpy?.category ?? "save") : kind === "payday" ? "income" : "plan",
       tone: h.tone, title: h.title, stat: h.stat, detail: h.detail, impactCents: Math.round(impact),
       actions: kind === "subs" ? [{ label: "See your bills", path: "/spend#bills" }] : [], quick, ...(h.price ? { price: h.price } : {}),
+    });
+  }
+
+  // Money in and out that changed: a paycheck off from usual or missing, a new monthly charge.
+  for (const c of moneyChanges(s, today)) {
+    const quick: Quick[] = c.kind === "pay"
+      ? [{ kind: "link", label: "Update it", path: "/spend#bills", primary: true }, { kind: "snooze", label: "It's fine", days: 3650 }]
+      : [{ kind: "link", label: "Add as a bill", path: "/spend#found", primary: true }, { kind: "snooze", label: "Hide", days: 3650 }];
+    out.push({
+      id: c.id, kind: c.kind, icon: c.kind === "pay" ? "income" : c.category ?? "Subscriptions", tone: c.tone, title: c.title, stat: c.stat, detail: c.detail,
+      impactCents: c.impactCents, txnIds: c.txnIds, actions: [], quick, ...(c.merchant ? { merchant: c.merchant } : {}),
     });
   }
 

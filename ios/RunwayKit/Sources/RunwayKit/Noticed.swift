@@ -410,6 +410,15 @@ public struct Noticed: Codable, Sendable, Hashable, Identifiable {
                 actions: kind == "subs" ? [Action(label: "See your bills", path: "/spend#bills")] : [], quick: quick, price: h.price))
         }
 
+        // Money in and out that changed: a paycheck off from usual or missing, a new monthly charge.
+        for c in MoneyChange.of(input, today: today) {
+            let quick: [Quick] = c.kind == "pay"
+                ? [Quick(kind: "link", label: "Update it", path: "/spend#bills", primary: true), Quick(kind: "snooze", label: "It's fine", days: 3650)]
+                : [Quick(kind: "link", label: "Add as a bill", path: "/spend#found", primary: true), Quick(kind: "snooze", label: "Hide", days: 3650)]
+            out.append(Noticed(id: c.id, kind: c.kind, icon: c.kind == "pay" ? "income" : (c.category ?? "Subscriptions"), tone: c.tone, title: c.title, stat: c.stat,
+                detail: c.detail, impactCents: Double(c.impactCents), merchant: c.merchant, txnIds: c.txnIds, actions: [], quick: quick))
+        }
+
         // Snoozed ones stay away until their time is up; kinds you've said aren't useful rank lower.
         let weight = ["warn": 1.0, "info": 0.6, "good": 0.55]
         var storied = Set<String>()
@@ -453,5 +462,94 @@ extension Noticed.Memory {
     /// "Useful?" yes or no: kinds you find useful rank higher next time.
     public mutating func rate(_ kind: String, useful: Bool) {
         ratings[kind, default: 0] += useful ? 1 : -1
+    }
+}
+
+// Port of src/lib/view/changes.ts: a paycheck smaller or larger than the one you set up, one that hasn't
+// shown up, and a new charge that's started repeating every month. The app asks; nothing changes on its own.
+public struct MoneyChange: Codable, Sendable, Hashable {
+    public var id: String
+    /// "pay" or "newcharge".
+    public var kind: String
+    public var tone: String
+    public var title: String
+    public var stat: String
+    public var detail: String
+    public var impactCents: Cents
+    public var merchant: String?
+    public var category: String?
+    public var txnIds: [String]
+
+    static func usd(_ c: Cents) -> String { JS.usd(Double(abs(c))) }
+
+    public static func of(_ input: EngineInput, today: Day) -> [MoneyChange] {
+        var out: [MoneyChange] = []
+        let posted = input.transactions.filter { $0.status == .posted && $0.pending != true }
+
+        // Paychecks: the last one each repeating income expected (at least 4 days ago, so it's had time to land).
+        for rule in input.rules {
+            if !rule.isActive || rule.kind != .income || !(rule.toAccountId ?? "").isEmpty || rule.amountCents < 10_000 { continue }
+            guard let due = Scheduler.rawOccurrences(rule.schedule, from: today.adding(days: -40), to: today.adding(days: -4)).last else { continue }
+            let handled = input.overrides.contains { $0.ruleId == rule.id && $0.originalDate == due && ($0.action == .skip || $0.action == .modify) }
+            if handled { continue }
+            func near(_ t: OneTimeTransaction) -> Bool {
+                let g = due.days(until: t.date)
+                return t.accountId == rule.accountId && t.direction == .inflow && g >= -6 && g <= 4
+            }
+            let named = posted.filter { near($0) && Budget.looksLike(rule, $0) }.stableSorted { abs(due.days(until: $0.date)) < abs(due.days(until: $1.date)) }.first
+            let hit = named ?? posted.filter { t in
+                near(t) && !Patterns.notSpendingTxn(t) && ((t.category ?? "").isEmpty || Budget.incomeCategories.contains(t.category!))
+                    && Double(t.amountCents) >= Double(rule.amountCents) * 0.5 && Double(t.amountCents) <= Double(rule.amountCents) * 1.5
+            }.stableSorted { $0.amountCents > $1.amountCents }.first
+            if let hit {
+                let diff = hit.amountCents - rule.amountCents
+                if Double(abs(diff)) < max(5_000, Double(rule.amountCents) * 0.1) { continue }
+                let less = diff < 0
+                out.append(MoneyChange(id: "pay-\(rule.id)-\(due.iso)", kind: "pay", tone: less ? "warn" : "good",
+                    title: less ? "\(rule.name) came in \(usd(diff)) less" : "\(rule.name) came in \(usd(diff)) more",
+                    stat: "\(less ? "−" : "+")\(usd(diff))",
+                    detail: "\(usd(hit.amountCents)) on \(hit.date.short), where you usually get \(usd(rule.amountCents)). Your forecast still counts on \(usd(rule.amountCents)) each time: update it if this is the new normal.",
+                    impactCents: abs(diff), txnIds: [hit.id]))
+                continue
+            }
+            // Missing: only when earlier ones did show up, and the bank has shown newer activity on that account.
+            let seenBefore = posted.contains { Budget.looksLike(rule, $0) && $0.date < due.adding(days: -6) && $0.date >= due.adding(days: -100) }
+            let fresh = posted.contains { $0.accountId == rule.accountId && $0.date > due.adding(days: 3) }
+            if !seenBefore || !fresh { continue }
+            out.append(MoneyChange(id: "pay-\(rule.id)-\(due.iso)", kind: "pay", tone: "warn",
+                title: "\(rule.name) hasn't shown up", stat: usd(rule.amountCents),
+                detail: "It was due \(due.short), about \(usd(rule.amountCents)). If it moved or stopped, update it so your forecast stays right.",
+                impactCents: rule.amountCents, txnIds: []))
+        }
+
+        // A new monthly charge: started in the last 75 days, the same amount about a month apart, and not set up yet.
+        let known = input.rules.filter { $0.isActive && $0.kind != .income }.map { Budget.cleanName($0.name) }.filter { !$0.isEmpty }
+        var firstSeen: [String: Day] = [:]
+        var recent = Ordered<[OneTimeTransaction]>()
+        for t in posted {
+            if t.direction != .outflow || Patterns.notSpendingTxn(t) { continue }
+            let key = Budget.cleanName(t.description)
+            if key.isEmpty { continue }
+            if firstSeen[key].map({ t.date < $0 }) ?? true { firstSeen[key] = t.date }
+            if t.date >= today.adding(days: -100) && t.date <= today { recent[key] = (recent[key] ?? []) + [t] }
+        }
+        for (key, list) in recent.pairs {
+            if firstSeen[key]! < today.adding(days: -75) || known.contains(where: { $0.contains(key) || key.contains($0) }) { continue }
+            let xs = list.stableSorted { $0.date < $1.date }
+            if xs.count < 2 || xs.count > 3 { continue }
+            let gapsOk = (1..<xs.count).allSatisfy { i in
+                let g = xs[i - 1].date.days(until: xs[i].date)
+                return g >= 26 && g <= 35
+            }
+            let lo = xs.map(\.amountCents).min()!, hi = xs.map(\.amountCents).max()!
+            if !gapsOk || Double(hi) > Double(lo) * 1.1 || lo < 300 { continue }
+            let last = xs.last!
+            let c = (last.category ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+            out.append(MoneyChange(id: "newcharge-\(key)", kind: "newcharge", tone: "info",
+                title: "New monthly charge: \(last.description)", stat: "\(usd(last.amountCents))/mo",
+                detail: "It started \(xs[0].date.short) and has charged \(usd(last.amountCents)) \(xs.count == 2 ? "twice" : "3 times"), about a month apart. Add it as a bill so your forecast expects it, or cancel it if you didn't mean to keep it.",
+                impactCents: last.amountCents, merchant: last.description, category: c.isEmpty ? "Uncategorized" : c, txnIds: xs.map(\.id)))
+        }
+        return out
     }
 }

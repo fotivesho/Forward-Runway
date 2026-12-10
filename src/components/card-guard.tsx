@@ -7,7 +7,7 @@ import type { Snapshot } from "@/lib/data/snapshot";
 import { cardBills, cardGuard } from "@/lib/view/card-room";
 import { Glyph } from "./icon";
 import { Money } from "./privacy";
-import { StatusPill } from "./ui";
+import { PlainWords, StatusPill } from "./ui";
 
 const STRIPES = (c: string) => `repeating-linear-gradient(135deg, ${c} 0 4px, color-mix(in srgb, ${c} 35%, transparent) 4px 8px)`;
 
@@ -16,7 +16,7 @@ const STRIPES = (c: string) => `repeating-linear-gradient(135deg, ${c} 0 4px, co
  * bill stays within what you can pay when it's due. One bar per card: on it so far, still
  * coming at your usual pace (and plans), against the most you can pay.
  */
-export function CardGuards({ snapshot, today }: { snapshot: Snapshot; today: ISODate; base?: string }) {
+export function CardGuards({ snapshot, today, note = null }: { snapshot: Snapshot; today: ISODate; base?: string; /** Smart help's "why", when a card is tight or over. */ note?: string | null }) {
   const [open, setOpen] = useState<string | null>(null);
   const guards = useMemo(
     () =>
@@ -33,6 +33,7 @@ export function CardGuards({ snapshot, today }: { snapshot: Snapshot; today: ISO
       <div className="flex items-center justify-between gap-2">
         <h2 id="card-guard-title" className="text-sm font-bold text-muted">Next card bill</h2>
       </div>
+      {note && <PlainWords text={note} className="mt-2" />}
       <ul className="mt-1 divide-y divide-line">
         {guards.map(({ card, g }) => {
           const fits = g.gapCents >= 0;

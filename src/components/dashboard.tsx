@@ -23,13 +23,13 @@ import { everydayCash } from "@/lib/engine";
 import { buildDashboard, capDays } from "@/lib/view/dashboard";
 import { EventCard, QuestionCard, QuickLog } from "./advisor";
 import { CountUpMoney, Money } from "./privacy";
-import { Card, EmptyState, StatusPill } from "./ui";
+import { Card, EmptyState, PlainWords, StatusPill } from "./ui";
 import { Info } from "./info";
 import { Glyph } from "./icon";
 import { CardGuards } from "./card-guard";
 import { AddPlanButton, PlanProvider } from "./calendar-forms";
 
-export function Dashboard({ snapshot, today, nowIso, demo = false, note = null }: { snapshot: Snapshot; today: ISODate; nowIso: string; demo?: boolean; /** This morning's note from smart help. */ note?: string | null }) {
+export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, guardNote = null, weekNote = null }: { snapshot: Snapshot; today: ISODate; nowIso: string; demo?: boolean; /** This morning's note from smart help. */ note?: string | null; /** Why money's tight, in plain words (smart help). */ guardNote?: string | null; /** The Sunday check-in (smart help). */ weekNote?: { headline: string; note: string } | null }) {
   const now = useMemo(() => new Date(nowIso), [nowIso]);
   const m = useMemo(() => buildDashboard(snapshot, today, 30, now), [snapshot, today, now]);
   const lead = useMemo(() => noticed(snapshot, today, 4), [snapshot, today]);
@@ -114,6 +114,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null }
             {allowance.shortfallDate && (
               <ShortfallFix snapshot={snapshot} m={m} cents={allowance.shortfallCents} date={allowance.shortfallDate} why={`${allowance.explanation[0] ?? ""} ${allowance.explanation[1] ?? ""}`.trim()} base={base} />
             )}
+            {guardNote && (m.lean || allowance.shortfallDate) && <PlainWords text={guardNote} className="mt-3" />}
             {note && (
               <div className="mt-4 border-t border-line/70 pt-4">
                 <span className="mb-1 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-brand"><Sparkles size={12} aria-hidden /> Smart help</span>
@@ -129,8 +130,8 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null }
         </section>
 
         <LimitLogger cents={Math.max(0, plan.todayCap.capCents + plan.todayCap.spentCents)} lean={!!m.lean} demo={demo} />
-        <CardGuards snapshot={snapshot} today={today} base={base} />
-        {dayOfWeek(today) === 0 && <WeekRecap snapshot={snapshot} today={today} m={m} win={recapWin} />}
+        <CardGuards snapshot={snapshot} today={today} base={base} note={guardNote && !m.lean && !allowance.shortfallDate ? guardNote : null} />
+        {dayOfWeek(today) === 0 && <WeekRecap snapshot={snapshot} today={today} m={m} win={recapWin} smart={weekNote} />}
         <StaleBanks snapshot={snapshot} base={base} />
         <NoticedLine items={recapWin ? lead.filter((n) => n.id !== recapWin.id) : lead} base={base} />
         <MorningPrompt demo={demo} />
@@ -577,7 +578,7 @@ function LimitLogger({ cents, lean, demo }: { cents: number; lean: boolean; demo
 }
 
 /** Sundays: the week in one card. Days under, what you kept, a win and a heads-up, next week's tightest day. */
-function WeekRecap({ snapshot, today, m, win }: { snapshot: Snapshot; today: ISODate; m: ReturnType<typeof buildDashboard>; win: ReturnType<typeof noticed>[number] | null }) {
+function WeekRecap({ snapshot, today, m, win, smart }: { snapshot: Snapshot; today: ISODate; m: ReturnType<typeof buildDashboard>; win: ReturnType<typeof noticed>[number] | null; smart?: { headline: string; note: string } | null }) {
   const w = useMemo(() => weekRecap(snapshot, today), [snapshot, today]);
   // Next week's lowest point at your usual pace: the same line Plan draws, so the numbers match.
   const tight = useMemo(() => {
@@ -610,7 +611,15 @@ function WeekRecap({ snapshot, today, m, win }: { snapshot: Snapshot; today: ISO
           <li className="flex justify-between gap-2 py-2"><span className="text-ink">{win.title}</span><span className="font-num text-brand">{win.stat}</span></li>
         </ul>
       )}
+      {smart && (
+        <div className="mt-4 rounded-2xl bg-brand/[0.06] px-4 py-3">
+          <span className="mb-1 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-brand"><Sparkles size={12} aria-hidden /> Your check-in</span>
+          <p className="font-display text-lg leading-snug text-ink">{smart.headline}</p>
+          <p className="mt-1 text-[14px] leading-snug text-muted">{smart.note}</p>
+        </div>
+      )}
       {tight && <p className="mt-2 text-xs text-muted">Next week: tightest day <b className="text-ink">{formatWeekday(tight.date)} {formatShort(tight.date)}</b> · lowest <Money cents={tight.closingCents} whole /></p>}
     </section>
   );
 }
+

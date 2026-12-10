@@ -17,9 +17,9 @@ struct NoticedTests {
     @Test("Noticed matches the website")
     func noticed() throws {
         let cases = try Fixtures.load([Case].self, "noticed")
-        #expect(cases.count == 13)
+        #expect(cases.count == 16)
         let kinds = Set(cases.flatMap { $0.expected.map(\.kind) })
-        #expect(kinds.count == 18, "\(kinds.sorted())")
+        #expect(kinds.count == 20, "\(kinds.sorted())")
         for c in cases {
             let got = Noticed.of(c.input, today: c.input.today, limit: c.limit, snoozed: c.snoozed, ratings: c.rating)
             #expect(got.map(\.id) == c.expected.map(\.id), "\(c.name)")

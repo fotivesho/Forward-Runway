@@ -10,6 +10,10 @@ import { buildBudget, spendingReport, type BudgetPlan, type SpendingReport } fro
 import { planCategory } from "../view/estimate";
 import type { Snapshot } from "../data/snapshot";
 import { amountsIn } from "./insights";
+import { cardBills, cardGuard } from "../view/card-room";
+import { weekRecap } from "../view/streak";
+import { spendModel } from "../view/patterns";
+import { notSpendingTxn } from "../categories";
 
 const usd = (c: number) => `$${Math.round(Math.abs(c) / 100).toLocaleString("en-US")}`;
 const when = (d: ISODate, today: ISODate) => (d === today ? "today" : d === addDays(today, 1) ? "tomorrow" : `${formatWeekday(d)} ${formatShort(d)}`);
@@ -93,3 +97,79 @@ export function budgetInputs(s: Snapshot, today: ISODate, now: Date): { plan: Bu
   const plans = m.allEvents.map((v) => ({ title: v.event.title, date: v.event.date, cents: v.advice?.capCents ?? 0, category: planCategory(v) }));
   return { plan: buildBudget(s, today, plans), history: spendingReport(s, today, 6) };
 }
+
+/* ------------------------------------------------------------------ Guardrails, in one sentence */
+
+/**
+ * Why money feels tight right now, from the app's own guardrails: lean days (cash for bills comes
+ * first), cash dipping below your cushion, and a card bill bigger than what you can pay when it's
+ * due. Null when none of them is on, so there's nothing to explain.
+ */
+export function guardFacts(s: Snapshot, m: DashboardModel): string | null {
+  const today = m.today;
+  const a = m.plan.allowance;
+  const cards = s.accounts
+    .filter((x) => x.kind === "credit_card" && !x.archived)
+    .map((x) => ({ name: x.name, g: cardGuard(cardBills(s, today, x.id), today) }))
+    .filter((x): x is { name: string; g: NonNullable<typeof x.g> } => !!x.g && x.g.billCents > 0 && x.g.gapCents < x.g.maxCents * 0.05);
+  if (!m.lean && !a.shortfallDate && !cards.length) return null;
+  const lines = [
+    `Today is ${formatWeekday(today)} ${formatShort(today)}. Today's limit: ${usd(m.plan.todayCap.capCents)}. They like to keep at least ${usd(m.forecast.floorCents)} in the bank (their cushion).`,
+    "How the app works: bills and card payments come first; what's left is spread over the days as daily limits. Spending on a card is paid when its bill is due, so today's card spending is paid from a later paycheck.",
+  ];
+  if (m.lean) {
+    lines.push(`LEAN: limits cover needs only until ${when(m.lean.until, today)}.`);
+    if (m.lean.cause) lines.push(`The biggest payment taking the room: ${m.lean.cause.label}, ${usd(m.lean.cause.cents)} on ${when(m.lean.cause.date, today)}.`);
+    if (m.lean.moveCents > 0) lines.push(`About ${usd(m.lean.moveCents)} more cash by ${when(m.lean.moveBy, today)} would bring back limits at their usual pace${m.lean.from ? `; it could come from ${m.lean.from.name}` : ""}.`);
+  }
+  if (a.shortfallDate) {
+    lines.push(`CASH DIP: the bank balance would go ${usd(a.shortfallCents)} below their cushion on ${when(a.shortfallDate, today)} unless money is moved in.`);
+    if (a.explanation.length) lines.push(`The app's own words: ${a.explanation.slice(0, 2).join(" ")}`);
+  }
+  if (a.cardFirst) lines.push(`The app suggests paying by card until ${when(a.cardFirst.until, today)}: cash is set aside for bills until then.`);
+  for (const { name, g } of cards) {
+    const over = g.gapCents < 0;
+    lines.push(`CARD ${over ? "OVER" : "TIGHT"}: ${name}. Next bill about ${usd(g.billCents)}, due ${when(g.due, today)}; the most they can pay then is ${usd(g.maxCents)} (${over ? `${usd(g.gapCents)} over` : `${usd(g.gapCents)} to spare`}).${g.closes ? ` What they buy until ${when(g.closes, today)} goes on this bill.` : ""}${over && g.perDayCents ? ` About ${usd(g.perDayCents)} a day less on the card until it closes would make it fit.` : ""}`);
+    lines.push(`  The bill: ${g.billLines.map((l) => `${l.label} ${usd(l.cents)}`).join("; ")}.`);
+  }
+  return lines.join("\n");
+}
+
+export const guardNoteKey = (facts: string) => `guard:${hash(facts)}`;
+
+/* ------------------------------------------------------------------ The weekly check-in */
+
+/** The week behind (Monday to today) and the week ahead, for a calm Sunday check-in. */
+export function weekFacts(s: Snapshot, m: DashboardModel): string {
+  const today = m.today;
+  const w = weekRecap(s, today);
+  const from = w.from;
+  const spent = new Map<string, number>();
+  for (const t of s.transactions) {
+    if (t.status !== "posted" || t.direction !== "out" || t.date < from || t.date > today || notSpendingTxn(t) || t.oneOff) continue;
+    const c = t.category?.trim() || "Other";
+    spent.set(c, (spent.get(c) ?? 0) + t.amountCents);
+  }
+  const model = spendModel(s, today);
+  const usual = new Map(model?.byCategory.map((c) => [c.category, c.perDayCents * w.days.length]) ?? []);
+  const top = [...spent.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const ahead = addDays(today, 7);
+  const coming = m.upcoming.filter((i) => i.date > today && i.date <= ahead && i.cashEffectCents !== 0).slice(0, 8);
+  const plans = m.events.filter((v) => !v.duplicate && v.event.date > today && v.event.date <= ahead && v.event.decision !== "skip").slice(0, 6);
+  const done = m.checkins.filter((r) => r.date >= from && r.actual);
+  const lines = [
+    `This week: ${formatShort(from)} to ${formatShort(today)}.`,
+    w.days.length ? `Days under their daily limit: ${w.under} of ${w.days.length}. Spent ${usd(w.spentCents)} on everyday things against limits of ${usd(w.limitCents)}${w.limitCents > w.spentCents ? ` (${usd(w.limitCents - w.spentCents)} kept)` : ""}.` : "",
+    top.length ? "Where it went this week (category | this week | usual for that many days):" : "No everyday spending logged this week.",
+    ...top.map(([c, cents]) => `- ${c} | ${usd(cents)} | ${usual.has(c) ? usd(usual.get(c)!) : "not usual"}`),
+    done.length ? `Plans this week, planned vs actual: ${done.map((r) => `${r.title} ${usd(r.plannedCents)} vs ${usd(r.actual!.cents)}`).join("; ")}.` : "",
+    m.lean ? `Money is tight: limits cover needs only until ${when(m.lean.until, today)}.` : "",
+    coming.length ? "Next 7 days:" : "Nothing big due in the next 7 days.",
+    ...coming.map((i) => `- ${when(i.date, today)}: ${i.label} ${i.cashEffectCents > 0 ? "+" : "−"}${usd(i.cashEffectCents)}`),
+    plans.length ? `Plans next week: ${plans.map((v) => `${v.event.title.trim()} (${when(v.event.date, today)}, about ${usd(v.advice?.capCents ?? v.estimate.cents)})`).join("; ")}.` : "",
+    `Lowest bank balance in the next 30 days: ${usd(m.forecast.lowest.cents)} on ${when(m.forecast.lowest.date, today)}; their cushion is ${usd(m.forecast.floorCents)}.`,
+  ];
+  return lines.filter(Boolean).join("\n");
+}
+
+export const weekNoteKey = (facts: string, today: ISODate) => `week:${today}:${hash(facts)}`;

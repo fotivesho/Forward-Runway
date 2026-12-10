@@ -95,3 +95,12 @@ export const categoryFixes = z.object({
     }),
   ).describe("Only merchants that are clearly in the wrong category. An empty list is fine."),
 });
+
+export const guardNote = z.object({
+  note: z.string().describe("One or two short, calm sentences: why money is tight right now and the one thing that fixes it, in plain words. Only amounts from the facts."),
+});
+
+export const weekNote = z.object({
+  headline: z.string().describe("At most 8 words: how the week went, kindly."),
+  note: z.string().describe("2 or 3 short sentences: what stood out this week and what's coming next week. Only amounts from the facts."),
+});

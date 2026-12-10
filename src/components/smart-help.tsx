@@ -9,7 +9,7 @@ import { formatShort } from "@/lib/dates";
 import type { OneOffGroup } from "@/lib/ai/oneoffs";
 import type { CategoryFix } from "@/lib/ai/categories";
 import {
-  answerCategoryFix, askMoney, checkCategories, draftMessage, explainBudget, explainMonth, guessPlanCosts, morningNote, readPlan, setSmartHelp, smartenInsights, spotOneOffs, tidyBankNames,
+  answerCategoryFix, askMoney, checkCategories, draftMessage, explainBudget, explainMonth, guardrailNote, guessPlanCosts, morningNote, weekNote, readPlan, setSmartHelp, smartenInsights, spotOneOffs, tidyBankNames,
   type Answer, type Draft, type MonthStory, type PlanDraft,
 } from "@/app/app/ai-actions";
 import { Modal } from "./modal";
@@ -386,13 +386,13 @@ export function SmartInsightsLoader() {
 }
 
 /** Writes a missing smart note in the background (the morning note, the budget in words), then shows it. */
-export function SmartNoteLoader({ kind }: { kind: "today" | "budget" }) {
+export function SmartNoteLoader({ kind }: { kind: "today" | "budget" | "guard" | "week" }) {
   const router = useRouter();
   const asked = useRef(false);
   useEffect(() => {
     if (asked.current) return;
     asked.current = true;
-    (kind === "today" ? morningNote() : explainBudget()).then((r) => {
+    (kind === "today" ? morningNote() : kind === "guard" ? guardrailNote() : kind === "week" ? weekNote() : explainBudget()).then((r) => {
       // Only when something new was written, so a page can never refresh itself in a loop.
       if (r.ok && r.data.fresh) router.refresh();
     });

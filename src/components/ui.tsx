@@ -1,3 +1,4 @@
+import { Sparkles } from "lucide-react";
 import { Glyph } from "@/components/icon";
 import Link from "next/link";
 import { Info } from "./info";
@@ -118,5 +119,15 @@ export function StatusPill({ tone, children }: { tone: keyof typeof PILL; childr
       <span aria-hidden className="h-1.5 w-1.5 rounded-full" style={{ background: "var(--dot)" }} />
       {children}
     </span>
+  );
+}
+
+/** Smart help's one-line "why", under a guardrail: calm, and set apart from the app's own numbers. */
+export function PlainWords({ text, className = "" }: { text: string; className?: string }) {
+  return (
+    <p className={`flex items-start gap-2 rounded-2xl bg-brand/[0.06] px-3.5 py-2.5 text-[13px] leading-snug text-ink ${className}`}>
+      <Sparkles size={14} className="mt-0.5 shrink-0 text-brand" aria-hidden />
+      <span><span className="sr-only">In plain words: </span>{text}</span>
+    </p>
   );
 }

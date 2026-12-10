@@ -1004,8 +1004,33 @@ describe("iOS golden fixtures", () => {
       const txns = extra.map((t) => ({ ...t, direction: "out" as const, status: "posted" as const, accountId: acct }));
       return { ...input, transactions: [...input.transactions, ...txns] };
     };
+    // Money that changed: paychecks that land (the last one smaller, larger or missing), and a new monthly charge.
+    const changes = (last: "less" | "more" | "missing"): EngineInput => {
+      const input = demoInput("2026-12-21");
+      const t0 = input.today;
+      const acct = input.accounts.find((a) => a.kind === "checking")!.id;
+      const pay = input.rules.find((r) => r.kind === "income")!;
+      const dates = rawOccurrences(pay.schedule, addDays(t0, -100), addDays(t0, -4));
+      const ins = dates.flatMap((d, i) => {
+        const lastOne = i === dates.length - 1;
+        if (lastOne && last === "missing") return [];
+        const cents = lastOne ? (last === "less" ? 210_000 : 290_000) : 250_000;
+        return [{ id: `pay-${i}`, date: addDays(d, i % 2), amountCents: cents, direction: "in" as const, category: "Salary", description: "ACME CORP PAYROLL", status: "posted" as const, accountId: acct }];
+      });
+      const outs = [
+        { id: "cloud-1", date: addDays(t0, -58), amountCents: 999, description: "Cloud Storage Plus" },
+        { id: "cloud-2", date: addDays(t0, -28), amountCents: 999, description: "Cloud Storage Plus" },
+        { id: "late-groc", date: addDays(t0, -1), amountCents: 4_200, description: "Corner Market" },
+        { id: "gift-1", date: addDays(t0, -60), amountCents: 2_000, description: "Gift Shop" },
+        { id: "gift-2", date: addDays(t0, -15), amountCents: 2_000, description: "Gift Shop" },
+      ].map((t) => ({ ...t, direction: "out" as const, category: t.id.startsWith("cloud") ? "Subscriptions" : "Shopping", status: "posted" as const, accountId: acct }));
+      return { ...input, transactions: [...input.transactions, ...ins, ...outs] };
+    };
     const variants: Array<{ name: string; input: EngineInput; snoozed?: Record<string, string>; rating?: Record<string, number>; limit?: number }> = [
       ...["2026-12-03", "2026-12-15", "2026-12-21", "2027-01-20", "2027-02-26", "2027-04-12", "2027-07-02", "2028-02-29"].map((today) => ({ name: `demo-${today}`, input: demoInput(today) })),
+      { name: "changes-less", input: changes("less"), limit: 30 },
+      { name: "changes-more", input: changes("more"), limit: 30 },
+      { name: "changes-missing", input: changes("missing"), limit: 30 },
       { name: "busy", input: busy(), limit: 30 },
       { name: "busy-8", input: busy() },
       { name: "tuned", input: demoInput("2026-12-03"), snoozed: { "mix-2026-12": "2026-12-31", "subs": "2026-11-30" }, rating: { win: 2, lumpy: -4, payday: 1 }, limit: 30 },

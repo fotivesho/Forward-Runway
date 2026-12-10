@@ -18,7 +18,7 @@ import { insightFacts, insightsCacheKey } from "@/lib/ai/insights";
 import { noticed } from "@/lib/view/noticed";
 import { plansToPrice, plansTried, usualPlaces } from "@/lib/ai/plans";
 import type { Snapshot } from "@/lib/data/snapshot";
-import { budgetFacts, budgetInputs, budgetNotesKey, todayFacts, todayNoteKey, type BudgetNotes } from "@/lib/ai/notes";
+import { budgetFacts, budgetInputs, budgetNotesKey, guardFacts, guardNoteKey, todayFacts, todayNoteKey, weekFacts, weekNoteKey, type BudgetNotes } from "@/lib/ai/notes";
 import { checkFixes, merchantsToCheck, type CategoryFix } from "@/lib/ai/categories";
 
 /**
@@ -26,7 +26,7 @@ import { checkFixes, merchantsToCheck, type CategoryFix } from "@/lib/ai/categor
  * does money math. Each request takes one from a monthly allowance (enforced in the database), and
  * answers that don't change during the day are saved so a page view never costs a second request.
  */
-type Feature = "ask" | "explain" | "plan" | "names" | "events" | "draft" | "trips" | "insights" | "today" | "budget" | "categories";
+type Feature = "ask" | "explain" | "plan" | "names" | "events" | "draft" | "trips" | "insights" | "today" | "budget" | "categories" | "guard" | "week" | "match" | "trends" | "statement";
 export type AiFail = { ok: false; reason: "setup" | "off" | "limit" | "failed"; message: string };
 export type AiOk<T> = { ok: true; data: T };
 
@@ -358,6 +358,51 @@ You write the one-line note at the top of their Today screen each morning. Pick 
   });
   if (!out) return fail("failed");
   await save(r, key, { note: out.note, source } satisfies SavedNote);
+  return { ok: true, data: { key, fresh: true } };
+}
+
+/** "In plain words": why money's tight right now (lean days, a cash dip, a card bill), and the one fix. Saved until the facts change. */
+export async function guardrailNote(): Promise<AiOk<{ key: string; fresh: boolean }> | AiFail> {
+  const pre = await ready(null);
+  if (isFail(pre)) return pre;
+  const m = buildDashboard(pre.snapshot, pre.today, 30, new Date());
+  const source = guardFacts(pre.snapshot, m);
+  if (!source) return { ok: true, data: { key: "", fresh: false } };
+  const key = guardNoteKey(source);
+  if (await cached<SavedNote>(pre, key)) return { ok: true, data: { key, fresh: false } };
+  const r = await ready("guard");
+  if (isFail(r)) return r;
+  const out = await askFor(S.guardNote, {
+    system: `${houseRules(r.snapshot)}
+The app's guardrails say money is tight. You explain why in one or two calm sentences a person gets at a glance, then the one thing that fixes it (move money in by a date, or spend a little less a day on a card until it closes). Connect cause and effect ("you're lean because…"). Never alarming, never shaming, no jargon like "allowance" or "horizon". Don't restate today's limit.`,
+    prompt: source,
+    maxTokens: 800,
+  });
+  if (!out) return fail("failed");
+  await save(r, key, { note: out.note, source } satisfies SavedNote);
+  return { ok: true, data: { key, fresh: true } };
+}
+
+export type SavedWeek = { headline: string; note: string; source: string };
+
+/** The Sunday check-in: the week behind and the week ahead, kindly. Saved until the facts change. */
+export async function weekNote(): Promise<AiOk<{ key: string; fresh: boolean }> | AiFail> {
+  const pre = await ready(null);
+  if (isFail(pre)) return pre;
+  const m = buildDashboard(pre.snapshot, pre.today, 30, new Date());
+  const source = weekFacts(pre.snapshot, m);
+  const key = weekNoteKey(source, pre.today);
+  if (await cached<SavedWeek>(pre, key)) return { ok: true, data: { key, fresh: false } };
+  const r = await ready("week");
+  if (isFail(r)) return r;
+  const out = await askFor(S.weekNote, {
+    system: `${houseRules(r.snapshot)}
+You write their weekly check-in, like a friend who's good with money: what went well first (if anything did), what stood out (a category well above usual, a plan that ran over or under), then what next week holds (a payday, a big bill, plans). Calm and encouraging, never scolding. If the week was quiet, say so warmly.`,
+    prompt: source,
+    maxTokens: 1_000,
+  });
+  if (!out) return fail("failed");
+  await save(r, key, { headline: out.headline, note: out.note, source } satisfies SavedWeek);
   return { ok: true, data: { key, fresh: true } };
 }
 

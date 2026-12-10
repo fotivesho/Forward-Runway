@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { demoSnapshot } from "../data/demo";
 import { buildDashboard } from "../view/dashboard";
-import { applyBudgetNotes, budgetFacts, budgetInputs, budgetNotesKey, checks, todayFacts, todayNoteKey } from "./notes";
+import { applyBudgetNotes, budgetFacts, budgetInputs, budgetNotesKey, checks, guardFacts, guardNoteKey, todayFacts, todayNoteKey, weekFacts, weekNoteKey } from "./notes";
 import { checkFixes, merchantsToCheck } from "./categories";
 
 const today = "2026-12-05";
@@ -78,4 +78,28 @@ describe("smart categories", () => {
     expect(out).toEqual([{ key: "trader joe", name: "Trader Joe's", from: "Shopping", to: "Groceries", why: "It's a grocery store", ids: ["a", "b"], cents: 9_000 }]);
     expect(checkFixes([{ merchant: "trader joe", name: "x", category: "Shopping", why: "" }], merchants, ["Shopping"])).toEqual([]);
   });
+
+  it("explains a guardrail only when one is on, with the numbers behind it", () => {
+    const m = buildDashboard(s, today, 30, now);
+    const f = guardFacts(s, m);
+    const on = !!m.lean || !!m.plan.allowance.shortfallDate;
+    if (on) expect(f).toMatch(/LEAN|CASH DIP/);
+    if (f) expect(guardNoteKey(f)).toMatch(/^guard:/);
+    // A household with plenty of cash and no card trouble has nothing to explain.
+    const rich = { ...s, accounts: s.accounts.map((a) => (a.kind === "checking" ? { ...a, balanceCents: 5_000_000 } : a)) };
+    const mr = buildDashboard(rich, today, 30, now);
+    const fr = guardFacts(rich, mr);
+    if (fr) expect(fr).toMatch(/CARD (OVER|TIGHT)/);
+    else expect(fr).toBeNull();
+  });
+
+  it("gives the Sunday check-in the week behind and the week ahead", () => {
+    const sunday = "2026-12-06";
+    const m = buildDashboard(s, sunday, 30, now);
+    const f = weekFacts(s, m);
+    expect(f).toContain("This week:");
+    expect(f).toContain("Lowest bank balance");
+    expect(weekNoteKey(f, sunday)).toMatch(/^week:2026-12-06:/);
+  });
 });
+
