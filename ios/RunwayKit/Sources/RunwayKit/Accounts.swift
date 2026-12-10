@@ -193,6 +193,12 @@ public struct CardGuard: Codable, Sendable, Hashable {
     public var daysLeft: Int?
     /// The gap spread over those days: a day's extra room, or how much less a day keeps savings out of it.
     public var perDayCents: Cents?
+    /// How the bill adds up: on the card now, card bills and subscriptions still to post, plans, everyday spending.
+    public var billLines: [CardRoomLine]
+    /// How the max adds up (the same lines as Accounts and What if).
+    public var maxLines: [CardRoomLine]
+    /// Planned moves in from savings before it's due: left out of the max.
+    public var savingsInCents: Cents
 
     public static func of(_ bills: [CardBill], today: Day) -> CardGuard? {
         guard let b = bills.first(where: { $0.room.projected && ($0.closes == nil || $0.closes! >= today) }) else { return nil }
@@ -201,7 +207,16 @@ public struct CardGuard: Codable, Sendable, Hashable {
         return CardGuard(
             due: b.room.due, closes: b.closes, onCardCents: b.onCard, comingCents: max(0, b.room.billCents - b.onCard),
             billCents: b.room.billCents, maxCents: b.room.maxCents, gapCents: gap, daysLeft: daysLeft,
-            perDayCents: daysLeft.flatMap { $0 != 0 ? abs(gap) / $0 : nil }
+            perDayCents: daysLeft.flatMap { $0 != 0 ? abs(gap) / $0 : nil },
+            billLines: [
+                CardRoomLine(label: "On the card now", cents: b.onCard),
+                CardRoomLine(label: "Card bills & subscriptions still to post", cents: max(0, b.room.parts.scheduledCents - b.onCard)),
+                CardRoomLine(label: "Your plans on it", cents: b.room.parts.plansCents),
+                CardRoomLine(label: b.closes.map { "Everyday spending at your usual pace, to " + String($0.iso.dropFirst(5)).replacingOccurrences(of: "-", with: "/") } ?? "Everyday spending at your usual pace",
+                             cents: b.room.parts.everydayCents),
+            ],
+            maxLines: b.room.lines.map { CardRoomLine(label: $0.label, cents: $0.cents) },
+            savingsInCents: b.room.savingsInCents
         )
     }
 }

@@ -63,6 +63,12 @@ export interface CardGuard {
   daysLeft: number | null;
   /** The gap spread over those days: a day's extra room, or how much less a day keeps savings out of it. */
   perDayCents: number | null;
+  /** How the bill adds up: on the card now, card bills and subscriptions still to post, plans, everyday spending. */
+  billLines: Array<{ label: string; cents: number }>;
+  /** How the max adds up (the same lines as Accounts and What if). */
+  maxLines: Array<{ label: string; cents: number }>;
+  /** Planned moves in from savings before it's due: left out of the max. */
+  savingsInCents: number;
 }
 
 /**
@@ -85,5 +91,13 @@ export function cardGuard(bills: CardBill[], today: ISODate): CardGuard | null {
     gapCents: gap,
     daysLeft,
     perDayCents: daysLeft ? Math.floor(Math.abs(gap) / daysLeft) : null,
+    billLines: [
+      { label: "On the card now", cents: b.onCard },
+      { label: "Card bills & subscriptions still to post", cents: Math.max(0, b.parts.scheduledCents - b.onCard) },
+      { label: "Your plans on it", cents: b.parts.plansCents },
+      { label: b.closes ? `Everyday spending at your usual pace, to ${b.closes.slice(5).replace("-", "/")}` : "Everyday spending at your usual pace", cents: b.parts.everydayCents },
+    ],
+    maxLines: b.lines.map((l) => ({ label: l.label, cents: l.cents })),
+    savingsInCents: b.savingsInCents,
   };
 }

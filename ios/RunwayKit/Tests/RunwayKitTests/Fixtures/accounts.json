@@ -3827,7 +3827,13 @@
        "cents": -50000
       }
      ],
-     "maxCents": 377845
+     "maxCents": 377845,
+     "parts": {
+      "scheduledCents": 86000,
+      "plansCents": 0,
+      "everydayCents": 0
+     },
+     "savingsInCents": 0
     },
     "unpaid": {
      "cents": 86000,
@@ -3906,6 +3912,12 @@
        }
       ],
       "maxCents": 377845,
+      "parts": {
+       "scheduledCents": 86000,
+       "plansCents": 0,
+       "everydayCents": 0
+      },
+      "savingsInCents": 0,
       "closes": "2026-11-20",
       "from": "2026-11-21",
       "onCard": 86000
@@ -3945,6 +3957,12 @@
        }
       ],
       "maxCents": 476660,
+      "parts": {
+       "scheduledCents": 64500,
+       "plansCents": 0,
+       "everydayCents": 76094
+      },
+      "savingsInCents": 0,
       "closes": "2026-12-20",
       "from": "2026-11-21",
       "onCard": 38000
@@ -3959,7 +3977,56 @@
      "maxCents": 476660,
      "gapCents": 336066,
      "daysLeft": 16,
-     "perDayCents": 21004
+     "perDayCents": 21004,
+     "billLines": [
+      {
+       "label": "On the card now",
+       "cents": 38000
+      },
+      {
+       "label": "Card bills & subscriptions still to post",
+       "cents": 26500
+      },
+      {
+       "label": "Your plans on it",
+       "cents": 0
+      },
+      {
+       "label": "Everyday spending at your usual pace, to 12/20",
+       "cents": 76094
+      }
+     ],
+     "maxLines": [
+      {
+       "label": "Cash now",
+       "cents": 284000
+      },
+      {
+       "label": "Paychecks by 01/15",
+       "cents": 750000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -420250
+      },
+      {
+       "label": "Plans before then",
+       "cents": 0
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -66277
+      },
+      {
+       "label": "Kept for the days after",
+       "cents": -20813
+      },
+      {
+       "label": "Your cushion",
+       "cents": -50000
+      }
+     ],
+     "savingsInCents": 0
     }
    }
   ]
@@ -7804,7 +7871,13 @@
        "cents": -50000
       }
      ],
-     "maxCents": 411705
+     "maxCents": 411705,
+     "parts": {
+      "scheduledCents": 124000,
+      "plansCents": 0,
+      "everydayCents": 5811
+     },
+     "savingsInCents": 0
     },
     "unpaid": null,
     "loanNext": null
@@ -7880,6 +7953,12 @@
        }
       ],
       "maxCents": 411705,
+      "parts": {
+       "scheduledCents": 124000,
+       "plansCents": 0,
+       "everydayCents": 5811
+      },
+      "savingsInCents": 0,
       "closes": "2026-12-20",
       "from": "2026-11-21",
       "onCard": 124000
@@ -7919,6 +7998,12 @@
        }
       ],
       "maxCents": 480712,
+      "parts": {
+       "scheduledCents": 63398,
+       "plansCents": 0,
+       "everydayCents": 136174
+      },
+      "savingsInCents": 0,
       "closes": "2027-01-20",
       "from": "2026-12-21",
       "onCard": 0
@@ -7933,7 +8018,56 @@
      "maxCents": 411705,
      "gapCents": 281894,
      "daysLeft": 1,
-     "perDayCents": 281894
+     "perDayCents": 281894,
+     "billLines": [
+      {
+       "label": "On the card now",
+       "cents": 124000
+      },
+      {
+       "label": "Card bills & subscriptions still to post",
+       "cents": 0
+      },
+      {
+       "label": "Your plans on it",
+       "cents": 0
+      },
+      {
+       "label": "Everyday spending at your usual pace, to 12/20",
+       "cents": 5811
+      }
+     ],
+     "maxLines": [
+      {
+       "label": "Cash now",
+       "cents": 284000
+      },
+      {
+       "label": "Paychecks by 01/15",
+       "cents": 500000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -258250
+      },
+      {
+       "label": "Plans before then",
+       "cents": 0
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -41549
+      },
+      {
+       "label": "Kept for the days after",
+       "cents": -22496
+      },
+      {
+       "label": "Your cushion",
+       "cents": -50000
+      }
+     ],
+     "savingsInCents": 0
     }
    }
   ]
@@ -11766,7 +11900,13 @@
        "cents": -50000
       }
      ],
-     "maxCents": 196845
+     "maxCents": 196845,
+     "parts": {
+      "scheduledCents": 86000,
+      "plansCents": 0,
+      "everydayCents": 0
+     },
+     "savingsInCents": 0
     },
     "unpaid": {
      "cents": 86000,
@@ -11845,6 +11985,12 @@
        }
       ],
       "maxCents": 196845,
+      "parts": {
+       "scheduledCents": 86000,
+       "plansCents": 0,
+       "everydayCents": 0
+      },
+      "savingsInCents": 0,
       "closes": "2027-02-20",
       "from": "2027-02-21",
       "onCard": 86000
@@ -11884,6 +12030,12 @@
        }
       ],
       "maxCents": 509567,
+      "parts": {
+       "scheduledCents": 79599,
+       "plansCents": 0,
+       "everydayCents": 107663
+      },
+      "savingsInCents": 0,
       "closes": "2027-03-20",
       "from": "2027-02-21",
       "onCard": 38000
@@ -11898,7 +12050,56 @@
      "maxCents": 509567,
      "gapCents": 322305,
      "daysLeft": 23,
-     "perDayCents": 14013
+     "perDayCents": 14013,
+     "billLines": [
+      {
+       "label": "On the card now",
+       "cents": 38000
+      },
+      {
+       "label": "Card bills & subscriptions still to post",
+       "cents": 41599
+      },
+      {
+       "label": "Your plans on it",
+       "cents": 0
+      },
+      {
+       "label": "Everyday spending at your usual pace, to 03/20",
+       "cents": 107663
+      }
+     ],
+     "maxLines": [
+      {
+       "label": "Cash now",
+       "cents": 284000
+      },
+      {
+       "label": "Paychecks by 04/15",
+       "cents": 1000000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -615250
+      },
+      {
+       "label": "Plans before then",
+       "cents": 0
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -77324
+      },
+      {
+       "label": "Kept for the days after",
+       "cents": -31859
+      },
+      {
+       "label": "Your cushion",
+       "cents": -50000
+      }
+     ],
+     "savingsInCents": 0
     }
    }
   ]
@@ -15731,7 +15932,13 @@
        "cents": -50000
       }
      ],
-     "maxCents": 123845
+     "maxCents": 123845,
+     "parts": {
+      "scheduledCents": 86000,
+      "plansCents": 0,
+      "everydayCents": 0
+     },
+     "savingsInCents": 0
     },
     "unpaid": {
      "cents": 86000,
@@ -15810,6 +16017,12 @@
        }
       ],
       "maxCents": 123845,
+      "parts": {
+       "scheduledCents": 86000,
+       "plansCents": 0,
+       "everydayCents": 0
+      },
+      "savingsInCents": 0,
       "closes": "2026-11-20",
       "from": "2026-11-21",
       "onCard": 86000
@@ -15849,6 +16062,12 @@
        }
       ],
       "maxCents": 222660,
+      "parts": {
+       "scheduledCents": 64500,
+       "plansCents": 0,
+       "everydayCents": 76094
+      },
+      "savingsInCents": 0,
       "closes": "2026-12-20",
       "from": "2026-11-21",
       "onCard": 38000
@@ -15863,7 +16082,56 @@
      "maxCents": 222660,
      "gapCents": 82066,
      "daysLeft": 16,
-     "perDayCents": 5129
+     "perDayCents": 5129,
+     "billLines": [
+      {
+       "label": "On the card now",
+       "cents": 38000
+      },
+      {
+       "label": "Card bills & subscriptions still to post",
+       "cents": 26500
+      },
+      {
+       "label": "Your plans on it",
+       "cents": 0
+      },
+      {
+       "label": "Everyday spending at your usual pace, to 12/20",
+       "cents": 76094
+      }
+     ],
+     "maxLines": [
+      {
+       "label": "Cash now",
+       "cents": 30000
+      },
+      {
+       "label": "Paychecks by 01/15",
+       "cents": 750000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -420250
+      },
+      {
+       "label": "Plans before then",
+       "cents": 0
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -66277
+      },
+      {
+       "label": "Kept for the days after",
+       "cents": -20813
+      },
+      {
+       "label": "Your cushion",
+       "cents": -50000
+      }
+     ],
+     "savingsInCents": 0
     }
    }
   ]
@@ -19707,7 +19975,13 @@
        "cents": -50000
       }
      ],
-     "maxCents": 377845
+     "maxCents": 377845,
+     "parts": {
+      "scheduledCents": 86000,
+      "plansCents": 0,
+      "everydayCents": 0
+     },
+     "savingsInCents": 0
     },
     "unpaid": {
      "cents": 86000,
@@ -19796,6 +20070,12 @@
        }
       ],
       "maxCents": 377845,
+      "parts": {
+       "scheduledCents": 86000,
+       "plansCents": 0,
+       "everydayCents": 0
+      },
+      "savingsInCents": 0,
       "closes": "2026-11-20",
       "from": "2026-11-21",
       "onCard": 86000
@@ -19835,6 +20115,12 @@
        }
       ],
       "maxCents": 476660,
+      "parts": {
+       "scheduledCents": 64500,
+       "plansCents": 0,
+       "everydayCents": 76094
+      },
+      "savingsInCents": 0,
       "closes": "2026-12-20",
       "from": "2026-11-21",
       "onCard": 38000
@@ -19849,7 +20135,56 @@
      "maxCents": 476660,
      "gapCents": 336066,
      "daysLeft": 16,
-     "perDayCents": 21004
+     "perDayCents": 21004,
+     "billLines": [
+      {
+       "label": "On the card now",
+       "cents": 38000
+      },
+      {
+       "label": "Card bills & subscriptions still to post",
+       "cents": 26500
+      },
+      {
+       "label": "Your plans on it",
+       "cents": 0
+      },
+      {
+       "label": "Everyday spending at your usual pace, to 12/20",
+       "cents": 76094
+      }
+     ],
+     "maxLines": [
+      {
+       "label": "Cash now",
+       "cents": 284000
+      },
+      {
+       "label": "Paychecks by 01/15",
+       "cents": 750000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -420250
+      },
+      {
+       "label": "Plans before then",
+       "cents": 0
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -66277
+      },
+      {
+       "label": "Kept for the days after",
+       "cents": -20813
+      },
+      {
+       "label": "Your cushion",
+       "cents": -50000
+      }
+     ],
+     "savingsInCents": 0
     }
    }
   ]
@@ -23693,7 +24028,13 @@
        "cents": -50000
       }
      ],
-     "maxCents": 377845
+     "maxCents": 377845,
+     "parts": {
+      "scheduledCents": 86000,
+      "plansCents": 0,
+      "everydayCents": 0
+     },
+     "savingsInCents": 0
     },
     "unpaid": {
      "cents": 86000,
@@ -23782,6 +24123,12 @@
        }
       ],
       "maxCents": 377845,
+      "parts": {
+       "scheduledCents": 86000,
+       "plansCents": 0,
+       "everydayCents": 0
+      },
+      "savingsInCents": 0,
       "closes": "2027-06-20",
       "from": "2027-06-21",
       "onCard": 86000
@@ -23821,6 +24168,12 @@
        }
       ],
       "maxCents": 490660,
+      "parts": {
+       "scheduledCents": 78500,
+       "plansCents": 0,
+       "everydayCents": 86252
+      },
+      "savingsInCents": 0,
       "closes": "2027-07-20",
       "from": "2027-06-21",
       "onCard": 38000
@@ -23835,7 +24188,56 @@
      "maxCents": 490660,
      "gapCents": 325908,
      "daysLeft": 19,
-     "perDayCents": 17153
+     "perDayCents": 17153,
+     "billLines": [
+      {
+       "label": "On the card now",
+       "cents": 38000
+      },
+      {
+       "label": "Card bills & subscriptions still to post",
+       "cents": 40500
+      },
+      {
+       "label": "Your plans on it",
+       "cents": 0
+      },
+      {
+       "label": "Everyday spending at your usual pace, to 07/20",
+       "cents": 86252
+      }
+     ],
+     "maxLines": [
+      {
+       "label": "Cash now",
+       "cents": 284000
+      },
+      {
+       "label": "Paychecks by 08/15",
+       "cents": 750000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -420250
+      },
+      {
+       "label": "Plans before then",
+       "cents": 0
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -73090
+      },
+      {
+       "label": "Kept for the days after",
+       "cents": 0
+      },
+      {
+       "label": "Your cushion",
+       "cents": -50000
+      }
+     ],
+     "savingsInCents": 0
     }
    }
   ]

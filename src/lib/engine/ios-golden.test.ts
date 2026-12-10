@@ -210,6 +210,17 @@ function shortInput(): EngineInput {
   };
 }
 
+/** A move from savings planned before the card bills: not counted in the max card bill. */
+function savingsMoveInput(): EngineInput {
+  const input = demoInput("2026-12-03");
+  const checking = input.accounts.find((a) => a.kind === "checking")!;
+  const savings = input.accounts.find((a) => a.kind === "savings")!;
+  return {
+    ...input,
+    transfers: [...input.transfers, { id: "golden-move", date: "2026-12-10", fromAccountId: savings.id, toAccountId: checking.id, amountCents: 50_000, note: "Top up", status: "planned" }],
+  };
+}
+
 /** A bill that's already set takes nearly all the cash before payday (cash flow), while the card still has room. */
 function crunchInput(amountCents: number): () => EngineInput {
   return () => {
@@ -437,6 +448,7 @@ describe("iOS golden fixtures", () => {
       { name: "plans-debit", input: withPlans("2026-12-03", "debit"), withEvents: true, calendarIncomplete: false },
       { name: "short", input: shortInput(), withEvents: true, calendarIncomplete: false },
       { name: "later", input: full("2027-02-26"), withEvents: true, calendarIncomplete: true },
+      { name: "savings-move", input: savingsMoveInput(), withEvents: false, calendarIncomplete: false },
     ];
     const inputs: Record<string, { input: EngineInput; events: PlannedEvent[]; calendarIncomplete: boolean }> = {};
     const cases = contexts.flatMap(({ name, input: raw, withEvents, calendarIncomplete }) => {

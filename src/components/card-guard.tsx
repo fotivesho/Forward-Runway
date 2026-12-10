@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo } from "react";
-import Link from "next/link";
+import { useMemo, useState } from "react";
+import { ChevronDown } from "lucide-react";
 import { formatShort, type ISODate } from "@/lib/dates";
 import type { Snapshot } from "@/lib/data/snapshot";
 import { cardBills, cardGuard } from "@/lib/view/card-room";
@@ -16,7 +16,8 @@ const STRIPES = (c: string) => `repeating-linear-gradient(135deg, ${c} 0 4px, co
  * bill stays within what your paychecks can pay without savings. One bar per card: on it so far, still
  * coming at your usual pace (and plans), against the most you can pay.
  */
-export function CardGuards({ snapshot, today, base }: { snapshot: Snapshot; today: ISODate; base: string }) {
+export function CardGuards({ snapshot, today }: { snapshot: Snapshot; today: ISODate; base?: string }) {
+  const [open, setOpen] = useState<string | null>(null);
   const guards = useMemo(
     () =>
       snapshot.accounts
@@ -31,7 +32,6 @@ export function CardGuards({ snapshot, today, base }: { snapshot: Snapshot; toda
     <section aria-labelledby="card-guard-title" className="card p-4 sm:p-5">
       <div className="flex items-center justify-between gap-2">
         <h2 id="card-guard-title" className="text-sm font-bold text-muted">Next card bill</h2>
-        <Link href={base + "/accounts"} className="text-xs font-semibold text-brand hover:underline">How it adds up</Link>
       </div>
       <ul className="mt-1 divide-y divide-line">
         {guards.map(({ card, g }) => {
@@ -88,10 +88,42 @@ export function CardGuards({ snapshot, today, base }: { snapshot: Snapshot; toda
                   </>
                 )}
               </p>
+              <button type="button" aria-expanded={open === card.id} onClick={() => setOpen(open === card.id ? null : card.id)} className="mt-2 flex items-center gap-1 text-xs font-semibold text-brand">
+                How it adds up <ChevronDown size={13} className={`transition ${open === card.id ? "rotate-180" : ""}`} aria-hidden />
+              </button>
+              {open === card.id && (
+                <div className="fade-up mt-2 grid gap-3 sm:grid-cols-2">
+                  <Sums title={`The bill on ${formatShort(g.due)}`} lines={g.billLines} total={{ label: "Expected bill", cents: g.billCents }} />
+                  <Sums title={`Most you can pay on ${formatShort(g.due)}`} lines={g.maxLines} total={{ label: "Max without savings", cents: g.maxCents }}>
+                    {g.savingsInCents > 0 && (
+                      <p className="pt-1 text-[11px] text-faint">Not counted: <Money cents={g.savingsInCents} whole /> you&apos;ve planned to move in from savings before then.</p>
+                    )}
+                  </Sums>
+                </div>
+              )}
             </li>
           );
         })}
       </ul>
     </section>
+  );
+}
+
+function Sums({ title, lines, total, children }: { title: string; lines: Array<{ label: string; cents: number }>; total: { label: string; cents: number }; children?: React.ReactNode }) {
+  return (
+    <div className="space-y-1 rounded-xl bg-surface-2/70 p-3 text-[13px]">
+      <p className="pb-1 text-xs font-semibold text-ink">{title}</p>
+      {lines.map((l) => (
+        <p key={l.label} className="flex justify-between gap-3 text-muted">
+          <span className="min-w-0">{l.label}</span>
+          <Money cents={l.cents} whole sign={l.cents < 0} className="shrink-0 tabular text-ink" />
+        </p>
+      ))}
+      <p className="mt-1 flex justify-between gap-3 border-t border-line pt-1.5 font-semibold text-ink">
+        <span>{total.label}</span>
+        <Money cents={total.cents} whole className="shrink-0 tabular" />
+      </p>
+      {children}
+    </div>
   );
 }

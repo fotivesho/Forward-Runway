@@ -598,16 +598,12 @@ struct CardGuardCard: View {
     }
 
     let items: [Item]
-    @AppStorage("rt.tab") private var tab = "today"
+    /// The card whose sums are open.
+    @State private var open: String?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HStack(alignment: .firstTextBaseline) {
-                SectionTitle(text: "Next card bill")
-                Button("How it adds up") { tab = "accounts" }
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(Theme.brand)
-            }
+            SectionTitle(text: "Next card bill")
             VStack(spacing: 0) {
                 ForEach(Array(items.enumerated()), id: \.element.id) { i, it in
                     if i > 0 { Divider().overlay(Theme.hairline) }
@@ -672,9 +668,52 @@ struct CardGuardCard: View {
             .padding(12)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background((fits ? Theme.brand : Theme.danger).opacity(0.08), in: .rect(cornerRadius: 14, style: .continuous))
+            Button {
+                withAnimation(.smooth) { open = open == it.id ? nil : it.id }
+            } label: {
+                HStack(spacing: 4) {
+                    Text("How it adds up")
+                    Image(systemName: "chevron.down")
+                        .font(.caption2.weight(.bold))
+                        .rotationEffect(.degrees(open == it.id ? 180 : 0))
+                }
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(Theme.brand)
+            }
+            .buttonStyle(.plain)
+            if open == it.id {
+                VStack(spacing: 10) {
+                    sums("The bill on \(g.due.short)", g.billLines, total: ("Expected bill", g.billCents))
+                    sums("Most you can pay on \(g.due.short)", g.maxLines, total: ("Max without savings", g.maxCents),
+                         note: g.savingsInCents > 0 ? "Not counted: \(Format.dollars(g.savingsInCents)) you've planned to move in from savings before then." : nil)
+                }
+                .transition(.opacity.combined(with: .move(edge: .top)))
+            }
         }
         .padding(16)
-        .accessibilityElement(children: .combine)
+    }
+
+    private func sums(_ title: String, _ lines: [CardRoomLine], total: (String, Cents), note: String? = nil) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(title).font(.caption.weight(.semibold))
+            ForEach(Array(lines.enumerated()), id: \.offset) { _, l in
+                HStack(alignment: .firstTextBaseline) {
+                    Text(l.label).foregroundStyle(.secondary)
+                    Spacer(minLength: 8)
+                    Text((l.cents < 0 ? "−" : "") + Format.dollars(abs(l.cents))).monospacedDigit()
+                }
+            }
+            Divider().overlay(Theme.hairline)
+            HStack {
+                Text(total.0).fontWeight(.semibold)
+                Spacer()
+                Text(Format.dollars(total.1)).fontWeight(.semibold).monospacedDigit()
+            }
+            if let note { Text(note).font(.caption2).foregroundStyle(.tertiary) }
+        }
+        .font(.footnote)
+        .padding(12)
+        .background(Theme.hairline.opacity(0.35), in: .rect(cornerRadius: 14, style: .continuous))
     }
 
     private func legend(_ mark: some View, _ text: String) -> some View {

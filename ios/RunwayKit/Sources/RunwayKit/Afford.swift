@@ -134,6 +134,15 @@ public struct CardRoomResult: Codable, Sendable, Hashable {
     public var lines: [CardRoomLine]
     /// The biggest bill you can pay that day from cash and paychecks, without savings. The sum of `lines`.
     public var maxCents: Cents
+    public struct Parts: Codable, Sendable, Hashable {
+        public var scheduledCents: Cents
+        public var plansCents: Cents
+        public var everydayCents: Cents
+    }
+    /// The bill's parts: as scheduled (on the card, and card bills and subscriptions due on it), plans on it, everyday spending on it.
+    public var parts: Parts
+    /// Money you've planned to move in from savings before the due date: not counted in max (it's savings).
+    public var savingsInCents: Cents
 }
 
 public enum CardRoom {
@@ -156,13 +165,17 @@ public enum CardRoom {
             let k = EverydayCash.key(accountId, st.dueDate)
             let onCard = ForecastEngine.jsRound(cash.onStatement[k] ?? 0)
             let plansOnCard = ForecastEngine.jsRound(cash.plansOnStatement[k] ?? 0)
-            let bill = -f.days[di].items.filter(isBill).reduce(0) { $0 + $1.cashEffectCents } + onCard + plansOnCard
+            let scheduled = -f.days[di].items.filter(isBill).reduce(0) { $0 + $1.cashEffectCents }
+            let bill = scheduled + onCard + plansOnCard
             var paydays = 0
+            var savingsIn = 0
             var bills = 0
             for i in 0...di {
                 for it in f.days[i].items {
                     if isBill(it) { continue }
-                    if it.cashEffectCents > 0 { paydays += it.cashEffectCents } else { bills += -it.cashEffectCents }
+                    // Moves in from savings aren't income: the max is what you can pay without them.
+                    if it.cashEffectCents > 0 && (it.kind == .transfer || it.kind == .savingsTransfer) { savingsIn += it.cashEffectCents }
+                    else if it.cashEffectCents > 0 { paydays += it.cashEffectCents } else { bills += -it.cashEffectCents }
                 }
             }
             let plansBy = max(0, cash.plansCumulative[di] - plansOnCard)
@@ -170,7 +183,8 @@ public enum CardRoom {
             let beforeBill = f.startingCashCents + paydays - bills - usual
             let nextPay = f.days.indices.first { i in i > di && f.days[i].items.contains { $0.kind == .income && $0.cashEffectCents > 0 } }
             let until = nextPay.map { $0 - 1 } ?? min(f.days.count - 1, di + 30)
-            let lowAfter = real[di...max(di, until)].min()!
+            // Without the moves from savings, every day from the due date on has that much less.
+            let lowAfter = real[di...max(di, until)].min()! - savingsIn
             let stillNeeded = max(0, beforeBill - bill - lowAfter)
             let md = String(st.dueDate.iso.dropFirst(5)).replacingOccurrences(of: "-", with: "/")
             let lines = [
@@ -182,7 +196,8 @@ public enum CardRoom {
                 CardRoomLine(label: nextPay == nil ? "Kept for the month after" : "Kept for the days after", cents: -stillNeeded),
                 CardRoomLine(label: "Your cushion", cents: -f.floorCents),
             ]
-            out.append(CardRoomResult(due: st.dueDate, billCents: bill, projected: st.isProjected, lines: lines, maxCents: lines.reduce(0) { $0 + $1.cents }))
+            out.append(CardRoomResult(due: st.dueDate, billCents: bill, projected: st.isProjected, lines: lines, maxCents: lines.reduce(0) { $0 + $1.cents },
+                                      parts: .init(scheduledCents: scheduled, plansCents: plansOnCard, everydayCents: onCard), savingsInCents: savingsIn))
         }
         return out
     }
