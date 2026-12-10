@@ -480,8 +480,8 @@ describe("iOS golden fixtures", () => {
   });
 
   test("budget month", () => {
-    // Budget as the app has it: no calendar plans or saved preferences yet, only the budgets you set.
-    const cases: Array<{ today: string; month: string; own: Record<string, number>; trips?: boolean }> = [
+    // Budget as the app has it: no saved preferences yet, only the budgets you set, and plans in some cases.
+    const cases: Array<{ today: string; month: string; own: Record<string, number>; trips?: boolean; plans?: boolean }> = [
       { today: "2026-12-05", month: "2026-12-01", own: {} },
       { today: "2026-12-05", month: "2026-12-01", own: { Dining: 50_000, Pets: 2_500 } },
       { today: "2026-12-05", month: "2026-11-01", own: {} },
@@ -489,10 +489,26 @@ describe("iOS golden fixtures", () => {
       { today: "2026-12-20", month: "2026-12-01", own: {} },
       { today: "2027-02-26", month: "2027-02-01", own: {} },
       { today: "2026-12-05", month: "2026-12-01", own: {}, trips: true },
+      // With calendar plans: everyday ones inside their category (or Other), bills and savings with those.
+      { today: "2026-12-05", month: "2026-12-01", own: {}, plans: true },
+      { today: "2026-12-05", month: "2026-12-01", own: { Dining: 50_000 }, plans: true },
+      { today: "2026-12-05", month: "2027-01-01", own: {}, plans: true },
+      { today: "2026-12-20", month: "2026-12-01", own: {}, plans: true },
+    ];
+    const monthPlans = [
+      { id: "pl-sam", title: "Dinner with Sam", date: "2026-12-12", cents: 12_000, category: "Dining" },
+      { id: "pl-show", title: "Concert", date: "2026-12-18", cents: 9_000, category: null },
+      { id: "pl-ins", title: "Insurance renewal", date: "2026-12-21", cents: 40_000, category: "Insurance" },
+      { id: "pl-save", title: "Holiday fund", date: "2026-12-22", cents: 20_000, category: "Savings" },
+      { id: "pl-past", title: "Brunch", date: "2026-12-02", cents: 5_000, category: "Dining" },
+      { id: "pl-move", title: "Move to savings", date: "2026-12-15", cents: 10_000, category: "Transfer" },
+      { id: "pl-gift", title: "Gifts for the family", date: "2026-12-19", cents: 15_000, category: "Gifts" },
+      { id: "pl-trip", title: "Ski weekend", date: "2027-01-10", cents: 80_000, category: "Travel" },
+      { id: "pl-zero", title: "Team sync", date: "2026-12-09", cents: 0, category: null },
     ];
     sync(
       "budget-month.json",
-      cases.map(({ today, month, own, trips }) => {
+      cases.map(({ today, month, own, trips, plans: withPlans }) => {
         const plain = demoSnapshot(today, `${today}T15:00:00.000Z`);
         const demo = trips ? withTrips(plain) : plain;
         const snap: Snapshot = {
@@ -502,7 +518,8 @@ describe("iOS golden fixtures", () => {
           categorySettings: Object.entries(own).map(([name, cents]) => ({ name, group: "wants" as const, monthlyBudgetCents: cents })),
         };
         const input = JSON.parse(JSON.stringify({ ...toEngineInput(snap, today), plans: undefined, everydayPay: undefined })) as EngineInput;
-        return { today, month, ownBudgets: own, input: { ...input, accounts: input.accounts.map(({ balanceUpdatedAt: _, ...a }) => a) }, expected: budgetMonth(snap, today, month) };
+        const plans = withPlans ? monthPlans : [];
+        return { today, month, ownBudgets: own, plans, input: { ...input, accounts: input.accounts.map(({ balanceUpdatedAt: _, ...a }) => a) }, expected: budgetMonth(snap, today, month, plans) };
       }),
     );
   });

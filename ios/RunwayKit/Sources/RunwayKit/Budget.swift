@@ -189,7 +189,19 @@ public enum Budget {
 
     static let fixedCategories: Set<String> = ["Housing", "Utilities", "Insurance", "Subscriptions", "Debt"]
 
-    public static func flowItems(_ input: EngineInput, start: Day, end: Day) -> (ins: [FlowItem], outs: [FlowItem]) {
+    /// A calendar plan as the budget counts it: its cost (the advice's cap) and category (dashboard plans → budgetMonth).
+    public struct MonthPlan: Codable, Sendable, Hashable {
+        public var id: String
+        public var title: String
+        public var date: Day
+        public var cents: Cents
+        public var category: String?
+        public init(id: String, title: String, date: Day, cents: Cents, category: String?) {
+            self.id = id; self.title = title; self.date = date; self.cents = cents; self.category = category
+        }
+    }
+
+    public static func flowItems(_ input: EngineInput, start: Day, end: Day, plans: [MonthPlan] = []) -> (ins: [FlowItem], outs: [FlowItem]) {
         let today = input.today
         let bank = Set(input.accounts.filter { $0.balanceSource == .bank }.map(\.id))
         var ins: [FlowItem] = []
@@ -222,6 +234,11 @@ public enum Budget {
                               cents: refund ? -t.amountCents : t.amountCents, when: t.status == .planned ? .coming : .done,
                               kind: isIncome ? .income : saving ? .savings : fixed ? .bill : .spending)
             if isIncome { ins.append(it) } else { outs.append(it) }
+        }
+        // Calendar plans still ahead this month, at their estimated cost (past ones are already real charges above).
+        for p in plans {
+            if p.date < today || p.date < start || p.date > end || p.cents <= 0 { continue }
+            outs.append(FlowItem(key: "p-\(p.id)", txnId: nil, date: p.date, label: p.title, category: p.category, cents: p.cents, when: .coming, kind: .plan))
         }
         // Newest first, as on the web (a stable sort).
         let byDate: (FlowItem, FlowItem) -> Bool = { $0.date > $1.date }
@@ -274,10 +291,16 @@ public enum Budget {
     private static func round5(_ c: Cents) -> Cents { ForecastEngine.jsRound(Double(c) / 500) * 500 }
 
     /// Each category's budget this month: yours if you set one, else what this month will likely cost.
-    static func categoryBudgets(_ input: EngineInput, own: [String: Cents]) -> [CategoryBudget] {
+    static func categoryBudgets(_ input: EngineInput, own: [String: Cents], plans: [MonthPlan] = []) -> [CategoryBudget] {
         let today = input.today
         let month = today.startOfMonth
         let past = [1, 2, 3].map { month.adding(months: -$0) }
+
+        // Calendar plans this month: plans with a category live in that category.
+        var planBy = Ordered()
+        for p in plans where p.date >= month && p.date <= month.endOfMonth && p.cents > 0 {
+            if let c = p.category, !c.isEmpty, !isNotSpending(c) { planBy[c] = (planBy[c] ?? 0) + p.cents }
+        }
 
         // Usual month per category: the average over the last full months that had any spending.
         // Trips and one-offs you confirmed don't make a month "usual".
@@ -343,10 +366,10 @@ public enum Budget {
         }
 
         var names: [String] = []
-        for k in usual.keys + current.keys + own.keys.sorted() where !names.contains(k) { names.append(k) }
+        for k in usual.keys + planBy.keys + current.keys + own.keys.sorted() where !names.contains(k) { names.append(k) }
         let cats = names.filter { !isNotSpending($0) }.map { c in
             let u = usual[c] ?? 0
-            return CategoryBudget(category: c, group: defaultGroup[c] ?? "wants", budgetCents: own[c] ?? round5(u), spentCents: current[c] ?? 0,
+            return CategoryBudget(category: c, group: defaultGroup[c] ?? "wants", budgetCents: own[c] ?? (round5(u) + (planBy[c] ?? 0)), spentCents: current[c] ?? 0,
                                   bill: paidByBills.contains(c) || billCategories.contains(c))
         }
         return cats.stableSorted { a, b in a.budgetCents != b.budgetCents ? a.budgetCents > b.budgetCents : a.spentCents > b.spentCents }
@@ -354,25 +377,32 @@ public enum Budget {
 
     // MARK: - The month (src/lib/view/budget-month.ts)
 
+    public static let planBill: Set<String> = ["Housing", "Utilities", "Insurance", "Subscriptions", "Fees"]
+    public static let planSave: Set<String> = ["Savings", "Debt"]
     static let billKinds: [RuleKind] = [.bill, .subscription]
     static let saveKinds: [RuleKind] = [.loanPayment, .savingsTransfer]
 
     /// One month of Budget. `own`: the budgets you set, by category.
-    public static func month(_ input: EngineInput, month: Day, own: [String: Cents] = [:]) -> BudgetMonth {
+    public static func month(_ input: EngineInput, month: Day, own: [String: Cents] = [:], plans: [MonthPlan] = []) -> BudgetMonth {
         let today = input.today
         let start = month.startOfMonth
         let end = start.endOfMonth
         let now = today.startOfMonth
         let mode: BudgetMonth.Mode = start > now ? .plan : start == now ? .now : .past
-        let flow = flowItems(input, start: start, end: end)
+        let flow = flowItems(input, start: start, end: end, plans: plans)
         // Another month's budget is built as of that month.
         var asOf = input
         asOf.today = mode == .now ? today : mode == .plan ? start : end
-        let cats0 = categoryBudgets(asOf, own: own)
+        let cats0 = categoryBudgets(asOf, own: own, plans: plans)
 
-        // (No calendar plans in the app yet, so nothing moves from plans into bills or savings.)
-        let billFlow = flow.outs.filter { $0.kind == .bill }
-        let saveFlow = flow.outs.filter { $0.kind == .savings }
+        // Calendar plans for bills or savings belong with them, not with everyday spending.
+        func planIn(_ set: Set<String>) -> (FlowItem) -> Bool {
+            { i in i.kind == .plan && (i.category.map { set.contains($0) } ?? false) && (i.key.hasPrefix("p-") || i.key.hasPrefix("plan")) }
+        }
+        let billPlans = flow.outs.filter(planIn(planBill))
+        let savePlans = flow.outs.filter(planIn(planSave))
+        let billFlow = flow.outs.filter { $0.kind == .bill } + billPlans
+        let saveFlow = flow.outs.filter { $0.kind == .savings } + savePlans
 
         func byRule(_ r: RecurringRule, _ list: [FlowItem]) -> [FlowItem] {
             list.filter { i in
@@ -409,7 +439,7 @@ public enum Budget {
         }
 
         // Everyday: each category with its budget, what's spent, and the plans still ahead inside it.
-        let ahead = mode == .past ? [] : flow.outs.filter { $0.kind == .plan && $0.when == .coming }
+        let ahead = mode == .past ? [] : flow.outs.filter { i in i.kind == .plan && i.when == .coming && !billPlans.contains(i) && !savePlans.contains(i) }
         let cats = cats0.filter { !$0.bill && $0.group != "savings" }
         let known = Set(cats.map(\.category))
         func plannedIn(_ cat: String) -> [BudgetMonth.Planned] {

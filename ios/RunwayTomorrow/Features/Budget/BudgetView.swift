@@ -43,7 +43,9 @@ struct BudgetView: View {
     }
 
     private var shownStart: Day { today.startOfMonth.adding(months: offset) }
-    private var month: BudgetMonth { Budget.month(input, month: shownStart, own: own) }
+    private var month: BudgetMonth { Budget.month(input, month: shownStart, own: own, plans: monthPlans) }
+    /// Your plans, as Budget counts them (worked out off the main thread when your money or plans change).
+    @State private var monthPlans: [Budget.MonthPlan] = []
 
     var body: some View {
         let m = month
@@ -54,6 +56,7 @@ struct BudgetView: View {
                 .transition(.push(from: forward ? .trailing : .leading))
         }
         .clipped()
+        .task(id: BudgetPlansKey(input: input, plans: plansData)) { monthPlans = await BudgetPlansKey.plans(input, PlanStore.decode(plansData)) }
         .sensoryFeedback(.selection, trigger: editing)
         .sensoryFeedback(.selection, trigger: offset)
         .navigationDestination(item: $drill) { part in
@@ -942,8 +945,9 @@ private struct BudgetDrill: View {
 
     private var month: BudgetMonth {
         let own = Dictionary(budgets.map { ($0.name, $0.monthlyCents) }, uniquingKeysWith: { _, last in last })
-        return Budget.month(input, month: today.startOfMonth.adding(months: offset), own: own)
+        return Budget.month(input, month: today.startOfMonth.adding(months: offset), own: own, plans: monthPlans)
     }
+    @State private var monthPlans: [Budget.MonthPlan] = []
 
     @State private var openedRule: RuleRecord?
     @State private var adding = false
@@ -958,11 +962,13 @@ private struct BudgetDrill: View {
 
     /// Everything landing this month in this part (the same items Budget.month adds up).
     private func items(_ month: BudgetMonth) -> [Budget.FlowItem] {
-        let flow = Budget.flowItems(input, start: month.start, end: month.end)
+        let flow = Budget.flowItems(input, start: month.start, end: month.end, plans: monthPlans)
+        // Plans for bills or savings sit with them, as Budget.month counts them.
+        func plan(_ i: Budget.FlowItem, _ set: Set<String>) -> Bool { i.kind == .plan && i.key.hasPrefix("p-") && (i.category.map { set.contains($0) } ?? false) }
         switch part {
         case .income: return flow.ins
-        case .bills: return flow.outs.filter { $0.kind == .bill }
-        case .save: return flow.outs.filter { $0.kind == .savings }
+        case .bills: return flow.outs.filter { $0.kind == .bill || plan($0, Budget.planBill) }
+        case .save: return flow.outs.filter { $0.kind == .savings || plan($0, Budget.planSave) }
         }
     }
 
@@ -971,6 +977,11 @@ private struct BudgetDrill: View {
     var body: some View {
         let month = self.month
         let section = self.section(month)
+        content(month, section)
+            .task(id: BudgetPlansKey(input: input, plans: plansData)) { monthPlans = await BudgetPlansKey.plans(input, PlanStore.decode(plansData)) }
+    }
+
+    @ViewBuilder private func content(_ month: BudgetMonth, _ section: BudgetMonth.Part) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
                 MonthBar(offset: $offset, forward: $forward, start: month.start, align: .leading)
@@ -1373,5 +1384,15 @@ private struct SaveTrend: View {
                 .padding(16)
             }
         }
+    }
+}
+
+/// When your money or plans change, Budget's plans are worked out again (off the main thread: it runs the advisor).
+nonisolated struct BudgetPlansKey: Equatable {
+    let input: EngineInput
+    let plans: Data
+
+    static func plans(_ input: EngineInput, _ book: PlanBook) async -> [Budget.MonthPlan] {
+        await Task.detached(priority: .userInitiated) { PlanStore.budgetPlans(input, book) }.value
     }
 }

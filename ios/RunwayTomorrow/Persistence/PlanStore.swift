@@ -63,6 +63,16 @@ enum PlanStore {
                      calendarIncomplete: calendarIncomplete)
     }
 
+    /// Your plans as Budget counts them (the website's dashboard plans → budgetMonth): each one's cost as
+    /// its advice sets it, in its category; duplicates left out.
+    nonisolated static func budgetPlans(_ input: EngineInput, _ book: PlanBook) -> [Budget.MonthPlan] {
+        if book.events.isEmpty { return [] }
+        return limits(input, book).events.filter { $0.duplicate == nil }.map { v in
+            Budget.MonthPlan(id: v.event.id, title: v.event.title, date: v.event.date, cents: v.advice?.capCents ?? 0,
+                             category: SmartEstimate.planCategory(title: v.event.title, category: v.event.category, estimateCategory: v.estimate.category))
+        }
+    }
+
     // MARK: Actions
 
     /// A plan you added (addManualEvent): with an amount, it's yours and remembered for similar plans.

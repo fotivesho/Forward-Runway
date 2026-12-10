@@ -8,6 +8,7 @@ struct BudgetTests {
         let today: Day
         let month: Day
         let ownBudgets: [String: Cents]
+        let plans: [Budget.MonthPlan]?
         let input: EngineInput
         let expected: BudgetMonth
     }
@@ -15,11 +16,12 @@ struct BudgetTests {
     @Test("One month of Budget matches the website")
     func month() throws {
         let cases = try Fixtures.load([Case].self, "budget-month")
-        #expect(cases.count >= 5)
+        #expect(cases.count >= 11)
+        #expect(cases.contains { !($0.plans ?? []).isEmpty })
         for c in cases {
-            let mine = Budget.month(c.input, month: c.month, own: c.ownBudgets)
+            let mine = Budget.month(c.input, month: c.month, own: c.ownBudgets, plans: c.plans ?? [])
             let web = c.expected
-            let at = "\(c.today.iso) \(c.month.iso) \(c.ownBudgets)"
+            let at = "\(c.today.iso) \(c.month.iso) \(c.ownBudgets) plans:\(c.plans?.count ?? 0)"
             #expect(mine.mode == web.mode, "\(at) mode")
             #expect(mine.income == web.income, "\(at) income")
             #expect(mine.bills.cents == web.bills.cents && mine.bills.done == web.bills.done, "\(at) bills total")
