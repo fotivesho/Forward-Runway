@@ -198,3 +198,37 @@ export function readStatement(text: string, card: boolean, accountKey = ""): Imp
   }
   return { format, rows, skipped };
 }
+
+/**
+ * Rows read from a PDF or photo of a statement (by smart help) into the same shape as a CSV import,
+ * with the same ids, so importing the CSV of the same month later skips them. Only lines with a real
+ * date and amount are kept; the type decides direction and category the way the CSV reader does.
+ */
+export function rowsFromRead(
+  items: Array<{ date: string; description: string; amountDollars: number; direction: "in" | "out"; type: "purchase" | "fee" | "payment" | "refund" | "income" | "transfer"; category: string }>,
+  card: boolean,
+  accountKey = "",
+): ImportResult {
+  const rows: ImportedRow[] = [];
+  const seen = new Map<string, number>();
+  let skipped = 0;
+  for (const it of items) {
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(it.date) ? it.date : null;
+    const cents = Math.round(Math.abs(Number(it.amountDollars)) * 100);
+    const description = String(it.description ?? "").replace(/\s+/g, " ").trim().slice(0, 120) || "Imported transaction";
+    if (!date || !Number.isFinite(cents) || cents <= 0 || cents > 100_000_000 || (it.direction !== "in" && it.direction !== "out")) {
+      skipped++;
+      continue;
+    }
+    const out = it.direction === "out";
+    // A card payment: money in on the card, money out of the bank. Both are "Card payment", never spending.
+    const kind: ImportedRow["kind"] = it.type === "payment" ? "card_payment" : out ? "spending" : it.type === "refund" ? "refund" : "income";
+    const category =
+      it.type === "payment" ? "Card payment" : it.type === "transfer" ? "Transfer" : kind === "income" ? "Income" : mapCategory(it.category ?? "", description);
+    const key = `${date}|${cents}|${description.toLowerCase()}`;
+    const n = seen.get(key) ?? 0;
+    seen.set(key, n + 1);
+    rows.push({ externalId: `import:${accountKey}:${fingerprint(key)}:${n}`, date, amountCents: cents, direction: out ? "out" : "in", description, category, kind });
+  }
+  return { format: "generic", rows, skipped };
+}

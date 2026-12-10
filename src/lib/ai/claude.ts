@@ -23,11 +23,14 @@ interface Ask {
   /** What to read: the facts, then the request. */
   prompt: string;
   image?: Image;
+  /** A PDF (a statement, a bill), base64. */
+  pdf?: string;
   maxTokens?: number;
   effort?: "low" | "medium";
 }
 
 const content = (a: Ask): Anthropic.ContentBlockParam[] => [
+  ...(a.pdf ? [{ type: "document" as const, source: { type: "base64" as const, media_type: "application/pdf" as const, data: a.pdf } }] : []),
   ...(a.image ? [{ type: "image" as const, source: { type: "base64" as const, media_type: a.image.mediaType, data: a.image.base64 } }] : []),
   { type: "text" as const, text: a.prompt },
 ];

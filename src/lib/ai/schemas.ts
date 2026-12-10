@@ -132,3 +132,17 @@ export const trendsRead = z.object({
     }),
   ).describe("Up to 3 small, optional ideas tied to what you saw. Never tell them to cut a budget, never shame. An empty list is fine."),
 });
+
+export const statementRead = z.object({
+  found: z.boolean().describe("False if this isn't a bank or card statement (or its activity can't be read)."),
+  transactions: z.array(
+    z.object({
+      date: z.string().describe("YYYY-MM-DD. Use the statement's year; for a statement spanning Dec–Jan, December lines are the earlier year."),
+      description: z.string().describe("The merchant or line exactly as printed."),
+      amountDollars: z.number().describe("The amount as a positive number."),
+      direction: z.enum(["in", "out"]).describe("out: money leaving this account (a purchase, a fee; on a bank statement also a payment to a card or a transfer out). in: money coming into it (a deposit, a refund; on a card statement also a payment to the card)."),
+      type: z.enum(["purchase", "fee", "payment", "refund", "income", "transfer"]).describe("purchase/fee: money spent. payment: a payment to a credit card (on either statement). refund: money back from a merchant. income: a paycheck or deposit. transfer: between their own accounts."),
+      category: z.string().describe("A short spending category for purchases (Groceries, Dining, Travel…), or an empty string."),
+    }),
+  ).describe("Every transaction line in the activity section, in order. Skip totals, balances, interest summaries and headings."),
+});

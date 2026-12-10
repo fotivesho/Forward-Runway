@@ -34,7 +34,7 @@ export function RecurringSuggestions({ suggestions, accounts, today }: { suggest
   const [openKey, setOpenKey] = useState<string | null>(null);
   if (suggestions.length === 0) return null;
   return (
-    <section id="found" className="mb-4 scroll-mt-20 rounded-xl border border-info/40 bg-info/5 p-3" aria-labelledby="found-title">
+    <section className="mb-4 rounded-xl border border-info/40 bg-info/5 p-3" aria-labelledby="found-title">
       <h3 id="found-title" className="text-sm font-bold text-ink">Found in your history<Info label="Found in your history">These look like they repeat, based on your past purchases and deposits. Add one and it&apos;s counted ahead of time in your forecast and daily limits.</Info></h3>
       <ul className="mt-2 space-y-2">
         {suggestions.slice(0, 8).map((s) => (

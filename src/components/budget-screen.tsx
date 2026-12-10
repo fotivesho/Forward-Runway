@@ -1,6 +1,6 @@
 "use client";
 
-import { useContext, useState, useTransition } from "react";
+import { useContext, useEffect, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { EventView } from "@/lib/view/dashboard";
@@ -259,9 +259,14 @@ const FREQ: Record<string, string> = { weekly: "weekly", biweekly: "every two we
 /** "Found for you": something in your history that looks like it repeats. */
 export function FoundRow({ suggestions, accounts, today }: { suggestions: RecurringSuggestion[]; accounts: Account[]; today: ISODate }) {
   const [open, setOpen] = useState(false);
+  // "See what repeats" (after an import, or a new monthly charge) links straight here.
+  useEffect(() => {
+    if (window.location.hash === "#found" && suggestions.length) setOpen(true);
+  }, [suggestions.length]);
   if (!suggestions.length) return null;
   const s = suggestions[0]!;
   return (
+    <div id="found" className="scroll-mt-20">
     <ListGroup label="Found for you">
       <button type="button" onClick={() => setOpen(true)} className="press flex w-full items-center gap-3 px-4 py-3 text-left">
         <Glyph name={s.category ?? "bill"} size="md" />
@@ -279,6 +284,7 @@ export function FoundRow({ suggestions, accounts, today }: { suggestions: Recurr
         <RecurringSuggestions suggestions={suggestions} accounts={accounts} today={today} />
       </Modal>
     </ListGroup>
+    </div>
   );
 }
 

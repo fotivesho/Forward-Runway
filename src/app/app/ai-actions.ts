@@ -550,3 +550,36 @@ You read someone's last few months of money the way a thoughtful friend would: t
   await save(r, key, { smart: out, source } satisfies SavedTrends);
   return { ok: true, data: { key, fresh: true } };
 }
+
+/* ------------------------------------------------------------------ Reading a statement */
+
+/**
+ * A statement as a PDF or photo (when there's no CSV to export): smart help reads the activity lines,
+ * then they're saved exactly like a CSV import (your category rules apply, anything already here is
+ * skipped). Every amount comes from the statement itself.
+ */
+export async function readStatementFile(accountId: string, file: { mediaType: string; base64: string }): Promise<{ ok: boolean; message: string; added?: number }> {
+  if (!/^[0-9a-f-]{36}$/i.test(String(accountId))) return { ok: false, message: "That account wasn't found." };
+  const pdf = file?.mediaType === "application/pdf";
+  if (!file || (!pdf && !IMAGE_TYPES.has(file.mediaType)) || typeof file.base64 !== "string" || file.base64.length > 6_000_000) {
+    return { ok: false, message: "Use a PDF, or a JPEG or PNG photo, under 4 MB." };
+  }
+  const r = await ready("statement");
+  if (isFail(r)) return { ok: false, message: r.message };
+  const acct = r.snapshot.accounts.find((a) => a.id === accountId);
+  if (!acct) return { ok: false, message: "That account wasn't found." };
+  const card = acct.kind === "credit_card";
+  const out = await askFor(S.statementRead, {
+    system: `You read a ${card ? "credit card" : "bank account"} statement and list its transactions exactly as printed. Never invent or round a line; if a line can't be read, leave it out. Today is ${r.today}.`,
+    prompt: `List every transaction on this ${card ? "card" : "bank"} statement.`,
+    ...(pdf ? { pdf: file.base64 } : { image: file as Image }),
+    maxTokens: 16_000,
+  });
+  if (!out) return { ok: false, message: FAIL.failed };
+  if (!out.found || !out.transactions.length) return { ok: false, message: "Couldn't find transactions in that. Try the statement's activity pages, or a clearer photo." };
+  const { rowsFromRead } = await import("@/lib/import/statement");
+  const rows = rowsFromRead(out.transactions.filter((t) => t.date <= addDays(r.today, 1)), card, accountId.slice(0, 8));
+  if (!rows.rows.length) return { ok: false, message: "Couldn't read dates and amounts in that. Try a clearer copy." };
+  const { saveImported } = await import("@/lib/import/save");
+  return saveImported(r.supabase, (await getUser()).user!.id, accountId, acct.balanceAsOf ?? null, rows);
+}
