@@ -174,7 +174,7 @@ public struct CardBill: Codable, Sendable, Hashable, Identifiable {
 }
 
 /// The spending guardrail for a card (card-room.ts cardGuard): the bill that's still open (what you buy now
-/// lands on it) against the most you can pay without savings. Under it, you're on track; over it, spending
+/// lands on it) against the most you can pay. Under it, you're on track; over it, spending
 /// less until it closes keeps savings out of it.
 public struct CardGuard: Codable, Sendable, Hashable {
     public var due: Day
@@ -185,7 +185,7 @@ public struct CardGuard: Codable, Sendable, Hashable {
     public var comingCents: Cents
     /// The bill at that pace.
     public var billCents: Cents
-    /// The most your cash and paychecks can pay on its due date without savings.
+    /// The most the money you'll have can pay on its due date.
     public var maxCents: Cents
     /// max − bill: room to spare (positive) or over (negative).
     public var gapCents: Cents
@@ -197,7 +197,7 @@ public struct CardGuard: Codable, Sendable, Hashable {
     public var billLines: [CardRoomLine]
     /// How the max adds up (the same lines as Accounts and What if).
     public var maxLines: [CardRoomLine]
-    /// Planned moves in from savings before it's due: left out of the max.
+    /// Planned moves in from savings before it's due (counted in the max, on their own line).
     public var savingsInCents: Cents
 
     public static func of(_ bills: [CardBill], today: Day) -> CardGuard? {

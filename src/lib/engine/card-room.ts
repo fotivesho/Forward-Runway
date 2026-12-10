@@ -11,11 +11,11 @@ export interface CardRoomResult {
   billCents: Cents;
   projected: boolean;
   lines: Array<{ label: string; cents: Cents; note?: string }>;
-  /** The biggest bill you can pay that day from cash and paychecks, without savings. Exactly the sum of `lines`. */
+  /** The biggest bill you can pay that day from the money you'll have. Exactly the sum of `lines`. */
   maxCents: Cents;
   /** The bill's parts: as scheduled (on the card, and card bills and subscriptions due on it), plans on it, everyday spending on it. */
   parts: { scheduledCents: Cents; plansCents: Cents; everydayCents: Cents };
-  /** Money you've planned to move in from savings before the due date: not counted in max (it's savings). */
+  /** Money you've planned to move in from savings before the due date (counted, on its own line). */
   savingsInCents: Cents;
 }
 
@@ -55,7 +55,7 @@ export function cardRoomFor(input: EngineInput, accountId: string, f: Forecast =
       const d = f.days[i]!;
       for (const it of d.items) {
         if (isBill(it)) continue;
-        // Moves in from savings aren't income: the max is what you can pay without them.
+        // Money coming in counts whatever its source; moves from savings get their own line.
         if (it.cashEffectCents > 0 && (it.kind === "transfer" || it.kind === "savings_transfer")) savingsIn += it.cashEffectCents;
         else if (it.cashEffectCents > 0) paydays += it.cashEffectCents;
         else bills += -it.cashEffectCents;
@@ -64,15 +64,15 @@ export function cardRoomFor(input: EngineInput, accountId: string, f: Forecast =
     // Everyday spending that leaves cash by the due date, not counting what's inside this bill.
     const plansBy = Math.max(0, cash.plansCumulative[di]! - plansOnCard);
     usual = Math.max(0, cash.cumulative[di]! - cash.plansCumulative[di]! - onCard);
-    const beforeBill = f.startingCashCents + paydays - bills - usual;
+    const beforeBill = f.startingCashCents + paydays + savingsIn - bills - usual;
     const nextPay = f.days.findIndex((d, i) => i > di && d.items.some((it) => it.kind === "income" && it.cashEffectCents > 0));
     const until = nextPay < 0 ? Math.min(f.days.length - 1, di + 30) : nextPay - 1;
-    // Without the moves from savings, every day from the due date on has that much less.
-    const lowAfter = Math.min(...real.slice(di, Math.max(di, until) + 1)) - savingsIn;
+    const lowAfter = Math.min(...real.slice(di, Math.max(di, until) + 1));
     const stillNeeded = Math.max(0, beforeBill - bill - lowAfter);
     const lines = [
       { label: "Cash now", cents: f.startingCashCents },
       { label: `Paychecks by ${st.dueDate.slice(5).replace("-", "/")}`, cents: paydays },
+      ...(savingsIn > 0 ? [{ label: "Moving in from savings", cents: savingsIn }] : []),
       { label: "Bills & card payments before then", cents: -bills },
       { label: "Plans before then", cents: -plansBy },
       { label: "Everyday until then", cents: -Math.round(usual) },

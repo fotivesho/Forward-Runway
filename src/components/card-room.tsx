@@ -20,7 +20,7 @@ export function CardRoomView({ rooms }: { rooms: CardRoom[] }) {
     <section className="rounded-2xl border border-line p-3.5" aria-label="Max bill">
       <div className="flex items-center justify-between gap-2">
         <h3 className="flex items-center text-sm font-bold text-ink">
-          Max bill without savings
+          Most you can pay
           <Info label="Max bill">The biggest bill you can pay on its due date from your cash and paychecks, without moving money from savings. It counts every bill, card payment and plan before then, the everyday spending you usually do, what you&apos;ll still need afterwards until your next payday, and your cushion. It isn&apos;t your credit limit. What if uses this same number.</Info>
         </h3>
         {rooms.length > 1 && (

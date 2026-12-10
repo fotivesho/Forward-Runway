@@ -229,7 +229,7 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
       return result("yes", "Yes, it fits.", {
         kind: "go",
         title: "Go ahead",
-        detail: `Your card bill on ${formatShort(card.due)} can be up to about ${money(Math.round(card.capCents / 100) * 100)} and still be paid off in full from that paycheck, without touching savings.${card.typicalCents > 0 ? ` That already counts about ${money(Math.round(card.typicalCents / 100) * 100)} of your normal card spending (groceries, gas, lunch) before the statement closes ${formatShort(card.closes)}.` : ""}`,
+        detail: `Your card bill on ${formatShort(card.due)} can be up to about ${money(Math.round(card.capCents / 100) * 100)} and still be paid off in full when it's due.${card.typicalCents > 0 ? ` That already counts about ${money(Math.round(card.typicalCents / 100) * 100)} of your normal card spending (groceries, gas, lunch) before the statement closes ${formatShort(card.closes)}.` : ""}`,
       }, []);
     }
     return result("yes", "Yes, it fits.", {

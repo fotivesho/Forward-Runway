@@ -13,7 +13,7 @@ const STRIPES = (c: string) => `repeating-linear-gradient(135deg, ${c} 0 4px, co
 
 /**
  * The spending guardrail: what you buy on a card now is paid next month, so the question is whether that
- * bill stays within what your paychecks can pay without savings. One bar per card: on it so far, still
+ * bill stays within what you can pay when it's due. One bar per card: on it so far, still
  * coming at your usual pace (and plans), against the most you can pay.
  */
 export function CardGuards({ snapshot, today }: { snapshot: Snapshot; today: ISODate; base?: string }) {
@@ -69,21 +69,21 @@ export function CardGuards({ snapshot, today }: { snapshot: Snapshot; today: ISO
               <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
                 <span className="flex items-center gap-1.5"><i className="h-2 w-2 rounded-full" style={{ background: tone }} /><Money cents={g.onCardCents} whole /> on it</span>
                 <span className="flex items-center gap-1.5"><i className="h-2 w-2 rounded-full" style={{ background: STRIPES(tone) }} /><span>~<Money cents={g.comingCents} whole /> still coming</span></span>
-                <span className="flex items-center gap-1.5"><i className="h-2.5 w-0.5 rounded-full bg-ink/70" />most without savings</span>
+                <span className="flex items-center gap-1.5"><i className="h-2.5 w-0.5 rounded-full bg-ink/70" />most you can pay</span>
               </div>
 
               <p className={`mt-3 rounded-xl px-3 py-2 text-[13px] leading-snug ${fits ? "bg-brand/[0.07] text-muted" : "bg-danger/[0.08] text-muted"}`}>
                 {fits ? (
                   <>
-                    <b className="text-ink">✓ <Money cents={g.gapCents} whole /> to spare</b> at your usual pace. Your paychecks pay it in full on {formatShort(g.due)}, without savings.
+                    <b className="text-ink">✓ <Money cents={g.gapCents} whole /> to spare</b> at your usual pace. You can pay it in full on {formatShort(g.due)}.
                   </>
                 ) : (
                   <>
-                    <b className="text-ink">⚠ <Money cents={-g.gapCents} whole /> more than your paychecks can pay</b> on {formatShort(g.due)}.{" "}
+                    <b className="text-ink">⚠ <Money cents={-g.gapCents} whole /> more than you can pay</b> on {formatShort(g.due)}.{" "}
                     {g.perDayCents != null && g.daysLeft != null ? (
-                      <>Spend about <b className="text-ink"><Money cents={g.perDayCents} whole /> a day less</b> on it until {formatShort(g.closes!)} to keep savings out of it.</>
+                      <>Spend about <b className="text-ink"><Money cents={g.perDayCents} whole /> a day less</b> on it until {formatShort(g.closes!)} and it fits.</>
                     ) : (
-                      <>Spending less on it keeps savings out of it.</>
+                      <>Spending less on it brings it back in line.</>
                     )}
                   </>
                 )}
@@ -94,11 +94,7 @@ export function CardGuards({ snapshot, today }: { snapshot: Snapshot; today: ISO
               {open === card.id && (
                 <div className="fade-up mt-2 grid gap-3 sm:grid-cols-2">
                   <Sums title={`The bill on ${formatShort(g.due)}`} lines={g.billLines} total={{ label: "Expected bill", cents: g.billCents }} />
-                  <Sums title={`Most you can pay on ${formatShort(g.due)}`} lines={g.maxLines} total={{ label: "Max without savings", cents: g.maxCents }}>
-                    {g.savingsInCents > 0 && (
-                      <p className="pt-1 text-[11px] text-faint">Not counted: <Money cents={g.savingsInCents} whole /> you&apos;ve planned to move in from savings before then.</p>
-                    )}
-                  </Sums>
+                  <Sums title={`Most you can pay on ${formatShort(g.due)}`} lines={g.maxLines} total={{ label: "Most you can pay", cents: g.maxCents }} />
                 </div>
               )}
             </li>

@@ -250,7 +250,7 @@ export function billNotes(check: AffordCheck): { borrow: React.ReactNode; max: R
     ),
     max: c ? (
       <>
-        The biggest bill on <B>{formatShort(c.due)}</B> you can pay from cash and paychecks without savings. It&apos;s what&apos;s left after everything else:
+        The biggest bill on <B>{formatShort(c.due)}</B> you can pay from the money you'll have. It&apos;s what&apos;s left after everything else:
         {c.capLines ? (
           <span className="mt-1.5 block space-y-0.5">
             {c.capLines.map((l) => (

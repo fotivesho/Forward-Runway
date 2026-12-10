@@ -55,7 +55,7 @@ export interface CardGuard {
   comingCents: number;
   /** The bill at that pace. */
   billCents: number;
-  /** The most your cash and paychecks can pay on its due date without savings. */
+  /** The most the money you'll have can pay on its due date. */
   maxCents: number;
   /** max − bill: room to spare (positive) or over (negative). */
   gapCents: number;
@@ -67,14 +67,13 @@ export interface CardGuard {
   billLines: Array<{ label: string; cents: number }>;
   /** How the max adds up (the same lines as Accounts and What if). */
   maxLines: Array<{ label: string; cents: number }>;
-  /** Planned moves in from savings before it's due: left out of the max. */
+  /** Planned moves in from savings before it's due (counted in the max, on their own line). */
   savingsInCents: number;
 }
 
 /**
  * The spending guardrail for a card: the bill that's still open (what you buy now lands on it) against the
- * most you can pay without savings. Under it, you're on track; over it, spending less until it closes
- * keeps savings out of it.
+ * most you can pay. Under it, you're on track; over it, spending less until it closes keeps it payable.
  */
 export function cardGuard(bills: CardBill[], today: ISODate): CardGuard | null {
   const b = bills.find((x) => x.projected && (!x.closes || x.closes >= today));

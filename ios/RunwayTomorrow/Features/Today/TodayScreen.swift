@@ -588,7 +588,7 @@ private struct LeanWhyCard: View {
 }
 
 /// The spending guardrail (the website's CardGuards): what you buy on a card now is paid next month, so the
-/// question is whether that bill stays within what your paychecks can pay without savings. One bar per card:
+/// question is whether that bill stays within what you can pay when it's due. One bar per card:
 /// on it so far, still coming at your usual pace (and plans), against the most you can pay.
 struct CardGuardCard: View {
     struct Item: Identifiable, Equatable {
@@ -650,17 +650,17 @@ struct CardGuardCard: View {
             HStack(spacing: 14) {
                 legend(Circle().fill(tone), "\(Format.dollars(g.onCardCents)) on it")
                 legend(StripeFill(color: tone).clipShape(Circle()), "~\(Format.dollars(g.comingCents)) coming")
-                legend(Capsule().fill(Color.primary.opacity(0.7)).frame(width: 2), "most without savings")
+                legend(Capsule().fill(Color.primary.opacity(0.7)).frame(width: 2), "most you can pay")
             }
             .font(.caption)
             .foregroundStyle(.secondary)
             Group {
                 if fits {
-                    Text("\(Text("✓ \(Format.dollars(g.gapCents)) to spare").fontWeight(.semibold).foregroundStyle(.primary)) at your usual pace. Your paychecks pay it in full on \(g.due.short), without savings.")
+                    Text("\(Text("✓ \(Format.dollars(g.gapCents)) to spare").fontWeight(.semibold).foregroundStyle(.primary)) at your usual pace. You can pay it in full on \(g.due.short).")
                 } else if let per = g.perDayCents, let closes = g.closes {
-                    Text("\(Text("\(Format.dollars(-g.gapCents)) more than your paychecks can pay").fontWeight(.semibold).foregroundStyle(.primary)) on \(g.due.short). Spend about \(Text("\(Format.dollars(per)) a day less").fontWeight(.semibold).foregroundStyle(.primary)) on it until \(closes.short) to keep savings out of it.")
+                    Text("\(Text("\(Format.dollars(-g.gapCents)) more than you can pay").fontWeight(.semibold).foregroundStyle(.primary)) on \(g.due.short). Spend about \(Text("\(Format.dollars(per)) a day less").fontWeight(.semibold).foregroundStyle(.primary)) on it until \(closes.short) and it fits.")
                 } else {
-                    Text("\(Text("\(Format.dollars(-g.gapCents)) more than your paychecks can pay").fontWeight(.semibold).foregroundStyle(.primary)) on \(g.due.short). Spending less on it keeps savings out of it.")
+                    Text("\(Text("\(Format.dollars(-g.gapCents)) more than you can pay").fontWeight(.semibold).foregroundStyle(.primary)) on \(g.due.short). Spending less on it brings it back in line.")
                 }
             }
             .font(.footnote)
@@ -684,8 +684,7 @@ struct CardGuardCard: View {
             if open == it.id {
                 VStack(spacing: 10) {
                     sums("The bill on \(g.due.short)", g.billLines, total: ("Expected bill", g.billCents))
-                    sums("Most you can pay on \(g.due.short)", g.maxLines, total: ("Max without savings", g.maxCents),
-                         note: g.savingsInCents > 0 ? "Not counted: \(Format.dollars(g.savingsInCents)) you've planned to move in from savings before then." : nil)
+                    sums("Most you can pay on \(g.due.short)", g.maxLines, total: ("Most you can pay", g.maxCents))
                 }
                 .transition(.opacity.combined(with: .move(edge: .top)))
             }

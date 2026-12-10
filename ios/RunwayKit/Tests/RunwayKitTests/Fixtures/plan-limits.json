@@ -16211,7 +16211,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "Your card bill on Jan 15 can be up to about $3,272 and still be paid off in full from that paycheck, without touching savings. That already counts about $674 of your normal card spending (groceries, gas, lunch) before the statement closes Dec 20."
+      "detail": "Your card bill on Jan 15 can be up to about $3,272 and still be paid off in full when it's due. That already counts about $674 of your normal card spending (groceries, gas, lunch) before the statement closes Dec 20."
      },
      "alternatives": [],
      "plan": {
@@ -28503,7 +28503,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "Your card bill on Feb 15 can be up to about $4,002 and still be paid off in full from that paycheck, without touching savings. That already counts about $2,066 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
+      "detail": "Your card bill on Feb 15 can be up to about $4,002 and still be paid off in full when it's due. That already counts about $2,066 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
      },
      "alternatives": [],
      "plan": {
@@ -37491,7 +37491,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "Your card bill on Jan 15 can be up to about $3,272 and still be paid off in full from that paycheck, without touching savings. That already counts about $674 of your normal card spending (groceries, gas, lunch) before the statement closes Dec 20."
+      "detail": "Your card bill on Jan 15 can be up to about $3,272 and still be paid off in full when it's due. That already counts about $674 of your normal card spending (groceries, gas, lunch) before the statement closes Dec 20."
      },
      "alternatives": [],
      "plan": {
