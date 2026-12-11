@@ -97,3 +97,16 @@ struct DuplicateRulesTests {
         }
     }
 }
+
+struct AliasTests {
+    @Test("Smart help's merchant matches read like the website's (series.ts aliasesFrom)")
+    func aliases() {
+        let a = Series.aliases(from: [
+            (matchKey: "merchant_alias:dept education student", as: "Department Education"),
+            (matchKey: "merchant_alias:same", as: "same"),
+            (matchKey: "category_for:out:x", as: "y"),
+        ])
+        #expect(a == ["dept education student": "department education"])
+        #expect(Series.merchant("DEPT EDUCATION STUDENT LN", aliases: a) == "department education")
+    }
+}

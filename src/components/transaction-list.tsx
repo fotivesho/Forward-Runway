@@ -19,6 +19,9 @@ import { Money } from "./privacy";
 import { Badge, Disclosure, EmptyState } from "./ui";
 import { HistoryChart } from "./history-chart";
 import { Info } from "./info";
+import { useAliases } from "./aliases";
+import { cleanName } from "@/lib/view/recurring";
+import { unmatchMerchant } from "@/app/app/ai-actions";
 import { nextFor, repeatsOf, ruleFor, type RepeatFrequency, type Repeats } from "@/lib/view/repeats";
 import { inPeriod, itemStats, PERIOD_LABEL, sameThing, txnHistory, type HistoryView, type StatPeriod } from "@/lib/view/history";
 import { APP_NAME } from "@/lib/brand";
@@ -76,7 +79,8 @@ export function TransactionList({
   // Show the latest days first; older ones a tap away.
   const [days, setDays] = useState(10);
   const name = (id: string) => accounts.find((a) => a.id === id)?.name ?? "Deleted account";
-  const repeats = (t: OneTimeTransaction) => !!ruleFor(t, rules);
+  const aliases = useAliases();
+  const repeats = (t: OneTimeTransaction) => !!ruleFor(t, rules, aliases);
   const onCard = (id: string) => accounts.find((a) => a.id === id)?.kind === "credit_card";
 
   const query = q.trim().toLowerCase();
@@ -305,7 +309,7 @@ export function TransactionList({
           onClose={() => setQuick(null)}
           onChanged={(c, scope) => setCatNow((m) => {
             const next = { ...m };
-            for (const t of scope === "all" ? txns.filter((x) => x.direction === quickTxn.direction && sameThing(x.description, quickTxn.description)) : [quickTxn]) next[t.id] = c;
+            for (const t of scope === "all" ? txns.filter((x) => x.direction === quickTxn.direction && sameThing(x.description, quickTxn.description, aliases)) : [quickTxn]) next[t.id] = c;
             return next;
           })}
         />
@@ -364,13 +368,15 @@ export function TransactionList({
 
 /** Inside a transaction: two quick pills (category, repeats), what it's been over time, then the edit form folded away. */
 function TxnBody({ txn, txns, today, categories, rules, accountName, onRepeat, children }: { txn: OneTimeTransaction; txns: OneTimeTransaction[]; today: ISODate; categories: string[]; rules: RecurringRule[]; accountName: (id: string) => string; onRepeat: () => void; children?: React.ReactNode }) {
-  const h = txnHistory(txn, txns, today);
+  const aliases = useAliases();
+  const h = txnHistory(txn, txns, today, aliases);
   const { cat, set, pickOpen, setPickOpen } = useContext(CatCtx);
   return (
     <div className="space-y-4">
       <CatAsk txn={txn} />
       {pickOpen && <CategoryMenu hidePill open onOpenChange={setPickOpen} value={cat ?? txn.category ?? null} direction={txn.direction} yours={categories} onPick={set} />}
       <RepeatsCard txn={txn} txns={txns} rules={rules} h={h} today={today} accountName={accountName} onMore={onRepeat} />
+      <MatchedNames txn={txn} h={h} />
       {h ? <Insights txn={txn} h={h} today={today} accountName={accountName} /> : <FirstTime txn={txn} txns={txns} today={today} />}
       <TxnNote key={txn.id} txn={txn} />
       {children && <Disclosure summary="Amount or date">{children}</Disclosure>}
@@ -388,7 +394,8 @@ function CatProvider({ txn, txns = [], startOpen = false, children }: { txn: One
   const [ask, setAsk] = useState<string | null>(null);
   const [pending, start] = useTransition();
   // Others with the same name: changing one asks whether to change just it, or all of them.
-  const same = txns.filter((t) => t.direction === txn.direction && sameThing(t.description, txn.description)).length || 1;
+  const aliases = useAliases();
+  const same = txns.filter((t) => t.direction === txn.direction && sameThing(t.description, txn.description, aliases)).length || 1;
   const apply = (c: string, scope: "one" | "all") => {
     setAsk(null);
     const before = cat;
@@ -566,7 +573,8 @@ function RepeatingInfo({ rule, today }: { rule: RecurringRule; today: ISODate })
  * moves between your accounts don't show it.
  */
 function RepeatsCard({ txn, txns, rules, h, today, accountName, onMore }: { txn: OneTimeTransaction; txns: OneTimeTransaction[]; rules: RecurringRule[]; h: HistoryView | null; today: ISODate; accountName: (id: string) => string; onMore: () => void }) {
-  const r = repeatsOf(txn, txns, rules, today);
+  const aliases = useAliases();
+  const r = repeatsOf(txn, txns, rules, today, aliases);
   const [open, setOpen] = useState(false);
   if (r.kind === "none") return null;
   if (r.kind === "linked") {
@@ -585,6 +593,25 @@ function RepeatsCard({ txn, txns, rules, h, today, accountName, onMore }: { txn:
     );
   }
   return <QuickRepeat txn={txn} r={r} last={h?.items?.at(-1)?.date ?? txn.date} today={today} accountName={accountName} onMore={onMore} />;
+}
+
+/** "Also includes NFLX DIGITAL, matched by smart help": the other names counted as this one, with a way to undo. */
+function MatchedNames({ txn, h }: { txn: OneTimeTransaction; h: HistoryView | null }) {
+  const aliases = useAliases();
+  const router = useRouter();
+  const [busy, start] = useTransition();
+  const mine = cleanName(txn.description);
+  const others = [...new Map((h?.items ?? []).map((i) => [cleanName(i.description), i.description] as const)).entries()].filter(([k]) => k && k !== mine && (aliases.has(k) || aliases.has(mine)));
+  if (!others.length) return null;
+  return (
+    <p className="text-xs text-muted">
+      Also includes {others.slice(0, 3).map(([, d], i) => <span key={d}>{i ? ", " : ""}<b className="font-semibold text-ink">{d}</b></span>)}, matched as the same company by smart help.{" "}
+      <button type="button" disabled={busy} className="font-semibold text-brand" onClick={() => start(async () => {
+        for (const [k] of others) await unmatchMerchant(aliases.has(k) ? k : mine);
+        router.refresh();
+      })}>Not the same</button>
+    </p>
+  );
 }
 
 /** Make it repeating in one tap: how often (guessed from its history), then add. More options opens the full form. */
@@ -636,9 +663,10 @@ function QuickRepeat({ txn, r, last, today, accountName, onMore }: { txn: OneTim
  */
 export function MerchantDrill({ txnId, onBack }: { txnId: string; onBack: () => void }) {
   const d = useTxnDrill();
+  const aliases = useAliases();
   const txn = d?.txns.find((t) => t.id === txnId);
   if (!d || !txn) return null;
-  const h = txnHistory(txn, d.txns, d.today);
+  const h = txnHistory(txn, d.txns, d.today, aliases);
   const yours = [...new Set(d.txns.map((t) => t.category).filter((c): c is string => !!c))];
   return (
     <div className="fade-up space-y-3">
@@ -901,7 +929,8 @@ function QuickCategory({ txn, txns, categories, onClose, onChanged }: { txn: One
   const [ask, setAsk] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [pending, start] = useTransition();
-  const same = txns.filter((t) => t.direction === txn.direction && sameThing(t.description, txn.description)).length || 1;
+  const aliases = useAliases();
+  const same = txns.filter((t) => t.direction === txn.direction && sameThing(t.description, txn.description, aliases)).length || 1;
   const apply = (c: string, scope: "one" | "all") => {
     onChanged(c, scope);
     if (demo) return onClose();

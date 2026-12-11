@@ -1,5 +1,6 @@
 "use server";
 
+import { aliasesFrom } from "@/lib/view/series";
 import { sameThing } from "@/lib/view/history";
 import { cleanName } from "@/lib/view/recurring";
 import { findRecurring } from "@/lib/view/recurring";
@@ -324,7 +325,9 @@ export async function setTransactionCategory(id: string, category: string, scope
   const { data: txn } = await supabase.from("transactions").select("description, direction").eq("id", id).maybeSingle();
   if (!txn) return { ok: false, error: "Couldn't find that transaction." };
   const { data: all } = await supabase.from("transactions").select("id, description").eq("direction", txn.direction).limit(20000);
-  const ids = (all ?? []).filter((t) => sameThing(String(t.description), String(txn.description))).map((t) => String(t.id));
+  const { data: ali } = await supabase.from("corrections").select("kind, match_key, value").eq("kind", "preference").like("match_key", "merchant_alias:%");
+  const aliases = aliasesFrom((ali ?? []).map((c) => ({ kind: String(c.kind), matchKey: String(c.match_key), value: c.value })));
+  const ids = (all ?? []).filter((t) => sameThing(String(t.description), String(txn.description), aliases)).map((t) => String(t.id));
   if (!ids.includes(id)) ids.push(id);
   for (let i = 0; i < ids.length; i += 200) {
     const { error } = await supabase.from("transactions").update({ category: clean }).in("id", ids.slice(i, i + 200));
@@ -370,7 +373,7 @@ export async function addFoundRepeats(keys: string[]): Promise<{ ok: boolean; ad
   const { supabase } = await session();
   const { snapshot, today } = await getAppSession();
   const dismissed = new Set(snapshot.corrections.filter((c) => c.kind === "preference" && c.matchKey.startsWith("recurring_dismissed:")).map((c) => c.matchKey.slice(20)));
-  const found = findRecurring(snapshot.transactions, snapshot.rules, today, dismissed).filter((x) => keys.includes(x.key));
+  const found = findRecurring(snapshot.transactions, snapshot.rules, today, dismissed, aliasesFrom(snapshot.corrections)).filter((x) => keys.includes(x.key));
   let added = 0;
   for (const x of found) {
     const f = new FormData();

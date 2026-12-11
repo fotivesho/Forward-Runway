@@ -268,6 +268,11 @@ enum LocalStore {
             return String(k.dropFirst("rules_apart:".count))
         }
         UserDefaults.standard.set(apart.sorted(), forKey: CloudSync.rulesApartKey)
+        // Merchant names smart help matched as the same company ("merchant_alias:<name>" → { as }).
+        let aliases = Series.aliases(from: rows(SyncTables.corrections).values
+            .filter { $0["kind"]?.string == "preference" }
+            .map { (matchKey: $0["match_key"]?.string ?? "", as: $0["value"]?.object?["as"]?.string) })
+        UserDefaults.standard.set(aliases, forKey: CloudSync.aliasesKey)
         // Which card or account pays for everyday spending (the website's pay_everyday_with).
         let pay = rows(SyncTables.corrections).values.first { $0["kind"]?.string == "preference" && $0["match_key"]?.string == "pay_everyday_with" }
         if let with = pay?["value"]?.object?["with"]?.string {

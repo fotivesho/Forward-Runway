@@ -12,6 +12,7 @@ import { findRecurring } from "@/lib/view/recurring";
 import { ruleHistory } from "@/lib/view/history";
 import { DuplicateRulesCard, RecurringSuggestions } from "@/components/recurring-suggestions";
 import { duplicateRules } from "@/lib/view/repeats";
+import { aliasesFrom } from "@/lib/view/series";
 import { Badge, Card, Disclosure, EmptyState, PageHeader } from "@/components/ui";
 import { Glyph } from "@/components/icon";
 import type { ViewProps } from "./types";
@@ -31,7 +32,7 @@ import { buildDashboard } from "@/lib/view/dashboard";
 import { deleteTransfer } from "@/app/app/actions";
 import { looksLike } from "@/lib/data/match";
 import { OtherRow } from "@/components/other-row";
-import { CategoryFixReview, SmartNoteLoader, TidyNames } from "@/components/smart-help";
+import { CategoryFixReview, MerchantMatchLoader, SmartNoteLoader, TidyNames } from "@/components/smart-help";
 import { Sparkles } from "lucide-react";
 import { applyBudgetNotes, budgetNotesKey } from "@/lib/ai/notes";
 import { categorySuggestions, type SavedBudgetNotes } from "@/app/app/ai-actions";
@@ -98,10 +99,11 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
   const dismissed = new Set(
     snapshot.corrections.filter((c) => c.kind === "preference" && c.matchKey.startsWith("recurring_dismissed:")).map((c) => c.matchKey.slice("recurring_dismissed:".length)),
   );
-  const suggestions = findRecurring(snapshot.transactions, snapshot.rules, today, dismissed);
+  const aliases = aliasesFrom(snapshot.corrections);
+  const suggestions = findRecurring(snapshot.transactions, snapshot.rules, today, dismissed, aliases);
   // The same bill set up twice (a loan paid from two accounts): offer to merge.
   const apart = new Set(snapshot.corrections.filter((c) => c.kind === "preference" && c.matchKey.startsWith("rules_apart:")).map((c) => c.matchKey.slice("rules_apart:".length)));
-  const dupes = duplicateRules(snapshot.rules, snapshot.transactions, today, apart);
+  const dupes = duplicateRules(snapshot.rules, snapshot.transactions, today, apart, aliases);
   // Calendar plans (with their estimated cost), shared by the month picture and the budget.
   const dash = section === "overview" ? buildDashboard(snapshot, today, 30, new Date(nowIso)) : null;
   const plans = dash ? dash.allEvents.map((v) => ({ id: v.event.id, title: v.event.title, date: v.event.date, cents: v.advice?.capCents ?? 0, category: planCategory(v) })) : [];
@@ -308,6 +310,7 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
         {section === "transactions" && (<>
           {ai && <TidyNames count={namesToTidy(snapshot, namesTried(snapshot), 60).length} />}
           {ai && <CategoryFixReview smart initial={fixes} />}
+          {ai && <MerchantMatchLoader />}
           <TransactionList action={hasAccounts ? <AddButton soft what="transaction" accounts={accounts} today={today} /> : undefined} txns={txns} accounts={accounts} today={today} monthStart={monthStart} report={report} catItems={catItems} categories={yourCategories} rules={snapshot.rules} />
           <ListGroup label="Transfers & card payments">
             {transfers.length === 0 && <p className="px-4 py-3 text-sm text-muted">None yet.</p>}

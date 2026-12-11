@@ -12,7 +12,7 @@ import { formatShort } from "@/lib/dates";
 import type { OneOffGroup } from "@/lib/ai/oneoffs";
 import type { CategoryFix } from "@/lib/ai/categories";
 import {
-  answerCategoryFix, askMoney, checkCategories, draftMessage, explainBudget, explainMonth, guardrailNote, guessPlanCosts, matchPlans, matchSuggestions, morningNote, readTrends, weekNote, readPlan, setSmartHelp, smartenInsights, spotOneOffs, tidyBankNames,
+  answerCategoryFix, askMoney, matchMerchants, checkCategories, draftMessage, explainBudget, explainMonth, guardrailNote, guessPlanCosts, matchPlans, matchSuggestions, morningNote, readTrends, weekNote, readPlan, setSmartHelp, smartenInsights, spotOneOffs, tidyBankNames,
   type Answer, type Draft, type MonthStory, type PlanDraft,
 } from "@/app/app/ai-actions";
 import { Modal } from "./modal";
@@ -400,6 +400,20 @@ export function SmartNoteLoader({ kind }: { kind: "today" | "budget" | "guard" |
       if (r.ok && r.data.fresh) router.refresh();
     });
   }, [kind, router]);
+  return null;
+}
+
+/** Matches merchant names that are the same company in the background (once a month), then refreshes if it found any. */
+export function MerchantMatchLoader() {
+  const router = useRouter();
+  const asked = useRef(false);
+  useEffect(() => {
+    if (asked.current) return;
+    asked.current = true;
+    matchMerchants().then((r) => {
+      if (r.ok && r.data.fresh) router.refresh();
+    });
+  }, [router]);
   return null;
 }
 

@@ -323,6 +323,17 @@ public enum Series {
         return out.map { $0.sorted(by: byDate) }
     }
 
+    /// series.ts aliasesFrom: "merchant_alias:<cleaned name>" preferences → { as: "<merchant>" }.
+    public static func aliases(from corrections: [(matchKey: String, as: String?)]) -> [String: String] {
+        var out: [String: String] = [:]
+        for c in corrections where c.matchKey.hasPrefix("merchant_alias:") {
+            let as_ = (c.as ?? "").trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+            let from = String(c.matchKey.dropFirst("merchant_alias:".count))
+            if !as_.isEmpty, !from.isEmpty, as_ != from { out[from] = as_ }
+        }
+        return out
+    }
+
     /// series.ts seriesOf.
     public static func of(_ txn: OneTimeTransaction, in txns: [OneTimeTransaction], today: Day, aliases: [String: String] = [:]) -> [OneTimeTransaction] {
         let key = merchant(txn.description, aliases: aliases)

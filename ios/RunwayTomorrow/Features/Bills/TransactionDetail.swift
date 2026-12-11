@@ -25,22 +25,23 @@ struct TransactionDetail: View {
     @State private var showRule: RuleRecord?
     @State private var offer: Repeats.Offer?
 
+    private let aliases = CloudSync.aliases()
     private var txn: OneTimeTransaction? { EngineMapping.transaction(record) }
     private var txns: [OneTimeTransaction] { all.compactMap(EngineMapping.transaction) }
-    private var history: History.Summary? { txn.flatMap { History.of($0, in: txns, today: today) } }
+    private var history: History.Summary? { txn.flatMap { History.of($0, in: txns, today: today, aliases: aliases) } }
     private var isIn: Bool { record.directionRaw == "in" }
     private var style: GlyphStyle { CategoryStyle.of(record.category) ?? (isIn ? CategoryStyle.income : CategoryStyle.other) }
     private var tint: Color { isIn ? Theme.brand : style.tint }
 
     /// Others with the same name: changing the category asks whether to change just this one or all of them.
     private var sameName: [TransactionRecord] {
-        all.filter { $0.directionRaw == record.directionRaw && History.sameThing($0.title, record.title) }
+        all.filter { $0.directionRaw == record.directionRaw && History.sameThing($0.title, record.title, aliases: aliases) }
     }
 
     /// Does it repeat? The repeating item it belongs to (from any account that paid it), a suggestion, or a way to make it repeating.
     private var repeats: Repeats {
         guard let txn else { return .none }
-        return Repeats.of(txn, in: txns, rules: rules.compactMap(EngineMapping.rule), today: today)
+        return Repeats.of(txn, in: txns, rules: rules.compactMap(EngineMapping.rule), today: today, aliases: aliases)
     }
 
     private var rule: RuleRecord? {

@@ -15,6 +15,8 @@ import { CategoryStylesProvider } from "@/components/custom-glyph";
 import { plaidMode } from "@/lib/plaid/config";
 import { SmartProvider } from "@/components/smart-ctx";
 import { aiState } from "@/lib/ai/state";
+import { AliasProvider } from "@/components/aliases";
+import { aliasesFrom } from "@/lib/view/series";
 
 const iconBtn = "flex h-8 w-8 items-center justify-center rounded-full text-muted transition hover:bg-surface-2 hover:text-ink";
 
@@ -27,6 +29,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   return (
     <PrivacyProvider hide={hide}>
      <SmartProvider on={aiState(snapshot).on}>
+     <AliasProvider aliases={Object.fromEntries(aliasesFrom(snapshot.corrections))}>
      <CategoryStylesProvider hidden={snapshot.hiddenCategories ?? []} styles={Object.fromEntries((snapshot.categorySettings ?? []).filter((c) => c.icon || c.color).map((c) => [c.name, { icon: c.icon, color: c.color }]))}>
       {plaidMode() !== "off" && <BankAutoSync />}
       <div className="mx-auto min-h-dvh max-w-7xl px-4 pb-32 pt-4 sm:px-6 lg:pb-10">
@@ -57,6 +60,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         </div>
       </div>
      </CategoryStylesProvider>
+     </AliasProvider>
      </SmartProvider>
     </PrivacyProvider>
   );

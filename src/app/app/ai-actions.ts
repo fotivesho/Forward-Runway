@@ -20,6 +20,7 @@ import { plansToPrice, plansTried, usualPlaces } from "@/lib/ai/plans";
 import type { Snapshot } from "@/lib/data/snapshot";
 import { budgetFacts, budgetInputs, budgetNotesKey, guardFacts, guardNoteKey, todayFacts, todayNoteKey, weekFacts, weekNoteKey, type BudgetNotes } from "@/lib/ai/notes";
 import { checkFixes, merchantsToCheck, type CategoryFix } from "@/lib/ai/categories";
+import { checkGroups, merchantNames } from "@/lib/ai/merchants";
 import { trendFacts, trendsKey, type TrendsRead } from "@/lib/ai/trends";
 import { checkMatches, matchCandidates, matchFacts, openMatches, type PlanMatch } from "@/lib/ai/match";
 
@@ -192,6 +193,54 @@ export async function tidyBankNames(): Promise<AiOk<{ renamed: number; categoriz
   await r.supabase.from("corrections").upsert(raw.map((d) => ({ kind: "preference", match_key: `name_tried:${d.toLowerCase().slice(0, 180)}`, value: {} })), { onConflict: "user_id,kind,match_key" });
   revalidatePath("/app", "layout");
   return { ok: true, data: { renamed, categorized } };
+}
+
+const MERCHANTS_KEY = "merchants:v1";
+
+/**
+ * Which of your merchant names are the same company ("NFLX DIGITAL" and "Netflix", two spellings of the
+ * Dept. of Education). Saved as merchant aliases, so history, repeating suggestions and "set up twice?"
+ * treat them as one. Only names are sent. Runs again after a month, or when several new names show up.
+ */
+export async function matchMerchants(): Promise<AiOk<{ matched: number; fresh: boolean }> | AiFail> {
+  const pre = await ready(null);
+  if (isFail(pre)) return pre;
+  const names = merchantNames(pre.snapshot, pre.today);
+  const saved = await cached<{ at: string; keys: string[] }>(pre, MERCHANTS_KEY);
+  const seen = new Set(saved?.keys ?? []);
+  const unseen = names.filter((n) => !seen.has(n.key)).length;
+  if (names.length < 2 || (saved && saved.at >= addDays(pre.today, -30) && unseen < 5)) return { ok: true, data: { matched: 0, fresh: false } };
+  const r = await ready("names");
+  if (isFail(r)) return r;
+  const out = await askFor(S.merchantGroups, {
+    system: `${houseRules(r.snapshot)}
+You match bank statement names that are the same company or the same bill: different spellings, abbreviations, processor codes or a payment from another account ("NFLX DIGITAL" and "netflix"; "dept education student" and "department education"). Different products from the same company are fine together. Never group different companies, and never group a store with a payment app or card (Venmo, PayPal, Apple Pay) unless the name says the same store. If unsure, leave it out.`,
+    prompt: `Merchant keys (key | how it appears):\n${names.map((n) => `${n.key} | ${n.sample}`).join("\n")}`,
+    maxTokens: 4_000,
+  });
+  if (!out) return fail("failed");
+  const aliases = checkGroups(out.groups, names);
+  if (aliases.length) {
+    await r.supabase.from("corrections").upsert(
+      aliases.map((a) => ({ kind: "preference", match_key: `merchant_alias:${a.from}`.slice(0, 200), value: { as: a.as, name: a.name, by: "ai" } })),
+      { onConflict: "user_id,kind,match_key" },
+    );
+  }
+  await save(r, MERCHANTS_KEY, { at: r.today, keys: names.map((n) => n.key) });
+  if (aliases.length) revalidatePath("/app", "layout");
+  return { ok: true, data: { matched: aliases.length, fresh: aliases.length > 0 } };
+}
+
+/** "Not the same": undo a merchant match, and never make it again. */
+export async function unmatchMerchant(from: string): Promise<{ ok: boolean }> {
+  const r = await ready(null);
+  if (isFail(r)) return { ok: false };
+  const k = String(from).trim().toLowerCase().slice(0, 180);
+  if (!k) return { ok: false };
+  await r.supabase.from("corrections").delete().eq("kind", "preference").eq("match_key", `merchant_alias:${k}`);
+  const { error } = await r.supabase.from("corrections").upsert({ kind: "preference", match_key: `merchant_alias_no:${k}`, value: {} }, { onConflict: "user_id,kind,match_key" });
+  revalidatePath("/app", "layout");
+  return { ok: !error };
 }
 
 /** Plans with no basis for a cost yet ("Sam's thing", "Pottery"): a sensible guess each, labelled as a guess. */

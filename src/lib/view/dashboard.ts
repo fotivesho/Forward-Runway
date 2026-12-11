@@ -1,3 +1,4 @@
+import { aliasesFrom } from "./series";
 import { calendarCoverage, type Coverage } from "../calendar/coverage";
 import { findDuplicates } from "../calendar/duplicates";
 import { estimateEventCost, normalizeTitle, similarity, type CostEstimate, type Correction } from "../calendar/estimate";
@@ -463,7 +464,7 @@ export function buildDashboard(s: Snapshot, today: ISODate, horizon: number, now
     // Just connected a bank: what repeats in its history, to review once.
     found:
       s.accounts.some((a) => a.balanceSource === "bank") && !s.corrections.some((c) => c.kind === "preference" && c.matchKey === "setup:repeats_reviewed")
-        ? findRecurring(s.transactions, s.rules, today, new Set(s.corrections.filter((c) => c.kind === "preference" && c.matchKey.startsWith("recurring_dismissed:")).map((c) => c.matchKey.slice(20)))).slice(0, 12)
+        ? findRecurring(s.transactions, s.rules, today, new Set(s.corrections.filter((c) => c.kind === "preference" && c.matchKey.startsWith("recurring_dismissed:")).map((c) => c.matchKey.slice(20))), aliasesFrom(s.corrections)).slice(0, 12)
         : [],
     baselineByDay,
     payPeriods,

@@ -41,6 +41,7 @@ final class CloudSync {
     nonisolated static let categoriesKey = "cloud.categoryPrefs"
     nonisolated static let monthBudgetsKey = "cloud.monthBudgets"
     nonisolated static let rulesApartKey = "cloud.rulesApart"
+    nonisolated static let aliasesKey = "cloud.merchantAliases"
     nonisolated static let everydayPayKey = "cloud.everydayPay"
 
     var signedIn: Bool { session != nil }
@@ -105,7 +106,7 @@ final class CloudSync {
         email = nil
         status = .signedOut
         LocalStore.wipe(context)
-        for key in [SampleSeeder.removedKey, PlanStore.sampleKey, PlanStore.sampleSomedayKey, Self.sourcesKey, Self.excludedKey, Self.bufferKey, Self.everydayPayKey, Self.categoriesKey, Self.monthBudgetsKey, Self.rulesApartKey, "cloud.lastSync"] {
+        for key in [SampleSeeder.removedKey, PlanStore.sampleKey, PlanStore.sampleSomedayKey, Self.sourcesKey, Self.excludedKey, Self.bufferKey, Self.everydayPayKey, Self.categoriesKey, Self.monthBudgetsKey, Self.rulesApartKey, Self.aliasesKey, "cloud.lastSync"] {
             UserDefaults.standard.removeObject(forKey: key)
         }
         SampleSeeder.seedIfEmpty(context)
@@ -322,6 +323,11 @@ final class CloudSync {
     /// Repeating items you said on the website are different, not the same bill set up twice.
     nonisolated static func rulesApart() -> Set<String> {
         Set(UserDefaults.standard.stringArray(forKey: rulesApartKey) ?? [])
+    }
+
+    /// Merchant names smart help matched as the same company, as the website uses them.
+    nonisolated static func aliases() -> [String: String] {
+        (UserDefaults.standard.dictionary(forKey: aliasesKey) as? [String: String]) ?? [:]
     }
 
     /// What pays for everyday spending, as chosen on the website ("auto" until then).

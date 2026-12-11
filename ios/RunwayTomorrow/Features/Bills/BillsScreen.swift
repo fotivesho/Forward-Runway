@@ -136,7 +136,7 @@ struct BillsScreen: View {
     /// Repeating items that look like the same bill (a loan paid from two accounts), as the website finds them.
     private var duplicates: [DuplicateRules] {
         Repeats.duplicates(rules.compactMap(EngineMapping.rule), txns: allTransactions.compactMap(EngineMapping.transaction), today: today,
-                           dismissed: apart.union(CloudSync.rulesApart()))
+                           dismissed: apart.union(CloudSync.rulesApart()), aliases: CloudSync.aliases())
     }
 
     private func accountName(_ id: String) -> String { accounts.first { $0.id == id }?.name ?? "another account" }

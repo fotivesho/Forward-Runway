@@ -146,3 +146,12 @@ export const statementRead = z.object({
     }),
   ).describe("Every transaction line in the activity section, in order. Skip totals, balances, interest summaries and headings."),
 });
+
+export const merchantGroups = z.object({
+  groups: z.array(
+    z.object({
+      name: z.string().describe("The company as a person would say it, like 'Netflix' or 'Dept. of Education'."),
+      keys: z.array(z.string()).describe("Two or more merchant keys exactly as given that are this same company or the same bill."),
+    }),
+  ).describe("Only names that are clearly the same company. An empty list is fine."),
+});

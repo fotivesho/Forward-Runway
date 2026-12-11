@@ -15,6 +15,7 @@ import { Info } from "./info";
 import { Modal } from "./modal";
 import { Money } from "./privacy";
 import { useTxnDrill } from "./txn-drill";
+import { useAliases } from "./aliases";
 import { MerchantDrill } from "./transaction-list";
 import { DraftButton } from "./smart-help";
 import { useSmart } from "./smart-ctx";
@@ -106,6 +107,7 @@ function NoticedModal({ n, base, onClose }: { n: Noticed; base: string; onClose:
   const demo = useContext(DemoCtx);
   const router = useRouter();
   const drill = useTxnDrill();
+  const aliases = useAliases();
   const [txn, setTxn] = useState<string | null>(null);
   const [sel, setSel] = useState<string | null>(null);
   const [rated, setRated] = useState<boolean | null>(null);
@@ -116,7 +118,7 @@ function NoticedModal({ n, base, onClose }: { n: Noticed; base: string; onClose:
     ? n.txnIds?.length
       ? drill.txns.filter((t) => n.txnIds!.includes(t.id))
       : drill.txns
-          .filter((t) => t.direction === "out" && t.status === "posted" && (sel ? t.date.startsWith(sel.slice(0, 7)) : t.date >= monthStart) && (n.merchant ? sameThing(t.description, n.merchant) : n.category ? (t.category ?? "") === n.category : false))
+          .filter((t) => t.direction === "out" && t.status === "posted" && (sel ? t.date.startsWith(sel.slice(0, 7)) : t.date >= monthStart) && (n.merchant ? sameThing(t.description, n.merchant, aliases) : n.category ? (t.category ?? "") === n.category : false))
           .sort((a, b) => (a.date < b.date ? 1 : -1))
           .slice(0, 12)
     : [];
