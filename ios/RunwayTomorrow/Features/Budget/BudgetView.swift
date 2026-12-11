@@ -567,10 +567,10 @@ private struct CategorySheet: View {
                     }
 
                     VStack(alignment: .leading, spacing: 10) {
-                        SectionTitle(text: picked.map { $0.date().formatted(.dateTime.month(.wide).year()) } ?? "This month",
+                        SectionTitle(text: picked.map { $0.date().formatted(.dateTime.month(.wide).year()) } ?? (month.mode == .now ? "This month" : month.start.date().formatted(.dateTime.month(.wide).year())),
                                      trailing: Format.dollars(purchases.reduce(0) { $0 + $1.amountCents }))
                         if purchases.isEmpty {
-                            Text(picked == nil ? "Nothing spent here yet this month." : "Nothing spent here that month.")
+                            Text(picked != nil ? "Nothing spent here that month." : month.mode == .plan ? "Nothing spent here yet." : month.mode == .past ? "Nothing spent here that month." : "Nothing spent here yet this month.")
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                                 .padding(.horizontal, 4)
@@ -650,7 +650,7 @@ struct HistoryCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             HStack(spacing: 8) {
-                tile("This month", Format.dollars(history.nowCents), sub: history.vs?.text ?? "", subTone: history.vs?.tone ?? .muted,
+                tile(Day.today().date().formatted(.dateTime.month(.wide)), Format.dollars(history.nowCents), sub: history.vs?.text ?? "", subTone: history.vs?.tone ?? .muted,
                      valueTone: (history.vs?.tone ?? .muted) == .warn ? Theme.warn : Theme.display)
                 tile("Average", Format.dollars(history.avgCents), sub: "a month", subTone: .muted, valueTone: Theme.display)
                 if let text = history.trendText {
