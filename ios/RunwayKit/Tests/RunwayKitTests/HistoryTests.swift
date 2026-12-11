@@ -19,6 +19,7 @@ struct HistoryTests {
 
             let today: Day
             let transactions: [OneTimeTransaction]
+            let rules: [RecurringRule]?
             let histories: [One]
         }
 
@@ -38,7 +39,7 @@ struct HistoryTests {
         for c in file.cases {
             for h in c.histories {
                 let txn = try #require(c.transactions.first { $0.id == h.txnId })
-                let mine = History.of(txn, in: c.transactions, today: c.today)
+                let mine = History.of(txn, in: c.transactions, today: c.today, rules: c.rules ?? [])
                 #expect(mine == h.expected, "\(c.today.iso) \(txn.description)")
                 for s in h.stats {
                     #expect(History.stats(mine?.items ?? [], s.period, today: c.today) == s.expected, "\(c.today.iso) \(txn.description) \(s.period.rawValue)")

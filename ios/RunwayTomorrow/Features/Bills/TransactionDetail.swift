@@ -28,7 +28,7 @@ struct TransactionDetail: View {
     private let aliases = CloudSync.aliases()
     private var txn: OneTimeTransaction? { EngineMapping.transaction(record) }
     private var txns: [OneTimeTransaction] { all.compactMap(EngineMapping.transaction) }
-    private var history: History.Summary? { txn.flatMap { History.of($0, in: txns, today: today, aliases: aliases) } }
+    private var history: History.Summary? { txn.flatMap { History.of($0, in: txns, today: today, aliases: aliases, rules: rules.compactMap(EngineMapping.rule)) } }
     private var isIn: Bool { record.directionRaw == "in" }
     private var style: GlyphStyle { CategoryStyle.of(record.category) ?? (isIn ? CategoryStyle.income : CategoryStyle.other) }
     private var tint: Color { isIn ? Theme.brand : style.tint }

@@ -28,7 +28,7 @@ import type { FlowItem } from "@/lib/view/spend";
 import { BudgetView } from "@/components/budget-view";
 import { buildBudget, categoryItems, spendingReport } from "@/lib/view/budget";
 import { budgetMonth, type MonthLine } from "@/lib/view/budget-month";
-import { buildDashboard } from "@/lib/view/dashboard";
+import { buildDashboard, monthlyEquivalent } from "@/lib/view/dashboard";
 import { deleteTransfer } from "@/app/app/actions";
 import { looksLike } from "@/lib/data/match";
 import { OtherRow } from "@/components/other-row";
@@ -126,7 +126,7 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
         subtitle={section === "overview"
           ? "Your month: whether every dollar has a job, then what comes in, your bills, savings and debt, and everyday spending. Tap one to see inside it and change amounts."
           : section === "bills"
-            ? "Everything that repeats (paychecks, rent, subscriptions, savings moves) and transfers between your accounts."
+            ? "Everything that repeats: paychecks, bills, subscriptions, savings and debt. Tap one to change it, skip a date or stop it."
             : "Every purchase and deposit. Search, filter by category, tap one to see its history or change it."}
       />}
       {!part && <MoneyTabs base={demo ? "/demo" : "/app"} />}
@@ -305,6 +305,36 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
             </>)}
             </div></Slide>)}
           </BudgetEditsProvider>);
+        })()}
+
+        {section === "bills" && (() => {
+          // Everything that repeats, in one place: what comes in, bills, subscriptions, savings and debt, moves between accounts.
+          const groups: Array<{ label: string; kinds: RecurringRule["kind"][] }> = [
+            { label: "Money in", kinds: ["income"] },
+            { label: "Bills", kinds: ["bill", "expense"] },
+            { label: "Subscriptions", kinds: ["subscription"] },
+            { label: "Savings & debt", kinds: ["loan_payment", "savings_transfer"] },
+            { label: "Card payments & transfers", kinds: ["card_payment", "transfer"] },
+          ];
+          const live = snapshot.rules.filter((r) => r.active !== false);
+          const perMonth = (kinds: RecurringRule["kind"][]) => live.filter((r) => kinds.includes(r.kind)).reduce((t, r) => t + monthlyEquivalent(r), 0);
+          return (<>
+            {ai && <MerchantMatchLoader />}
+            <DuplicateRulesCard dupes={dupes} accounts={accounts} />
+            {snapshot.rules.length === 0 && <p className="text-sm text-muted">Nothing repeats yet. Add your pay and bills, or tap a transaction and make it repeating.</p>}
+            {groups.map((g) => {
+              const tiles = snapshot.rules.filter((r) => g.kinds.includes(r.kind)).sort((a, b) => (a.active === false ? 1 : 0) - (b.active === false ? 1 : 0) || b.amountCents - a.amountCents).map(tile);
+              if (!tiles.length) return null;
+              const cents = perMonth(g.kinds);
+              return (
+                <ListGroup key={g.label} label={g.label} hint={cents && !snapshot.profile.hideAmounts ? `${g.kinds.includes("income") ? "+" : ""}$${Math.round(cents / 100).toLocaleString("en-US")}/mo` : undefined}>
+                  <RecurringTiles layout="rows" tiles={tiles} accounts={accounts} today={today} />
+                </ListGroup>
+              );
+            })}
+            {hasAccounts && <AddButton soft what="rule" accounts={accounts} today={today} label="Add something that repeats" />}
+            <FoundRow suggestions={suggestions} accounts={accounts} today={today} />
+          </>);
         })()}
 
         {section === "transactions" && (<>

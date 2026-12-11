@@ -8,7 +8,6 @@
  */
 import { addDays, addMonths, type ISODate } from "../dates";
 import type { OneTimeTransaction, RecurringRule } from "../engine";
-import { looksLike } from "../data/match";
 import { txnHistory } from "./history";
 import { merchantOf, seriesOf, type MerchantAliases } from "./series";
 
@@ -19,18 +18,8 @@ export type Repeats =
   | { kind: "linked"; ruleId: string }
   | { kind: "suggest" | "manual"; frequency: RepeatFrequency; cents: number; varies: boolean; next: ISODate; accountId: string; count: number; often?: string };
 
-/** The repeating item this transaction belongs to: same name (from any account) at about this amount, or the bank's usual match. */
-export function ruleFor(txn: OneTimeTransaction, rules: RecurringRule[], aliases?: MerchantAliases): RecurringRule | undefined {
-  const live = rules.filter((r) => r.active !== false && !r.toAccountId && txn.direction === (r.kind === "income" ? "in" : "out"));
-  const exact = live.find((r) => looksLike(r, txn));
-  if (exact) return exact;
-  const key = merchantOf(txn.description, aliases);
-  const named = live.filter((r) => {
-    const ratio = txn.amountCents / Math.max(1, r.amountCents);
-    return merchantOf(r.name, aliases) === key && ratio >= 0.7 && ratio <= 1.4;
-  });
-  return named.sort((a, b) => Math.abs(a.amountCents - txn.amountCents) - Math.abs(b.amountCents - txn.amountCents) || (a.id < b.id ? -1 : 1))[0];
-}
+export { ruleFor } from "./series";
+import { ruleFor } from "./series";
 
 const NEVER = new Set(["Card payment", "Transfer"]);
 

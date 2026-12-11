@@ -57,7 +57,7 @@ struct BillsScreen: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 28) {
-                    PillSwitch(options: [PillOption(value: MoneyPart.budget, label: "Budget"), PillOption(value: .activity, label: "Activity"), PillOption(value: .insights, label: "Insights"), PillOption(value: .bills, label: "Bills")], selection: $part.animation(.smooth))
+                    PillSwitch(options: [PillOption(value: MoneyPart.budget, label: "Budget"), PillOption(value: .activity, label: "Activity"), PillOption(value: .insights, label: "Insights"), PillOption(value: .bills, label: "Repeating")], selection: $part.animation(.smooth))
                     if part == .budget {
                         BudgetView(today: today)
                     } else if part == .activity {
@@ -181,8 +181,8 @@ struct BillsScreen: View {
         let ids = Set(d.drop.map(\.id))
         withAnimation(.snappy) {
             for r in rules where ids.contains(r.id) { context.delete(r) }
-            try? context.save()
         }
+        try? context.save()
     }
 
     private func keepApart(_ d: DuplicateRules) {

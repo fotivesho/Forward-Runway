@@ -1,6 +1,9 @@
-import { redirect } from "next/navigation";
+import type { Metadata } from "next";
+import { SpendView } from "@/components/views/spend";
+import { getAppSession } from "@/lib/data/session";
 
-/** Bills now live in Budget (money in, bills, everyday budget). Old links land there. */
-export default function Page() {
-  redirect("/app/spend#bills");
+export const metadata: Metadata = { title: "Repeating" };
+export const dynamic = "force-dynamic";
+export default async function Page() {
+  return <SpendView {...await getAppSession()} section="bills" />;
 }

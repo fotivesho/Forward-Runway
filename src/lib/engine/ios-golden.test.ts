@@ -977,11 +977,15 @@ describe("iOS golden fixtures", () => {
       ...[300, 450, 2_000, 700, 5_500, 900].map((c, i) => mk(`amz${i}`, `2026-${["09", "09", "10", "10", "11", "11"][i]}-${10 + i}`, c, "AMAZON MKTPLACE", "acct-card")),
     ] as OneTimeTransaction[];
     const seriesToday = "2026-12-11";
-    cases.push({
+    // Renamed by hand ("YouTubeTV"), but it belongs to the YouTube repeating item: its history is that item's.
+    series.find((t) => t.id === "yt4")!.description = "YouTubeTV";
+    const seriesRules = [{ id: "r-yt", name: "YouTube", kind: "bill", amountCents: 8_299, accountId: "acct-card", active: true, category: "Subscriptions", schedule: { frequency: "monthly", startDate: "2026-01-28", dayOfMonth: 28 } }] as unknown as RecurringRule[];
+    (cases as Array<Record<string, unknown>>).push({
       today: seriesToday,
       transactions: JSON.parse(JSON.stringify(series)),
+      rules: JSON.parse(JSON.stringify(seriesRules)),
       histories: series.map((t) => {
-        const h = txnHistory(t, series, seriesToday);
+        const h = txnHistory(t, series, seriesToday, undefined, seriesRules);
         return { txnId: t.id, expected: h, stats: h ? periods.map((period) => ({ period, expected: itemStats(h.items ?? [], period, seriesToday) })) : [] };
       }),
     });

@@ -369,7 +369,7 @@ export function TransactionList({
 /** Inside a transaction: two quick pills (category, repeats), what it's been over time, then the edit form folded away. */
 function TxnBody({ txn, txns, today, categories, rules, accountName, onRepeat, children }: { txn: OneTimeTransaction; txns: OneTimeTransaction[]; today: ISODate; categories: string[]; rules: RecurringRule[]; accountName: (id: string) => string; onRepeat: () => void; children?: React.ReactNode }) {
   const aliases = useAliases();
-  const h = txnHistory(txn, txns, today, aliases);
+  const h = txnHistory(txn, txns, today, aliases, rules);
   const { cat, set, pickOpen, setPickOpen } = useContext(CatCtx);
   return (
     <div className="space-y-4">

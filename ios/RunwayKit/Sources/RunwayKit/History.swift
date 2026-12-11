@@ -162,11 +162,21 @@ public enum History {
         return Stats(count: count, totalCents: total, avgCents: avg, trendPct: trend, findings: Array(findings.prefix(2)), biggest: biggest)
     }
 
+    /// history.ts withRule: the series plus every posted charge of the repeating item this one belongs to, by date.
+    static func withRule(_ txn: OneTimeTransaction, _ series: [OneTimeTransaction], txns: [OneTimeTransaction], today: Day, aliases: [String: String], rules: [RecurringRule]) -> [OneTimeTransaction] {
+        guard !rules.isEmpty, let rule = Repeats.rule(for: txn, in: rules, aliases: aliases) else { return series }
+        let ids = Set(series.map(\.id))
+        let more = txns.filter { !ids.contains($0.id) && $0.status == .posted && $0.date <= today && $0.direction == txn.direction && Repeats.rule(for: $0, in: rules, aliases: aliases)?.id == rule.id }
+        if more.isEmpty { return series }
+        return (series + more).sorted(by: Series.byDate)
+    }
+
     /// Everything with this transaction's name: frequent things (lunch, coffee) by month, with this month's rest
     /// and next month predicted; occasional ones charge by charge, with the next ones projected when they come regularly.
-    public static func of(_ txn: OneTimeTransaction, in txns: [OneTimeTransaction], today: Day, ownEstimate: Cents? = nil, aliases: [String: String] = [:]) -> Summary? {
-        // The same merchant from any account, at this amount when it has two subscriptions side by side.
-        let same = Series.of(txn, in: txns, today: today, aliases: aliases)
+    public static func of(_ txn: OneTimeTransaction, in txns: [OneTimeTransaction], today: Day, ownEstimate: Cents? = nil, aliases: [String: String] = [:], rules: [RecurringRule] = []) -> Summary? {
+        // The same merchant from any account, at this amount when it has two subscriptions side by side;
+        // and when it belongs to a repeating item, every charge of that item too (even under another name).
+        let same = withRule(txn, Series.of(txn, in: txns, today: today, aliases: aliases), txns: txns, today: today, aliases: aliases, rules: rules)
         if same.count < 2 { return nil }
         let usual = median(same.map(\.amountCents))
         let recent = same.filter { $0.date > today.adding(days: -90) }

@@ -20637,7 +20637,7 @@
      "amountCents": 8299,
      "direction": "out",
      "accountId": "acct-card",
-     "description": "YouTube",
+     "description": "YouTubeTV",
      "category": "Subscriptions",
      "status": "posted"
     },
@@ -20792,6 +20792,22 @@
      "status": "posted"
     }
    ],
+   "rules": [
+    {
+     "id": "r-yt",
+     "name": "YouTube",
+     "kind": "bill",
+     "amountCents": 8299,
+     "accountId": "acct-card",
+     "active": true,
+     "category": "Subscriptions",
+     "schedule": {
+      "frequency": "monthly",
+      "startDate": "2026-01-28",
+      "dayOfMonth": 28
+     }
+    }
+   ],
    "histories": [
     {
      "txnId": "yt0",
@@ -20830,7 +20846,7 @@
         "date": "2026-11-28",
         "cents": 8299,
         "accountId": "acct-card",
-        "description": "YouTube"
+        "description": "YouTubeTV"
        }
       ],
       "bars": [
@@ -21174,7 +21190,7 @@
         "date": "2026-11-28",
         "cents": 8299,
         "accountId": "acct-card",
-        "description": "YouTube"
+        "description": "YouTubeTV"
        }
       ],
       "bars": [
@@ -21518,7 +21534,7 @@
         "date": "2026-11-28",
         "cents": 8299,
         "accountId": "acct-card",
-        "description": "YouTube"
+        "description": "YouTubeTV"
        }
       ],
       "bars": [
@@ -21862,7 +21878,7 @@
         "date": "2026-11-28",
         "cents": 8299,
         "accountId": "acct-card",
-        "description": "YouTube"
+        "description": "YouTubeTV"
        }
       ],
       "bars": [
@@ -22206,7 +22222,7 @@
         "date": "2026-11-28",
         "cents": 8299,
         "accountId": "acct-card",
-        "description": "YouTube"
+        "description": "YouTubeTV"
        }
       ],
       "bars": [

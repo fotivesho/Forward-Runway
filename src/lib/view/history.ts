@@ -2,7 +2,7 @@ import { addDays, addMonths, daysInMonth, diffDays, parts, startOfMonth, type IS
 import { ruleOccurrences, type OccurrenceOverride, type OneTimeTransaction, type Occurrence, type RecurringRule } from "@/lib/engine";
 import { cleanName } from "./recurring";
 import { looksLike } from "@/lib/data/match";
-import { seriesOf, sameMerchant, type MerchantAliases } from "./series";
+import { ruleFor, seriesOf, sameMerchant, type MerchantAliases } from "./series";
 
 /** One bar: what happened (past), this month so far plus the rest (now), or what's expected (ahead). */
 export interface HistBar {
@@ -124,14 +124,25 @@ export function itemStats(items: HistItem[], period: StatPeriod, today: ISODate)
   return { count, totalCents, avgCents, trendPct, findings: findings.slice(0, 2), biggest };
 }
 
+/** The series plus every posted charge of the repeating item this one belongs to, by date. */
+function withRule(txn: OneTimeTransaction, series: OneTimeTransaction[], txns: OneTimeTransaction[], today: ISODate, aliases?: MerchantAliases, rules?: RecurringRule[]): OneTimeTransaction[] {
+  const rule = rules?.length ? ruleFor(txn, rules, aliases) : undefined;
+  if (!rule) return series;
+  const ids = new Set(series.map((t) => t.id));
+  const more = txns.filter((t) => !ids.has(t.id) && t.status === "posted" && t.date <= today && t.direction === txn.direction && ruleFor(t, rules!, aliases)?.id === rule.id);
+  if (!more.length) return series;
+  return [...series, ...more].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.id < b.id ? -1 : 1));
+}
+
 /**
  * Everything with this transaction's name: frequent things (lunch, coffee) by month, with this
  * month's rest and next month predicted; occasional ones charge by charge, with the next ones
  * projected when they come regularly.
  */
-export function txnHistory(txn: OneTimeTransaction, txns: OneTimeTransaction[], today: ISODate, aliases?: MerchantAliases): HistoryView | null {
-  // The same merchant from any account, at this amount when it has two subscriptions side by side.
-  const same = seriesOf(txn, txns, today, aliases);
+export function txnHistory(txn: OneTimeTransaction, txns: OneTimeTransaction[], today: ISODate, aliases?: MerchantAliases, rules?: RecurringRule[]): HistoryView | null {
+  // The same merchant from any account, at this amount when it has two subscriptions side by side;
+  // and when it belongs to a repeating item, every charge of that item too (even under another name).
+  const same = withRule(txn, seriesOf(txn, txns, today, aliases), txns, today, aliases, rules);
   if (same.length < 2) return null;
   const usualCents = median(same.map((t) => t.amountCents));
   const recent = same.filter((t) => t.date > addDays(today, -90));
