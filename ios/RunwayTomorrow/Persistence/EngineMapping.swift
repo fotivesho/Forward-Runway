@@ -28,9 +28,18 @@ enum EngineMapping {
                 cashFloorCents: settings?.cashFloorCents ?? 50_000,
                 defaultHorizonDays: settings?.horizonDays ?? 90,
                 staleAfterDays: settings?.staleAfterDays ?? 3,
-                autoPayStatements: settings?.autoPayStatements ?? true
-            )
+                autoPayStatements: settings?.autoPayStatements ?? true,
+                unseenPlansBufferPct: CloudSync.bufferPct()
+            ),
+            everydayPay: CloudSync.everydayPay()
         )
+        // Bank names in capitals read "Total Checking ••5468", as the website shows them (load.ts niceName).
+        // Only here, for what you see: your records keep the bank's name.
+        input.accounts = input.accounts.map { a in
+            var x = a
+            x.name = LoadSteps.niceName(a.name)
+            return x
+        }
         // Categories you set as not counted on the website (exclude_category), as load.ts applies them.
         let excluded = CloudSync.excludedCategories()
         if !excluded.isEmpty {
@@ -41,6 +50,8 @@ enum EngineMapping {
                 return x
             }
         }
+        // A repeating item's real charge marks that date as done, so it isn't counted twice (load.ts autoPosted).
+        input.overrides += LoadSteps.autoPosted(rules: input.rules, transactions: input.transactions, overrides: input.overrides, today: today)
         // "Not today" on a likely trip, as the website's trip_later corrections.
         let later = TripLaterStore.load().filter { $0.value > today }
         if !later.isEmpty { input.tripLater = later }

@@ -51,6 +51,8 @@ import { categoryList, exploreData, profileCategory } from "../view/explore";
 import { biasByCategory, planResults } from "../view/actuals";
 import { estimateEventCost, normalizeTitle, similarity } from "../calendar/estimate";
 import { findDuplicates } from "../calendar/duplicates";
+import { autoPosted } from "../data/match";
+import { niceName } from "../names";
 
 const DIR = join(process.cwd(), "ios/RunwayKit/Tests/RunwayKitTests/Fixtures");
 const UPDATE = process.env.UPDATE_IOS_FIXTURES === "1";
@@ -477,6 +479,35 @@ describe("iOS golden fixtures", () => {
       input.accounts.filter((a) => a.kind === "credit_card").map((a) => ({ name, accountId: a.id, expected: cardRoomFor(input, a.id) })),
     );
     sync("afford.json", { inputs, cases, rooms });
+  });
+
+  test("load steps", () => {
+    // What the website does as it loads your data: bank names in capitals read nicely, and a repeating
+    // item's real charge marks that date as done so it isn't counted twice.
+    const names = ["TOTAL CHECKING ••5468", "TD SIMPLE SAVINGS", "My card", "CREDIT CARD", "USAA HYSA", "CHASE  SAPPHIRE  PREFERRED", "ab", "BOA 401K", "N.A. CHECKING", "Wedding Fund"];
+    const cases = ["2026-12-05", "2026-12-20", "2027-02-26"].flatMap((today) => {
+      const input = toEngineInput(demoSnapshot(today, `${today}T15:00:00.000Z`), today);
+      // Bank-like charges near each bill's next dates, a little off in amount and day, some in capitals.
+      const extra = input.rules
+        .filter((r) => r.kind !== "income" && !r.toAccountId)
+        .flatMap((r, i) =>
+          ruleOccurrences(r, input.overrides, addDays(today, -20), addDays(today, 8)).slice(0, 2).map((o, j) => ({
+            id: `bank-${r.id}-${j}`,
+            accountId: r.accountId,
+            direction: "out" as const,
+            amountCents: Math.round(r.amountCents * (1 + ((i % 5) - 2) * 0.04)),
+            description: i % 2 ? r.name.toUpperCase() + " PAYMENT" : r.name,
+            date: addDays(o.date, (i % 4) - 2),
+            status: "posted" as const,
+            category: r.category ?? undefined,
+          })),
+        );
+      const plain = { today, rules: input.rules, transactions: input.transactions, overrides: input.overrides };
+      const bank = { ...plain, transactions: [...input.transactions, ...extra] };
+      return [plain, bank].map((c) => ({ ...c, expected: autoPosted(c.rules, c.transactions, c.overrides, c.today) }));
+    });
+    expect(cases.some((c) => c.expected.length > 0)).toBe(true);
+    sync("load-steps.json", { names: names.map((name) => ({ name, nice: niceName(name) })), autoPosted: JSON.parse(JSON.stringify(cases)) });
   });
 
   test("budget month", () => {

@@ -217,6 +217,8 @@ enum LocalStore {
             }()
             set(r, \.cashFloorCents, s.cashFloorCents); set(r, \.horizonDays, s.defaultHorizonDays)
             set(r, \.staleAfterDays, s.staleAfterDays); set(r, \.autoPayStatements, s.autoPayStatements)
+            // The cushion for plans not on your calendar yet is set on the website.
+            UserDefaults.standard.set(s.unseenPlansBufferPct, forKey: CloudSync.bufferKey)
         }
 
         // Category budgets
@@ -249,6 +251,13 @@ enum LocalStore {
         if PlanStore.load() != book { PlanStore.save(book) }
         UserDefaults.standard.set((try? JSONEncoder().encode(trips)) ?? Data(), forKey: TripLaterStore.key)
         UserDefaults.standard.set(SyncTables.excludedCategories(Array(rows(SyncTables.corrections).values)), forKey: CloudSync.excludedKey)
+        // Which card or account pays for everyday spending (the website's pay_everyday_with).
+        let pay = rows(SyncTables.corrections).values.first { $0["kind"]?.string == "preference" && $0["match_key"]?.string == "pay_everyday_with" }
+        if let with = pay?["value"]?.object?["with"]?.string {
+            UserDefaults.standard.set(with, forKey: CloudSync.everydayPayKey)
+        } else {
+            UserDefaults.standard.removeObject(forKey: CloudSync.everydayPayKey)
+        }
     }
 
     /// Empties the phone's money data (your account, or the sample, is loaded again after).
@@ -265,6 +274,8 @@ enum LocalStore {
         PlanStore.save(PlanBook())
         UserDefaults.standard.removeObject(forKey: TripLaterStore.key)
         UserDefaults.standard.removeObject(forKey: CloudSync.excludedKey)
+        UserDefaults.standard.removeObject(forKey: CloudSync.bufferKey)
+        UserDefaults.standard.removeObject(forKey: CloudSync.everydayPayKey)
     }
 
     /// Writes only when the value differs, so a sync that changes nothing doesn't count as a change.

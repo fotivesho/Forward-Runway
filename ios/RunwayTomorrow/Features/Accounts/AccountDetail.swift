@@ -59,7 +59,7 @@ struct AccountDetail: View {
             }
             .scrollIndicators(.hidden)
             .background(Theme.background.ignoresSafeArea())
-            .navigationTitle(account.name)
+            .navigationTitle(LoadSteps.niceName(account.name))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -72,7 +72,7 @@ struct AccountDetail: View {
             .sheet(isPresented: $editing) { AccountEditor(account: account) }
             .sheet(item: $editingStatement) { StatementEditor(card: account, statement: $0) }
             .sheet(isPresented: $addingStatement) { StatementEditor(card: account, statement: nil) }
-            .confirmationDialog("Delete \(account.name)?", isPresented: $confirmingDelete, titleVisibility: .visible) {
+            .confirmationDialog("Delete \(LoadSteps.niceName(account.name))?", isPresented: $confirmingDelete, titleVisibility: .visible) {
                 Button("Delete account", role: .destructive) { delete() }
             } message: {
                 Text("Its bills, paychecks, transactions, statements and moves go with it. This can't be undone. Archive keeps them instead.")

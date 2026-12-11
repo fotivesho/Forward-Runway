@@ -157,3 +157,27 @@ struct SyncTablesTests {
         #expect(excluded == ["Work"])
     }
 }
+
+/// What the website does as it loads your data (src/lib/data/load.ts), against results written by the web.
+struct LoadStepsTests {
+    struct Name: Decodable { let name: String; let nice: String }
+    struct Auto: Decodable {
+        let today: Day
+        let rules: [RecurringRule]
+        let transactions: [OneTimeTransaction]
+        let overrides: [OccurrenceOverride]
+        let expected: [OccurrenceOverride]
+    }
+    struct File: Decodable { let names: [Name]; let autoPosted: [Auto] }
+
+    @Test("Bank names in capitals read like the website's, and real charges mark bills done")
+    func steps() throws {
+        let file = try Fixtures.load(File.self, "load-steps")
+        for n in file.names { #expect(LoadSteps.niceName(n.name) == n.nice, "\(n.name)") }
+        #expect(file.autoPosted.contains { !$0.expected.isEmpty })
+        for c in file.autoPosted {
+            let mine = LoadSteps.autoPosted(rules: c.rules, transactions: c.transactions, overrides: c.overrides, today: c.today)
+            #expect(mine == c.expected, "\(c.today.iso) \(c.transactions.count)")
+        }
+    }
+}

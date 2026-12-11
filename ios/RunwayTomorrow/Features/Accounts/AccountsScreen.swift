@@ -177,7 +177,7 @@ struct AccountsScreen: View {
                     HStack(spacing: 12) {
                         Glyph(style: CategoryStyle.of(account: kind(a)))
                             .opacity(0.6)
-                        Text(a.name)
+                        Text(LoadSteps.niceName(a.name))
                             .font(.body.weight(.semibold))
                             .foregroundStyle(.secondary)
                             .lineLimit(1)
@@ -332,7 +332,7 @@ private struct AccountRow: View {
         HStack(spacing: 12) {
             Glyph(style: CategoryStyle.of(account: kind))
             VStack(alignment: .leading, spacing: 4) {
-                Text(account.name)
+                Text(LoadSteps.niceName(account.name))
                     .font(.body.weight(.semibold))
                     .lineLimit(1)
                 sub

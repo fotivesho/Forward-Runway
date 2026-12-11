@@ -37,6 +37,8 @@ final class CloudSync {
     /// The website's calendars (for naming plans' sources) and categories you set as not counted.
     nonisolated static let sourcesKey = "cloud.sources"
     nonisolated static let excludedKey = "cloud.excludedCategories"
+    nonisolated static let bufferKey = "cloud.bufferPct"
+    nonisolated static let everydayPayKey = "cloud.everydayPay"
 
     var signedIn: Bool { session != nil }
     var site: String { UserDefaults.standard.string(forKey: Self.siteKey) ?? CloudAPI.defaultSite }
@@ -100,7 +102,7 @@ final class CloudSync {
         email = nil
         status = .signedOut
         LocalStore.wipe(context)
-        for key in [SampleSeeder.removedKey, PlanStore.sampleKey, PlanStore.sampleSomedayKey, Self.sourcesKey, Self.excludedKey, "cloud.lastSync"] {
+        for key in [SampleSeeder.removedKey, PlanStore.sampleKey, PlanStore.sampleSomedayKey, Self.sourcesKey, Self.excludedKey, Self.bufferKey, Self.everydayPayKey, "cloud.lastSync"] {
             UserDefaults.standard.removeObject(forKey: key)
         }
         SampleSeeder.seedIfEmpty(context)
@@ -264,6 +266,16 @@ final class CloudSync {
 
     nonisolated static func excludedCategories() -> Set<String> {
         Set(UserDefaults.standard.stringArray(forKey: excludedKey) ?? [])
+    }
+
+    /// The website's cushion for plans not on your calendar yet (15% until it says otherwise).
+    nonisolated static func bufferPct() -> Int {
+        (UserDefaults.standard.object(forKey: bufferKey) as? Int) ?? 15
+    }
+
+    /// What pays for everyday spending, as chosen on the website ("auto" until then).
+    nonisolated static func everydayPay() -> String {
+        UserDefaults.standard.string(forKey: everydayPayKey) ?? "auto"
     }
 }
 
