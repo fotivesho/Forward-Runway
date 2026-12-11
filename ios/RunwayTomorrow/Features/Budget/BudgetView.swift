@@ -863,14 +863,16 @@ struct MonthBar: View {
     }
 
     private func arrow(_ symbol: String, by: Int, enabled: Bool, label: String) -> some View {
+        // A real glass button (not glass painted on a plain one), so every tap lands.
         Button { step(by) } label: {
             Image(systemName: symbol)
                 .font(.subheadline.weight(.bold))
                 .foregroundStyle(enabled ? Theme.display : Color.secondary.opacity(0.4))
-                .frame(width: 36, height: 36)
-                .glassEffect(.regular.interactive(), in: .circle)
+                .frame(width: 22, height: 22)
+                .contentShape(.circle)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.glass)
+        .buttonBorderShape(.circle)
         .disabled(!enabled)
         .accessibilityLabel(label)
     }
