@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { dismissRecurring, saveRule } from "@/app/app/actions";
+import { dismissRecurring, keepRulesApart, mergeRules, saveRule } from "@/app/app/actions";
 import { formatShort, type ISODate } from "@/lib/dates";
 import { centsToInput } from "@/lib/money";
 import type { Account, RecurringRule } from "@/lib/engine";
 import type { RecurringSuggestion } from "@/lib/view/recurring";
+import type { DuplicateRules } from "@/lib/view/repeats";
 import { RuleForm } from "./entity-forms";
 import { ActionForm, QuickAction, Submit } from "./form";
 import { Modal } from "./modal";
@@ -124,5 +125,39 @@ function Charges({ s }: { s: RecurringSuggestion }) {
         </li>
       </ul>
     </div>
+  );
+}
+
+/** "Set up twice?": two repeating items that look like one bill (a loan paid from two accounts). Merge, or keep them apart. */
+export function DuplicateRulesCard({ dupes, accounts }: { dupes: DuplicateRules[]; accounts: Account[] }) {
+  if (dupes.length === 0) return null;
+  const acct = (id: string) => accounts.find((a) => a.id === id)?.name ?? "another account";
+  return (
+    <section className="rounded-2xl border border-warn/40 bg-warn/[0.06] p-3" aria-labelledby="dupes-title">
+      <h3 id="dupes-title" className="text-sm font-bold text-ink">Set up twice?<Info label="Set up twice?">These repeating items look like the same bill: same name, about the same amount, same schedule. Counting both would take the money out twice in your forecast. Merging keeps one; its charges from any account still count.</Info></h3>
+      <ul className="mt-2 space-y-2">
+        {dupes.map((d) => {
+          const all = [d.keep, ...d.drop];
+          return (
+            <li key={d.key} className="rounded-xl bg-surface p-3">
+              <div className="flex items-center gap-3">
+                <Glyph name={d.keep.category ?? (d.keep.kind === "income" ? "income" : "bill")} size="md" />
+                <div className="min-w-0 flex-1">
+                  <span className="block truncate text-sm font-semibold text-ink">{d.keep.name}</span>
+                  <span className="block text-xs text-muted">
+                    {all.length} items · {all.map((r) => <span key={r.id}><Money cents={r.amountCents} /> from {acct(r.accountId)}</span>).reduce<React.ReactNode[]>((acc, x, i) => (i ? [...acc, ", ", x] : [x]), [])}
+                  </span>
+                </div>
+              </div>
+              <p className="mt-2 pl-12 text-xs text-muted">Keep the one from <b className="text-ink">{acct(d.keep.accountId)}</b>, which paid it last.</p>
+              <div className="mt-2 flex flex-wrap items-center gap-2 pl-12">
+                <QuickAction action={mergeRules} fields={{ keep: d.keep.id, drop: d.drop.map((r) => r.id).join(",") }} variant="primary" label={`Merge ${d.keep.name}`}>Merge into one</QuickAction>
+                <QuickAction action={keepRulesApart} fields={{ key: d.key }} label={`${d.keep.name}: they're different`}>They&apos;re different</QuickAction>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }

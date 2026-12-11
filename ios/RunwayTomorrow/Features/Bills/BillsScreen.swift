@@ -18,6 +18,11 @@ struct BillsScreen: View {
     @State private var picking = false
     @State private var chosen: Set<String> = []
     @State private var bulkNote: String?
+    @State private var apart: Set<String> = Set(UserDefaults.standard.stringArray(forKey: BillsScreen.apartKey) ?? [])
+    @Environment(\.modelContext) private var context
+
+    /// Pairs you said are different, on this phone (the website's are read from sync too).
+    static let apartKey = "rules.apart"
     @Query private var transfers: [TransferRecord]
     @Query(filter: #Predicate<TransactionRecord> { $0.statusRaw == "planned" }, sort: \TransactionRecord.dateISO)
     private var planned: [TransactionRecord]
@@ -72,6 +77,7 @@ struct BillsScreen: View {
                         .disabled(accounts.isEmpty)
                     } else {
                         MonthlyBalanceCard(inCents: monthlyIn, outCents: monthlyOut)
+                        if !duplicates.isEmpty { duplicatesCard }
                         ForEach(Self.groups) { group in
                             let rows = rules.filter { group.kinds.contains(RuleKind(rawValue: $0.kindRaw) ?? .bill) }
                             if !rows.isEmpty { section(group.title, rows) }
@@ -123,6 +129,65 @@ struct BillsScreen: View {
             .sheet(isPresented: $addingOneOff) { OneOffEditor(transaction: nil) }
             .sheet(isPresented: $addingTransfer) { TransferEditor(transfer: nil) }
         }
+    }
+
+    // MARK: Set up twice?
+
+    /// Repeating items that look like the same bill (a loan paid from two accounts), as the website finds them.
+    private var duplicates: [DuplicateRules] {
+        Repeats.duplicates(rules.compactMap(EngineMapping.rule), txns: allTransactions.compactMap(EngineMapping.transaction), today: today,
+                           dismissed: apart.union(CloudSync.rulesApart()))
+    }
+
+    private func accountName(_ id: String) -> String { accounts.first { $0.id == id }?.name ?? "another account" }
+
+    private var duplicatesCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            SectionTitle(text: "Set up twice?", trailing: nil)
+            ForEach(duplicates) { d in
+                VStack(alignment: .leading, spacing: 12) {
+                    HStack(spacing: 12) {
+                        Image(systemName: "square.on.square")
+                            .font(.subheadline.weight(.bold))
+                            .foregroundStyle(Theme.warn)
+                            .frame(width: 36, height: 36)
+                            .background(Theme.warn.opacity(0.15), in: .circle)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(d.keep.name).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.display)
+                            Text(([d.keep] + d.drop).map { "\(Format.exact($0.amountCents)) from \(accountName($0.accountId))" }.joined(separator: ", "))
+                                .font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                    Text("Counting both takes it out twice. Keep the one from \(accountName(d.keep.accountId)), which paid it last; charges from any account still count.")
+                        .font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                    HStack(spacing: 10) {
+                        Button("Merge into one") { merge(d) }
+                            .buttonStyle(.brand)
+                        Button("They're different") { keepApart(d) }
+                            .buttonStyle(.plain)
+                            .foregroundStyle(Theme.brand)
+                            .padding(.horizontal, 8)
+                    }
+                    .font(.subheadline.weight(.semibold))
+                }
+                .padding(16)
+                .background(Theme.surface, in: .rect(cornerRadius: 20, style: .continuous))
+                .overlay { RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(Theme.warn.opacity(0.35)) }
+            }
+        }
+    }
+
+    private func merge(_ d: DuplicateRules) {
+        let ids = Set(d.drop.map(\.id))
+        withAnimation(.snappy) {
+            for r in rules where ids.contains(r.id) { context.delete(r) }
+            try? context.save()
+        }
+    }
+
+    private func keepApart(_ d: DuplicateRules) {
+        withAnimation(.snappy) { apart.insert(d.key) }
+        UserDefaults.standard.set(Array(apart).sorted(), forKey: Self.apartKey)
     }
 
     private func section(_ title: String, _ rows: [RuleRecord]) -> some View {

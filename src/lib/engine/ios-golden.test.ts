@@ -8,7 +8,7 @@
  *   UPDATE_IOS_FIXTURES=1 npx vitest run src/lib/engine/ios-golden.test.ts   # rewrite them
  *   npx vitest run src/lib/engine/ios-golden.test.ts                         # fail if they drift
  */
-import { repeatsOf } from "@/lib/view/repeats";
+import { duplicateRules, repeatsOf } from "@/lib/view/repeats";
 import type { RecurringRule } from "@/lib/engine";
 import { describe, expect, test } from "vitest";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -1018,6 +1018,21 @@ describe("iOS golden fixtures", () => {
       expected: transactions.filter((t) => t.status === "posted").map((t) => ({ txnId: t.id, repeats: repeatsOf(t as OneTimeTransaction, transactions as OneTimeTransaction[], rules, today) })),
     }));
     sync("repeats.json", cases);
+    // The same bill set up twice: a loan on two accounts, one said to be different, two subscriptions from one merchant.
+    const two = [
+      rule("r-ed-td", "U.S. Department of Education", 16_310, "acct-td"), rule("r-ed-chk", "U.S. Department of Education", 16_310, "acct-checking"),
+      rule("r-yt1", "YouTube", 1_099, "acct-card"), rule("r-yt2", "YouTube", 8_299, "acct-card"),
+      rule("r-gym1", "Gym", 4_000, "acct-checking"), rule("r-gym2", "Gym", 4_200, "acct-card"),
+      rule("r-pse1", "PSE&G", 12_000, "acct-checking"), rule("r-pse2", "PSE&G", 13_000, "acct-checking"),
+    ];
+    const dupeCases = [new Set<string>(), new Set(["r-gym1+r-gym2"])].map((dismissed) => ({
+      today: "2026-12-11",
+      transactions: JSON.parse(JSON.stringify(series)),
+      rules: JSON.parse(JSON.stringify(two)),
+      dismissed: [...dismissed],
+      expected: duplicateRules(two, series, "2026-12-11", dismissed),
+    }));
+    sync("duplicate-rules.json", dupeCases);
   });
 
   test("rule history", () => {

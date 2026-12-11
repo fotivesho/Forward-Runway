@@ -96,3 +96,49 @@ public enum Repeats: Codable, Sendable, Hashable {
         }
     }
 }
+
+/// repeats.ts DuplicateRules: the same bill set up twice; the one to keep (the account that paid it last) and the rest.
+public struct DuplicateRules: Codable, Sendable, Hashable, Identifiable {
+    public var key: String
+    public var keep: RecurringRule
+    public var drop: [RecurringRule]
+    public var id: String { key }
+}
+
+extension Repeats {
+    /// repeats.ts duplicateRules.
+    public static func duplicates(_ rules: [RecurringRule], txns: [OneTimeTransaction], today: Day, dismissed: Set<String> = [], aliases: [String: String] = [:]) -> [DuplicateRules] {
+        var groups: [String: [RecurringRule]] = [:]
+        var order: [String] = []
+        for r in rules where r.active != false && r.toAccountId == nil {
+            let k = "\(r.kind == .income ? "in" : "out")|\(r.schedule.frequency.rawValue)|\(Series.merchant(r.name, aliases: aliases))"
+            if groups[k] == nil { order.append(k) }
+            groups[k, default: []].append(r)
+        }
+        var out: [DuplicateRules] = []
+        for k in order {
+            let list = groups[k]!
+            guard list.count >= 2 else { continue }
+            let byAmount = list.sorted { $0.amountCents != $1.amountCents ? $0.amountCents < $1.amountCents : $0.id < $1.id }
+            var clusters: [[RecurringRule]] = [[byAmount[0]]]
+            for r in byAmount.dropFirst() {
+                if Double(r.amountCents) <= Double(clusters[clusters.count - 1].last!.amountCents) * 1.15 { clusters[clusters.count - 1].append(r) }
+                else { clusters.append([r]) }
+            }
+            for c in clusters where c.count >= 2 {
+                let key = c.map(\.id).sorted().joined(separator: "+")
+                if dismissed.contains(key) { continue }
+                let dir: TxnDirection = c[0].kind == .income ? .inflow : .outflow
+                let lo = Double(c[0].amountCents) * 0.7, hi = Double(c[c.count - 1].amountCents) * 1.3
+                let name = Series.merchant(c[0].name, aliases: aliases)
+                let paid = txns
+                    .filter { $0.status == .posted && $0.date <= today && $0.direction == dir && Double($0.amountCents) >= lo && Double($0.amountCents) <= hi && Series.merchant($0.description, aliases: aliases) == name }
+                    .min { $0.date != $1.date ? $0.date > $1.date : $0.id < $1.id }
+                let sorted = c.sorted { $0.id < $1.id }
+                let keep = paid.flatMap { p in sorted.first { $0.accountId == p.accountId } } ?? sorted[0]
+                out.append(DuplicateRules(key: key, keep: keep, drop: sorted.filter { $0.id != keep.id }))
+            }
+        }
+        return out.sorted { $0.key < $1.key }
+    }
+}

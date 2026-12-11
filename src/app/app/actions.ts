@@ -402,6 +402,25 @@ export async function saveEverydayPay(value: string): Promise<{ ok: boolean }> {
   return { ok: !error };
 }
 
+/** The same bill set up twice: keep one, delete the others (their past charges stay). */
+export async function mergeRules(form: FormData) {
+  const { supabase } = await session();
+  const keep = String(form.get("keep") ?? "");
+  const drop = String(form.get("drop") ?? "").split(",").filter((id) => /^[0-9a-f-]{36}$/i.test(id) && id !== keep).slice(0, 10);
+  if (!keep || drop.length === 0) return;
+  await supabase.from("recurring_rules").delete().in("id", drop);
+  revalidatePath("/app", "layout");
+}
+
+/** "They're different": stop flagging these repeating items as the same. */
+export async function keepRulesApart(form: FormData) {
+  const { supabase } = await session();
+  const key = String(form.get("key") ?? "").slice(0, 185);
+  if (!key) return;
+  await supabase.from("corrections").upsert({ kind: "preference", match_key: `rules_apart:${key}`, value: { apart: true } }, { onConflict: "user_id,kind,match_key" });
+  revalidatePath("/app", "layout");
+}
+
 /** "Not repeating": stop suggesting this one (remembered, so it doesn't come back). */
 export async function dismissRecurring(form: FormData) {
   const { supabase } = await session();

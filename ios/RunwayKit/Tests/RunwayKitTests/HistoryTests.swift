@@ -77,3 +77,23 @@ struct RepeatsTests {
         }
     }
 }
+
+/// The same bill set up twice (src/lib/view/repeats.ts duplicateRules), against results written by the web.
+struct DuplicateRulesTests {
+    struct Case: Decodable {
+        let today: Day
+        let transactions: [OneTimeTransaction]
+        let rules: [RecurringRule]
+        let dismissed: [String]
+        let expected: [DuplicateRules]
+    }
+
+    @Test("Bills set up twice are found like the website finds them")
+    func duplicates() throws {
+        let cases = try Fixtures.load([Case].self, "duplicate-rules")
+        #expect(cases.count == 2)
+        for c in cases {
+            #expect(Repeats.duplicates(c.rules, txns: c.transactions, today: c.today, dismissed: Set(c.dismissed)) == c.expected)
+        }
+    }
+}

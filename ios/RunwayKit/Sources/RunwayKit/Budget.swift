@@ -163,10 +163,11 @@ public enum Budget {
 
     /// Does this charge look like that repeating item?
     public static func looksLike(_ rule: RecurringRule, _ t: OneTimeTransaction) -> Bool {
-        if t.accountId != rule.accountId { return false }
         if t.direction != (rule.kind == .income ? .inflow : .outflow) { return false }
         let ratio = Double(t.amountCents) / Double(max(1, rule.amountCents))
+        // The same name counts from any of your accounts (a loan paid from checking one month, savings the next).
         if sameName(t.description, rule.name) { return ratio >= 0.5 && ratio <= 2 }
+        if t.accountId != rule.accountId { return false }
         if rule.kind == .income { return abs(ratio - 1) <= 0.03 }
         guard let c = rule.category, !c.isEmpty else { return false }
         return t.category == c && abs(ratio - 1) <= 0.15

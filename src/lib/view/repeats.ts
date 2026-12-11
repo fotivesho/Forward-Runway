@@ -63,3 +63,49 @@ export function nextFor(frequency: RepeatFrequency, last: ISODate, today: ISODat
   while (d <= today) d = step(d);
   return d;
 }
+
+/** Two (or more) repeating items that are really one: the one to keep (the account that paid it last) and the rest. */
+export interface DuplicateRules {
+  /** Their ids, sorted and joined: how "they're different" is remembered. */
+  key: string;
+  keep: RecurringRule;
+  drop: RecurringRule[];
+}
+
+/**
+ * Repeating items that look like the same bill set up twice (a loan paid from two accounts, a
+ * subscription added by hand and again from a suggestion): same merchant, same kind of money,
+ * same frequency, and amounts within about 15%. Ones you said are different (`dismissed`) stay apart.
+ */
+export function duplicateRules(rules: RecurringRule[], txns: OneTimeTransaction[], today: ISODate, dismissed: ReadonlySet<string> = new Set(), aliases?: MerchantAliases): DuplicateRules[] {
+  const groups = new Map<string, RecurringRule[]>();
+  for (const r of rules) {
+    if (r.active === false || r.toAccountId) continue;
+    const k = `${r.kind === "income" ? "in" : "out"}|${r.schedule.frequency}|${merchantOf(r.name, aliases)}`;
+    groups.set(k, [...(groups.get(k) ?? []), r]);
+  }
+  const out: DuplicateRules[] = [];
+  for (const list of [...groups.values()].filter((g) => g.length >= 2)) {
+    const byAmount = [...list].sort((a, b) => a.amountCents - b.amountCents || (a.id < b.id ? -1 : 1));
+    const clusters: RecurringRule[][] = [[byAmount[0]!]];
+    for (const r of byAmount.slice(1)) {
+      const cur = clusters[clusters.length - 1]!;
+      if (r.amountCents <= cur[cur.length - 1]!.amountCents * 1.15) cur.push(r);
+      else clusters.push([r]);
+    }
+    for (const c of clusters.filter((c) => c.length >= 2)) {
+      const key = c.map((r) => r.id).sort().join("+");
+      if (dismissed.has(key)) continue;
+      // Keep the one on the account that paid it most recently, else the oldest-made (first by id).
+      const dir = c[0]!.kind === "income" ? "in" : "out";
+      const lo = c[0]!.amountCents * 0.7, hi = c[c.length - 1]!.amountCents * 1.3;
+      const paid = txns
+        .filter((t) => t.status === "posted" && t.date <= today && t.direction === dir && t.amountCents >= lo && t.amountCents <= hi && merchantOf(t.description, aliases) === merchantOf(c[0]!.name, aliases))
+        .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.id < b.id ? -1 : 1))[0];
+      const sorted = [...c].sort((a, b) => (a.id < b.id ? -1 : 1));
+      const keep = (paid && sorted.find((r) => r.accountId === paid.accountId)) || sorted[0]!;
+      out.push({ key, keep, drop: sorted.filter((r) => r.id !== keep.id) });
+    }
+  }
+  return out.sort((a, b) => (a.key < b.key ? -1 : 1));
+}

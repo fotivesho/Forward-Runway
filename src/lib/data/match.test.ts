@@ -18,8 +18,12 @@ describe("matching real charges to repeating items", () => {
     expect(occ[0]!.posted).toBe(true);
   });
 
-  it("ignores other accounts, far-off dates and unrelated charges", () => {
-    expect(autoPosted([rent], [tx("a", "2026-12-01", 198_500, "Northvale", "card")], [], "2026-12-01")).toHaveLength(0);
+  it("counts the same name paid from another account, and ignores far-off dates and unrelated charges", () => {
+    // A loan or rent paid from a different account one month is still paid.
+    expect(autoPosted([rent], [tx("a", "2026-12-01", 198_500, "Northvale", "card")], [], "2026-12-01")).toHaveLength(1);
+    // Without the name, only the same account counts (same category, about the same amount).
+    expect(autoPosted([rent], [tx("a", "2026-12-01", 204_300, "Wire transfer", "card")], [], "2026-12-01")).toHaveLength(0);
+    expect(autoPosted([rent], [tx("a", "2026-12-01", 204_300, "Wire transfer")], [], "2026-12-01")).toHaveLength(1);
     expect(autoPosted([rent], [tx("a", "2026-11-20", 198_500)], [], "2026-12-01")).toHaveLength(0);
     expect(autoPosted([rent], [tx("a", "2026-12-01", 5_000, "Hardware store")], [], "2026-12-01")).toHaveLength(0);
   });

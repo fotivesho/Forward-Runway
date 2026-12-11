@@ -1,0 +1,993 @@
+[
+ {
+  "today": "2026-12-11",
+  "transactions": [
+   {
+    "id": "yt0",
+    "date": "2026-07-28",
+    "amountCents": 8299,
+    "direction": "out",
+    "accountId": "acct-card",
+    "description": "YouTube",
+    "category": "Subscriptions",
+    "status": "posted"
+   },
+   {
+    "id": "yp0",
+    "date": "2026-07-03",
+    "amountCents": 1099,
+    "direction": "out",
+    "accountId": "acct-card",
+    "description": "YOUTUBE PREMIUM*",
+    "category": "Subscriptions",
+    "status": "posted"
+   },
+   {
+    "id": "yt1",
+    "date": "2026-08-28",
+    "amountCents": 8299,
+    "direction": "out",
+    "accountId": "acct-card",
+    "description": "YouTube",
+    "category": "Subscriptions",
+    "status": "posted"
+   },
+   {
+    "id": "yp1",
+    "date": "2026-08-03",
+    "amountCents": 1099,
+    "direction": "out",
+    "accountId": "acct-card",
+    "description": "YOUTUBE PREMIUM*",
+    "category": "Subscriptions",
+    "status": "posted"
+   },
+   {
+    "id": "yt2",
+    "date": "2026-09-28",
+    "amountCents": 8299,
+    "direction": "out",
+    "accountId": "acct-card",
+    "description": "YouTube",
+    "category": "Subscriptions",
+    "status": "posted"
+   },
+   {
+    "id": "yp2",
+    "date": "2026-09-03",
+    "amountCents": 1099,
+    "direction": "out",
+    "accountId": "acct-card",
+    "description": "YOUTUBE PREMIUM*",
+    "category": "Subscriptions",
+    "status": "posted"
+   },
+   {
+    "id": "yt3",
+    "date": "2026-10-28",
+    "amountCents": 8299,
+    "direction": "out",
+    "accountId": "acct-card",
+    "description": "YouTube",
+    "category": "Subscriptions",
+    "status": "posted"
+   },
+   {
+    "id": "yp3",
+    "date": "2026-10-03",
+    "amountCents": 1099,
+    "direction": "out",
+    "accountId": "acct-card",
+    "description": "YOUTUBE PREMIUM*",
+    "category": "Subscriptions",
+    "status": "posted"
+   },
+   {
+    "id": "yt4",
+    "date": "2026-11-28",
+    "amountCents": 8299,
+    "direction": "out",
+    "accountId": "acct-card",
+    "description": "YouTube",
+    "category": "Subscriptions",
+    "status": "posted"
+   },
+   {
+    "id": "yp4",
+    "date": "2026-11-03",
+    "amountCents": 1099,
+    "direction": "out",
+    "accountId": "acct-card",
+    "description": "YOUTUBE PREMIUM*",
+    "category": "Subscriptions",
+    "status": "posted"
+   },
+   {
+    "id": "pse0",
+    "date": "2026-07-20",
+    "amountCents": 9000,
+    "direction": "out",
+    "accountId": "acct-checking",
+    "description": "PSE&G",
+    "category": "Utilities",
+    "status": "posted"
+   },
+   {
+    "id": "pse1",
+    "date": "2026-08-20",
+    "amountCents": 14500,
+    "direction": "out",
+    "accountId": "acct-checking",
+    "description": "PSE&G",
+    "category": "Utilities",
+    "status": "posted"
+   },
+   {
+    "id": "pse2",
+    "date": "2026-09-20",
+    "amountCents": 12000,
+    "direction": "out",
+    "accountId": "acct-checking",
+    "description": "PSE&G",
+    "category": "Utilities",
+    "status": "posted"
+   },
+   {
+    "id": "pse3",
+    "date": "2026-10-20",
+    "amountCents": 8800,
+    "direction": "out",
+    "accountId": "acct-checking",
+    "description": "PSE&G",
+    "category": "Utilities",
+    "status": "posted"
+   },
+   {
+    "id": "pse4",
+    "date": "2026-11-20",
+    "amountCents": 16000,
+    "direction": "out",
+    "accountId": "acct-checking",
+    "description": "PSE&G",
+    "category": "Utilities",
+    "status": "posted"
+   },
+   {
+    "id": "ed1",
+    "date": "2026-09-29",
+    "amountCents": 16310,
+    "direction": "out",
+    "accountId": "acct-td",
+    "description": "Department Education",
+    "category": "Subscriptions",
+    "status": "posted"
+   },
+   {
+    "id": "ed2",
+    "date": "2026-10-29",
+    "amountCents": 16310,
+    "direction": "out",
+    "accountId": "acct-td",
+    "description": "DEPARTMENT EDUCATION",
+    "category": "Subscriptions",
+    "status": "posted"
+   },
+   {
+    "id": "ed3",
+    "date": "2026-12-01",
+    "amountCents": 16310,
+    "direction": "out",
+    "accountId": "acct-checking",
+    "description": "Department Education",
+    "category": "Subscriptions",
+    "status": "posted"
+   },
+   {
+    "id": "amz0",
+    "date": "2026-09-10",
+    "amountCents": 300,
+    "direction": "out",
+    "accountId": "acct-card",
+    "description": "AMAZON MKTPLACE",
+    "category": "Shopping",
+    "status": "posted"
+   },
+   {
+    "id": "amz1",
+    "date": "2026-09-11",
+    "amountCents": 450,
+    "direction": "out",
+    "accountId": "acct-card",
+    "description": "AMAZON MKTPLACE",
+    "category": "Shopping",
+    "status": "posted"
+   },
+   {
+    "id": "amz2",
+    "date": "2026-10-12",
+    "amountCents": 2000,
+    "direction": "out",
+    "accountId": "acct-card",
+    "description": "AMAZON MKTPLACE",
+    "category": "Shopping",
+    "status": "posted"
+   },
+   {
+    "id": "amz3",
+    "date": "2026-10-13",
+    "amountCents": 700,
+    "direction": "out",
+    "accountId": "acct-card",
+    "description": "AMAZON MKTPLACE",
+    "category": "Shopping",
+    "status": "posted"
+   },
+   {
+    "id": "amz4",
+    "date": "2026-11-14",
+    "amountCents": 5500,
+    "direction": "out",
+    "accountId": "acct-card",
+    "description": "AMAZON MKTPLACE",
+    "category": "Shopping",
+    "status": "posted"
+   },
+   {
+    "id": "amz5",
+    "date": "2026-11-15",
+    "amountCents": 900,
+    "direction": "out",
+    "accountId": "acct-card",
+    "description": "AMAZON MKTPLACE",
+    "category": "Shopping",
+    "status": "posted"
+   },
+   {
+    "id": "gym1",
+    "date": "2026-10-03",
+    "amountCents": 4000,
+    "direction": "out",
+    "accountId": "acct-checking",
+    "description": "Gym",
+    "category": "Health",
+    "status": "posted"
+   },
+   {
+    "id": "gym2",
+    "date": "2026-11-04",
+    "amountCents": 4000,
+    "direction": "out",
+    "accountId": "acct-checking",
+    "description": "Gym",
+    "category": "Health",
+    "status": "posted"
+   },
+   {
+    "id": "gym3",
+    "date": "2026-12-05",
+    "amountCents": 4000,
+    "direction": "out",
+    "accountId": "acct-checking",
+    "description": "Gym",
+    "category": "Health",
+    "status": "posted"
+   },
+   {
+    "id": "pay1",
+    "date": "2026-12-02",
+    "amountCents": 50000,
+    "direction": "out",
+    "accountId": "acct-checking",
+    "description": "AMEX EPAYMENT",
+    "category": "Card payment",
+    "status": "posted"
+   },
+   {
+    "id": "one1",
+    "date": "2026-12-04",
+    "amountCents": 12500,
+    "direction": "out",
+    "accountId": "acct-card",
+    "description": "Couch",
+    "category": "Home",
+    "status": "posted"
+   }
+  ],
+  "rules": [
+   {
+    "id": "r-ed-td",
+    "name": "U.S. Department of Education",
+    "kind": "bill",
+    "amountCents": 16310,
+    "accountId": "acct-td",
+    "active": true,
+    "category": null,
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-01-01",
+     "dayOfMonth": 1
+    }
+   },
+   {
+    "id": "r-ed-chk",
+    "name": "U.S. Department of Education",
+    "kind": "bill",
+    "amountCents": 16310,
+    "accountId": "acct-checking",
+    "active": true,
+    "category": null,
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-01-01",
+     "dayOfMonth": 1
+    }
+   },
+   {
+    "id": "r-yt1",
+    "name": "YouTube",
+    "kind": "bill",
+    "amountCents": 1099,
+    "accountId": "acct-card",
+    "active": true,
+    "category": null,
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-01-01",
+     "dayOfMonth": 1
+    }
+   },
+   {
+    "id": "r-yt2",
+    "name": "YouTube",
+    "kind": "bill",
+    "amountCents": 8299,
+    "accountId": "acct-card",
+    "active": true,
+    "category": null,
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-01-01",
+     "dayOfMonth": 1
+    }
+   },
+   {
+    "id": "r-gym1",
+    "name": "Gym",
+    "kind": "bill",
+    "amountCents": 4000,
+    "accountId": "acct-checking",
+    "active": true,
+    "category": null,
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-01-01",
+     "dayOfMonth": 1
+    }
+   },
+   {
+    "id": "r-gym2",
+    "name": "Gym",
+    "kind": "bill",
+    "amountCents": 4200,
+    "accountId": "acct-card",
+    "active": true,
+    "category": null,
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-01-01",
+     "dayOfMonth": 1
+    }
+   },
+   {
+    "id": "r-pse1",
+    "name": "PSE&G",
+    "kind": "bill",
+    "amountCents": 12000,
+    "accountId": "acct-checking",
+    "active": true,
+    "category": null,
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-01-01",
+     "dayOfMonth": 1
+    }
+   },
+   {
+    "id": "r-pse2",
+    "name": "PSE&G",
+    "kind": "bill",
+    "amountCents": 13000,
+    "accountId": "acct-checking",
+    "active": true,
+    "category": null,
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-01-01",
+     "dayOfMonth": 1
+    }
+   }
+  ],
+  "dismissed": [],
+  "expected": [
+   {
+    "key": "r-ed-chk+r-ed-td",
+    "keep": {
+     "id": "r-ed-chk",
+     "name": "U.S. Department of Education",
+     "kind": "bill",
+     "amountCents": 16310,
+     "accountId": "acct-checking",
+     "active": true,
+     "category": null,
+     "schedule": {
+      "frequency": "monthly",
+      "startDate": "2026-01-01",
+      "dayOfMonth": 1
+     }
+    },
+    "drop": [
+     {
+      "id": "r-ed-td",
+      "name": "U.S. Department of Education",
+      "kind": "bill",
+      "amountCents": 16310,
+      "accountId": "acct-td",
+      "active": true,
+      "category": null,
+      "schedule": {
+       "frequency": "monthly",
+       "startDate": "2026-01-01",
+       "dayOfMonth": 1
+      }
+     }
+    ]
+   },
+   {
+    "key": "r-gym1+r-gym2",
+    "keep": {
+     "id": "r-gym1",
+     "name": "Gym",
+     "kind": "bill",
+     "amountCents": 4000,
+     "accountId": "acct-checking",
+     "active": true,
+     "category": null,
+     "schedule": {
+      "frequency": "monthly",
+      "startDate": "2026-01-01",
+      "dayOfMonth": 1
+     }
+    },
+    "drop": [
+     {
+      "id": "r-gym2",
+      "name": "Gym",
+      "kind": "bill",
+      "amountCents": 4200,
+      "accountId": "acct-card",
+      "active": true,
+      "category": null,
+      "schedule": {
+       "frequency": "monthly",
+       "startDate": "2026-01-01",
+       "dayOfMonth": 1
+      }
+     }
+    ]
+   },
+   {
+    "key": "r-pse1+r-pse2",
+    "keep": {
+     "id": "r-pse1",
+     "name": "PSE&G",
+     "kind": "bill",
+     "amountCents": 12000,
+     "accountId": "acct-checking",
+     "active": true,
+     "category": null,
+     "schedule": {
+      "frequency": "monthly",
+      "startDate": "2026-01-01",
+      "dayOfMonth": 1
+     }
+    },
+    "drop": [
+     {
+      "id": "r-pse2",
+      "name": "PSE&G",
+      "kind": "bill",
+      "amountCents": 13000,
+      "accountId": "acct-checking",
+      "active": true,
+      "category": null,
+      "schedule": {
+       "frequency": "monthly",
+       "startDate": "2026-01-01",
+       "dayOfMonth": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "today": "2026-12-11",
+  "transactions": [
+   {
+    "id": "yt0",
+    "date": "2026-07-28",
+    "amountCents": 8299,
+    "direction": "out",
+    "accountId": "acct-card",
+    "description": "YouTube",
+    "category": "Subscriptions",
+    "status": "posted"
+   },
+   {
+    "id": "yp0",
+    "date": "2026-07-03",
+    "amountCents": 1099,
+    "direction": "out",
+    "accountId": "acct-card",
+    "description": "YOUTUBE PREMIUM*",
+    "category": "Subscriptions",
+    "status": "posted"
+   },
+   {
+    "id": "yt1",
+    "date": "2026-08-28",
+    "amountCents": 8299,
+    "direction": "out",
+    "accountId": "acct-card",
+    "description": "YouTube",
+    "category": "Subscriptions",
+    "status": "posted"
+   },
+   {
+    "id": "yp1",
+    "date": "2026-08-03",
+    "amountCents": 1099,
+    "direction": "out",
+    "accountId": "acct-card",
+    "description": "YOUTUBE PREMIUM*",
+    "category": "Subscriptions",
+    "status": "posted"
+   },
+   {
+    "id": "yt2",
+    "date": "2026-09-28",
+    "amountCents": 8299,
+    "direction": "out",
+    "accountId": "acct-card",
+    "description": "YouTube",
+    "category": "Subscriptions",
+    "status": "posted"
+   },
+   {
+    "id": "yp2",
+    "date": "2026-09-03",
+    "amountCents": 1099,
+    "direction": "out",
+    "accountId": "acct-card",
+    "description": "YOUTUBE PREMIUM*",
+    "category": "Subscriptions",
+    "status": "posted"
+   },
+   {
+    "id": "yt3",
+    "date": "2026-10-28",
+    "amountCents": 8299,
+    "direction": "out",
+    "accountId": "acct-card",
+    "description": "YouTube",
+    "category": "Subscriptions",
+    "status": "posted"
+   },
+   {
+    "id": "yp3",
+    "date": "2026-10-03",
+    "amountCents": 1099,
+    "direction": "out",
+    "accountId": "acct-card",
+    "description": "YOUTUBE PREMIUM*",
+    "category": "Subscriptions",
+    "status": "posted"
+   },
+   {
+    "id": "yt4",
+    "date": "2026-11-28",
+    "amountCents": 8299,
+    "direction": "out",
+    "accountId": "acct-card",
+    "description": "YouTube",
+    "category": "Subscriptions",
+    "status": "posted"
+   },
+   {
+    "id": "yp4",
+    "date": "2026-11-03",
+    "amountCents": 1099,
+    "direction": "out",
+    "accountId": "acct-card",
+    "description": "YOUTUBE PREMIUM*",
+    "category": "Subscriptions",
+    "status": "posted"
+   },
+   {
+    "id": "pse0",
+    "date": "2026-07-20",
+    "amountCents": 9000,
+    "direction": "out",
+    "accountId": "acct-checking",
+    "description": "PSE&G",
+    "category": "Utilities",
+    "status": "posted"
+   },
+   {
+    "id": "pse1",
+    "date": "2026-08-20",
+    "amountCents": 14500,
+    "direction": "out",
+    "accountId": "acct-checking",
+    "description": "PSE&G",
+    "category": "Utilities",
+    "status": "posted"
+   },
+   {
+    "id": "pse2",
+    "date": "2026-09-20",
+    "amountCents": 12000,
+    "direction": "out",
+    "accountId": "acct-checking",
+    "description": "PSE&G",
+    "category": "Utilities",
+    "status": "posted"
+   },
+   {
+    "id": "pse3",
+    "date": "2026-10-20",
+    "amountCents": 8800,
+    "direction": "out",
+    "accountId": "acct-checking",
+    "description": "PSE&G",
+    "category": "Utilities",
+    "status": "posted"
+   },
+   {
+    "id": "pse4",
+    "date": "2026-11-20",
+    "amountCents": 16000,
+    "direction": "out",
+    "accountId": "acct-checking",
+    "description": "PSE&G",
+    "category": "Utilities",
+    "status": "posted"
+   },
+   {
+    "id": "ed1",
+    "date": "2026-09-29",
+    "amountCents": 16310,
+    "direction": "out",
+    "accountId": "acct-td",
+    "description": "Department Education",
+    "category": "Subscriptions",
+    "status": "posted"
+   },
+   {
+    "id": "ed2",
+    "date": "2026-10-29",
+    "amountCents": 16310,
+    "direction": "out",
+    "accountId": "acct-td",
+    "description": "DEPARTMENT EDUCATION",
+    "category": "Subscriptions",
+    "status": "posted"
+   },
+   {
+    "id": "ed3",
+    "date": "2026-12-01",
+    "amountCents": 16310,
+    "direction": "out",
+    "accountId": "acct-checking",
+    "description": "Department Education",
+    "category": "Subscriptions",
+    "status": "posted"
+   },
+   {
+    "id": "amz0",
+    "date": "2026-09-10",
+    "amountCents": 300,
+    "direction": "out",
+    "accountId": "acct-card",
+    "description": "AMAZON MKTPLACE",
+    "category": "Shopping",
+    "status": "posted"
+   },
+   {
+    "id": "amz1",
+    "date": "2026-09-11",
+    "amountCents": 450,
+    "direction": "out",
+    "accountId": "acct-card",
+    "description": "AMAZON MKTPLACE",
+    "category": "Shopping",
+    "status": "posted"
+   },
+   {
+    "id": "amz2",
+    "date": "2026-10-12",
+    "amountCents": 2000,
+    "direction": "out",
+    "accountId": "acct-card",
+    "description": "AMAZON MKTPLACE",
+    "category": "Shopping",
+    "status": "posted"
+   },
+   {
+    "id": "amz3",
+    "date": "2026-10-13",
+    "amountCents": 700,
+    "direction": "out",
+    "accountId": "acct-card",
+    "description": "AMAZON MKTPLACE",
+    "category": "Shopping",
+    "status": "posted"
+   },
+   {
+    "id": "amz4",
+    "date": "2026-11-14",
+    "amountCents": 5500,
+    "direction": "out",
+    "accountId": "acct-card",
+    "description": "AMAZON MKTPLACE",
+    "category": "Shopping",
+    "status": "posted"
+   },
+   {
+    "id": "amz5",
+    "date": "2026-11-15",
+    "amountCents": 900,
+    "direction": "out",
+    "accountId": "acct-card",
+    "description": "AMAZON MKTPLACE",
+    "category": "Shopping",
+    "status": "posted"
+   },
+   {
+    "id": "gym1",
+    "date": "2026-10-03",
+    "amountCents": 4000,
+    "direction": "out",
+    "accountId": "acct-checking",
+    "description": "Gym",
+    "category": "Health",
+    "status": "posted"
+   },
+   {
+    "id": "gym2",
+    "date": "2026-11-04",
+    "amountCents": 4000,
+    "direction": "out",
+    "accountId": "acct-checking",
+    "description": "Gym",
+    "category": "Health",
+    "status": "posted"
+   },
+   {
+    "id": "gym3",
+    "date": "2026-12-05",
+    "amountCents": 4000,
+    "direction": "out",
+    "accountId": "acct-checking",
+    "description": "Gym",
+    "category": "Health",
+    "status": "posted"
+   },
+   {
+    "id": "pay1",
+    "date": "2026-12-02",
+    "amountCents": 50000,
+    "direction": "out",
+    "accountId": "acct-checking",
+    "description": "AMEX EPAYMENT",
+    "category": "Card payment",
+    "status": "posted"
+   },
+   {
+    "id": "one1",
+    "date": "2026-12-04",
+    "amountCents": 12500,
+    "direction": "out",
+    "accountId": "acct-card",
+    "description": "Couch",
+    "category": "Home",
+    "status": "posted"
+   }
+  ],
+  "rules": [
+   {
+    "id": "r-ed-td",
+    "name": "U.S. Department of Education",
+    "kind": "bill",
+    "amountCents": 16310,
+    "accountId": "acct-td",
+    "active": true,
+    "category": null,
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-01-01",
+     "dayOfMonth": 1
+    }
+   },
+   {
+    "id": "r-ed-chk",
+    "name": "U.S. Department of Education",
+    "kind": "bill",
+    "amountCents": 16310,
+    "accountId": "acct-checking",
+    "active": true,
+    "category": null,
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-01-01",
+     "dayOfMonth": 1
+    }
+   },
+   {
+    "id": "r-yt1",
+    "name": "YouTube",
+    "kind": "bill",
+    "amountCents": 1099,
+    "accountId": "acct-card",
+    "active": true,
+    "category": null,
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-01-01",
+     "dayOfMonth": 1
+    }
+   },
+   {
+    "id": "r-yt2",
+    "name": "YouTube",
+    "kind": "bill",
+    "amountCents": 8299,
+    "accountId": "acct-card",
+    "active": true,
+    "category": null,
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-01-01",
+     "dayOfMonth": 1
+    }
+   },
+   {
+    "id": "r-gym1",
+    "name": "Gym",
+    "kind": "bill",
+    "amountCents": 4000,
+    "accountId": "acct-checking",
+    "active": true,
+    "category": null,
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-01-01",
+     "dayOfMonth": 1
+    }
+   },
+   {
+    "id": "r-gym2",
+    "name": "Gym",
+    "kind": "bill",
+    "amountCents": 4200,
+    "accountId": "acct-card",
+    "active": true,
+    "category": null,
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-01-01",
+     "dayOfMonth": 1
+    }
+   },
+   {
+    "id": "r-pse1",
+    "name": "PSE&G",
+    "kind": "bill",
+    "amountCents": 12000,
+    "accountId": "acct-checking",
+    "active": true,
+    "category": null,
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-01-01",
+     "dayOfMonth": 1
+    }
+   },
+   {
+    "id": "r-pse2",
+    "name": "PSE&G",
+    "kind": "bill",
+    "amountCents": 13000,
+    "accountId": "acct-checking",
+    "active": true,
+    "category": null,
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-01-01",
+     "dayOfMonth": 1
+    }
+   }
+  ],
+  "dismissed": [
+   "r-gym1+r-gym2"
+  ],
+  "expected": [
+   {
+    "key": "r-ed-chk+r-ed-td",
+    "keep": {
+     "id": "r-ed-chk",
+     "name": "U.S. Department of Education",
+     "kind": "bill",
+     "amountCents": 16310,
+     "accountId": "acct-checking",
+     "active": true,
+     "category": null,
+     "schedule": {
+      "frequency": "monthly",
+      "startDate": "2026-01-01",
+      "dayOfMonth": 1
+     }
+    },
+    "drop": [
+     {
+      "id": "r-ed-td",
+      "name": "U.S. Department of Education",
+      "kind": "bill",
+      "amountCents": 16310,
+      "accountId": "acct-td",
+      "active": true,
+      "category": null,
+      "schedule": {
+       "frequency": "monthly",
+       "startDate": "2026-01-01",
+       "dayOfMonth": 1
+      }
+     }
+    ]
+   },
+   {
+    "key": "r-pse1+r-pse2",
+    "keep": {
+     "id": "r-pse1",
+     "name": "PSE&G",
+     "kind": "bill",
+     "amountCents": 12000,
+     "accountId": "acct-checking",
+     "active": true,
+     "category": null,
+     "schedule": {
+      "frequency": "monthly",
+      "startDate": "2026-01-01",
+      "dayOfMonth": 1
+     }
+    },
+    "drop": [
+     {
+      "id": "r-pse2",
+      "name": "PSE&G",
+      "kind": "bill",
+      "amountCents": 13000,
+      "accountId": "acct-checking",
+      "active": true,
+      "category": null,
+      "schedule": {
+       "frequency": "monthly",
+       "startDate": "2026-01-01",
+       "dayOfMonth": 1
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

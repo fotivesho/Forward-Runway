@@ -262,6 +262,12 @@ enum LocalStore {
                 return .init(kind: parts[0] == "budget_for" ? "for" : "from", month: parts[1], category: parts[2], cents: cents)
             }
         UserDefaults.standard.set(try? JSONEncoder().encode(monthly), forKey: CloudSync.monthBudgetsKey)
+        // Repeating items you said are different ("rules_apart:<ids>").
+        let apart = rows(SyncTables.corrections).values.compactMap { row -> String? in
+            guard row["kind"]?.string == "preference", let k = row["match_key"]?.string, k.hasPrefix("rules_apart:") else { return nil }
+            return String(k.dropFirst("rules_apart:".count))
+        }
+        UserDefaults.standard.set(apart.sorted(), forKey: CloudSync.rulesApartKey)
         // Which card or account pays for everyday spending (the website's pay_everyday_with).
         let pay = rows(SyncTables.corrections).values.first { $0["kind"]?.string == "preference" && $0["match_key"]?.string == "pay_everyday_with" }
         if let with = pay?["value"]?.object?["with"]?.string {

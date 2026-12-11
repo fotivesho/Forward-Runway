@@ -10,10 +10,11 @@ const sameName = (a: string, b: string) => {
 
 /** Does this charge look like that repeating item? Same name (any amount within half to double), or same category at nearly the same amount. */
 export function looksLike(rule: RecurringRule, t: OneTimeTransaction): boolean {
-  if (t.accountId !== rule.accountId) return false;
   if (t.direction !== (rule.kind === "income" ? "in" : "out")) return false;
   const ratio = t.amountCents / Math.max(1, rule.amountCents);
+  // The same name counts from any of your accounts (a loan paid from checking one month, savings the next).
   if (sameName(t.description, rule.name)) return ratio >= 0.5 && ratio <= 2;
+  if (t.accountId !== rule.accountId) return false;
   // Paychecks rarely arrive under the name you gave them ("ACME PAYROLL" for "Paycheck"): the same amount into the same account is enough.
   if (rule.kind === "income") return Math.abs(ratio - 1) <= 0.03;
   return !!rule.category && t.category === rule.category && Math.abs(ratio - 1) <= 0.15;

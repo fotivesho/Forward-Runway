@@ -10,7 +10,8 @@ import { TransactionList } from "@/components/transaction-list";
 import { MoneyTabs } from "@/components/money-tabs";
 import { findRecurring } from "@/lib/view/recurring";
 import { ruleHistory } from "@/lib/view/history";
-import { RecurringSuggestions } from "@/components/recurring-suggestions";
+import { DuplicateRulesCard, RecurringSuggestions } from "@/components/recurring-suggestions";
+import { duplicateRules } from "@/lib/view/repeats";
 import { Badge, Card, Disclosure, EmptyState, PageHeader } from "@/components/ui";
 import { Glyph } from "@/components/icon";
 import type { ViewProps } from "./types";
@@ -98,6 +99,9 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
     snapshot.corrections.filter((c) => c.kind === "preference" && c.matchKey.startsWith("recurring_dismissed:")).map((c) => c.matchKey.slice("recurring_dismissed:".length)),
   );
   const suggestions = findRecurring(snapshot.transactions, snapshot.rules, today, dismissed);
+  // The same bill set up twice (a loan paid from two accounts): offer to merge.
+  const apart = new Set(snapshot.corrections.filter((c) => c.kind === "preference" && c.matchKey.startsWith("rules_apart:")).map((c) => c.matchKey.slice("rules_apart:".length)));
+  const dupes = duplicateRules(snapshot.rules, snapshot.transactions, today, apart);
   // Calendar plans (with their estimated cost), shared by the month picture and the budget.
   const dash = section === "overview" ? buildDashboard(snapshot, today, 30, new Date(nowIso)) : null;
   const plans = dash ? dash.allEvents.map((v) => ({ id: v.event.id, title: v.event.title, date: v.event.date, cents: v.advice?.capCents ?? 0, category: planCategory(v) })) : [];
@@ -247,6 +251,7 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
                   ...((saveTiles.length > 0 || saveFlow.length > 0) ? [{ key: "save" as const, name: "Savings & debt", href: href("save", key), cents: saveTotal, done: saveDone, items: linesFor(bm.save.lines) }] : []),
                 ]}
                 rows={shown} pace={mode === "now" ? dayFrac : undefined} mode={mode} monthKey={edit.month} monthName={monthName} history={report} items={catItems} plans={planViews} income={incomeTotal} />)}
+              <DuplicateRulesCard dupes={dupes} accounts={accounts} />
               <FoundRow suggestions={suggestions} accounts={accounts} today={today} />
             </div></Slide>)}
 
@@ -264,6 +269,7 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
 
             {part === "bills" && (<>
               <DrillStage {...stage} section="bills" eyebrow={mode === "now" ? "Still to pay" : "Bills"} big={mode === "now" ? "still" : "total"} caption={mode === "now" ? <><Money cents={billsDone} whole className="font-semibold text-ink" /> paid of <Money cents={billsTotal} whole className="font-semibold text-ink" /></> : `in bills in ${monthName}`} done={mode === "plan" ? 0 : billsDone} total={billsTotal} doneWord="paid" stillWord="still due" dots={dotsOf(billFlow)} />
+              <DuplicateRulesCard dupes={dupes.filter((d) => d.keep.kind !== "income")} accounts={accounts} />
               <ListGroup label="This month" hint="Tap an amount to change it">
                 {billTiles.length > 0 ? <RecurringTiles layout="rows" tiles={billTiles} accounts={accounts} today={today} edit={edit} /> : <p className="px-4 py-3 text-sm text-muted">No bills yet.</p>}
                 {otherBills.length > 0 && <OtherRow label="Other bills" items={otherBills} sign={-1} />}
