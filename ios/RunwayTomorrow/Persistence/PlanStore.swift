@@ -46,6 +46,7 @@ enum PlanStore {
 
     static func save(_ book: PlanBook, _ defaults: UserDefaults = .standard) {
         defaults.set(encode(book), forKey: key)
+        NotificationCenter.default.post(name: .localDataChanged, object: nil)
     }
 
     static func update(_ defaults: UserDefaults = .standard, _ change: (inout PlanBook) -> Void) {
@@ -59,8 +60,14 @@ enum PlanStore {
 
     /// Today's and the Plan tab's limits with your plans set aside, and each plan's answer.
     nonisolated static func limits(_ input: EngineInput, _ book: PlanBook) -> DayLimits {
-        DayLimits.of(input, events: book.events, corrections: book.corrections, sources: SampleHousehold.Calendar.sources,
+        DayLimits.of(input, events: book.events, corrections: book.corrections, sources: calendarSources(),
                      calendarIncomplete: calendarIncomplete)
+    }
+
+    /// Your calendars' names: your account's when signed in, the sample's otherwise.
+    nonisolated static func calendarSources() -> [CalendarSourceName] {
+        let mine = CloudSync.sources()
+        return mine.isEmpty ? SampleHousehold.Calendar.sources : mine
     }
 
     /// Your plans as Budget counts them (the website's dashboard plans → budgetMonth): each one's cost as
@@ -406,5 +413,11 @@ enum TripLaterStore {
         all[category] = until
         let raw = all.mapValues(\.iso)
         defaults.set((try? JSONEncoder().encode(raw)) ?? Data(), forKey: key)
+        NotificationCenter.default.post(name: .localDataChanged, object: nil)
     }
+}
+
+extension Notification.Name {
+    /// Plans, wish list or "Not today" changed (kept outside the database, so sync listens for this).
+    static let localDataChanged = Notification.Name("rt.localDataChanged")
 }

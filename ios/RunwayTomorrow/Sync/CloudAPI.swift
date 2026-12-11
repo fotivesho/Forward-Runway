@@ -1,0 +1,198 @@
+import Foundation
+import Security
+import RunwayKit
+
+/// Your account on the website: where it lives, signing in, and reading and writing your rows.
+///
+/// The app asks the website for its public Supabase address and key (/api/mobile/config), so nothing is
+/// built into the app. Every read and write runs as you (your sign-in token), and the database's row-level
+/// security only ever lets you see your own rows, exactly as on the website.
+nonisolated struct CloudConfig: Codable, Sendable, Equatable {
+    var supabaseUrl: String
+    var anonKey: String
+    var schema: String
+}
+
+nonisolated struct CloudSession: Codable, Sendable, Equatable {
+    var accessToken: String
+    var refreshToken: String
+    var expiresAt: Date
+    var userId: String
+    var email: String
+}
+
+nonisolated enum CloudError: LocalizedError, Equatable {
+    case offline
+    case wrongPassword
+    case notConfirmed
+    case signedOut
+    case server(String)
+
+    var errorDescription: String? {
+        switch self {
+        case .offline: "Couldn't reach your account. Check your connection and try again."
+        case .wrongPassword: "That email and password don't match. Try again, or reset your password on the website."
+        case .notConfirmed: "Confirm your email first: open the link we sent you, then sign in here."
+        case .signedOut: "You've been signed out. Sign in again to keep syncing."
+        case .server(let m): m
+        }
+    }
+}
+
+nonisolated enum CloudAPI {
+    static let defaultSite = "https://runwaytomorrow.com"
+
+    // MARK: Config
+
+    static func config(site: String) async throws -> CloudConfig {
+        guard let url = URL(string: site.trimmingCharacters(in: .whitespacesAndNewlines).trimmingCharacters(in: CharacterSet(charactersIn: "/")) + "/api/mobile/config") else {
+            throw CloudError.server("That website address doesn't look right.")
+        }
+        let (data, response) = try await fetch(URLRequest(url: url))
+        guard (response as? HTTPURLResponse)?.statusCode == 200, let config = try? JSONDecoder().decode(CloudConfig.self, from: data) else {
+            throw CloudError.server("That website isn't ready for the app yet.")
+        }
+        return config
+    }
+
+    // MARK: Auth (Supabase Auth's REST endpoints)
+
+    private struct TokenResponse: Decodable {
+        struct User: Decodable { let id: String; let email: String? }
+        let access_token: String
+        let refresh_token: String
+        let expires_in: Double?
+        let user: User
+    }
+
+    static func signIn(_ c: CloudConfig, email: String, password: String) async throws -> CloudSession {
+        try await token(c, grant: "password", body: ["email": email.trimmingCharacters(in: .whitespaces).lowercased(), "password": password])
+    }
+
+    static func refresh(_ c: CloudConfig, _ s: CloudSession) async throws -> CloudSession {
+        try await token(c, grant: "refresh_token", body: ["refresh_token": s.refreshToken])
+    }
+
+    private static func token(_ c: CloudConfig, grant: String, body: [String: String]) async throws -> CloudSession {
+        var req = URLRequest(url: URL(string: "\(c.supabaseUrl)/auth/v1/token?grant_type=\(grant)")!)
+        req.httpMethod = "POST"
+        req.setValue(c.anonKey, forHTTPHeaderField: "apikey")
+        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        req.httpBody = try JSONEncoder().encode(body)
+        let (data, response) = try await fetch(req)
+        let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+        guard status == 200, let t = try? JSONDecoder().decode(TokenResponse.self, from: data) else {
+            let text = String(decoding: data, as: UTF8.self).lowercased()
+            if text.contains("not confirmed") { throw CloudError.notConfirmed }
+            if grant == "refresh_token" { throw CloudError.signedOut }
+            if status == 400 || text.contains("invalid") { throw CloudError.wrongPassword }
+            throw CloudError.server("Sign-in didn't work just now (\(status)). Try again in a moment.")
+        }
+        return CloudSession(accessToken: t.access_token, refreshToken: t.refresh_token,
+                            expiresAt: Date().addingTimeInterval(t.expires_in ?? 3600), userId: t.user.id.lowercased(), email: t.user.email ?? body["email"] ?? "")
+    }
+
+    static func signOut(_ c: CloudConfig, _ s: CloudSession) async {
+        var req = URLRequest(url: URL(string: "\(c.supabaseUrl)/auth/v1/logout?scope=local")!)
+        req.httpMethod = "POST"
+        req.setValue(c.anonKey, forHTTPHeaderField: "apikey")
+        req.setValue("Bearer \(s.accessToken)", forHTTPHeaderField: "Authorization")
+        _ = try? await fetch(req)
+    }
+
+    // MARK: Rows (PostgREST)
+
+    /// Every row of a table you can see (page by page), optionally from a date on.
+    static func select(_ c: CloudConfig, _ s: CloudSession, table: String, order: String, since: (column: String, day: Day)? = nil) async throws -> [SyncRow] {
+        var all: [SyncRow] = []
+        let page = 1000
+        while true {
+            var q = "select=*&order=\(order)&limit=\(page)&offset=\(all.count)"
+            if let since { q += "&\(since.column)=gte.\(since.day.iso)" }
+            var req = request(c, s, path: "\(table)?\(q)")
+            req.setValue(c.schema, forHTTPHeaderField: "Accept-Profile")
+            let data = try await send(req)
+            let rows = (try? JSONDecoder().decode([SyncRow].self, from: data)) ?? []
+            all += rows
+            if rows.count < page || all.count >= 20_000 { return all }
+        }
+    }
+
+    static func upsert(_ c: CloudConfig, _ s: CloudSession, table: String, conflict: String, rows: [SyncRow]) async throws {
+        guard !rows.isEmpty else { return }
+        let allowed = CharacterSet.urlQueryAllowed.subtracting(CharacterSet(charactersIn: ",&="))
+        var req = request(c, s, path: "\(table)?on_conflict=\(conflict.addingPercentEncoding(withAllowedCharacters: allowed) ?? conflict)")
+        req.httpMethod = "POST"
+        req.setValue(c.schema, forHTTPHeaderField: "Content-Profile")
+        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        req.setValue("resolution=merge-duplicates,return=minimal", forHTTPHeaderField: "Prefer")
+        req.httpBody = try JSONEncoder().encode(rows)
+        _ = try await send(req)
+    }
+
+    static func delete(_ c: CloudConfig, _ s: CloudSession, table: String, ids: [String]) async throws {
+        for chunk in stride(from: 0, to: ids.count, by: 80).map({ Array(ids[$0..<min($0 + 80, ids.count)]) }) {
+            var req = request(c, s, path: "\(table)?id=in.(\(chunk.joined(separator: ",")))")
+            req.httpMethod = "DELETE"
+            req.setValue(c.schema, forHTTPHeaderField: "Content-Profile")
+            req.setValue("return=minimal", forHTTPHeaderField: "Prefer")
+            _ = try await send(req)
+        }
+    }
+
+    private static func request(_ c: CloudConfig, _ s: CloudSession, path: String) -> URLRequest {
+        var req = URLRequest(url: URL(string: "\(c.supabaseUrl)/rest/v1/\(path)")!)
+        req.setValue(c.anonKey, forHTTPHeaderField: "apikey")
+        req.setValue("Bearer \(s.accessToken)", forHTTPHeaderField: "Authorization")
+        req.timeoutInterval = 30
+        return req
+    }
+
+    /// A row error the database explains (a rule it won't take), kept short.
+    struct RowError: LocalizedError {
+        let status: Int
+        let message: String
+        var errorDescription: String? { message }
+    }
+
+    private static func send(_ req: URLRequest) async throws -> Data {
+        let (data, response) = try await fetch(req)
+        let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+        if status == 401 { throw CloudError.signedOut }
+        guard (200..<300).contains(status) else {
+            let body = (try? JSONDecoder().decode([String: JSON].self, from: data))?["message"]?.string ?? "Error \(status)"
+            throw RowError(status: status, message: String(body.prefix(200)))
+        }
+        return data
+    }
+
+    private static func fetch(_ req: URLRequest) async throws -> (Data, URLResponse) {
+        do { return try await URLSession.shared.data(for: req) } catch { throw CloudError.offline }
+    }
+}
+
+/// Your sign-in, kept in the iPhone's Keychain (never in plain storage, never in backups to another phone).
+nonisolated enum CloudKeychain {
+    private static let service = "com.runwaytomorrow.app.session"
+
+    static func load() -> CloudSession? {
+        let q: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service,
+                                kSecAttrAccount as String: "session", kSecReturnData as String: true, kSecMatchLimit as String: kSecMatchLimitOne]
+        var out: CFTypeRef?
+        guard SecItemCopyMatching(q as CFDictionary, &out) == errSecSuccess, let data = out as? Data else { return nil }
+        return try? JSONDecoder().decode(CloudSession.self, from: data)
+    }
+
+    static func save(_ s: CloudSession) {
+        guard let data = try? JSONEncoder().encode(s) else { return }
+        clear()
+        let q: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service, kSecAttrAccount as String: "session",
+                                kSecValueData as String: data, kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly]
+        SecItemAdd(q as CFDictionary, nil)
+    }
+
+    static func clear() {
+        let q: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service, kSecAttrAccount as String: "session"]
+        SecItemDelete(q as CFDictionary)
+    }
+}

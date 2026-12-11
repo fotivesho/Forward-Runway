@@ -45,6 +45,7 @@ struct AccountsScreen: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 28) {
+                    CloudCard()
                     if active.isEmpty {
                         EmptyPrompt(
                             symbol: "building.columns.fill",

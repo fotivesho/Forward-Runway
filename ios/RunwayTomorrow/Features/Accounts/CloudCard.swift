@@ -1,0 +1,235 @@
+import SwiftData
+import SwiftUI
+import RunwayKit
+
+/// Your account on the website: sign in to see your own numbers here and keep the phone and website in step.
+struct CloudCard: View {
+    @Environment(\.modelContext) private var context
+    @State private var cloud = CloudSync.shared
+    @State private var signingIn = false
+    @State private var confirmingSignOut = false
+
+    var body: some View {
+        Group {
+            if cloud.signedIn { signedIn } else { invite }
+        }
+        .sheet(isPresented: $signingIn) { SignInSheet() }
+        .confirmationDialog("Sign out on this iPhone?", isPresented: $confirmingSignOut, titleVisibility: .visible) {
+            Button("Sign out", role: .destructive) { Task { await cloud.signOut(context: context) } }
+        } message: {
+            Text("Your numbers stay safe in your account. This iPhone goes back to the sample household.")
+        }
+    }
+
+    private var invite: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(spacing: 12) {
+                IconBadge(symbol: "person.crop.circle.badge.checkmark", tint: Theme.brand, size: 44)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Bring in your own numbers")
+                        .font(.headline)
+                        .foregroundStyle(Theme.display)
+                    Text("You're looking at a sample household.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            Text("Sign in with your Runway Tomorrow account and this iPhone shows your money, kept in step with the website.")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            Button("Sign in") { signingIn = true }
+                .buttonStyle(.brand)
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background {
+            HeroGlow(tint: Theme.brand)
+                .clipShape(.rect(cornerRadius: 24, style: .continuous))
+        }
+        .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(Theme.hairline.opacity(0.6), lineWidth: 1))
+    }
+
+    private var signedIn: some View {
+        HStack(spacing: 12) {
+            IconBadge(symbol: symbol, tint: tint, size: 40)
+                .symbolEffect(.pulse, isActive: cloud.status == .syncing)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(cloud.email ?? "Your account")
+                    .font(.subheadline.weight(.semibold))
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+                TimelineView(.periodic(from: .now, by: 30)) { _ in
+                    Text(statusText)
+                        .font(.footnote)
+                        .foregroundStyle(isProblem ? Theme.warn : .secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            Spacer(minLength: 8)
+            Menu {
+                Button { Task { await cloud.sync(context, force: true) } } label: { Label("Sync now", systemImage: "arrow.triangle.2.circlepath") }
+                Button(role: .destructive) { confirmingSignOut = true } label: { Label("Sign out", systemImage: "rectangle.portrait.and.arrow.right") }
+            } label: {
+                Image(systemName: "ellipsis")
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(Theme.display)
+                    .frame(width: 34, height: 34)
+                    .contentShape(.circle)
+            }
+            .menuStyle(.button)
+            .buttonStyle(.glass)
+            .buttonBorderShape(.circle)
+            .accessibilityLabel("Account options")
+        }
+        .padding(14)
+        .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+        .animation(.snappy, value: cloud.status)
+    }
+
+    private var isProblem: Bool { if case .problem = cloud.status { return true }; return false }
+
+    private var symbol: String {
+        switch cloud.status {
+        case .syncing: "arrow.triangle.2.circlepath"
+        case .problem: "exclamationmark.icloud.fill"
+        default: "checkmark.icloud.fill"
+        }
+    }
+
+    private var tint: Color { isProblem ? Theme.warn : Theme.brand }
+
+    private var statusText: String {
+        switch cloud.status {
+        case .signedOut: return "Signed out"
+        case .syncing: return "Syncing with your account…"
+        case .problem(let m): return m
+        case .synced(let at):
+            let skipped = cloud.skipped > 0 ? " · \(cloud.skipped) change\(cloud.skipped == 1 ? "" : "s") the website didn't take" : ""
+            if at == .distantPast { return "In step with the website" + skipped }
+            let ago = Date().timeIntervalSince(at)
+            return (ago < 60 ? "Synced just now" : "Synced \(at.formatted(.relative(presentation: .named)))") + skipped
+        }
+    }
+}
+
+/// Email and password, the same as on the website.
+struct SignInSheet: View {
+    @Environment(\.modelContext) private var context
+    @Environment(\.dismiss) private var dismiss
+    @State private var email = ""
+    @State private var password = ""
+    @State private var site = CloudSync.shared.site
+    @State private var working = false
+    @State private var error: String?
+    @FocusState private var focus: Field?
+
+    private enum Field { case email, password }
+
+    private var canSubmit: Bool { email.contains("@") && password.count >= 6 && !working }
+    private var siteURL: URL { URL(string: site) ?? URL(string: CloudAPI.defaultSite)! }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    VStack(alignment: .leading, spacing: 8) {
+                        IconBadge(symbol: "person.crop.circle.badge.checkmark", tint: Theme.brand, size: 52)
+                        Text("Sign in")
+                            .font(.system(size: 32, weight: .bold, design: .serif))
+                            .foregroundStyle(Theme.display)
+                        Text("Use the email and password you use on the website.")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .listRowBackground(Color.clear)
+
+                Section {
+                    TextField("Email", text: $email)
+                        .textContentType(.username)
+                        .keyboardType(.emailAddress)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        .focused($focus, equals: .email)
+                        .submitLabel(.next)
+                        .onSubmit { focus = .password }
+                    SecureField("Password", text: $password)
+                        .textContentType(.password)
+                        .focused($focus, equals: .password)
+                        .submitLabel(.go)
+                        .onSubmit { if canSubmit { submit() } }
+                } footer: {
+                    if let error {
+                        Label(error, systemImage: "exclamationmark.circle.fill")
+                            .font(.footnote)
+                            .foregroundStyle(Theme.danger)
+                            .padding(.top, 4)
+                    }
+                }
+                .listRowBackground(Theme.surface)
+
+                Section {
+                    Button(action: submit) {
+                        HStack(spacing: 8) {
+                            if working { ProgressView().tint(Theme.onBrand) }
+                            Text(working ? "Bringing in your numbers…" : "Sign in")
+                        }
+                        .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.brand)
+                    .disabled(!canSubmit)
+                } footer: {
+                    Text("The sample household on this iPhone is replaced by your own numbers. Sign out any time to see it again.")
+                        .font(.footnote)
+                        .padding(.top, 6)
+                }
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
+
+                Section {
+                    Link(destination: siteURL.appending(path: "login")) {
+                        Label("Forgot your password?", systemImage: "key")
+                    }
+                    Link(destination: siteURL.appending(path: "login")) {
+                        Label("New here? Create your account on the website", systemImage: "person.badge.plus")
+                    }
+                    DisclosureGroup("Using a test website?") {
+                        TextField("Website address", text: $site)
+                            .keyboardType(.URL)
+                            .textInputAutocapitalization(.never)
+                            .autocorrectionDisabled()
+                            .font(.footnote.monospaced())
+                    }
+                }
+                .font(.subheadline)
+                .tint(Theme.brand)
+                .listRowBackground(Theme.surface)
+            }
+            .scrollContentBackground(.hidden)
+            .background(Theme.background.ignoresSafeArea())
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } }
+            }
+            .onAppear { focus = .email }
+            .interactiveDismissDisabled(working)
+        }
+    }
+
+    private func submit() {
+        guard canSubmit else { return }
+        working = true
+        error = nil
+        focus = nil
+        Task {
+            do {
+                try await CloudSync.shared.signIn(email: email, password: password, site: site, context: context)
+                dismiss()
+            } catch {
+                self.error = (error as? LocalizedError)?.errorDescription ?? "Sign-in didn't work just now. Try again."
+            }
+            working = false
+        }
+    }
+}

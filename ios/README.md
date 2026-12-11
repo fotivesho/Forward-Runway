@@ -54,3 +54,24 @@ UPDATE_IOS_FIXTURES=1 npx vitest run src/lib/engine/ios-golden.test.ts
 ```
 
 See [PLAN.md](PLAN.md) for the architecture and build order.
+
+## Sign-in and sync
+
+Accounts → **Sign in** uses the same email and password as the website. Nothing secret is built into the app:
+it asks the website for its public Supabase address and key (`/api/mobile/config`, the same two values every
+web page already carries), then signs in with Supabase Auth and keeps the session in the iPhone's Keychain.
+
+- **What syncs:** accounts, repeating items and their one-date changes, transactions (with notes, "not counted"
+  and one-off labels), transfers, card statements, goals, forecast settings, category budgets, plans with their
+  remembered costs and matches, the wish list, and "Not today". The website's other preferences are kept as
+  they are and never changed by the phone.
+- **How:** each sync sends only what changed on the phone since the last one (compared with the rows as last
+  loaded, kept in Application Support), then loads the account and makes the phone match it. Rows the phone
+  never loaded (history older than ~2 years) are never touched, a push that would delete most of a table is
+  stopped, and the fictional sample never goes to a real account.
+- **When:** on launch, when the app comes back to the front, and a couple of seconds after any change.
+- **Signing out** forgets your numbers on the phone and brings the sample household back.
+- **Testing a preview deployment:** in the sign-in sheet, "Using a test website?" takes its address.
+
+Row mapping lives in RunwayKit (`Sync.swift`, `SyncTables.swift`, tested on Linux); the app side is in
+`RunwayTomorrow/Sync`.

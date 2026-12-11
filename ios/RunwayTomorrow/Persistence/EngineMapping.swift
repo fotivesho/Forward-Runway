@@ -31,6 +31,16 @@ enum EngineMapping {
                 autoPayStatements: settings?.autoPayStatements ?? true
             )
         )
+        // Categories you set as not counted on the website (exclude_category), as load.ts applies them.
+        let excluded = CloudSync.excludedCategories()
+        if !excluded.isEmpty {
+            input.transactions = input.transactions.map { t in
+                guard let c = t.category, excluded.contains(c) else { return t }
+                var x = t
+                x.excluded = true
+                return x
+            }
+        }
         // "Not today" on a likely trip, as the website's trip_later corrections.
         let later = TripLaterStore.load().filter { $0.value > today }
         if !later.isEmpty { input.tripLater = later }

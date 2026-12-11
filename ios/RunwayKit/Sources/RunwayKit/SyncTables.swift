@@ -27,7 +27,7 @@ public enum SyncTables {
         "day_of_month", "second_day_of_month", "weekend_adjust", "is_estimate", "active",
     ], conflict: "id")
     public static let overrides = SyncTable(name: "occurrence_overrides", columns: [
-        "id", "rule_id", "original_date", "action", "new_date", "amount_cents", "note",
+        "id", "rule_id", "original_date", "action", "new_date", "amount_cents",
     ], conflict: "id")
     public static let events = SyncTable(name: "calendar_events", columns: [
         "id", "date", "title", "location", "cancelled", "estimate_cents", "estimate_source", "estimate_confirmed", "category",
@@ -124,7 +124,7 @@ public enum SyncTables {
         [
             "id": .string(Sync.id(o.id)), "rule_id": .string(Sync.id(o.ruleId)), "original_date": .string(o.originalDate.iso),
             "action": .string(o.action.rawValue), "new_date": day(o.newDate),
-            "amount_cents": JSON(o.amountCents.flatMap { $0 > 0 ? $0 : nil }), "note": text(o.note, max: 200),
+            "amount_cents": JSON(o.amountCents.flatMap { $0 > 0 ? $0 : nil }),
         ]
     }
 

@@ -53,6 +53,7 @@ struct RunwayTomorrowApp: App {
 /// Seeds the sample household on first launch, then shows the tabs.
 struct RootView: View {
     @Environment(\.modelContext) private var context
+    @Environment(\.scenePhase) private var scenePhase
     @State private var seeded = false
     /// The open tab, kept so a screen can send you to another (e.g. "See your bills").
     @AppStorage("rt.tab") private var tab = "today"
@@ -80,6 +81,27 @@ struct RootView: View {
             SampleSeeder.seedLimitLogs(context)
             SampleSeeder.seedPlans(context)
             seeded = true
+            await CloudSync.shared.sync(context)
+        }
+        // Signed in: back in the app, catch up with the website.
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { Task { await CloudSync.shared.sync(context) } }
+        }
+        // A change on the phone goes to your account a moment later.
+        .task { await watch(ModelContext.didSave) }
+        .task { await watch(.localDataChanged) }
+    }
+
+    private func watch(_ name: Notification.Name) async {
+        var pending: Task<Void, Never>?
+        for await _ in NotificationCenter.default.notifications(named: name) {
+            guard CloudSync.shared.signedIn else { continue }
+            pending?.cancel()
+            pending = Task {
+                try? await Task.sleep(for: .seconds(2))
+                guard !Task.isCancelled else { return }
+                await CloudSync.shared.changed(context)
+            }
         }
     }
 }
