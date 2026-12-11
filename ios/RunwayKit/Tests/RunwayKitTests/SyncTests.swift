@@ -192,6 +192,17 @@ struct InputCheckTests {
         #expect(low == web.lowAhead)
         #expect(InputCheck.findings(phone: web.input, web: web, phoneDays: days, phoneLow: low).isEmpty)
 
+        let budget = try #require(web.budget)
+        let month = Budget.month(web.input, month: web.input.today, own: budget.own, plans: budget.plans, prefs: budget.prefs)
+        #expect(month == budget.month)
+        #expect(InputCheck.budgetFindings(phone: budget, web: budget, input: web.input).isEmpty)
+        var other = budget
+        other.prefs.groups["Dining"] = "savings"
+        other.month = Budget.month(web.input, month: web.input.today, own: other.own, plans: other.plans, prefs: other.prefs)
+        let found0 = InputCheck.budgetFindings(phone: other, web: budget, input: web.input)
+        #expect(found0.contains { $0.section == "Budget setup" && $0.lines.joined().contains("Dining savings → —") })
+        #expect(found0.contains { $0.section.hasPrefix("Budget this month") && $0.lines.last!.contains("difference is in what it read") })
+
         var phone = web.input
         phone.transactions[0].amountCents += 100
         phone.transactions.removeLast()

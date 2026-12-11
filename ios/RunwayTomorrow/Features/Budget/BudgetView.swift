@@ -43,7 +43,7 @@ struct BudgetView: View {
     }
 
     private var shownStart: Day { today.startOfMonth.adding(months: offset) }
-    private var month: BudgetMonth { Budget.month(input, month: shownStart, own: own, plans: monthPlans) }
+    private var month: BudgetMonth { Budget.month(input, month: shownStart, own: own, plans: monthPlans, prefs: CloudSync.budgetPrefs()) }
     /// Your plans, as Budget counts them (worked out off the main thread when your money or plans change).
     @State private var monthPlans: [Budget.MonthPlan] = []
 
@@ -947,7 +947,7 @@ private struct BudgetDrill: View {
 
     private var month: BudgetMonth {
         let own = Dictionary(budgets.map { ($0.name, $0.monthlyCents) }, uniquingKeysWith: { _, last in last })
-        return Budget.month(input, month: today.startOfMonth.adding(months: offset), own: own, plans: monthPlans)
+        return Budget.month(input, month: today.startOfMonth.adding(months: offset), own: own, plans: monthPlans, prefs: CloudSync.budgetPrefs())
     }
     @State private var monthPlans: [Budget.MonthPlan] = []
 

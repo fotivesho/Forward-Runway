@@ -14,6 +14,63 @@ public enum InputCheck {
         public var input: EngineInput
         public var days: [DayClose]
         public var lowAhead: NetWorth.Low?
+        /// This month's Budget as the Money page builds it, with the category setup and plans it read.
+        public var budget: BudgetCheck?
+    }
+
+    public struct BudgetCheck: Codable, Sendable {
+        public var own: [String: Cents]
+        public var prefs: Budget.Prefs
+        public var plans: [Budget.MonthPlan]
+        public var month: BudgetMonth
+        public init(own: [String: Cents], prefs: Budget.Prefs, plans: [Budget.MonthPlan], month: BudgetMonth) {
+            self.own = own; self.prefs = prefs; self.plans = plans; self.month = month
+        }
+    }
+
+    /// This month's Budget: what the phone read and worked out, against the website's.
+    public static func budgetFindings(phone: BudgetCheck, web: BudgetCheck, input: EngineInput) -> [Finding] {
+        let money = { (c: Cents) in Money.format(c) }
+        var out: [Finding] = []
+        var setup: [String] = []
+        let groups = Set(phone.prefs.groups.keys).union(web.prefs.groups.keys).sorted().filter { phone.prefs.groups[$0] != web.prefs.groups[$0] }
+        if !groups.isEmpty { setup.append("Groups: " + groups.prefix(8).map { "\($0) \(phone.prefs.groups[$0] ?? "—") → \(web.prefs.groups[$0] ?? "—")" }.joined(separator: ", ")) }
+        if Set(phone.prefs.named) != Set(web.prefs.named) { setup.append("Categories with a symbol: phone \(phone.prefs.named.count), website \(web.prefs.named.count)") }
+        if Set(phone.prefs.excluded) != Set(web.prefs.excluded) { setup.append("Not counted: phone \(phone.prefs.excluded.sorted()), website \(web.prefs.excluded.sorted())") }
+        if phone.prefs.monthly != web.prefs.monthly { setup.append("Month-by-month budgets: phone \(phone.prefs.monthly.count), website \(web.prefs.monthly.count)") }
+        let own = Set(phone.own.keys).union(web.own.keys).sorted().filter { phone.own[$0] != web.own[$0] }
+        if !own.isEmpty { setup.append("Your budgets: " + own.prefix(8).map { "\($0) \(phone.own[$0].map(money) ?? "—") → \(web.own[$0].map(money) ?? "—")" }.joined(separator: ", ")) }
+        if !setup.isEmpty { out.append(Finding(section: "Budget setup", lines: setup)) }
+
+        let pp = Dictionary(phone.plans.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        let wp = Dictionary(web.plans.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        var planLines: [String] = []
+        for id in Set(pp.keys).union(wp.keys).sorted() where pp[id] != wp[id] {
+            let a = pp[id], b = wp[id]
+            planLines.append("\((b ?? a)!.title): phone \(a.map { "\(money($0.cents)) \($0.category ?? "—")" } ?? "—") → website \(b.map { "\(money($0.cents)) \($0.category ?? "—")" } ?? "—")")
+        }
+        if !planLines.isEmpty { out.append(Finding(section: "Budget plans", lines: Array(planLines.prefix(8)))) }
+
+        let a = phone.month, b = web.month
+        var lines: [String] = []
+        if a.freeCents != b.freeCents { lines.append("Free: \(money(a.freeCents)) → \(money(b.freeCents))") }
+        if a.bills.cents != b.bills.cents { lines.append("Bills: \(money(a.bills.cents)) → \(money(b.bills.cents))") }
+        if a.save.cents != b.save.cents { lines.append("Savings: \(money(a.save.cents)) → \(money(b.save.cents))") }
+        if a.everyday.cents != b.everyday.cents { lines.append("Everyday: \(money(a.everyday.cents)) → \(money(b.everyday.cents))") }
+        let ac = Dictionary(a.everyday.categories.map { ($0.category, $0) }, uniquingKeysWith: { x, _ in x })
+        let bc = Dictionary(b.everyday.categories.map { ($0.category, $0) }, uniquingKeysWith: { x, _ in x })
+        let cats = Set(ac.keys).union(bc.keys).sorted().filter { ac[$0]?.budgetCents != bc[$0]?.budgetCents || ac[$0]?.spentCents != bc[$0]?.spentCents }
+        for c in cats.prefix(10) {
+            lines.append("\(c): phone \(ac[c].map { "\(money($0.budgetCents)) (spent \(money($0.spentCents)))" } ?? "—") → website \(bc[c].map { "\(money($0.budgetCents)) (spent \(money($0.spentCents)))" } ?? "—")")
+        }
+        if !lines.isEmpty {
+            let again = Budget.month(input, month: input.today, own: web.own, plans: web.plans, prefs: web.prefs)
+            lines.append(again == b
+                ? "On the website's own setup and plans the phone gets the same month, so the difference is in what it read (above)"
+                : "The phone's arithmetic on the website's setup also differs (free \(money(again.freeCents)) vs \(money(b.freeCents)))")
+            out.append(Finding(section: "Budget this month (phone → website)", lines: lines))
+        }
+        return out
     }
 
     public struct Finding: Sendable, Hashable, Identifiable {

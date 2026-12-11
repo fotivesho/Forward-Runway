@@ -521,6 +521,7 @@ describe("iOS golden fixtures", () => {
       input,
       days: forecast.days.slice(0, 31).map((d) => ({ date: d.date, closingCents: d.closingCents })),
       lowAhead: netWorth(snap, today, forecast).lowAhead,
+      budget: { own: {}, prefs: { groups: {}, named: [], excluded: [], monthly: [] }, plans: [], month: budgetMonth({ ...snap, calendarEvents: [], corrections: [], categorySettings: [] }, today, today, []) },
     })));
   });
 
@@ -551,9 +552,45 @@ describe("iOS golden fixtures", () => {
       { id: "pl-trip", title: "Ski weekend", date: "2027-01-10", cents: 80_000, category: "Travel" },
       { id: "pl-zero", title: "Team sync", date: "2026-12-09", cents: 0, category: null },
     ];
+    // With what you set up on the website: groups, month-by-month budgets, a category not counted, one with only a symbol.
+    type Prefs = { groups: Record<string, "needs" | "wants" | "savings">; named: string[]; excluded: string[]; monthly: Array<{ kind: "for" | "from"; month: string; category: string; cents: number }> };
+    const prefs: Prefs = {
+      groups: { Dining: "savings", Shopping: "needs", Groceries: "wants" },
+      named: ["Hobbies"],
+      excluded: ["Pets"],
+      monthly: [
+        { kind: "for", month: "2026-12", category: "Groceries", cents: 41_000 },
+        { kind: "from", month: "2026-11", category: "Shopping", cents: 15_000 },
+        { kind: "from", month: "2027-01", category: "Shopping", cents: 9_000 },
+        { kind: "from", month: "2027-03", category: "Dining", cents: 1_000 },
+      ],
+    };
+    const withPrefs: Array<{ today: string; month: string; own: Record<string, number>; plans?: boolean; prefs: Prefs }> = [
+      { today: "2026-12-05", month: "2026-12-01", own: {}, prefs },
+      { today: "2026-12-05", month: "2026-12-01", own: { Shopping: 30_000, Groceries: 50_000 }, prefs, plans: true },
+      { today: "2026-12-05", month: "2027-01-01", own: { Groceries: 50_000 }, prefs },
+      { today: "2026-12-20", month: "2026-11-01", own: {}, prefs },
+    ];
+    const prefCases = withPrefs.map(({ today, month, own, prefs: p, plans: withPlans }) => {
+      const demo = demoSnapshot(today, `${today}T15:00:00.000Z`);
+      const names = [...new Set([...Object.keys(own), ...Object.keys(p.groups), ...p.named])];
+      const snap: Snapshot = {
+        ...demo,
+        transactions: demo.transactions.map((t) => (t.category && p.excluded.includes(t.category) ? { ...t, excluded: true } : t)),
+        calendarEvents: [],
+        excludedCategories: p.excluded,
+        corrections: p.monthly.map((b, i) => ({ id: `b${i}`, kind: "preference" as const, matchKey: `budget_${b.kind}:${b.month}:${b.category}`, value: { cents: b.cents }, updatedAt: "" })),
+        categorySettings: names.map((name) => ({ name, group: p.groups[name] ?? ("wants" as const), monthlyBudgetCents: own[name] ?? null, icon: p.named.includes(name) ? "star" : null })),
+      };
+      const input = JSON.parse(JSON.stringify({ ...toEngineInput(snap, today), plans: undefined, everydayPay: undefined })) as EngineInput;
+      const plans = withPlans ? monthPlans : [];
+      // The phone keeps the groups of every category you set one for (the website stores "wants" when you didn't choose).
+      const groups = Object.fromEntries(names.map((n) => [n, p.groups[n] ?? "wants"]));
+      return { today, month, ownBudgets: own, plans, prefs: { ...p, groups }, input: { ...input, accounts: input.accounts.map(({ balanceUpdatedAt: _, ...a }) => a) }, expected: budgetMonth(snap, today, month, plans) };
+    });
     sync(
       "budget-month.json",
-      cases.map(({ today, month, own, trips, plans: withPlans }) => {
+      [...cases.map(({ today, month, own, trips, plans: withPlans }) => {
         const plain = demoSnapshot(today, `${today}T15:00:00.000Z`);
         const demo = trips ? withTrips(plain) : plain;
         const snap: Snapshot = {
@@ -565,7 +602,7 @@ describe("iOS golden fixtures", () => {
         const input = JSON.parse(JSON.stringify({ ...toEngineInput(snap, today), plans: undefined, everydayPay: undefined })) as EngineInput;
         const plans = withPlans ? monthPlans : [];
         return { today, month, ownBudgets: own, plans, input: { ...input, accounts: input.accounts.map(({ balanceUpdatedAt: _, ...a }) => a) }, expected: budgetMonth(snap, today, month, plans) };
-      }),
+      }), ...prefCases],
     );
   });
 

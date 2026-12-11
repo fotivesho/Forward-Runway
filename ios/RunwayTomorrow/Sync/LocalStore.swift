@@ -252,6 +252,16 @@ enum LocalStore {
         if PlanStore.load() != book { PlanStore.save(book) }
         UserDefaults.standard.set((try? JSONEncoder().encode(trips)) ?? Data(), forKey: TripLaterStore.key)
         UserDefaults.standard.set(SyncTables.excludedCategories(Array(rows(SyncTables.corrections).values)), forKey: CloudSync.excludedKey)
+        // Month-by-month budgets set on the website ("budget_for:2026-12:Dining"), newest change first, as it reads them.
+        let monthly = rows(SyncTables.corrections).values
+            .filter { $0["kind"]?.string == "preference" }
+            .sorted { ($0["updated_at"]?.string ?? "", $1["id"]?.string ?? "") > ($1["updated_at"]?.string ?? "", $0["id"]?.string ?? "") }
+            .compactMap { row -> Budget.Prefs.MonthBudget? in
+                let parts = (row["match_key"]?.string ?? "").split(separator: ":", maxSplits: 2).map(String.init)
+                guard parts.count == 3, parts[0] == "budget_for" || parts[0] == "budget_from", let cents = row["value"]?.object?["cents"]?.int else { return nil }
+                return .init(kind: parts[0] == "budget_for" ? "for" : "from", month: parts[1], category: parts[2], cents: cents)
+            }
+        UserDefaults.standard.set(try? JSONEncoder().encode(monthly), forKey: CloudSync.monthBudgetsKey)
         // Which card or account pays for everyday spending (the website's pay_everyday_with).
         let pay = rows(SyncTables.corrections).values.first { $0["kind"]?.string == "preference" && $0["match_key"]?.string == "pay_everyday_with" }
         if let with = pay?["value"]?.object?["with"]?.string {
@@ -277,6 +287,8 @@ enum LocalStore {
         UserDefaults.standard.removeObject(forKey: CloudSync.excludedKey)
         UserDefaults.standard.removeObject(forKey: CloudSync.bufferKey)
         UserDefaults.standard.removeObject(forKey: CloudSync.everydayPayKey)
+        UserDefaults.standard.removeObject(forKey: CloudSync.categoriesKey)
+        UserDefaults.standard.removeObject(forKey: CloudSync.monthBudgetsKey)
     }
 
     /// Writes only when the value differs, so a sync that changes nothing doesn't count as a change.

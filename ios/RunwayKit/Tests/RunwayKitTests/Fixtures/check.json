@@ -3907,5 +3907,212 @@
  "lowAhead": {
   "cents": 277781,
   "date": "2026-12-08"
+ },
+ "budget": {
+  "own": {},
+  "prefs": {
+   "groups": {},
+   "named": [],
+   "excluded": [],
+   "monthly": []
+  },
+  "plans": [],
+  "month": {
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "mode": "now",
+   "pace": 0.16129032258064516,
+   "income": {
+    "cents": 500000,
+    "done": 0,
+    "lines": [
+     {
+      "key": "00000000-0000-4000-a000-000000000001",
+      "ruleId": "00000000-0000-4000-a000-000000000001",
+      "label": "Paycheck",
+      "category": "Salary",
+      "cents": 500000,
+      "doneCents": 0,
+      "date": "2026-12-09",
+      "done": false
+     }
+    ]
+   },
+   "bills": {
+    "cents": 192398,
+    "done": 169000,
+    "lines": [
+     {
+      "key": "00000000-0000-4000-a000-000000000004",
+      "ruleId": "00000000-0000-4000-a000-000000000004",
+      "label": "Phone",
+      "category": "Utilities",
+      "cents": 6500,
+      "doneCents": 0,
+      "date": "2026-12-08",
+      "done": false
+     },
+     {
+      "key": "00000000-0000-4000-a000-000000000003",
+      "ruleId": "00000000-0000-4000-a000-000000000003",
+      "label": "Electric & gas",
+      "category": "Utilities",
+      "cents": 14000,
+      "doneCents": 0,
+      "date": "2026-12-18",
+      "done": false
+     },
+     {
+      "key": "00000000-0000-4000-a000-000000000005",
+      "ruleId": "00000000-0000-4000-a000-000000000005",
+      "label": "Streaming",
+      "category": "Subscriptions",
+      "cents": 1799,
+      "doneCents": 0,
+      "date": "2026-12-22",
+      "done": false
+     },
+     {
+      "key": "00000000-0000-4000-a000-000000000016",
+      "ruleId": "00000000-0000-4000-a000-000000000016",
+      "label": "Music app",
+      "category": "Subscriptions",
+      "cents": 1099,
+      "doneCents": 0,
+      "date": "2026-12-26",
+      "done": false
+     },
+     {
+      "key": "00000000-0000-4000-a000-000000000006",
+      "ruleId": "00000000-0000-4000-a000-000000000006",
+      "label": "Gym",
+      "category": "Fitness",
+      "cents": 4000,
+      "doneCents": 4000,
+      "date": null,
+      "done": true
+     },
+     {
+      "key": "00000000-0000-4000-a000-000000000002",
+      "ruleId": "00000000-0000-4000-a000-000000000002",
+      "label": "Rent",
+      "category": "Housing",
+      "cents": 165000,
+      "doneCents": 165000,
+      "date": null,
+      "done": true
+     }
+    ]
+   },
+   "save": {
+    "cents": 92000,
+    "done": 0,
+    "lines": [
+     {
+      "key": "00000000-0000-4000-a000-000000000007",
+      "ruleId": "00000000-0000-4000-a000-000000000007",
+      "label": "Car loan payment",
+      "category": "Debt",
+      "cents": 32000,
+      "doneCents": 0,
+      "date": "2026-12-12",
+      "done": false
+     },
+     {
+      "key": "00000000-0000-4000-a000-000000000008",
+      "ruleId": "00000000-0000-4000-a000-000000000008",
+      "label": "Wedding savings",
+      "category": "Savings",
+      "cents": 60000,
+      "doneCents": 0,
+      "date": "2026-12-15",
+      "done": false
+     }
+    ]
+   },
+   "everyday": {
+    "cents": 194500,
+    "spent": 10370,
+    "planned": 40000,
+    "categories": [
+     {
+      "category": "Dining",
+      "budgetCents": 74500,
+      "spentCents": 10370,
+      "planned": []
+     },
+     {
+      "category": "Shopping",
+      "budgetCents": 49000,
+      "spentCents": 0,
+      "planned": []
+     },
+     {
+      "category": "Groceries",
+      "budgetCents": 43500,
+      "spentCents": 0,
+      "planned": [
+       {
+        "key": "r-00000000-0000-4000-a000-000000000009-2026-12-28",
+        "label": "Groceries",
+        "cents": 10000,
+        "date": "2026-12-28"
+       },
+       {
+        "key": "r-00000000-0000-4000-a000-000000000009-2026-12-21",
+        "label": "Groceries",
+        "cents": 10000,
+        "date": "2026-12-21"
+       },
+       {
+        "key": "r-00000000-0000-4000-a000-000000000009-2026-12-14",
+        "label": "Groceries",
+        "cents": 10000,
+        "date": "2026-12-14"
+       },
+       {
+        "key": "r-00000000-0000-4000-a000-000000000009-2026-12-07",
+        "label": "Groceries",
+        "cents": 10000,
+        "date": "2026-12-07"
+       }
+      ]
+     },
+     {
+      "category": "Transport",
+      "budgetCents": 10500,
+      "spentCents": 0,
+      "planned": []
+     },
+     {
+      "category": "Car",
+      "budgetCents": 9500,
+      "spentCents": 0,
+      "planned": []
+     },
+     {
+      "category": "Coffee",
+      "budgetCents": 4500,
+      "spentCents": 0,
+      "planned": []
+     },
+     {
+      "category": "Personal care",
+      "budgetCents": 1500,
+      "spentCents": 0,
+      "planned": []
+     },
+     {
+      "category": "Entertainment",
+      "budgetCents": 1500,
+      "spentCents": 0,
+      "planned": []
+     }
+    ]
+   },
+   "plannedCents": 478898,
+   "goneCents": 179370,
+   "freeCents": 21102
+  }
  }
 }

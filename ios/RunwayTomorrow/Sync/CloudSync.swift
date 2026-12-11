@@ -38,6 +38,8 @@ final class CloudSync {
     nonisolated static let sourcesKey = "cloud.sources"
     nonisolated static let excludedKey = "cloud.excludedCategories"
     nonisolated static let bufferKey = "cloud.bufferPct"
+    nonisolated static let categoriesKey = "cloud.categoryPrefs"
+    nonisolated static let monthBudgetsKey = "cloud.monthBudgets"
     nonisolated static let everydayPayKey = "cloud.everydayPay"
 
     var signedIn: Bool { session != nil }
@@ -102,7 +104,7 @@ final class CloudSync {
         email = nil
         status = .signedOut
         LocalStore.wipe(context)
-        for key in [SampleSeeder.removedKey, PlanStore.sampleKey, PlanStore.sampleSomedayKey, Self.sourcesKey, Self.excludedKey, Self.bufferKey, Self.everydayPayKey, "cloud.lastSync"] {
+        for key in [SampleSeeder.removedKey, PlanStore.sampleKey, PlanStore.sampleSomedayKey, Self.sourcesKey, Self.excludedKey, Self.bufferKey, Self.everydayPayKey, Self.categoriesKey, Self.monthBudgetsKey, "cloud.lastSync"] {
             UserDefaults.standard.removeObject(forKey: key)
         }
         SampleSeeder.seedIfEmpty(context)
@@ -233,6 +235,17 @@ final class CloudSync {
             default:
                 rows = try await CloudAPI.select(config, session, table: table.name, order: "id")
             }
+            if table.name == SyncTables.budgets.name {
+                // Groups and symbols you set on the website, budget or not (the budget screen reads them).
+                var groups: [String: String] = [:]
+                var named: [String] = []
+                for r in rows {
+                    guard let name = r["name"]?.string else { continue }
+                    if let g = r["grp"]?.string, ["needs", "wants", "savings"].contains(g) { groups[name] = g }
+                    if r["icon"]?.string != nil { named.append(name) }
+                }
+                UserDefaults.standard.set(try? JSONEncoder().encode(Budget.Prefs(groups: groups, named: named)), forKey: Self.categoriesKey)
+            }
             var byKey: [String: SyncRow] = [:]
             for r in rows {
                 // A category without a budget isn't one of the phone's budgets.
@@ -258,7 +271,16 @@ final class CloudSync {
                                         overrides: all(OverrideRecord.self), transfers: all(TransferRecord.self), settings: all(SettingsRecord.self).first,
                                         plans: PlanStore.load().events)
         let forecast = ForecastEngine.build(input, horizonDays: 90)
-        return InputCheck.findings(phone: input, web: web, phoneDays: forecast.days, phoneLow: NetWorth.of(input, forecast: forecast).lowAhead)
+        var found = InputCheck.findings(phone: input, web: web, phoneDays: forecast.days, phoneLow: NetWorth.of(input, forecast: forecast).lowAhead)
+        if let theirs = web.budget {
+            let own = Dictionary(all(CategoryBudgetRecord.self).map { ($0.name, $0.monthlyCents) }, uniquingKeysWith: { _, last in last })
+            let prefs = Self.budgetPrefs()
+            let plans = PlanStore.budgetPlans(input, PlanStore.load())
+            let mine = InputCheck.BudgetCheck(own: own, prefs: prefs, plans: plans,
+                                              month: Budget.month(input, month: input.today, own: own, plans: plans, prefs: prefs))
+            found += InputCheck.budgetFindings(phone: mine, web: theirs, input: web.input)
+        }
+        return found
     }
 
     /// The current sign-in, refreshed when it's about to run out.
@@ -285,6 +307,15 @@ final class CloudSync {
     /// The website's cushion for plans not on your calendar yet (15% until it says otherwise).
     nonisolated static func bufferPct() -> Int {
         (UserDefaults.standard.object(forKey: bufferKey) as? Int) ?? 15
+    }
+
+    /// Your categories as set up on the website: groups, symbols, not counted, month-by-month budgets.
+    nonisolated static func budgetPrefs() -> Budget.Prefs {
+        let d = UserDefaults.standard
+        var p = d.data(forKey: categoriesKey).flatMap { try? JSONDecoder().decode(Budget.Prefs.self, from: $0) } ?? Budget.Prefs()
+        p.excluded = Array(excludedCategories()).sorted()
+        p.monthly = d.data(forKey: monthBudgetsKey).flatMap { try? JSONDecoder().decode([Budget.Prefs.MonthBudget].self, from: $0) } ?? []
+        return p
     }
 
     /// What pays for everyday spending, as chosen on the website ("auto" until then).

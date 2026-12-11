@@ -290,8 +290,43 @@ public enum Budget {
 
     private static func round5(_ c: Cents) -> Cents { ForecastEngine.jsRound(Double(c) / 500) * 500 }
 
+    /// What you set up for your categories on the website (category settings and preferences).
+    public struct Prefs: Codable, Sendable, Hashable {
+        /// A budget for one month ("for", month "2026-12"), or from a month on ("from").
+        public struct MonthBudget: Codable, Sendable, Hashable {
+            public var kind: String
+            public var month: String
+            public var category: String
+            public var cents: Cents
+            public init(kind: String, month: String, category: String, cents: Cents) {
+                self.kind = kind; self.month = month; self.category = category; self.cents = cents
+            }
+        }
+        /// Needs, wants or savings, where you chose one.
+        public var groups: [String: String]
+        /// Categories you gave a symbol or colour: listed even before any spending.
+        public var named: [String]
+        /// Categories you set as not counted.
+        public var excluded: [String]
+        /// Your month-by-month budgets, newest change first (as the website reads them).
+        public var monthly: [MonthBudget]
+        public init(groups: [String: String] = [:], named: [String] = [], excluded: [String] = [], monthly: [MonthBudget] = []) {
+            self.groups = groups; self.named = named; self.excluded = excluded; self.monthly = monthly
+        }
+    }
+
+    /// budget.ts ownBudget: that month's own amount, else the latest "from this month on" at or before it, else the one in Settings.
+    static func ownBudget(_ category: String, month: String, own: [String: Cents], prefs: Prefs) -> Cents? {
+        var from: (m: String, cents: Cents)?
+        for b in prefs.monthly where b.category == category {
+            if b.kind == "for" && b.month == month { return b.cents }
+            if b.kind == "from" && b.month <= month && (from == nil || b.month > from!.m) { from = (b.month, b.cents) }
+        }
+        return from?.cents ?? own[category]
+    }
+
     /// Each category's budget this month: yours if you set one, else what this month will likely cost.
-    static func categoryBudgets(_ input: EngineInput, own: [String: Cents], plans: [MonthPlan] = []) -> [CategoryBudget] {
+    static func categoryBudgets(_ input: EngineInput, own: [String: Cents], plans: [MonthPlan] = [], prefs: Prefs = Prefs()) -> [CategoryBudget] {
         let today = input.today
         let month = today.startOfMonth
         let past = [1, 2, 3].map { month.adding(months: -$0) }
@@ -366,10 +401,12 @@ public enum Budget {
         }
 
         var names: [String] = []
-        for k in usual.keys + planBy.keys + current.keys + own.keys.sorted() where !names.contains(k) { names.append(k) }
-        let cats = names.filter { !isNotSpending($0) }.map { c in
+        for k in usual.keys + planBy.keys + current.keys + (own.keys.sorted() + prefs.named) where !names.contains(k) { names.append(k) }
+        let key = String(month.iso.prefix(7))
+        let cats = names.filter { !isNotSpending($0) && !prefs.excluded.contains($0) }.map { c in
             let u = usual[c] ?? 0
-            return CategoryBudget(category: c, group: defaultGroup[c] ?? "wants", budgetCents: own[c] ?? (round5(u) + (planBy[c] ?? 0)), spentCents: current[c] ?? 0,
+            let mine = ownBudget(c, month: key, own: own, prefs: prefs)
+            return CategoryBudget(category: c, group: prefs.groups[c] ?? defaultGroup[c] ?? "wants", budgetCents: mine ?? (round5(u) + (planBy[c] ?? 0)), spentCents: current[c] ?? 0,
                                   bill: paidByBills.contains(c) || billCategories.contains(c))
         }
         return cats.stableSorted { a, b in a.budgetCents != b.budgetCents ? a.budgetCents > b.budgetCents : a.spentCents > b.spentCents }
@@ -383,7 +420,7 @@ public enum Budget {
     static let saveKinds: [RuleKind] = [.loanPayment, .savingsTransfer]
 
     /// One month of Budget. `own`: the budgets you set, by category.
-    public static func month(_ input: EngineInput, month: Day, own: [String: Cents] = [:], plans: [MonthPlan] = []) -> BudgetMonth {
+    public static func month(_ input: EngineInput, month: Day, own: [String: Cents] = [:], plans: [MonthPlan] = [], prefs: Prefs = Prefs()) -> BudgetMonth {
         let today = input.today
         let start = month.startOfMonth
         let end = start.endOfMonth
@@ -393,7 +430,7 @@ public enum Budget {
         // Another month's budget is built as of that month.
         var asOf = input
         asOf.today = mode == .now ? today : mode == .plan ? start : end
-        let cats0 = categoryBudgets(asOf, own: own, plans: plans)
+        let cats0 = categoryBudgets(asOf, own: own, plans: plans, prefs: prefs)
 
         // Calendar plans for bills or savings belong with them, not with everyday spending.
         func planIn(_ set: Set<String>) -> (FlowItem) -> Bool {

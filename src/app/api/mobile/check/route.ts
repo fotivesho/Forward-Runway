@@ -7,6 +7,9 @@ import { toEngineInput } from "@/lib/data/snapshot";
 import { buildForecast } from "@/lib/engine/forecast";
 import { netWorth } from "@/lib/view/accounts";
 import { todayInZone } from "@/lib/dates";
+import { buildDashboard } from "@/lib/view/dashboard";
+import { planCategory } from "@/lib/view/estimate";
+import { budgetMonth } from "@/lib/view/budget-month";
 
 export const dynamic = "force-dynamic";
 
@@ -33,12 +36,28 @@ export async function GET(req: Request) {
   const input = toEngineInput(snapshot, today);
   const forecast = buildForecast(input, 90);
   const worth = netWorth(snapshot, today, forecast);
+  // This month's Budget, as the Money page builds it, and the category setup it read.
+  const dash = buildDashboard(snapshot, today, 30, new Date());
+  const plans = dash.allEvents.map((v) => ({ id: v.event.id, title: v.event.title, date: v.event.date, cents: v.advice?.capCents ?? 0, category: planCategory(v) }));
+  const settings = snapshot.categorySettings ?? [];
+  const prefs = {
+    groups: Object.fromEntries(settings.map((c) => [c.name, c.group])),
+    named: settings.filter((c) => c.icon).map((c) => c.name),
+    excluded: snapshot.excludedCategories ?? [],
+    monthly: snapshot.corrections.flatMap((c) => {
+      const m = c.kind === "preference" ? c.matchKey.match(/^budget_(for|from):([^:]+):(.+)$/) : null;
+      const cents = Number((c.value as { cents?: number })?.cents);
+      return m && Number.isFinite(cents) ? [{ kind: m[1], month: m[2], category: m[3], cents }] : [];
+    }),
+  };
+  const own = Object.fromEntries(settings.filter((c) => c.monthlyBudgetCents != null).map((c) => [c.name, c.monthlyBudgetCents]));
   return NextResponse.json(
     {
       today,
       input,
       days: forecast.days.slice(0, 31).map((d) => ({ date: d.date, closingCents: d.closingCents })),
       lowAhead: worth.lowAhead,
+      budget: { own, prefs, plans, month: budgetMonth(snapshot, today, today, plans) },
     },
     { headers: { "cache-control": "no-store" } },
   );
