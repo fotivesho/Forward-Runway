@@ -25,7 +25,8 @@ final class CloudSync {
     /// Changes the website wouldn't take on the last sync (rare: a value it doesn't allow).
     private(set) var skipped = 0
 
-    @ObservationIgnored private var session: CloudSession?
+    /// Watched, so the Accounts card switches the moment you sign in or out.
+    private var session: CloudSession?
     @ObservationIgnored private var config: CloudConfig?
     @ObservationIgnored private var running = false
     @ObservationIgnored private var again = false
