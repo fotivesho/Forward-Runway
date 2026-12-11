@@ -205,6 +205,9 @@ struct HeroGlow: View {
                 .offset(x: 50, y: -60)
         }
         .animation(.smooth, value: tint)
+        // Only decoration: the glow spills past its card (clipping hides it, not its touch area),
+        // so it must never take taps meant for what sits above it, like Budget's month arrows.
+        .allowsHitTesting(false)
     }
 }
 
