@@ -114,7 +114,8 @@ nonisolated enum CloudAPI {
             let data = try await send(req)
             let rows = (try? JSONDecoder().decode([SyncRow].self, from: data)) ?? []
             all += rows
-            if rows.count < page || all.count >= 20_000 { return all }
+            // Stop on an empty page (not a short one: a database set to hand out fewer rows would end early).
+            if rows.isEmpty || all.count >= 20_000 { return all }
         }
     }
 

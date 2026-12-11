@@ -33,6 +33,23 @@ export function oneOffLabels(list: Array<{ kind: string; matchKey: string; value
 
 export class LoadError extends Error {}
 
+/** The database hands out at most 1,000 rows per request: read page by page, up to `cap` rows. */
+const PAGE = 1000;
+type Page = PromiseLike<{ data: unknown[] | null; error: { message: string } | null }>;
+export async function paged(page: (from: number, to: number) => Page, cap = 50_000): Promise<{ data: Record<string, unknown>[]; error: { message: string } | null }> {
+  const out: Record<string, unknown>[] = [];
+  while (out.length < cap) {
+    const want = Math.min(PAGE, cap - out.length);
+    const { data, error } = await page(out.length, out.length + want - 1);
+    if (error) return { data: out, error };
+    const rows = (data ?? []) as Record<string, unknown>[];
+    out.push(...rows);
+    // Stop on an empty page (not a short one: a database set to hand out fewer rows would end early).
+    if (rows.length === 0) break;
+  }
+  return { data: out, error: null };
+}
+
 /**
  * Load the signed-in user's whole snapshot. Every query runs under RLS with
  * the user's session, so it can only ever return their own rows.
@@ -50,15 +67,15 @@ export async function loadSnapshot(supabase: SupabaseClient, userId?: string): P
       from("forecast_settings").select("*").maybeSingle(),
       from("accounts").select("*").order("sort_order").order("created_at"),
       from("recurring_rules").select("*").order("created_at"),
-      from("occurrence_overrides").select("*"),
-      from("transactions").select("*").gte("date", historyFrom).order("date", { ascending: false }).limit(5000),
-      from("transfers").select("*").gte("date", historyFrom).order("date", { ascending: false }).limit(2000),
+      paged((a, b) => from("occurrence_overrides").select("*").order("id").range(a, b)),
+      paged((a, b) => from("transactions").select("*").gte("date", historyFrom).order("date", { ascending: false }).order("id").range(a, b), 20_000),
+      paged((a, b) => from("transfers").select("*").gte("date", historyFrom).order("date", { ascending: false }).order("id").range(a, b), 2000),
       from("card_statements").select("*").order("closing_date", { ascending: false }).limit(500),
       from("savings_goals").select("*").order("created_at"),
       // ics_url is read only to derive a host hint; the full address never leaves the server.
       from("calendar_sources").select("id,name,kind,enabled,last_status,last_synced_at,last_attempt_at,last_error,event_count,ics_url").order("created_at"),
-      from("calendar_events").select("*").gte("date", historyFrom).order("date").limit(5000),
-      from("corrections").select("*").order("updated_at", { ascending: false }),
+      paged((a, b) => from("calendar_events").select("*").gte("date", historyFrom).order("date").order("id").range(a, b), 5000),
+      paged((a, b) => from("corrections").select("*").order("updated_at", { ascending: false }).order("id").range(a, b)),
       from("decisions").select("*").order("created_at", { ascending: false }).limit(200),
       from("scenarios").select("*").order("created_at"),
     ]);

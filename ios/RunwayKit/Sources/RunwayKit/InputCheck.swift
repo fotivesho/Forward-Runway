@@ -23,7 +23,7 @@ public enum InputCheck {
     }
 
     /// Fields that are bookkeeping only, or that the website keeps and the engine never reads.
-    static let ignored: Set<String> = ["balanceUpdatedAt"]
+    static let ignored: Set<String> = ["balanceUpdatedAt", "externalId"]
     /// Fields whose missing value means true on both sides.
     static let trueByDefault: Set<String> = ["flexible", "active", "payInFull", "protected", "autoPayStatements"]
 
