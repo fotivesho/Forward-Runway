@@ -33,6 +33,8 @@ struct RuleEditor: View {
         var kind: RuleKind
         var accountId: String
         var next: Day
+        var frequency: Frequency = .monthly
+        var varies = false
     }
 
     init(rule: RuleRecord?, prefill: Prefill? = nil) {
@@ -44,13 +46,13 @@ struct RuleEditor: View {
         _amount = State(initialValue: Decimal(cents: rule?.amountCents ?? prefill?.amountCents ?? 0))
         _name = State(initialValue: rule?.name ?? prefill?.name ?? "")
         _kind = State(initialValue: kind)
-        _frequency = State(initialValue: rule.flatMap { Frequency(rawValue: $0.frequencyRaw) } ?? .monthly)
+        _frequency = State(initialValue: rule.flatMap { Frequency(rawValue: $0.frequencyRaw) } ?? prefill?.frequency ?? .monthly)
         _nextDate = State(initialValue: next.date())
         _firstDay = State(initialValue: rule?.dayOfMonth ?? prefill?.next.dayOfMonth ?? 1)
         _secondDay = State(initialValue: rule?.secondDayOfMonth ?? 15)
         _accountId = State(initialValue: rule?.accountId ?? prefill?.accountId ?? "")
         _toAccountId = State(initialValue: rule?.toAccountId ?? "")
-        _varies = State(initialValue: rule?.isEstimate ?? false)
+        _varies = State(initialValue: rule?.isEstimate ?? prefill?.varies ?? false)
         _paused = State(initialValue: !(rule?.active ?? true))
     }
 

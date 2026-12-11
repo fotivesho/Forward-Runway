@@ -54,3 +54,26 @@ struct HistoryTests {
         }
     }
 }
+
+/// Does a transaction repeat (src/lib/view/repeats.ts), against results written by the web.
+struct RepeatsTests {
+    struct Case: Decodable {
+        struct One: Decodable { let txnId: String; let repeats: Repeats }
+        let today: Day
+        let transactions: [OneTimeTransaction]
+        let rules: [RecurringRule]
+        let expected: [One]
+    }
+
+    @Test("Every transaction gets the same repeats answer as the website")
+    func repeats() throws {
+        let cases = try Fixtures.load([Case].self, "repeats")
+        #expect(cases.count == 3)
+        for c in cases {
+            for e in c.expected {
+                let txn = try #require(c.transactions.first { $0.id == e.txnId })
+                #expect(Repeats.of(txn, in: c.transactions, rules: c.rules, today: c.today) == e.repeats, "\(c.today.iso) \(txn.description)")
+            }
+        }
+    }
+}

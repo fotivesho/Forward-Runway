@@ -23,6 +23,7 @@ struct TransactionDetail: View {
     @State private var editing = false
     @State private var repeating = false
     @State private var showRule: RuleRecord?
+    @State private var offer: Repeats.Offer?
 
     private var txn: OneTimeTransaction? { EngineMapping.transaction(record) }
     private var txns: [OneTimeTransaction] { all.compactMap(EngineMapping.transaction) }
@@ -36,15 +37,15 @@ struct TransactionDetail: View {
         all.filter { $0.directionRaw == record.directionRaw && History.sameThing($0.title, record.title) }
     }
 
-    /// The active repeating item this charge belongs to, if any.
-    private var rule: RuleRecord? {
-        guard let txn else { return nil }
-        return rules.first { r in r.active && EngineMapping.rule(r).map { Budget.looksLike($0, txn) } == true }
+    /// Does it repeat? The repeating item it belongs to (from any account that paid it), a suggestion, or a way to make it repeating.
+    private var repeats: Repeats {
+        guard let txn else { return .none }
+        return Repeats.of(txn, in: txns, rules: rules.compactMap(EngineMapping.rule), today: today)
     }
 
-    /// Frequent day-to-day things are already predicted from your habits; anything else can repeat.
-    private var canRepeat: Bool {
-        rule == nil && record.category != "Card payment" && !(record.flexible != false && history?.unit == .month)
+    private var rule: RuleRecord? {
+        if case let .linked(id) = repeats { return rules.first { $0.id == id } }
+        return nil
     }
 
     private func accountName(_ id: String) -> String { accounts.first { $0.id == id }?.name ?? "" }
@@ -54,6 +55,7 @@ struct TransactionDetail: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
                     header
+                    repeatsCard
                     if let h = history {
                         insights(h)
                     } else {
@@ -117,14 +119,7 @@ struct TransactionDetail: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
-            HStack(spacing: 8) {
-                categoryMenu
-                if let rule {
-                    pill("Repeating", symbol: "repeat", on: true) { showRule = rule }
-                } else if canRepeat {
-                    pill(history?.everyDays != nil ? "Repeats?" : "Make repeating", symbol: "repeat", on: false) { repeating = true }
-                }
-            }
+            categoryMenu
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 24)
@@ -134,14 +129,53 @@ struct TransactionDetail: View {
         }
     }
 
-    private func pill(_ text: String, symbol: String, on: Bool, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Label(text, systemImage: symbol)
-                .font(.subheadline.weight(.semibold))
-                .padding(.horizontal, 14)
-                .padding(.vertical, 8)
-                .background(on ? AnyShapeStyle(Theme.brand.opacity(0.18)) : AnyShapeStyle(Theme.surface), in: .capsule)
-                .foregroundStyle(on ? Theme.brand : Theme.display)
+    // MARK: Repeats
+
+    /// The same card on every transaction: already repeating, looks like it repeats, or make it repeating.
+    @ViewBuilder private var repeatsCard: some View {
+        switch repeats {
+        case .none:
+            EmptyView()
+        case .linked:
+            if let rule {
+                repeatRow(symbol: "repeat", title: "Repeating · \(rule.name)",
+                          detail: RuleFrequencyText.describe(rule), action: "Edit", strong: true) { showRule = rule }
+            }
+        case let .suggest(o):
+            repeatRow(symbol: "sparkles", title: "Looks like it repeats",
+                      detail: "\(o.often ?? "Regular"), \(o.count) times so far. \(o.varies ? "~" : "")\(Format.exact(o.cents)) · next \(Format.shortDate(o.next)) · \(accountName(o.accountId))",
+                      action: "Add", strong: true) { offer = o; repeating = true }
+        case let .manual(o):
+            repeatRow(symbol: "repeat", title: "Make it repeating", detail: "Count it ahead, like a bill or subscription.",
+                      action: "Set up", strong: false) { offer = o; repeating = true }
+        }
+    }
+
+    private func repeatRow(symbol: String, title: String, detail: String, action: String, strong: Bool, tap: @escaping () -> Void) -> some View {
+        Button(action: tap) {
+            HStack(spacing: 12) {
+                Image(systemName: symbol)
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(strong ? Theme.brand : .secondary)
+                    .frame(width: 36, height: 36)
+                    .background((strong ? Theme.brand.opacity(0.15) : Theme.surface), in: .circle)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.display)
+                    Text(detail).font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 8)
+                Text(action)
+                    .font(.footnote.weight(.semibold))
+                    .padding(.horizontal, 12).padding(.vertical, 6)
+                    .background(strong ? AnyShapeStyle(Theme.brand) : AnyShapeStyle(Theme.surface), in: .capsule)
+                    .foregroundStyle(strong ? Color.white : Theme.brand)
+            }
+            .padding(14)
+            .background(strong ? AnyShapeStyle(Theme.brand.opacity(0.07)) : AnyShapeStyle(Theme.surface), in: .rect(cornerRadius: 20, style: .continuous))
+            .overlay {
+                RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    .strokeBorder(strong ? Theme.brand.opacity(0.3) : Color.secondary.opacity(0.25), style: StrokeStyle(lineWidth: 1, dash: strong ? [] : [5, 4]))
+            }
         }
         .buttonStyle(.plain)
     }
@@ -412,15 +446,15 @@ struct TransactionDetail: View {
     // MARK: Make repeating
 
     private var prefill: RuleEditor.Prefill {
+        let o = offer
         let kind: RuleKind = isIn ? .income
             : record.category == "Subscriptions" ? .subscription
             : record.category == "Debt" ? .loanPayment
             : record.category == "Savings" ? .savingsTransfer : .bill
-        let last = Day(iso: record.dateISO) ?? today
-        var next = history?.nextDate ?? last.adding(months: 1)
-        while next <= today { next = next.adding(months: 1) }
-        return RuleEditor.Prefill(name: record.title, amountCents: history?.usualCents ?? record.amountCents, kind: kind,
-                                  accountId: record.accountId, next: next)
+        let freq: Frequency = switch o?.frequency ?? .monthly { case .weekly: .weekly; case .biweekly: .biweekly; case .monthly: .monthly }
+        return RuleEditor.Prefill(name: record.title, amountCents: o?.cents ?? record.amountCents, kind: kind,
+                                  accountId: o?.accountId ?? record.accountId, next: o?.next ?? today.adding(months: 1),
+                                  frequency: freq, varies: o?.varies ?? false)
     }
 }
 

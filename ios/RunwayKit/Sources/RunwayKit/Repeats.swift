@@ -1,0 +1,98 @@
+import Foundation
+
+// Port of src/lib/view/repeats.ts: does this transaction repeat? One answer for every transaction screen.
+
+public enum Repeats: Codable, Sendable, Hashable {
+    public enum Frequency: String, Codable, Sendable, CaseIterable { case weekly, biweekly, monthly }
+
+    public struct Offer: Codable, Sendable, Hashable {
+        public var frequency: Frequency
+        public var cents: Cents
+        public var varies: Bool
+        public var next: Day
+        public var accountId: String
+        public var count: Int
+        public var often: String?
+    }
+
+    /// Card payments and moves between your accounts.
+    case none
+    /// It belongs to one of your repeating items.
+    case linked(ruleId: String)
+    /// Its history comes regularly: offer to add it, prefilled.
+    case suggest(Offer)
+    /// No clear pattern yet, but it can still be made repeating.
+    case manual(Offer)
+
+    /// repeats.ts ruleFor: same name (from any account) at about this amount, or the bank's usual match.
+    public static func rule(for txn: OneTimeTransaction, in rules: [RecurringRule], aliases: [String: String] = [:]) -> RecurringRule? {
+        let live = rules.filter { $0.active != false && $0.toAccountId == nil && txn.direction == ($0.kind == .income ? .inflow : .outflow) }
+        if let exact = live.first(where: { Budget.looksLike($0, txn) }) { return exact }
+        let key = Series.merchant(txn.description, aliases: aliases)
+        let named = live.filter { r in
+            let ratio = Double(txn.amountCents) / Double(max(1, r.amountCents))
+            return Series.merchant(r.name, aliases: aliases) == key && ratio >= 0.7 && ratio <= 1.4
+        }
+        return named.min { a, b in
+            let da = abs(a.amountCents - txn.amountCents), db = abs(b.amountCents - txn.amountCents)
+            return da != db ? da < db : a.id < b.id
+        }
+    }
+
+    static let never: Set<String> = ["Card payment", "Transfer"]
+
+    /// repeats.ts repeatsOf.
+    public static func of(_ txn: OneTimeTransaction, in txns: [OneTimeTransaction], rules: [RecurringRule], today: Day, aliases: [String: String] = [:]) -> Repeats {
+        if let c = txn.category, never.contains(c) { return .none }
+        if let r = rule(for: txn, in: rules, aliases: aliases) { return .linked(ruleId: r.id) }
+        let h = History.of(txn, in: txns, today: today, aliases: aliases)
+        let latest = Series.of(txn, in: txns, today: today, aliases: aliases).last ?? txn
+        func varies(_ cents: Cents) -> Bool { (h?.items ?? []).contains { Double(abs($0.cents - cents)) > Double(cents) * 0.1 } }
+        if let h, h.unit == .charge, let every = h.everyDays, every >= 6, let next = h.nextDate {
+            let f: Frequency = every <= 10 ? .weekly : every <= 20 ? .biweekly : .monthly
+            return .suggest(Offer(frequency: f, cents: h.usualCents, varies: varies(h.usualCents), next: next, accountId: latest.accountId, count: h.count, often: h.often))
+        }
+        let cents = h?.usualCents ?? txn.amountCents
+        var next = latest.date.adding(months: 1)
+        while next <= today { next = next.adding(months: 1) }
+        return .manual(Offer(frequency: .monthly, cents: cents, varies: varies(cents), next: next, accountId: latest.accountId, count: h?.count ?? 1, often: nil))
+    }
+
+    /// repeats.ts nextFor: the next date for a frequency, from the last charge, kept after today.
+    public static func next(_ f: Frequency, last: Day, today: Day) -> Day {
+        func step(_ d: Day) -> Day { f == .monthly ? d.adding(months: 1) : d.adding(days: f == .weekly ? 7 : 14) }
+        var d = step(last)
+        while d <= today { d = step(d) }
+        return d
+    }
+
+    // The web's JSON shape: { kind, ...fields }.
+    enum CodingKeys: String, CodingKey { case kind, ruleId, frequency, cents, varies, next, accountId, count, often }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        switch try c.decode(String.self, forKey: .kind) {
+        case "none": self = .none
+        case "linked": self = .linked(ruleId: try c.decode(String.self, forKey: .ruleId))
+        case let k:
+            let o = Offer(frequency: try c.decode(Frequency.self, forKey: .frequency), cents: try c.decode(Cents.self, forKey: .cents),
+                          varies: try c.decode(Bool.self, forKey: .varies), next: try c.decode(Day.self, forKey: .next),
+                          accountId: try c.decode(String.self, forKey: .accountId), count: try c.decode(Int.self, forKey: .count),
+                          often: try c.decodeIfPresent(String.self, forKey: .often))
+            self = k == "suggest" ? .suggest(o) : .manual(o)
+        }
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        switch self {
+        case .none: try c.encode("none", forKey: .kind)
+        case let .linked(id): try c.encode("linked", forKey: .kind); try c.encode(id, forKey: .ruleId)
+        case let .suggest(o), let .manual(o):
+            if case .suggest = self { try c.encode("suggest", forKey: .kind) } else { try c.encode("manual", forKey: .kind) }
+            try c.encode(o.frequency, forKey: .frequency); try c.encode(o.cents, forKey: .cents); try c.encode(o.varies, forKey: .varies)
+            try c.encode(o.next, forKey: .next); try c.encode(o.accountId, forKey: .accountId); try c.encode(o.count, forKey: .count)
+            try c.encodeIfPresent(o.often, forKey: .often)
+        }
+    }
+}

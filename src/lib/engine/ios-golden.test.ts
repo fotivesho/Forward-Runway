@@ -8,6 +8,8 @@
  *   UPDATE_IOS_FIXTURES=1 npx vitest run src/lib/engine/ios-golden.test.ts   # rewrite them
  *   npx vitest run src/lib/engine/ios-golden.test.ts                         # fail if they drift
  */
+import { repeatsOf } from "@/lib/view/repeats";
+import type { RecurringRule } from "@/lib/engine";
 import { describe, expect, test } from "vitest";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -984,6 +986,38 @@ describe("iOS golden fixtures", () => {
       }),
     });
     sync("txn-history.json", { cases, often: [1, 2, 3.5, 5, 7, 9, 14, 20, 30, 45, 90, 365, 500].map((d) => ({ days: d, expected: howOften(d) })) });
+  });
+
+  test("repeats", () => {
+    // Every transaction pop-up: the repeating item it belongs to, a suggestion, a way to make it repeating, or nothing.
+    const mk = (id: string, date: string, cents: number, description: string, accountId: string, category = "Subscriptions") =>
+      ({ id, date, amountCents: cents, direction: "out" as const, accountId, description, category, status: "posted" as const });
+    const ms = ["2026-07", "2026-08", "2026-09", "2026-10", "2026-11"];
+    const series = [
+      ...ms.flatMap((m, i) => [mk(`yt${i}`, `${m}-28`, 8_299, "YouTube", "acct-card"), mk(`yp${i}`, `${m}-03`, 1_099, "YOUTUBE PREMIUM*", "acct-card")]),
+      ...ms.map((m, i) => mk(`pse${i}`, `${m}-20`, [9_000, 14_500, 12_000, 8_800, 16_000][i]!, "PSE&G", "acct-checking", "Utilities")),
+      mk("ed1", "2026-09-29", 16_310, "Department Education", "acct-td"), mk("ed2", "2026-10-29", 16_310, "DEPARTMENT EDUCATION", "acct-td"), mk("ed3", "2026-12-01", 16_310, "Department Education", "acct-checking"),
+      ...[300, 450, 2_000, 700, 5_500, 900].map((c, i) => mk(`amz${i}`, `2026-${["09", "09", "10", "10", "11", "11"][i]}-${10 + i}`, c, "AMAZON MKTPLACE", "acct-card", "Shopping")),
+      ...[1, 2, 3].map((i) => mk(`gym${i}`, `2026-1${i - 1}-0${i + 2}`, 4_000, "Gym", "acct-checking", "Health")),
+      mk("pay1", "2026-12-02", 50_000, "AMEX EPAYMENT", "acct-checking", "Card payment"),
+      mk("one1", "2026-12-04", 12_500, "Couch", "acct-card", "Home"),
+    ] as OneTimeTransaction[];
+    const rule = (id: string, name: string, cents: number, accountId: string) =>
+      ({ id, name, kind: "bill", amountCents: cents, accountId, active: true, category: null, schedule: { frequency: "monthly", startDate: "2026-01-01", dayOfMonth: 1 } }) as unknown as RecurringRule;
+    const extra = [rule("r-ed", "U.S. Department of Education", 16_310, "acct-checking"), rule("r-ytp", "YouTube Premium", 1_099, "acct-card")];
+    const cases = [
+      ...["2026-12-05", "2027-02-26"].map((today) => {
+        const snap = demoSnapshot(today, `${today}T15:00:00.000Z`);
+        return { today, transactions: snap.transactions.map(({ monthEstimateCents: _, ...t }) => t), rules: snap.rules };
+      }),
+      { today: "2026-12-11", transactions: series, rules: extra },
+    ].map(({ today, transactions, rules }) => ({
+      today,
+      transactions: JSON.parse(JSON.stringify(transactions)),
+      rules: JSON.parse(JSON.stringify(rules)),
+      expected: transactions.filter((t) => t.status === "posted").map((t) => ({ txnId: t.id, repeats: repeatsOf(t as OneTimeTransaction, transactions as OneTimeTransaction[], rules, today) })),
+    }));
+    sync("repeats.json", cases);
   });
 
   test("rule history", () => {

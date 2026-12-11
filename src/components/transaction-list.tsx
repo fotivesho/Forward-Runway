@@ -4,7 +4,6 @@ import { createContext, useContext, useEffect, useRef, useState, useTransition }
 import { CategoryMenu } from "./category-menu";
 import { Check, Pencil, Repeat, Search, Lightbulb } from "lucide-react";
 import { NewCategoryButton } from "./new-category";
-import { looksLike } from "@/lib/data/match";
 import { bulkTransactions, deleteRule, deleteTransaction, excludeTransaction, markOneOff, saveMonthEstimate, saveRule, saveTxnNote, setTransactionCategory, updateTransactionQuick } from "@/app/app/actions";
 import { usePathname, useRouter } from "next/navigation";
 import { addDays, addMonths, dayOfWeek, formatLong, formatShort, type ISODate } from "@/lib/dates";
@@ -20,6 +19,7 @@ import { Money } from "./privacy";
 import { Badge, Disclosure, EmptyState } from "./ui";
 import { HistoryChart } from "./history-chart";
 import { Info } from "./info";
+import { nextFor, repeatsOf, ruleFor, type RepeatFrequency, type Repeats } from "@/lib/view/repeats";
 import { inPeriod, itemStats, PERIOD_LABEL, sameThing, txnHistory, type HistoryView, type StatPeriod } from "@/lib/view/history";
 import { APP_NAME } from "@/lib/brand";
 import { Glyph } from "@/components/icon";
@@ -76,8 +76,7 @@ export function TransactionList({
   // Show the latest days first; older ones a tap away.
   const [days, setDays] = useState(10);
   const name = (id: string) => accounts.find((a) => a.id === id)?.name ?? "Deleted account";
-  const live = rules.filter((r) => r.active !== false);
-  const repeats = (t: OneTimeTransaction) => live.some((r) => looksLike(r, t));
+  const repeats = (t: OneTimeTransaction) => !!ruleFor(t, rules);
   const onCard = (id: string) => accounts.find((a) => a.id === id)?.kind === "credit_card";
 
   const query = q.trim().toLowerCase();
@@ -366,29 +365,12 @@ export function TransactionList({
 /** Inside a transaction: two quick pills (category, repeats), what it's been over time, then the edit form folded away. */
 function TxnBody({ txn, txns, today, categories, rules, accountName, onRepeat, children }: { txn: OneTimeTransaction; txns: OneTimeTransaction[]; today: ISODate; categories: string[]; rules: RecurringRule[]; accountName: (id: string) => string; onRepeat: () => void; children?: React.ReactNode }) {
   const h = txnHistory(txn, txns, today);
-  const [panel, setPanel] = useState<"repeat" | null>(null);
-  const toggle = (p: "repeat") => setPanel((x) => (x === p ? null : p));
   const { cat, set, pickOpen, setPickOpen } = useContext(CatCtx);
-  const repeating = rules.find((r) => r.active !== false && looksLike(r, txn));
-  // Frequent day-to-day things (lunch, coffee) are predicted from your habits already. Anything else can
-  // repeat: bills, loans, subscriptions, savings moves, even ones that came twice in a month.
-  const canRepeat = !repeating && txn.category !== "Card payment" && !(txn.flexible !== false && h?.unit === "month");
   return (
     <div className="space-y-4">
       <CatAsk txn={txn} />
       {pickOpen && <CategoryMenu hidePill open onOpenChange={setPickOpen} value={cat ?? txn.category ?? null} direction={txn.direction} yours={categories} onPick={set} />}
-      {(repeating || canRepeat) && <div className="flex flex-wrap gap-2">
-        {repeating ? (
-          <button type="button" onClick={() => toggle("repeat")} aria-expanded={panel === "repeat"} className={pill(panel === "repeat")}>
-            <Repeat size={14} strokeWidth={2.4} className="text-brand" aria-hidden /> Repeating
-          </button>
-        ) : canRepeat ? (
-          <button type="button" onClick={() => toggle("repeat")} aria-expanded={panel === "repeat"} className={pill(panel === "repeat")}>
-            <Repeat size={14} strokeWidth={2.4} aria-hidden /> {h?.everyDays ? "Repeats?" : "Make repeating"}
-          </button>
-        ) : null}
-      </div>}
-      {panel === "repeat" && (repeating ? <RepeatingInfo rule={repeating} today={today} /> : <QuickRepeat txn={txn} h={h} today={today} accountName={accountName} onMore={onRepeat} />)}
+      <RepeatsCard txn={txn} txns={txns} rules={rules} h={h} today={today} accountName={accountName} onMore={onRepeat} />
       {h ? <Insights txn={txn} h={h} today={today} accountName={accountName} /> : <FirstTime txn={txn} txns={txns} today={today} />}
       <TxnNote key={txn.id} txn={txn} />
       {children && <Disclosure summary="Amount or date">{children}</Disclosure>}
@@ -552,8 +534,6 @@ function DrillCats({ txn, yours }: { txn: OneTimeTransaction; yours: string[] })
   );
 }
 
-const pill = (on: boolean) =>
-  `inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 text-sm font-semibold transition ${on ? "border-brand bg-brand/10 text-ink" : "border-line text-ink hover:border-brand/60"}`;
 
 /** The category, live: the pill shows what it is now (changed here or in the picker). */
 const CatCtx = createContext<{
@@ -567,9 +547,10 @@ const CatCtx = createContext<{
 function RepeatingInfo({ rule, today }: { rule: RecurringRule; today: ISODate }) {
   const next = nextOccurrence(rule, [], today);
   return (
-    <div className="fade-up flex items-center justify-between gap-3 rounded-2xl border border-line bg-surface-2/50 px-3 py-2.5">
-      <span className="min-w-0 text-sm text-muted">
-        <span className="block font-semibold text-ink">{rule.name}</span>
+    <div className="fade-up flex items-center gap-3 rounded-2xl border border-line bg-surface-2/50 px-3 py-2.5">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand/15 text-brand"><Repeat size={15} strokeWidth={2.4} aria-hidden /></span>
+      <span className="min-w-0 flex-1 text-sm text-muted">
+        <span className="block font-semibold text-ink">Repeating · {rule.name}</span>
         {describeSchedule(rule.schedule)}{next ? ` · next ${formatShort(next.date)}` : ""}
       </span>
       <QuickAction action={deleteRule} fields={{ id: rule.id }} variant="secondary" confirm={`Stop “${rule.name}” repeating? It won't be counted ahead anymore. Past transactions stay.`}>
@@ -579,40 +560,68 @@ function RepeatingInfo({ rule, today }: { rule: RecurringRule; today: ISODate })
   );
 }
 
+/**
+ * Every pop-up's one answer to "does it repeat?": the repeating item it belongs to, a prefilled
+ * suggestion when its history comes regularly, or a way to make it repeating. Card payments and
+ * moves between your accounts don't show it.
+ */
+function RepeatsCard({ txn, txns, rules, h, today, accountName, onMore }: { txn: OneTimeTransaction; txns: OneTimeTransaction[]; rules: RecurringRule[]; h: HistoryView | null; today: ISODate; accountName: (id: string) => string; onMore: () => void }) {
+  const r = repeatsOf(txn, txns, rules, today);
+  const [open, setOpen] = useState(false);
+  if (r.kind === "none") return null;
+  if (r.kind === "linked") {
+    const rule = rules.find((x) => x.id === r.ruleId);
+    return rule ? <RepeatingInfo rule={rule} today={today} /> : null;
+  }
+  if (r.kind === "manual" && !open) {
+    return (
+      <button type="button" onClick={() => setOpen(true)} className="flex w-full items-center gap-3 rounded-2xl border border-dashed border-line px-3 py-2.5 text-left transition hover:bg-surface-2/50">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-2 text-muted"><Repeat size={15} strokeWidth={2.4} aria-hidden /></span>
+        <span className="min-w-0 text-sm">
+          <span className="block font-semibold text-ink">Make it repeating</span>
+          <span className="text-muted">Count it ahead, like a bill or subscription.</span>
+        </span>
+      </button>
+    );
+  }
+  return <QuickRepeat txn={txn} r={r} last={h?.items?.at(-1)?.date ?? txn.date} today={today} accountName={accountName} onMore={onMore} />;
+}
+
 /** Make it repeating in one tap: how often (guessed from its history), then add. More options opens the full form. */
-function QuickRepeat({ txn, h, today, accountName, onMore }: { txn: OneTimeTransaction; h: HistoryView | null; today: ISODate; accountName: (id: string) => string; onMore: () => void }) {
-  const guess: "weekly" | "biweekly" | "monthly" = h?.everyDays ? (h.everyDays <= 10 ? "weekly" : h.everyDays <= 20 ? "biweekly" : "monthly") : "monthly";
-  const [freq, setFreq] = useState(guess);
-  const amount = h?.usualCents ?? txn.amountCents;
-  const varies = !!h?.items && h.items.some((i) => Math.abs(i.cents - amount) > amount * 0.1);
-  const last = h?.items?.at(-1)?.date ?? txn.date;
-  let next = freq === "monthly" ? addMonths(last, 1) : addDays(last, freq === "weekly" ? 7 : 14);
-  while (next <= today) next = freq === "monthly" ? addMonths(next, 1) : addDays(next, freq === "weekly" ? 7 : 14);
+function QuickRepeat({ txn, r, last, today, accountName, onMore }: { txn: OneTimeTransaction; r: Extract<Repeats, { kind: "suggest" | "manual" }>; last: ISODate; today: ISODate; accountName: (id: string) => string; onMore: () => void }) {
+  const [freq, setFreq] = useState<RepeatFrequency>(r.frequency);
+  const amount = r.cents;
+  const next = freq === r.frequency ? r.next : nextFor(freq, last, today);
   const income = txn.direction === "in";
   const kind = income ? "income" : txn.category === "Subscriptions" || (amount < 5_000 && freq === "monthly") ? "subscription" : "bill";
+  const suggest = r.kind === "suggest";
   return (
-    <div className="fade-up rounded-2xl border border-line bg-surface-2/50 p-3">
-      <div className="flex gap-1.5" role="radiogroup" aria-label="How often">
+    <div className={`fade-up rounded-2xl border p-3 ${suggest ? "border-brand/40 bg-brand/[0.06]" : "border-line bg-surface-2/50"}`}>
+      <div className="flex items-start gap-3">
+        <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${suggest ? "bg-brand/15 text-brand" : "bg-surface-2 text-muted"}`}><Repeat size={15} strokeWidth={2.4} aria-hidden /></span>
+        <p className="min-w-0 text-sm text-muted">
+          <span className="block font-semibold text-ink">{suggest ? "Looks like it repeats" : "Make it repeating"}</span>
+          {suggest ? `${r.often ?? "Regular"}, ${r.count} times so far. ` : ""}<span className="font-semibold text-ink">{r.varies ? "~" : ""}<Money cents={amount} /></span> · next {formatShort(next)} · {accountName(r.accountId)}
+        </p>
+      </div>
+      <div className="mt-2.5 flex gap-1.5" role="radiogroup" aria-label="How often">
         {(["weekly", "biweekly", "monthly"] as const).map((f) => (
           <button key={f} type="button" role="radio" aria-checked={freq === f} onClick={() => setFreq(f)} className={chip(freq === f)}>
             {f === "weekly" ? "Weekly" : f === "biweekly" ? "Every 2 weeks" : "Monthly"}
           </button>
         ))}
       </div>
-      <p className="mt-2 text-sm text-muted">
-        <span className="font-semibold text-ink">{varies ? "~" : ""}<Money cents={amount} /></span> · next {formatShort(next)} · {accountName(txn.accountId)}
-      </p>
-      <ActionForm action={saveRule} demoPreview className="mt-2 flex flex-wrap items-center gap-3" aria-label="Add as repeating">
+      <ActionForm action={saveRule} demoPreview className="mt-2.5 flex flex-wrap items-center gap-3" aria-label="Add as repeating">
         <input type="hidden" name="kind" value={kind} />
         <input type="hidden" name="name" value={txn.description} />
         <input type="hidden" name="amount" value={centsToInput(amount)} />
-        <input type="hidden" name="accountId" value={txn.accountId} />
+        <input type="hidden" name="accountId" value={r.accountId} />
         <input type="hidden" name="category" value={txn.category ?? ""} />
         <input type="hidden" name="frequency" value={freq} />
         <input type="hidden" name="startDate" value={next} />
         {freq === "monthly" && <input type="hidden" name="dayOfMonth" value={String(Number(next.slice(8)))} />}
         <input type="hidden" name="weekendAdjust" value={income ? "before" : "none"} />
-        {varies && <input type="hidden" name="isEstimate" value="on" />}
+        {r.varies && <input type="hidden" name="isEstimate" value="on" />}
         <Submit variant="primary" className="btn-sm" pendingLabel="Adding…">Add as repeating</Submit>
         <button type="button" onClick={onMore} className="text-xs font-semibold text-brand">More options</button>
       </ActionForm>
