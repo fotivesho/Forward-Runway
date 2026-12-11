@@ -2,6 +2,7 @@ import { addDays, addMonths, daysInMonth, diffDays, parts, startOfMonth, type IS
 import { ruleOccurrences, type OccurrenceOverride, type OneTimeTransaction, type Occurrence, type RecurringRule } from "@/lib/engine";
 import { cleanName } from "./recurring";
 import { looksLike } from "@/lib/data/match";
+import { seriesOf, sameMerchant, type MerchantAliases } from "./series";
 
 /** One bar: what happened (past), this month so far plus the rest (now), or what's expected (ahead). */
 export interface HistBar {
@@ -66,11 +67,9 @@ export function howOften(days: number): string {
   return `Every ~${Math.round(days)} days`;
 }
 
-/** Two transactions are "the same thing" when their cleaned names match (or, with no usable name, the exact text). */
-export function sameThing(a: string, b: string): boolean {
-  const ka = cleanName(a);
-  const kb = cleanName(b);
-  return ka && kb ? ka === kb : a.trim().toLowerCase() === b.trim().toLowerCase();
+/** Two transactions are "the same thing" when they're the same merchant (cleaned names match, or smart help says so). */
+export function sameThing(a: string, b: string, aliases?: MerchantAliases): boolean {
+  return sameMerchant(a, b, aliases);
 }
 
 const item = (t: OneTimeTransaction): HistItem => ({ id: t.id, date: t.date, cents: t.amountCents, accountId: t.accountId, description: t.description });
@@ -130,10 +129,9 @@ export function itemStats(items: HistItem[], period: StatPeriod, today: ISODate)
  * month's rest and next month predicted; occasional ones charge by charge, with the next ones
  * projected when they come regularly.
  */
-export function txnHistory(txn: OneTimeTransaction, txns: OneTimeTransaction[], today: ISODate): HistoryView | null {
-  const same = txns
-    .filter((t) => t.direction === txn.direction && t.date <= today && t.status === "posted" && sameThing(t.description, txn.description))
-    .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+export function txnHistory(txn: OneTimeTransaction, txns: OneTimeTransaction[], today: ISODate, aliases?: MerchantAliases): HistoryView | null {
+  // The same merchant from any account, at this amount when it has two subscriptions side by side.
+  const same = seriesOf(txn, txns, today, aliases);
   if (same.length < 2) return null;
   const usualCents = median(same.map((t) => t.amountCents));
   const recent = same.filter((t) => t.date > addDays(today, -90));

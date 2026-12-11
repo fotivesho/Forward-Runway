@@ -97,11 +97,9 @@ public enum History {
         return "Every ~\(ForecastEngine.jsRound(days)) days"
     }
 
-    /// Two transactions are "the same thing" when their cleaned names match (or, with no usable name, the exact text).
-    public static func sameThing(_ a: String, _ b: String) -> Bool {
-        let ka = Budget.cleanName(a), kb = Budget.cleanName(b)
-        return !ka.isEmpty && !kb.isEmpty ? ka == kb
-            : a.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() == b.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+    /// Two transactions are "the same thing" when they're the same merchant (series.ts sameMerchant).
+    public static func sameThing(_ a: String, _ b: String, aliases: [String: String] = [:]) -> Bool {
+        Series.merchant(a, aliases: aliases) == Series.merchant(b, aliases: aliases)
     }
 
     static func item(_ t: OneTimeTransaction) -> Item {
@@ -166,10 +164,9 @@ public enum History {
 
     /// Everything with this transaction's name: frequent things (lunch, coffee) by month, with this month's rest
     /// and next month predicted; occasional ones charge by charge, with the next ones projected when they come regularly.
-    public static func of(_ txn: OneTimeTransaction, in txns: [OneTimeTransaction], today: Day, ownEstimate: Cents? = nil) -> Summary? {
-        let same = txns
-            .filter { $0.direction == txn.direction && $0.date <= today && $0.status == .posted && sameThing($0.description, txn.description) }
-            .stableSorted { $0.date < $1.date }
+    public static func of(_ txn: OneTimeTransaction, in txns: [OneTimeTransaction], today: Day, ownEstimate: Cents? = nil, aliases: [String: String] = [:]) -> Summary? {
+        // The same merchant from any account, at this amount when it has two subscriptions side by side.
+        let same = Series.of(txn, in: txns, today: today, aliases: aliases)
         if same.count < 2 { return nil }
         let usual = median(same.map(\.amountCents))
         let recent = same.filter { $0.date > today.adding(days: -90) }
@@ -283,5 +280,57 @@ public enum History {
             c.label = "\(m + 1)/\(parts[1])"
             return c
         }
+    }
+}
+
+/// Which charges are the same thing (src/lib/view/series.ts): one merchant, whichever account paid,
+/// split by amount when one merchant has two subscriptions side by side.
+public enum Series {
+    /// series.ts merchantOf.
+    public static func merchant(_ description: String, aliases: [String: String] = [:]) -> String {
+        let clean = Budget.cleanName(description)
+        if clean.isEmpty { return description.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() }
+        return aliases[clean] ?? clean
+    }
+
+    static func byDate(_ a: OneTimeTransaction, _ b: OneTimeTransaction) -> Bool { a.date != b.date ? a.date < b.date : a.id < b.id }
+    static func month(_ t: OneTimeTransaction) -> String { String(t.date.iso.prefix(7)) }
+
+    /// series.ts splitByAmount.
+    public static func splitByAmount(_ list: [OneTimeTransaction]) -> [[OneTimeTransaction]] {
+        let dated = list.sorted(by: byDate)
+        if dated.count < 4 { return [dated] }
+        let byAmount = dated.sorted { $0.amountCents != $1.amountCents ? $0.amountCents < $1.amountCents : $0.date < $1.date }
+        var clusters: [[OneTimeTransaction]] = [[byAmount[0]]]
+        for t in byAmount.dropFirst() {
+            let prev = clusters[clusters.count - 1].last!
+            if Double(t.amountCents) > Double(prev.amountCents) * 1.25 && t.amountCents - prev.amountCents > 300 { clusters.append([t]) }
+            else { clusters[clusters.count - 1].append(t) }
+        }
+        let real = clusters.filter { $0.count >= 2 }
+        if real.count < 2 { return [dated] }
+        let oncePerMonth = { (c: [OneTimeTransaction]) in Set(c.map(month)).count >= c.count - 1 }
+        let months = real.map { Set($0.map(month)) }
+        let overlap = months.dropFirst().contains { !$0.isDisjoint(with: months[0]) }
+        if !real.allSatisfy(oncePerMonth) || !overlap { return [dated] }
+        var out = real
+        for c in clusters where c.count < 2 {
+            let t = c[0]
+            var near = 0
+            for i in out.indices where abs(out[i][0].amountCents - t.amountCents) < abs(out[near][0].amountCents - t.amountCents) { near = i }
+            out[near].append(t)
+        }
+        return out.map { $0.sorted(by: byDate) }
+    }
+
+    /// series.ts seriesOf.
+    public static func of(_ txn: OneTimeTransaction, in txns: [OneTimeTransaction], today: Day, aliases: [String: String] = [:]) -> [OneTimeTransaction] {
+        let key = merchant(txn.description, aliases: aliases)
+        let same = txns.filter { $0.direction == txn.direction && $0.date <= today && $0.status == .posted && merchant($0.description, aliases: aliases) == key }
+        let groups = splitByAmount(same)
+        if let g = groups.first(where: { $0.contains { $0.id == txn.id } }) { return g }
+        guard var best = groups.first else { return [] }
+        for g in groups.dropFirst() where abs(g[0].amountCents - txn.amountCents) < abs(best[0].amountCents - txn.amountCents) { best = g }
+        return best
     }
 }

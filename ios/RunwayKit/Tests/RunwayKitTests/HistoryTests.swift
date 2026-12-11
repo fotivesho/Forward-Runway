@@ -34,7 +34,7 @@ struct HistoryTests {
     @Test("Tapping a purchase shows the same history as the website")
     func history() throws {
         let file = try Fixtures.load(File.self, "txn-history")
-        #expect(file.cases.count == 3)
+        #expect(file.cases.count == 4)
         for c in file.cases {
             for h in c.histories {
                 let txn = try #require(c.transactions.first { $0.id == h.txnId })

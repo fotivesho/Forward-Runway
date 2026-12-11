@@ -19,7 +19,7 @@ import { cardRoomFor } from "./card-room";
 import { everydayPaySplit } from "./everyday-cash";
 import { computeAllowance, planDailySpending, type PlannedEvent, type PlanOptions } from "./advisor";
 import { rawOccurrences } from "./schedule";
-import type { EngineInput, Forecast, Schedule } from "./types";
+import type { EngineInput, Forecast, OneTimeTransaction, Schedule } from "./types";
 import { addDays, eachDay, isBankHoliday, nextBusinessDay } from "../dates";
 import { allocate, formatCents, friendlyRoundDown, friendlyRoundUp } from "../money";
 import { demoSnapshot } from "../data/demo";
@@ -963,6 +963,25 @@ describe("iOS golden fixtures", () => {
           return { txnId: t.id, expected: h, stats: h ? periods.map((period) => ({ period, expected: itemStats(h.items ?? [], period, today) })) : [] };
         }),
       };
+    });
+    // One merchant at two amounts side by side, a bill that wanders, a loan paid from two accounts.
+    const mk = (id: string, date: string, cents: number, description: string, accountId: string) =>
+      ({ id, date, amountCents: cents, direction: "out" as const, accountId, description, category: "Subscriptions", status: "posted" as const });
+    const ms = ["2026-07", "2026-08", "2026-09", "2026-10", "2026-11"];
+    const series = [
+      ...ms.flatMap((m, i) => [mk(`yt${i}`, `${m}-28`, 8_299, "YouTube", "acct-card"), mk(`yp${i}`, `${m}-03`, 1_099, "YOUTUBE PREMIUM*", "acct-card")]),
+      ...ms.map((m, i) => mk(`pse${i}`, `${m}-20`, [9_000, 14_500, 12_000, 8_800, 16_000][i]!, "PSE&G", "acct-checking")),
+      mk("ed1", "2026-09-29", 16_310, "Department Education", "acct-td"), mk("ed2", "2026-10-29", 16_310, "DEPARTMENT EDUCATION", "acct-td"), mk("ed3", "2026-12-01", 16_310, "Department Education", "acct-checking"),
+      ...[300, 450, 2_000, 700, 5_500, 900].map((c, i) => mk(`amz${i}`, `2026-${["09", "09", "10", "10", "11", "11"][i]}-${10 + i}`, c, "AMAZON MKTPLACE", "acct-card")),
+    ] as OneTimeTransaction[];
+    const seriesToday = "2026-12-11";
+    cases.push({
+      today: seriesToday,
+      transactions: JSON.parse(JSON.stringify(series)),
+      histories: series.map((t) => {
+        const h = txnHistory(t, series, seriesToday);
+        return { txnId: t.id, expected: h, stats: h ? periods.map((period) => ({ period, expected: itemStats(h.items ?? [], period, seriesToday) })) : [] };
+      }),
     });
     sync("txn-history.json", { cases, often: [1, 2, 3.5, 5, 7, 9, 14, 20, 30, 45, 90, 365, 500].map((d) => ({ days: d, expected: howOften(d) })) });
   });

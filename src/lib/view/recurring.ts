@@ -6,6 +6,7 @@ import { addDays, addMonths, diffDays, parts, type ISODate } from "../dates";
 import type { Cents } from "../money";
 import type { Frequency, OneTimeTransaction, RecurringRule } from "../engine";
 import { isNotSpending, notSpendingTxn } from "../categories";
+import { merchantOf, splitByAmount, type MerchantAliases } from "./series";
 
 export interface RecurringSuggestion {
   /** Stable id for dismissing it. */
@@ -86,18 +87,31 @@ export function findRecurring(
   rules: RecurringRule[],
   today: ISODate,
   dismissed: Set<string> = new Set(),
+  aliases?: MerchantAliases,
 ): RecurringSuggestion[] {
   const from = addDays(today, -200);
-  const groups = new Map<string, OneTimeTransaction[]>();
+  // By merchant, from any of your accounts (a loan paid from checking one month and savings the next is one loan).
+  const merchants = new Map<string, OneTimeTransaction[]>();
   for (const t of transactions) {
     if (t.status !== "posted" || t.pending || t.date < from || t.date > today || notSpendingTxn(t)) continue;
-    const name = cleanName(t.description);
-    if (!name) continue;
-    const key = `${t.direction}|${name}`;
-    groups.set(key, [...(groups.get(key) ?? []), t]);
+    if (!cleanName(t.description)) continue;
+    const key = `${t.direction}|${merchantOf(t.description, aliases)}`;
+    merchants.set(key, [...(merchants.get(key) ?? []), t]);
+  }
+  // Two subscriptions from one merchant (YouTube Premium and YouTube TV) are two suggestions.
+  const groups = new Map<string, OneTimeTransaction[]>();
+  const split = new Set<string>();
+  for (const [key, list] of merchants) {
+    const parts = splitByAmount(list);
+    if (parts.length === 1) groups.set(key, list);
+    else for (const g of parts) {
+      const k = `${key}|${median(g.map((t) => t.amountCents))}`;
+      groups.set(k, g);
+      split.add(k);
+    }
   }
 
-  const known = rules.filter((r) => r.active !== false).map((r) => ({ name: cleanName(r.name), amount: r.amountCents, income: r.kind === "income" }));
+  const known = rules.filter((r) => r.active !== false).map((r) => ({ name: merchantOf(r.name, aliases), amount: r.amountCents, income: r.kind === "income" }));
   const out: RecurringSuggestion[] = [];
   for (const [key, list] of groups) {
     if (dismissed.has(key)) continue;
@@ -118,7 +132,9 @@ export function findRecurring(
     const income = list[0]!.direction === "in";
     // Already set up: a repeating item with a similar name, or the same direction and a close amount.
     const name = key.split("|")[1]!;
-    if (known.some((k) => k.income === income && ((k.name && (k.name.includes(name) || name.includes(k.name))) || Math.abs(k.amount - amount) <= amount * 0.05))) continue;
+    // When a merchant has two amounts side by side, a repeating item covers the one near its own amount.
+    const near = (k: { amount: number }) => !split.has(key) || Math.abs(k.amount - amount) <= amount * 0.3;
+    if (known.some((k) => k.income === income && ((k.name && (k.name.includes(name) || name.includes(k.name)) && near(k)) || Math.abs(k.amount - amount) <= amount * 0.05))) continue;
 
     let next: ISODate;
     if (r.frequency === "monthly") next = addMonths(last, 1);
