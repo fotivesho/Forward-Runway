@@ -510,6 +510,20 @@ describe("iOS golden fixtures", () => {
     sync("load-steps.json", { names: names.map((name) => ({ name, nice: niceName(name) })), autoPosted: JSON.parse(JSON.stringify(cases)) });
   });
 
+  test("compare with website", () => {
+    // What /api/mobile/check sends, for the demo: the phone reads it and should agree with it.
+    const today = "2026-12-05";
+    const snap = demoSnapshot(today, `${today}T15:00:00.000Z`);
+    const input = toEngineInput(snap, today);
+    const forecast = buildForecast(input, 90);
+    sync("check.json", JSON.parse(JSON.stringify({
+      today,
+      input,
+      days: forecast.days.slice(0, 31).map((d) => ({ date: d.date, closingCents: d.closingCents })),
+      lowAhead: netWorth(snap, today, forecast).lowAhead,
+    })));
+  });
+
   test("budget month", () => {
     // Budget as the app has it: no saved preferences yet, only the budgets you set, and plans in some cases.
     const cases: Array<{ today: string; month: string; own: Record<string, number>; trips?: boolean; plans?: boolean }> = [

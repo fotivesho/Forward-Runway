@@ -8,12 +8,14 @@ struct CloudCard: View {
     @State private var cloud = CloudSync.shared
     @State private var signingIn = false
     @State private var confirmingSignOut = false
+    @State private var comparing = false
 
     var body: some View {
         Group {
             if cloud.signedIn { signedIn } else { invite }
         }
         .sheet(isPresented: $signingIn) { SignInSheet() }
+        .sheet(isPresented: $comparing) { CompareSheet() }
         .confirmationDialog("Sign out on this iPhone?", isPresented: $confirmingSignOut, titleVisibility: .visible) {
             Button("Sign out", role: .destructive) { Task { await cloud.signOut(context: context) } }
         } message: {
@@ -69,6 +71,7 @@ struct CloudCard: View {
             Spacer(minLength: 8)
             Menu {
                 Button { Task { await cloud.sync(context, force: true) } } label: { Label("Sync now", systemImage: "arrow.triangle.2.circlepath") }
+                Button { comparing = true } label: { Label("Compare with website", systemImage: "checklist") }
                 Button(role: .destructive) { confirmingSignOut = true } label: { Label("Sign out", systemImage: "rectangle.portrait.and.arrow.right") }
             } label: {
                 Image(systemName: "ellipsis")
@@ -109,6 +112,73 @@ struct CloudCard: View {
             if at == .distantPast { return "In step with the website" + skipped }
             let ago = Date().timeIntervalSince(at)
             return (ago < 60 ? "Synced just now" : "Synced \(at.formatted(.relative(presentation: .named)))") + skipped
+        }
+    }
+}
+
+/// "Compare with website": exactly where the phone's numbers part from the website's, if anywhere.
+struct CompareSheet: View {
+    @Environment(\.modelContext) private var context
+    @Environment(\.dismiss) private var dismiss
+    @State private var findings: [InputCheck.Finding]?
+    @State private var error: String?
+
+    var body: some View {
+        NavigationStack {
+            List {
+                if let error {
+                    Section {
+                        Label(error, systemImage: "exclamationmark.triangle.fill")
+                            .foregroundStyle(Theme.warn)
+                    }
+                } else if let findings {
+                    if findings.isEmpty {
+                        Section {
+                            Label("The phone and the website agree on everything.", systemImage: "checkmark.seal.fill")
+                                .foregroundStyle(Theme.brand)
+                                .font(.headline)
+                        }
+                    } else {
+                        Section {
+                            Text("Take a screenshot of this and send it over: it shows exactly what differs.")
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                        }
+                        ForEach(findings) { f in
+                            Section(f.section) {
+                                ForEach(f.lines, id: \.self) { line in
+                                    Text(line)
+                                        .font(.footnote.monospacedDigit())
+                                        .textSelection(.enabled)
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    Section {
+                        HStack(spacing: 12) {
+                            ProgressView()
+                            Text("Syncing, then comparing with the website…")
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
+            }
+            .navigationTitle("Compare with website")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
+                if findings != nil, !(findings ?? []).isEmpty {
+                    ToolbarItem(placement: .topBarLeading) {
+                        ShareLink(item: (findings ?? []).map { "\($0.section)\n" + $0.lines.joined(separator: "\n") }.joined(separator: "\n\n")) {
+                            Image(systemName: "square.and.arrow.up")
+                        }
+                    }
+                }
+            }
+            .task {
+                do { findings = try await CloudSync.shared.compare(context) } catch { self.error = error.localizedDescription }
+            }
         }
     }
 }

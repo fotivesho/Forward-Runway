@@ -181,3 +181,25 @@ struct LoadStepsTests {
         }
     }
 }
+
+/// "Compare with website" reads what the website sends and finds exactly what differs.
+struct InputCheckTests {
+    @Test("The phone reads the website's answer, agrees on the same data, and names a difference")
+    func check() throws {
+        let web = try Fixtures.load(InputCheck.Web.self, "check")
+        let days = ForecastEngine.build(web.input, horizonDays: 90).days
+        let low = NetWorth.of(web.input, forecast: ForecastEngine.build(web.input, horizonDays: 90)).lowAhead
+        #expect(low == web.lowAhead)
+        #expect(InputCheck.findings(phone: web.input, web: web, phoneDays: days, phoneLow: low).isEmpty)
+
+        var phone = web.input
+        phone.transactions[0].amountCents += 100
+        phone.transactions.removeLast()
+        phone.accounts[0].name = "Changed"
+        let found = InputCheck.findings(phone: phone, web: web, phoneDays: days, phoneLow: low)
+        let tx = try #require(found.first { $0.section == "Transactions" })
+        #expect(tx.lines.contains { $0.hasPrefix("1 only on the website") })
+        #expect(tx.lines.contains { $0.contains("amountCents") })
+        #expect(found.contains { $0.section == "Accounts" && $0.lines.joined().contains("name Changed →") })
+    }
+}

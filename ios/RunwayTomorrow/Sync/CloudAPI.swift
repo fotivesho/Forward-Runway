@@ -140,6 +140,26 @@ nonisolated enum CloudAPI {
         }
     }
 
+    // MARK: Compare with website
+
+    /// What the website reads from your account and the balances it works out (/api/mobile/check).
+    static func check(site: String, _ s: CloudSession) async throws -> InputCheck.Web {
+        guard let url = URL(string: site.trimmingCharacters(in: .whitespacesAndNewlines).trimmingCharacters(in: CharacterSet(charactersIn: "/")) + "/api/mobile/check") else {
+            throw CloudError.server("That website address doesn't look right.")
+        }
+        var req = URLRequest(url: url)
+        req.setValue("Bearer \(s.accessToken)", forHTTPHeaderField: "Authorization")
+        req.timeoutInterval = 60
+        let (data, response) = try await fetch(req)
+        let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+        if status == 401 { throw CloudError.signedOut }
+        if status == 404 { throw CloudError.server("The website doesn't have this check yet. Try again in a few minutes.") }
+        guard status == 200 else { throw CloudError.server("The website couldn't answer (error \(status)).") }
+        do { return try JSONDecoder().decode(InputCheck.Web.self, from: data) } catch {
+            throw CloudError.server("Couldn't read the website's answer: \(String(describing: error).prefix(300))")
+        }
+    }
+
     private static func request(_ c: CloudConfig, _ s: CloudSession, path: String) -> URLRequest {
         var req = URLRequest(url: URL(string: "\(c.supabaseUrl)/rest/v1/\(path)")!)
         req.setValue(c.anonKey, forHTTPHeaderField: "apikey")

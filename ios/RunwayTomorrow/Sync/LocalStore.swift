@@ -102,6 +102,7 @@ enum LocalStore {
             set(r, \.statementCloseDay, a.statementCloseDay); set(r, \.paymentDueDay, a.paymentDueDay); set(r, \.paymentAccountId, a.paymentAccountId)
             set(r, \.payInFull, a.payInFull ?? true); set(r, \.aprBps, a.aprBps); set(r, \.minimumPaymentCents, a.minimumPaymentCents)
             set(r, \.archived, a.archived ?? false); set(r, \.sortOrder, row["sort_order"]?.int ?? 0)
+            set(r, \.balanceSourceRaw, a.balanceSource.rawValue); set(r, \.bankConnectionId, a.bankConnectionId)
         }
         prune(accounts, keep: rows(SyncTables.accounts))
 
@@ -160,7 +161,7 @@ enum LocalStore {
             set(r, \.accountId, t.accountId); set(r, \.title, t.description); set(r, \.category, t.category); set(r, \.statusRaw, t.status.rawValue)
             set(r, \.cleared, t.cleared ?? false); set(r, \.isEstimate, t.isEstimate); set(r, \.flexible, t.flexible)
             set(r, \.calendarEventId, t.calendarEventId); set(r, \.note, notes[k]); set(r, \.excluded, excluded.contains(k) ? true : nil)
-            set(r, \.oneOff, oneOffs[k])
+            set(r, \.oneOff, oneOffs[k]); set(r, \.pending, t.pending == true ? true : nil)
         }
         prune(txns, keep: rows(SyncTables.transactions))
 

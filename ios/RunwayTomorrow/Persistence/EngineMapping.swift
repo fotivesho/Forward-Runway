@@ -74,10 +74,11 @@ enum EngineMapping {
         guard let kind = AccountKind(rawValue: r.kindRaw) else { return nil }
         return Account(
             id: r.id, name: r.name, kind: kind, balanceCents: r.balanceCents,
-            balanceAsOf: r.balanceAsOfISO.flatMap(Day.init(iso:)), isSpendable: r.isSpendable,
+            balanceAsOf: r.balanceAsOfISO.flatMap(Day.init(iso:)),
+            balanceSource: r.balanceSourceRaw.flatMap(BalanceSource.init(rawValue:)) ?? .manual, isSpendable: r.isSpendable,
             creditLimitCents: r.creditLimitCents, statementCloseDay: r.statementCloseDay, paymentDueDay: r.paymentDueDay,
             paymentAccountId: r.paymentAccountId, payInFull: r.payInFull, aprBps: r.aprBps,
-            minimumPaymentCents: r.minimumPaymentCents, archived: r.archived
+            minimumPaymentCents: r.minimumPaymentCents, archived: r.archived, bankConnectionId: r.bankConnectionId
         )
     }
 
@@ -93,7 +94,7 @@ enum EngineMapping {
 
     static func transaction(_ r: TransactionRecord) -> OneTimeTransaction? {
         guard let date = Day(iso: r.dateISO), let direction = TxnDirection(rawValue: r.directionRaw), let status = TxnStatus(rawValue: r.statusRaw) else { return nil }
-        return OneTimeTransaction(id: r.id, date: date, amountCents: r.amountCents, direction: direction, accountId: r.accountId, description: r.title, category: r.category, status: status, cleared: r.cleared, isEstimate: r.isEstimate, flexible: r.oneOff == nil ? r.flexible : false, excluded: r.excluded, note: r.note, calendarEventId: r.calendarEventId,
+        return OneTimeTransaction(id: r.id, date: date, amountCents: r.amountCents, direction: direction, accountId: r.accountId, description: r.title, category: r.category, status: status, cleared: r.cleared, isEstimate: r.isEstimate, flexible: r.oneOff == nil ? r.flexible : false, pending: r.pending, excluded: r.excluded, note: r.note, calendarEventId: r.calendarEventId,
                                   oneOff: r.oneOff)
     }
 

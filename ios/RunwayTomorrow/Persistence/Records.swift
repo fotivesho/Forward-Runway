@@ -22,6 +22,10 @@ final class AccountRecord {
     var minimumPaymentCents: Int?
     var archived: Bool = false
     var sortOrder: Int = 0
+    /// Where the balance comes from ("bank" when your bank keeps it), as your account on the website says.
+    var balanceSourceRaw: String?
+    /// Set when the account is connected to your bank.
+    var bankConnectionId: String?
 
     init(id: String, name: String, kindRaw: String, balanceCents: Int?, balanceAsOfISO: String?, isSpendable: Bool, sortOrder: Int) {
         self.id = id
@@ -86,6 +90,8 @@ final class TransactionRecord {
     var calendarEventId: String?
     /// A trip or one-time buy you kept out of your usual (its label): still spent, just not everyday.
     var oneOff: String?
+    /// Your bank hasn't settled it yet.
+    var pending: Bool?
 
     init(id: String, dateISO: String, amountCents: Int, directionRaw: String, accountId: String, title: String, statusRaw: String) {
         self.id = id

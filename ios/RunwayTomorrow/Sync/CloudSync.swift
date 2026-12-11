@@ -247,6 +247,20 @@ final class CloudSync {
         return out
     }
 
+    /// "Compare with website": syncs first, then lists where the phone's numbers part from the website's.
+    func compare(_ context: ModelContext) async throws -> [InputCheck.Finding] {
+        await sync(context, force: true)
+        let (_, session) = try await live()
+        let web = try await CloudAPI.check(site: site, session)
+        func all<T: PersistentModel>(_: T.Type) -> [T] { (try? context.fetch(FetchDescriptor<T>())) ?? [] }
+        let input = EngineMapping.input(today: .today(), accounts: all(AccountRecord.self), rules: all(RuleRecord.self),
+                                        transactions: all(TransactionRecord.self), statements: all(StatementRecord.self), goals: all(GoalRecord.self),
+                                        overrides: all(OverrideRecord.self), transfers: all(TransferRecord.self), settings: all(SettingsRecord.self).first,
+                                        plans: PlanStore.load().events)
+        let forecast = ForecastEngine.build(input, horizonDays: 90)
+        return InputCheck.findings(phone: input, web: web, phoneDays: forecast.days, phoneLow: NetWorth.of(input, forecast: forecast).lowAhead)
+    }
+
     /// The current sign-in, refreshed when it's about to run out.
     private func live() async throws -> (CloudConfig, CloudSession) {
         guard var session else { throw CloudError.signedOut }
