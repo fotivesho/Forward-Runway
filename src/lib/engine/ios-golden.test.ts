@@ -10,6 +10,7 @@
  */
 import { duplicateRules, repeatsOf } from "@/lib/view/repeats";
 import { autopilot, needsLook } from "@/lib/view/autopilot";
+import { activityMonth } from "@/lib/view/activity";
 import type { RecurringRule } from "@/lib/engine";
 import { describe, expect, test } from "vitest";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -1054,6 +1055,13 @@ describe("iOS golden fixtures", () => {
     ] as OneTimeTransaction[];
     const looks = ["2026-12-11", "2027-01-20"].map((today) => ({ today, transactions: JSON.parse(JSON.stringify(lookTxns)), rules: JSON.parse(JSON.stringify(lookRules)), expected: needsLook(lookRules, lookTxns, today) }));
     sync("autopilot.json", { months: autoMonths, looks });
+    // Activity: this month's spending by day against a usual day (one date with no history before it).
+    const acts = ["2026-12-12", "2027-02-26", "2026-09-03"].map((today) => {
+      const snap = demoSnapshot(today, `${today}T15:00:00.000Z`);
+      const txns = today === "2026-09-03" ? snap.transactions.filter((t) => t.date >= "2026-09-01") : snap.transactions;
+      return { today, transactions: JSON.parse(JSON.stringify(txns)), expected: activityMonth(txns, today) };
+    });
+    sync("activity.json", acts);
   });
 
   test("rule history", () => {

@@ -127,3 +127,16 @@ struct AutopilotTests {
         for c in f.looks { #expect(Autopilot.needsLook(c.rules, txns: c.transactions, today: c.today) == c.expected, "\(c.today.iso)") }
     }
 }
+
+/// Activity's top card (src/lib/view/activity.ts), against results written by the web.
+struct ActivityTests {
+    struct Case: Decodable { let today: Day; let transactions: [OneTimeTransaction]; let expected: ActivityMonth }
+
+    @Test("Activity's month by day matches the website")
+    func activity() throws {
+        let cases = try Fixtures.load([Case].self, "activity")
+        #expect(cases.count == 3)
+        #expect(cases.contains { $0.expected.usualDayCents > 0 } && cases.contains { $0.expected.usualDayCents == 0 })
+        for c in cases { #expect(ActivityMonth.of(c.transactions, today: c.today) == c.expected, "\(c.today.iso)") }
+    }
+}

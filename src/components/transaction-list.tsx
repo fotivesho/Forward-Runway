@@ -2,7 +2,9 @@
 
 import { createContext, useContext, useEffect, useRef, useState, useTransition } from "react";
 import { CategoryMenu } from "./category-menu";
-import { Check, Pencil, Repeat, Search, Lightbulb } from "lucide-react";
+import { Check, Pencil, Repeat, Search, Lightbulb, SlidersHorizontal } from "lucide-react";
+import { ActivityHero } from "./activity-hero";
+import { activityMonth } from "@/lib/view/activity";
 import { NewCategoryButton } from "./new-category";
 import { bulkTransactions, deleteRule, deleteTransaction, excludeTransaction, markOneOff, saveMonthEstimate, saveRule, saveTxnNote, setTransactionCategory, updateTransactionQuick } from "@/app/app/actions";
 import { usePathname, useRouter } from "next/navigation";
@@ -137,6 +139,7 @@ export function TransactionList({
   const outTotal = shown.filter((t) => t.direction === "out").reduce((a, t) => a + t.amountCents, 0);
   const inTotal = shown.filter((t) => t.direction === "in").reduce((a, t) => a + t.amountCents, 0);
   const [quick, setQuick] = useState<string | null>(null);
+  const [showFilters, setShowFilters] = useState(false);
   const [catNow, setCatNow] = useState<Record<string, string | null>>({});
   // Select several at once: category, leave out of spending, delete.
   const [picking, setPicking] = useState(false);
@@ -162,7 +165,6 @@ export function TransactionList({
     });
   };
   const catOf = (t: OneTimeTransaction) => (t.id in catNow ? catNow[t.id]! : t.category ?? null);
-  const quickTxn = quick ? (txns.find((t) => t.id === quick) ?? null) : null;
   const current = open ? (txns.find((t) => t.id === open) ?? null) : null;
   const groups = new Map<ISODate, OneTimeTransaction[]>();
   for (const t of shown) groups.set(t.date, [...(groups.get(t.date) ?? []), t]);
@@ -172,22 +174,24 @@ export function TransactionList({
   }
   return (
     <div className={picking ? "pb-20" : undefined}>
+      <ActivityHero m={activityMonth(txns, today)} today={today} />
       <div className="mb-3 flex items-center gap-2">
         <label className="flex min-w-0 flex-1 items-center gap-2 rounded-full bg-surface-2/80 px-4 ring-brand/50 focus-within:ring-1">
           <Search size={16} className="text-faint" aria-hidden />
           <span className="sr-only">Search transactions</span>
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search transactions" className="pill-input min-w-0 flex-1 border-0 bg-transparent py-2.5 text-[15px] text-ink outline-none ring-0 placeholder:text-faint focus:ring-0" />
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search" className="pill-input min-w-0 flex-1 border-0 bg-transparent py-2.5 text-[15px] text-ink outline-none ring-0 placeholder:text-faint focus:ring-0" />
         </label>
+        <button type="button" onClick={() => setShowFilters((v) => !v)} aria-expanded={showFilters || !!(acct || range || wd)} aria-label="Filters" title="Filters" className={`press flex size-10 shrink-0 items-center justify-center rounded-full ${acct || range || wd ? "bg-brand text-brand-ink" : "bg-surface-2/80 text-ink"}`}><SlidersHorizontal size={17} aria-hidden /></button>
         <button type="button" onClick={() => (picking ? endPick() : (setPicking(true), setBulkNote(null)))} className="shrink-0 px-1 text-[15px] font-semibold text-brand">{picking ? "Done" : "Select"}</button>
         {!picking && action}
       </div>
       {bulkNote && <p className="mb-2 px-1.5 text-[13px] text-muted" aria-live="polite">{bulkNote}</p>}
-      <div className="-mx-1 -mt-1 mb-3 flex gap-2 overflow-x-auto px-1 pb-0.5">
+      {(showFilters || !!(acct || range || wd)) && <div className="-mx-1 -mt-1 mb-3 flex gap-2 overflow-x-auto px-1 pb-0.5">
         <FilterSelect label="Account" value={acct} onChange={setAcct} options={[{ value: "", label: "All accounts", icon: "bank" }, ...accounts.filter((a) => !a.archived && txns.some((t) => t.accountId === a.id)).map((a) => ({ value: a.id, label: a.name, icon: accountGlyph(a.kind) }))]} />
         <FilterSelect label="Time" value={range} onChange={(v) => { setRange(v); setPeriod(null); }} options={[{ value: "", label: "Any time", icon: "plan" }, ...Object.entries(ranges).map(([k, v]) => ({ value: k, label: v.label, icon: "plan" }))]} />
         <FilterSelect label="Category" value={cat ?? ""} onChange={(v) => setCat(v || null)} options={[{ value: "", label: "All categories", icon: "spend" }, ...allCats.map((c) => ({ value: c, label: c, icon: c }))]} />
         <FilterSelect label="Day of the week" value={wd} onChange={setWd} options={[{ value: "", label: "Any day", icon: "plan" }, ...[1, 2, 3, 4, 5, 6, 0].map((d) => ({ value: String(d), label: ["Sundays", "Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays"][d]!, icon: "plan" }))]} />
-      </div>
+      </div>}
       {(
         <div className="-mx-1 mb-3 flex gap-1.5 overflow-x-auto px-1 pb-1" role="group" aria-label="Categories, with totals for the chosen account and time">
           <button type="button" onClick={() => setCat(null)} aria-pressed={cat === null} className={chip(cat === null)}>All</button>
@@ -238,16 +242,16 @@ export function TransactionList({
         </div>
       )}
       {filtered && shown.length === 0 && <p className="py-6 text-center text-sm text-muted">Nothing matches.</p>}
-      <div className="space-y-5">
+      <div className="space-y-4">
         {[...groups.entries()].slice(0, days).map(([date, list]) => {
           const dayOut = list.filter((t) => t.direction === "out").reduce((s, t) => s + t.amountCents, 0);
           return (
             <section key={date} aria-label={formatLong(date)}>
-              <h3 className="mb-2 flex justify-between px-1.5 text-[13px] font-semibold text-faint">
+              <h3 className="flex justify-between px-0.5 pb-0.5 text-[12px] font-bold uppercase tracking-[0.05em] text-muted">
                 <span>{date === today ? "Today" : formatLong(date)}</span>
                 {dayOut > 0 && <Money cents={-dayOut} sign className="tabular" />}
               </h3>
-              <ul className="list-group">
+              <ul className="divide-y divide-line/70 border-b border-line/70">
                 {list.map((t) => picking ? (
                   <li key={t.id}>
                     <button type="button" onClick={() => toggleChosen(t.id)} aria-pressed={chosen.has(t.id)} className="press flex w-full items-center gap-3 px-4 py-3 text-left">
@@ -258,22 +262,33 @@ export function TransactionList({
                     </button>
                   </li>
                 ) : (
-                  <li key={t.id} className="press flex items-center">
-                    <button type="button" onClick={() => setQuick(t.id)} aria-label={`Change category of ${t.description}`} title="Change category" className="py-3 pl-4 pr-0 transition active:scale-90">
-                      <Glyph name={catOf(t) ?? (t.direction === "in" ? "income" : "spend")} size="md" />
-                    </button>
-                    <button type="button" onClick={() => { setStartCat(false); setOpen(t.id); }} aria-haspopup="dialog" className="flex min-w-0 flex-1 items-center gap-3 py-3 pl-3 pr-4 text-left">
-                      <span className="min-w-0 flex-1">
-                        <span className="flex items-center gap-1.5 text-[16px] font-semibold text-ink">
-                          <span className="truncate">{t.description}</span>
-                          {repeats(t) && <Repeat size={12} strokeWidth={2.6} className="shrink-0 text-brand" aria-label="Repeating" />}
-                          {t.note && <Pencil size={11} strokeWidth={2.4} className="shrink-0 text-faint" aria-label="Has a note"><title>{t.note}</title></Pencil>}
-                        </span>
-                        <span className="block truncate text-[13px] text-faint">
-                          {[catOf(t) !== t.description ? (catOf(t) ?? "Uncategorized") : null, name(t.accountId), t.status === "planned" ? "planned" : null].filter(Boolean).join(" · ")}
-                        </span>
+                  <li key={t.id} className={`press relative flex items-center ${quick === t.id ? "z-40" : ""}`}>
+                    <span className="relative py-1.5 pl-0.5">
+                      <button type="button" data-cat-toggle onClick={() => setQuick(quick === t.id ? null : t.id)} aria-label={`Category: ${catOf(t) ?? "none"}. Change category of ${t.description}`} aria-haspopup="listbox" aria-expanded={quick === t.id} className={`block rounded-[10px] transition active:scale-90 ${quick === t.id ? "ring-2 ring-ink ring-offset-2 ring-offset-surface" : ""}`}>
+                        <Glyph name={catOf(t) ?? (t.direction === "in" ? "income" : "spend")} size="sm" />
+                      </button>
+                      {quick === t.id && (
+                        <RowCategory
+                          txn={{ ...t, category: catOf(t) ?? undefined }}
+                          txns={txns}
+                          categories={categories}
+                          onClose={() => setQuick(null)}
+                          onChanged={(c, scope) => setCatNow((m) => {
+                            const next = { ...m };
+                            for (const x of scope === "all" ? txns.filter((x) => x.direction === t.direction && sameThing(x.description, t.description, aliases)) : [t]) next[x.id] = c;
+                            return next;
+                          })}
+                        />
+                      )}
+                    </span>
+                    <button type="button" onClick={() => { setStartCat(false); setOpen(t.id); }} aria-haspopup="dialog" aria-label={`${t.description}, ${[catOf(t) ?? "Uncategorized", name(t.accountId)].join(", ")}`} className="flex min-w-0 flex-1 items-center gap-2 py-2 pl-3 pr-0.5 text-left">
+                      <span className="flex min-w-0 flex-1 items-center gap-1.5 text-[15px] font-semibold text-ink">
+                        <span className="truncate">{t.description}</span>
+                        {repeats(t) && <Repeat size={12} strokeWidth={2.6} className="shrink-0 text-brand" aria-label="Repeating" />}
+                        {t.note && <Pencil size={11} strokeWidth={2.4} className="shrink-0 text-faint" aria-label="Has a note"><title>{t.note}</title></Pencil>}
+                        {t.status === "planned" && <span className="shrink-0 text-[12px] font-medium text-faint">planned</span>}
                       </span>
-                      <Money cents={t.direction === "in" ? t.amountCents : -t.amountCents} sign tone={t.direction === "in" ? "in" : undefined} className={`shrink-0 text-[16px] font-semibold tabular ${t.direction === "in" ? "" : "text-ink"}`} />
+                      <Money cents={t.direction === "in" ? t.amountCents : -t.amountCents} sign tone={t.direction === "in" ? "in" : undefined} className={`shrink-0 text-[15px] font-bold tabular ${t.direction === "in" ? "" : "text-ink"}`} />
                     </button>
                   </li>
                 ))}
@@ -299,20 +314,6 @@ export function TransactionList({
         <Modal open onClose={() => setBulkCat(false)} icon="spend" title={`${chosen.size} transaction${chosen.size === 1 ? "" : "s"}`} subtitle="Choose a category">
           <CategoryMenu hidePill open onOpenChange={() => {}} value={null} direction={txns.some((t) => chosen.has(t.id) && t.direction === "out") ? "out" : "in"} onPick={(c) => runBulk("category", c)} />
         </Modal>
-      )}
-      {quickTxn && (
-        <QuickCategory
-          key={quickTxn.id}
-          txn={{ ...quickTxn, category: catOf(quickTxn) ?? undefined }}
-          txns={txns}
-          categories={categories}
-          onClose={() => setQuick(null)}
-          onChanged={(c, scope) => setCatNow((m) => {
-            const next = { ...m };
-            for (const t of scope === "all" ? txns.filter((x) => x.direction === quickTxn.direction && sameThing(x.description, quickTxn.description, aliases)) : [quickTxn]) next[t.id] = c;
-            return next;
-          })}
-        />
       )}
       {current && (
         <CatProvider key={current.id} txn={current} txns={txns} startOpen={startCat}>
@@ -923,51 +924,56 @@ function NextEstimate({ txn, h, label }: { txn: OneTimeTransaction; h: HistoryVi
  * Tap a transaction's icon: just its category, in a small sheet. Picking one saves it; when others
  * share the name, it asks whether to change just this one or all of them.
  */
-function QuickCategory({ txn, txns, categories, onClose, onChanged }: { txn: OneTimeTransaction; txns: OneTimeTransaction[]; categories: string[]; onClose: () => void; onChanged: (c: string | null, scope: "one" | "all") => void }) {
+/** The category dropdown under a row's icon: pick one; "Always for" also moves the others with that name, and new ones. */
+function RowCategory({ txn, txns, categories, onClose, onChanged }: { txn: OneTimeTransaction; txns: OneTimeTransaction[]; categories: string[]; onClose: () => void; onChanged: (c: string | null, scope: "one" | "all") => void }) {
   const demo = useContext(DemoCtx);
   const router = useRouter();
-  const [ask, setAsk] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
-  const [pending, start] = useTransition();
+  const [, start] = useTransition();
   const aliases = useAliases();
   const same = txns.filter((t) => t.direction === txn.direction && sameThing(t.description, txn.description, aliases)).length || 1;
-  const apply = (c: string, scope: "one" | "all") => {
+  const [always, setAlways] = useState(true);
+  const apply = (c: string) => {
+    if (c === txn.category) return onClose();
+    const scope = same > 1 && always ? "all" : "one";
     onChanged(c, scope);
-    if (demo) return onClose();
+    onClose();
+    if (demo) return;
     start(async () => {
       const r = await setTransactionCategory(txn.id, c, scope);
-      if (!r.ok) {
-        onChanged(txn.category ?? null, scope);
-        setErr(r.error ?? "Couldn't save that.");
-        setAsk(null);
-      } else {
-        router.refresh();
-        onClose();
-      }
+      if (!r.ok) { onChanged(txn.category ?? null, scope); setErr(r.error ?? "Couldn't save that."); }
+      else router.refresh();
     });
   };
-  const pick = (c: string) => {
-    if (c === txn.category) return onClose();
-    if (same > 1) setAsk(c);
-    else apply(c, "one");
-  };
-  const name = txn.description.length > 18 ? `${txn.description.slice(0, 17)}…` : txn.description;
+  const name = txn.description.length > 20 ? `${txn.description.slice(0, 19)}…` : txn.description;
+  // Near the bottom of the screen, open upward so the tab bar doesn't cover it.
+  const at = useRef<HTMLDivElement>(null);
+  const [up, setUp] = useState(false);
+  useEffect(() => {
+    const r = at.current?.getBoundingClientRect();
+    if (r && r.top + 360 > window.innerHeight - 80 && r.top > 380) setUp(true);
+  }, []);
   return (
-    <Modal open onClose={onClose} icon={ask ?? txn.category ?? (txn.direction === "in" ? "income" : "spend")} title={txn.description} subtitle={<><Money cents={txn.direction === "in" ? txn.amountCents : -txn.amountCents} sign /> · {formatShort(txn.date)}</>}>
-      {ask ? (
-        <div className="space-y-3" role="group" aria-label="Recategorize">
-          <p className="text-[15px] text-ink">Make it <b>{ask}</b>. There {same === 2 ? "is 1 other" : `are ${same - 1} others`} named “{name}”.</p>
-          <div className="grid gap-2">
-            <button type="button" disabled={pending} onClick={() => apply(ask, "all")} className="press rounded-full bg-brand py-3 text-sm font-semibold text-brand-ink">All “{name}” ({same}), and new ones</button>
-            <button type="button" disabled={pending} onClick={() => apply(ask, "one")} className="press rounded-full bg-surface-2/80 py-3 text-sm font-semibold text-ink">Just this one</button>
-            <button type="button" onClick={() => setAsk(null)} className="py-2 text-sm text-muted">Back</button>
+    <div ref={at} className={`absolute left-0 z-40 ${up ? "bottom-full" : "top-full -mt-1"}`}>
+      <CategoryMenu
+        hidePill
+        open
+        onOpenChange={(o) => { if (!o) onClose(); }}
+        value={txn.category ?? null}
+        direction={txn.direction}
+        yours={categories}
+        onPick={apply}
+        up={up}
+        footer={same > 1 ? (
+          <div className="flex items-center justify-between gap-3 border-t border-line px-3 py-2.5 text-[13px] text-muted">
+            <span id={`always-${txn.id}`}>Always for {name} <span className="text-faint">({same})</span></span>
+            <button type="button" role="switch" aria-checked={always} aria-labelledby={`always-${txn.id}`} onClick={() => setAlways((a) => !a)} className={`relative h-5 w-9 shrink-0 rounded-full transition ${always ? "bg-brand" : "bg-surface-3"}`}>
+              <span className={`absolute top-0.5 size-4 rounded-full bg-white shadow transition-all ${always ? "left-[18px]" : "left-0.5"}`} />
+            </button>
           </div>
-        </div>
-      ) : (
-        <CategoryMenu hidePill open onOpenChange={() => {}} value={txn.category ?? null} direction={txn.direction} yours={categories} onPick={pick} />
-      )}
-      {err && <p className="mt-2 text-xs text-danger" aria-live="polite">{err}</p>}
-      {demo && <p className="mt-3 text-center text-[11px] text-faint">Demo: changes show here but aren&apos;t saved.</p>}
-    </Modal>
+        ) : demo ? <p className="border-t border-line px-3 py-2 text-[11px] text-faint">Demo: changes show here but aren&apos;t saved.</p> : null}
+      />
+      {err && <p className="mt-1 rounded-lg bg-surface px-2 py-1 text-xs text-danger" aria-live="polite">{err}</p>}
+    </div>
   );
 }

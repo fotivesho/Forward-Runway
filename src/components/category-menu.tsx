@@ -26,7 +26,13 @@ export function CategoryMenu({
   hidePill = false,
   open: openProp,
   onOpenChange,
+  footer,
+  up = false,
 }: {
+  /** Open above instead of below (near the bottom of the screen). */
+  up?: boolean;
+  /** Under the list (e.g. "Always for this store"). */
+  footer?: React.ReactNode;
   /** No pill of its own: something else (like a pop-up's icon) opens it. */
   hidePill?: boolean;
   open?: boolean;
@@ -91,7 +97,7 @@ export function CategoryMenu({
         <span aria-hidden className={`text-faint transition ${open ? "rotate-180" : ""}`}>▾</span>
       </button>}
       {open && (
-        <div className={`fade-up z-30 overflow-hidden rounded-2xl border border-line bg-surface ${inSheet ? "relative mt-2 w-[min(20rem,calc(100vw-2.5rem))]" : "absolute left-0 top-full mt-1.5 w-64 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.55)]"}`}>
+        <div className={`fade-up z-30 overflow-hidden rounded-2xl border border-line bg-surface ${inSheet ? "relative mt-2 w-[min(20rem,calc(100vw-2.5rem))]" : `absolute left-0 ${up ? "bottom-full mb-1.5" : "top-full mt-1.5"} w-64 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.55)]`}`}>
           <label className="flex items-center gap-2 border-b border-line px-3">
             <Search size={14} className="text-faint" aria-hidden />
             <span className="sr-only">Find a category</span>
@@ -130,6 +136,7 @@ export function CategoryMenu({
                 ))}
                 {list.length === 0 && <li className="px-3 py-2 text-xs text-faint">No match.</li>}
               </ul>
+              {footer}
               <button type="button" onClick={() => setMaking(true)} className="flex w-full items-center gap-2 border-t border-line px-3 py-2.5 text-sm font-semibold text-brand transition hover:bg-surface-2">
                 <Plus size={14} strokeWidth={2.6} aria-hidden /> {q ? `New category “${q}”` : "New category"}
               </button>
