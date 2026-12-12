@@ -118,7 +118,7 @@ export function SmartMonth({ initial = null }: { initial?: MonthStory | null }) 
 const STARTERS = ["Where did most of my money go last month?", "How much do I spend on coffee?", "What are all my subscriptions?"];
 
 /** "Ask your money": questions about your own spending, answered from your numbers. */
-export function AskMoney() {
+export function AskMoney({ starters = STARTERS }: { starters?: string[] } = {}) {
   const [q, setQ] = useState("");
   const [asked, setAsked] = useState<string | null>(null);
   const [a, setA] = useState<Answer | null>(null);
@@ -136,8 +136,19 @@ export function AskMoney() {
       if (r.ok) setA(r.data);
       else setError(r.message);
     });
+  // Other cards can ask here: dispatch "runway:ask" with the question.
+  const askRef = useRef(ask);
+  askRef.current = ask;
+  useEffect(() => {
+    const on = (e: Event) => {
+      const text = (e as CustomEvent<string>).detail;
+      if (typeof text === "string") askRef.current(text);
+    };
+    window.addEventListener("runway:ask", on);
+    return () => window.removeEventListener("runway:ask", on);
+  }, []);
   return (
-    <section aria-labelledby="ask-title" className="panel p-4 sm:p-5">
+    <section id="ask" aria-labelledby="ask-title" className="panel scroll-mt-20 p-4 sm:p-5">
       <div className="flex items-center justify-between gap-2">
         <h2 id="ask-title" className="text-[15px] font-semibold text-ink">Ask about your money</h2>
         <SmartTag />
@@ -151,7 +162,7 @@ export function AskMoney() {
         </div>
       )}
       <div className="mt-3 flex flex-wrap gap-2">
-        {(a?.followUps.length ? a.followUps : asked ? [] : STARTERS).map((s) => (
+        {(a?.followUps.length ? a.followUps : asked ? [] : starters).map((s) => (
           <button key={s} type="button" disabled={busy} onClick={() => ask(s)} className="rounded-full border border-line px-3 py-1.5 text-left text-xs text-muted transition hover:border-brand/40 hover:text-ink">{s}</button>
         ))}
       </div>
@@ -539,15 +550,17 @@ const TREND_LOOK: Record<TrendsRead["observations"][number]["kind"], { Icon: typ
 };
 
 /** "Your trends, read": a summary of the last few months, the trends and patterns behind it, and a few gentle ideas. */
-export function SmartTrends({ read }: { read: TrendsRead }) {
+export function SmartTrends({ read, patterns = false }: { read: TrendsRead; patterns?: boolean }) {
   return (
     <section className="panel overflow-hidden p-0" aria-labelledby="trends-read-title">
-      <div className="bg-gradient-to-br from-brand/[0.10] via-transparent to-transparent p-5">
+      <div className={`bg-gradient-to-br from-brand/[0.10] via-transparent to-transparent ${patterns ? "px-5 pb-1 pt-4" : "p-5"}`}>
         <div className="flex items-center justify-between gap-3">
-          <h2 id="trends-read-title" className="text-sm font-bold text-muted">Your trends, read</h2>
-          <SmartTag />
+          <h2 id="trends-read-title" className={patterns ? "flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-brand" : "text-sm font-bold text-muted"}>
+            {patterns ? <><Sparkles size={12} aria-hidden /> Patterns I noticed</> : "Your trends, read"}
+          </h2>
+          {!patterns && <SmartTag />}
         </div>
-        <p className="mt-2 font-display text-[21px] leading-snug text-ink">{read.summary}</p>
+        {!patterns && <p className="mt-2 font-display text-[21px] leading-snug text-ink">{read.summary}</p>}
       </div>
       {read.observations.length > 0 && (
         <ul className="divide-y divide-line px-5">

@@ -6,8 +6,9 @@
 import { addDays, dayOfWeek, type ISODate } from "../dates";
 import type { Account, OneTimeTransaction, RecurringRule } from "../engine";
 import { notSpendingTxn } from "../categories";
-import type { BudgetMonth } from "./budget-month";
-import type { Autopilot } from "./autopilot";
+import type { Snapshot } from "../data/snapshot";
+import { budgetMonth, type BudgetMonth } from "./budget-month";
+import { autopilot, type Autopilot } from "./autopilot";
 
 export type ProfileTrait =
   | { kind: "pay"; frequency: string }
@@ -131,4 +132,43 @@ export function moneyProfile(txns: OneTimeTransaction[], rules: RecurringRule[],
   const first = savePct >= 10 ? "Steady saver" : freq ? "Steady earner" : "Finding your rhythm";
   const second = weekendPct >= 55 ? "weekend spender" : autoCount >= 6 ? "bills on autopilot" : "everyday planner";
   return { title: `${first}, ${second}`, week, traits, move, every100, runway };
+}
+
+/** The profile from a snapshot, with this month's budget and Autopilot as Budget builds them (no plans). */
+export function profileFor(s: Snapshot, today: ISODate): MoneyProfile {
+  const bm = budgetMonth(s, today, today, []);
+  return moneyProfile(s.transactions, s.rules, s.accounts, today, bm, autopilot(bm, s.rules));
+}
+
+const usd = (c: number) => `$${Math.round(Math.abs(c) / 100).toLocaleString("en-US")}`;
+const E100: Record<Every100Key, string> = { home: "home", bills: "bills", subs: "subscriptions", save: "savings", everyday: "everyday budgets", left: "not given a job" };
+
+/** One plain line per trait, the same words the page shows. */
+export function traitText(t: ProfileTrait): string {
+  switch (t.kind) {
+    case "pay": return `Paid ${t.frequency}`;
+    case "saves": return `Saves ${t.pct}% of pay`;
+    case "autopilot": return `${t.count} bills on autopilot`;
+    case "card": return `${t.pct}% on ${t.account}`;
+    case "weekend": return `${t.pct}% spent Fri to Sun`;
+  }
+}
+
+/** The profile as facts for smart help: every number it may use. */
+export function profileFacts(p: MoneyProfile): string[] {
+  const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+  const lines = ["Who they are with money (the app's read):", ...p.traits.map((t) => `- ${traitText(t)}`)];
+  if (p.week.length) {
+    lines.push("A usual week of their top categories, last 13 weeks (category | Mon..Sun):");
+    for (const w of p.week) lines.push(`- ${w.category} | ${w.cells.map((c, i) => `${DAYS[i]} ${usd(c)}`).join(" | ")}`);
+  }
+  if (p.move) {
+    lines.push(
+      `Best move: ${p.move.category}, ${p.move.count} times in 13 weeks. Two fewer a month keeps ${usd(p.move.perMonthCents)} a month, ${usd(p.move.perYearCents)} a year. ` +
+        `${p.move.category} runs ${usd(p.move.weekendMonthCents)} a month Fri to Sun and ${usd(p.move.weekdayMonthCents)} on weekdays.`,
+    );
+  }
+  if (p.every100) lines.push(`Of every $100 of pay this month: ${p.every100.map((e) => `${E100[e.key]} $${e.share}`).join(", ")}.`);
+  if (p.runway) lines.push(`Savings of ${usd(p.runway.savingsCents)} cover ${p.runway.months} months of home, bills and subscriptions (${usd(p.runway.monthlyCents)} a month).`);
+  return lines;
 }

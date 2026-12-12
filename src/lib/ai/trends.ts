@@ -11,13 +11,18 @@ import { spendingReport } from "../view/budget";
 import { cashFlow, monthBuckets } from "../view/spend";
 import { weekdayShape } from "../view/insights";
 import { insights as habitInsights } from "../view/patterns";
+import { profileFacts, profileFor } from "../view/profile";
 import { checks, hash } from "./notes";
 
 const usd = (c: number) => `$${Math.round(Math.abs(c) / 100).toLocaleString("en-US")}`;
 const DAY = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 export interface TrendsRead {
+  /** A short name for who they are with money (no numbers). Older reads don't have one. */
+  profile?: string;
   summary: string;
+  /** One kind sentence on the best move, when there is one. */
+  move?: string;
   observations: Array<{ kind: "up" | "down" | "steady" | "pattern" | "win"; title: string; detail: string; category: string }>;
   suggestions: Array<{ title: string; detail: string }>;
 }
@@ -49,6 +54,7 @@ export function trendFacts(s: Snapshot, today: ISODate): string | null {
     for (const w of week) lines.push(`- ${DAY[w.wd]} | ${usd(w.typical)} | ${w.active} of ${w.of} | ${w.top.slice(0, 2).map((t) => t.c).join(", ")}`);
   }
   if (habits.length) lines.push("", "Habits the app found:", ...habits.slice(0, 6).map((h) => `- ${h.title} (${h.stat}): ${h.detail}`));
+  lines.push("", ...profileFacts(profileFor(s, today)));
   return lines.join("\n");
 }
 
@@ -68,5 +74,13 @@ export function applyTrends(read: TrendsRead | null, source: string): TrendsRead
     .map((x) => ({ title: x.title.trim().slice(0, 80), detail: x.detail.trim().slice(0, 300) }))
     .filter((x) => x.title && x.detail && checks(`${x.title} ${x.detail}`, source))
     .slice(0, 3);
-  return { summary, observations, suggestions };
+  const profile = (read.profile ?? "").replace(/\s+/g, " ").trim().replace(/[.!]+$/, "").slice(0, 48);
+  const move = (read.move ?? "").trim().slice(0, 240);
+  return {
+    profile: profile && !/\d/.test(profile) ? profile : undefined,
+    summary,
+    move: move && checks(move, source) ? move : undefined,
+    observations,
+    suggestions,
+  };
 }

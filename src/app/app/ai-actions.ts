@@ -591,7 +591,7 @@ export async function readTrends(): Promise<AiOk<{ key: string; fresh: boolean }
   if (isFail(r)) return r;
   const out = await askFor(S.trendsRead, {
     system: `${houseRules(r.snapshot)}
-You read someone's last few months of money the way a thoughtful friend would: the big picture first, then the trends and patterns that are real (a category rising or falling over several months, one that's steady, a weekday or payday rhythm, money in vs out), then a couple of small ideas they might like. Trust the numbers exactly as given; never compute new ones (no new totals, averages or percentages). One unusual month isn't a trend. Lead with what's going well when something is. Ideas are optional and kind: planning ahead, noticing a habit, setting something aside for a cost that comes back. Never tell them to cut a budget.`,
+You read someone's last few months of money the way a thoughtful friend would, and sum up who they are with money: a warm, specific profile name (no numbers) from their traits and when they spend, then the big picture, then the trends and patterns that are real (a category rising or falling over several months, one that's steady, a weekday or payday rhythm, money in vs out), then a couple of small ideas they might like. Trust the numbers exactly as given; never compute new ones (no new totals, averages or percentages). One unusual month isn't a trend. Lead with what's going well when something is. Ideas are optional and kind: planning ahead, noticing a habit, setting something aside for a cost that comes back. Never tell them to cut a budget.`,
     prompt: source,
     maxTokens: 2_500,
   });

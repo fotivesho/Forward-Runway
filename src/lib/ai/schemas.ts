@@ -116,7 +116,9 @@ export const planMatches = z.object({
 });
 
 export const trendsRead = z.object({
-  summary: z.string().describe("2 short sentences: the big picture of their last few months, kindly. Only amounts from the facts."),
+  profile: z.string().describe("2 to 5 words naming who they are with money, warm and specific to them, no numbers, like 'Weekend foodie, quiet saver'."),
+  summary: z.string().describe("2 short sentences describing them with money: their rhythm and the big picture of the last few months, kindly. Only amounts from the facts."),
+  move: z.string().describe("1 short sentence selling the best move from the facts with its dollars, gently and optionally. Empty string if the facts have no best move."),
   observations: z.array(
     z.object({
       kind: z.enum(["up", "down", "steady", "pattern", "win"]).describe("up/down: a category trending; steady: reliably the same; pattern: a rhythm (a weekday, payday); win: something going well."),
