@@ -11,6 +11,7 @@
 import { duplicateRules, repeatsOf } from "@/lib/view/repeats";
 import { autopilot, needsLook } from "@/lib/view/autopilot";
 import { activityMonth } from "@/lib/view/activity";
+import { moneyProfile } from "@/lib/view/profile";
 import type { RecurringRule } from "@/lib/engine";
 import { describe, expect, test } from "vitest";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -1062,6 +1063,19 @@ describe("iOS golden fixtures", () => {
       return { today, transactions: JSON.parse(JSON.stringify(txns)), expected: activityMonth(txns, today) };
     });
     sync("activity.json", acts);
+    // Insights' money profile: when you spend, traits, best move, every $100, runway (one date with little history).
+    const profiles = ["2026-12-12", "2027-02-26", "2026-09-03"].map((today) => {
+      const snap = demoSnapshot(today, `${today}T15:00:00.000Z`);
+      const txns = today === "2026-09-03" ? snap.transactions.filter((t) => t.date >= "2026-09-01") : snap.transactions;
+      const month = budgetMonth({ ...snap, calendarEvents: [], corrections: [], categorySettings: [] }, today, today, []);
+      const auto = autopilot(month, snap.rules);
+      return {
+        today, month,
+        transactions: JSON.parse(JSON.stringify(txns)), rules: JSON.parse(JSON.stringify(snap.rules)), accounts: JSON.parse(JSON.stringify(snap.accounts)),
+        expected: moneyProfile(txns, snap.rules, snap.accounts, today, month, auto),
+      };
+    });
+    sync("profile.json", profiles);
   });
 
   test("rule history", () => {

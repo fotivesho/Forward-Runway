@@ -140,3 +140,29 @@ struct ActivityTests {
         for c in cases { #expect(ActivityMonth.of(c.transactions, today: c.today) == c.expected, "\(c.today.iso)") }
     }
 }
+
+/// Insights' money profile (src/lib/view/profile.ts), against results written by the web.
+struct ProfileTests {
+    struct Case: Decodable {
+        let today: Day; let month: BudgetMonth; let transactions: [OneTimeTransaction]
+        let rules: [RecurringRule]; let accounts: [Account]; let expected: MoneyProfile
+    }
+
+    @Test("Money profile matches the website")
+    func profile() throws {
+        let cases = try Fixtures.load([Case].self, "profile")
+        #expect(cases.count == 3)
+        #expect(cases.contains { $0.expected.move != nil } && cases.contains { $0.expected.runway != nil })
+        for c in cases {
+            let auto = Autopilot.of(c.month, rules: c.rules)
+            #expect(MoneyProfile.of(txns: c.transactions, rules: c.rules, accounts: c.accounts, today: c.today, month: c.month, auto: auto) == c.expected, "\(c.today.iso)")
+        }
+    }
+
+    @Test("Shares spread 100 like the website")
+    func shares() {
+        #expect(MoneyProfile.shares([1, 1, 1]) == [34, 33, 33])
+        #expect(MoneyProfile.shares([0, 0]) == [0, 0])
+        #expect(MoneyProfile.shares([50, -5, 50]) == [50, 0, 50])
+    }
+}
