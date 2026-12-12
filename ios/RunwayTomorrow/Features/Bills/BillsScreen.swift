@@ -189,7 +189,7 @@ struct BillsScreen: View {
     }
 
     private func keepApart(_ d: DuplicateRules) {
-        withAnimation(.snappy) { apart.insert(d.key) }
+        withAnimation(.snappy) { _ = apart.insert(d.key) }
         UserDefaults.standard.set(Array(apart).sorted(), forKey: Self.apartKey)
     }
 
@@ -509,7 +509,7 @@ struct AutoHero: View {
         let total = Double(max(1, a.outCents + yours))
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline) {
-                Text("\(monthName) pay ").foregroundStyle(AutoColor.soft) + Text(Format.dollars(a.payCents)).bold().foregroundStyle(AutoColor.cream)
+                Text("\(monthName) pay \(Text(Format.dollars(a.payCents)).bold().foregroundStyle(AutoColor.cream))").foregroundStyle(AutoColor.soft)
                 Spacer()
                 NavigationLink(value: AutoRoute.flow) {
                     HStack(spacing: 2) { Text("See the flow"); Image(systemName: "chevron.right") }
@@ -543,8 +543,8 @@ struct AutoHero: View {
             .accessibilityLabel(a.groups.map { "\($0.name) \(Format.dollars($0.cents))" }.joined(separator: ", ") + ", yours \(Format.dollars(yours))")
             if mode == .now {
                 HStack(spacing: 14) {
-                    legend(Text("Paid ") + Text(Format.dollars(a.doneCents)).bold().foregroundStyle(AutoColor.cream), striped: false)
-                    legend(Text("Still to come ") + Text(Format.dollars(a.outCents - a.doneCents)).bold().foregroundStyle(AutoColor.cream), striped: true)
+                    legend(Text("Paid \(Text(Format.dollars(a.doneCents)).bold().foregroundStyle(AutoColor.cream))"), striped: false)
+                    legend(Text("Still to come \(Text(Format.dollars(a.outCents - a.doneCents)).bold().foregroundStyle(AutoColor.cream))"), striped: true)
                 }
                 .font(.caption).foregroundStyle(AutoColor.soft)
             }
@@ -659,7 +659,7 @@ struct AutopilotView: View {
                     HStack(spacing: 12) {
                         Text("\(count)").font(.headline.weight(.heavy)).foregroundStyle(.white)
                             .frame(width: 30, height: 30).background(Theme.outflow, in: .circle)
-                        (Text("Needs a look").bold() + Text(" · \(lookWords(d))").foregroundStyle(.secondary))
+                        Text("\(Text("Needs a look").bold()) \(Text("· \(lookWords(d))").foregroundStyle(.secondary))")
                             .font(.subheadline).lineLimit(1)
                         Spacer()
                         Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
@@ -758,7 +758,7 @@ struct AutoGroupScreen: View {
                 if key == "moves" {
                     Text("Card payments and transfers. They move money you already counted, so they aren't added again.").font(.subheadline).foregroundStyle(.secondary)
                 } else {
-                    (Text(Format.dollars(total)).bold().foregroundStyle(.primary) + Text(" a month · about ") + Text(Format.dollars(total * 12)).bold().foregroundStyle(.primary) + Text(" a year · \(lines.count) \(lines.count == 1 ? "item" : "items")"))
+                    Text("\(Text(Format.dollars(total)).bold().foregroundStyle(.primary)) a month · about \(Text(Format.dollars(total * 12)).bold().foregroundStyle(.primary)) a year · \(lines.count) \(lines.count == 1 ? "item" : "items")")
                         .font(.subheadline).foregroundStyle(.secondary)
                 }
                 if share.count > 1 {
@@ -975,7 +975,7 @@ struct AutoFlowScreen: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 VStack(alignment: .leading, spacing: 2) {
-                    (Text("Pay in ") + Text(Format.dollars(cur.auto.payCents)).bold().foregroundStyle(AutoColor.cream)).font(.footnote).foregroundStyle(AutoColor.soft)
+                    Text("Pay in \(Text(Format.dollars(cur.auto.payCents)).bold().foregroundStyle(AutoColor.cream))").font(.footnote).foregroundStyle(AutoColor.soft)
                     Text("Where \(monthsLong[sel.month - 1]) goes").font(.system(size: 28, design: .serif)).foregroundStyle(AutoColor.cream)
                 }
                 HStack(spacing: 0) {
@@ -995,7 +995,7 @@ struct AutoFlowScreen: View {
                 .sensoryFeedback(.selection, trigger: offset)
                 FlowCanvas(a: cur.auto, mode: cur.month.mode).frame(height: 400).id(offset).transition(.opacity)
                 if cur.month.mode == .now {
-                    (Text("Paid ") + Text(Format.dollars(cur.auto.doneCents)).foregroundStyle(AutoColor.cream) + Text("   Still to come ") + Text(Format.dollars(cur.auto.outCents - cur.auto.doneCents)).foregroundStyle(AutoColor.cream) + Text(" (striped)   Today \(today.short)"))
+                    Text("Paid \(Text(Format.dollars(cur.auto.doneCents)).foregroundStyle(AutoColor.cream))   Still to come \(Text(Format.dollars(cur.auto.outCents - cur.auto.doneCents)).foregroundStyle(AutoColor.cream)) (striped)   Today \(today.short)")
                         .font(.caption).foregroundStyle(AutoColor.soft)
                 }
                 if !changes.isEmpty {
@@ -1003,7 +1003,7 @@ struct AutoFlowScreen: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text("Compared with \(monthsLong[sel.adding(months: -1).month - 1])").bold()
                         ForEach(changes, id: \.name) { c in
-                            (Text("\(c.name) \(c.d > 0 ? "+" : "−")\(Format.dollars(abs(c.d)))").foregroundStyle(c.d > 0 ? AutoColor.of("subs") : AutoColor.yours) + Text(c.why.map { " (\($0))" } ?? "").foregroundStyle(AutoColor.soft))
+                            Text("\(Text("\(c.name) \(c.d > 0 ? "+" : "−")\(Format.dollars(abs(c.d)))").foregroundStyle(c.d > 0 ? AutoColor.of("subs") : AutoColor.yours))\(Text(c.why.map { " (\($0))" } ?? "").foregroundStyle(AutoColor.soft))")
                         }
                         if abs(keep) >= 100 {
                             Text("That leaves you \(Format.dollars(abs(keep))) \(keep < 0 ? "less" : "more") a month.").foregroundStyle(AutoColor.yours)
