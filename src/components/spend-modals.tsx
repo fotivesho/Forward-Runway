@@ -18,6 +18,7 @@ import { HistoryChart } from "./history-chart";
 import type { HistoryView } from "@/lib/view/history";
 import { cleanName } from "@/lib/view/recurring";
 import { OccurrenceControls } from "./occurrence-controls";
+import { Monogram } from "./autopilot";
 
 const KIND_ICON: Partial<Record<RecurringRule["kind"], string>> = { income: "💰", loan_payment: "🏦", card_payment: "💳", savings_transfer: "🐷", transfer: "↔️", subscription: "🔁" };
 export const ruleIcon = (r: RecurringRule) => KIND_ICON[r.kind] ?? r.category ?? "bill";
@@ -35,10 +36,13 @@ export interface RuleTile {
   history?: HistoryView;
   /** This month: what it comes to (paid, or as scheduled, with any one-off change) and whether it's all paid. */
   month?: { cents: number; paid: boolean; due: ISODate | null; changed: boolean; count?: number };
+  /** Autopilot rows: the group's colour, and a flag worth seeing ("up $15", "may have stopped"). */
+  color?: string;
+  badge?: { text: string; tone: "warn" | "ok" };
 }
 
 /** Repeating items as tiles; tapping one opens it in a pop-up to edit, skip a date, pause or delete. */
-export function RecurringTiles({ tiles, accounts, today, layout = "tiles", edit }: { tiles: RuleTile[]; accounts: Account[]; today: ISODate; layout?: "tiles" | "rows"; /** Budget: the amount is changed in place, for this month or from it on. */ edit?: { month: string; name: string } }) {
+export function RecurringTiles({ tiles, accounts, today, layout = "tiles", edit }: { tiles: RuleTile[]; accounts: Account[]; today: ISODate; layout?: "tiles" | "rows" | "auto"; /** Budget: the amount is changed in place, for this month or from it on. */ edit?: { month: string; name: string } }) {
   const [openId, setOpenIdRaw] = useState<string | null>(null);
   const [editing, setEditingRaw] = useState(false);
   const [from, setFrom] = useState<ISODate | null>(null);
@@ -48,7 +52,29 @@ export function RecurringTiles({ tiles, accounts, today, layout = "tiles", edit 
   const open = tiles.find((t) => t.rule.id === openId) ?? null;
   return (
     <>
-      {layout === "rows" ? (
+      {layout === "auto" ? (
+        <ul>
+          {tiles.map(({ rule: r, next, month, from, color, badge }) => {
+            const cents = month && month.cents > 0 ? month.cents : r.amountCents;
+            const when = r.active === false ? "Paused" : month?.paid ? (r.kind === "income" ? "In" : "Paid") : month?.due ? `next ${formatShort(month.due)}` : next ? `next ${formatShort(next)}` : describeSchedule(r.schedule);
+            return (
+              <li key={r.id} className="border-b border-line last:border-0">
+                <button type="button" onClick={() => setOpenId(r.id)} className={`press flex w-full items-center gap-3 py-2.5 text-left ${r.active === false ? "opacity-60" : ""}`}>
+                  <Monogram name={r.name} color={color ?? "#2e7346"} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-[15px] font-bold text-ink">{r.name}</span>
+                    <span className="block truncate text-[13px] text-muted">{from} · {when}</span>
+                  </span>
+                  <span className="shrink-0 text-right">
+                    <Money cents={cents} whole={cents % 100 === 0} className="block text-[15px] font-bold text-ink" />
+                    {badge && <span className={`mt-0.5 inline-block rounded-md px-1.5 py-px text-[11px] font-bold ${badge.tone === "warn" ? "bg-[#fbeedd] text-warn dark:bg-[#2e2418]" : "bg-surface-3 text-brand"}`}>{badge.text}</span>}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      ) : layout === "rows" ? (
         <ul className={edit ? "" : "divide-y divide-line"}>
           {tiles.map(({ rule: r, next, onCard, orphaned, month }) => {
             const isIncome = r.kind === "income";

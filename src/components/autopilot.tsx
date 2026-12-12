@@ -1,0 +1,244 @@
+import Link from "next/link";
+import { ChevronLeft, ChevronRight, Search, X } from "lucide-react";
+import { Money } from "@/components/privacy";
+import type { Autopilot, AutoGroupKey } from "@/lib/view/autopilot";
+
+/** One colour per group, the same in the hero bar, the flow and the rows. */
+export const GROUP_COLOR: Record<AutoGroupKey | "yours" | "in", string> = {
+  home: "#c8653a",
+  bills: "#e0875a",
+  subs: "#f0b98d",
+  save: "#6fa3d6",
+  yours: "#7fd39a",
+  in: "#2e7346",
+};
+const stripes = (c: string) => `repeating-linear-gradient(135deg, ${c} 0 2px, #12271a 2px 5px)`;
+/** Two letters: the first two words' initials ("YouTube TV" is YT), or a one-word name's first two ("Rent" is Re). */
+const short = (n: string) => {
+  const w = n.split(/[^A-Za-z0-9]+/).filter((x) => x && !/^(the|and|of|inc|llc)$/i.test(x));
+  if (w.length === 0) return "•";
+  return w.length > 1 ? (w[0]![0]! + w[1]![0]!).toUpperCase() : w[0]!.slice(0, 1).toUpperCase() + w[0]!.slice(1, 2).toLowerCase();
+};
+
+/** A rounded square with a group's or item's letters. */
+export function Monogram({ name, color, size = 38 }: { name: string; color: string; size?: number }) {
+  const light = color === GROUP_COLOR.subs || color === GROUP_COLOR.yours;
+  return (
+    <span aria-hidden className="flex shrink-0 items-center justify-center rounded-[11px] font-extrabold" style={{ width: size, height: size, background: color, color: light ? "#5a2f14" : "#fff", fontSize: size * 0.37 }}>
+      {short(name)}
+    </span>
+  );
+}
+
+/** The hero: your pay as one bar, split into each group (solid = paid, stripes = still to come) and what's yours. */
+export function AutoHero({ a, monthName, flowHref, mode }: { a: Autopilot; monthName: string; flowHref: string; mode: "now" | "past" | "plan" }) {
+  const yours = Math.max(0, a.yoursCents);
+  const total = Math.max(1, a.outCents + yours);
+  const still = a.outCents - a.doneCents;
+  return (
+    <section className="rounded-[24px] bg-[#12271a] p-4 text-[#f6f1e4] sm:p-5" aria-label="Autopilot this month">
+      <div className="flex items-baseline justify-between gap-2">
+        <p className="text-[13px] text-[#b4bcaa]">{monthName} pay <Money cents={a.payCents} whole className="font-bold text-[#f6f1e4]" /></p>
+        <Link href={flowHref} className="press inline-flex items-center text-[13px] font-bold text-[#7fd39a]">See the flow <ChevronRight size={15} aria-hidden /></Link>
+      </div>
+      <p className="mt-0.5 font-display text-[38px] leading-tight">
+        <Money cents={a.outCents} whole /> <span className="font-sans text-[15px] text-[#d9dccf]">{mode === "past" ? "went out on its own" : "goes out on its own"}</span>
+      </p>
+      <div role="img" aria-label={`${a.groups.map((g) => `${g.name} ${Math.round(g.cents / 100)} dollars`).join(", ")}, yours ${Math.round(yours / 100)} dollars. Solid is paid, striped is still to come.`} className="mt-3 flex h-[34px] gap-[2px] overflow-hidden rounded-[9px]">
+        {a.groups.map((g) => (
+          <span key={g.key} className="flex min-w-[6px]" style={{ flex: g.cents / total }}>
+            <span style={{ width: `${g.cents ? (g.doneCents / g.cents) * 100 : 0}%`, background: GROUP_COLOR[g.key] }} />
+            <span className="flex-1" style={{ background: stripes(GROUP_COLOR[g.key]) }} />
+          </span>
+        ))}
+        {yours > 0 && <span style={{ flex: yours / total, background: GROUP_COLOR.yours }} />}
+      </div>
+      {mode === "now" && (
+        <p className="mt-1.5 flex flex-wrap gap-x-3.5 text-[12px] text-[#b4bcaa]">
+          <span><Swatch c={GROUP_COLOR.home} /> Paid <Money cents={a.doneCents} whole className="font-bold text-[#f6f1e4]" /></span>
+          <span><Swatch c={GROUP_COLOR.home} striped /> Still to come <Money cents={still} whole className="font-bold text-[#f6f1e4]" /></span>
+        </p>
+      )}
+      <div className="mt-3 grid gap-1.5">
+        {a.groups.map((g) => (
+          <div key={g.key} className="flex items-center gap-2 text-[13px]">
+            <Swatch c={GROUP_COLOR[g.key]} />
+            <span className="flex-1 text-[#d9dccf]">{g.name}</span>
+            {mode !== "past" && g.cents > g.doneCents && <span className="text-[12px] text-[#8f9c8c]"><Money cents={g.cents - g.doneCents} whole /> to come</span>}
+            <Money cents={g.cents} whole className="w-[64px] text-right font-bold" />
+          </div>
+        ))}
+        <div className="flex items-center gap-2 border-t border-[#2b4a36] pt-2 text-[14px] font-bold text-[#7fd39a]">
+          <Swatch c={GROUP_COLOR.yours} />
+          <span className="flex-1">{a.yoursCents < 0 ? "Short this month" : "Yours to spend"}</span>
+          <Money cents={a.yoursCents} whole />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Swatch({ c, striped }: { c: string; striped?: boolean }) {
+  return <span aria-hidden className="inline-block size-2.5 shrink-0 rounded-[3px] align-[-1px]" style={{ background: striped ? stripes(c) : c }} />;
+}
+
+/** "Needs a look": price rises, bills set up twice and ones that may have stopped. */
+export function LookRow({ count, href, words }: { count: number; href: string; words: string }) {
+  if (count === 0) return null;
+  return (
+    <Link href={href} className="press flex items-center gap-3 rounded-[18px] border border-[#e7b07f] bg-[#fbeedd] px-3.5 py-2.5 text-ink dark:border-[#7a5236] dark:bg-[#2e2418]">
+      <span className="flex size-[30px] shrink-0 items-center justify-center rounded-full bg-out font-extrabold text-white dark:text-[#1d1208]">{count}</span>
+      <span className="min-w-0 flex-1 truncate text-[14px]"><b>Needs a look</b> <span className="text-muted">· {words}</span></span>
+      <ChevronRight size={20} className="text-faint" aria-hidden />
+    </Link>
+  );
+}
+
+/** One group: its letters, count and next date, a bar for its size, the monthly total. */
+export function GroupRow({ href, name, color, sub, cents, share }: { href: string; name: string; color: string; sub: string; cents: number; share: number }) {
+  return (
+    <Link href={href} className="press flex items-center gap-3 border-b border-line py-2.5 last:border-0">
+      <Monogram name={name} color={color} />
+      <span className="min-w-0 flex-1">
+        <span className="block text-[15px] font-bold text-ink">{name}</span>
+        <span className="block truncate text-[13px] text-muted">{sub}</span>
+        <span aria-hidden className="mt-1.5 block h-1 rounded-full" style={{ width: `${Math.max(3, Math.min(100, share * 100))}%`, background: color }} />
+      </span>
+      <span className="text-right">
+        <Money cents={cents} whole className="block text-[15px] font-bold text-ink" />
+        <span className="block text-[12px] text-muted">a month</span>
+      </span>
+      <ChevronRight size={20} className="text-faint" aria-hidden />
+    </Link>
+  );
+}
+
+export function ListHead({ title, searchHref }: { title: string; searchHref?: string }) {
+  return (
+    <div className="flex items-center justify-between">
+      <h2 className="text-[17px] font-bold text-ink">{title}</h2>
+      {searchHref && (
+        <Link href={searchHref} aria-label="Search" className="press flex size-9 items-center justify-center rounded-full border border-line bg-surface text-muted">
+          <Search size={16} aria-hidden />
+        </Link>
+      )}
+    </div>
+  );
+}
+
+/** A screen inside Autopilot: back, a serif title and a line of totals. */
+export function AutoHeader({ back, backLabel = "Autopilot", title, line }: { back: string; backLabel?: string; title: string; line?: React.ReactNode }) {
+  return (
+    <header className="pt-1">
+      <Link href={back} className="-ml-1 inline-flex items-center text-[15px] font-semibold text-brand">
+        <ChevronLeft size={20} aria-hidden /> {backLabel}
+      </Link>
+      <h1 className="mt-1 font-display text-[34px] leading-tight text-display">{title}</h1>
+      {line && <p className="mt-1 text-[15px] text-muted">{line}</p>}
+    </header>
+  );
+}
+
+/** Each item's share of a group, as one segmented bar. */
+export function ShareBar({ items, color }: { items: Array<{ key: string; label: string; cents: number }>; color: string }) {
+  const total = Math.max(1, items.reduce((t, i) => t + i.cents, 0));
+  return (
+    <div role="img" aria-label={items.map((i) => `${i.label} ${Math.round((i.cents / total) * 100)}%`).join(", ")} className="flex h-[26px] gap-[2px] overflow-hidden rounded-lg">
+      {items.map((i, n) => (
+        <span key={i.key} className="min-w-[3px]" style={{ flex: i.cents / total, background: color, opacity: Math.max(0.28, 1 - n * 0.09) }} />
+      ))}
+    </div>
+  );
+}
+
+export function SortChips({ items }: { items: Array<{ href: string; label: string; on: boolean }> }) {
+  return (
+    <nav aria-label="Sort" className="no-scrollbar -mx-1 flex gap-1.5 overflow-x-auto px-1">
+      {items.map((c) => (
+        <Link key={c.label} href={c.href} aria-current={c.on ? "true" : undefined} className={`whitespace-nowrap rounded-full border px-3 py-1.5 text-[13px] font-semibold ${c.on ? "border-ink bg-ink text-bg" : "border-line bg-surface text-muted"}`}>
+          {c.label}
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
+/** See the flow: pay on the left, streaming into each group (solid paid, striped to come), and yours into spent and left. */
+export function FlowChart({ a, mode, hide }: { a: Autopilot; mode: "now" | "past" | "plan"; hide?: boolean }) {
+  const usd = (c: number) => (hide ? "$•••" : `$${Math.round(c / 100).toLocaleString("en-US")}`);
+  const yours = Math.max(0, a.yoursCents);
+  const total = a.outCents + yours;
+  if (total <= 0) return <p className="text-sm text-[#b4bcaa]">Nothing repeats this month yet.</p>;
+  const W = 350, H = 400, gap = 9;
+  const nodes = [...a.groups.map((g) => ({ key: g.key as string, name: g.name, cents: g.cents, done: g.doneCents, color: GROUP_COLOR[g.key] })), ...(yours > 0 ? [{ key: "yours", name: "Yours", cents: yours, done: yours, color: GROUP_COLOR.yours }] : [])];
+  const k = (H - gap * (nodes.length - 1)) / total;
+  const X0 = 12, X1 = 130, NX = 142, X2 = 258;
+  let sy = (gap * (nodes.length - 1)) / 2, ty = 0;
+  const parts: React.ReactNode[] = [];
+  const labels: Array<{ mid: number; name: string; cents: number; still: number }> = [];
+  const spent = Math.min(yours, Math.max(0, a.spentCents));
+  for (const [i, n] of nodes.entries()) {
+    const h = Math.max(2, n.cents * k);
+    parts.push(<path key={`f${i}`} d={`M${X0},${sy} C71,${sy} 71,${ty} ${X1},${ty} L${X1},${ty + h} C71,${ty + h} 71,${sy + h} ${X0},${sy + h} Z`} fill={n.color} fillOpacity={0.38} />);
+    const mid = ty + h / 2;
+    if (n.key !== "yours") {
+      const ph = n.cents ? (n.done / n.cents) * h : 0;
+      parts.push(<rect key={`p${i}`} x={X1} y={ty} width={12} height={ph} fill={n.color} />, <rect key={`s${i}`} x={X1} y={ty + ph} width={12} height={h - ph} fill={`url(#st-${n.key})`} stroke={n.color} strokeWidth={1} />);
+      labels.push({ mid, name: n.name, cents: n.cents, still: mode === "now" && n.cents > n.done ? n.cents - n.done : 0 });
+    } else {
+      parts.push(<rect key="yb" x={X1} y={ty} width={12} height={h} rx={2} fill={n.color} />);
+      if (mode !== "plan" && spent > 0) {
+        const s1 = spent * k, s2 = h - s1, Y2 = ty - 4;
+        parts.push(
+          <path key="ys" d={`M${NX},${ty} C200,${ty} 200,${Y2} ${X2},${Y2} L${X2},${Y2 + s1} C200,${Y2 + s1} 200,${ty + s1} ${NX},${ty + s1} Z`} fill="#7fd39a" fillOpacity={0.22} />,
+          <path key="yl" d={`M${NX},${ty + s1} C200,${ty + s1} 200,${Y2 + s1 + gap} ${X2},${Y2 + s1 + gap} L${X2},${Y2 + s1 + gap + s2} C200,${Y2 + s1 + gap + s2} 200,${ty + h} ${NX},${ty + h} Z`} fill="#7fd39a" fillOpacity={0.45} />,
+          <rect key="ysr" x={X2} y={Y2} width={12} height={s1} rx={2} fill="#4f8a62" />,
+          <rect key="ylr" x={X2} y={Y2 + s1 + gap} width={12} height={s2} rx={2} fill="#7fd39a" />,
+          <text key="yst" x={278} y={Y2 + s1 / 2 - 2} fontSize={12} fill="#b4bcaa">Spent</text>,
+          <text key="ysa" x={278} y={Y2 + s1 / 2 + 13} fontWeight={700}>{usd(spent)}</text>,
+          <text key="ylt" x={278} y={Y2 + s1 + gap + s2 / 2 - 2} fontSize={12} fill="#7fd39a">Left</text>,
+          <text key="yla" x={278} y={Y2 + s1 + gap + s2 / 2 + 15} fontWeight={800} fontSize={16} fill="#7fd39a">{usd((yours - spent))}</text>,
+        );
+      }
+      parts.push(
+        <text key="yn" x={156} y={mid - 2} fontWeight={700} fontSize={15} fill="#7fd39a">Yours</text>,
+        <text key="yc" x={156} y={mid + 16} fontWeight={700} fill="#7fd39a">{usd(yours)}</text>,
+      );
+    }
+    sy += h;
+    ty += h + gap;
+  }
+  let bottom = -Infinity;
+  for (const [i, l] of labels.entries()) {
+    const hgt = l.still ? 30 : 15;
+    const top = Math.max(l.mid - hgt / 2, bottom + 5);
+    bottom = top + hgt;
+    parts.push(
+      <text key={`n${i}`} x={156} y={top + 12} fontWeight={700}>{l.name}</text>,
+      <text key={`c${i}`} x={W} y={top + 12} textAnchor="end" fontWeight={700}>{usd(l.cents)}</text>,
+    );
+    if (l.still) parts.push(<text key={`t${i}`} x={156} y={top + 27} fill="#8f9c8c" fontSize={12}>{`${usd(l.still)} to come`}</text>);
+  }
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full max-w-[520px] fill-[#f6f1e4] font-sans text-[13px]" role="img" aria-label={`Pay of ${usd(a.payCents)} flows to ${nodes.map((n) => `${n.name} ${usd(n.cents)}`).join(", ")}. Solid is paid, striped is still to come.`}>
+      <defs>
+        {nodes.filter((n) => n.key !== "yours").map((n) => (
+          <pattern key={n.key} id={`st-${n.key}`} width={5} height={5} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width={5} height={5} fill="#12271a" />
+            <rect width={2} height={5} fill={n.color} />
+          </pattern>
+        ))}
+      </defs>
+      <rect x={0} y={(gap * (nodes.length - 1)) / 2} width={12} height={H - gap * (nodes.length - 1)} rx={4} fill="#f6f1e4" />
+      {parts}
+    </svg>
+  );
+}
+
+export function CloseLink({ href }: { href: string }) {
+  return (
+    <Link href={href} aria-label="Close" className="press flex size-9 items-center justify-center rounded-full bg-[#1d3a28] text-[#f6f1e4]">
+      <X size={16} aria-hidden />
+    </Link>
+  );
+}

@@ -424,6 +424,26 @@ export async function keepRulesApart(form: FormData) {
   revalidatePath("/app", "layout");
 }
 
+/**
+ * Autopilot's "Needs a look": keep a new price (the item's amount follows it), say you stopped it
+ * (it's paused), or say it's fine. Each answer is remembered so the same thing isn't asked again.
+ */
+export async function resolveLook(form: FormData) {
+  const { supabase } = await session();
+  const id = idFrom(form);
+  const kind = String(form.get("kind") ?? "");
+  const date = String(form.get("date") ?? "");
+  const choice = String(form.get("choice") ?? "");
+  if (!id || !["price_up", "stopped"].includes(kind) || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+  if (choice === "keep" && kind === "price_up") {
+    const cents = Number(form.get("cents"));
+    if (Number.isInteger(cents) && cents > 0 && cents <= 100_000_000) await supabase.from("recurring_rules").update({ amount_cents: cents }).eq("id", id);
+  }
+  if (choice === "stop") await supabase.from("recurring_rules").update({ active: false }).eq("id", id);
+  await supabase.from("corrections").upsert({ kind: "preference", match_key: `look_done:${kind}:${id}:${date}`, value: { choice } }, { onConflict: "user_id,kind,match_key" });
+  revalidatePath("/app", "layout");
+}
+
 /** "Not repeating": stop suggesting this one (remembered, so it doesn't come back). */
 export async function dismissRecurring(form: FormData) {
   const { supabase } = await session();

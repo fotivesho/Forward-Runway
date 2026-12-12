@@ -8,6 +8,7 @@ import { Money } from "@/components/privacy";
 import { AddButton, RecurringTiles, type RuleTile } from "@/components/spend-modals";
 import { TransactionList } from "@/components/transaction-list";
 import { MoneyTabs } from "@/components/money-tabs";
+import { AutopilotView, FlowView } from "./autopilot-view";
 import { findRecurring } from "@/lib/view/recurring";
 import { ruleHistory } from "@/lib/view/history";
 import { DuplicateRulesCard, RecurringSuggestions } from "@/components/recurring-suggestions";
@@ -44,8 +45,10 @@ import { namesToTidy, namesTried } from "@/lib/ai/facts";
 export type BudgetPart = "income" | "bills" | "save" | "everyday";
 const PARTS: Record<BudgetPart, string> = { income: "Income", bills: "Bills", save: "Savings & debt", everyday: "Everyday" };
 
-export async function SpendView({ snapshot, today, nowIso, demo = false, section = "overview", month: monthParam, part: partParam, cat }: ViewProps & { section?: "overview" | "transactions" | "bills"; month?: string; part?: string; cat?: string }) {
+export async function SpendView({ snapshot, today, nowIso, demo = false, section = "overview", month: monthParam, part: partParam, cat, sort, q }: ViewProps & { section?: "overview" | "transactions" | "bills" | "flow"; month?: string; part?: string; cat?: string; sort?: string; q?: string }) {
   const part = section === "overview" && partParam && partParam in PARTS ? (partParam as BudgetPart) : null;
+  // Inside Autopilot (a group, needs a look, search) and the flow: their own header, no tabs.
+  const inside = section === "flow" || (section === "bills" && !!partParam);
   const base = demo ? "/demo" : "/app";
   const accountName = (id?: string | null) => snapshot.accounts.find((a) => a.id === id)?.name ?? "—";
   const accounts = snapshot.accounts;
@@ -121,15 +124,15 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
 
   return (
     <>
-      {!part && <PageHeader
+      {!part && !inside && <PageHeader
         title="Money"
         subtitle={section === "overview"
           ? "Your month: whether every dollar has a job, then what comes in, your bills, savings and debt, and everyday spending. Tap one to see inside it and change amounts."
           : section === "bills"
-            ? "Everything that repeats: paychecks, bills, subscriptions, savings and debt. Tap one to change it, skip a date or stop it."
+            ? "What leaves on its own each month, what's already gone, and what's yours. Tap a group to see inside it."
             : "Every purchase and deposit. Search, filter by category, tap one to see its history or change it."}
       />}
-      {!part && <MoneyTabs base={demo ? "/demo" : "/app"} />}
+      {!part && !inside && <MoneyTabs base={demo ? "/demo" : "/app"} />}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
         {section === "overview" && (() => {
           // One source for the whole month: what happened and what's still coming (one-off changes included).
@@ -307,35 +310,11 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
           </BudgetEditsProvider>);
         })()}
 
-        {section === "bills" && (() => {
-          // Everything that repeats, in one place: what comes in, bills, subscriptions, savings and debt, moves between accounts.
-          const groups: Array<{ label: string; kinds: RecurringRule["kind"][] }> = [
-            { label: "Money in", kinds: ["income"] },
-            { label: "Bills", kinds: ["bill", "expense"] },
-            { label: "Subscriptions", kinds: ["subscription"] },
-            { label: "Savings & debt", kinds: ["loan_payment", "savings_transfer"] },
-            { label: "Card payments & transfers", kinds: ["card_payment", "transfer"] },
-          ];
-          const live = snapshot.rules.filter((r) => r.active !== false);
-          const perMonth = (kinds: RecurringRule["kind"][]) => live.filter((r) => kinds.includes(r.kind)).reduce((t, r) => t + monthlyEquivalent(r), 0);
-          return (<>
-            {ai && <MerchantMatchLoader />}
-            <DuplicateRulesCard dupes={dupes} accounts={accounts} />
-            {snapshot.rules.length === 0 && <p className="text-sm text-muted">Nothing repeats yet. Add your pay and bills, or tap a transaction and make it repeating.</p>}
-            {groups.map((g) => {
-              const tiles = snapshot.rules.filter((r) => g.kinds.includes(r.kind)).sort((a, b) => (a.active === false ? 1 : 0) - (b.active === false ? 1 : 0) || b.amountCents - a.amountCents).map(tile);
-              if (!tiles.length) return null;
-              const cents = perMonth(g.kinds);
-              return (
-                <ListGroup key={g.label} label={g.label} hint={cents && !snapshot.profile.hideAmounts ? `${g.kinds.includes("income") ? "+" : ""}$${Math.round(cents / 100).toLocaleString("en-US")}/mo` : undefined}>
-                  <RecurringTiles layout="rows" tiles={tiles} accounts={accounts} today={today} />
-                </ListGroup>
-              );
-            })}
-            {hasAccounts && <AddButton soft what="rule" accounts={accounts} today={today} label="Add something that repeats" />}
-            <FoundRow suggestions={suggestions} accounts={accounts} today={today} />
-          </>);
-        })()}
+        {section === "bills" && (
+          <AutopilotView snapshot={snapshot} today={today} base={base} part={partParam} sort={sort} q={q} accounts={accounts} hasAccounts={hasAccounts} ai={ai} dupes={dupes} suggestions={suggestions} tile={tile} />
+        )}
+
+        {section === "flow" && <FlowView snapshot={snapshot} today={today} base={base} month={monthParam} hide={!!snapshot.profile.hideAmounts} />}
 
         {section === "transactions" && (<>
           {ai && <TidyNames count={namesToTidy(snapshot, namesTried(snapshot), 60).length} />}
