@@ -7,7 +7,7 @@ import { Pencil, Tag } from "lucide-react";
 import { createCategory, moveCategory } from "@/app/app/actions";
 import { CATEGORY_LIST, isNotSpending } from "@/lib/categories";
 import { DemoCtx } from "./form";
-import { GlyphView, PICKABLE, PICKABLE_COLORS, styleFor } from "@/components/icon";
+import { GlyphView, PICKABLE, PICKABLE_COLORS, solidColor, styleFor } from "@/components/icon";
 import { useCategoryStyles } from "./custom-glyph";
 import { Modal } from "./modal";
 
@@ -30,7 +30,7 @@ export function CategoryEditor({ name, others = [], onDone }: { name: string; ot
   const [busy, start] = useTransition();
   const locked = isNotSpending(name);
   const targets = [...new Set([...others, ...Object.keys(styles), ...CATEGORY_LIST, "Other"])].filter((c) => c !== name && !hidden.includes(c) && !isNotSpending(c));
-  const current = styled ? ([PICKABLE[icon] ?? Tag, color] as const) : (styleFor(name, mine) ?? [Tag, "#9aa7b4"]);
+  const current = styled ? ([PICKABLE[icon] ?? Tag, solidColor(color)] as const) : (styleFor(name, mine) ?? [Tag, "#8f9c8c"]);
 
   const save = () =>
     start(async () => {

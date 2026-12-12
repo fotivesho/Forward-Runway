@@ -22,5 +22,5 @@ export const useCategoryStyles = () => useContext(CategoryStyles);
 
 export function CustomGlyph({ name, size, bare, className }: { name: string; size?: "xs" | "sm" | "md" | "lg"; bare?: boolean; className?: string }) {
   const { styles } = useContext(CategoryStyles);
-  return <GlyphView style={styleFor(name, styles[name]) ?? [CircleDot, "#9aa7b4"]} size={size} bare={bare} className={className} />;
+  return <GlyphView style={styleFor(name, styles[name]) ?? [CircleDot, "#8f9c8c"]} size={size} bare={bare} className={className} />;
 }
