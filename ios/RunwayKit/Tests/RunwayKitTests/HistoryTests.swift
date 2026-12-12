@@ -111,3 +111,19 @@ struct AliasTests {
         #expect(Series.merchant("DEPT EDUCATION STUDENT LN", aliases: a) == "department education")
     }
 }
+
+/// Autopilot (src/lib/view/autopilot.ts), against results written by the web.
+struct AutopilotTests {
+    struct MonthCase: Decodable { let today: Day; let month: BudgetMonth; let rules: [RecurringRule]; let expected: Autopilot }
+    struct LookCase: Decodable { let today: Day; let transactions: [OneTimeTransaction]; let rules: [RecurringRule]; let expected: [Autopilot.Look] }
+    struct File: Decodable { let months: [MonthCase]; let looks: [LookCase] }
+
+    @Test("Autopilot groups and needs-a-look match the website")
+    func autopilot() throws {
+        let f = try Fixtures.load(File.self, "autopilot")
+        #expect(f.months.count == 2 && f.looks.count == 2)
+        for c in f.months { #expect(Autopilot.of(c.month, rules: c.rules) == c.expected, "\(c.today.iso)") }
+        #expect(f.looks.contains { !$0.expected.isEmpty })
+        for c in f.looks { #expect(Autopilot.needsLook(c.rules, txns: c.transactions, today: c.today) == c.expected, "\(c.today.iso)") }
+    }
+}

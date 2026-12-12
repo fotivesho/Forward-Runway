@@ -9,6 +9,7 @@
  *   npx vitest run src/lib/engine/ios-golden.test.ts                         # fail if they drift
  */
 import { duplicateRules, repeatsOf } from "@/lib/view/repeats";
+import { autopilot, needsLook } from "@/lib/view/autopilot";
 import type { RecurringRule } from "@/lib/engine";
 import { describe, expect, test } from "vitest";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -1037,6 +1038,22 @@ describe("iOS golden fixtures", () => {
       expected: duplicateRules(two, series, "2026-12-11", dismissed),
     }));
     sync("duplicate-rules.json", dupeCases);
+    // Autopilot: the month's repeating money grouped (from the month budget), and what needs a look.
+    const autoMonths = ["2026-12-05", "2027-02-26"].map((today) => {
+      const snap = demoSnapshot(today, `${today}T15:00:00.000Z`);
+      const month = budgetMonth({ ...snap, calendarEvents: [], corrections: [], categorySettings: [] }, today, today, []);
+      return { today, month, rules: JSON.parse(JSON.stringify(snap.rules)), expected: autopilot(month, snap.rules) };
+    });
+    const subs = (id: string, name: string, cents: number) =>
+      ({ id, name, kind: "subscription", amountCents: cents, accountId: "acct-card", active: true, category: "Subscriptions", schedule: { frequency: "monthly", startDate: "2026-01-01", dayOfMonth: 1 } }) as unknown as RecurringRule;
+    const lookRules = [subs("r-yt", "YouTube", 6_799), subs("r-gym", "Gym", 4_000), subs("r-pse", "PSE&G", 12_000), extra[0]!, { ...subs("r-off", "Off", 999), active: false }];
+    const lookTxns = [
+      ...["2026-08-28", "2026-09-28", "2026-10-28"].map((d, i) => mk(`ytl${i}`, d, 6_799, "YouTube", "acct-card")),
+      mk("ytl3", "2026-11-28", 8_299, "YouTube", "acct-card"),
+      ...series.filter((t) => !t.id.startsWith("yt")),
+    ] as OneTimeTransaction[];
+    const looks = ["2026-12-11", "2027-01-20"].map((today) => ({ today, transactions: JSON.parse(JSON.stringify(lookTxns)), rules: JSON.parse(JSON.stringify(lookRules)), expected: needsLook(lookRules, lookTxns, today) }));
+    sync("autopilot.json", { months: autoMonths, looks });
   });
 
   test("rule history", () => {

@@ -1,0 +1,1644 @@
+{
+ "months": [
+  {
+   "today": "2026-12-05",
+   "month": {
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "mode": "now",
+    "pace": 0.16129032258064516,
+    "income": {
+     "cents": 500000,
+     "done": 0,
+     "lines": [
+      {
+       "key": "00000000-0000-4000-a000-000000000001",
+       "ruleId": "00000000-0000-4000-a000-000000000001",
+       "label": "Paycheck",
+       "category": "Salary",
+       "cents": 500000,
+       "doneCents": 0,
+       "date": "2026-12-09",
+       "done": false
+      }
+     ]
+    },
+    "bills": {
+     "cents": 192398,
+     "done": 169000,
+     "lines": [
+      {
+       "key": "00000000-0000-4000-a000-000000000004",
+       "ruleId": "00000000-0000-4000-a000-000000000004",
+       "label": "Phone",
+       "category": "Utilities",
+       "cents": 6500,
+       "doneCents": 0,
+       "date": "2026-12-08",
+       "done": false
+      },
+      {
+       "key": "00000000-0000-4000-a000-000000000003",
+       "ruleId": "00000000-0000-4000-a000-000000000003",
+       "label": "Electric & gas",
+       "category": "Utilities",
+       "cents": 14000,
+       "doneCents": 0,
+       "date": "2026-12-18",
+       "done": false
+      },
+      {
+       "key": "00000000-0000-4000-a000-000000000005",
+       "ruleId": "00000000-0000-4000-a000-000000000005",
+       "label": "Streaming",
+       "category": "Subscriptions",
+       "cents": 1799,
+       "doneCents": 0,
+       "date": "2026-12-22",
+       "done": false
+      },
+      {
+       "key": "00000000-0000-4000-a000-000000000016",
+       "ruleId": "00000000-0000-4000-a000-000000000016",
+       "label": "Music app",
+       "category": "Subscriptions",
+       "cents": 1099,
+       "doneCents": 0,
+       "date": "2026-12-26",
+       "done": false
+      },
+      {
+       "key": "00000000-0000-4000-a000-000000000006",
+       "ruleId": "00000000-0000-4000-a000-000000000006",
+       "label": "Gym",
+       "category": "Fitness",
+       "cents": 4000,
+       "doneCents": 4000,
+       "date": null,
+       "done": true
+      },
+      {
+       "key": "00000000-0000-4000-a000-000000000002",
+       "ruleId": "00000000-0000-4000-a000-000000000002",
+       "label": "Rent",
+       "category": "Housing",
+       "cents": 165000,
+       "doneCents": 165000,
+       "date": null,
+       "done": true
+      }
+     ]
+    },
+    "save": {
+     "cents": 92000,
+     "done": 0,
+     "lines": [
+      {
+       "key": "00000000-0000-4000-a000-000000000007",
+       "ruleId": "00000000-0000-4000-a000-000000000007",
+       "label": "Car loan payment",
+       "category": "Debt",
+       "cents": 32000,
+       "doneCents": 0,
+       "date": "2026-12-12",
+       "done": false
+      },
+      {
+       "key": "00000000-0000-4000-a000-000000000008",
+       "ruleId": "00000000-0000-4000-a000-000000000008",
+       "label": "Wedding savings",
+       "category": "Savings",
+       "cents": 60000,
+       "doneCents": 0,
+       "date": "2026-12-15",
+       "done": false
+      }
+     ]
+    },
+    "everyday": {
+     "cents": 194500,
+     "spent": 10370,
+     "planned": 40000,
+     "categories": [
+      {
+       "category": "Dining",
+       "budgetCents": 74500,
+       "spentCents": 10370,
+       "planned": []
+      },
+      {
+       "category": "Shopping",
+       "budgetCents": 49000,
+       "spentCents": 0,
+       "planned": []
+      },
+      {
+       "category": "Groceries",
+       "budgetCents": 43500,
+       "spentCents": 0,
+       "planned": [
+        {
+         "key": "r-00000000-0000-4000-a000-000000000009-2026-12-28",
+         "label": "Groceries",
+         "cents": 10000,
+         "date": "2026-12-28"
+        },
+        {
+         "key": "r-00000000-0000-4000-a000-000000000009-2026-12-21",
+         "label": "Groceries",
+         "cents": 10000,
+         "date": "2026-12-21"
+        },
+        {
+         "key": "r-00000000-0000-4000-a000-000000000009-2026-12-14",
+         "label": "Groceries",
+         "cents": 10000,
+         "date": "2026-12-14"
+        },
+        {
+         "key": "r-00000000-0000-4000-a000-000000000009-2026-12-07",
+         "label": "Groceries",
+         "cents": 10000,
+         "date": "2026-12-07"
+        }
+       ]
+      },
+      {
+       "category": "Transport",
+       "budgetCents": 10500,
+       "spentCents": 0,
+       "planned": []
+      },
+      {
+       "category": "Car",
+       "budgetCents": 9500,
+       "spentCents": 0,
+       "planned": []
+      },
+      {
+       "category": "Coffee",
+       "budgetCents": 4500,
+       "spentCents": 0,
+       "planned": []
+      },
+      {
+       "category": "Personal care",
+       "budgetCents": 1500,
+       "spentCents": 0,
+       "planned": []
+      },
+      {
+       "category": "Entertainment",
+       "budgetCents": 1500,
+       "spentCents": 0,
+       "planned": []
+      }
+     ]
+    },
+    "plannedCents": 478898,
+    "goneCents": 179370,
+    "freeCents": 21102
+   },
+   "rules": [
+    {
+     "id": "00000000-0000-4000-a000-000000000001",
+     "name": "Paycheck",
+     "kind": "income",
+     "amountCents": 250000,
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "category": "Salary",
+     "schedule": {
+      "frequency": "biweekly",
+      "startDate": "2026-06-10"
+     }
+    },
+    {
+     "id": "00000000-0000-4000-a000-000000000002",
+     "name": "Rent",
+     "kind": "bill",
+     "amountCents": 165000,
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "category": "Housing",
+     "schedule": {
+      "frequency": "monthly",
+      "startDate": "2026-05-19",
+      "dayOfMonth": 1,
+      "weekendAdjust": "before"
+     }
+    },
+    {
+     "id": "00000000-0000-4000-a000-000000000003",
+     "name": "Electric & gas",
+     "kind": "bill",
+     "amountCents": 14000,
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "category": "Utilities",
+     "isEstimate": true,
+     "schedule": {
+      "frequency": "monthly",
+      "startDate": "2026-05-19",
+      "dayOfMonth": 18
+     }
+    },
+    {
+     "id": "00000000-0000-4000-a000-000000000004",
+     "name": "Phone",
+     "kind": "bill",
+     "amountCents": 6500,
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "category": "Utilities",
+     "schedule": {
+      "frequency": "monthly",
+      "startDate": "2026-05-19",
+      "dayOfMonth": 8
+     }
+    },
+    {
+     "id": "00000000-0000-4000-a000-000000000005",
+     "name": "Streaming",
+     "kind": "subscription",
+     "amountCents": 1799,
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "category": "Subscriptions",
+     "schedule": {
+      "frequency": "monthly",
+      "startDate": "2026-05-19",
+      "dayOfMonth": 22
+     }
+    },
+    {
+     "id": "00000000-0000-4000-a000-000000000016",
+     "name": "Music app",
+     "kind": "subscription",
+     "amountCents": 1099,
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "category": "Subscriptions",
+     "schedule": {
+      "frequency": "monthly",
+      "startDate": "2026-12-26",
+      "dayOfMonth": 26
+     }
+    },
+    {
+     "id": "00000000-0000-4000-a000-000000000006",
+     "name": "Gym",
+     "kind": "subscription",
+     "amountCents": 4000,
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "category": "Fitness",
+     "schedule": {
+      "frequency": "monthly",
+      "startDate": "2026-05-19",
+      "dayOfMonth": 3
+     }
+    },
+    {
+     "id": "00000000-0000-4000-a000-000000000007",
+     "name": "Car loan payment",
+     "kind": "loan_payment",
+     "amountCents": 32000,
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "toAccountId": "00000000-0000-4000-8000-000000000005",
+     "category": "Debt",
+     "schedule": {
+      "frequency": "monthly",
+      "startDate": "2026-05-19",
+      "dayOfMonth": 12
+     }
+    },
+    {
+     "id": "00000000-0000-4000-a000-000000000008",
+     "name": "Wedding savings",
+     "kind": "savings_transfer",
+     "amountCents": 30000,
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "toAccountId": "00000000-0000-4000-8000-000000000003",
+     "category": "Savings",
+     "schedule": {
+      "frequency": "semimonthly",
+      "startDate": "2026-05-19",
+      "dayOfMonth": 15,
+      "secondDayOfMonth": -1
+     }
+    },
+    {
+     "id": "00000000-0000-4000-a000-000000000009",
+     "name": "Groceries (planned)",
+     "kind": "expense",
+     "amountCents": 10000,
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "category": "Groceries",
+     "isEstimate": true,
+     "schedule": {
+      "frequency": "weekly",
+      "startDate": "2026-12-07"
+     }
+    }
+   ],
+   "expected": {
+    "payCents": 500000,
+    "outCents": 284398,
+    "doneCents": 169000,
+    "yoursCents": 215602,
+    "spentCents": 10370,
+    "leftCents": 205232,
+    "groups": [
+     {
+      "key": "home",
+      "name": "Home",
+      "cents": 165000,
+      "doneCents": 165000,
+      "items": [
+       {
+        "key": "00000000-0000-4000-a000-000000000002",
+        "ruleId": "00000000-0000-4000-a000-000000000002",
+        "label": "Rent",
+        "category": "Housing",
+        "cents": 165000,
+        "doneCents": 165000,
+        "date": null,
+        "done": true
+       }
+      ]
+     },
+     {
+      "key": "bills",
+      "name": "Bills",
+      "cents": 20500,
+      "doneCents": 0,
+      "items": [
+       {
+        "key": "00000000-0000-4000-a000-000000000003",
+        "ruleId": "00000000-0000-4000-a000-000000000003",
+        "label": "Electric & gas",
+        "category": "Utilities",
+        "cents": 14000,
+        "doneCents": 0,
+        "date": "2026-12-18",
+        "done": false
+       },
+       {
+        "key": "00000000-0000-4000-a000-000000000004",
+        "ruleId": "00000000-0000-4000-a000-000000000004",
+        "label": "Phone",
+        "category": "Utilities",
+        "cents": 6500,
+        "doneCents": 0,
+        "date": "2026-12-08",
+        "done": false
+       }
+      ]
+     },
+     {
+      "key": "subs",
+      "name": "Subscriptions",
+      "cents": 6898,
+      "doneCents": 4000,
+      "items": [
+       {
+        "key": "00000000-0000-4000-a000-000000000006",
+        "ruleId": "00000000-0000-4000-a000-000000000006",
+        "label": "Gym",
+        "category": "Fitness",
+        "cents": 4000,
+        "doneCents": 4000,
+        "date": null,
+        "done": true
+       },
+       {
+        "key": "00000000-0000-4000-a000-000000000005",
+        "ruleId": "00000000-0000-4000-a000-000000000005",
+        "label": "Streaming",
+        "category": "Subscriptions",
+        "cents": 1799,
+        "doneCents": 0,
+        "date": "2026-12-22",
+        "done": false
+       },
+       {
+        "key": "00000000-0000-4000-a000-000000000016",
+        "ruleId": "00000000-0000-4000-a000-000000000016",
+        "label": "Music app",
+        "category": "Subscriptions",
+        "cents": 1099,
+        "doneCents": 0,
+        "date": "2026-12-26",
+        "done": false
+       }
+      ]
+     },
+     {
+      "key": "save",
+      "name": "Savings & debt",
+      "cents": 92000,
+      "doneCents": 0,
+      "items": [
+       {
+        "key": "00000000-0000-4000-a000-000000000008",
+        "ruleId": "00000000-0000-4000-a000-000000000008",
+        "label": "Wedding savings",
+        "category": "Savings",
+        "cents": 60000,
+        "doneCents": 0,
+        "date": "2026-12-15",
+        "done": false
+       },
+       {
+        "key": "00000000-0000-4000-a000-000000000007",
+        "ruleId": "00000000-0000-4000-a000-000000000007",
+        "label": "Car loan payment",
+        "category": "Debt",
+        "cents": 32000,
+        "doneCents": 0,
+        "date": "2026-12-12",
+        "done": false
+       }
+      ]
+     }
+    ],
+    "count": 9
+   }
+  },
+  {
+   "today": "2027-02-26",
+   "month": {
+    "start": "2027-02-01",
+    "end": "2027-02-28",
+    "mode": "now",
+    "pace": 0.9285714285714286,
+    "income": {
+     "cents": 500000,
+     "done": 500000,
+     "lines": [
+      {
+       "key": "00000000-0000-4000-a000-000000000001",
+       "ruleId": "00000000-0000-4000-a000-000000000001",
+       "label": "Paycheck",
+       "category": "Salary",
+       "cents": 500000,
+       "doneCents": 500000,
+       "date": null,
+       "done": true
+      }
+     ]
+    },
+    "bills": {
+     "cents": 192499,
+     "done": 192499,
+     "lines": [
+      {
+       "key": "00000000-0000-4000-a000-000000000003",
+       "ruleId": "00000000-0000-4000-a000-000000000003",
+       "label": "Electric & gas",
+       "category": "Utilities",
+       "cents": 14000,
+       "doneCents": 14000,
+       "date": null,
+       "done": true
+      },
+      {
+       "key": "00000000-0000-4000-a000-000000000006",
+       "ruleId": "00000000-0000-4000-a000-000000000006",
+       "label": "Gym",
+       "category": "Fitness",
+       "cents": 4000,
+       "doneCents": 4000,
+       "date": null,
+       "done": true
+      },
+      {
+       "key": "00000000-0000-4000-a000-000000000016",
+       "ruleId": "00000000-0000-4000-a000-000000000016",
+       "label": "Music app",
+       "category": "Subscriptions",
+       "cents": 1200,
+       "doneCents": 1200,
+       "date": null,
+       "done": true
+      },
+      {
+       "key": "00000000-0000-4000-a000-000000000004",
+       "ruleId": "00000000-0000-4000-a000-000000000004",
+       "label": "Phone",
+       "category": "Utilities",
+       "cents": 6500,
+       "doneCents": 6500,
+       "date": null,
+       "done": true
+      },
+      {
+       "key": "00000000-0000-4000-a000-000000000002",
+       "ruleId": "00000000-0000-4000-a000-000000000002",
+       "label": "Rent",
+       "category": "Housing",
+       "cents": 165000,
+       "doneCents": 165000,
+       "date": null,
+       "done": true
+      },
+      {
+       "key": "00000000-0000-4000-a000-000000000005",
+       "ruleId": "00000000-0000-4000-a000-000000000005",
+       "label": "Streaming",
+       "category": "Subscriptions",
+       "cents": 1799,
+       "doneCents": 1799,
+       "date": null,
+       "done": true
+      }
+     ]
+    },
+    "save": {
+     "cents": 92000,
+     "done": 62000,
+     "lines": [
+      {
+       "key": "00000000-0000-4000-a000-000000000008",
+       "ruleId": "00000000-0000-4000-a000-000000000008",
+       "label": "Wedding savings",
+       "category": "Savings",
+       "cents": 60000,
+       "doneCents": 30000,
+       "date": "2027-02-28",
+       "done": false
+      },
+      {
+       "key": "00000000-0000-4000-a000-000000000007",
+       "ruleId": "00000000-0000-4000-a000-000000000007",
+       "label": "Car loan payment",
+       "category": "Debt",
+       "cents": 32000,
+       "doneCents": 32000,
+       "date": null,
+       "done": true
+      }
+     ]
+    },
+    "everyday": {
+     "cents": 202925,
+     "spent": 140810,
+     "planned": 10000,
+     "categories": [
+      {
+       "category": "Dining",
+       "budgetCents": 70500,
+       "spentCents": 66960,
+       "planned": []
+      },
+      {
+       "category": "Groceries",
+       "budgetCents": 51000,
+       "spentCents": 6325,
+       "planned": [
+        {
+         "key": "r-00000000-0000-4000-a000-000000000009-2027-02-28",
+         "label": "Groceries",
+         "cents": 10000,
+         "date": "2027-02-28"
+        }
+       ]
+      },
+      {
+       "category": "Shopping",
+       "budgetCents": 45500,
+       "spentCents": 48525,
+       "planned": []
+      },
+      {
+       "category": "Transport",
+       "budgetCents": 10000,
+       "spentCents": 5600,
+       "planned": []
+      },
+      {
+       "category": "Car",
+       "budgetCents": 9500,
+       "spentCents": 0,
+       "planned": []
+      },
+      {
+       "category": "Coffee",
+       "budgetCents": 4000,
+       "spentCents": 5050,
+       "planned": []
+      },
+      {
+       "category": "Personal care",
+       "budgetCents": 1500,
+       "spentCents": 4500,
+       "planned": []
+      },
+      {
+       "category": "Entertainment",
+       "budgetCents": 1000,
+       "spentCents": 3850,
+       "planned": []
+      }
+     ]
+    },
+    "plannedCents": 487424,
+    "goneCents": 395309,
+    "freeCents": 12576
+   },
+   "rules": [
+    {
+     "id": "00000000-0000-4000-a000-000000000001",
+     "name": "Paycheck",
+     "kind": "income",
+     "amountCents": 250000,
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "category": "Salary",
+     "schedule": {
+      "frequency": "biweekly",
+      "startDate": "2026-09-01"
+     }
+    },
+    {
+     "id": "00000000-0000-4000-a000-000000000002",
+     "name": "Rent",
+     "kind": "bill",
+     "amountCents": 165000,
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "category": "Housing",
+     "schedule": {
+      "frequency": "monthly",
+      "startDate": "2026-08-10",
+      "dayOfMonth": 1,
+      "weekendAdjust": "before"
+     }
+    },
+    {
+     "id": "00000000-0000-4000-a000-000000000003",
+     "name": "Electric & gas",
+     "kind": "bill",
+     "amountCents": 14000,
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "category": "Utilities",
+     "isEstimate": true,
+     "schedule": {
+      "frequency": "monthly",
+      "startDate": "2026-08-10",
+      "dayOfMonth": 18
+     }
+    },
+    {
+     "id": "00000000-0000-4000-a000-000000000004",
+     "name": "Phone",
+     "kind": "bill",
+     "amountCents": 6500,
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "category": "Utilities",
+     "schedule": {
+      "frequency": "monthly",
+      "startDate": "2026-08-10",
+      "dayOfMonth": 8
+     }
+    },
+    {
+     "id": "00000000-0000-4000-a000-000000000005",
+     "name": "Streaming",
+     "kind": "subscription",
+     "amountCents": 1799,
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "category": "Subscriptions",
+     "schedule": {
+      "frequency": "monthly",
+      "startDate": "2026-08-10",
+      "dayOfMonth": 22
+     }
+    },
+    {
+     "id": "00000000-0000-4000-a000-000000000016",
+     "name": "Music app",
+     "kind": "subscription",
+     "amountCents": 1099,
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "category": "Subscriptions",
+     "schedule": {
+      "frequency": "monthly",
+      "startDate": "2027-03-19",
+      "dayOfMonth": 19
+     }
+    },
+    {
+     "id": "00000000-0000-4000-a000-000000000006",
+     "name": "Gym",
+     "kind": "subscription",
+     "amountCents": 4000,
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "category": "Fitness",
+     "schedule": {
+      "frequency": "monthly",
+      "startDate": "2026-08-10",
+      "dayOfMonth": 3
+     }
+    },
+    {
+     "id": "00000000-0000-4000-a000-000000000007",
+     "name": "Car loan payment",
+     "kind": "loan_payment",
+     "amountCents": 32000,
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "toAccountId": "00000000-0000-4000-8000-000000000005",
+     "category": "Debt",
+     "schedule": {
+      "frequency": "monthly",
+      "startDate": "2026-08-10",
+      "dayOfMonth": 12
+     }
+    },
+    {
+     "id": "00000000-0000-4000-a000-000000000008",
+     "name": "Wedding savings",
+     "kind": "savings_transfer",
+     "amountCents": 30000,
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "toAccountId": "00000000-0000-4000-8000-000000000003",
+     "category": "Savings",
+     "schedule": {
+      "frequency": "semimonthly",
+      "startDate": "2026-08-10",
+      "dayOfMonth": 15,
+      "secondDayOfMonth": -1
+     }
+    },
+    {
+     "id": "00000000-0000-4000-a000-000000000009",
+     "name": "Groceries (planned)",
+     "kind": "expense",
+     "amountCents": 10000,
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "category": "Groceries",
+     "isEstimate": true,
+     "schedule": {
+      "frequency": "weekly",
+      "startDate": "2027-02-28"
+     }
+    }
+   ],
+   "expected": {
+    "payCents": 500000,
+    "outCents": 284499,
+    "doneCents": 254499,
+    "yoursCents": 215501,
+    "spentCents": 140810,
+    "leftCents": 74691,
+    "groups": [
+     {
+      "key": "home",
+      "name": "Home",
+      "cents": 165000,
+      "doneCents": 165000,
+      "items": [
+       {
+        "key": "00000000-0000-4000-a000-000000000002",
+        "ruleId": "00000000-0000-4000-a000-000000000002",
+        "label": "Rent",
+        "category": "Housing",
+        "cents": 165000,
+        "doneCents": 165000,
+        "date": null,
+        "done": true
+       }
+      ]
+     },
+     {
+      "key": "bills",
+      "name": "Bills",
+      "cents": 20500,
+      "doneCents": 20500,
+      "items": [
+       {
+        "key": "00000000-0000-4000-a000-000000000003",
+        "ruleId": "00000000-0000-4000-a000-000000000003",
+        "label": "Electric & gas",
+        "category": "Utilities",
+        "cents": 14000,
+        "doneCents": 14000,
+        "date": null,
+        "done": true
+       },
+       {
+        "key": "00000000-0000-4000-a000-000000000004",
+        "ruleId": "00000000-0000-4000-a000-000000000004",
+        "label": "Phone",
+        "category": "Utilities",
+        "cents": 6500,
+        "doneCents": 6500,
+        "date": null,
+        "done": true
+       }
+      ]
+     },
+     {
+      "key": "subs",
+      "name": "Subscriptions",
+      "cents": 6999,
+      "doneCents": 6999,
+      "items": [
+       {
+        "key": "00000000-0000-4000-a000-000000000006",
+        "ruleId": "00000000-0000-4000-a000-000000000006",
+        "label": "Gym",
+        "category": "Fitness",
+        "cents": 4000,
+        "doneCents": 4000,
+        "date": null,
+        "done": true
+       },
+       {
+        "key": "00000000-0000-4000-a000-000000000005",
+        "ruleId": "00000000-0000-4000-a000-000000000005",
+        "label": "Streaming",
+        "category": "Subscriptions",
+        "cents": 1799,
+        "doneCents": 1799,
+        "date": null,
+        "done": true
+       },
+       {
+        "key": "00000000-0000-4000-a000-000000000016",
+        "ruleId": "00000000-0000-4000-a000-000000000016",
+        "label": "Music app",
+        "category": "Subscriptions",
+        "cents": 1200,
+        "doneCents": 1200,
+        "date": null,
+        "done": true
+       }
+      ]
+     },
+     {
+      "key": "save",
+      "name": "Savings & debt",
+      "cents": 92000,
+      "doneCents": 62000,
+      "items": [
+       {
+        "key": "00000000-0000-4000-a000-000000000008",
+        "ruleId": "00000000-0000-4000-a000-000000000008",
+        "label": "Wedding savings",
+        "category": "Savings",
+        "cents": 60000,
+        "doneCents": 30000,
+        "date": "2027-02-28",
+        "done": false
+       },
+       {
+        "key": "00000000-0000-4000-a000-000000000007",
+        "ruleId": "00000000-0000-4000-a000-000000000007",
+        "label": "Car loan payment",
+        "category": "Debt",
+        "cents": 32000,
+        "doneCents": 32000,
+        "date": null,
+        "done": true
+       }
+      ]
+     }
+    ],
+    "count": 9
+   }
+  }
+ ],
+ "looks": [
+  {
+   "today": "2026-12-11",
+   "transactions": [
+    {
+     "id": "ytl0",
+     "date": "2026-08-28",
+     "amountCents": 6799,
+     "direction": "out",
+     "accountId": "acct-card",
+     "description": "YouTube",
+     "category": "Subscriptions",
+     "status": "posted"
+    },
+    {
+     "id": "ytl1",
+     "date": "2026-09-28",
+     "amountCents": 6799,
+     "direction": "out",
+     "accountId": "acct-card",
+     "description": "YouTube",
+     "category": "Subscriptions",
+     "status": "posted"
+    },
+    {
+     "id": "ytl2",
+     "date": "2026-10-28",
+     "amountCents": 6799,
+     "direction": "out",
+     "accountId": "acct-card",
+     "description": "YouTube",
+     "category": "Subscriptions",
+     "status": "posted"
+    },
+    {
+     "id": "ytl3",
+     "date": "2026-11-28",
+     "amountCents": 8299,
+     "direction": "out",
+     "accountId": "acct-card",
+     "description": "YouTube",
+     "category": "Subscriptions",
+     "status": "posted"
+    },
+    {
+     "id": "yp0",
+     "date": "2026-07-03",
+     "amountCents": 1099,
+     "direction": "out",
+     "accountId": "acct-card",
+     "description": "YOUTUBE PREMIUM*",
+     "category": "Subscriptions",
+     "status": "posted"
+    },
+    {
+     "id": "yp1",
+     "date": "2026-08-03",
+     "amountCents": 1099,
+     "direction": "out",
+     "accountId": "acct-card",
+     "description": "YOUTUBE PREMIUM*",
+     "category": "Subscriptions",
+     "status": "posted"
+    },
+    {
+     "id": "yp2",
+     "date": "2026-09-03",
+     "amountCents": 1099,
+     "direction": "out",
+     "accountId": "acct-card",
+     "description": "YOUTUBE PREMIUM*",
+     "category": "Subscriptions",
+     "status": "posted"
+    },
+    {
+     "id": "yp3",
+     "date": "2026-10-03",
+     "amountCents": 1099,
+     "direction": "out",
+     "accountId": "acct-card",
+     "description": "YOUTUBE PREMIUM*",
+     "category": "Subscriptions",
+     "status": "posted"
+    },
+    {
+     "id": "yp4",
+     "date": "2026-11-03",
+     "amountCents": 1099,
+     "direction": "out",
+     "accountId": "acct-card",
+     "description": "YOUTUBE PREMIUM*",
+     "category": "Subscriptions",
+     "status": "posted"
+    },
+    {
+     "id": "pse0",
+     "date": "2026-07-20",
+     "amountCents": 9000,
+     "direction": "out",
+     "accountId": "acct-checking",
+     "description": "PSE&G",
+     "category": "Utilities",
+     "status": "posted"
+    },
+    {
+     "id": "pse1",
+     "date": "2026-08-20",
+     "amountCents": 14500,
+     "direction": "out",
+     "accountId": "acct-checking",
+     "description": "PSE&G",
+     "category": "Utilities",
+     "status": "posted"
+    },
+    {
+     "id": "pse2",
+     "date": "2026-09-20",
+     "amountCents": 12000,
+     "direction": "out",
+     "accountId": "acct-checking",
+     "description": "PSE&G",
+     "category": "Utilities",
+     "status": "posted"
+    },
+    {
+     "id": "pse3",
+     "date": "2026-10-20",
+     "amountCents": 8800,
+     "direction": "out",
+     "accountId": "acct-checking",
+     "description": "PSE&G",
+     "category": "Utilities",
+     "status": "posted"
+    },
+    {
+     "id": "pse4",
+     "date": "2026-11-20",
+     "amountCents": 16000,
+     "direction": "out",
+     "accountId": "acct-checking",
+     "description": "PSE&G",
+     "category": "Utilities",
+     "status": "posted"
+    },
+    {
+     "id": "ed1",
+     "date": "2026-09-29",
+     "amountCents": 16310,
+     "direction": "out",
+     "accountId": "acct-td",
+     "description": "Department Education",
+     "category": "Subscriptions",
+     "status": "posted"
+    },
+    {
+     "id": "ed2",
+     "date": "2026-10-29",
+     "amountCents": 16310,
+     "direction": "out",
+     "accountId": "acct-td",
+     "description": "DEPARTMENT EDUCATION",
+     "category": "Subscriptions",
+     "status": "posted"
+    },
+    {
+     "id": "ed3",
+     "date": "2026-12-01",
+     "amountCents": 16310,
+     "direction": "out",
+     "accountId": "acct-checking",
+     "description": "Department Education",
+     "category": "Subscriptions",
+     "status": "posted"
+    },
+    {
+     "id": "amz0",
+     "date": "2026-09-10",
+     "amountCents": 300,
+     "direction": "out",
+     "accountId": "acct-card",
+     "description": "AMAZON MKTPLACE",
+     "category": "Shopping",
+     "status": "posted"
+    },
+    {
+     "id": "amz1",
+     "date": "2026-09-11",
+     "amountCents": 450,
+     "direction": "out",
+     "accountId": "acct-card",
+     "description": "AMAZON MKTPLACE",
+     "category": "Shopping",
+     "status": "posted"
+    },
+    {
+     "id": "amz2",
+     "date": "2026-10-12",
+     "amountCents": 2000,
+     "direction": "out",
+     "accountId": "acct-card",
+     "description": "AMAZON MKTPLACE",
+     "category": "Shopping",
+     "status": "posted"
+    },
+    {
+     "id": "amz3",
+     "date": "2026-10-13",
+     "amountCents": 700,
+     "direction": "out",
+     "accountId": "acct-card",
+     "description": "AMAZON MKTPLACE",
+     "category": "Shopping",
+     "status": "posted"
+    },
+    {
+     "id": "amz4",
+     "date": "2026-11-14",
+     "amountCents": 5500,
+     "direction": "out",
+     "accountId": "acct-card",
+     "description": "AMAZON MKTPLACE",
+     "category": "Shopping",
+     "status": "posted"
+    },
+    {
+     "id": "amz5",
+     "date": "2026-11-15",
+     "amountCents": 900,
+     "direction": "out",
+     "accountId": "acct-card",
+     "description": "AMAZON MKTPLACE",
+     "category": "Shopping",
+     "status": "posted"
+    },
+    {
+     "id": "gym1",
+     "date": "2026-10-03",
+     "amountCents": 4000,
+     "direction": "out",
+     "accountId": "acct-checking",
+     "description": "Gym",
+     "category": "Health",
+     "status": "posted"
+    },
+    {
+     "id": "gym2",
+     "date": "2026-11-04",
+     "amountCents": 4000,
+     "direction": "out",
+     "accountId": "acct-checking",
+     "description": "Gym",
+     "category": "Health",
+     "status": "posted"
+    },
+    {
+     "id": "gym3",
+     "date": "2026-12-05",
+     "amountCents": 4000,
+     "direction": "out",
+     "accountId": "acct-checking",
+     "description": "Gym",
+     "category": "Health",
+     "status": "posted"
+    },
+    {
+     "id": "pay1",
+     "date": "2026-12-02",
+     "amountCents": 50000,
+     "direction": "out",
+     "accountId": "acct-checking",
+     "description": "AMEX EPAYMENT",
+     "category": "Card payment",
+     "status": "posted"
+    },
+    {
+     "id": "one1",
+     "date": "2026-12-04",
+     "amountCents": 12500,
+     "direction": "out",
+     "accountId": "acct-card",
+     "description": "Couch",
+     "category": "Home",
+     "status": "posted"
+    }
+   ],
+   "rules": [
+    {
+     "id": "r-yt",
+     "name": "YouTube",
+     "kind": "subscription",
+     "amountCents": 6799,
+     "accountId": "acct-card",
+     "active": true,
+     "category": "Subscriptions",
+     "schedule": {
+      "frequency": "monthly",
+      "startDate": "2026-01-01",
+      "dayOfMonth": 1
+     }
+    },
+    {
+     "id": "r-gym",
+     "name": "Gym",
+     "kind": "subscription",
+     "amountCents": 4000,
+     "accountId": "acct-card",
+     "active": true,
+     "category": "Subscriptions",
+     "schedule": {
+      "frequency": "monthly",
+      "startDate": "2026-01-01",
+      "dayOfMonth": 1
+     }
+    },
+    {
+     "id": "r-pse",
+     "name": "PSE&G",
+     "kind": "subscription",
+     "amountCents": 12000,
+     "accountId": "acct-card",
+     "active": true,
+     "category": "Subscriptions",
+     "schedule": {
+      "frequency": "monthly",
+      "startDate": "2026-01-01",
+      "dayOfMonth": 1
+     }
+    },
+    {
+     "id": "r-ed",
+     "name": "U.S. Department of Education",
+     "kind": "bill",
+     "amountCents": 16310,
+     "accountId": "acct-checking",
+     "active": true,
+     "category": null,
+     "schedule": {
+      "frequency": "monthly",
+      "startDate": "2026-01-01",
+      "dayOfMonth": 1
+     }
+    },
+    {
+     "id": "r-off",
+     "name": "Off",
+     "kind": "subscription",
+     "amountCents": 999,
+     "accountId": "acct-card",
+     "active": false,
+     "category": "Subscriptions",
+     "schedule": {
+      "frequency": "monthly",
+      "startDate": "2026-01-01",
+      "dayOfMonth": 1
+     }
+    }
+   ],
+   "expected": [
+    {
+     "kind": "price_up",
+     "ruleId": "r-yt",
+     "label": "YouTube",
+     "fromCents": 6799,
+     "toCents": 8299,
+     "date": "2026-11-28"
+    }
+   ]
+  },
+  {
+   "today": "2027-01-20",
+   "transactions": [
+    {
+     "id": "ytl0",
+     "date": "2026-08-28",
+     "amountCents": 6799,
+     "direction": "out",
+     "accountId": "acct-card",
+     "description": "YouTube",
+     "category": "Subscriptions",
+     "status": "posted"
+    },
+    {
+     "id": "ytl1",
+     "date": "2026-09-28",
+     "amountCents": 6799,
+     "direction": "out",
+     "accountId": "acct-card",
+     "description": "YouTube",
+     "category": "Subscriptions",
+     "status": "posted"
+    },
+    {
+     "id": "ytl2",
+     "date": "2026-10-28",
+     "amountCents": 6799,
+     "direction": "out",
+     "accountId": "acct-card",
+     "description": "YouTube",
+     "category": "Subscriptions",
+     "status": "posted"
+    },
+    {
+     "id": "ytl3",
+     "date": "2026-11-28",
+     "amountCents": 8299,
+     "direction": "out",
+     "accountId": "acct-card",
+     "description": "YouTube",
+     "category": "Subscriptions",
+     "status": "posted"
+    },
+    {
+     "id": "yp0",
+     "date": "2026-07-03",
+     "amountCents": 1099,
+     "direction": "out",
+     "accountId": "acct-card",
+     "description": "YOUTUBE PREMIUM*",
+     "category": "Subscriptions",
+     "status": "posted"
+    },
+    {
+     "id": "yp1",
+     "date": "2026-08-03",
+     "amountCents": 1099,
+     "direction": "out",
+     "accountId": "acct-card",
+     "description": "YOUTUBE PREMIUM*",
+     "category": "Subscriptions",
+     "status": "posted"
+    },
+    {
+     "id": "yp2",
+     "date": "2026-09-03",
+     "amountCents": 1099,
+     "direction": "out",
+     "accountId": "acct-card",
+     "description": "YOUTUBE PREMIUM*",
+     "category": "Subscriptions",
+     "status": "posted"
+    },
+    {
+     "id": "yp3",
+     "date": "2026-10-03",
+     "amountCents": 1099,
+     "direction": "out",
+     "accountId": "acct-card",
+     "description": "YOUTUBE PREMIUM*",
+     "category": "Subscriptions",
+     "status": "posted"
+    },
+    {
+     "id": "yp4",
+     "date": "2026-11-03",
+     "amountCents": 1099,
+     "direction": "out",
+     "accountId": "acct-card",
+     "description": "YOUTUBE PREMIUM*",
+     "category": "Subscriptions",
+     "status": "posted"
+    },
+    {
+     "id": "pse0",
+     "date": "2026-07-20",
+     "amountCents": 9000,
+     "direction": "out",
+     "accountId": "acct-checking",
+     "description": "PSE&G",
+     "category": "Utilities",
+     "status": "posted"
+    },
+    {
+     "id": "pse1",
+     "date": "2026-08-20",
+     "amountCents": 14500,
+     "direction": "out",
+     "accountId": "acct-checking",
+     "description": "PSE&G",
+     "category": "Utilities",
+     "status": "posted"
+    },
+    {
+     "id": "pse2",
+     "date": "2026-09-20",
+     "amountCents": 12000,
+     "direction": "out",
+     "accountId": "acct-checking",
+     "description": "PSE&G",
+     "category": "Utilities",
+     "status": "posted"
+    },
+    {
+     "id": "pse3",
+     "date": "2026-10-20",
+     "amountCents": 8800,
+     "direction": "out",
+     "accountId": "acct-checking",
+     "description": "PSE&G",
+     "category": "Utilities",
+     "status": "posted"
+    },
+    {
+     "id": "pse4",
+     "date": "2026-11-20",
+     "amountCents": 16000,
+     "direction": "out",
+     "accountId": "acct-checking",
+     "description": "PSE&G",
+     "category": "Utilities",
+     "status": "posted"
+    },
+    {
+     "id": "ed1",
+     "date": "2026-09-29",
+     "amountCents": 16310,
+     "direction": "out",
+     "accountId": "acct-td",
+     "description": "Department Education",
+     "category": "Subscriptions",
+     "status": "posted"
+    },
+    {
+     "id": "ed2",
+     "date": "2026-10-29",
+     "amountCents": 16310,
+     "direction": "out",
+     "accountId": "acct-td",
+     "description": "DEPARTMENT EDUCATION",
+     "category": "Subscriptions",
+     "status": "posted"
+    },
+    {
+     "id": "ed3",
+     "date": "2026-12-01",
+     "amountCents": 16310,
+     "direction": "out",
+     "accountId": "acct-checking",
+     "description": "Department Education",
+     "category": "Subscriptions",
+     "status": "posted"
+    },
+    {
+     "id": "amz0",
+     "date": "2026-09-10",
+     "amountCents": 300,
+     "direction": "out",
+     "accountId": "acct-card",
+     "description": "AMAZON MKTPLACE",
+     "category": "Shopping",
+     "status": "posted"
+    },
+    {
+     "id": "amz1",
+     "date": "2026-09-11",
+     "amountCents": 450,
+     "direction": "out",
+     "accountId": "acct-card",
+     "description": "AMAZON MKTPLACE",
+     "category": "Shopping",
+     "status": "posted"
+    },
+    {
+     "id": "amz2",
+     "date": "2026-10-12",
+     "amountCents": 2000,
+     "direction": "out",
+     "accountId": "acct-card",
+     "description": "AMAZON MKTPLACE",
+     "category": "Shopping",
+     "status": "posted"
+    },
+    {
+     "id": "amz3",
+     "date": "2026-10-13",
+     "amountCents": 700,
+     "direction": "out",
+     "accountId": "acct-card",
+     "description": "AMAZON MKTPLACE",
+     "category": "Shopping",
+     "status": "posted"
+    },
+    {
+     "id": "amz4",
+     "date": "2026-11-14",
+     "amountCents": 5500,
+     "direction": "out",
+     "accountId": "acct-card",
+     "description": "AMAZON MKTPLACE",
+     "category": "Shopping",
+     "status": "posted"
+    },
+    {
+     "id": "amz5",
+     "date": "2026-11-15",
+     "amountCents": 900,
+     "direction": "out",
+     "accountId": "acct-card",
+     "description": "AMAZON MKTPLACE",
+     "category": "Shopping",
+     "status": "posted"
+    },
+    {
+     "id": "gym1",
+     "date": "2026-10-03",
+     "amountCents": 4000,
+     "direction": "out",
+     "accountId": "acct-checking",
+     "description": "Gym",
+     "category": "Health",
+     "status": "posted"
+    },
+    {
+     "id": "gym2",
+     "date": "2026-11-04",
+     "amountCents": 4000,
+     "direction": "out",
+     "accountId": "acct-checking",
+     "description": "Gym",
+     "category": "Health",
+     "status": "posted"
+    },
+    {
+     "id": "gym3",
+     "date": "2026-12-05",
+     "amountCents": 4000,
+     "direction": "out",
+     "accountId": "acct-checking",
+     "description": "Gym",
+     "category": "Health",
+     "status": "posted"
+    },
+    {
+     "id": "pay1",
+     "date": "2026-12-02",
+     "amountCents": 50000,
+     "direction": "out",
+     "accountId": "acct-checking",
+     "description": "AMEX EPAYMENT",
+     "category": "Card payment",
+     "status": "posted"
+    },
+    {
+     "id": "one1",
+     "date": "2026-12-04",
+     "amountCents": 12500,
+     "direction": "out",
+     "accountId": "acct-card",
+     "description": "Couch",
+     "category": "Home",
+     "status": "posted"
+    }
+   ],
+   "rules": [
+    {
+     "id": "r-yt",
+     "name": "YouTube",
+     "kind": "subscription",
+     "amountCents": 6799,
+     "accountId": "acct-card",
+     "active": true,
+     "category": "Subscriptions",
+     "schedule": {
+      "frequency": "monthly",
+      "startDate": "2026-01-01",
+      "dayOfMonth": 1
+     }
+    },
+    {
+     "id": "r-gym",
+     "name": "Gym",
+     "kind": "subscription",
+     "amountCents": 4000,
+     "accountId": "acct-card",
+     "active": true,
+     "category": "Subscriptions",
+     "schedule": {
+      "frequency": "monthly",
+      "startDate": "2026-01-01",
+      "dayOfMonth": 1
+     }
+    },
+    {
+     "id": "r-pse",
+     "name": "PSE&G",
+     "kind": "subscription",
+     "amountCents": 12000,
+     "accountId": "acct-card",
+     "active": true,
+     "category": "Subscriptions",
+     "schedule": {
+      "frequency": "monthly",
+      "startDate": "2026-01-01",
+      "dayOfMonth": 1
+     }
+    },
+    {
+     "id": "r-ed",
+     "name": "U.S. Department of Education",
+     "kind": "bill",
+     "amountCents": 16310,
+     "accountId": "acct-checking",
+     "active": true,
+     "category": null,
+     "schedule": {
+      "frequency": "monthly",
+      "startDate": "2026-01-01",
+      "dayOfMonth": 1
+     }
+    },
+    {
+     "id": "r-off",
+     "name": "Off",
+     "kind": "subscription",
+     "amountCents": 999,
+     "accountId": "acct-card",
+     "active": false,
+     "category": "Subscriptions",
+     "schedule": {
+      "frequency": "monthly",
+      "startDate": "2026-01-01",
+      "dayOfMonth": 1
+     }
+    }
+   ],
+   "expected": [
+    {
+     "kind": "stopped",
+     "ruleId": "r-pse",
+     "label": "PSE&G",
+     "lastDate": "2026-11-20"
+    },
+    {
+     "kind": "stopped",
+     "ruleId": "r-yt",
+     "label": "YouTube",
+     "lastDate": "2026-11-28"
+    }
+   ]
+  }
+ ]
+}
