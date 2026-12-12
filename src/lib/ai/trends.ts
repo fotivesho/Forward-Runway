@@ -58,6 +58,9 @@ export function trendFacts(s: Snapshot, today: ISODate): string | null {
   return lines.join("\n");
 }
 
+/** What smart help is told when it reads trends (after the house rules). */
+export const TRENDS_SYSTEM = `You read someone's last few months of money the way a thoughtful friend would, and sum up who they are with money: a warm, specific profile name (no numbers) from their traits and when they spend, then the big picture, then the trends and patterns that are real (a category rising or falling over several months, one that's steady, a weekday or payday rhythm, money in vs out), then a couple of small ideas they might like. Trust the numbers exactly as given; never compute new ones (no new totals, averages or percentages). One unusual month isn't a trend. Lead with what's going well when something is. Ideas are optional and kind: planning ahead, noticing a habit, setting something aside for a cost that comes back. Never tell them to cut a budget.`;
+
 /** Changes when a month closes or the history changes, not every day. */
 export const trendsKey = (facts: string, today: ISODate) => `trends:${startOfMonth(today)}:${hash(facts)}`;
 

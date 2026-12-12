@@ -11,6 +11,17 @@ public struct MoneyProfile: Codable, Sendable, Hashable {
         case card(pct: Int, account: String)
         case weekend(pct: Int)
 
+        /// profile.ts traitText: the same words the website shows.
+        public var text: String {
+            switch self {
+            case .pay(let f): "Paid \(f)"
+            case .saves(let p): "Saves \(p)% of pay"
+            case .autopilot(let n): "\(n) bills on autopilot"
+            case .card(let p, let a): "\(p)% on \(a)"
+            case .weekend(let p): "\(p)% spent Fri to Sun"
+            }
+        }
+
         private enum Keys: String, CodingKey { case kind, frequency, pct, count, account }
 
         public init(from decoder: Decoder) throws {

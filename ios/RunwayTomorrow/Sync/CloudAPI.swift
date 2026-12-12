@@ -161,6 +161,23 @@ nonisolated enum CloudAPI {
         }
     }
 
+    /// Insights' smart read from the website (/api/mobile/insights): the same saved answer the site shows.
+    /// make: write one if there isn't one yet (counts against the monthly smart help limit).
+    static func insights(site: String, _ s: CloudSession, make: Bool) async throws -> SmartRead.Answer {
+        guard let url = URL(string: site.trimmingCharacters(in: .whitespacesAndNewlines).trimmingCharacters(in: CharacterSet(charactersIn: "/")) + "/api/mobile/insights") else {
+            throw CloudError.server("That website address doesn't look right.")
+        }
+        var req = URLRequest(url: url)
+        req.httpMethod = make ? "POST" : "GET"
+        req.setValue("Bearer \(s.accessToken)", forHTTPHeaderField: "Authorization")
+        req.timeoutInterval = 70
+        let (data, response) = try await fetch(req)
+        let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+        if status == 401 { throw CloudError.signedOut }
+        guard status == 200 else { throw CloudError.server("The website couldn't answer (error \(status)).") }
+        return try JSONDecoder().decode(SmartRead.Answer.self, from: data)
+    }
+
     private static func request(_ c: CloudConfig, _ s: CloudSession, path: String) -> URLRequest {
         var req = URLRequest(url: URL(string: "\(c.supabaseUrl)/rest/v1/\(path)")!)
         req.setValue(c.anonKey, forHTTPHeaderField: "apikey")
@@ -216,4 +233,17 @@ nonisolated enum CloudKeychain {
         let q: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service, kSecAttrAccount as String: "session"]
         SecItemDelete(q as CFDictionary)
     }
+}
+
+/// Smart help's read of your last few months (src/lib/ai/trends.ts TrendsRead), numbers already checked by the website.
+nonisolated struct SmartRead: Decodable, Sendable, Hashable {
+    struct Observation: Decodable, Sendable, Hashable { let kind: String; let title: String; let detail: String; let category: String }
+    struct Idea: Decodable, Sendable, Hashable { let title: String; let detail: String }
+    struct Answer: Decodable, Sendable { let on: Bool; let read: SmartRead?; let reason: String? }
+
+    let profile: String?
+    let summary: String
+    let move: String?
+    let observations: [Observation]
+    let suggestions: [Idea]
 }

@@ -263,6 +263,12 @@ final class CloudSync {
         return out
     }
 
+    /// Insights' smart read, when you're signed in and smart help is on; nil otherwise or offline.
+    func smartRead(make: Bool) async -> SmartRead.Answer? {
+        guard signedIn, let pair = try? await live() else { return nil }
+        return try? await CloudAPI.insights(site: site, pair.1, make: make)
+    }
+
     /// "Compare with website": syncs first, then lists where the phone's numbers part from the website's.
     func compare(_ context: ModelContext) async throws -> [InputCheck.Finding] {
         await sync(context, force: true)
