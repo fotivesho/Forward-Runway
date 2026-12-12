@@ -11,7 +11,9 @@ import { ChevronLeft, ChevronRight, PiggyBank, Plus } from "lucide-react";
 import { formatShort } from "@/lib/dates";
 import { saveTheRest, setCategoryBudget, setRuleAmount } from "@/app/app/actions";
 import type { CategoryItem, SpendingReport } from "@/lib/view/budget";
-import { Glyph } from "@/components/icon";
+import { Glyph, styleFor } from "@/components/icon";
+import { GROUP_COLOR } from "./autopilot";
+import type { AutoGroupKey } from "@/lib/view/autopilot";
 import { AmountBox } from "./amount-box";
 import { useEdited, useEdits, useMonthLeft, useSectionShift, type BudgetSectionId } from "./budget-edits";
 import { Modal } from "./modal";
@@ -96,7 +98,7 @@ function SaveTheRest({ cents, month, accounts }: { cents: number; month: string;
     });
   return (
     <>
-      <button type="button" onClick={() => { setAmount(Math.round(cents / 100)); setMsg(null); setOpen(true); }} className="press mt-4 inline-flex items-center gap-1.5 rounded-full bg-brand px-4 py-2 text-sm font-semibold text-brand-ink shadow-[0_6px_16px_-8px_var(--color-brand)]">
+      <button type="button" onClick={() => { setAmount(Math.round(cents / 100)); setMsg(null); setOpen(true); }} className="press inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#7fd39a] px-4 py-2 text-sm font-bold text-[#12271a]">
         <PiggyBank size={16} aria-hidden /> Save it
       </button>
       <Modal open={open} onClose={() => setOpen(false)} title="Save what's left" subtitle={`Instead of leaving it for everyday spending, set it aside at the end of ${monthName}.`}>
@@ -144,7 +146,19 @@ export function BudgetHero({
   monthStart,
   savings = [],
   incomeRow,
+  spent = 0,
+  pace,
+  groups = [],
+  note,
 }: {
+  /** Everyday spending so far. */
+  spent?: number;
+  /** How far into the month today is (0–1), for the month you're in. */
+  pace?: number;
+  /** Autopilot's groups (home, bills, subscriptions, savings), to colour its part of the bar. */
+  groups?: Array<{ key: AutoGroupKey; cents: number }>;
+  /** One line under the bar: pace, and a category that's over. */
+  note?: React.ReactNode;
   /** Where income opens. */
   incomeRow?: { href: string };
   /** No income yet: where adding a paycheck happens. */
@@ -185,26 +199,9 @@ export function BudgetHero({
   return (
     <section aria-label="This month" className="pt-1">
       <MonthBar label={month} nav={nav} />
-      <div className="stage mt-4 overflow-hidden rounded-[28px] p-4 pt-6 shadow-[0_1px_2px_rgba(20,40,28,0.06),0_12px_32px_-18px_rgba(20,40,28,0.35)] sm:p-7">
-        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 px-1">
-          <div className="min-w-0">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
-              {balanced ? "Every dollar has a job" : left > 0 ? (mode === "past" ? "Left over" : "Free, no job yet") : "Over your income"}
-            </p>
-            <p className={`font-display mt-2 text-[46px] leading-[0.95] sm:text-[60px] ${over ? "text-danger" : "text-display"}`}>
-              {balanced ? "Balanced" : <Money cents={Math.abs(left)} whole />}
-            </p>
-            <p className="mt-2.5 text-[13px] leading-snug text-muted">
-              of{" "}
-              {incomeRow ? (
-                <Link href={incomeRow.href} className="press inline-flex items-center font-semibold text-ink underline decoration-line underline-offset-4"><Money cents={income} whole />&nbsp;{mode === "past" ? "that came in" : "coming in"}<ChevronRight size={14} aria-hidden /></Link>
-              ) : <><Money cents={income} whole className="font-semibold text-ink" /> {mode === "past" ? "that came in" : "coming in"}</>}
-            </p>
-          </div>
-          {left > 0 && !balanced && mode !== "past" && monthStart && <SaveTheRest cents={left} month={monthStart} accounts={savings} />}
-        </div>
-        <MonthStack gone={mode === "plan" ? 0 : out} planned={planned} free={Math.max(0, left)} over={over ? -left : 0} past={mode === "past"} />
-      </div>
+      <PayBar income={income} auto={b + sv} budgets={ev} spent={spent} pace={pace} groups={groups} mode={mode} note={note}
+        save={left > 0 && !balanced && mode !== "past" && monthStart ? <SaveTheRest cents={left} month={monthStart} accounts={savings} /> : null}
+        incomeHref={incomeRow?.href} />
       {today && (
         <Link href={today.href} className="press mt-3 flex items-center justify-between rounded-2xl bg-brand/10 px-4 py-3">
           <span className="text-[14px] text-ink">You can spend <b className="font-semibold">today</b></span>
@@ -214,6 +211,83 @@ export function BudgetHero({
     </section>
   );
 }
+
+const HERO = { bg: "#12271a", line: "#2b4a36", cream: "#f6f1e4", soft: "#b4bcaa", mid: "#d9dccf", mint: "#7fd39a", over: "#ff8a7a" };
+const heroStripes = (c: string) => `repeating-linear-gradient(135deg, ${c} 0 3px, #1d3a28 3px 6px)`;
+
+/**
+ * Budget's hero: your pay as one bar. Autopilot (in its group colours), then your budgets (cream fills
+ * as you spend, a mint tick where you should be today), then what's not planned yet (mint stripes).
+ * When plans add up to more than pay, the part past the pay line turns red.
+ */
+function PayBar({ income, auto, budgets, spent, pace, groups, mode, note, save, incomeHref }: {
+  income: number; auto: number; budgets: number; spent: number; pace?: number; groups: Array<{ key: AutoGroupKey; cents: number }>;
+  mode: "now" | "past" | "plan"; note?: React.ReactNode; save?: React.ReactNode; incomeHref?: string;
+}) {
+  const planned = auto + budgets;
+  const free = income - planned;
+  const balanced = Math.abs(free) < 500;
+  const total = Math.max(income, planned, 1);
+  const w = (c: number) => `${(Math.max(0, c) / total) * 100}%`;
+  const groupSum = groups.reduce((t, g) => t + g.cents, 0);
+  const autoParts = groupSum > 0 ? groups.filter((g) => g.cents > 0).map((g) => ({ key: g.key, cents: (g.cents / groupSum) * auto })) : [{ key: "bills" as AutoGroupKey, cents: auto }];
+  const left = budgets - spent;
+  const incomeAt = (income / total) * 100;
+  const shown = mode === "plan" ? 0 : spent;
+  return (
+    <div className="mt-4 rounded-[24px] p-4 sm:p-5" style={{ background: HERO.bg, color: HERO.cream }}>
+      <div className="flex items-end justify-between gap-3">
+        <div className="min-w-0">
+          <p className="font-display text-[36px] leading-none"><Money cents={mode === "plan" ? budgets : left} whole /></p>
+          <p className="mt-1 text-[12.5px]" style={{ color: HERO.soft }}>{mode === "plan" ? "budgeted for everyday spending" : left < 0 ? "over your budgets" : mode === "past" ? "left in your budgets at the end" : "left in your budgets"}</p>
+        </div>
+        <div className="text-right">
+          {balanced ? (
+            <p className="font-display text-[22px] leading-tight" style={{ color: HERO.mint }}>Every dollar<br />has a job</p>
+          ) : (
+            <>
+              <p className="font-display text-[26px] leading-none" style={{ color: free > 0 ? HERO.mint : HERO.over }}><Money cents={Math.abs(free)} whole /></p>
+              <p className="mt-1 text-[12.5px]" style={{ color: HERO.soft }}>{free > 0 ? (mode === "past" ? "of pay left over" : "of pay not planned yet") : "more planned than you earn"}</p>
+            </>
+          )}
+        </div>
+      </div>
+      <div className="relative mt-5">
+        <div role="img" aria-label={`Pay ${fmt(income)}: Autopilot ${fmt(auto)}, budgets ${fmt(budgets)} with ${fmt(shown)} spent, ${free >= 0 ? `${fmt(free)} not planned` : `${fmt(-free)} over`}`} className="flex h-[28px] gap-[2px] overflow-hidden rounded-[8px]">
+          {autoParts.map((g) => <span key={g.key} style={{ width: w(g.cents), background: GROUP_COLOR[g.key] }} />)}
+          {budgets > 0 && (
+            <span className="relative flex" style={{ width: w(budgets) }}>
+              <span style={{ width: `${Math.min(100, (shown / budgets) * 100)}%`, background: shown > budgets ? HERO.over : HERO.cream }} />
+              <span className="flex-1" style={{ background: "rgba(246,241,228,.28)" }} />
+              {mode === "now" && pace != null && pace > 0 && pace < 1 && <span aria-hidden className="absolute -inset-y-1 w-[2px]" style={{ left: `${pace * 100}%`, background: HERO.mint }} />}
+            </span>
+          )}
+          {free > 0 && <span className="flex-1" style={{ background: heroStripes(HERO.mint) }} />}
+        </div>
+        {free < 0 && <span aria-hidden className="pointer-events-none absolute inset-y-0 right-0 rounded-r-[8px]" style={{ left: `${incomeAt}%`, background: `repeating-linear-gradient(135deg, ${HERO.over} 0 3px, transparent 3px 6px)` }} />}
+        <span aria-hidden className="absolute -inset-y-2 w-[2px]" style={{ left: `calc(${incomeAt}% - 1px)`, background: HERO.cream }} />
+      </div>
+      <div className="relative mt-1.5 h-4 text-[11px]" style={{ color: HERO.mid }}>
+        <span className="absolute whitespace-nowrap" style={incomeAt > 70 ? { right: `${100 - incomeAt}%` } : { left: `${incomeAt}%` }}>
+          {incomeHref ? <Link href={incomeHref} className="press underline decoration-[#4d7a5b] underline-offset-2">pay <Money cents={income} whole /></Link> : <>pay <Money cents={income} whole /></>} ▴
+        </span>
+      </div>
+      <p className="mt-2 flex flex-wrap gap-x-3.5 gap-y-1 text-[12px]" style={{ color: HERO.mid }}>
+        <span className="inline-flex items-center gap-1.5"><Sw c={GROUP_COLOR.home} />Autopilot <Money cents={auto} whole /></span>
+        <span className="inline-flex items-center gap-1.5"><Sw c={HERO.cream} />Budgets <Money cents={budgets} whole /></span>
+        {free > 0 && !balanced && <span className="inline-flex items-center gap-1.5"><Sw c={HERO.mint} />{mode === "past" ? "Left over" : "Not planned"} <Money cents={free} whole /></span>}
+        {free < 0 && !balanced && <span className="inline-flex items-center gap-1.5"><Sw c={HERO.over} />Over <Money cents={-free} whole /></span>}
+      </p>
+      {(note || save) && (
+        <div className="mt-3 flex items-center justify-between gap-3 border-t pt-3" style={{ borderColor: HERO.line }}>
+          <p className="min-w-0 text-[13px] leading-snug" style={{ color: HERO.soft }}>{note}</p>
+          {save}
+        </div>
+      )}
+    </div>
+  );
+}
+const Sw = ({ c }: { c: string }) => <span aria-hidden className="inline-block size-2 shrink-0 rounded-[2px]" style={{ background: c }} />;
 
 /** A titled list on one soft surface. */
 export function ListGroup({ label, hint, children }: { label?: string; hint?: string; children: React.ReactNode }) {
@@ -711,23 +785,25 @@ export function BudgetList({ fixed, rows, pace, mode, monthKey, monthName, histo
               {rows.map((r) => {
                 const p = r.planned.reduce((t, x) => t + x.cents, 0);
                 const { free, isOver, tone } = statusOf(r, mode, pace);
+                const catColor = styleFor(r.category)?.[1] ?? "var(--color-brand)";
                 return (
                   <div key={r.category} className="flex items-center gap-3 px-4 py-2.5">
                     <button type="button" onClick={() => setOpenCat(r.category)} className="press flex min-w-0 flex-1 items-center gap-3 text-left">
-                      <Glyph name={r.category} size="sm" />
+                      <Glyph name={r.category} size="md" />
                       <span className="min-w-0 flex-1">
-                        <span className="flex items-baseline justify-between gap-3">
-                          <span className="truncate text-[15px] text-ink">{r.category}<span className="ml-1.5 text-[12px] text-faint tabular">{pctOf(r.budgetCents, income)}</span></span>
-                          {!editing && (
-                            <span className="shrink-0 text-[14px] font-semibold tabular" style={{ color: tone }}>
-                              <Money cents={Math.abs(free)} whole /><span className="ml-1 text-[11.5px] font-medium">{isOver ? "over" : mode === "past" ? "unspent" : "free"}</span>
-                            </span>
-                          )}
-                        </span>
-                        <span className="block [&>span]:mt-1.5 [&>span]:h-1">
-                          <TriBar spent={r.spentCents} planned={p} budget={r.budgetCents} color={tone} />
+                        <span className="block truncate text-[15.5px] font-semibold text-ink">{r.category}<span className="ml-1.5 text-[12px] font-normal text-faint tabular">{pctOf(r.budgetCents, income)}</span></span>
+                        <span className="block [&>span]:mt-1.5 [&>span]:h-[5px]">
+                          <TriBar spent={r.spentCents} planned={p} budget={r.budgetCents} color={isOver ? "var(--color-danger)" : catColor} pace={mode === "now" ? pace : undefined} />
                         </span>
                       </span>
+                      {!editing && (
+                        <span className="w-[86px] shrink-0 text-right leading-tight">
+                          <span className="block text-[15px] font-bold tabular" style={{ color: isOver ? "var(--color-danger)" : tone === "var(--color-warn)" ? tone : undefined }}>
+                            <Money cents={Math.abs(free)} whole /> {isOver ? "over" : mode === "past" ? "unspent" : "left"}
+                          </span>
+                          <span className="block text-[12px] text-faint">of <Money cents={r.budgetCents} whole /></span>
+                        </span>
+                      )}
                     </button>
                     {editing && (
                       <AmountBox boxed editKey={`cat:${r.category}`} label={r.category} month={monthName} cents={r.budgetCents} onSave={(c, scope) => setCategoryBudget(r.category, monthKey, c, scope)} />

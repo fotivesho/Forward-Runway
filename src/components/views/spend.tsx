@@ -8,6 +8,7 @@ import { Money } from "@/components/privacy";
 import { AddButton, RecurringTiles, type RuleTile } from "@/components/spend-modals";
 import { TransactionList } from "@/components/transaction-list";
 import { MoneyTabs } from "@/components/money-tabs";
+import { autopilot } from "@/lib/view/autopilot";
 import { AutopilotView, FlowView } from "./autopilot-view";
 import { findRecurring } from "@/lib/view/recurring";
 import { ruleHistory } from "@/lib/view/history";
@@ -238,10 +239,17 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
           const dotsOf = (list: FlowItem[]) => list.map((i) => ({ date: i.date, cents: i.cents, label: i.label.replace(/ \(planned\)$/, ""), done: i.when === "done" }));
           const stage = { start: selStart, end: selEnd, today, monthName, past: mode === "past" };
           const plannedEveryday = shown.reduce((t, r) => t + r.planned.reduce((u, x) => u + x.cents, 0), 0);
+          // Under the hero's bar: how spending is pacing, and the category furthest over.
+          const worst = shown.map((r) => ({ c: r.category, over: r.spentCents - r.budgetCents })).filter((x) => x.over > 50).sort((x, y) => y.over - x.over)[0];
+          const ahead2 = mode === "now" && spentTotal > everydayTotal * dayFrac + Math.max(2500, everydayTotal * 0.05);
+          const budgetNote = mode === "plan" ? null : (<>
+            {mode === "now" && <>Spending is <b style={{ color: ahead2 ? "#f5c94f" : "#7fd39a" }}>{ahead2 ? "ahead of pace" : "on pace"}</b> (the green tick).</>}
+            {worst && <> {worst.c} is <Money cents={worst.over} whole /> over.</>}
+          </>);
           const drill = part ? { back: href(null, key), title: PARTS[part], month: monthTitle(selStart), nav: navFor(part) } : null;
           return (<BudgetEditsProvider lines={lines} month={{ income: incomeTotal, planned: billsTotal + saveTotal + everydayTotal }}>
             {!part && (<Slide from="auto"><div key={key} className="month-fade grid grid-cols-[minmax(0,1fr)] gap-6">
-              <BudgetHero setupHref={href("income", key)} out={billsDone + saveDone + spentTotal} month={monthTitle(selStart)} nav={navFor(null)} mode={mode} income={incomeTotal} bills={billsTotal} save={saveTotal} everyday={everydayTotal} today={dash && isNow ? { cents: dash.plan.todayCap.capCents, href: base } : undefined} monthStart={selStart} savings={accounts.filter((a) => a.kind === "savings" && !a.archived).map((a) => ({ id: a.id, name: a.name }))}
+              <BudgetHero spent={spentTotal} pace={mode === "now" ? dayFrac : undefined} groups={autopilot(bm, snapshot.rules).groups} note={budgetNote} setupHref={href("income", key)} out={billsDone + saveDone + spentTotal} month={monthTitle(selStart)} nav={navFor(null)} mode={mode} income={incomeTotal} bills={billsTotal} save={saveTotal} everyday={everydayTotal} today={dash && isNow ? { cents: dash.plan.todayCap.capCents, href: base } : undefined} monthStart={selStart} savings={accounts.filter((a) => a.kind === "savings" && !a.archived).map((a) => ({ id: a.id, name: a.name }))}
                 incomeRow={{ href: href("income", key) }} />
               {budgetSmart?.smart?.headline && (
                 <div className="rounded-2xl bg-brand/[0.07] px-4 py-3.5">
