@@ -21,6 +21,11 @@ struct ActivityList: View {
     /// Day of the week, 0 = Sunday.
     @State private var weekday: Int?
     @State private var days = 10
+    @State private var showFilters = false
+    /// Changing a row's category also moves others with the same name (and new ones).
+    @AppStorage("activity.alwaysForName") private var alwaysForName = true
+    @Environment(\.modelContext) private var context
+    private let aliases = CloudSync.aliases()
 
     private static let notSpending: Set<String> = ["Card payment", "Transfer"]
     private static let weekdayNames = ["Sundays", "Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays"]
@@ -106,6 +111,8 @@ struct ActivityList: View {
         return out
     }
 
+    private var moreFilters: Bool { range != nil || accountId != nil || weekday != nil }
+
     private var filtered: Bool {
         !query.trimmingCharacters(in: .whitespaces).isEmpty || range != nil || accountId != nil || weekday != nil
     }
@@ -127,9 +134,23 @@ struct ActivityList: View {
     // MARK: Views
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: 14) {
+            if !transactions.isEmpty {
+                ActivityHeroView(m: ActivityMonth.of(transactions.compactMap(EngineMapping.transaction), today: today), today: today)
+            }
             HStack(spacing: 10) {
                 searchField
+                Button {
+                    withAnimation(.snappy) { showFilters.toggle() }
+                } label: {
+                    Image(systemName: "slider.horizontal.3")
+                        .font(.body.weight(.semibold))
+                        .frame(width: 44, height: 44)
+                        .foregroundStyle(moreFilters ? Theme.onBrand : Theme.display)
+                        .background(moreFilters ? AnyShapeStyle(Theme.brand.gradient) : AnyShapeStyle(Theme.surface), in: .circle)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Filters")
                 if !transactions.isEmpty {
                     Button(picking ? "Done" : "Select") {
                         withAnimation(.snappy) {
@@ -148,7 +169,7 @@ struct ActivityList: View {
                     .foregroundStyle(Theme.brand)
                     .transition(.opacity)
             }
-            filters
+            if showFilters || moreFilters { filters.transition(.opacity) }
             if !chips.isEmpty || category != nil { categoryChips }
             if filtered { summary }
             let g = groups
@@ -182,7 +203,7 @@ struct ActivityList: View {
     private var searchField: some View {
         HStack(spacing: 8) {
             Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
-            TextField("Search transactions", text: $query)
+            TextField("Search", text: $query)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
             if !query.isEmpty {
@@ -327,23 +348,20 @@ struct ActivityList: View {
 
     private func daySection(_ day: Day, _ list: [TransactionRecord]) -> some View {
         let dayOut = list.filter(isOut).reduce(0) { $0 + $1.amountCents }
-        return VStack(alignment: .leading, spacing: 8) {
+        return VStack(alignment: .leading, spacing: 2) {
             HStack {
-                Text(day == today ? "Today" : day == today.adding(days: -1) ? "Yesterday" : day.date().formatted(.dateTime.weekday(.wide).month(.wide).day()))
+                Text(day == today ? "Today" : day == today.adding(days: -1) ? "Yesterday" : day.date().formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day()))
                 Spacer()
                 if dayOut > 0 { Text("\u{2212}" + Format.exact(dayOut)).monospacedDigit() }
             }
-            .font(.footnote.weight(.semibold))
+            .font(.caption.weight(.bold))
+            .textCase(.uppercase)
+            .kerning(0.5)
             .foregroundStyle(.secondary)
-            .padding(.horizontal, 6)
-            SurfaceCard {
-                ForEach(Array(list.enumerated()), id: \.element.id) { i, t in
-                    Button {
-                        if picking { toggle(t.id) } else { onOpen(t) }
-                    } label: { row(t) }
-                        .buttonStyle(.plain)
-                    if i < list.count - 1 { RowDivider() }
-                }
+            .padding(.horizontal, 2)
+            ForEach(list) { t in
+                row(t)
+                Divider().overlay(Theme.hairline)
             }
         }
     }
@@ -357,8 +375,6 @@ struct ActivityList: View {
     private func row(_ t: TransactionRecord) -> some View {
         let out = isOut(t)
         let style = CategoryStyle.of(t.category) ?? (out ? CategoryStyle.other : CategoryStyle.income)
-        let detail = [t.category != t.title ? (t.category ?? "Uncategorized") : nil, name(t.accountId),
-                      t.statusRaw == TxnStatus.planned.rawValue ? "planned" : nil].compactMap { $0 }.joined(separator: " · ")
         return HStack(spacing: 12) {
             if picking {
                 Image(systemName: chosen.contains(t.id) ? "checkmark.circle.fill" : "circle")
@@ -366,30 +382,150 @@ struct ActivityList: View {
                     .foregroundStyle(chosen.contains(t.id) ? Theme.brand : Color.secondary.opacity(0.5))
                     .contentTransition(.symbolEffect(.replace))
                     .transition(.move(edge: .leading).combined(with: .opacity))
+                Glyph(style: style, size: 30)
+            } else {
+                categoryMenu(t, style: style)
             }
-            Glyph(style: style)
-            VStack(alignment: .leading, spacing: 2) {
-                HStack(spacing: 5) {
+            Button {
+                if picking { toggle(t.id) } else { onOpen(t) }
+            } label: {
+                HStack(spacing: 6) {
                     Text(t.title).font(.body.weight(.semibold)).foregroundStyle(.primary).lineLimit(1)
                     if t.note?.isEmpty == false {
                         Image(systemName: "pencil").font(.caption2.weight(.bold)).foregroundStyle(.tertiary)
                             .accessibilityLabel("Has a note")
                     }
+                    if t.statusRaw == TxnStatus.planned.rawValue {
+                        Text("planned").font(.caption).foregroundStyle(.secondary)
+                    }
+                    Spacer(minLength: 8)
+                    Text((out ? "\u{2212}" : "+") + Format.exact(t.amountCents))
+                        .font(.body.weight(.bold))
+                        .monospacedDigit()
+                        .foregroundStyle(out ? Color.primary : Theme.inflow)
+                        .opacity(t.excluded == true ? 0.5 : 1)
                 }
-                Text(detail).font(.footnote).foregroundStyle(.secondary).lineLimit(1)
+                .padding(.vertical, 9)
+                .contentShape(.rect)
             }
-            Spacer(minLength: 8)
-            Text((out ? "\u{2212}" : "+") + Format.exact(t.amountCents))
-                .font(.body.weight(.semibold))
-                .monospacedDigit()
-                .foregroundStyle(out ? Color.primary : Theme.inflow)
-                .opacity(t.excluded == true ? 0.5 : 1)
+            .buttonStyle(.plain)
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel("\(t.title), \(t.category ?? "Uncategorized"), \(name(t.accountId))")
+            .accessibilityHint(picking ? "Select" : "Open")
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 12)
-        .contentShape(.rect)
-        .accessibilityElement(children: .combine)
-        .accessibilityHint("Edit")
+    }
+
+    /// Tap the icon: a menu of categories; "Always for" also moves others with the same name.
+    private func categoryMenu(_ t: TransactionRecord, style: GlyphStyle) -> some View {
+        let same = transactions.filter { $0.directionRaw == t.directionRaw && History.sameThing($0.title, t.title, aliases: aliases) }
+        return Menu {
+            Section("Category") {
+                ForEach(TxnCategories.list(moneyIn: !isOut(t), yours: Set(transactions.compactMap(\.category))), id: \.self) { c in
+                    Button {
+                        guard c != t.category else { return }
+                        for x in (same.count > 1 && alwaysForName) ? same : [t] { x.category = c }
+                        try? context.save()
+                    } label: {
+                        if c == t.category { Label(c, systemImage: "checkmark") } else { Label(c, systemImage: (CategoryStyle.of(c) ?? CategoryStyle.other).symbol) }
+                    }
+                }
+            }
+            if same.count > 1 {
+                Section {
+                    Toggle("Always for \(t.title) (\(same.count))", isOn: $alwaysForName)
+                }
+            }
+        } label: {
+            Glyph(style: style, size: 30)
+        }
+        .accessibilityLabel("Category: \(t.category ?? "none"). Change")
+        .sensoryFeedback(.selection, trigger: t.category)
+    }
+}
+
+/// Activity's top card (src/components/activity-hero.tsx): spent so far, a bar per day, and a dashed usual day.
+private struct ActivityHeroView: View {
+    let m: ActivityMonth
+    let today: Day
+
+    private static let hero = Color(red: 0.07, green: 0.153, blue: 0.102)
+    private static let cream = Color(red: 0.965, green: 0.945, blue: 0.894)
+    private static let soft = Color(red: 0.706, green: 0.737, blue: 0.667)
+    private static let mint = Color(red: 0.498, green: 0.827, blue: 0.604)
+    private static let bar = Color(red: 0.302, green: 0.478, blue: 0.357)
+    private static let over = Color(red: 1, green: 0.541, blue: 0.478)
+
+    var body: some View {
+        let month = today.date().formatted(.dateTime.month(.wide))
+        let maxC = max(1, Double(m.usualDayCents) * 1.15, Double(m.days.max() ?? 0))
+        let n = m.days.count
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("Spent in \(month) so far").font(.footnote).foregroundStyle(Self.soft)
+                Spacer()
+                if m.usualDayCents > 0 {
+                    Text("\(Format.dollars(abs(m.vsUsualCents))) \(m.vsUsualCents >= 0 ? "under" : "over") usual")
+                        .font(.footnote.weight(.bold))
+                        .foregroundStyle(m.vsUsualCents >= 0 ? Self.mint : Self.over)
+                }
+            }
+            HStack(alignment: .lastTextBaseline) {
+                Text(Format.dollars(m.spentCents)).font(.system(size: 34, design: .serif)).foregroundStyle(Self.cream)
+                Spacer()
+                if m.usualDayCents > 0 {
+                    HStack(spacing: 5) {
+                        Rectangle().fill(.clear).frame(width: 14, height: 1.5)
+                            .overlay(Line().stroke(Self.soft, style: StrokeStyle(lineWidth: 1.5, dash: [3, 2])))
+                        Text("usual day \(Format.dollars(m.usualDayCents))")
+                    }
+                    .font(.caption2).foregroundStyle(Self.soft)
+                }
+            }
+            GeometryReader { geo in
+                let h = geo.size.height
+                ZStack(alignment: .bottomLeading) {
+                    HStack(alignment: .bottom, spacing: 3) {
+                        ForEach(Array(m.days.enumerated()), id: \.offset) { i, c in
+                            UnevenRoundedRectangle(topLeadingRadius: 3, topTrailingRadius: 3)
+                                .fill(i == n - 1 ? Self.mint : c > 0 ? Self.bar : Self.bar.opacity(0.35))
+                                .frame(height: c > 0 ? max(3, h * Double(c) / maxC) : 1.5)
+                        }
+                    }
+                    if m.usualDayCents > 0 {
+                        Line().stroke(Self.soft.opacity(0.75), style: StrokeStyle(lineWidth: 1.5, dash: [3, 2]))
+                            .frame(height: 1.5)
+                            .offset(y: -h * Double(m.usualDayCents) / maxC)
+                    }
+                }
+            }
+            .frame(height: 60)
+            .padding(.top, 8)
+            .accessibilityElement()
+            .accessibilityLabel("Spending each day this month. Today \(Format.dollars(m.days.last ?? 0)).")
+            HStack(spacing: 3) {
+                ForEach(0..<n, id: \.self) { i in
+                    Text(i == n - 1 ? today.date().formatted(.dateTime.weekday(.abbreviated)) : (i == 0 || (i + 1) % 5 == 0) ? "\(i + 1)" : "")
+                        .font(.system(size: 10.5))
+                        .foregroundStyle(Self.soft)
+                        .fixedSize()
+                        .frame(maxWidth: .infinity)
+                }
+            }
+            .accessibilityHidden(true)
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 14)
+        .background(Self.hero, in: .rect(cornerRadius: 24, style: .continuous))
+    }
+}
+
+/// A straight horizontal line across its frame.
+nonisolated private struct Line: Shape {
+    func path(in rect: CGRect) -> Path {
+        Path { p in
+            p.move(to: CGPoint(x: rect.minX, y: rect.midY))
+            p.addLine(to: CGPoint(x: rect.maxX, y: rect.midY))
+        }
     }
 }
 
