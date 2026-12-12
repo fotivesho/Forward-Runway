@@ -6,8 +6,8 @@ import type { Autopilot, AutoGroupKey } from "@/lib/view/autopilot";
 /** One colour per group, the same in the hero bar, the flow and the rows. */
 export const GROUP_COLOR: Record<AutoGroupKey | "yours" | "in", string> = {
   home: "#c8653a",
-  bills: "#e0875a",
-  subs: "#f0b98d",
+  bills: "#d9a441",
+  subs: "#a58be0",
   save: "#6fa3d6",
   yours: "#7fd39a",
   in: "#2e7346",
@@ -22,7 +22,7 @@ const short = (n: string) => {
 
 /** A rounded square with a group's or item's letters. */
 export function Monogram({ name, color, size = 38 }: { name: string; color: string; size?: number }) {
-  const light = color === GROUP_COLOR.subs || color === GROUP_COLOR.yours;
+  const light = color === GROUP_COLOR.bills || color === GROUP_COLOR.yours;
   return (
     <span aria-hidden className="flex shrink-0 items-center justify-center rounded-[11px] font-extrabold" style={{ width: size, height: size, background: color, color: light ? "#5a2f14" : "#fff", fontSize: size * 0.37 }}>
       {short(name)}
@@ -163,20 +163,26 @@ export function SortChips({ items }: { items: Array<{ href: string; label: strin
   );
 }
 
-/** See the flow: pay on the left, streaming into each group (solid paid, striped to come), and yours into spent and left. */
+/**
+ * See the flow, read left to right: income → where it goes (each fixed cost, solid = paid, striped = still
+ * to come) → yours → what you've spent and what's left. Spending more than yours shows in red as "over".
+ */
 export function FlowChart({ a, mode, hide }: { a: Autopilot; mode: "now" | "past" | "plan"; hide?: boolean }) {
   const usd = (c: number) => (hide ? "$•••" : `$${Math.round(c / 100).toLocaleString("en-US")}`);
   const yours = Math.max(0, a.yoursCents);
   const total = a.outCents + yours;
   if (total <= 0) return <p className="text-sm text-[#b4bcaa]">Nothing repeats this month yet.</p>;
-  const W = 350, H = 400, gap = 9;
+  const W = 350, H = 380, gap = 9, T = 40;
   const nodes = [...a.groups.map((g) => ({ key: g.key as string, name: g.name, cents: g.cents, done: g.doneCents, color: GROUP_COLOR[g.key] })), ...(yours > 0 ? [{ key: "yours", name: "Yours", cents: yours, done: yours, color: GROUP_COLOR.yours }] : [])];
   const k = (H - gap * (nodes.length - 1)) / total;
   const X0 = 12, X1 = 130, NX = 142, X2 = 258;
-  let sy = (gap * (nodes.length - 1)) / 2, ty = 0;
+  let sy = T + (gap * (nodes.length - 1)) / 2, ty = T;
   const parts: React.ReactNode[] = [];
   const labels: Array<{ mid: number; name: string; cents: number; still: number }> = [];
-  const spent = Math.min(yours, Math.max(0, a.spentCents));
+  const spentAll = Math.max(0, a.spentCents);
+  const showSpend = mode !== "plan" && spentAll > 0 && yours > 0;
+  const over = Math.max(0, spentAll - yours);
+  let bottomY = T + H;
   for (const [i, n] of nodes.entries()) {
     const h = Math.max(2, n.cents * k);
     parts.push(<path key={`f${i}`} d={`M${X0},${sy} C71,${sy} 71,${ty} ${X1},${ty} L${X1},${ty + h} C71,${ty + h} 71,${sy + h} ${X0},${sy + h} Z`} fill={n.color} fillOpacity={0.38} />);
@@ -187,18 +193,32 @@ export function FlowChart({ a, mode, hide }: { a: Autopilot; mode: "now" | "past
       labels.push({ mid, name: n.name, cents: n.cents, still: mode === "now" && n.cents > n.done ? n.cents - n.done : 0 });
     } else {
       parts.push(<rect key="yb" x={X1} y={ty} width={12} height={h} rx={2} fill={n.color} />);
-      if (mode !== "plan" && spent > 0) {
+      if (showSpend) {
+        const spent = Math.min(yours, spentAll);
         const s1 = spent * k, s2 = h - s1, Y2 = ty - 4;
         parts.push(
           <path key="ys" d={`M${NX},${ty} C200,${ty} 200,${Y2} ${X2},${Y2} L${X2},${Y2 + s1} C200,${Y2 + s1} 200,${ty + s1} ${NX},${ty + s1} Z`} fill="#7fd39a" fillOpacity={0.22} />,
-          <path key="yl" d={`M${NX},${ty + s1} C200,${ty + s1} 200,${Y2 + s1 + gap} ${X2},${Y2 + s1 + gap} L${X2},${Y2 + s1 + gap + s2} C200,${Y2 + s1 + gap + s2} 200,${ty + h} ${NX},${ty + h} Z`} fill="#7fd39a" fillOpacity={0.45} />,
           <rect key="ysr" x={X2} y={Y2} width={12} height={s1} rx={2} fill="#4f8a62" />,
-          <rect key="ylr" x={X2} y={Y2 + s1 + gap} width={12} height={s2} rx={2} fill="#7fd39a" />,
-          <text key="yst" x={278} y={Y2 + s1 / 2 - 2} fontSize={12} fill="#b4bcaa">Spent</text>,
-          <text key="ysa" x={278} y={Y2 + s1 / 2 + 13} fontWeight={700}>{usd(spent)}</text>,
-          <text key="ylt" x={278} y={Y2 + s1 + gap + s2 / 2 - 2} fontSize={12} fill="#7fd39a">Left</text>,
-          <text key="yla" x={278} y={Y2 + s1 + gap + s2 / 2 + 15} fontWeight={800} fontSize={16} fill="#7fd39a">{usd((yours - spent))}</text>,
+          <text key="yst" x={278} y={Y2 + Math.min(s1 / 2, 40) - 2} fontSize={12} fill="#b4bcaa">Spent</text>,
+          <text key="ysa" x={278} y={Y2 + Math.min(s1 / 2, 40) + 13} fontWeight={700}>{usd(spentAll)}</text>,
         );
+        if (over > 0) {
+          // Spent more than yours: the extra came from somewhere else (savings, the card, the cushion).
+          const oh = Math.min(70, Math.max(10, over * k));
+          bottomY = Math.max(bottomY, Y2 + s1 + gap + oh);
+          parts.push(
+            <rect key="ovr" x={X2} y={Y2 + s1 + gap} width={12} height={oh} rx={2} fill="#ff8a7a" />,
+            <text key="ovt" x={278} y={Y2 + s1 + gap + 12} fontSize={12} fill="#ff8a7a">Over by</text>,
+            <text key="ova" x={278} y={Y2 + s1 + gap + 30} fontWeight={800} fontSize={16} fill="#ff8a7a">{usd(over)}</text>,
+          );
+        } else {
+          parts.push(
+            <path key="yl" d={`M${NX},${ty + s1} C200,${ty + s1} 200,${Y2 + s1 + gap} ${X2},${Y2 + s1 + gap} L${X2},${Y2 + s1 + gap + s2} C200,${Y2 + s1 + gap + s2} 200,${ty + h} ${NX},${ty + h} Z`} fill="#7fd39a" fillOpacity={0.45} />,
+            <rect key="ylr" x={X2} y={Y2 + s1 + gap} width={12} height={s2} rx={2} fill="#7fd39a" />,
+            <text key="ylt" x={278} y={Y2 + s1 + gap + s2 / 2 - 2} fontSize={12} fill="#7fd39a">Left</text>,
+            <text key="yla" x={278} y={Y2 + s1 + gap + s2 / 2 + 15} fontWeight={800} fontSize={16} fill="#7fd39a">{usd(yours - spentAll)}</text>,
+          );
+        }
       }
       parts.push(
         <text key="yn" x={156} y={mid - 2} fontWeight={700} fontSize={15} fill="#7fd39a">Yours</text>,
@@ -210,17 +230,20 @@ export function FlowChart({ a, mode, hide }: { a: Autopilot; mode: "now" | "past
   }
   let bottom = -Infinity;
   for (const [i, l] of labels.entries()) {
-    const hgt = l.still ? 30 : 15;
-    const top = Math.max(l.mid - hgt / 2, bottom + 5);
+    const hgt = 30;
+    const top = Math.max(l.mid - hgt / 2, bottom + 4);
     bottom = top + hgt;
     parts.push(
       <text key={`n${i}`} x={156} y={top + 12} fontWeight={700}>{l.name}</text>,
-      <text key={`c${i}`} x={W} y={top + 12} textAnchor="end" fontWeight={700}>{usd(l.cents)}</text>,
+      <text key={`c${i}`} x={156} y={top + 27} fontSize={12}>
+        <tspan fontWeight={700}>{usd(l.cents)}</tspan>
+        {l.still > 0 && <tspan fill="#8f9c8c">{` · ${usd(l.still)} due`}</tspan>}
+      </text>,
     );
-    if (l.still) parts.push(<text key={`t${i}`} x={156} y={top + 27} fill="#8f9c8c" fontSize={12}>{`${usd(l.still)} to come`}</text>);
   }
+  const top = T + (gap * (nodes.length - 1)) / 2;
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full max-w-[520px] fill-[#f6f1e4] font-sans text-[13px]" role="img" aria-label={`Pay of ${usd(a.payCents)} flows to ${nodes.map((n) => `${n.name} ${usd(n.cents)}`).join(", ")}. Solid is paid, striped is still to come.`}>
+    <svg viewBox={`0 0 ${W} ${bottomY + 4}`} className="block h-auto w-full max-w-[520px] fill-[#f6f1e4] font-sans text-[13px]" role="img" aria-label={`Income of ${usd(a.payCents)} goes to ${nodes.map((n) => `${n.name} ${usd(n.cents)}`).join(", ")}.${showSpend ? ` Spent so far ${usd(spentAll)}, ${over > 0 ? `over by ${usd(over)}` : `left ${usd(yours - spentAll)}`}.` : ""} Solid is paid, striped is still to come.`}>
       <defs>
         {nodes.filter((n) => n.key !== "yours").map((n) => (
           <pattern key={n.key} id={`st-${n.key}`} width={5} height={5} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
@@ -229,7 +252,12 @@ export function FlowChart({ a, mode, hide }: { a: Autopilot; mode: "now" | "past
           </pattern>
         ))}
       </defs>
-      <rect x={0} y={(gap * (nodes.length - 1)) / 2} width={12} height={H - gap * (nodes.length - 1)} rx={4} fill="#f6f1e4" />
+      {/* Column captions: where it starts, where it goes, and (this month) what's spent and left. */}
+      <text x={0} y={12} fontSize={11} fill="#b4bcaa" letterSpacing={0.6}>INCOME</text>
+      <text x={0} y={30} fontWeight={800} fontSize={15}>{usd(a.payCents)}</text>
+      <text x={156} y={12} fontSize={11} fill="#b4bcaa" letterSpacing={0.6}>WHERE IT GOES</text>
+      {showSpend && <text x={278} y={12} fontSize={11} fill="#b4bcaa" letterSpacing={0.6}>SO FAR</text>}
+      <rect x={0} y={top} width={12} height={H - gap * (nodes.length - 1)} rx={4} fill="#f6f1e4" />
       {parts}
     </svg>
   );

@@ -256,10 +256,7 @@ export function FlowView({ snapshot, today, base, month, hide }: { snapshot: Sna
   return (
     <section className="-mx-4 grid min-h-[85dvh] content-start gap-4 bg-[#12271a] px-5 pb-28 pt-5 text-[#f6f1e4] sm:mx-0 sm:rounded-[28px] sm:pb-8">
       <div className="flex items-start justify-between gap-3">
-        <div>
-          <p className="text-[13px] text-[#b4bcaa]">Pay in <Money cents={a.payCents} whole className="font-bold text-[#f6f1e4]" /></p>
-          <h1 className="font-display text-[28px] leading-tight">Where {name} goes</h1>
-        </div>
+        <h1 className="font-display text-[28px] leading-tight">Where {name} goes</h1>
         <CloseLink href={`${base}/spend/bills`} />
       </div>
       <nav aria-label="Month" className="flex rounded-full bg-[#1d3a28] p-[3px]">
@@ -269,7 +266,11 @@ export function FlowView({ snapshot, today, base, month, hide }: { snapshot: Sna
           </Link>
         ))}
       </nav>
+      <p className="text-[13px] leading-snug text-[#b4bcaa]">Your income on the left flows into what leaves on its own. What&apos;s left is yours{bm.mode === "now" ? <>, and on the right, what you&apos;ve spent of it so far</> : null}.</p>
       <FlowChart a={a} mode={bm.mode} hide={hide} />
+      {a.yoursCents < 0 && (
+        <p className="rounded-[14px] bg-[#3a1f1c] px-3.5 py-2.5 text-[14px] text-[#ffb4a8]">What leaves on its own is <Money cents={-a.yoursCents} whole className="font-bold" /> more than your income this month.</p>
+      )}
       {bm.mode === "now" && (
         <p className="flex flex-wrap gap-x-3.5 text-[12px] text-[#b4bcaa]">
           <span>Paid <Money cents={a.doneCents} whole className="text-[#f6f1e4]" /></span>

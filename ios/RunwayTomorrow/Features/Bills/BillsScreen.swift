@@ -406,15 +406,16 @@ enum AutoColor {
     static func of(_ key: String) -> Color {
         switch key {
         case "home": Color(light: 0xC8653A, dark: 0xC8653A)
-        case "bills": Color(light: 0xE0875A, dark: 0xE0875A)
-        case "subs": Color(light: 0xF0B98D, dark: 0xF0B98D)
+        case "bills": Color(light: 0xD9A441, dark: 0xD9A441)
+        case "subs": Color(light: 0xA58BE0, dark: 0xA58BE0)
         case "save": Color(light: 0x6FA3D6, dark: 0x6FA3D6)
         case "in": Color(light: 0x2E7346, dark: 0x2E7346)
         case "yours": yours
         default: Color(light: 0x8F9C8C, dark: 0x8F9C8C)
         }
     }
-    static func isLight(_ key: String) -> Bool { key == "subs" || key == "yours" }
+    static func isLight(_ key: String) -> Bool { key == "bills" || key == "yours" }
+    static let over = Color(light: 0xFF8A7A, dark: 0xFF8A7A)
 }
 
 /// Which group a repeating item belongs in (autopilot-view.tsx groupOf).
@@ -974,10 +975,8 @@ struct AutoFlowScreen: View {
         let changes = Self.changes(cur.auto, prev.auto)
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Pay in \(Text(Format.dollars(cur.auto.payCents)).bold().foregroundStyle(AutoColor.cream))").font(.footnote).foregroundStyle(AutoColor.soft)
-                    Text("Where \(monthsLong[sel.month - 1]) goes").font(.system(size: 28, design: .serif)).foregroundStyle(AutoColor.cream)
-                }
+                Text("Where \(monthsLong[sel.month - 1]) goes").font(.system(size: 28, design: .serif)).foregroundStyle(AutoColor.cream)
+                    .padding(.top, 8)
                 HStack(spacing: 0) {
                     ForEach(-3...1, id: \.self) { i in
                         let m = today.startOfMonth.adding(months: i)
@@ -993,7 +992,15 @@ struct AutoFlowScreen: View {
                 }
                 .padding(3).background(AutoColor.panel, in: .capsule)
                 .sensoryFeedback(.selection, trigger: offset)
-                FlowCanvas(a: cur.auto, mode: cur.month.mode).frame(height: 400).id(offset).transition(.opacity)
+                Text(cur.month.mode == .now ? "Your income on the left flows into what leaves on its own. What's left is yours, and on the right, what you've spent of it so far." : "Your income on the left flows into what leaves on its own. What's left is yours.")
+                    .font(.footnote).foregroundStyle(AutoColor.soft).fixedSize(horizontal: false, vertical: true)
+                FlowCanvas(a: cur.auto, mode: cur.month.mode).frame(height: 440).id(offset).transition(.opacity)
+                if cur.auto.yoursCents < 0 {
+                    Text("What leaves on its own is \(Text(Format.dollars(-cur.auto.yoursCents)).bold()) more than your income this month.")
+                        .font(.subheadline).foregroundStyle(Color(light: 0xFFB4A8, dark: 0xFFB4A8))
+                        .padding(12).frame(maxWidth: .infinity, alignment: .leading)
+                        .background(Color(light: 0x3A1F1C, dark: 0x3A1F1C), in: .rect(cornerRadius: 14, style: .continuous))
+                }
                 if cur.month.mode == .now {
                     Text("Paid \(Text(Format.dollars(cur.auto.doneCents)).foregroundStyle(AutoColor.cream))   Still to come \(Text(Format.dollars(cur.auto.outCents - cur.auto.doneCents)).foregroundStyle(AutoColor.cream)) (striped)   Today \(today.short)")
                         .font(.caption).foregroundStyle(AutoColor.soft)
@@ -1064,11 +1071,21 @@ struct FlowCanvas: View {
             guard total > 0 else { return }
             var nodes: [(key: String, name: String, cents: Cents, done: Cents)] = a.groups.map { (key: $0.key.rawValue, name: $0.name, cents: $0.cents, done: $0.doneCents) }
             if yours > 0 { nodes.append((key: "yours", name: "Yours", cents: yours, done: yours)) }
-            let W = size.width, H = size.height, gap: CGFloat = 9
+            let W = size.width, T: CGFloat = 40, H = size.height - T - 30, gap: CGFloat = 9
             let k = (H - gap * CGFloat(nodes.count - 1)) / CGFloat(total)
             let x1 = W * 0.37, nx = x1 + 12, x2 = W * 0.737, lx = x1 + 26
-            var sy = gap * CGFloat(nodes.count - 1) / 2, ty: CGFloat = 0
+            var sy = T + gap * CGFloat(nodes.count - 1) / 2, ty: CGFloat = T
+            let spentAll = max(0, a.spentCents)
+            let showSpend = mode != .plan && spentAll > 0 && yours > 0
+            let over = max(0, spentAll - yours)
             ctx.fill(Path(roundedRect: CGRect(x: 0, y: sy, width: 12, height: H - gap * CGFloat(nodes.count - 1)), cornerRadius: 4), with: .color(AutoColor.cream))
+            func caption(_ s: String, _ x: CGFloat) {
+                ctx.draw(Text(s).font(.caption2.weight(.semibold)).tracking(0.6).foregroundStyle(AutoColor.soft), at: CGPoint(x: x, y: 6), anchor: .leading)
+            }
+            caption("INCOME", 0)
+            ctx.draw(Text(Format.dollars(a.payCents)).font(.subheadline.weight(.heavy)).foregroundStyle(AutoColor.cream), at: CGPoint(x: 0, y: 24), anchor: .leading)
+            caption("WHERE IT GOES", lx)
+            if showSpend { caption("SO FAR", x2 + 20) }
             var labels: [(mid: CGFloat, name: String, cents: Cents, still: Cents)] = []
             func ribbon(_ ax: CGFloat, _ ay: CGFloat, _ bx: CGFloat, _ by: CGFloat, _ h1: CGFloat, _ h2: CGFloat) -> Path {
                 var p = Path(); let mx = (ax + bx) / 2
@@ -1099,17 +1116,26 @@ struct FlowCanvas: View {
                     labels.append((mid: ty + h / 2, name: n.name, cents: n.cents, still: mode == .now && n.cents > n.done ? n.cents - n.done : 0))
                 } else {
                     ctx.fill(Path(roundedRect: CGRect(x: x1, y: ty, width: 12, height: h), cornerRadius: 2), with: .color(c))
-                    let spent = min(yours, max(0, a.spentCents))
-                    if mode != .plan && spent > 0 {
+                    if showSpend {
+                        let spent = min(yours, spentAll)
                         let s1 = CGFloat(spent) * k, s2 = h - s1, y2 = ty - 4
+                        let sm = y2 + min(s1 / 2, 40)
                         ctx.fill(ribbon(nx, ty, x2, y2, s1, s1), with: .color(c.opacity(0.22)))
-                        ctx.fill(ribbon(nx, ty + s1, x2, y2 + s1 + gap, s2, s2), with: .color(c.opacity(0.45)))
                         ctx.fill(Path(roundedRect: CGRect(x: x2, y: y2, width: 12, height: s1), cornerRadius: 2), with: .color(Color(light: 0x4F8A62, dark: 0x4F8A62)))
-                        ctx.fill(Path(roundedRect: CGRect(x: x2, y: y2 + s1 + gap, width: 12, height: s2), cornerRadius: 2), with: .color(c))
-                        text("Spent", x2 + 20, y2 + s1 / 2 - 7, .caption, AutoColor.soft)
-                        text(Format.dollars(spent), x2 + 20, y2 + s1 / 2 + 8, .footnote.bold(), AutoColor.cream)
-                        text("Left", x2 + 20, y2 + s1 + gap + s2 / 2 - 8, .caption, c)
-                        text(Format.dollars(yours - spent), x2 + 20, y2 + s1 + gap + s2 / 2 + 9, .callout.weight(.heavy), c)
+                        text("Spent", x2 + 20, sm - 7, .caption, AutoColor.soft)
+                        text(Format.dollars(spentAll), x2 + 20, sm + 8, .footnote.bold(), AutoColor.cream)
+                        if over > 0 {
+                            // Spent more than yours: the extra came from somewhere else (savings, the card, the cushion).
+                            let oh = min(70, max(10, CGFloat(over) * k))
+                            ctx.fill(Path(roundedRect: CGRect(x: x2, y: y2 + s1 + gap, width: 12, height: oh), cornerRadius: 2), with: .color(AutoColor.over))
+                            text("Over by", x2 + 20, y2 + s1 + gap + 8, .caption, AutoColor.over)
+                            text(Format.dollars(over), x2 + 20, y2 + s1 + gap + 25, .callout.weight(.heavy), AutoColor.over)
+                        } else {
+                            ctx.fill(ribbon(nx, ty + s1, x2, y2 + s1 + gap, s2, s2), with: .color(c.opacity(0.45)))
+                            ctx.fill(Path(roundedRect: CGRect(x: x2, y: y2 + s1 + gap, width: 12, height: s2), cornerRadius: 2), with: .color(c))
+                            text("Left", x2 + 20, y2 + s1 + gap + s2 / 2 - 8, .caption, c)
+                            text(Format.dollars(yours - spentAll), x2 + 20, y2 + s1 + gap + s2 / 2 + 9, .callout.weight(.heavy), c)
+                        }
                     }
                     text("Yours", lx, ty + h / 2 - 8, .subheadline.bold(), c)
                     text(Format.dollars(yours), lx, ty + h / 2 + 10, .footnote.bold(), c)
@@ -1118,15 +1144,16 @@ struct FlowCanvas: View {
             }
             var bottom = -CGFloat.infinity
             for l in labels {
-                let hgt: CGFloat = l.still > 0 ? 30 : 15
-                let top = max(l.mid - hgt / 2, bottom + 5)
+                let hgt: CGFloat = 30
+                let top = max(l.mid - hgt / 2, bottom + 4)
                 bottom = top + hgt
                 text(l.name, lx, top + 7, .footnote.bold(), AutoColor.cream)
-                text(Format.dollars(l.cents), W, top + 7, .footnote.bold(), AutoColor.cream, .trailing)
-                if l.still > 0 { text("\(Format.dollars(l.still)) to come", lx, top + 22, .caption, Color(light: 0x8F9C8C, dark: 0x8F9C8C)) }
+                let due = l.still > 0 ? " · \(Format.dollars(l.still)) due" : ""
+                ctx.draw(Text("\(Text(Format.dollars(l.cents)).bold().foregroundStyle(AutoColor.cream))\(Text(due).foregroundStyle(Color(light: 0x8F9C8C, dark: 0x8F9C8C)))").font(.caption),
+                         at: CGPoint(x: lx, y: top + 22), anchor: .leading)
             }
         }
         .accessibilityElement()
-        .accessibilityLabel("Pay of \(Format.dollars(a.payCents)) flows to " + a.groups.map { "\($0.name) \(Format.dollars($0.cents))" }.joined(separator: ", ") + ", yours \(Format.dollars(max(0, a.yoursCents)))")
+        .accessibilityLabel("Income of \(Format.dollars(a.payCents)) goes to " + a.groups.map { "\($0.name) \(Format.dollars($0.cents))" }.joined(separator: ", ") + ", yours \(Format.dollars(max(0, a.yoursCents)))")
     }
 }
