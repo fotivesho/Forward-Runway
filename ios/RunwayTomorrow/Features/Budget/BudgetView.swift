@@ -84,7 +84,7 @@ struct BudgetView: View {
                 if m.income.cents == 0 && m.mode != .past {
                     StartWithPay { addingPay = true }
                 } else {
-                    BudgetHero(month: m) { drill = .income }
+                    BudgetHero(month: m, groups: Autopilot.of(m, rules: rules.compactMap(EngineMapping.rule)).groups) { drill = .income }
                 }
             }
             .padding(.bottom, 10)
@@ -107,7 +107,7 @@ struct BudgetView: View {
                 TriBar(spent: m.everyday.spent, planned: m.everyday.planned, budget: m.everyday.cents, tint: Theme.brand, pace: m.mode == .now ? m.pace : nil)
             } content: {
                 ForEach(m.everyday.categories) { c in
-                    CategoryRow(category: c, share: share(c.budgetCents, m), tone: tone(c, m), editing: editing) {
+                    CategoryRow(category: c, share: share(c.budgetCents, m), tone: tone(c, m), editing: editing, pace: m.mode == .now ? m.pace : nil) {
                         if editing { changing = c } else { opened = c }
                     }
                 }
@@ -204,64 +204,144 @@ struct BudgetView: View {
 
 // MARK: - Hero
 
-/// The free number and the month in one bar: gone (solid), still planned (striped), free (dashed).
+/// Your pay as one bar (budget-screen.tsx PayBar): Autopilot in its group colours, then your budgets
+/// (cream fills as you spend, a mint tick where you should be today), then what's not planned yet
+/// (mint stripes). When plans add up to more than pay, the part past the pay line turns red.
 private struct BudgetHero: View {
     let month: BudgetMonth
+    var groups: [Autopilot.Group] = []
     /// Opens Income.
     var openIncome: () -> Void = {}
 
+    private static let mid = Color(red: 0.851, green: 0.863, blue: 0.812)
+    private static let over = Color(red: 1, green: 0.541, blue: 0.478)
+    private static let line = Color(red: 0.169, green: 0.29, blue: 0.212)
+
     var body: some View {
-        let free = month.freeCents
+        let income = month.income.cents
+        let auto = month.bills.cents + month.save.cents
+        let budgets = month.everyday.cents
+        let spent = month.mode == .plan ? 0 : month.everyday.spent
+        let free = income - auto - budgets
         let balanced = abs(free) < 500
-        let over = free < 0 && !balanced
-        let still = max(0, month.plannedCents - month.goneCents)
-        let freePart = max(0, free)
+        let left = budgets - month.everyday.spent
+        let total = Double(max(income, auto + budgets, 1))
+        let incomeAt = Double(income) / total
+        let groupSum = groups.reduce(0) { $0 + $1.cents }
+        let parts: [(String, Double)] = groupSum > 0
+            ? groups.filter { $0.cents > 0 }.map { ($0.key.rawValue, Double($0.cents) / Double(groupSum) * Double(auto)) }
+            : [("bills", Double(auto))]
+        let worst = month.everyday.categories.map { ($0.category, $0.spentCents - $0.budgetCents) }.filter { $0.1 > 50 }.max { $0.1 < $1.1 }
+        let ahead = month.mode == .now && Double(month.everyday.spent) > Double(budgets) * month.pace + max(2500, Double(budgets) * 0.05)
         VStack(alignment: .leading, spacing: 0) {
-            Text(balanced ? "Every dollar has a job" : over ? "Over your income" : month.mode == .past ? "Left over" : "Free, no job yet")
-                .font(.caption.weight(.semibold))
-                .textCase(.uppercase)
-                .tracking(1.6)
-                .foregroundStyle(.secondary)
-            Text(balanced ? "Balanced" : Format.dollars(abs(free)))
-                .font(.system(size: 52, weight: .bold, design: .serif))
-                .monospacedDigit()
-                .foregroundStyle(over ? Theme.danger : Theme.display)
-                .contentTransition(.numericText())
-                .padding(.top, 6)
-            Button(action: openIncome) {
-                HStack(spacing: 3) {
-                    Text("of")
-                    Text("\(Format.dollars(month.income.cents)) \(month.mode == .past ? "that came in" : "coming in")")
-                        .underline(color: Theme.hairline)
-                        .fontWeight(.semibold)
-                        .foregroundStyle(.primary)
-                    Image(systemName: "chevron.right").font(.caption.weight(.semibold))
+            HStack(alignment: .bottom) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(Format.dollars(month.mode == .plan ? budgets : abs(left)))
+                        .font(.system(size: 36, design: .serif))
+                        .monospacedDigit()
+                        .contentTransition(.numericText())
+                    Text(month.mode == .plan ? "budgeted for everyday spending" : left < 0 ? "over your budgets" : month.mode == .past ? "left in your budgets at the end" : "left in your budgets")
+                        .font(.caption).foregroundStyle(AutoColor.soft)
                 }
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-                .contentShape(.rect)
+                Spacer(minLength: 8)
+                VStack(alignment: .trailing, spacing: 4) {
+                    if balanced {
+                        Text("Every dollar\nhas a job").font(.system(size: 20, design: .serif)).multilineTextAlignment(.trailing).foregroundStyle(AutoColor.yours)
+                    } else {
+                        Text(Format.dollars(abs(free))).font(.system(size: 26, design: .serif)).monospacedDigit()
+                            .foregroundStyle(free > 0 ? AutoColor.yours : Self.over)
+                        Text(free > 0 ? (month.mode == .past ? "of pay left over" : "of pay not planned yet") : "more planned than you earn")
+                            .font(.caption).foregroundStyle(AutoColor.soft)
+                    }
+                }
+            }
+            GeometryReader { geo in
+                let W = geo.size.width
+                ZStack(alignment: .leading) {
+                    HStack(spacing: 2) {
+                        ForEach(parts, id: \.0) { key, cents in
+                            Rectangle().fill(AutoColor.of(key)).frame(width: max(0, W * cents / total - 2))
+                        }
+                        if budgets > 0 {
+                            let bw = max(0, W * Double(budgets) / total - 2)
+                            ZStack(alignment: .leading) {
+                                Rectangle().fill(AutoColor.cream.opacity(0.28))
+                                Rectangle().fill(spent > budgets ? Self.over : AutoColor.cream)
+                                    .frame(width: bw * min(1, Double(spent) / Double(max(budgets, 1))))
+                                if month.mode == .now, month.pace > 0, month.pace < 1 {
+                                    Rectangle().fill(AutoColor.yours).frame(width: 2).padding(.vertical, -4).offset(x: bw * month.pace)
+                                }
+                            }
+                            .frame(width: bw)
+                        }
+                        if free > 0 { Hatch(color: AutoColor.yours) }
+                    }
+                    .clipShape(.rect(cornerRadius: 8, style: .continuous))
+                    if free < 0 {
+                        Hatch(color: Self.over).opacity(0.9)
+                            .frame(width: W * (1 - incomeAt))
+                            .clipShape(UnevenRoundedRectangle(bottomTrailingRadius: 8, topTrailingRadius: 8))
+                            .offset(x: W * incomeAt)
+                    }
+                    Rectangle().fill(AutoColor.cream).frame(width: 2).padding(.vertical, -7).offset(x: W * incomeAt - 1)
+                }
+            }
+            .frame(height: 28)
+            .padding(.top, 18)
+            .accessibilityElement()
+            .accessibilityLabel("Pay \(Format.dollars(income)): Autopilot \(Format.dollars(auto)), budgets \(Format.dollars(budgets)) with \(Format.dollars(spent)) spent, \(free >= 0 ? "\(Format.dollars(free)) not planned" : "\(Format.dollars(-free)) over")")
+            Button(action: openIncome) {
+                HStack(spacing: 2) {
+                    Text("pay \(Format.dollars(income))").underline(color: AutoColor.soft.opacity(0.5))
+                    Image(systemName: "arrowtriangle.up.fill").font(.system(size: 7))
+                }
+                .font(.caption2)
+                .foregroundStyle(Self.mid)
+                .frame(maxWidth: .infinity, alignment: incomeAt > 0.7 ? .trailing : .leading)
             }
             .buttonStyle(.plain)
-            .padding(.top, 4)
-            MonthStack(gone: month.goneCents, still: still, free: freePart)
-                .frame(height: 12)
-                .padding(.top, 22)
-            FlowLegend(items: legend(still: still, free: freePart))
-            .padding(.top, 12)
-            if over {
-                Text("\(Format.dollars(-free)) more planned than coming in")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(Theme.danger)
-                    .padding(.top, 6)
+            .padding(.top, 6)
+            HStack(spacing: 14) {
+                swatch(AutoColor.of("home"), "Autopilot \(Format.dollars(auto))")
+                swatch(AutoColor.cream, "Budgets \(Format.dollars(budgets))")
+                if free > 0 && !balanced { swatch(AutoColor.yours, "\(month.mode == .past ? "Left over" : "Not planned") \(Format.dollars(free))") }
+                if free < 0 && !balanced { swatch(Self.over, "Over \(Format.dollars(-free))") }
+            }
+            .font(.caption)
+            .foregroundStyle(Self.mid)
+            .padding(.top, 8)
+            if month.mode != .plan && (month.mode == .now || worst != nil) {
+                Divider().overlay(Self.line).padding(.vertical, 10)
+                Text(noteText(ahead: ahead, worst: worst))
+                    .font(.footnote)
+                    .foregroundStyle(AutoColor.soft)
             }
         }
-        .padding(22)
+        .foregroundStyle(AutoColor.cream)
+        .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background {
-            HeroGlow(tint: over ? Theme.danger : Theme.brand)
-                .clipShape(.rect(cornerRadius: 28, style: .continuous))
+        .background(AutoColor.ink, in: .rect(cornerRadius: 24, style: .continuous))
+    }
+
+    private func noteText(ahead: Bool, worst: (String, Cents)?) -> AttributedString {
+        var out = AttributedString()
+        if month.mode == .now {
+            out += AttributedString("Spending is ")
+            var p = AttributedString(ahead ? "ahead of pace" : "on pace")
+            p.foregroundColor = ahead ? Theme.warn : AutoColor.yours
+            p.inlinePresentationIntent = .stronglyEmphasized
+            out += p
+            out += AttributedString(" (the green tick).")
         }
-        .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).strokeBorder(Theme.hairline.opacity(0.6), lineWidth: 1))
+        if let worst { out += AttributedString(" \(worst.0) is \(Format.dollars(worst.1)) over.") }
+        return out
+    }
+
+    private func swatch(_ c: Color, _ text: String) -> some View {
+        HStack(spacing: 5) {
+            RoundedRectangle(cornerRadius: 2).fill(c).frame(width: 8, height: 8)
+            Text(text).lineLimit(1)
+        }
     }
 }
 
@@ -458,16 +538,17 @@ private struct CategoryRow: View {
     let share: String
     let tone: Color
     let editing: Bool
+    var pace: Double? = nil
     let tap: () -> Void
 
     var body: some View {
         Button(action: tap) {
             HStack(spacing: 12) {
-                Glyph(style: CategoryStyle.of(category.category) ?? CategoryStyle.other, size: 30)
+                Glyph(style: CategoryStyle.of(category.category) ?? CategoryStyle.other, size: 34)
                 VStack(alignment: .leading, spacing: 7) {
                     HStack(alignment: .firstTextBaseline) {
                         Text(category.category)
-                            .font(.subheadline)
+                            .font(.subheadline.weight(.semibold))
                             .foregroundStyle(.primary)
                             .lineLimit(1)
                         Text(share)
@@ -475,16 +556,19 @@ private struct CategoryRow: View {
                             .monospacedDigit()
                             .foregroundStyle(.tertiary)
                         Spacer(minLength: 8)
-                        if !editing {
-                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                Text(Format.dollars(abs(category.freeCents))).font(.subheadline.weight(.semibold))
-                                Text(category.freeCents < -50 ? "over" : "free").font(.caption.weight(.medium))
-                            }
-                            .monospacedDigit()
-                            .foregroundStyle(tone)
-                        }
                     }
-                    TriBar(spent: category.spentCents, planned: category.plannedCents, budget: category.budgetCents, tint: tone, height: 4)
+                    TriBar(spent: category.spentCents, planned: category.plannedCents, budget: category.budgetCents,
+                           tint: category.freeCents < -50 ? Theme.danger : (CategoryStyle.of(category.category) ?? CategoryStyle.other).tint, pace: pace, height: 5)
+                }
+                if !editing {
+                    VStack(alignment: .trailing, spacing: 1) {
+                        Text("\(Format.dollars(abs(category.freeCents))) \(category.freeCents < -50 ? "over" : "left")")
+                            .font(.subheadline.weight(.bold))
+                            .foregroundStyle(category.freeCents < -50 ? Theme.danger : tone == Theme.warn ? Theme.warn : Color.primary)
+                        Text("of \(Format.dollars(category.budgetCents))").font(.caption).foregroundStyle(.secondary)
+                    }
+                    .monospacedDigit()
+                    .frame(minWidth: 80, alignment: .trailing)
                 }
                 if editing {
                     Text(Format.dollars(category.budgetCents))
