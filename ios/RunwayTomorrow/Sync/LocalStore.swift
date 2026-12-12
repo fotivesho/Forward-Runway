@@ -268,6 +268,12 @@ enum LocalStore {
             return String(k.dropFirst("rules_apart:".count))
         }
         UserDefaults.standard.set(apart.sorted(), forKey: CloudSync.rulesApartKey)
+        // Autopilot's "Needs a look" answers ("look_done:<kind>:<ruleId>:<date>").
+        let looked = rows(SyncTables.corrections).values.compactMap { row -> String? in
+            guard row["kind"]?.string == "preference", let k = row["match_key"]?.string, k.hasPrefix("look_done:") else { return nil }
+            return String(k.dropFirst("look_done:".count))
+        }
+        UserDefaults.standard.set(looked.sorted(), forKey: CloudSync.lookDoneKey)
         // Merchant names smart help matched as the same company ("merchant_alias:<name>" → { as }).
         let aliases = Series.aliases(from: rows(SyncTables.corrections).values
             .filter { $0["kind"]?.string == "preference" }

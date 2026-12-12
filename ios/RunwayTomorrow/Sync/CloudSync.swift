@@ -41,6 +41,7 @@ final class CloudSync {
     nonisolated static let categoriesKey = "cloud.categoryPrefs"
     nonisolated static let monthBudgetsKey = "cloud.monthBudgets"
     nonisolated static let rulesApartKey = "cloud.rulesApart"
+    nonisolated static let lookDoneKey = "cloud.lookDone"
     nonisolated static let aliasesKey = "cloud.merchantAliases"
     nonisolated static let everydayPayKey = "cloud.everydayPay"
 
@@ -323,6 +324,11 @@ final class CloudSync {
     /// Repeating items you said on the website are different, not the same bill set up twice.
     nonisolated static func rulesApart() -> Set<String> {
         Set(UserDefaults.standard.stringArray(forKey: rulesApartKey) ?? [])
+    }
+
+    /// Autopilot's "Needs a look" answers given on the website ("<kind>:<ruleId>:<date>").
+    nonisolated static func lookDone() -> Set<String> {
+        Set(UserDefaults.standard.stringArray(forKey: lookDoneKey) ?? [])
     }
 
     /// Merchant names smart help matched as the same company, as the website uses them.
