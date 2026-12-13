@@ -397,7 +397,7 @@ enum RuleFrequencyText {
 enum AutoRoute: Hashable { case group(String), look, flow, all }
 
 /// One colour per group, the same in the hero bar, the flow and the rows.
-enum AutoColor {
+nonisolated enum AutoColor {
     static let ink = Color(light: 0x12271A, dark: 0x12271A)
     static let panel = Color(light: 0x1D3A28, dark: 0x1D3A28)
     static let cream = Color(light: 0xF6F1E4, dark: 0xF6F1E4)

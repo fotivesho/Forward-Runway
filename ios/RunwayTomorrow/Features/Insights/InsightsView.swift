@@ -1042,9 +1042,12 @@ private struct RunwayCard: View {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Your runway").font(.title3.weight(.bold)).foregroundStyle(Theme.display)
-                    (Text(runway.months.formatted(.number.precision(.fractionLength(0...1)))).font(.system(size: 32, design: .serif))
-                        + Text(" months").font(.system(size: 18, design: .serif)))
-                        .foregroundStyle(Theme.display)
+                    HStack(alignment: .firstTextBaseline, spacing: 4) {
+                        Text(runway.months.formatted(.number.precision(.fractionLength(0...1)))).font(.system(size: 32, design: .serif))
+                        Text("months").font(.system(size: 18, design: .serif))
+                    }
+                    .foregroundStyle(Theme.display)
+                    .accessibilityElement(children: .combine)
                 }
                 Spacer()
                 Image(systemName: "checkmark.shield").font(.title3).foregroundStyle(Theme.brand)
@@ -1105,7 +1108,7 @@ private struct PatternsCard: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Label("Ideas, if you like", systemImage: "lightbulb").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
                     ForEach(Array(read.suggestions.enumerated()), id: \.offset) { _, x in
-                        (Text("\(x.title). ").fontWeight(.semibold).foregroundStyle(Theme.display) + Text(x.detail).foregroundStyle(.secondary))
+                        Text("\(Text("\(x.title).").fontWeight(.semibold).foregroundStyle(Theme.display)) \(Text(x.detail).foregroundStyle(.secondary))")
                             .font(.footnote).fixedSize(horizontal: false, vertical: true)
                     }
                 }
