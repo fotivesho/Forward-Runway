@@ -657,7 +657,8 @@ function TriBar({ spent, planned, budget, color, pace }: { spent: number; planne
     <span className="relative mt-2 flex h-1.5 gap-[2px] rounded-full bg-surface-2" aria-hidden>
       {spent > 0 && <span className="rounded-full" style={{ width: `${(spent / scale) * 100}%`, minWidth: 4, backgroundColor: color }} />}
       {planned > 0 && <span className="planned-fill rounded-full" style={{ width: `${(planned / scale) * 100}%`, minWidth: 4, ["--c" as string]: color }} />}
-      {pace != null && pace > 0 && pace < 1 && <span className="absolute -top-[3px] h-3 w-0.5 rounded-full bg-ink/50" style={{ left: `${pace * (budget / scale) * 100}%` }} />}
+      {/* Where you'd be at an even pace today. Only while the bar is to budget scale (not once you're over). */}
+      {pace != null && pace > 0 && pace < 1 && scale === Math.max(budget, 1) && <span className="absolute -top-[3px] h-3 w-0.5 rounded-full bg-ink/50" style={{ left: `${pace * 100}%` }} />}
     </span>
   );
 }
@@ -782,6 +783,11 @@ export function BudgetList({ fixed, rows, pace, mode, monthKey, monthName, histo
             ) : undefined} />
           {open.everyday && (
             <div className="border-t border-line/60 py-1">
+              {mode === "now" && pace != null && pace > 0 && pace < 1 && (
+                <p className="flex items-center gap-1.5 px-4 pb-1 pt-2 text-[11.5px] text-faint">
+                  <span aria-hidden className="h-3 w-0.5 rounded-full bg-ink/50" /> Where an even pace would have you today. Fill past it and you&rsquo;re spending ahead.
+                </p>
+              )}
               {rows.map((r) => {
                 const p = r.planned.reduce((t, x) => t + x.cents, 0);
                 const { free, isOver, tone } = statusOf(r, mode, pace);

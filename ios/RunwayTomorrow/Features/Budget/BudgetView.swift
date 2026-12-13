@@ -457,10 +457,11 @@ struct TriBar: View {
                     if spent > 0 { Capsule().fill(tint).frame(width: max(4, w * CGFloat(spent) / scale)) }
                     if planned > 0 { StripedCapsule(tint: tint).frame(width: max(4, w * CGFloat(planned) / scale)) }
                 }
-                if let pace, pace > 0, pace < 1 {
+                // Where an even pace would have you today; only while the bar is to budget scale (not once over).
+                if let pace, pace > 0, pace < 1, spent + planned <= budget {
                     Capsule().fill(Color.primary.opacity(0.45))
                         .frame(width: 2, height: height + 6)
-                        .offset(x: w * CGFloat(pace) * CGFloat(budget) / scale - 1)
+                        .offset(x: w * CGFloat(pace) - 1)
                 }
             }
         }

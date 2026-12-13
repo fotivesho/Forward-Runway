@@ -1,3 +1,4 @@
+import Charts
 import SwiftData
 import SwiftUI
 import RunwayKit
@@ -497,66 +498,103 @@ private struct ActivityHeroView: View {
     private static let hero = Color(red: 0.07, green: 0.153, blue: 0.102)
     private static let cream = Color(red: 0.965, green: 0.945, blue: 0.894)
     private static let soft = Color(red: 0.706, green: 0.737, blue: 0.667)
+    private static let mid = Color(red: 0.851, green: 0.863, blue: 0.812)
     private static let mint = Color(red: 0.498, green: 0.827, blue: 0.604)
-    private static let bar = Color(red: 0.302, green: 0.478, blue: 0.357)
+    private static let grid = Color(red: 0.169, green: 0.290, blue: 0.212)
     private static let over = Color(red: 1, green: 0.541, blue: 0.478)
 
+    private struct Point: Identifiable { let day: Int; let cents: Cents; var id: Int { day } }
+
+    /// The website's ActivityHero: this month adding up (solid) against a usual month (dashed, to month end).
     var body: some View {
         let month = today.date().formatted(.dateTime.month(.wide))
-        let maxC = max(1, Double(m.usualDayCents) * 1.15, Double(m.days.max() ?? 0))
+        let monthDays = Day.daysInMonth(year: today.year, month: today.month)
         let n = m.days.count
+        let points = m.days.enumerated().reduce(into: [Point(day: 0, cents: 0)]) { out, e in out.append(Point(day: e.offset + 1, cents: (out.last?.cents ?? 0) + e.element)) }
+        let running = points.last?.cents ?? 0
+        let usualMonth = m.usualDayCents * Cents(monthDays)
+        let big = m.days.indices.max { m.days[$0] < m.days[$1] } ?? 0
+        let bigC = m.days.isEmpty ? 0 : m.days[big]
+        let showBig = bigC > 0 && bigC > m.usualDayCents * 3
+        let ahead = m.usualDayCents > 0 && m.vsUsualCents < 0
         VStack(alignment: .leading, spacing: 4) {
             HStack(alignment: .firstTextBaseline) {
                 Text("Spent in \(month) so far").font(.footnote).foregroundStyle(Self.soft)
                 Spacer()
                 if m.usualDayCents > 0 {
-                    Text("\(Format.dollars(abs(m.vsUsualCents))) \(m.vsUsualCents >= 0 ? "under" : "over") usual")
+                    Text("\(Format.dollars(abs(m.vsUsualCents))) \(ahead ? "ahead of" : "under") usual")
                         .font(.footnote.weight(.bold))
-                        .foregroundStyle(m.vsUsualCents >= 0 ? Self.mint : Self.over)
+                        .foregroundStyle(ahead ? Self.over : Self.mint)
                 }
             }
-            HStack(alignment: .lastTextBaseline) {
-                Text(Format.dollars(m.spentCents)).font(.system(size: 34, design: .serif)).foregroundStyle(Self.cream)
-                Spacer()
+            Text(Format.dollars(m.spentCents)).font(.system(size: 34, design: .serif)).foregroundStyle(Self.cream)
+            Chart {
+                if m.usualDayCents > 0 {
+                    LineMark(x: .value("Day", 0), y: .value("Usual", 0), series: .value("Line", "usual"))
+                        .foregroundStyle(Self.soft)
+                        .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
+                    LineMark(x: .value("Day", monthDays), y: .value("Usual", Double(usualMonth) / 100), series: .value("Line", "usual"))
+                        .foregroundStyle(Self.soft)
+                        .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
+                        .annotation(position: .top, alignment: .trailing) {
+                            Text("usual month \(Format.dollars(usualMonth))").font(.system(size: 10.5)).foregroundStyle(Self.soft)
+                        }
+                }
+                ForEach(points) { p in
+                    AreaMark(x: .value("Day", p.day), y: .value("Spent", Double(p.cents) / 100))
+                        .foregroundStyle(Self.mint.opacity(0.14))
+                    LineMark(x: .value("Day", p.day), y: .value("Spent", Double(p.cents) / 100), series: .value("Line", "spent"))
+                        .foregroundStyle(Self.mint)
+                        .lineStyle(StrokeStyle(lineWidth: 2.5, lineCap: .round, lineJoin: .round))
+                }
+                RuleMark(x: .value("Today", n)).foregroundStyle(Self.soft.opacity(0.35))
+                PointMark(x: .value("Day", n), y: .value("Spent", Double(running) / 100))
+                    .foregroundStyle(Self.mint)
+                    .symbolSize(60)
+                if showBig {
+                    PointMark(x: .value("Day", big + 1), y: .value("Spent", Double(points[big + 1].cents) / 100))
+                        .opacity(0)
+                        .annotation(position: .top, spacing: 4) {
+                            Text("\(month.prefix(3)) \(big + 1) · \(Format.dollars(bigC))")
+                                .font(.system(size: 10.5, weight: .semibold))
+                                .foregroundStyle(Self.mid)
+                                .padding(.horizontal, 6).padding(.vertical, 2)
+                                .background(Color(red: 0.114, green: 0.227, blue: 0.157), in: .rect(cornerRadius: 6))
+                        }
+                }
+            }
+            .chartXScale(domain: 0...monthDays)
+            .chartYScale(domain: 0...(Double(max(1, usualMonth, running)) / 100 * 1.12))
+            .chartXAxis {
+                AxisMarks(values: [1, n, monthDays].filter { $0 == 1 || $0 == monthDays || ($0 > 3 && $0 < monthDays - 3) }) { v in
+                    AxisValueLabel {
+                        if let d = v.as(Int.self) {
+                            Text(d == n && d != monthDays && d != 1 ? "today" : "\(d)").font(.system(size: 10.5, weight: d == n ? .semibold : .regular))
+                                .foregroundStyle(d == n ? Self.mid : Self.soft)
+                        }
+                    }
+                }
+            }
+            .chartYAxis {
+                AxisMarks(values: .automatic(desiredCount: 3)) { _ in AxisGridLine().foregroundStyle(Self.grid) }
+            }
+            .frame(height: 130)
+            .padding(.top, 10)
+            .accessibilityElement()
+            .accessibilityLabel("Spending adds up to \(Format.dollars(m.spentCents)) by day \(n)" + (m.usualDayCents > 0 ? ", against about \(Format.dollars(m.usualDayCents * Cents(n))) in a usual month by now." : "."))
+            HStack(spacing: 14) {
+                HStack(spacing: 5) { Capsule().fill(Self.mint).frame(width: 14, height: 2.5); Text("this month, adding up") }
                 if m.usualDayCents > 0 {
                     HStack(spacing: 5) {
                         Rectangle().fill(.clear).frame(width: 14, height: 1.5)
                             .overlay(Line().stroke(Self.soft, style: StrokeStyle(lineWidth: 1.5, dash: [3, 2])))
-                        Text("usual day \(Format.dollars(m.usualDayCents))")
-                    }
-                    .font(.caption2).foregroundStyle(Self.soft)
-                }
-            }
-            GeometryReader { geo in
-                let h = geo.size.height
-                ZStack(alignment: .bottomLeading) {
-                    HStack(alignment: .bottom, spacing: 3) {
-                        ForEach(Array(m.days.enumerated()), id: \.offset) { i, c in
-                            UnevenRoundedRectangle(topLeadingRadius: 3, topTrailingRadius: 3)
-                                .fill(i == n - 1 ? Self.mint : c > 0 ? Self.bar : Self.bar.opacity(0.35))
-                                .frame(height: c > 0 ? max(3, h * Double(c) / maxC) : 1.5)
-                        }
-                    }
-                    if m.usualDayCents > 0 {
-                        Line().stroke(Self.soft.opacity(0.75), style: StrokeStyle(lineWidth: 1.5, dash: [3, 2]))
-                            .frame(height: 1.5)
-                            .offset(y: -h * Double(m.usualDayCents) / maxC)
+                        Text("usual, \(Format.dollars(m.usualDayCents)) a day")
                     }
                 }
             }
-            .frame(height: 60)
-            .padding(.top, 8)
-            .accessibilityElement()
-            .accessibilityLabel("Spending each day this month. Today \(Format.dollars(m.days.last ?? 0)).")
-            HStack(spacing: 3) {
-                ForEach(0..<n, id: \.self) { i in
-                    Text(i == n - 1 ? today.date().formatted(.dateTime.weekday(.abbreviated)) : (i == 0 || (i + 1) % 5 == 0) ? "\(i + 1)" : "")
-                        .font(.system(size: 10.5))
-                        .foregroundStyle(Self.soft)
-                        .fixedSize()
-                        .frame(maxWidth: .infinity)
-                }
-            }
+            .font(.caption2)
+            .foregroundStyle(Self.soft)
+            .padding(.top, 4)
             .accessibilityHidden(true)
         }
         .padding(.horizontal, 16)
