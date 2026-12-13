@@ -16,7 +16,7 @@ import { PatternsView } from "@/components/patterns-view";
 import { lifeSummary } from "@/lib/view/life";
 import { exploreData } from "@/lib/view/explore";
 import { aiState, savedAnswer, savedMonthStory } from "@/lib/ai/state";
-import { AskMoney, CategoryFixReview, OneOffReview, SmartInsightsLoader, SmartInvite, SmartMonth, SmartNoteLoader, SmartTrends } from "@/components/smart-help";
+import { CategoryFixReview, OneOffReview, SmartInsightsLoader, SmartInvite, SmartMonth, SmartNoteLoader, SmartTrends } from "@/components/smart-help";
 import { applyBudgetNotes, budgetInputs, budgetNotesKey } from "@/lib/ai/notes";
 import { applySmartInsights, insightsCacheKey } from "@/lib/ai/insights";
 import type { SavedBudgetNotes, SavedInsights, SavedTrends } from "@/app/app/ai-actions";
@@ -121,7 +121,6 @@ export async function TrendsPage({ snapshot, today, demo = false }: ViewProps) {
               </div>
             )}
             {trends && (trends.observations.length > 0 || trends.suggestions.length > 0) && <SmartTrends read={trends} patterns />}
-            {ai.on && <AskMoney starters={["What kind of spender am I?", "Why do my weekends cost more?", "What's one easy thing I could change?"]} />}
             {ai.on ? <SmartMonth initial={story} /> : ai.configured ? <SmartInvite base="/app" /> : null}
             <NoticedView items={shown} base={demo ? "/demo" : "/app"} smart={ai.on} />
             {ai.on && !smartSaved && found.length > 0 && <SmartInsightsLoader />}

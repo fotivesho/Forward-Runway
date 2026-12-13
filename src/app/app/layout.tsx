@@ -17,6 +17,7 @@ import { SmartProvider } from "@/components/smart-ctx";
 import { aiState } from "@/lib/ai/state";
 import { AliasProvider } from "@/components/aliases";
 import { aliasesFrom } from "@/lib/view/series";
+import { AskFab } from "@/components/ask-fab";
 
 const iconBtn = "flex h-8 w-8 items-center justify-center rounded-full text-muted transition hover:bg-surface-2 hover:text-ink";
 
@@ -57,6 +58,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           <ScrollTitle />
           <AutoSync />
           <main id="main"><ScreenFade>{children}</ScreenFade></main>
+          <AskFab />
         </div>
       </div>
      </CategoryStylesProvider>

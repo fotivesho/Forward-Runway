@@ -21,6 +21,7 @@ import type { Snapshot } from "@/lib/data/snapshot";
 import { budgetFacts, budgetInputs, budgetNotesKey, guardFacts, guardNoteKey, todayFacts, todayNoteKey, weekFacts, weekNoteKey, type BudgetNotes } from "@/lib/ai/notes";
 import { checkFixes, merchantsToCheck, type CategoryFix } from "@/lib/ai/categories";
 import { checkGroups, merchantNames } from "@/lib/ai/merchants";
+import { askRequest, type AskContext } from "@/lib/ai/ask";
 import { TRENDS_SYSTEM, trendFacts, trendsKey, type TrendsRead } from "@/lib/ai/trends";
 import { checkMatches, matchCandidates, matchFacts, openMatches, type PlanMatch } from "@/lib/ai/match";
 
@@ -106,17 +107,12 @@ export async function explainMonth(fresh = false): Promise<AiOk<MonthStory> | Ai
 export type Answer = { answer: string; followUps: string[] };
 
 /** "Ask your money": a question about their own spending, answered from their numbers. */
-export async function askMoney(question: string): Promise<AiOk<Answer> | AiFail> {
-  const q = String(question).trim().slice(0, 300);
-  if (q.length < 3) return { ok: false, reason: "failed", message: "Ask a question about your money." };
+export async function askMoney(question: string, context?: AskContext): Promise<AiOk<Answer> | AiFail> {
+  if (String(question).trim().length < 3) return { ok: false, reason: "failed", message: "Ask a question about your money." };
   const r = await ready("ask");
   if (isFail(r)) return r;
-  const out = await askFor(S.answer, {
-    system: `${houseRules(r.snapshot)}\nAnswer questions about the person's own money from the facts. When adding up a few transactions is needed, list them so they can check. For "can I afford" questions, point them to the app's "Can I afford it?" check, which runs the full forecast. For "how much will this cost" questions, lead with your ballpark (a range and a likely total), then compare it with what they've planned for it, if anything.`,
-    prompt: `${moneyFacts(r.snapshot, r.today)}\n\nQuestion: ${q}`,
-    maxTokens: 4_000,
-    effort: "medium",
-  });
+  const a = askRequest(r.snapshot, r.today, question, context);
+  const out = await askFor(S.answer, { system: a.system, prompt: a.prompt, maxTokens: 4_000, effort: "medium" });
   if (!out) return fail("failed");
   return { ok: true, data: { answer: out.answer, followUps: out.followUps.slice(0, 2) } };
 }

@@ -15,7 +15,6 @@ const HEAT = ["#1d3a28", "#28513a", "#3a7150", "#559a6c", "#7fd39a"];
 
 const ask = (question: string) => {
   window.dispatchEvent(new CustomEvent("runway:ask", { detail: question }));
-  document.getElementById("ask")?.scrollIntoView({ behavior: "smooth", block: "start" });
 };
 
 /** Without smart help: a plain line from the traits and your top category. */
