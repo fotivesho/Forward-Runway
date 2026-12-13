@@ -158,6 +158,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
           )}
           <ComingUpList m={m} today={today} plans={costly} accounts={accounts} />
         </Card>
+        <CardGuards snapshot={snapshot} today={today} base={base} place="bottom" note={guardNote && !m.lean && !allowance.shortfallDate ? guardNote : null} />
       </div>
     </div>
     </PlanProvider>

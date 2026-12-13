@@ -16,8 +16,16 @@ const STRIPES = (c: string) => `repeating-linear-gradient(135deg, ${c} 0 4px, co
  * bill stays within what you can pay when it's due. One bar per card: on it so far, still
  * coming at your usual pace (and plans), against the most you can pay.
  */
-export function CardGuards({ snapshot, today, note = null }: { snapshot: Snapshot; today: ISODate; base?: string; /** Smart help's "why", when a card is tight or over. */ note?: string | null }) {
+/** Over what you can pay, or within 5% of it: worth showing up top, opened. */
+const needsLook = (g: { gapCents: number; maxCents: number }) => g.gapCents < 0 || g.gapCents < g.maxCents * 0.05;
+
+/**
+ * Card bills on Today: one line each (tap to open). Up top, opened, only when one needs a look;
+ * otherwise lower down. place says which spot this one is.
+ */
+export function CardGuards({ snapshot, today, note = null, place = "top" }: { snapshot: Snapshot; today: ISODate; base?: string; /** Smart help's "why", when a card is tight or over. */ note?: string | null; place?: "top" | "bottom" }) {
   const [open, setOpen] = useState<string | null>(null);
+  const [shown, setShown] = useState<Set<string> | null>(null);
   const guards = useMemo(
     () =>
       snapshot.accounts
@@ -27,11 +35,18 @@ export function CardGuards({ snapshot, today, note = null }: { snapshot: Snapsho
         .slice(0, 2),
     [snapshot, today],
   );
-  if (guards.length === 0) return null;
+  const anyLook = guards.some((x) => needsLook(x.g));
+  if (guards.length === 0 || (place === "top") !== anyLook) return null;
+  const isShown = (id: string) => (shown ?? new Set(guards.filter((x) => needsLook(x.g)).map((x) => x.card.id))).has(id);
+  const toggle = (id: string) => {
+    const s = new Set(shown ?? guards.filter((x) => needsLook(x.g)).map((x) => x.card.id));
+    if (s.has(id)) s.delete(id); else s.add(id);
+    setShown(s);
+  };
   return (
     <section aria-labelledby="card-guard-title" className="card p-4 sm:p-5">
       <div className="flex items-center justify-between gap-2">
-        <h2 id="card-guard-title" className="text-sm font-bold text-muted">Next card bill</h2>
+        <h2 id="card-guard-title" className="text-sm font-bold text-muted">{guards.length === 1 ? "Next card bill" : "Next card bills"}</h2>
       </div>
       {note && <PlainWords text={note} className="mt-2" />}
       <ul className="mt-1 divide-y divide-line">
@@ -41,19 +56,24 @@ export function CardGuards({ snapshot, today, note = null }: { snapshot: Snapsho
           const tone = !fits ? "var(--color-danger)" : tight ? "var(--color-warn)" : "var(--color-brand)";
           const scale = Math.max(g.billCents, g.maxCents, 1) * 1.04;
           const pct = (c: number) => `${(Math.max(0, c) / scale) * 100}%`;
+          const full = isShown(card.id);
           return (
-            <li key={card.id} className="py-3.5 first:pt-3 last:pb-0">
-              <div className="flex items-center gap-3">
+            <li key={card.id} className="py-3 first:pt-2 last:pb-0">
+              <button type="button" aria-expanded={full} onClick={() => toggle(card.id)} className="flex w-full items-center gap-3 text-left">
                 <Glyph name="card" size="md" />
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-[15px] font-semibold text-ink">{card.name}</p>
-                  <p className="text-xs text-faint">
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[15px] font-semibold text-ink">{card.name}</span>
+                  <span className="block text-xs text-faint">
                     Due {formatShort(g.due)}
-                    {g.closes ? ` · what you buy until ${formatShort(g.closes)} goes on it` : ""}
-                  </p>
-                </div>
+                    {!full && <> · ~<Money cents={g.billCents} whole /></>}
+                  </span>
+                </span>
                 <StatusPill tone={!fits ? "bad" : tight ? "warn" : "good"}>{!fits ? "Over" : tight ? "Tight" : "On track"}</StatusPill>
-              </div>
+                <ChevronDown size={15} className={`shrink-0 text-faint transition ${full ? "rotate-180" : ""}`} aria-hidden />
+              </button>
+              {full && (
+              <div className="fade-up">
+              {g.closes && <p className="mt-2 text-xs text-faint">What you buy until {formatShort(g.closes)} goes on this bill.</p>}
 
               <p className="mt-3 flex items-baseline gap-1.5">
                 <span className="font-num text-[28px] leading-none text-display">~<Money cents={g.billCents} whole /></span>
@@ -97,6 +117,8 @@ export function CardGuards({ snapshot, today, note = null }: { snapshot: Snapsho
                   <Sums title={`The bill on ${formatShort(g.due)}`} lines={g.billLines} total={{ label: "Expected bill", cents: g.billCents }} />
                   <Sums title={`Most you can pay on ${formatShort(g.due)}`} lines={g.maxLines} total={{ label: "Most you can pay", cents: g.maxCents }} />
                 </div>
+              )}
+              </div>
               )}
             </li>
           );

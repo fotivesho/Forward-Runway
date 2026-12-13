@@ -639,13 +639,10 @@ struct CardGuardCard: View {
                 HStack(spacing: 12) {
                     Glyph(style: CategoryStyle.card, size: 34)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(it.name).font(.subheadline.weight(.semibold)).foregroundStyle(.primary).lineLimit(1)
-                        Text("Due \(g.due.short)").font(.caption).foregroundStyle(.secondary)
+                        Text(it.name).font(.subheadline.weight(.semibold)).foregroundStyle(.primary).lineLimit(1).minimumScaleFactor(0.85)
+                        Text("Due \(g.due.short)" + (full ? "" : " · ~" + Format.dollars(g.billCents))).font(.caption).monospacedDigit().foregroundStyle(.secondary)
                     }
                     Spacer(minLength: 6)
-                    if !full {
-                        Text("~" + Format.dollars(g.billCents)).font(.subheadline.weight(.bold)).monospacedDigit().foregroundStyle(.primary)
-                    }
                     Image(systemName: !fits ? "exclamationmark.triangle.fill" : tight ? "minus.circle.fill" : "checkmark.circle.fill")
                         .font(.subheadline)
                         .foregroundStyle(tone)
