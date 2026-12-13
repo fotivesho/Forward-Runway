@@ -178,6 +178,26 @@ nonisolated enum CloudAPI {
         return try JSONDecoder().decode(SmartRead.Answer.self, from: data)
     }
 
+    /// Ask about your money through the website (/api/mobile/ask): the same facts and limits as the site.
+    static func ask(site: String, _ s: CloudSession, question: String, screen: String, before: (q: String, a: String)?) async throws -> AskReply {
+        guard let url = URL(string: site.trimmingCharacters(in: .whitespacesAndNewlines).trimmingCharacters(in: CharacterSet(charactersIn: "/")) + "/api/mobile/ask") else {
+            throw CloudError.server("That website address doesn't look right.")
+        }
+        var req = URLRequest(url: url)
+        req.httpMethod = "POST"
+        req.setValue("Bearer \(s.accessToken)", forHTTPHeaderField: "Authorization")
+        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        req.timeoutInterval = 70
+        var body: [String: Any] = ["question": question, "screen": screen]
+        if let before { body["before"] = ["q": before.q, "a": before.a] }
+        req.httpBody = try JSONSerialization.data(withJSONObject: body)
+        let (data, response) = try await fetch(req)
+        let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+        if status == 401 { throw CloudError.signedOut }
+        guard status == 200 else { throw CloudError.server("The website couldn't answer (error \(status)).") }
+        return try JSONDecoder().decode(AskReply.self, from: data)
+    }
+
     private static func request(_ c: CloudConfig, _ s: CloudSession, path: String) -> URLRequest {
         var req = URLRequest(url: URL(string: "\(c.supabaseUrl)/rest/v1/\(path)")!)
         req.setValue(c.anonKey, forHTTPHeaderField: "apikey")
@@ -246,4 +266,12 @@ nonisolated struct SmartRead: Decodable, Sendable, Hashable {
     let move: String?
     let observations: [Observation]
     let suggestions: [Idea]
+}
+
+/// The website's answer to a question (src/app/api/mobile/ask).
+nonisolated struct AskReply: Decodable, Sendable {
+    let ok: Bool
+    let answer: String?
+    let followUps: [String]?
+    let message: String?
 }

@@ -57,6 +57,8 @@ struct RootView: View {
     @State private var seeded = false
     /// The open tab, kept so a screen can send you to another (e.g. "See your bills").
     @AppStorage("rt.tab") private var tab = "today"
+    @AppStorage("rt.moneyPart") private var moneyPart = "budget"
+    @State private var asking = false
 
     var body: some View {
         TabView(selection: $tab) {
@@ -74,6 +76,26 @@ struct RootView: View {
             }
         }
         .tint(Theme.brand)
+        .tabViewBottomAccessory {
+            Button { asking = true } label: {
+                HStack(spacing: 8) {
+                    Image(systemName: "sparkles").foregroundStyle(Theme.brand)
+                    Text("Ask about your money").foregroundStyle(.primary)
+                    Spacer()
+                    Text(AskSheet.screen(tab: tab, part: moneyPart)).font(.caption).foregroundStyle(.secondary)
+                }
+                .font(.subheadline.weight(.semibold))
+                .padding(.horizontal, 16)
+                .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Ask about your money")
+        }
+        .sheet(isPresented: $asking) {
+            AskSheet(screen: AskSheet.screen(tab: tab, part: moneyPart))
+                .presentationDetents([.medium, .large])
+                .presentationDragIndicator(.visible)
+        }
         .task {
             guard !seeded else { return }
             SampleSeeder.upgradeOldSample(context)
@@ -118,4 +140,170 @@ enum PreviewStore {
         SampleSeeder.seed(container.mainContext, input: SampleHousehold.input(today: .today()))
         return container
     }()
+}
+
+/// Ask about your money, from any tab: questions that fit the screen you're on, answered by the website
+/// from your own numbers (the website's AskFab). Nothing in your budget changes.
+struct AskSheet: View {
+    let screen: String
+    @Environment(\.dismiss) private var dismiss
+    @State private var turns: [Turn] = []
+    @State private var text = ""
+    @State private var busy = false
+    @FocusState private var typing: Bool
+
+    struct Turn: Identifiable {
+        let id = UUID()
+        let q: String
+        var a: String?
+        var error: String?
+        var followUps: [String] = []
+    }
+
+    /// The screen's name, as the website names it.
+    static func screen(tab: String, part: String) -> String {
+        switch tab {
+        case "money":
+            switch part {
+            case "bills": "Autopilot"
+            case "activity": "Activity"
+            case "insights": "Insights"
+            default: "Budget"
+            }
+        case "plan": "Plan"
+        case "accounts": "Accounts"
+        default: "Today"
+        }
+    }
+
+    private var chips: [String] {
+        if let last = turns.last { return last.followUps }
+        switch screen {
+        case "Autopilot": return ["What are all my subscriptions?", "Which bills went up lately?", "How much goes out on autopilot each month?"]
+        case "Activity": return ["What did I spend most on this week?", "Any charges that look unusual?", "How much do I spend on coffee?"]
+        case "Insights": return ["What kind of spender am I?", "Why do my weekends cost more?", "What's one easy thing I could change?"]
+        case "Budget": return ["Which budget am I furthest over?", "How does this month compare to usual?", "Where is most of my money going?"]
+        case "Plan": return ["What's my biggest cost coming up?", "When is my tightest week?", "How much have I set aside for plans?"]
+        case "Accounts": return ["How is my net worth changing?", "Which card should I pay down first?", "How long would my savings last?"]
+        default: return ["Why is today's limit this number?", "What's coming up this week?", "Am I on track this month?"]
+        }
+    }
+
+    var body: some View {
+        NavigationStack {
+            ScrollViewReader { proxy in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 14) {
+                        if turns.isEmpty {
+                            Text("Ask anything, or start with one of these.").font(.subheadline).foregroundStyle(.secondary)
+                        }
+                        ForEach(turns) { t in
+                            VStack(alignment: .leading, spacing: 8) {
+                                Text(t.q)
+                                    .font(.subheadline)
+                                    .foregroundStyle(Theme.onBrand)
+                                    .padding(.horizontal, 12).padding(.vertical, 8)
+                                    .background(Theme.brand, in: .rect(cornerRadius: 16, style: .continuous))
+                                    .frame(maxWidth: .infinity, alignment: .trailing)
+                                if let a = t.a {
+                                    Text(a)
+                                        .font(.subheadline)
+                                        .padding(.horizontal, 12).padding(.vertical, 8)
+                                        .background(Theme.surface, in: .rect(cornerRadius: 16, style: .continuous))
+                                        .textSelection(.enabled)
+                                } else if let e = t.error {
+                                    Text(e).font(.footnote).foregroundStyle(.secondary)
+                                } else {
+                                    HStack(spacing: 8) { ProgressView(); Text("Thinking").font(.footnote).foregroundStyle(.secondary) }
+                                }
+                            }
+                            .id(t.id)
+                        }
+                        if !chips.isEmpty, !busy {
+                            ChipColumn(chips: chips) { ask($0) }
+                        }
+                        Text("Just answers and ideas. Nothing in your budget changes unless you change it.")
+                            .font(.caption2).foregroundStyle(.tertiary)
+                    }
+                    .padding(20)
+                }
+                .onChange(of: turns.count) { _, _ in
+                    if let id = turns.last?.id { withAnimation(.smooth) { proxy.scrollTo(id, anchor: .top) } }
+                }
+            }
+            .background(Theme.background.ignoresSafeArea())
+            .safeAreaInset(edge: .bottom) {
+                HStack(spacing: 10) {
+                    TextField("Ask anything about your money", text: $text, axis: .vertical)
+                        .lineLimit(1...4)
+                        .focused($typing)
+                        .submitLabel(.send)
+                        .onSubmit { ask(text) }
+                        .padding(.horizontal, 14).padding(.vertical, 10)
+                        .glassEffect(.regular, in: .capsule)
+                    Button { ask(text) } label: {
+                        Image(systemName: "arrow.up").font(.body.weight(.bold)).frame(width: 40, height: 40)
+                    }
+                    .buttonStyle(.glassProminent)
+                    .buttonBorderShape(.circle)
+                    .tint(Theme.brand)
+                    .disabled(busy || text.trimmingCharacters(in: .whitespaces).count < 3)
+                    .accessibilityLabel("Ask")
+                }
+                .padding(.horizontal, 16).padding(.vertical, 10)
+            }
+            .navigationTitle("Ask")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    VStack(spacing: 0) {
+                        Label("Ask about your money", systemImage: "sparkles").font(.headline).labelStyle(.titleAndIcon)
+                        Text("From \(screen)").font(.caption2).foregroundStyle(.secondary)
+                    }
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Done") { dismiss() }
+                }
+            }
+        }
+    }
+
+    private func ask(_ question: String) {
+        let q = question.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard q.count >= 3, !busy else { return }
+        let before = turns.last.flatMap { t in t.a.map { (q: t.q, a: $0) } }
+        text = ""
+        busy = true
+        turns.append(Turn(q: q))
+        Task {
+            let r = await CloudSync.shared.ask(q, screen: screen, before: before)
+            if let i = turns.indices.last {
+                if r.ok, let a = r.answer {
+                    turns[i].a = a
+                    turns[i].followUps = r.followUps ?? []
+                } else {
+                    turns[i].error = r.message ?? "Smart help couldn't answer just now."
+                }
+            }
+            busy = false
+        }
+    }
+}
+
+/// Suggested questions, one per line, as tappable glass chips.
+private struct ChipColumn: View {
+    let chips: [String]
+    let tap: (String) -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            ForEach(chips, id: \.self) { c in
+                Button { tap(c) } label: {
+                    Text(c).font(.footnote).multilineTextAlignment(.leading)
+                        .padding(.horizontal, 12).padding(.vertical, 8)
+                }
+                .buttonStyle(.glass)
+            }
+        }
+    }
 }

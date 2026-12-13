@@ -266,6 +266,17 @@ final class CloudSync {
         return out
     }
 
+    /// Ask about your money (through the website). Signed out or offline: a short reason instead.
+    func ask(_ question: String, screen: String, before: (q: String, a: String)?) async -> AskReply {
+        guard signedIn else { return AskReply(ok: false, answer: nil, followUps: nil, message: "Sign in under Accounts to ask about your money.") }
+        do {
+            let (_, session) = try await live()
+            return try await CloudAPI.ask(site: site, session, question: question, screen: screen, before: before)
+        } catch {
+            return AskReply(ok: false, answer: nil, followUps: nil, message: "Couldn't reach the website. Try again in a moment.")
+        }
+    }
+
     /// Insights' smart read, when you're signed in and smart help is on; nil otherwise or offline.
     func smartRead(make: Bool) async -> SmartRead.Answer? {
         guard signedIn, let pair = try? await live() else { return nil }
