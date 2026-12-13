@@ -242,11 +242,14 @@ final class CloudSync {
                 // Groups and symbols you set on the website, budget or not (the budget screen reads them).
                 var groups: [String: String] = [:]
                 var named: [String] = []
+                var looks: [String: CategoryStyle.Look] = [:]
                 for r in rows {
                     guard let name = r["name"]?.string else { continue }
                     if let g = r["grp"]?.string, ["needs", "wants", "savings"].contains(g) { groups[name] = g }
                     if r["icon"]?.string != nil { named.append(name) }
+                    if r["icon"]?.string != nil || r["color"]?.string != nil { looks[name] = CategoryStyle.Look(icon: r["icon"]?.string, color: r["color"]?.string) }
                 }
+                UserDefaults.standard.set(try? JSONEncoder().encode(looks), forKey: CategoryStyle.looksKey)
                 UserDefaults.standard.set(try? JSONEncoder().encode(Budget.Prefs(groups: groups, named: named)), forKey: Self.categoriesKey)
             }
             var byKey: [String: SyncRow] = [:]

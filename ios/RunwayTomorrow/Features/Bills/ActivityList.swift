@@ -26,6 +26,24 @@ struct ActivityList: View {
     @AppStorage("activity.alwaysForName") private var alwaysForName = true
     @Environment(\.modelContext) private var context
     private let aliases = CloudSync.aliases()
+    /// Worked out once when your transactions change, not on every redraw: the top card, which rows
+    /// share a merchant (for "Always for"), and the categories you use.
+    @State private var hero: ActivityMonth?
+    @State private var groupOf: [String: String] = [:]
+    @State private var members: [String: [String]] = [:]
+    @State private var yours: Set<String> = []
+
+    nonisolated private struct Row: Sendable { let id: String; let dir: String; let title: String; let category: String? }
+
+    private var signature: Int {
+        var h = Hasher()
+        h.combine(today.iso)
+        for t in transactions {
+            h.combine(t.id); h.combine(t.title); h.combine(t.category); h.combine(t.amountCents)
+            h.combine(t.excluded); h.combine(t.statusRaw); h.combine(t.dateISO)
+        }
+        return h.finalize()
+    }
 
     private static let notSpending: Set<String> = ["Card payment", "Transfer"]
     private static let weekdayNames = ["Sundays", "Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays"]
@@ -135,8 +153,8 @@ struct ActivityList: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            if !transactions.isEmpty {
-                ActivityHeroView(m: ActivityMonth.of(transactions.compactMap(EngineMapping.transaction), today: today), today: today)
+            if let hero, !transactions.isEmpty {
+                ActivityHeroView(m: hero, today: today)
             }
             HStack(spacing: 10) {
                 searchField
@@ -197,6 +215,29 @@ struct ActivityList: View {
         .animation(.smooth(duration: 0.25), value: category)
         .sensoryFeedback(.selection, trigger: category)
         .sensoryFeedback(.selection, trigger: chosen)
+        .task(id: signature) {
+            let txns = transactions.compactMap(EngineMapping.transaction)
+            let rows = transactions.map { Row(id: $0.id, dir: $0.directionRaw, title: $0.title, category: $0.category) }
+            let today = today
+            let aliases = aliases
+            let built = await Task.detached(priority: .userInitiated) {
+                var groupOf: [String: String] = [:]
+                var members: [String: [String]] = [:]
+                var merchants: [String: String] = [:]
+                for r in rows {
+                    let m = merchants[r.title] ?? Series.merchant(r.title, aliases: aliases)
+                    merchants[r.title] = m
+                    let key = "\(r.dir)|\(m)"
+                    groupOf[r.id] = key
+                    members[key, default: []].append(r.id)
+                }
+                return (ActivityMonth.of(txns, today: today), groupOf, members, Set(rows.compactMap(\.category)))
+            }.value
+            hero = built.0
+            groupOf = built.1
+            members = built.2
+            yours = built.3
+        }
 
     }
 
@@ -417,22 +458,27 @@ struct ActivityList: View {
 
     /// Tap the icon: a menu of categories; "Always for" also moves others with the same name.
     private func categoryMenu(_ t: TransactionRecord, style: GlyphStyle) -> some View {
-        let same = transactions.filter { $0.directionRaw == t.directionRaw && History.sameThing($0.title, t.title, aliases: aliases) }
+        let ids = groupOf[t.id].flatMap { members[$0] } ?? [t.id]
         return Menu {
             Section("Category") {
-                ForEach(TxnCategories.list(moneyIn: !isOut(t), yours: Set(transactions.compactMap(\.category))), id: \.self) { c in
+                ForEach(TxnCategories.list(moneyIn: !isOut(t), yours: yours), id: \.self) { c in
                     Button {
                         guard c != t.category else { return }
-                        for x in (same.count > 1 && alwaysForName) ? same : [t] { x.category = c }
+                        if ids.count > 1 && alwaysForName {
+                            let set = Set(ids)
+                            for x in transactions where set.contains(x.id) { x.category = c }
+                        } else {
+                            t.category = c
+                        }
                         try? context.save()
                     } label: {
                         if c == t.category { Label(c, systemImage: "checkmark") } else { Label(c, systemImage: (CategoryStyle.of(c) ?? CategoryStyle.other).symbol) }
                     }
                 }
             }
-            if same.count > 1 {
+            if ids.count > 1 {
                 Section {
-                    Toggle("Always for \(t.title) (\(same.count))", isOn: $alwaysForName)
+                    Toggle("Always for \(t.title) (\(ids.count))", isOn: $alwaysForName)
                 }
             }
         } label: {

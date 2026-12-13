@@ -55,7 +55,78 @@ enum CategoryStyle {
     ]
 
     static func of(_ category: String?) -> GlyphStyle? {
-        category.flatMap { byName[$0] }
+        guard let category else { return nil }
+        return byName[category] ?? custom()[category] ?? aliases[category.trimmingCharacters(in: .whitespaces).lowercased()].flatMap { byName[$0] }
+    }
+
+    /// icon.tsx LOOK_ALIASES: common bank and app category names, with the closest built-in look.
+    private static let aliases: [String: String] = [
+        "restaurants": "Dining",
+        "food and drink": "Dining",
+        "food & drink": "Dining",
+        "bars": "Dining",
+        "takeout": "Dining",
+        "coffee shops": "Coffee",
+        "rent": "Home",
+        "mortgage": "Home",
+        "gas": "Car",
+        "fuel": "Car",
+        "parking": "Car",
+        "medical": "Health",
+        "pharmacy": "Health",
+        "gym": "Fitness",
+        "streaming": "Subscriptions",
+        "phone": "Utilities",
+        "internet": "Utilities",
+        "rideshare": "Transport",
+        "taxi": "Transport",
+        "clothing": "Shopping",
+        "hotels": "Travel",
+        "flights": "Travel",
+    ]
+
+    // MARK: Your own categories (the symbol and colour you picked on the website)
+
+    /// Where sync keeps them: name → (icon key, colour hex), as category_settings has them.
+    static let looksKey = "cloud.categoryLooks"
+    struct Look: Codable, Hashable { var icon: String?; var color: String? }
+
+    /// icon.tsx PICKABLE, as SF Symbols.
+    private static let pickable: [String: String] = [
+        "tag": "tag.fill", "sparkles": "sparkles", "gift": "gift.fill", "heart": "heart.fill", "home": "house.fill", "car": "car.fill",
+        "plane": "airplane", "coffee": "cup.and.saucer.fill", "bag": "bag.fill", "cart": "cart.fill", "fitness": "dumbbell.fill",
+        "laptop": "laptopcomputer", "phone": "iphone", "ticket": "ticket.fill", "party": "party.popper.fill", "tools": "wrench.fill",
+        "tent": "tent.fill", "piggy": "dollarsign.bank.building.fill", "bolt": "bolt.fill", "bus": "bus.fill", "scissors": "scissors",
+        "salad": "carrot.fill", "flag": "flag.fill", "target": "target",
+    ]
+    /// icon.tsx OLD_TO_NEW: colours picked before the solid palette map to their new shade.
+    private static let oldToNew: [String: String] = [
+        "#f59e6b": "#e58a3c", "#7dd3a0": "#3f8f5a", "#d4a373": "#8e5b29", "#f28bb5": "#d9708f", "#6cb8f0": "#4f8fc9",
+        "#b49cf7": "#8a6fd1", "#f37a8c": "#e0607a", "#e58ce6": "#b86fb5", "#f87171": "#d65f5f", "#5fb8e8": "#3aa0b8",
+        "#f5c94f": "#d9a441", "#5ec8b8": "#c8653a", "#8fa8c8": "#6d7f99", "#8f9cf7": "#a58be0", "#a3d977": "#7fae45",
+        "#c49a8a": "#8a5a48", "#e9c46a": "#6fa3d6", "#7ad3a0": "#2e7346", "#9aa7b4": "#8f9c8c",
+    ]
+
+    nonisolated(unsafe) private static var cache: (data: Data, styles: [String: GlyphStyle])?
+
+    private static func custom() -> [String: GlyphStyle] {
+        let data = UserDefaults.standard.data(forKey: looksKey) ?? Data()
+        if let cache, cache.data == data { return cache.styles }
+        let looks = (try? JSONDecoder().decode([String: Look].self, from: data)) ?? [:]
+        var styles: [String: GlyphStyle] = [:]
+        for (name, l) in looks where l.icon != nil || l.color != nil {
+            let raw = (l.color ?? "#8f9c8c").lowercased()
+            let hex = UInt32((oldToNew[raw] ?? raw).dropFirst(), radix: 16) ?? 0x8F9C8C
+            styles[name] = GlyphStyle(symbol: pickable[l.icon ?? ""] ?? "tag.fill", tint: Color(light: hex, dark: lighter(hex)))
+        }
+        cache = (data, styles)
+        return styles
+    }
+
+    /// Dark mode is a touch lighter (18% toward white), like the built-in set.
+    private static func lighter(_ hex: UInt32) -> UInt32 {
+        func ch(_ s: UInt32) -> UInt32 { let v = Double((hex >> s) & 0xFF); return UInt32((v + (255 - v) * 0.18).rounded()) }
+        return ch(16) << 16 | ch(8) << 8 | ch(0)
     }
 
     /// A money movement: its category when it has one, otherwise its kind.

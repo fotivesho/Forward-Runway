@@ -89,12 +89,8 @@ struct TodayScreen: View {
                         if let lean, lean.cause != nil, plan.allowance.shortfallDate == nil {
                             LeanWhyCard(lean: lean, today: today)
                         }
-                        if !guards.isEmpty { CardGuardCard(items: guards) }
+                        if guards.contains(where: { CardGuardCard.needsLook($0.guard) }) { CardGuardCard(items: guards) }
                         PeriodCard(plan: plan, today: today)
-                        if today.weekday == 0 {
-                            WeekRecapCard(week: Streaks.weekRecap(engineInput, logs: logs), today: today, win: recapWin)
-                        }
-                        NoticedLine(items: noticed.prefix(4).filter { $0.id != recapWin?.id }) { showingNoticed = true }
                         DayCapsStrip(days: capDays.isEmpty ? plan.days.map { DayLimits.CapDay(cap: $0, estimate: false) } : capDays, today: today,
                                      selected: Binding(get: { pickedDay ?? today }, set: { pickedDay = $0 }))
                         StreakRow(past: Array(run.results.suffix(7)), best: run.best)
@@ -108,6 +104,11 @@ struct TodayScreen: View {
                         }
                         UpcomingPlansCard(plans: plans.filter { $0.event.date >= today && $0.event.date <= today.adding(days: 30) && !$0.isFree },
                                           today: today, open: { openPlan = $0 }, add: { addingPlan = true })
+                        if !guards.isEmpty, !guards.contains(where: { CardGuardCard.needsLook($0.guard) }) { CardGuardCard(items: guards) }
+                        if today.weekday == 0 {
+                            WeekRecapCard(week: Streaks.weekRecap(engineInput, logs: logs), today: today, win: recapWin)
+                        }
+                        NoticedLine(items: noticed.prefix(4).filter { $0.id != recapWin?.id }) { showingNoticed = true }
                         if !plan.notes.isEmpty { notes(plan) }
                     }
                 }
@@ -600,10 +601,17 @@ struct CardGuardCard: View {
     let items: [Item]
     /// The card whose sums are open.
     @State private var open: String?
+    /// Cards shown in full (tap a row); ones that need a look start open.
+    @State private var shown: Set<String>?
+
+    /// Over what you can pay, or within 5% of it.
+    static func needsLook(_ g: CardGuard) -> Bool { g.gapCents < 0 || Double(g.gapCents) < Double(g.maxCents) * 0.05 }
+
+    private func isShown(_ it: Item) -> Bool { (shown ?? Set(items.filter { Self.needsLook($0.guard) }.map(\.id))).contains(it.id) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            SectionTitle(text: "Next card bill")
+            SectionTitle(text: items.count == 1 ? "Next card bill" : "Next card bills")
             VStack(spacing: 0) {
                 ForEach(Array(items.enumerated()), id: \.element.id) { i, it in
                     if i > 0 { Divider().overlay(Theme.hairline) }
@@ -619,23 +627,48 @@ struct CardGuardCard: View {
         let fits = g.gapCents >= 0
         let tight = fits && Double(g.gapCents) < Double(g.maxCents) * 0.05
         let tone = !fits ? Theme.danger : tight ? Theme.warn : Theme.brand
+        let full = isShown(it)
         return VStack(alignment: .leading, spacing: 12) {
-            HStack(spacing: 12) {
-                Glyph(style: CategoryStyle.card, size: 38)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(it.name).font(.subheadline.weight(.semibold)).lineLimit(1)
-                    Text("Due \(g.due.short)" + (g.closes.map { " · what you buy until \($0.short) goes on it" } ?? ""))
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(2)
+            Button {
+                withAnimation(.smooth) {
+                    var s = shown ?? Set(items.filter { Self.needsLook($0.guard) }.map(\.id))
+                    if s.contains(it.id) { s.remove(it.id) } else { s.insert(it.id) }
+                    shown = s
                 }
-                Spacer(minLength: 6)
-                Label(!fits ? "Over" : tight ? "Tight" : "On track", systemImage: !fits ? "exclamationmark.triangle.fill" : tight ? "minus.circle.fill" : "checkmark.circle.fill")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(tone)
-                    .padding(.horizontal, 9)
-                    .padding(.vertical, 4)
-                    .background(tone.opacity(0.14), in: .capsule)
+            } label: {
+                HStack(spacing: 12) {
+                    Glyph(style: CategoryStyle.card, size: 34)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(it.name).font(.subheadline.weight(.semibold)).foregroundStyle(.primary).lineLimit(1)
+                        Text("Due \(g.due.short)").font(.caption).foregroundStyle(.secondary)
+                    }
+                    Spacer(minLength: 6)
+                    if !full {
+                        Text("~" + Format.dollars(g.billCents)).font(.subheadline.weight(.bold)).monospacedDigit().foregroundStyle(.primary)
+                    }
+                    Image(systemName: !fits ? "exclamationmark.triangle.fill" : tight ? "minus.circle.fill" : "checkmark.circle.fill")
+                        .font(.subheadline)
+                        .foregroundStyle(tone)
+                        .accessibilityLabel(!fits ? "Over" : tight ? "Tight" : "On track")
+                    Image(systemName: "chevron.down")
+                        .font(.caption2.weight(.bold))
+                        .foregroundStyle(.tertiary)
+                        .rotationEffect(.degrees(full ? 180 : 0))
+                }
+                .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint(full ? "Show less" : "Show the details")
+            if full { detail(it, g: g, fits: fits, tone: tone) }
+        }
+        .padding(16)
+    }
+
+    @ViewBuilder
+    private func detail(_ it: Item, g: CardGuard, fits: Bool, tone: Color) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            if let closes = g.closes {
+                Text("What you buy until \(closes.short) goes on this bill.").font(.caption).foregroundStyle(.secondary)
             }
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 Text("~" + Format.dollars(g.billCents))
@@ -689,7 +722,7 @@ struct CardGuardCard: View {
                 .transition(.opacity.combined(with: .move(edge: .top)))
             }
         }
-        .padding(16)
+        .transition(.opacity.combined(with: .move(edge: .top)))
     }
 
     private func sums(_ title: String, _ lines: [CardRoomLine], total: (String, Cents), note: String? = nil) -> some View {

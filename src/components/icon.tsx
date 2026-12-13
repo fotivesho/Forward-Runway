@@ -104,11 +104,38 @@ export const PICKABLE: Record<string, LucideIcon> = {
 export const PICKABLE_COLORS = ["#3f8f5a", "#4f8fc9", "#a58be0", "#8a6fd1", "#d9708f", "#e0607a", "#e58a3c", "#d9a441", "#c8653a", "#8f9c8c"];
 
 /** A category's icon and color: built in, or one you made (passed in). */
+/** Common bank and app category names, shown with the closest built-in look (when you haven't picked one). */
+export const LOOK_ALIASES: Record<string, string> = {
+  "restaurants": "Dining",
+  "food and drink": "Dining",
+  "food & drink": "Dining",
+  "bars": "Dining",
+  "takeout": "Dining",
+  "coffee shops": "Coffee",
+  "rent": "Home",
+  "mortgage": "Home",
+  "gas": "Car",
+  "fuel": "Car",
+  "parking": "Car",
+  "medical": "Health",
+  "pharmacy": "Health",
+  "gym": "Fitness",
+  "streaming": "Subscriptions",
+  "phone": "Utilities",
+  "internet": "Utilities",
+  "rideshare": "Transport",
+  "taxi": "Transport",
+  "clothing": "Shopping",
+  "hotels": "Travel",
+  "flights": "Travel",
+};
+
 export function styleFor(name: string | null | undefined, custom?: { icon?: string | null; color?: string | null } | null): [LucideIcon, string] | null {
   const builtIn = MAP[name ?? ""] ?? MAP[(name ?? "").replace(/️/g, "")] ?? MAP[`${name}️`];
   if (builtIn) return builtIn;
   if (custom?.icon || custom?.color) return [PICKABLE[custom.icon ?? ""] ?? Tag, solidColor(custom.color ?? "#8f9c8c")];
-  return null;
+  const alias = LOOK_ALIASES[(name ?? "").trim().toLowerCase()];
+  return alias ? (MAP[alias] ?? null) : null;
 }
 
 /** Colours picked before the solid palette map to their new shade. */
@@ -132,7 +159,7 @@ export function inkOn(hex: string) {
 
 /** A solid coloured rounded square with a line icon, in the same palette as Autopilot. */
 export function Glyph({ name, size = "sm", bare = false, className = "" }: { name: string | null | undefined; size?: keyof typeof SIZE; bare?: boolean; className?: string }) {
-  const known = styleFor(name);
+  const known = name && LOOK_ALIASES[name.trim().toLowerCase()] ? null : styleFor(name);
   // Not a built-in: it may be one of your own categories, whose look lives on the client.
   if (!known && name) return <CustomGlyph name={name} size={size} bare={bare} className={className} />;
   return <GlyphView style={known ?? [CircleDot, "#8f9c8c"]} size={size} bare={bare} className={className} />;
