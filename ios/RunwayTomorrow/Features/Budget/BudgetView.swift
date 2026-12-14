@@ -44,11 +44,15 @@ struct BudgetView: View {
 
     private var shownStart: Day { today.startOfMonth.adding(months: offset) }
     private var month: BudgetMonth { Budget.month(input, month: shownStart, own: own, plans: monthPlans, prefs: CloudSync.budgetPrefs()) }
+    /// The month's numbers, worked out off the main thread whenever your money, budgets or plans change,
+    /// so tapping around the screen doesn't redo the whole month each time.
+    @State private var computed: BudgetMonth?
+    private var monthKey: BudgetMonthKey { BudgetMonthKey(input: input, start: shownStart, own: own, plans: monthPlans, prefs: CloudSync.budgetPrefs()) }
     /// Your plans, as Budget counts them (worked out off the main thread when your money or plans change).
     @State private var monthPlans: [Budget.MonthPlan] = []
 
     var body: some View {
-        let m = month
+        let m = computed.flatMap { $0.start == shownStart ? $0 : nil } ?? month
         VStack(alignment: .leading, spacing: 14) {
             MonthBar(offset: $offset, forward: $forward, start: shownStart)
             monthBody(m)
@@ -57,6 +61,7 @@ struct BudgetView: View {
         }
         .clipped()
         .task(id: BudgetPlansKey(input: input, plans: plansData)) { monthPlans = await BudgetPlansKey.plans(input, PlanStore.decode(plansData)) }
+        .task(id: monthKey) { computed = await monthKey.month() }
         .sensoryFeedback(.selection, trigger: editing)
         .sensoryFeedback(.selection, trigger: offset)
         .navigationDestination(item: $drill) { part in
@@ -1066,6 +1071,7 @@ private struct BudgetDrill: View {
         let section = self.section(month)
         content(month, section)
             .task(id: BudgetPlansKey(input: input, plans: plansData)) { monthPlans = await BudgetPlansKey.plans(input, PlanStore.decode(plansData)) }
+        .task(id: monthKey) { computed = await monthKey.month() }
     }
 
     @ViewBuilder private func content(_ month: BudgetMonth, _ section: BudgetMonth.Part) -> some View {
@@ -1475,6 +1481,19 @@ private struct SaveTrend: View {
 }
 
 /// When your money or plans change, Budget's plans are worked out again (off the main thread: it runs the advisor).
+nonisolated struct BudgetMonthKey: Equatable, Sendable {
+    let input: EngineInput
+    let start: Day
+    let own: [String: Cents]
+    let plans: [Budget.MonthPlan]
+    let prefs: Budget.Prefs
+
+    func month() async -> BudgetMonth {
+        let k = self
+        return await Task.detached(priority: .userInitiated) { Budget.month(k.input, month: k.start, own: k.own, plans: k.plans, prefs: k.prefs) }.value
+    }
+}
+
 nonisolated struct BudgetPlansKey: Equatable {
     let input: EngineInput
     let plans: Data

@@ -63,3 +63,29 @@ extension UIColor {
         )
     }
 }
+
+/// The dark green hero card (Activity, Budget, Insights, Plan, Accounts), the same in light and dark mode.
+enum Hero {
+    static let bg = Color(red: 0.07, green: 0.153, blue: 0.102)
+    static let line = Color(red: 0.169, green: 0.290, blue: 0.212)
+    static let cream = Color(red: 0.965, green: 0.945, blue: 0.894)
+    static let soft = Color(red: 0.706, green: 0.737, blue: 0.667)
+    static let mint = Color(red: 0.498, green: 0.827, blue: 0.604)
+    static let over = Color(red: 1, green: 0.541, blue: 0.478)
+    // The group colours (web GROUP_COLOR): home, bills, subscriptions, savings.
+    static let home = Color(red: 0.784, green: 0.396, blue: 0.227)
+    static let bills = Color(red: 0.851, green: 0.643, blue: 0.255)
+    static let subs = Color(red: 0.647, green: 0.545, blue: 0.878)
+    static let save = Color(red: 0.435, green: 0.639, blue: 0.839)
+}
+
+extension View {
+    /// Sets content on the dark green hero card. Everything inside reads in dark mode colours,
+    /// so `.secondary`, Theme colours and charts all stay legible.
+    func heroCard(padding: CGFloat = 18) -> some View {
+        self
+            .padding(padding)
+            .background(Hero.bg, in: .rect(cornerRadius: 24, style: .continuous))
+            .environment(\.colorScheme, .dark)
+    }
+}

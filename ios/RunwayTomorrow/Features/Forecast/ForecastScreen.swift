@@ -124,10 +124,8 @@ struct ForecastScreen: View {
     }
 
     @ViewBuilder private var days: some View {
-            RunwayHeadline(model: model)
-                .padding(.top, 4)
-
-            VStack(spacing: 18) {
+            VStack(alignment: .leading, spacing: 18) {
+                RunwayHeadline(model: model)
                 RunwayChart(
                     points: model.points,
                     floorCents: model.floorCents,
@@ -142,6 +140,8 @@ struct ForecastScreen: View {
                     withAnimation(.smooth(duration: 0.45)) { model.setHorizon(newValue) }
                 }
             }
+            .heroCard()
+            .padding(.top, 4)
 
             StatTiles(model: model)
 

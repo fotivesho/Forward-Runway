@@ -224,11 +224,11 @@ private struct NetWorthCard: View {
                     .font(.footnote.weight(.semibold))
                     .textCase(.uppercase)
                     .tracking(0.6)
-                    .foregroundStyle(Theme.brand)
+                    .foregroundStyle(Hero.soft)
                 Text(net < 0 ? Format.signedDollars(net) : Format.dollars(net))
                     .font(.system(size: 52, weight: .bold, design: .serif))
                     .monospacedDigit()
-                    .foregroundStyle(net < 0 ? Theme.danger : Theme.display)
+                    .foregroundStyle(net < 0 ? Hero.over : Hero.cream)
                     .contentTransition(.numericText(value: Double(net)))
                     .minimumScaleFactor(0.6)
                     .lineLimit(1)
@@ -236,26 +236,26 @@ private struct NetWorthCard: View {
                     .font(.callout)
                     .foregroundStyle(.secondary)
                 VStack(spacing: 6) {
-                    bar([(worth.cash, Theme.brand), (worth.saved, Theme.info)])
-                    bar([(worth.cardsOwed, Theme.warn), (worth.loans, Theme.danger.opacity(0.8))])
+                    bar([(worth.cash, Hero.mint), (worth.saved, Hero.save)])
+                    bar([(worth.cardsOwed, Hero.bills), (worth.loans, Hero.home)])
                 }
                 .padding(.top, 10)
                 .accessibilityHidden(true)
                 Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 6) {
                     GridRow {
-                        legend("Cash", worth.cash, Theme.brand)
-                        legend("Savings", worth.saved, Theme.info)
+                        legend("Cash", worth.cash, Hero.mint)
+                        legend("Savings", worth.saved, Hero.save)
                     }
                     GridRow {
-                        legend("Cards", -worth.cardsOwed, Theme.warn)
-                        legend("Loans", -worth.loans, Theme.danger.opacity(0.8))
+                        legend("Cards", -worth.cardsOwed, Hero.bills)
+                        legend("Loans", -worth.loans, Hero.home)
                     }
                 }
                 .padding(.top, 6)
             }
             .padding(18)
             if let low = worth.lowAhead {
-                Divider().overlay(Theme.hairline)
+                Rectangle().fill(Hero.line).frame(height: 1)
                 Button(action: openPlan) {
                     HStack(spacing: 10) {
                         Image(systemName: low.cents < floor ? "exclamationmark.triangle.fill" : "chart.line.downtrend.xyaxis")
@@ -280,11 +280,7 @@ private struct NetWorthCard: View {
                 .accessibilityHint("Opens Plan")
             }
         }
-        .background(
-            LinearGradient(colors: [Theme.brand.opacity(0.10), Theme.surface], startPoint: .topLeading, endPoint: .bottomTrailing),
-            in: .rect(cornerRadius: 28, style: .continuous)
-        )
-        .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
+        .heroCard(padding: 0)
         .padding(.top, 4)
     }
 

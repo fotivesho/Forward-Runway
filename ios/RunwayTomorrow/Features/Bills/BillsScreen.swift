@@ -480,10 +480,31 @@ struct AutoData {
     let rules: [RecurringRule]
 
     static func make(_ input: EngineInput, today: Day, month: Day, done: Set<String>) -> AutoData {
-        let bm = Budget.month(input, month: month, prefs: CloudSync.budgetPrefs())
+        let prefs = CloudSync.budgetPrefs()
+        // Remembered: the Autopilot screens redraw often (a tap, a sheet), and the month only changes with your data.
+        let key = CacheKey(input: input, today: today, month: month, done: done, prefs: prefs)
+        lock.lock()
+        if let hit = cache[key] { lock.unlock(); return hit }
+        lock.unlock()
+        let bm = Budget.month(input, month: month, prefs: prefs)
         let looks = Autopilot.needsLook(input.rules, txns: input.transactions, today: today).filter { !done.contains(lookKey($0)) }
-        return AutoData(month: bm, auto: Autopilot.of(bm, rules: input.rules), looks: looks, rules: input.rules)
+        let d = AutoData(month: bm, auto: Autopilot.of(bm, rules: input.rules), looks: looks, rules: input.rules)
+        lock.lock()
+        if cache.count > 6 { cache.removeAll() }
+        cache[key] = d
+        lock.unlock()
+        return d
     }
+
+    private struct CacheKey: Hashable {
+        let input: EngineInput
+        let today: Day
+        let month: Day
+        let done: Set<String>
+        let prefs: Budget.Prefs
+    }
+    nonisolated(unsafe) private static var cache: [CacheKey: AutoData] = [:]
+    private static let lock = NSLock()
 
     static func lookKey(_ l: Autopilot.Look) -> String {
         switch l {
