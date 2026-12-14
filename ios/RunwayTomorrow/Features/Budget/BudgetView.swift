@@ -1071,7 +1071,6 @@ private struct BudgetDrill: View {
         let section = self.section(month)
         content(month, section)
             .task(id: BudgetPlansKey(input: input, plans: plansData)) { monthPlans = await BudgetPlansKey.plans(input, PlanStore.decode(plansData)) }
-        .task(id: monthKey) { computed = await monthKey.month() }
     }
 
     @ViewBuilder private func content(_ month: BudgetMonth, _ section: BudgetMonth.Part) -> some View {
