@@ -503,7 +503,7 @@ struct AutoData {
         let done: Set<String>
         let prefs: Budget.Prefs
     }
-    nonisolated(unsafe) private static var cache: [CacheKey: AutoData] = [:]
+    private static var cache: [CacheKey: AutoData] = [:]
     private static let lock = NSLock()
 
     static func lookKey(_ l: Autopilot.Look) -> String {
