@@ -51,8 +51,8 @@ export function ForecastView({ snapshot, today }: { snapshot: Snapshot; today: I
       <PageHeader title="Plan" />
       <PlanTabs />
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
-        <section className="panel overflow-hidden" aria-labelledby="fc-title">
-          <div className="bg-gradient-to-br from-surface-3 to-surface p-4 sm:p-5">
+        <section className="hero-dark overflow-hidden" aria-labelledby="fc-title">
+          <div className="p-4 sm:p-5">
             <div className="flex items-center justify-between gap-2">
               <h2 id="fc-title" className="text-sm font-bold text-muted">
                 Lowest ahead
@@ -89,7 +89,7 @@ export function ForecastView({ snapshot, today }: { snapshot: Snapshot; today: I
               />
             </div>
           </div>
-          <p className="flex items-center justify-between gap-2 border-t border-line px-4 py-2.5 text-sm">
+          <p className="flex items-center justify-between gap-2 border-t border-line px-4 py-3 text-sm sm:px-5">
             <span className="text-muted">On {formatShort(f.endDate)}</span>
             <span><Money cents={end} whole className="font-semibold text-ink" /> <span className="text-xs text-faint">after {paydays.length} payday{paydays.length === 1 ? "" : "s"} and {bills.length} bill{bills.length === 1 ? "" : "s"}</span></span>
           </p>

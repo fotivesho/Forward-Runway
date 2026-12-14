@@ -193,8 +193,8 @@ export function AccountsView({
         <StaleBanks snapshot={snapshot} base={demo ? "/demo" : "/app"} />
 
         {/* The whole picture: what you have vs what you owe */}
-        <section className="panel overflow-hidden" aria-label="Net worth">
-          <div className="bg-gradient-to-br from-surface-3 to-surface p-4 sm:p-5">
+        <section className="hero-dark overflow-hidden" aria-label="Net worth">
+          <div className="p-4 sm:p-5">
           <h2 className="text-base font-bold text-ink">Net worth <Info label="Net worth">Everything you own minus everything you owe. Add up your cash and savings, then subtract what&apos;s on your credit cards and loans. Watching it grow over time is one of the simplest signs of progress.</Info></h2>
           <p className={`mt-1 font-num text-6xl leading-none tracking-tight tabular ${assets - owed < 0 ? "text-danger" : "text-display"}`}><CountUpMoney cents={assets - owed} whole sign={assets - owed < 0} /></p>
           <p className="mt-1 text-sm text-muted">
@@ -202,21 +202,21 @@ export function AccountsView({
           </p>
           <UpdatedAgo snapshot={snapshot} className="mt-1" />
           <div className="mt-3 space-y-1.5">
-            <div className="flex h-3 overflow-hidden rounded-full bg-surface-3" aria-hidden>
-              <span className="bg-brand" style={{ width: `${(cash / scale) * 100}%` }} />
-              <span className="bg-info" style={{ width: `${(saved / scale) * 100}%` }} />
+            <div className="flex h-3 gap-0.5 overflow-hidden rounded-full bg-surface-3" aria-hidden>
+              <span className="bg-[#7fd39a]" style={{ width: `${(cash / scale) * 100}%` }} />
+              <span className="bg-[#6fa3d6]" style={{ width: `${(saved / scale) * 100}%` }} />
             </div>
-            <div className="flex h-3 overflow-hidden rounded-full bg-surface-3" aria-hidden>
-              <span className="bg-warn" style={{ width: `${(cardsOwed / scale) * 100}%` }} />
-              <span className="bg-danger/80" style={{ width: `${(loans / scale) * 100}%` }} />
+            <div className="flex h-3 gap-0.5 overflow-hidden rounded-full bg-surface-3" aria-hidden>
+              <span className="bg-[#d9a441]" style={{ width: `${(cardsOwed / scale) * 100}%` }} />
+              <span className="bg-[#c8653a]" style={{ width: `${(loans / scale) * 100}%` }} />
             </div>
           </div>
           <ul className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-xs sm:grid-cols-4">
             {[
-              ["bg-brand", "Cash", cash],
-              ["bg-info", "Savings", saved],
-              ["bg-warn", "Cards", -cardsOwed],
-              ["bg-danger/80", "Loans", -loans],
+              ["bg-[#7fd39a]", "Cash", cash],
+              ["bg-[#6fa3d6]", "Savings", saved],
+              ["bg-[#d9a441]", "Cards", -cardsOwed],
+              ["bg-[#c8653a]", "Loans", -loans],
             ].map(([cls, label, v]) => (
               <li key={label as string} className="flex items-center justify-between gap-1">
                 <span className="text-muted"><span className={`mr-1 inline-block h-2 w-2 rounded-full ${cls}`} />{label}</span>
