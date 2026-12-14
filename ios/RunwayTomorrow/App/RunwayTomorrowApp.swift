@@ -76,20 +76,20 @@ struct RootView: View {
             }
         }
         .tint(Theme.brand)
-        .tabViewBottomAccessory {
+        // Ask: a small round glass button above the tab bar, on every tab.
+        .overlay(alignment: .bottomTrailing) {
             Button { asking = true } label: {
-                HStack(spacing: 8) {
-                    Image(systemName: "sparkles").foregroundStyle(Theme.brand)
-                    Text("Ask about your money").foregroundStyle(.primary)
-                    Spacer()
-                    Text(AskSheet.screen(tab: tab, part: moneyPart)).font(.caption).foregroundStyle(.secondary)
-                }
-                .font(.subheadline.weight(.semibold))
-                .padding(.horizontal, 16)
-                .contentShape(.rect)
+                Image(systemName: "sparkles")
+                    .font(.title3.weight(.semibold))
+                    .foregroundStyle(Theme.brand)
+                    .frame(width: 52, height: 52)
             }
             .buttonStyle(.plain)
+            .glassEffect(.regular.interactive(), in: .circle)
+            .padding(.trailing, 18)
+            .padding(.bottom, 74)
             .accessibilityLabel("Ask about your money")
+            .accessibilityHint("From \(AskSheet.screen(tab: tab, part: moneyPart))")
         }
         .sheet(isPresented: $asking) {
             AskSheet(screen: AskSheet.screen(tab: tab, part: moneyPart))
