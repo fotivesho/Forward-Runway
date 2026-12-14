@@ -1059,7 +1059,12 @@ describe("iOS golden fixtures", () => {
     // Activity: this month's spending by day against a usual day (one date with no history before it).
     const acts = ["2026-12-12", "2027-02-26", "2026-09-03"].map((today) => {
       const snap = demoSnapshot(today, `${today}T15:00:00.000Z`);
-      const txns = today === "2026-09-03" ? snap.transactions.filter((t) => t.date >= "2026-09-01") : snap.transactions;
+      let txns = today === "2026-09-03" ? snap.transactions.filter((t) => t.date >= "2026-09-01") : snap.transactions;
+      // One confirmed one-off in the history, which a usual month leaves out.
+      if (today === "2027-02-26") {
+        const big = txns.filter((t) => t.direction === "out" && t.date < "2027-02-01" && t.date >= "2026-11-01").sort((a, b) => b.amountCents - a.amountCents)[0];
+        txns = txns.map((t) => (t.id === big?.id ? { ...t, oneOff: "Ski trip" } : t));
+      }
       return { today, transactions: JSON.parse(JSON.stringify(txns)), expected: activityMonth(txns, today) };
     });
     sync("activity.json", acts);

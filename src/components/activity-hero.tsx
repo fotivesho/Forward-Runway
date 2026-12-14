@@ -1,6 +1,7 @@
 import type { ActivityMonth } from "@/lib/view/activity";
 import type { ISODate } from "@/lib/dates";
 import { Money } from "./privacy";
+import { Glyph } from "./icon";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
@@ -76,6 +77,65 @@ export function ActivityHero({ m, today }: { m: ActivityMonth; today: ISODate })
         <span className="inline-flex items-center gap-1.5"><span aria-hidden className="h-0.5 w-3.5 rounded bg-[#7fd39a]" />this month, adding up</span>
         {m.usualDayCents > 0 && <span className="inline-flex items-center gap-1.5"><span aria-hidden className="w-3.5 border-t-[1.5px] border-dashed border-[#b4bcaa]" />a usual month, <Money cents={m.usualDayCents} whole /> a day</span>}
       </div>
+      {m.usualDayCents > 0 && <UsualMonth m={m} usualMonth={usualMonth} />}
     </section>
+  );
+}
+
+const SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const shortDate = (d: ISODate) => `${SHORT[Number(d.slice(5, 7)) - 1] ?? ""} ${Number(d.slice(8, 10))}`;
+
+/** What makes up the usual month: the categories behind the dashed line, and the biggest buys in it. */
+function UsualMonth({ m, usualMonth }: { m: ActivityMonth; usualMonth: number }) {
+  const top = m.usual.filter((u) => u.usualCents > 0).slice(0, 6);
+  const rest = m.usual.slice(top.length).reduce((t, u) => t + u.usualCents, 0);
+  const scale = Math.max(1, ...top.map((u) => Math.max(u.usualCents, u.nowCents)));
+  return (
+    <details className="group mt-3 border-t border-[#2b4a36] pt-2.5">
+      <summary className="flex cursor-pointer list-none items-center justify-between text-[13px] font-semibold text-[#d9dccf] [&::-webkit-details-marker]:hidden">
+        What makes up a usual month
+        <span aria-hidden className="text-[#b4bcaa] transition group-open:rotate-180">⌄</span>
+      </summary>
+      <p className="mt-1.5 text-[11.5px] leading-snug text-[#b4bcaa]">
+        Your last 3 months of spending, averaged to <Money cents={usualMonth} whole /> a month. Trips and one-offs you&apos;ve confirmed are left out.
+      </p>
+      <ul className="mt-2.5 space-y-2">
+        {top.map((u) => (
+          <li key={u.category} className="grid grid-cols-[auto_1fr_auto] items-center gap-x-2.5">
+            <Glyph name={u.category} size="xs" />
+            <div className="min-w-0">
+              <p className="truncate text-[13px]">{u.category}</p>
+              <div aria-hidden className="mt-1 h-1.5 overflow-hidden rounded-full bg-[#173022]">
+                <div className="h-full rounded-full bg-[#b4bcaa]/60" style={{ width: `${(u.usualCents / scale) * 100}%` }} />
+              </div>
+              <div aria-hidden className="mt-0.5 h-1.5 overflow-hidden rounded-full bg-[#173022]">
+                <div className={`h-full rounded-full ${u.nowCents > u.usualCents ? "bg-[#ff8a7a]" : "bg-[#7fd39a]"}`} style={{ width: `${(u.nowCents / scale) * 100}%` }} />
+              </div>
+            </div>
+            <p className="text-right text-[12px] leading-tight">
+              <span className="font-semibold"><Money cents={u.usualCents} whole /></span><span className="text-[#b4bcaa]"> usual</span>
+              <br /><span className="text-[#b4bcaa]"><Money cents={u.nowCents} whole /> so far</span>
+            </p>
+          </li>
+        ))}
+      </ul>
+      {rest > 0 && <p className="mt-2 text-[11.5px] text-[#b4bcaa]">Everything else: <Money cents={rest} whole /> a month</p>}
+      {m.bigOnes.length > 0 && (
+        <>
+          <p className="mt-3 text-[12px] font-semibold text-[#d9dccf]">Biggest buys in those months</p>
+          <ul className="mt-1 space-y-1">
+            {m.bigOnes.map((b) => (
+              <li key={b.id} className="flex items-baseline justify-between gap-2 text-[12.5px]">
+                <span className="min-w-0 truncate">{b.description} <span className="text-[#b4bcaa]">· {shortDate(b.date)} · {b.category}</span></span>
+                <Money cents={b.amountCents} whole className="font-semibold" />
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      <p className="mt-3 text-[11.5px] leading-snug text-[#b4bcaa]">
+        Looks too high? Anything that isn&apos;t really spending (paying off a card, moving money to savings) should be set to Card payment or Transfer, and a trip can be marked as a one-off. Either way it drops out of usual.
+      </p>
+    </details>
   );
 }

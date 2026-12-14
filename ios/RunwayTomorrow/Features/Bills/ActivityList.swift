@@ -596,10 +596,80 @@ private struct ActivityHeroView: View {
             .foregroundStyle(Self.soft)
             .padding(.top, 4)
             .accessibilityHidden(true)
+            if m.usualDayCents > 0 { usualMonthPart(usualMonth) }
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 14)
         .background(Self.hero, in: .rect(cornerRadius: 24, style: .continuous))
+    }
+
+    @State private var showUsual = false
+
+    /// The website's UsualMonth: what makes up the dashed line, and the biggest buys in it.
+    @ViewBuilder private func usualMonthPart(_ usualMonth: Cents) -> some View {
+        let top = Array(m.usual.filter { $0.usualCents > 0 }.prefix(6))
+        let rest = m.usual.dropFirst(top.count).reduce(0) { $0 + $1.usualCents }
+        let scale = Double(max(1, top.map { max($0.usualCents, $0.nowCents) }.max() ?? 1))
+        VStack(alignment: .leading, spacing: 10) {
+            Rectangle().fill(Self.grid).frame(height: 1)
+            Button {
+                withAnimation(.snappy) { showUsual.toggle() }
+            } label: {
+                HStack {
+                    Text("What makes up a usual month").font(.subheadline.weight(.semibold)).foregroundStyle(Self.mid)
+                    Spacer()
+                    Image(systemName: "chevron.down").font(.caption.weight(.semibold)).foregroundStyle(Self.soft)
+                        .rotationEffect(.degrees(showUsual ? 180 : 0))
+                }
+                .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+            if showUsual {
+                Text("Your last 3 months of spending, averaged to \(Format.dollars(usualMonth)) a month. Trips and one-offs you've confirmed are left out.")
+                    .font(.caption).foregroundStyle(Self.soft)
+                ForEach(top, id: \.category) { u in
+                    HStack(spacing: 10) {
+                        Glyph(style: CategoryStyle.of(u.category) ?? CategoryStyle.other, size: 26)
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(u.category).font(.subheadline).foregroundStyle(Self.cream).lineLimit(1)
+                            bar(Double(u.usualCents) / scale, Self.soft.opacity(0.6))
+                            bar(Double(u.nowCents) / scale, u.nowCents > u.usualCents ? Self.over : Self.mint)
+                        }
+                        VStack(alignment: .trailing, spacing: 1) {
+                            Text("\(Format.dollars(u.usualCents)) usual").font(.caption.weight(.semibold)).foregroundStyle(Self.cream)
+                            Text("\(Format.dollars(u.nowCents)) so far").font(.caption).foregroundStyle(Self.soft)
+                        }
+                        .monospacedDigit()
+                    }
+                    .accessibilityElement(children: .combine)
+                }
+                if rest > 0 {
+                    Text("Everything else: \(Format.dollars(rest)) a month").font(.caption).foregroundStyle(Self.soft)
+                }
+                if !m.bigOnes.isEmpty {
+                    Text("Biggest buys in those months").font(.caption.weight(.semibold)).foregroundStyle(Self.mid).padding(.top, 2)
+                    ForEach(m.bigOnes, id: \.id) { b in
+                        HStack(alignment: .firstTextBaseline) {
+                            Text(b.description).foregroundStyle(Self.cream).lineLimit(1)
+                            Text("· \(b.date.date().formatted(.dateTime.month(.abbreviated).day())) · \(b.category)").foregroundStyle(Self.soft).lineLimit(1)
+                            Spacer(minLength: 6)
+                            Text(Format.dollars(b.amountCents)).fontWeight(.semibold).foregroundStyle(Self.cream).monospacedDigit()
+                        }
+                        .font(.footnote)
+                    }
+                }
+                Text("Looks too high? Anything that isn't really spending (paying off a card, moving money to savings) should be set to Card payment or Transfer, and a trip can be marked as a one-off. Either way it drops out of usual.")
+                    .font(.caption).foregroundStyle(Self.soft)
+            }
+        }
+        .padding(.top, 8)
+    }
+
+    private func bar(_ f: Double, _ color: Color) -> some View {
+        Capsule().fill(Self.grid.opacity(0.6)).frame(height: 5)
+            .overlay(alignment: .leading) {
+                GeometryReader { g in Capsule().fill(color).frame(width: g.size.width * min(1, max(0, f))) }
+            }
     }
 }
 

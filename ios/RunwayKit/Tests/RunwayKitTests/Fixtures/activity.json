@@ -3549,7 +3549,77 @@
     1250
    ],
    "usualDayCents": 6050,
-   "vsUsualCents": 4755
+   "vsUsualCents": 4755,
+   "usual": [
+    {
+     "category": "Dining",
+     "usualCents": 76025,
+     "nowCents": 29345
+    },
+    {
+     "category": "Shopping",
+     "usualCents": 42651,
+     "nowCents": 24025
+    },
+    {
+     "category": "Groceries",
+     "usualCents": 40939,
+     "nowCents": 6325
+    },
+    {
+     "category": "Car",
+     "usualCents": 10560,
+     "nowCents": 0
+    },
+    {
+     "category": "Transport",
+     "usualCents": 10271,
+     "nowCents": 2375
+    },
+    {
+     "category": "Coffee",
+     "usualCents": 4412,
+     "nowCents": 725
+    },
+    {
+     "category": "Personal care",
+     "usualCents": 1533,
+     "nowCents": 0
+    },
+    {
+     "category": "Subscriptions",
+     "usualCents": 1158,
+     "nowCents": 1200
+    },
+    {
+     "category": "Entertainment",
+     "usualCents": 0,
+     "nowCents": 3850
+    }
+   ],
+   "bigOnes": [
+    {
+     "id": "00000000-0000-4000-9200-000000000253",
+     "date": "2026-10-10",
+     "description": "Auto service",
+     "category": "Car",
+     "amountCents": 31000
+    },
+    {
+     "id": "00000000-0000-4000-9100-000000000840",
+     "date": "2026-09-19",
+     "description": "Groceries",
+     "category": "Groceries",
+     "amountCents": 8975
+    },
+    {
+     "id": "00000000-0000-4000-9100-000000000570",
+     "date": "2026-10-16",
+     "description": "Groceries",
+     "category": "Groceries",
+     "amountCents": 8525
+    }
+   ]
   }
  },
  {
@@ -6601,7 +6671,8 @@
     "category": "Car",
     "status": "posted",
     "cleared": true,
-    "flexible": true
+    "flexible": true,
+    "oneOff": "Ski trip"
    },
    {
     "id": "00000000-0000-4000-9200-000000000254",
@@ -7115,8 +7186,73 @@
     0,
     1250
    ],
-   "usualDayCents": 6127,
-   "vsUsualCents": 17292
+   "usualDayCents": 5790,
+   "vsUsualCents": 8530,
+   "usual": [
+    {
+     "category": "Dining",
+     "usualCents": 67323,
+     "nowCents": 66960
+    },
+    {
+     "category": "Groceries",
+     "usualCents": 46443,
+     "nowCents": 6325
+    },
+    {
+     "category": "Shopping",
+     "usualCents": 34422,
+     "nowCents": 48525
+    },
+    {
+     "category": "Transport",
+     "usualCents": 9503,
+     "nowCents": 5600
+    },
+    {
+     "category": "Coffee",
+     "usualCents": 3401,
+     "nowCents": 5050
+    },
+    {
+     "category": "Subscriptions",
+     "usualCents": 1035,
+     "nowCents": 1200
+    },
+    {
+     "category": "Personal care",
+     "usualCents": 0,
+     "nowCents": 4500
+    },
+    {
+     "category": "Entertainment",
+     "usualCents": 0,
+     "nowCents": 3850
+    }
+   ],
+   "bigOnes": [
+    {
+     "id": "00000000-0000-4000-9100-000000000840",
+     "date": "2026-12-04",
+     "description": "Groceries",
+     "category": "Groceries",
+     "amountCents": 8975
+    },
+    {
+     "id": "00000000-0000-4000-9100-000000000570",
+     "date": "2026-12-31",
+     "description": "Groceries",
+     "category": "Groceries",
+     "amountCents": 8525
+    },
+    {
+     "id": "00000000-0000-4000-9000-000000000280",
+     "date": "2027-01-29",
+     "description": "Groceries",
+     "category": "Groceries",
+     "amountCents": 8425
+    }
+   ]
   }
  },
  {
@@ -7143,7 +7279,15 @@
     1250
    ],
    "usualDayCents": 0,
-   "vsUsualCents": 0
+   "vsUsualCents": 0,
+   "usual": [
+    {
+     "category": "Dining",
+     "usualCents": 0,
+     "nowCents": 1250
+    }
+   ],
+   "bigOnes": []
   }
  }
 ]
