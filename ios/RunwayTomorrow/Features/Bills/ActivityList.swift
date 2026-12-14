@@ -604,10 +604,11 @@ private struct ActivityHeroView: View {
     }
 
     @State private var showUsual = false
+    @State private var showAllUsual = false
 
     /// The website's UsualMonth: what makes up the dashed line, and the biggest buys in it.
     @ViewBuilder private func usualMonthPart(_ usualMonth: Cents) -> some View {
-        let top = Array(m.usual.filter { $0.usualCents > 0 }.prefix(6))
+        let top = Array(m.usual.filter { $0.usualCents > 0 }.prefix(showAllUsual ? 99 : 6))
         let rest = m.usual.dropFirst(top.count).reduce(0) { $0 + $1.usualCents }
         let scale = Double(max(1, top.map { max($0.usualCents, $0.nowCents) }.max() ?? 1))
         VStack(alignment: .leading, spacing: 10) {
@@ -644,7 +645,14 @@ private struct ActivityHeroView: View {
                     .accessibilityElement(children: .combine)
                 }
                 if rest > 0 {
-                    Text("Everything else: \(Format.dollars(rest)) a month").font(.caption).foregroundStyle(Self.soft)
+                    Button { withAnimation(.snappy) { showAllUsual = true } } label: {
+                        HStack(spacing: 4) {
+                            Text("Everything else: \(Format.dollars(rest)) a month")
+                            Text("Show all").fontWeight(.semibold).foregroundStyle(Self.mint)
+                        }
+                        .font(.caption).foregroundStyle(Self.soft)
+                    }
+                    .buttonStyle(.plain)
                 }
                 if !m.bigOnes.isEmpty {
                     Text("Biggest buys in those months").font(.caption.weight(.semibold)).foregroundStyle(Self.mid).padding(.top, 2)

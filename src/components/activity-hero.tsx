@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import type { ActivityMonth } from "@/lib/view/activity";
 import type { ISODate } from "@/lib/dates";
 import { Money } from "./privacy";
@@ -87,7 +90,8 @@ const shortDate = (d: ISODate) => `${SHORT[Number(d.slice(5, 7)) - 1] ?? ""} ${N
 
 /** What makes up the usual month: the categories behind the dashed line, and the biggest buys in it. */
 function UsualMonth({ m, usualMonth }: { m: ActivityMonth; usualMonth: number }) {
-  const top = m.usual.filter((u) => u.usualCents > 0).slice(0, 6);
+  const [all, setAll] = useState(false);
+  const top = m.usual.filter((u) => u.usualCents > 0).slice(0, all ? undefined : 6);
   const rest = m.usual.slice(top.length).reduce((t, u) => t + u.usualCents, 0);
   const scale = Math.max(1, ...top.map((u) => Math.max(u.usualCents, u.nowCents)));
   return (
@@ -119,7 +123,11 @@ function UsualMonth({ m, usualMonth }: { m: ActivityMonth; usualMonth: number })
           </li>
         ))}
       </ul>
-      {rest > 0 && <p className="mt-2 text-[11.5px] text-[#b4bcaa]">Everything else: <Money cents={rest} whole /> a month</p>}
+      {rest > 0 && (
+        <button type="button" onClick={() => setAll(true)} className="mt-2 text-[11.5px] text-[#b4bcaa]">
+          Everything else: <Money cents={rest} whole /> a month <span className="font-semibold text-[#7fd39a]">Show all</span>
+        </button>
+      )}
       {m.bigOnes.length > 0 && (
         <>
           <p className="mt-3 text-[12px] font-semibold text-[#d9dccf]">Biggest buys in those months</p>
