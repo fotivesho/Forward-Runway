@@ -224,11 +224,11 @@ private struct NetWorthCard: View {
                     .font(.footnote.weight(.semibold))
                     .textCase(.uppercase)
                     .tracking(0.6)
-                    .foregroundStyle(Hero.soft)
+                    .foregroundStyle(HeroInk.soft)
                 Text(net < 0 ? Format.signedDollars(net) : Format.dollars(net))
                     .font(.system(size: 52, weight: .bold, design: .serif))
                     .monospacedDigit()
-                    .foregroundStyle(net < 0 ? Hero.over : Hero.cream)
+                    .foregroundStyle(net < 0 ? HeroInk.over : HeroInk.cream)
                     .contentTransition(.numericText(value: Double(net)))
                     .minimumScaleFactor(0.6)
                     .lineLimit(1)
@@ -236,26 +236,26 @@ private struct NetWorthCard: View {
                     .font(.callout)
                     .foregroundStyle(.secondary)
                 VStack(spacing: 6) {
-                    bar([(worth.cash, Hero.mint), (worth.saved, Hero.save)])
-                    bar([(worth.cardsOwed, Hero.bills), (worth.loans, Hero.home)])
+                    bar([(worth.cash, HeroInk.mint), (worth.saved, HeroInk.save)])
+                    bar([(worth.cardsOwed, HeroInk.bills), (worth.loans, HeroInk.home)])
                 }
                 .padding(.top, 10)
                 .accessibilityHidden(true)
                 Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 6) {
                     GridRow {
-                        legend("Cash", worth.cash, Hero.mint)
-                        legend("Savings", worth.saved, Hero.save)
+                        legend("Cash", worth.cash, HeroInk.mint)
+                        legend("Savings", worth.saved, HeroInk.save)
                     }
                     GridRow {
-                        legend("Cards", -worth.cardsOwed, Hero.bills)
-                        legend("Loans", -worth.loans, Hero.home)
+                        legend("Cards", -worth.cardsOwed, HeroInk.bills)
+                        legend("Loans", -worth.loans, HeroInk.home)
                     }
                 }
                 .padding(.top, 6)
             }
             .padding(18)
             if let low = worth.lowAhead {
-                Rectangle().fill(Hero.line).frame(height: 1)
+                Rectangle().fill(HeroInk.line).frame(height: 1)
                 Button(action: openPlan) {
                     HStack(spacing: 10) {
                         Image(systemName: low.cents < floor ? "exclamationmark.triangle.fill" : "chart.line.downtrend.xyaxis")

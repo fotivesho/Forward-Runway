@@ -65,7 +65,7 @@ extension UIColor {
 }
 
 /// The dark green hero card (Activity, Budget, Insights, Plan, Accounts), the same in light and dark mode.
-enum Hero {
+enum HeroInk {
     static let bg = Color(red: 0.07, green: 0.153, blue: 0.102)
     static let line = Color(red: 0.169, green: 0.290, blue: 0.212)
     static let cream = Color(red: 0.965, green: 0.945, blue: 0.894)
@@ -85,7 +85,7 @@ extension View {
     func heroCard(padding: CGFloat = 18) -> some View {
         self
             .padding(padding)
-            .background(Hero.bg, in: .rect(cornerRadius: 24, style: .continuous))
+            .background(HeroInk.bg, in: .rect(cornerRadius: 24, style: .continuous))
             .environment(\.colorScheme, .dark)
     }
 }
