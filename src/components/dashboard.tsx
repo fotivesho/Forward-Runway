@@ -60,8 +60,8 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
         {m.question && <QuestionCard question={m.question} accounts={accounts} today={today} />}
 
         {/* The hero: one number, on its own */}
-        <section aria-labelledby="safe-title" className="card overflow-hidden">
-          <div className="bg-gradient-to-br from-surface-3 to-surface px-5 pb-5 pt-5 sm:px-6">
+        <section aria-labelledby="safe-title" className="hero-dark overflow-hidden">
+          <div className="px-5 pb-5 pt-5 sm:px-6">
             <div className="flex items-center justify-between gap-2">
               <h2 id="safe-title" className="text-sm font-bold text-muted">
                 Today&apos;s limit
