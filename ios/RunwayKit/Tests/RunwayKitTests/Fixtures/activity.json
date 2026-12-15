@@ -3731,29 +3731,7 @@
    ],
    "lumpyCents": 0,
    "lumpyFrom": [],
-   "bigOnes": [
-    {
-     "id": "00000000-0000-4000-9200-000000000253",
-     "date": "2026-10-10",
-     "description": "Auto service",
-     "category": "Car",
-     "amountCents": 31000
-    },
-    {
-     "id": "00000000-0000-4000-9100-000000000840",
-     "date": "2026-09-19",
-     "description": "Groceries",
-     "category": "Groceries",
-     "amountCents": 8975
-    },
-    {
-     "id": "00000000-0000-4000-9100-000000000570",
-     "date": "2026-10-16",
-     "description": "Groceries",
-     "category": "Groceries",
-     "amountCents": 8525
-    }
-   ]
+   "bigOnes": []
   }
  },
  {
@@ -7498,29 +7476,7 @@
    ],
    "lumpyCents": 0,
    "lumpyFrom": [],
-   "bigOnes": [
-    {
-     "id": "00000000-0000-4000-9200-000000000253",
-     "date": "2026-12-25",
-     "description": "Auto service",
-     "category": "Car",
-     "amountCents": 31000
-    },
-    {
-     "id": "00000000-0000-4000-9100-000000000840",
-     "date": "2026-12-04",
-     "description": "Groceries",
-     "category": "Groceries",
-     "amountCents": 8975
-    },
-    {
-     "id": "00000000-0000-4000-9100-000000000570",
-     "date": "2026-12-31",
-     "description": "Groceries",
-     "category": "Groceries",
-     "amountCents": 8525
-    }
-   ]
+   "bigOnes": []
   }
  },
  {
@@ -11450,11 +11406,6 @@
     },
     {
      "category": "Personal care",
-     "usualCents": 0,
-     "nowCents": 0
-    },
-    {
-     "category": "Travel",
      "usualCents": 0,
      "nowCents": 0
     }

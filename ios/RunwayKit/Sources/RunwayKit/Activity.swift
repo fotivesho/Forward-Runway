@@ -41,6 +41,12 @@ public struct ActivityMonth: Codable, Sendable, Hashable {
     /// The 3 biggest purchases in those months.
     public var bigOnes: [BigOne]
 
+    /// activity.ts tripLike: travel is trips by nature, never part of a usual month.
+    static func tripLike(_ c: String) -> Bool {
+        let l = c.lowercased()
+        return l.contains("travel") || l.contains("vacation") || l.contains("trip")
+    }
+
     /// activity.ts middle: the middle value of 1–3 months; two values average.
     static func middle(_ xs: [Cents]) -> Cents {
         let s = xs.sorted()
@@ -93,7 +99,7 @@ public struct ActivityMonth: Codable, Sendable, Hashable {
         }
         let seen = (0..<3).filter { monthTotal[$0] > 0 }
         var typical: [String: Cents] = [:]
-        for (c, row) in byMonth { typical[c] = middle(seen.map { row[$0] }) }
+        for (c, row) in byMonth where !tripLike(c) { typical[c] = middle(seen.map { row[$0] }) }
         let usualMonth = typical.values.reduce(0, +)
         let has = !seen.isEmpty
         let usualDay: Cents = has ? Cents((Double(usualMonth) / Double(monthDays)).rounded()) : 0
@@ -112,12 +118,13 @@ public struct ActivityMonth: Codable, Sendable, Hashable {
             let typ = typical[c] ?? 0
             let e = avg - typ
             // Lumpy: well above its typical month (a trip, a repair), not a steady category's wobble.
-            if e >= 2_500 && e * 2 >= typ { extra.append(Extra(category: c, cents: e)) }
+            if e >= 2_500 && (tripLike(c) || e * 2 >= typ) { extra.append(Extra(category: c, cents: e)) }
         }
         extra.sort { a, b in a.cents != b.cents ? a.cents > b.cents : a.category < b.category }
         let extraCents = extra.reduce(0) { $0 + $1.cents }
         let lumpy = has && extraCents >= max(10_000, Cents((Double(usualMonth) / 10).rounded()))
-        let big = histTxns.sorted { a, b in
+        let lumpyCats = Set(extra.map { $0.category })
+        let big = histTxns.filter { lumpy && ($0.oneOff != nil || lumpyCats.contains(nameOf($0))) }.sorted { a, b in
             if a.amountCents != b.amountCents { return a.amountCents > b.amountCents }
             if a.date != b.date { return a.date > b.date }
             return a.id < b.id

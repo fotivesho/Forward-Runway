@@ -39,13 +39,15 @@ export type ActivityMonth = {
   lumpyCents: number;
   /** The categories most of that comes from (up to 3). */
   lumpyFrom: string[];
-  /** The 3 biggest purchases in those months. */
+  /** The 3 biggest buys behind trips & big buys (none when that isn't shown). */
   bigOnes: BigOne[];
 };
 
 const spending = (t: OneTimeTransaction) => t.direction === "out" && t.status === "posted" && !notSpendingTxn(t);
 const nameOf = (t: OneTimeTransaction) => t.category || "Other";
 const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+/** Travel is trips by nature: never part of a usual month, always with trips & big buys. */
+const tripLike = (c: string) => /travel|vacation|trip/i.test(c);
 
 /** The middle value (of 1–3 months): two values average. */
 function middle(xs: number[]): number {
@@ -97,7 +99,7 @@ export function activityMonth(txns: OneTimeTransaction[], today: ISODate, rules:
   // Only months your history covers (a bank linked last month has 1 month, not 3 with two empty).
   const seen = [0, 1, 2].filter((i) => monthTotal[i]! > 0);
   const typical = new Map<string, number>();
-  for (const [c, row] of byMonth) typical.set(c, middle(seen.map((i) => row[i]!)));
+  for (const [c, row] of byMonth) if (!tripLike(c)) typical.set(c, middle(seen.map((i) => row[i]!)));
   const usualMonthCents = [...typical.values()].reduce((a, b) => a + b, 0);
   const has = seen.length > 0;
   const usualDayCents = has ? Math.round(usualMonthCents / monthDays) : 0;
@@ -109,11 +111,14 @@ export function activityMonth(txns: OneTimeTransaction[], today: ISODate, rules:
   const extra = [...allBy.entries()]
     .map(([category, total]) => ({ category, cents: Math.round(total / Math.max(1, seen.length)) - (typical.get(category) ?? 0) }))
     // Lumpy: well above its typical month (a trip, a repair), not a steady category's wobble.
-    .filter((e) => e.cents >= 2_500 && e.cents * 2 >= (typical.get(e.category) ?? 0))
+    .filter((e) => e.cents >= 2_500 && (tripLike(e.category) || e.cents * 2 >= (typical.get(e.category) ?? 0)))
     .sort((a, b) => b.cents - a.cents || cmp(a.category, b.category));
   const extraCents = extra.reduce((a, e) => a + e.cents, 0);
   const lumpy = has && extraCents >= Math.max(10_000, Math.round(usualMonthCents / 10));
-  const bigOnes = [...histTxns]
+  // The biggest buys behind trips & big buys: confirmed one-offs and the lumpy categories.
+  const lumpyCats = new Set(extra.map((e) => e.category));
+  const bigOnes = histTxns
+    .filter((t) => lumpy && (!!t.oneOff || lumpyCats.has(nameOf(t))))
     .sort((a, b) => b.amountCents - a.amountCents || cmp(b.date, a.date) || cmp(a.id, b.id))
     .slice(0, 3)
     .map((t) => ({ id: t.id, date: t.date, description: t.description, category: nameOf(t), amountCents: t.amountCents }));
