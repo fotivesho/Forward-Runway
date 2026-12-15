@@ -525,12 +525,26 @@ private struct ActivityHeroView: View {
                 Text("Everyday spending in \(month)").font(.footnote).foregroundStyle(Self.soft)
                 Spacer()
                 if m.usualMonthCents > 0 {
-                    Text("\(Format.dollars(abs(m.vsUsualCents))) \(ahead ? "ahead of" : "under") usual")
-                        .font(.footnote.weight(.bold))
-                        .foregroundStyle(ahead ? Self.over : Self.mint)
+                    Button { explain = true } label: {
+                        Image(systemName: "info.circle").font(.body).foregroundStyle(Self.mid)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("What does this mean?")
                 }
             }
             Text(Format.dollars(m.spentCents)).font(.system(size: 34, design: .serif)).foregroundStyle(Self.cream)
+            if m.usualMonthCents > 0 {
+                Group {
+                    if abs(m.vsUsualCents) < 2500 {
+                        Text("Right where you normally are by now.")
+                    } else {
+                        Text("\(Text("\(Format.dollars(abs(m.vsUsualCents))) \(ahead ? "more" : "less")").bold().foregroundStyle(ahead ? Self.over : Self.mint)) than you normally spend by now.")
+                    }
+                }
+                .font(.footnote)
+                .foregroundStyle(Self.mid)
+                .padding(.top, 2)
+            }
             Chart {
                 if m.usualMonthCents > 0 {
                     LineMark(x: .value("Day", 0), y: .value("Usual", 0), series: .value("Line", "usual"))
@@ -540,7 +554,7 @@ private struct ActivityHeroView: View {
                         .foregroundStyle(Self.soft)
                         .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
                         .annotation(position: .top, alignment: .trailing) {
-                            Text("usual month \(Format.dollars(usualMonth))").font(.system(size: 10.5)).foregroundStyle(Self.soft)
+                            Text("normal month \(Format.dollars(usualMonth))").font(.system(size: 10.5)).foregroundStyle(Self.soft)
                         }
                 }
                 ForEach(points) { p in
@@ -584,7 +598,7 @@ private struct ActivityHeroView: View {
             .frame(height: 130)
             .padding(.top, 10)
             .accessibilityElement()
-            .accessibilityLabel("Spending adds up to \(Format.dollars(m.spentCents)) by day \(n)" + (m.usualMonthCents > 0 ? ", against about \(Format.dollars(m.usualDayCents * Cents(n))) in a usual month by now." : "."))
+            .accessibilityLabel("Spending adds up to \(Format.dollars(m.spentCents)) by day \(n)" + (m.usualMonthCents > 0 ? ", against about \(Format.dollars(m.usualDayCents * Cents(n))) in a normal month by now." : "."))
             HStack(spacing: 14) {
                 HStack(spacing: 5) { Capsule().fill(Self.mint).frame(width: 14, height: 2.5); Text("this month, adding up") }
                     .accessibilityHidden(true)
@@ -593,13 +607,13 @@ private struct ActivityHeroView: View {
                         HStack(spacing: 5) {
                             Rectangle().fill(.clear).frame(width: 14, height: 1.5)
                                 .overlay(Line().stroke(Self.soft, style: StrokeStyle(lineWidth: 1.5, dash: [3, 2])))
-                            Text("a usual month")
-                            Text("What's usual?").fontWeight(.semibold).foregroundStyle(Self.mint)
+                            Text("a normal month")
+                            Text("What's this?").fontWeight(.semibold).foregroundStyle(Self.mint)
                         }
                         .contentShape(.rect)
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("What's a usual month?")
+                    .accessibilityLabel("What's a normal month?")
                 }
             }
             .font(.caption2)
@@ -630,8 +644,17 @@ private struct UsualMonthSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    Text("Everyday spending only: rent, bills, loans and subscriptions are on Autopilot. For each category, a typical month from your last 3, added up, so one big trip or buy doesn't move it.")
-                        .font(.subheadline).foregroundStyle(.secondary)
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text("About \(Format.dollars(m.usualMonthCents)) of everyday spending").font(.title3.weight(.semibold))
+                        Text("It's what you usually spend on day-to-day things like groceries, eating out and shopping, based on your last 3 months.")
+                        Text("\(Text("Not included:").bold().foregroundStyle(.primary)) rent, bills and subscriptions (they're about the same every month, so they live in Autopilot), and trips or big one-time buys (so one pricey month doesn't throw it off).")
+                        Text("\(Text("Reading the chart:").bold().foregroundStyle(.primary)) the dashed line is a normal month adding up day by day. If your green line is above it, you're spending faster than usual. Below it, slower.")
+                    }
+                    .font(.subheadline).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    Text("Where it usually goes · this month so far")
+                        .font(.caption.weight(.bold)).textCase(.uppercase).foregroundStyle(.secondary)
+                        .padding(.top, 4)
                     VStack(spacing: 14) {
                         ForEach(shown, id: \.category) { u in row(u) }
                     }
@@ -645,7 +668,7 @@ private struct UsualMonthSheet: View {
                 }
                 .padding(20)
             }
-            .navigationTitle("Usual month: \(Format.dollars(m.usualMonthCents))")
+            .navigationTitle("What's a normal month?")
             .navigationBarTitleDisplayMode(.inline)
         }
     }
@@ -675,9 +698,9 @@ private struct UsualMonthSheet: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 10) {
                 Glyph(style: CategoryStyle.of("Travel") ?? CategoryStyle.other, size: 30)
-                Text("Trips & big buys: about \(Format.dollars(m.lumpyCents)) a month").font(.subheadline.weight(.bold))
+                Text("Trips & big buys: about \(Format.dollars(m.lumpyCents)) a month on average").font(.subheadline.weight(.bold))
             }
-            Text("On top of usual, mostly \(Self.list(m.lumpyFrom)). They come and go, so they're left out of the line. Add the next one on Plan and you'll see it coming.")
+            Text("Mostly \(Self.list(m.lumpyFrom)). These come and go, so they're kept out of a normal month. Planning one? Add it in Plan and we'll make room for it.")
                 .font(.subheadline).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             ForEach(m.bigOnes, id: \.id) { b in

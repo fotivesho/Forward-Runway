@@ -43,16 +43,22 @@ export function ActivityHero({ m, today }: { m: ActivityMonth; today: ISODate })
       <div className="flex items-baseline justify-between gap-2">
         <p className="text-[13px] text-[#b4bcaa]">Everyday spending in {month}</p>
         {m.usualMonthCents > 0 && (
-          <p className={`text-[13px] font-bold ${ahead ? "text-[#ff8a7a]" : "text-[#7fd39a]"}`}>
-            <Money cents={Math.abs(m.vsUsualCents)} whole /> {ahead ? "ahead of" : "under"} usual
-          </p>
+          <button type="button" onClick={() => setExplain(true)} aria-label="What does this mean?"
+            className="flex h-6 w-6 items-center justify-center rounded-full bg-white/10 text-[12px] font-bold text-[#d9dccf]">i</button>
         )}
       </div>
       <p className="mt-0.5 font-display text-[34px] leading-none"><Money cents={m.spentCents} whole /></p>
+      {m.usualMonthCents > 0 && (
+        <p className="mt-1.5 text-[13px] text-[#d9dccf]">
+          {Math.abs(m.vsUsualCents) < 2500 ? "Right where you normally are by now." : <>
+            <span className={`font-bold ${ahead ? "text-[#ff8a7a]" : "text-[#7fd39a]"}`}><Money cents={Math.abs(m.vsUsualCents)} whole /> {ahead ? "more" : "less"}</span> than you normally spend by now.
+          </>}
+        </p>
+      )}
 
       <div className="relative mt-4 h-[120px]">
         <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full overflow-visible" role="img"
-          aria-label={`Spending adds up to ${Math.round(m.spentCents / 100)} dollars by day ${n}${m.usualMonthCents > 0 ? `, against about ${Math.round((m.usualDayCents * n) / 100)} dollars in a usual month by now` : ""}.`}>
+          aria-label={`Spending adds up to ${Math.round(m.spentCents / 100)} dollars by day ${n}${m.usualMonthCents > 0 ? `, against about ${Math.round((m.usualDayCents * n) / 100)} dollars in a normal month by now` : ""}.`}>
           {[0.25, 0.5, 0.75].map((f) => <line key={f} x1="0" x2={W} y1={H * f} y2={H * f} stroke="#2b4a36" strokeWidth="1" vectorEffect="non-scaling-stroke" />)}
           <path d={area} fill="#7fd39a" fillOpacity="0.14" />
           {m.usualMonthCents > 0 && (
@@ -70,7 +76,7 @@ export function ActivityHero({ m, today }: { m: ActivityMonth; today: ISODate })
         )}
         {m.usualMonthCents > 0 && (
           <button type="button" onClick={() => setExplain(true)} className="absolute right-0 -translate-y-full whitespace-nowrap pb-0.5 text-[10.5px] text-[#b4bcaa] underline decoration-dotted underline-offset-2" style={{ top: pct(yv(usualMonth), H) }}>
-            usual month <Money cents={usualMonth} whole />
+            normal month <Money cents={usualMonth} whole />
           </button>
         )}
       </div>
@@ -83,8 +89,8 @@ export function ActivityHero({ m, today }: { m: ActivityMonth; today: ISODate })
         <span className="inline-flex items-center gap-1.5"><span aria-hidden className="h-0.5 w-3.5 rounded bg-[#7fd39a]" />this month, adding up</span>
         {m.usualMonthCents > 0 && (
           <button type="button" onClick={() => setExplain(true)} className="inline-flex items-center gap-1.5 text-left">
-            <span aria-hidden className="w-3.5 border-t-[1.5px] border-dashed border-[#b4bcaa]" />a usual month
-            <span className="font-semibold text-[#7fd39a]">What&apos;s usual?</span>
+            <span aria-hidden className="w-3.5 border-t-[1.5px] border-dashed border-[#b4bcaa]" />a normal month
+            <span className="font-semibold text-[#7fd39a]">What&apos;s this?</span>
           </button>
         )}
       </div>
@@ -103,11 +109,14 @@ function UsualMonth({ m, open, onClose }: { m: ActivityMonth; open: boolean; onC
   const parts = m.usual.filter((u) => u.usualCents > 0);
   const shown = all ? parts : parts.slice(0, 5);
   return (
-    <Modal open={open} onClose={onClose} title={<>Your usual month: <Money cents={m.usualMonthCents} whole /></>} subtitle="What the dashed line is made of">
-      <p className="text-sm text-muted">
-        Everyday spending only: rent, bills, loans and subscriptions are on Autopilot. For each category, a typical month from your last 3, added up, so one big trip or buy doesn&apos;t move it.
-      </p>
-      <ul className="mt-4 space-y-3">
+    <Modal open={open} onClose={onClose} title="What's a normal month?" subtitle={<>About <Money cents={m.usualMonthCents} whole /> of everyday spending</>}>
+      <div className="space-y-2.5 text-sm leading-relaxed text-muted">
+        <p>It&apos;s what you usually spend on day-to-day things like groceries, eating out and shopping, based on your last 3 months.</p>
+        <p><span className="font-semibold text-ink">Not included:</span> rent, bills and subscriptions (they&apos;re about the same every month, so they live in Autopilot), and trips or big one-time buys (so one pricey month doesn&apos;t throw it off).</p>
+        <p><span className="font-semibold text-ink">Reading the chart:</span> the dashed line is a normal month adding up day by day. If your green line is above it, you&apos;re spending faster than usual. Below it, slower.</p>
+      </div>
+      <h3 className="mt-5 text-xs font-bold uppercase tracking-wide text-faint">Where it usually goes · this month so far</h3>
+      <ul className="mt-3 space-y-3">
         {shown.map((u) => {
           const over = u.nowCents > u.usualCents;
           return (
@@ -135,10 +144,10 @@ function UsualMonth({ m, open, onClose }: { m: ActivityMonth; open: boolean; onC
         <section className="mt-5 rounded-2xl bg-surface-2 p-4">
           <p className="flex items-center gap-2 text-sm font-bold text-ink">
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#3aa0b8] text-white"><Plane size={15} aria-hidden /></span>
-            Trips &amp; big buys: about <Money cents={m.lumpyCents} whole /> a month
+            Trips &amp; big buys: about <Money cents={m.lumpyCents} whole /> a month on average
           </p>
           <p className="mt-2 text-sm text-muted">
-            On top of usual, mostly {listOf(m.lumpyFrom)}. They come and go, so they&apos;re left out of the line. Add the next one on Plan and you&apos;ll see it coming.
+            Mostly {listOf(m.lumpyFrom)}. These come and go, so they&apos;re kept out of a normal month. Planning one? Add it in Plan and we&apos;ll make room for it.
           </p>
           {m.bigOnes.length > 0 && (
             <ul className="mt-3 space-y-1 text-[13px]">
