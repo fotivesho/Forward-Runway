@@ -135,8 +135,9 @@ struct ActivityTests {
     @Test("Activity's month by day matches the website")
     func activity() throws {
         let cases = try Fixtures.load([Case].self, "activity")
-        #expect(cases.count == 3)
+        #expect(cases.count == 4)
         #expect(cases.contains { $0.expected.usualDayCents > 0 } && cases.contains { $0.expected.usualDayCents == 0 })
+        #expect(cases.contains { $0.expected.lumpyCents > 0 })
         for c in cases { #expect(ActivityMonth.of(c.transactions, today: c.today) == c.expected, "\(c.today.iso)") }
     }
 }

@@ -512,16 +512,16 @@ private struct ActivityHeroView: View {
         let n = m.days.count
         let points = m.days.enumerated().reduce(into: [Point(day: 0, cents: 0)]) { out, e in out.append(Point(day: e.offset + 1, cents: (out.last?.cents ?? 0) + e.element)) }
         let running = points.last?.cents ?? 0
-        let usualMonth = m.usualDayCents * Cents(monthDays)
+        let usualMonth = m.usualMonthCents
         let big = m.days.indices.max { m.days[$0] < m.days[$1] } ?? 0
         let bigC = m.days.isEmpty ? 0 : m.days[big]
         let showBig = bigC > 0 && bigC > m.usualDayCents * 3
-        let ahead = m.usualDayCents > 0 && m.vsUsualCents < 0
+        let ahead = m.usualMonthCents > 0 && m.vsUsualCents < 0
         VStack(alignment: .leading, spacing: 4) {
             HStack(alignment: .firstTextBaseline) {
                 Text("Spent in \(month) so far").font(.footnote).foregroundStyle(Self.soft)
                 Spacer()
-                if m.usualDayCents > 0 {
+                if m.usualMonthCents > 0 {
                     Text("\(Format.dollars(abs(m.vsUsualCents))) \(ahead ? "ahead of" : "under") usual")
                         .font(.footnote.weight(.bold))
                         .foregroundStyle(ahead ? Self.over : Self.mint)
@@ -529,7 +529,7 @@ private struct ActivityHeroView: View {
             }
             Text(Format.dollars(m.spentCents)).font(.system(size: 34, design: .serif)).foregroundStyle(Self.cream)
             Chart {
-                if m.usualDayCents > 0 {
+                if m.usualMonthCents > 0 {
                     LineMark(x: .value("Day", 0), y: .value("Usual", 0), series: .value("Line", "usual"))
                         .foregroundStyle(Self.soft)
                         .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
@@ -581,103 +581,118 @@ private struct ActivityHeroView: View {
             .frame(height: 130)
             .padding(.top, 10)
             .accessibilityElement()
-            .accessibilityLabel("Spending adds up to \(Format.dollars(m.spentCents)) by day \(n)" + (m.usualDayCents > 0 ? ", against about \(Format.dollars(m.usualDayCents * Cents(n))) in a usual month by now." : "."))
+            .accessibilityLabel("Spending adds up to \(Format.dollars(m.spentCents)) by day \(n)" + (m.usualMonthCents > 0 ? ", against about \(Format.dollars(m.usualDayCents * Cents(n))) in a usual month by now." : "."))
             HStack(spacing: 14) {
                 HStack(spacing: 5) { Capsule().fill(Self.mint).frame(width: 14, height: 2.5); Text("this month, adding up") }
-                if m.usualDayCents > 0 {
-                    HStack(spacing: 5) {
-                        Rectangle().fill(.clear).frame(width: 14, height: 1.5)
-                            .overlay(Line().stroke(Self.soft, style: StrokeStyle(lineWidth: 1.5, dash: [3, 2])))
-                        Text("usual, \(Format.dollars(m.usualDayCents)) a day")
+                    .accessibilityHidden(true)
+                if m.usualMonthCents > 0 {
+                    Button { explain = true } label: {
+                        HStack(spacing: 5) {
+                            Rectangle().fill(.clear).frame(width: 14, height: 1.5)
+                                .overlay(Line().stroke(Self.soft, style: StrokeStyle(lineWidth: 1.5, dash: [3, 2])))
+                            Text("a usual month")
+                            Text("What's usual?").fontWeight(.semibold).foregroundStyle(Self.mint)
+                        }
+                        .contentShape(.rect)
                     }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("What's a usual month?")
                 }
             }
             .font(.caption2)
             .foregroundStyle(Self.soft)
             .padding(.top, 4)
-            .accessibilityHidden(true)
-            if m.usualDayCents > 0 { usualMonthPart(usualMonth) }
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 14)
         .background(Self.hero, in: .rect(cornerRadius: 24, style: .continuous))
+        .sheet(isPresented: $explain) {
+            UsualMonthSheet(m: m)
+                .presentationDetents([.medium, .large])
+                .presentationDragIndicator(.visible)
+        }
     }
 
-    @State private var showUsual = false
-    @State private var showAllUsual = false
+    @State private var explain = false
+}
 
-    /// The website's UsualMonth: what makes up the dashed line, and the biggest buys in it.
-    @ViewBuilder private func usualMonthPart(_ usualMonth: Cents) -> some View {
-        let top = Array(m.usual.filter { $0.usualCents > 0 }.prefix(showAllUsual ? 99 : 6))
-        let rest = m.usual.dropFirst(top.count).reduce(0) { $0 + $1.usualCents }
-        let scale = Double(max(1, top.map { max($0.usualCents, $0.nowCents) }.max() ?? 1))
-        VStack(alignment: .leading, spacing: 10) {
-            Rectangle().fill(Self.grid).frame(height: 1)
-            Button {
-                withAnimation(.snappy) { showUsual.toggle() }
-            } label: {
-                HStack {
-                    Text("What makes up a usual month").font(.subheadline.weight(.semibold)).foregroundStyle(Self.mid)
-                    Spacer()
-                    Image(systemName: "chevron.down").font(.caption.weight(.semibold)).foregroundStyle(Self.soft)
-                        .rotationEffect(.degrees(showUsual ? 180 : 0))
+/// The website's UsualMonth pop-up: what the dashed line is made of, and the trips and big buys left out of it.
+private struct UsualMonthSheet: View {
+    let m: ActivityMonth
+    @State private var all = false
+
+    var body: some View {
+        let parts = m.usual.filter { $0.usualCents > 0 }
+        let shown = all ? parts : Array(parts.prefix(5))
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    Text("For each category, a typical month from your last 3, added up. One big trip or buy doesn't move it.")
+                        .font(.subheadline).foregroundStyle(.secondary)
+                    VStack(spacing: 14) {
+                        ForEach(shown, id: \.category) { u in row(u) }
+                    }
+                    if parts.count > shown.count {
+                        Button("Show all \(parts.count)") { withAnimation(.snappy) { all = true } }
+                            .font(.subheadline.weight(.semibold)).tint(Theme.brand)
+                    }
+                    if m.lumpyCents > 0 { lumpy }
+                    Text("Something here isn't spending, like a card payment or a move to savings? Set it to Card payment or Transfer and it drops out.")
+                        .font(.caption).foregroundStyle(.secondary)
                 }
-                .contentShape(.rect)
+                .padding(20)
             }
-            .buttonStyle(.plain)
-            if showUsual {
-                Text("Your last 3 months of spending, averaged to \(Format.dollars(usualMonth)) a month. Trips and one-offs you've confirmed are left out.")
-                    .font(.caption).foregroundStyle(Self.soft)
-                ForEach(top, id: \.category) { u in
-                    HStack(spacing: 10) {
-                        Glyph(style: CategoryStyle.of(u.category) ?? CategoryStyle.other, size: 26)
-                        VStack(alignment: .leading, spacing: 3) {
-                            Text(u.category).font(.subheadline).foregroundStyle(Self.cream).lineLimit(1)
-                            bar(Double(u.usualCents) / scale, Self.soft.opacity(0.6))
-                            bar(Double(u.nowCents) / scale, u.nowCents > u.usualCents ? Self.over : Self.mint)
-                        }
-                        VStack(alignment: .trailing, spacing: 1) {
-                            Text("\(Format.dollars(u.usualCents)) usual").font(.caption.weight(.semibold)).foregroundStyle(Self.cream)
-                            Text("\(Format.dollars(u.nowCents)) so far").font(.caption).foregroundStyle(Self.soft)
-                        }
-                        .monospacedDigit()
-                    }
-                    .accessibilityElement(children: .combine)
+            .navigationTitle("Usual month: \(Format.dollars(m.usualMonthCents))")
+            .navigationBarTitleDisplayMode(.inline)
+        }
+    }
+
+    private func row(_ u: ActivityMonth.UsualPart) -> some View {
+        let over = u.nowCents > u.usualCents
+        let f = min(1, Double(u.nowCents) / Double(max(1, u.usualCents)))
+        return HStack(spacing: 12) {
+            Glyph(style: CategoryStyle.of(u.category) ?? CategoryStyle.other, size: 30)
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(alignment: .firstTextBaseline) {
+                    Text(u.category).font(.subheadline.weight(.semibold)).lineLimit(1)
+                    Spacer(minLength: 8)
+                    Text("\(Text(Format.dollars(u.nowCents)).fontWeight(.semibold).foregroundStyle(over ? Theme.danger : .primary)) of \(Format.dollars(u.usualCents))")
+                        .font(.subheadline).foregroundStyle(.secondary).monospacedDigit()
                 }
-                if rest > 0 {
-                    Button { withAnimation(.snappy) { showAllUsual = true } } label: {
-                        HStack(spacing: 4) {
-                            Text("Everything else: \(Format.dollars(rest)) a month")
-                            Text("Show all").fontWeight(.semibold).foregroundStyle(Self.mint)
-                        }
-                        .font(.caption).foregroundStyle(Self.soft)
+                Capsule().fill(Theme.hairline).frame(height: 6)
+                    .overlay(alignment: .leading) {
+                        GeometryReader { g in Capsule().fill(over ? Theme.danger : Theme.brand).frame(width: g.size.width * f) }
                     }
-                    .buttonStyle(.plain)
-                }
-                if !m.bigOnes.isEmpty {
-                    Text("Biggest buys in those months").font(.caption.weight(.semibold)).foregroundStyle(Self.mid).padding(.top, 2)
-                    ForEach(m.bigOnes, id: \.id) { b in
-                        HStack(alignment: .firstTextBaseline) {
-                            Text(b.description).foregroundStyle(Self.cream).lineLimit(1)
-                            Text("· \(b.date.date().formatted(.dateTime.month(.abbreviated).day())) · \(b.category)").foregroundStyle(Self.soft).lineLimit(1)
-                            Spacer(minLength: 6)
-                            Text(Format.dollars(b.amountCents)).fontWeight(.semibold).foregroundStyle(Self.cream).monospacedDigit()
-                        }
-                        .font(.footnote)
-                    }
-                }
-                Text("Looks too high? Anything that isn't really spending (paying off a card, moving money to savings) should be set to Card payment or Transfer, and a trip can be marked as a one-off. Either way it drops out of usual.")
-                    .font(.caption).foregroundStyle(Self.soft)
             }
         }
-        .padding(.top, 8)
+        .accessibilityElement(children: .combine)
     }
 
-    private func bar(_ f: Double, _ color: Color) -> some View {
-        Capsule().fill(Self.grid.opacity(0.6)).frame(height: 5)
-            .overlay(alignment: .leading) {
-                GeometryReader { g in Capsule().fill(color).frame(width: g.size.width * min(1, max(0, f))) }
+    private var lumpy: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 10) {
+                Glyph(style: CategoryStyle.of("Travel") ?? CategoryStyle.other, size: 30)
+                Text("Trips & big buys: about \(Format.dollars(m.lumpyCents)) a month").font(.subheadline.weight(.bold))
             }
+            Text("On top of usual, mostly \(Self.list(m.lumpyFrom)). They come and go, so they're left out of the line. Add the next one on Plan and you'll see it coming.")
+                .font(.subheadline).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            ForEach(m.bigOnes, id: \.id) { b in
+                HStack(alignment: .firstTextBaseline) {
+                    Text(b.description).lineLimit(1)
+                    Text("· \(b.date.date().formatted(.dateTime.month(.abbreviated).day()))").foregroundStyle(.secondary)
+                    Spacer(minLength: 6)
+                    Text(Format.dollars(b.amountCents)).fontWeight(.semibold).monospacedDigit()
+                }
+                .font(.footnote)
+            }
+        }
+        .padding(16)
+        .background(Theme.surface, in: .rect(cornerRadius: 18, style: .continuous))
+    }
+
+    private static func list(_ xs: [String]) -> String {
+        xs.count <= 1 ? xs.joined() : xs.dropLast().joined(separator: ", ") + " and " + xs.last!
     }
 }
 

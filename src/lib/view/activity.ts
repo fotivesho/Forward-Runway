@@ -2,12 +2,12 @@ import { addDays, addMonths, daysInMonth, type ISODate } from "../dates";
 import type { OneTimeTransaction } from "../engine";
 import { notSpendingTxn } from "../categories";
 
-/** One category's share of a usual month, against this month so far. */
+/** One category's typical month, against this month so far. */
 export type UsualPart = { category: string; usualCents: number; nowCents: number };
-/** One of the biggest purchases in the usual-month history. */
+/** One of the biggest purchases in the last 3 months. */
 export type BigOne = { id: string; date: ISODate; description: string; category: string; amountCents: number };
 
-/** The Activity tab's top card: this month's spending by day, against a usual day. */
+/** The Activity tab's top card: this month's spending by day, against a usual month. */
 export type ActivityMonth = {
   /** Spent from the 1st through today. */
   spentCents: number;
@@ -15,13 +15,22 @@ export type ActivityMonth = {
   count: number;
   /** Spending on each day of the month so far (index 0 = the 1st). */
   days: number[];
-  /** An average day over the 3 months before this one, leaving out confirmed one-offs (0 when there's no history). */
+  /**
+   * A usual month: each category's typical month (the middle of the last 3), added up. A trip or a big
+   * buy in one month doesn't move it; confirmed one-offs never count. 0 without history.
+   */
+  usualMonthCents: number;
+  /** The usual month as a day (usualMonthCents over this month's days). */
   usualDayCents: number;
   /** Usual-by-now minus spent: positive means under usual. 0 without history. */
   vsUsualCents: number;
   /** What a usual month is made of, by category (biggest first), with this month so far beside it. */
   usual: UsualPart[];
-  /** The 3 biggest purchases behind the usual month, so a big one-off is easy to spot. */
+  /** Trips and big buys: what an average month adds on top of the usual one (0 when it's small). */
+  lumpyCents: number;
+  /** The categories most of that comes from (up to 3). */
+  lumpyFrom: string[];
+  /** The 3 biggest purchases in those months. */
   bigOnes: BigOne[];
 };
 
@@ -29,8 +38,13 @@ const counts = (t: OneTimeTransaction) => t.direction === "out" && t.status === 
 const nameOf = (t: OneTimeTransaction) => t.category || "Other";
 const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
-/** Days between two dates, inclusive. */
-const span = (from: ISODate, to: ISODate) => Math.round((Date.parse(`${to}T12:00:00Z`) - Date.parse(`${from}T12:00:00Z`)) / 86_400_000) + 1;
+/** The middle value (of 1–3 months): two values average. */
+function middle(xs: number[]): number {
+  const s = [...xs].sort((a, b) => a - b);
+  const n = s.length;
+  if (n === 0) return 0;
+  return n % 2 === 1 ? s[(n - 1) / 2]! : Math.round((s[n / 2 - 1]! + s[n / 2]!) / 2);
+}
 
 export function activityMonth(txns: OneTimeTransaction[], today: ISODate): ActivityMonth {
   const monthStart = `${today.slice(0, 7)}-01` as ISODate;
@@ -41,9 +55,11 @@ export function activityMonth(txns: OneTimeTransaction[], today: ISODate): Activ
   let count = 0;
   const histFrom = addMonths(monthStart, -3);
   const histTo = addDays(monthStart, -1);
-  let hist = 0;
-  let seen = false;
-  const histBy = new Map<string, number>();
+  const months = [0, 1, 2].map((i) => addMonths(histFrom, i).slice(0, 7));
+  // Per category: each of the 3 months without one-offs (typical), and the total with them (average).
+  const byMonth = new Map<string, number[]>();
+  const allBy = new Map<string, number>();
+  const monthTotal = [0, 0, 0];
   const nowBy = new Map<string, number>();
   const histTxns: OneTimeTransaction[] = [];
   for (const t of txns) {
@@ -54,22 +70,51 @@ export function activityMonth(txns: OneTimeTransaction[], today: ISODate): Activ
       spent += t.amountCents;
       count += 1;
       nowBy.set(nameOf(t), (nowBy.get(nameOf(t)) ?? 0) + t.amountCents);
-    } else if (t.date >= histFrom && t.date <= histTo && !t.oneOff) {
-      hist += t.amountCents;
-      seen = true;
-      histBy.set(nameOf(t), (histBy.get(nameOf(t)) ?? 0) + t.amountCents);
+    } else if (t.date >= histFrom && t.date <= histTo) {
+      const mi = months.indexOf(t.date.slice(0, 7));
+      if (mi < 0) continue;
+      monthTotal[mi] = (monthTotal[mi] ?? 0) + t.amountCents;
+      allBy.set(nameOf(t), (allBy.get(nameOf(t)) ?? 0) + t.amountCents);
       histTxns.push(t);
+      if (t.oneOff) continue;
+      const row = byMonth.get(nameOf(t)) ?? [0, 0, 0];
+      row[mi] = (row[mi] ?? 0) + t.amountCents;
+      byMonth.set(nameOf(t), row);
     }
   }
-  const days3 = span(histFrom, histTo);
-  const usualDayCents = seen ? Math.round(hist / days3) : 0;
-  const names = new Set([...histBy.keys(), ...nowBy.keys()]);
+  // Only months your history covers (a bank linked last month has 1 month, not 3 with two empty).
+  const seen = [0, 1, 2].filter((i) => monthTotal[i]! > 0);
+  const typical = new Map<string, number>();
+  for (const [c, row] of byMonth) typical.set(c, middle(seen.map((i) => row[i]!)));
+  const usualMonthCents = [...typical.values()].reduce((a, b) => a + b, 0);
+  const has = seen.length > 0;
+  const usualDayCents = has ? Math.round(usualMonthCents / monthDays) : 0;
+  const names = new Set([...typical.keys(), ...nowBy.keys()]);
   const usual = [...names]
-    .map((category) => ({ category, usualCents: Math.round(((histBy.get(category) ?? 0) * monthDays) / days3), nowCents: nowBy.get(category) ?? 0 }))
+    .map((category) => ({ category, usualCents: typical.get(category) ?? 0, nowCents: nowBy.get(category) ?? 0 }))
     .sort((a, b) => b.usualCents - a.usualCents || b.nowCents - a.nowCents || cmp(a.category, b.category));
+  // Trips and big buys: an average month (one-offs and all) over the usual one.
+  const extra = [...allBy.entries()]
+    .map(([category, total]) => ({ category, cents: Math.round(total / Math.max(1, seen.length)) - (typical.get(category) ?? 0) }))
+    // Lumpy: well above its typical month (a trip, a repair), not a steady category's wobble.
+    .filter((e) => e.cents >= 2_500 && e.cents * 2 >= (typical.get(e.category) ?? 0))
+    .sort((a, b) => b.cents - a.cents || cmp(a.category, b.category));
+  const extraCents = extra.reduce((a, e) => a + e.cents, 0);
+  const lumpy = has && extraCents >= Math.max(10_000, Math.round(usualMonthCents / 10));
   const bigOnes = [...histTxns]
     .sort((a, b) => b.amountCents - a.amountCents || cmp(b.date, a.date) || cmp(a.id, b.id))
     .slice(0, 3)
     .map((t) => ({ id: t.id, date: t.date, description: t.description, category: nameOf(t), amountCents: t.amountCents }));
-  return { spentCents: spent, count, days, usualDayCents, vsUsualCents: seen ? usualDayCents * dayCount - spent : 0, usual, bigOnes };
+  return {
+    spentCents: spent,
+    count,
+    days,
+    usualMonthCents: has ? usualMonthCents : 0,
+    usualDayCents,
+    vsUsualCents: has ? Math.round((usualMonthCents * dayCount) / monthDays) - spent : 0,
+    usual,
+    lumpyCents: lumpy ? extraCents : 0,
+    lumpyFrom: lumpy ? extra.slice(0, 3).map((e) => e.category) : [],
+    bigOnes,
+  };
 }

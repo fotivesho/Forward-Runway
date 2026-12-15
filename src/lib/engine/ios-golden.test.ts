@@ -1067,6 +1067,17 @@ describe("iOS golden fixtures", () => {
       }
       return { today, transactions: JSON.parse(JSON.stringify(txns)), expected: activityMonth(txns, today) };
     });
+    // A trip in October and a confirmed one-off in November: kept out of usual, shown as trips & big buys.
+    {
+      const today = "2026-12-12";
+      const snap = demoSnapshot(today, `${today}T15:00:00.000Z`);
+      const trip = [
+        { ...snap.transactions[0]!, id: "trip-1", date: "2026-10-04", amountCents: 182_000, direction: "out", status: "posted", category: "Travel", description: "Hotel", excluded: false, oneOff: undefined },
+        { ...snap.transactions[0]!, id: "trip-2", date: "2026-11-20", amountCents: 95_000, direction: "out", status: "posted", category: "Shopping", description: "New laptop", excluded: false, oneOff: "Laptop" },
+      ] as OneTimeTransaction[];
+      const txns = [...snap.transactions, ...trip];
+      acts.push({ today, transactions: JSON.parse(JSON.stringify(txns)), expected: activityMonth(txns, today) });
+    }
     sync("activity.json", acts);
     // Insights' money profile: when you spend, traits, best move, every $100, runway (one date with little history).
     const profiles = ["2026-12-12", "2027-02-26", "2026-09-03"].map((today) => {

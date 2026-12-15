@@ -1,17 +1,17 @@
 import Foundation
 
 // A line-for-line port of the website's src/lib/view/activity.ts:
-// this month's spending by day, against a usual day.
+// this month's spending by day, against a usual month.
 // Checked against fixtures written by the web (ios-golden.test.ts → activity.json).
 
 public struct ActivityMonth: Codable, Sendable, Hashable {
-    /// One category's share of a usual month, against this month so far.
+    /// One category's typical month, against this month so far.
     public struct UsualPart: Codable, Sendable, Hashable {
         public var category: String
         public var usualCents: Cents
         public var nowCents: Cents
     }
-    /// One of the biggest purchases in the usual-month history.
+    /// One of the biggest purchases in the last 3 months.
     public struct BigOne: Codable, Sendable, Hashable {
         public var id: String
         public var date: Day
@@ -26,14 +26,28 @@ public struct ActivityMonth: Codable, Sendable, Hashable {
     public var count: Int
     /// Spending on each day of the month so far (index 0 = the 1st).
     public var days: [Cents]
-    /// An average day over the 3 months before this one, leaving out confirmed one-offs (0 when there's no history).
+    /// A usual month: each category's typical month (the middle of the last 3), added up. 0 without history.
+    public var usualMonthCents: Cents
+    /// The usual month as a day.
     public var usualDayCents: Cents
     /// Usual-by-now minus spent: positive means under usual. 0 without history.
     public var vsUsualCents: Cents
     /// What a usual month is made of, by category (biggest first), with this month so far beside it.
     public var usual: [UsualPart]
-    /// The 3 biggest purchases behind the usual month.
+    /// Trips and big buys: what an average month adds on top of the usual one (0 when it's small).
+    public var lumpyCents: Cents
+    /// The categories most of that comes from (up to 3).
+    public var lumpyFrom: [String]
+    /// The 3 biggest purchases in those months.
     public var bigOnes: [BigOne]
+
+    /// activity.ts middle: the middle value of 1–3 months; two values average.
+    static func middle(_ xs: [Cents]) -> Cents {
+        let s = xs.sorted()
+        let n = s.count
+        if n == 0 { return 0 }
+        return n % 2 == 1 ? s[(n - 1) / 2] : Cents((Double(s[n / 2 - 1] + s[n / 2]) / 2).rounded())
+    }
 
     /// activity.ts activityMonth.
     public static func of(_ txns: [OneTimeTransaction], today: Day) -> ActivityMonth {
@@ -45,9 +59,10 @@ public struct ActivityMonth: Codable, Sendable, Hashable {
         var count = 0
         let histFrom = monthStart.adding(months: -3)
         let histTo = monthStart.adding(days: -1)
-        var hist: Cents = 0
-        var seen = false
-        var histBy: [String: Cents] = [:]
+        let months = (0..<3).map { histFrom.adding(months: $0) }
+        var byMonth: [String: [Cents]] = [:]
+        var allBy: [String: Cents] = [:]
+        var monthTotal: [Cents] = [0, 0, 0]
         var nowBy: [String: Cents] = [:]
         var histTxns: [OneTimeTransaction] = []
         func nameOf(_ t: OneTimeTransaction) -> String { (t.category?.isEmpty ?? true) ? "Other" : t.category! }
@@ -58,29 +73,54 @@ public struct ActivityMonth: Codable, Sendable, Hashable {
                 spent += t.amountCents
                 count += 1
                 nowBy[nameOf(t), default: 0] += t.amountCents
-            } else if t.date >= histFrom && t.date <= histTo && t.oneOff == nil {
-                hist += t.amountCents
-                seen = true
-                histBy[nameOf(t), default: 0] += t.amountCents
+            } else if t.date >= histFrom && t.date <= histTo {
+                guard let mi = months.firstIndex(of: t.date.startOfMonth) else { continue }
+                monthTotal[mi] += t.amountCents
+                allBy[nameOf(t), default: 0] += t.amountCents
                 histTxns.append(t)
+                if t.oneOff != nil { continue }
+                byMonth[nameOf(t), default: [0, 0, 0]][mi] += t.amountCents
             }
         }
-        let span = histFrom.days(until: histTo) + 1
-        let usual: Cents = seen ? Cents((Double(hist) / Double(span)).rounded()) : 0
-        let names = Set(histBy.keys).union(nowBy.keys)
-        let parts = names.map { c in
-            UsualPart(category: c, usualCents: Cents((Double((histBy[c] ?? 0) * Cents(monthDays)) / Double(span)).rounded()), nowCents: nowBy[c] ?? 0)
-        }.sorted { a, b in
-            if a.usualCents != b.usualCents { return a.usualCents > b.usualCents }
-            if a.nowCents != b.nowCents { return a.nowCents > b.nowCents }
-            return a.category < b.category
+        let seen = (0..<3).filter { monthTotal[$0] > 0 }
+        var typical: [String: Cents] = [:]
+        for (c, row) in byMonth { typical[c] = middle(seen.map { row[$0] }) }
+        let usualMonth = typical.values.reduce(0, +)
+        let has = !seen.isEmpty
+        let usualDay: Cents = has ? Cents((Double(usualMonth) / Double(monthDays)).rounded()) : 0
+        let names = Set(typical.keys).union(nowBy.keys)
+        let parts = names.map { UsualPart(category: $0, usualCents: typical[$0] ?? 0, nowCents: nowBy[$0] ?? 0) }
+            .sorted { a, b in
+                if a.usualCents != b.usualCents { return a.usualCents > b.usualCents }
+                if a.nowCents != b.nowCents { return a.nowCents > b.nowCents }
+                return a.category < b.category
+            }
+        let per = Double(max(1, seen.count))
+        struct Extra { let category: String; let cents: Cents }
+        var extra: [Extra] = []
+        for (c, total) in allBy {
+            let avg = Cents((Double(total) / per).rounded())
+            let typ = typical[c] ?? 0
+            let e = avg - typ
+            // Lumpy: well above its typical month (a trip, a repair), not a steady category's wobble.
+            if e >= 2_500 && e * 2 >= typ { extra.append(Extra(category: c, cents: e)) }
         }
+        extra.sort { a, b in a.cents != b.cents ? a.cents > b.cents : a.category < b.category }
+        let extraCents = extra.reduce(0) { $0 + $1.cents }
+        let lumpy = has && extraCents >= max(10_000, Cents((Double(usualMonth) / 10).rounded()))
         let big = histTxns.sorted { a, b in
             if a.amountCents != b.amountCents { return a.amountCents > b.amountCents }
             if a.date != b.date { return a.date > b.date }
             return a.id < b.id
         }.prefix(3).map { BigOne(id: $0.id, date: $0.date, description: $0.description, category: nameOf($0), amountCents: $0.amountCents) }
-        return ActivityMonth(spentCents: spent, count: count, days: days, usualDayCents: usual,
-                             vsUsualCents: seen ? usual * Cents(dayCount) - spent : 0, usual: parts, bigOnes: Array(big))
+        return ActivityMonth(
+            spentCents: spent, count: count, days: days,
+            usualMonthCents: has ? usualMonth : 0,
+            usualDayCents: usualDay,
+            vsUsualCents: has ? Cents((Double(usualMonth * Cents(dayCount)) / Double(monthDays)).rounded()) - spent : 0,
+            usual: parts,
+            lumpyCents: lumpy ? extraCents : 0,
+            lumpyFrom: lumpy ? extra.prefix(3).map { $0.category } : [],
+            bigOnes: Array(big))
     }
 }
