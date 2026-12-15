@@ -68,7 +68,14 @@ struct TodayScreen: View {
 
     private var logs: [LimitLog] { LimitLogStore.decode(logsData) }
     /// Days under your limit, from the mornings written down (Streaks.streak, as the website).
-    private var run: Streaks.Streak { Streaks.streak(engineInput, logs: logs) }
+    /// Worked out in the background (it reads your history), so tapping around Today stays quick.
+    @State private var run: Streaks.Streak?
+    @State private var week: Streaks.WeekRecap?
+
+    nonisolated private struct StreakKey: Equatable {
+        let input: EngineInput
+        let logs: Data
+    }
 
     private var engineInput: EngineInput {
         _ = tripLaterData // re-read when "Not today" moves a trip
@@ -93,7 +100,7 @@ struct TodayScreen: View {
                         PeriodCard(plan: plan, today: today)
                         DayCapsStrip(days: capDays.isEmpty ? plan.days.map { DayLimits.CapDay(cap: $0, estimate: false) } : capDays, today: today,
                                      selected: Binding(get: { pickedDay ?? today }, set: { pickedDay = $0 }))
-                        StreakRow(past: Array(run.results.suffix(7)), best: run.best)
+                        if let run { StreakRow(past: Array(run.results.suffix(7)), best: run.best) }
                         if let picked = capDays.first(where: { $0.cap.date == (pickedDay ?? today) })
                             ?? plan.days.first.map({ DayLimits.CapDay(cap: $0, estimate: false) }) {
                             let d = picked.cap
@@ -105,8 +112,8 @@ struct TodayScreen: View {
                         UpcomingPlansCard(plans: plans.filter { $0.event.date >= today && $0.event.date <= today.adding(days: 30) && !$0.isFree },
                                           today: today, open: { openPlan = $0 }, add: { addingPlan = true })
                         if !guards.isEmpty, !guards.contains(where: { CardGuardCard.needsLook($0.guard) }) { CardGuardCard(items: guards) }
-                        if today.weekday == 0 {
-                            WeekRecapCard(week: Streaks.weekRecap(engineInput, logs: logs), today: today, win: recapWin)
+                        if today.weekday == 0, let week {
+                            WeekRecapCard(week: week, today: today, win: recapWin)
                         }
                         NoticedLine(items: noticed.prefix(4).filter { $0.id != recapWin?.id }) { showingNoticed = true }
                         if !plan.notes.isEmpty { notes(plan) }
@@ -146,6 +153,16 @@ struct TodayScreen: View {
             }
         }
         .task(id: LimitsKey(input: engineInput, plans: plansData)) { recompute() }
+        .task(id: StreakKey(input: engineInput, logs: logsData)) {
+            let input = engineInput
+            let saved = logs
+            let sunday = today.weekday == 0
+            let (r, w) = await Task.detached(priority: .userInitiated) {
+                (Streaks.streak(input, logs: saved), sunday ? Streaks.weekRecap(input, logs: saved) : nil)
+            }.value
+            run = r
+            week = w
+        }
         .task(id: NoticedKey(input: engineInput, memory: noticedData)) {
             // Reading months of history takes a moment: done off the main thread.
             let input = engineInput
@@ -198,20 +215,20 @@ struct TodayScreen: View {
                     .font(.footnote.weight(.semibold))
                     .textCase(.uppercase)
                     .tracking(0.6)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(HeroInk.soft)
                 Spacer()
                 StatusPill(status: a.status, run: run)
             }
             Text(Format.dollars(plan.todayCap.capCents))
                 .font(.system(size: 76, weight: .bold, design: .serif))
                 .monospacedDigit()
-                .foregroundStyle(a.status == .shortfall ? Theme.danger : Theme.display)
+                .foregroundStyle(a.status == .shortfall ? HeroInk.over : HeroInk.cream)
                 .contentTransition(.numericText(value: Double(plan.todayCap.capCents)))
                 .minimumScaleFactor(0.5)
                 .lineLimit(1)
             Text(subline(plan))
                 .font(.callout)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(HeroInk.soft)
             if let first = a.cardFirst {
                 let name = accounts.first { $0.id == first.accountId }?.name ?? "your card"
                 Label {
@@ -249,11 +266,8 @@ struct TodayScreen: View {
                 .tint(Theme.danger)
             }
         }
-        .padding(20)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background { HeroGlow(tint: Theme.tone(tone(a.status))).clipShape(.rect(cornerRadius: 28, style: .continuous)) }
-        .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).strokeBorder(Theme.hairline.opacity(0.6), lineWidth: 0.5))
-        .shadow(color: Theme.display.opacity(0.06), radius: 18, y: 8)
+        .heroCard(padding: 20)
         .padding(.top, 4)
         .accessibilityElement(children: .combine)
     }
@@ -297,13 +311,6 @@ struct TodayScreen: View {
         return GlyphStyle(symbol: "info", tint: Theme.brand)
     }
 
-    private func tone(_ s: AllowanceStatus) -> RunwayTone {
-        switch s {
-        case .ok: return .calm
-        case .tight: return .tight
-        case .shortfall: return .short
-        }
-    }
 }
 
 /// On track / Tight / Shortfall, like the web's status pill.
