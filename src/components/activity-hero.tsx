@@ -41,7 +41,7 @@ export function ActivityHero({ m, today }: { m: ActivityMonth; today: ISODate })
   return (
     <section className="mb-4 rounded-[24px] bg-[#12271a] px-4 pb-3 pt-3.5 text-[#f6f1e4] sm:px-5" aria-label={`Spending in ${month}`}>
       <div className="flex items-baseline justify-between gap-2">
-        <p className="text-[13px] text-[#b4bcaa]">Spent in {month} so far</p>
+        <p className="text-[13px] text-[#b4bcaa]">Everyday spending in {month}</p>
         {m.usualMonthCents > 0 && (
           <p className={`text-[13px] font-bold ${ahead ? "text-[#ff8a7a]" : "text-[#7fd39a]"}`}>
             <Money cents={Math.abs(m.vsUsualCents)} whole /> {ahead ? "ahead of" : "under"} usual
@@ -105,7 +105,7 @@ function UsualMonth({ m, open, onClose }: { m: ActivityMonth; open: boolean; onC
   return (
     <Modal open={open} onClose={onClose} title={<>Your usual month: <Money cents={m.usualMonthCents} whole /></>} subtitle="What the dashed line is made of">
       <p className="text-sm text-muted">
-        For each category, a typical month from your last 3, added up. One big trip or buy doesn&apos;t move it.
+        Everyday spending only: rent, bills, loans and subscriptions are on Autopilot. For each category, a typical month from your last 3, added up, so one big trip or buy doesn&apos;t move it.
       </p>
       <ul className="mt-4 space-y-3">
         {shown.map((u) => {

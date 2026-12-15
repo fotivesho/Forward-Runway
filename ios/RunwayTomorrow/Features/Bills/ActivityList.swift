@@ -26,6 +26,7 @@ struct ActivityList: View {
     /// Changing a row's category also moves others with the same name (and new ones).
     @AppStorage("activity.alwaysForName") private var alwaysForName = true
     @Environment(\.modelContext) private var context
+    @Query private var ruleRows: [RuleRecord]
     private let aliases = CloudSync.aliases()
     /// Worked out once when your transactions change, not on every redraw: the top card, which rows
     /// share a merchant (for "Always for"), and the categories you use.
@@ -43,6 +44,7 @@ struct ActivityList: View {
             h.combine(t.id); h.combine(t.title); h.combine(t.category); h.combine(t.amountCents)
             h.combine(t.excluded); h.combine(t.statusRaw); h.combine(t.dateISO)
         }
+        for r in ruleRows { h.combine(r.id); h.combine(r.name); h.combine(r.amountCents); h.combine(r.category); h.combine(r.active) }
         return h.finalize()
     }
 
@@ -218,6 +220,7 @@ struct ActivityList: View {
         .sensoryFeedback(.selection, trigger: chosen)
         .task(id: signature) {
             let txns = transactions.compactMap(EngineMapping.transaction)
+            let rules = ruleRows.compactMap(EngineMapping.rule)
             let rows = transactions.map { Row(id: $0.id, dir: $0.directionRaw, title: $0.title, category: $0.category) }
             let today = today
             let aliases = aliases
@@ -232,7 +235,7 @@ struct ActivityList: View {
                     groupOf[r.id] = key
                     members[key, default: []].append(r.id)
                 }
-                return (ActivityMonth.of(txns, today: today), groupOf, members, Set(rows.compactMap(\.category)))
+                return (ActivityMonth.of(txns, today: today, rules: rules), groupOf, members, Set(rows.compactMap(\.category)))
             }.value
             hero = built.0
             groupOf = built.1
@@ -519,7 +522,7 @@ private struct ActivityHeroView: View {
         let ahead = m.usualMonthCents > 0 && m.vsUsualCents < 0
         VStack(alignment: .leading, spacing: 4) {
             HStack(alignment: .firstTextBaseline) {
-                Text("Spent in \(month) so far").font(.footnote).foregroundStyle(Self.soft)
+                Text("Everyday spending in \(month)").font(.footnote).foregroundStyle(Self.soft)
                 Spacer()
                 if m.usualMonthCents > 0 {
                     Text("\(Format.dollars(abs(m.vsUsualCents))) \(ahead ? "ahead of" : "under") usual")
@@ -627,7 +630,7 @@ private struct UsualMonthSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    Text("For each category, a typical month from your last 3, added up. One big trip or buy doesn't move it.")
+                    Text("Everyday spending only: rent, bills, loans and subscriptions are on Autopilot. For each category, a typical month from your last 3, added up, so one big trip or buy doesn't move it.")
                         .font(.subheadline).foregroundStyle(.secondary)
                     VStack(spacing: 14) {
                         ForEach(shown, id: \.category) { u in row(u) }

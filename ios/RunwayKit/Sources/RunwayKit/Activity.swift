@@ -50,7 +50,16 @@ public struct ActivityMonth: Codable, Sendable, Hashable {
     }
 
     /// activity.ts activityMonth.
-    public static func of(_ txns: [OneTimeTransaction], today: Day) -> ActivityMonth {
+    /// Everyday spending only: bills, rent, loans, subscriptions and savings (the Autopilot side) are left out.
+    public static func of(_ txns: [OneTimeTransaction], today: Day, rules: [RecurringRule] = []) -> ActivityMonth {
+        let kinds: Set<RuleKind> = [.bill, .subscription, .loanPayment, .savingsTransfer]
+        let autopilot = rules.filter { $0.active != false && $0.toAccountId == nil && kinds.contains($0.kind) }
+        let bills: Set<String> = ["Housing", "Utilities", "Insurance", "Subscriptions", "Debt"]
+        func counts(_ t: OneTimeTransaction) -> Bool {
+            guard t.direction == .outflow, t.status == .posted, !Patterns.notSpendingTxn(t) else { return false }
+            guard t.flexible != false, !bills.contains(t.category ?? "") else { return false }
+            return !autopilot.contains { Budget.looksLike($0, t) }
+        }
         let monthStart = today.startOfMonth
         let dayCount = today.dayOfMonth
         let monthDays = Day.daysInMonth(year: today.year, month: today.month)
@@ -67,7 +76,7 @@ public struct ActivityMonth: Codable, Sendable, Hashable {
         var histTxns: [OneTimeTransaction] = []
         func nameOf(_ t: OneTimeTransaction) -> String { (t.category?.isEmpty ?? true) ? "Other" : t.category! }
         for t in txns {
-            guard t.direction == .outflow, t.status == .posted, !Patterns.notSpendingTxn(t) else { continue }
+            guard counts(t) else { continue }
             if t.date >= monthStart && t.date <= today {
                 days[t.date.dayOfMonth - 1] += t.amountCents
                 spent += t.amountCents

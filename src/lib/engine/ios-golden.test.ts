@@ -1065,18 +1065,18 @@ describe("iOS golden fixtures", () => {
         const big = txns.filter((t) => t.direction === "out" && t.date < "2027-02-01" && t.date >= "2026-11-01").sort((a, b) => b.amountCents - a.amountCents)[0];
         txns = txns.map((t) => (t.id === big?.id ? { ...t, oneOff: "Ski trip" } : t));
       }
-      return { today, transactions: JSON.parse(JSON.stringify(txns)), expected: activityMonth(txns, today) };
+      return { today, transactions: JSON.parse(JSON.stringify(txns)), rules: JSON.parse(JSON.stringify(snap.rules)), expected: activityMonth(txns, today, snap.rules) };
     });
     // A trip in October and a confirmed one-off in November: kept out of usual, shown as trips & big buys.
     {
       const today = "2026-12-12";
       const snap = demoSnapshot(today, `${today}T15:00:00.000Z`);
       const trip = [
-        { ...snap.transactions[0]!, id: "trip-1", date: "2026-10-04", amountCents: 182_000, direction: "out", status: "posted", category: "Travel", description: "Hotel", excluded: false, oneOff: undefined },
-        { ...snap.transactions[0]!, id: "trip-2", date: "2026-11-20", amountCents: 95_000, direction: "out", status: "posted", category: "Shopping", description: "New laptop", excluded: false, oneOff: "Laptop" },
+        { ...snap.transactions[0]!, id: "trip-1", date: "2026-10-04", amountCents: 182_000, direction: "out", status: "posted", category: "Travel", description: "Hotel", excluded: false, flexible: true, oneOff: undefined },
+        { ...snap.transactions[0]!, id: "trip-2", date: "2026-11-20", amountCents: 95_000, direction: "out", status: "posted", category: "Shopping", description: "New laptop", excluded: false, flexible: true, oneOff: "Laptop" },
       ] as OneTimeTransaction[];
       const txns = [...snap.transactions, ...trip];
-      acts.push({ today, transactions: JSON.parse(JSON.stringify(txns)), expected: activityMonth(txns, today) });
+      acts.push({ today, transactions: JSON.parse(JSON.stringify(txns)), rules: JSON.parse(JSON.stringify(snap.rules)), expected: activityMonth(txns, today, snap.rules) });
     }
     sync("activity.json", acts);
     // Insights' money profile: when you spend, traits, best move, every $100, runway (one date with little history).

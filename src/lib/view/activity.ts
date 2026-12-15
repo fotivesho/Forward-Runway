@@ -1,13 +1,22 @@
 import { addDays, addMonths, daysInMonth, type ISODate } from "../dates";
-import type { OneTimeTransaction } from "../engine";
+import type { OneTimeTransaction, RecurringRule } from "../engine";
 import { notSpendingTxn } from "../categories";
+import { looksLike } from "../data/match";
+
+/** Bill categories (as Budget has them): never everyday spending. */
+const BILL_CATEGORIES = new Set(["Housing", "Utilities", "Insurance", "Subscriptions", "Debt"]);
+const AUTOPILOT_KINDS: RecurringRule["kind"][] = ["bill", "subscription", "loan_payment", "savings_transfer"];
 
 /** One category's typical month, against this month so far. */
 export type UsualPart = { category: string; usualCents: number; nowCents: number };
 /** One of the biggest purchases in the last 3 months. */
 export type BigOne = { id: string; date: ISODate; description: string; category: string; amountCents: number };
 
-/** The Activity tab's top card: this month's spending by day, against a usual month. */
+/**
+ * The Activity tab's top card: this month's everyday spending by day, against a usual month.
+ * Everyday means what you choose day to day: bills, rent, loans, subscriptions and savings (the
+ * Autopilot side) are left out, so a rent day never reads as "ahead of usual".
+ */
 export type ActivityMonth = {
   /** Spent from the 1st through today. */
   spentCents: number;
@@ -34,7 +43,7 @@ export type ActivityMonth = {
   bigOnes: BigOne[];
 };
 
-const counts = (t: OneTimeTransaction) => t.direction === "out" && t.status === "posted" && !notSpendingTxn(t);
+const spending = (t: OneTimeTransaction) => t.direction === "out" && t.status === "posted" && !notSpendingTxn(t);
 const nameOf = (t: OneTimeTransaction) => t.category || "Other";
 const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
@@ -46,7 +55,10 @@ function middle(xs: number[]): number {
   return n % 2 === 1 ? s[(n - 1) / 2]! : Math.round((s[n / 2 - 1]! + s[n / 2]!) / 2);
 }
 
-export function activityMonth(txns: OneTimeTransaction[], today: ISODate): ActivityMonth {
+export function activityMonth(txns: OneTimeTransaction[], today: ISODate, rules: RecurringRule[] = []): ActivityMonth {
+  const autopilot = rules.filter((r) => r.active !== false && !r.toAccountId && AUTOPILOT_KINDS.includes(r.kind));
+  const counts = (t: OneTimeTransaction) =>
+    spending(t) && t.flexible !== false && !BILL_CATEGORIES.has(t.category ?? "") && !autopilot.some((r) => looksLike(r, t));
   const monthStart = `${today.slice(0, 7)}-01` as ISODate;
   const dayCount = Number(today.slice(8, 10));
   const monthDays = daysInMonth(Number(today.slice(0, 4)), Number(today.slice(5, 7)));

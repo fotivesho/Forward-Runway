@@ -3531,13 +3531,149 @@
     "flexible": true
    }
   ],
+  "rules": [
+   {
+    "id": "00000000-0000-4000-a000-000000000001",
+    "name": "Paycheck",
+    "kind": "income",
+    "amountCents": 250000,
+    "accountId": "00000000-0000-4000-8000-000000000001",
+    "category": "Salary",
+    "schedule": {
+     "frequency": "biweekly",
+     "startDate": "2026-06-17"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-a000-000000000002",
+    "name": "Rent",
+    "kind": "bill",
+    "amountCents": 165000,
+    "accountId": "00000000-0000-4000-8000-000000000001",
+    "category": "Housing",
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-05-26",
+     "dayOfMonth": 1,
+     "weekendAdjust": "before"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-a000-000000000003",
+    "name": "Electric & gas",
+    "kind": "bill",
+    "amountCents": 14000,
+    "accountId": "00000000-0000-4000-8000-000000000001",
+    "category": "Utilities",
+    "isEstimate": true,
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-05-26",
+     "dayOfMonth": 18
+    }
+   },
+   {
+    "id": "00000000-0000-4000-a000-000000000004",
+    "name": "Phone",
+    "kind": "bill",
+    "amountCents": 6500,
+    "accountId": "00000000-0000-4000-8000-000000000004",
+    "category": "Utilities",
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-05-26",
+     "dayOfMonth": 8
+    }
+   },
+   {
+    "id": "00000000-0000-4000-a000-000000000005",
+    "name": "Streaming",
+    "kind": "subscription",
+    "amountCents": 1799,
+    "accountId": "00000000-0000-4000-8000-000000000004",
+    "category": "Subscriptions",
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-05-26",
+     "dayOfMonth": 22
+    }
+   },
+   {
+    "id": "00000000-0000-4000-a000-000000000016",
+    "name": "Music app",
+    "kind": "subscription",
+    "amountCents": 1099,
+    "accountId": "00000000-0000-4000-8000-000000000004",
+    "category": "Subscriptions",
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2027-01-02",
+     "dayOfMonth": 2
+    }
+   },
+   {
+    "id": "00000000-0000-4000-a000-000000000006",
+    "name": "Gym",
+    "kind": "subscription",
+    "amountCents": 4000,
+    "accountId": "00000000-0000-4000-8000-000000000004",
+    "category": "Fitness",
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-05-26",
+     "dayOfMonth": 3
+    }
+   },
+   {
+    "id": "00000000-0000-4000-a000-000000000007",
+    "name": "Car loan payment",
+    "kind": "loan_payment",
+    "amountCents": 32000,
+    "accountId": "00000000-0000-4000-8000-000000000001",
+    "toAccountId": "00000000-0000-4000-8000-000000000005",
+    "category": "Debt",
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-05-26",
+     "dayOfMonth": 12
+    }
+   },
+   {
+    "id": "00000000-0000-4000-a000-000000000008",
+    "name": "Wedding savings",
+    "kind": "savings_transfer",
+    "amountCents": 30000,
+    "accountId": "00000000-0000-4000-8000-000000000001",
+    "toAccountId": "00000000-0000-4000-8000-000000000003",
+    "category": "Savings",
+    "schedule": {
+     "frequency": "semimonthly",
+     "startDate": "2026-05-26",
+     "dayOfMonth": 15,
+     "secondDayOfMonth": -1
+    }
+   },
+   {
+    "id": "00000000-0000-4000-a000-000000000009",
+    "name": "Groceries (planned)",
+    "kind": "expense",
+    "amountCents": 10000,
+    "accountId": "00000000-0000-4000-8000-000000000004",
+    "category": "Groceries",
+    "isEstimate": true,
+    "schedule": {
+     "frequency": "weekly",
+     "startDate": "2026-12-14"
+    }
+   }
+  ],
   "expected": {
-   "spentCents": 67845,
-   "count": 17,
+   "spentCents": 66645,
+   "count": 16,
    "days": [
     5350,
     11975,
-    6775,
+    5575,
     12625,
     10175,
     4250,
@@ -3548,9 +3684,9 @@
     0,
     1250
    ],
-   "usualMonthCents": 161600,
-   "usualDayCents": 5213,
-   "vsUsualCents": -5290,
+   "usualMonthCents": 160500,
+   "usualDayCents": 5177,
+   "vsUsualCents": -4516,
    "usual": [
     {
      "category": "Dining",
@@ -3576,11 +3712,6 @@
      "category": "Coffee",
      "usualCents": 4375,
      "nowCents": 725
-    },
-    {
-     "category": "Subscriptions",
-     "usualCents": 1100,
-     "nowCents": 1200
     },
     {
      "category": "Entertainment",
@@ -7158,9 +7289,145 @@
     "flexible": true
    }
   ],
+  "rules": [
+   {
+    "id": "00000000-0000-4000-a000-000000000001",
+    "name": "Paycheck",
+    "kind": "income",
+    "amountCents": 250000,
+    "accountId": "00000000-0000-4000-8000-000000000001",
+    "category": "Salary",
+    "schedule": {
+     "frequency": "biweekly",
+     "startDate": "2026-09-01"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-a000-000000000002",
+    "name": "Rent",
+    "kind": "bill",
+    "amountCents": 165000,
+    "accountId": "00000000-0000-4000-8000-000000000001",
+    "category": "Housing",
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-08-10",
+     "dayOfMonth": 1,
+     "weekendAdjust": "before"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-a000-000000000003",
+    "name": "Electric & gas",
+    "kind": "bill",
+    "amountCents": 14000,
+    "accountId": "00000000-0000-4000-8000-000000000001",
+    "category": "Utilities",
+    "isEstimate": true,
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-08-10",
+     "dayOfMonth": 18
+    }
+   },
+   {
+    "id": "00000000-0000-4000-a000-000000000004",
+    "name": "Phone",
+    "kind": "bill",
+    "amountCents": 6500,
+    "accountId": "00000000-0000-4000-8000-000000000004",
+    "category": "Utilities",
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-08-10",
+     "dayOfMonth": 8
+    }
+   },
+   {
+    "id": "00000000-0000-4000-a000-000000000005",
+    "name": "Streaming",
+    "kind": "subscription",
+    "amountCents": 1799,
+    "accountId": "00000000-0000-4000-8000-000000000004",
+    "category": "Subscriptions",
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-08-10",
+     "dayOfMonth": 22
+    }
+   },
+   {
+    "id": "00000000-0000-4000-a000-000000000016",
+    "name": "Music app",
+    "kind": "subscription",
+    "amountCents": 1099,
+    "accountId": "00000000-0000-4000-8000-000000000004",
+    "category": "Subscriptions",
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2027-03-19",
+     "dayOfMonth": 19
+    }
+   },
+   {
+    "id": "00000000-0000-4000-a000-000000000006",
+    "name": "Gym",
+    "kind": "subscription",
+    "amountCents": 4000,
+    "accountId": "00000000-0000-4000-8000-000000000004",
+    "category": "Fitness",
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-08-10",
+     "dayOfMonth": 3
+    }
+   },
+   {
+    "id": "00000000-0000-4000-a000-000000000007",
+    "name": "Car loan payment",
+    "kind": "loan_payment",
+    "amountCents": 32000,
+    "accountId": "00000000-0000-4000-8000-000000000001",
+    "toAccountId": "00000000-0000-4000-8000-000000000005",
+    "category": "Debt",
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-08-10",
+     "dayOfMonth": 12
+    }
+   },
+   {
+    "id": "00000000-0000-4000-a000-000000000008",
+    "name": "Wedding savings",
+    "kind": "savings_transfer",
+    "amountCents": 30000,
+    "accountId": "00000000-0000-4000-8000-000000000001",
+    "toAccountId": "00000000-0000-4000-8000-000000000003",
+    "category": "Savings",
+    "schedule": {
+     "frequency": "semimonthly",
+     "startDate": "2026-08-10",
+     "dayOfMonth": 15,
+     "secondDayOfMonth": -1
+    }
+   },
+   {
+    "id": "00000000-0000-4000-a000-000000000009",
+    "name": "Groceries (planned)",
+    "kind": "expense",
+    "amountCents": 10000,
+    "accountId": "00000000-0000-4000-8000-000000000004",
+    "category": "Groceries",
+    "isEstimate": true,
+    "schedule": {
+     "frequency": "weekly",
+     "startDate": "2027-02-28"
+    }
+   }
+  ],
   "expected": {
-   "spentCents": 142010,
-   "count": 40,
+   "spentCents": 140810,
+   "count": 39,
    "days": [
     4500,
     9175,
@@ -7178,7 +7445,7 @@
     750,
     5350,
     11975,
-    6775,
+    5575,
     12625,
     6550,
     7875,
@@ -7189,9 +7456,9 @@
     0,
     1250
    ],
-   "usualMonthCents": 170525,
-   "usualDayCents": 6090,
-   "vsUsualCents": 16335,
+   "usualMonthCents": 169425,
+   "usualDayCents": 6051,
+   "vsUsualCents": 16513,
    "usual": [
     {
      "category": "Dining",
@@ -7217,11 +7484,6 @@
      "category": "Coffee",
      "usualCents": 3225,
      "nowCents": 5050
-    },
-    {
-     "category": "Subscriptions",
-     "usualCents": 1100,
-     "nowCents": 1200
     },
     {
      "category": "Personal care",
@@ -7274,6 +7536,142 @@
     "category": "Dining",
     "status": "posted",
     "flexible": true
+   }
+  ],
+  "rules": [
+   {
+    "id": "00000000-0000-4000-a000-000000000001",
+    "name": "Paycheck",
+    "kind": "income",
+    "amountCents": 250000,
+    "accountId": "00000000-0000-4000-8000-000000000001",
+    "category": "Salary",
+    "schedule": {
+     "frequency": "biweekly",
+     "startDate": "2026-03-09"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-a000-000000000002",
+    "name": "Rent",
+    "kind": "bill",
+    "amountCents": 165000,
+    "accountId": "00000000-0000-4000-8000-000000000001",
+    "category": "Housing",
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-02-15",
+     "dayOfMonth": 1,
+     "weekendAdjust": "before"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-a000-000000000003",
+    "name": "Electric & gas",
+    "kind": "bill",
+    "amountCents": 14000,
+    "accountId": "00000000-0000-4000-8000-000000000001",
+    "category": "Utilities",
+    "isEstimate": true,
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-02-15",
+     "dayOfMonth": 18
+    }
+   },
+   {
+    "id": "00000000-0000-4000-a000-000000000004",
+    "name": "Phone",
+    "kind": "bill",
+    "amountCents": 6500,
+    "accountId": "00000000-0000-4000-8000-000000000004",
+    "category": "Utilities",
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-02-15",
+     "dayOfMonth": 8
+    }
+   },
+   {
+    "id": "00000000-0000-4000-a000-000000000005",
+    "name": "Streaming",
+    "kind": "subscription",
+    "amountCents": 1799,
+    "accountId": "00000000-0000-4000-8000-000000000004",
+    "category": "Subscriptions",
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-02-15",
+     "dayOfMonth": 22
+    }
+   },
+   {
+    "id": "00000000-0000-4000-a000-000000000016",
+    "name": "Music app",
+    "kind": "subscription",
+    "amountCents": 1099,
+    "accountId": "00000000-0000-4000-8000-000000000004",
+    "category": "Subscriptions",
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-09-24",
+     "dayOfMonth": 24
+    }
+   },
+   {
+    "id": "00000000-0000-4000-a000-000000000006",
+    "name": "Gym",
+    "kind": "subscription",
+    "amountCents": 4000,
+    "accountId": "00000000-0000-4000-8000-000000000004",
+    "category": "Fitness",
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-02-15",
+     "dayOfMonth": 3
+    }
+   },
+   {
+    "id": "00000000-0000-4000-a000-000000000007",
+    "name": "Car loan payment",
+    "kind": "loan_payment",
+    "amountCents": 32000,
+    "accountId": "00000000-0000-4000-8000-000000000001",
+    "toAccountId": "00000000-0000-4000-8000-000000000005",
+    "category": "Debt",
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-02-15",
+     "dayOfMonth": 12
+    }
+   },
+   {
+    "id": "00000000-0000-4000-a000-000000000008",
+    "name": "Wedding savings",
+    "kind": "savings_transfer",
+    "amountCents": 30000,
+    "accountId": "00000000-0000-4000-8000-000000000001",
+    "toAccountId": "00000000-0000-4000-8000-000000000003",
+    "category": "Savings",
+    "schedule": {
+     "frequency": "semimonthly",
+     "startDate": "2026-02-15",
+     "dayOfMonth": 15,
+     "secondDayOfMonth": -1
+    }
+   },
+   {
+    "id": "00000000-0000-4000-a000-000000000009",
+    "name": "Groceries (planned)",
+    "kind": "expense",
+    "amountCents": 10000,
+    "accountId": "00000000-0000-4000-8000-000000000004",
+    "category": "Groceries",
+    "isEstimate": true,
+    "schedule": {
+     "frequency": "weekly",
+     "startDate": "2026-09-05"
+    }
    }
   ],
   "expected": {
@@ -10858,13 +11256,149 @@
     "oneOff": "Laptop"
    }
   ],
+  "rules": [
+   {
+    "id": "00000000-0000-4000-a000-000000000001",
+    "name": "Paycheck",
+    "kind": "income",
+    "amountCents": 250000,
+    "accountId": "00000000-0000-4000-8000-000000000001",
+    "category": "Salary",
+    "schedule": {
+     "frequency": "biweekly",
+     "startDate": "2026-06-17"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-a000-000000000002",
+    "name": "Rent",
+    "kind": "bill",
+    "amountCents": 165000,
+    "accountId": "00000000-0000-4000-8000-000000000001",
+    "category": "Housing",
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-05-26",
+     "dayOfMonth": 1,
+     "weekendAdjust": "before"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-a000-000000000003",
+    "name": "Electric & gas",
+    "kind": "bill",
+    "amountCents": 14000,
+    "accountId": "00000000-0000-4000-8000-000000000001",
+    "category": "Utilities",
+    "isEstimate": true,
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-05-26",
+     "dayOfMonth": 18
+    }
+   },
+   {
+    "id": "00000000-0000-4000-a000-000000000004",
+    "name": "Phone",
+    "kind": "bill",
+    "amountCents": 6500,
+    "accountId": "00000000-0000-4000-8000-000000000004",
+    "category": "Utilities",
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-05-26",
+     "dayOfMonth": 8
+    }
+   },
+   {
+    "id": "00000000-0000-4000-a000-000000000005",
+    "name": "Streaming",
+    "kind": "subscription",
+    "amountCents": 1799,
+    "accountId": "00000000-0000-4000-8000-000000000004",
+    "category": "Subscriptions",
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-05-26",
+     "dayOfMonth": 22
+    }
+   },
+   {
+    "id": "00000000-0000-4000-a000-000000000016",
+    "name": "Music app",
+    "kind": "subscription",
+    "amountCents": 1099,
+    "accountId": "00000000-0000-4000-8000-000000000004",
+    "category": "Subscriptions",
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2027-01-02",
+     "dayOfMonth": 2
+    }
+   },
+   {
+    "id": "00000000-0000-4000-a000-000000000006",
+    "name": "Gym",
+    "kind": "subscription",
+    "amountCents": 4000,
+    "accountId": "00000000-0000-4000-8000-000000000004",
+    "category": "Fitness",
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-05-26",
+     "dayOfMonth": 3
+    }
+   },
+   {
+    "id": "00000000-0000-4000-a000-000000000007",
+    "name": "Car loan payment",
+    "kind": "loan_payment",
+    "amountCents": 32000,
+    "accountId": "00000000-0000-4000-8000-000000000001",
+    "toAccountId": "00000000-0000-4000-8000-000000000005",
+    "category": "Debt",
+    "schedule": {
+     "frequency": "monthly",
+     "startDate": "2026-05-26",
+     "dayOfMonth": 12
+    }
+   },
+   {
+    "id": "00000000-0000-4000-a000-000000000008",
+    "name": "Wedding savings",
+    "kind": "savings_transfer",
+    "amountCents": 30000,
+    "accountId": "00000000-0000-4000-8000-000000000001",
+    "toAccountId": "00000000-0000-4000-8000-000000000003",
+    "category": "Savings",
+    "schedule": {
+     "frequency": "semimonthly",
+     "startDate": "2026-05-26",
+     "dayOfMonth": 15,
+     "secondDayOfMonth": -1
+    }
+   },
+   {
+    "id": "00000000-0000-4000-a000-000000000009",
+    "name": "Groceries (planned)",
+    "kind": "expense",
+    "amountCents": 10000,
+    "accountId": "00000000-0000-4000-8000-000000000004",
+    "category": "Groceries",
+    "isEstimate": true,
+    "schedule": {
+     "frequency": "weekly",
+     "startDate": "2026-12-14"
+    }
+   }
+  ],
   "expected": {
-   "spentCents": 67845,
-   "count": 17,
+   "spentCents": 66645,
+   "count": 16,
    "days": [
     5350,
     11975,
-    6775,
+    5575,
     12625,
     10175,
     4250,
@@ -10875,9 +11409,9 @@
     0,
     1250
    ],
-   "usualMonthCents": 161600,
-   "usualDayCents": 5213,
-   "vsUsualCents": -5290,
+   "usualMonthCents": 160500,
+   "usualDayCents": 5177,
+   "vsUsualCents": -4516,
    "usual": [
     {
      "category": "Dining",
@@ -10903,11 +11437,6 @@
      "category": "Coffee",
      "usualCents": 4375,
      "nowCents": 725
-    },
-    {
-     "category": "Subscriptions",
-     "usualCents": 1100,
-     "nowCents": 1200
     },
     {
      "category": "Entertainment",
