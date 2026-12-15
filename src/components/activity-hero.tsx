@@ -38,6 +38,8 @@ export function ActivityHero({ m, today }: { m: ActivityMonth; today: ISODate })
   const showBig = bigC > 0 && bigC > m.usualDayCents * 3;
   const pct = (v: number, of: number) => `${(v / of) * 100}%`;
   const ahead = m.usualMonthCents > 0 && m.vsUsualCents < 0;
+  // The line takes today's colour: coral when you're more than $25 over a normal month by now, green otherwise.
+  const tone = m.usualMonthCents > 0 && m.vsUsualCents <= -2500 ? "#ff8a7a" : "#7fd39a";
   return (
     <section className="mb-4 rounded-[24px] bg-[#12271a] px-4 pb-3 pt-3.5 text-[#f6f1e4] sm:px-5" aria-label={`Spending in ${month}`}>
       <div className="flex items-baseline justify-between gap-2">
@@ -60,14 +62,14 @@ export function ActivityHero({ m, today }: { m: ActivityMonth; today: ISODate })
         <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full overflow-visible" role="img"
           aria-label={`Spending adds up to ${Math.round(m.spentCents / 100)} dollars by day ${n}${m.usualMonthCents > 0 ? `, against about ${Math.round((m.usualDayCents * n) / 100)} dollars in a normal month by now` : ""}.`}>
           {[0.25, 0.5, 0.75].map((f) => <line key={f} x1="0" x2={W} y1={H * f} y2={H * f} stroke="#2b4a36" strokeWidth="1" vectorEffect="non-scaling-stroke" />)}
-          <path d={area} fill="#7fd39a" fillOpacity="0.14" />
+          <path d={area} fill={tone} fillOpacity="0.14" />
           {m.usualMonthCents > 0 && (
             <line x1="0" y1={H} x2={W} y2={yv(usualMonth)} stroke="#b4bcaa" strokeWidth="1.5" strokeDasharray="5 4" vectorEffect="non-scaling-stroke" />
           )}
-          <path d={line} fill="none" stroke="#7fd39a" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+          <path d={line} fill="none" stroke={tone} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
           <line x1={x(n)} x2={x(n)} y1="0" y2={H} stroke="#b4bcaa" strokeOpacity="0.35" strokeWidth="1" vectorEffect="non-scaling-stroke" />
         </svg>
-        <span aria-hidden className="absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#7fd39a] ring-2 ring-[#12271a]" style={{ left: pct(x(n), W), top: pct(yv(cum[n - 1] ?? 0), H) }} />
+        <span aria-hidden className="absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-[#12271a]" style={{ background: tone, left: pct(x(n), W), top: pct(yv(cum[n - 1] ?? 0), H) }} />
         {showBig && (
           <span className="absolute -translate-x-1/2 whitespace-nowrap rounded-md bg-[#1d3a28] px-1.5 py-0.5 text-[10.5px] font-semibold text-[#d9dccf]"
             style={{ left: `clamp(2.5rem, ${pct(x(big + 1), W)}, calc(100% - 2.5rem))`, top: `calc(${pct(yv(cum[big] ?? 0), H)} - 1.6rem)` }}>
@@ -86,7 +88,7 @@ export function ActivityHero({ m, today }: { m: ActivityMonth; today: ISODate })
         <span className="absolute right-0">{monthDays}</span>
       </div>
       <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[#b4bcaa]">
-        <span className="inline-flex items-center gap-1.5"><span aria-hidden className="h-0.5 w-3.5 rounded bg-[#7fd39a]" />this month, adding up</span>
+        <span className="inline-flex items-center gap-1.5"><span aria-hidden className="h-0.5 w-3.5 rounded" style={{ background: tone }} />this month, adding up</span>
         {m.usualMonthCents > 0 && (
           <button type="button" onClick={() => setExplain(true)} className="inline-flex items-center gap-1.5 text-left">
             <span aria-hidden className="w-3.5 border-t-[1.5px] border-dashed border-[#b4bcaa]" />a normal month

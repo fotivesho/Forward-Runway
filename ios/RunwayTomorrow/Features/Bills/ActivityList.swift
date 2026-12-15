@@ -520,6 +520,8 @@ private struct ActivityHeroView: View {
         let bigC = m.days.isEmpty ? 0 : m.days[big]
         let showBig = bigC > 0 && bigC > m.usualDayCents * 3
         let ahead = m.usualMonthCents > 0 && m.vsUsualCents < 0
+        // The line takes today's colour: coral when more than $25 over a normal month by now, green otherwise.
+        let tone = m.usualMonthCents > 0 && m.vsUsualCents <= -2500 ? Self.over : Self.mint
         VStack(alignment: .leading, spacing: 4) {
             HStack(alignment: .firstTextBaseline) {
                 Text("Everyday spending in \(month)").font(.footnote).foregroundStyle(Self.soft)
@@ -559,14 +561,14 @@ private struct ActivityHeroView: View {
                 }
                 ForEach(points) { p in
                     AreaMark(x: .value("Day", p.day), y: .value("Spent", Double(p.cents) / 100))
-                        .foregroundStyle(Self.mint.opacity(0.14))
+                        .foregroundStyle(tone.opacity(0.14))
                     LineMark(x: .value("Day", p.day), y: .value("Spent", Double(p.cents) / 100), series: .value("Line", "spent"))
-                        .foregroundStyle(Self.mint)
+                        .foregroundStyle(tone)
                         .lineStyle(StrokeStyle(lineWidth: 2.5, lineCap: .round, lineJoin: .round))
                 }
                 RuleMark(x: .value("Today", n)).foregroundStyle(Self.soft.opacity(0.35))
                 PointMark(x: .value("Day", n), y: .value("Spent", Double(running) / 100))
-                    .foregroundStyle(Self.mint)
+                    .foregroundStyle(tone)
                     .symbolSize(60)
                 if showBig {
                     PointMark(x: .value("Day", big + 1), y: .value("Spent", Double(points[big + 1].cents) / 100))
@@ -600,7 +602,7 @@ private struct ActivityHeroView: View {
             .accessibilityElement()
             .accessibilityLabel("Spending adds up to \(Format.dollars(m.spentCents)) by day \(n)" + (m.usualMonthCents > 0 ? ", against about \(Format.dollars(m.usualDayCents * Cents(n))) in a normal month by now." : "."))
             HStack(spacing: 14) {
-                HStack(spacing: 5) { Capsule().fill(Self.mint).frame(width: 14, height: 2.5); Text("this month, adding up") }
+                HStack(spacing: 5) { Capsule().fill(tone).frame(width: 14, height: 2.5); Text("this month, adding up") }
                     .accessibilityHidden(true)
                 if m.usualMonthCents > 0 {
                     Button { explain = true } label: {
