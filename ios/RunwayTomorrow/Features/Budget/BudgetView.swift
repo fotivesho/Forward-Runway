@@ -32,6 +32,8 @@ struct BudgetView: View {
     @State private var forward = true
     @State private var drill: BudgetPart?
     @State private var addingPay = false
+    /// Smart help's read of this month from the website (headline and a few category notes), when it's on.
+    @State private var smart: SmartNotes.Budget?
 
     private var own: [String: Cents] {
         Dictionary(budgets.map { ($0.name, $0.monthlyCents) }, uniquingKeysWith: { _, last in last })
@@ -62,6 +64,10 @@ struct BudgetView: View {
         .clipped()
         .task(id: BudgetPlansKey(input: input, plans: plansData)) { monthPlans = await BudgetPlansKey.plans(input, PlanStore.decode(plansData)) }
         .task(id: monthKey) { computed = await monthKey.month() }
+        .task {
+            let n = await CloudSync.shared.smartNotes(write: ["budget"])?.budget
+            withAnimation(.smooth) { smart = n }
+        }
         .sensoryFeedback(.selection, trigger: editing)
         .sensoryFeedback(.selection, trigger: offset)
         .navigationDestination(item: $drill) { part in
@@ -93,6 +99,7 @@ struct BudgetView: View {
                 }
             }
             .padding(.bottom, 10)
+            if offset == 0, let h = smart?.headline { SmartHelpNote(text: h) }
             if !m.bills.lines.isEmpty {
                 FoldingSection(title: "Bills", share: share(m.bills.cents, m), cents: m.bills.cents, open: $billsOpen) {
                     TriBar(spent: m.bills.done, planned: max(0, m.bills.cents - m.bills.done), budget: m.bills.cents, tint: Theme.brand.opacity(0.55))
@@ -112,7 +119,8 @@ struct BudgetView: View {
                 TriBar(spent: m.everyday.spent, planned: m.everyday.planned, budget: m.everyday.cents, tint: Theme.brand, pace: m.mode == .now ? m.pace : nil)
             } content: {
                 ForEach(m.everyday.categories) { c in
-                    CategoryRow(category: c, share: share(c.budgetCents, m), tone: tone(c, m), editing: editing, pace: m.mode == .now ? m.pace : nil) {
+                    CategoryRow(category: c, share: share(c.budgetCents, m), tone: tone(c, m), editing: editing, pace: m.mode == .now ? m.pace : nil,
+                                note: offset == 0 && !editing ? smart?.notes[c.category] : nil) {
                         if editing { changing = c } else { opened = c }
                     }
                 }
@@ -545,10 +553,13 @@ private struct CategoryRow: View {
     let tone: Color
     let editing: Bool
     var pace: Double? = nil
+    /// Smart help's few words on it this month, if any.
+    var note: String? = nil
     let tap: () -> Void
 
     var body: some View {
         Button(action: tap) {
+            VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 12) {
                 Glyph(style: CategoryStyle.of(category.category) ?? CategoryStyle.other, size: 34)
                 VStack(alignment: .leading, spacing: 7) {
@@ -587,6 +598,14 @@ private struct CategoryRow: View {
                         .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).strokeBorder(Theme.hairline, lineWidth: 1))
                         .transition(.scale(scale: 0.8).combined(with: .opacity))
                 }
+            }
+            if let note {
+                Text(note)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.leading, 46)
+            }
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 10)

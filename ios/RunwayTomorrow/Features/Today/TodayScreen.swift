@@ -73,6 +73,8 @@ struct TodayScreen: View {
     @State private var week: Streaks.WeekRecap?
     /// A streak day, tapped: opens it with every day further back.
     @State private var streakDay: StreakSheet.Start?
+    /// Smart help's notes from the website (when signed in with it on): this morning's note and why it's tight.
+    @State private var smart: SmartNotes?
 
     nonisolated private struct StreakKey: Equatable {
         let input: EngineInput
@@ -158,6 +160,10 @@ struct TodayScreen: View {
             }
         }
         .task(id: LimitsKey(input: engineInput, plans: plansData)) { recompute() }
+        .task(id: today) {
+            let n = await CloudSync.shared.smartNotes(write: ["today", "guard"])
+            withAnimation(.smooth) { smart = n }
+        }
         .task(id: StreakKey(input: engineInput, logs: logsData)) {
             let input = engineInput
             let saved = logs
@@ -246,6 +252,21 @@ struct TodayScreen: View {
                 .padding(12)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(Theme.info.opacity(0.1), in: .rect(cornerRadius: 16, style: .continuous))
+            }
+            if let g = smart?.plainWords {
+                Label {
+                    Text(g).foregroundStyle(HeroInk.cream).fixedSize(horizontal: false, vertical: true)
+                } icon: {
+                    Image(systemName: "sparkles").foregroundStyle(HeroInk.mint)
+                }
+                .font(.footnote)
+                .padding(12)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(HeroInk.mint.opacity(0.1), in: .rect(cornerRadius: 16, style: .continuous))
+            }
+            if let note = smart?.today {
+                Divider().overlay(HeroInk.line).padding(.vertical, 4)
+                SmartHelpNote(text: note, onHero: true)
             }
             Button { showingAfford = true } label: {
                 Label("Can I afford it?", systemImage: "cart.badge.questionmark")

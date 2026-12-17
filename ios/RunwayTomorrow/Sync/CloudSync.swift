@@ -283,6 +283,30 @@ final class CloudSync {
         return try? await CloudAPI.insights(site: site, pair.1, make: make)
     }
 
+    /// Today's and Budget's smart notes, when you're signed in and smart help is on; nil otherwise or offline.
+    /// write: the missing notes to ask the website for, one at a time (each counts against the monthly limit).
+    func smartNotes(write kinds: [String] = []) async -> SmartNotes? {
+        guard signedIn, let pair = try? await live() else { return nil }
+        guard var n = try? await CloudAPI.notes(site: site, pair.1, make: nil) else { return nil }
+        for k in kinds where n.on && n.missing.contains(k) && n.reason == nil {
+            guard let next = try? await CloudAPI.notes(site: site, pair.1, make: k) else { break }
+            n = next
+        }
+        return n
+    }
+
+    /// How smart help writes (same setting as the website), or nil when signed out or offline.
+    func smartVoice() async -> SmartVoice? {
+        guard signedIn, let pair = try? await live() else { return nil }
+        return try? await CloudAPI.voice(site: site, pair.1, set: nil)
+    }
+
+    /// Change how smart help writes. Saved notes are cleared on the website, so the next ones use the new voice.
+    func setSmartVoice(_ style: String) async -> Bool {
+        guard signedIn, let pair = try? await live() else { return false }
+        do { _ = try await CloudAPI.voice(site: site, pair.1, set: style); return true } catch { return false }
+    }
+
     /// "Compare with website": syncs first, then lists where the phone's numbers part from the website's.
     func compare(_ context: ModelContext) async throws -> [InputCheck.Finding] {
         await sync(context, force: true)

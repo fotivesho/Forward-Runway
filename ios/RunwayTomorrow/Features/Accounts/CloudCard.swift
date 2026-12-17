@@ -9,6 +9,7 @@ struct CloudCard: View {
     @State private var signingIn = false
     @State private var confirmingSignOut = false
     @State private var comparing = false
+    @State private var voicing = false
 
     var body: some View {
         Group {
@@ -16,6 +17,7 @@ struct CloudCard: View {
         }
         .sheet(isPresented: $signingIn) { SignInSheet() }
         .sheet(isPresented: $comparing) { CompareSheet() }
+        .sheet(isPresented: $voicing) { VoiceSheet().presentationDetents([.medium]) }
         .confirmationDialog("Sign out on this iPhone?", isPresented: $confirmingSignOut, titleVisibility: .visible) {
             Button("Sign out", role: .destructive) { Task { await cloud.signOut(context: context) } }
         } message: {
@@ -71,6 +73,7 @@ struct CloudCard: View {
             Spacer(minLength: 8)
             Menu {
                 Button { Task { await cloud.sync(context, force: true) } } label: { Label("Sync now", systemImage: "arrow.triangle.2.circlepath") }
+                Button { voicing = true } label: { Label("How smart help writes", systemImage: "text.bubble") }
                 Button { comparing = true } label: { Label("Compare with website", systemImage: "checklist") }
                 Button(role: .destructive) { confirmingSignOut = true } label: { Label("Sign out", systemImage: "rectangle.portrait.and.arrow.right") }
             } label: {
@@ -180,6 +183,87 @@ struct CompareSheet: View {
                 do { findings = try await CloudSync.shared.compare(context) } catch { self.error = error.localizedDescription }
             }
         }
+    }
+}
+
+/// How smart help writes (Settings on the website): Clear, Friendly or Just the facts, each with a sample.
+/// Changing it clears saved notes, so the next ones come in the new voice.
+struct VoiceSheet: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var voice: SmartVoice?
+    @State private var picked: String?
+    @State private var failed = false
+
+    var body: some View {
+        NavigationStack {
+            List {
+                if let voice {
+                    Section {
+                        ForEach(voice.voices) { v in
+                            Button { pick(v.id) } label: {
+                                HStack(alignment: .top, spacing: 12) {
+                                    Image(systemName: (picked ?? voice.style) == v.id ? "checkmark.circle.fill" : "circle")
+                                        .font(.title3)
+                                        .foregroundStyle((picked ?? voice.style) == v.id ? Theme.brand : Color.secondary)
+                                        .contentTransition(.symbolEffect(.replace))
+                                    VStack(alignment: .leading, spacing: 3) {
+                                        Text(v.label).font(.headline).foregroundStyle(Theme.display)
+                                        Text("\u{201C}\(v.sample)\u{201D}").font(.subheadline).foregroundStyle(.secondary)
+                                            .fixedSize(horizontal: false, vertical: true)
+                                    }
+                                }
+                                .contentShape(.rect)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    } footer: {
+                        Text(failed ? "Couldn't save that. Check your connection and try again." : "The same setting as on the website.")
+                            .foregroundStyle(failed ? Theme.warn : .secondary)
+                    }
+                } else {
+                    HStack(spacing: 12) { ProgressView(); Text("Loading…").foregroundStyle(.secondary) }
+                }
+            }
+            .navigationTitle("How it writes")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+            .sensoryFeedback(.selection, trigger: picked)
+            .task { voice = await CloudSync.shared.smartVoice() }
+        }
+    }
+
+    private func pick(_ id: String) {
+        guard id != (picked ?? voice?.style) else { return }
+        let before = picked
+        withAnimation(.snappy) { picked = id }
+        failed = false
+        Task {
+            if !(await CloudSync.shared.setSmartVoice(id)) { withAnimation(.snappy) { picked = before; failed = true } }
+        }
+    }
+}
+
+/// Smart help's words, set apart (the website's "Smart help" block). onHero: on the dark Today card.
+struct SmartHelpNote: View {
+    let text: String
+    var onHero = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Label("Smart help", systemImage: "sparkles")
+                .font(.caption2.weight(.semibold))
+                .textCase(.uppercase)
+                .tracking(0.5)
+                .foregroundStyle(onHero ? HeroInk.mint : Theme.brand)
+            Text(text)
+                .font(.subheadline)
+                .foregroundStyle(onHero ? HeroInk.cream : Color.primary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(onHero ? 0 : 14)
+        .background(onHero ? Color.clear : Theme.brand.opacity(0.08), in: .rect(cornerRadius: 18, style: .continuous))
+        .transition(.opacity)
     }
 }
 

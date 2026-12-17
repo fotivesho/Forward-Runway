@@ -178,6 +178,48 @@ nonisolated enum CloudAPI {
         return try JSONDecoder().decode(SmartRead.Answer.self, from: data)
     }
 
+    /// Today's and Budget's smart notes from the website (/api/mobile/notes): the same saved words the site shows.
+    /// kind: write that missing note first (counts against the monthly smart help limit); nil only reads.
+    static func notes(site: String, _ s: CloudSession, make kind: String?) async throws -> SmartNotes {
+        var req = try mobile(site, s, "notes")
+        if let kind {
+            req.httpMethod = "POST"
+            req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            req.httpBody = try JSONSerialization.data(withJSONObject: ["kind": kind])
+        }
+        req.timeoutInterval = 70
+        let (data, response) = try await fetch(req)
+        let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+        if status == 401 { throw CloudError.signedOut }
+        guard status == 200 else { throw CloudError.server("The website couldn't answer (error \(status)).") }
+        return try JSONDecoder().decode(SmartNotes.self, from: data)
+    }
+
+    /// How smart help writes (/api/mobile/voice): read it, or set it (style: plain, friendly or brief).
+    static func voice(site: String, _ s: CloudSession, set style: String?) async throws -> SmartVoice? {
+        var req = try mobile(site, s, "voice")
+        if let style {
+            req.httpMethod = "POST"
+            req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            req.httpBody = try JSONSerialization.data(withJSONObject: ["style": style])
+        }
+        let (data, response) = try await fetch(req)
+        let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+        if status == 401 { throw CloudError.signedOut }
+        guard status == 200 else { throw CloudError.server("The website couldn't save that (error \(status)).") }
+        return style == nil ? try JSONDecoder().decode(SmartVoice.self, from: data) : nil
+    }
+
+    private static func mobile(_ site: String, _ s: CloudSession, _ path: String) throws -> URLRequest {
+        guard let url = URL(string: site.trimmingCharacters(in: .whitespacesAndNewlines).trimmingCharacters(in: CharacterSet(charactersIn: "/")) + "/api/mobile/" + path) else {
+            throw CloudError.server("That website address doesn't look right.")
+        }
+        var req = URLRequest(url: url)
+        req.setValue("Bearer \(s.accessToken)", forHTTPHeaderField: "Authorization")
+        req.timeoutInterval = 30
+        return req
+    }
+
     /// Ask about your money through the website (/api/mobile/ask): the same facts and limits as the site.
     static func ask(site: String, _ s: CloudSession, question: String, screen: String, before: (q: String, a: String)?) async throws -> AskReply {
         guard let url = URL(string: site.trimmingCharacters(in: .whitespacesAndNewlines).trimmingCharacters(in: CharacterSet(charactersIn: "/")) + "/api/mobile/ask") else {
@@ -266,6 +308,29 @@ nonisolated struct SmartRead: Decodable, Sendable, Hashable {
     let move: String?
     let observations: [Observation]
     let suggestions: [Idea]
+}
+
+/// Smart help's notes on Today and Budget (src/app/api/mobile/notes), numbers already checked by the website.
+nonisolated struct SmartNotes: Decodable, Sendable, Hashable {
+    struct Budget: Decodable, Sendable, Hashable { let headline: String?; let notes: [String: String] }
+    let on: Bool
+    /// This morning's note (the website's "Smart help" line in the Today hero).
+    let today: String?
+    /// Why money's tight, in plain words: only while the day is lean or a shortfall is coming.
+    let plainWords: String?
+    let budget: Budget?
+    /// Notes the website hasn't written yet: "today", "guard", "budget".
+    let missing: [String]
+    let reason: String?
+
+    enum CodingKeys: String, CodingKey { case on, today, plainWords = "guard", budget, missing, reason }
+}
+
+/// How smart help writes, and the choices with a sample of each (src/lib/ai/voice.ts).
+nonisolated struct SmartVoice: Decodable, Sendable, Hashable {
+    struct Choice: Decodable, Sendable, Hashable, Identifiable { let id: String; let label: String; let sample: String }
+    let style: String
+    let voices: [Choice]
 }
 
 /// The website's answer to a question (src/app/api/mobile/ask).
