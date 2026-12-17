@@ -364,6 +364,8 @@ private struct CardBillRow: View {
     /// The bill at your limits (what Day by day counts), when it's open and lower than your usual pace.
     var atLimits: Cents?
     let toggle: () -> Void
+    /// How much cash covers it: folded away, for whoever wants the sums.
+    @State private var showMath = false
 
     private var r: CardRoomResult { bill.room }
     private var fits: Bool { r.maxCents >= r.billCents }
@@ -454,30 +456,40 @@ private struct CardBillRow: View {
         VStack(alignment: .leading, spacing: 5) {
             if r.projected {
                 SumLine(label: bill.onCard > 0 ? "On the card now" : "On it so far", cents: bill.onCard)
-                let span = bill.onCard > 0 || bill.from == nil ? "to" : "\(Format.shortDate(bill.from!)) –"
-                SumLine(label: "Your usual card spending and bills, \(span) \(bill.closes.map(Format.shortDate) ?? "the close")", cents: r.billCents - bill.onCard, sign: true)
+                SumLine(label: "Usual spending and bills until it closes" + (bill.closes.map { " \(Format.shortDate($0))" } ?? ""), cents: r.billCents - bill.onCard, sign: true)
                 SumLine(label: "Expected bill", cents: r.billCents, total: true)
                 if let at = atLimits, at < r.billCents - 1_000 {
-                    HStack {
-                        Text("At your limits · what Day by day counts").foregroundStyle(.secondary)
-                        Spacer(minLength: 8)
-                        Text("~" + Format.dollars(at)).fontWeight(.semibold).monospacedDigit().foregroundStyle(Theme.brand)
-                    }
-                    .font(.caption)
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 6)
-                    .background(Theme.brand.opacity(0.08), in: .rect(cornerRadius: 10, style: .continuous))
+                    Text("Keep to your daily limits and it's about \(Text("~" + Format.dollars(at)).fontWeight(.semibold).foregroundStyle(Theme.brand)).")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .padding(.top, 2)
                 }
             } else {
                 SumLine(label: "This bill", cents: r.billCents, total: true)
             }
-            Text("Most you can pay \(Format.shortDate(r.due)) from cash")
+            Button {
+                withAnimation(.snappy) { showMath.toggle() }
+            } label: {
+                HStack(spacing: 4) {
+                    Text(fits ? "How it fits" : "How much cash covers")
+                    Image(systemName: "chevron.down").rotationEffect(.degrees(showMath ? 180 : 0))
+                }
                 .font(.caption.weight(.semibold))
-                .padding(.top, 6)
-            ForEach(Array(r.lines.enumerated()), id: \.offset) { _, l in
-                SumLine(label: l.label + (l.note.map { " · \($0)" } ?? ""), cents: l.cents, sign: true, faint: true)
+                .foregroundStyle(Theme.brand)
             }
-            SumLine(label: "Max bill", cents: r.maxCents, total: true)
+            .buttonStyle(.plain)
+            .padding(.top, 6)
+            if showMath {
+                VStack(alignment: .leading, spacing: 5) {
+                    Text("Most you can pay \(Format.shortDate(r.due)) from cash")
+                        .font(.caption.weight(.semibold))
+                    ForEach(Array(r.lines.enumerated()), id: \.offset) { _, l in
+                        SumLine(label: l.label + (l.note.map { " · \($0)" } ?? ""), cents: l.cents, sign: true, faint: true)
+                    }
+                    SumLine(label: "Max bill", cents: r.maxCents, total: true)
+                }
+                .transition(.opacity)
+            }
             if !fits {
                 Text("The other \(Format.dollars(gap)) would come from savings by \(Format.shortDate(r.due.adding(days: -2))).")
                     .font(.caption)

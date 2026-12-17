@@ -10,14 +10,12 @@ import { AccountGrid, AddInModal, type AccountTile } from "@/components/account-
 import { Info } from "@/components/info";
 import type { ViewProps } from "./types";
 import { BankConnections, type BankConnectionView } from "@/components/bank-connect";
-import { addDays, diffDays, formatShort } from "@/lib/dates";
+import { formatShort } from "@/lib/dates";
 import { archiveAccount, deleteAccount, deleteGoal, deleteStatement, markStatementPaid } from "@/app/app/actions";
 import { ReplaceWithBankForm } from "@/components/replace-with-bank";
 import { BankAccountPanel } from "@/components/bank-account-panel";
-import { avgDailyCardSpend, buildForecast, everydayPaySplit } from "@/lib/engine";
-import { buildDashboard } from "@/lib/view/dashboard";
-import { cardBillToCome } from "@/lib/view/plan-days";
-import type { ISODate } from "@/lib/dates";
+import { buildForecast } from "@/lib/engine";
+import { cardBills } from "@/lib/view/card-room";
 import { toEngineInput } from "@/lib/data/snapshot";
 import Link from "next/link";
 import { Glyph } from "@/components/icon";
@@ -51,22 +49,18 @@ export function AccountsView({
   const { cash, saved, cardsOwed, loans, assets, owed } = worth;
   const scale = Math.max(1, assets, owed);
 
-  // The same card spending at your daily limits (what Today and Day by day show): each day's limit,
-  // times the share of everyday spending that goes on this card.
-  const dash = active.some((a) => a.kind === "credit_card" && a.bankConnectionId) ? buildDashboard(snapshot, today, 30) : null;
-  const atLimits = (accountId: string, dueDate: string): number | null =>
-    dash && everydayPaySplit(input).some((x) => x.accountId === accountId) ? cardBillToCome(input, dash.forecast90, dash, accountId, dueDate as ISODate) : null;
 
   const detailFor = (a: (typeof active)[number]) => {
     const statements = snapshot.statements.filter((st) => st.accountId === a.id).sort((x, y) => (x.closingDate < y.closingDate ? 1 : -1));
     if (a.bankConnectionId) {
       const projection = forecast.cards.find((c) => c.accountId === a.id);
       const next = projection?.statements.find((st) => st.isProjected);
-      const usual = a.kind === "credit_card" && next ? avgDailyCardSpend(input, a.id) * Math.max(0, diffDays(today, next.closingDate)) : 0;
+      // The next bill: the same one number as the card's bill above it (and What if).
+      const nextBill = a.kind === "credit_card" && next ? cardBills(snapshot, today, a.id).find((r) => r.due === next.dueDate)?.billCents ?? null : null;
       return (
         <div className="grid gap-4">
           {a.kind === "credit_card" && <CardBills snapshot={snapshot} today={today} accountId={a.id} />}
-          <BankAccountPanel account={a} statements={statements} transactions={snapshot.transactions} projection={projection} usualCardSpendCents={usual} limitCardSpendCents={next ? atLimits(a.id, next.dueDate) : null} today={today} nowMs={nowMs} />
+          <BankAccountPanel account={a} statements={statements} transactions={snapshot.transactions} projection={projection} nextBillCents={nextBill} today={today} nowMs={nowMs} />
         </div>
       );
     }

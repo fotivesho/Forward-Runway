@@ -35,8 +35,7 @@ export function BankAccountPanel({
   statements,
   transactions,
   projection,
-  usualCardSpendCents,
-  limitCardSpendCents = null,
+  nextBillCents = null,
   today,
   nowMs,
 }: {
@@ -44,15 +43,11 @@ export function BankAccountPanel({
   statements: CardStatement[];
   transactions: OneTimeTransaction[];
   projection: CardProjection | undefined;
-  /** Typical everyday spending on this card still to come before the next statement closes. */
-  usualCardSpendCents: number;
-  /** The same, if you keep to your daily limits (null when this card isn't how you usually pay). */
-  limitCardSpendCents?: number | null;
+  /** The next bill, as the card's bill row works it out (on the card now, plus usual spending and bills until it closes). */
+  nextBillCents?: number | null;
   today: ISODate;
   nowMs: number;
 }) {
-  // Only worth showing when the limits really are lower than your usual pace.
-  const saves = limitCardSpendCents != null && usualCardSpendCents - limitCardSpendCents >= 1_000;
   const pending = transactions.filter((t) => t.accountId === a.id && t.pending);
   const pendingNet = pending.reduce((s, t) => s + (t.direction === "out" ? t.amountCents : -t.amountCents), 0);
   const updated = <>from your bank · updated {ago(a.balanceUpdatedAt, nowMs)}</>;
@@ -128,22 +123,10 @@ export function BankAccountPanel({
             <Row label="Charged since the statement" sub="Already on the card">
               <Money cents={since} />
             </Row>
-            {next && (
-              saves ? (
-                <>
-                  <Row label="Bill at your limits" sub={`What Day by day counts · closes ${formatShort(next.closingDate)}, due ${formatShort(next.dueDate)}`}>
-                    <span className="font-semibold text-brand">~<Money cents={next.balanceCents + limitCardSpendCents!} whole /></span>
-                    <Info label="At your limits">What&apos;s on the card now and scheduled, plus each day&apos;s limit (the one on Today and in Day by day) times the share of your everyday spending that usually goes on this card, until the statement closes. Day by day takes this from cash on the due date.</Info>
-                  </Row>
-                  <Row label="At your usual pace" sub={`If you keep spending like recent weeks · ${"$"}${Math.round((usualCardSpendCents - limitCardSpendCents!) / 100).toLocaleString("en-US")} more`}>
-                    ~<Money cents={next.balanceCents + usualCardSpendCents} whole />
-                  </Row>
-                </>
-              ) : (
-                <Row label="Estimated statement" sub={`Usual card spending until it closes ${formatShort(next.closingDate)} · due ${formatShort(next.dueDate)}`}>
-                  ~<Money cents={next.balanceCents + usualCardSpendCents} whole />
-                </Row>
-              )
+            {next && nextBillCents != null && (
+              <Row label="Next bill" sub={`Closes ${formatShort(next.closingDate)} · due ${formatShort(next.dueDate)}`}>
+                ~<Money cents={nextBillCents} whole />
+              </Row>
             )}
           </dl>
         </section>

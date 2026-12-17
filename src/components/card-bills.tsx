@@ -36,6 +36,7 @@ export function CardBills({ snapshot, today, accountId }: { snapshot: Snapshot; 
     return out;
   }, [data, snapshot, today, accountId]);
   const [open, setOpen] = useState<string | null>(null);
+  const [math, setMath] = useState<string | null>(null);
   if (!card || data.length === 0) return null;
   const payFrom = snapshot.accounts.find((a) => a.id === card.paymentAccountId)?.name ?? "checking";
   return (
@@ -88,21 +89,28 @@ export function CardBills({ snapshot, today, accountId }: { snapshot: Snapshot; 
                   {r.projected ? (
                     <>
                       <Line label={r.onCard > 0 ? "On the card now" : "On it so far"} cents={r.onCard} />
-                      <Line label={`Your usual card spending and bills, ${r.onCard > 0 || !r.from ? "to" : `${formatShort(r.from)} –`} ${r.closes ? formatShort(r.closes) : "the close"}`} cents={r.billCents - r.onCard} sign />
+                      <Line label={`Usual spending and bills until it closes${r.closes ? ` ${formatShort(r.closes)}` : ""}`} cents={r.billCents - r.onCard} sign />
                       <Line label="Expected bill" cents={r.billCents} total />
                       {atLimits.has(r.due) && atLimits.get(r.due)! < r.billCents - 1_000 && (
-                        <p className="flex items-center justify-between gap-2 rounded-lg bg-brand/[0.08] px-2.5 py-1.5 text-xs">
-                          <span className="text-muted">At your limits · what Day by day counts</span>
-                          <span className="font-semibold tabular text-brand">~<Money cents={atLimits.get(r.due)!} whole /></span>
+                        <p className="pt-1.5 text-xs text-muted">
+                          Keep to your daily limits and it&apos;s about <b className="font-semibold tabular text-brand">~<Money cents={atLimits.get(r.due)!} whole /></b>.
                         </p>
                       )}
                     </>
                   ) : (
                     <Line label="This bill" cents={r.billCents} total />
                   )}
-                  <p className="pt-2 text-xs font-semibold text-ink">Most you can pay {formatShort(r.due)} from cash</p>
-                  {r.lines.map((l) => <Line key={l.label} label={l.label + (l.note ? ` · ${l.note}` : "")} cents={l.cents} sign faint />)}
-                  <Line label="Max bill" cents={r.maxCents} total />
+                  {/* How much cash can cover: there for whoever wants it, folded away. */}
+                  <button type="button" onClick={() => setMath(math === r.due ? null : r.due)} aria-expanded={math === r.due} className="flex items-center gap-1 pt-2 text-xs font-semibold text-brand">
+                    How {fits ? "it fits" : "much cash covers"} <ChevronDown size={12} className={`transition ${math === r.due ? "rotate-180" : ""}`} aria-hidden />
+                  </button>
+                  {math === r.due && (
+                    <div className="fade-up space-y-1">
+                      <p className="pt-1 text-xs font-semibold text-ink">Most you can pay {formatShort(r.due)} from cash</p>
+                      {r.lines.map((l) => <Line key={l.label} label={l.label + (l.note ? ` · ${l.note}` : "")} cents={l.cents} sign faint />)}
+                      <Line label="Max bill" cents={r.maxCents} total />
+                    </div>
+                  )}
                   {!fits && <p className="pt-1 text-xs text-warn">The other <Money cents={gap} whole /> would come from savings by {formatShort(addDays(r.due, -2))}.</p>}
                 </div>
               )}
