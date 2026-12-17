@@ -457,15 +457,22 @@ You write their weekly check-in, like a friend who's good with money: what went 
 export async function explainBudget(): Promise<AiOk<{ key: string; fresh: boolean }> | AiFail> {
   const pre = await ready(null);
   if (isFail(pre)) return pre;
-  const { plan, history } = budgetInputs(pre.snapshot, pre.today, new Date());
+  const { plan, history, merchants } = budgetInputs(pre.snapshot, pre.today, new Date());
   const key = budgetNotesKey(plan);
   if (!plan.categories.length || (await cached<SavedBudgetNotes>(pre, key))) return { ok: true, data: { key, fresh: false } };
   const r = await ready("budget");
   if (isFail(r)) return r;
-  const source = budgetFacts(plan, history);
+  const source = budgetFacts(plan, history, merchants, pre.today);
   const out = await askFor(S.budgetNotes, {
     system: `${houseRules(r.snapshot)}
-The app built this month's budget from their habits and calendar. You explain it in a few words, so it feels made for them: the plans inside a category ("Priya's shower is in here"), a category set higher or lower than recent months and why, a set-aside for something that comes every few months. Never second-guess an amount or suggest cutting it. Don't talk about money left over or unassigned; the screen already shows it.`,
+You write the one-glance read of their month on the Budget screen. They can already see every budget and total; your job is the meaning they'd miss.
+Headline: at most 2 short sentences, about 30 words. Say where the month stands and why, then what's ahead or the one choice that matters. Pick the single most useful thing:
+- a category running ahead of pace or over, and what's driving it (name the place or plan);
+- plans still coming that will use up what looks like room ("Saturday's Mitsuru dinner is still to come, so Dining's $120 left is mostly spoken for");
+- a seasonal month read against the same month last year, never against the month before ("Gifts at $700 is about what last December took");
+- or, when everything's on pace, say so plainly in one sentence and name what's left to come.
+Notes per category: only where there's something they'd want to know (pace, a plan inside, a place driving it, a season). At most 14 words. Skip the rest.
+Never describe where a budget came from ("your own numbers", "set by you", "predicted"), never say "line", "sitting alongside", "budget is mostly", and never compare December with November or any holiday month with the month before it. Never second-guess an amount or tell them to cut it; you may name the choice ("if you want room for X, Dining's where it is"). Don't mention money left unassigned.`,
     prompt: source,
     maxTokens: 2_000,
   });

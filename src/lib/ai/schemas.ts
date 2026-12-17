@@ -76,13 +76,13 @@ export const todayNote = z.object({
 });
 
 export const budgetNotes = z.object({
-  headline: z.string().describe("One or two short sentences on what shapes this month's budget (the plans, the season, what's different). Only amounts from the facts."),
+  headline: z.string().describe("At most 2 short sentences: where the month stands and why, then what's ahead or the one choice that matters. Name real places and plans. Only amounts from the facts."),
   notes: z.array(
     z.object({
       category: z.string().describe("The category exactly as given."),
-      note: z.string().describe("At most 14 words: why this budget is what it is, in plain words. Only amounts from the facts."),
+      note: z.string().describe("At most 14 words: what they'd want to know about it this month (pace, a plan inside, the place driving it, the season). Only amounts from the facts."),
     }),
-  ).describe("A note for each category worth explaining (up to 8): plans inside, a change from recent months, a set-aside. Skip ones with nothing to say."),
+  ).describe("Notes only for categories with something worth knowing (up to 6). Skip the rest."),
 });
 
 export const categoryFixes = z.object({

@@ -58,23 +58,60 @@ export const todayNoteKey = (m: DashboardModel) => `today:${m.today}:${hash(toda
 
 /* ------------------------------------------------------------------ The budget, in words */
 
-/** Why each everyday budget is what it is: its amount, where it came from, plans inside, recent months. */
-export function budgetFacts(plan: BudgetPlan, history: SpendingReport): string {
-  const past = history.filter((h) => h.month < plan.month).slice(-3);
+/**
+ * The month so far, for the budget note: where each everyday category stands against its budget and
+ * pace, what's still coming (plans), and the same month last year (so a seasonal month is compared
+ * with its own kind, not with the month before). Every number the note may use is written here.
+ */
+export function budgetFacts(plan: BudgetPlan, history: SpendingReport, merchants: Record<string, Array<{ name: string; cents: number }>> = {}, today?: ISODate): string {
   const monthName = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleString("en-US", { month: "long", timeZone: "UTC" });
-  const from = { pattern: "predicted from their habits this month (weekends, paydays)", usual: "their usual month", "set-aside": "a monthly set-aside for a cost that comes every few months", yours: "set by them" } as const;
+  const past = history.filter((h) => h.month < plan.month).slice(-3);
+  const lastYear = history.find((h) => h.month === `${Number(plan.month.slice(0, 4)) - 1}${plan.month.slice(4)}`);
+  const from = { pattern: "predicted from their habits", usual: "their usual month", "set-aside": "a set-aside for a cost that comes every few months", yours: "a number they set" } as const;
   const cats = plan.categories.filter((c) => !c.bill && c.budgetCents > 0);
+  const daysIn = new Date(Date.UTC(Number(plan.month.slice(0, 4)), Number(plan.month.slice(5, 7)), 0)).getUTCDate();
+  const day = Math.max(1, Math.round(plan.progress * daysIn));
+  const pct = Math.round(plan.progress * 100);
+  const budget = cats.reduce((t, c) => t + c.budgetCents, 0);
+  const spent = cats.reduce((t, c) => t + c.spentCents, 0);
+  const pace = plan.progress > 0 ? Math.round(spent / plan.progress) : spent;
+  const status = (c: (typeof cats)[number]) => {
+    const share = c.spentCents / c.budgetCents;
+    if (c.spentCents > c.budgetCents) return `over by ${usd(c.spentCents - c.budgetCents)}`;
+    // Plans inside are money still to come, so they don't count as running hot.
+    const expected = plan.progress * (c.budgetCents - c.planCents);
+    if (c.spentCents > expected * 1.25 && share > 0.5) return `running ahead of pace, ${usd(c.budgetCents - c.spentCents)} left`;
+    if (c.spentCents < expected * 0.6) return `well under pace, ${usd(c.budgetCents - c.spentCents)} left`;
+    return `on pace, ${usd(c.budgetCents - c.spentCents)} left`;
+  };
+  const upcoming = today ? plan.plans.filter((p) => p.date >= today) : plan.plans;
+  const done = today ? plan.plans.filter((p) => p.date < today) : [];
   const lines = [
-    `Budget for ${monthName(plan.month)}. Income about ${usd(plan.incomeCents)}; savings ${usd(plan.savingsCents)}; calendar plans ${usd(plan.plansCents)}.`,
-    plan.plans.length ? `Plans this month: ${plan.plans.slice(0, 10).map((p) => `${p.title} (${usd(p.cents)})`).join("; ")}.` : "",
-    `Everyday categories (category | budget | where it came from | plans inside | ${past.map((p) => monthName(p.month)).join(", ")}):`,
-    ...cats.map((c) => `- ${c.category} | ${usd(c.budgetCents)} | ${from[c.basis]} | ${c.planCents ? usd(c.planCents) : "none"} | ${past.map((p) => usd(p.categories[c.category] ?? 0)).join(", ")}`),
+    `${monthName(plan.month)}, day ${day} of ${daysIn} (${pct}% through the month).`,
+    `Everyday spending: ${usd(spent)} spent of a ${usd(budget)} budget; at this pace about ${usd(pace)} by month end (${pace > budget ? `${usd(pace - budget)} over` : `${usd(budget - pace)} under`}).`,
+    upcoming.length ? `Plans still coming this month: ${upcoming.slice(0, 8).map((p) => `${p.title} on ${formatShort(p.date)} (${usd(p.cents)})`).join("; ")}.` : "No plans left this month.",
+    done.length ? `Plans already past: ${done.slice(0, 6).map((p) => `${p.title} (${usd(p.cents)})`).join("; ")}.` : "",
+    `Categories (category | budget | spent so far | standing | where the budget came from | plans inside | top places this month | ${past.map((p) => monthName(p.month)).join(", ")}${lastYear ? ` | ${monthName(lastYear.month)} last year` : ""}):`,
+    ...cats.map((c) =>
+      [
+        `- ${c.category}`,
+        usd(c.budgetCents),
+        usd(c.spentCents),
+        status(c),
+        from[c.basis],
+        c.planCents ? usd(c.planCents) : "none",
+        (merchants[c.category] ?? []).slice(0, 3).map((m) => `${m.name} ${usd(m.cents)}`).join(", ") || "none yet",
+        past.map((p) => usd(p.categories[c.category] ?? 0)).join(", "),
+        ...(lastYear ? [usd(lastYear.categories[c.category] ?? 0)] : []),
+      ].join(" | "),
+    ),
   ];
   return lines.filter(Boolean).join("\n");
 }
 
+/** Refreshes as the month moves (each week) and as spending changes ($50 at a time), not on every charge. */
 export const budgetNotesKey = (plan: BudgetPlan) =>
-  `budget:v2:${plan.month}:${hash(plan.categories.map((c) => `${c.category}=${c.budgetCents}`).join("|"))}`;
+  `budget:v3:${plan.month}:w${Math.floor(plan.progress * 4.4)}:${hash(plan.categories.map((c) => `${c.category}=${c.budgetCents}/${Math.floor(c.spentCents / 5_000)}`).join("|"))}`;
 
 export interface BudgetNotes { headline: string; notes: Array<{ category: string; note: string }> }
 
@@ -92,10 +129,23 @@ export function applyBudgetNotes(smart: BudgetNotes | null, source: string, plan
 }
 
 /** The month's budget exactly as the Budget page builds it (so the notes match what's shown). */
-export function budgetInputs(s: Snapshot, today: ISODate, now: Date): { plan: BudgetPlan; history: SpendingReport } {
+export function budgetInputs(s: Snapshot, today: ISODate, now: Date): { plan: BudgetPlan; history: SpendingReport; merchants: Record<string, Array<{ name: string; cents: number }>>; today: ISODate } {
   const m = buildDashboard(s, today, 30, now);
   const plans = m.allEvents.map((v) => ({ title: v.event.title, date: v.event.date, cents: v.advice?.capCents ?? 0, category: planCategory(v) }));
-  return { plan: buildBudget(s, today, plans), history: spendingReport(s, today, 6) };
+  const plan = buildBudget(s, today, plans);
+  // Where the money went this month, by category: the places, so the note can name them.
+  const by = new Map<string, Map<string, number>>();
+  for (const t of s.transactions) {
+    if (t.status !== "posted" || t.direction !== "out" || t.excluded || notSpendingTxn(t) || t.date < plan.month || t.date > today) continue;
+    const c = t.category ?? "Other";
+    const m = by.get(c) ?? new Map<string, number>();
+    const name = t.description.trim().slice(0, 40);
+    m.set(name, (m.get(name) ?? 0) + t.amountCents);
+    by.set(c, m);
+  }
+  const merchants = Object.fromEntries([...by].map(([c, m]) => [c, [...m].map(([name, cents]) => ({ name, cents })).sort((a, b) => b.cents - a.cents)]));
+  // Thirteen months back, so this month can be read against the same month last year.
+  return { plan, history: spendingReport(s, today, 13), merchants, today };
 }
 
 /* ------------------------------------------------------------------ Guardrails, in one sentence */
