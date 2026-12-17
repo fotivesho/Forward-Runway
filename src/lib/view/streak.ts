@@ -1,6 +1,6 @@
 import { addDays, dayOfWeek, type ISODate } from "../dates";
 import type { Cents } from "../money";
-import { spentOn } from "../engine/spending";
+import { isFlexibleSpend, spentOn } from "../engine/spending";
 import type { EngineInput } from "../engine/types";
 import { toEngineInput, type Snapshot } from "../data/snapshot";
 
@@ -110,4 +110,56 @@ export function weekRecapOf(input: EngineInput, logs: LimitLogs): WeekRecap {
     spentCents: results.reduce((t, r) => t + r.spentCents, 0) + todaySpent,
     limitCents: results.reduce((t, r) => t + r.limitCents, 0),
   };
+}
+
+export interface DaySpend {
+  category: string;
+  cents: Cents;
+  items: Array<{ id: string; description: string; cents: Cents }>;
+}
+
+/** A day's everyday spending by category (the same charges the streak counts), biggest first. */
+export function daySpendOf(input: EngineInput, date: ISODate): DaySpend[] {
+  const by = new Map<string, DaySpend>();
+  for (const t of input.transactions) {
+    if (!isFlexibleSpend(t) || t.date !== date) continue;
+    const c = t.category || "Other";
+    const g = by.get(c) ?? { category: c, cents: 0, items: [] };
+    g.cents += t.amountCents;
+    g.items.push({ id: t.id, description: t.description, cents: t.amountCents });
+    by.set(c, g);
+  }
+  return [...by.values()]
+    .map((g) => ({ ...g, items: [...g.items].sort((a, b) => b.cents - a.cents || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)) }))
+    .sort((a, b) => b.cents - a.cents || (a.category < b.category ? -1 : a.category > b.category ? 1 : 0));
+}
+
+export interface StreakHistory {
+  /** Every finished day with a limit written down, newest last. */
+  results: DayResult[];
+  /** The longest run of days under. */
+  best: number;
+  /** Days under, of all those days. */
+  under: number;
+  of: number;
+}
+
+/** Your streak further back (about six months), for the pop-up. */
+export function streakHistoryOf(input: EngineInput, logs: LimitLogs, days = 182): StreakHistory {
+  const results = dayResultsOf(input, logs, days);
+  let best = 0;
+  let cur = 0;
+  for (const r of results) {
+    cur = r.under ? cur + 1 : 0;
+    best = Math.max(best, cur);
+  }
+  return { results, best, under: results.filter((r) => r.under).length, of: results.length };
+}
+
+export function streakHistory(s: Snapshot, today: ISODate): StreakHistory {
+  return streakHistoryOf(toEngineInput(s, today), limitLogs(s));
+}
+
+export function daySpend(s: Snapshot, today: ISODate, date: ISODate): DaySpend[] {
+  return daySpendOf(toEngineInput(s, today), date);
 }

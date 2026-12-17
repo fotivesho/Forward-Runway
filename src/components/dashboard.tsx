@@ -27,6 +27,7 @@ import { Card, EmptyState, PlainWords, StatusPill } from "./ui";
 import { Info } from "./info";
 import { Glyph } from "./icon";
 import { CardGuards } from "./card-guard";
+import { StreakSheet } from "./streak-sheet";
 import { AddPlanButton, PlanProvider } from "./calendar-forms";
 
 export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, guardNote = null, weekNote = null }: { snapshot: Snapshot; today: ISODate; nowIso: string; demo?: boolean; /** This morning's note from smart help. */ note?: string | null; /** Why money's tight, in plain words (smart help). */ guardNote?: string | null; /** The Sunday check-in (smart help). */ weekNote?: { headline: string; note: string } | null }) {
@@ -34,6 +35,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
   const m = useMemo(() => buildDashboard(snapshot, today, 30, now), [snapshot, today, now]);
   const lead = useMemo(() => noticed(snapshot, today, 4), [snapshot, today]);
   const run = useMemo(() => streak(snapshot, today), [snapshot, today]);
+  const [streakDay, setStreakDay] = useState<ISODate | null>(null);
   const recapWin = useMemo(() => (dayOfWeek(today) === 0 ? noticed(snapshot, today, 6).find((n) => n.tone === "good") ?? null : null), [snapshot, today]);
   const { plan } = m;
   const allowance = plan.allowance;
@@ -137,7 +139,8 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
         <MorningPrompt demo={demo} />
         {m.found.length > 0 && <FoundRepeats items={m.found} />}
         {m.checkins.length > 0 && <PlanCheckins items={m.checkins} />}
-        <DailyCaps m={m} today={today} past={run.results.slice(-7)} best={run.best} />
+        <DailyCaps m={m} today={today} past={run.results.slice(-7)} best={run.best} onPickDay={setStreakDay} />
+        {streakDay && <StreakSheet snapshot={snapshot} today={today} start={streakDay} run={run.run} onClose={() => setStreakDay(null)} />}
 
         {/* Coming up: plans first (tap one for its answer), then bills and paydays. */}
         <Card
@@ -258,12 +261,10 @@ function PlanCheckins({ items }: { items: ReturnType<typeof buildDashboard>["che
 }
 
 /** The week's daily limits: the selected day is unmistakable, the amounts scan at a glance. */
-function DailyCaps({ m, today, past = [], best = 0 }: { m: ReturnType<typeof buildDashboard>; today: ISODate; past?: DayResult[]; best?: number }) {
+function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType<typeof buildDashboard>; today: ISODate; past?: DayResult[]; best?: number; /** A day of the streak, tapped: opens it with every day further back. */ onPickDay: (d: ISODate) => void }) {
   const days = capDays(m, today);
   const [span, setSpan] = useState<7 | 30 | 90>(7);
   const [selected, setSelected] = useState<ISODate | null>(days[0]?.date ?? null);
-  const [pick, setPick] = useState<ISODate | null>(null);
-  const picked = past.find((r) => r.date === pick) ?? null;
   const visible = days.slice(0, span);
   const sel = days.find((d) => d.date === selected) ?? null;
   const fday = sel ? m.forecast90.days.find((d) => d.date === sel.date) : undefined;
@@ -316,9 +317,9 @@ function DailyCaps({ m, today, past = [], best = 0 }: { m: ReturnType<typeof bui
           <ol className="flex flex-1 gap-1">
             {past.map((r) => (
               <li key={r.date} className="flex flex-1">
-                <button type="button" onClick={() => setPick(pick === r.date ? null : r.date)} aria-pressed={pick === r.date}
+                <button type="button" onClick={() => onPickDay(r.date)}
                   aria-label={`${formatShort(r.date)}: spent ${Math.round(r.spentCents / 100)} of ${Math.round(r.limitCents / 100)}`}
-                  className={`flex h-6 flex-1 items-center justify-center rounded-md text-[10px] font-bold transition ${r.under ? (r.lean ? "bg-warn/20 text-warn" : "bg-brand/15 text-brand") : "bg-out/15 text-out"} ${pick === r.date ? "ring-2 ring-current/60" : ""}`}>
+                  className={`flex h-6 flex-1 items-center justify-center rounded-md text-[10px] font-bold transition ${r.under ? (r.lean ? "bg-warn/20 text-warn" : "bg-brand/15 text-brand") : "bg-out/15 text-out"}`}>
                   {r.under ? "✓" : `+${Math.round((r.spentCents - r.limitCents) / 100)}`}
                 </button>
               </li>
@@ -334,19 +335,6 @@ function DailyCaps({ m, today, past = [], best = 0 }: { m: ReturnType<typeof bui
           {best >= 5 && <span className="text-[11px] text-faint">best {best}</span>}
           <Info label="Your last days">A ✓ is a day you stayed under that morning&apos;s limit (gold: a lean day kept). Bills, plans already set aside and excluded charges don&apos;t count. A day over is spread across the next ones, and a single day never resets the count.</Info>
         </div>
-      )}
-      {picked && (
-        <p className="fade-up mt-2 flex flex-wrap items-baseline gap-x-1.5 rounded-xl bg-surface-2/60 px-3 py-2 text-[13px] text-muted">
-          <span className="font-semibold text-ink">{formatWeekday(picked.date)} {formatShort(picked.date)}</span>
-          <span className="text-faint">·</span>
-          <span>limit <Money cents={picked.limitCents} whole className="font-semibold text-ink" /></span>
-          <span className="text-faint">·</span>
-          <span>spent <Money cents={picked.spentCents} whole className="font-semibold text-ink" /></span>
-          <span className="text-faint">·</span>
-          {picked.under
-            ? <span className={picked.lean ? "font-semibold text-warn" : "font-semibold text-brand"}><Money cents={picked.limitCents - picked.spentCents} whole /> under{picked.lean ? " · lean day kept" : ""}</span>
-            : <span className="font-semibold text-out"><Money cents={picked.spentCents - picked.limitCents} whole /> over</span>}
-        </p>
       )}
       {sel && <DayCard sel={sel} fday={fday} planById={planById} today={today} />}
     </section>

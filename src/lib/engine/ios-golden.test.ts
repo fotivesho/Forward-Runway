@@ -42,7 +42,7 @@ import { shortfallWays } from "../view/shortfall";
 import { buildDashboard, capDays, pickQuestion } from "../view/dashboard";
 import { DEMO_SOMEDAY, somedayFits, somedaySorted } from "../view/someday";
 import { dayShape, dueTrips, leanDays } from "../view/day-shape";
-import { limitLogs, streakOf, weekRecapOf } from "../view/streak";
+import { daySpendOf, limitLogs, streakHistoryOf, streakOf, weekRecapOf } from "../view/streak";
 import { noticed } from "../view/noticed";
 import { cashFlow, monthBuckets, payPeriodBuckets } from "../view/spend";
 import { fixedCosts, weekdayShape } from "../view/insights";
@@ -1174,6 +1174,8 @@ describe("iOS golden fixtures", () => {
         logs: [...logs].sort(([a], [b]) => (a < b ? -1 : 1)).map(([date, v]) => ({ date, cents: v.cents, lean: v.lean })),
         streak: streakOf(clean, logs),
         week: weekRecapOf(clean, logs),
+        history: streakHistoryOf(clean, logs),
+        spend: [1, 2, 3, 4, 5, 6, 7].map((k) => ({ date: addDays(today, -k), parts: daySpendOf(clean, addDays(today, -k)) })),
       }));
     });
     sync("streaks.json", cases);

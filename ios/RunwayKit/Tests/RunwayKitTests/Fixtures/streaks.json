@@ -3978,7 +3978,206 @@
    "under": 2,
    "spentCents": 1250,
    "limitCents": 5211
-  }
+  },
+  "history": {
+   "results": [
+    {
+     "date": "2026-11-11",
+     "limitCents": 9593,
+     "spentCents": 7775,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-12",
+     "limitCents": 10481,
+     "spentCents": 6900,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-13",
+     "limitCents": 5094,
+     "spentCents": 2250,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-14",
+     "limitCents": 9582,
+     "spentCents": 7475,
+     "under": true,
+     "lean": true
+    },
+    {
+     "date": "2026-11-15",
+     "limitCents": 15845,
+     "spentCents": 11975,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-16",
+     "limitCents": 4375,
+     "spentCents": 6775,
+     "under": false,
+     "lean": false
+    },
+    {
+     "date": "2026-11-17",
+     "limitCents": 15021,
+     "spentCents": 12625,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-18",
+     "limitCents": 8209,
+     "spentCents": 6550,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-19",
+     "limitCents": 7672,
+     "spentCents": 4250,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-20",
+     "limitCents": 9010,
+     "spentCents": 6325,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-21",
+     "limitCents": 15618,
+     "spentCents": 13670,
+     "under": true,
+     "lean": true
+    },
+    {
+     "date": "2026-11-22",
+     "limitCents": 3711,
+     "spentCents": 0,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-23",
+     "limitCents": 2974,
+     "spentCents": 0,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-24",
+     "limitCents": 2237,
+     "spentCents": 0,
+     "under": true,
+     "lean": false
+    }
+   ],
+   "best": 8,
+   "under": 13,
+   "of": 14
+  },
+  "spend": [
+   {
+    "date": "2026-11-24",
+    "parts": []
+   },
+   {
+    "date": "2026-11-23",
+    "parts": []
+   },
+   {
+    "date": "2026-11-22",
+    "parts": []
+   },
+   {
+    "date": "2026-11-21",
+    "parts": [
+     {
+      "category": "Dining",
+      "cents": 13670,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9300-000000000001",
+        "description": "Osteria Nove",
+        "cents": 9120
+       },
+       {
+        "id": "00000000-0000-4000-9200-000000000252",
+        "description": "Dinner out",
+        "cents": 4550
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2026-11-20",
+    "parts": [
+     {
+      "category": "Groceries",
+      "cents": 6325,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9000-000000000050",
+        "description": "Groceries",
+        "cents": 6325
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2026-11-19",
+    "parts": [
+     {
+      "category": "Shopping",
+      "cents": 4250,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9000-000000000060",
+        "description": "Shopping",
+        "cents": 4250
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2026-11-18",
+    "parts": [
+     {
+      "category": "Dining",
+      "cents": 5825,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9200-000000000251",
+        "description": "Takeout",
+        "cents": 5825
+       }
+      ]
+     },
+     {
+      "category": "Coffee",
+      "cents": 725,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9000-000000000070",
+        "description": "Coffee",
+        "cents": 725
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "name": "gap",
@@ -7947,7 +8146,199 @@
    "under": 2,
    "spentCents": 1250,
    "limitCents": 5211
-  }
+  },
+  "history": {
+   "results": [
+    {
+     "date": "2026-11-11",
+     "limitCents": 9593,
+     "spentCents": 7775,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-12",
+     "limitCents": 10481,
+     "spentCents": 6900,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-13",
+     "limitCents": 5094,
+     "spentCents": 2250,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-14",
+     "limitCents": 9582,
+     "spentCents": 7475,
+     "under": true,
+     "lean": true
+    },
+    {
+     "date": "2026-11-15",
+     "limitCents": 15845,
+     "spentCents": 11975,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-16",
+     "limitCents": 4375,
+     "spentCents": 6775,
+     "under": false,
+     "lean": false
+    },
+    {
+     "date": "2026-11-17",
+     "limitCents": 15021,
+     "spentCents": 12625,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-18",
+     "limitCents": 8209,
+     "spentCents": 6550,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-19",
+     "limitCents": 7672,
+     "spentCents": 4250,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-20",
+     "limitCents": 9010,
+     "spentCents": 6325,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-21",
+     "limitCents": 15618,
+     "spentCents": 13670,
+     "under": true,
+     "lean": true
+    },
+    {
+     "date": "2026-11-23",
+     "limitCents": 2974,
+     "spentCents": 0,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-24",
+     "limitCents": 2237,
+     "spentCents": 0,
+     "under": true,
+     "lean": false
+    }
+   ],
+   "best": 7,
+   "under": 12,
+   "of": 13
+  },
+  "spend": [
+   {
+    "date": "2026-11-24",
+    "parts": []
+   },
+   {
+    "date": "2026-11-23",
+    "parts": []
+   },
+   {
+    "date": "2026-11-22",
+    "parts": []
+   },
+   {
+    "date": "2026-11-21",
+    "parts": [
+     {
+      "category": "Dining",
+      "cents": 13670,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9300-000000000001",
+        "description": "Osteria Nove",
+        "cents": 9120
+       },
+       {
+        "id": "00000000-0000-4000-9200-000000000252",
+        "description": "Dinner out",
+        "cents": 4550
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2026-11-20",
+    "parts": [
+     {
+      "category": "Groceries",
+      "cents": 6325,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9000-000000000050",
+        "description": "Groceries",
+        "cents": 6325
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2026-11-19",
+    "parts": [
+     {
+      "category": "Shopping",
+      "cents": 4250,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9000-000000000060",
+        "description": "Shopping",
+        "cents": 4250
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2026-11-18",
+    "parts": [
+     {
+      "category": "Dining",
+      "cents": 5825,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9200-000000000251",
+        "description": "Takeout",
+        "cents": 5825
+       }
+      ]
+     },
+     {
+      "category": "Coffee",
+      "cents": 725,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9000-000000000070",
+        "description": "Coffee",
+        "cents": 725
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "name": "all",
@@ -11956,7 +12347,213 @@
    "under": 6,
    "spentCents": 25495,
    "limitCents": 41222
-  }
+  },
+  "history": {
+   "results": [
+    {
+     "date": "2026-11-15",
+     "limitCents": 9593,
+     "spentCents": 7775,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-16",
+     "limitCents": 10481,
+     "spentCents": 6900,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-17",
+     "limitCents": 3594,
+     "spentCents": 750,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-18",
+     "limitCents": 7457,
+     "spentCents": 5350,
+     "under": true,
+     "lean": true
+    },
+    {
+     "date": "2026-11-19",
+     "limitCents": 15845,
+     "spentCents": 11975,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-20",
+     "limitCents": 4375,
+     "spentCents": 6775,
+     "under": false,
+     "lean": false
+    },
+    {
+     "date": "2026-11-21",
+     "limitCents": 18646,
+     "spentCents": 16250,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-22",
+     "limitCents": 8209,
+     "spentCents": 6550,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-23",
+     "limitCents": 7672,
+     "spentCents": 4250,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-24",
+     "limitCents": 9010,
+     "spentCents": 6325,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-25",
+     "limitCents": 11068,
+     "spentCents": 9120,
+     "under": true,
+     "lean": true
+    },
+    {
+     "date": "2026-11-26",
+     "limitCents": 3711,
+     "spentCents": 0,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-27",
+     "limitCents": 2974,
+     "spentCents": 0,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-28",
+     "limitCents": 6787,
+     "spentCents": 4550,
+     "under": true,
+     "lean": false
+    }
+   ],
+   "best": 8,
+   "under": 13,
+   "of": 14
+  },
+  "spend": [
+   {
+    "date": "2026-11-28",
+    "parts": [
+     {
+      "category": "Dining",
+      "cents": 4550,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9200-000000000252",
+        "description": "Dinner out",
+        "cents": 4550
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2026-11-27",
+    "parts": []
+   },
+   {
+    "date": "2026-11-26",
+    "parts": []
+   },
+   {
+    "date": "2026-11-25",
+    "parts": [
+     {
+      "category": "Dining",
+      "cents": 9120,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9300-000000000001",
+        "description": "Osteria Nove",
+        "cents": 9120
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2026-11-24",
+    "parts": [
+     {
+      "category": "Groceries",
+      "cents": 6325,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9000-000000000050",
+        "description": "Groceries",
+        "cents": 6325
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2026-11-23",
+    "parts": [
+     {
+      "category": "Shopping",
+      "cents": 4250,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9000-000000000060",
+        "description": "Shopping",
+        "cents": 4250
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2026-11-22",
+    "parts": [
+     {
+      "category": "Dining",
+      "cents": 5825,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9200-000000000251",
+        "description": "Takeout",
+        "cents": 5825
+       }
+      ]
+     },
+     {
+      "category": "Coffee",
+      "cents": 725,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9000-000000000070",
+        "description": "Coffee",
+        "cents": 725
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "name": "gap",
@@ -15946,7 +16543,206 @@
    "under": 5,
    "spentCents": 25495,
    "limitCents": 37511
-  }
+  },
+  "history": {
+   "results": [
+    {
+     "date": "2026-11-15",
+     "limitCents": 9593,
+     "spentCents": 7775,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-16",
+     "limitCents": 10481,
+     "spentCents": 6900,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-17",
+     "limitCents": 3594,
+     "spentCents": 750,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-18",
+     "limitCents": 7457,
+     "spentCents": 5350,
+     "under": true,
+     "lean": true
+    },
+    {
+     "date": "2026-11-19",
+     "limitCents": 15845,
+     "spentCents": 11975,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-20",
+     "limitCents": 4375,
+     "spentCents": 6775,
+     "under": false,
+     "lean": false
+    },
+    {
+     "date": "2026-11-21",
+     "limitCents": 18646,
+     "spentCents": 16250,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-22",
+     "limitCents": 8209,
+     "spentCents": 6550,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-23",
+     "limitCents": 7672,
+     "spentCents": 4250,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-24",
+     "limitCents": 9010,
+     "spentCents": 6325,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-25",
+     "limitCents": 11068,
+     "spentCents": 9120,
+     "under": true,
+     "lean": true
+    },
+    {
+     "date": "2026-11-27",
+     "limitCents": 2974,
+     "spentCents": 0,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-28",
+     "limitCents": 6787,
+     "spentCents": 4550,
+     "under": true,
+     "lean": false
+    }
+   ],
+   "best": 7,
+   "under": 12,
+   "of": 13
+  },
+  "spend": [
+   {
+    "date": "2026-11-28",
+    "parts": [
+     {
+      "category": "Dining",
+      "cents": 4550,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9200-000000000252",
+        "description": "Dinner out",
+        "cents": 4550
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2026-11-27",
+    "parts": []
+   },
+   {
+    "date": "2026-11-26",
+    "parts": []
+   },
+   {
+    "date": "2026-11-25",
+    "parts": [
+     {
+      "category": "Dining",
+      "cents": 9120,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9300-000000000001",
+        "description": "Osteria Nove",
+        "cents": 9120
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2026-11-24",
+    "parts": [
+     {
+      "category": "Groceries",
+      "cents": 6325,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9000-000000000050",
+        "description": "Groceries",
+        "cents": 6325
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2026-11-23",
+    "parts": [
+     {
+      "category": "Shopping",
+      "cents": 4250,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9000-000000000060",
+        "description": "Shopping",
+        "cents": 4250
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2026-11-22",
+    "parts": [
+     {
+      "category": "Dining",
+      "cents": 5825,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9200-000000000251",
+        "description": "Takeout",
+        "cents": 5825
+       }
+      ]
+     },
+     {
+      "category": "Coffee",
+      "cents": 725,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9000-000000000070",
+        "description": "Coffee",
+        "cents": 725
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "name": "all",
@@ -19955,7 +20751,213 @@
    "under": 6,
    "spentCents": 25495,
    "limitCents": 41222
-  }
+  },
+  "history": {
+   "results": [
+    {
+     "date": "2026-11-22",
+     "limitCents": 9593,
+     "spentCents": 7775,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-23",
+     "limitCents": 10481,
+     "spentCents": 6900,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-24",
+     "limitCents": 3594,
+     "spentCents": 750,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-25",
+     "limitCents": 7457,
+     "spentCents": 5350,
+     "under": true,
+     "lean": true
+    },
+    {
+     "date": "2026-11-26",
+     "limitCents": 15845,
+     "spentCents": 11975,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-27",
+     "limitCents": 4375,
+     "spentCents": 6775,
+     "under": false,
+     "lean": false
+    },
+    {
+     "date": "2026-11-28",
+     "limitCents": 18646,
+     "spentCents": 16250,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-29",
+     "limitCents": 8209,
+     "spentCents": 6550,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-30",
+     "limitCents": 7672,
+     "spentCents": 4250,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-12-01",
+     "limitCents": 9010,
+     "spentCents": 6325,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-12-02",
+     "limitCents": 11068,
+     "spentCents": 9120,
+     "under": true,
+     "lean": true
+    },
+    {
+     "date": "2026-12-03",
+     "limitCents": 3711,
+     "spentCents": 0,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-12-04",
+     "limitCents": 2974,
+     "spentCents": 0,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-12-05",
+     "limitCents": 6787,
+     "spentCents": 4550,
+     "under": true,
+     "lean": false
+    }
+   ],
+   "best": 8,
+   "under": 13,
+   "of": 14
+  },
+  "spend": [
+   {
+    "date": "2026-12-05",
+    "parts": [
+     {
+      "category": "Dining",
+      "cents": 4550,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9200-000000000252",
+        "description": "Dinner out",
+        "cents": 4550
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2026-12-04",
+    "parts": []
+   },
+   {
+    "date": "2026-12-03",
+    "parts": []
+   },
+   {
+    "date": "2026-12-02",
+    "parts": [
+     {
+      "category": "Dining",
+      "cents": 9120,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9300-000000000001",
+        "description": "Osteria Nove",
+        "cents": 9120
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "parts": [
+     {
+      "category": "Groceries",
+      "cents": 6325,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9000-000000000050",
+        "description": "Groceries",
+        "cents": 6325
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2026-11-30",
+    "parts": [
+     {
+      "category": "Shopping",
+      "cents": 4250,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9000-000000000060",
+        "description": "Shopping",
+        "cents": 4250
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2026-11-29",
+    "parts": [
+     {
+      "category": "Dining",
+      "cents": 5825,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9200-000000000251",
+        "description": "Takeout",
+        "cents": 5825
+       }
+      ]
+     },
+     {
+      "category": "Coffee",
+      "cents": 725,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9000-000000000070",
+        "description": "Coffee",
+        "cents": 725
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "name": "gap",
@@ -23945,7 +24947,206 @@
    "under": 5,
    "spentCents": 25495,
    "limitCents": 37511
-  }
+  },
+  "history": {
+   "results": [
+    {
+     "date": "2026-11-22",
+     "limitCents": 9593,
+     "spentCents": 7775,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-23",
+     "limitCents": 10481,
+     "spentCents": 6900,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-24",
+     "limitCents": 3594,
+     "spentCents": 750,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-25",
+     "limitCents": 7457,
+     "spentCents": 5350,
+     "under": true,
+     "lean": true
+    },
+    {
+     "date": "2026-11-26",
+     "limitCents": 15845,
+     "spentCents": 11975,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-27",
+     "limitCents": 4375,
+     "spentCents": 6775,
+     "under": false,
+     "lean": false
+    },
+    {
+     "date": "2026-11-28",
+     "limitCents": 18646,
+     "spentCents": 16250,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-29",
+     "limitCents": 8209,
+     "spentCents": 6550,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-11-30",
+     "limitCents": 7672,
+     "spentCents": 4250,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-12-01",
+     "limitCents": 9010,
+     "spentCents": 6325,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-12-02",
+     "limitCents": 11068,
+     "spentCents": 9120,
+     "under": true,
+     "lean": true
+    },
+    {
+     "date": "2026-12-04",
+     "limitCents": 2974,
+     "spentCents": 0,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-12-05",
+     "limitCents": 6787,
+     "spentCents": 4550,
+     "under": true,
+     "lean": false
+    }
+   ],
+   "best": 7,
+   "under": 12,
+   "of": 13
+  },
+  "spend": [
+   {
+    "date": "2026-12-05",
+    "parts": [
+     {
+      "category": "Dining",
+      "cents": 4550,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9200-000000000252",
+        "description": "Dinner out",
+        "cents": 4550
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2026-12-04",
+    "parts": []
+   },
+   {
+    "date": "2026-12-03",
+    "parts": []
+   },
+   {
+    "date": "2026-12-02",
+    "parts": [
+     {
+      "category": "Dining",
+      "cents": 9120,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9300-000000000001",
+        "description": "Osteria Nove",
+        "cents": 9120
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "parts": [
+     {
+      "category": "Groceries",
+      "cents": 6325,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9000-000000000050",
+        "description": "Groceries",
+        "cents": 6325
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2026-11-30",
+    "parts": [
+     {
+      "category": "Shopping",
+      "cents": 4250,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9000-000000000060",
+        "description": "Shopping",
+        "cents": 4250
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2026-11-29",
+    "parts": [
+     {
+      "category": "Dining",
+      "cents": 5825,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9200-000000000251",
+        "description": "Takeout",
+        "cents": 5825
+       }
+      ]
+     },
+     {
+      "category": "Coffee",
+      "cents": 725,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9000-000000000070",
+        "description": "Coffee",
+        "cents": 725
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "name": "all",
@@ -27954,7 +29155,213 @@
    "under": 6,
    "spentCents": 25495,
    "limitCents": 41222
-  }
+  },
+  "history": {
+   "results": [
+    {
+     "date": "2026-12-06",
+     "limitCents": 9593,
+     "spentCents": 7775,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-12-07",
+     "limitCents": 10481,
+     "spentCents": 6900,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-12-08",
+     "limitCents": 3594,
+     "spentCents": 750,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-12-09",
+     "limitCents": 7457,
+     "spentCents": 5350,
+     "under": true,
+     "lean": true
+    },
+    {
+     "date": "2026-12-10",
+     "limitCents": 15845,
+     "spentCents": 11975,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-12-11",
+     "limitCents": 4375,
+     "spentCents": 6775,
+     "under": false,
+     "lean": false
+    },
+    {
+     "date": "2026-12-12",
+     "limitCents": 18646,
+     "spentCents": 16250,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-12-13",
+     "limitCents": 8209,
+     "spentCents": 6550,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-12-14",
+     "limitCents": 7672,
+     "spentCents": 4250,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-12-15",
+     "limitCents": 9010,
+     "spentCents": 6325,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-12-16",
+     "limitCents": 11068,
+     "spentCents": 9120,
+     "under": true,
+     "lean": true
+    },
+    {
+     "date": "2026-12-17",
+     "limitCents": 3711,
+     "spentCents": 0,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-12-18",
+     "limitCents": 2974,
+     "spentCents": 0,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-12-19",
+     "limitCents": 6787,
+     "spentCents": 4550,
+     "under": true,
+     "lean": false
+    }
+   ],
+   "best": 8,
+   "under": 13,
+   "of": 14
+  },
+  "spend": [
+   {
+    "date": "2026-12-19",
+    "parts": [
+     {
+      "category": "Dining",
+      "cents": 4550,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9200-000000000252",
+        "description": "Dinner out",
+        "cents": 4550
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2026-12-18",
+    "parts": []
+   },
+   {
+    "date": "2026-12-17",
+    "parts": []
+   },
+   {
+    "date": "2026-12-16",
+    "parts": [
+     {
+      "category": "Dining",
+      "cents": 9120,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9300-000000000001",
+        "description": "Osteria Nove",
+        "cents": 9120
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2026-12-15",
+    "parts": [
+     {
+      "category": "Groceries",
+      "cents": 6325,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9000-000000000050",
+        "description": "Groceries",
+        "cents": 6325
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2026-12-14",
+    "parts": [
+     {
+      "category": "Shopping",
+      "cents": 4250,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9000-000000000060",
+        "description": "Shopping",
+        "cents": 4250
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2026-12-13",
+    "parts": [
+     {
+      "category": "Dining",
+      "cents": 5825,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9200-000000000251",
+        "description": "Takeout",
+        "cents": 5825
+       }
+      ]
+     },
+     {
+      "category": "Coffee",
+      "cents": 725,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9000-000000000070",
+        "description": "Coffee",
+        "cents": 725
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "name": "gap",
@@ -31944,6 +33351,205 @@
    "under": 5,
    "spentCents": 25495,
    "limitCents": 37511
-  }
+  },
+  "history": {
+   "results": [
+    {
+     "date": "2026-12-06",
+     "limitCents": 9593,
+     "spentCents": 7775,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-12-07",
+     "limitCents": 10481,
+     "spentCents": 6900,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-12-08",
+     "limitCents": 3594,
+     "spentCents": 750,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-12-09",
+     "limitCents": 7457,
+     "spentCents": 5350,
+     "under": true,
+     "lean": true
+    },
+    {
+     "date": "2026-12-10",
+     "limitCents": 15845,
+     "spentCents": 11975,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-12-11",
+     "limitCents": 4375,
+     "spentCents": 6775,
+     "under": false,
+     "lean": false
+    },
+    {
+     "date": "2026-12-12",
+     "limitCents": 18646,
+     "spentCents": 16250,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-12-13",
+     "limitCents": 8209,
+     "spentCents": 6550,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-12-14",
+     "limitCents": 7672,
+     "spentCents": 4250,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-12-15",
+     "limitCents": 9010,
+     "spentCents": 6325,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-12-16",
+     "limitCents": 11068,
+     "spentCents": 9120,
+     "under": true,
+     "lean": true
+    },
+    {
+     "date": "2026-12-18",
+     "limitCents": 2974,
+     "spentCents": 0,
+     "under": true,
+     "lean": false
+    },
+    {
+     "date": "2026-12-19",
+     "limitCents": 6787,
+     "spentCents": 4550,
+     "under": true,
+     "lean": false
+    }
+   ],
+   "best": 7,
+   "under": 12,
+   "of": 13
+  },
+  "spend": [
+   {
+    "date": "2026-12-19",
+    "parts": [
+     {
+      "category": "Dining",
+      "cents": 4550,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9200-000000000252",
+        "description": "Dinner out",
+        "cents": 4550
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2026-12-18",
+    "parts": []
+   },
+   {
+    "date": "2026-12-17",
+    "parts": []
+   },
+   {
+    "date": "2026-12-16",
+    "parts": [
+     {
+      "category": "Dining",
+      "cents": 9120,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9300-000000000001",
+        "description": "Osteria Nove",
+        "cents": 9120
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2026-12-15",
+    "parts": [
+     {
+      "category": "Groceries",
+      "cents": 6325,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9000-000000000050",
+        "description": "Groceries",
+        "cents": 6325
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2026-12-14",
+    "parts": [
+     {
+      "category": "Shopping",
+      "cents": 4250,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9000-000000000060",
+        "description": "Shopping",
+        "cents": 4250
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2026-12-13",
+    "parts": [
+     {
+      "category": "Dining",
+      "cents": 5825,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9200-000000000251",
+        "description": "Takeout",
+        "cents": 5825
+       }
+      ]
+     },
+     {
+      "category": "Coffee",
+      "cents": 725,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9000-000000000070",
+        "description": "Coffee",
+        "cents": 725
+       }
+      ]
+     }
+    ]
+   }
+  ]
  }
 ]

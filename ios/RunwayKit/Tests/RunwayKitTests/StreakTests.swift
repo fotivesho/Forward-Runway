@@ -11,6 +11,9 @@ struct StreakTests {
         let logs: [LimitLog]
         let streak: Streaks.Streak
         let week: Streaks.WeekRecap
+        let history: Streaks.History
+        let spend: [Spend]
+        struct Spend: Decodable { let date: Day; let parts: [Streaks.DaySpend] }
     }
 
     @Test("Runs, the last days and the best match the website")
@@ -26,6 +29,17 @@ struct StreakTests {
     func week() throws {
         for c in try Fixtures.load([Case].self, "streaks") {
             #expect(Streaks.weekRecap(c.input, logs: c.logs) == c.week, "\(c.today.iso) \(c.name)")
+        }
+    }
+
+    @Test("Further back, and each day's spending by category, match the website")
+    func historyAndSpend() throws {
+        for c in try Fixtures.load([Case].self, "streaks") {
+            #expect(Streaks.history(c.input, logs: c.logs) == c.history, "\(c.today.iso) \(c.name)")
+            for d in c.spend {
+                #expect(Streaks.daySpend(c.input, date: d.date) == d.parts, "\(c.today.iso) \(d.date.iso)")
+            }
+            #expect(c.spend.contains { !$0.parts.isEmpty })
         }
     }
 

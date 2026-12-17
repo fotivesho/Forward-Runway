@@ -93,6 +93,60 @@ public enum Streaks {
     }
 }
 
+extension Streaks {
+    public struct DaySpend: Codable, Sendable, Hashable, Identifiable {
+        public struct Item: Codable, Sendable, Hashable, Identifiable {
+            public var id: String
+            public var description: String
+            public var cents: Cents
+        }
+        public var category: String
+        public var cents: Cents
+        public var items: [Item]
+        public var id: String { category }
+    }
+
+    /// A day's everyday spending by category (the same charges the streak counts), biggest first (streak.ts daySpendOf).
+    public static func daySpend(_ input: EngineInput, date: Day) -> [DaySpend] {
+        var by: [String: DaySpend] = [:]
+        var order: [String] = []
+        for t in input.transactions where Spending.isFlexibleSpend(t) && t.date == date {
+            let c = (t.category ?? "").isEmpty ? "Other" : t.category!
+            if by[c] == nil { by[c] = DaySpend(category: c, cents: 0, items: []); order.append(c) }
+            by[c]!.cents += t.amountCents
+            by[c]!.items.append(DaySpend.Item(id: t.id, description: t.description, cents: t.amountCents))
+        }
+        return order.compactMap { by[$0] }
+            .map { g in
+                var g = g
+                g.items = g.items.stableSorted { a, b in a.cents != b.cents ? a.cents > b.cents : a.id < b.id }
+                return g
+            }
+            .stableSorted { a, b in a.cents != b.cents ? a.cents > b.cents : a.category < b.category }
+    }
+
+    public struct History: Codable, Sendable, Hashable {
+        /// Every finished day with a limit written down, newest last.
+        public var results: [DayResult]
+        /// The longest run of days under.
+        public var best: Int
+        /// Days under, of all those days.
+        public var under: Int
+        public var of: Int
+    }
+
+    /// Your streak further back (about six months), for the pop-up (streak.ts streakHistoryOf).
+    public static func history(_ input: EngineInput, logs: [LimitLog], days: Int = 182) -> History {
+        let results = dayResults(input, logs: logs, days: days)
+        var best = 0, cur = 0
+        for r in results {
+            cur = r.under ? cur + 1 : 0
+            best = max(best, cur)
+        }
+        return History(results: results, best: best, under: results.filter(\.under).count, of: results.count)
+    }
+}
+
 extension SampleHousehold {
     /// The sample's last 14 mornings, as the website demo writes them: one day over, two lean days kept.
     public static func limitLogs(_ input: EngineInput) -> [LimitLog] {
