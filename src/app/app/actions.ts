@@ -271,6 +271,8 @@ export async function saveTransaction(_: ActionState, form: FormData): Promise<A
   const finalRow = { ...row, status: row.date > today ? ("planned" as const) : ("posted" as const) };
   const { error } = id ? await supabase.from("transactions").update(finalRow).eq("id", id) : await supabase.from("transactions").insert(finalRow);
   if (error) return dbError(error);
+  // The date you just set is the one: a day moved earlier (from the phone) no longer applies.
+  if (id) await supabase.from("corrections").delete().eq("kind", "preference").eq("match_key", `txn_date:${id}`);
   return ok(id ? "Transaction updated." : finalRow.status === "posted" && finalRow.direction === "out" ? "Spending logged. Caps recalculated." : "Planned. It's in your forecast.");
 }
 
@@ -701,6 +703,27 @@ export async function saveTxnNote(id: string, text: string): Promise<{ ok: boole
     : await supabase.from("corrections").delete().eq("kind", "preference").eq("match_key", key);
   revalidatePath("/app", "layout");
   return { ok: !error };
+}
+
+/**
+ * A charge that posted a day or two late, moved to the day it really happened. Kept as a correction
+ * ("txn_date:<id>"), so a bank sync never moves it back. Back to the bank's day removes it.
+ */
+export async function setTransactionDate(id: string, date: string): Promise<{ ok: boolean; error?: string }> {
+  const { supabase } = await session();
+  if (!/^[0-9a-f-]{36}$/i.test(id) || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return { ok: false, error: "Pick a day." };
+  const { data: txn } = await supabase.from("transactions").select("date").eq("id", id).maybeSingle();
+  if (!txn) return { ok: false, error: "Couldn't find that transaction." };
+  const posted = String(txn.date);
+  const gap = Math.abs(Date.parse(date) - Date.parse(posted)) / 86_400_000;
+  if (gap > 31) return { ok: false, error: "Pick a day within a month of when your bank posted it." };
+  const key = `txn_date:${id}`;
+  const { error } = date === posted
+    ? await supabase.from("corrections").delete().eq("kind", "preference").eq("match_key", key)
+    : await supabase.from("corrections").upsert({ kind: "preference", match_key: key, value: { date } }, { onConflict: "user_id,kind,match_key" });
+  if (error) return { ok: false, error: "Couldn't save that. Try again." };
+  revalidatePath("/app", "layout");
+  return { ok: true };
 }
 
 /** "Plan for it": an expected cost from an insight becomes a plan on that day. */

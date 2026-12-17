@@ -122,6 +122,8 @@ struct SyncTablesTests {
         #expect(SyncTables.owner(kind: "event_estimate", matchKey: "dinner sam") == .plans)
         #expect(SyncTables.owner(kind: "preference", matchKey: "plan_check:E1") == .plans)
         #expect(SyncTables.owner(kind: "preference", matchKey: "someday:AB") == .someday("ab"))
+        #expect(SyncTables.owner(kind: "preference", matchKey: "txn_date:T1") == .txnDate("t1"))
+        #expect(SyncTables.txnDate(SyncTables.txnDateRow(id: "T1", date: Day(iso: "2026-12-11")!)["value"]) == Day(iso: "2026-12-11"))
         #expect(SyncTables.owner(kind: "preference", matchKey: "txn_note:t1") == .txnNote("t1"))
         #expect(SyncTables.owner(kind: "preference", matchKey: "exclude_txn:t1") == .excludeTxn("t1"))
         #expect(SyncTables.owner(kind: "preference", matchKey: "oneoff_txn:t1") == .oneOff("t1"))

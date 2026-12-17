@@ -62,6 +62,7 @@ struct TransactionDetail: View {
                     } else {
                         firstTime
                     }
+                    if record.statusRaw == TxnStatus.posted.rawValue { whenField }
                     noteField
                     if !isIn { dayToDay }
                     Button { editing = true } label: {
@@ -383,6 +384,58 @@ struct TransactionDetail: View {
                 .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
             }
         }
+    }
+
+    // MARK: When it happened
+
+    /// Banks often post a charge a day or two late (Friday's dinner shows up Monday): move it to the real day,
+    /// so your days and streak add up. The bank's day is kept, and a sync never moves it back (the website's TxnDate).
+    private var whenField: some View {
+        let posted = Day(iso: record.postedISO ?? record.dateISO) ?? today
+        let shown = Day(iso: record.dateISO) ?? posted
+        let latest = min(posted.adding(days: 14), today)
+        let picked = Binding<Date>(get: { shown.date() }, set: { moveTo(Day($0), posted: posted) })
+        return VStack(alignment: .leading, spacing: 6) {
+            Text("When it happened").font(.footnote.weight(.semibold)).foregroundStyle(.secondary).padding(.horizontal, 4)
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(spacing: 8) {
+                    DatePicker("Date it happened", selection: picked, in: posted.adding(days: -14).date()...latest.date(), displayedComponents: .date)
+                        .labelsHidden()
+                    if shown == posted {
+                        Button("A day earlier") { moveTo(posted.adding(days: -1), posted: posted) }
+                            .font(.subheadline.weight(.semibold))
+                            .buttonStyle(.bordered)
+                            .buttonBorderShape(.capsule)
+                            .tint(Theme.brand)
+                    }
+                    Spacer(minLength: 0)
+                }
+                if shown != posted {
+                    HStack(spacing: 4) {
+                        Text("Your bank posted it \(posted.short).").foregroundStyle(.secondary)
+                        Button("Use the bank's day") { moveTo(posted, posted: posted) }
+                            .fontWeight(.semibold)
+                            .foregroundStyle(Theme.brand)
+                    }
+                    .font(.caption)
+                } else {
+                    Text("Posted late? Set the day you really spent it, so your days and streak add up.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .padding(14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Theme.surface, in: .rect(cornerRadius: 16, style: .continuous))
+        }
+    }
+
+    private func moveTo(_ day: Day, posted: Day) {
+        withAnimation(.snappy) {
+            record.dateISO = day.iso
+            record.postedISO = day == posted ? nil : posted.iso
+        }
+        try? context.save()
     }
 
     // MARK: Note

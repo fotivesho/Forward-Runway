@@ -51,6 +51,9 @@ enum LocalStore {
         corrections += book.someday.map(SyncTables.somedayRow)
         for t in txns {
             corrections += SyncTables.transactionPrefs(id: t.id, note: t.note, excluded: t.excluded ?? false, oneOff: t.oneOff)
+            if let posted = t.postedISO, posted != t.dateISO, let moved = Day(iso: t.dateISO) {
+                corrections.append(SyncTables.txnDateRow(id: t.id, date: moved))
+            }
         }
         for (category, until) in TripLaterStore.load() {
             corrections.append(SyncTables.tripLaterRow(category: category, until: until))
@@ -62,7 +65,8 @@ enum LocalStore {
     /// A transaction's own columns as you set them (not as the forecast reads them: a one-off isn't
     /// "flexible" there, but that's its label's doing, not a change to the transaction).
     private static func transaction(_ r: TransactionRecord) -> OneTimeTransaction? {
-        guard let date = Day(iso: r.dateISO), let direction = TxnDirection(rawValue: r.directionRaw), let status = TxnStatus(rawValue: r.statusRaw) else { return nil }
+        // The bank's own day stays on the transaction; the day you moved it to is a correction.
+        guard let date = Day(iso: r.postedISO ?? r.dateISO), let direction = TxnDirection(rawValue: r.directionRaw), let status = TxnStatus(rawValue: r.statusRaw) else { return nil }
         return OneTimeTransaction(id: r.id, date: date, amountCents: r.amountCents, direction: direction, accountId: r.accountId, description: r.title,
                                   category: r.category, status: status, cleared: r.cleared, isEstimate: r.isEstimate, flexible: r.flexible,
                                   calendarEventId: r.calendarEventId)
@@ -139,12 +143,13 @@ enum LocalStore {
         prune(overrides, keep: rows(SyncTables.overrides))
 
         // Transactions, with their note, "not counted" and one-off label (kept as corrections)
-        var notes: [String: String] = [:], excluded = Set<String>(), oneOffs: [String: String] = [:]
+        var notes: [String: String] = [:], excluded = Set<String>(), oneOffs: [String: String] = [:], moved: [String: Day] = [:]
         for row in rows(SyncTables.corrections).values {
             switch SyncTables.owner(kind: row["kind"]?.string ?? "", matchKey: row["match_key"]?.string ?? "") {
             case .txnNote(let id): notes[id] = row["value"]?.object?["text"]?.string
             case .excludeTxn(let id): excluded.insert(id)
             case .oneOff(let id): oneOffs[id] = row["value"]?.object?["label"]?.string ?? "One-off"
+            case .txnDate(let id): moved[id] = SyncTables.txnDate(row["value"])
             default: break
             }
         }
@@ -157,7 +162,9 @@ enum LocalStore {
                 context.insert(n)
                 return n
             }()
-            set(r, \.id, k); set(r, \.dateISO, t.date.iso); set(r, \.amountCents, t.amountCents); set(r, \.directionRaw, t.direction.rawValue)
+            let to = moved[k].flatMap { $0 != t.date ? $0 : nil }
+            set(r, \.id, k); set(r, \.dateISO, (to ?? t.date).iso); set(r, \.postedISO, to == nil ? nil : t.date.iso)
+            set(r, \.amountCents, t.amountCents); set(r, \.directionRaw, t.direction.rawValue)
             set(r, \.accountId, t.accountId); set(r, \.title, t.description); set(r, \.category, t.category); set(r, \.statusRaw, t.status.rawValue)
             set(r, \.cleared, t.cleared ?? false); set(r, \.isEstimate, t.isEstimate); set(r, \.flexible, t.flexible)
             set(r, \.calendarEventId, t.calendarEventId); set(r, \.note, notes[k]); set(r, \.excluded, excluded.contains(k) ? true : nil)

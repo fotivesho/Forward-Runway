@@ -97,7 +97,7 @@ export function CategoryMenu({
         <span aria-hidden className={`text-faint transition ${open ? "rotate-180" : ""}`}>▾</span>
       </button>}
       {open && (
-        <div className={`fade-up z-30 overflow-hidden rounded-2xl border border-line bg-surface ${inSheet ? "relative mt-2 w-[min(20rem,calc(100vw-2.5rem))]" : `absolute left-0 ${up ? "bottom-full mb-1.5" : "top-full mt-1.5"} w-64 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.55)]`}`}>
+        <div className={`pop-in z-30 overflow-hidden rounded-2xl border border-line bg-surface ${inSheet ? "relative mt-2 w-[min(20rem,calc(100vw-2.5rem))]" : `absolute left-0 ${up ? "bottom-full mb-1.5" : "top-full mt-1.5"} w-64 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.55)]`}`}>
           <label className="flex items-center gap-2 border-b border-line px-3">
             <Search size={14} className="text-faint" aria-hidden />
             <span className="sr-only">Find a category</span>

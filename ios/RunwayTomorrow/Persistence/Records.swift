@@ -92,6 +92,8 @@ final class TransactionRecord {
     var oneOff: String?
     /// Your bank hasn't settled it yet.
     var pending: Bool?
+    /// The day your bank posted it, when you moved it to the day it really happened (the website's "txn_date:<id>").
+    var postedISO: String?
 
     init(id: String, dateISO: String, amountCents: Int, directionRaw: String, accountId: String, title: String, statusRaw: String) {
         self.id = id

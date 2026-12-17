@@ -292,8 +292,8 @@ public enum SyncTables {
         case plans
         /// "someday:<id>": a wish-list item.
         case someday(String)
-        /// "txn_note:<id>", "exclude_txn:<id>", "oneoff_txn:<id>": kept on the transaction.
-        case txnNote(String), excludeTxn(String), oneOff(String)
+        /// "txn_note:<id>", "exclude_txn:<id>", "oneoff_txn:<id>", "txn_date:<id>": kept on the transaction.
+        case txnNote(String), excludeTxn(String), oneOff(String), txnDate(String)
         /// "trip_later:<category>": not expected before a day.
         case tripLater(String)
         /// Everything else (the website's own preferences): kept as it is and never changed by the phone.
@@ -309,6 +309,7 @@ public enum SyncTables {
         if let id = after("txn_note:") { return .txnNote(Sync.id(id)) }
         if let id = after("exclude_txn:") { return .excludeTxn(Sync.id(id)) }
         if let id = after("oneoff_txn:") { return .oneOff(Sync.id(id)) }
+        if let id = after("txn_date:") { return .txnDate(Sync.id(id)) }
         if let cat = after("trip_later:") { return .tripLater(cat) }
         return .website
     }
@@ -371,6 +372,16 @@ public enum SyncTables {
             out.append(correctionRow(kind: "preference", matchKey: "oneoff_txn:\(id)", value: .object(["label": .string(String(label.prefix(60)))])))
         }
         return out
+    }
+
+    /// A charge moved to the day it really happened (load.ts txnDates): kept apart from the bank's own date.
+    public static func txnDateRow(id: String, date: Day) -> SyncRow {
+        correctionRow(kind: "preference", matchKey: "txn_date:\(Sync.id(id))", value: .object(["date": .string(date.iso)]))
+    }
+
+    /// The day a "txn_date" correction moves its charge to.
+    public static func txnDate(_ value: JSON?) -> Day? {
+        value?.object?["date"]?.string.flatMap { Day(iso: $0) }
     }
 
     public static func tripLaterRow(category: String, until: Day) -> SyncRow {

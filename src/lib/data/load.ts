@@ -23,6 +23,16 @@ import { todayInZone } from "../dates";
 import { cleanName } from "../view/recurring";
 
 /** Confirmed trips and one-offs, by transaction id → label. */
+/** "txn_date:<id>" → the day you moved it to. */
+export function txnDates(list: Array<{ kind: string; matchKey: string; value: unknown }>): Map<string, string> {
+  return new Map(
+    list
+      .filter((c) => c.kind === "preference" && c.matchKey.startsWith("txn_date:"))
+      .map((c) => [c.matchKey.slice(9), String((c.value as { date?: string })?.date ?? "")] as [string, string])
+      .filter(([, d]) => /^\d{4}-\d{2}-\d{2}$/.test(d)),
+  );
+}
+
 export function oneOffLabels(list: Array<{ kind: string; matchKey: string; value: unknown }>): Map<string, string> {
   return new Map(
     list
@@ -114,11 +124,17 @@ export async function loadSnapshot(supabase: SupabaseClient, userId?: string): P
   const txnNotes = new Map(correctionList.filter((c) => c.kind === "preference" && c.matchKey.startsWith("txn_note:")).map((c) => [c.matchKey.slice(9), String((c.value as { text?: string })?.text ?? "")]));
   // Trips and one-off buys you confirmed ("oneoff_txn:<id>" → its label): spent, but not "usual".
   const oneOffs = oneOffLabels(correctionList);
+  // Charges you moved to the day they really happened ("txn_date:<id>"): kept apart, so a bank sync never undoes it.
+  const movedTo = txnDates(correctionList);
   const txnList = (txns.data ?? [])
     .map(mapTransaction)
     .map((t) => (oneOffs.has(t.id) ? { ...t, oneOff: oneOffs.get(t.id)!, flexible: false } : t))
     .map((t) => ((t.category && excludedSet.has(t.category)) || excludedTxns.has(t.id) ? { ...t, excluded: true } : t))
     .map((t) => (txnNotes.get(t.id) ? { ...t, note: txnNotes.get(t.id) } : t))
+    .map((t) => {
+      const d = movedTo.get(t.id);
+      return d && d !== t.date ? { ...t, date: d, postedOn: t.date } : t;
+    })
     .map((t) => {
       const own = monthEstimates.get(cleanName(t.description));
       return own != null ? { ...t, monthEstimateCents: own } : t;

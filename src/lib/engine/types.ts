@@ -133,6 +133,8 @@ export interface OneTimeTransaction {
   note?: string;
   /** Your own estimate for this name's next month (in place of the suggestion from its trend). */
   monthEstimateCents?: number;
+  /** The day your bank posted it, when you moved it to the day it really happened ("txn_date:<id>"). */
+  postedOn?: ISODate;
 }
 
 export interface Transfer {
