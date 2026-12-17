@@ -20,6 +20,7 @@ struct TransactionDetail: View {
     @State private var showAll = false
     @State private var askCategory: String?
     @State private var note = ""
+    @State private var pickingDate = false
     @State private var editing = false
     @State private var repeating = false
     @State private var showRule: RuleRecord?
@@ -62,7 +63,6 @@ struct TransactionDetail: View {
                     } else {
                         firstTime
                     }
-                    if record.statusRaw == TxnStatus.posted.rawValue { whenField }
                     noteField
                     if !isIn { dayToDay }
                     Button { editing = true } label: {
@@ -117,9 +117,25 @@ struct TransactionDetail: View {
                     .font(.system(size: 40, weight: .bold, design: .serif))
                     .monospacedDigit()
                     .foregroundStyle(isIn ? Theme.brand : Theme.display)
-                Text([Day(iso: record.dateISO).map(Format.shortDate), accountName(record.accountId)].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · "))
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                HStack(spacing: 4) {
+                    if record.statusRaw == TxnStatus.posted.rawValue, let day = Day(iso: record.dateISO) {
+                        // Tap the date to move a charge that posted late to the day it really happened.
+                        Button { pickingDate = true } label: {
+                            Text(Format.shortDate(day)).underline(pattern: .dot)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityHint("Change the date")
+                        .popover(isPresented: $pickingDate) { datePicker.presentationCompactAdaptation(.popover) }
+                        if let posted = record.postedISO.flatMap({ Day(iso: $0) }), posted != day {
+                            Text("(posted \(Format.shortDate(posted)))").foregroundStyle(.tertiary)
+                        }
+                    } else if let day = Day(iso: record.dateISO) {
+                        Text(Format.shortDate(day))
+                    }
+                    if !accountName(record.accountId).isEmpty { Text("· \(accountName(record.accountId))") }
+                }
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
             }
             categoryMenu
         }
@@ -350,7 +366,7 @@ struct TransactionDetail: View {
         let usual = past.isEmpty ? 0 : ForecastEngine.jsRound(Double(past.reduce(0, +)) / Double(past.count))
         let scale = Double(max(now, usual, 1))
         return VStack(alignment: .leading, spacing: 12) {
-            Text("First time at **\(record.title)**. Its history starts with the next one.")
+            Text("First time at **\(record.title)**.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
             if let cat, now > 0 {
@@ -388,46 +404,17 @@ struct TransactionDetail: View {
 
     // MARK: When it happened
 
-    /// Banks often post a charge a day or two late (Friday's dinner shows up Monday): move it to the real day,
-    /// so your days and streak add up. The bank's day is kept, and a sync never moves it back (the website's TxnDate).
-    private var whenField: some View {
+    /// Banks often post a charge a day or two late (Friday's dinner shows up Monday): pick the real day.
+    /// The bank's day is kept, and a sync never moves it back (the website's TxnDate).
+    private var datePicker: some View {
         let posted = Day(iso: record.postedISO ?? record.dateISO) ?? today
-        let shown = Day(iso: record.dateISO) ?? posted
         let latest = min(posted.adding(days: 14), today)
-        let picked = Binding<Date>(get: { shown.date() }, set: { moveTo(Day($0), posted: posted) })
-        return VStack(alignment: .leading, spacing: 6) {
-            Text("When it happened").font(.footnote.weight(.semibold)).foregroundStyle(.secondary).padding(.horizontal, 4)
-            VStack(alignment: .leading, spacing: 10) {
-                HStack(spacing: 8) {
-                    DatePicker("Date it happened", selection: picked, in: posted.adding(days: -14).date()...latest.date(), displayedComponents: .date)
-                        .labelsHidden()
-                    if shown == posted {
-                        Button("A day earlier") { moveTo(posted.adding(days: -1), posted: posted) }
-                            .font(.subheadline.weight(.semibold))
-                            .buttonStyle(.bordered)
-                            .buttonBorderShape(.capsule)
-                            .tint(Theme.brand)
-                    }
-                    Spacer(minLength: 0)
-                }
-                if shown != posted {
-                    HStack(spacing: 4) {
-                        Text("Your bank posted it \(posted.short).").foregroundStyle(.secondary)
-                        Button("Use the bank's day") { moveTo(posted, posted: posted) }
-                            .fontWeight(.semibold)
-                            .foregroundStyle(Theme.brand)
-                    }
-                    .font(.caption)
-                } else {
-                    Text("Posted late? Set the day you really spent it, so your days and streak add up.")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-            }
-            .padding(14)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Theme.surface, in: .rect(cornerRadius: 16, style: .continuous))
-        }
+        let picked = Binding<Date>(get: { (Day(iso: record.dateISO) ?? posted).date() }, set: { moveTo(Day($0), posted: posted); pickingDate = false })
+        return DatePicker("When it happened", selection: picked, in: posted.adding(days: -14).date()...latest.date(), displayedComponents: .date)
+            .datePickerStyle(.graphical)
+            .tint(Theme.brand)
+            .frame(width: 320)
+            .padding(8)
     }
 
     private func moveTo(_ day: Day, posted: Day) {

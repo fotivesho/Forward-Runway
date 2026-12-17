@@ -76,6 +76,7 @@ export function TransactionList({
   }, []);
   const setCat = (c: string | null) => { setCatRaw(c); setPeriod(null); };
   const [open, setOpen] = useState<string | null>(null);
+  const demo = useContext(DemoCtx);
   const [startCat, setStartCat] = useState(false);
   const [catOpen, setCatOpen] = useState(false);
   // Show the latest days first; older ones a tap away.
@@ -325,7 +326,7 @@ export function TransactionList({
           title={<EditableName txn={current} />}
           subtitle={
             <>
-              <Money cents={current.direction === "in" ? current.amountCents : -current.amountCents} sign tone="auto" className="font-semibold" /> · {formatShort(current.date)} · {name(current.accountId)}
+              <Money cents={current.direction === "in" ? current.amountCents : -current.amountCents} sign tone="auto" className="font-semibold" /> · {current.status === "posted" && (current.externalId || demo) ? <TxnDate key={`d-${current.id}`} txn={current} today={today} /> : formatShort(current.date)} · {name(current.accountId)}
               {(current.status === "planned" || current.isEstimate) && (
                 <span className="ml-1.5 inline-flex gap-1 align-middle">
                   {current.status === "planned" && <Badge tone="info">Planned</Badge>}
@@ -372,7 +373,6 @@ function TxnBody({ txn, txns, today, categories, rules, accountName, onRepeat, c
   const aliases = useAliases();
   const h = txnHistory(txn, txns, today, aliases, rules);
   const { cat, set, pickOpen, setPickOpen } = useContext(CatCtx);
-  const demo = useContext(DemoCtx);
   return (
     <div className="space-y-4">
       <CatAsk txn={txn} />
@@ -380,7 +380,6 @@ function TxnBody({ txn, txns, today, categories, rules, accountName, onRepeat, c
       <RepeatsCard txn={txn} txns={txns} rules={rules} h={h} today={today} accountName={accountName} onMore={onRepeat} />
       <MatchedNames txn={txn} h={h} />
       {h ? <Insights txn={txn} h={h} today={today} accountName={accountName} /> : <FirstTime txn={txn} txns={txns} today={today} />}
-      {txn.status === "posted" && (txn.externalId || demo) && <TxnDate key={`d-${txn.id}`} txn={txn} today={today} />}
       <TxnNote key={txn.id} txn={txn} />
       {children && <Disclosure summary="Amount or date">{children}</Disclosure>}
       <TxnFooter txn={txn} />
@@ -801,7 +800,7 @@ function FirstTime({ txn, txns, today }: { txn: OneTimeTransaction; txns: OneTim
   const max = Math.max(now, usual, 1);
   return (
     <section aria-label="First time here" className="space-y-3">
-      <p className="text-sm text-muted">First time at <b className="font-semibold text-ink">{txn.description}</b>. Its history starts with the next one.</p>
+      <p className="text-sm text-muted">First time at <b className="font-semibold text-ink">{txn.description}</b>.</p>
       {cat && now > 0 && (
         <div className="rounded-2xl bg-surface-2/60 p-3.5">
           <p className="flex items-baseline justify-between gap-2 text-sm">
@@ -825,58 +824,41 @@ function FirstTime({ txn, txns, today }: { txn: OneTimeTransaction; txns: OneTim
 
 /** Your own words on a transaction: who it was with, what it was for. Saves as you go. */
 /**
- * When it happened. Banks often post a charge a day or two late (Friday's dinner shows up Monday):
- * move it to the real day so your days and streaks are right. A bank sync never moves it back.
+ * The date in a transaction's header, tappable: banks often post a charge a day or two late (Friday's
+ * dinner shows up Monday), so tap it and pick the day it really happened. A bank sync never moves it back.
  */
 function TxnDate({ txn, today }: { txn: OneTimeTransaction; today: ISODate }) {
   const demo = useContext(DemoCtx);
   const router = useRouter();
   const posted = txn.postedOn ?? txn.date;
   const [date, setDate] = useState<ISODate>(txn.date);
-  const [state, setState] = useState<"idle" | "saving" | "saved" | "error">("idle");
-  const [err, setErr] = useState<string | null>(null);
-  const min = addDays(posted, -14);
+  const [busy, setBusy] = useState(false);
+  const input = useRef<HTMLInputElement>(null);
   const max = addDays(posted, 14) < today ? addDays(posted, 14) : today;
-  const save = async (d: ISODate) => {
+  const save = async (d: string) => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || d === date) return;
     const before = date;
-    setDate(d);
-    setErr(null);
-    if (demo) return setState("saved");
-    setState("saving");
+    setDate(d as ISODate);
+    if (demo) return;
+    setBusy(true);
     const r = await setTransactionDate(txn.id, d);
-    if (!r.ok) { setDate(before); setErr(r.error ?? "Couldn't save that."); setState("error"); return; }
-    setState("saved");
+    setBusy(false);
+    if (!r.ok) return setDate(before);
     router.refresh();
   };
-  const moved = date !== posted;
-  const quick = [addDays(posted, -1), addDays(posted, -2)].filter((d) => d >= min);
+  const open = () => {
+    const el = input.current;
+    if (!el) return;
+    try { el.showPicker(); } catch { el.focus(); el.click(); }
+  };
   return (
-    <div className="rounded-2xl border border-line bg-surface-2/40 px-3.5 py-2.5">
-      <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wide text-faint">
-        <span>When it happened</span>
-        <span className="font-normal normal-case tracking-normal" aria-live="polite">{state === "saving" ? "Saving…" : state === "saved" ? (demo ? "Demo: not saved" : "Saved") : ""}</span>
-      </div>
-      <div className="mt-1.5 flex flex-wrap items-center gap-2">
-        <label className="relative">
-          <span className="sr-only">Date it happened</span>
-          <input type="date" value={date} min={min} max={max} onChange={(e) => save(e.target.value as ISODate)} className="rounded-full border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink outline-none focus:border-brand" />
-        </label>
-        {!moved && quick.map((d, i) => (
-          <button key={d} type="button" onClick={() => save(d)} className="rounded-full border border-line px-3 py-1.5 text-[13px] font-semibold text-muted transition hover:border-brand/60 hover:text-ink">
-            {i === 0 ? "A day earlier" : "2 days earlier"}
-          </button>
-        ))}
-      </div>
-      <p className="mt-1.5 text-xs text-muted">
-        {moved ? (
-          <>Your bank posted it {formatShort(posted)}. <button type="button" onClick={() => save(posted)} className="font-semibold text-brand">Use the bank&apos;s day</button></>
-        ) : (
-          "Posted late? Set the day you really spent it, so your days and streak add up."
-        )}
-      </p>
-      {err && <p className="mt-1 text-xs text-danger">{err}</p>}
-    </div>
+    <span className="relative inline-block">
+      <button type="button" onClick={open} aria-label={`Date: ${formatShort(date)}. Tap to change`} className={`underline decoration-dotted decoration-1 underline-offset-[3px] transition hover:text-ink ${busy ? "opacity-60" : ""}`}>
+        {formatShort(date)}
+      </button>
+      {date !== posted && <span className="text-faint"> (posted {formatShort(posted)})</span>}
+      <input ref={input} type="date" tabIndex={-1} aria-hidden value={date} min={addDays(posted, -14)} max={max} onChange={(e) => save(e.target.value)} className="pointer-events-none absolute left-0 top-full h-0 w-0 opacity-0" />
+    </span>
   );
 }
 
