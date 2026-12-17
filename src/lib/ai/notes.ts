@@ -45,6 +45,9 @@ export function todayFacts(m: DashboardModel): string {
     period ? `Free for everyday spending until then: ${usd(period.freeCents)}, about ${usd(period.perDayCents)} a day.` : "",
     `Lowest bank balance in the next 30 days: ${usd(m.forecast.lowest.cents)} on ${when(m.forecast.lowest.date, today)}. They like to stay above ${usd(m.forecast.floorCents)}.`,
     m.lean ? `Money is tight: limits cover needs only until ${when(m.lean.until, today)}.` : "",
+    m.plan.allowance.shortfallDate
+      ? `Warning shown on screen: ${usd(m.plan.allowance.shortfallCents)} short of their cushion by ${when(m.plan.allowance.shortfallDate, today)}, with a Fix it button. Don't call this week roomy.`
+      : "",
   ];
   const coming = m.upcoming.filter((i) => i.date <= week && i.cashEffectCents !== 0).slice(0, 8);
   if (coming.length) lines.push("Coming up this week:", ...coming.map((i) => `- ${when(i.date, today)}: ${i.label} ${i.cashEffectCents > 0 ? "+" : "−"}${usd(i.cashEffectCents)}`));

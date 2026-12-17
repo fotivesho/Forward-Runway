@@ -81,6 +81,17 @@ export async function setSmartHelp(on: boolean): Promise<{ ok: boolean }> {
   return { ok: !error };
 }
 
+/** How smart help writes (Settings). Notes already written are cleared, so the next ones use the new style. */
+export async function setAiVoice(style: string): Promise<{ ok: boolean }> {
+  const { supabase, user } = await getUser();
+  if (!user) redirect("/login");
+  if (!["plain", "friendly", "brief"].includes(style)) return { ok: false };
+  const { error } = await supabase.from("corrections").upsert({ kind: "preference", match_key: "ai_voice", value: { style } }, { onConflict: "user_id,kind,match_key" });
+  for (const p of ["today:", "guard:", "week:", "budget:", "month:", "trends:"]) await supabase.from("ai_cache").delete().like("key", `${p}%`);
+  revalidatePath("/app", "layout");
+  return { ok: !error };
+}
+
 export type MonthStory = { headline: string; story: string; next: string };
 
 /** "Your month, explained": what's going on, connected, in a few sentences. Saved for the day. */
@@ -399,7 +410,7 @@ export async function morningNote(): Promise<AiOk<{ key: string; fresh: boolean 
   const source = todayFacts(m);
   const out = await askFor(S.todayNote, {
     system: `${houseRules(r.snapshot)}
-You write the one-line note at the top of their Today screen each morning. Pick the single thing worth knowing: a payday close by, a big bill or plan this week, a tight stretch, or simply that it's an easy week. Don't restate today's limit as a number; the screen already shows it big. If nothing stands out, say it's a calm week in a fresh way.`,
+You write the short note at the top of their Today screen each morning: at most 2 sentences, about 25 words. Pick the single thing worth knowing: a payday close by, a big bill or plan this week, a tight stretch, or simply that it's an easy week. Don't restate today's limit as a number; the screen already shows it big. If nothing stands out, say it's a calm week in a fresh way.`,
     prompt: source,
     maxTokens: 600,
   });

@@ -11,8 +11,9 @@ import { Glyph } from "./icon";
 import { formatShort } from "@/lib/dates";
 import type { OneOffGroup } from "@/lib/ai/oneoffs";
 import type { CategoryFix } from "@/lib/ai/categories";
+import { AI_VOICES, type AiVoice } from "@/lib/ai/voice";
 import {
-  answerCategoryFix, askMoney, matchMerchants, checkCategories, draftMessage, explainBudget, explainMonth, guardrailNote, guessPlanCosts, matchPlans, matchSuggestions, morningNote, readTrends, weekNote, readPlan, setSmartHelp, smartenInsights, spotOneOffs, tidyBankNames,
+  answerCategoryFix, askMoney, matchMerchants, checkCategories, draftMessage, explainBudget, explainMonth, guardrailNote, guessPlanCosts, matchPlans, matchSuggestions, morningNote, readTrends, weekNote, readPlan, setAiVoice, setSmartHelp, smartenInsights, spotOneOffs, tidyBankNames,
   type Answer, type Draft, type MonthStory, type PlanDraft,
 } from "@/app/app/ai-actions";
 import { Modal } from "./modal";
@@ -49,6 +50,34 @@ export function SmartHelpSwitch({ configured, on: initial }: { configured: boole
       <button type="button" role="switch" aria-checked={on} disabled={busy} onClick={flip} className={`btn btn-sm ${on ? "btn-secondary" : "btn-primary"}`}>
         <Sparkles size={14} aria-hidden /> {on ? "Turn off smart help" : "Turn on smart help"}
       </button>
+    </div>
+  );
+}
+
+/** How smart help writes: three styles, each with a sample. Notes already written are rewritten in the new one. */
+export function AiVoicePicker({ initial }: { initial: AiVoice }) {
+  const [style, setStyle] = useState<AiVoice>(initial);
+  const [busy, start] = useTransition();
+  const pick = (v: AiVoice) =>
+    start(async () => {
+      const before = style;
+      setStyle(v);
+      const r = await setAiVoice(v);
+      if (!r.ok) setStyle(before);
+    });
+  const shown = AI_VOICES.find((v) => v.id === style) ?? AI_VOICES[0]!;
+  return (
+    <div className="mt-4 border-t border-line pt-4">
+      <p className="text-sm font-semibold text-ink">How it writes</p>
+      <div className="mt-2 flex flex-wrap gap-1.5" role="radiogroup" aria-label="How smart help writes">
+        {AI_VOICES.map((v) => (
+          <button key={v.id} type="button" role="radio" aria-checked={style === v.id} disabled={busy} onClick={() => pick(v.id)}
+            className={`rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition ${style === v.id ? "bg-brand text-brand-ink" : "bg-surface-2 text-muted hover:text-ink"}`}>
+            {v.label}
+          </button>
+        ))}
+      </div>
+      <p className="mt-2.5 rounded-xl bg-surface-2/60 px-3 py-2 text-sm italic text-muted">“{shown.sample}”</p>
     </div>
   );
 }

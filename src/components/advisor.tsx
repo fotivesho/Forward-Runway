@@ -178,7 +178,7 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
     <Wrap className="list-none">
       {trigger ? trigger(() => setOpen(true)) : <div className="relative">
       {compact ? (
-        <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" className="flex w-full items-center gap-3 py-2 pr-9 text-left">
+        <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" className="flex w-full items-center gap-3 py-2 text-left">
           <Glyph name={planCategory(view) ?? "plan"} size="sm" />
           <span className="min-w-0 flex-1">
             <span className="line-clamp-2 text-sm font-semibold leading-snug text-ink break-words">{event.title}</span>
@@ -216,7 +216,8 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
       </button>
       </div>
       )}
-      {!duplicate && <PlanMenu view={view} onOpen={() => setOpen(true)} />}
+      {/* Compact rows (Today) stay clean: tapping the row opens the plan. */}
+      {!duplicate && !compact && <PlanMenu view={view} onOpen={() => setOpen(true)} />}
       </div>}
       <Modal
         open={open}
@@ -441,7 +442,7 @@ function PlanMenu({ view, onOpen }: { view: EventView; onOpen: () => void }) {
   const item = "flex w-full items-center gap-2.5 px-3.5 py-2.5 text-left text-sm transition hover:bg-surface-2";
   return (
     <>
-      <div ref={box} className={`absolute right-1.5 top-3 ${menu ? "z-40" : ""}`}>
+      <div ref={box} className={`absolute right-1.5 top-1/2 -translate-y-1/2 ${menu ? "z-40" : ""}`}>
         <button type="button" onClick={() => setMenu((m) => !m)} aria-haspopup="menu" aria-expanded={menu} aria-label={`More for ${event.title}`} className="flex h-9 w-9 items-center justify-center rounded-full text-lg leading-none text-muted transition hover:bg-surface-3 hover:text-ink">⋯</button>
         {menu && (
           <div role="menu" className="pop-in absolute right-0 top-full z-30 mt-1 w-56 overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_18px_40px_-12px_rgba(0,0,0,0.55)]">

@@ -14,7 +14,8 @@ import { formatCents } from "@/lib/money";
 import { clearDecisions, deleteCorrection, setHideAmounts } from "@/app/app/actions";
 import { Info } from "@/components/info";
 import { APP_NAME } from "@/lib/brand";
-import { SmartHelpSwitch } from "@/components/smart-help";
+import { AiVoicePicker, SmartHelpSwitch } from "@/components/smart-help";
+import { aiVoicePref } from "@/lib/ai/voice";
 import { aiState } from "@/lib/ai/state";
 
 const DECISION_LABEL: Record<string, string> = {
@@ -40,6 +41,7 @@ export function SettingsView({ snapshot, user, demo = false }: ViewProps) {
         {!demo && aiState(snapshot).configured && (
           <Card id="smart-help" title={<>Smart help <Info label="Smart help">Optional AI that explains your money in plain words. It reads the same numbers you see; your forecast, limits and insights are worked out by the app itself either way.</Info></>}>
             <SmartHelpSwitch configured on={aiState(snapshot).on} />
+            {aiState(snapshot).on && <AiVoicePicker initial={aiVoicePref(snapshot)} />}
           </Card>
         )}
         <Card title={<>Everyday purchases go on <Info label="Everyday purchases">Card purchases leave your cash on the statement&apos;s due date, not the day you buy. Debit purchases leave the same day. Auto reads it from your recent history. This changes when your forecast shows money leaving, not your daily limits.</Info></>}>
