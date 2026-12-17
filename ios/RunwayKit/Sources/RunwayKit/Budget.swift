@@ -161,7 +161,13 @@ public enum Budget {
         return a.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() == b.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
     }
 
-    /// Does this charge look like that repeating item?
+    /// Categories where several different ones on the same card are normal: a charge must carry the item's own name.
+    public static let manyPerCard: Set<String> = [
+        "Subscriptions", "Entertainment", "Dining", "Groceries", "Coffee", "Shopping", "Transport", "Personal care", "Travel", "Gifts", "Celebrations", "Services", "Health", "Fees",
+    ]
+
+    /// Does this charge look like that repeating item? Same name, or (for a bill you named yourself) same
+    /// account and category at nearly the same amount, but only in categories where you'd have one of them.
     public static func looksLike(_ rule: RecurringRule, _ t: OneTimeTransaction) -> Bool {
         if t.direction != (rule.kind == .income ? .inflow : .outflow) { return false }
         let ratio = Double(t.amountCents) / Double(max(1, rule.amountCents))
@@ -169,7 +175,7 @@ public enum Budget {
         if sameName(t.description, rule.name) { return ratio >= 0.5 && ratio <= 2 }
         if t.accountId != rule.accountId { return false }
         if rule.kind == .income { return abs(ratio - 1) <= 0.03 }
-        guard let c = rule.category, !c.isEmpty else { return false }
+        guard let c = rule.category, !c.isEmpty, !manyPerCard.contains(c) else { return false }
         return t.category == c && abs(ratio - 1) <= 0.15
     }
 

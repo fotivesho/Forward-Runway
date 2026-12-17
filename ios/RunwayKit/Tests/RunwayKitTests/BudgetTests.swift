@@ -45,3 +45,18 @@ struct BudgetTests {
         #expect(Budget.sameName("NETFLIX.COM 866-579", "Netflix"))
     }
 }
+
+/// Matching real charges to repeating items (src/lib/data/match.test.ts).
+struct LooksLikeTests {
+    @Test func neverMixesSimilarSubscriptionsOnOneCard() {
+        let d = Day(year: 2026, month: 12, day: 8)
+        let paramount = RecurringRule(id: "p", name: "Paramount+", kind: .expense, amountCents: 899, accountId: "card", category: "Subscriptions",
+                                      schedule: Schedule(frequency: .monthly, startDate: Day(year: 2026, month: 8, day: 29), dayOfMonth: 29))
+        func sub(_ name: String, _ cents: Cents) -> OneTimeTransaction {
+            OneTimeTransaction(id: name, date: d, amountCents: cents, direction: .outflow, accountId: "card", description: name, category: "Subscriptions", status: .posted)
+        }
+        #expect(!Budget.looksLike(paramount, sub("HBO Max", 1_099)))
+        #expect(!Budget.looksLike(paramount, sub("Uber", 999)))
+        #expect(Budget.looksLike(paramount, sub("PARAMOUNT+ 888-555", 999)))
+    }
+}

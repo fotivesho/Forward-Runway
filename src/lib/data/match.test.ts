@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { OneTimeTransaction, RecurringRule } from "@/lib/engine";
 import { ruleOccurrences } from "@/lib/engine";
-import { autoPosted } from "./match";
+import { autoPosted, looksLike } from "./match";
 import { ruleHistory } from "@/lib/view/history";
 
 const rent = { id: "r", name: "Northvale", kind: "bill", amountCents: 204_300, accountId: "chk", category: "Housing", schedule: { frequency: "monthly", startDate: "2026-12-02", dayOfMonth: 2 } } as RecurringRule;
@@ -34,5 +34,13 @@ describe("matching real charges to repeating items", () => {
     const h = ruleHistory(rent, txns, [], "2026-11-27", ahead);
     expect(h.bars.filter((b) => b.kind === "past").map((b) => b.cents)).toEqual([207_600, 201_000]);
     expect(h.bars.filter((b) => b.kind === "ahead")).toHaveLength(2);
+  });
+
+  it("never mixes different subscriptions on the same card that cost about the same", () => {
+    const paramount = { id: "p", name: "Paramount+", kind: "expense", amountCents: 899, accountId: "card", category: "Subscriptions", schedule: { frequency: "monthly", startDate: "2026-08-29", dayOfMonth: 29 } } as RecurringRule;
+    const sub = (description: string, cents: number) => ({ id: description, accountId: "card", direction: "out", amountCents: cents, description, date: "2026-12-08", status: "posted", category: "Subscriptions" }) as OneTimeTransaction;
+    expect(looksLike(paramount, sub("HBO Max", 1_099))).toBe(false);
+    expect(looksLike(paramount, sub("Uber", 999))).toBe(false);
+    expect(looksLike(paramount, sub("PARAMOUNT+ 888-555", 999))).toBe(true);
   });
 });
