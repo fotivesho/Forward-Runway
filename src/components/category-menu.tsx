@@ -72,7 +72,9 @@ export function CategoryMenu({
   }, [open]);
 
   const spend = [...new Set([...Object.keys(styles), ...yours, ...CATEGORY_LIST])].filter((c) => !isNotSpending(c) && !INCOME_KINDS.includes(c) && c !== "Other" && !hidden.includes(c));
-  const all = direction === "in" ? [...INCOME_KINDS, "Transfer", ...spend, "Other"] : [...spend, "Other", "Transfer"];
+  const every = direction === "in" ? [...INCOME_KINDS, "Transfer", ...spend, "Other"] : [...spend, "Other", "Transfer"];
+  // The one it's in now comes first, so you see it straight away.
+  const all = value && every.includes(value) ? [value, ...every.filter((c) => c !== value)] : every;
   const list = q ? all.filter((c) => c.toLowerCase().includes(q.toLowerCase())) : all;
   const shown = value ?? (direction === "in" ? "Income" : "Uncategorized");
   const pick = (c: string) => {

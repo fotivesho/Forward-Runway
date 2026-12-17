@@ -199,7 +199,7 @@ struct TransactionDetail: View {
     }
 
     private var categories: [String] {
-        TxnCategories.list(moneyIn: isIn, yours: Set(all.compactMap(\.category)))
+        ActivityList.currentFirst(TxnCategories.list(moneyIn: isIn, yours: Set(all.compactMap(\.category))), record.category)
     }
 
     private var categoryMenu: some View {
@@ -208,7 +208,7 @@ struct TransactionDetail: View {
                 Button {
                     pick(c)
                 } label: {
-                    Label(c, systemImage: (CategoryStyle.of(c) ?? CategoryStyle.other).symbol)
+                    Label(c, systemImage: c == record.category ? "checkmark" : (CategoryStyle.of(c) ?? CategoryStyle.other).symbol)
                 }
             }
         } label: {
@@ -223,6 +223,7 @@ struct TransactionDetail: View {
             .padding(.vertical, 8)
             .background(Theme.surface, in: .capsule)
         }
+        .menuOrder(.fixed)
     }
 
     private func pick(_ c: String) {

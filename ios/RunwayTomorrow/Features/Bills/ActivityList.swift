@@ -435,13 +435,22 @@ struct ActivityList: View {
                 if picking { toggle(t.id) } else { onOpen(t) }
             } label: {
                 HStack(spacing: 6) {
-                    Text(t.title).font(.body.weight(.semibold)).foregroundStyle(.primary).lineLimit(1)
-                    if t.note?.isEmpty == false {
-                        Image(systemName: "pencil").font(.caption2.weight(.bold)).foregroundStyle(.tertiary)
-                            .accessibilityLabel("Has a note")
-                    }
-                    if t.statusRaw == TxnStatus.planned.rawValue {
-                        Text("planned").font(.caption).foregroundStyle(.secondary)
+                    VStack(alignment: .leading, spacing: 1) {
+                        HStack(spacing: 6) {
+                            Text(t.title).font(.body.weight(.semibold)).foregroundStyle(.primary).lineLimit(1)
+                            if t.note?.isEmpty == false {
+                                Image(systemName: "pencil").font(.caption2.weight(.bold)).foregroundStyle(.tertiary)
+                                    .accessibilityLabel("Has a note")
+                            }
+                            if t.statusRaw == TxnStatus.planned.rawValue {
+                                Text("planned").font(.caption).foregroundStyle(.secondary)
+                            }
+                        }
+                        // The category in words, so the icon never has to be guessed.
+                        Text(t.category ?? (out ? "Uncategorized" : "Income"))
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
                     }
                     Spacer(minLength: 8)
                     Text((out ? "\u{2212}" : "+") + Format.exact(t.amountCents))
@@ -460,12 +469,21 @@ struct ActivityList: View {
         }
     }
 
+    /// The category list with the current one moved to the top (as on the website).
+    static func currentFirst(_ list: [String], _ current: String?) -> [String] {
+        guard let current, let i = list.firstIndex(of: current) else { return list }
+        var l = list
+        l.remove(at: i)
+        return [current] + l
+    }
+
     /// Tap the icon: a menu of categories; "Always for" also moves others with the same name.
     private func categoryMenu(_ t: TransactionRecord, style: GlyphStyle) -> some View {
         let ids = groupOf[t.id].flatMap { members[$0] } ?? [t.id]
         return Menu {
             Section("Category") {
-                ForEach(TxnCategories.list(moneyIn: !isOut(t), yours: yours), id: \.self) { c in
+                // The one it's in now comes first, so you see it straight away.
+                ForEach(Self.currentFirst(TxnCategories.list(moneyIn: !isOut(t), yours: yours), t.category), id: \.self) { c in
                     Button {
                         guard c != t.category else { return }
                         if ids.count > 1 && alwaysForName {
@@ -488,6 +506,7 @@ struct ActivityList: View {
         } label: {
             Glyph(style: style, size: 30)
         }
+        .menuOrder(.fixed)
         .accessibilityLabel("Category: \(t.category ?? "none"). Change")
         .sensoryFeedback(.selection, trigger: t.category)
     }

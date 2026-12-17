@@ -283,11 +283,15 @@ export function TransactionList({
                       )}
                     </span>
                     <button type="button" onClick={() => { setStartCat(false); setOpen(t.id); }} aria-haspopup="dialog" aria-label={`${t.description}, ${[catOf(t) ?? "Uncategorized", name(t.accountId)].join(", ")}`} className="flex min-w-0 flex-1 items-center gap-2 py-2 pl-3 pr-0.5 text-left">
-                      <span className="flex min-w-0 flex-1 items-center gap-1.5 text-[15px] font-semibold text-ink">
-                        <span className="truncate">{t.description}</span>
-                        {repeats(t) && <Repeat size={12} strokeWidth={2.6} className="shrink-0 text-brand" aria-label="Repeating" />}
-                        {t.note && <Pencil size={11} strokeWidth={2.4} className="shrink-0 text-faint" aria-label="Has a note"><title>{t.note}</title></Pencil>}
-                        {t.status === "planned" && <span className="shrink-0 text-[12px] font-medium text-faint">planned</span>}
+                      <span className="min-w-0 flex-1">
+                        <span className="flex min-w-0 items-center gap-1.5 text-[15px] font-semibold text-ink">
+                          <span className="truncate">{t.description}</span>
+                          {repeats(t) && <Repeat size={12} strokeWidth={2.6} className="shrink-0 text-brand" aria-label="Repeating" />}
+                          {t.note && <Pencil size={11} strokeWidth={2.4} className="shrink-0 text-faint" aria-label="Has a note"><title>{t.note}</title></Pencil>}
+                          {t.status === "planned" && <span className="shrink-0 text-[12px] font-medium text-faint">planned</span>}
+                        </span>
+                        {/* The category in words, so the icon never has to be guessed. */}
+                        <span className="block truncate text-[12px] leading-tight text-muted">{catOf(t) ?? (t.direction === "in" ? "Income" : "Uncategorized")}</span>
                       </span>
                       <Money cents={t.direction === "in" ? t.amountCents : -t.amountCents} sign tone={t.direction === "in" ? "in" : undefined} className={`shrink-0 text-[15px] font-bold tabular ${t.direction === "in" ? "" : "text-ink"}`} />
                     </button>
