@@ -71,6 +71,8 @@ struct TodayScreen: View {
     /// Worked out in the background (it reads your history), so tapping around Today stays quick.
     @State private var run: Streaks.Streak?
     @State private var week: Streaks.WeekRecap?
+    /// A streak day, tapped: opens it with every day further back.
+    @State private var streakDay: StreakSheet.Start?
 
     nonisolated private struct StreakKey: Equatable {
         let input: EngineInput
@@ -100,7 +102,7 @@ struct TodayScreen: View {
                         PeriodCard(plan: plan, today: today)
                         DayCapsStrip(days: capDays.isEmpty ? plan.days.map { DayLimits.CapDay(cap: $0, estimate: false) } : capDays, today: today,
                                      selected: Binding(get: { pickedDay ?? today }, set: { pickedDay = $0 }))
-                        if let run { StreakRow(past: Array(run.results.suffix(7)), best: run.best) }
+                        if let run { StreakRow(past: Array(run.results.suffix(7)), best: run.best) { streakDay = StreakSheet.Start(day: $0) } }
                         if let picked = capDays.first(where: { $0.cap.date == (pickedDay ?? today) })
                             ?? plan.days.first.map({ DayLimits.CapDay(cap: $0, estimate: false) }) {
                             let d = picked.cap
@@ -132,6 +134,9 @@ struct TodayScreen: View {
             .onChange(of: tab) { showingNoticed = false }
             .sheet(item: $openPlan) { v in
                 PlanSheet(viewId: v.id)
+            }
+            .sheet(item: $streakDay) { s in
+                StreakSheet(input: engineInput, logs: logs, run: run?.run ?? 0, date: s.day)
             }
             .sheet(isPresented: $addingPlan) {
                 AddPlanSheet()
