@@ -11,6 +11,12 @@ public struct ActivityMonth: Codable, Sendable, Hashable {
         public var usualCents: Cents
         public var nowCents: Cents
     }
+    /// A category running well above or below its usual pace this month.
+    public struct Moved: Codable, Sendable, Hashable {
+        public var category: String
+        public var nowCents: Cents
+        public var byNowCents: Cents
+    }
     /// One of the biggest purchases in the last 3 months.
     public struct BigOne: Codable, Sendable, Hashable {
         public var id: String
@@ -34,6 +40,8 @@ public struct ActivityMonth: Codable, Sendable, Hashable {
     public var vsUsualCents: Cents
     /// What a usual month is made of, by category (biggest first), with this month so far beside it.
     public var usual: [UsualPart]
+    /// The categories furthest from their usual pace (up to 3, biggest gap first). Gaps of $25 or more.
+    public var moved: [Moved]
     /// Trips and big buys: what an average month adds on top of the usual one (0 when it's small).
     public var lumpyCents: Cents
     /// The categories most of that comes from (up to 3).
@@ -110,6 +118,14 @@ public struct ActivityMonth: Codable, Sendable, Hashable {
                 if a.nowCents != b.nowCents { return a.nowCents > b.nowCents }
                 return a.category < b.category
             }
+        let moved: [Moved] = !has ? [] : Array(parts
+            .map { Moved(category: $0.category, nowCents: $0.nowCents, byNowCents: Cents((Double($0.usualCents * Cents(dayCount)) / Double(monthDays)).rounded())) }
+            .filter { abs($0.nowCents - $0.byNowCents) >= 2_500 }
+            .sorted { a, b in
+                let ga = abs(a.nowCents - a.byNowCents), gb = abs(b.nowCents - b.byNowCents)
+                return ga != gb ? ga > gb : a.category < b.category
+            }
+            .prefix(3))
         let per = Double(max(1, seen.count))
         struct Extra { let category: String; let cents: Cents }
         var extra: [Extra] = []
@@ -135,6 +151,7 @@ public struct ActivityMonth: Codable, Sendable, Hashable {
             usualDayCents: usualDay,
             vsUsualCents: has ? Cents((Double(usualMonth * Cents(dayCount)) / Double(monthDays)).rounded()) - spent : 0,
             usual: parts,
+            moved: moved,
             lumpyCents: lumpy ? extraCents : 0,
             lumpyFrom: lumpy ? extra.prefix(3).map { $0.category } : [],
             bigOnes: Array(big))

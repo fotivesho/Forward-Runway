@@ -9,6 +9,8 @@ const AUTOPILOT_KINDS: RecurringRule["kind"][] = ["bill", "subscription", "loan_
 
 /** One category's typical month, against this month so far. */
 export type UsualPart = { category: string; usualCents: number; nowCents: number };
+/** A category running well above or below its usual pace this month. */
+export type Moved = { category: string; nowCents: number; byNowCents: number };
 /** One of the biggest purchases in the last 3 months. */
 export type BigOne = { id: string; date: ISODate; description: string; category: string; amountCents: number };
 
@@ -35,6 +37,11 @@ export type ActivityMonth = {
   vsUsualCents: number;
   /** What a usual month is made of, by category (biggest first), with this month so far beside it. */
   usual: UsualPart[];
+  /**
+   * The categories furthest from their usual pace (up to 3, biggest gap first): this month so far against
+   * a usual month by this day. Only gaps of $25 or more; none without history.
+   */
+  moved: Moved[];
   /** Trips and big buys: what an average month adds on top of the usual one (0 when it's small). */
   lumpyCents: number;
   /** The categories most of that comes from (up to 3). */
@@ -107,6 +114,13 @@ export function activityMonth(txns: OneTimeTransaction[], today: ISODate, rules:
   const usual = [...names]
     .map((category) => ({ category, usualCents: typical.get(category) ?? 0, nowCents: nowBy.get(category) ?? 0 }))
     .sort((a, b) => b.usualCents - a.usualCents || b.nowCents - a.nowCents || cmp(a.category, b.category));
+  const moved = !has
+    ? []
+    : usual
+        .map((u) => ({ category: u.category, nowCents: u.nowCents, byNowCents: Math.round((u.usualCents * dayCount) / monthDays) }))
+        .filter((m) => Math.abs(m.nowCents - m.byNowCents) >= 2_500)
+        .sort((a, b) => Math.abs(b.nowCents - b.byNowCents) - Math.abs(a.nowCents - a.byNowCents) || cmp(a.category, b.category))
+        .slice(0, 3);
   // Trips and big buys: an average month (one-offs and all) over the usual one.
   const extra = [...allBy.entries()]
     .map(([category, total]) => ({ category, cents: Math.round(total / Math.max(1, seen.length)) - (typical.get(category) ?? 0) }))
@@ -130,6 +144,7 @@ export function activityMonth(txns: OneTimeTransaction[], today: ISODate, rules:
     usualDayCents,
     vsUsualCents: has ? Math.round((usualMonthCents * dayCount) / monthDays) - spent : 0,
     usual,
+    moved,
     lumpyCents: lumpy ? extraCents : 0,
     lumpyFrom: lumpy ? extra.slice(0, 3).map((e) => e.category) : [],
     bigOnes,

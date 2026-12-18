@@ -32,6 +32,8 @@ struct InsightsView: View {
         var kept: [ConfirmedOneOff] = []
         /// Who you are with money (src/lib/view/profile.ts).
         var profile: MoneyProfile?
+        /// This month's everyday spending against a usual month (src/lib/view/activity.ts).
+        var month: ActivityMonth?
     }
 
     @State private var cards: Cards?
@@ -56,9 +58,10 @@ struct InsightsView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 28) {
             if let cards {
+                if let m = cards.month, m.usualMonthCents > 0 { MonthPulseCard(m: m) }
                 if let p = cards.profile {
-                    ProfileHeroCard(p: p, smart: smart)
                     if let move = p.move { BestMoveCard(move: move, note: smart?.move, month: today.startOfMonth.iso) }
+                    ProfileHeroCard(p: p, smart: smart)
                     if let parts = p.every100 { Every100Card(parts: parts) }
                     if let runway = p.runway { RunwayCard(runway: runway) }
                     if let smart, !(smart.observations.isEmpty && smart.suggestions.isEmpty) { PatternsCard(read: smart) }
@@ -108,7 +111,8 @@ struct InsightsView: View {
                     profile: {
                         let bm = Budget.month(input, month: today, own: own, prefs: prefs)
                         return MoneyProfile.of(txns: input.transactions, rules: input.rules, accounts: input.accounts, today: today, month: bm, auto: Autopilot.of(bm, rules: input.rules))
-                    }()
+                    }(),
+                    month: ActivityMonth.of(input.transactions, today: today, rules: input.rules)
                 )
             }.value
             withAnimation(.smooth) { cards = built }
@@ -785,9 +789,59 @@ private enum Hero {
     static let soft = Color(red: 0.706, green: 0.737, blue: 0.667)
     static let mid = Color(red: 0.851, green: 0.863, blue: 0.812)
     static let mint = Color(red: 0.498, green: 0.827, blue: 0.604)
-    /// Sequential mint on the dark card: more spending, brighter cell.
-    static let heat: [Color] = ([0x1D3A28, 0x28513A, 0x3A7150, 0x559A6C, 0x7FD39A] as [UInt32]).map { Color(light: $0, dark: $0) }
-    static let empty = Color(light: 0x173022, dark: 0x173022)
+    static let over = Color(light: 0xFF8A7A, dark: 0xFF8A7A)
+}
+
+/// Insights' top card, as the website's MonthPulse: everyday spending so far against a usual month by
+/// today, and the categories furthest from their usual pace.
+private struct MonthPulseCard: View {
+    let m: ActivityMonth
+
+    var body: some View {
+        let gap = m.vsUsualCents
+        let even = abs(gap) < 2_500
+        VStack(alignment: .leading, spacing: 10) {
+            Text("THIS MONTH SO FAR").font(.caption2.weight(.bold)).tracking(1.2).foregroundStyle(Hero.soft)
+            Group {
+                if even {
+                    Text("Right on your usual pace").foregroundStyle(Hero.cream)
+                } else {
+                    Text("\(Text("\(Format.dollars(abs(gap))) \(gap > 0 ? "less" : "more")").foregroundStyle(gap > 0 ? Hero.mint : Hero.over)) than usual")
+                        .foregroundStyle(Hero.cream)
+                }
+            }
+            .font(.system(size: 30, design: .serif))
+            Text("You’ve spent **\(Format.dollars(m.spentCents))** on everyday things. By today you’ve usually spent \(Format.dollars(m.spentCents + gap)).")
+                .font(.subheadline).foregroundStyle(Hero.mid).fixedSize(horizontal: false, vertical: true)
+            if !m.moved.isEmpty {
+                VStack(alignment: .leading, spacing: 0) {
+                    Text("WHAT’S DIFFERENT").font(.caption2.weight(.semibold)).tracking(0.8).foregroundStyle(Hero.soft).padding(.bottom, 4)
+                    ForEach(Array(m.moved.enumerated()), id: \.element.category) { i, x in
+                        let d = x.nowCents - x.byNowCents
+                        if i > 0 { Rectangle().fill(Hero.line).frame(height: 1) }
+                        HStack(spacing: 10) {
+                            Glyph(style: CategoryStyle.of(x.category) ?? CategoryStyle.other, size: 28)
+                            VStack(alignment: .leading, spacing: 1) {
+                                Text(x.category).font(.subheadline.weight(.medium)).foregroundStyle(Hero.cream).lineLimit(1)
+                                Text("\(Format.dollars(x.nowCents)) so far · usually \(Format.dollars(x.byNowCents)) by now").font(.caption).foregroundStyle(Hero.soft)
+                            }
+                            Spacer(minLength: 6)
+                            Text("\(d > 0 ? "+" : "−")\(Format.dollars(abs(d)))").font(.callout.weight(.semibold)).monospacedDigit()
+                                .foregroundStyle(d > 0 ? Hero.over : Hero.mint)
+                        }
+                        .padding(.vertical, 8)
+                        .accessibilityElement(children: .combine)
+                    }
+                }
+                .padding(12)
+                .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Hero.line))
+            }
+            Text("Everyday spending only. Bills and savings aren’t counted.").font(.caption).foregroundStyle(Hero.soft)
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Hero.bg, in: .rect(cornerRadius: 24, style: .continuous))
+    }
 }
 
 /// Without smart help: a plain line from the traits and your top category (as the website).
@@ -805,95 +859,37 @@ private func fallbackLine(_ p: MoneyProfile) -> String {
 private struct ProfileHeroCard: View {
     let p: MoneyProfile
     let smart: SmartRead?
-    private static let days = ["M", "T", "W", "T", "F", "S", "S"]
-    private static let dayNames = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 
     var body: some View {
         let title = smart?.profile ?? p.title
         let parts = title.split(separator: ",", maxSplits: 1).map { $0.trimmingCharacters(in: .whitespaces) }
         let summary = smart?.summary ?? fallbackLine(p)
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text("YOUR MONEY PROFILE").font(.caption2.weight(.bold)).tracking(1.2).foregroundStyle(Hero.soft)
+                Text("YOUR MONEY PROFILE").font(.caption2.weight(.bold)).tracking(1.2).foregroundStyle(.secondary)
                 Spacer()
                 if smart?.profile != nil {
-                    Label("Smart help", systemImage: "sparkles").font(.caption2.weight(.semibold)).foregroundStyle(Hero.mint)
-                        .padding(.horizontal, 8).padding(.vertical, 3).background(Hero.mint.opacity(0.15), in: .capsule)
+                    Label("Smart help", systemImage: "sparkles").font(.caption2.weight(.semibold)).foregroundStyle(Theme.brand)
+                        .padding(.horizontal, 8).padding(.vertical, 3).background(Theme.brand.opacity(0.1), in: .capsule)
                 }
             }
-            VStack(alignment: .leading, spacing: 0) {
-                Text(parts.count > 1 ? "\(parts[0])," : title).foregroundStyle(Hero.cream)
-                if parts.count > 1 { Text(parts[1]).foregroundStyle(Hero.mint) }
-            }
-            .font(.system(size: 30, design: .serif))
-            .accessibilityElement(children: .combine)
-            if !summary.isEmpty { Text(summary).font(.subheadline).foregroundStyle(Hero.mid).fixedSize(horizontal: false, vertical: true) }
-            if !p.week.isEmpty { heatmap }
+            Text("\(Text(parts.count > 1 ? "\(parts[0]), " : title).foregroundStyle(Theme.display))\(Text(parts.count > 1 ? parts[1] : "").foregroundStyle(Theme.brand))")
+                .font(.system(size: 24, design: .serif))
+            if !summary.isEmpty { Text(summary).font(.subheadline).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true) }
             if !p.traits.isEmpty {
                 ChipFlow(spacing: 6) {
                     ForEach(p.traits, id: \.self) { t in
-                        Text(t.text).font(.caption.weight(.medium)).foregroundStyle(Hero.mid)
+                        Text(t.text).font(.caption.weight(.medium)).foregroundStyle(.secondary)
                             .padding(.horizontal, 10).padding(.vertical, 5)
-                            .background(Hero.chip, in: .capsule)
-                            .overlay(Capsule().strokeBorder(Hero.line))
+                            .overlay(Capsule().strokeBorder(Color.secondary.opacity(0.3)))
                     }
                 }
+                .padding(.top, 2)
             }
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Hero.bg, in: .rect(cornerRadius: 24, style: .continuous))
-    }
-
-    private var heatmap: some View {
-        let maxC = max(1, p.week.flatMap(\.cells).max() ?? 1)
-        func step(_ c: Cents) -> Int { c <= 0 ? -1 : min(Hero.heat.count - 1, Int(Double(c) / Double(maxC) * Double(Hero.heat.count))) }
-        return VStack(alignment: .leading, spacing: 6) {
-            Grid(horizontalSpacing: 3, verticalSpacing: 3) {
-                GridRow {
-                    Color.clear.frame(width: 1, height: 1).gridCellUnsizedAxes([.horizontal, .vertical])
-                    ForEach(0..<7, id: \.self) { i in
-                        Text(Self.days[i]).font(.caption2.weight(.semibold)).foregroundStyle(Hero.soft).frame(maxWidth: .infinity)
-                    }
-                }
-                ForEach(p.week, id: \.category) { w in
-                    let top = w.cells.firstIndex(of: w.cells.max() ?? 0) ?? 0
-                    GridRow {
-                        HStack(spacing: 6) {
-                            Glyph(style: CategoryStyle.of(w.category) ?? CategoryStyle.other, size: 20)
-                            Text(w.category).font(.caption).foregroundStyle(Hero.mid).lineLimit(1)
-                        }
-                        .frame(width: 104, alignment: .leading)
-                        ForEach(0..<7, id: \.self) { i in
-                            let c = w.cells[i]
-                            let s = step(c)
-                            RoundedRectangle(cornerRadius: 7, style: .continuous)
-                                .fill(s < 0 ? Hero.empty : Hero.heat[s])
-                                .frame(height: 30)
-                                .overlay {
-                                    if i == top, c > 0 {
-                                        Text(Format.dollars(c)).font(.system(size: 9.5, weight: .bold))
-                                            .foregroundStyle(s >= 3 ? Hero.bg : Hero.mid).minimumScaleFactor(0.7).lineLimit(1)
-                                    }
-                                }
-                                .accessibilityLabel("\(w.category), a usual \(Self.dayNames[i]): \(Format.dollars(c))")
-                        }
-                    }
-                }
-            }
-            HStack {
-                Text("When you spend · a usual week").font(.caption2).foregroundStyle(Hero.soft)
-                Spacer()
-                HStack(spacing: 3) {
-                    Text("less")
-                    ForEach(0..<Hero.heat.count, id: \.self) { RoundedRectangle(cornerRadius: 2).fill(Hero.heat[$0]).frame(width: 8, height: 8) }
-                    Text("more")
-                }
-                .font(.caption2).foregroundStyle(Hero.soft).accessibilityHidden(true)
-            }
-        }
-        .padding(12)
-        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Hero.line))
+        .background(Theme.surface, in: .rect(cornerRadius: 24, style: .continuous))
     }
 }
 

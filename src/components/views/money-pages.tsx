@@ -22,7 +22,8 @@ import { applySmartInsights, insightsCacheKey } from "@/lib/ai/insights";
 import type { SavedBudgetNotes, SavedInsights, SavedTrends } from "@/app/app/ai-actions";
 import { applyTrends, trendFacts, trendsKey } from "@/lib/ai/trends";
 import { profileFor } from "@/lib/view/profile";
-import { BestMove, Every100, ProfileHero, RunwayCard } from "@/components/money-profile";
+import { BestMove, Every100, MonthPulse, ProfileHero, RunwayCard } from "@/components/money-profile";
+import { activityMonth } from "@/lib/view/activity";
 import { confirmedOneOffs } from "@/lib/view/one-offs";
 import { categorySuggestions, oneOffSuggestions } from "@/app/app/ai-actions";
 
@@ -106,14 +107,15 @@ export async function TrendsPage({ snapshot, today, demo = false }: ViewProps) {
   const profile = profileFor(snapshot, today);
   return (
     <>
-      <PageHeader title="Money" subtitle="Who you are with money, the habits behind it, and how it's changing. Tap any bar or category to drill in." />
+      <PageHeader title="Money" subtitle="How this month compares, your habits, and how they're changing." />
       <MoneyTabs base={demo ? "/demo" : "/app"} />
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
         <TxnDrillProvider txns={snapshot.transactions} accounts={snapshot.accounts} today={today}>
           <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
+            <MonthPulse m={activityMonth(snapshot.transactions, today, snapshot.rules)} />
+            {profile.move && <BestMove move={profile.move} note={trends?.move} month={today.slice(0, 7)} smart={ai.on} />}
             <ProfileHero p={profile} name={trends?.profile} summary={trends?.summary} smart={ai.on} />
             {trendSource && !trendSaved && <SmartNoteLoader kind="trends" />}
-            {profile.move && <BestMove move={profile.move} note={trends?.move} month={today.slice(0, 7)} smart={ai.on} />}
             {(profile.every100 || profile.runway) && (
               <div className="grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-2">
                 {profile.every100 && <Every100 parts={profile.every100} />}

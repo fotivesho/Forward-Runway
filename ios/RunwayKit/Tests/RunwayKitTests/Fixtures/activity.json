@@ -3729,6 +3729,23 @@
      "nowCents": 0
     }
    ],
+   "moved": [
+    {
+     "category": "Shopping",
+     "nowCents": 24025,
+     "byNowCents": 15203
+    },
+    {
+     "category": "Groceries",
+     "nowCents": 6325,
+     "byNowCents": 12968
+    },
+    {
+     "category": "Entertainment",
+     "nowCents": 3850,
+     "byNowCents": 0
+    }
+   ],
    "lumpyCents": 0,
    "lumpyFrom": [],
    "bigOnes": []
@@ -7474,6 +7491,23 @@
      "nowCents": 3850
     }
    ],
+   "moved": [
+    {
+     "category": "Groceries",
+     "nowCents": 6325,
+     "byNowCents": 47891
+    },
+    {
+     "category": "Shopping",
+     "nowCents": 48525,
+     "byNowCents": 35796
+    },
+    {
+     "category": "Personal care",
+     "nowCents": 4500,
+     "byNowCents": 0
+    }
+   ],
    "lumpyCents": 0,
    "lumpyFrom": [],
    "bigOnes": []
@@ -7648,6 +7682,7 @@
      "nowCents": 1250
     }
    ],
+   "moved": [],
    "lumpyCents": 0,
    "lumpyFrom": [],
    "bigOnes": []
@@ -11408,6 +11443,23 @@
      "category": "Personal care",
      "usualCents": 0,
      "nowCents": 0
+    }
+   ],
+   "moved": [
+    {
+     "category": "Shopping",
+     "nowCents": 24025,
+     "byNowCents": 15203
+    },
+    {
+     "category": "Groceries",
+     "nowCents": 6325,
+     "byNowCents": 12968
+    },
+    {
+     "category": "Entertainment",
+     "nowCents": 3850,
+     "byNowCents": 0
     }
    ],
    "lumpyCents": 105125,

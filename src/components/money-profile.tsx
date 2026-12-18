@@ -3,15 +3,11 @@
 import { useEffect, useState } from "react";
 import { MessageCircle, ShieldCheck, Sparkles, X } from "lucide-react";
 import type { Every100Key, MoneyProfile } from "@/lib/view/profile";
+import type { ActivityMonth } from "@/lib/view/activity";
 import { traitText } from "@/lib/view/profile";
 import { Glyph } from "./icon";
 import { Money } from "./privacy";
 import { GROUP_COLOR } from "./autopilot";
-
-const DAYS = ["M", "T", "W", "T", "F", "S", "S"];
-const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-/** Sequential mint on the dark card: more spending, brighter cell. */
-const HEAT = ["#1d3a28", "#28513a", "#3a7150", "#559a6c", "#7fd39a"];
 
 const ask = (question: string) => {
   window.dispatchEvent(new CustomEvent("runway:ask", { detail: question }));
@@ -29,72 +25,72 @@ function fallback(p: MoneyProfile): string {
   return parts.filter(Boolean).join(" ");
 }
 
-/** Insights' top card: who you are with money. The name and paragraph come from smart help when it's on. */
+const HERO = { bg: "#12271a", line: "#2b4a36", cream: "#f6f1e4", soft: "#b4bcaa", mid: "#d9dccf", mint: "#7fd39a", over: "#ff8a7a" };
+const usd = (c: number) => `$${Math.round(Math.abs(c) / 100).toLocaleString("en-US")}`;
+
+/** Insights' top card: this month's everyday spending against a usual month by now, and what's different. */
+export function MonthPulse({ m }: { m: ActivityMonth }) {
+  if (m.usualMonthCents <= 0) return null;
+  const gap = m.vsUsualCents; // positive: under usual
+  const even = Math.abs(gap) < 2_500;
+  const usualNow = m.spentCents + gap;
+  return (
+    <section aria-labelledby="pulse-title" className="rounded-[24px] px-4 pb-4 pt-4 sm:px-6 sm:pt-5" style={{ background: HERO.bg, color: HERO.cream }}>
+      <p className="text-[11px] font-bold uppercase tracking-[0.12em]" style={{ color: HERO.soft }}>This month so far</p>
+      <h2 id="pulse-title" className="mt-1.5 font-display text-[30px] leading-[1.08] sm:text-[36px]">
+        {even ? "Right on your usual pace" : <><span style={{ color: gap > 0 ? HERO.mint : HERO.over }}>{usd(gap)} {gap > 0 ? "less" : "more"}</span> than usual</>}
+      </h2>
+      <p className="mt-2 text-[14px] leading-snug" style={{ color: HERO.mid }}>
+        You&rsquo;ve spent <b className="font-semibold" style={{ color: HERO.cream }}>{usd(m.spentCents)}</b> on everyday things. By today youBy this day you usually have spent {usd(usualNow)}.rsquo;ve usually spent {usd(usualNow)}.
+      </p>
+      {m.moved.length > 0 && (
+        <div className="mt-4 rounded-2xl border p-3" style={{ borderColor: HERO.line }}>
+          <p className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: HERO.soft }}>What&rsquo;s different</p>
+          <ul className="mt-1.5 divide-y" style={{ borderColor: HERO.line }}>
+            {m.moved.map((x) => {
+              const d = x.nowCents - x.byNowCents;
+              return (
+                <li key={x.category} className="flex items-center gap-2.5 py-2" style={{ borderColor: HERO.line }}>
+                  <Glyph name={x.category} size="sm" />
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-[14px] font-medium" style={{ color: HERO.cream }}>{x.category}</p>
+                    <p className="text-[12px]" style={{ color: HERO.soft }}>{usd(x.nowCents)} so far · usually {usd(x.byNowCents)} by now</p>
+                  </div>
+                  <span className="text-[15px] font-semibold tabular-nums" style={{ color: d > 0 ? HERO.over : HERO.mint }}>{d > 0 ? "+" : "−"}{usd(d)}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
+      <p className="mt-2.5 text-[11.5px]" style={{ color: HERO.soft }}>Everyday spending only. Bills and savings aren&rsquo;t counted.</p>
+    </section>
+  );
+}
+
+/** Who you are with money. The name and paragraph come from smart help when it's on. */
 export function ProfileHero({ p, name, summary, smart }: { p: MoneyProfile; name?: string; summary?: string; smart: boolean }) {
   const title = name || p.title;
   const cut = title.indexOf(",");
   const [first, second] = cut > 0 ? [title.slice(0, cut + 1), title.slice(cut + 1).trim()] : [title, ""];
-  const max = Math.max(1, ...p.week.flatMap((w) => w.cells));
-  const step = (c: number) => (c <= 0 ? -1 : Math.min(HEAT.length - 1, Math.floor((c / max) * HEAT.length)));
   return (
-    <section aria-labelledby="profile-title" className="rounded-[24px] bg-[#12271a] px-4 pb-4 pt-4 text-[#f6f1e4] sm:px-6 sm:pt-5">
+    <section aria-labelledby="profile-title" className="panel p-4 sm:p-5">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#b4bcaa]">Your money profile</p>
+        <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-faint">Your money profile</p>
         {smart && name && (
-          <span className="inline-flex items-center gap-1 rounded-full bg-[#7fd39a]/15 px-2 py-0.5 text-[10.5px] font-semibold uppercase tracking-wide text-[#7fd39a]">
+          <span className="inline-flex items-center gap-1 rounded-full bg-brand/10 px-2 py-0.5 text-[10.5px] font-semibold uppercase tracking-wide text-brand">
             <Sparkles size={11} aria-hidden /> Smart help
           </span>
         )}
       </div>
-      <h2 id="profile-title" className="mt-1.5 font-display text-[30px] leading-[1.08] sm:text-[36px]">
-        {first}
-        {second && <span className="block text-[#7fd39a]">{second}</span>}
+      <h2 id="profile-title" className="mt-1 font-display text-[24px] leading-[1.12] text-ink">
+        {first} {second && <span className="text-brand">{second}</span>}
       </h2>
-      {(summary || fallback(p)) && <p className="mt-2.5 max-w-prose text-[14.5px] leading-snug text-[#d9dccf]">{summary || fallback(p)}</p>}
-
-      {p.week.length > 0 && (
-        <div className="mt-4 rounded-2xl border border-[#2b4a36] p-3">
-          <table className="w-full table-fixed border-separate border-spacing-[3px]" aria-label="A usual week of your top categories, last 13 weeks">
-            <thead>
-              <tr>
-                <th className="w-[34%] text-left text-[10.5px] font-semibold uppercase tracking-wide text-[#b4bcaa]"><span className="sr-only">Category</span></th>
-                {DAYS.map((d, i) => (
-                  <th key={i} scope="col" className="text-center text-[10.5px] font-semibold text-[#b4bcaa]"><abbr title={DAY_NAMES[i]} className="no-underline">{d}</abbr></th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {p.week.map((w) => {
-                const top = w.cells.indexOf(Math.max(...w.cells));
-                return (
-                  <tr key={w.category}>
-                    <th scope="row" className="truncate pr-1 text-left text-[12.5px] font-medium text-[#d9dccf]">
-                      <span className="inline-flex min-w-0 items-center gap-1.5"><Glyph name={w.category} size="xs" /><span className="truncate">{w.category}</span></span>
-                    </th>
-                    {w.cells.map((c, i) => {
-                      const s = step(c);
-                      return (
-                        <td key={i} title={`${w.category}, a usual ${DAY_NAMES[i]}: $${Math.round(c / 100)}`} className="h-7 rounded-[7px] p-0 text-center align-middle text-[10px] font-bold sm:h-8" style={{ background: s < 0 ? "#173022" : HEAT[s], color: s >= 3 ? "#12271a" : "#d9dccf" }}>
-                          <span className={i === top && c > 0 ? "" : "sr-only"}>${Math.round(c / 100)}</span>
-                        </td>
-                      );
-                    })}
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-          <div className="mt-1.5 flex items-center justify-between gap-2 px-[3px] text-[10.5px] text-[#b4bcaa]">
-            <span>When you spend · a usual week, last 13 weeks</span>
-            <span aria-hidden className="flex items-center gap-1">less{HEAT.map((h) => <span key={h} className="h-2 w-2 rounded-[2px]" style={{ background: h }} />)}more</span>
-          </div>
-        </div>
-      )}
-
+      {(summary || fallback(p)) && <p className="mt-1.5 max-w-prose text-[14px] leading-snug text-muted">{summary || fallback(p)}</p>}
       {p.traits.length > 0 && (
         <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Your traits">
           {p.traits.map((t) => (
-            <li key={t.kind} className="rounded-full border border-[#2b4a36] bg-[#173022] px-2.5 py-1 text-[12px] font-medium text-[#d9dccf]">{traitText(t)}</li>
+            <li key={t.kind} className="rounded-full border border-line px-2.5 py-1 text-[12px] font-medium text-muted">{traitText(t)}</li>
           ))}
         </ul>
       )}
