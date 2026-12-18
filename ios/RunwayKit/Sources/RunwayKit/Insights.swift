@@ -60,12 +60,19 @@ public enum Insights {
 
     // MARK: Your week
 
+    /// Bills, not everyday spending: which day they land says nothing about your habits. Your own "Rent" counts too.
+    static let billLike: Set<String> = ["Housing", "Rent", "Mortgage", "Utilities", "Insurance", "Subscriptions", "Debt"]
+    public static func isBillLike(_ category: String?) -> Bool {
+        guard let c = category, !c.isEmpty else { return false }
+        return billLike.contains(c) || c.range(of: #"\b(rent|mortgage)\b"#, options: [.regularExpression, .caseInsensitive]) != nil
+    }
+
     /// A typical day of each weekday (the median of the last 12), split into needs and extras, Monday first.
     public static func weekdayShape(_ txns: [OneTimeTransaction], today: Day) -> [WeekdayShape] {
         let from = today.adding(days: -84)
         let recent = txns.filter { t in
             t.date >= from && t.date < today && t.status == .posted && t.direction == .outflow && t.flexible != false
-                && (t.calendarEventId ?? "").isEmpty && t.excluded != true && !Patterns.notSpendingTxn(t)
+                && (t.calendarEventId ?? "").isEmpty && t.excluded != true && !Patterns.notSpendingTxn(t) && !isBillLike(t.category)
         }
         return order.map { wd in
             var dates: [Day] = []

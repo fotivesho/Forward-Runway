@@ -9,6 +9,7 @@ import { notSpendingTxn } from "../categories";
 import type { Snapshot } from "../data/snapshot";
 import { budgetMonth, type BudgetMonth } from "./budget-month";
 import { autopilot, type Autopilot } from "./autopilot";
+import { isBillLike } from "./insights";
 
 export type ProfileTrait =
   | { kind: "pay"; frequency: string }
@@ -61,6 +62,8 @@ export function moneyProfile(txns: OneTimeTransaction[], rules: RecurringRule[],
   const byCat = new Map<string, number[]>();
   const order: string[] = [];
   for (const t of recent) {
+    // Bills (your rent) aren't habits: which day they land says nothing.
+    if (isBillLike(t.category)) continue;
     const c = t.category ?? "Other";
     if (!byCat.has(c)) { byCat.set(c, [0, 0, 0, 0, 0, 0, 0]); order.push(c); }
     const wd = (dayOfWeek(t.date) + 6) % 7;

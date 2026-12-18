@@ -14,6 +14,10 @@ import type { HistBar } from "./history";
 import { flowItems, monthBuckets, type FlowItem } from "./spend";
 
 const ORDER = [1, 2, 3, 4, 5, 6, 0];
+
+/** Bills, not everyday spending: which day they land says nothing about your habits. Your own "Rent" counts too. */
+const BILL_LIKE = new Set(["Housing", "Rent", "Mortgage", "Utilities", "Insurance", "Subscriptions", "Debt"]);
+export const isBillLike = (category: string | null | undefined) => !!category && (BILL_LIKE.has(category) || /\b(rent|mortgage)\b/i.test(category));
 const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 export interface WeekdayShape {
@@ -35,7 +39,7 @@ export interface WeekdayShape {
  * doesn't set it), split into needs and extras, Monday first.
  */
 export function weekdayShape(txns: OneTimeTransaction[], today: ISODate): WeekdayShape[] {
-  const counts = (t: OneTimeTransaction) => t.status === "posted" && t.direction === "out" && t.flexible !== false && !t.calendarEventId && !t.excluded && !notSpendingTxn(t);
+  const counts = (t: OneTimeTransaction) => t.status === "posted" && t.direction === "out" && t.flexible !== false && !t.calendarEventId && !t.excluded && !notSpendingTxn(t) && !isBillLike(t.category);
   const from = addDays(today, -84);
   const recent = txns.filter((t) => t.date >= from && t.date < today && counts(t));
   return ORDER.map((wd) => {

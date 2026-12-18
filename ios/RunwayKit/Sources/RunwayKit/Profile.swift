@@ -102,7 +102,7 @@ public struct MoneyProfile: Codable, Sendable, Hashable {
 
         var byCat: [String: [Cents]] = [:]
         var order: [String] = []
-        for t in recent {
+        for t in recent where !Insights.isBillLike(t.category) {
             let c = t.category ?? "Other"
             if byCat[c] == nil { byCat[c] = [0, 0, 0, 0, 0, 0, 0]; order.append(c) }
             byCat[c]![(t.date.weekday + 6) % 7] += t.amountCents
