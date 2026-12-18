@@ -344,10 +344,12 @@ private struct AccountRow: View {
                 Text(line.cents.map { $0 < 0 ? Format.signedDollars($0) : Format.dollars($0) } ?? "—")
                     .font(.body.weight(.semibold))
                     .monospacedDigit()
-                if let used = line.usedPct {
-                    Text("\(Int(used.rounded()))% used")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                // A card's one verdict under its balance: its next bill fits, or by how much it doesn't.
+                if kind == .creditCard, let room = line.room {
+                    let fits = room.maxCents >= room.billCents
+                    Text(fits ? "✓ fits" : "\(Format.dollars(room.billCents - room.maxCents)) over")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(fits ? Theme.brand : Theme.warn)
                 }
             }
             Image(systemName: "chevron.right")
@@ -365,8 +367,7 @@ private struct AccountRow: View {
     /// "Update balance" when it's old, or when it was updated.
     @ViewBuilder private var sub: some View {
         if kind == .creditCard, let room = line.room {
-            let fits = room.maxCents >= room.billCents
-            Text("\(Format.shortDate(room.due)) bill \(Format.dollars(room.billCents)) · \(Text(fits ? "✓ fits" : "\(Format.dollars(room.billCents - room.maxCents)) over").fontWeight(.semibold).foregroundStyle(fits ? Theme.brand : Theme.warn))")
+            Text("Bill \(Format.dollars(room.billCents)) · \(Format.shortDate(room.due))")
                 .foregroundStyle(.secondary)
         } else if let unpaid = line.unpaid {
             Text("Bill \(Format.dollars(unpaid.cents)) · \(Format.shortDate(unpaid.due))")
@@ -379,8 +380,9 @@ private struct AccountRow: View {
                 .fontWeight(.semibold)
                 .foregroundStyle(Theme.warn)
         } else if account.isSpendable && kind != .creditCard {
-            Text("\(Text("Daily spending").fontWeight(.semibold).foregroundStyle(Theme.brand)) · \(Format.updated(account.balanceAsOfISO.flatMap(Day.init(iso:)), today: today))")
-                .foregroundStyle(.secondary)
+            Text("Daily spending")
+                .fontWeight(.semibold)
+                .foregroundStyle(Theme.brand)
         } else {
             Text(Format.updated(account.balanceAsOfISO.flatMap(Day.init(iso:)), today: today))
                 .foregroundStyle(.secondary)

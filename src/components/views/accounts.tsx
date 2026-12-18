@@ -128,7 +128,7 @@ export function AccountsView({
       bar: used != null ? { pct: used, tone: used > 70 ? "bad" : used > 30 ? "warn" : "good" } : undefined,
       sub:
         a.kind === "credit_card" && room
-          ? <>{formatShort(room.due)} bill <Money cents={room.billCents} whole /> · {room.maxCents >= room.billCents ? <span className="text-brand">✓ fits</span> : <span className="text-warn"><Money cents={room.billCents - room.maxCents} whole /> over</span>}</>
+          ? <>Bill <Money cents={room.billCents} whole /> · {formatShort(room.due)} · {room.maxCents >= room.billCents ? <span className="text-brand">✓ fits</span> : <span className="text-warn"><Money cents={room.billCents - room.maxCents} whole /> over</span>}</>
           : unpaid
           ? <>bill <Money cents={unpaid.cents} whole /> · {formatShort(unpaid.due)}</>
           : a.kind === "loan" && loanNext
