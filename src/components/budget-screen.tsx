@@ -253,8 +253,9 @@ function PayBar({ income, auto, budgets, spent, pace, groups, mode, note, save, 
             {VERDICT[verdict.status].title}
           </p>
           <p className="mt-1.5 font-display leading-none tabular">
-            <span className="text-[52px] sm:text-[60px]" style={{ color: verdict.status === "over" ? HERO.over : HERO.cream }}><Money cents={spent} whole /></span>
-            <span className="text-[22px]" style={{ color: HERO.soft }}> of <Money cents={budgets} whole /></span>
+            {/* Left to spend counts down to zero; past it, how far over (in red). */}
+            <span className="text-[52px] sm:text-[60px]" style={{ color: spent > budgets ? HERO.over : HERO.cream }}><Money cents={Math.abs(budgets - spent)} whole /></span>
+            <span className="text-[22px]" style={{ color: HERO.soft }}> {spent > budgets ? "over" : "left"} of <Money cents={budgets} whole /></span>
           </p>
         </>
       ) : balanced ? (

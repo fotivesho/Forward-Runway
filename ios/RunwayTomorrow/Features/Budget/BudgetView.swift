@@ -291,7 +291,7 @@ private struct BudgetHero: View {
                     Text(Self.title(v.status).uppercased()).font(.caption.weight(.bold)).tracking(1)
                 }
                 .foregroundStyle(Self.color(v.status))
-                Text("\(Text(Format.dollars(spent)).font(.system(size: 52, design: .serif)).foregroundStyle(v.status == .over ? Self.over : AutoColor.cream)) \(Text("of \(Format.dollars(budgets))").font(.system(size: 22, design: .serif)).foregroundStyle(AutoColor.soft))")
+                Text("\(Text(Format.dollars(abs(budgets - spent))).font(.system(size: 52, design: .serif)).foregroundStyle(spent > budgets ? Self.over : AutoColor.cream)) \(Text("\(spent > budgets ? "over" : "left") of \(Format.dollars(budgets))").font(.system(size: 22, design: .serif)).foregroundStyle(AutoColor.soft))")
                     .monospacedDigit()
                     .contentTransition(.numericText())
                     .padding(.top, 6)
