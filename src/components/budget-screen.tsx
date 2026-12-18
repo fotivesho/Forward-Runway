@@ -229,54 +229,41 @@ function PayBar({ income, auto, budgets, spent, pace, groups, mode, note, save, 
   const balanced = Math.abs(free) < 500;
   const total = Math.max(income, planned, 1);
   const w = (c: number) => `${(Math.max(0, c) / total) * 100}%`;
-  const groupSum = groups.reduce((t, g) => t + g.cents, 0);
-  const autoParts = groupSum > 0 ? groups.filter((g) => g.cents > 0).map((g) => ({ key: g.key, cents: (g.cents / groupSum) * auto })) : [{ key: "bills" as AutoGroupKey, cents: auto }];
-  const left = budgets - spent;
-  const incomeAt = (income / total) * 100;
   const shown = mode === "plan" ? 0 : spent;
+  const spentIn = Math.min(shown, budgets);
+  const leftIn = Math.max(0, budgets - shown);
+  const incomeAt = (income / total) * 100;
+  // One colour per meaning, and the key below lists them in the same order as the bar.
+  const C = { bills: GROUP_COLOR.home, spent: HERO.cream, left: "rgba(246,241,228,.28)" };
+  void groups;
   return (
     <div className="mt-4 rounded-[24px] p-4 sm:p-5" style={{ background: HERO.bg, color: HERO.cream }}>
-      <div className="flex items-end justify-between gap-3">
-        <div className="min-w-0">
-          <p className="font-display text-[36px] leading-none"><Money cents={mode === "plan" ? budgets : left} whole /></p>
-          <p className="mt-1 text-[12.5px]" style={{ color: HERO.soft }}>{mode === "plan" ? "budgeted for everyday spending" : left < 0 ? "over your budgets" : mode === "past" ? "left in your budgets at the end" : "left in your budgets"}</p>
+      {/* The one answer: does your pay cover the month? */}
+      {balanced ? (
+        <p className="font-display text-[30px] leading-tight" style={{ color: HERO.mint }}>Every dollar has a job</p>
+      ) : (
+        <p className="font-display text-[34px] leading-none" style={{ color: free > 0 ? HERO.mint : HERO.over }}>
+          <Money cents={Math.abs(free)} whole /> <span className="text-[20px]">{free > 0 ? (mode === "past" ? "left over" : "not planned yet") : "over your pay"}</span>
+        </p>
+      )}
+      <p className="mt-1.5 text-[12.5px]" style={{ color: HERO.soft }}>
+        {incomeHref ? <Link href={incomeHref} className="press underline decoration-[#4d7a5b] underline-offset-2">Pay <Money cents={income} whole /></Link> : <>Pay <Money cents={income} whole /></>} · planned <Money cents={planned} whole />
+      </p>
+      <div className="relative mt-4">
+        <div role="img" aria-label={`Pay ${fmt(income)}: bills ${fmt(auto)}, spent ${fmt(spentIn)}, left to spend ${fmt(leftIn)}, ${free >= 0 ? `${fmt(free)} not planned` : `${fmt(-free)} over your pay`}`} className="flex h-[26px] gap-[2px] overflow-hidden rounded-[8px]">
+          {auto > 0 && <span style={{ width: w(auto), background: C.bills }} />}
+          {spentIn > 0 && <span style={{ width: w(spentIn), background: C.spent }} />}
+          {leftIn > 0 && <span style={{ width: w(leftIn), background: C.left }} />}
+          {free > 0 && !balanced && <span className="flex-1" style={{ background: heroStripes(HERO.mint) }} />}
         </div>
-        <div className="text-right">
-          {balanced ? (
-            <p className="font-display text-[22px] leading-tight" style={{ color: HERO.mint }}>Every dollar<br />has a job</p>
-          ) : (
-            <>
-              <p className="font-display text-[26px] leading-none" style={{ color: free > 0 ? HERO.mint : HERO.over }}><Money cents={Math.abs(free)} whole /></p>
-              <p className="mt-1 text-[12.5px]" style={{ color: HERO.soft }}>{free > 0 ? (mode === "past" ? "of pay left over" : "of pay not planned yet") : "more planned than you earn"}</p>
-            </>
-          )}
-        </div>
+        {free < 0 && !balanced && <span aria-hidden className="pointer-events-none absolute inset-y-0 right-0 rounded-r-[8px]" style={{ left: `${incomeAt}%`, background: `repeating-linear-gradient(135deg, ${HERO.over} 0 3px, transparent 3px 6px)` }} />}
+        {free < 0 && <span aria-hidden className="absolute -inset-y-1.5 w-[2px]" style={{ left: `calc(${incomeAt}% - 1px)`, background: HERO.cream }} />}
       </div>
-      <div className="relative mt-5">
-        <div role="img" aria-label={`Pay ${fmt(income)}: Autopilot ${fmt(auto)}, budgets ${fmt(budgets)} with ${fmt(shown)} spent, ${free >= 0 ? `${fmt(free)} not planned` : `${fmt(-free)} over`}`} className="flex h-[28px] gap-[2px] overflow-hidden rounded-[8px]">
-          {autoParts.map((g) => <span key={g.key} style={{ width: w(g.cents), background: GROUP_COLOR[g.key] }} />)}
-          {budgets > 0 && (
-            <span className="relative flex" style={{ width: w(budgets) }}>
-              <span style={{ width: `${Math.min(100, (shown / budgets) * 100)}%`, background: shown > budgets ? HERO.over : HERO.cream }} />
-              <span className="flex-1" style={{ background: "rgba(246,241,228,.28)" }} />
-              {mode === "now" && pace != null && pace > 0 && pace < 1 && <span aria-hidden className="absolute -inset-y-1 w-[2px]" style={{ left: `${pace * 100}%`, background: HERO.mint }} />}
-            </span>
-          )}
-          {free > 0 && <span className="flex-1" style={{ background: heroStripes(HERO.mint) }} />}
-        </div>
-        {free < 0 && <span aria-hidden className="pointer-events-none absolute inset-y-0 right-0 rounded-r-[8px]" style={{ left: `${incomeAt}%`, background: `repeating-linear-gradient(135deg, ${HERO.over} 0 3px, transparent 3px 6px)` }} />}
-        <span aria-hidden className="absolute -inset-y-2 w-[2px]" style={{ left: `calc(${incomeAt}% - 1px)`, background: HERO.cream }} />
-      </div>
-      <div className="relative mt-1.5 h-4 text-[11px]" style={{ color: HERO.mid }}>
-        <span className="absolute whitespace-nowrap" style={incomeAt > 70 ? { right: `${100 - incomeAt}%` } : { left: `${incomeAt}%` }}>
-          {incomeHref ? <Link href={incomeHref} className="press underline decoration-[#4d7a5b] underline-offset-2">pay <Money cents={income} whole /></Link> : <>pay <Money cents={income} whole /></>} ▴
-        </span>
-      </div>
-      <p className="mt-2 flex flex-wrap gap-x-3.5 gap-y-1 text-[12px]" style={{ color: HERO.mid }}>
-        <span className="inline-flex items-center gap-1.5"><Sw c={GROUP_COLOR.home} />Autopilot <Money cents={auto} whole /></span>
-        <span className="inline-flex items-center gap-1.5"><Sw c={HERO.cream} />Budgets <Money cents={budgets} whole /></span>
-        {free > 0 && !balanced && <span className="inline-flex items-center gap-1.5"><Sw c={HERO.mint} />{mode === "past" ? "Left over" : "Not planned"} <Money cents={free} whole /></span>}
-        {free < 0 && !balanced && <span className="inline-flex items-center gap-1.5"><Sw c={HERO.over} />Over <Money cents={-free} whole /></span>}
+      <p className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[12.5px]" style={{ color: HERO.mid }}>
+        <PayKey c={C.bills} label="Bills" cents={auto} />
+        <PayKey c={C.spent} label="Spent" cents={spentIn} />
+        <PayKey c={C.left} label="Left to spend" cents={leftIn} />
+        {!balanced && (free > 0 ? <PayKey c={HERO.mint} label={mode === "past" ? "Left over" : "Not planned"} cents={free} stripes /> : <PayKey c={HERO.over} label="Over your pay" cents={-free} stripes />)}
       </p>
       {(note || save) && (
         <div className="mt-3 flex items-center justify-between gap-3 border-t pt-3" style={{ borderColor: HERO.line }}>
@@ -287,7 +274,13 @@ function PayBar({ income, auto, budgets, spent, pace, groups, mode, note, save, 
     </div>
   );
 }
-const Sw = ({ c }: { c: string }) => <span aria-hidden className="inline-block size-2 shrink-0 rounded-[2px]" style={{ background: c }} />;
+const PayKey = ({ c, label, cents, stripes = false }: { c: string; label: string; cents: number; stripes?: boolean }) => (
+  <span className="flex items-center gap-1.5">
+    <span aria-hidden className="inline-block size-2.5 shrink-0 rounded-[3px]" style={{ background: stripes ? heroStripes(c) : c }} />
+    <span className="min-w-0 flex-1 truncate">{label}</span>
+    <Money cents={cents} whole className="tabular font-semibold" />
+  </span>
+);
 
 /** A titled list on one soft surface. */
 export function ListGroup({ label, hint, children }: { label?: string; hint?: string; children: React.ReactNode }) {

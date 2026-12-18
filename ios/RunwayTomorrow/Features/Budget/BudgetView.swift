@@ -235,94 +235,77 @@ private struct BudgetHero: View {
         let auto = month.bills.cents + month.save.cents
         let budgets = month.everyday.cents
         let spent = month.mode == .plan ? 0 : month.everyday.spent
-        let free = income - auto - budgets
+        let planned = auto + budgets
+        let free = income - planned
         let balanced = abs(free) < 500
-        let left = budgets - month.everyday.spent
-        let total = Double(max(income, auto + budgets, 1))
+        let spentIn = min(spent, budgets)
+        let leftIn = max(0, budgets - spent)
+        let total = Double(max(income, planned, 1))
         let incomeAt = Double(income) / total
-        let groupSum = groups.reduce(0) { $0 + $1.cents }
-        let parts: [(String, Double)] = groupSum > 0
-            ? groups.filter { $0.cents > 0 }.map { ($0.key.rawValue, Double($0.cents) / Double(groupSum) * Double(auto)) }
-            : [("bills", Double(auto))]
         let worst = month.everyday.categories.map { ($0.category, $0.spentCents - $0.budgetCents) }.filter { $0.1 > 50 }.max { $0.1 < $1.1 }
         let ahead = month.mode == .now && Double(month.everyday.spent) > Double(budgets) * month.pace + max(2500, Double(budgets) * 0.05)
+        // One colour per meaning; the key lists them in the bar's order.
+        let billsColor = AutoColor.of("home")
+        let leftColor = AutoColor.cream.opacity(0.28)
         VStack(alignment: .leading, spacing: 0) {
-            HStack(alignment: .bottom) {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(Format.dollars(month.mode == .plan ? budgets : abs(left)))
-                        .font(.system(size: 36, design: .serif))
-                        .monospacedDigit()
-                        .contentTransition(.numericText())
-                    Text(month.mode == .plan ? "budgeted for everyday spending" : left < 0 ? "over your budgets" : month.mode == .past ? "left in your budgets at the end" : "left in your budgets")
-                        .font(.caption).foregroundStyle(AutoColor.soft)
-                }
-                Spacer(minLength: 8)
-                VStack(alignment: .trailing, spacing: 4) {
-                    if balanced {
-                        Text("Every dollar\nhas a job").font(.system(size: 20, design: .serif)).multilineTextAlignment(.trailing).foregroundStyle(AutoColor.yours)
-                    } else {
-                        Text(Format.dollars(abs(free))).font(.system(size: 26, design: .serif)).monospacedDigit()
-                            .foregroundStyle(free > 0 ? AutoColor.yours : Self.over)
-                        Text(free > 0 ? (month.mode == .past ? "of pay left over" : "of pay not planned yet") : "more planned than you earn")
-                            .font(.caption).foregroundStyle(AutoColor.soft)
-                    }
-                }
+            // The one answer: does your pay cover the month?
+            if balanced {
+                Text("Every dollar has a job")
+                    .font(.system(size: 28, design: .serif))
+                    .foregroundStyle(AutoColor.yours)
+            } else {
+                Text("\(Text(Format.dollars(abs(free))).font(.system(size: 34, design: .serif))) \(Text(free > 0 ? (month.mode == .past ? "left over" : "not planned yet") : "over your pay").font(.system(size: 20, design: .serif)))")
+                    .monospacedDigit()
+                    .foregroundStyle(free > 0 ? AutoColor.yours : Self.over)
+                    .contentTransition(.numericText())
             }
+            Button(action: openIncome) {
+                Text("\(Text("Pay \(Format.dollars(income))").underline(color: AutoColor.soft.opacity(0.5))) · planned \(Format.dollars(planned))")
+                    .font(.caption)
+                    .foregroundStyle(AutoColor.soft)
+            }
+            .buttonStyle(.plain)
+            .padding(.top, 6)
             GeometryReader { geo in
                 let W = geo.size.width
                 ZStack(alignment: .leading) {
                     HStack(spacing: 2) {
-                        ForEach(parts, id: \.0) { key, cents in
-                            Rectangle().fill(AutoColor.of(key)).frame(width: max(0, W * cents / total - 2))
-                        }
-                        if budgets > 0 {
-                            let bw = max(0, W * Double(budgets) / total - 2)
-                            ZStack(alignment: .leading) {
-                                Rectangle().fill(AutoColor.cream.opacity(0.28))
-                                Rectangle().fill(spent > budgets ? Self.over : AutoColor.cream)
-                                    .frame(width: bw * min(1, Double(spent) / Double(max(budgets, 1))))
-                                if month.mode == .now, month.pace > 0, month.pace < 1 {
-                                    Rectangle().fill(AutoColor.yours).frame(width: 2).padding(.vertical, -4).offset(x: bw * month.pace)
-                                }
-                            }
-                            .frame(width: bw)
-                        }
-                        if free > 0 { Hatch(color: AutoColor.yours) }
+                        if auto > 0 { Rectangle().fill(billsColor).frame(width: max(0, W * Double(auto) / total - 2)) }
+                        if spentIn > 0 { Rectangle().fill(AutoColor.cream).frame(width: max(0, W * Double(spentIn) / total - 2)) }
+                        if leftIn > 0 { Rectangle().fill(leftColor).frame(width: max(0, W * Double(leftIn) / total - 2)) }
+                        if free > 0 && !balanced { Hatch(color: AutoColor.yours) }
                     }
+                    .frame(width: W, alignment: .leading)
                     .clipShape(.rect(cornerRadius: 8, style: .continuous))
-                    if free < 0 {
+                    if free < 0 && !balanced {
                         Hatch(color: Self.over).opacity(0.9)
                             .frame(width: W * (1 - incomeAt))
                             .clipShape(UnevenRoundedRectangle(bottomTrailingRadius: 8, topTrailingRadius: 8))
                             .offset(x: W * incomeAt)
+                        Rectangle().fill(AutoColor.cream).frame(width: 2).padding(.vertical, -6).offset(x: W * incomeAt - 1)
                     }
-                    Rectangle().fill(AutoColor.cream).frame(width: 2).padding(.vertical, -7).offset(x: W * incomeAt - 1)
                 }
             }
-            .frame(height: 28)
-            .padding(.top, 18)
+            .frame(height: 26)
+            .padding(.top, 16)
             .accessibilityElement()
-            .accessibilityLabel("Pay \(Format.dollars(income)): Autopilot \(Format.dollars(auto)), budgets \(Format.dollars(budgets)) with \(Format.dollars(spent)) spent, \(free >= 0 ? "\(Format.dollars(free)) not planned" : "\(Format.dollars(-free)) over")")
-            Button(action: openIncome) {
-                HStack(spacing: 2) {
-                    Text("pay \(Format.dollars(income))").underline(color: AutoColor.soft.opacity(0.5))
-                    Image(systemName: "arrowtriangle.up.fill").font(.system(size: 7))
+            .accessibilityLabel("Pay \(Format.dollars(income)): bills \(Format.dollars(auto)), spent \(Format.dollars(spentIn)), left to spend \(Format.dollars(leftIn)), \(free >= 0 ? "\(Format.dollars(free)) not planned" : "\(Format.dollars(-free)) over your pay")")
+            Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 6) {
+                GridRow {
+                    key(billsColor, "Bills", auto)
+                    key(AutoColor.cream, "Spent", spentIn)
                 }
-                .font(.caption2)
-                .foregroundStyle(Self.mid)
-                .frame(maxWidth: .infinity, alignment: incomeAt > 0.7 ? .trailing : .leading)
-            }
-            .buttonStyle(.plain)
-            .padding(.top, 6)
-            HStack(spacing: 14) {
-                swatch(AutoColor.of("home"), "Autopilot \(Format.dollars(auto))")
-                swatch(AutoColor.cream, "Budgets \(Format.dollars(budgets))")
-                if free > 0 && !balanced { swatch(AutoColor.yours, "\(month.mode == .past ? "Left over" : "Not planned") \(Format.dollars(free))") }
-                if free < 0 && !balanced { swatch(Self.over, "Over \(Format.dollars(-free))") }
+                GridRow {
+                    key(leftColor, "Left to spend", leftIn)
+                    if !balanced {
+                        if free > 0 { key(AutoColor.yours, month.mode == .past ? "Left over" : "Not planned", free, stripes: true) }
+                        else { key(Self.over, "Over your pay", -free, stripes: true) }
+                    }
+                }
             }
             .font(.caption)
             .foregroundStyle(Self.mid)
-            .padding(.top, 8)
+            .padding(.top, 12)
             if month.mode != .plan && (month.mode == .now || worst != nil) {
                 Divider().overlay(Self.line).padding(.vertical, 10)
                 Text(noteText(ahead: ahead, worst: worst))
@@ -344,16 +327,23 @@ private struct BudgetHero: View {
             p.foregroundColor = ahead ? Theme.warn : AutoColor.yours
             p.inlinePresentationIntent = .stronglyEmphasized
             out += p
-            out += AttributedString(" (the green tick).")
+            out += AttributedString(" for this point in the month.")
         }
         if let worst { out += AttributedString(" \(worst.0) is \(Format.dollars(worst.1)) over.") }
         return out
     }
 
-    private func swatch(_ c: Color, _ text: String) -> some View {
-        HStack(spacing: 5) {
-            RoundedRectangle(cornerRadius: 2).fill(c).frame(width: 8, height: 8)
-            Text(text).lineLimit(1)
+    /// One line of the key: its swatch (striped where the bar is striped), name and amount.
+    private func key(_ c: Color, _ label: String, _ cents: Cents, stripes: Bool = false) -> some View {
+        HStack(spacing: 6) {
+            Group {
+                if stripes { Hatch(color: c) } else { c }
+            }
+            .frame(width: 10, height: 10)
+            .clipShape(.rect(cornerRadius: 3))
+            Text(label).lineLimit(1)
+            Spacer(minLength: 4)
+            Text(Format.dollars(cents)).fontWeight(.semibold).monospacedDigit()
         }
     }
 }

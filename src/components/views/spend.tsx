@@ -243,7 +243,7 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
           const worst = shown.map((r) => ({ c: r.category, over: r.spentCents - r.budgetCents })).filter((x) => x.over > 50).sort((x, y) => y.over - x.over)[0];
           const ahead2 = mode === "now" && spentTotal > everydayTotal * dayFrac + Math.max(2500, everydayTotal * 0.05);
           const budgetNote = mode === "plan" ? null : (<>
-            {mode === "now" && <>Spending is <b style={{ color: ahead2 ? "#f5c94f" : "#7fd39a" }}>{ahead2 ? "ahead of pace" : "on pace"}</b> (the green tick).</>}
+            {mode === "now" && <>Spending is <b style={{ color: ahead2 ? "#f5c94f" : "#7fd39a" }}>{ahead2 ? "ahead of pace" : "on pace"}</b> for this point in the month.</>}
             {worst && <> {worst.c} is <Money cents={worst.over} whole /> over.</>}
           </>);
           const drill = part ? { back: href(null, key), title: PARTS[part], month: monthTitle(selStart), nav: navFor(part) } : null;
