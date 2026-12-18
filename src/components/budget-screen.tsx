@@ -24,6 +24,7 @@ import { RecurringSuggestions } from "./recurring-suggestions";
 import type { RecurringSuggestion } from "@/lib/view/recurring";
 import type { Account } from "@/lib/engine";
 import type { ISODate } from "@/lib/dates";
+import type { SpendToday } from "@/lib/view/spend-today";
 
 /*
  * Budget follows five rules: one hero number per screen; colour only for meaning (green good,
@@ -150,7 +151,13 @@ export function BudgetHero({
   pace,
   groups = [],
   note,
+  verdict,
+  worst,
 }: {
+  /** The everyday category furthest over its budget. */
+  worst?: { category: string; overCents: number } | null;
+  /** How the month is going, and today's number (cash ceiling, budget pace): the month you're in. */
+  verdict?: SpendToday | null;
   /** Everyday spending so far. */
   spent?: number;
   /** How far into the month today is (0–1), for the month you're in. */
@@ -172,7 +179,7 @@ export function BudgetHero({
   save: number;
   everyday: number;
   mode: "now" | "past" | "plan";
-  today?: { cents: number; href: string };
+  today?: { cents: number; href: string; cashCents?: number; byBudget?: boolean };
   /** The month shown (YYYY-MM-01), for "save what's left". */
   monthStart?: string;
   /** Savings accounts that can take what's left. */
@@ -199,12 +206,15 @@ export function BudgetHero({
   return (
     <section aria-label="This month" className="pt-1">
       <MonthBar label={month} nav={nav} />
-      <PayBar income={income} auto={b + sv} budgets={ev} spent={spent} pace={pace} groups={groups} mode={mode} note={note}
+      <PayBar income={income} auto={b + sv} budgets={ev} spent={spent} pace={pace} groups={groups} mode={mode} note={verdict && verdict.status !== "none" ? verdictLine(verdict, worst) : note} verdict={verdict}
         save={left > 0 && !balanced && mode !== "past" && monthStart ? <SaveTheRest cents={left} month={monthStart} accounts={savings} /> : null}
         incomeHref={incomeRow?.href} />
       {today && (
         <Link href={today.href} className="press mt-3 flex items-center justify-between rounded-2xl bg-brand/10 px-4 py-3">
-          <span className="text-[14px] text-ink">You can spend <b className="font-semibold">today</b></span>
+          <span className="min-w-0">
+            <span className="block text-[14px] text-ink">You can spend <b className="font-semibold">today</b></span>
+            {today.byBudget && today.cashCents != null && <span className="block text-[12px] text-muted">Keeps you on budget · cash allows <Money cents={today.cashCents} whole /></span>}
+          </span>
           <span className="flex items-center gap-1 font-num text-[18px] text-brand"><Money cents={today.cents} whole /><ChevronRight size={17} aria-hidden /></span>
         </Link>
       )}
@@ -220,9 +230,9 @@ const heroStripes = (c: string) => `repeating-linear-gradient(135deg, ${c} 0 3px
  * as you spend, a mint tick where you should be today), then what's not planned yet (mint stripes).
  * When plans add up to more than pay, the part past the pay line turns red.
  */
-function PayBar({ income, auto, budgets, spent, pace, groups, mode, note, save, incomeHref }: {
+function PayBar({ income, auto, budgets, spent, pace, groups, mode, note, save, incomeHref, verdict }: {
   income: number; auto: number; budgets: number; spent: number; pace?: number; groups: Array<{ key: AutoGroupKey; cents: number }>;
-  mode: "now" | "past" | "plan"; note?: React.ReactNode; save?: React.ReactNode; incomeHref?: string;
+  mode: "now" | "past" | "plan"; note?: React.ReactNode; save?: React.ReactNode; incomeHref?: string; verdict?: SpendToday | null;
 }) {
   const planned = auto + budgets;
   const free = income - planned;
@@ -238,8 +248,12 @@ function PayBar({ income, auto, budgets, spent, pace, groups, mode, note, save, 
   void groups;
   return (
     <div className="mt-4 rounded-[24px] p-4 sm:p-5" style={{ background: HERO.bg, color: HERO.cream }}>
-      {/* The one answer: does your pay cover the month? */}
-      {balanced ? (
+      {/* The one answer. This month: how it's going. Another month: does your pay cover it? */}
+      {verdict && verdict.status !== "none" ? (
+        <p className="font-display text-[32px] leading-none" style={{ color: VERDICT[verdict.status].color }}>
+          {verdict.status === "over" ? <><Money cents={-verdict.leftCents} whole /> <span className="text-[20px]">over budget</span></> : VERDICT[verdict.status].title}
+        </p>
+      ) : balanced ? (
         <p className="font-display text-[30px] leading-tight" style={{ color: HERO.mint }}>Every dollar has a job</p>
       ) : (
         <p className="font-display text-[34px] leading-none" style={{ color: free > 0 ? HERO.mint : HERO.over }}>
@@ -248,6 +262,7 @@ function PayBar({ income, auto, budgets, spent, pace, groups, mode, note, save, 
       )}
       <p className="mt-1.5 text-[12.5px]" style={{ color: HERO.soft }}>
         {incomeHref ? <Link href={incomeHref} className="press underline decoration-[#4d7a5b] underline-offset-2">Pay <Money cents={income} whole /></Link> : <>Pay <Money cents={income} whole /></>} · planned <Money cents={planned} whole />
+        {verdict && verdict.status !== "none" && !balanced && <> · <span style={{ color: free > 0 ? HERO.mint : HERO.over }}><Money cents={Math.abs(free)} whole /> {free > 0 ? "not planned" : "over your pay"}</span></>}
       </p>
       <div className="relative mt-4">
         <div role="img" aria-label={`Pay ${fmt(income)}: bills ${fmt(auto)}, spent ${fmt(spentIn)}, left to spend ${fmt(leftIn)}, ${free >= 0 ? `${fmt(free)} not planned` : `${fmt(-free)} over your pay`}`} className="flex h-[26px] gap-[2px] overflow-hidden rounded-[8px]">
@@ -274,6 +289,32 @@ function PayBar({ income, auto, budgets, spent, pace, groups, mode, note, save, 
     </div>
   );
 }
+/** How the month is going, in a word (the colours of the hero). */
+const VERDICT: Record<Exclude<SpendToday["status"], "none">, { title: string; color: string }> = {
+  on_track: { title: "On track", color: HERO.mint },
+  hot: { title: "Running a little hot", color: "#f5c94f" },
+  over: { title: "Over budget", color: HERO.over },
+  tight: { title: "Cash is tight", color: HERO.over },
+};
+
+/** The line under the bar for the month you're in: what the verdict means, and what to do. */
+function verdictLine(v: SpendToday, worst?: { category: string; overCents: number } | null): React.ReactNode {
+  const day = <b style={{ color: HERO.cream }}><Money cents={v.perDayCents} whole /> a day</b>;
+  const cat = worst ? <> {worst.category} is <Money cents={worst.overCents} whole /> over.</> : null;
+  switch (v.status) {
+    case "on_track":
+      return <>Spending is in line with your budget. About {day} keeps it there.</>;
+    case "hot":
+      return <>You&rsquo;re <Money cents={v.aheadCents} whole /> ahead of your budget&rsquo;s pace. About {day} keeps you on budget.{cat}</>;
+    case "over":
+      return <>Your bills are still covered. Spending less for the rest of the month gets you closer.{cat}</>;
+    case "tight":
+      return <>Keep to needs until payday so every bill is paid.</>;
+    default:
+      return null;
+  }
+}
+
 const PayKey = ({ c, label, cents, stripes = false }: { c: string; label: string; cents: number; stripes?: boolean }) => (
   <span className="flex items-center gap-1.5">
     <span aria-hidden className="inline-block size-2.5 shrink-0 rounded-[3px]" style={{ background: stripes ? heroStripes(c) : c }} />

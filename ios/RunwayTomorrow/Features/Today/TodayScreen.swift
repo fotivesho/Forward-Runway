@@ -15,6 +15,9 @@ struct TodayScreen: View {
     @Query private var transfers: [TransferRecord]
     @AppStorage(LimitLogStore.key) private var logsData = Data()
     @Query private var settingsRows: [SettingsRecord]
+    @Query(sort: \CategoryBudgetRecord.name) private var budgets: [CategoryBudgetRecord]
+    /// Today's number with your budget in it (cash is the ceiling, the budget sets the pace).
+    @State private var spend: SpendToday?
     @AppStorage(PlanStore.key) private var plansData = Data()
 
     @State private var today = Day.today()
@@ -200,6 +203,7 @@ struct TodayScreen: View {
             plans = limits.events.filter { $0.duplicate == nil }
             capDays = limits.capDays()
             lean = limits.lean
+            spend = PlanStore.spendToday(input, limits, own: Dictionary(budgets.map { ($0.name, $0.monthlyCents) }, uniquingKeysWith: { _, last in last }), prefs: CloudSync.budgetPrefs())
             guards = input.accounts.filter { $0.kind == .creditCard && $0.archived != true }.compactMap { a in
                 CardGuard.of(CardBill.all(input, accountId: a.id), today: input.today)
                     .flatMap { $0.billCents > 0 ? CardGuardCard.Item(id: a.id, name: a.name, guard: $0) : nil }
@@ -212,7 +216,7 @@ struct TodayScreen: View {
     private func logToday(_ plan: DailyPlan) {
         var all = logs
         guard !all.contains(where: { $0.date == today }) else { return }
-        all.append(LimitLog(date: today, cents: max(0, plan.todayCap.capCents + plan.todayCap.spentCents), lean: false))
+        all.append(LimitLog(date: today, cents: max(0, (spend?.cents ?? plan.todayCap.capCents) + plan.todayCap.spentCents), lean: false))
         logsData = LimitLogStore.encode(all)
     }
 
@@ -228,13 +232,13 @@ struct TodayScreen: View {
                     .tracking(0.6)
                     .foregroundStyle(HeroInk.soft)
                 Spacer()
-                StatusPill(status: a.status, run: run)
+                StatusPill(status: a.status, run: run, budget: spend?.status)
             }
-            Text(Format.dollars(plan.todayCap.capCents))
+            Text(Format.dollars(spend?.cents ?? plan.todayCap.capCents))
                 .font(.system(size: 76, weight: .bold, design: .serif))
                 .monospacedDigit()
                 .foregroundStyle(a.status == .shortfall ? HeroInk.over : HeroInk.cream)
-                .contentTransition(.numericText(value: Double(plan.todayCap.capCents)))
+                .contentTransition(.numericText(value: Double(spend?.cents ?? plan.todayCap.capCents)))
                 .minimumScaleFactor(0.5)
                 .lineLimit(1)
             Text(subline(plan))
@@ -304,6 +308,7 @@ struct TodayScreen: View {
             return "\(Format.dollars(a.shortfallCents)) short on \(date.short)"
         }
         if let lean { return "today · running lean until \(lean.until.short)" }
+        if let spend, spend.by == .budget { return "keeps you on budget · cash allows \(Format.dollars(spend.cashCents))" }
         var text = "\(Format.dollars(plan.poolCents)) left to \(a.current.end.short)"
         if let next = a.periods.dropFirst().first(where: \.startsWithIncome) {
             text += " · payday in \(today.days(until: next.start))d"
@@ -343,6 +348,8 @@ struct TodayScreen: View {
 private struct StatusPill: View {
     let status: AllowanceStatus
     var run: Streaks.Streak?
+    /// How the month is going against your budget (as the website's pill).
+    var budget: SpendToday.Status?
 
     var body: some View {
         // As the website: a run of days under comes first, then how the last ten went, then the status.
@@ -350,6 +357,10 @@ private struct StatusPill: View {
             ("\(run.run) days under", "checkmark.circle.fill", Theme.brand)
         } else if let run, run.recentOf >= 5, run.recentUnder < run.recentOf {
             ("\(run.recentUnder) of the last \(run.recentOf)", "checkmark.circle.fill", Theme.brand)
+        } else if status == .ok, budget == .over {
+            ("Over budget", "exclamationmark.circle.fill", Theme.warn)
+        } else if status == .ok, budget == .hot {
+            ("Running hot", "flame.fill", Theme.warn)
         } else {
             switch status {
             case .ok: ("On track", "checkmark.circle.fill", Theme.brand)

@@ -45,7 +45,7 @@ export function morningMessage(m: ReturnType<typeof buildDashboard>, today: stri
   const reason = cap.reasons?.[0];
   const plan = m.allEvents.find((v) => v.event.date === today);
   const extra = plan ? `${plan.event.title} today` : reason ?? (m.nextPayday ? `Payday ${m.nextPayday.slice(5).replace("-", "/")}` : "");
-  return { title: `Today's limit: ${formatCents(Math.max(0, cap.capCents)).replace(/\.00$/, "")}`, body: extra || "Tap to see your day." };
+  return { title: `Today's limit: ${formatCents(Math.max(0, m.spendToday.cents)).replace(/\.00$/, "")}`, body: extra || "Tap to see your day." };
 }
 
 export async function sendMorningNotes(): Promise<{ users: number; sent: number; removed: number }> {
@@ -69,7 +69,7 @@ export async function sendMorningNotes(): Promise<{ users: number; sent: number;
       const cap = m.plan.todayCap;
       const key = `limit_log:${today}`;
       const { data: has } = await db.from("corrections").select("id").eq("user_id", userId).eq("kind", "preference").eq("match_key", key).maybeSingle();
-      if (!has) await db.from("corrections").insert({ user_id: userId, kind: "preference", match_key: key, value: { cents: Math.max(0, cap.capCents + cap.spentCents), lean: !!cap.lean } });
+      if (!has) await db.from("corrections").insert({ user_id: userId, kind: "preference", match_key: key, value: { cents: Math.max(0, m.spendToday.cents + cap.spentCents), lean: !!cap.lean } });
       for (const s of due) {
         try {
           await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, JSON.stringify({ ...msg, url: "/app" }), { TTL: 6 * 3600 });
@@ -106,7 +106,7 @@ export function eveningMessage(s: Snapshot, today: string): { title: string; bod
   }
   if (!pref(s, "notify_evening")) return null;
   const log = s.corrections.find((c) => c.kind === "preference" && c.matchKey === `limit_log:${today}`)?.value as { cents?: number } | undefined;
-  const limit = log?.cents ?? m.plan.todayCap.capCents + m.plan.todayCap.spentCents;
+  const limit = log?.cents ?? m.spendToday.cents + m.plan.todayCap.spentCents;
   const spent = spentOn(toEngineInput(s, today), today);
   const tomorrow = m.plan.days.find((d) => d.date === addDays(today, 1))?.capCents;
   const run = streak(s, today).run + (spent <= limit + 100 ? 1 : 0);

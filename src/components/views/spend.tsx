@@ -246,10 +246,12 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
             {mode === "now" && <>Spending is <b style={{ color: ahead2 ? "#f5c94f" : "#7fd39a" }}>{ahead2 ? "ahead of pace" : "on pace"}</b> for this point in the month.</>}
             {worst && <> {worst.c} is <Money cents={worst.over} whole /> over.</>}
           </>);
+          // This month: today's number (cash is the ceiling, the budget sets the pace) and how it's going.
+          const verdict = dash && isNow ? dash.spendToday : null;
           const drill = part ? { back: href(null, key), title: PARTS[part], month: monthTitle(selStart), nav: navFor(part) } : null;
           return (<BudgetEditsProvider lines={lines} month={{ income: incomeTotal, planned: billsTotal + saveTotal + everydayTotal }}>
             {!part && (<Slide from="auto"><div key={key} className="month-fade grid grid-cols-[minmax(0,1fr)] gap-6">
-              <BudgetHero spent={spentTotal} pace={mode === "now" ? dayFrac : undefined} groups={autopilot(bm, snapshot.rules).groups} note={budgetNote} setupHref={href("income", key)} out={billsDone + saveDone + spentTotal} month={monthTitle(selStart)} nav={navFor(null)} mode={mode} income={incomeTotal} bills={billsTotal} save={saveTotal} everyday={everydayTotal} today={dash && isNow ? { cents: dash.plan.todayCap.capCents, href: base } : undefined} monthStart={selStart} savings={accounts.filter((a) => a.kind === "savings" && !a.archived).map((a) => ({ id: a.id, name: a.name }))}
+              <BudgetHero spent={spentTotal} pace={mode === "now" ? dayFrac : undefined} groups={autopilot(bm, snapshot.rules).groups} note={budgetNote} verdict={verdict} worst={worst ? { category: worst.c, overCents: worst.over } : null} setupHref={href("income", key)} out={billsDone + saveDone + spentTotal} month={monthTitle(selStart)} nav={navFor(null)} mode={mode} income={incomeTotal} bills={billsTotal} save={saveTotal} everyday={everydayTotal} today={dash && isNow && verdict ? { cents: verdict.cents, href: base, cashCents: verdict.cashCents, byBudget: verdict.by === "budget" } : undefined} monthStart={selStart} savings={accounts.filter((a) => a.kind === "savings" && !a.archived).map((a) => ({ id: a.id, name: a.name }))}
                 incomeRow={{ href: href("income", key) }} />
               {budgetSmart?.smart?.headline && (
                 <div className="rounded-2xl bg-brand/[0.07] px-4 py-3.5">

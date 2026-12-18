@@ -167,3 +167,16 @@ struct ProfileTests {
         #expect(MoneyProfile.shares([50, -5, 50]) == [50, 0, 50])
     }
 }
+
+/// Today's number (src/lib/view/spend-today.ts), against results written by the web.
+struct SpendTodayTests {
+    struct Case: Decodable { let today: Day; let month: BudgetMonth; let cash: Cents; let tight: Bool; let expected: SpendToday }
+
+    @Test("Today's number (cash ceiling, budget pace) matches the website")
+    func spendToday() throws {
+        let cases = try Fixtures.load([Case].self, "spend-today")
+        #expect(cases.count == 18)
+        for s in [SpendToday.Status.none, .onTrack, .hot, .over, .tight] { #expect(cases.contains { $0.expected.status == s }, "\(s)") }
+        for c in cases { #expect(SpendToday.of(c.month, today: c.today, cashCents: c.cash, cashTight: c.tight) == c.expected, "\(c.today.iso) \(c.cash)") }
+    }
+}

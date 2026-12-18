@@ -34,6 +34,9 @@ import { spendModel } from "./patterns";
 import { biasByCategory, planResults } from "./actuals";
 import { exploreData } from "./explore";
 import { estimatePlan, readTitle } from "./estimate";
+import { budgetMonth } from "./budget-month";
+import { planCategory } from "./estimate";
+import { spendToday, type SpendToday } from "./spend-today";
 import { findRecurring } from "./recurring";
 
 export interface EventView {
@@ -128,6 +131,8 @@ export interface DashboardModel {
    * daily caps (weekday pattern, today's spending); later periods spread their free money evenly.
    */
   baselineByDay: Record<ISODate, Cents>;
+  /** Today's number with both rules in it: cash is the ceiling, this month's budget sets the pace. */
+  spendToday: SpendToday;
   /** Each pay period's free everyday money (after bills, savings and plans) and what that is per day. */
   payPeriods: Array<{ start: ISODate; end: ISODate; freeCents: Cents; perDayCents: Cents }>;
 }
@@ -421,6 +426,9 @@ export function buildDashboard(s: Snapshot, today: ISODate, horizon: number, now
     });
   }
 
+  const monthPlans = events.filter((v) => !v.duplicate).map((v) => ({ id: v.event.id, title: v.event.title, date: v.event.date, cents: v.advice?.capCents ?? 0, category: planCategory(v) }));
+  const st = spendToday(budgetMonth(s, today, today, monthPlans), today, plan.todayCap.capCents, leanDates.has(today) || plan.allowance.status === "shortfall");
+
   return {
     today,
     horizon,
@@ -428,6 +436,7 @@ export function buildDashboard(s: Snapshot, today: ISODate, horizon: number, now
     forecast90,
     plan,
     planned,
+    spendToday: st,
     coverage,
     events: events.filter((v) => !v.duplicate && v.event.date <= addDays(today, 30)),
     allEvents: events.filter((v) => !v.duplicate),

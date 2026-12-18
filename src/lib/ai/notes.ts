@@ -40,7 +40,8 @@ export function todayFacts(m: DashboardModel): string {
   const period = m.payPeriods[0];
   const lines = [
     `Today is ${formatWeekday(today)} ${formatShort(today)}.`,
-    `Today's limit (what's safe to spend today on everyday things): ${usd(m.plan.todayCap.capCents)}.`,
+    `Today's limit (what's safe to spend today on everyday things and stays on budget): ${usd(m.spendToday.cents)}.`,
+    m.spendToday.by === "budget" ? `Cash alone would allow ${usd(m.spendToday.cashCents)}; the budget sets today's limit.` : "",
     m.nextPayday ? `Next payday: ${when(m.nextPayday, today)} (${diffDays(today, m.nextPayday)} days).` : "No regular payday found.",
     period ? `Free for everyday spending until then: ${usd(period.freeCents)}, about ${usd(period.perDayCents)} a day.` : "",
     `Lowest bank balance in the next 30 days: ${usd(m.forecast.lowest.cents)} on ${when(m.forecast.lowest.date, today)}. They like to stay above ${usd(m.forecast.floorCents)}.`,
@@ -167,7 +168,7 @@ export function guardFacts(s: Snapshot, m: DashboardModel): string | null {
     .filter((x): x is { name: string; g: NonNullable<typeof x.g> } => !!x.g && x.g.billCents > 0 && x.g.gapCents < x.g.maxCents * 0.05);
   if (!m.lean && !a.shortfallDate && !cards.length) return null;
   const lines = [
-    `Today is ${formatWeekday(today)} ${formatShort(today)}. Today's limit: ${usd(m.plan.todayCap.capCents)}. They like to keep at least ${usd(m.forecast.floorCents)} in the bank (their cushion).`,
+    `Today is ${formatWeekday(today)} ${formatShort(today)}. Today's limit: ${usd(m.spendToday.cents)}. They like to keep at least ${usd(m.forecast.floorCents)} in the bank (their cushion).`,
     "How the app works: bills and card payments come first; what's left is spread over the days as daily limits. Spending on a card is paid when its bill is due, so today's card spending is paid from a later paycheck.",
   ];
   if (m.lean) {

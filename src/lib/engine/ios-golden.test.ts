@@ -25,13 +25,14 @@ import { everydayPaySplit } from "./everyday-cash";
 import { computeAllowance, planDailySpending, type PlannedEvent, type PlanOptions } from "./advisor";
 import { rawOccurrences } from "./schedule";
 import type { EngineInput, Forecast, OneTimeTransaction, Schedule } from "./types";
-import { addDays, eachDay, isBankHoliday, nextBusinessDay } from "../dates";
+import { addDays, eachDay, isBankHoliday, nextBusinessDay, type ISODate } from "../dates";
 import { allocate, formatCents, friendlyRoundDown, friendlyRoundUp } from "../money";
 import { demoSnapshot } from "../data/demo";
 import { toEngineInput, type Snapshot } from "../data/snapshot";
 import { predict, spendModel } from "../view/patterns";
 import { realLine } from "../view/real-line";
-import { budgetMonth } from "../view/budget-month";
+import { budgetMonth, type BudgetMonth } from "../view/budget-month";
+import { spendToday } from "../view/spend-today";
 import { categoryHistory } from "../view/category-history";
 import { itemStats, txnHistory, howOften, ruleHistory, type StatPeriod } from "../view/history";
 import { ruleOccurrences } from "../engine";
@@ -1056,6 +1057,28 @@ describe("iOS golden fixtures", () => {
     ] as OneTimeTransaction[];
     const looks = ["2026-12-11", "2027-01-20"].map((today) => ({ today, transactions: JSON.parse(JSON.stringify(lookTxns)), rules: JSON.parse(JSON.stringify(lookRules)), expected: needsLook(lookRules, lookTxns, today) }));
     sync("autopilot.json", { months: autoMonths, looks });
+    // Today's number: cash is the ceiling, the budget sets the pace (on track, hot, over, tight, and no budget).
+    const st: Array<{ today: string; month: BudgetMonth; cash: number; tight: boolean }> = [];
+    for (const { today, month } of autoMonths) {
+      for (const cash of [0, 2_000, 50_000]) st.push({ today, month, cash, tight: false });
+      st.push({ today, month, cash: 9_000, tight: true });
+      // Budgets cut to 60% (a hot or over month), with a plan today inside the first category.
+      const cut: BudgetMonth = JSON.parse(JSON.stringify(month));
+      cut.everyday.categories = cut.everyday.categories.map((c, i) => ({ ...c, budgetCents: Math.round(c.budgetCents * 0.6), planned: i === 0 ? [...c.planned, { key: "p-x", label: "Dinner", cents: 4_500, date: today }] : c.planned }));
+      st.push({ today, month: cut, cash: 50_000, tight: false });
+      // Budgets raised a lot (on track).
+      const big: BudgetMonth = JSON.parse(JSON.stringify(month));
+      big.everyday.categories = big.everyday.categories.map((c) => ({ ...c, budgetCents: c.budgetCents * 3 }));
+      st.push({ today, month: big, cash: 50_000, tight: false });
+      // Budgets just above what's spent and planned (a hot month: under budget, ahead of pace).
+      const hot: BudgetMonth = JSON.parse(JSON.stringify(month));
+      hot.everyday.categories = [{ category: "Dining", budgetCents: 100_000, spentCents: Math.round(100_000 * month.pace) + 20_000, planned: [] }];
+      st.push({ today, month: hot, cash: 50_000, tight: false });
+      // No budgets, and a month that's over.
+      st.push({ today, month: { ...month, everyday: { ...month.everyday, categories: [] } }, cash: 7_000, tight: false });
+      st.push({ today, month: { ...month, mode: "past" }, cash: 7_000, tight: false });
+    }
+    sync("spend-today.json", st.map((c) => ({ ...c, expected: spendToday(c.month, c.today as ISODate, c.cash, c.tight) })));
     // Activity: this month's spending by day against a usual day (one date with no history before it).
     const acts = ["2026-12-12", "2027-02-26", "2026-09-03"].map((today) => {
       const snap = demoSnapshot(today, `${today}T15:00:00.000Z`);

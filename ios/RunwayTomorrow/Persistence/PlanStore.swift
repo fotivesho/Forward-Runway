@@ -74,10 +74,22 @@ enum PlanStore {
     /// its advice sets it, in its category; duplicates left out.
     nonisolated static func budgetPlans(_ input: EngineInput, _ book: PlanBook) -> [Budget.MonthPlan] {
         if book.events.isEmpty { return [] }
-        return limits(input, book).events.filter { $0.duplicate == nil }.map { v in
+        return budgetPlans(limits(input, book))
+    }
+
+    nonisolated static func budgetPlans(_ limits: DayLimits) -> [Budget.MonthPlan] {
+        limits.events.filter { $0.duplicate == nil }.map { v in
             Budget.MonthPlan(id: v.event.id, title: v.event.title, date: v.event.date, cents: v.advice?.capCents ?? 0,
                              category: SmartEstimate.planCategory(title: v.event.title, category: v.event.category, estimateCategory: v.estimate.category))
         }
+    }
+
+    /// Today's number (the website's spend-today.ts, as its dashboard works it out): cash is the ceiling,
+    /// this month's budget sets the pace, and you see the lower of the two.
+    nonisolated static func spendToday(_ input: EngineInput, _ limits: DayLimits, own: [String: Cents], prefs: Budget.Prefs) -> SpendToday {
+        let m = Budget.month(input, month: input.today, own: own, plans: budgetPlans(limits), prefs: prefs)
+        return SpendToday.of(m, today: input.today, cashCents: limits.plan.todayCap.capCents,
+                             cashTight: limits.leanDates.contains(input.today) || limits.plan.allowance.status == .shortfall)
     }
 
     // MARK: Actions

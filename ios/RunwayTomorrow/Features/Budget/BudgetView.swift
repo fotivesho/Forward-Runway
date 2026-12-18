@@ -52,6 +52,9 @@ struct BudgetView: View {
     private var monthKey: BudgetMonthKey { BudgetMonthKey(input: input, start: shownStart, own: own, plans: monthPlans, prefs: CloudSync.budgetPrefs()) }
     /// Your plans, as Budget counts them (worked out off the main thread when your money or plans change).
     @State private var monthPlans: [Budget.MonthPlan] = []
+    /// This month: today's number and how it's going (cash is the ceiling, the budget sets the pace).
+    @State private var spend: SpendToday?
+    @AppStorage("rt.tab") private var tab = "today"
 
     var body: some View {
         let m = computed.flatMap { $0.start == shownStart ? $0 : nil } ?? month
@@ -64,6 +67,11 @@ struct BudgetView: View {
         .clipped()
         .task(id: BudgetPlansKey(input: input, plans: plansData)) { monthPlans = await BudgetPlansKey.plans(input, PlanStore.decode(plansData)) }
         .task(id: monthKey) { computed = await monthKey.month() }
+        .task(id: monthKey) {
+            let input = input, book = PlanStore.decode(plansData), own = own, prefs = CloudSync.budgetPrefs()
+            let s = await Task.detached(priority: .userInitiated) { PlanStore.spendToday(input, PlanStore.limits(input, book), own: own, prefs: prefs) }.value
+            withAnimation(.smooth) { spend = s }
+        }
         .task {
             let n = await CloudSync.shared.smartNotes(write: ["budget"])?.budget
             withAnimation(.smooth) { smart = n }
@@ -89,13 +97,36 @@ struct BudgetView: View {
         }
     }
 
+    /// "You can spend today", as on the website: the lower of cash and budget, and opens Today.
+    private func todayRow(_ s: SpendToday) -> some View {
+        Button { tab = "today" } label: {
+            HStack {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("You can spend \(Text("today").fontWeight(.semibold))").font(.subheadline).foregroundStyle(.primary)
+                    if s.by == .budget {
+                        Text("Keeps you on budget · cash allows \(Format.dollars(s.cashCents))").font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+                Spacer()
+                Text(Format.dollars(s.cents)).font(.system(size: 18, design: .serif)).monospacedDigit().foregroundStyle(Theme.brand)
+                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Theme.brand)
+            }
+            .padding(.horizontal, 16).padding(.vertical, 12)
+            .background(Theme.brand.opacity(0.1), in: .rect(cornerRadius: 16, style: .continuous))
+        }
+        .buttonStyle(.plain)
+    }
+
     @ViewBuilder private func monthBody(_ m: BudgetMonth) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             Group {
                 if m.income.cents == 0 && m.mode != .past {
                     StartWithPay { addingPay = true }
                 } else {
-                    BudgetHero(month: m, groups: Autopilot.of(m, rules: rules.compactMap(EngineMapping.rule)).groups) { drill = .income }
+                    VStack(spacing: 10) {
+                        BudgetHero(month: m, groups: Autopilot.of(m, rules: rules.compactMap(EngineMapping.rule)).groups, verdict: m.mode == .now ? spend : nil) { drill = .income }
+                        if m.mode == .now, let spend { todayRow(spend) }
+                    }
                 }
             }
             .padding(.bottom, 10)
@@ -223,6 +254,8 @@ struct BudgetView: View {
 private struct BudgetHero: View {
     let month: BudgetMonth
     var groups: [Autopilot.Group] = []
+    /// This month: how it's going and today's number (spend-today.ts).
+    var verdict: SpendToday? = nil
     /// Opens Income.
     var openIncome: () -> Void = {}
 
@@ -245,11 +278,26 @@ private struct BudgetHero: View {
         let worst = month.everyday.categories.map { ($0.category, $0.spentCents - $0.budgetCents) }.filter { $0.1 > 50 }.max { $0.1 < $1.1 }
         let ahead = month.mode == .now && Double(month.everyday.spent) > Double(budgets) * month.pace + max(2500, Double(budgets) * 0.05)
         // One colour per meaning; the key lists them in the bar's order.
+        // This month, the headline is how it's going; what's not planned (or over your pay) moves to the small line.
+        let freeWords = free > 0 ? "\(Format.dollars(free)) not planned" : "\(Format.dollars(-free)) over your pay"
+        let freeNote: Text = verdict.map({ $0.status != .none }) == true && !balanced
+            ? Text(" · \(Text(freeWords).foregroundStyle(free > 0 ? AutoColor.yours : Self.over))")
+            : Text("")
         let billsColor = AutoColor.of("home")
         let leftColor = AutoColor.cream.opacity(0.28)
         VStack(alignment: .leading, spacing: 0) {
-            // The one answer: does your pay cover the month?
-            if balanced {
+            // The one answer. This month: how it's going. Another month: does your pay cover it?
+            if let v = verdict, v.status != .none {
+                Group {
+                    if v.status == .over {
+                        Text("\(Text(Format.dollars(-v.leftCents)).font(.system(size: 32, design: .serif))) \(Text("over budget").font(.system(size: 20, design: .serif)))")
+                    } else {
+                        Text(Self.title(v.status)).font(.system(size: 32, design: .serif))
+                    }
+                }
+                .monospacedDigit()
+                .foregroundStyle(Self.color(v.status))
+            } else if balanced {
                 Text("Every dollar has a job")
                     .font(.system(size: 28, design: .serif))
                     .foregroundStyle(AutoColor.yours)
@@ -260,7 +308,7 @@ private struct BudgetHero: View {
                     .contentTransition(.numericText())
             }
             Button(action: openIncome) {
-                Text("\(Text("Pay \(Format.dollars(income))").underline(color: AutoColor.soft.opacity(0.5))) · planned \(Format.dollars(planned))")
+                Text("\(Text("Pay \(Format.dollars(income))").underline(color: AutoColor.soft.opacity(0.5))) · planned \(Format.dollars(planned))\(freeNote)")
                     .font(.caption)
                     .foregroundStyle(AutoColor.soft)
             }
@@ -308,7 +356,7 @@ private struct BudgetHero: View {
             .padding(.top, 12)
             if month.mode != .plan && (month.mode == .now || worst != nil) {
                 Divider().overlay(Self.line).padding(.vertical, 10)
-                Text(noteText(ahead: ahead, worst: worst))
+                Text(verdict.map { $0.status != .none } == true ? verdictText(verdict!, worst: worst) : noteText(ahead: ahead, worst: worst))
                     .font(.footnote)
                     .foregroundStyle(AutoColor.soft)
             }
@@ -317,6 +365,39 @@ private struct BudgetHero: View {
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(AutoColor.ink, in: .rect(cornerRadius: 24, style: .continuous))
+    }
+
+    private static func title(_ s: SpendToday.Status) -> String {
+        switch s {
+        case .onTrack: "On track"
+        case .hot: "Running a little hot"
+        case .over: "Over budget"
+        case .tight: "Cash is tight"
+        case .none: ""
+        }
+    }
+
+    private static func color(_ s: SpendToday.Status) -> Color {
+        switch s {
+        case .onTrack, .none: AutoColor.yours
+        case .hot: Color(red: 0.961, green: 0.788, blue: 0.31)
+        case .over, .tight: over
+        }
+    }
+
+    /// The line under the bar for the month you're in: what the verdict means, and what to do (as the website).
+    private func verdictText(_ v: SpendToday, worst: (String, Cents)?) -> AttributedString {
+        var day = AttributedString("\(Format.dollars(v.perDayCents)) a day")
+        day.inlinePresentationIntent = .stronglyEmphasized
+        day.foregroundColor = AutoColor.cream
+        let cat = worst.map { AttributedString(" \($0.0) is \(Format.dollars($0.1)) over.") } ?? AttributedString()
+        switch v.status {
+        case .onTrack: return AttributedString("Spending is in line with your budget. About ") + day + AttributedString(" keeps it there.")
+        case .hot: return AttributedString("You’re \(Format.dollars(v.aheadCents)) ahead of your budget’s pace. About ") + day + AttributedString(" keeps you on budget.") + cat
+        case .over: return AttributedString("Your bills are still covered. Spending less for the rest of the month gets you closer.") + cat
+        case .tight: return AttributedString("Keep to needs until payday so every bill is paid.")
+        case .none: return AttributedString()
+        }
     }
 
     private func noteText(ahead: Bool, worst: (String, Cents)?) -> AttributedString {

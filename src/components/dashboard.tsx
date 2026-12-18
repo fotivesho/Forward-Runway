@@ -39,6 +39,8 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
   const recapWin = useMemo(() => (dayOfWeek(today) === 0 ? noticed(snapshot, today, 6).find((n) => n.tone === "good") ?? null : null), [snapshot, today]);
   const { plan } = m;
   const allowance = plan.allowance;
+  // Today's number: cash is the ceiling, this month's budget sets the pace (as on Budget).
+  const st = m.spendToday;
   const accounts = snapshot.accounts;
   const base = demo ? "/demo" : "/app";
 
@@ -70,6 +72,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
                 <Info label="Today's limit">
                   How much you can spend today on everyday things (food, coffee, rides, shopping) and still have every bill, card payment, savings transfer and plan covered until payday.
                   <span className="mt-1.5 block">We take what&apos;s left of this paycheck after all of those, and spread it over the days until you&apos;re paid again. Spend less today and tomorrow&apos;s number goes up; spend more and it goes down.</span>
+                  <span className="mt-1.5 block">If you have budgets, it also keeps you on them: what&apos;s left in this month&apos;s budgets is spread over the days left, and you see the lower of the two. Cash always comes first.</span>
                   {plan.notes.filter((n) => n !== allowance.explanation[0]).length > 0 && (
                     <span className="mt-1.5 block">{plan.notes.filter((n) => n !== allowance.explanation[0]).join(" ")}</span>
                   )}
@@ -81,6 +84,10 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
                 <StatusPill tone={m.lean ? "warn" : "good"}>{run.recentUnder} of the last {run.recentOf}</StatusPill>
               ) : m.lean ? (
                 <StatusPill tone="warn">Lean</StatusPill>
+              ) : st.status === "over" ? (
+                <StatusPill tone="warn">Over budget</StatusPill>
+              ) : st.status === "hot" ? (
+                <StatusPill tone="warn">Running hot</StatusPill>
               ) : (
                 <StatusPill tone={allowance.status === "shortfall" ? "bad" : allowance.status === "tight" ? "warn" : "good"}>
                   {allowance.status === "shortfall" ? "Shortfall" : allowance.status === "tight" ? "Tight" : "On track"}
@@ -88,7 +95,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
               )}
             </div>
             <p className={`font-num mt-3 text-7xl leading-none tracking-tight ${m.lean ? "text-warn" : "text-display"}`}>
-              <CountUpMoney cents={plan.todayCap.capCents} whole={!!m.lean} />
+              <CountUpMoney cents={st.cents} whole={!!m.lean} />
             </p>
             <p className="mt-3 text-sm text-faint">
               {m.lean ? (
@@ -96,10 +103,14 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
               ) : allowance.status === "shortfall" ? (
                 <><Money cents={allowance.shortfallCents} whole /> short on {formatShort(allowance.shortfallDate!)}</>
               ) : (
-                <>
-                  <Money cents={plan.poolCents} whole className="text-muted" /> left to {formatShort(allowance.current.end)}
-                  {daysToPayday != null && ` · payday in ${daysToPayday}d`}
-                </>
+                st.by === "budget" ? (
+                  <>keeps you on budget · cash allows <Money cents={st.cashCents} whole className="text-muted" /></>
+                ) : (
+                  <>
+                    <Money cents={plan.poolCents} whole className="text-muted" /> left to {formatShort(allowance.current.end)}
+                    {daysToPayday != null && ` · payday in ${daysToPayday}d`}
+                  </>
+                )
               )}
               {incomplete && m.coverage.status !== "none" && <span className="text-warn"> · some data out of date</span>}
             </p>
@@ -131,7 +142,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
           </div>
         </section>
 
-        <LimitLogger cents={Math.max(0, plan.todayCap.capCents + plan.todayCap.spentCents)} lean={!!m.lean} demo={demo} />
+        <LimitLogger cents={Math.max(0, st.cents + plan.todayCap.spentCents)} lean={!!m.lean} demo={demo} />
         <CardGuards snapshot={snapshot} today={today} base={base} note={guardNote && !m.lean && !allowance.shortfallDate ? guardNote : null} />
         {dayOfWeek(today) === 0 && <WeekRecap snapshot={snapshot} today={today} m={m} win={recapWin} smart={weekNote} />}
         <StaleBanks snapshot={snapshot} base={base} />
