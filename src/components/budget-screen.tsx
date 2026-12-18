@@ -194,7 +194,7 @@ export function BudgetHero({
       <section aria-label="This month" className="pt-1">
         <MonthBar label={month} nav={nav} />
         <div className="mt-6 text-center">
-          <p className="font-display text-[40px] leading-tight text-display">Start with your pay</p>
+          <p className="font-display text-[40px] leading-tight text-display">Start with your income</p>
           {setupHref && <Link href={setupHref} className="press mt-4 inline-block rounded-full bg-brand px-6 py-3 text-[15px] font-semibold text-brand-ink">Add your paycheck</Link>}
         </div>
       </section>
@@ -261,15 +261,15 @@ function PayBar({ income, auto, budgets, spent, pace, groups, mode, note, save, 
         <p className="font-display text-[30px] leading-tight" style={{ color: HERO.mint }}>Every dollar has a job</p>
       ) : (
         <p className="font-display text-[34px] leading-none" style={{ color: free > 0 ? HERO.mint : HERO.over }}>
-          <Money cents={Math.abs(free)} whole /> <span className="text-[20px]">{free > 0 ? (mode === "past" ? "left over" : "not planned yet") : "over your pay"}</span>
+          <Money cents={Math.abs(free)} whole /> <span className="text-[20px]">{free > 0 ? (mode === "past" ? "left over" : "not planned yet") : "over your income"}</span>
         </p>
       )}
       <p className={`${verdict && verdict.status !== "none" ? "mt-3" : "mt-1.5"} text-[12.5px]`} style={{ color: HERO.soft }}>
-        {incomeHref ? <Link href={incomeHref} className="press underline decoration-[#4d7a5b] underline-offset-2">Pay <Money cents={income} whole /></Link> : <>Pay <Money cents={income} whole /></>} · planned <Money cents={planned} whole />
-        {verdict && verdict.status !== "none" && !balanced && <> · <span style={{ color: free > 0 ? HERO.mint : HERO.over }}><Money cents={Math.abs(free)} whole /> {free > 0 ? "not planned" : "over your pay"}</span></>}
+        {incomeHref ? <Link href={incomeHref} className="press underline decoration-[#4d7a5b] underline-offset-2">Income <Money cents={income} whole /></Link> : <>Income <Money cents={income} whole /></>} · planned <Money cents={planned} whole />
+        {verdict && verdict.status !== "none" && !balanced && <> · <span style={{ color: free > 0 ? HERO.mint : HERO.over }}><Money cents={Math.abs(free)} whole /> {free > 0 ? "not planned" : "over your income"}</span></>}
       </p>
       <div className="relative mt-4">
-        <div role="img" aria-label={`Pay ${fmt(income)}: bills ${fmt(auto)}, spent ${fmt(spentIn)}, left to spend ${fmt(leftIn)}, ${free >= 0 ? `${fmt(free)} not planned` : `${fmt(-free)} over your pay`}`} className="flex h-[26px] gap-[2px] overflow-hidden rounded-[8px]">
+        <div role="img" aria-label={`Income ${fmt(income)}: bills ${fmt(auto)}, spent ${fmt(spentIn)}, left to spend ${fmt(leftIn)}, ${free >= 0 ? `${fmt(free)} not planned` : `${fmt(-free)} over your income`}`} className="flex h-[26px] gap-[2px] overflow-hidden rounded-[8px]">
           {auto > 0 && <span style={{ width: w(auto), background: C.bills }} />}
           {spentIn > 0 && <span style={{ width: w(spentIn), background: C.spent }} />}
           {leftIn > 0 && <span style={{ width: w(leftIn), background: C.left }} />}
@@ -282,7 +282,7 @@ function PayBar({ income, auto, budgets, spent, pace, groups, mode, note, save, 
         <PayKey c={C.bills} label="Bills" cents={auto} />
         <PayKey c={C.spent} label="Spent" cents={spentIn} />
         <PayKey c={C.left} label="Left to spend" cents={leftIn} />
-        {!balanced && (free > 0 ? <PayKey c={HERO.mint} label={mode === "past" ? "Left over" : "Not planned"} cents={free} stripes /> : <PayKey c={HERO.over} label="Over your pay" cents={-free} stripes />)}
+        {!balanced && (free > 0 ? <PayKey c={HERO.mint} label={mode === "past" ? "Left over" : "Not planned"} cents={free} stripes /> : <PayKey c={HERO.over} label="Over your income" cents={-free} stripes />)}
       </p>
       {(note || save) && (
         <div className="mt-3 flex items-center justify-between gap-3 border-t pt-3" style={{ borderColor: HERO.line }}>

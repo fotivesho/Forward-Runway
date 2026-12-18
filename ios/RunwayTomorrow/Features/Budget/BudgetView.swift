@@ -275,8 +275,8 @@ private struct BudgetHero: View {
         let worst = month.everyday.categories.map { ($0.category, $0.spentCents - $0.budgetCents) }.filter { $0.1 > 50 }.max { $0.1 < $1.1 }
         let ahead = month.mode == .now && Double(month.everyday.spent) > Double(budgets) * month.pace + max(2500, Double(budgets) * 0.05)
         // One colour per meaning; the key lists them in the bar's order.
-        // This month, the headline is how it's going; what's not planned (or over your pay) moves to the small line.
-        let freeWords = free > 0 ? "\(Format.dollars(free)) not planned" : "\(Format.dollars(-free)) over your pay"
+        // This month, the headline is how it's going; what's not planned (or over your income) moves to the small line.
+        let freeWords = free > 0 ? "\(Format.dollars(free)) not planned" : "\(Format.dollars(-free)) over your income"
         let freeNote: Text = verdict.map({ $0.status != .none }) == true && !balanced
             ? Text(" · \(Text(freeWords).foregroundStyle(free > 0 ? AutoColor.yours : Self.over))")
             : Text("")
@@ -300,13 +300,13 @@ private struct BudgetHero: View {
                     .font(.system(size: 28, design: .serif))
                     .foregroundStyle(AutoColor.yours)
             } else {
-                Text("\(Text(Format.dollars(abs(free))).font(.system(size: 34, design: .serif))) \(Text(free > 0 ? (month.mode == .past ? "left over" : "not planned yet") : "over your pay").font(.system(size: 20, design: .serif)))")
+                Text("\(Text(Format.dollars(abs(free))).font(.system(size: 34, design: .serif))) \(Text(free > 0 ? (month.mode == .past ? "left over" : "not planned yet") : "over your income").font(.system(size: 20, design: .serif)))")
                     .monospacedDigit()
                     .foregroundStyle(free > 0 ? AutoColor.yours : Self.over)
                     .contentTransition(.numericText())
             }
             Button(action: openIncome) {
-                Text("\(Text("Pay \(Format.dollars(income))").underline(color: AutoColor.soft.opacity(0.5))) · planned \(Format.dollars(planned))\(freeNote)")
+                Text("\(Text("Income \(Format.dollars(income))").underline(color: AutoColor.soft.opacity(0.5))) · planned \(Format.dollars(planned))\(freeNote)")
                     .font(.caption)
                     .foregroundStyle(AutoColor.soft)
             }
@@ -335,7 +335,7 @@ private struct BudgetHero: View {
             .frame(height: 26)
             .padding(.top, 16)
             .accessibilityElement()
-            .accessibilityLabel("Pay \(Format.dollars(income)): bills \(Format.dollars(auto)), spent \(Format.dollars(spentIn)), left to spend \(Format.dollars(leftIn)), \(free >= 0 ? "\(Format.dollars(free)) not planned" : "\(Format.dollars(-free)) over your pay")")
+            .accessibilityLabel("Income \(Format.dollars(income)): bills \(Format.dollars(auto)), spent \(Format.dollars(spentIn)), left to spend \(Format.dollars(leftIn)), \(free >= 0 ? "\(Format.dollars(free)) not planned" : "\(Format.dollars(-free)) over your income")")
             Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 6) {
                 GridRow {
                     key(billsColor, "Bills", auto)
@@ -345,7 +345,7 @@ private struct BudgetHero: View {
                     key(leftColor, "Left to spend", leftIn)
                     if !balanced {
                         if free > 0 { key(AutoColor.yours, month.mode == .past ? "Left over" : "Not planned", free, stripes: true) }
-                        else { key(Self.over, "Over your pay", -free, stripes: true) }
+                        else { key(Self.over, "Over your income", -free, stripes: true) }
                     }
                 }
             }
@@ -1053,7 +1053,7 @@ private struct StartWithPay: View {
     var body: some View {
         VStack(spacing: 14) {
             IconBadge(symbol: "banknote.fill", tint: Theme.brand, size: 52)
-            Text("Start with your pay")
+            Text("Start with your income")
                 .font(.system(size: 32, weight: .bold, design: .serif))
                 .foregroundStyle(Theme.display)
             Text("Budget works from what comes in: add your paycheck and every dollar gets a job.")
