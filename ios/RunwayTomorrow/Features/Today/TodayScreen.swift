@@ -308,7 +308,10 @@ struct TodayScreen: View {
             return "\(Format.dollars(a.shortfallCents)) short on \(date.short)"
         }
         if let lean { return "today · running lean until \(lean.until.short)" }
-        if let spend, spend.by == .budget { return "keeps you on budget · cash allows \(Format.dollars(spend.cashCents))" }
+        if let spend, spend.by == .budget {
+            let planned = spend.cents > spend.perDayCents ? " · includes \(Format.dollars(spend.cents - spend.perDayCents)) planned" : ""
+            return "keeps you on budget\(planned) · cash allows \(Format.dollars(spend.cashCents))"
+        }
         var text = "\(Format.dollars(plan.poolCents)) left to \(a.current.end.short)"
         if let next = a.periods.dropFirst().first(where: \.startsWithIncome) {
             text += " · payday in \(today.days(until: next.start))d"

@@ -104,7 +104,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
                 <><Money cents={allowance.shortfallCents} whole /> short on {formatShort(allowance.shortfallDate!)}</>
               ) : (
                 st.by === "budget" ? (
-                  <>keeps you on budget · cash allows <Money cents={st.cashCents} whole className="text-muted" /></>
+                  <>keeps you on budget{st.cents > st.perDayCents ? <> · includes <Money cents={st.cents - st.perDayCents} whole className="text-muted" /> planned</> : null} · cash allows <Money cents={st.cashCents} whole className="text-muted" /></>
                 ) : (
                   <>
                     <Money cents={plan.poolCents} whole className="text-muted" /> left to {formatShort(allowance.current.end)}

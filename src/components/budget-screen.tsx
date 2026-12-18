@@ -179,7 +179,7 @@ export function BudgetHero({
   save: number;
   everyday: number;
   mode: "now" | "past" | "plan";
-  today?: { cents: number; href: string; cashCents?: number; byBudget?: boolean };
+  today?: { cents: number; href: string; cashCents?: number; byBudget?: boolean; perDayCents?: number };
   /** The month shown (YYYY-MM-01), for "save what's left". */
   monthStart?: string;
   /** Savings accounts that can take what's left. */
@@ -213,7 +213,11 @@ export function BudgetHero({
         <Link href={today.href} className="press mt-3 flex items-center justify-between rounded-2xl bg-brand/10 px-4 py-3">
           <span className="min-w-0">
             <span className="block text-[14px] text-ink">You can spend <b className="font-semibold">today</b></span>
-            {today.byBudget && today.cashCents != null && <span className="block text-[12px] text-muted">Keeps you on budget · cash allows <Money cents={today.cashCents} whole /></span>}
+            {today.byBudget && today.cashCents != null && (
+              <span className="block text-[12px] text-muted">
+                {today.perDayCents != null && today.cents > today.perDayCents ? <><Money cents={today.perDayCents} whole /> a day + <Money cents={today.cents - today.perDayCents} whole /> planned today</> : "Keeps you on budget"} · cash allows <Money cents={today.cashCents} whole />
+              </span>
+            )}
           </span>
           <span className="flex items-center gap-1 font-num text-[18px] text-brand"><Money cents={today.cents} whole /><ChevronRight size={17} aria-hidden /></span>
         </Link>
@@ -250,9 +254,23 @@ function PayBar({ income, auto, budgets, spent, pace, groups, mode, note, save, 
     <div className="mt-4 rounded-[24px] p-4 sm:p-5" style={{ background: HERO.bg, color: HERO.cream }}>
       {/* The one answer. This month: how it's going. Another month: does your pay cover it? */}
       {verdict && verdict.status !== "none" ? (
-        <p className="font-display text-[32px] leading-none" style={{ color: VERDICT[verdict.status].color }}>
-          {verdict.status === "over" ? <><Money cents={-verdict.leftCents} whole /> <span className="text-[20px]">over budget</span></> : VERDICT[verdict.status].title}
-        </p>
+        <>
+          {/* Numbers first: what to spend a day (or how far over), then what it means. */}
+          <p className="flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-[0.1em]" style={{ color: VERDICT[verdict.status].color }}>
+            <span aria-hidden className="size-2 rounded-full" style={{ background: VERDICT[verdict.status].color }} />
+            {VERDICT[verdict.status].title}
+          </p>
+          <p className="mt-1.5 font-display text-[52px] leading-none tabular sm:text-[60px]" style={{ color: verdict.status === "over" || verdict.status === "tight" ? HERO.over : HERO.cream }}>
+            {verdict.status === "over" ? <><Money cents={-verdict.leftCents} whole /> <span className="text-[22px]">over budget</span></>
+              : verdict.status === "tight" ? <><Money cents={verdict.cents} whole /> <span className="text-[22px]">today</span></>
+              : <><Money cents={verdict.perDayCents} whole /> <span className="text-[22px]">a day</span></>}
+          </p>
+          <p className="mt-2 text-[14px]" style={{ color: HERO.mid }}>
+            {verdict.status === "over" ? <>Your bills are still covered · {verdict.daysLeft} days left</>
+              : verdict.status === "tight" ? <>Needs only until payday, so every bill is paid</>
+              : <>keeps you on budget · {verdict.daysLeft} days left{verdict.aheadCents > 2_500 && <> · <span style={{ color: VERDICT[verdict.status].color }}><Money cents={verdict.aheadCents} whole /> ahead of pace</span></>}</>}
+          </p>
+        </>
       ) : balanced ? (
         <p className="font-display text-[30px] leading-tight" style={{ color: HERO.mint }}>Every dollar has a job</p>
       ) : (
@@ -260,7 +278,7 @@ function PayBar({ income, auto, budgets, spent, pace, groups, mode, note, save, 
           <Money cents={Math.abs(free)} whole /> <span className="text-[20px]">{free > 0 ? (mode === "past" ? "left over" : "not planned yet") : "over your pay"}</span>
         </p>
       )}
-      <p className="mt-1.5 text-[12.5px]" style={{ color: HERO.soft }}>
+      <p className={`${verdict && verdict.status !== "none" ? "mt-3" : "mt-1.5"} text-[12.5px]`} style={{ color: HERO.soft }}>
         {incomeHref ? <Link href={incomeHref} className="press underline decoration-[#4d7a5b] underline-offset-2">Pay <Money cents={income} whole /></Link> : <>Pay <Money cents={income} whole /></>} · planned <Money cents={planned} whole />
         {verdict && verdict.status !== "none" && !balanced && <> · <span style={{ color: free > 0 ? HERO.mint : HERO.over }}><Money cents={Math.abs(free)} whole /> {free > 0 ? "not planned" : "over your pay"}</span></>}
       </p>
@@ -299,20 +317,9 @@ const VERDICT: Record<Exclude<SpendToday["status"], "none">, { title: string; co
 
 /** The line under the bar for the month you're in: what the verdict means, and what to do. */
 function verdictLine(v: SpendToday, worst?: { category: string; overCents: number } | null): React.ReactNode {
-  const day = <b style={{ color: HERO.cream }}><Money cents={v.perDayCents} whole /> a day</b>;
-  const cat = worst ? <> {worst.category} is <Money cents={worst.overCents} whole /> over.</> : null;
-  switch (v.status) {
-    case "on_track":
-      return <>Spending is in line with your budget. About {day} keeps it there.</>;
-    case "hot":
-      return <>You&rsquo;re <Money cents={v.aheadCents} whole /> ahead of your budget&rsquo;s pace. About {day} keeps you on budget.{cat}</>;
-    case "over":
-      return <>Your bills are still covered. Spending less for the rest of the month gets you closer.{cat}</>;
-    case "tight":
-      return <>Keep to needs until payday so every bill is paid.</>;
-    default:
-      return null;
-  }
+  // The numbers are up top; this line only names the category that's furthest over.
+  if (v.status === "tight") return null;
+  return worst ? <>{worst.category} is <b style={{ color: HERO.over }}><Money cents={worst.overCents} whole /> over</b> its budget.</> : null;
 }
 
 const PayKey = ({ c, label, cents, stripes = false }: { c: string; label: string; cents: number; stripes?: boolean }) => (

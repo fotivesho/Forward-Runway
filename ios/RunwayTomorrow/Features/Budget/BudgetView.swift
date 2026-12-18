@@ -104,7 +104,8 @@ struct BudgetView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("You can spend \(Text("today").fontWeight(.semibold))").font(.subheadline).foregroundStyle(.primary)
                     if s.by == .budget {
-                        Text("Keeps you on budget · cash allows \(Format.dollars(s.cashCents))").font(.caption).foregroundStyle(.secondary)
+                        Text("\(s.cents > s.perDayCents ? "\(Format.dollars(s.perDayCents)) a day + \(Format.dollars(s.cents - s.perDayCents)) planned today" : "Keeps you on budget") · cash allows \(Format.dollars(s.cashCents))")
+                            .font(.caption).foregroundStyle(.secondary)
                     }
                 }
                 Spacer()
@@ -288,15 +289,34 @@ private struct BudgetHero: View {
         VStack(alignment: .leading, spacing: 0) {
             // The one answer. This month: how it's going. Another month: does your pay cover it?
             if let v = verdict, v.status != .none {
+                // Numbers first: what to spend a day (or how far over), then what it means.
+                HStack(spacing: 6) {
+                    Circle().fill(Self.color(v.status)).frame(width: 8, height: 8)
+                    Text(Self.title(v.status).uppercased()).font(.caption.weight(.bold)).tracking(1)
+                }
+                .foregroundStyle(Self.color(v.status))
                 Group {
-                    if v.status == .over {
-                        Text("\(Text(Format.dollars(-v.leftCents)).font(.system(size: 32, design: .serif))) \(Text("over budget").font(.system(size: 20, design: .serif)))")
-                    } else {
-                        Text(Self.title(v.status)).font(.system(size: 32, design: .serif))
+                    switch v.status {
+                    case .over: Text("\(Text(Format.dollars(-v.leftCents)).font(.system(size: 52, design: .serif))) \(Text("over budget").font(.system(size: 22, design: .serif)))")
+                    case .tight: Text("\(Text(Format.dollars(v.cents)).font(.system(size: 52, design: .serif))) \(Text("today").font(.system(size: 22, design: .serif)))")
+                    default: Text("\(Text(Format.dollars(v.perDayCents)).font(.system(size: 52, design: .serif))) \(Text("a day").font(.system(size: 22, design: .serif)))")
                     }
                 }
                 .monospacedDigit()
-                .foregroundStyle(Self.color(v.status))
+                .foregroundStyle(v.status == .over || v.status == .tight ? Self.over : AutoColor.cream)
+                .contentTransition(.numericText())
+                .padding(.top, 6)
+                Group {
+                    switch v.status {
+                    case .over: Text("Your bills are still covered · \(v.daysLeft) days left")
+                    case .tight: Text("Needs only until payday, so every bill is paid")
+                    default:
+                        Text("keeps you on budget · \(v.daysLeft) days left\(v.aheadCents > 2_500 ? Text(" · \(Text("\(Format.dollars(v.aheadCents)) ahead of pace").foregroundStyle(Self.color(v.status)))") : Text(""))")
+                    }
+                }
+                .font(.subheadline)
+                .foregroundStyle(Self.mid)
+                .padding(.top, 6)
             } else if balanced {
                 Text("Every dollar has a job")
                     .font(.system(size: 28, design: .serif))
@@ -313,7 +333,7 @@ private struct BudgetHero: View {
                     .foregroundStyle(AutoColor.soft)
             }
             .buttonStyle(.plain)
-            .padding(.top, 6)
+            .padding(.top, verdict.map { $0.status != .none } == true ? 12 : 6)
             GeometryReader { geo in
                 let W = geo.size.width
                 ZStack(alignment: .leading) {
@@ -354,7 +374,7 @@ private struct BudgetHero: View {
             .font(.caption)
             .foregroundStyle(Self.mid)
             .padding(.top, 12)
-            if month.mode != .plan && (month.mode == .now || worst != nil) {
+            if month.mode != .plan && (month.mode == .now || worst != nil) && !(verdict.map { $0.status != .none } == true && (worst == nil || verdict?.status == .tight)) {
                 Divider().overlay(Self.line).padding(.vertical, 10)
                 Text(verdict.map { $0.status != .none } == true ? verdictText(verdict!, worst: worst) : noteText(ahead: ahead, worst: worst))
                     .font(.footnote)
@@ -387,17 +407,12 @@ private struct BudgetHero: View {
 
     /// The line under the bar for the month you're in: what the verdict means, and what to do (as the website).
     private func verdictText(_ v: SpendToday, worst: (String, Cents)?) -> AttributedString {
-        var day = AttributedString("\(Format.dollars(v.perDayCents)) a day")
-        day.inlinePresentationIntent = .stronglyEmphasized
-        day.foregroundColor = AutoColor.cream
-        let cat = worst.map { AttributedString(" \($0.0) is \(Format.dollars($0.1)) over.") } ?? AttributedString()
-        switch v.status {
-        case .onTrack: return AttributedString("Spending is in line with your budget. About ") + day + AttributedString(" keeps it there.")
-        case .hot: return AttributedString("You’re \(Format.dollars(v.aheadCents)) ahead of your budget’s pace. About ") + day + AttributedString(" keeps you on budget.") + cat
-        case .over: return AttributedString("Your bills are still covered. Spending less for the rest of the month gets you closer.") + cat
-        case .tight: return AttributedString("Keep to needs until payday so every bill is paid.")
-        case .none: return AttributedString()
-        }
+        // The numbers are up top; this line only names the category that's furthest over.
+        guard let worst, v.status != .tight else { return AttributedString() }
+        var amount = AttributedString("\(Format.dollars(worst.1)) over")
+        amount.inlinePresentationIntent = .stronglyEmphasized
+        amount.foregroundColor = Self.over
+        return AttributedString("\(worst.0) is ") + amount + AttributedString(" its budget.")
     }
 
     private func noteText(ahead: Bool, worst: (String, Cents)?) -> AttributedString {
