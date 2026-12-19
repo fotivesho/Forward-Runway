@@ -305,6 +305,13 @@ public struct AffordCheck: Codable, Sendable, Hashable {
     public var alreadyShort: LowPoint?
     /// With this purchase and your usual everyday spending: the first day checking goes below $0 (an overdraft), if any.
     public var belowZero: LowPoint? = nil
+    /// The biggest thing going out that day, so the overdraft date has a reason ("the Visa Rewards bill").
+    public var zeroCause: ZeroCause? = nil
+    public struct ZeroCause: Codable, Sendable, Hashable {
+        public var label: String
+        public var kind: String
+        public var cents: Cents
+    }
     /// When the money actually leaves cash.
     public var cash: Cash
     public var card: Card?
@@ -473,6 +480,8 @@ public enum Afford {
             AffordCheck(verdict: verdict, headline: headline, room: room, lowest: lowest, lowestUsual: lowestUsual, floorCents: floor,
                         alreadyShort: floorShortBefore > 0 ? LowPoint(date: base.lowest.date, cents: floorShortBefore) : nil,
                         belowZero: belowZero,
+                        // (Not on the day of the purchase itself: that's the reason.)
+                        zeroCause: belowZero.flatMap { $0.date != req.date ? biggestOut(usualWith, $0.date) : nil },
                         cash: cash, card: card, action: action, alternatives: alternatives, plan: plan)
         }
 
@@ -704,6 +713,15 @@ public enum Afford {
 
     /// The lowest the balance gets with usual everyday spending in it.
     /// The first day the balance (with your usual everyday spending) goes under $0, and how far.
+    /// The biggest single thing taking cash out on a day (at least $25), if any.
+    static func biggestOut(_ f: Forecast, _ date: Day) -> AffordCheck.ZeroCause? {
+        let items = f.days.first { $0.date == date }?.items ?? []
+        var big: ForecastItem?
+        for i in items where i.cashEffectCents < (big?.cashEffectCents ?? 0) { big = i }
+        guard let big, big.cashEffectCents <= -2_500 else { return nil }
+        return .init(label: big.label, kind: big.kind.rawValue, cents: -big.cashEffectCents)
+    }
+
     static func firstBelowZero(_ input: EngineInput, _ f: Forecast, _ byDay: [Day: Cents]? = nil) -> LowPoint? {
         let cash = byDay.map { m in EverydayCash.compute(input, f) { m[$0] ?? 0 } } ?? EverydayCash.compute(input, f, perDay: EverydayCash.perDay(input))
         for (i, d) in f.days.enumerated() {

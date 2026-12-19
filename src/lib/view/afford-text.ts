@@ -75,6 +75,14 @@ export function todayLine(check: AffordCheck, amountCents: number, leftTodayCent
   return `That's ${dollars((amt - left) * 100)} over today's ${dollars(left * 100)} limit, so the days ahead get a little less.`;
 }
 
+/** Why checking goes under $0 that day: ", when the $3,295 Visa Rewards bill is paid". */
+export function zeroWhen(check: AffordCheck): string {
+  const c = check.zeroCause;
+  if (!c || !check.belowZero) return "";
+  if (c.kind === "card_payment") return `, when the ${dollars(c.cents)} ${c.label.replace(/ statement payment.*$/, "")} bill is paid`;
+  return `, when ${c.label} (${dollars(c.cents)}) comes out`;
+}
+
 /** The answer in plain words: a short headline and one sentence of why, with the real numbers. */
 export function explain(check: AffordCheck, reservedCents = 0, fixLabel?: string): { title: string; why: string } {
   const r = check.room;
@@ -111,7 +119,8 @@ export function explain(check: AffordCheck, reservedCents = 0, fixLabel?: string
   // Under $0 is an overdraft: say it in those words.
   // Under $0: name the first day it happens (and how low it gets, when that's later).
   const zero = check.belowZero ?? null;
-  const zeroAt = zero && zero.date !== afterDate ? `on ${formatShort(zero.date)}, down to ${dollars(after)} on ${formatShort(afterDate)}` : `(to ${dollars(after)}) on ${formatShort(afterDate)}`;
+  const when = zeroWhen(check);
+  const zeroAt = zero && zero.date !== afterDate ? `on ${formatShort(zero.date)}${when}, down to ${dollars(after)} on ${formatShort(afterDate)}` : `(to ${dollars(after)}) on ${formatShort(afterDate)}${when}`;
   const dip = after < 0
     ? `checking would go below $0 ${zeroAt}: you could be charged an overdraft fee.`
     : `your balance would dip to ${dollars(after)} on ${formatShort(afterDate)}, under your ${dollars(floor)} minimum.`;
@@ -142,7 +151,7 @@ export function explain(check: AffordCheck, reservedCents = 0, fixLabel?: string
       : below ? `${without} ${dip}` : gap);
     // Savings fixes it, but only if it's moved first: say when checking would go under $0 without it.
     const overdraft = zero && !card && check.action.kind === "move" && !why.includes("below $0")
-      ? ` Move it first: without it, checking goes below $0 on ${formatShort(zero.date)} (to ${dollars(zero.cents)}) and you could be charged an overdraft fee.`
+      ? ` Move it first: without it, checking goes below $0 on ${formatShort(zero.date)}${zeroWhen(check)} (to ${dollars(zero.cents)}) and you could be charged an overdraft fee.`
       : "";
     return { title: verdictWord(check), why: `${fixLabel ? `${fixLabel}.` : doableTitle(check.action)} ${why}${overdraft}` };
   }

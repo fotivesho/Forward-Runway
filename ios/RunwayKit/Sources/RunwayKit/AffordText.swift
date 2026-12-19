@@ -68,6 +68,16 @@ public enum AffordText {
         }
     }
 
+    /// Why checking goes under $0 that day: ", when the $3,295 Visa Rewards bill is paid".
+    public static func zeroWhen(_ check: AffordCheck) -> String {
+        guard let c = check.zeroCause, check.belowZero != nil else { return "" }
+        if c.kind == "card_payment" {
+            let name = c.label.range(of: " statement payment").map { String(c.label[..<$0.lowerBound]) } ?? c.label
+            return ", when the \(dollars(c.cents)) \(name) bill is paid"
+        }
+        return ", when \(c.label) (\(dollars(c.cents))) comes out"
+    }
+
     /// The change it takes, as one short sentence from the main option.
     public static func doableTitle(_ a: AffordAction) -> String {
         let amt = groups(#"\$[\d,]+(?:\.\d\d)?"#, a.title)?.first
@@ -146,9 +156,10 @@ public enum AffordText {
         // Under $0 is an overdraft: say it in those words.
         // Under $0: name the first day it happens (and how low it gets, when that's later).
         let zero = check.belowZero
+        let when = zeroWhen(check)
         let zeroAt = zero.map { $0.date != afterDate } == true
-            ? "on \(zero!.date.short), down to \(dollars(after)) on \(afterDate.short)"
-            : "(to \(dollars(after))) on \(afterDate.short)"
+            ? "on \(zero!.date.short)\(when), down to \(dollars(after)) on \(afterDate.short)"
+            : "(to \(dollars(after))) on \(afterDate.short)\(when)"
         let dip = after < 0
             ? "checking would go below $0 \(zeroAt): you could be charged an overdraft fee."
             : "your balance would dip to \(dollars(after)) on \(afterDate.short), under your \(dollars(floor)) minimum."
@@ -186,7 +197,7 @@ public enum AffordText {
             }
             // Savings fixes it, but only if it's moved first: say when checking would go under $0 without it.
             let overdraft = zero.map { z in card == nil && check.action.kind == .move && !why.contains("below $0")
-                ? " Move it first: without it, checking goes below $0 on \(z.date.short) (to \(dollars(z.cents))) and you could be charged an overdraft fee."
+                ? " Move it first: without it, checking goes below $0 on \(z.date.short)\(zeroWhen(check)) (to \(dollars(z.cents))) and you could be charged an overdraft fee."
                 : "" } ?? ""
             return Said(title: word(check), why: "\(fixLabel.map { "\($0)." } ?? doableTitle(check.action)) \(why)\(overdraft)")
         }

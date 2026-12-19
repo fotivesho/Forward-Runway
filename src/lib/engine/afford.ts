@@ -66,6 +66,8 @@ export interface AffordCheck {
   alreadyShort?: { cents: Cents; date: ISODate } | null;
   /** With this purchase and your usual everyday spending: the first day checking goes below $0 (an overdraft), if any. */
   belowZero?: { cents: Cents; date: ISODate } | null;
+  /** The biggest thing going out that day, so the overdraft date has a reason ("the Visa Rewards bill"). */
+  zeroCause?: { label: string; kind: string; cents: Cents } | null;
   /** When the money actually leaves your cash. */
   cash: { date: ISODate; viaCard: string | null; statementCloses: ISODate | null; beyondHorizon: boolean };
   /** Paying by card: the statement it lands on, usual vs. with this purchase (incl. typical card spending). */
@@ -232,6 +234,7 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
   const usualAfterIn = own ? { ...input, plans: [...usualIn.plans!, { ...own, date: req.date, cents: req.amountCents, paymentAccountId: req.paymentAccountId ?? null }] } : input;
   const usualWith = own ? base : withPurchase;
   const lowestUsual = { before: usualLow(usualIn, base, ctx.usualByDay), after: usualLow(usualAfterIn, usualWith, ctx.usualByDay) };
+  const belowZero = lowestUsual.after.cents < 0 ? firstBelowZero(usualAfterIn, usualWith, ctx.usualByDay) : null;
 
   const result = (verdict: AffordVerdict, headline: string, action: AffordAction, alternatives: AffordAction[]): AffordCheck => ({
     verdict,
@@ -246,7 +249,9 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
     alternatives,
     plan,
     alreadyShort: floorShortBefore > 0 ? { cents: floorShortBefore, date: base.lowest.date } : null,
-    belowZero: lowestUsual.after.cents < 0 ? firstBelowZero(usualAfterIn, usualWith, ctx.usualByDay) : null,
+    belowZero,
+    // (Not on the day of the purchase itself: that's the reason.)
+    zeroCause: belowZero && belowZero.date !== req.date ? biggestOut(usualWith, belowZero.date) : null,
   });
 
   // Already budgeted in full.
@@ -490,6 +495,13 @@ function usualLow(input: EngineInput, f: Forecast, byDay?: Record<ISODate, Cents
 }
 
 /** The first day the balance (with your usual everyday spending) goes under $0, and how far. */
+/** The biggest single thing taking cash out on a day (at least $25), if any. */
+function biggestOut(f: Forecast, date: ISODate): { label: string; kind: string; cents: Cents } | null {
+  const items = f.days.find((d) => d.date === date)?.items ?? [];
+  const big = items.reduce<Forecast["days"][number]["items"][number] | null>((m, i) => (i.cashEffectCents < (m?.cashEffectCents ?? 0) ? i : m), null);
+  return big && big.cashEffectCents <= -2_500 ? { label: big.label, kind: big.kind, cents: -big.cashEffectCents } : null;
+}
+
 function firstBelowZero(input: EngineInput, f: Forecast, byDay?: Record<ISODate, Cents>): { cents: Cents; date: ISODate } | null {
   const b = byDay ? null : spendingBaseline(input);
   const cash = everydayCash(input, f, (d) => (byDay ? (byDay[d] ?? 0) : b!.reliable ? b!.byWeekday[dayOfWeek(d)]! : b!.avgDailyCents));

@@ -5850,7 +5850,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -5938,7 +5939,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -6076,7 +6078,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -6199,7 +6202,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -6287,7 +6291,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -6425,7 +6430,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -6531,7 +6537,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -6619,7 +6626,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -6757,7 +6765,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -6939,7 +6948,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkDebit": {
      "verdict": "yes_with_plan",
@@ -7069,7 +7079,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkCredit": {
      "verdict": "yes_with_plan",
@@ -7221,7 +7232,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -7327,7 +7339,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -7415,7 +7428,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -7553,7 +7567,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -7659,7 +7674,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -7747,7 +7763,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -7852,7 +7869,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -7958,7 +7976,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -8046,7 +8065,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -8151,7 +8171,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    }
@@ -14415,7 +14436,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -14503,7 +14525,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -14641,7 +14664,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -14747,7 +14771,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -14835,7 +14860,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -14973,7 +14999,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -15130,7 +15157,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -15218,7 +15246,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -15356,7 +15385,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -15517,7 +15547,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -15605,7 +15636,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -15743,7 +15775,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -15849,7 +15882,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -15937,7 +15971,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -16075,7 +16110,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -16181,7 +16217,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -16269,7 +16306,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkCredit": {
      "verdict": "yes_with_plan",
@@ -16425,7 +16463,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -16565,7 +16604,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -16653,7 +16693,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -16791,7 +16832,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -16939,7 +16981,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkDebit": {
      "verdict": "yes_with_plan",
@@ -17069,7 +17112,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkCredit": {
      "verdict": "yes_with_plan",
@@ -17212,7 +17256,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -17318,7 +17363,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -17406,7 +17452,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -17544,7 +17591,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -17650,7 +17698,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -17738,7 +17787,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -17876,7 +17926,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -17982,7 +18033,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -18070,7 +18122,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -18175,7 +18228,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -18281,7 +18335,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -18369,7 +18424,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -18474,7 +18530,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -24779,6 +24836,11 @@
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 63498
      }
     },
     "checkDebit": {
@@ -24897,6 +24959,11 @@
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 63498
      }
     },
     "checkCredit": {
@@ -25065,6 +25132,11 @@
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 63498
      }
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
@@ -25201,6 +25273,11 @@
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 63498
      }
     },
     "checkDebit": {
@@ -25319,6 +25396,11 @@
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 63498
      }
     },
     "checkCredit": {
@@ -25487,6 +25569,11 @@
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 63498
      }
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
@@ -25702,6 +25789,11 @@
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 63498
      }
     },
     "checkDebit": {
@@ -25830,6 +25922,11 @@
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 63498
      }
     },
     "checkCredit": {
@@ -26026,6 +26123,11 @@
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 63498
      }
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
@@ -26217,6 +26319,11 @@
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 63498
      }
     },
     "checkDebit": {
@@ -26335,6 +26442,11 @@
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 63498
      }
     },
     "checkCredit": {
@@ -26503,6 +26615,11 @@
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 63498
      }
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
@@ -26639,6 +26756,11 @@
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 63498
      }
     },
     "checkDebit": {
@@ -26757,6 +26879,11 @@
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 63498
      }
     },
     "checkCredit": {
@@ -26925,6 +27052,11 @@
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 63498
      }
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
@@ -27061,6 +27193,11 @@
      "belowZero": {
       "cents": -124289,
       "date": "2027-02-16"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 63498
      }
     },
     "checkDebit": {
@@ -27179,6 +27316,11 @@
      "belowZero": {
       "cents": -124289,
       "date": "2027-02-16"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 63498
      }
     },
     "checkCredit": {
@@ -27371,6 +27513,11 @@
      "belowZero": {
       "cents": -124289,
       "date": "2027-02-16"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 63498
      }
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
@@ -27541,6 +27688,11 @@
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 63498
      }
     },
     "checkDebit": {
@@ -27659,6 +27811,11 @@
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 63498
      }
     },
     "checkCredit": {
@@ -27827,6 +27984,11 @@
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 63498
      }
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
@@ -27992,6 +28154,11 @@
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 63498
      }
     },
     "checkDebit": {
@@ -28139,6 +28306,11 @@
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 63498
      }
     },
     "checkCredit": {
@@ -28303,6 +28475,11 @@
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 63498
      }
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
@@ -28439,6 +28616,11 @@
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 63498
      }
     },
     "checkDebit": {
@@ -28557,6 +28739,11 @@
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 63498
      }
     },
     "checkCredit": {
@@ -28725,6 +28912,11 @@
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 63498
      }
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
@@ -28861,6 +29053,11 @@
      "belowZero": {
       "cents": -103289,
       "date": "2027-02-16"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 63498
      }
     },
     "checkDebit": {
@@ -28979,6 +29176,11 @@
      "belowZero": {
       "cents": -103289,
       "date": "2027-02-16"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 63498
      }
     },
     "checkCredit": {
@@ -29156,6 +29358,11 @@
      "belowZero": {
       "cents": -103289,
       "date": "2027-02-16"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 72498
      }
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
@@ -29292,6 +29499,11 @@
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 63498
      }
     },
     "checkDebit": {
@@ -29410,6 +29622,11 @@
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 63498
      }
     },
     "checkCredit": {
@@ -29545,6 +29762,11 @@
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 63498
      }
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
@@ -29681,6 +29903,11 @@
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 63498
      }
     },
     "checkDebit": {
@@ -29799,6 +30026,11 @@
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 63498
      }
     },
     "checkCredit": {
@@ -29934,6 +30166,11 @@
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 63498
      }
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
@@ -36198,7 +36435,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -36286,7 +36524,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -36424,7 +36663,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -36530,7 +36770,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -36618,7 +36859,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -36756,7 +36998,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -36913,7 +37156,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -37001,7 +37245,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -37139,7 +37384,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -37300,7 +37546,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -37388,7 +37635,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -37526,7 +37774,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -37632,7 +37881,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -37720,7 +37970,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -37858,7 +38109,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -37964,7 +38216,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -38052,7 +38305,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkCredit": {
      "verdict": "yes_with_plan",
@@ -38208,7 +38462,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -38348,7 +38603,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -38436,7 +38692,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -38574,7 +38831,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -38722,7 +38980,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkDebit": {
      "verdict": "yes_with_plan",
@@ -38852,7 +39111,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkCredit": {
      "verdict": "yes_with_plan",
@@ -38995,7 +39255,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -39101,7 +39362,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -39189,7 +39451,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -39327,7 +39590,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -39433,7 +39697,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -39521,7 +39786,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -39659,7 +39925,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -39765,7 +40032,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -39853,7 +40121,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -39958,7 +40227,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -40064,7 +40334,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -40152,7 +40423,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -40257,7 +40529,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },

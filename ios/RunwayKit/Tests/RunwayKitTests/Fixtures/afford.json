@@ -23287,7 +23287,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -23438,7 +23439,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -23542,7 +23544,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -23693,7 +23696,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -23797,7 +23801,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -23948,7 +23953,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -24097,7 +24103,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     {
@@ -24231,7 +24238,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -24364,7 +24372,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     null,
     {
@@ -24496,7 +24505,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -24584,7 +24594,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -24733,7 +24744,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -24880,7 +24892,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     {
@@ -25012,7 +25025,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -25143,7 +25157,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     null,
     {
@@ -25232,7 +25247,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -25320,7 +25336,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -25469,7 +25486,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -25573,7 +25591,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -25724,7 +25743,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -25870,7 +25890,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     {
@@ -26001,7 +26022,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -26131,7 +26153,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     null,
     {
@@ -26220,7 +26243,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -26369,7 +26393,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -26523,7 +26548,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     {
@@ -26662,7 +26688,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -26800,7 +26827,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     null,
     {
@@ -26913,7 +26941,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -27001,7 +27030,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -27150,7 +27180,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -27278,7 +27309,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     {
@@ -27391,7 +27423,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     null,
     {
@@ -27480,7 +27513,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -27629,7 +27663,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -27779,7 +27814,8 @@
     "belowZero": {
      "cents": -121003,
      "date": "2026-12-04"
-    }
+    },
+    "zeroCause": null
    },
    "previews": [
     {
@@ -27914,7 +27950,8 @@
      "belowZero": {
       "cents": -121003,
       "date": "2026-12-04"
-     }
+     },
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -28002,7 +28039,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -28190,6 +28228,11 @@
     "belowZero": {
      "cents": -63667,
      "date": "2027-01-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 478500
     }
    },
    "previews": [
@@ -28364,6 +28407,11 @@
      "belowZero": {
       "cents": -63667,
       "date": "2027-01-15"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 478500
      }
     },
     {
@@ -28537,6 +28585,11 @@
      "belowZero": {
       "cents": -63667,
       "date": "2027-01-15"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 478500
      }
     },
     {
@@ -28671,12 +28724,13 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,637 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 15, down to −$667 on Jan 17: you could be charged an overdraft fee."
+    "why": "Needs $1,637 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 15, when the $4,785 Visa Rewards bill is paid, down to −$667 on Jan 17: you could be charged an overdraft fee."
    },
    "todayLine": null
   },
@@ -28819,7 +28873,8 @@
     "belowZero": {
      "cents": -35648,
      "date": "2026-12-15"
-    }
+    },
+    "zeroCause": null
    },
    "previews": [
     {
@@ -28954,7 +29009,8 @@
      "belowZero": {
       "cents": -35648,
       "date": "2026-12-15"
-     }
+     },
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -29042,7 +29098,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -29230,6 +29287,11 @@
     "belowZero": {
      "cents": -63667,
      "date": "2027-01-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 478500
     }
    },
    "previews": [
@@ -29404,6 +29466,11 @@
      "belowZero": {
       "cents": -63667,
       "date": "2027-01-15"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 478500
      }
     },
     {
@@ -29577,6 +29644,11 @@
      "belowZero": {
       "cents": -63667,
       "date": "2027-01-15"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 478500
      }
     },
     {
@@ -29711,12 +29783,13 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,637 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 15, down to −$667 on Jan 17: you could be charged an overdraft fee."
+    "why": "Needs $1,637 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 15, when the $4,785 Visa Rewards bill is paid, down to −$667 on Jan 17: you could be charged an overdraft fee."
    },
    "todayLine": null
   },
@@ -29859,7 +29932,8 @@
     "belowZero": {
      "cents": -24173,
      "date": "2027-01-02"
-    }
+    },
+    "zeroCause": null
    },
    "previews": [
     {
@@ -29994,7 +30068,8 @@
      "belowZero": {
       "cents": -24173,
       "date": "2027-01-02"
-     }
+     },
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -30082,7 +30157,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -30252,6 +30328,11 @@
     "belowZero": {
      "cents": -21976,
      "date": "2027-02-28"
+    },
+    "zeroCause": {
+     "label": "Wedding savings",
+     "kind": "savings_transfer",
+     "cents": 30000
     }
    },
    "previews": [
@@ -30408,6 +30489,11 @@
      "belowZero": {
       "cents": -21976,
       "date": "2027-02-28"
+     },
+     "zeroCause": {
+      "label": "Wedding savings",
+      "kind": "savings_transfer",
+      "cents": 30000
      }
     },
     {
@@ -30542,12 +30628,13 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,189 from Emergency fund. If you don't move savings, checking would go below $0 (to −$220) on Feb 28: you could be charged an overdraft fee."
+    "why": "Needs $1,189 from Emergency fund. If you don't move savings, checking would go below $0 (to −$220) on Feb 28, when Wedding savings ($300) comes out: you could be charged an overdraft fee."
    },
    "todayLine": null
   },
@@ -30680,7 +30767,8 @@
     "belowZero": {
      "cents": -1221003,
      "date": "2026-12-04"
-    }
+    },
+    "zeroCause": null
    },
    "previews": [
     null,
@@ -30770,7 +30858,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -30955,6 +31044,11 @@
     "belowZero": {
      "cents": -1163667,
      "date": "2027-01-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 1578500
     }
    },
    "previews": [
@@ -31091,12 +31185,13 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
     "title": "Not yet",
-    "why": "Without a change, checking would go below $0 on Jan 15, down to −$11,667 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
+    "why": "Without a change, checking would go below $0 on Jan 15, when the $15,785 Visa Rewards bill is paid, down to −$11,667 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
    },
    "todayLine": null
   },
@@ -31229,7 +31324,8 @@
     "belowZero": {
      "cents": -1135648,
      "date": "2026-12-15"
-    }
+    },
+    "zeroCause": null
    },
    "previews": [
     null,
@@ -31319,7 +31415,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -31504,6 +31601,11 @@
     "belowZero": {
      "cents": -1163667,
      "date": "2027-01-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 1578500
     }
    },
    "previews": [
@@ -31640,12 +31742,13 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
     "title": "Not yet",
-    "why": "Without a change, checking would go below $0 on Jan 15, down to −$11,667 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
+    "why": "Without a change, checking would go below $0 on Jan 15, when the $15,785 Visa Rewards bill is paid, down to −$11,667 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
    },
    "todayLine": null
   },
@@ -31778,7 +31881,8 @@
     "belowZero": {
      "cents": -1124173,
      "date": "2027-01-02"
-    }
+    },
+    "zeroCause": null
    },
    "previews": [
     null,
@@ -31868,7 +31972,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -32053,6 +32158,11 @@
     "belowZero": {
      "cents": -1058433,
      "date": "2027-02-16"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 1553498
     }
    },
    "previews": [
@@ -32189,12 +32299,13 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
     "title": "Not yet",
-    "why": "Without a change, checking would go below $0 on Feb 16, down to −$11,220 on Feb 28: you could be charged an overdraft fee. Savings can't cover it yet."
+    "why": "Without a change, checking would go below $0 on Feb 16, when the $15,535 Visa Rewards bill is paid, down to −$11,220 on Feb 28: you could be charged an overdraft fee. Savings can't cover it yet."
    },
    "todayLine": null
   },
@@ -32292,7 +32403,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -32429,7 +32541,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     {
@@ -32550,7 +32663,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     null,
     {
@@ -32639,7 +32753,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -32727,7 +32842,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -32851,7 +32967,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     {
@@ -32961,7 +33078,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -33051,7 +33169,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -33153,7 +33272,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -33304,7 +33424,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -33408,7 +33529,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -33559,7 +33681,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -33663,7 +33786,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -33814,7 +33938,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -33950,7 +34075,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     {
@@ -34071,7 +34197,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     null,
     {
@@ -34160,7 +34287,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -34248,7 +34376,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -34397,7 +34526,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -34501,7 +34631,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -34652,7 +34783,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -34756,7 +34888,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -34907,7 +35040,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -35043,7 +35177,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     {
@@ -35164,7 +35299,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     null,
     {
@@ -35285,7 +35421,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -35373,7 +35510,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -35522,7 +35660,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -35658,7 +35797,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     {
@@ -35779,7 +35919,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     null,
     {
@@ -35900,7 +36041,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -35988,7 +36130,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -36137,7 +36280,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -36273,7 +36417,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     {
@@ -36394,7 +36539,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     null,
     {
@@ -36515,7 +36661,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -36603,7 +36750,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -36752,7 +36900,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -36902,7 +37051,8 @@
     "belowZero": {
      "cents": -121003,
      "date": "2026-12-04"
-    }
+    },
+    "zeroCause": null
    },
    "previews": [
     {
@@ -37037,7 +37187,8 @@
      "belowZero": {
       "cents": -121003,
       "date": "2026-12-04"
-     }
+     },
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -37125,7 +37276,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -37295,6 +37447,11 @@
     "belowZero": {
      "cents": -16757,
      "date": "2027-01-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 478500
     }
    },
    "previews": [
@@ -37451,6 +37608,11 @@
      "belowZero": {
       "cents": -16757,
       "date": "2027-01-15"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 478500
      }
     },
     {
@@ -37585,12 +37747,13 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $699 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 15, down to −$198 on Jan 17: you could be charged an overdraft fee."
+    "why": "Needs $699 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 15, when the $4,785 Visa Rewards bill is paid, down to −$198 on Jan 17: you could be charged an overdraft fee."
    },
    "todayLine": null
   },
@@ -37733,7 +37896,8 @@
     "belowZero": {
      "cents": -35648,
      "date": "2026-12-15"
-    }
+    },
+    "zeroCause": null
    },
    "previews": [
     {
@@ -37868,7 +38032,8 @@
      "belowZero": {
       "cents": -35648,
       "date": "2026-12-15"
-     }
+     },
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -37956,7 +38121,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -38126,6 +38292,11 @@
     "belowZero": {
      "cents": -16757,
      "date": "2027-01-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 478500
     }
    },
    "previews": [
@@ -38282,6 +38453,11 @@
      "belowZero": {
       "cents": -16757,
       "date": "2027-01-15"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 478500
      }
     },
     {
@@ -38416,12 +38592,13 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $699 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 15, down to −$198 on Jan 17: you could be charged an overdraft fee."
+    "why": "Needs $699 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 15, when the $4,785 Visa Rewards bill is paid, down to −$198 on Jan 17: you could be charged an overdraft fee."
    },
    "todayLine": null
   },
@@ -38564,7 +38741,8 @@
     "belowZero": {
      "cents": -24173,
      "date": "2027-01-02"
-    }
+    },
+    "zeroCause": null
    },
    "previews": [
     {
@@ -38699,7 +38877,8 @@
      "belowZero": {
       "cents": -24173,
       "date": "2027-01-02"
-     }
+     },
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -38787,7 +38966,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -38936,7 +39116,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -39076,7 +39257,8 @@
     "belowZero": {
      "cents": -1221003,
      "date": "2026-12-04"
-    }
+    },
+    "zeroCause": null
    },
    "previews": [
     null,
@@ -39166,7 +39348,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -39351,6 +39534,11 @@
     "belowZero": {
      "cents": -1116757,
      "date": "2027-01-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 1578500
     }
    },
    "previews": [
@@ -39487,12 +39675,13 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
     "title": "Not yet",
-    "why": "Without a change, checking would go below $0 on Jan 15, down to −$11,198 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
+    "why": "Without a change, checking would go below $0 on Jan 15, when the $15,785 Visa Rewards bill is paid, down to −$11,198 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
    },
    "todayLine": null
   },
@@ -39625,7 +39814,8 @@
     "belowZero": {
      "cents": -1135648,
      "date": "2026-12-15"
-    }
+    },
+    "zeroCause": null
    },
    "previews": [
     null,
@@ -39715,7 +39905,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -39900,6 +40091,11 @@
     "belowZero": {
      "cents": -1116757,
      "date": "2027-01-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 1578500
     }
    },
    "previews": [
@@ -40036,12 +40232,13 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
     "title": "Not yet",
-    "why": "Without a change, checking would go below $0 on Jan 15, down to −$11,198 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
+    "why": "Without a change, checking would go below $0 on Jan 15, when the $15,785 Visa Rewards bill is paid, down to −$11,198 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
    },
    "todayLine": null
   },
@@ -40174,7 +40371,8 @@
     "belowZero": {
      "cents": -1124173,
      "date": "2027-01-02"
-    }
+    },
+    "zeroCause": null
    },
    "previews": [
     null,
@@ -40264,7 +40462,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -40449,6 +40648,11 @@
     "belowZero": {
      "cents": -878433,
      "date": "2027-02-16"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 1553498
     }
    },
    "previews": [
@@ -40585,12 +40789,13 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
     "title": "Not yet",
-    "why": "Without a change, checking would go below $0 on Feb 16, down to −$9,420 on Feb 28: you could be charged an overdraft fee. Savings can't cover it yet."
+    "why": "Without a change, checking would go below $0 on Feb 16, when the $15,535 Visa Rewards bill is paid, down to −$9,420 on Feb 28: you could be charged an overdraft fee. Savings can't cover it yet."
    },
    "todayLine": null
   },
@@ -40688,7 +40893,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -40793,7 +40999,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -40919,7 +41126,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     {
@@ -41029,7 +41237,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -41119,7 +41328,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -41256,7 +41466,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     {
@@ -41380,7 +41591,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -41503,7 +41715,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     null,
     {
@@ -41592,7 +41805,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -41769,7 +41983,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     {
@@ -41932,7 +42147,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -42094,7 +42310,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -42196,7 +42413,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -42375,7 +42593,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     {
@@ -42538,7 +42757,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -42700,7 +42920,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -42802,7 +43023,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -42962,7 +43184,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     {
@@ -43106,7 +43329,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -43245,7 +43469,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     {
@@ -43371,7 +43596,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -43496,7 +43722,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     null,
     {
@@ -43628,7 +43855,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -43805,7 +44033,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     {
@@ -43968,7 +44197,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -44130,7 +44360,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -44275,7 +44506,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     {
@@ -44407,7 +44639,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -44538,7 +44771,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     null,
     {
@@ -44627,7 +44861,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -44715,7 +44950,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -44892,7 +45128,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     {
@@ -45055,7 +45292,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -45217,7 +45455,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -45319,7 +45558,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -45479,7 +45719,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     {
@@ -45623,7 +45864,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -45762,6 +46004,11 @@
     "belowZero": {
      "cents": -45461,
      "date": "2027-01-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 78500
     }
    },
    "previews": [
@@ -45888,6 +46135,11 @@
      "belowZero": {
       "cents": -45461,
       "date": "2027-01-15"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 78500
      }
     },
     {
@@ -46013,13 +46265,18 @@
      "belowZero": {
       "cents": -45461,
       "date": "2027-01-15"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 78500
      }
     },
     null
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,207 from Emergency fund. That's $1,076 past your $124 spare cash for Dec 3–6, plus $131 to keep for everyday things (you usually spend about $261 until Dec 6). Move it first: without it, checking goes below $0 on Jan 15 (to −$455) and you could be charged an overdraft fee."
+    "why": "Needs $1,207 from Emergency fund. That's $1,076 past your $124 spare cash for Dec 3–6, plus $131 to keep for everyday things (you usually spend about $261 until Dec 6). Move it first: without it, checking goes below $0 on Jan 15, when the $785 Visa Rewards bill is paid (to −$455) and you could be charged an overdraft fee."
    },
    "todayLine": null
   },
@@ -46194,6 +46451,11 @@
     "belowZero": {
      "cents": -45461,
      "date": "2027-01-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 198500
     }
    },
    "previews": [
@@ -46360,6 +46622,11 @@
      "belowZero": {
       "cents": -45461,
       "date": "2027-01-15"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 198500
      }
     },
     {
@@ -46525,12 +46792,17 @@
      "belowZero": {
       "cents": -45461,
       "date": "2027-01-15"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 198500
      }
     }
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $2,912 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 15, down to −$572 on Jan 17: you could be charged an overdraft fee."
+    "why": "Needs $2,912 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 15, when the $1,985 Visa Rewards bill is paid, down to −$572 on Jan 17: you could be charged an overdraft fee."
    },
    "todayLine": null
   },
@@ -46680,6 +46952,11 @@
     "belowZero": {
      "cents": -45461,
      "date": "2027-01-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 78500
     }
    },
    "previews": [
@@ -46822,6 +47099,11 @@
      "belowZero": {
       "cents": -45461,
       "date": "2027-01-15"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 78500
      }
     },
     {
@@ -46963,6 +47245,11 @@
      "belowZero": {
       "cents": -45461,
       "date": "2027-01-15"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 78500
      }
     },
     null,
@@ -47079,6 +47366,11 @@
      "belowZero": {
       "cents": -45461,
       "date": "2027-01-15"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 78500
      }
     },
     {
@@ -47167,12 +47459,13 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $945 from Emergency fund. That's $522 past your $678 spare cash for Dec 7–20, plus $423 to keep for everyday things (you usually spend about $848 until Dec 20). Move it first: without it, checking goes below $0 on Jan 15 (to −$455) and you could be charged an overdraft fee."
+    "why": "Needs $945 from Emergency fund. That's $522 past your $678 spare cash for Dec 7–20, plus $423 to keep for everyday things (you usually spend about $848 until Dec 20). Move it first: without it, checking goes below $0 on Jan 15, when the $785 Visa Rewards bill is paid (to −$455) and you could be charged an overdraft fee."
    },
    "todayLine": null
   },
@@ -47347,6 +47640,11 @@
     "belowZero": {
      "cents": -45461,
      "date": "2027-01-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 198500
     }
    },
    "previews": [
@@ -47513,6 +47811,11 @@
      "belowZero": {
       "cents": -45461,
       "date": "2027-01-15"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 198500
      }
     },
     {
@@ -47678,12 +47981,17 @@
      "belowZero": {
       "cents": -45461,
       "date": "2027-01-15"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 198500
      }
     }
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $2,912 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 15, down to −$572 on Jan 17: you could be charged an overdraft fee."
+    "why": "Needs $2,912 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 15, when the $1,985 Visa Rewards bill is paid, down to −$572 on Jan 17: you could be charged an overdraft fee."
    },
    "todayLine": null
   },
@@ -47807,6 +48115,11 @@
     "belowZero": {
      "cents": -45461,
      "date": "2027-01-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 78500
     }
    },
    "previews": [
@@ -47923,6 +48236,11 @@
      "belowZero": {
       "cents": -45461,
       "date": "2027-01-15"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 78500
      }
     },
     null,
@@ -48015,12 +48333,17 @@
      "belowZero": {
       "cents": -20961,
       "date": "2027-01-15"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 78500
      }
     }
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $245 from Emergency fund. It would leave $179 for everyday things; this keeps $424 (you usually spend about $848 until Jan 3). Move it first: without it, checking goes below $0 on Jan 15 (to −$455) and you could be charged an overdraft fee."
+    "why": "Needs $245 from Emergency fund. It would leave $179 for everyday things; this keeps $424 (you usually spend about $848 until Jan 3). Move it first: without it, checking goes below $0 on Jan 15, when the $785 Visa Rewards bill is paid (to −$455) and you could be charged an overdraft fee."
    },
    "todayLine": null
   },
@@ -48173,7 +48496,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     {
@@ -48317,7 +48641,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -48456,7 +48781,8 @@
     "belowZero": {
      "cents": -131651,
      "date": "2026-12-04"
-    }
+    },
+    "zeroCause": null
    },
    "previews": [
     {
@@ -48582,7 +48908,8 @@
      "belowZero": {
       "cents": -131651,
       "date": "2026-12-04"
-     }
+     },
+     "zeroCause": null
     }
    ],
    "said": {
@@ -48734,6 +49061,11 @@
     "belowZero": {
      "cents": -325461,
      "date": "2027-01-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 478500
     }
    },
    "previews": [
@@ -48741,7 +49073,7 @@
    ],
    "said": {
     "title": "Not yet",
-    "why": "Without a change, checking would go below $0 on Jan 15, down to −$3,372 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
+    "why": "Without a change, checking would go below $0 on Jan 15, when the $4,785 Visa Rewards bill is paid, down to −$3,372 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
    },
    "todayLine": null
   },
@@ -48884,7 +49216,8 @@
     "belowZero": {
      "cents": -97520,
      "date": "2026-12-15"
-    }
+    },
+    "zeroCause": null
    },
    "previews": [
     {
@@ -49019,7 +49352,8 @@
      "belowZero": {
       "cents": -97520,
       "date": "2026-12-15"
-     }
+     },
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -49107,7 +49441,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -49259,6 +49594,11 @@
     "belowZero": {
      "cents": -325461,
      "date": "2027-01-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 478500
     }
    },
    "previews": [
@@ -49266,7 +49606,7 @@
    ],
    "said": {
     "title": "Not yet",
-    "why": "Without a change, checking would go below $0 on Jan 15, down to −$3,372 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
+    "why": "Without a change, checking would go below $0 on Jan 15, when the $4,785 Visa Rewards bill is paid, down to −$3,372 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
    },
    "todayLine": null
   },
@@ -49409,7 +49749,8 @@
     "belowZero": {
      "cents": -169810,
      "date": "2027-01-02"
-    }
+    },
+    "zeroCause": null
    },
    "previews": [
     {
@@ -49544,7 +49885,8 @@
      "belowZero": {
       "cents": -169810,
       "date": "2027-01-02"
-     }
+     },
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -49635,6 +49977,11 @@
      "belowZero": {
       "cents": -20961,
       "date": "2027-01-15"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 78500
      }
     }
    ],
@@ -49787,6 +50134,11 @@
     "belowZero": {
      "cents": -90983,
      "date": "2027-02-16"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 453498
     }
    },
    "previews": [
@@ -49794,7 +50146,7 @@
    ],
    "said": {
     "title": "Not yet",
-    "why": "Without a change, checking would go below $0 on Feb 16, down to −$2,100 on Feb 28: you could be charged an overdraft fee. Savings can't cover it yet."
+    "why": "Without a change, checking would go below $0 on Feb 16, when the $4,535 Visa Rewards bill is paid, down to −$2,100 on Feb 28: you could be charged an overdraft fee. Savings can't cover it yet."
    },
    "todayLine": null
   },
@@ -49918,7 +50270,8 @@
     "belowZero": {
      "cents": -1231651,
      "date": "2026-12-04"
-    }
+    },
+    "zeroCause": null
    },
    "previews": [
     null
@@ -50096,6 +50449,11 @@
     "belowZero": {
      "cents": -1425461,
      "date": "2027-01-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 1578500
     }
    },
    "previews": [
@@ -50103,7 +50461,7 @@
    ],
    "said": {
     "title": "Not yet",
-    "why": "Without a change, checking would go below $0 on Jan 15, down to −$14,372 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
+    "why": "Without a change, checking would go below $0 on Jan 15, when the $15,785 Visa Rewards bill is paid, down to −$14,372 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
    },
    "todayLine": null
   },
@@ -50236,7 +50594,8 @@
     "belowZero": {
      "cents": -1197520,
      "date": "2026-12-15"
-    }
+    },
+    "zeroCause": null
    },
    "previews": [
     null,
@@ -50326,7 +50685,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -50502,6 +50862,11 @@
     "belowZero": {
      "cents": -1425461,
      "date": "2027-01-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 1578500
     }
    },
    "previews": [
@@ -50509,7 +50874,7 @@
    ],
    "said": {
     "title": "Not yet",
-    "why": "Without a change, checking would go below $0 on Jan 15, down to −$14,372 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
+    "why": "Without a change, checking would go below $0 on Jan 15, when the $15,785 Visa Rewards bill is paid, down to −$14,372 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
    },
    "todayLine": null
   },
@@ -50642,7 +51007,8 @@
     "belowZero": {
      "cents": -1269810,
      "date": "2027-01-02"
-    }
+    },
+    "zeroCause": null
    },
    "previews": [
     null,
@@ -50735,6 +51101,11 @@
      "belowZero": {
       "cents": -20961,
       "date": "2027-01-15"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 78500
      }
     }
    ],
@@ -50911,6 +51282,11 @@
     "belowZero": {
      "cents": -1190983,
      "date": "2027-02-16"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 1553498
     }
    },
    "previews": [
@@ -50918,7 +51294,7 @@
    ],
    "said": {
     "title": "Not yet",
-    "why": "Without a change, checking would go below $0 on Feb 16, down to −$13,100 on Feb 28: you could be charged an overdraft fee. Savings can't cover it yet."
+    "why": "Without a change, checking would go below $0 on Feb 16, when the $15,535 Visa Rewards bill is paid, down to −$13,100 on Feb 28: you could be charged an overdraft fee. Savings can't cover it yet."
    },
    "todayLine": null
   },
@@ -51016,7 +51392,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -51165,7 +51542,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     {
@@ -51298,7 +51676,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     null,
     {
@@ -51431,7 +51810,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -51519,7 +51899,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -51607,7 +51988,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -51712,7 +52094,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -51856,6 +52239,11 @@
     "belowZero": {
      "cents": -88148,
      "date": "2026-12-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 86000
     }
    },
    "previews": [
@@ -51985,12 +52373,17 @@
      "belowZero": {
       "cents": -88148,
       "date": "2026-12-15"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 86000
      }
     }
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $156 from Emergency fund. That's $25 past your $0 spare cash for Dec 3–6, plus $131 to keep for everyday things (you usually spend about $261 until Dec 6). Move it first: without it, checking goes below $0 on Dec 15 (to −$881) and you could be charged an overdraft fee."
+    "why": "Needs $156 from Emergency fund. That's $25 past your $0 spare cash for Dec 3–6, plus $131 to keep for everyday things (you usually spend about $261 until Dec 6). Move it first: without it, checking goes below $0 on Dec 15, when the $860 Visa Rewards bill is paid (to −$881) and you could be charged an overdraft fee."
    },
    "todayLine": null
   },
@@ -52173,6 +52566,11 @@
     "belowZero": {
      "cents": -85648,
      "date": "2026-12-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 86000
     }
    },
    "previews": [
@@ -52347,6 +52745,11 @@
      "belowZero": {
       "cents": -85648,
       "date": "2026-12-15"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 86000
      }
     }
    ],
@@ -52489,7 +52892,8 @@
     "belowZero": {
      "cents": -88148,
      "date": "2026-12-15"
-    }
+    },
+    "zeroCause": null
    },
    "previews": [
     {
@@ -52618,7 +53022,8 @@
      "belowZero": {
       "cents": -88148,
       "date": "2026-12-15"
-     }
+     },
+     "zeroCause": null
     }
    ],
    "said": {
@@ -52806,7 +53211,8 @@
     "belowZero": {
      "cents": -85648,
      "date": "2026-12-15"
-    }
+    },
+    "zeroCause": null
    },
    "previews": [
     {
@@ -52980,7 +53386,8 @@
      "belowZero": {
       "cents": -85648,
       "date": "2026-12-15"
-     }
+     },
+     "zeroCause": null
     }
    ],
    "said": {
@@ -53136,6 +53543,11 @@
     "belowZero": {
      "cents": -85648,
      "date": "2026-12-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 86000
     }
    },
    "previews": [
@@ -53279,6 +53691,11 @@
      "belowZero": {
       "cents": -85648,
       "date": "2026-12-15"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 86000
      }
     },
     null,
@@ -53422,12 +53839,17 @@
      "belowZero": {
       "cents": -85648,
       "date": "2026-12-15"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 86000
      }
     }
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $449 from Emergency fund. That's $25 past your $0 spare cash for Dec 21–Jan 3, plus $424 to keep for everyday things (you usually spend about $848 until Jan 3). Move it first: without it, checking goes below $0 on Dec 15 (to −$856) and you could be charged an overdraft fee."
+    "why": "Needs $449 from Emergency fund. That's $25 past your $0 spare cash for Dec 21–Jan 3, plus $424 to keep for everyday things (you usually spend about $848 until Jan 3). Move it first: without it, checking goes below $0 on Dec 15, when the $860 Visa Rewards bill is paid (to −$856) and you could be charged an overdraft fee."
    },
    "todayLine": null
   },
@@ -53601,6 +54023,11 @@
     "belowZero": {
      "cents": -85648,
      "date": "2026-12-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 86000
     }
    },
    "previews": [
@@ -53745,6 +54172,11 @@
     "belowZero": {
      "cents": -115648,
      "date": "2026-12-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 86000
     }
    },
    "previews": [
@@ -53874,12 +54306,17 @@
      "belowZero": {
       "cents": -115648,
       "date": "2026-12-15"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 86000
      }
     }
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $431 from Emergency fund. That's $300 past your $0 spare cash for Dec 3–6, plus $131 to keep for everyday things (you usually spend about $261 until Dec 6). Move it first: without it, checking goes below $0 on Dec 15 (to −$1,156) and you could be charged an overdraft fee."
+    "why": "Needs $431 from Emergency fund. That's $300 past your $0 spare cash for Dec 3–6, plus $131 to keep for everyday things (you usually spend about $261 until Dec 6). Move it first: without it, checking goes below $0 on Dec 15, when the $860 Visa Rewards bill is paid (to −$1,156) and you could be charged an overdraft fee."
    },
    "todayLine": null
   },
@@ -54062,6 +54499,11 @@
     "belowZero": {
      "cents": -85648,
      "date": "2026-12-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 86000
     }
    },
    "previews": [
@@ -54236,6 +54678,11 @@
      "belowZero": {
       "cents": -85648,
       "date": "2026-12-15"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 86000
      }
     }
    ],
@@ -54378,7 +54825,8 @@
     "belowZero": {
      "cents": -115648,
      "date": "2026-12-15"
-    }
+    },
+    "zeroCause": null
    },
    "previews": [
     {
@@ -54507,7 +54955,8 @@
      "belowZero": {
       "cents": -115648,
       "date": "2026-12-15"
-     }
+     },
+     "zeroCause": null
     }
    ],
    "said": {
@@ -54695,7 +55144,8 @@
     "belowZero": {
      "cents": -85648,
      "date": "2026-12-15"
-    }
+    },
+    "zeroCause": null
    },
    "previews": [
     {
@@ -54869,7 +55319,8 @@
      "belowZero": {
       "cents": -85648,
       "date": "2026-12-15"
-     }
+     },
+     "zeroCause": null
     }
    ],
    "said": {
@@ -55017,6 +55468,11 @@
     "belowZero": {
      "cents": -85648,
      "date": "2026-12-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 86000
     }
    },
    "previews": [
@@ -55152,13 +55608,18 @@
      "belowZero": {
       "cents": -85648,
       "date": "2026-12-15"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 86000
      }
     },
     null
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $724 from Emergency fund. That's $300 past your $0 spare cash for Dec 21–Jan 3, plus $424 to keep for everyday things (you usually spend about $848 until Jan 3). Move it first: without it, checking goes below $0 on Dec 15 (to −$856) and you could be charged an overdraft fee."
+    "why": "Needs $724 from Emergency fund. That's $300 past your $0 spare cash for Dec 21–Jan 3, plus $424 to keep for everyday things (you usually spend about $848 until Jan 3). Move it first: without it, checking goes below $0 on Dec 15, when the $860 Visa Rewards bill is paid (to −$856) and you could be charged an overdraft fee."
    },
    "todayLine": null
   },
@@ -55332,6 +55793,11 @@
     "belowZero": {
      "cents": -85648,
      "date": "2026-12-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 86000
     }
    },
    "previews": [
@@ -55476,6 +55942,11 @@
     "belowZero": {
      "cents": -50391,
      "date": "2026-12-10"
+    },
+    "zeroCause": {
+     "label": "New laptop and phone",
+     "kind": "expense",
+     "cents": 450000
     }
    },
    "previews": [
@@ -55605,12 +56076,17 @@
      "belowZero": {
       "cents": -50391,
       "date": "2026-12-10"
+     },
+     "zeroCause": {
+      "label": "New laptop and phone",
+      "kind": "expense",
+      "cents": 450000
      }
     }
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,331 from Emergency fund. That's $1,200 past your $0 spare cash for Dec 3–6, plus $131 to keep for everyday things (you usually spend about $261 until Dec 6). Move it first: without it, checking goes below $0 on Dec 10 (to −$504) and you could be charged an overdraft fee."
+    "why": "Needs $1,331 from Emergency fund. That's $1,200 past your $0 spare cash for Dec 3–6, plus $131 to keep for everyday things (you usually spend about $261 until Dec 6). Move it first: without it, checking goes below $0 on Dec 10, when New laptop and phone ($4,500) comes out (to −$504) and you could be charged an overdraft fee."
    },
    "todayLine": null
   },
@@ -55793,6 +56269,11 @@
     "belowZero": {
      "cents": -85648,
      "date": "2026-12-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 86000
     }
    },
    "previews": [
@@ -55967,6 +56448,11 @@
      "belowZero": {
       "cents": -85648,
       "date": "2026-12-15"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 86000
      }
     }
    ],
@@ -56109,7 +56595,8 @@
     "belowZero": {
      "cents": -205648,
      "date": "2026-12-15"
-    }
+    },
+    "zeroCause": null
    },
    "previews": [
     {
@@ -56238,7 +56725,8 @@
      "belowZero": {
       "cents": -205648,
       "date": "2026-12-15"
-     }
+     },
+     "zeroCause": null
     }
    ],
    "said": {
@@ -56426,7 +56914,8 @@
     "belowZero": {
      "cents": -85648,
      "date": "2026-12-15"
-    }
+    },
+    "zeroCause": null
    },
    "previews": [
     {
@@ -56600,7 +57089,8 @@
      "belowZero": {
       "cents": -85648,
       "date": "2026-12-15"
-     }
+     },
+     "zeroCause": null
     }
    ],
    "said": {
@@ -56742,6 +57232,11 @@
     "belowZero": {
      "cents": -85648,
      "date": "2026-12-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 86000
     }
    },
    "previews": [
@@ -56871,12 +57366,17 @@
      "belowZero": {
       "cents": -85648,
       "date": "2026-12-15"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 86000
      }
     }
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,624 from Emergency fund. That's $1,200 past your $0 spare cash for Dec 21–Jan 3, plus $424 to keep for everyday things (you usually spend about $848 until Jan 3). Move it first: without it, checking goes below $0 on Dec 15 (to −$856) and you could be charged an overdraft fee."
+    "why": "Needs $1,624 from Emergency fund. That's $1,200 past your $0 spare cash for Dec 21–Jan 3, plus $424 to keep for everyday things (you usually spend about $848 until Jan 3). Move it first: without it, checking goes below $0 on Dec 15, when the $860 Visa Rewards bill is paid (to −$856) and you could be charged an overdraft fee."
    },
    "todayLine": null
   },
@@ -57068,6 +57568,11 @@
     "belowZero": {
      "cents": -85648,
      "date": "2026-12-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 86000
     }
    },
    "previews": [
@@ -57251,6 +57756,11 @@
      "belowZero": {
       "cents": -85648,
       "date": "2026-12-15"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 86000
      }
     },
     {
@@ -57415,6 +57925,11 @@
      "belowZero": {
       "cents": -85648,
       "date": "2026-12-15"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 86000
      }
     }
    ],
@@ -57557,7 +58072,8 @@
     "belowZero": {
      "cents": -121003,
      "date": "2026-12-04"
-    }
+    },
+    "zeroCause": null
    },
    "previews": [
     {
@@ -57686,7 +58202,8 @@
      "belowZero": {
       "cents": -121003,
       "date": "2026-12-04"
-     }
+     },
+     "zeroCause": null
     }
    ],
    "said": {
@@ -57865,6 +58382,11 @@
     "belowZero": {
      "cents": -85648,
      "date": "2026-12-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 86000
     }
    },
    "previews": [
@@ -58008,7 +58530,8 @@
     "belowZero": {
      "cents": -485648,
      "date": "2026-12-15"
-    }
+    },
+    "zeroCause": null
    },
    "previews": [
     {
@@ -58136,7 +58659,8 @@
      "belowZero": {
       "cents": -485648,
       "date": "2026-12-15"
-     }
+     },
+     "zeroCause": null
     }
    ],
    "said": {
@@ -58315,7 +58839,8 @@
     "belowZero": {
      "cents": -85648,
      "date": "2026-12-15"
-    }
+    },
+    "zeroCause": null
    },
    "previews": [
     null
@@ -58458,6 +58983,11 @@
     "belowZero": {
      "cents": -85648,
      "date": "2026-12-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 86000
     }
    },
    "previews": [
@@ -58586,12 +59116,17 @@
      "belowZero": {
       "cents": -85648,
       "date": "2026-12-15"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 86000
      }
     }
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $4,000 from Emergency fund. That's the part past your $0 spare cash for Dec 21–Jan 3. Move it first: without it, checking goes below $0 on Dec 15 (to −$856) and you could be charged an overdraft fee."
+    "why": "Needs $4,000 from Emergency fund. That's the part past your $0 spare cash for Dec 21–Jan 3. Move it first: without it, checking goes below $0 on Dec 15, when the $860 Visa Rewards bill is paid (to −$856) and you could be charged an overdraft fee."
    },
    "todayLine": null
   },
@@ -58783,6 +59318,11 @@
     "belowZero": {
      "cents": -85648,
      "date": "2026-12-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 86000
     }
    },
    "previews": [
@@ -58966,6 +59506,11 @@
      "belowZero": {
       "cents": -85648,
       "date": "2026-12-15"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 86000
      }
     },
     {
@@ -59130,6 +59675,11 @@
      "belowZero": {
       "cents": -85648,
       "date": "2026-12-15"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 86000
      }
     }
    ],
@@ -59262,7 +59812,8 @@
     "belowZero": {
      "cents": -1221003,
      "date": "2026-12-04"
-    }
+    },
+    "zeroCause": null
    },
    "previews": [
     null
@@ -59443,6 +59994,11 @@
     "belowZero": {
      "cents": -85648,
      "date": "2026-12-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 86000
     }
    },
    "previews": [
@@ -59577,7 +60133,8 @@
     "belowZero": {
      "cents": -1585648,
      "date": "2026-12-15"
-    }
+    },
+    "zeroCause": null
    },
    "previews": [
     null
@@ -59758,7 +60315,8 @@
     "belowZero": {
      "cents": -85648,
      "date": "2026-12-15"
-    }
+    },
+    "zeroCause": null
    },
    "previews": [
     null
@@ -59892,6 +60450,11 @@
     "belowZero": {
      "cents": -85648,
      "date": "2026-12-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 86000
     }
    },
    "previews": [
@@ -60082,6 +60645,11 @@
     "belowZero": {
      "cents": -85648,
      "date": "2026-12-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 86000
     }
    },
    "previews": [
@@ -60248,6 +60816,11 @@
      "belowZero": {
       "cents": -85648,
       "date": "2026-12-15"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 86000
      }
     }
    ],
@@ -60381,6 +60954,11 @@
     "belowZero": {
      "cents": -85648,
      "date": "2026-12-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 86000
     }
    },
    "previews": [
@@ -60526,6 +61104,11 @@
     "belowZero": {
      "cents": -16035,
      "date": "2026-12-12"
+    },
+    "zeroCause": {
+     "label": "Car loan payment",
+     "kind": "loan_payment",
+     "cents": 32000
     }
    },
    "previews": [
@@ -60655,12 +61238,17 @@
      "belowZero": {
       "cents": -16035,
       "date": "2026-12-12"
+     },
+     "zeroCause": {
+      "label": "Car loan payment",
+      "kind": "loan_payment",
+      "cents": 32000
      }
     }
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $924 from Emergency fund. That's $500 past your $0 spare cash for Dec 7–20, plus $424 to keep for everyday things (you usually spend about $848 until Dec 20). Move it first: without it, checking goes below $0 on Dec 12 (to −$160) and you could be charged an overdraft fee."
+    "why": "Needs $924 from Emergency fund. That's $500 past your $0 spare cash for Dec 7–20, plus $424 to keep for everyday things (you usually spend about $848 until Dec 20). Move it first: without it, checking goes below $0 on Dec 12, when Car loan payment ($320) comes out (to −$160) and you could be charged an overdraft fee."
    },
    "todayLine": null
   },
@@ -60800,6 +61388,11 @@
     "belowZero": {
      "cents": -85648,
      "date": "2026-12-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 86000
     }
    },
    "previews": [
@@ -60931,12 +61524,17 @@
      "belowZero": {
       "cents": -85648,
       "date": "2026-12-15"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 86000
      }
     }
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $610 from Emergency fund. That's $561 past your $39 spare cash for Mar 1–2, plus $49 to keep for everyday things (you usually spend about $98 until Mar 2). Move it first: without it, checking goes below $0 on Dec 15 (to −$856) and you could be charged an overdraft fee."
+    "why": "Needs $610 from Emergency fund. That's $561 past your $39 spare cash for Mar 1–2, plus $49 to keep for everyday things (you usually spend about $98 until Mar 2). Move it first: without it, checking goes below $0 on Dec 15, when the $860 Visa Rewards bill is paid (to −$856) and you could be charged an overdraft fee."
    },
    "todayLine": null
   },
@@ -61033,7 +61631,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -61184,7 +61783,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -61288,7 +61888,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -61439,7 +62040,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -61543,7 +62145,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -61694,7 +62297,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -61843,7 +62447,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     {
@@ -61977,7 +62582,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -62110,7 +62716,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     null,
     {
@@ -62242,7 +62849,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -62330,7 +62938,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -62479,7 +63088,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -62626,7 +63236,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     {
@@ -62758,7 +63369,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -62889,7 +63501,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     null,
     {
@@ -62978,7 +63591,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -63066,7 +63680,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -63215,7 +63830,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -63319,7 +63935,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -63470,7 +64087,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -63620,6 +64238,11 @@
     "belowZero": {
      "cents": -39063,
      "date": "2027-03-01"
+    },
+    "zeroCause": {
+     "label": "Rent",
+     "kind": "bill",
+     "cents": 165000
     }
    },
    "previews": [
@@ -63755,6 +64378,11 @@
      "belowZero": {
       "cents": -39063,
       "date": "2027-03-01"
+     },
+     "zeroCause": {
+      "label": "Rent",
+      "kind": "bill",
+      "cents": 165000
      }
     },
     {
@@ -63843,12 +64471,13 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,067 from Emergency fund. That's $935 past your $265 spare cash for Feb 26–Mar 1, plus $132 to keep for everyday things (you usually spend about $262 until Mar 1). Move it first: without it, checking goes below $0 on Mar 1 (to −$391) and you could be charged an overdraft fee."
+    "why": "Needs $1,067 from Emergency fund. That's $935 past your $265 spare cash for Feb 26–Mar 1, plus $132 to keep for everyday things (you usually spend about $262 until Mar 1). Move it first: without it, checking goes below $0 on Mar 1, when Rent ($1,650) comes out (to −$391) and you could be charged an overdraft fee."
    },
    "todayLine": null
   },
@@ -64010,7 +64639,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     {
@@ -64163,7 +64793,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -64297,7 +64928,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -64449,7 +65081,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     {
@@ -64588,7 +65221,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -64726,7 +65360,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     null,
     {
@@ -64839,7 +65474,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -64927,7 +65563,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -65094,7 +65731,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     {
@@ -65247,7 +65885,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -65381,7 +66020,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -65507,7 +66147,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     {
@@ -65620,7 +66261,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     null,
     {
@@ -65709,7 +66351,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -65876,7 +66519,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     {
@@ -66029,7 +66673,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -66163,7 +66808,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -66311,7 +66957,8 @@
     "belowZero": {
      "cents": -121941,
      "date": "2027-02-27"
-    }
+    },
+    "zeroCause": null
    },
    "previews": [
     {
@@ -66446,7 +67093,8 @@
      "belowZero": {
       "cents": -121941,
       "date": "2027-02-27"
-     }
+     },
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -66534,7 +67182,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -66704,6 +67353,11 @@
     "belowZero": {
      "cents": -42738,
      "date": "2027-04-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 479699
     }
    },
    "previews": [
@@ -66860,6 +67514,11 @@
      "belowZero": {
       "cents": -42738,
       "date": "2027-04-15"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 479699
      }
     },
     {
@@ -66994,12 +67653,13 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $3,191 from Emergency fund. If you don't move savings, checking would go below $0 on Apr 15, down to −$2,223 on May 24: you could be charged an overdraft fee."
+    "why": "Needs $3,191 from Emergency fund. If you don't move savings, checking would go below $0 on Apr 15, when the $4,797 Visa Rewards bill is paid, down to −$2,223 on May 24: you could be charged an overdraft fee."
    },
    "todayLine": null
   },
@@ -67142,7 +67802,8 @@
     "belowZero": {
      "cents": -82652,
      "date": "2027-03-10"
-    }
+    },
+    "zeroCause": null
    },
    "previews": [
     {
@@ -67277,7 +67938,8 @@
      "belowZero": {
       "cents": -82652,
       "date": "2027-03-10"
-     }
+     },
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -67365,7 +68027,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -67535,6 +68198,11 @@
     "belowZero": {
      "cents": -42738,
      "date": "2027-04-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 479699
     }
    },
    "previews": [
@@ -67691,6 +68359,11 @@
      "belowZero": {
       "cents": -42738,
       "date": "2027-04-15"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 479699
      }
     },
     {
@@ -67825,12 +68498,13 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $3,191 from Emergency fund. If you don't move savings, checking would go below $0 on Apr 15, down to −$2,223 on May 24: you could be charged an overdraft fee."
+    "why": "Needs $3,191 from Emergency fund. If you don't move savings, checking would go below $0 on Apr 15, when the $4,797 Visa Rewards bill is paid, down to −$2,223 on May 24: you could be charged an overdraft fee."
    },
    "todayLine": null
   },
@@ -67973,7 +68647,8 @@
     "belowZero": {
      "cents": -24020,
      "date": "2027-03-28"
-    }
+    },
+    "zeroCause": null
    },
    "previews": [
     {
@@ -68108,7 +68783,8 @@
      "belowZero": {
       "cents": -24020,
       "date": "2027-03-28"
-     }
+     },
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -68196,7 +68872,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -68366,6 +69043,11 @@
     "belowZero": {
      "cents": -197209,
      "date": "2027-05-17"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 463498
     }
    },
    "previews": [
@@ -68522,6 +69204,11 @@
      "belowZero": {
       "cents": -197209,
       "date": "2027-05-17"
+     },
+     "zeroCause": {
+      "label": "Visa Rewards statement payment (in full)",
+      "kind": "card_payment",
+      "cents": 463498
      }
     },
     {
@@ -68656,12 +69343,13 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $3,191 from Emergency fund. If you don't move savings, checking would go below $0 on May 17, down to −$2,223 on May 24: you could be charged an overdraft fee."
+    "why": "Needs $3,191 from Emergency fund. If you don't move savings, checking would go below $0 on May 17, when the $4,635 Visa Rewards bill is paid, down to −$2,223 on May 24: you could be charged an overdraft fee."
    },
    "todayLine": null
   },
@@ -68794,7 +69482,8 @@
     "belowZero": {
      "cents": -1221941,
      "date": "2027-02-27"
-    }
+    },
+    "zeroCause": null
    },
    "previews": [
     null,
@@ -68884,7 +69573,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -69069,6 +69759,11 @@
     "belowZero": {
      "cents": -1142738,
      "date": "2027-04-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 1579699
     }
    },
    "previews": [
@@ -69205,12 +69900,13 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
     "title": "Not yet",
-    "why": "Without a change, checking would go below $0 on Apr 15, down to −$13,223 on May 24: you could be charged an overdraft fee. Savings can't cover it yet."
+    "why": "Without a change, checking would go below $0 on Apr 15, when the $15,797 Visa Rewards bill is paid, down to −$13,223 on May 24: you could be charged an overdraft fee. Savings can't cover it yet."
    },
    "todayLine": null
   },
@@ -69343,7 +70039,8 @@
     "belowZero": {
      "cents": -1182652,
      "date": "2027-03-10"
-    }
+    },
+    "zeroCause": null
    },
    "previews": [
     null,
@@ -69433,7 +70130,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -69618,6 +70316,11 @@
     "belowZero": {
      "cents": -1142738,
      "date": "2027-04-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 1579699
     }
    },
    "previews": [
@@ -69754,12 +70457,13 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
     "title": "Not yet",
-    "why": "Without a change, checking would go below $0 on Apr 15, down to −$13,223 on May 24: you could be charged an overdraft fee. Savings can't cover it yet."
+    "why": "Without a change, checking would go below $0 on Apr 15, when the $15,797 Visa Rewards bill is paid, down to −$13,223 on May 24: you could be charged an overdraft fee. Savings can't cover it yet."
    },
    "todayLine": null
   },
@@ -69892,7 +70596,8 @@
     "belowZero": {
      "cents": -1124020,
      "date": "2027-03-28"
-    }
+    },
+    "zeroCause": null
    },
    "previews": [
     null,
@@ -69982,7 +70687,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -70167,6 +70873,11 @@
     "belowZero": {
      "cents": -1297209,
      "date": "2027-05-17"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 1563498
     }
    },
    "previews": [
@@ -70303,12 +71014,13 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
     "title": "Not yet",
-    "why": "Without a change, checking would go below $0 on May 17, down to −$13,223 on May 24: you could be charged an overdraft fee. Savings can't cover it yet."
+    "why": "Without a change, checking would go below $0 on May 17, when the $15,635 Visa Rewards bill is paid, down to −$13,223 on May 24: you could be charged an overdraft fee. Savings can't cover it yet."
    },
    "todayLine": null
   },
@@ -70406,7 +71118,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -70543,7 +71256,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     {
@@ -70664,7 +71378,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     null,
     {
@@ -70753,7 +71468,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -70841,7 +71557,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -70980,7 +71697,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     {
@@ -71105,7 +71823,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -71210,7 +71929,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -71312,7 +72032,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -71467,7 +72188,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -71571,7 +72293,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -71726,7 +72449,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -71830,7 +72554,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -71985,7 +72710,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -72089,7 +72815,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -72244,7 +72971,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -72348,7 +73076,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -72503,7 +73232,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -72607,7 +73337,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -72762,7 +73493,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -72898,7 +73630,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     {
@@ -73019,7 +73752,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     null,
     {
@@ -73140,7 +73874,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -73228,7 +73963,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -73381,7 +74117,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -73517,7 +74254,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     {
@@ -73638,7 +74376,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     null,
     {
@@ -73759,7 +74498,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -73847,7 +74587,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -74000,7 +74741,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -74136,7 +74878,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     {
@@ -74257,7 +75000,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     null,
     {
@@ -74378,7 +75122,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -74466,7 +75211,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -74619,7 +75365,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -74769,7 +75516,8 @@
     "belowZero": {
      "cents": -121003,
      "date": "2026-12-04"
-    }
+    },
+    "zeroCause": null
    },
    "previews": [
     {
@@ -74904,7 +75652,8 @@
      "belowZero": {
       "cents": -121003,
       "date": "2026-12-04"
-     }
+     },
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -74992,7 +75741,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -75163,7 +75913,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     {
@@ -75320,7 +76071,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -75458,7 +76210,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -75606,6 +76359,11 @@
     "belowZero": {
      "cents": -5095,
      "date": "2026-12-18"
+    },
+    "zeroCause": {
+     "label": "Electric & gas",
+     "kind": "bill",
+     "cents": 14000
     }
    },
    "previews": [
@@ -75741,6 +76499,11 @@
      "belowZero": {
       "cents": -5095,
       "date": "2026-12-18"
+     },
+     "zeroCause": {
+      "label": "Electric & gas",
+      "kind": "bill",
+      "cents": 14000
      }
     },
     {
@@ -75829,12 +76592,13 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $2,866 from Emergency fund. That's $2,442 past your $1,558 spare cash for Dec 7–20, plus $424 to keep for everyday things (you usually spend about $848 until Dec 20). Move it first: without it, checking goes below $0 on Dec 18 (to −$51) and you could be charged an overdraft fee."
+    "why": "Needs $2,866 from Emergency fund. That's $2,442 past your $1,558 spare cash for Dec 7–20, plus $424 to keep for everyday things (you usually spend about $848 until Dec 20). Move it first: without it, checking goes below $0 on Dec 18, when Electric & gas ($140) comes out (to −$51) and you could be charged an overdraft fee."
    },
    "todayLine": null
   },
@@ -76000,7 +76764,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     {
@@ -76157,7 +76922,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -76295,7 +77061,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -76416,7 +77183,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     {
@@ -76524,7 +77292,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -76612,7 +77381,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -76765,7 +77535,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -76905,7 +77676,8 @@
     "belowZero": {
      "cents": -1221003,
      "date": "2026-12-04"
-    }
+    },
+    "zeroCause": null
    },
    "previews": [
     null,
@@ -76995,7 +77767,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -77184,6 +77957,11 @@
     "belowZero": {
      "cents": -1066757,
      "date": "2027-01-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 1578500
     }
    },
    "previews": [
@@ -77324,12 +78102,13 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
     "title": "Not yet",
-    "why": "Without a change, checking would go below $0 on Jan 15, down to −$10,698 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
+    "why": "Without a change, checking would go below $0 on Jan 15, when the $15,785 Visa Rewards bill is paid, down to −$10,698 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
    },
    "todayLine": null
   },
@@ -77462,7 +78241,8 @@
     "belowZero": {
      "cents": -1085648,
      "date": "2026-12-15"
-    }
+    },
+    "zeroCause": null
    },
    "previews": [
     null,
@@ -77552,7 +78332,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -77741,6 +78522,11 @@
     "belowZero": {
      "cents": -1066757,
      "date": "2027-01-15"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 1578500
     }
    },
    "previews": [
@@ -77881,12 +78667,13 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
     "title": "Not yet",
-    "why": "Without a change, checking would go below $0 on Jan 15, down to −$10,698 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
+    "why": "Without a change, checking would go below $0 on Jan 15, when the $15,785 Visa Rewards bill is paid, down to −$10,698 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
    },
    "todayLine": null
   },
@@ -78019,7 +78806,8 @@
     "belowZero": {
      "cents": -1074173,
      "date": "2027-01-02"
-    }
+    },
+    "zeroCause": null
    },
    "previews": [
     null,
@@ -78109,7 +78897,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
@@ -78298,6 +79087,11 @@
     "belowZero": {
      "cents": -828433,
      "date": "2027-02-16"
+    },
+    "zeroCause": {
+     "label": "Visa Rewards statement payment (in full)",
+     "kind": "card_payment",
+     "cents": 1553498
     }
    },
    "previews": [
@@ -78438,12 +79232,13 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
     "title": "Not yet",
-    "why": "Without a change, checking would go below $0 on Feb 16, down to −$8,920 on Feb 28: you could be charged an overdraft fee. Savings can't cover it yet."
+    "why": "Without a change, checking would go below $0 on Feb 16, when the $15,535 Visa Rewards bill is paid, down to −$8,920 on Feb 28: you could be charged an overdraft fee. Savings can't cover it yet."
    },
    "todayLine": null
   },
@@ -78541,7 +79336,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -78646,7 +79442,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     null
@@ -78772,7 +79569,8 @@
      ]
     },
     "alreadyShort": null,
-    "belowZero": null
+    "belowZero": null,
+    "zeroCause": null
    },
    "previews": [
     {
@@ -78882,7 +79680,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     },
     {
      "verdict": "yes",
@@ -78972,7 +79771,8 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": null
+     "belowZero": null,
+     "zeroCause": null
     }
    ],
    "said": {
