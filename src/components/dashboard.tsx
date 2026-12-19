@@ -1,5 +1,7 @@
 "use client";
 
+import { AffordSheet } from "./afford-sheet";
+
 import { Sparkles } from "lucide-react";
 
 import Link from "next/link";
@@ -137,7 +139,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
             )}
             <UpdatedAgo snapshot={snapshot} className="mt-2" />
             <div className="mt-5 flex flex-wrap items-center gap-2">
-              <Link href={base + "/plan/what-if#afford"} className="btn btn-primary">Can I afford it?</Link>
+              <AffordSheet snapshot={snapshot} today={today} m={m} base={base} />
               {!demo && <QuickLog accounts={accounts} today={today} />}
             </div>
           </div>
