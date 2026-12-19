@@ -10,7 +10,8 @@ export function PlanResults({ results, acc, limit = 5, accLimit = 3 }: { results
   const matched = results.filter((r) => r.actual);
   if (!matched.length) return null;
   // The total is the rows you see, each rounded as shown, so it always adds up on screen.
-  const net = matched.slice(0, limit).reduce((a, r) => a + Math.round(r.diffCents! / 100) * 100, 0);
+  // A row that reads "on plan ✓" counts as $0, as it shows.
+  const net = matched.slice(0, limit).reduce((a, r) => (Math.abs(r.diffCents!) < Math.max(200, r.plannedCents * 0.03) ? a : a + Math.round(r.diffCents! / 100) * 100), 0);
   return (
     <section className="panel p-4 sm:p-5" aria-labelledby="results-title">
       <div className="flex items-baseline justify-between gap-2">

@@ -396,7 +396,11 @@ struct PlanResultsCard: View {
         let acc = PlanResults.accuracy(results)
         if !matched.isEmpty {
             // The total is the rows you see, each rounded as shown, so it always adds up on screen.
-            let net = matched.prefix(5).reduce(0) { $0 + Cents((Double($1.diffCents ?? 0) / 100 + 0.5).rounded(.down)) * 100 }
+            // A row that reads "on plan ✓" counts as $0, as it shows.
+            let net = matched.prefix(5).reduce(0) { t, r in
+                let d = r.diffCents ?? 0
+                return Double(abs(d)) < max(200, Double(r.plannedCents) * 0.03) ? t : t + Cents((Double(d) / 100 + 0.5).rounded(.down)) * 100
+            }
             VStack(alignment: .leading, spacing: 12) {
                 SectionTitle(text: "How your plans went", trailing: net > 0 ? "+\(Format.dollars(net)) over" : "\(Format.dollars(-net)) under")
                 SurfaceCard {

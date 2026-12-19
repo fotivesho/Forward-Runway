@@ -91,7 +91,7 @@ export function NoticedView({ items, base, smart = false }: { items: Noticed[]; 
               <button type="button" onClick={() => setOpen(n)} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition hover:bg-surface-2/60">
                 <Glyph name={n.icon} size="sm" />
                 <span className="min-w-0 flex-1 truncate text-sm font-semibold text-ink">{n.title}</span>
-                <span className={`shrink-0 font-num text-base ${STAT[n.tone]}`}>{n.stat}</span>
+                <span className={`shrink-0 text-base font-semibold tabular ${STAT[n.tone]}`}>{n.stat}</span>
                 <span aria-hidden className="text-faint">›</span>
               </button>
             </li>
@@ -139,7 +139,7 @@ function NoticedModal({ n, base, onClose }: { n: Noticed; base: string; onClose:
     });
 
   return (
-    <Modal open onClose={onClose} icon={n.icon} title={n.title} subtitle={<span className={`font-num text-base ${STAT[n.tone]}`}>{n.stat}</span>}>
+    <Modal open onClose={onClose} icon={n.icon} title={n.title} subtitle={<span className={`text-base font-semibold tabular ${STAT[n.tone]}`}>{n.stat}</span>}>
       {txn ? (
         <MerchantDrill txnId={txn} onBack={() => setTxn(null)} />
       ) : (

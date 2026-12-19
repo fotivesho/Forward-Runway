@@ -5,7 +5,7 @@ export default function DemoToday() {
   const s = getDemoSession();
   return (
     <>
-      <h1 className="mb-4 font-display text-3xl leading-tight text-display">Today</h1>
+      <h1 className="mx-auto mb-4 w-full max-w-2xl font-display text-3xl leading-tight text-display">Today</h1>
       <Dashboard snapshot={s.snapshot} today={s.today} nowIso={s.nowIso} demo />
     </>
   );

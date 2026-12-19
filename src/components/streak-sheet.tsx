@@ -75,7 +75,7 @@ export function StreakSheet({ snapshot, today, start, run, onClose }: { snapshot
                       <Glyph name={p.category} size="xs" />
                       <span className="min-w-0 flex-1 truncate text-sm font-semibold text-ink">{p.category}</span>
                       <span className="text-xs text-faint">{p.items.length > 1 ? `${p.items.length} buys · ` : ""}{limit > 0 ? `${Math.round((p.cents / limit) * 100)}% of limit` : ""}</span>
-                      <Money cents={p.cents} className="font-num text-sm font-semibold text-ink" />
+                      <Money cents={p.cents} className="text-sm font-semibold tabular text-ink" />
                     </button>
                     {open && (
                       <ul className="mt-1.5 space-y-1 pl-8">

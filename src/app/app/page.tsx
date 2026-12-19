@@ -40,7 +40,7 @@ export default async function TodayPage() {
   }
   return (
     <>
-      <h1 className="mb-4 font-display text-3xl leading-tight text-display">
+      <h1 className="mx-auto mb-4 w-full max-w-2xl font-display text-3xl leading-tight text-display">
         Today{name ? <span className="text-muted">, {name}</span> : null}
       </h1>
       <Dashboard snapshot={snapshot} today={today} nowIso={nowIso} note={note} guardNote={guard} weekNote={week} />

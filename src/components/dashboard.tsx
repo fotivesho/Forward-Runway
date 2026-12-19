@@ -659,7 +659,7 @@ function WeekRecap({ snapshot, today, m, win, smart }: { snapshot: Snapshot; tod
       {w.limitCents > 0 && <p className="mt-2 text-center text-xs text-muted">Spent <Money cents={w.spentCents} whole /> of <Money cents={w.limitCents} whole />{kept > 0 && <> · <span className="text-brand"><Money cents={kept} whole /> kept</span></>}</p>}
       {win && (
         <ul className="mt-3 divide-y divide-line border-t border-line text-sm">
-          <li className="flex justify-between gap-2 py-2"><span className="text-ink">{win.title}</span><span className="font-num text-brand">{win.stat}</span></li>
+          <li className="flex justify-between gap-2 py-2"><span className="text-ink">{win.title}</span><span className="font-semibold tabular text-brand">{win.stat}</span></li>
         </ul>
       )}
       {smart && (

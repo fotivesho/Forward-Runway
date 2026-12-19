@@ -553,7 +553,7 @@ export function PlanMatchReview() {
                   <span className="block text-[11px] text-faint">{formatShort(m.txnDate)}{m.why ? ` · ${m.why}` : ""}</span>
                 </span>
                 <span className="text-right">
-                  <span className="block font-num text-sm font-bold text-ink">{dollars(m.cents)}</span>
+                  <span className="block text-sm font-bold tabular text-ink">{dollars(m.cents)}</span>
                   <span className={`block text-[11px] font-semibold ${d > 0 ? "text-warn" : "text-brand"}`}>{Math.abs(d) < 100 ? "on plan" : d > 0 ? `+${dollars(d)} over` : `${dollars(-d)} under`}</span>
                 </span>
               </div>

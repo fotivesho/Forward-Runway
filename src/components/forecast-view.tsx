@@ -378,7 +378,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
                 {label && <span className="line-clamp-2 text-[11px] text-muted break-words">{label}</span>}
 
                 </span>
-                <span className="w-16 text-right font-num text-base leading-tight text-display">
+                <span className="w-16 text-right text-base font-semibold leading-tight tabular text-display">
                   {l ? <>{l.firm ? "" : "~"}<Money cents={l.cents} whole /></> : "—"}
                   {l && l.spent > 0 && <span className="block font-sans text-[10px] font-normal text-faint">left</span>}
                 </span>
