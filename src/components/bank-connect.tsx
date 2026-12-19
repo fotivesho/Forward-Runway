@@ -182,6 +182,7 @@ export function BankConnections({
           <h2 id="bank-title" className="text-base font-bold text-ink">
             Banks <Info label="Bank connections">Connect once and your balances, card statements and purchases update on their own. You sign in through Plaid, a service banks use for this. Your bank password never reaches this app, and the connection is read-only: nothing here can move your money.</Info>
           </h2>
+          <p className="mt-0.5 text-xs text-muted">🔒 Read-only through Plaid. Your bank password never reaches us, and we can&apos;t move money.</p>
           {mode !== "production" && <p className="text-xs text-warn">{mode === "mock" ? "Test bank: made-up data." : "Sandbox: test banks only."}</p>}
         </div>
         <button type="button" className="btn btn-primary btn-sm" onClick={() => link()} disabled={pending}>
