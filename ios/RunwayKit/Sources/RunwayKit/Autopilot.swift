@@ -31,7 +31,7 @@ public struct Autopilot: Codable, Sendable, Hashable {
     /// How many repeating things there are (money in included).
     public var count: Int
 
-    static let names: [GroupKey: String] = [.home: "Home", .bills: "Bills", .subs: "Subscriptions", .save: "Savings & debt"]
+    static let names: [GroupKey: String] = [.home: "Housing", .bills: "Bills", .subs: "Subscriptions", .save: "Savings & debt"]
 
     /// autopilot.ts autopilot.
     public static func of(_ bm: BudgetMonth, rules: [RecurringRule]) -> Autopilot {

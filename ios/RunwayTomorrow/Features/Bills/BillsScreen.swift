@@ -429,7 +429,7 @@ func autoGroup(_ r: RecurringRule) -> String {
     }
 }
 
-private let autoNames = ["home": "Home", "bills": "Bills", "subs": "Subscriptions", "save": "Savings & debt", "in": "Money in", "moves": "Moves between accounts"]
+private let autoNames = ["home": "Housing", "bills": "Bills", "subs": "Subscriptions", "save": "Savings & debt", "in": "Money in", "moves": "Moves between accounts"]
 private let monthsLong = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
 /// Two letters for a name: the first two words' initials ("YouTube TV" is YT), or a one-word name's first two.
@@ -449,7 +449,7 @@ struct Monogram: View {
     private var symbol: String? {
         switch name {
         case "Money in": "banknote.fill"
-        case "Home": "house.fill"
+        case "Home", "Housing": "house.fill"
         case "Bills": "bolt.fill"
         case "Subscriptions": "play.tv.fill"
         case "Savings & debt": "building.columns.fill"

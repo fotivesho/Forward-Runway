@@ -1025,7 +1025,7 @@ private struct Every100Card: View {
 
     private static func look(_ key: String) -> (String, Color, Double) {
         switch key {
-        case "home": ("Home", AutoColor.of("home"), 1)
+        case "home": ("Housing", AutoColor.of("home"), 1)
         case "bills": ("Bills", AutoColor.of("bills"), 1)
         case "subs": ("Subscriptions", AutoColor.of("subs"), 1)
         case "save": ("Savings", AutoColor.of("save"), 1)

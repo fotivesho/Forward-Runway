@@ -21,7 +21,7 @@ const short = (n: string) => {
 };
 
 /** Each group's symbol, so the list reads at a glance (letters only for an item of your own). */
-const GROUP_ICON: Record<string, LucideIcon> = { "Money in": Banknote, Home: House, Bills: Zap, Subscriptions: Tv, "Savings & debt": PiggyBank, Moves: ArrowLeftRight, "Moves between accounts": ArrowLeftRight };
+const GROUP_ICON: Record<string, LucideIcon> = { "Money in": Banknote, Home: House, Housing: House, Bills: Zap, Subscriptions: Tv, "Savings & debt": PiggyBank, Moves: ArrowLeftRight, "Moves between accounts": ArrowLeftRight };
 
 /** A rounded square with a group's symbol, or an item's letters. */
 export function Monogram({ name, color, size = 38 }: { name: string; color: string; size?: number }) {

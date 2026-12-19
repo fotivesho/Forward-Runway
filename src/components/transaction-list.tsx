@@ -315,7 +315,7 @@ export function TransactionList({
       </div>
       {groups.size > days && (
         <button type="button" onClick={() => setDays((d) => d + 14)} className="press mt-5 w-full rounded-full bg-surface-2/80 py-3 text-sm font-semibold text-ink">
-          Show older · {groups.size - days} more day{groups.size - days === 1 ? "" : "s"}
+          Show {groups.size - days} earlier day{groups.size - days === 1 ? "" : "s"}
         </button>
       )}
       {picking && (

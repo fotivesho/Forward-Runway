@@ -223,7 +223,7 @@ struct ActivityList: View {
                 Button {
                     withAnimation(.smooth) { days += 14 }
                 } label: {
-                    Text("Show older · \(g.count - days) more day\(g.count - days == 1 ? "" : "s")")
+                    Text("Show \(g.count - days) earlier day\(g.count - days == 1 ? "" : "s")")
                         .font(.subheadline.weight(.semibold))
                         .frame(maxWidth: .infinity, minHeight: 44)
                 }

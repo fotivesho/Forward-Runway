@@ -345,7 +345,7 @@
     "groups": [
      {
       "key": "home",
-      "name": "Home",
+      "name": "Housing",
       "cents": 165000,
       "doneCents": 165000,
       "items": [
@@ -786,7 +786,7 @@
     "groups": [
      {
       "key": "home",
-      "name": "Home",
+      "name": "Housing",
       "cents": 165000,
       "doneCents": 165000,
       "items": [

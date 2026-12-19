@@ -22,7 +22,7 @@ const usd = (c: number) => `$${Math.round(c / 100).toLocaleString("en-US")}`;
 
 type Part = AutoGroupKey | "in" | "moves" | "look" | "all";
 const PARTS: Part[] = ["home", "bills", "subs", "save", "in", "moves", "look", "all"];
-const PART_NAME: Record<Exclude<Part, "look" | "all">, string> = { home: "Home", bills: "Bills", subs: "Subscriptions", save: "Savings & debt", in: "Money in", moves: "Moves between accounts" };
+const PART_NAME: Record<Exclude<Part, "look" | "all">, string> = { home: "Housing", bills: "Bills", subs: "Subscriptions", save: "Savings & debt", in: "Money in", moves: "Moves between accounts" };
 const PART_COLOR: Record<Exclude<Part, "look" | "all">, string> = { ...GROUP_COLOR, moves: "#8f9c8c" };
 
 /** Which group a repeating item belongs in (the same rule autopilot.ts uses for this month's lines). */
