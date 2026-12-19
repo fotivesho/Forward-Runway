@@ -115,7 +115,11 @@ export function noticed(s: Snapshot, today: ISODate, limit = 8): Noticed[] {
       });
   };
   const monthName = (i: number) => MONTH[parts(starts[i]!).m - 1]!;
-  const capAt = (c: string, avg: number) => ({ category: c, cents: Math.max(1_000, Math.round(avg / 1_000) * 1_000) });
+  // No cap at or under what's already spent this month: it would be broken the moment you set it.
+  const capAt = (c: string, avg: number, arr: number[]) => {
+    const cents = Math.max(1_000, Math.round(avg / 1_000) * 1_000);
+    return arr[6]! >= cents ? undefined : { category: c, cents };
+  };
   const told = new Set<string>();
 
   for (const [c, arr] of by) {
@@ -142,7 +146,7 @@ export function noticed(s: Snapshot, today: ISODate, limit = 8): Noticed[] {
         title: `${c} has run high for ${run} months`,
         stat: `+${usd(extra)}/mo`,
         detail: `Since ${monthName(6 - run)} it's been running about ${usd(Math.round(usual) + extra)} a month, up from ${usd(usual)}. That's ${usd(extra)} more every month.`,
-        impactCents: extra, bars: barsFor(arr), avgCents: Math.round(usual), actions: [], cap: capAt(c, usual),
+        impactCents: extra, bars: barsFor(arr), avgCents: Math.round(usual), actions: [], cap: capAt(c, usual, arr),
       });
       told.add(`hot-${c}`);
       break;
@@ -156,7 +160,7 @@ export function noticed(s: Snapshot, today: ISODate, limit = 8): Noticed[] {
         title: `${c} keeps creeping up`,
         stat: `+${usd(last - a)} since ${monthName(3).slice(0, 3)}`,
         detail: `It's climbed three months running, from about ${usd(a)} in ${monthName(3)} to ${usd(last)} last month.`,
-        impactCents: last - a, bars: barsFor(arr), avgCents: Math.round(median(full)), actions: [], cap: capAt(c, median(full)),
+        impactCents: last - a, bars: barsFor(arr), avgCents: Math.round(median(full)), actions: [], cap: capAt(c, median(full), arr),
       });
     }
 
@@ -188,7 +192,7 @@ export function noticed(s: Snapshot, today: ISODate, limit = 8): Noticed[] {
             ? `${usd(soFar)} already, more than you'd normally spend by the ${ordinal(d)} (about ${usd(usualByNow)}). An ordinary rest of ${MONTH[m - 1]} puts it near ${usd(projected)}, against a usual ${usd(usual)}.`
             : `${usd(soFar)} already across ${nowList.length} charges. By now you'd usually be near ${usd(usualByNow)}.`,
           impactCents: late ? projected - Math.round(usual) : soFar - usualByNow,
-          bars: barsFor(arr, late ? projected : undefined), avgCents: Math.round(usual), txnIds: nowList.map((t) => t.id), actions: [], cap: capAt(c, usual),
+          bars: barsFor(arr, late ? projected : undefined), avgCents: Math.round(usual), txnIds: nowList.map((t) => t.id), actions: [], cap: capAt(c, usual, arr),
         });
       }
     }

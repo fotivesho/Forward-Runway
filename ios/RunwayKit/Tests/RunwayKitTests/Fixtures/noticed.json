@@ -12037,11 +12037,7 @@
      }
     ],
     "avgCents": 30863,
-    "actions": [],
-    "cap": {
-     "category": "Shopping",
-     "cents": 31000
-    }
+    "actions": []
    },
    {
     "id": "win-Groceries-2026-11-01",
@@ -16050,11 +16046,7 @@
      }
     ],
     "avgCents": 30863,
-    "actions": [],
-    "cap": {
-     "category": "Shopping",
-     "cents": 31000
-    }
+    "actions": []
    },
    {
     "id": "mix-2027-01",
@@ -20062,11 +20054,7 @@
      }
     ],
     "avgCents": 27900,
-    "actions": [],
-    "cap": {
-     "category": "Shopping",
-     "cents": 28000
-    }
+    "actions": []
    },
    {
     "id": "mix-2027-02",
@@ -32213,11 +32201,7 @@
      }
     ],
     "avgCents": 40725,
-    "actions": [],
-    "cap": {
-     "category": "Shopping",
-     "cents": 41000
-    }
+    "actions": []
    },
    {
     "id": "mix-2028-02",
@@ -49336,11 +49320,7 @@
      "00000000-0000-4000-9000-999999999999",
      "big-dinner"
     ],
-    "actions": [],
-    "cap": {
-     "category": "Dining",
-     "cents": 72000
-    }
+    "actions": []
    },
    {
     "id": "mix-2026-12",
@@ -54231,11 +54211,7 @@
      "00000000-0000-4000-9000-999999999999",
      "big-dinner"
     ],
-    "actions": [],
-    "cap": {
-     "category": "Dining",
-     "cents": 72000
-    }
+    "actions": []
    },
    {
     "id": "mix-2026-12",

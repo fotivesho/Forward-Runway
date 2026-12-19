@@ -141,7 +141,11 @@ public struct Noticed: Codable, Sendable, Hashable, Identifiable {
             }
         }
         func monthName(_ i: Int) -> String { monthNames[starts[i].month - 1] }
-        func capAt(_ c: String, _ avg: Double) -> Cap { Cap(category: c, cents: max(1_000, ForecastEngine.jsRound(avg / 1_000) * 1_000)) }
+        // No cap at or under what's already spent this month: it would be broken the moment you set it.
+        func capAt(_ c: String, _ avg: Double, _ arr: [Int]) -> Cap? {
+            let cents = max(1_000, ForecastEngine.jsRound(avg / 1_000) * 1_000)
+            return arr[6] >= cents ? nil : Cap(category: c, cents: cents)
+        }
         func dbl(_ xs: ArraySlice<Int>) -> [Double] { xs.map(Double.init) }
         func slice(_ a: [Int], _ from: Int, _ to: Int) -> ArraySlice<Int> { from < to ? a[from..<to] : [] }
         let r = { (x: Double) in ForecastEngine.jsRound(x) }
@@ -167,7 +171,7 @@ public struct Noticed: Codable, Sendable, Hashable, Identifiable {
                 out.append(Noticed(id: "hot-\(c)-\(starts[5].iso)", kind: "hot", icon: c, tone: "warn", title: "\(c) has run high for \(run) months",
                     stat: "+\(usd(Double(extra)))/mo",
                     detail: "Since \(monthName(6 - run)) it's been running about \(usd(Double(r(usual) + extra))) a month, up from \(usd(usual)). That's \(usd(Double(extra))) more every month.",
-                    impactCents: Double(extra), category: c, bars: barsFor(arr), avgCents: r(usual), cap: capAt(c, usual)))
+                    impactCents: Double(extra), category: c, bars: barsFor(arr), avgCents: r(usual), cap: capAt(c, usual, arr)))
                 told.insert("hot-\(c)")
                 break
             }
@@ -179,7 +183,7 @@ public struct Noticed: Codable, Sendable, Hashable, Identifiable {
                 out.append(Noticed(id: "creep-\(c)-\(starts[5].iso)", kind: "creep", icon: c, tone: "warn", title: "\(c) keeps creeping up",
                     stat: "+\(usd(Double(last - a))) since \(monthName(3).prefix(3))",
                     detail: "It's climbed three months running, from about \(usd(Double(a))) in \(monthName(3)) to \(usd(Double(last))) last month.",
-                    impactCents: Double(last - a), category: c, bars: barsFor(arr), avgCents: r(JS.median(full)), cap: capAt(c, JS.median(full))))
+                    impactCents: Double(last - a), category: c, bars: barsFor(arr), avgCents: r(JS.median(full)), cap: capAt(c, JS.median(full), arr)))
             }
 
             // This month against past months, like for like: what you'd spent by this same day.
@@ -205,7 +209,7 @@ public struct Noticed: Codable, Sendable, Hashable, Identifiable {
                             ? "\(usd(soFar)) already, more than you'd normally spend by the \(ordinal(d)) (about \(usd(usualByNow))). An ordinary rest of \(monthNames[m - 1]) puts it near \(usd(Double(projected))), against a usual \(usd(usual))."
                             : "\(usd(soFar)) already across \(nowList.count) charges. By now you'd usually be near \(usd(usualByNow)).",
                         impactCents: late ? Double(projected - r(usual)) : soFar - usualByNow, category: c,
-                        bars: barsFor(arr, late ? projected : nil), avgCents: r(usual), txnIds: nowList.map(\.id), cap: capAt(c, usual)))
+                        bars: barsFor(arr, late ? projected : nil), avgCents: r(usual), txnIds: nowList.map(\.id), cap: capAt(c, usual, arr)))
                 }
             }
 
