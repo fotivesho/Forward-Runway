@@ -11,7 +11,7 @@ import { Info } from "@/components/info";
 import type { ViewProps } from "./types";
 import { BankConnections, type BankConnectionView } from "@/components/bank-connect";
 import { addDays, diffDays, formatShort } from "@/lib/dates";
-import { archiveAccount, deleteAccount, deleteGoal, deleteStatement, markStatementPaid } from "@/app/app/actions";
+import { archiveAccount, deleteAccount, deleteGoal, deleteStatement, markStatementPaid, setGoalDate } from "@/app/app/actions";
 import { ReplaceWithBankForm } from "@/components/replace-with-bank";
 import { BankAccountPanel } from "@/components/bank-account-panel";
 import { buildForecast } from "@/lib/engine";
@@ -183,6 +183,9 @@ export function AccountsView({
                 {need != null && left > 0 && (reach != null && reach >= g.targetCents
                   ? <p className="mt-1">On track for {formatShort(g.targetDate!)} at your current pace.</p>
                   : <p className="mt-1">{reach != null && <>At your current pace you&apos;ll be <Money cents={g.targetCents - Math.round(reach)} whole className="font-semibold text-warn" /> short by {formatShort(g.targetDate!)}. </>}Save about <Money cents={need} whole className="font-semibold text-ink" /> a month to make it{atLabel ? <>, or keep your pace and aim for <span className="font-semibold text-ink">{atLabel}</span></> : ""}.</p>)}
+                {need != null && left > 0 && at && atLabel && !(reach != null && reach >= g.targetCents) && (
+                  <div className="mt-2"><QuickAction action={setGoalDate} fields={{ id: g.id, date: at }}>Move the date to {atLabel}</QuickAction></div>
+                )}
               </div>
             );
           })()}

@@ -80,6 +80,15 @@ struct GoalEditor: View {
                         Text((line.reach.map { "At your current pace you'll be \(Format.dollars(goal.targetCents - Cents($0.rounded()))) short by \(Format.shortDate(by)). " } ?? "")
                              + "Save about \(Format.dollars(need)) a month to make it" + (atLabel.map { ", or keep your pace and aim for \($0)." } ?? "."))
                     }
+                    // One tap to act on it (as on the website): move the date to when today's pace gets there, then Save.
+                    if let at, let atLabel, line.reach.map({ Cents($0.rounded()) < goal.targetCents }) ?? false {
+                        Button("Move the date to \(atLabel)", systemImage: "calendar") {
+                            withAnimation(.smooth) { hasDate = true; date = at.date() }
+                        }
+                        .font(.footnote.weight(.semibold))
+                        .tint(Theme.brand)
+                        .padding(.top, 2)
+                    }
                 }
             }
             .font(.footnote)

@@ -880,6 +880,16 @@ export async function saveGoal(_: ActionState, form: FormData): Promise<ActionSt
   return ok(id ? "Goal updated." : "Goal added.");
 }
 
+/** Move a goal's date (one tap from "keep your pace and aim for …"). */
+export async function setGoalDate(form: FormData) {
+  const { supabase } = await session();
+  const id = idFrom(form);
+  const date = String(form.get("date") ?? "");
+  if (!id || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+  await supabase.from("savings_goals").update({ target_date: date }).eq("id", id);
+  revalidatePath("/app", "layout");
+}
+
 export async function deleteGoal(form: FormData) {
   const { supabase } = await session();
   const id = idFrom(form);
