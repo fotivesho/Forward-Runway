@@ -1,3 +1,4 @@
+import { verdictWord } from "@/components/afford-result";
 import Link from "next/link";
 import { Plane, Sparkles } from "lucide-react";
 import { formatShort } from "@/lib/dates";
@@ -143,7 +144,7 @@ export function Story({ d }: { d: LandingData }) {
         >
           <div className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-brand px-4 py-2.5 text-[15px] font-medium text-brand-ink">{d.scenario.ask}</div>
           <p className="mt-3 flex items-center gap-1.5 text-xs text-brand"><Sparkles size={12} /> Smart estimate: about {usd(d.scenario.cents)} for 2 nights, meals and gas</p>
-          <p className={`font-display mt-4 text-4xl leading-none ${d.scenario.verdict === "yes" ? "text-brand" : d.scenario.verdict === "not_yet" ? "text-danger" : "text-warn"}`}>{d.scenario.headline}</p>
+          <p className={`font-display mt-4 text-4xl leading-none ${d.scenario.verdict === "yes" ? "text-brand" : d.scenario.verdict === "not_yet" ? "text-danger" : "text-warn"}`}>{verdictWord(d.scenario)}</p>
           <dl className="mt-5 divide-y divide-line border-y border-line">
             <div className="flex items-baseline justify-between gap-3 py-3">
               <dt className="text-sm text-muted">Free to spend until {formatShort(d.scenario.room.end)}</dt>

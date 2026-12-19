@@ -215,17 +215,17 @@ function doableTitle(a: AffordCheck["action"]): string {
   const amt = a.title.match(/\$[\d,]+(?:\.\d\d)?/)?.[0];
   switch (a.kind) {
     case "move":
-      return amt ? `Yes, with ${amt} from savings` : "Yes, with savings";
+      return amt ? `Only with ${amt} from savings` : "Only with savings";
     case "skip_plan":
-      return "Yes, if you skip a plan";
+      return "Only if you skip a plan";
     case "lean":
-      return "Yes, if you spend less";
+      return "Only if you spend less";
     case "wait":
-      return "Yes, if you wait";
+      return "Only if you wait";
     case "cheaper":
-      return amt ? `Yes, at ${amt}` : "Yes, for less";
+      return amt ? `Only at ${amt}` : "Only for less";
     default:
-      return "Yes, with a change";
+      return "Only with a change";
   }
 }
 
@@ -339,7 +339,7 @@ export function explain(check: AffordCheck, reservedCents = 0): { title: string;
     : card
       ? `${card.name.split(" ")[0]} bill would be ${dollars(card.withCents - card.capCents)} more than you can pay.`
       : `You have ${dollars(r.before)} for ${period}; this is ${dollars(r.shortfall)} more.`;
-  if (check.verdict === "yes_with_plan") return { title: doableTitle(check.action), why: gap };
+  if (check.verdict === "yes_with_plan") return { title: doableTitle(check.action), why: check.action.kind === "move" && below ? `Without it: ${gap.charAt(0).toLowerCase()}${gap.slice(1)}` : gap };
   return { title: "Not yet", why: `${gap} Savings can't cover it yet.` };
 }
 
@@ -519,4 +519,10 @@ function ChosenBanner({ chosen, demo, card }: { chosen: { option: AffordCheck["a
       <p className="mt-1.5 text-[11px] text-muted">{demo ? "Demo preview: in your account this updates your forecast, caps and calendar." : "Your forecast, caps and calendar are updated."}</p>
     </div>
   );
+}
+
+/** The answer in one of the app's few words: Fits, Planned, With a change, Not yet. The same on every screen. */
+export function verdictWord(c: Pick<AffordCheck, "verdict" | "headline">): string {
+  if (c.verdict === "yes") return c.headline === "Yes, it's already planned." ? "Planned" : "Fits";
+  return c.verdict === "yes_with_plan" ? "With a change" : "Not yet";
 }

@@ -256,6 +256,15 @@ struct VerdictHero: View {
     let check: AffordCheck
     let title: String
 
+    /// One of the app's few answers, the same words as the website: Fits, Planned, With a change, Not yet.
+    static func word(_ c: AffordCheck) -> String {
+        switch c.verdict {
+        case .yes: c.headline == "Yes, it's already planned." ? "Planned" : "Fits"
+        case .yesWithPlan: "With a change"
+        case .notYet: "Not yet"
+        }
+    }
+
     static func style(_ verdict: AffordVerdict?) -> (symbol: String, tint: Color) {
         switch verdict {
         case .yes?: ("checkmark.circle.fill", Theme.brand)
@@ -278,7 +287,7 @@ struct VerdictHero: View {
                     .contentTransition(.symbolEffect(.replace))
                     .symbolEffect(.bounce, value: check.verdict)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(check.headline)
+                    Text(Self.word(check))
                         .font(.title2.weight(.bold))
                         .foregroundStyle(Theme.display)
                     if !title.isEmpty {
@@ -541,7 +550,7 @@ struct OptionsList: View {
                     let style = VerdictHero.style(preview.verdict)
                     HStack(spacing: 8) {
                         Image(systemName: style.symbol).foregroundStyle(style.tint)
-                        Text("Then: \(preview.headline)")
+                        Text("Then: \(VerdictHero.word(preview))")
                             .font(.footnote.weight(.semibold))
                             .foregroundStyle(Theme.display)
                         Spacer()

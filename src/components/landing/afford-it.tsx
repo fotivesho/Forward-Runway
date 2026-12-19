@@ -1,5 +1,6 @@
 "use client";
 
+import { verdictWord } from "@/components/afford-result";
 import Link from "next/link";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { addDays, dayOfWeek, formatShort, type ISODate } from "@/lib/dates";
@@ -219,7 +220,7 @@ export function AffordIt({
             </p>
             <p className={`font-display flex items-center gap-2 text-[1.75rem] leading-tight sm:mt-1 sm:text-5xl ${look.word}`}>
               <span aria-hidden className="text-2xl sm:text-3xl">{look.icon}</span>
-              {result.headline}
+              {verdictWord(result)}
             </p>
 
             <div className="mt-2 sm:mt-5">
