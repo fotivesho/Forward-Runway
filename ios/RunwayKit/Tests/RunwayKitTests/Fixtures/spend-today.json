@@ -211,7 +211,45 @@
    "aheadCents": -21001,
    "perDayCents": 5338,
    "daysLeft": 27
-  }
+  },
+  "limits": [
+   {
+    "date": "2026-12-05",
+    "base": 6000,
+    "event": 0,
+    "expected": 0
+   },
+   {
+    "date": "2026-12-06",
+    "base": 6000,
+    "event": 2500,
+    "expected": 7838
+   },
+   {
+    "date": "2026-12-06",
+    "base": 900,
+    "event": 0,
+    "expected": 900
+   },
+   {
+    "date": "2026-12-31",
+    "base": 12000,
+    "event": 0,
+    "expected": 5338
+   },
+   {
+    "date": "2027-01-01",
+    "base": 6000,
+    "event": 0,
+    "expected": 6000
+   },
+   {
+    "date": "2026-12-04",
+    "base": 6000,
+    "event": 0,
+    "expected": 6000
+   }
+  ]
  },
  {
   "today": "2026-12-05",
@@ -425,7 +463,45 @@
    "aheadCents": -21001,
    "perDayCents": 5338,
    "daysLeft": 27
-  }
+  },
+  "limits": [
+   {
+    "date": "2026-12-05",
+    "base": 6000,
+    "event": 0,
+    "expected": 2000
+   },
+   {
+    "date": "2026-12-06",
+    "base": 6000,
+    "event": 2500,
+    "expected": 7838
+   },
+   {
+    "date": "2026-12-06",
+    "base": 900,
+    "event": 0,
+    "expected": 900
+   },
+   {
+    "date": "2026-12-31",
+    "base": 12000,
+    "event": 0,
+    "expected": 5338
+   },
+   {
+    "date": "2027-01-01",
+    "base": 6000,
+    "event": 0,
+    "expected": 6000
+   },
+   {
+    "date": "2026-12-04",
+    "base": 6000,
+    "event": 0,
+    "expected": 6000
+   }
+  ]
  },
  {
   "today": "2026-12-05",
@@ -639,7 +715,45 @@
    "aheadCents": -21001,
    "perDayCents": 5338,
    "daysLeft": 27
-  }
+  },
+  "limits": [
+   {
+    "date": "2026-12-05",
+    "base": 6000,
+    "event": 0,
+    "expected": 5338
+   },
+   {
+    "date": "2026-12-06",
+    "base": 6000,
+    "event": 2500,
+    "expected": 7838
+   },
+   {
+    "date": "2026-12-06",
+    "base": 900,
+    "event": 0,
+    "expected": 900
+   },
+   {
+    "date": "2026-12-31",
+    "base": 12000,
+    "event": 0,
+    "expected": 5338
+   },
+   {
+    "date": "2027-01-01",
+    "base": 6000,
+    "event": 0,
+    "expected": 6000
+   },
+   {
+    "date": "2026-12-04",
+    "base": 6000,
+    "event": 0,
+    "expected": 6000
+   }
+  ]
  },
  {
   "today": "2026-12-05",
@@ -853,7 +967,45 @@
    "aheadCents": -21001,
    "perDayCents": 5338,
    "daysLeft": 27
-  }
+  },
+  "limits": [
+   {
+    "date": "2026-12-05",
+    "base": 6000,
+    "event": 0,
+    "expected": 5338
+   },
+   {
+    "date": "2026-12-06",
+    "base": 6000,
+    "event": 2500,
+    "expected": 7838
+   },
+   {
+    "date": "2026-12-06",
+    "base": 900,
+    "event": 0,
+    "expected": 900
+   },
+   {
+    "date": "2026-12-31",
+    "base": 12000,
+    "event": 0,
+    "expected": 5338
+   },
+   {
+    "date": "2027-01-01",
+    "base": 6000,
+    "event": 0,
+    "expected": 6000
+   },
+   {
+    "date": "2026-12-04",
+    "base": 6000,
+    "event": 0,
+    "expected": 6000
+   }
+  ]
  },
  {
   "today": "2026-12-05",
@@ -1074,7 +1226,45 @@
    "aheadCents": -8453,
    "perDayCents": 2290,
    "daysLeft": 27
-  }
+  },
+  "limits": [
+   {
+    "date": "2026-12-05",
+    "base": 6000,
+    "event": 0,
+    "expected": 6790
+   },
+   {
+    "date": "2026-12-06",
+    "base": 6000,
+    "event": 2500,
+    "expected": 4790
+   },
+   {
+    "date": "2026-12-06",
+    "base": 900,
+    "event": 0,
+    "expected": 900
+   },
+   {
+    "date": "2026-12-31",
+    "base": 12000,
+    "event": 0,
+    "expected": 2290
+   },
+   {
+    "date": "2027-01-01",
+    "base": 6000,
+    "event": 0,
+    "expected": 6000
+   },
+   {
+    "date": "2026-12-04",
+    "base": 6000,
+    "event": 0,
+    "expected": 6000
+   }
+  ]
  },
  {
   "today": "2026-12-05",
@@ -1288,7 +1478,45 @@
    "aheadCents": -83743,
    "perDayCents": 19745,
    "daysLeft": 27
-  }
+  },
+  "limits": [
+   {
+    "date": "2026-12-05",
+    "base": 6000,
+    "event": 0,
+    "expected": 19745
+   },
+   {
+    "date": "2026-12-06",
+    "base": 6000,
+    "event": 2500,
+    "expected": 8500
+   },
+   {
+    "date": "2026-12-06",
+    "base": 900,
+    "event": 0,
+    "expected": 900
+   },
+   {
+    "date": "2026-12-31",
+    "base": 12000,
+    "event": 0,
+    "expected": 12000
+   },
+   {
+    "date": "2027-01-01",
+    "base": 6000,
+    "event": 0,
+    "expected": 6000
+   },
+   {
+    "date": "2026-12-04",
+    "base": 6000,
+    "event": 0,
+    "expected": 6000
+   }
+  ]
  },
  {
   "today": "2026-12-05",
@@ -1435,7 +1663,45 @@
    "aheadCents": 20000,
    "perDayCents": 2365,
    "daysLeft": 27
-  }
+  },
+  "limits": [
+   {
+    "date": "2026-12-05",
+    "base": 6000,
+    "event": 0,
+    "expected": 2365
+   },
+   {
+    "date": "2026-12-06",
+    "base": 6000,
+    "event": 2500,
+    "expected": 4865
+   },
+   {
+    "date": "2026-12-06",
+    "base": 900,
+    "event": 0,
+    "expected": 900
+   },
+   {
+    "date": "2026-12-31",
+    "base": 12000,
+    "event": 0,
+    "expected": 2365
+   },
+   {
+    "date": "2027-01-01",
+    "base": 6000,
+    "event": 0,
+    "expected": 6000
+   },
+   {
+    "date": "2026-12-04",
+    "base": 6000,
+    "event": 0,
+    "expected": 6000
+   }
+  ]
  },
  {
   "today": "2026-12-05",
@@ -1575,7 +1841,45 @@
    "aheadCents": 0,
    "perDayCents": 0,
    "daysLeft": 27
-  }
+  },
+  "limits": [
+   {
+    "date": "2026-12-05",
+    "base": 6000,
+    "event": 0,
+    "expected": 7000
+   },
+   {
+    "date": "2026-12-06",
+    "base": 6000,
+    "event": 2500,
+    "expected": 8500
+   },
+   {
+    "date": "2026-12-06",
+    "base": 900,
+    "event": 0,
+    "expected": 900
+   },
+   {
+    "date": "2026-12-31",
+    "base": 12000,
+    "event": 0,
+    "expected": 12000
+   },
+   {
+    "date": "2027-01-01",
+    "base": 6000,
+    "event": 0,
+    "expected": 6000
+   },
+   {
+    "date": "2026-12-04",
+    "base": 6000,
+    "event": 0,
+    "expected": 6000
+   }
+  ]
  },
  {
   "today": "2026-12-05",
@@ -1789,7 +2093,45 @@
    "aheadCents": 0,
    "perDayCents": 0,
    "daysLeft": 27
-  }
+  },
+  "limits": [
+   {
+    "date": "2026-12-05",
+    "base": 6000,
+    "event": 0,
+    "expected": 7000
+   },
+   {
+    "date": "2026-12-06",
+    "base": 6000,
+    "event": 2500,
+    "expected": 8500
+   },
+   {
+    "date": "2026-12-06",
+    "base": 900,
+    "event": 0,
+    "expected": 900
+   },
+   {
+    "date": "2026-12-31",
+    "base": 12000,
+    "event": 0,
+    "expected": 12000
+   },
+   {
+    "date": "2027-01-01",
+    "base": 6000,
+    "event": 0,
+    "expected": 6000
+   },
+   {
+    "date": "2026-12-04",
+    "base": 6000,
+    "event": 0,
+    "expected": 6000
+   }
+  ]
  },
  {
   "today": "2027-02-26",
@@ -1985,7 +2327,45 @@
    "aheadCents": -38404,
    "perDayCents": 14063,
    "daysLeft": 3
-  }
+  },
+  "limits": [
+   {
+    "date": "2027-02-26",
+    "base": 6000,
+    "event": 0,
+    "expected": 0
+   },
+   {
+    "date": "2027-02-27",
+    "base": 6000,
+    "event": 2500,
+    "expected": 8500
+   },
+   {
+    "date": "2027-02-27",
+    "base": 900,
+    "event": 0,
+    "expected": 900
+   },
+   {
+    "date": "2027-02-28",
+    "base": 12000,
+    "event": 0,
+    "expected": 12000
+   },
+   {
+    "date": "2027-03-01",
+    "base": 6000,
+    "event": 0,
+    "expected": 6000
+   },
+   {
+    "date": "2027-02-25",
+    "base": 6000,
+    "event": 0,
+    "expected": 6000
+   }
+  ]
  },
  {
   "today": "2027-02-26",
@@ -2181,7 +2561,45 @@
    "aheadCents": -38404,
    "perDayCents": 14063,
    "daysLeft": 3
-  }
+  },
+  "limits": [
+   {
+    "date": "2027-02-26",
+    "base": 6000,
+    "event": 0,
+    "expected": 2000
+   },
+   {
+    "date": "2027-02-27",
+    "base": 6000,
+    "event": 2500,
+    "expected": 8500
+   },
+   {
+    "date": "2027-02-27",
+    "base": 900,
+    "event": 0,
+    "expected": 900
+   },
+   {
+    "date": "2027-02-28",
+    "base": 12000,
+    "event": 0,
+    "expected": 12000
+   },
+   {
+    "date": "2027-03-01",
+    "base": 6000,
+    "event": 0,
+    "expected": 6000
+   },
+   {
+    "date": "2027-02-25",
+    "base": 6000,
+    "event": 0,
+    "expected": 6000
+   }
+  ]
  },
  {
   "today": "2027-02-26",
@@ -2377,7 +2795,45 @@
    "aheadCents": -38404,
    "perDayCents": 14063,
    "daysLeft": 3
-  }
+  },
+  "limits": [
+   {
+    "date": "2027-02-26",
+    "base": 6000,
+    "event": 0,
+    "expected": 14063
+   },
+   {
+    "date": "2027-02-27",
+    "base": 6000,
+    "event": 2500,
+    "expected": 8500
+   },
+   {
+    "date": "2027-02-27",
+    "base": 900,
+    "event": 0,
+    "expected": 900
+   },
+   {
+    "date": "2027-02-28",
+    "base": 12000,
+    "event": 0,
+    "expected": 12000
+   },
+   {
+    "date": "2027-03-01",
+    "base": 6000,
+    "event": 0,
+    "expected": 6000
+   },
+   {
+    "date": "2027-02-25",
+    "base": 6000,
+    "event": 0,
+    "expected": 6000
+   }
+  ]
  },
  {
   "today": "2027-02-26",
@@ -2573,7 +3029,45 @@
    "aheadCents": -38404,
    "perDayCents": 14063,
    "daysLeft": 3
-  }
+  },
+  "limits": [
+   {
+    "date": "2027-02-26",
+    "base": 6000,
+    "event": 0,
+    "expected": 9000
+   },
+   {
+    "date": "2027-02-27",
+    "base": 6000,
+    "event": 2500,
+    "expected": 8500
+   },
+   {
+    "date": "2027-02-27",
+    "base": 900,
+    "event": 0,
+    "expected": 900
+   },
+   {
+    "date": "2027-02-28",
+    "base": 12000,
+    "event": 0,
+    "expected": 12000
+   },
+   {
+    "date": "2027-03-01",
+    "base": 6000,
+    "event": 0,
+    "expected": 6000
+   },
+   {
+    "date": "2027-02-25",
+    "base": 6000,
+    "event": 0,
+    "expected": 6000
+   }
+  ]
  },
  {
   "today": "2027-02-26",
@@ -2776,7 +3270,45 @@
    "aheadCents": 33281,
    "perDayCents": 0,
    "daysLeft": 3
-  }
+  },
+  "limits": [
+   {
+    "date": "2027-02-26",
+    "base": 6000,
+    "event": 0,
+    "expected": 4500
+   },
+   {
+    "date": "2027-02-27",
+    "base": 6000,
+    "event": 2500,
+    "expected": 2500
+   },
+   {
+    "date": "2027-02-27",
+    "base": 900,
+    "event": 0,
+    "expected": 0
+   },
+   {
+    "date": "2027-02-28",
+    "base": 12000,
+    "event": 0,
+    "expected": 0
+   },
+   {
+    "date": "2027-03-01",
+    "base": 6000,
+    "event": 0,
+    "expected": 6000
+   },
+   {
+    "date": "2027-02-25",
+    "base": 6000,
+    "event": 0,
+    "expected": 6000
+   }
+  ]
  },
  {
   "today": "2027-02-26",
@@ -2972,7 +3504,45 @@
    "aheadCents": -396833,
    "perDayCents": 142730,
    "daysLeft": 3
-  }
+  },
+  "limits": [
+   {
+    "date": "2027-02-26",
+    "base": 6000,
+    "event": 0,
+    "expected": 50000
+   },
+   {
+    "date": "2027-02-27",
+    "base": 6000,
+    "event": 2500,
+    "expected": 8500
+   },
+   {
+    "date": "2027-02-27",
+    "base": 900,
+    "event": 0,
+    "expected": 900
+   },
+   {
+    "date": "2027-02-28",
+    "base": 12000,
+    "event": 0,
+    "expected": 12000
+   },
+   {
+    "date": "2027-03-01",
+    "base": 6000,
+    "event": 0,
+    "expected": 6000
+   },
+   {
+    "date": "2027-02-25",
+    "base": 6000,
+    "event": 0,
+    "expected": 6000
+   }
+  ]
  },
  {
   "today": "2027-02-26",
@@ -3119,7 +3689,45 @@
    "aheadCents": 20000,
    "perDayCents": 0,
    "daysLeft": 3
-  }
+  },
+  "limits": [
+   {
+    "date": "2027-02-26",
+    "base": 6000,
+    "event": 0,
+    "expected": 0
+   },
+   {
+    "date": "2027-02-27",
+    "base": 6000,
+    "event": 2500,
+    "expected": 2500
+   },
+   {
+    "date": "2027-02-27",
+    "base": 900,
+    "event": 0,
+    "expected": 0
+   },
+   {
+    "date": "2027-02-28",
+    "base": 12000,
+    "event": 0,
+    "expected": 0
+   },
+   {
+    "date": "2027-03-01",
+    "base": 6000,
+    "event": 0,
+    "expected": 6000
+   },
+   {
+    "date": "2027-02-25",
+    "base": 6000,
+    "event": 0,
+    "expected": 6000
+   }
+  ]
  },
  {
   "today": "2027-02-26",
@@ -3259,7 +3867,45 @@
    "aheadCents": 0,
    "perDayCents": 0,
    "daysLeft": 3
-  }
+  },
+  "limits": [
+   {
+    "date": "2027-02-26",
+    "base": 6000,
+    "event": 0,
+    "expected": 7000
+   },
+   {
+    "date": "2027-02-27",
+    "base": 6000,
+    "event": 2500,
+    "expected": 8500
+   },
+   {
+    "date": "2027-02-27",
+    "base": 900,
+    "event": 0,
+    "expected": 900
+   },
+   {
+    "date": "2027-02-28",
+    "base": 12000,
+    "event": 0,
+    "expected": 12000
+   },
+   {
+    "date": "2027-03-01",
+    "base": 6000,
+    "event": 0,
+    "expected": 6000
+   },
+   {
+    "date": "2027-02-25",
+    "base": 6000,
+    "event": 0,
+    "expected": 6000
+   }
+  ]
  },
  {
   "today": "2027-02-26",
@@ -3455,6 +4101,44 @@
    "aheadCents": 0,
    "perDayCents": 0,
    "daysLeft": 3
-  }
+  },
+  "limits": [
+   {
+    "date": "2027-02-26",
+    "base": 6000,
+    "event": 0,
+    "expected": 7000
+   },
+   {
+    "date": "2027-02-27",
+    "base": 6000,
+    "event": 2500,
+    "expected": 8500
+   },
+   {
+    "date": "2027-02-27",
+    "base": 900,
+    "event": 0,
+    "expected": 900
+   },
+   {
+    "date": "2027-02-28",
+    "base": 12000,
+    "event": 0,
+    "expected": 12000
+   },
+   {
+    "date": "2027-03-01",
+    "base": 6000,
+    "event": 0,
+    "expected": 6000
+   },
+   {
+    "date": "2027-02-25",
+    "base": 6000,
+    "event": 0,
+    "expected": 6000
+   }
+  ]
  }
 ]

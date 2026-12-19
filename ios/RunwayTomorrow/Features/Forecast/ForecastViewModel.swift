@@ -61,6 +61,8 @@ final class ForecastViewModel {
     private(set) var planDays: PlanDays?
     /// The limits with your plans set aside, and each plan's answer.
     private(set) var limits: DayLimits?
+    /// Today's number and the budget's pace: each day's limit follows both rules, as on Today.
+    private(set) var spend: SpendToday?
 
     private var input: EngineInput?
 
@@ -89,10 +91,11 @@ final class ForecastViewModel {
         }
     }
 
-    func load(_ input: EngineInput, horizonDays: Int, plans book: PlanBook = PlanBook()) {
+    func load(_ input: EngineInput, horizonDays: Int, plans book: PlanBook = PlanBook(), own: [String: Cents] = [:]) {
         self.input = input
         horizon = Horizon(rawValue: horizonDays) ?? .threeMonths
         limits = PlanStore.limits(input, book)
+        spend = limits.map { PlanStore.spendToday(input, $0, own: own, prefs: CloudSync.budgetPrefs()) }
         let long = ForecastEngine.build(input, horizonDays: Self.runwayHorizonDays)
         runway = RunwaySummary(long, real: RealLine.compute(input, long))
         recompute()
@@ -144,7 +147,7 @@ final class ForecastViewModel {
         floorCents = full.floorCents
         issues = full.issues
         planDays = limits.map { m in
-            PlanDays.of(input, full, real: line.real, limits: m, plans: m.events.filter { $0.duplicate == nil }.map(DayPlan.init))
+            PlanDays.of(input, full, real: line.real, limits: m, plans: m.events.filter { $0.duplicate == nil }.map(DayPlan.init), spend: spend)
         }
         if let selectedDay, !points.contains(where: { $0.day == selectedDay }) { self.selectedDay = nil }
     }

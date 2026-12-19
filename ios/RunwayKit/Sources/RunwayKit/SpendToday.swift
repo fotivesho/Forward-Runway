@@ -52,4 +52,13 @@ public struct SpendToday: Codable, Sendable, Hashable {
         return SpendToday(cents: byBudget ? budgetToday : cash, cashCents: cash, budgetCents: budgetToday, by: byBudget ? .budget : .cash,
                           status: status, budgetTotalCents: budget, leftCents: left, aheadCents: ahead, perDayCents: perDay, daysLeft: daysLeft)
     }
+
+    /// spend-today.ts paceLimit: any day's limit with both rules in it, so every screen shows the same number
+    /// for the same day. Today: today's number. A later day this month: the lower of cash's everyday amount and
+    /// the budget's pace, plus that day's plans. Past days, later months, or no budgets: cash's amount as it is.
+    public static func paceLimit(_ st: SpendToday?, today: Day, date: Day, base: Cents, event: Cents) -> Cents {
+        if let st, date == today { return st.cents }
+        guard let st, st.budgetCents != nil, date >= today, today.days(until: date) < st.daysLeft else { return base + event }
+        return min(base, st.perDayCents) + event
+    }
 }

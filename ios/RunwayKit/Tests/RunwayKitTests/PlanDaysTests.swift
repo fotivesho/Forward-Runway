@@ -14,6 +14,7 @@ struct PlanDaysTests {
         let name: String
         let horizon: Int
         let input: EngineInput
+        let spend: SpendToday?
         let expected: PlanDays
         let weekdays: [Weekday]
     }
@@ -25,7 +26,7 @@ struct PlanDaysTests {
         for c in cases {
             let f = ForecastEngine.build(c.input, horizonDays: c.horizon)
             let real = RealLine.compute(c.input, f).real
-            let mine = PlanDays.of(c.input, f, real: real, limits: DayLimits.of(c.input))
+            let mine = PlanDays.of(c.input, f, real: real, limits: DayLimits.of(c.input), spend: c.spend)
             #expect(mine.limitsLow == c.expected.limitsLow, "\(c.name) low")
             #expect(mine.need == c.expected.need && mine.firstUnder == c.expected.firstUnder && mine.moveBy == c.expected.moveBy, "\(c.name) move")
             #expect(mine.from == c.expected.from, "\(c.name) from")

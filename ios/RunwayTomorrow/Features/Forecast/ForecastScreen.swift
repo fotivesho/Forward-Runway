@@ -13,6 +13,7 @@ struct ForecastScreen: View {
     @Query private var overrides: [OverrideRecord]
     @Query private var transfers: [TransferRecord]
     @Query private var settingsRows: [SettingsRecord]
+    @Query(sort: \CategoryBudgetRecord.name) private var budgets: [CategoryBudgetRecord]
     @AppStorage(PlanStore.key) private var plansData = Data()
     /// "Not today" on a likely trip: changing it re-reads the forecast.
     @AppStorage(TripLaterStore.key) private var tripLaterData = Data()
@@ -169,7 +170,8 @@ struct ForecastScreen: View {
     }
 
     private func reload() {
-        model.load(engineInput, horizonDays: model.horizon.rawValue, plans: PlanStore.decode(plansData))
+        model.load(engineInput, horizonDays: model.horizon.rawValue, plans: PlanStore.decode(plansData),
+                   own: Dictionary(budgets.map { ($0.name, $0.monthlyCents) }, uniquingKeysWith: { _, last in last }))
     }
 
     private func feedback(from old: Day?, to new: Day?) -> SensoryFeedback? {

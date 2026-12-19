@@ -102,7 +102,7 @@ public struct PlanDays: Codable, Sendable, Hashable {
         return toCome(EverydayCash.compute(input, f, perDay: baseOn), accountId, dueDate)
     }
 
-    public static func of(_ input: EngineInput, _ f: Forecast, real: [Cents], limits m: DayLimits, plans: [DayPlan] = []) -> PlanDays {
+    public static func of(_ input: EngineInput, _ f: Forecast, real: [Cents], limits m: DayLimits, plans: [DayPlan] = [], spend st: SpendToday? = nil) -> PlanDays {
         let today = input.today
         var capOf: [Day: DayCap] = [:]
         for d in m.plan.days where capOf[d.date] == nil { capOf[d.date] = d }
@@ -110,8 +110,14 @@ public struct PlanDays: Codable, Sendable, Hashable {
         for (i, d) in f.days.enumerated() where indexOf[d.date] == nil { indexOf[d.date] = i }
         func realOn(_ d: Day) -> Cents? { indexOf[d].map { real[$0] } }
         // Lands at: your balance that night if you keep to your limits (the plan), with card purchases
-        // leaving cash when their statement is paid.
-        func baseOn(_ d: Day) -> Cents { m.plan.days.first { $0.date == d }?.baseCents ?? m.baselineByDay[d.iso] ?? 0 }
+        // leaving cash when their statement is paid. With a budget, a day's everyday amount is the lower of
+        // cash's and the budget's pace (spend-today.ts).
+        func cashBase(_ d: Day) -> Cents { m.plan.days.first { $0.date == d }?.baseCents ?? m.baselineByDay[d.iso] ?? 0 }
+        let todayEvents = m.plan.days.first { $0.date == today }?.eventCents ?? 0
+        func baseOn(_ d: Day) -> Cents {
+            d == today ? max(0, SpendToday.paceLimit(st, today: today, date: d, base: cashBase(d), event: todayEvents) - todayEvents)
+                : SpendToday.paceLimit(st, today: today, date: d, base: cashBase(d), event: 0)
+        }
         let cash = EverydayCash.compute(input, f, perDay: baseOn)
         var atLimits: [Day: Cents] = [:]
         var low: (Day, Double) = (f.days[0].date, .infinity)
@@ -142,9 +148,13 @@ public struct PlanDays: Codable, Sendable, Hashable {
         if moveBy < today { moveBy = today }
         func plansOn(_ d: Day) -> [DayPlan] { plans.filter { $0.date == d } }
         func limit(_ d: Day) -> DayLimit? {
-            if let c = capOf[d] { return DayLimit(cents: c.capCents, firm: true, reasons: c.reasons ?? [], spent: c.date == today ? c.spentCents : 0) }
+            if let c = capOf[d] {
+                return DayLimit(cents: SpendToday.paceLimit(st, today: today, date: d, base: c.baseCents, event: c.eventCents), firm: true,
+                                reasons: c.reasons ?? [], spent: c.date == today ? c.spentCents : 0)
+            }
             guard let base = m.baselineByDay[d.iso] else { return nil }
-            return DayLimit(cents: base + plansOn(d).reduce(0) { $0 + $1.capCents }, firm: false, reasons: m.leanReasons[d.iso] ?? [], spent: 0)
+            return DayLimit(cents: SpendToday.paceLimit(st, today: today, date: d, base: base, event: plansOn(d).reduce(0) { $0 + $1.capCents }),
+                            firm: false, reasons: m.leanReasons[d.iso] ?? [], spent: 0)
         }
         let rows = f.days.map { d -> PlanDayRow in
             let l = limit(d.date)

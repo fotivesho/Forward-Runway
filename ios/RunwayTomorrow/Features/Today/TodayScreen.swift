@@ -206,7 +206,16 @@ struct TodayScreen: View {
                 CardGuard.of(CardBill.all(input, accountId: a.id), today: input.today)
                     .flatMap { $0.billCents > 0 ? CardGuardCard.Item(id: a.id, name: a.name, guard: $0) : nil }
             }.prefix(2).map { $0 }
-            return (limits, limits.capDays(), PlanStore.spendToday(input, limits, own: own, prefs: prefs), cards)
+            let spend = PlanStore.spendToday(input, limits, own: own, prefs: prefs)
+            // The same number for each day as everywhere else: cash is the ceiling, the budget sets the pace.
+            let days = limits.capDays().map { d -> DayLimits.CapDay in
+                var d = d
+                let v = SpendToday.paceLimit(spend, today: input.today, date: d.cap.date, base: d.cap.baseCents, event: d.cap.eventCents)
+                d.cap.capCents = v
+                d.cap.remainingCents = v
+                return d
+            }
+            return (limits, days, spend, cards)
         }.value
         if Task.isCancelled { return }
         withAnimation(.smooth) {

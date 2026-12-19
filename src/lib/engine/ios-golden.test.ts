@@ -32,7 +32,7 @@ import { toEngineInput, type Snapshot } from "../data/snapshot";
 import { predict, spendModel } from "../view/patterns";
 import { realLine } from "../view/real-line";
 import { budgetMonth, type BudgetMonth } from "../view/budget-month";
-import { spendToday } from "../view/spend-today";
+import { paceLimit, spendToday } from "../view/spend-today";
 import { categoryHistory } from "../view/category-history";
 import { itemStats, txnHistory, howOften, ruleHistory, type StatPeriod } from "../view/history";
 import { ruleOccurrences } from "../engine";
@@ -712,12 +712,13 @@ describe("iOS golden fixtures", () => {
       const f = buildForecast(input, horizon);
       const life = realLine(snap, today, f, input);
       const m = buildDashboard(snap, today, 30, new Date(`${today}T15:00:00.000Z`));
-      const pd = planDays(snap, input, f, life.real, m);
+      const pd = planDays(snap, input, f, life.real, m, [], m.spendToday);
       const clean = JSON.parse(JSON.stringify({ ...input, plans: undefined, everydayPay: undefined })) as EngineInput;
       return {
         name: `${today} ${horizon}d${low ? " low" : ""}`,
         horizon,
         input: { ...clean, accounts: clean.accounts.map(({ balanceUpdatedAt: _, ...a }) => a) },
+        spend: m.spendToday,
         expected: pd,
         weekdays: pd.rows.filter((r) => r.limit).slice(0, 10).map((r) => ({ date: r.date, everydayLimit: r.everydayLimit, expected: pastWeekdays(snap, today, r.date, r.everydayLimit) })),
       };
@@ -1078,7 +1079,16 @@ describe("iOS golden fixtures", () => {
       st.push({ today, month: { ...month, everyday: { ...month.everyday, categories: [] } }, cash: 7_000, tight: false });
       st.push({ today, month: { ...month, mode: "past" }, cash: 7_000, tight: false });
     }
-    sync("spend-today.json", st.map((c) => ({ ...c, expected: spendToday(c.month, c.today as ISODate, c.cash, c.tight) })));
+    sync(
+      "spend-today.json",
+      st.map((c) => {
+        const expected = spendToday(c.month, c.today as ISODate, c.cash, c.tight);
+        const t = c.today as ISODate;
+        // Each day's limit with both rules in it: today, tomorrow (with a plan), the month's last day, next month, yesterday.
+        const days: Array<[ISODate, number, number]> = [[t, 6_000, 0], [addDays(t, 1), 6_000, 2_500], [addDays(t, 1), 900, 0], [c.month.end, 12_000, 0], [addDays(c.month.end, 1), 6_000, 0], [addDays(t, -1), 6_000, 0]];
+        return { ...c, expected, limits: days.map(([date, base, event]) => ({ date, base, event, expected: paceLimit(expected, t, date, base, event) })) };
+      }),
+    );
     // Activity: this month's spending by day against a usual day (one date with no history before it).
     const acts = ["2026-12-12", "2027-02-26", "2026-09-03"].map((today) => {
       const snap = demoSnapshot(today, `${today}T15:00:00.000Z`);

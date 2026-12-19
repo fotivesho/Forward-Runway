@@ -352,8 +352,8 @@ struct PlanBuilder: View {
                 Text("\(d.dayOfMonth)")
                     .font(.headline)
                     .foregroundStyle(on ? Theme.onBrand : Theme.display)
-                if let safe = state.limits.baselineByDay[d.iso] {
-                    Text(Format.dollars(safe))
+                if let base = state.limits.baselineByDay[d.iso] {
+                    Text(Format.dollars(SpendToday.paceLimit(state.spend, today: state.today, date: d, base: base, event: 0)))
                         .font(.system(size: 10, weight: .semibold))
                         .monospacedDigit()
                         .foregroundStyle(on ? Theme.onBrand.opacity(0.85) : .secondary)

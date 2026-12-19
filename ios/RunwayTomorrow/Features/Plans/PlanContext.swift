@@ -9,6 +9,8 @@ nonisolated struct PlanState: Sendable {
     let book: PlanBook
     let limits: DayLimits
     let nextPayday: Day?
+    /// Today's number and the budget's pace, so each day shows the same limit as Today (spend-today.ts).
+    var spend: SpendToday? = nil
     /// Your wish list, soonest to fit first, and the first day each one fits.
     var someday: [SomedayItem] = []
     var somedayFits: [String: Day] = [:]
@@ -27,10 +29,11 @@ nonisolated struct PlanState: Sendable {
                       calendarIncomplete: PlanStore.calendarIncomplete, nextPayday: nextPayday)
     }
 
-    nonisolated static func build(_ input: EngineInput, _ book: PlanBook) -> PlanState {
+    nonisolated static func build(_ input: EngineInput, _ book: PlanBook, own: [String: Cents] = [:], prefs: Budget.Prefs? = nil) -> PlanState {
         let limits = PlanStore.limits(input, book)
         let nextPayday = limits.forecast90.days.first { $0.date > input.today && $0.items.contains { $0.kind == .income && $0.cashEffectCents > 0 } }?.date
         var state = PlanState(input: input, book: book, limits: limits, nextPayday: nextPayday)
+        if let prefs { state.spend = PlanStore.spendToday(input, limits, own: own, prefs: prefs) }
         if !book.someday.isEmpty {
             let fits = Someday.fits(state.context(), book.someday, paydays: limits.payPeriods.map(\.start), today: input.today)
             state.somedayFits = fits
@@ -53,6 +56,7 @@ struct PlanStateReader<Content: View>: View {
     @Query private var transfers: [TransferRecord]
     @Query private var settingsRows: [SettingsRecord]
     @AppStorage(PlanStore.key) private var plansData = Data()
+    @Query(sort: \CategoryBudgetRecord.name) private var budgets: [CategoryBudgetRecord]
     @Environment(\.scenePhase) private var scenePhase
     @State private var today = Day.today()
     @State private var state: PlanState?
@@ -60,7 +64,10 @@ struct PlanStateReader<Content: View>: View {
     nonisolated private struct Key: Equatable {
         let input: EngineInput
         let plans: Data
+        let own: [String: Cents]
     }
+
+    private var own: [String: Cents] { Dictionary(budgets.map { ($0.name, $0.monthlyCents) }, uniquingKeysWith: { _, last in last }) }
 
     private var input: EngineInput {
         EngineMapping.input(today: today, accounts: accounts, rules: rules, transactions: transactions, statements: statements,
@@ -76,10 +83,11 @@ struct PlanStateReader<Content: View>: View {
                 ProgressView().frame(maxWidth: .infinity, minHeight: 200)
             }
         }
-        .task(id: Key(input: input, plans: plansData)) {
+        .task(id: Key(input: input, plans: plansData, own: own)) {
             let snapshot = self.input
             let book = PlanStore.decode(plansData)
-            let next = await Task.detached(priority: .userInitiated) { PlanState.build(snapshot, book) }.value
+            let own = self.own, prefs = CloudSync.budgetPrefs()
+            let next = await Task.detached(priority: .userInitiated) { PlanState.build(snapshot, book, own: own, prefs: prefs) }.value
             if Task.isCancelled { return }
             withAnimation(.smooth) { state = next }
         }

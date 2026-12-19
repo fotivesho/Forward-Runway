@@ -21,6 +21,7 @@ import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
 import { predict, spendModel } from "@/lib/view/patterns";
 import { everydayCash } from "@/lib/engine";
 import { buildDashboard, capDays } from "@/lib/view/dashboard";
+import { paceLimit } from "@/lib/view/spend-today";
 import { EventCard, QuestionCard, QuickLog } from "./advisor";
 import { CountUpMoney, Money } from "./privacy";
 import { Card, EmptyState, PlainWords, StatusPill } from "./ui";
@@ -272,7 +273,8 @@ function PlanCheckins({ items }: { items: ReturnType<typeof buildDashboard>["che
 
 /** The week's daily limits: the selected day is unmistakable, the amounts scan at a glance. */
 function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType<typeof buildDashboard>; today: ISODate; past?: DayResult[]; best?: number; /** A day of the streak, tapped: opens it with every day further back. */ onPickDay: (d: ISODate) => void }) {
-  const days = capDays(m, today);
+  // The same number for each day as everywhere else: cash is the ceiling, the budget sets the pace.
+  const days = capDays(m, today).map((d) => { const c = paceLimit(m.spendToday, today, d.date, d.baseCents, d.eventCents); return { ...d, capCents: c, remainingCents: c }; });
   const [span, setSpan] = useState<7 | 30 | 90>(7);
   const [selected, setSelected] = useState<ISODate | null>(days[0]?.date ?? null);
   const visible = days.slice(0, span);

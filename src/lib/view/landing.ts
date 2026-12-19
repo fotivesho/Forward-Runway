@@ -3,6 +3,7 @@ import { planCategory } from "./estimate";
  * Everything the public landing page shows, computed by the real engine from the
  * FICTIONAL demo data. No user data is ever involved.
  */
+import { paceLimit } from "./spend-today";
 import { addDays, diffDays, type ISODate } from "../dates";
 import type { Cents } from "../money";
 import { demoSnapshot } from "../data/demo";
@@ -174,7 +175,7 @@ export function buildLanding(today: ISODate, nowIso: string): LandingData {
     })(),
     budget: buildBudget(snapshot, today, m.allEvents.map((v) => ({ title: v.event.title, date: v.event.date, cents: v.advice?.capCents ?? 0, category: planCategory(v) }))),
     hero: {
-      safeTodayCents: m.plan.todayCap.capCents,
+      safeTodayCents: m.spendToday.cents,
       poolCents: m.plan.poolCents,
       daysToPayday: m.nextPayday ? diffDays(today, m.nextPayday) : null,
       nextPayday: m.nextPayday,
@@ -186,7 +187,7 @@ export function buildLanding(today: ISODate, nowIso: string): LandingData {
         .slice(0, 4)
         .map((i) => ({ date: i.date, label: i.label, amountCents: i.cashEffectCents })),
     },
-    spokenFor: { startCents: m.forecast.startingCashCents, steps: steps.slice(0, 8), safeTodayCents: m.plan.todayCap.capCents },
+    spokenFor: { startCents: m.forecast.startingCashCents, steps: steps.slice(0, 8), safeTodayCents: m.spendToday.cents },
     events: m.events
       .filter((v) => v.advice)
       .slice(0, 7)
@@ -199,7 +200,7 @@ export function buildLanding(today: ISODate, nowIso: string): LandingData {
         reason: v.advice?.reason ?? "",
         duplicateOf: v.duplicate?.ofTitle ?? null,
       })),
-    weekCaps: m.plan.days.slice(0, 7).map((d) => ({ date: d.date, capCents: d.capCents, hasPlan: d.eventIds.length > 0 })),
+    weekCaps: m.plan.days.slice(0, 7).map((d) => ({ date: d.date, capCents: paceLimit(m.spendToday, today, d.date, d.baseCents, d.eventCents), hasPlan: d.eventIds.length > 0 })),
     card:
       card && nextStatement
         ? { name: card.view.account.name, purchaseDate: today, closingDate: nextStatement.closingDate, dueDate: nextStatement.dueDate }

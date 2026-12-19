@@ -299,7 +299,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon }: 
   const pd = useMemo(
     () =>
       planDays(snapshot, toEngineInput(snapshot, today), f, f.days.map((d) => realOn(d.date) ?? 0), m,
-        m.allEvents.map((v) => ({ id: v.event.id, date: v.event.date, title: v.event.title, cents: v.advice?.capCents ?? v.estimate.cents, capCents: v.advice?.capCents ?? 0, plannedCents: v.plannedCents }))),
+        m.allEvents.map((v) => ({ id: v.event.id, date: v.event.date, title: v.event.title, cents: v.advice?.capCents ?? v.estimate.cents, capCents: v.advice?.capCents ?? 0, plannedCents: v.plannedCents })), m.spendToday),
     // realOn follows f and the real line; f changes with it.
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [m, f, snapshot, today],

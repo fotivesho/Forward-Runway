@@ -66,3 +66,14 @@ export function spendToday(m: BudgetMonth, today: ISODate, cashCents: number, ca
     daysLeft,
   };
 }
+
+/**
+ * Any day's limit with both rules in it, so every screen shows the same number for the same day.
+ * Today: today's number. A later day this month: the lower of cash's everyday amount and the budget's
+ * pace, plus that day's plans. Past days, later months, or no budgets: cash's amount as it is.
+ */
+export function paceLimit(st: SpendToday | null | undefined, today: ISODate, date: ISODate, baseCents: number, eventCents: number): number {
+  if (st && date === today) return st.cents;
+  if (!st || st.budgetCents == null || date < today || diffDays(today, date) >= st.daysLeft) return baseCents + eventCents;
+  return Math.min(baseCents, st.perDayCents) + eventCents;
+}

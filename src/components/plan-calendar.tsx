@@ -1,5 +1,6 @@
 "use client";
 
+import { paceLimit, type SpendToday } from "@/lib/view/spend-today";
 import { useContext, useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Check } from "lucide-react";
@@ -41,6 +42,7 @@ export function PlanCalendar({
   end,
   accounts,
   typical = {},
+  st = null,
 }: {
   views: EventView[];
   marks: DayMark[];
@@ -53,6 +55,8 @@ export function PlanCalendar({
   accounts: Account[];
   /** Usual everyday spending per day, from your patterns. */
   typical?: Record<ISODate, { cents: number; why: string | null }>;
+  /** Today's number and the budget's pace: each day shows the same limit as Today and Plan. */
+  st?: SpendToday | null;
 }) {
   const months = useMemo(() => {
     const out: ISODate[] = [];
@@ -94,7 +98,7 @@ export function PlanCalendar({
   const plansOn = (d: ISODate) => views.filter((v) => v.event.date === d);
   /** What's safe to spend that day: the everyday amount plus the cap of any plan that day. */
   const planCaps = (d: ISODate) => plansOn(d).reduce((t, v) => t + (v.advice?.capCents ?? 0), 0);
-  const dayTotal = (d: ISODate) => (baseline[d] == null ? null : baseline[d]! + planCaps(d));
+  const dayTotal = (d: ISODate) => (baseline[d] == null ? null : paceLimit(st, today, d, baseline[d]!, planCaps(d)));
   const periodOf = (d: ISODate) => periods.find((p) => d >= p.start && d <= p.end) ?? null;
   const marksOn = (d: ISODate) => marks.filter((k) => k.date === d);
 

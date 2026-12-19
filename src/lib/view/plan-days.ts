@@ -10,6 +10,7 @@ import type { EngineInput, Forecast } from "../engine/types";
 import type { DailyPlan } from "../engine/advisor";
 import type { Snapshot } from "../data/snapshot";
 import { isNeedTxn } from "./day-shape";
+import { paceLimit, type SpendToday } from "./spend-today";
 
 /** A calendar plan on a day: what it's set to cost, and what it takes from that day's limit. */
 export interface DayPlan {
@@ -96,6 +97,8 @@ export function planDays(
   real: Cents[],
   m: { plan: DailyPlan; baselineByDay: Record<ISODate, Cents>; leanDates: ISODate[]; leanReasons: Record<ISODate, string[]> },
   plans: DayPlan[] = [],
+  /** Today's number and the budget's pace (spend-today.ts): with it, each day's limit follows both rules. */
+  st: SpendToday | null = null,
 ): PlanDays {
   const today = input.today;
   const capOf = new Map(m.plan.days.map((d) => [d.date, d]));
@@ -106,7 +109,10 @@ export function planDays(
   };
   // Lands at: your balance that night if you keep to your limits (the plan), with card purchases
   // leaving cash when their statement is paid. Your usual pace is in each day's detail.
-  const baseOn = (d: ISODate) => m.plan.days.find((x) => x.date === d)?.baseCents ?? m.baselineByDay[d] ?? 0;
+  // With a budget, a day's everyday amount is the lower of cash's and the budget's pace (spend-today.ts).
+  const cashBase = (d: ISODate) => m.plan.days.find((x) => x.date === d)?.baseCents ?? m.baselineByDay[d] ?? 0;
+  const todayEvents = m.plan.days.find((x) => x.date === today)?.eventCents ?? 0;
+  const baseOn = (d: ISODate) => (d === today ? Math.max(0, paceLimit(st, today, d, cashBase(d), todayEvents) - todayEvents) : paceLimit(st, today, d, cashBase(d), 0));
   const cash = everydayCash(input, f, baseOn);
   const atLimits = new Map(f.days.map((d, i) => [d.date, d.closingCents - cash.cumulative[i]!]));
   const limitsLow = [...atLimits.entries()].reduce((b, e) => (e[1] < b[1] ? e : b), [f.days[0]!.date, Infinity] as [ISODate, number]);
@@ -124,10 +130,10 @@ export function planDays(
   const plansOn = (d: ISODate) => plans.filter((p) => p.date === d);
   const limit = (d: ISODate): DayLimit | null => {
     const c = capOf.get(d);
-    if (c) return { cents: c.capCents, firm: true, reasons: c.reasons ?? [], spent: c.date === today ? c.spentCents ?? 0 : 0 };
+    if (c) return { cents: paceLimit(st, today, d, c.baseCents, c.eventCents), firm: true, reasons: c.reasons ?? [], spent: c.date === today ? c.spentCents ?? 0 : 0 };
     const base = m.baselineByDay[d];
     if (base == null) return null;
-    return { cents: base + plansOn(d).reduce((t, p) => t + p.capCents, 0), firm: false, reasons: m.leanReasons[d] ?? [], spent: 0 };
+    return { cents: paceLimit(st, today, d, base, plansOn(d).reduce((t, p) => t + p.capCents, 0)), firm: false, reasons: m.leanReasons[d] ?? [], spent: 0 };
   };
   const rows = f.days.map((d): PlanDayRow => {
     const l = limit(d.date);

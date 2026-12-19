@@ -59,7 +59,9 @@ struct PlanCalendarView: View {
     private var spending: [EventView] { views.filter { !$0.isFree } }
     private func plansOn(_ d: Day) -> [EventView] { views.filter { $0.event.date == d } }
     private func planCaps(_ d: Day) -> Cents { plansOn(d).reduce(0) { $0 + ($1.advice?.capCents ?? 0) } }
-    private func dayTotal(_ d: Day) -> Cents? { state.limits.baselineByDay[d.iso].map { $0 + planCaps(d) } }
+    private func dayTotal(_ d: Day) -> Cents? {
+        state.limits.baselineByDay[d.iso].map { SpendToday.paceLimit(state.spend, today: today, date: d, base: $0, event: planCaps(d)) }
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 22) {
