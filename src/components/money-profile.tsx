@@ -34,11 +34,13 @@ export function MonthPulse({ m }: { m: ActivityMonth }) {
   const gap = m.vsUsualCents; // positive: under usual
   const even = Math.abs(gap) < 2_500;
   const usualNow = m.spentCents + gap;
+  // The gap from the two rounded numbers below it, so "$39 less" is exactly $1,074 − $1,035.
+  const gapShown = Math.round(usualNow / 100) * 100 - Math.round(m.spentCents / 100) * 100;
   return (
     <section aria-labelledby="pulse-title" className="rounded-[24px] px-4 pb-4 pt-4 sm:px-6 sm:pt-5" style={{ background: HERO.bg, color: HERO.cream }}>
       <p className="text-[11px] font-bold uppercase tracking-[0.12em]" style={{ color: HERO.soft }}>This month so far</p>
       <h2 id="pulse-title" className="mt-1.5 font-display text-[30px] leading-[1.08] sm:text-[36px]">
-        {even ? "Right on your usual pace" : <><span style={{ color: gap > 0 ? HERO.mint : HERO.over }}>{usd(gap)} {gap > 0 ? "less" : "more"}</span> than usual</>}
+        {even ? "Right on your usual pace" : <><span style={{ color: gap > 0 ? HERO.mint : HERO.over }}>{usd(gapShown)} {gap > 0 ? "less" : "more"}</span> than usual</>}
       </h2>
       <p className="mt-2 text-[14px] leading-snug" style={{ color: HERO.mid }}>
         You&rsquo;ve spent <b className="font-semibold" style={{ color: HERO.cream }}>{usd(m.spentCents)}</b> on everyday things. By this day you&rsquo;ve usually spent {usd(usualNow)}.

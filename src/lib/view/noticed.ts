@@ -158,7 +158,7 @@ export function noticed(s: Snapshot, today: ISODate, limit = 8): Noticed[] {
       out.push({
         id: `creep-${c}-${starts[5]}`, kind: "creep", icon: c, tone: "warn", category: c,
         title: `${c} keeps creeping up`,
-        stat: `+${usd(last - a)} since ${monthName(3).slice(0, 3)}`,
+        stat: `+${usd(Math.round(last / 100) * 100 - Math.round(a / 100) * 100)} since ${monthName(3).slice(0, 3)}`, // from the two rounded numbers in the detail
         detail: `It's climbed three months running, from about ${usd(a)} in ${monthName(3)} to ${usd(last)} last month.`,
         impactCents: last - a, bars: barsFor(arr), avgCents: Math.round(median(full)), actions: [], cap: capAt(c, median(full), arr),
       });

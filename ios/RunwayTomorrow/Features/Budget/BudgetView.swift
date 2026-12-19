@@ -281,6 +281,9 @@ private struct BudgetHero: View {
         let planned = auto + budgets
         let free = income - planned
         let balanced = abs(free) < 500
+        // Over (or not planned) from the rounded numbers on screen, so it matches Bills to the dollar (as on the website).
+        let wholeC: (Cents) -> Cents = { Cents(ForecastEngine.jsRound(Double($0) / 100)) * 100 }
+        let freeW = wholeC(income) - wholeC(auto) - wholeC(budgets)
         let spentIn = min(spent, budgets)
         // Plans still ahead are spoken for: left is what the rows below add up to, as on the website.
         let aheadIn = month.mode == .plan ? 0 : min(month.everyday.planned, max(0, budgets - spentIn))
@@ -297,7 +300,7 @@ private struct BudgetHero: View {
         let ahead = month.mode == .now && Double(month.everyday.spent) > Double(budgets) * month.pace + max(2500, Double(budgets) * 0.05)
         // One colour per meaning; the key lists them in the bar's order.
         // This month, the headline is how it's going; what's not planned (or over your income) moves to the small line.
-        let freeWords = free > 0 ? "\(Format.dollars(free)) not planned" : "\(Format.dollars(-free)) more than your income"
+        let freeWords = free > 0 ? "\(Format.dollars(freeW)) not planned" : "\(Format.dollars(-freeW)) more than your income"
         let freeNote: Text = verdict.map({ $0.status != .none }) == true && !balanced && free > 0
             ? Text(" · \(Text(freeWords).foregroundStyle(free > 0 ? AutoColor.yours : Self.over))")
             : Text("")
@@ -322,7 +325,7 @@ private struct BudgetHero: View {
                 .foregroundStyle(headColor)
                 // Planned past your pay leads, so the headline and the number agree (as on the website).
                 let overPay = pastPay && net >= 0
-                Text("\(Text(Format.dollars(overPay ? -free : abs(net))).font(.system(size: heroSize, design: .serif)).foregroundStyle(overPay ? headColor : net < 0 ? Self.over : AutoColor.cream)) \(Text(overPay ? "over your pay" : net < 0 ? "over budget" : "left to spend").font(.system(size: heroSize * 16 / 44, design: .serif)).foregroundStyle(AutoColor.soft))")
+                Text("\(Text(Format.dollars(overPay ? -freeW : abs(net))).font(.system(size: heroSize, design: .serif)).foregroundStyle(overPay ? headColor : net < 0 ? Self.over : AutoColor.cream)) \(Text(overPay ? "over your pay" : net < 0 ? "over budget" : "left to spend").font(.system(size: heroSize * 16 / 44, design: .serif)).foregroundStyle(AutoColor.soft))")
                     .monospacedDigit()
                     .contentTransition(.numericText())
                     .padding(.top, 6)
@@ -331,7 +334,7 @@ private struct BudgetHero: View {
                     .scaledFont(28, design: .serif)
                     .foregroundStyle(AutoColor.yours)
             } else {
-                Text("\(Text(Format.dollars(abs(free))).font(.system(size: 34, design: .serif))) \(Text(free > 0 ? (month.mode == .past ? "left over" : "not planned yet") : "over your income").font(.system(size: 20, design: .serif)))")
+                Text("\(Text(Format.dollars(abs(freeW))).font(.system(size: 34, design: .serif))) \(Text(free > 0 ? (month.mode == .past ? "left over" : "not planned yet") : "over your income").font(.system(size: 20, design: .serif)))")
                     .monospacedDigit()
                     .foregroundStyle(free > 0 ? AutoColor.yours : Self.over)
                     .contentTransition(.numericText())
@@ -340,7 +343,7 @@ private struct BudgetHero: View {
                 if verdict.map({ $0.status != .none }) == true && free < 0 && !balanced {
                     // Two ideas, linked: how spending is going, and what's planned against pay.
                     let calm = verdict?.status == .onTrack && net >= 0
-                    Text("Bills, budgets and plans add up to more than your \(Text(Format.dollars(income)).underline()) pay\(calm ? "" : " by \(Format.dollars(-free))").\(calm ? " Cash still covers every bill and plan; lower a budget by \(Format.dollars(-free)) to fit." : "")")
+                    Text("Bills, budgets and plans add up to more than your \(Text(Format.dollars(income)).underline()) pay\(calm ? "" : " by \(Format.dollars(-freeW))").\(calm ? " Cash still covers every bill and plan; lower a budget by \(Format.dollars(-freeW)) to fit." : "")")
                         .font(.caption)
                         .foregroundStyle(AutoColor.soft)
                         .multilineTextAlignment(.leading)
@@ -395,8 +398,9 @@ private struct BudgetHero: View {
             // The key in whole dollars that add up exactly: any rounding lands on "left to spend", the one
             // piece no other screen totals, so fixed & savings still matches Bills (as on the website).
             let whole: (Cents) -> Cents = { Cents(ForecastEngine.jsRound(Double($0) / 100)) * 100 }
-            let keySum = whole(auto + spentIn + aheadIn + leftIn + overIn)
-            let leftShown = max(0, keySum - whole(auto) - whole(spentIn) - whole(aheadIn) - whole(overIn))
+            let everydayW = whole(spentIn + aheadIn + leftIn + overIn)
+            let keySum = whole(auto) + everydayW
+            let leftShown = max(0, everydayW - whole(spentIn) - whole(aheadIn) - whole(overIn))
             Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 6) {
                 GridRow {
                     key(billsColor, "Fixed & savings", auto)
@@ -411,7 +415,7 @@ private struct BudgetHero: View {
                 GridRow {
                     if aheadIn == 0 { key(leftColor, "Left to spend", leftShown) }
                     // Past your pay is said on the total line below, not as another piece of the bar.
-                    if !balanced && free > 0 { key(freeColor, month.mode == .past ? "Left over" : "Not planned", free, stripes: true) }
+                    if !balanced && free > 0 { key(freeColor, month.mode == .past ? "Left over" : "Not planned", freeW, stripes: true) }
                 }
                 if overIn > 0 {
                     GridRow { key(Self.over, "Over, with plans", overIn) }
@@ -422,7 +426,7 @@ private struct BudgetHero: View {
             .padding(.top, 12)
             // The sum, said once, so the key visibly adds up to the number on top (as on the website).
             Divider().overlay(Self.line).padding(.top, 8)
-            Text("Together \(Format.dollars(keySum)) against \(Format.dollars(income)) pay\(balanced ? "" : free < 0 ? " · \(Format.dollars(-free)) over" : " · \(Format.dollars(free)) not planned")")
+            Text("Together \(Format.dollars(keySum)) against \(Format.dollars(income)) pay\(balanced ? "" : free < 0 ? " · \(Format.dollars(-freeW)) over" : " · \(Format.dollars(freeW)) not planned")")
                 .font(.caption)
                 .monospacedDigit()
                 .foregroundStyle(AutoColor.soft)

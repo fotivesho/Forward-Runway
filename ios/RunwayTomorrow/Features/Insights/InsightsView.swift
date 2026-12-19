@@ -875,7 +875,7 @@ private struct MonthPulseCard: View {
                 if even {
                     Text("Right on your usual pace").foregroundStyle(Hero.cream)
                 } else {
-                    Text("\(Text("\(Format.dollars(abs(gap))) \(gap > 0 ? "less" : "more")").foregroundStyle(gap > 0 ? Hero.mint : Hero.over)) than usual")
+                    Text("\(Text("\(Format.dollars(abs(Format.whole(m.spentCents + gap) - Format.whole(m.spentCents)))) \(gap > 0 ? "less" : "more")").foregroundStyle(gap > 0 ? Hero.mint : Hero.over)) than usual")
                         .foregroundStyle(Hero.cream)
                 }
             }

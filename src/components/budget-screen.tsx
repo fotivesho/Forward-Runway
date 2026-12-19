@@ -253,8 +253,11 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace,
   // The key in whole dollars that add up exactly: any rounding lands on "left to spend", the one piece
   // no other screen totals, so fixed & savings still matches Bills to the dollar.
   const whole = (c: number) => Math.round(c / 100) * 100;
-  const keySum = whole(auto + spentIn + aheadIn + leftIn + overIn);
-  const leftShown = Math.max(0, keySum - whole(auto) - whole(spentIn) - whole(aheadIn) - whole(overIn));
+  const everydayW = whole(spentIn + aheadIn + leftIn + overIn);
+  const keySum = whole(auto) + everydayW;
+  const leftShown = Math.max(0, everydayW - whole(spentIn) - whole(aheadIn) - whole(overIn));
+  // Over (or not planned) from the rounded numbers on screen, so it matches Bills' "Everyday with plans" gap to the dollar.
+  const freeW = whole(income) - whole(auto) - whole(budgets);
   // One colour per meaning, and the key below lists them in the same order as the bar.
   const C = { bills: HERO.sage, spent: HERO.mint, ahead: "rgba(143,184,222,.8)", left: "rgba(127,211,154,.22)", free: "rgba(246,241,228,.55)" };
   void groups;
@@ -278,7 +281,7 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace,
             {/* Left to spend counts down to zero; past it, how far over (in red). Planned past your pay leads, so the headline and the number agree. */}
             {overPay ? (
               <>
-                <span className="text-[44px] sm:text-[48px]" style={{ color: "#f5c94f" }}><Money cents={-free} whole /></span>
+                <span className="text-[44px] sm:text-[48px]" style={{ color: "#f5c94f" }}><Money cents={-freeW} whole /></span>
                 <span className="text-[16px]" style={{ color: HERO.soft }}> over your pay</span>
               </>
             ) : (
@@ -293,21 +296,21 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace,
         <p className="font-display text-[30px] leading-tight" style={{ color: HERO.mint }}>Every dollar has a job</p>
       ) : (
         <p className="font-display text-[34px] leading-none" style={{ color: free > 0 ? HERO.mint : HERO.over }}>
-          <Money cents={Math.abs(free)} whole /> <span className="text-[20px]">{free > 0 ? (mode === "past" ? "left over" : "not planned yet") : "over your income"}</span>
+          <Money cents={Math.abs(freeW)} whole /> <span className="text-[20px]">{free > 0 ? (mode === "past" ? "left over" : "not planned yet") : "over your income"}</span>
         </p>
       )}
       <p className={`${verdict && verdict.status !== "none" ? "mt-3" : "mt-1.5"} text-[12.5px]`} style={{ color: HERO.soft }}>
         {verdict && verdict.status !== "none" && free < 0 && !balanced ? (
           <span>
             {/* Two ideas, linked: how spending is going, and what's planned against pay. */}
-            Bills, budgets and plans add up to more than your{incomeHref ? <> <Link href={incomeHref} className="press underline decoration-[#4d7a5b] underline-offset-2"><Money cents={income} whole /></Link></> : <> <Money cents={income} whole /></>} pay{overPay ? "" : <> by <Money cents={-free} whole /></>}.
+            Bills, budgets and plans add up to more than your{incomeHref ? <> <Link href={incomeHref} className="press underline decoration-[#4d7a5b] underline-offset-2"><Money cents={income} whole /></Link></> : <> <Money cents={income} whole /></>} pay{overPay ? "" : <> by <Money cents={-freeW} whole /></>}.
             {/* It's a budgeting problem, not a cash one: say so, so it agrees with Today and Plan. */}
-            {overPay && <> Cash still covers every bill and plan; lower a budget by <Money cents={-free} whole /> to fit.</>}
+            {overPay && <> Cash still covers every bill and plan; lower a budget by <Money cents={-freeW} whole /> to fit.</>}
           </span>
         ) : (
           <>
             {incomeHref ? <Link href={incomeHref} className="press underline decoration-[#4d7a5b] underline-offset-2">Income <Money cents={income} whole /></Link> : <>Income <Money cents={income} whole /></>} · planned <Money cents={planned} whole />
-            {verdict && verdict.status !== "none" && !balanced && free > 0 && <> · <span style={{ color: HERO.mint }}><Money cents={free} whole /> not planned</span></>}
+            {verdict && verdict.status !== "none" && !balanced && free > 0 && <> · <span style={{ color: HERO.mint }}><Money cents={freeW} whole /> not planned</span></>}
           </>
         )}
       </p>
@@ -335,12 +338,12 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace,
         <PayKey c={C.left} label="Left to spend" cents={leftShown} />
         {overIn > 0 && <PayKey c={HERO.over} label="Over, with plans" cents={overIn} />}
         {/* Past your pay is said on the total line below, not as another piece of the bar. */}
-        {!balanced && free > 0 && <PayKey c={C.free} label={mode === "past" ? "Left over" : "Not planned"} cents={free} stripes />}
+        {!balanced && free > 0 && <PayKey c={C.free} label={mode === "past" ? "Left over" : "Not planned"} cents={freeW} stripes />}
       </p>
       {/* The sum, said once, so the key visibly adds up to the number on top. */}
       <p className="mt-2 border-t pt-2 text-[12px] tabular" style={{ borderColor: HERO.line, color: HERO.soft }} data-keysum={keySum}>
         Together <Money cents={keySum} whole /> against <Money cents={income} whole /> pay
-        {!balanced && free < 0 ? <> · <Money cents={-free} whole /> over</> : !balanced && free > 0 ? <> · <Money cents={free} whole /> not planned</> : null}
+        {!balanced && free < 0 ? <> · <Money cents={-freeW} whole /> over</> : !balanced && free > 0 ? <> · <Money cents={freeW} whole /> not planned</> : null}
       </p>
       </details>
       {(note || save) && (
@@ -926,7 +929,7 @@ export type DayDot = { date: ISODate; cents: number; label: string; done: boolea
  * One number, one bar (done solid, still to come striped, free dashed), and the month as a line
  * with each bill or plan on its day, so you see what's behind you and what's still coming.
  */
-export function DrillStage({ eyebrow, big, caption, done, total, free = 0, doneWord, stillWord, section, dots = [], start, end, today, monthName, past }: {
+export function DrillStage({ eyebrow, big, caption, done, total, free = 0, over = 0, doneWord, stillWord, section, dots = [], start, end, today, monthName, past }: {
   eyebrow: string;
   /** Which amount is the big number. */
   big: "still" | "done" | "free" | "total";
@@ -935,6 +938,8 @@ export function DrillStage({ eyebrow, big, caption, done, total, free = 0, doneW
   total: number;
   /** Budgeted but not planned (Everyday). */
   free?: number;
+  /** Spent and planned past a category's budget (Everyday): its own piece, so free and planned match the pay key. */
+  over?: number;
   doneWord: string;
   stillWord: string;
   section?: BudgetSectionId;
@@ -949,9 +954,9 @@ export function DrillStage({ eyebrow, big, caption, done, total, free = 0, doneW
   const shift = section ? moved : 0;
   const all = total + shift;
   free = section === "everyday" ? Math.max(0, free + shift) : free;
-  const still = Math.max(0, all - done - free);
+  const still = Math.max(0, all - done - free - over);
   const cents = { still, done, free, total: all }[big];
-  const scale = Math.max(done + still + free, 1);
+  const scale = Math.max(done + still + free + over, 1);
   const seg = (c: number) => ({ flexGrow: c / scale, flexBasis: 0, minWidth: c > 0 ? 6 : 0 });
   return (
     <section className="stage overflow-hidden rounded-[28px] p-5 pt-6 shadow-[0_1px_2px_rgba(20,40,28,0.06),0_12px_32px_-18px_rgba(20,40,28,0.35)] sm:p-7">
@@ -962,12 +967,14 @@ export function DrillStage({ eyebrow, big, caption, done, total, free = 0, doneW
         {done > 0 && <span className="rounded-full bg-brand" style={seg(done)} />}
         {still > 0 && <span className="planned-fill rounded-full" style={{ ...seg(still), ["--c" as string]: "var(--color-brand)" }} />}
         {free > 0 && <span className="rounded-full border border-dashed border-brand/60" style={seg(free)} />}
+        {over > 0 && <span className="rounded-full bg-danger" style={seg(over)} />}
         {done + still + free === 0 && <span className="flex-1 rounded-full bg-surface-2" />}
       </div>
       <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[12.5px] text-muted">
         {done > 0 && <Key swatch={<span className="h-2.5 w-2.5 rounded-[3px] bg-brand" />}><Money cents={done} whole className="font-semibold text-ink" /> {doneWord}</Key>}
         {still > 0 && <Key swatch={<span className="planned-fill h-2.5 w-2.5 rounded-[3px]" style={{ ["--c" as string]: "var(--color-brand)" }} />}><Money cents={still} whole className="font-semibold text-ink" /> {stillWord}</Key>}
         {free > 0 && <Key swatch={<span className="h-2.5 w-2.5 rounded-[3px] border border-dashed border-brand/70" />}><Money cents={free} whole className="font-semibold text-ink" /> {past ? "unspent" : "free"}</Key>}
+        {over > 0 && <Key swatch={<span className="h-2.5 w-2.5 rounded-[3px] bg-danger" />}><Money cents={over} whole className="font-semibold text-ink" /> over budget</Key>}
       </p>
       {dots.length > 0 && <MonthLine dots={dots} start={start} end={end} today={today} past={past} />}
       <MonthLeft name={monthName} past={past} className="mt-5 -mx-1 rounded-full px-3 py-1.5" />

@@ -319,7 +319,7 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
             </>)}
 
             {part === "everyday" && (<>
-              <DrillStage {...stage} section="everyday" eyebrow={mode === "past" ? "Unspent" : "Free to spend"} big="free" caption={<>{mode !== "plan" && <><Money cents={spentTotal} whole className="font-semibold text-ink" /> spent · </>}<Money cents={plannedEveryday} whole className="font-semibold text-ink" /> planned · of <Money cents={everydayTotal} whole className="font-semibold text-ink" /></>} done={mode === "plan" ? 0 : spentTotal} total={everydayTotal} free={Math.max(0, everydayTotal - spentTotal - plannedEveryday)} doneWord="spent" stillWord="planned" dots={dotsOf(ahead)} />
+              <DrillStage {...stage} section="everyday" eyebrow={mode === "past" ? "Unspent" : "Free to spend"} big="free" caption={<>{mode !== "plan" && <><Money cents={spentTotal} whole className="font-semibold text-ink" /> spent · </>}<Money cents={plannedEveryday} whole className="font-semibold text-ink" /> planned · of <Money cents={everydayTotal} whole className="font-semibold text-ink" /></>} done={mode === "plan" ? 0 : spentTotal} total={everydayTotal} free={Math.max(0, everydayTotal - spentTotal - plannedEveryday - overInRows)} over={overInRows} doneWord="spent" stillWord="planned" dots={dotsOf(ahead)} />
               {sheetCtx(<EverydayRows start={cat} pace={mode === "now" ? dayFrac : undefined} rows={shown} monthKey={edit.month} monthName={monthName} mode={mode} history={report} items={catItems} plans={planViews} />)}
               {plannedTiles.length > 0 && (
                 <ListGroup label="Repeating everyday buys">
