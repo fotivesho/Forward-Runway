@@ -178,6 +178,7 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
           }
           rows.sort((x, y) => y.budgetCents - x.budgetCents);
           const shown = rows.filter((r) => r.budgetCents > 0 || r.spentCents > 0 || r.planned.length > 0);
+          const plannedAhead = shown.reduce((t, r) => t + r.planned.reduce((u, x) => u + x.cents, 0), 0);
           const everydayTotal = shown.reduce((t, r) => t + Math.max(r.budgetCents, r.spentCents + r.planned.reduce((u, x) => u + x.cents, 0)), 0);
           const incomeTotal = flow.in.reduce((t, i) => t + i.cents, 0);
           const billsTotal = billFlow.reduce((t, i) => t + i.cents, 0);
@@ -251,7 +252,7 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
           const drill = part ? { back: href(null, key), title: PARTS[part], month: monthTitle(selStart), nav: navFor(part) } : null;
           return (<BudgetEditsProvider lines={lines} month={{ income: incomeTotal, planned: billsTotal + saveTotal + everydayTotal }}>
             {!part && (<Slide from="auto"><div key={key} className="month-fade grid grid-cols-[minmax(0,1fr)] gap-6">
-              <BudgetHero spent={spentTotal} pace={mode === "now" ? dayFrac : undefined} groups={autopilot(bm, snapshot.rules).groups} note={budgetNote} verdict={verdict} setupHref={href("income", key)} out={billsDone + saveDone + spentTotal} month={monthTitle(selStart)} nav={navFor(null)} mode={mode} income={incomeTotal} bills={billsTotal} save={saveTotal} everyday={everydayTotal} today={dash && isNow && verdict ? { cents: verdict.cents, href: base, cashCents: verdict.cashCents, byBudget: verdict.by === "budget", perDayCents: verdict.perDayCents } : undefined} monthStart={selStart} savings={accounts.filter((a) => a.kind === "savings" && !a.archived).map((a) => ({ id: a.id, name: a.name }))}
+              <BudgetHero spent={spentTotal} plannedAhead={mode === "plan" ? 0 : plannedAhead} pace={mode === "now" ? dayFrac : undefined} groups={autopilot(bm, snapshot.rules).groups} note={budgetNote} verdict={verdict} setupHref={href("income", key)} out={billsDone + saveDone + spentTotal} month={monthTitle(selStart)} nav={navFor(null)} mode={mode} income={incomeTotal} bills={billsTotal} save={saveTotal} everyday={everydayTotal} today={dash && isNow && verdict ? { cents: verdict.cents, href: base, cashCents: verdict.cashCents, byBudget: verdict.by === "budget", perDayCents: verdict.perDayCents } : undefined} monthStart={selStart} savings={accounts.filter((a) => a.kind === "savings" && !a.archived).map((a) => ({ id: a.id, name: a.name }))}
                 incomeRow={{ href: href("income", key) }} />
               {budgetSmart?.smart?.headline && (
                 <div className="rounded-2xl bg-brand/[0.07] px-4 py-3.5">

@@ -354,17 +354,12 @@ struct TransactionDetail: View {
     /// No history of its own yet, so its category's month gives the context (the website's FirstTime).
     private var firstTime: some View {
         let cat = record.category
-        let month = today.startOfMonth
-        func total(_ m: Day) -> Cents {
-            all.filter { t in
-                t.category == cat && t.directionRaw == record.directionRaw && t.statusRaw == "posted" && t.excluded != true
-                    && t.dateISO.hasPrefix(String(m.iso.prefix(7)))
-            }
-            .reduce(0) { $0 + $1.amountCents }
-        }
-        let now = total(month)
-        let past = [1, 2, 3].map { total(month.adding(months: -$0)) }.filter { $0 > 0 }
-        let usual = past.isEmpty ? 0 : ForecastEngine.jsRound(Double(past.reduce(0, +)) / Double(past.count))
+        // The same usual as Insights and the Activity card: this month so far against your usual month by this day.
+        let part = cat.flatMap { c in ActivityMonth.of(txns, today: today, rules: rules.compactMap(EngineMapping.rule)).usual.first { $0.category == c } }
+        let now = part?.nowCents ?? 0
+        let monthLen = Day.daysInMonth(year: today.year, month: today.month)
+        let usual = part.map { $0.usualCents > 0 ? Int((Double($0.usualCents * today.dayOfMonth) / Double(monthLen)).rounded()) : 0 } ?? 0
+        let gap = now - usual
         let scale = Double(max(now, usual, 1))
         return VStack(alignment: .leading, spacing: 12) {
             Text("First time at **\(record.title)**.")
@@ -376,12 +371,12 @@ struct TransactionDetail: View {
                         Text("\(cat) this month").font(.subheadline.weight(.semibold))
                         Spacer()
                         Text(Format.dollars(now)).font(.subheadline.weight(.semibold)).monospacedDigit()
-                        if usual > 0 { Text("· usually \(Format.dollars(usual))").font(.footnote).foregroundStyle(.secondary) }
+                        if usual > 0 { Text("· usually \(Format.dollars(usual)) by now").font(.footnote).foregroundStyle(.secondary) }
                     }
                     GeometryReader { geo in
                         ZStack(alignment: .leading) {
                             Capsule().fill(Theme.hairline)
-                            Capsule().fill(usual > 0 && Double(now) > Double(usual) * 1.1 ? Theme.warn : Theme.brand)
+                            Capsule().fill(usual > 0 && gap >= 2_500 ? Theme.warn : Theme.brand)
                                 .frame(width: geo.size.width * Double(now) / scale)
                             if usual > 0 {
                                 Capsule().fill(Color.primary.opacity(0.5)).frame(width: 2, height: 14)
@@ -391,8 +386,7 @@ struct TransactionDetail: View {
                     }
                     .frame(height: 8)
                     if usual > 0 {
-                        Text(Double(now) > Double(usual) * 1.1 ? "\(Format.dollars(now - usual)) over your usual \(cat.lowercased()) month"
-                             : Double(now) < Double(usual) * 0.9 ? "\(Format.dollars(usual - now)) under your usual so far" : "About your usual")
+                        Text(abs(gap) < 2_500 ? "On your usual pace" : "\(Format.dollars(abs(gap))) \(gap > 0 ? "more" : "less") than usual by this day")
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                     }

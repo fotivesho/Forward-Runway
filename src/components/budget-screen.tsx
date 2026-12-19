@@ -151,11 +151,14 @@ export function BudgetHero({
   groups = [],
   note,
   verdict,
+  plannedAhead = 0,
 }: {
   /** How the month is going, and today's number (cash ceiling, budget pace): the month you're in. */
   verdict?: SpendToday | null;
   /** Everyday spending so far. */
   spent?: number;
+  /** Plans still ahead inside everyday (already spoken for, so not "left"). */
+  plannedAhead?: number;
   /** How far into the month today is (0–1), for the month you're in. */
   pace?: number;
   /** Autopilot's groups (home, bills, subscriptions, savings), to colour its part of the bar. */
@@ -202,7 +205,7 @@ export function BudgetHero({
   return (
     <section aria-label="This month" className="pt-1">
       <MonthBar label={month} nav={nav} />
-      <PayBar income={income} auto={b + sv} budgets={ev} spent={spent} pace={pace} groups={groups} mode={mode} note={verdict && verdict.status !== "none" ? null : note} verdict={verdict}
+      <PayBar income={income} auto={b + sv} budgets={ev} spent={spent} ahead={plannedAhead} pace={pace} groups={groups} mode={mode} note={verdict && verdict.status !== "none" ? null : note} verdict={verdict}
         save={left > 0 && !balanced && mode !== "past" && monthStart ? <SaveTheRest cents={left} month={monthStart} accounts={savings} /> : null}
         incomeHref={incomeRow?.href} />
       {today && (
@@ -225,8 +228,8 @@ const heroStripes = (c: string) => `repeating-linear-gradient(135deg, ${c} 0 3px
  * as you spend, a mint tick where you should be today), then what's not planned yet (mint stripes).
  * When plans add up to more than pay, the part past the pay line turns red.
  */
-function PayBar({ income, auto, budgets, spent, pace, groups, mode, note, save, incomeHref, verdict }: {
-  income: number; auto: number; budgets: number; spent: number; pace?: number; groups: Array<{ key: AutoGroupKey; cents: number }>;
+function PayBar({ income, auto, budgets, spent, ahead = 0, pace, groups, mode, note, save, incomeHref, verdict }: {
+  income: number; auto: number; budgets: number; spent: number; ahead?: number; pace?: number; groups: Array<{ key: AutoGroupKey; cents: number }>;
   mode: "now" | "past" | "plan"; note?: React.ReactNode; save?: React.ReactNode; incomeHref?: string; verdict?: SpendToday | null;
 }) {
   const planned = auto + budgets;
@@ -236,24 +239,32 @@ function PayBar({ income, auto, budgets, spent, pace, groups, mode, note, save, 
   const w = (c: number) => `${(Math.max(0, c) / total) * 100}%`;
   const shown = mode === "plan" ? 0 : spent;
   const spentIn = Math.min(shown, budgets);
-  const leftIn = Math.max(0, budgets - shown);
+  // Plans still ahead are spoken for: left is what's in no budget row's plans yet, the same as the rows below add up to.
+  const aheadIn = Math.min(ahead, Math.max(0, budgets - spentIn));
+  const leftIn = Math.max(0, budgets - shown - aheadIn);
   const incomeAt = (income / total) * 100;
   // One colour per meaning, and the key below lists them in the same order as the bar.
-  const C = { bills: HERO.sage, spent: HERO.mint, left: "rgba(127,211,154,.22)", free: "rgba(246,241,228,.55)" };
+  const C = { bills: HERO.sage, spent: HERO.mint, ahead: "rgba(127,211,154,.5)", left: "rgba(127,211,154,.22)", free: "rgba(246,241,228,.55)" };
   void groups;
+  // Planned past your pay: that's the headline, not "on track" (spending pace can't fix it).
+  const head = verdict && verdict.status !== "none"
+    ? (free < 0 && !balanced && (verdict.status === "on_track" || verdict.status === "hot")
+      ? { title: <>Planned <Money cents={-free} whole /> more than you earn</>, color: "#f5c94f" }
+      : VERDICT[verdict.status])
+    : null;
   return (
     <div className="mt-4 rounded-[24px] p-4 sm:p-5" style={{ background: HERO.bg, color: HERO.cream }}>
       {/* The one answer. This month: how it's going. Another month: does your pay cover it? */}
       {verdict && verdict.status !== "none" ? (
         <>
           {/* The month at a glance: spent against budget, and one word for how it's going. */}
-          <p className="flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-[0.1em]" style={{ color: VERDICT[verdict.status].color }}>
-            <span aria-hidden className="size-2 rounded-full" style={{ background: VERDICT[verdict.status].color }} />
-            {VERDICT[verdict.status].title}
+          <p className="flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-[0.1em]" style={{ color: head!.color }}>
+            <span aria-hidden className="size-2 rounded-full" style={{ background: head!.color }} />
+            {head!.title}
           </p>
           <p className="mt-1.5 font-display leading-none tabular">
             {/* Left to spend counts down to zero; past it, how far over (in red). */}
-            <span className="text-[44px] sm:text-[48px]" style={{ color: spent > budgets ? HERO.over : HERO.cream }}><Money cents={Math.abs(budgets - spent)} whole /></span>
+            <span className="text-[44px] sm:text-[48px]" style={{ color: spent > budgets ? HERO.over : HERO.cream }}><Money cents={spent > budgets ? spent - budgets : leftIn} whole /></span>
             <span className="text-[16px]" style={{ color: HERO.soft }}> {spent > budgets ? "over" : "left"} of <Money cents={budgets} whole /></span>
           </p>
         </>
@@ -266,12 +277,13 @@ function PayBar({ income, auto, budgets, spent, pace, groups, mode, note, save, 
       )}
       <p className={`${verdict && verdict.status !== "none" ? "mt-3" : "mt-1.5"} text-[12.5px]`} style={{ color: HERO.soft }}>
         {incomeHref ? <Link href={incomeHref} className="press underline decoration-[#4d7a5b] underline-offset-2">Income <Money cents={income} whole /></Link> : <>Income <Money cents={income} whole /></>} · planned <Money cents={planned} whole />
-        {verdict && verdict.status !== "none" && !balanced && <> · <span style={{ color: free > 0 ? HERO.mint : HERO.over }}><Money cents={Math.abs(free)} whole /> {free > 0 ? "not planned" : "more than your income"}</span></>}
+        {verdict && verdict.status !== "none" && !balanced && free > 0 && <> · <span style={{ color: free > 0 ? HERO.mint : HERO.over }}><Money cents={Math.abs(free)} whole /> {free > 0 ? "not planned" : "more than your income"}</span></>}
       </p>
       <div className="relative mt-4">
-        <div role="img" aria-label={`Income ${fmt(income)}: bills and savings ${fmt(auto)}, spent ${fmt(spentIn)}, left to spend ${fmt(leftIn)}, ${free >= 0 ? `${fmt(free)} not planned` : `${fmt(-free)} over your income`}`} className="flex h-[26px] gap-[2px] overflow-hidden rounded-[8px]">
+        <div role="img" aria-label={`Income ${fmt(income)}: bills and savings ${fmt(auto)}, spent ${fmt(spentIn)}, plans ahead ${fmt(aheadIn)}, left to spend ${fmt(leftIn)}, ${free >= 0 ? `${fmt(free)} not planned` : `${fmt(-free)} over your income`}`} className="flex h-[26px] gap-[2px] overflow-hidden rounded-[8px]">
           {auto > 0 && <span style={{ width: w(auto), background: C.bills }} />}
           {spentIn > 0 && <span style={{ width: w(spentIn), background: C.spent }} />}
+          {aheadIn > 0 && <span style={{ width: w(aheadIn), background: C.ahead }} />}
           {leftIn > 0 && <span style={{ width: w(leftIn), background: C.left }} />}
           {free > 0 && !balanced && <span className="flex-1" style={{ background: heroStripes(C.free) }} />}
         </div>
@@ -281,6 +293,7 @@ function PayBar({ income, auto, budgets, spent, pace, groups, mode, note, save, 
       <p className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[12.5px]" style={{ color: HERO.mid }}>
         <PayKey c={C.bills} label="Bills & savings" cents={auto} />
         <PayKey c={C.spent} label="Spent" cents={spentIn} />
+        {aheadIn > 0 && <PayKey c={C.ahead} label="Plans ahead" cents={aheadIn} />}
         <PayKey c={C.left} label="Left to spend" cents={leftIn} />
         {!balanced && (free > 0 ? <PayKey c={C.free} label={mode === "past" ? "Left over" : "Not planned"} cents={free} stripes /> : <PayKey c={HERO.over} label="Over income" cents={-free} stripes />)}
       </p>
@@ -294,7 +307,7 @@ function PayBar({ income, auto, budgets, spent, pace, groups, mode, note, save, 
   );
 }
 /** How the month is going, in a word (the colours of the hero). */
-const VERDICT: Record<Exclude<SpendToday["status"], "none">, { title: string; color: string }> = {
+const VERDICT: Record<Exclude<SpendToday["status"], "none">, { title: React.ReactNode; color: string }> = {
   on_track: { title: "Spending on track", color: HERO.mint },
   hot: { title: "Spending running hot", color: "#f5c94f" },
   over: { title: "Over budget", color: HERO.over },
@@ -689,11 +702,8 @@ export type FixedItem = { key: string; label: string; cents: number; date: ISODa
 /** Bills or savings on Budget: one section that opens to show every item. */
 export type FixedRow = { key: "bills" | "save"; name: string; href: string; cents: number; done: number; items: FixedItem[] };
 
-const pctOf = (c: number, of: number) => {
-  if (of <= 0) return "";
-  const p = (c / of) * 100;
-  return p > 0 && p < 1 ? "<1%" : `${Math.round(p)}%`;
-};
+/** Percentages of pay read as noise beside the dollars: rows show dollars only. */
+const pctOf = (_c: number, _of: number) => "";
 
 /** Which sections are open, remembered on this device. */
 function useOpen(initial: Record<string, boolean>) {
@@ -794,7 +804,7 @@ export function BudgetList({ fixed, rows, pace, mode, monthKey, monthName, histo
       })}
       {rows.length > 0 && (
         <div className="list-group overflow-hidden">
-          <SectionHead name="Everyday" pct={pctOf(budget, income)} cents={budget} open={!!open.everyday} onToggle={() => toggle("everyday")}
+          <SectionHead name="Everyday" pct={pctOf(budget, income)} cents={rows.reduce((t, r) => t + Math.max(r.budgetCents, r.spentCents + r.planned.reduce((u, p) => u + p.cents, 0)), 0)} open={!!open.everyday} onToggle={() => toggle("everyday")}
             bar={<TriBar spent={mode === "plan" ? 0 : spent} planned={planned} budget={budget} color="var(--color-brand)" pace={mode === "now" ? pace : undefined} />}
             action={open.everyday ? (
               <button type="button" onClick={() => setEditing((e) => !e)} className={`press ml-1 shrink-0 rounded-full px-3 py-1.5 text-[13px] font-semibold ${editing ? "bg-brand text-brand-ink" : "bg-surface-2 text-ink"}`}>

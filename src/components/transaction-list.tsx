@@ -383,7 +383,7 @@ function TxnBody({ txn, txns, today, categories, rules, accountName, onRepeat, c
       {pickOpen && <CategoryMenu hidePill open onOpenChange={setPickOpen} value={cat ?? txn.category ?? null} direction={txn.direction} yours={categories} onPick={set} />}
       <RepeatsCard txn={txn} txns={txns} rules={rules} h={h} today={today} accountName={accountName} onMore={onRepeat} />
       <MatchedNames txn={txn} h={h} />
-      {h ? <Insights txn={txn} h={h} today={today} accountName={accountName} /> : <FirstTime txn={txn} txns={txns} today={today} />}
+      {h ? <Insights txn={txn} h={h} today={today} accountName={accountName} /> : <FirstTime txn={txn} txns={txns} today={today} rules={rules} />}
       <TxnNote key={txn.id} txn={txn} />
       {children && <Disclosure summary="Amount or date">{children}</Disclosure>}
       <TxnFooter txn={txn} />
@@ -792,16 +792,16 @@ function FilterSelect({ label, value, onChange, options }: { label: string; valu
 }
 
 /** First time somewhere: no history of its own yet, so its category's month gives the context. */
-function FirstTime({ txn, txns, today }: { txn: OneTimeTransaction; txns: OneTimeTransaction[]; today: ISODate }) {
+function FirstTime({ txn, txns, today, rules }: { txn: OneTimeTransaction; txns: OneTimeTransaction[]; today: ISODate; rules: RecurringRule[] }) {
   const cat = txn.category;
-  const month = today.slice(0, 7);
-  const counts = (t: OneTimeTransaction) => t.category === cat && t.direction === txn.direction && t.status === "posted" && !t.excluded;
-  const total = (m: string) => txns.filter((t) => counts(t) && t.date.startsWith(m)).reduce((a, t) => a + t.amountCents, 0);
-  const now = total(month);
-  // Usual: the average of the last three full months that had any.
-  const past = [1, 2, 3].map((k) => total(addMonths(`${month}-01`, -k).slice(0, 7))).filter((c) => c > 0);
-  const usual = past.length ? Math.round(past.reduce((a, c) => a + c, 0) / past.length) : 0;
-  const max = Math.max(now, usual, 1);
+  // The same usual as Insights and the Activity card: this month so far against your usual month by this day.
+  const part = cat ? activityMonth(txns, today, rules).usual.find((x) => x.category === cat) : undefined;
+  const now = part?.nowCents ?? 0;
+  const day = Number(today.slice(8, 10));
+  const monthLen = new Date(Date.UTC(Number(today.slice(0, 4)), Number(today.slice(5, 7)), 0)).getUTCDate();
+  const byNow = part && part.usualCents > 0 ? Math.round((part.usualCents * day) / monthLen) : 0;
+  const gap = now - byNow;
+  const max = Math.max(now, byNow, 1);
   return (
     <section aria-label="First time here" className="space-y-3">
       <p className="text-sm text-muted">First time at <b className="font-semibold text-ink">{txn.description}</b>.</p>
@@ -809,15 +809,15 @@ function FirstTime({ txn, txns, today }: { txn: OneTimeTransaction; txns: OneTim
         <div className="rounded-2xl bg-surface-2/60 p-3.5">
           <p className="flex items-baseline justify-between gap-2 text-sm">
             <span className="font-semibold text-ink">{cat} this month</span>
-            <span><Money cents={now} whole className="font-semibold text-ink" />{usual > 0 && <span className="text-faint"> · usually <Money cents={usual} whole /></span>}</span>
+            <span><Money cents={now} whole className="font-semibold text-ink" />{byNow > 0 && <span className="text-faint"> · usually <Money cents={byNow} whole /> by now</span>}</span>
           </p>
           <div className="relative mt-2.5 h-2 rounded-full bg-surface-3" aria-hidden>
-            <span className={`absolute inset-y-0 left-0 rounded-full ${usual && now > usual * 1.1 ? "bg-out" : "bg-brand"}`} style={{ width: `${(now / max) * 100}%` }} />
-            {usual > 0 && <span className="absolute -top-1 bottom-[-4px] border-l-2 border-ink/50" style={{ left: `${(usual / max) * 100}%` }} />}
+            <span className={`absolute inset-y-0 left-0 rounded-full ${byNow && gap >= 2_500 ? "bg-out" : "bg-brand"}`} style={{ width: `${(now / max) * 100}%` }} />
+            {byNow > 0 && <span className="absolute -top-1 bottom-[-4px] border-l-2 border-ink/50" style={{ left: `${(byNow / max) * 100}%` }} />}
           </div>
-          {usual > 0 && (
+          {byNow > 0 && (
             <p className="mt-2 text-xs text-muted">
-              {now > usual * 1.1 ? <><Money cents={now - usual} whole /> over your usual {cat.toLowerCase()} month</> : now < usual * 0.9 ? <><Money cents={usual - now} whole /> under your usual so far</> : "About your usual"}
+              {Math.abs(gap) < 2_500 ? "On your usual pace" : <><Money cents={Math.abs(gap)} whole /> {gap > 0 ? "more" : "less"} than usual by this day</>}
             </p>
           )}
         </div>

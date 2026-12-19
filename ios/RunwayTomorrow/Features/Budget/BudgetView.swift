@@ -223,12 +223,8 @@ struct BudgetView: View {
         }
     }
 
-    /// "16%", "<1%": a share of what's coming in.
-    private func share(_ cents: Cents, _ m: BudgetMonth) -> String {
-        guard m.income.cents > 0 else { return "" }
-        let p = Double(cents) / Double(m.income.cents) * 100
-        return p > 0 && p < 1 ? "<1%" : "\(Int(p.rounded()))%"
-    }
+    /// Percentages of pay read as noise beside the dollars (as on the website): rows show dollars only.
+    private func share(_ cents: Cents, _ m: BudgetMonth) -> String { "" }
 
     /// Green on pace, amber ahead of pace, red over (the website's rule).
     private func tone(_ c: BudgetMonth.Category, _ m: BudgetMonth) -> Color {
@@ -274,7 +270,10 @@ private struct BudgetHero: View {
         let free = income - planned
         let balanced = abs(free) < 500
         let spentIn = min(spent, budgets)
-        let leftIn = max(0, budgets - spent)
+        // Plans still ahead are spoken for: left is what the rows below add up to, as on the website.
+        let aheadIn = month.mode == .plan ? 0 : min(month.everyday.planned, max(0, budgets - spentIn))
+        let leftIn = max(0, budgets - spent - aheadIn)
+        let aheadColor = AutoColor.yours.opacity(0.5)
         let total = Double(max(income, planned, 1))
         let incomeAt = Double(income) / total
         let worst = month.everyday.categories.map { ($0.category, $0.spentCents - $0.budgetCents) }.filter { $0.1 > 50 }.max { $0.1 < $1.1 }
@@ -282,7 +281,7 @@ private struct BudgetHero: View {
         // One colour per meaning; the key lists them in the bar's order.
         // This month, the headline is how it's going; what's not planned (or over your income) moves to the small line.
         let freeWords = free > 0 ? "\(Format.dollars(free)) not planned" : "\(Format.dollars(-free)) more than your income"
-        let freeNote: Text = verdict.map({ $0.status != .none }) == true && !balanced
+        let freeNote: Text = verdict.map({ $0.status != .none }) == true && !balanced && free > 0
             ? Text(" · \(Text(freeWords).foregroundStyle(free > 0 ? AutoColor.yours : Self.over))")
             : Text("")
         // One green family: bills deep sage, spent mint, left a mint tint; what's not planned is cream stripes.
@@ -294,12 +293,16 @@ private struct BudgetHero: View {
             // The one answer. This month: how it's going. Another month: does your pay cover it?
             if let v = verdict, v.status != .none {
                 // The month at a glance: spent against budget, and one word for how it's going.
+                // Planned past your pay: that's the headline, not "on track" (spending pace can't fix it).
+                let pastPay = free < 0 && !balanced && (v.status == .onTrack || v.status == .hot)
+                let headColor = pastPay ? Color(red: 0.961, green: 0.788, blue: 0.31) : Self.color(v.status)
                 HStack(spacing: 6) {
-                    Circle().fill(Self.color(v.status)).frame(width: 8, height: 8)
-                    Text(Self.title(v.status).uppercased()).font(.caption.weight(.bold)).tracking(1)
+                    Circle().fill(headColor).frame(width: 8, height: 8)
+                    Text((pastPay ? "Planned \(Format.dollars(-free)) more than you earn" : Self.title(v.status)).uppercased())
+                        .font(.caption.weight(.bold)).tracking(1)
                 }
-                .foregroundStyle(Self.color(v.status))
-                Text("\(Text(Format.dollars(abs(budgets - spent))).font(.system(size: 44, design: .serif)).foregroundStyle(spent > budgets ? Self.over : AutoColor.cream)) \(Text("\(spent > budgets ? "over" : "left") of \(Format.dollars(budgets))").font(.system(size: 16, design: .serif)).foregroundStyle(AutoColor.soft))")
+                .foregroundStyle(headColor)
+                Text("\(Text(Format.dollars(spent > budgets ? spent - budgets : leftIn)).font(.system(size: 44, design: .serif)).foregroundStyle(spent > budgets ? Self.over : AutoColor.cream)) \(Text("\(spent > budgets ? "over" : "left") of \(Format.dollars(budgets))").font(.system(size: 16, design: .serif)).foregroundStyle(AutoColor.soft))")
                     .monospacedDigit()
                     .contentTransition(.numericText())
                     .padding(.top, 6)
@@ -326,6 +329,7 @@ private struct BudgetHero: View {
                     HStack(spacing: 2) {
                         if auto > 0 { Rectangle().fill(billsColor).frame(width: max(0, W * Double(auto) / total - 2)) }
                         if spentIn > 0 { Rectangle().fill(spentColor).frame(width: max(0, W * Double(spentIn) / total - 2)) }
+                        if aheadIn > 0 { Rectangle().fill(aheadColor).frame(width: max(0, W * Double(aheadIn) / total - 2)) }
                         if leftIn > 0 { Rectangle().fill(leftColor).frame(width: max(0, W * Double(leftIn) / total - 2)) }
                         if free > 0 && !balanced { Hatch(color: freeColor) }
                     }
@@ -343,14 +347,20 @@ private struct BudgetHero: View {
             .frame(height: 26)
             .padding(.top, 16)
             .accessibilityElement()
-            .accessibilityLabel("Income \(Format.dollars(income)): bills and savings \(Format.dollars(auto)), spent \(Format.dollars(spentIn)), left to spend \(Format.dollars(leftIn)), \(free >= 0 ? "\(Format.dollars(free)) not planned" : "\(Format.dollars(-free)) over your income")")
+            .accessibilityLabel("Income \(Format.dollars(income)): bills and savings \(Format.dollars(auto)), spent \(Format.dollars(spentIn)), plans ahead \(Format.dollars(aheadIn)), left to spend \(Format.dollars(leftIn)), \(free >= 0 ? "\(Format.dollars(free)) not planned" : "\(Format.dollars(-free)) over your income")")
             Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 6) {
                 GridRow {
                     key(billsColor, "Bills & savings", auto)
                     key(spentColor, "Spent", spentIn)
                 }
+                if aheadIn > 0 {
+                    GridRow {
+                        key(aheadColor, "Plans ahead", aheadIn)
+                        key(leftColor, "Left to spend", leftIn)
+                    }
+                }
                 GridRow {
-                    key(leftColor, "Left to spend", leftIn)
+                    if aheadIn == 0 { key(leftColor, "Left to spend", leftIn) }
                     if !balanced {
                         if free > 0 { key(freeColor, month.mode == .past ? "Left over" : "Not planned", free, stripes: true) }
                         else { key(Self.over, "Over income", -free, stripes: true) }
