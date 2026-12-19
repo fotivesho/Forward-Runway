@@ -454,6 +454,12 @@ private struct CashFlowCard: View {
                 }
                 .frame(height: 176)
                 .sensoryFeedback(.selection, trigger: idx)
+                HStack(spacing: 14) {
+                    flowKey(Theme.inflow, "Money in")
+                    flowKey(Theme.outflow, "Money out")
+                    if data.contains(where: \.current) { flowKey(Theme.outflow.opacity(0.6), "Lighter: still going") }
+                }
+                .accessibilityElement(children: .combine)
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(alignment: .firstTextBaseline) {
                         Text(b.current ? "\(b.label) · so far + scheduled" : b.label).font(.subheadline.weight(.semibold))
@@ -480,6 +486,13 @@ private struct CashFlowCard: View {
                 .background(Theme.background.opacity(0.6), in: .rect(cornerRadius: 18, style: .continuous))
             }
             .card()
+        }
+    }
+
+    private func flowKey(_ c: Color, _ label: String) -> some View {
+        HStack(spacing: 5) {
+            RoundedRectangle(cornerRadius: 2, style: .continuous).fill(c).frame(width: 10, height: 10)
+            Text(label).font(.caption2).foregroundStyle(.secondary)
         }
     }
 

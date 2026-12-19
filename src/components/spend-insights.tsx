@@ -59,6 +59,11 @@ export function CashFlowCard({ months, periods }: { months: FlowBucket[]; period
           );
         })}
       </ol>
+      <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted" aria-label="Key">
+        <li className="flex items-center gap-1.5"><span aria-hidden className="h-2.5 w-2.5 rounded-sm bg-in" />Money in</li>
+        <li className="flex items-center gap-1.5"><span aria-hidden className="h-2.5 w-2.5 rounded-sm bg-out" />Money out</li>
+        {data.some((d) => d.current) && <li className="flex items-center gap-1.5"><span aria-hidden className="h-2.5 w-2.5 rounded-sm bg-out opacity-60" />Lighter: still going</li>}
+      </ul>
       <div className="mt-3 rounded-xl border border-line bg-surface-2/50 p-3 text-sm">
         <p className="flex flex-wrap items-baseline justify-between gap-2">
           <span className="font-semibold text-ink">{b.label}{b.current && <Info label="This period">So far, plus what&apos;s still scheduled before it ends.</Info>}</span>

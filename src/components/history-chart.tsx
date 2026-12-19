@@ -91,6 +91,10 @@ export function HistoryChart({
           <span key={b.key} className={`min-w-0 flex-1 whitespace-nowrap text-center text-[10px] tabular ${b.key === selected ? "font-bold text-ink" : "text-faint"} ${i === firstAhead && i > 0 ? "ml-2" : ""}`}>{b.label}</span>
         ))}
       </div>
+      <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted" aria-label="Key">
+        <li className="flex items-center gap-1.5"><span aria-hidden className="h-2.5 w-2.5 rounded-full" style={{ background: grad }} />{tone === "in" ? "Came in" : "Spent"}</li>
+        {bars.some((b) => b.kind !== "past") && <li className="flex items-center gap-1.5"><span aria-hidden className="h-2.5 w-2.5 rounded-full border border-dashed" style={hatch} />Expected</li>}
+      </ul>
     </div>
   );
 }

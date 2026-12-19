@@ -562,6 +562,18 @@ struct HistoryBars: View {
                 }
             }
             .sensoryFeedback(.selection, trigger: selected)
+            HStack(spacing: 14) {
+                key(Capsule().fill(tint), tint == Theme.inflow ? "Came in" : "Spent")
+                if bars.contains(where: { $0.kind != .past }) { key(StripedCapsule(tint: tint), "Expected") }
+            }
+            .accessibilityElement(children: .combine)
+        }
+    }
+
+    private func key(_ swatch: some View, _ label: String) -> some View {
+        HStack(spacing: 5) {
+            swatch.frame(width: 10, height: 10)
+            Text(label).font(.caption2).foregroundStyle(.secondary)
         }
     }
 
