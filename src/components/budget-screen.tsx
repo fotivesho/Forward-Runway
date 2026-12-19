@@ -873,7 +873,7 @@ export function BudgetList({ fixed, rows, pace, mode, monthKey, monthName, histo
                       {!editing && (
                         <span className="w-[96px] shrink-0 text-right leading-tight">
                           <span className="block text-[15px] font-bold tabular" style={{ color: isOver ? tone : undefined }}>
-                            <Money cents={Math.abs(free)} whole /> {isOver ? "over" : mode === "past" ? "unspent" : "left"}
+                            {!isOver && mode !== "past" && p > 0 && free < 50 ? <><Money cents={p} whole /> planned</> : <><Money cents={Math.abs(free)} whole /> {isOver ? "over" : mode === "past" ? "unspent" : "left"}</>}
                           </span>
                           <span className="block text-[12px] text-faint">{planOver ? "once plans happen" : <>of <Money cents={r.budgetCents} whole /></>}</span>
                         </span>

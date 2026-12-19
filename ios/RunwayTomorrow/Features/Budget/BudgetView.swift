@@ -710,7 +710,9 @@ private struct CategoryRow: View {
                 }
                 if !editing {
                     VStack(alignment: .trailing, spacing: 1) {
-                        Text("\(Format.dollars(abs(category.freeCents))) \(category.freeCents < -50 ? "over" : "left")")
+                        Text(category.plannedCents > 0 && category.freeCents >= -50 && category.freeCents < 50
+                             ? "\(Format.dollars(category.plannedCents)) planned"
+                             : "\(Format.dollars(abs(category.freeCents))) \(category.freeCents < -50 ? "over" : "left")")
                             .font(.subheadline.weight(.bold))
                             .foregroundStyle(category.freeCents < -50 ? overTint : Color.primary)
                         Text(planOver ? "once plans happen" : "of \(Format.dollars(category.budgetCents))").font(.caption).foregroundStyle(.secondary)

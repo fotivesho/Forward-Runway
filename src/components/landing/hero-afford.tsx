@@ -150,7 +150,7 @@ export function HeroAfford({
           <span className="rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-semibold text-[#ddefbf]">Sample</span>
         </div>
         <div className="mt-1 flex items-end justify-between gap-3">
-          <p className="font-num text-5xl leading-none sm:text-6xl">{formatCents(safe)}</p>
+          <p className="font-num text-5xl leading-none sm:text-6xl">{formatCents(Math.round(safe / 100) * 100).replace(/\.00$/, "")}</p>
           <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-12 w-32 shrink-0 overflow-visible" aria-hidden>
             <line x1="0" x2={W} y1={y(hero.floorCents)} y2={y(hero.floorCents)} stroke="#e8c26a" strokeOpacity="0.45" strokeDasharray="2 5" strokeWidth="1" vectorEffect="non-scaling-stroke" />
             <path d={`${line(after ?? vals)}L${W},${H}L0,${H}Z`} fill="#9be0b1" fillOpacity="0.12" />
