@@ -40,6 +40,7 @@ struct PlanLimitsTests {
         let paydays: [Day]
         let fits: [String: Day?]
         let sorted: [String]
+        let ways: [String: String?]
     }
 
     struct CapDayRow: Decodable {
@@ -71,6 +72,7 @@ struct PlanLimitsTests {
             #expect(c.someday.paydays == mine.payPeriods.map(\.start), "\(c.name) someday paydays")
             #expect(fits == c.someday.fits.compactMapValues { $0 }, "\(c.name) someday fits")
             #expect(Someday.sorted(c.someday.items, fits).map(\.id) == c.someday.sorted, "\(c.name) someday order")
+            #expect(Someday.ways(ctx, c.someday.items, fits: fits, today: c.input.today) == c.someday.ways.compactMapValues { $0 }, "\(c.name) someday ways")
             let caps = mine.capDays()
             #expect(caps.count == c.capDays.count, "\(c.name) cap days")
             for (a, b) in zip(caps, c.capDays) {

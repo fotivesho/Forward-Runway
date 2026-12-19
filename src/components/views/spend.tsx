@@ -237,7 +237,7 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
           const planViews = dash ? Object.fromEntries(dash.allEvents.filter((ev) => ahead.some((i) => i.key === `p-${ev.event.id}`)).map((ev) => [ev.event.id, ev])) : undefined;
           const sheetCtx = (node: React.ReactNode) => (
             <TxnDrillProvider txns={txns} accounts={accounts} today={today}>
-              {dash ? <PlanProvider value={{ snapshot, today, nextPayday: dash.nextPayday, events: dash.planned, calendarIncomplete: dash.coverage.incomplete }}>{node}</PlanProvider> : node}
+              {dash ? <PlanProvider value={{ snapshot, today, nextPayday: dash.nextPayday, events: dash.planned, calendarIncomplete: dash.coverage.incomplete, usualByDay: dash.usualByDay }}>{node}</PlanProvider> : node}
             </TxnDrillProvider>
           );
           // Bills and savings line by line (the same math the iPhone app ports).

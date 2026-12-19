@@ -34,6 +34,17 @@ public enum Someday {
         return out
     }
 
+    /// somedayWays: for one that doesn't fit as is in that time, what would make it fit today, as "Can I afford it?"
+    /// says it ("Needs $876 from Emergency fund."). Missing when nothing does yet.
+    public static func ways(_ ctx: AffordContext, _ items: [SomedayItem], fits: [String: Day], today: Day) -> [String: String] {
+        var out: [String: String] = [:]
+        for it in items where fits[it.id] == nil {
+            let c = Afford.check(ctx, AffordRequest(amountCents: it.cents, date: today))
+            if AffordText.shownVerdict(c) == .yesWithPlan { out[it.id] = AffordText.doableTitle(c.action) }
+        }
+        return out
+    }
+
     /// somedaySorted: soonest to fit first, then cheapest; ones that don't fit yet last.
     public static func sorted(_ items: [SomedayItem], _ fits: [String: Day]) -> [SomedayItem] {
         let at = { (it: SomedayItem) in fits[it.id]?.iso ?? "9" }

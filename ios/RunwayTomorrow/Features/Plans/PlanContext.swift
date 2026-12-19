@@ -14,6 +14,8 @@ nonisolated struct PlanState: Sendable {
     /// Your wish list, soonest to fit first, and the first day each one fits.
     var someday: [SomedayItem] = []
     var somedayFits: [String: Day] = [:]
+    /// For one that doesn't fit as is: what would make it fit today ("Needs $876 from Emergency fund.").
+    var somedayWays: [String: String] = [:]
 
     var today: Day { input.today }
     /// Plans as the advisor sees them, duplicates left out.
@@ -37,6 +39,7 @@ nonisolated struct PlanState: Sendable {
         if !book.someday.isEmpty {
             let fits = Someday.fits(state.context(), book.someday, paydays: limits.payPeriods.map(\.start), today: input.today)
             state.somedayFits = fits
+            state.somedayWays = Someday.ways(state.context(), book.someday, fits: fits, today: input.today)
             state.someday = Someday.sorted(book.someday, fits)
         }
         return state

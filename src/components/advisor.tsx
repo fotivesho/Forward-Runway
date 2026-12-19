@@ -405,7 +405,7 @@ function PlanMenu({ view, onOpen }: { view: EventView; onOpen: () => void }) {
   // The answer for the new date, the same check the plan itself gets.
   const answer = useMemo(() => {
     if (!planCtx || !date || view.plannedCents <= 0) return null;
-    const ctx = { input: toEngineInput(planCtx.snapshot, planCtx.today), events: planCtx.events.filter((e) => e.id !== event.id), calendarIncomplete: planCtx.calendarIncomplete, nextPayday: planCtx.nextPayday };
+    const ctx = { input: toEngineInput(planCtx.snapshot, planCtx.today), events: planCtx.events.filter((e) => e.id !== event.id), calendarIncomplete: planCtx.calendarIncomplete, nextPayday: planCtx.nextPayday, usualByDay: planCtx.usualByDay };
     return checkAffordability(ctx, { amountCents: view.plannedCents, date, paymentAccountId: event.paymentAccountId ?? null });
   }, [planCtx, date, view.plannedCents, event.id, event.paymentAccountId]);
   const move = () =>

@@ -62,7 +62,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
   const costly = m.events.filter((v) => v.plannedCents > 0 || v.estimate.needsInput);
 
   return (
-    <PlanProvider value={{ snapshot, today, nextPayday: m.nextPayday, events: m.planned, calendarIncomplete: m.coverage.incomplete }}>
+    <PlanProvider value={{ snapshot, today, nextPayday: m.nextPayday, events: m.planned, calendarIncomplete: m.coverage.incomplete, usualByDay: m.usualByDay }}>
     <div className="mx-auto w-full max-w-2xl xl:max-w-6xl">
       {/* Phone: one column. Wide screens: the number and what's coming on the left, your days and the rest on the right. */}
       <div className="flex flex-col gap-5 xl:grid xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] xl:items-start xl:gap-6">

@@ -544,8 +544,9 @@ struct SomedayCard: View {
     @State private var open: SomedayItem?
     @State private var adding = false
 
-    static func when(_ d: Day?, today: Day) -> String {
-        guard let d else { return "Not in the next 3 months" }
+    static func when(_ d: Day?, today: Day, way: String? = nil) -> String {
+        // Not as is in the next 3 months: what would make it fit now (savings, usually), as on the website.
+        guard let d else { return way.map { $0.hasSuffix(".") ? String($0.dropLast()) : $0 } ?? "Not in the next 3 months" }
         return d == today ? "Fits now" : "Fits \(d.short)"
     }
 
@@ -580,7 +581,7 @@ struct SomedayCard: View {
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, 4)
         }
-        .sheet(item: $open) { it in SomedaySheet(item: it, fits: state.somedayFits[it.id], today: state.today) }
+        .sheet(item: $open) { it in SomedaySheet(item: it, fits: state.somedayFits[it.id], way: state.somedayWays[it.id], today: state.today) }
         .sheet(isPresented: $adding) { AddSomedaySheet() }
     }
 
@@ -593,7 +594,7 @@ struct SomedayCard: View {
                     .font(.body.weight(.semibold))
                     .foregroundStyle(.primary)
                     .lineLimit(1)
-                Label(Self.when(fit, today: state.today), systemImage: fit == nil ? "hourglass" : "checkmark.circle.fill")
+                Label(Self.when(fit, today: state.today, way: state.somedayWays[it.id]), systemImage: fit == nil ? "hourglass" : "checkmark.circle.fill")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(fit == nil ? AnyShapeStyle(.secondary) : AnyShapeStyle(Theme.brand))
             }
@@ -615,6 +616,7 @@ struct SomedayCard: View {
 struct SomedaySheet: View {
     let item: SomedayItem
     let fits: Day?
+    var way: String? = nil
     let today: Day
     @Environment(\.dismiss) private var dismiss
 
@@ -627,7 +629,7 @@ struct SomedaySheet: View {
                     .font(.title3.weight(.bold))
                     .foregroundStyle(Theme.display)
                     .multilineTextAlignment(.center)
-                Text(SomedayCard.when(fits, today: today))
+                Text(SomedayCard.when(fits, today: today, way: way))
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(fits == nil ? AnyShapeStyle(.secondary) : AnyShapeStyle(Theme.brand))
             }
@@ -636,7 +638,7 @@ struct SomedaySheet: View {
                 .monospacedDigit()
                 .foregroundStyle(Theme.display)
             if fits == nil {
-                Text("It doesn't fit in the next 3 months without going under your minimum. We'll keep checking.")
+                Text(way.map { "It doesn't fit as is in the next 3 months. \($0) Plan it today and move the money first." } ?? "It doesn't fit in the next 3 months without going under your minimum. We'll keep checking.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -654,6 +656,16 @@ struct SomedaySheet: View {
                     }
                     .buttonStyle(.brand)
                     .tint(Theme.brand)
+                } else if way != nil {
+                    Button {
+                        PlanStore.planSomeday(item.id, on: today)
+                        dismiss()
+                    } label: {
+                        Text("Plan it today")
+                            .font(.headline)
+                            .frame(maxWidth: .infinity, minHeight: 34)
+                    }
+                    .buttonStyle(.glass)
                 }
                 Button(role: .destructive) {
                     PlanStore.removeSomeday(item.id)

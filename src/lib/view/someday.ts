@@ -1,6 +1,6 @@
 import { addDays, type ISODate } from "@/lib/dates";
 import { checkAffordability, type AffordContext } from "@/lib/engine";
-import { shownVerdict } from "./afford-text";
+import { doableTitle, shownVerdict } from "./afford-text";
 
 /** Something you want, with a price and no date yet. */
 export type SomedayItem = { id: string; title: string; cents: number; category: string | null };
@@ -20,6 +20,20 @@ export function somedayFits(ctx: AffordContext, items: SomedayItem[], paydays: I
   const days = [today, ...paydays.filter((d) => d > today && d <= addDays(today, 85))];
   const out: Record<string, ISODate | null> = {};
   for (const it of items) out[it.id] = days.find((d) => shownVerdict(checkAffordability(ctx, { amountCents: it.cents, date: d })) === "yes") ?? null;
+  return out;
+}
+
+/**
+ * For one that doesn't fit as is in that time: what would make it fit today, as "Can I afford it?" says it
+ * ("Needs $876 from Emergency fund."). Null when nothing does yet.
+ */
+export function somedayWays(ctx: AffordContext, items: SomedayItem[], fits: Record<string, ISODate | null>, today: ISODate): Record<string, string | null> {
+  const out: Record<string, string | null> = {};
+  for (const it of items) {
+    if (fits[it.id]) continue;
+    const c = checkAffordability(ctx, { amountCents: it.cents, date: today });
+    out[it.id] = shownVerdict(c) === "yes_with_plan" ? doableTitle(c.action) : null;
+  }
   return out;
 }
 

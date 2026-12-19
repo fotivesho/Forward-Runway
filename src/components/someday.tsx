@@ -4,7 +4,7 @@ import { useContext, useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Check, Plus } from "lucide-react";
 import { formatShort, type ISODate } from "@/lib/dates";
-import { somedayFits, somedaySorted, type SomedayItem } from "@/lib/view/someday";
+import { somedayFits, somedaySorted, somedayWays, type SomedayItem } from "@/lib/view/someday";
 import { toEngineInput } from "@/lib/data/snapshot";
 import { readTitle } from "@/lib/view/estimate";
 import { addSomeday, planSomeday, removeSomeday } from "@/app/app/actions";
@@ -32,12 +32,15 @@ export function Someday({ items: initial, paydays }: { items: SomedayItem[]; pay
   const [, start] = useTransition();
 
   // The first day it fits: today, then each payday ahead (checked like a plan, nothing else changes).
-  const fits = useMemo(() => {
-    if (!ctx) return {} as Record<string, ISODate | null>;
-    const c = { input: toEngineInput(ctx.snapshot, ctx.today), events: ctx.events, calendarIncomplete: ctx.calendarIncomplete, nextPayday: ctx.nextPayday };
-    return somedayFits(c, items, paydays, ctx.today);
+  const { fits, ways } = useMemo(() => {
+    if (!ctx) return { fits: {} as Record<string, ISODate | null>, ways: {} as Record<string, string | null> };
+    const c = { input: toEngineInput(ctx.snapshot, ctx.today), events: ctx.events, calendarIncomplete: ctx.calendarIncomplete, nextPayday: ctx.nextPayday, usualByDay: ctx.usualByDay };
+    const fits = somedayFits(c, items, paydays, ctx.today);
+    return { fits, ways: somedayWays(c, items, fits, ctx.today) };
   }, [ctx, items, paydays]);
-  const when = (d: ISODate | null | undefined) => (d == null ? "Not in the next 3 months" : d === ctx?.today ? "Fits now" : `Fits ${formatShort(d)}`);
+  // Not as is in the next 3 months: what would make it fit now (savings, usually), as "Can I afford it?" says it.
+  const when = (d: ISODate | null | undefined, id?: string) =>
+    d == null ? (id && ways[id] ? ways[id]!.replace(/\.$/, "") : "Not in the next 3 months") : d === ctx?.today ? "Fits now" : `Fits ${formatShort(d)}`;
   const sorted = somedaySorted(items, fits);
 
   const add = () => {
@@ -83,7 +86,7 @@ export function Someday({ items: initial, paydays }: { items: SomedayItem[]; pay
               <Glyph name={it.category ?? "plan"} size="md" />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[16px] font-semibold text-ink">{it.title}</span>
-                <span className={`block text-[13px] ${fits[it.id] ? "text-brand" : "text-faint"}`}>{when(fits[it.id])}</span>
+                <span className={`block text-[13px] ${fits[it.id] ? "text-brand" : "text-faint"}`}>{when(fits[it.id], it.id)}</span>
               </span>
               <Money cents={it.cents} whole className="shrink-0 text-[16px] font-semibold tabular text-ink" />
             </button>
@@ -105,13 +108,21 @@ export function Someday({ items: initial, paydays }: { items: SomedayItem[]; pay
         </li>
       </ul>
       {open && (
-        <Modal open onClose={() => setOpen(null)} icon={open.category ?? "plan"} title={open.title} subtitle={when(fits[open.id])}>
+        <Modal open onClose={() => setOpen(null)} icon={open.category ?? "plan"} title={open.title} subtitle={when(fits[open.id], open.id)}>
           <p className="text-center font-display text-[44px] leading-none text-display"><Money cents={open.cents} whole /></p>
           <div className="mt-5 grid gap-2">
             {fits[open.id] && (
               <button type="button" onClick={() => plan(open, fits[open.id]!)} className="press rounded-full bg-brand py-3 text-[15px] font-semibold text-brand-ink">
                 Plan it {fits[open.id] === ctx?.today ? "today" : formatShort(fits[open.id]!)}
               </button>
+            )}
+            {!fits[open.id] && ways[open.id] && ctx && (
+              <>
+                <p className="text-center text-[13px] text-muted">It doesn&apos;t fit as is in the next 3 months. {ways[open.id]} Plan it today and move the money first.</p>
+                <button type="button" onClick={() => plan(open, ctx.today)} className="press rounded-full bg-surface-2 py-3 text-[15px] font-semibold text-ink">
+                  Plan it today
+                </button>
+              </>
             )}
             <button type="button" onClick={() => remove(open)} className="py-2 text-sm text-muted">Remove</button>
           </div>

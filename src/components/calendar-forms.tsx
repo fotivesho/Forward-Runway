@@ -44,6 +44,8 @@ export interface PlanContext {
   nextPayday: ISODate | null;
   events: PlannedEvent[];
   calendarIncomplete: boolean;
+  /** Plan's usual everyday spending by day, so every answer's lowest point matches "Can I afford it?". */
+  usualByDay?: Record<ISODate, number>;
 }
 
 /** What a plan form needs to answer "can I afford it?" live. Provided by Today and Calendar. */
@@ -59,7 +61,7 @@ export function PlanForm(props: PlanContext & { view?: EventView; onDone?: () =>
   return <EditPlanForm {...props} />;
 }
 
-function EditPlanForm({ snapshot, today, nextPayday, events, calendarIncomplete, view, onDone }: PlanContext & { view?: EventView; onDone?: () => void }) {
+function EditPlanForm({ snapshot, today, nextPayday, events, calendarIncomplete, usualByDay, view, onDone }: PlanContext & { view?: EventView; onDone?: () => void }) {
   const demo = useContext(DemoCtx);
   const ev = view?.event;
   const [title, setTitle] = useState(ev?.title ?? "");
@@ -71,7 +73,7 @@ function EditPlanForm({ snapshot, today, nextPayday, events, calendarIncomplete,
   const cards = snapshot.accounts.filter((a) => !a.archived && a.kind === "credit_card");
   // When changing a plan, check it as if it were new: leave its current version out.
   const others = useMemo(() => (ev ? events.filter((e) => e.id !== ev.id) : events), [events, ev]);
-  const ctx = useMemo(() => ({ input: toEngineInput(snapshot, today), events: others, calendarIncomplete, nextPayday }), [snapshot, today, others, calendarIncomplete, nextPayday]);
+  const ctx = useMemo(() => ({ input: toEngineInput(snapshot, today), events: others, calendarIncomplete, nextPayday, usualByDay }), [snapshot, today, others, calendarIncomplete, nextPayday, usualByDay]);
   const cents = parseDollars(useDeferredValue(amount));
   const validDate = isISODate(date) && date >= today;
   const skipping = decision === "skip" || decision === "postpone";

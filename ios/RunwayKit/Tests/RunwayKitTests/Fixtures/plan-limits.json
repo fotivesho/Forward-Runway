@@ -5740,7 +5740,11 @@
     "demo-3",
     "demo-2",
     "x2"
-   ]
+   ],
+   "ways": {
+    "demo-2": "Needs $977 from Emergency fund.",
+    "x2": "Needs $2,277 from Emergency fund."
+   }
   },
   "views": [
    {
@@ -14231,7 +14235,12 @@
     "demo-3",
     "demo-2",
     "x2"
-   ]
+   ],
+   "ways": {
+    "demo-2": "Needs $1,122 from Emergency fund.",
+    "demo-3": "Needs $722 from Emergency fund.",
+    "x2": "Needs $2,422 from Emergency fund."
+   }
   },
   "views": [
    {
@@ -24439,7 +24448,14 @@
     "demo-3",
     "demo-2",
     "x2"
-   ]
+   ],
+   "ways": {
+    "demo-1": "Needs $311 from Emergency fund.",
+    "demo-2": "Needs $1,332 from Emergency fund.",
+    "demo-3": "Needs $932 from Emergency fund.",
+    "x1": "Needs $152 from Emergency fund.",
+    "x2": "Needs $2,632 from Emergency fund."
+   }
   },
   "views": [
    {
@@ -35755,7 +35771,12 @@
     "demo-3",
     "demo-2",
     "x2"
-   ]
+   ],
+   "ways": {
+    "demo-2": "Needs $1,186 from Emergency fund.",
+    "demo-3": "Needs $786 from Emergency fund.",
+    "x2": "Needs $2,486 from Emergency fund."
+   }
   },
   "views": [
    {
