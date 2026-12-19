@@ -233,10 +233,6 @@ struct PlanCalendarView: View {
                     Text("Includes " + caps.map { "\(Format.dollars($0.advice!.capCents)) for \($0.event.title)" }.joined(separator: " and ") + ".")
                         .font(.footnote).foregroundStyle(.secondary)
                 }
-                if let p = state.limits.payPeriods.first(where: { d >= $0.start && d <= $0.end }) {
-                    Text("\(Format.shortDate(p.start))–\(Format.shortDate(p.end)) · \(Format.dollars(p.freeCents)) free · ~\(Format.dollars(p.perDayCents))/day")
-                        .font(.footnote).foregroundStyle(.secondary)
-                }
             }
             ForEach(marks[d] ?? [], id: \.self) { k in
                 HStack(spacing: 10) {

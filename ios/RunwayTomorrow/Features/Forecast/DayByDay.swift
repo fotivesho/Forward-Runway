@@ -503,7 +503,7 @@ private struct PastWeekdaysChart: View {
                 Spacer()
                 HStack(spacing: 3) {
                     Line().stroke(.secondary, style: StrokeStyle(lineWidth: 1, dash: [3, 2])).frame(width: 10, height: 1)
-                    Text("limit \(Format.dollars(limit))").font(.caption2).foregroundStyle(.secondary)
+                    Text("everyday limit \(Format.dollars(limit))").font(.caption2).foregroundStyle(.secondary)
                 }
                 legend(Theme.brand, "needs")
                 legend(Self.extras, "extras")

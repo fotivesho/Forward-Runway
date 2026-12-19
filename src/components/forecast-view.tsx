@@ -262,7 +262,7 @@ function PastWeekdays({ snapshot, today, date, everydayLimit }: { snapshot: Snap
       </p>
       <div className="relative">
         <div className="absolute inset-x-0 border-t border-dashed border-ink/40" style={{ bottom: `calc(1rem + ${(pct(everydayLimit) / 100) * 3.5}rem)` }} aria-hidden>
-          <span className="absolute -top-3.5 left-0 z-10 rounded bg-surface-2 px-1 text-[9px] font-semibold text-muted">limit <Money cents={everydayLimit} whole /></span>
+          <span className="absolute -top-3.5 left-0 z-10 rounded bg-surface-2 px-1 text-[9px] font-semibold text-muted">everyday limit <Money cents={everydayLimit} whole /></span>
         </div>
         <ol className="grid grid-cols-6 items-end gap-2">
           {data.days.map((x) => {

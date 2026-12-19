@@ -210,22 +210,7 @@ export function PlanCalendar({
                 .
               </p>
             )}
-            {typical[selected] && typical[selected]!.cents > 0 && (
-              <p className="mt-0.5 text-xs text-muted">
-                Everyday spending usually ~<Money cents={typical[selected]!.cents} whole className="font-semibold text-ink" />
-                {typical[selected]!.why && <span className={/high|after|usually/.test(typical[selected]!.why!) ? "text-warn" : ""}> · {typical[selected]!.why}</span>}
-              </p>
-            )}
-            {(() => {
-              const p = periodOf(selected);
-              if (!p) return null;
-              return (
-                <p className="mt-0.5 text-xs text-muted">
-                  {formatShort(p.start)}–{formatShort(p.end)} · <Money cents={p.freeCents} whole /> free · ~<Money cents={p.perDayCents} whole />/day
-                  <Info label="Pay period">A pay period runs from one payday to the day before the next. &ldquo;Free&rdquo; is what&apos;s left from that paycheck after bills, savings and plans; &ldquo;a day&rdquo; spreads it evenly over the days.{selected === p.start && selected !== today ? " This date is a payday, so a new period starts." : ""}</Info>
-                </p>
-              );
-            })()}
+            {/* One number per day: the limit. A pay period's average a day and a typical day only competed with it. */}
           </div>
         )}
         {selected && marksOn(selected).length > 0 && (
