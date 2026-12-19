@@ -391,6 +391,7 @@ struct TodayScreen: View {
         // The two rules first, so the number on screen is visibly the lower one; how cash is worked out after (as on the website).
         if let spend, let budget = spend.budgetCents {
             t += "Your cash allows today: \(Format.dollars(spend.cashCents))\n"
+            t += "(your \(Format.dollars(max(0, plan.poolCents - plans))) spare cash, shared over the \(n) \(n == 1 ? "day" : "days") to payday: more on days you usually spend more)\n"
             t += "Your budgets allow today: \(Format.dollars(budget))\n"
             t += "Today's limit (the lower): \(Format.dollars(spend.cents))\n\n"
         }

@@ -220,7 +220,7 @@ export function AccountsView({
           <h2 className="text-base font-bold text-ink">Net worth <Info label="Net worth">Everything you own minus everything you owe. Add up your cash and savings, then subtract what&apos;s on your credit cards and loans. Watching it grow over time is one of the simplest signs of progress.</Info></h2>
           <p className={`mt-1 font-num text-6xl leading-none tracking-tight tabular ${assets - owed < 0 ? "text-danger" : "text-display"}`}><CountUpMoney cents={assets - owed} whole sign={assets - owed < 0} /></p>
           <p className="mt-1 text-sm text-muted">
-            Have <Money cents={assets} whole className="font-semibold text-ink" /> · Owe <Money cents={owed} whole className="font-semibold text-ink" />
+            Everything you have minus what you owe · Have <Money cents={assets} whole className="font-semibold text-ink" /> · Owe <Money cents={owed} whole className="font-semibold text-ink" />
           </p>
           <UpdatedAgo snapshot={snapshot} className="mt-1" />
           <div className="mt-3 space-y-1.5">

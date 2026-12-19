@@ -316,16 +316,16 @@ private struct BudgetHero: View {
                 // One word for how spending is going; planned past your pay gets its own plain line under the number.
                 // "On track" can't sit over a line saying you'll run past your pay: then the one word says so.
                 let pastPay = v.status == .onTrack && free < 0 && !balanced
-                let headColor = pastPay ? Self.color(.hot) : Self.color(v.status)
+                let headColor = pastPay ? AutoColor.yours : Self.color(v.status)
                 HStack(spacing: 6) {
                     Circle().fill(headColor).frame(width: 8, height: 8)
-                    Text((pastPay ? "Running past your pay" : Self.title(v.status)).uppercased())
+                    Text((pastPay ? "Bills and plans covered" : Self.title(v.status)).uppercased())
                         .font(.caption.weight(.bold)).tracking(1)
                 }
                 .foregroundStyle(headColor)
                 // Planned past your pay leads, so the headline and the number agree (as on the website).
                 let overPay = pastPay && net >= 0
-                Text("\(Text(Format.dollars(overPay ? -freeW : abs(net))).font(.system(size: heroSize, design: .serif)).foregroundStyle(overPay ? headColor : net < 0 ? Self.over : AutoColor.cream)) \(Text(overPay ? "over your pay" : net < 0 ? "over budget" : "left to spend").font(.system(size: heroSize * 16 / 44, design: .serif)).foregroundStyle(AutoColor.soft))")
+                Text("\(Text(Format.dollars(overPay ? -freeW : abs(net))).font(.system(size: heroSize, design: .serif)).foregroundStyle(net < 0 && !overPay ? Self.over : AutoColor.cream)) \(Text(overPay ? "of budgets past your pay" : net < 0 ? "over budget" : "left to spend").font(.system(size: heroSize * 16 / 44, design: .serif)).foregroundStyle(AutoColor.soft))")
                     .monospacedDigit()
                     .contentTransition(.numericText())
                     .padding(.top, 6)
@@ -343,7 +343,7 @@ private struct BudgetHero: View {
                 if verdict.map({ $0.status != .none }) == true && free < 0 && !balanced {
                     // Two ideas, linked: how spending is going, and what's planned against pay.
                     let calm = verdict?.status == .onTrack && net >= 0
-                    Text("Bills, budgets and plans add up to more than your \(Text(Format.dollars(income)).underline()) pay\(calm ? "" : " by \(Format.dollars(-freeW))").\(calm ? " Cash still covers every bill and plan; lower a budget by \(Format.dollars(-freeW)) to fit." : "")")
+                    Text("\(calm ? "Every bill and plan is covered. Budgets add up to more than your" : "Bills, budgets and plans add up to more than your") \(Text(Format.dollars(income)).underline()) pay\(calm ? ", so lower one by \(Format.dollars(-freeW)) to fit." : " by \(Format.dollars(-freeW)).")")
                         .font(.caption)
                         .foregroundStyle(AutoColor.soft)
                         .multilineTextAlignment(.leading)

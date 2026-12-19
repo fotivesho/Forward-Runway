@@ -85,6 +85,8 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
                       {st.budgetCents != null ? (
                         <>
                           <span className="flex justify-between gap-2"><span>Your cash allows today</span><Money cents={st.cashCents} whole /></span>
+                          {/* Why it's more than spare cash ÷ days: it's shared by how you usually spend each day. */}
+                          <span className="-mt-0.5 block text-[11px] text-faint">Your <Money cents={Math.max(0, plan.poolCents - plan.days.reduce((t, d) => t + d.eventCents, 0))} whole /> spare cash, shared over the {allowance.current.days} {allowance.current.days === 1 ? "day" : "days"} to payday: more on days you usually spend more.</span>
                           <span className="flex justify-between gap-2"><span>Your budgets allow today</span><Money cents={st.budgetCents} whole /></span>
                           <span className="flex justify-between gap-2 font-semibold text-ink"><span>Today&apos;s limit (the lower)</span><Money cents={st.cents} whole /></span>
                         </>
@@ -401,14 +403,14 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
             ))}
           </ol>
           {best >= 5 && <span className="text-[11px] text-faint">best {best} days</span>}
-          <Info label="Your last days">A ✓ is a day you stayed under that morning&apos;s limit (gold: a tight limit kept, a smaller limit you still stayed under). Bills, plans already set aside and excluded charges don&apos;t count. A day over is spread across the next ones, and a single day never resets the count.</Info>
+          <Info label="Your last days">A ✓ is a day you stayed under that morning&apos;s limit (gold: under a smaller limit than usual). Bills, plans already set aside and excluded charges don&apos;t count. A day over is spread across the next ones, and a single day never resets the count.</Info>
         </div>
       )}
       {/* A small key when the strip shows more than plain ticks. */}
       {past.some((r) => !r.under || r.lean) && (
         <p className="mt-1 flex flex-wrap gap-x-3 text-[10.5px] text-faint">
           <span><span className="font-bold text-brand">✓</span> under</span>
-          {past.some((r) => r.under && r.lean) && <span><span className="font-bold text-warn">✓</span> tight limit kept</span>}
+          {past.some((r) => r.under && r.lean) && <span><span className="font-bold text-warn">✓</span> under a small limit</span>}
           {past.some((r) => !r.under) && <span><span className="font-bold text-out">+$</span> over</span>}
         </p>
       )}

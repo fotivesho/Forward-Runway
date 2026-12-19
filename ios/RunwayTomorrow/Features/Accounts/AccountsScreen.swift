@@ -225,7 +225,7 @@ private struct NetWorthCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             VStack(alignment: .leading, spacing: 6) {
-                Text("Net worth")
+                Text("Net worth · all you have minus what you owe")
                     .font(.footnote.weight(.semibold))
                     .textCase(.uppercase)
                     .tracking(0.6)

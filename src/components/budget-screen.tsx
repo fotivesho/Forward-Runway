@@ -264,9 +264,9 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace,
   // One word for how spending is going; planned past your pay gets its own plain line under the number.
   // "On track" can't sit over a line saying you'll run past your pay: then the one word says so.
   const pastPay = free < 0 && !balanced;
-  // The number agrees with the headline: "Running past your pay" leads with how far.
+  // Calm, as on Today: bills and plans are covered; the number is how far budgets run past your pay.
   const overPay = verdict?.status === "on_track" && pastPay && net >= 0;
-  const head = verdict && verdict.status !== "none" ? (verdict.status === "on_track" && pastPay ? { title: "Running past your pay", color: "#f5c94f" } : VERDICT[verdict.status]) : null;
+  const head = verdict && verdict.status !== "none" ? (verdict.status === "on_track" && pastPay ? { title: "Bills and plans covered", color: HERO.mint } : VERDICT[verdict.status]) : null;
   return (
     <div className="mt-4 rounded-[24px] p-4 sm:p-5" style={{ background: HERO.bg, color: HERO.cream }}>
       {/* The one answer. This month: how it's going. Another month: does your pay cover it? */}
@@ -281,8 +281,8 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace,
             {/* Left to spend counts down to zero; past it, how far over (in red). Planned past your pay leads, so the headline and the number agree. */}
             {overPay ? (
               <>
-                <span className="text-[44px] sm:text-[48px]" style={{ color: "#f5c94f" }}><Money cents={-freeW} whole /></span>
-                <span className="text-[16px]" style={{ color: HERO.soft }}> over your pay</span>
+                <span className="text-[44px] sm:text-[48px]" style={{ color: HERO.cream }}><Money cents={-freeW} whole /></span>
+                <span className="text-[16px]" style={{ color: HERO.soft }}> of budgets past your pay</span>
               </>
             ) : (
               <>
@@ -303,9 +303,9 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace,
         {verdict && verdict.status !== "none" && free < 0 && !balanced ? (
           <span>
             {/* Two ideas, linked: how spending is going, and what's planned against pay. */}
-            Bills, budgets and plans add up to more than your{incomeHref ? <> <Link href={incomeHref} className="press underline decoration-[#4d7a5b] underline-offset-2"><Money cents={income} whole /></Link></> : <> <Money cents={income} whole /></>} pay{overPay ? "" : <> by <Money cents={-freeW} whole /></>}.
+            {overPay ? "Every bill and plan is covered. Budgets add up to more than your" : "Bills, budgets and plans add up to more than your"}{incomeHref ? <> <Link href={incomeHref} className="press underline decoration-[#4d7a5b] underline-offset-2"><Money cents={income} whole /></Link></> : <> <Money cents={income} whole /></>} pay{overPay ? "" : <> by <Money cents={-freeW} whole />.</>}
             {/* It's a budgeting problem, not a cash one: say so, so it agrees with Today and Plan. */}
-            {overPay && <> Cash still covers every bill and plan; lower a budget by <Money cents={-freeW} whole /> to fit.</>}
+            {overPay && <>, so lower one by <Money cents={-freeW} whole /> to fit.</>}
           </span>
         ) : (
           <>

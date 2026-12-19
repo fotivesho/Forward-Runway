@@ -201,7 +201,7 @@ struct PlanCalendarView: View {
             dot(Theme.brand, "Fits")
             dot(Theme.warn, "With a change")
             dot(Theme.danger, "Not yet")
-            dot(Theme.info, "Needs a cost")
+            dot(Theme.info, "Add a price")
         }
         .font(.caption2)
         .foregroundStyle(.secondary)

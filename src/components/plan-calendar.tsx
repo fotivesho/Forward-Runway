@@ -169,7 +169,7 @@ export function PlanCalendar({
           <li className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-brand" />Fits</li>
           <li className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-warn" />With a change</li>
           <li className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-danger" />Not yet</li>
-          <li className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-info" />Needs a cost</li>
+          <li className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-info" />Add a price</li>
           <li className="flex items-center">
             <Info label="Calendar key">
               <span className="block">The small amount under each date is how much you can spend that day on everyday things and still cover every bill, savings transfer and plan.</span>

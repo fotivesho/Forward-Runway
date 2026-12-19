@@ -167,7 +167,7 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
   // The estimate gets its own box only when it disagrees with what's planned; otherwise its range sits on the planned line.
   const estimateDiffers = !!smart && Math.abs(smart.cents - view.plannedCents) >= Math.max(500, view.plannedCents * 0.1);
   const badge = needs ? (
-    <StatusPill tone="info">Needs a cost</StatusPill>
+    <StatusPill tone="info">Add a price</StatusPill>
   ) : saved && !advice?.userDecided ? (
     <StatusPill tone={saved.verdict === "yes" ? "good" : saved.verdict === "yes_with_plan" ? "warn" : "bad"}>{verdictLabel}</StatusPill>
   ) : advice && !duplicate ? (
@@ -186,7 +186,7 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
           <span className="min-w-0 flex-1">
             <span className="line-clamp-2 text-sm font-semibold leading-snug text-ink break-words">{event.title}</span>
             <span className="block text-[11px] text-faint">
-              {dateLabel ?? formatShort(event.date)} · <span className={`font-semibold ${tone}`}>{needs ? "Needs a cost" : verdictLabel || "Plan"}</span>
+              {dateLabel ?? formatShort(event.date)} · <span className={`font-semibold ${tone}`}>{needs ? "Add a price" : verdictLabel || "Plan"}</span>
             </span>
           </span>
           {!needs && cents > 0 && <Money cents={-cents} whole sign className="text-sm font-bold tabular text-ink" />}
@@ -216,7 +216,7 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
           </span>
           <span className="shrink-0 text-right">
             {!needs && cents > 0 && <Money cents={cents} whole className="block text-[16px] font-semibold tabular text-ink" />}
-            {needs || (saved && !advice?.userDecided) ? <span className={`block text-[12px] font-semibold ${tone}`}>{needs ? "Needs a cost" : verdictLabel}</span> : badge}
+            {needs || (saved && !advice?.userDecided) ? <span className={`block text-[12px] font-semibold ${tone}`}>{needs ? "Add a price" : verdictLabel}</span> : badge}
           </span>
       </button>
       </div>

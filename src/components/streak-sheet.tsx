@@ -49,7 +49,7 @@ export function StreakSheet({ snapshot, today, start, run, onClose }: { snapshot
           <p className="flex items-baseline justify-between gap-2">
             <span className="text-sm font-bold text-ink">{formatWeekday(date)} {formatShort(date)}</span>
             {day && (day.under
-              ? <span className={`text-xs font-bold ${day.lean ? "text-warn" : "text-brand"}`}>✓ <Money cents={Math.max(0, day.limitCents - day.spentCents)} whole /> under{day.lean ? " · tight limit kept" : ""}</span>
+              ? <span className={`text-xs font-bold ${day.lean ? "text-warn" : "text-brand"}`}>✓ <Money cents={Math.max(0, day.limitCents - day.spentCents)} whole /> under{day.lean ? " · on a small limit" : ""}</span>
               : <span className="text-xs font-bold text-out"><Money cents={day.spentCents - day.limitCents} whole /> over</span>)}
           </p>
           <p className="mt-1 flex items-baseline gap-1.5">
@@ -132,7 +132,7 @@ export function StreakSheet({ snapshot, today, start, run, onClose }: { snapshot
               );
             })}
           </div>
-          <p className="mt-3 text-[11px] text-faint">A ✓ is a day under that morning&apos;s limit (gold: a tight limit kept). A number with no colour is a day with no limit written down.</p>
+          <p className="mt-3 text-[11px] text-faint">A ✓ is a day under that morning&apos;s limit (gold: under a smaller limit than usual). A number with no colour is a day with no limit written down.</p>
         </section>
       </div>
     </Modal>
