@@ -150,8 +150,30 @@ export function Field({ name, label, hint, wrapperClassName, ...rest }: InputPro
   );
 }
 
-export function MoneyField(props: InputProps) {
-  return <Field inputMode="decimal" autoComplete="off" placeholder="0.00" {...props} label={props.label} />;
+/** A dollar amount: a "$" inside the box, and whole amounts shown without ".00" (9600, not 9600.00). */
+export function MoneyField({ name, label, hint, wrapperClassName, defaultValue, ...rest }: InputProps) {
+  const id = useId();
+  const error = useFieldError(name);
+  const shown = typeof defaultValue === "string" ? defaultValue.replace(/\.00$/, "") : defaultValue;
+  return (
+    <FieldShell id={id} label={label} hint={hint} error={error} className={wrapperClassName}>
+      <span className="relative block">
+        <span aria-hidden className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted">$</span>
+        <input
+          id={id}
+          name={name}
+          inputMode="decimal"
+          autoComplete="off"
+          placeholder="0"
+          className="input pl-7 tabular-nums"
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? `${id}-error` : hint ? `${id}-hint` : undefined}
+          defaultValue={shown}
+          {...rest}
+        />
+      </span>
+    </FieldShell>
+  );
 }
 
 export function SelectField({
