@@ -377,7 +377,7 @@ struct TodayScreen: View {
             let planned = spend.cents > spend.perDayCents ? " · includes \(Format.dollars(spend.cents - spend.perDayCents)) planned" : ""
             // The same pool "Can I afford it?" uses: this pay period's spending money, less plans already in it.
             let free = max(0, plan.poolCents - plan.days.reduce(0) { $0 + $1.eventCents })
-            return "keeps you on budget\(planned) · \(Format.dollars(free)) spare cash until payday"
+            return "keeps bills and plans covered\(planned) · \(Format.dollars(free)) spare cash until payday"
         }
         var text = "\(Format.dollars(plan.poolCents)) left to \(a.current.end.short)"
         if let next = a.periods.dropFirst().first(where: \.startsWithIncome) {

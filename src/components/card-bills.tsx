@@ -51,7 +51,8 @@ export function CardBills({ snapshot, today, accountId, inSheet = false }: { sna
       <ul className="mt-1">
         {data.map((r) => {
           const fits = r.maxCents >= r.billCents;
-          const gap = Math.abs(r.maxCents - r.billCents);
+          // Whole dollars you can count on: room rounds down, an overage rounds up (the same as "Can I afford it?").
+          const gap = fits ? Math.floor((r.maxCents - r.billCents) / 100) * 100 : Math.ceil((r.billCents - r.maxCents) / 100) * 100;
           const scale = Math.max(r.billCents, r.maxCents, 1) * 1.04;
           const max = Math.max(0, Math.min(r.maxCents, r.billCents));
           const solid = Math.min(r.onCard, r.billCents);

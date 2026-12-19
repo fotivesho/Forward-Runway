@@ -369,7 +369,11 @@ private struct CardBillRow: View {
 
     private var r: CardRoomResult { bill.room }
     private var fits: Bool { r.maxCents >= r.billCents }
-    private var gap: Cents { abs(r.maxCents - r.billCents) }
+    /// Whole dollars you can count on: room rounds down, an overage rounds up (the same as "Can I afford it?").
+    private var gap: Cents {
+        let d = r.maxCents - r.billCents
+        return d >= 0 ? d / 100 * 100 : (-d + 99) / 100 * 100
+    }
     private var tone: Color { fits ? Theme.brand : Theme.warn }
 
     var body: some View {

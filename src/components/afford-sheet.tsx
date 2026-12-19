@@ -47,7 +47,7 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
       // The same test as Plan › What if: on the card it fits, and your balance stays above your minimum.
       if (fitsOutright(r)) return { fits: { name: c.name, due: r.card?.due ?? null, bill: r.card?.withCents ?? null, low }, miss: null };
       // Over the card's max bill: name its room, the same number Accounts shows ("room for $X more").
-      const over = r.card && r.card.withCents > r.card.capCents ? { cents: Math.max(0, Math.round(r.card.capCents / 100) * 100 - Math.round(r.card.usualCents / 100) * 100), due: r.card.due } : null;
+      const over = r.card && r.card.withCents > r.card.capCents ? { cents: Math.max(0, Math.floor((r.card.capCents - r.card.usualCents) / 100) * 100), due: r.card.due } : null;
       miss ??= { name: c.name, low, room: over };
     }
     return { fits: null, miss };

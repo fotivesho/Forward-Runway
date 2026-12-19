@@ -819,7 +819,8 @@ function FirstTime({ txn, txns, today, rules }: { txn: OneTimeTransaction; txns:
   const day = Number(today.slice(8, 10));
   const monthLen = new Date(Date.UTC(Number(today.slice(0, 4)), Number(today.slice(5, 7)), 0)).getUTCDate();
   const byNow = part && part.usualCents > 0 ? Math.round((part.usualCents * day) / monthLen) : 0;
-  const gap = now - byNow;
+  // Whole-dollar parts, as shown above it, so the gap is their difference.
+  const gap = Math.round(now / 100) * 100 - Math.round(byNow / 100) * 100;
   const max = Math.max(now, byNow, 1);
   return (
     <section aria-label="First time here" className="space-y-3">

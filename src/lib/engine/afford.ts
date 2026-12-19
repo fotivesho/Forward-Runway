@@ -336,10 +336,13 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
   // The flexible-money options can't fix a floor breach (that's cash, not spending money).
   if (floorShort === 0) {
     // 2. Run lean: borrow from the next pay periods' everyday money.
-    if (next.length && nextDays > 0 && shortfall <= nextFree * 0.6) {
+    // Not on a card (its max bill already counts every pay period until it's due). It means $0 for everyday
+    // things until payday, so it leads only when that's a day or two; otherwise savings or waiting come first.
+    const zeroDays = Math.max(0, diffDays(maxDate(pot.start, input.today), pot.end) + 1);
+    if (!(card && !cash.beyondHorizon) && next.length && nextDays > 0 && shortfall <= nextFree * 0.6) {
       options.push({
         kind: "lean",
-        rank: shortfall <= nextFree * 0.25 ? 1 : 4,
+        rank: shortfall <= nextFree * 0.25 && zeroDays <= 2 ? 1 : 4,
         title: `Run lean until ${formatShort(next[next.length - 1]!.end)}`,
         detail: `Spend nothing extra until ${formatShort(pot.end)}. After that, keep everyday spending about ${formatCents(Math.max(100, perDayCost))} a day lower until ${formatShort(next[next.length - 1]!.end)}. That small trim pays for it, and savings stay untouched.`,
       });
@@ -389,8 +392,11 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
 
   // 6. Cut it down to what fits as is.
   // On a card: what fits under the max bill. In cash: this pay period's free money.
-  const fitsAsIs = card && !cash.beyondHorizon ? card.capCents - card.usualCents : reserved + Math.min(free, Math.max(0, base.lowest.cents - floor));
-  const cheaper = friendlyRoundDown(Math.max(0, fitsAsIs));
+  // In cash it also leaves half your usual everyday spending until payday, so the smaller amount is a clean fit.
+  // On a card, to the dollar, so it matches the card's "room for $X more".
+  const keep = room.usualAhead != null ? Math.ceil(room.usualAhead / 2) : 0;
+  const fitsAsIs = card && !cash.beyondHorizon ? card.capCents - card.usualCents : reserved + Math.min(free - keep, Math.max(0, base.lowest.cents - floor));
+  const cheaper = card && !cash.beyondHorizon ? Math.floor(Math.max(0, fitsAsIs) / 100) * 100 : friendlyRoundDown(Math.max(0, fitsAsIs));
   if (cheaper >= 500 && cheaper < req.amountCents) {
     options.push({ kind: "cheaper", rank: 7, title: `Cut it to ${money(cheaper)}`, detail: `Spend at most ${money(cheaper)} on it. ${card && !cash.beyondHorizon ? `That keeps your ${card.name} bill under its max, so it's paid from cash` : `That fits in your spending money for ${range(pot.start, pot.end)}`} without moving anything.`, apply: { capCents: cheaper } });
   }

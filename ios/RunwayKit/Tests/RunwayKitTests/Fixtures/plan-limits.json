@@ -5729,7 +5729,7 @@
    ],
    "fits": {
     "demo-1": "2026-12-05",
-    "demo-2": "2026-12-09",
+    "demo-2": null,
     "demo-3": "2026-12-09",
     "x1": "2026-12-05",
     "x2": null
@@ -6838,25 +6838,20 @@
      },
      "card": null,
      "action": {
-      "kind": "lean",
-      "title": "Run lean until Feb 16",
-      "detail": "Spend nothing extra until Jan 19. After that, keep everyday spending about $21.90 a day lower until Feb 16. That small trim pays for it, and savings stay untouched."
+      "kind": "move",
+      "title": "Move $614 from Emergency fund by Jan 12",
+      "detail": "Move $614 from Emergency fund into checking by Jan 12, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $307/month for 2 months to refill your savings.",
+      "apply": {
+       "moves": [
+        {
+         "fromAccountId": "00000000-0000-4000-8000-000000000002",
+         "cents": 61400
+        }
+       ],
+       "date": "2027-01-12"
+      }
      },
      "alternatives": [
-      {
-       "kind": "move",
-       "title": "Move $614 from Emergency fund by Jan 12",
-       "detail": "Move $614 from Emergency fund into checking by Jan 12, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $307/month for 2 months to refill your savings.",
-       "apply": {
-        "moves": [
-         {
-          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-          "cents": 61400
-         }
-        ],
-        "date": "2027-01-12"
-       }
-      },
       {
        "kind": "skip_plan",
        "title": "Skip Weekend trip to the lake and move $314",
@@ -6876,11 +6871,16 @@
        }
       },
       {
+       "kind": "lean",
+       "title": "Run lean until Feb 16",
+       "detail": "Spend nothing extra until Jan 19. After that, keep everyday spending about $21.90 a day lower until Feb 16. That small trim pays for it, and savings stay untouched."
+      },
+      {
        "kind": "cheaper",
-       "title": "Cut it to $1,180",
-       "detail": "Spend at most $1,180 on it. That fits in your spending money for Jan 6–Jan 19 without moving anything.",
+       "title": "Cut it to $850",
+       "detail": "Spend at most $850 on it. That fits in your spending money for Jan 6–Jan 19 without moving anything.",
        "apply": {
-        "capCents": 118000
+        "capCents": 85000
        }
       }
      ],
@@ -6966,25 +6966,20 @@
      },
      "card": null,
      "action": {
-      "kind": "lean",
-      "title": "Run lean until Feb 16",
-      "detail": "Spend nothing extra until Jan 19. After that, keep everyday spending about $21.90 a day lower until Feb 16. That small trim pays for it, and savings stay untouched."
+      "kind": "move",
+      "title": "Move $614 from Emergency fund by Jan 12",
+      "detail": "Move $614 from Emergency fund into checking by Jan 12, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $307/month for 2 months to refill your savings.",
+      "apply": {
+       "moves": [
+        {
+         "fromAccountId": "00000000-0000-4000-8000-000000000002",
+         "cents": 61400
+        }
+       ],
+       "date": "2027-01-12"
+      }
      },
      "alternatives": [
-      {
-       "kind": "move",
-       "title": "Move $614 from Emergency fund by Jan 12",
-       "detail": "Move $614 from Emergency fund into checking by Jan 12, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $307/month for 2 months to refill your savings.",
-       "apply": {
-        "moves": [
-         {
-          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-          "cents": 61400
-         }
-        ],
-        "date": "2027-01-12"
-       }
-      },
       {
        "kind": "skip_plan",
        "title": "Skip Weekend trip to the lake and move $314",
@@ -7004,11 +6999,16 @@
        }
       },
       {
+       "kind": "lean",
+       "title": "Run lean until Feb 16",
+       "detail": "Spend nothing extra until Jan 19. After that, keep everyday spending about $21.90 a day lower until Feb 16. That small trim pays for it, and savings stay untouched."
+      },
+      {
        "kind": "cheaper",
-       "title": "Cut it to $1,180",
-       "detail": "Spend at most $1,180 on it. That fits in your spending money for Jan 6–Jan 19 without moving anything.",
+       "title": "Cut it to $850",
+       "detail": "Spend at most $850 on it. That fits in your spending money for Jan 6–Jan 19 without moving anything.",
        "apply": {
-        "capCents": 118000
+        "capCents": 85000
        }
       }
      ],
@@ -7102,31 +7102,26 @@
       "capCents": 418750
      },
      "action": {
-      "kind": "lean",
-      "title": "Run lean until Mar 4",
-      "detail": "Spend nothing extra until Feb 16. After that, keep everyday spending about $19.59 a day lower until Mar 4. That small trim pays for it, and savings stay untouched."
+      "kind": "move",
+      "title": "Move $314 from Emergency fund by Feb 16",
+      "detail": "Move $314 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $157/month for 2 months to refill your savings.",
+      "apply": {
+       "moves": [
+        {
+         "fromAccountId": "00000000-0000-4000-8000-000000000002",
+         "cents": 31400
+        }
+       ],
+       "date": "2027-02-16"
+      }
      },
      "alternatives": [
       {
-       "kind": "move",
-       "title": "Move $314 from Emergency fund by Feb 16",
-       "detail": "Move $314 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $157/month for 2 months to refill your savings.",
-       "apply": {
-        "moves": [
-         {
-          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-          "cents": 31400
-         }
-        ],
-        "date": "2027-02-16"
-       }
-      },
-      {
        "kind": "cheaper",
-       "title": "Cut it to $1,480",
-       "detail": "Spend at most $1,480 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
+       "title": "Cut it to $1,486",
+       "detail": "Spend at most $1,486 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
        "apply": {
-        "capCents": 148000
+        "capCents": 148600
        }
       }
      ],
@@ -14201,9 +14196,9 @@
     "2027-03-03"
    ],
    "fits": {
-    "demo-1": "2026-12-05",
-    "demo-2": "2026-12-09",
-    "demo-3": "2026-12-09",
+    "demo-1": "2026-12-09",
+    "demo-2": null,
+    "demo-3": null,
     "x1": "2026-12-05",
     "x2": null
    },
@@ -16251,11 +16246,6 @@
      },
      "alternatives": [
       {
-       "kind": "lean",
-       "title": "Run lean until Feb 16",
-       "detail": "Spend nothing extra until Jan 19. After that, keep everyday spending about $24.56 a day lower until Feb 16. That small trim pays for it, and savings stay untouched."
-      },
-      {
        "kind": "skip_plan",
        "title": "Skip Weekend trip to the lake and Hotel 3 nights in Denver",
        "detail": "Cancel or move both. The $750 set aside for them that pay period pays for this instead. Nothing else changes.",
@@ -16744,10 +16734,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $730",
-       "detail": "Spend at most $730 on it. That fits in your spending money for Jan 6–Jan 19 without moving anything.",
+       "title": "Cut it to $400",
+       "detail": "Spend at most $400 on it. That fits in your spending money for Jan 6–Jan 19 without moving anything.",
        "apply": {
-        "capCents": 73000
+        "capCents": 40000
        }
       }
      ],
@@ -16872,10 +16862,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $730",
-       "detail": "Spend at most $730 on it. That fits in your spending money for Jan 6–Jan 19 without moving anything.",
+       "title": "Cut it to $400",
+       "detail": "Spend at most $400 on it. That fits in your spending money for Jan 6–Jan 19 without moving anything.",
        "apply": {
-        "capCents": 73000
+        "capCents": 40000
        }
       }
      ],
@@ -16969,31 +16959,26 @@
       "capCents": 418750
      },
      "action": {
-      "kind": "lean",
-      "title": "Run lean until Mar 4",
-      "detail": "Spend nothing extra until Feb 16. After that, keep everyday spending about $19.59 a day lower until Mar 4. That small trim pays for it, and savings stay untouched."
+      "kind": "move",
+      "title": "Move $314 from Emergency fund by Feb 16",
+      "detail": "Move $314 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $157/month for 2 months to refill your savings.",
+      "apply": {
+       "moves": [
+        {
+         "fromAccountId": "00000000-0000-4000-8000-000000000002",
+         "cents": 31400
+        }
+       ],
+       "date": "2027-02-16"
+      }
      },
      "alternatives": [
       {
-       "kind": "move",
-       "title": "Move $314 from Emergency fund by Feb 16",
-       "detail": "Move $314 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $157/month for 2 months to refill your savings.",
-       "apply": {
-        "moves": [
-         {
-          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-          "cents": 31400
-         }
-        ],
-        "date": "2027-02-16"
-       }
-      },
-      {
        "kind": "cheaper",
-       "title": "Cut it to $1,480",
-       "detail": "Spend at most $1,480 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
+       "title": "Cut it to $1,486",
+       "detail": "Spend at most $1,486 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
        "apply": {
-        "capCents": 148000
+        "capCents": 148600
        }
       }
      ],
@@ -24372,10 +24357,10 @@
     "2027-03-03"
    ],
    "fits": {
-    "demo-1": "2026-12-09",
+    "demo-1": null,
     "demo-2": null,
-    "demo-3": "2027-02-17",
-    "x1": "2026-12-09",
+    "demo-3": null,
+    "x1": null,
     "x2": null
    },
    "sorted": [
@@ -25470,16 +25455,7 @@
        "date": "2026-12-07"
       }
      },
-     "alternatives": [
-      {
-       "kind": "cheaper",
-       "title": "Cut it to $95",
-       "detail": "Spend at most $95 on it. That fits in your spending money for Dec 5–Dec 8 without moving anything.",
-       "apply": {
-        "capCents": 9500
-       }
-      }
-     ],
+     "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
       "summary": "Cash would dip $237.50 below your minimum ($212.50 of that gap exists even without this purchase). Move $237.50 from savings to cover it.",
@@ -27825,16 +27801,11 @@
      },
      "alternatives": [
       {
-       "kind": "lean",
-       "title": "Run lean until Mar 4",
-       "detail": "Spend nothing extra until Feb 16. After that, keep everyday spending about $44.28 a day lower until Mar 4. That small trim pays for it, and savings stay untouched."
-      },
-      {
        "kind": "cheaper",
-       "title": "Cut it to $1,090",
-       "detail": "Spend at most $1,090 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
+       "title": "Cut it to $1,091",
+       "detail": "Spend at most $1,091 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
        "apply": {
-        "capCents": 109000
+        "capCents": 109100
        }
       }
      ],
@@ -35555,10 +35526,10 @@
     "2027-03-03"
    ],
    "fits": {
-    "demo-1": "2026-12-05",
-    "demo-2": "2026-12-09",
-    "demo-3": "2026-12-09",
-    "x1": "2026-12-05",
+    "demo-1": "2026-12-09",
+    "demo-2": null,
+    "demo-3": null,
+    "x1": "2026-12-09",
     "x2": null
    },
    "sorted": [
@@ -37605,11 +37576,6 @@
      },
      "alternatives": [
       {
-       "kind": "lean",
-       "title": "Run lean until Feb 16",
-       "detail": "Spend nothing extra until Jan 19. After that, keep everyday spending about $24.57 a day lower until Feb 16. That small trim pays for it, and savings stay untouched."
-      },
-      {
        "kind": "skip_plan",
        "title": "Skip Weekend trip to the lake and Hotel 3 nights in Denver",
        "detail": "Cancel or move both. The $750 set aside for them that pay period pays for this instead. Nothing else changes.",
@@ -38098,10 +38064,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $510",
-       "detail": "Spend at most $510 on it. That fits in your spending money for Jan 6–Jan 19 without moving anything.",
+       "title": "Cut it to $180",
+       "detail": "Spend at most $180 on it. That fits in your spending money for Jan 6–Jan 19 without moving anything.",
        "apply": {
-        "capCents": 51000
+        "capCents": 18000
        }
       }
      ],
@@ -38226,10 +38192,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $510",
-       "detail": "Spend at most $510 on it. That fits in your spending money for Jan 6–Jan 19 without moving anything.",
+       "title": "Cut it to $180",
+       "detail": "Spend at most $180 on it. That fits in your spending money for Jan 6–Jan 19 without moving anything.",
        "apply": {
-        "capCents": 51000
+        "capCents": 18000
        }
       }
      ],
@@ -38338,16 +38304,11 @@
      },
      "alternatives": [
       {
-       "kind": "lean",
-       "title": "Run lean until Mar 4",
-       "detail": "Spend nothing extra until Feb 16. After that, keep everyday spending about $33.52 a day lower until Mar 4. That small trim pays for it, and savings stay untouched."
-      },
-      {
        "kind": "cheaper",
-       "title": "Cut it to $1,260",
-       "detail": "Spend at most $1,260 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
+       "title": "Cut it to $1,263",
+       "detail": "Spend at most $1,263 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
        "apply": {
-        "capCents": 126000
+        "capCents": 126300
        }
       }
      ],

@@ -549,12 +549,15 @@ public enum Afford {
         // The flexible-money options can't fix a floor breach.
         if floorShort == 0 {
             // 2. Run lean.
-            if let lastNext = next.last, nextDays > 0, Double(shortfall) <= Double(nextFree) * 0.6 {
+            // Not on a card (its max bill already counts every pay period until it's due). It means $0 for everyday
+            // things until payday, so it leads only when that's a day or two; otherwise savings or waiting come first.
+            let zeroDays = max(0, max(pot.start, input.today).days(until: pot.end) + 1)
+            if !onCard, let lastNext = next.last, nextDays > 0, Double(shortfall) <= Double(nextFree) * 0.6 {
                 options.append((AffordAction(
                     kind: .lean, title: "Run lean until \(lastNext.end.short)",
                     detail: "Spend nothing extra until \(pot.end.short). After that, keep everyday spending about \(Money.format(max(100, perDayCost))) a day lower until \(lastNext.end.short). That small trim pays for it, and savings stay untouched.",
                     apply: nil
-                ), Double(shortfall) <= Double(nextFree) * 0.25 ? 1 : 4))
+                ), Double(shortfall) <= Double(nextFree) * 0.25 && zeroDays <= 2 ? 1 : 4))
             }
 
             // 3. Skip a plan already budgeted in that pay period.
@@ -607,8 +610,11 @@ public enum Afford {
         }
 
         // 6. Cut it down to what fits as is.
-        let fitsAsIs = onCard ? card!.capCents - card!.usualCents : reserved + min(free, max(0, base.lowest.cents - floor))
-        let cheaper = Money.friendlyRoundDown(max(0, fitsAsIs))
+        // In cash it also leaves half your usual everyday spending until payday, so the smaller amount is a clean fit.
+        // On a card, to the dollar, so it matches the card's "room for $X more".
+        let keep: Cents = room.usualAhead.map { Cents((Double($0) / 2).rounded(.up)) } ?? 0
+        let fitsAsIs = onCard ? card!.capCents - card!.usualCents : reserved + min(free - keep, max(0, base.lowest.cents - floor))
+        let cheaper = onCard ? Advisor.floorDiv(max(0, fitsAsIs), 100) * 100 : Money.friendlyRoundDown(max(0, fitsAsIs))
         if cheaper >= 500 && cheaper < req.amountCents {
             let why = onCard
                 ? "That keeps your \(card!.name) bill under its max, so it's paid from cash"

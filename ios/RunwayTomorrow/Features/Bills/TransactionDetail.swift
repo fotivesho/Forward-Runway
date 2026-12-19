@@ -161,7 +161,12 @@ struct TransactionDetail: View {
             let paired = all.first { $0.actual?.txnId == txn.id }
             let near = all
                 .filter { abs($0.date.days(until: txn.date)) <= 10 && $0.eventId != paired?.eventId }
-                .sorted { abs($0.date.days(until: txn.date)) < abs($1.date.days(until: txn.date)) }
+                // Plans still waiting for a charge first, then the closest day (txn-plan.tsx).
+                .sorted { a, b in
+                    let pa = a.actual != nil, pb = b.actual != nil
+                    if pa != pb { return !pa }
+                    return abs(a.date.days(until: txn.date)) < abs(b.date.days(until: txn.date))
+                }
                 .prefix(4)
             if paired != nil || !near.isEmpty {
                 VStack(alignment: .leading, spacing: 10) {
@@ -190,9 +195,9 @@ struct TransactionDetail: View {
                             ForEach(Array(near), id: \.eventId) { p in
                                 Button {
                                     withAnimation(.smooth) { PlanStore.checkPlan(p.eventId, txnId: txn.id) }
-                                    planNote = "Paired with \(p.title)."
+                                    planNote = p.actual != nil ? "Paired with \(p.title). Its old charge is unpaired." : "Paired with \(p.title)."
                                 } label: {
-                                    (Text(p.title).fontWeight(.semibold) + Text(" · \(Format.shortDate(p.date))").foregroundStyle(.secondary))
+                                    (Text(p.title).fontWeight(.semibold) + Text(" · \(Format.shortDate(p.date))\(p.actual != nil ? " · has a charge, moves it" : "")").foregroundStyle(.secondary))
                                         .font(.footnote)
                                         .padding(.horizontal, 12)
                                         .padding(.vertical, 8)
@@ -425,7 +430,7 @@ struct TransactionDetail: View {
         let now = part?.nowCents ?? 0
         let monthLen = Day.daysInMonth(year: today.year, month: today.month)
         let usual = part.map { $0.usualCents > 0 ? Int((Double($0.usualCents * today.dayOfMonth) / Double(monthLen)).rounded()) : 0 } ?? 0
-        let gap = now - usual
+        let gap = Format.whole(now) - Format.whole(usual)  // whole-dollar parts, as shown, so the gap is their difference
         let scale = Double(max(now, usual, 1))
         return VStack(alignment: .leading, spacing: 12) {
             Text("First time at **\(record.title)**.")

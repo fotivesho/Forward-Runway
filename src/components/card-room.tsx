@@ -15,7 +15,8 @@ export function CardRoomView({ rooms }: { rooms: CardRoom[] }) {
   if (rooms.length === 0) return null;
   const r = rooms[Math.min(i, rooms.length - 1)]!;
   const fits = r.maxCents >= r.billCents;
-  const gap = Math.abs(r.maxCents - r.billCents);
+  // Whole dollars you can count on: room rounds down, an overage rounds up (the same as "Can I afford it?").
+  const gap = fits ? Math.floor((r.maxCents - r.billCents) / 100) * 100 : Math.ceil((r.billCents - r.maxCents) / 100) * 100;
   return (
     <section className="rounded-2xl border border-line p-3.5" aria-label="Max bill">
       <div className="flex items-center justify-between gap-2">

@@ -3686,7 +3686,7 @@
    ],
    "usualMonthCents": 160500,
    "usualDayCents": 5177,
-   "vsUsualCents": -4516,
+   "vsUsualCents": -4500,
    "usual": [
     {
      "category": "Dining",
@@ -7453,7 +7453,7 @@
    ],
    "usualMonthCents": 169425,
    "usualDayCents": 6051,
-   "vsUsualCents": 16513,
+   "vsUsualCents": 16500,
    "usual": [
     {
      "category": "Dining",
@@ -11402,7 +11402,7 @@
    ],
    "usualMonthCents": 160500,
    "usualDayCents": 5177,
-   "vsUsualCents": -4516,
+   "vsUsualCents": -4500,
    "usual": [
     {
      "category": "Dining",

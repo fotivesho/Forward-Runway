@@ -106,7 +106,10 @@ export function explain(check: AffordCheck, reservedCents = 0, fixLabel?: string
   }
   // Spare cash as said beside a shortfall: whatever is past it (rounded up) and it add up to the price exactly.
   const spare = dollars(r.before + r.shortfall - Math.ceil(r.shortfall / 100) * 100);
-  const dip = `your balance would dip to ${dollars(after)} on ${formatShort(afterDate)}, under your ${dollars(floor)} minimum.`;
+  // Under $0 is an overdraft: say it in those words.
+  const dip = after < 0
+    ? `checking would go below $0 (to ${dollars(after)}) on ${formatShort(afterDate)}: you could be charged an overdraft fee.`
+    : `your balance would dip to ${dollars(after)} on ${formatShort(afterDate)}, under your ${dollars(floor)} minimum.`;
   const gap = below
     ? `Without a change, ${dip}`
     : card

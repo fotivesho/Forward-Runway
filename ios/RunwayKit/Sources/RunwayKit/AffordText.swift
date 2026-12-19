@@ -134,7 +134,10 @@ public enum AffordText {
         }
         // Spare cash as said beside a shortfall: whatever is past it (rounded up) and it add up to the price exactly.
         let spare = dollars(r.before + r.shortfall - Cents((Double(r.shortfall) / 100).rounded(.up)) * 100)
-        let dip = "your balance would dip to \(dollars(after)) on \(afterDate.short), under your \(dollars(floor)) minimum."
+        // Under $0 is an overdraft: say it in those words.
+        let dip = after < 0
+            ? "checking would go below $0 (to \(dollars(after))) on \(afterDate.short): you could be charged an overdraft fee."
+            : "your balance would dip to \(dollars(after)) on \(afterDate.short), under your \(dollars(floor)) minimum."
         let gap: String
         if below {
             gap = "Without a change, \(dip)"

@@ -29,7 +29,7 @@ public enum Someday {
         let days = [today] + paydays.filter { $0 > today && $0 <= today.adding(days: 85) }
         var out: [String: Day] = [:]
         for it in items {
-            out[it.id] = days.first { Afford.check(ctx, AffordRequest(amountCents: it.cents, date: $0)).verdict == .yes }
+            out[it.id] = days.first { AffordText.shownVerdict(Afford.check(ctx, AffordRequest(amountCents: it.cents, date: $0))) == .yes }
         }
         return out
     }

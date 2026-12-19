@@ -184,7 +184,7 @@ struct AffordSheet: View {
                     let low = (r.lowestUsual ?? r.lowest).after
                     // Over the card's max bill: name its room, the same number Accounts shows ("room for $X more").
                     if let c = r.card, c.withCents > c.capCents {
-                        miss = (card.name, low.cents, low.date, max(0, Format.whole(c.capCents) - Format.whole(c.usualCents)), c.due)
+                        miss = (card.name, low.cents, low.date, max(0, c.capCents - c.usualCents) / 100 * 100, c.due)
                     } else if low.cents < r.floorCents {
                         miss = (card.name, low.cents, low.date, nil, nil)
                     }

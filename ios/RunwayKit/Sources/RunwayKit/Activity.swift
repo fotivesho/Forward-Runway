@@ -154,7 +154,7 @@ public struct ActivityMonth: Codable, Sendable, Hashable {
             spentCents: spent, count: count, days: days,
             usualMonthCents: has ? usualMonth : 0,
             usualDayCents: usualDay,
-            vsUsualCents: has ? Cents((Double(usualMonth * Cents(dayCount)) / Double(monthDays)).rounded()) - spent : 0,
+            vsUsualCents: has ? ForecastEngine.jsRound(Double(usualMonth * Cents(dayCount)) / Double(monthDays) / 100) * 100 - ForecastEngine.jsRound(Double(spent) / 100) * 100 : 0,
             usual: parts,
             moved: moved,
             lumpyCents: lumpy ? extraCents : 0,

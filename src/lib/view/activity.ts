@@ -146,7 +146,8 @@ export function activityMonth(txns: OneTimeTransaction[], today: ISODate, rules:
     days,
     usualMonthCents: has ? usualMonthCents : 0,
     usualDayCents,
-    vsUsualCents: has ? Math.round((usualMonthCents * dayCount) / monthDays) - spent : 0,
+    // From whole-dollar parts, as shown beside it (and on Insights), so the gap is their difference.
+    vsUsualCents: has ? Math.round((usualMonthCents * dayCount) / monthDays / 100) * 100 - Math.round(spent / 100) * 100 : 0,
     usual,
     moved,
     lumpyCents: lumpy ? extraCents : 0,

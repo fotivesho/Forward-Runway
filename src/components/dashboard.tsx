@@ -127,7 +127,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
                 <><Money cents={allowance.shortfallCents} whole /> short on {formatShort(allowance.shortfallDate!)}</>
               ) : (
                 st.by === "budget" ? (
-                  <>keeps you on budget{st.cents > st.perDayCents ? <> · includes <Money cents={st.cents - st.perDayCents} whole className="text-muted" /> planned</> : null} · <Money cents={Math.max(0, plan.poolCents - plan.days.reduce((t, d) => t + d.eventCents, 0))} whole className="text-muted" /> spare cash until payday</>
+                  <>keeps bills and plans covered{st.cents > st.perDayCents ? <> · includes <Money cents={st.cents - st.perDayCents} whole className="text-muted" /> planned</> : null} · <Money cents={Math.max(0, plan.poolCents - plan.days.reduce((t, d) => t + d.eventCents, 0))} whole className="text-muted" /> spare cash until payday</>
                 ) : (
                   <>
                     <Money cents={plan.poolCents} whole className="text-muted" /> left to {formatShort(allowance.current.end)}
@@ -329,7 +329,7 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
   return (
     <section className="panel p-4 sm:p-5" aria-labelledby="caps-title">
       <div className="mb-3 flex items-center justify-between gap-2">
-        <h2 id="caps-title" className="text-base font-bold text-ink">Daily limits<Info label="Daily limits">A reasonable most to spend each day until payday. It starts from what you have left after bills and savings, adds room on days with a plan (blue dot), and follows your habits: busier weekdays and payday get more, quiet days less, and a trip that&apos;s due (like groceries, when it&apos;s been a while) gets room on the day it&apos;s likely (small spark). Spend less one day and the rest rolls into the days ahead. Under each day, a blue dot is a plan and a gold dot a lean day. Faded days come after payday and settle closer to the day.{toPay.length > 1 && (
+        <h2 id="caps-title" className="text-base font-bold text-ink">Daily limits<Info label="Daily limits">A reasonable most to spend each day until payday. It starts from what you have left after bills and savings, adds room on days with a plan (blue dot), and follows your habits: busier weekdays and payday get more, quiet days less, and a trip that&apos;s due (like groceries, when it&apos;s been a while) gets room on the day it&apos;s likely (small spark). Spend less one day and the rest rolls into the days ahead. Under each day, a blue dot is a plan and a gold dot a tight day (a smaller limit). Faded days come after payday and settle closer to the day.{toPay.length > 1 && (
           <span className="mt-1.5 block">
             Until payday these add up to <Money cents={limitsSum + plansSum} whole className="font-semibold" />
             {plansSum > 0 ? <>: <Money cents={plansSum} whole className="font-semibold" /> for plans and <Money cents={limitsSum} whole className="font-semibold" /> of</> : <> of</>}
@@ -367,7 +367,7 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
                   {d.lean && <span className={`h-1.5 w-1.5 rounded-full ${on ? "bg-brand-ink/80" : "bg-warn"}`} />}
                 </span>
                 {d.eventIds.length > 0 && <span className="sr-only">plan that day</span>}
-                {d.lean && <span className="sr-only">lean day</span>}
+                {d.lean && <span className="sr-only">tight day</span>}
               </button>
             </li>
           );
@@ -395,7 +395,7 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
             ))}
           </ol>
           {best >= 5 && <span className="text-[11px] text-faint">best {best} days</span>}
-          <Info label="Your last days">A ✓ is a day you stayed under that morning&apos;s limit (gold: a lean day, on a smaller limit, that you still kept). Bills, plans already set aside and excluded charges don&apos;t count. A day over is spread across the next ones, and a single day never resets the count.</Info>
+          <Info label="Your last days">A ✓ is a day you stayed under that morning&apos;s limit (gold: a tight limit kept, a smaller limit you still stayed under). Bills, plans already set aside and excluded charges don&apos;t count. A day over is spread across the next ones, and a single day never resets the count.</Info>
         </div>
       )}
       {/* A small key when the strip shows more than plain ticks. */}

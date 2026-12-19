@@ -1,5 +1,6 @@
 import { addDays, type ISODate } from "@/lib/dates";
 import { checkAffordability, type AffordContext } from "@/lib/engine";
+import { shownVerdict } from "./afford-text";
 
 /** Something you want, with a price and no date yet. */
 export type SomedayItem = { id: string; title: string; cents: number; category: string | null };
@@ -13,12 +14,12 @@ export const DEMO_SOMEDAY: SomedayItem[] = [
 
 /**
  * The first day each one fits: today, then each payday in the next ~3 months, checked like a plan
- * (nothing else changes). Null when it doesn't fit in that time.
+ * (nothing else changes), and a clean fit as the pop-up shows it. Null when it doesn't fit in that time.
  */
 export function somedayFits(ctx: AffordContext, items: SomedayItem[], paydays: ISODate[], today: ISODate): Record<string, ISODate | null> {
   const days = [today, ...paydays.filter((d) => d > today && d <= addDays(today, 85))];
   const out: Record<string, ISODate | null> = {};
-  for (const it of items) out[it.id] = days.find((d) => checkAffordability(ctx, { amountCents: it.cents, date: d }).verdict === "yes") ?? null;
+  for (const it of items) out[it.id] = days.find((d) => shownVerdict(checkAffordability(ctx, { amountCents: it.cents, date: d })) === "yes") ?? null;
   return out;
 }
 
