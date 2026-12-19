@@ -48,8 +48,8 @@ public enum AffordText {
         case .skipPlan:
             return "Needs you to skip another plan."
         case .lean:
-            if let m = groups(#"^Spend nothing extra until ([^.]+)\. After that, keep everyday spending to about (\$[\d,.]+) a day until ([^.]+)\."#, a.detail) {
-                return "Fits if you spend nothing extra until \(m[1]), then about \(wholeText(m[2])) a day until \(m[3])."
+            if let m = groups(#"^Spend nothing extra until ([^.]+)\. After that, keep everyday spending about (\$[\d,.]+) a day lower until ([^.]+)\."#, a.detail) {
+                return "Fits if you spend nothing extra until \(m[1]), then about \(wholeText(m[2])) a day less until \(m[3])."
             }
             if let m = groups(#"^Run lean until (.*)$"#, a.title) { return "Needs smaller daily limits until \(m[1])." }
             return a.title
@@ -111,19 +111,26 @@ public enum AffordText {
             let up = Cents((Double(r.shortfall) / 100).rounded(.up)) * 100
             gap = "That's \(dollars(up)) more than your spare cash for \(period) (\(dollars(r.before)))."
         }
-        // Both reasons when both apply, so a savings amount bigger than the dip still adds up.
-        let without = check.action.kind == .move ? "If you don't move savings," : "Without the change,"
-        let both: String
-        if below && r.shortfall > 0 && card == nil {
-            both = "It's more than your spare cash for \(period) (\(dollars(r.before)))\(check.verdict == .yesWithPlan ? ". \(without)" : ", and") \(dip)"
-        } else if below && check.verdict == .yesWithPlan {
-            both = "\(without) \(dip)"
-        } else {
-            both = gap
-        }
+        // With a change: one reason, the one the change answers (as on the website).
         if check.verdict == .yesWithPlan {
-            return Said(title: word(check), why: "\(fixLabel.map { "\($0)." } ?? doableTitle(check.action)) \(both)")
+            let without = check.action.kind == .move ? "If you don't move savings," : "Without the change,"
+            let why: String
+            if r.shortfall > 0 && card == nil {
+                let extra = dollars(Cents((Double(r.shortfall) / 100).rounded(.up)) * 100)
+                why = check.action.kind == .move
+                    ? "That's the part past your \(dollars(r.before)) spare cash for \(period)."
+                    : "Your spare cash for \(period) is \(dollars(r.before)), so the other \(extra) \(check.action.kind == .lean ? "comes from your next pay periods" : "needs the change")."
+            } else if below {
+                why = "\(without) \(dip)"
+            } else {
+                why = gap
+            }
+            return Said(title: word(check), why: "\(fixLabel.map { "\($0)." } ?? doableTitle(check.action)) \(why)")
         }
+        // Both reasons when both apply, so a savings amount bigger than the dip still adds up.
+        let both = below && r.shortfall > 0 && card == nil
+            ? "It's more than your spare cash for \(period) (\(dollars(r.before))), and \(dip)"
+            : gap
         return Said(title: "Not yet", why: "\(both) Savings can't cover it yet.")
     }
 }

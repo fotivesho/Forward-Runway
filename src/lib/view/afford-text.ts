@@ -26,8 +26,8 @@ export function doableTitle(a: AffordCheck["action"]): string {
       return "Needs you to skip another plan.";
     case "lean": {
       // Name the real trim: nothing extra until payday, then a smaller daily amount until the date.
-      const m = a.detail.match(/^Spend nothing extra until ([^.]+)\. After that, keep everyday spending to about (\$[\d,.]+) a day until ([^.]+)\./);
-      return m ? `Fits if you spend nothing extra until ${m[1]}, then about ${wholeText(m[2]!)} a day until ${m[3]}.` : a.title.replace(/^Run lean until (.*)$/, "Needs smaller daily limits until $1.");
+      const m = a.detail.match(/^Spend nothing extra until ([^.]+)\. After that, keep everyday spending about (\$[\d,.]+) a day lower until ([^.]+)\./);
+      return m ? `Fits if you spend nothing extra until ${m[1]}, then about ${wholeText(m[2]!)} a day less until ${m[3]}.` : a.title.replace(/^Run lean until (.*)$/, "Needs smaller daily limits until $1.");
     }
     case "wait":
       return "Needs you to wait a little.";
@@ -73,11 +73,19 @@ export function explain(check: AffordCheck, reservedCents = 0, fixLabel?: string
     : card
       ? `${card.name.split(" ")[0]} bill would be ${dollars(card.withCents - card.capCents)} more than you can pay.`
       : `That's ${dollars(Math.ceil(r.shortfall / 100) * 100)} more than your spare cash for ${period} (${dollars(r.before)}).`;
+  // With a change: one reason, the one the change answers. Past your spare cash, say where the rest comes from,
+  // so the amount in the change (from savings, or a few dollars a day less) is the gap you see.
+  if (check.verdict === "yes_with_plan") {
+    const without = check.action.kind === "move" ? "If you don't move savings," : "Without the change,";
+    const extra = dollars(Math.ceil(r.shortfall / 100) * 100);
+    const why = r.shortfall > 0 && !card
+      ? check.action.kind === "move"
+        ? `That's the part past your ${dollars(r.before)} spare cash for ${period}.`
+        : `Your spare cash for ${period} is ${dollars(r.before)}, so the other ${extra} ${check.action.kind === "lean" ? "comes from your next pay periods" : "needs the change"}.`
+      : below ? `${without} ${dip}` : gap;
+    return { title: verdictWord(check), why: `${fixLabel ? `${fixLabel}.` : doableTitle(check.action)} ${why}` };
+  }
   // Both reasons when both apply, so a savings amount bigger than the dip still adds up.
-  const without = check.action.kind === "move" ? "If you don't move savings," : "Without the change,";
-  const both = below && r.shortfall > 0 && !card
-    ? `It's more than your spare cash for ${period} (${dollars(r.before)})${check.verdict === "yes_with_plan" ? `. ${without}` : ", and"} ${dip}`
-    : below && check.verdict === "yes_with_plan" ? `${without} ${dip}` : gap;
-  if (check.verdict === "yes_with_plan") return { title: verdictWord(check), why: `${fixLabel ? `${fixLabel}.` : doableTitle(check.action)} ${both}` };
+  const both = below && r.shortfall > 0 && !card ? `It's more than your spare cash for ${period} (${dollars(r.before)}), and ${dip}` : gap;
   return { title: "Not yet", why: `${both} Savings can't cover it yet.` };
 }

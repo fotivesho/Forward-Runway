@@ -48,7 +48,8 @@ export function MonthPulse({ m }: { m: ActivityMonth }) {
           <p className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: HERO.soft }}>What&rsquo;s different</p>
           <ul className="mt-1.5 divide-y" style={{ borderColor: HERO.line }}>
             {m.moved.map((x) => {
-              const d = x.nowCents - x.byNowCents;
+              // From the whole dollars shown on the line, so it matches Categories below.
+              const d = Math.round(x.nowCents / 100) * 100 - Math.round(x.byNowCents / 100) * 100;
               return (
                 <li key={x.category} className="flex items-center gap-2.5 py-2" style={{ borderColor: HERO.line }}>
                   <Glyph name={x.category} size="sm" />

@@ -536,7 +536,7 @@ public enum Afford {
             if let lastNext = next.last, nextDays > 0, Double(shortfall) <= Double(nextFree) * 0.6 {
                 options.append((AffordAction(
                     kind: .lean, title: "Run lean until \(lastNext.end.short)",
-                    detail: "Spend nothing extra until \(pot.end.short). After that, keep everyday spending to about \(Money.format(leanPerDay)) a day until \(lastNext.end.short). That small trim pays for it, and savings stay untouched.",
+                    detail: "Spend nothing extra until \(pot.end.short). After that, keep everyday spending about \(Money.format(max(100, perDayCost))) a day lower until \(lastNext.end.short). That small trim pays for it, and savings stay untouched.",
                     apply: nil
                 ), Double(shortfall) <= Double(nextFree) * 0.25 ? 1 : 4))
             }

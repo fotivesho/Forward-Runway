@@ -497,6 +497,7 @@ private struct DayCapsStrip: View {
     var payday: Day? = nil
     var spareCents: Cents = 0
     @AppStorage("rt.capSpan") private var span = "7"
+    @State private var showInfo = false
 
     /// Until payday: what the limits add up to (plans on top), beside the spare cash, as on the website.
     private var untilPayday: String? {
@@ -518,6 +519,18 @@ private struct DayCapsStrip: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
                 SectionTitle(text: "Daily limits")
+                // How the days add up sits behind ⓘ, so Today leads with one number (as on the website).
+                Button { showInfo = true } label: {
+                    Image(systemName: "info.circle").font(.footnote).foregroundStyle(.secondary)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("About daily limits")
+                .alert("Daily limits", isPresented: $showInfo) {
+                    Button("OK", role: .cancel) {}
+                } message: {
+                    Text("A reasonable most to spend each day until payday. Days with a plan get room for it, and spending less one day rolls into the days ahead." + (untilPayday.map { "\n\n" + $0 } ?? ""))
+                }
+                Spacer(minLength: 0)
                 if days.count > 7 {
                     PillSwitch(options: [PillOption(value: "7", label: "7d"), PillOption(value: "30", label: "30d"), PillOption(value: "90", label: "90d")],
                                selection: $span)
@@ -538,12 +551,6 @@ private struct DayCapsStrip: View {
             .scrollIndicators(.hidden)
             .onChange(of: span) {
                 if !shown.contains(where: { $0.cap.date == selected }) { selected = today }
-            }
-            if let untilPayday {
-                Text(untilPayday)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
             }
             if shown.contains(where: \.estimate) {
                 HStack(spacing: 12) {
@@ -618,6 +625,15 @@ private struct DayCard: View {
                 Text(cap.date == today || cap.spentCents > 0 ? "left" : "to spend")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
+            }
+            // A day with a plan: how its number splits, in the same whole dollars, so it adds up (as on the website).
+            if cap.eventCents > 0 && cap.capCents > cap.eventCents {
+                let name = cap.eventIds.count == 1 ? (plans.first { $0.event.id == cap.eventIds[0] }?.event.title ?? "a plan") : "plans"
+                Text("\(Format.dollars(Format.whole(cap.capCents) - Format.whole(cap.eventCents))) everyday + \(Format.dollars(Format.whole(cap.eventCents))) for \(name)")
+                    .font(.caption)
+                    .monospacedDigit()
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .trailing)
             }
             if estimate {
                 Label("An estimate: it firms up when this pay period starts.", systemImage: "sparkles")

@@ -52,15 +52,16 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
         <div className="space-y-4">
           <label className="block text-center">
             <span className="text-xs font-semibold uppercase tracking-wide text-faint">How much?</span>
-            <span className="mt-1 flex items-baseline justify-center font-display text-[44px] leading-none text-ink">
-              $<input
+            {/* One soft amount field: the dollar sign quiet beside the number, no default box. */}
+            <span className="mx-auto mt-2 flex w-fit items-baseline justify-center gap-1 rounded-[22px] bg-surface-2/80 px-6 py-3 font-display text-[44px] leading-none text-ink ring-1 ring-line/60 transition focus-within:ring-2 focus-within:ring-brand/50">
+              <span aria-hidden className="text-[30px] text-faint">$</span><input
                 autoFocus
                 inputMode="decimal"
                 aria-label="Amount in dollars"
                 value={withCommas(amount)}
                 onChange={(e) => setAmount(e.target.value.replace(/[^0-9.]/g, ""))}
                 placeholder="0"
-                className="w-[6.5ch] bg-transparent text-center outline-none placeholder:text-faint"
+                className="pill-input w-[5.5ch] appearance-none border-0 focus-visible:outline-none bg-transparent p-0 text-center shadow-none outline-none ring-0 placeholder:text-faint focus:ring-0"
               />
             </span>
           </label>

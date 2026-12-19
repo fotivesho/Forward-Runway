@@ -256,6 +256,8 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace,
   // One word for how spending is going; planned past your pay gets its own plain line under the number.
   // "On track" can't sit over a line saying you'll run past your pay: then the one word says so.
   const pastPay = free < 0 && !balanced;
+  // The number agrees with the headline: "Running past your pay" leads with how far.
+  const overPay = verdict?.status === "on_track" && pastPay && net >= 0;
   const head = verdict && verdict.status !== "none" ? (verdict.status === "on_track" && pastPay ? { title: "Running past your pay", color: "#f5c94f" } : VERDICT[verdict.status]) : null;
   return (
     <div className="mt-4 rounded-[24px] p-4 sm:p-5" style={{ background: HERO.bg, color: HERO.cream }}>
@@ -269,7 +271,7 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace,
           </p>
           <p className="mt-1.5 font-display leading-none tabular">
             {/* Left to spend counts down to zero; past it, how far over (in red). Planned past your pay leads, so the headline and the number agree. */}
-            {pastPay && net >= 0 ? (
+            {overPay ? (
               <>
                 <span className="text-[44px] sm:text-[48px]" style={{ color: "#f5c94f" }}><Money cents={-free} whole /></span>
                 <span className="text-[16px]" style={{ color: HERO.soft }}> over your pay</span>
@@ -293,7 +295,7 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace,
         {verdict && verdict.status !== "none" && free < 0 && !balanced ? (
           <span>
             {/* Two ideas, linked: how spending is going, and what's planned against pay. */}
-            {verdict.status === "on_track" && net >= 0 ? <>Spending is on track, with <Money cents={net} whole /> left in budgets. But bills, budgets and plans</> : <>Bills, budgets and plans</>} add up to more than your{incomeHref ? <> <Link href={incomeHref} className="press underline decoration-[#4d7a5b] underline-offset-2"><Money cents={income} whole /></Link></> : <> <Money cents={income} whole /></>} pay{verdict.status === "on_track" && net >= 0 ? "" : <> by <Money cents={-free} whole /></>}.
+            Bills, budgets and plans add up to more than your{incomeHref ? <> <Link href={incomeHref} className="press underline decoration-[#4d7a5b] underline-offset-2"><Money cents={income} whole /></Link></> : <> <Money cents={income} whole /></>} pay{overPay ? "" : <> by <Money cents={-free} whole /></>}.
           </span>
         ) : (
           <>
@@ -868,7 +870,7 @@ export function BudgetList({ fixed, rows, pace, mode, monthKey, monthName, histo
                       </span>
                       {!editing && (
                         <span className="w-[96px] shrink-0 text-right leading-tight">
-                          <span className="block text-[15px] font-bold tabular" style={{ color: isOver || tone === "var(--color-warn)" ? tone : undefined }}>
+                          <span className="block text-[15px] font-bold tabular" style={{ color: isOver ? tone : undefined }}>
                             <Money cents={Math.abs(free)} whole /> {isOver ? "over" : mode === "past" ? "unspent" : "left"}
                           </span>
                           <span className="block text-[12px] text-faint">{planOver ? "once plans happen" : <>of <Money cents={r.budgetCents} whole /></>}</span>

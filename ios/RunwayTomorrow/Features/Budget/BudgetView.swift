@@ -340,7 +340,7 @@ private struct BudgetHero: View {
                 if verdict.map({ $0.status != .none }) == true && free < 0 && !balanced {
                     // Two ideas, linked: how spending is going, and what's planned against pay.
                     let calm = verdict?.status == .onTrack && net >= 0
-                    Text("\(calm ? "Spending is on track, with \(Format.dollars(net)) left in budgets. But bills, budgets and plans" : "Bills, budgets and plans") add up to more than your \(Text(Format.dollars(income)).underline()) pay\(calm ? "" : " by \(Format.dollars(-free))").")
+                    Text("Bills, budgets and plans add up to more than your \(Text(Format.dollars(income)).underline()) pay\(calm ? "" : " by \(Format.dollars(-free))").")
                         .font(.caption)
                         .foregroundStyle(AutoColor.soft)
                         .multilineTextAlignment(.leading)
@@ -712,7 +712,7 @@ private struct CategoryRow: View {
                     VStack(alignment: .trailing, spacing: 1) {
                         Text("\(Format.dollars(abs(category.freeCents))) \(category.freeCents < -50 ? "over" : "left")")
                             .font(.subheadline.weight(.bold))
-                            .foregroundStyle(category.freeCents < -50 ? overTint : tone == Theme.warn ? Theme.warn : Color.primary)
+                            .foregroundStyle(category.freeCents < -50 ? overTint : Color.primary)
                         Text(planOver ? "once plans happen" : "of \(Format.dollars(category.budgetCents))").font(.caption).foregroundStyle(.secondary)
                     }
                     .monospacedDigit()

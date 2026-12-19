@@ -179,7 +179,7 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
     <Wrap className="list-none">
       {trigger ? trigger(() => setOpen(true)) : <div className="relative">
       {compact ? (
-        <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" className="flex w-full items-center gap-3 py-2 text-left">
+        <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" className="press flex w-full items-center gap-3 py-2 text-left">
           <Glyph name={planCategory(view) ?? "plan"} size="sm" />
           <span className="min-w-0 flex-1">
             <span className="line-clamp-2 text-sm font-semibold leading-snug text-ink break-words">{event.title}</span>
@@ -188,6 +188,8 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
             </span>
           </span>
           {!needs && cents > 0 && <Money cents={-cents} whole sign className="text-sm font-bold tabular text-ink" />}
+          {/* It opens the plan, like the bill rows beside it. */}
+          <span aria-hidden className="text-faint">›</span>
         </button>
       ) : (
       <div className={`flex w-full items-center ${flat ? "" : "rounded-[18px] bg-surface-2/60"}`}>

@@ -458,13 +458,13 @@ private struct GoalRow: View {
         .accessibilityElement(children: .combine)
     }
 
-    /// "$9,600 saved of $25,000 · on track" or "… · $1,200 short by Jun 1"; two lines when it doesn't fit.
+    /// "$9,600 saved of $25,000 · on track" or "… · on pace for $15,521 by Oct 15" (as on the website).
     private var sub: Text {
         let head = "\(Format.dollars(line.balance)) saved of \(Format.dollars(goal.targetCents))"
         let by = goal.targetISO.flatMap(Day.init(iso:)).map { " by \(Format.shortDate($0))" } ?? ""
         if let reach = line.reach {
             let ok = reach >= Double(goal.targetCents)
-            let pace = ok ? "on track" : "\(Format.dollars(Cents((Double(goal.targetCents) - reach).rounded()))) short\(by)"
+            let pace = ok ? "on track" : "on pace for \(Format.dollars(Cents(reach.rounded())))\(by)"
             return Text("\(head) · \(Text(pace).fontWeight(.semibold).foregroundStyle(ok ? Theme.brand : Theme.warn))")
         }
         if !by.isEmpty { return Text("\(head) ·\(by)") }

@@ -322,7 +322,7 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
         kind: "lean",
         rank: shortfall <= nextFree * 0.25 ? 1 : 4,
         title: `Run lean until ${formatShort(next[next.length - 1]!.end)}`,
-        detail: `Spend nothing extra until ${formatShort(pot.end)}. After that, keep everyday spending to about ${formatCents(leanPerDay)} a day until ${formatShort(next[next.length - 1]!.end)}. That small trim pays for it, and savings stay untouched.`,
+        detail: `Spend nothing extra until ${formatShort(pot.end)}. After that, keep everyday spending about ${formatCents(Math.max(100, perDayCost))} a day lower until ${formatShort(next[next.length - 1]!.end)}. That small trim pays for it, and savings stay untouched.`,
       });
     }
 

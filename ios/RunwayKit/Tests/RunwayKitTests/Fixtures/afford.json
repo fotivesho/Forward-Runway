@@ -24713,7 +24713,7 @@
      {
       "kind": "lean",
       "title": "Run lean until Jan 3",
-      "detail": "Spend nothing extra until Dec 6. After that, keep everyday spending to about $36.99 a day until Jan 3. That small trim pays for it, and savings stay untouched."
+      "detail": "Spend nothing extra until Dec 6. After that, keep everyday spending about $33.25 a day lower until Jan 3. That small trim pays for it, and savings stay untouched."
      },
      {
       "kind": "cheaper",
@@ -24841,7 +24841,7 @@
       {
        "kind": "lean",
        "title": "Run lean until Jan 3",
-       "detail": "Spend nothing extra until Dec 6. After that, keep everyday spending to about $36.99 a day until Jan 3. That small trim pays for it, and savings stay untouched."
+       "detail": "Spend nothing extra until Dec 6. After that, keep everyday spending about $33.25 a day lower until Jan 3. That small trim pays for it, and savings stay untouched."
       },
       {
        "kind": "cheaper",
@@ -24968,7 +24968,7 @@
       {
        "kind": "lean",
        "title": "Run lean until Jan 3",
-       "detail": "Spend nothing extra until Dec 6. After that, keep everyday spending to about $36.99 a day until Jan 3. That small trim pays for it, and savings stay untouched."
+       "detail": "Spend nothing extra until Dec 6. After that, keep everyday spending about $33.25 a day lower until Jan 3. That small trim pays for it, and savings stay untouched."
       },
       {
        "kind": "cheaper",
@@ -25110,7 +25110,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $931 from savings. That's $931 more than your spare cash for Dec 3–6 ($269)."
+    "why": "Needs $931 from savings. That's the part past your $269 spare cash for Dec 3–6."
    }
   },
   {
@@ -25344,7 +25344,7 @@
      {
       "kind": "lean",
       "title": "Run lean until Jan 17",
-      "detail": "Spend nothing extra until Dec 20. After that, keep everyday spending to about $42.68 a day until Jan 17. That small trim pays for it, and savings stay untouched."
+      "detail": "Spend nothing extra until Dec 20. After that, keep everyday spending about $17.56 a day lower until Jan 17. That small trim pays for it, and savings stay untouched."
      },
      {
       "kind": "wait",
@@ -25480,7 +25480,7 @@
       {
        "kind": "lean",
        "title": "Run lean until Jan 17",
-       "detail": "Spend nothing extra until Dec 20. After that, keep everyday spending to about $42.68 a day until Jan 17. That small trim pays for it, and savings stay untouched."
+       "detail": "Spend nothing extra until Dec 20. After that, keep everyday spending about $17.56 a day lower until Jan 17. That small trim pays for it, and savings stay untouched."
       },
       {
        "kind": "wait",
@@ -25615,7 +25615,7 @@
       {
        "kind": "lean",
        "title": "Run lean until Jan 17",
-       "detail": "Spend nothing extra until Dec 20. After that, keep everyday spending to about $42.68 a day until Jan 17. That small trim pays for it, and savings stay untouched."
+       "detail": "Spend nothing extra until Dec 20. After that, keep everyday spending about $17.56 a day lower until Jan 17. That small trim pays for it, and savings stay untouched."
       },
       {
        "kind": "wait",
@@ -25851,7 +25851,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $492 from savings. That's $492 more than your spare cash for Dec 7–20 ($708)."
+    "why": "Needs $492 from savings. That's the part past your $708 spare cash for Dec 7–20."
    }
   },
   {
@@ -26576,7 +26576,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $3,731 from savings. It's more than your spare cash for Dec 3–6 ($269). If you don't move savings, your balance would dip to −$1,241 on Dec 6, under your $500 minimum."
+    "why": "Needs $3,731 from savings. That's the part past your $269 spare cash for Dec 3–6."
    }
   },
   {
@@ -27587,7 +27587,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $3,292 from savings. It's more than your spare cash for Dec 7–20 ($708). If you don't move savings, your balance would dip to −$667 on Jan 17, under your $500 minimum."
+    "why": "Needs $3,292 from savings. That's the part past your $708 spare cash for Dec 7–20."
    }
   },
   {
@@ -28598,7 +28598,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $2,742 from savings. It's more than your spare cash for Dec 21–Jan 3 ($1,258). If you don't move savings, your balance would dip to −$667 on Jan 17, under your $500 minimum."
+    "why": "Needs $2,742 from savings. That's the part past your $1,258 spare cash for Dec 21–Jan 3."
    }
   },
   {
@@ -31022,7 +31022,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $421 from savings. That's $421 more than your spare cash for Mar 1–2 ($180)."
+    "why": "Needs $421 from savings. That's the part past your $180 spare cash for Mar 1–2."
    }
   },
   {
@@ -32529,7 +32529,7 @@
      {
       "kind": "lean",
       "title": "Run lean until Jan 3",
-      "detail": "Spend nothing extra until Dec 6. After that, keep everyday spending to about $78.00 a day until Jan 3. That small trim pays for it, and savings stay untouched."
+      "detail": "Spend nothing extra until Dec 6. After that, keep everyday spending about $27.75 a day lower until Jan 3. That small trim pays for it, and savings stay untouched."
      },
      {
       "kind": "wait",
@@ -32647,7 +32647,7 @@
       {
        "kind": "lean",
        "title": "Run lean until Jan 3",
-       "detail": "Spend nothing extra until Dec 6. After that, keep everyday spending to about $78.00 a day until Jan 3. That small trim pays for it, and savings stay untouched."
+       "detail": "Spend nothing extra until Dec 6. After that, keep everyday spending about $27.75 a day lower until Jan 3. That small trim pays for it, and savings stay untouched."
       },
       {
        "kind": "wait",
@@ -32883,7 +32883,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $777 from savings. That's $777 more than your spare cash for Dec 3–6 ($423)."
+    "why": "Needs $777 from savings. That's the part past your $423 spare cash for Dec 3–6."
    }
   },
   {
@@ -33858,7 +33858,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $3,577 from savings. It's more than your spare cash for Dec 3–6 ($423). If you don't move savings, your balance would dip to −$1,241 on Dec 6, under your $500 minimum."
+    "why": "Needs $3,577 from savings. That's the part past your $423 spare cash for Dec 3–6."
    }
   },
   {
@@ -33950,7 +33950,7 @@
     "action": {
      "kind": "lean",
      "title": "Run lean until Feb 14",
-     "detail": "Spend nothing extra until Jan 17. After that, keep everyday spending to about $82.91 a day until Feb 14. That small trim pays for it, and savings stay untouched."
+     "detail": "Spend nothing extra until Jan 17. After that, keep everyday spending about $22.84 a day lower until Feb 14. That small trim pays for it, and savings stay untouched."
     },
     "alternatives": [
      {
@@ -34108,7 +34108,7 @@
      "action": {
       "kind": "lean",
       "title": "Run lean until Feb 14",
-      "detail": "Spend nothing extra until Jan 17. After that, keep everyday spending to about $82.91 a day until Feb 14. That small trim pays for it, and savings stay untouched."
+      "detail": "Spend nothing extra until Jan 17. After that, keep everyday spending about $22.84 a day lower until Feb 14. That small trim pays for it, and savings stay untouched."
      },
      "alternatives": [
       {
@@ -34319,7 +34319,7 @@
    ],
    "said": {
     "title": "With a change",
-    "why": "Fits if you spend nothing extra until Jan 17, then about $83 a day until Feb 14. Without the change, your balance would dip to −$198 on Jan 17, under your $500 minimum."
+    "why": "Fits if you spend nothing extra until Jan 17, then about $23 a day less until Feb 14. Without the change, your balance would dip to −$198 on Jan 17, under your $500 minimum."
    }
   },
   {
@@ -34675,7 +34675,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $2,520 from savings. It's more than your spare cash for Dec 7–20 ($1,481). If you don't move savings, your balance would dip to −$581 on Dec 20, under your $500 minimum."
+    "why": "Needs $2,520 from savings. That's the part past your $1,481 spare cash for Dec 7–20."
    }
   },
   {
@@ -34767,7 +34767,7 @@
     "action": {
      "kind": "lean",
      "title": "Run lean until Feb 14",
-     "detail": "Spend nothing extra until Jan 17. After that, keep everyday spending to about $82.91 a day until Feb 14. That small trim pays for it, and savings stay untouched."
+     "detail": "Spend nothing extra until Jan 17. After that, keep everyday spending about $22.84 a day lower until Feb 14. That small trim pays for it, and savings stay untouched."
     },
     "alternatives": [
      {
@@ -34925,7 +34925,7 @@
      "action": {
       "kind": "lean",
       "title": "Run lean until Feb 14",
-      "detail": "Spend nothing extra until Jan 17. After that, keep everyday spending to about $82.91 a day until Feb 14. That small trim pays for it, and savings stay untouched."
+      "detail": "Spend nothing extra until Jan 17. After that, keep everyday spending about $22.84 a day lower until Feb 14. That small trim pays for it, and savings stay untouched."
      },
      "alternatives": [
       {
@@ -35136,7 +35136,7 @@
    ],
    "said": {
     "title": "With a change",
-    "why": "Fits if you spend nothing extra until Jan 17, then about $83 a day until Feb 14. Without the change, your balance would dip to −$198 on Jan 17, under your $500 minimum."
+    "why": "Fits if you spend nothing extra until Jan 17, then about $23 a day less until Feb 14. Without the change, your balance would dip to −$198 on Jan 17, under your $500 minimum."
    }
   },
   {
@@ -35492,7 +35492,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $2,520 from savings. It's more than your spare cash for Dec 21–Jan 3 ($1,481). If you don't move savings, your balance would dip to −$252 on Jan 3, under your $500 minimum."
+    "why": "Needs $2,520 from savings. That's the part past your $1,481 spare cash for Dec 21–Jan 3."
    }
   },
   {
@@ -37916,7 +37916,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $389 from savings. That's $389 more than your spare cash for Mar 1–2 ($212)."
+    "why": "Needs $389 from savings. That's the part past your $212 spare cash for Mar 1–2."
    }
   },
   {
@@ -40837,7 +40837,7 @@
      {
       "kind": "lean",
       "title": "Run lean until Jan 3",
-      "detail": "Spend nothing extra until Dec 6. After that, keep everyday spending to about $35.06 a day until Jan 3. That small trim pays for it, and savings stay untouched."
+      "detail": "Spend nothing extra until Dec 6. After that, keep everyday spending about $38.43 a day lower until Jan 3. That small trim pays for it, and savings stay untouched."
      },
      {
       "kind": "cheaper",
@@ -40965,7 +40965,7 @@
       {
        "kind": "lean",
        "title": "Run lean until Jan 3",
-       "detail": "Spend nothing extra until Dec 6. After that, keep everyday spending to about $35.06 a day until Jan 3. That small trim pays for it, and savings stay untouched."
+       "detail": "Spend nothing extra until Dec 6. After that, keep everyday spending about $38.43 a day lower until Jan 3. That small trim pays for it, and savings stay untouched."
       },
       {
        "kind": "cheaper",
@@ -41092,7 +41092,7 @@
       {
        "kind": "lean",
        "title": "Run lean until Jan 3",
-       "detail": "Spend nothing extra until Dec 6. After that, keep everyday spending to about $35.06 a day until Jan 3. That small trim pays for it, and savings stay untouched."
+       "detail": "Spend nothing extra until Dec 6. After that, keep everyday spending about $38.43 a day lower until Jan 3. That small trim pays for it, and savings stay untouched."
       },
       {
        "kind": "cheaper",
@@ -41234,7 +41234,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,076 from savings. It's more than your spare cash for Dec 3–6 ($124). If you don't move savings, your balance would dip to −$572 on Jan 17, under your $500 minimum."
+    "why": "Needs $1,076 from savings. That's the part past your $124 spare cash for Dec 3–6."
    }
   },
   {
@@ -41817,7 +41817,7 @@
      {
       "kind": "lean",
       "title": "Run lean until Jan 17",
-      "detail": "Spend nothing extra until Dec 20. After that, keep everyday spending to about $45.94 a day until Jan 17. That small trim pays for it, and savings stay untouched."
+      "detail": "Spend nothing extra until Dec 20. After that, keep everyday spending about $18.62 a day lower until Jan 17. That small trim pays for it, and savings stay untouched."
      },
      {
       "kind": "wait",
@@ -41953,7 +41953,7 @@
       {
        "kind": "lean",
        "title": "Run lean until Jan 17",
-       "detail": "Spend nothing extra until Dec 20. After that, keep everyday spending to about $45.94 a day until Jan 17. That small trim pays for it, and savings stay untouched."
+       "detail": "Spend nothing extra until Dec 20. After that, keep everyday spending about $18.62 a day lower until Jan 17. That small trim pays for it, and savings stay untouched."
       },
       {
        "kind": "wait",
@@ -42088,7 +42088,7 @@
       {
        "kind": "lean",
        "title": "Run lean until Jan 17",
-       "detail": "Spend nothing extra until Dec 20. After that, keep everyday spending to about $45.94 a day until Jan 17. That small trim pays for it, and savings stay untouched."
+       "detail": "Spend nothing extra until Dec 20. After that, keep everyday spending about $18.62 a day lower until Jan 17. That small trim pays for it, and savings stay untouched."
       },
       {
        "kind": "wait",
@@ -42324,7 +42324,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $522 from savings. It's more than your spare cash for Dec 7–20 ($679). If you don't move savings, your balance would dip to −$572 on Jan 17, under your $500 minimum."
+    "why": "Needs $522 from savings. That's the part past your $679 spare cash for Dec 7–20."
    }
   },
   {
@@ -43398,7 +43398,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $3,876 from savings. It's more than your spare cash for Dec 3–6 ($124). If you don't move savings, your balance would dip to −$3,372 on Jan 17, under your $500 minimum."
+    "why": "Needs $3,876 from savings. That's the part past your $124 spare cash for Dec 3–6."
    }
   },
   {
@@ -43903,7 +43903,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $3,322 from savings. It's more than your spare cash for Dec 7–20 ($679). If you don't move savings, your balance would dip to −$3,372 on Jan 17, under your $500 minimum."
+    "why": "Needs $3,322 from savings. That's the part past your $679 spare cash for Dec 7–20."
    }
   },
   {
@@ -44408,7 +44408,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $2,622 from savings. It's more than your spare cash for Dec 21–Jan 3 ($1,379). If you don't move savings, your balance would dip to −$3,372 on Jan 17, under your $500 minimum."
+    "why": "Needs $2,622 from savings. That's the part past your $1,379 spare cash for Dec 21–Jan 3."
    }
   },
   {
@@ -46595,7 +46595,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $25 from savings. That's $25 more than your spare cash for Dec 3–6 ($0)."
+    "why": "Needs $25 from savings. That's the part past your $0 spare cash for Dec 3–6."
    }
   },
   {
@@ -47206,7 +47206,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $25 from savings. That's $25 more than your spare cash for Dec 7–20 ($0)."
+    "why": "Needs $25 from savings. That's the part past your $0 spare cash for Dec 7–20."
    }
   },
   {
@@ -48091,7 +48091,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $300 from savings. That's $300 more than your spare cash for Dec 3–6 ($0)."
+    "why": "Needs $300 from savings. That's the part past your $0 spare cash for Dec 3–6."
    }
   },
   {
@@ -48702,7 +48702,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $300 from savings. That's $300 more than your spare cash for Dec 7–20 ($0)."
+    "why": "Needs $300 from savings. That's the part past your $0 spare cash for Dec 7–20."
    }
   },
   {
@@ -49122,7 +49122,7 @@
      {
       "kind": "lean",
       "title": "Run lean until Jan 31",
-      "detail": "Spend nothing extra until Jan 3. After that, keep everyday spending to about $8.88 a day until Jan 31. That small trim pays for it, and savings stay untouched."
+      "detail": "Spend nothing extra until Jan 3. After that, keep everyday spending about $10.71 a day lower until Jan 31. That small trim pays for it, and savings stay untouched."
      }
     ],
     "plan": {
@@ -49251,7 +49251,7 @@
       {
        "kind": "lean",
        "title": "Run lean until Jan 31",
-       "detail": "Spend nothing extra until Jan 3. After that, keep everyday spending to about $8.88 a day until Jan 31. That small trim pays for it, and savings stay untouched."
+       "detail": "Spend nothing extra until Jan 3. After that, keep everyday spending about $10.71 a day lower until Jan 31. That small trim pays for it, and savings stay untouched."
       }
      ],
      "plan": {
@@ -49326,7 +49326,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $300 from savings. That's $300 more than your spare cash for Dec 21–Jan 3 ($0)."
+    "why": "Needs $300 from savings. That's the part past your $0 spare cash for Dec 21–Jan 3."
    }
   },
   {
@@ -50025,7 +50025,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,200 from savings. That's $1,200 more than your spare cash for Dec 3–6 ($0)."
+    "why": "Needs $1,200 from savings. That's the part past your $0 spare cash for Dec 3–6."
    }
   },
   {
@@ -50636,7 +50636,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,200 from savings. That's $1,200 more than your spare cash for Dec 7–20 ($0)."
+    "why": "Needs $1,200 from savings. That's the part past your $0 spare cash for Dec 7–20."
    }
   },
   {
@@ -51247,7 +51247,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,200 from savings. That's $1,200 more than your spare cash for Dec 21–Jan 3 ($0)."
+    "why": "Needs $1,200 from savings. That's the part past your $0 spare cash for Dec 21–Jan 3."
    }
   },
   {
@@ -51946,7 +51946,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $4,000 from savings. That's $4,000 more than your spare cash for Dec 3–6 ($0)."
+    "why": "Needs $4,000 from savings. That's the part past your $0 spare cash for Dec 3–6."
    }
   },
   {
@@ -52380,7 +52380,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $4,000 from savings. That's $4,000 more than your spare cash for Dec 7–20 ($0)."
+    "why": "Needs $4,000 from savings. That's the part past your $0 spare cash for Dec 7–20."
    }
   },
   {
@@ -52814,7 +52814,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $4,000 from savings. That's $4,000 more than your spare cash for Dec 21–Jan 3 ($0)."
+    "why": "Needs $4,000 from savings. That's the part past your $0 spare cash for Dec 21–Jan 3."
    }
   },
   {
@@ -54795,7 +54795,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $500 from savings. That's $500 more than your spare cash for Dec 7–20 ($0)."
+    "why": "Needs $500 from savings. That's the part past your $0 spare cash for Dec 7–20."
    }
   },
   {
@@ -55058,7 +55058,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $561 from savings. That's $561 more than your spare cash for Mar 1–2 ($39)."
+    "why": "Needs $561 from savings. That's the part past your $39 spare cash for Mar 1–2."
    }
   },
   {
@@ -56854,7 +56854,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $935 from savings. It's more than your spare cash for Feb 26–Mar 1 ($265). If you don't move savings, your balance would dip to −$391 on Mar 1, under your $500 minimum."
+    "why": "Needs $935 from savings. That's the part past your $265 spare cash for Feb 26–Mar 1."
    }
   },
   {
@@ -57088,7 +57088,7 @@
      {
       "kind": "lean",
       "title": "Run lean until Apr 12",
-      "detail": "Spend nothing extra until Mar 15. After that, keep everyday spending to about $41.80 a day until Apr 12. That small trim pays for it, and savings stay untouched."
+      "detail": "Spend nothing extra until Mar 15. After that, keep everyday spending about $18.09 a day lower until Apr 12. That small trim pays for it, and savings stay untouched."
      },
      {
       "kind": "wait",
@@ -57224,7 +57224,7 @@
       {
        "kind": "lean",
        "title": "Run lean until Apr 12",
-       "detail": "Spend nothing extra until Mar 15. After that, keep everyday spending to about $41.80 a day until Apr 12. That small trim pays for it, and savings stay untouched."
+       "detail": "Spend nothing extra until Mar 15. After that, keep everyday spending about $18.09 a day lower until Apr 12. That small trim pays for it, and savings stay untouched."
       },
       {
        "kind": "wait",
@@ -57359,7 +57359,7 @@
       {
        "kind": "lean",
        "title": "Run lean until Apr 12",
-       "detail": "Spend nothing extra until Mar 15. After that, keep everyday spending to about $41.80 a day until Apr 12. That small trim pays for it, and savings stay untouched."
+       "detail": "Spend nothing extra until Mar 15. After that, keep everyday spending about $18.09 a day lower until Apr 12. That small trim pays for it, and savings stay untouched."
       },
       {
        "kind": "wait",
@@ -57595,7 +57595,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $507 from savings. It's more than your spare cash for Mar 2–15 ($694). If you don't move savings, your balance would dip to $408 on Mar 15, under your $500 minimum."
+    "why": "Needs $507 from savings. That's the part past your $694 spare cash for Mar 2–15."
    }
   },
   {
@@ -58320,7 +58320,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $3,735 from savings. It's more than your spare cash for Feb 26–Mar 1 ($265). If you don't move savings, your balance would dip to −$3,191 on Mar 1, under your $500 minimum."
+    "why": "Needs $3,735 from savings. That's the part past your $265 spare cash for Feb 26–Mar 1."
    }
   },
   {
@@ -59126,7 +59126,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $3,307 from savings. It's more than your spare cash for Mar 2–15 ($694). If you don't move savings, your balance would dip to −$2,392 on Mar 15, under your $500 minimum."
+    "why": "Needs $3,307 from savings. That's the part past your $694 spare cash for Mar 2–15."
    }
   },
   {
@@ -59932,7 +59932,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $2,757 from savings. It's more than your spare cash for Mar 16–29 ($1,244). If you don't move savings, your balance would dip to −$2,223 on May 24, under your $500 minimum."
+    "why": "Needs $2,757 from savings. That's the part past your $1,244 spare cash for Mar 16–29."
    }
   },
   {
@@ -62401,7 +62401,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $423 from savings. That's $423 more than your spare cash for May 25–26 ($178)."
+    "why": "Needs $423 from savings. That's the part past your $178 spare cash for May 25–26."
    }
   },
   {
@@ -63909,7 +63909,7 @@
     "action": {
      "kind": "lean",
      "title": "Run lean until Jan 3",
-     "detail": "Spend nothing extra until Dec 6. After that, keep everyday spending to about $84.33 a day until Jan 3. That small trim pays for it, and savings stay untouched."
+     "detail": "Spend nothing extra until Dec 6. After that, keep everyday spending about $26.97 a day lower until Jan 3. That small trim pays for it, and savings stay untouched."
     },
     "alternatives": [
      {
@@ -64028,7 +64028,7 @@
      "action": {
       "kind": "lean",
       "title": "Run lean until Jan 3",
-      "detail": "Spend nothing extra until Dec 6. After that, keep everyday spending to about $84.33 a day until Jan 3. That small trim pays for it, and savings stay untouched."
+      "detail": "Spend nothing extra until Dec 6. After that, keep everyday spending about $26.97 a day lower until Jan 3. That small trim pays for it, and savings stay untouched."
      },
      "alternatives": [
       {
@@ -64278,7 +64278,7 @@
    ],
    "said": {
     "title": "With a change",
-    "why": "Fits if you spend nothing extra until Dec 6, then about $84 a day until Jan 3. That's $755 more than your spare cash for Dec 3–6 ($445)."
+    "why": "Fits if you spend nothing extra until Dec 6, then about $27 a day less until Jan 3. Your spare cash for Dec 3–6 is $445, so the other $755 comes from your next pay periods."
    }
   },
   {
@@ -65261,7 +65261,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $3,555 from savings. It's more than your spare cash for Dec 3–6 ($445). If you don't move savings, your balance would dip to −$1,241 on Dec 6, under your $500 minimum."
+    "why": "Needs $3,555 from savings. That's the part past your $445 spare cash for Dec 3–6."
    }
   },
   {
@@ -65770,7 +65770,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $2,442 from savings. It's more than your spare cash for Dec 7–20 ($1,558). If you don't move savings, your balance would dip to −$81 on Dec 20, under your $500 minimum."
+    "why": "Needs $2,442 from savings. That's the part past your $1,558 spare cash for Dec 7–20."
    }
   },
   {
@@ -66231,7 +66231,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $2,442 from savings. It's more than your spare cash for Dec 21–Jan 3 ($1,558). If you don't move savings, your balance would dip to $248 on Jan 3, under your $500 minimum."
+    "why": "Needs $2,442 from savings. That's the part past your $1,558 spare cash for Dec 21–Jan 3."
    }
   },
   {
@@ -68671,7 +68671,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $378 from savings. That's $378 more than your spare cash for Mar 1–2 ($223)."
+    "why": "Needs $378 from savings. That's the part past your $223 spare cash for Mar 1–2."
    }
   }
  ],

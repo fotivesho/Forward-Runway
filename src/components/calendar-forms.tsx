@@ -192,7 +192,7 @@ export function EditPlanButton({ view }: { view: EventView }) {
   return (
     <>
       <button type="button" className="btn btn-secondary btn-sm" onClick={() => setOpen(true)}>
-        Change
+        Edit plan
       </button>
       <Modal open={open} onClose={() => setOpen(false)} iconNode={<PlanCategoryIcon view={view} large />} title={view.event.title} subtitle={formatShort(view.event.date)}>
         <PlanForm {...ctx} view={view} onDone={() => setOpen(false)} />
