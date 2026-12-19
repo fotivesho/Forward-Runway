@@ -132,7 +132,7 @@ export function HeroAfford({
   const VERDICT_ICON = { yes: "✓", yes_with_plan: "↺", not_yet: "✕" } as const;
   const dot = (v: AffordCheck["verdict"]) => (v === "yes" ? "#5fbf83" : v === "yes_with_plan" ? "#e0a92a" : "#e5584b");
   const chip = (on: boolean) => (on ? "bg-[#1f4531] text-[#f1e9cf] shadow-md" : "bg-white shadow-[0_1px_2px_rgba(31,69,49,0.08)]");
-  const short = (t: string) => t.replace(/\.$/, "").replace(/ from ([A-Z][a-z]+ )?Savings/, " from savings").replace(/ by [A-Z][a-z]{2} \d+$/, "").replace(/ and move /, " + ");
+  const short = (t: string) => t.replace(/\.$/, "").replace(/ from ([A-Z][a-z]+ )?Savings/, " from savings").replace(/ by [A-Z][a-z]{2} \d+$/, "").replace(/ and move (\$[\d,]+)$/, " + $1 from savings");
   const reset = (fn: () => void) => { fn(); setTrying(null); };
 
   return (
