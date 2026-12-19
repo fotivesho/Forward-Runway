@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useDeferredValue, useMemo, useState } from "react";
-import { formatShort, isISODate, type ISODate } from "@/lib/dates";
+import { addDays, formatShort, formatWeekday, isISODate, type ISODate } from "@/lib/dates";
 import { parseDollars } from "@/lib/money";
 import { checkAffordability } from "@/lib/engine";
 import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
@@ -21,6 +21,7 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
   const [open, setOpen] = useState(false);
   const [amount, setAmount] = useState("");
   const [date, setDate] = useState<ISODate>(today);
+  const [picking, setPicking] = useState(false);
   const input = useMemo(() => (open ? toEngineInput(snapshot, today) : null), [open, snapshot, today]);
   const cents = parseDollars(useDeferredValue(amount));
   const valid = !!cents && cents > 0 && cents <= 5_000_000 && isISODate(date) && date >= today;
@@ -46,10 +47,10 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
                 autoFocus
                 inputMode="decimal"
                 aria-label="Amount in dollars"
-                value={amount}
+                value={withCommas(amount)}
                 onChange={(e) => setAmount(e.target.value.replace(/[^0-9.]/g, ""))}
                 placeholder="0"
-                className="w-[5.5ch] bg-transparent text-center outline-none placeholder:text-faint"
+                className="w-[6.5ch] bg-transparent text-center outline-none placeholder:text-faint"
               />
             </span>
           </label>
@@ -61,10 +62,21 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
               </button>
             ))}
           </div>
-          <label className="flex items-center justify-between gap-3 text-sm">
-            <span className="text-muted">When</span>
-            <input type="date" className="input min-h-9 w-auto py-1 text-[13px]" min={today} value={date} onChange={(e) => e.target.value && setDate(e.target.value as ISODate)} />
-          </label>
+          {/* When: a few likely days as chips; any other day behind the last one. */}
+          <div className="flex flex-wrap items-center gap-1.5 text-[13px]" role="group" aria-label="When">
+            <span className="mr-1 text-muted">When</span>
+            {whenChips(today, m.nextPayday).map((c) => (
+              <button key={c.date} type="button" onClick={() => { setDate(c.date); setPicking(false); }} aria-pressed={date === c.date && !picking}
+                className={`min-h-8 rounded-full px-3 font-semibold transition ${date === c.date && !picking ? "bg-brand text-brand-ink" : "border border-line bg-surface-2/70 text-ink"}`}>
+                {c.label}
+              </button>
+            ))}
+            {picking || !whenChips(today, m.nextPayday).some((c) => c.date === date) ? (
+              <input type="date" aria-label="Another day" className="input min-h-8 w-auto rounded-full py-0.5 text-[13px]" min={today} value={date} onChange={(e) => e.target.value && setDate(e.target.value as ISODate)} />
+            ) : (
+              <button type="button" onClick={() => setPicking(true)} className="min-h-8 rounded-full border border-line bg-surface-2/70 px-3 font-semibold text-ink">Other day ›</button>
+            )}
+          </div>
 
           <div aria-live="polite" className="min-h-[92px]">
             {check && said ? (
@@ -87,4 +99,18 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
       </Modal>
     </>
   );
+}
+
+/** "2000" → "2,000" while typing (the decimals are left as typed). */
+function withCommas(v: string): string {
+  const [whole, dec] = v.split(".");
+  const w = (whole ?? "").replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  return dec != null ? `${w}.${dec}` : w;
+}
+
+/** Today, tomorrow and payday (when it's further out), as chips. */
+function whenChips(today: ISODate, payday: ISODate | null): Array<{ date: ISODate; label: string }> {
+  const out = [{ date: today, label: "Today" }, { date: addDays(today, 1), label: "Tomorrow" }];
+  if (payday && payday > addDays(today, 1)) out.push({ date: payday, label: `Payday ${formatWeekday(payday)}` });
+  return out;
 }
