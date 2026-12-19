@@ -171,10 +171,21 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
         <DailyCaps m={m} today={today} past={run.results.slice(-7)} best={run.best} onPickDay={setStreakDay} />
         {streakDay && <StreakSheet snapshot={snapshot} today={today} start={streakDay} run={run.run} onClose={() => setStreakDay(null)} />}
         <NoticedLine items={recapWin ? lead.filter((n) => n.id !== recapWin.id) : lead} base={base} />
-        {m.checkins.length > 0 && <PlanCheckins items={m.checkins} />}
         {m.found.length > 0 && <FoundRepeats items={m.found} />}
         <MorningPrompt demo={demo} />
-        <CardGuards snapshot={snapshot} today={today} base={base} place="any" note={guardNote && !m.lean && !allowance.shortfallDate ? guardNote : null} />
+        {/* A card bill that's tight or over stays in view; otherwise it waits with the rest under More. */}
+        <CardGuards snapshot={snapshot} today={today} base={base} place="top" note={guardNote && !m.lean && !allowance.shortfallDate ? guardNote : null} />
+        {(m.checkins.length > 0 || snapshot.accounts.some((a) => a.kind === "credit_card" && !a.archived)) && (
+          <details className="group">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-center gap-1.5 rounded-full border border-line bg-surface-2/60 text-sm font-semibold text-ink [&::-webkit-details-marker]:hidden">
+              More for today <span aria-hidden className="text-faint transition group-open:rotate-180">⌄</span>
+            </summary>
+            <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-4">
+              {m.checkins.length > 0 && <PlanCheckins items={m.checkins} />}
+              <CardGuards snapshot={snapshot} today={today} base={base} place="bottom" note={null} />
+            </div>
+          </details>
+        )}
       </div>
     </div>
     </PlanProvider>

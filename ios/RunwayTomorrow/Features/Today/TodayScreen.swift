@@ -50,6 +50,7 @@ struct TodayScreen: View {
     /// Everything noticed (up to eight, as the website's Trends); Today leads with the first few.
     @State private var noticed: [Noticed] = []
     @State private var showingNoticed = false
+    @State private var moreOpen = false
     @AppStorage(NoticedStore.key) private var noticedData = Data()
     @AppStorage("rt.tab") private var tab = "today"
 
@@ -122,9 +123,23 @@ struct TodayScreen: View {
                                 removingMove = transfers.first { $0.id == it.sourceId }
                             }
                         }
-                        PeriodCard(plan: plan, today: today)
                         NoticedLine(items: noticed.prefix(4).filter { $0.id != recapWin?.id }) { showingNoticed = true }
-                        if !guards.isEmpty { CardGuardCard(items: guards) }
+                        // A card bill that's tight or over stays in view; the rest waits under More, as on the website.
+                        let urgent = guards.filter { CardGuardCard.needsLook($0.guard) }
+                        let calm = guards.filter { !CardGuardCard.needsLook($0.guard) }
+                        if !urgent.isEmpty { CardGuardCard(items: urgent) }
+                        DisclosureGroup(isExpanded: $moreOpen.animation(.smooth)) {
+                            VStack(spacing: 20) {
+                                PeriodCard(plan: plan, today: today)
+                                if !calm.isEmpty { CardGuardCard(items: calm) }
+                            }
+                            .padding(.top, 12)
+                        } label: {
+                            Text("More for today")
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(Theme.display)
+                        }
+                        .tint(Theme.brand)
                         if let lean, lean.cause != nil, plan.allowance.shortfallDate == nil {
                             LeanWhyCard(lean: lean, today: today)
                         }
