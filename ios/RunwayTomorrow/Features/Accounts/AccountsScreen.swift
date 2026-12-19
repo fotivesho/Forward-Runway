@@ -21,6 +21,7 @@ struct AccountsScreen: View {
     @State private var editingGoal: GoalRecord?
     @State private var addingGoal = false
     @State private var adding = false
+    @State private var settingsOpen = false
     @State private var today = Day.today()
     @State private var model: Model?
 
@@ -70,7 +71,11 @@ struct AccountsScreen: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { adding = true } label: { Label("Add account", systemImage: "plus") }
                 }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { settingsOpen = true } label: { Label("Settings", systemImage: "gearshape") }
+                }
             }
+            .sheet(isPresented: $settingsOpen) { AppSettingsSheet() }
             .sheet(item: $opened) { AccountDetail(account: $0) }
             .sheet(item: $editingGoal) { g in GoalEditor(goal: g, line: model?.goals.first { $0.id == g.id }) }
             .sheet(isPresented: $addingGoal) { GoalEditor(goal: nil) }
@@ -500,5 +505,118 @@ struct EmptyPrompt: View {
         .padding(.vertical, 32)
         .padding(.horizontal, 20)
         .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
+    }
+}
+
+
+/// Settings (the gear on Accounts, as on the website): your minimum balance, how far ahead Plan looks,
+/// and deleting your account. Saved to the same settings the website reads.
+struct AppSettingsSheet: View {
+    @Environment(\.modelContext) private var context
+    @Environment(\.dismiss) private var dismiss
+    @Query private var settingsRows: [SettingsRecord]
+    @State private var cloud = CloudSync.shared
+    @State private var minimum: Decimal = 500
+    @State private var horizon = 30
+    @State private var loaded = false
+    @State private var confirmingDelete = false
+    @State private var deleting = false
+    @State private var problem: String?
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    AmountField(caption: "Minimum balance", amount: $minimum)
+                } footer: {
+                    Text("The least you want in checking. Daily limits keep you above it, even on the tightest day.")
+                }
+                .listRowBackground(Color.clear)
+
+                Section {
+                    ChoiceChips(choices: [
+                        Choice(value: 30, label: "30 days", symbol: "calendar"),
+                        Choice(value: 60, label: "60 days", symbol: "calendar.badge.clock"),
+                        Choice(value: 90, label: "90 days", symbol: "calendar.circle"),
+                    ], selection: $horizon)
+                } header: {
+                    Text("How far ahead Plan looks")
+                }
+                .listRowBackground(Color.clear)
+
+                Section {
+                    if cloud.signedIn {
+                        Button(role: .destructive) { confirmingDelete = true } label: {
+                            if deleting { ProgressView() } else { Label("Delete my account", systemImage: "trash") }
+                        }
+                        .disabled(deleting)
+                    } else {
+                        Text("Your numbers are only on this iPhone. Deleting the app removes them.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                    if let problem {
+                        Text(problem).font(.footnote).foregroundStyle(Theme.danger)
+                    }
+                } header: {
+                    Text("Your account")
+                } footer: {
+                    if cloud.signedIn {
+                        Text("Disconnects your banks and erases everything on runwaytomorrow.com and this iPhone. It can't be undone.")
+                    }
+                }
+                .listRowBackground(Theme.surface)
+            }
+            .runwayForm()
+            .tint(Theme.brand)
+            .navigationTitle("Settings")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel", systemImage: "xmark") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Save", systemImage: "checkmark") { save() }
+                }
+            }
+            .confirmationDialog("Delete your account?", isPresented: $confirmingDelete, titleVisibility: .visible) {
+                Button("Delete my account", role: .destructive) { delete() }
+            } message: {
+                Text("Your banks are disconnected and all your numbers are erased, here and on the website. This can't be undone.")
+            }
+            .onAppear {
+                guard !loaded, let s = settingsRows.first else { return }
+                minimum = Decimal(cents: s.cashFloorCents)
+                horizon = [30, 60, 90].contains(s.horizonDays) ? s.horizonDays : 30
+                loaded = true
+            }
+        }
+        .presentationDragIndicator(.visible)
+    }
+
+    private func save() {
+        if let s = settingsRows.first {
+            s.cashFloorCents = minimum.cents
+            s.horizonDays = horizon
+        } else {
+            context.insert(SettingsRecord(cashFloorCents: minimum.cents, everydayPerDayCents: 0, horizonDays: horizon))
+        }
+        try? context.save()
+        dismiss()
+    }
+
+    private func delete() {
+        deleting = true
+        problem = nil
+        Task {
+            do {
+                let note = try await cloud.deleteAccount(context: context)
+                deleting = false
+                if let note { problem = note } else { dismiss() }
+            } catch {
+                deleting = false
+                problem = (error as? LocalizedError)?.errorDescription ?? "Couldn't delete your account. Please try again."
+            }
+        }
     }
 }

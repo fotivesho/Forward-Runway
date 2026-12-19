@@ -114,6 +114,14 @@ final class CloudSync {
         SampleSeeder.seedPlans(context)
     }
 
+    /// Deletes your account on the website, then signs out here. Returns a note when the login itself was kept.
+    func deleteAccount(context: ModelContext) async throws -> String? {
+        let (_, s) = try await live()
+        let note = try await CloudAPI.deleteAccount(site: site, s)
+        await signOut(context: context)
+        return note
+    }
+
     // MARK: Syncing
 
     /// A sync, unless one just ran (pass `force` for "Sync now"). Safe to call often.

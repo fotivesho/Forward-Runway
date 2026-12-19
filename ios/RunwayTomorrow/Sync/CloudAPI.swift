@@ -217,6 +217,23 @@ nonisolated enum CloudAPI {
         return style == nil ? try JSONDecoder().decode(SmartVoice.self, from: data) : nil
     }
 
+    /// Deletes your account on the website (/api/mobile/account): banks disconnected, data wiped, login removed.
+    /// Returns a note when the login itself couldn't be removed on this server.
+    static func deleteAccount(site: String, _ s: CloudSession) async throws -> String? {
+        var req = try mobile(site, s, "account")
+        req.httpMethod = "DELETE"
+        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        req.httpBody = try JSONSerialization.data(withJSONObject: ["confirm": "DELETE MY ACCOUNT"])
+        req.timeoutInterval = 60
+        let (data, response) = try await fetch(req)
+        let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+        let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any]
+        if status == 401 { throw CloudError.signedOut }
+        if status == 404 { throw CloudError.server("The website can't do this yet. Try again in a few minutes, or delete your account in Settings on runwaytomorrow.com.") }
+        guard status == 200 else { throw CloudError.server((json?["error"] as? String) ?? "The website couldn't answer (error \(status)).") }
+        return json?["message"] as? String
+    }
+
     private static func mobile(_ site: String, _ s: CloudSession, _ path: String) throws -> URLRequest {
         guard let url = URL(string: site.trimmingCharacters(in: .whitespacesAndNewlines).trimmingCharacters(in: CharacterSet(charactersIn: "/")) + "/api/mobile/" + path) else {
             throw CloudError.server("That website address doesn't look right.")
