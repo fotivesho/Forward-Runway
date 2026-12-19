@@ -214,13 +214,18 @@ export function demoSnapshot(today: ISODate, nowIso: string): Snapshot {
       { id: "00000000-0000-4000-d000-000000000001", kind: "event_estimate", matchKey: "dinner sam", value: { estimateCents: 7_000 }, updatedAt: hoursAgo(240) },
       { id: "00000000-0000-4000-d000-000000000002", kind: "event_estimate", matchKey: "cake tasting", value: { estimateCents: 0, notSpending: true }, updatedAt: hoursAgo(300) },
       // Each day's limit, as written down that morning (for the streak): one day over, two lean days kept.
-      ...Array.from({ length: 14 }, (_, i) => {
-        const k = i + 1;
-        const date = daysAgo(k);
-        const spent = transactions.filter((t) => t.date === date && t.direction === "out" && t.flexible !== false && t.status === "posted").reduce((a, t) => a + t.amountCents, 0);
-        const cents = k === 9 ? Math.max(0, spent - 2_400) : spent + 1_500 + ((k * 737) % 2_500);
-        return { id: `00000000-0000-4000-d100-${String(k).padStart(12, "0")}`, kind: "preference" as const, matchKey: `limit_log:${date}`, value: { cents, lean: k === 4 || k === 11 }, updatedAt: hoursAgo(k * 24) };
-      }),
+      // Oldest first, so a day under carries into the next ones (spend less, and tomorrow's limit goes up).
+      ...(() => {
+        let carry = 0;
+        return Array.from({ length: 14 }, (_, i) => {
+          const k = 14 - i;
+          const date = daysAgo(k);
+          const spent = transactions.filter((t) => t.date === date && t.direction === "out" && t.flexible !== false && t.status === "posted").reduce((a, t) => a + t.amountCents, 0);
+          const cents = k === 9 ? Math.max(0, spent - 2_400) : Math.max(spent + 1_500, 3_000 + Math.min(3_000, Math.round(carry / 4)));
+          carry = Math.max(0, carry + cents - spent);
+          return { id: `00000000-0000-4000-d100-${String(k).padStart(12, "0")}`, kind: "preference" as const, matchKey: `limit_log:${date}`, value: { cents, lean: k === 4 || k === 11 }, updatedAt: hoursAgo(k * 24) };
+        });
+      })(),
     ],
     decisions: [],
     scenarios: [],

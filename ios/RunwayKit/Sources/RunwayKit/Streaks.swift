@@ -150,12 +150,15 @@ extension Streaks {
 extension SampleHousehold {
     /// The sample's last 14 mornings, as the website demo writes them: one day over, two lean days kept.
     public static func limitLogs(_ input: EngineInput) -> [LimitLog] {
-        (1...14).reversed().map { k in
+        // Oldest first, so a day under carries into the next ones (as on the website's demo).
+        var carry = 0
+        return (1...14).reversed().map { k in
             let date = input.today.adding(days: -k)
             let spent = input.transactions
                 .filter { $0.date == date && $0.direction == .outflow && $0.flexible != false && $0.status == .posted }
                 .reduce(0) { $0 + $1.amountCents }
-            let cents = k == 9 ? max(0, spent - 2_400) : spent + 1_500 + ((k * 737) % 2_500)
+            let cents = k == 9 ? max(0, spent - 2_400) : max(spent + 1_500, 3_000 + min(3_000, Int((Double(carry) / 4).rounded())))
+            carry = max(0, carry + cents - spent)
             return LimitLog(date: date, cents: cents, lean: k == 4 || k == 11)
         }
     }
