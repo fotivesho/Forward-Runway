@@ -44,6 +44,8 @@ export type ActionState = {
   fieldErrors?: FieldErrors;
   /** Changes on every submit so forms can react (reset, toast). */
   at?: number;
+  /** The row just created, when a form offers Undo. */
+  id?: string;
 } | null;
 
 type Supa = Awaited<ReturnType<typeof getUser>>["supabase"];
@@ -1007,7 +1009,7 @@ export async function addManualEvent(_: ActionState, form: FormData): Promise<Ac
   const parsed = parseForm(manualEventSchema, form);
   if (!parsed.ok) return invalid(parsed.fieldErrors);
   const v = parsed.data;
-  const { error } = await supabase.from("calendar_events").insert({
+  const { data: row, error } = await supabase.from("calendar_events").insert({
     title: v.title,
     date: v.date,
     estimate_cents: v.estimate ?? null,
@@ -1016,10 +1018,10 @@ export async function addManualEvent(_: ActionState, form: FormData): Promise<Ac
     payment_account_id: v.paymentAccountId ?? null,
     category: v.category ?? null,
     user_corrected: true,
-  });
+  }).select("id").maybeSingle();
   if (error) return dbError(error);
   if (v.estimate != null) await rememberEstimate(supabase, v.title, { estimateCents: v.estimate });
-  return ok("Plan added.");
+  return { ...ok("Plan added.")!, id: (row?.id as string | undefined) ?? undefined };
 }
 
 async function rememberEstimate(supabase: Supa, title: string, value: Record<string, unknown>) {

@@ -2,7 +2,7 @@
 
 import { verdictWord } from "@/lib/engine/afford";
 import { useDeferredValue, useMemo, useState } from "react";
-import { addManualEvent, coverShortfall, deleteScenario, saveScenario } from "@/app/app/actions";
+import { addManualEvent, coverShortfall, deleteEvent, deleteScenario, saveScenario } from "@/app/app/actions";
 import { addDays, dayOfWeek, diffDays, formatShort, formatWeekday, isISODate, type ISODate } from "@/lib/dates";
 import { parseDollars } from "@/lib/money";
 import { checkAffordability, compareScenario, everydayCash, previewOption, nextOccurrence, ruleOccurrences, type Adjustment } from "@/lib/engine";
@@ -56,6 +56,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
   const [payWith, setPayWith] = useState<string | null>(null);
   const [reserved, setReserved] = useState(0);
   const [added, setAdded] = useState<string | null>(null);
+  const [addedId, setAddedId] = useState<string | null>(null);
   // "+ Your own": pick what it is, and the amount starts from what it usually costs you.
   const history = useMemo(() => exploreData(snapshot, today), [snapshot, today]);
   const bias = useMemo(() => biasByCategory(snapshot, today), [snapshot, today]);
@@ -325,13 +326,28 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
                           f.set("estimate", String(cents! / 100));
                           if (payWith) f.set("paymentAccountId", payWith);
                           const r = await addManualEvent(null, f);
+                          setAddedId(r?.ok ? r.id ?? null : null);
                           setAdded(r?.ok ? `Added "${title}" to your plans. Open it on Today to pick an option.` : (r && !r.ok ? r.error ?? "Couldn't add it." : "Couldn't add it."));
                         }}
                       >
                         {added ? "✓ Added" : fix ? "Add to my plans as is" : "Add to my plans"}
                       </button>
             </div>
-            {added && <p className="mt-2 text-xs text-muted">{added}</p>}
+            {added && (
+              <p className="mt-2 flex items-center justify-between gap-2 text-xs text-muted">
+                <span>{added}</span>
+                {/* Added by mistake: one tap takes it back out. */}
+                {addedId && (
+                  <button type="button" className="press shrink-0 font-semibold text-brand underline underline-offset-2" onClick={async () => {
+                    const f = new FormData();
+                    f.set("id", addedId);
+                    await deleteEvent(f);
+                    setAddedId(null);
+                    setAdded(null);
+                  }}>Undo</button>
+                )}
+              </p>
+            )}
           </div>
 
           <ul className="mt-3 divide-y divide-line text-sm">
