@@ -51,6 +51,17 @@ struct DayByDayCard: View {
                     .foregroundStyle(slip < 0 ? Theme.warn : Theme.brand)
                     .padding(.horizontal, 4)
             }
+            // Dot key, as on the website.
+            HStack(spacing: 12) {
+                keyItem(Theme.inflow, "Money in")
+                keyItem(Theme.outflow, "Bill")
+                keyItem(Theme.info, "Plan")
+                HStack(spacing: 4) { Text("~").fontWeight(.semibold).foregroundStyle(.tertiary); Text("First look") }
+            }
+            .font(.caption)
+            .foregroundStyle(.secondary)
+            .padding(.horizontal, 4)
+            .accessibilityElement(children: .combine)
             VStack(spacing: 0) {
                 HStack {
                     Text("DAY")
@@ -107,6 +118,7 @@ struct DayByDayCard: View {
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(r.date == today ? Theme.brand : .primary)
                         Text(Format.shortDate(r.date)).font(.caption).foregroundStyle(.secondary)
+                        if !r.plans.isEmpty { dot(Theme.info) }
                         if r.hasIn { dot(Theme.inflow) }
                         if r.hasOut { dot(Theme.outflow) }
                         if r.tripLikely {
@@ -163,6 +175,10 @@ struct DayByDayCard: View {
 
     private func dot(_ c: Color) -> some View {
         Circle().fill(c).frame(width: 6, height: 6)
+    }
+
+    private func keyItem(_ c: Color, _ text: String) -> some View {
+        HStack(spacing: 4) { dot(c); Text(text) }
     }
 
     private static let weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]

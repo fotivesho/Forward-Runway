@@ -343,6 +343,13 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
           {slip < 0 ? "↓" : "↑"} Your low point is <Money cents={Math.abs(slip)} whole /> {slip < 0 ? "lower" : "higher"} than last time{slip < 0 ? ": spending ran over your limits" : ""}
         </p>
       )}
+      {/* Dot key: what the little marks next to a day mean. */}
+      <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 px-1 text-[11px] text-muted" aria-label="Key">
+        <span className="flex items-center gap-1"><span aria-hidden className="h-1.5 w-1.5 rounded-full bg-in" />Money in</span>
+        <span className="flex items-center gap-1"><span aria-hidden className="h-1.5 w-1.5 rounded-full bg-out" />Bill</span>
+        <span className="flex items-center gap-1"><span aria-hidden className="h-1.5 w-1.5 rounded-full bg-info" />Plan</span>
+        <span className="flex items-center gap-1"><span aria-hidden className="font-semibold text-faint">~</span>First look</span>
+      </p>
       <div className="mt-2 grid grid-cols-[minmax(0,1fr)_auto_auto] gap-x-3 px-1 text-[10px] font-semibold uppercase tracking-wide text-faint">
         <span>Day</span><span className="w-16 text-right">Limit</span><span className="w-20 text-right">End of day</span>
       </div>
