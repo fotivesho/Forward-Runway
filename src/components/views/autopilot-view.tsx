@@ -82,6 +82,13 @@ export function AutopilotView(p: AutoProps) {
     const n = nextOf(lines);
     return `${lines.length} ${lines.length === 1 ? "item" : "items"}${n ? ` · ${noun} ${n.label} ${formatShort(n.date!)}` : " · all paid"}`;
   };
+  // One paycheck: its own amount ("$2,500 each"), so it matches Today's paydays; the row's total is the month.
+  const incomeSub = (lines: MonthLine[]) => {
+    const rule = lines.length === 1 ? snapshot.rules.find((r) => r.id === lines[0]!.ruleId) : undefined;
+    if (!rule || rule.amountCents === lines[0]!.cents) return sub(lines);
+    const n = nextOf(lines);
+    return `${rule.name} $${Math.round(rule.amountCents / 100).toLocaleString("en-US")} each${n ? ` · next ${formatShort(n.date!)}` : ""}`;
+  };
   const moves = snapshot.rules.filter((r) => r.active !== false && groupOf(r) === "moves");
   const pay = Math.max(1, a.payCents);
   return (
@@ -97,7 +104,7 @@ export function AutopilotView(p: AutoProps) {
         <div>
           <ListHead title={`${a.count} repeating`} searchHref={`${here}?part=all`} />
           <div className="mt-1">
-            {bm.income.lines.length > 0 && <GroupRow href={`${here}?part=in`} name="Money in" color={GROUP_COLOR.in} sub={sub(bm.income.lines)} cents={a.payCents} share={1} />}
+            {bm.income.lines.length > 0 && <GroupRow href={`${here}?part=in`} name="Money in" color={GROUP_COLOR.in} sub={incomeSub(bm.income.lines)} cents={a.payCents} share={1} />}
             {a.groups.map((g) => <GroupRow key={g.key} href={`${here}?part=${g.key}`} name={g.name} color={GROUP_COLOR[g.key]} sub={sub(g.items)} cents={g.cents} share={g.cents / pay} />)}
             {moves.length > 0 && (
               <Link href={`${here}?part=moves`} className="press flex items-center gap-3 py-2.5">

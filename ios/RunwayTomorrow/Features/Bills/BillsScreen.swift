@@ -620,7 +620,8 @@ struct AutoHero: View {
     private func swatch(_ c: Color) -> some View { RoundedRectangle(cornerRadius: 3).fill(c).frame(width: 10, height: 10) }
     private func legend(_ t: Text, striped: Bool) -> some View {
         HStack(spacing: 5) {
-            Group { if striped { Hatch(color: AutoColor.of("home")) } else { AutoColor.of("home") } }
+            // Neutral cream: paid / to come aren't a category, so they don't borrow Housing's colour (as on the website).
+            Group { if striped { Hatch(color: AutoColor.cream) } else { AutoColor.cream } }
                 .frame(width: 10, height: 10).clipShape(.rect(cornerRadius: 2))
             t
         }
@@ -721,7 +722,7 @@ struct AutopilotView: View {
             }
             VStack(spacing: 0) {
                 if !d.month.income.lines.isEmpty {
-                    link("in", name: "Money in", sub: sub(d.month.income.lines), cents: a.payCents, share: 1)
+                    link("in", name: "Money in", sub: incomeSub(d.month.income.lines, rules: d.rules), cents: a.payCents, share: 1)
                 }
                 ForEach(a.groups) { g in
                     link(g.key.rawValue, name: g.name, sub: sub(g.items), cents: g.cents, share: Double(g.cents) / Double(max(1, a.payCents)))
@@ -744,6 +745,13 @@ struct AutopilotView: View {
         if dupeCount > 0 { w.append("set up twice") }
         if d.looks.count > rises { w.append("may have stopped") }
         return w.joined(separator: ", ")
+    }
+
+    /// One paycheck: its own amount ("$2,500 each"), so it matches Today's paydays, as on the website.
+    private func incomeSub(_ lines: [BudgetMonth.Line], rules: [RecurringRule]) -> String {
+        guard lines.count == 1, let id = lines[0].ruleId, let rule = rules.first(where: { $0.id == id }), rule.amountCents != lines[0].cents else { return sub(lines) }
+        let n = lines[0].date
+        return "\(rule.name) \(Format.dollars(rule.amountCents)) each" + (n.map { " · next \($0.short)" } ?? "")
     }
 
     private func sub(_ lines: [BudgetMonth.Line]) -> String {

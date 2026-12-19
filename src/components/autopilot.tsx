@@ -59,8 +59,8 @@ export function AutoHero({ a, monthName, flowHref, mode }: { a: Autopilot; month
       </div>
       {mode === "now" && (
         <p className="mt-1.5 flex flex-wrap gap-x-3.5 text-[12px] text-[#b4bcaa]">
-          <span><Swatch c={GROUP_COLOR.home} /> Paid <Money cents={a.doneCents} whole className="font-bold text-[#f6f1e4]" /></span>
-          <span><Swatch c={GROUP_COLOR.home} striped /> Still to come <Money cents={still} whole className="font-bold text-[#f6f1e4]" /></span>
+          <span><Swatch c="#f6f1e4" /> Paid <Money cents={a.doneCents} whole className="font-bold text-[#f6f1e4]" /></span>
+          <span><Swatch c="#f6f1e4" striped /> Still to come <Money cents={still} whole className="font-bold text-[#f6f1e4]" /></span>
         </p>
       )}
       <div className="mt-3 grid gap-1.5">
