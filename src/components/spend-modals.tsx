@@ -67,6 +67,8 @@ export function RecurringTiles({ tiles, accounts, today, layout = "tiles", edit 
                   </span>
                   <span className="shrink-0 text-right">
                     <Money cents={cents} whole={cents % 100 === 0} className="block text-[15px] font-bold text-ink" />
+                    {/* More than once this month: the month's total above, each one here, so it matches the item's own sheet. */}
+                    {r.amountCents > 0 && cents > r.amountCents && cents % r.amountCents === 0 && <span className="block text-[11px] text-muted"><Money cents={r.amountCents} whole={r.amountCents % 100 === 0} /> × {cents / r.amountCents}</span>}
                     {badge && <span className={`mt-0.5 inline-block rounded-md px-1.5 py-px text-[11px] font-bold ${badge.tone === "warn" ? "bg-[#fbeedd] text-warn dark:bg-[#2e2418]" : "bg-surface-3 text-brand"}`}>{badge.text}</span>}
                   </span>
                 </button>

@@ -80,7 +80,7 @@ export function AutopilotView(p: AutoProps) {
   const nextOf = (lines: MonthLine[]) => [...lines].filter((l) => l.date).sort((x, y) => (x.date! < y.date! ? -1 : 1))[0];
   const sub = (lines: MonthLine[], noun = "next") => {
     const n = nextOf(lines);
-    return `${lines.length} ${lines.length === 1 ? "item" : "items"}${n ? ` · ${noun} ${n.label} ${formatShort(n.date!)}` : " · all paid"}`;
+    return `${lines.length} ${lines.length === 1 ? "item" : "items"}${n ? ` · ${noun} ${formatShort(n.date!)}` : " · all paid"}`;
   };
   // One paycheck: its own amount ("$2,500 each"), so it matches Today's paydays; the row's total is the month.
   const incomeSub = (lines: MonthLine[]) => {

@@ -756,7 +756,7 @@ struct AutopilotView: View {
 
     private func sub(_ lines: [BudgetMonth.Line]) -> String {
         let n = lines.filter { $0.date != nil }.min { $0.date! < $1.date! }
-        return "\(lines.count) \(lines.count == 1 ? "item" : "items")" + (n.map { " · next \($0.label) \($0.date!.short)" } ?? " · all paid")
+        return "\(lines.count) \(lines.count == 1 ? "item" : "items")" + (n.map { " · next \($0.date!.short)" } ?? " · all paid")
     }
 
     private func link(_ key: String, name: String, sub: String, cents: Cents, share: Double) -> some View {
@@ -883,8 +883,11 @@ struct AutoGroupScreen: View {
             ForEach(rs, id: \.id) { r in
                 let l = byId[r.id]
                 let when = Self.when(r, l)
+                // More than once this month: the month's total on the right, each one here (as on the website).
+                let mc = l?.cents ?? 0
+                let times = r.amountCents > 0 && mc > r.amountCents && mc % r.amountCents == 0 ? " · \(Format.dollars(r.amountCents)) × \(mc / r.amountCents)" : ""
                 Button { opened = ruleRows.first { $0.id == r.id } } label: {
-                    AutoRow(name: r.name, key: key, sub: "\(account(r.accountId)) · \(when)", cents: l?.cents ?? r.amountCents, badge: d.badge(r.id))
+                    AutoRow(name: r.name, key: key, sub: "\(account(r.accountId)) · \(when)\(times)", cents: l?.cents ?? r.amountCents, badge: d.badge(r.id))
                 }
                 .buttonStyle(.plain)
                 .overlay(alignment: .bottom) { Divider().overlay(Theme.hairline) }
