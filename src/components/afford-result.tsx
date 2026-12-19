@@ -224,9 +224,9 @@ function doableTitle(a: AffordCheck["action"]): string {
         // Say how much smaller: the per-day figure from the option's own detail.
         // Name the real trim: nothing extra until payday, then less a day than usual (not just a number that
         // could read as more than today's limit).
-        const m = a.detail.match(/^Spend nothing extra until ([^.]+)\. After that, keep everyday spending to about (\$[\d,.]+) a day instead of your usual (\$[\d,.]+) until ([^.]+)\./);
+        const m = a.detail.match(/^Spend nothing extra until ([^.]+)\. After that, keep everyday spending to about (\$[\d,.]+) a day instead of (\$[\d,.]+) until ([^.]+)\./);
         const whole = (x: string) => "$" + Math.round(Number(x.replace(/[$,]/g, ""))).toLocaleString("en-US");
-        return m ? `Fits if you spend nothing extra until ${m[1]}, then about ${whole(m[2]!)} a day instead of your usual ${whole(m[3]!)} until ${m[4]}.` : a.title.replace(/^Run lean until (.*)$/, "Needs smaller daily limits until $1.");
+        return m ? `Fits if you spend nothing extra until ${m[1]}, then about ${whole(m[2]!)} a day instead of ${whole(m[3]!)} until ${m[4]}.` : a.title.replace(/^Run lean until (.*)$/, "Needs smaller daily limits until $1.");
       }
     case "wait":
       return "Needs you to wait a little.";
@@ -347,10 +347,10 @@ export function explain(check: AffordCheck, reservedCents = 0, fixLabel?: string
     ? `Drops you to ${dollars(after)} on ${formatShort(afterDate)}, under your ${dollars(floor)} minimum.`
     : card
       ? `${card.name.split(" ")[0]} bill would be ${dollars(card.withCents - card.capCents)} more than you can pay.`
-      : `It's ${dollars(r.shortfall)} more than the ${dollars(r.before)} you have for ${period}.`;
+      : `That's ${dollars(r.shortfall)} more than your spare cash for ${period} (${dollars(r.before)}).`;
   // Both reasons when both apply, so a savings amount bigger than the dip still adds up.
   const both = below && r.shortfall > 0 && !card
-    ? `It's more than the ${dollars(r.before)} you have for ${period}${check.verdict === "yes_with_plan" ? ". Without the change" : ", and"} your balance would dip to ${dollars(after)} on ${formatShort(afterDate)}, under your ${dollars(floor)} minimum.`
+    ? `It's more than your spare cash for ${period} (${dollars(r.before)})${check.verdict === "yes_with_plan" ? ". Without the change" : ", and"} your balance would dip to ${dollars(after)} on ${formatShort(afterDate)}, under your ${dollars(floor)} minimum.`
     : gap;
   if (check.verdict === "yes_with_plan") return { title: verdictWord(check), why: `${fixLabel ? `${fixLabel}.` : doableTitle(check.action)} ${both}` };
   return { title: "Not yet", why: `${both} Savings can't cover it yet.` };

@@ -46,6 +46,7 @@ struct TodayScreen: View {
         let why: [String]
         var id: String { date.iso }
     }
+    @State private var showLimitInfo = false
     @State private var showingAfford = false
     /// Everything noticed (up to eight, as the website's Trends); Today leads with the first few.
     @State private var noticed: [Noticed] = []
@@ -267,6 +268,11 @@ struct TodayScreen: View {
                     .textCase(.uppercase)
                     .tracking(0.6)
                     .foregroundStyle(HeroInk.soft)
+                Button { showLimitInfo = true } label: {
+                    Image(systemName: "info.circle").font(.footnote).foregroundStyle(HeroInk.soft)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("How today's limit is worked out")
                 Spacer()
                 StatusPill(status: a.status, run: run, budget: spend?.status)
             }
@@ -335,7 +341,24 @@ struct TodayScreen: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .heroCard(padding: 20)
         .padding(.top, 4)
-        .accessibilityElement(children: .combine)
+        .alert("Today's limit", isPresented: $showLimitInfo) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(limitInfo(plan))
+        }
+    }
+
+    /// How spare cash is worked out, with the real numbers (the same as the website's Today's limit info).
+    private func limitInfo(_ plan: DailyPlan) -> String {
+        let a = plan.allowance
+        let plans = plan.days.reduce(0) { $0 + $1.eventCents }
+        let n = a.current.days
+        var t = "How much you can spend today on everyday things and still have every bill, card payment, savings move and plan covered until payday.\n\n"
+        t += "\(n) \(n == 1 ? "day" : "days") to payday at \(Format.dollars(a.current.dailyRateCents)): \(Format.dollars(plan.poolCents))\n"
+        if plans > 0 { t += "Plans: −\(Format.dollars(plans))\n" }
+        t += "Spare cash: \(Format.dollars(max(0, plan.poolCents - plans)))\n\n"
+        t += "About \(Format.dollars(a.current.dailyRateCents)) a day is your money spread evenly through \((a.periods.last?.end ?? a.current.end).short), later paychecks included, after every bill, card payment and savings move, keeping your minimum in checking. Most of what's in checking now is for bills before later paydays."
+        return t
     }
 
     private func subline(_ plan: DailyPlan) -> String {

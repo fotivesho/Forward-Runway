@@ -75,6 +75,15 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
                 <Info label="Today's limit">
                   How much you can spend today on everyday things (food, coffee, rides, shopping) and still have every bill, card payment, savings transfer and plan covered until payday.
                   <span className="mt-1.5 block">We take what&apos;s left of this paycheck after all of those, and spread it over the days until you&apos;re paid again. Spend less today and tomorrow&apos;s number goes up; spend more and it goes down.</span>
+                  {/* How spare cash is worked out, with the real numbers, so a big checking balance and a small spare figure add up. */}
+                  {allowance.current.days > 0 && (
+                    <span className="mt-2 block rounded-lg bg-surface-2/70 p-2 tabular">
+                      <span className="flex justify-between gap-2"><span>{allowance.current.days} {allowance.current.days === 1 ? "day" : "days"} to payday at <Money cents={allowance.current.dailyRateCents} whole /></span><Money cents={plan.poolCents} whole /></span>
+                      {plan.days.reduce((t, d) => t + d.eventCents, 0) > 0 && <span className="flex justify-between gap-2"><span>Plans</span><span>−<Money cents={plan.days.reduce((t, d) => t + d.eventCents, 0)} whole /></span></span>}
+                      <span className="flex justify-between gap-2 font-semibold text-ink"><span>Spare cash</span><Money cents={Math.max(0, plan.poolCents - plan.days.reduce((t, d) => t + d.eventCents, 0))} whole /></span>
+                      <span className="mt-1 block text-[11px] text-faint">About <Money cents={allowance.current.dailyRateCents} whole /> a day is your money spread evenly through {formatShort(allowance.periods.at(-1)?.end ?? allowance.current.end)}, later paychecks included, after every bill, card payment and savings move, keeping your minimum in checking. Most of what&apos;s in checking now is for bills before later paydays.</span>
+                    </span>
+                  )}
                   <span className="mt-1.5 block">If you have budgets, it also keeps you on them: what&apos;s left in this month&apos;s budgets is spread over the days left, and you see the lower of the two. Cash always comes first.</span>
                   {plan.notes.filter((n) => n !== allowance.explanation[0]).length > 0 && (
                     <span className="mt-1.5 block">{plan.notes.filter((n) => n !== allowance.explanation[0]).join(" ")}</span>

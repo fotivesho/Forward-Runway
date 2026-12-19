@@ -479,7 +479,7 @@ private struct SpendingMoneyMeter: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
             } else if room.shortfall > 0 {
-                Label("\(Format.dollars(room.shortfall)) more than this pay period has", systemImage: "exclamationmark.circle.fill")
+                Label("\(Format.dollars(room.shortfall)) more than your spare cash (\(Format.dollars(room.before)))", systemImage: "exclamationmark.circle.fill")
                     .font(.caption)
                     .foregroundStyle(Theme.warn)
             }
