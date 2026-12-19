@@ -17,6 +17,7 @@ import { isNotSpending, notSpendingTxn } from "../categories";
 import type { Snapshot } from "../data/snapshot";
 import { mainIncome } from "./spend";
 import { cleanName } from "./recurring";
+import { weekdayShape } from "./insights";
 import { monthlyEquivalent } from "./dashboard";
 
 const DOW = ["Sundays", "Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays"];
@@ -280,14 +281,17 @@ export function insights(s: Snapshot, today: ISODate, m: SpendModel | null = spe
         detail: `In the 3 days after you get paid, you usually spend about ${usd(pd)}, compared with ${usd(usual)} over 3 normal days. It's very common. Planning one payday treat ahead of time keeps the rest of the pay period comfortable.`,
       });
     }
-    // Busiest weekday.
-    const top = m.weekday.indexOf(Math.max(...m.weekday));
-    if (m.weekday[top]! >= 1.3) {
-      const day = typicalDay(m, addDays(today, (top - dayOfWeek(today) + 7) % 7 || 7));
+    // Busiest weekday: the same typical day as Your week (the middle of your last 12 of it), so both say one number.
+    const shape = weekdayShape(s.transactions, today);
+    const big = shape.reduce((b, d) => (d.typical > b.typical ? d : b), shape[0]!);
+    const avgDay = shape.reduce((t, d) => t + d.typical, 0) / shape.length;
+    const ratio = avgDay > 0 ? big.typical / avgDay : 0;
+    if (ratio >= 1.3) {
+      const name = DOW[big.wd]!;
       out.push({
-        id: "weekday", icon: "📆", stat: `~${usd(day.cents)}`, tone: "info", score: m.weekday[top]! * 1.5,
-        title: `${DOW[top]} are your big day`,
-        detail: `On ${DOW[top]} you usually spend ${times(m.weekday[top]!)} what you spend on an average day. That's fine: your budget and calendar already expect it, so it won't catch you off guard.`,
+        id: "weekday", icon: "📆", stat: `~${usd(big.typical)}`, tone: "info", score: ratio * 1.5,
+        title: `${name} are your big day`,
+        detail: `A typical ${name.replace(/s$/, "")} comes to about ${usd(big.typical)}, ${times(ratio)} your average day. That's fine: your budget and calendar already expect it, so it won't catch you off guard.`,
       });
     }
     // Big rare costs.

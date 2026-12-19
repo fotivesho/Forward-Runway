@@ -137,14 +137,19 @@ extension Patterns {
                     detail: "In the 3 days after you get paid, you usually spend about \(usd(Double(pd))), compared with \(usd(Double(usual))) over 3 normal days. It's very common. Planning one payday treat ahead of time keeps the rest of the pay period comfortable.",
                     tone: "warn"), m.payday * 2))
             }
-            let peak = m.weekday.max() ?? 0
-            let top = m.weekday.firstIndex(of: peak) ?? 0
-            if m.weekday[top] >= 1.3 {
-                let ahead = (top - today.weekday + 7) % 7
-                let day = typicalDay(m, today.adding(days: ahead == 0 ? 7 : ahead))
-                out.append((HabitInsight(id: "weekday", title: "\(dow[top]) are your big day", stat: "~\(usd(Double(day.cents)))",
-                    detail: "On \(dow[top]) you usually spend \(times(m.weekday[top])) what you spend on an average day. That's fine: your budget and calendar already expect it, so it won't catch you off guard.",
-                    tone: "info"), m.weekday[top] * 1.5))
+            // Busiest weekday: the same typical day as Your week (the middle of your last 12 of it), so both say one number.
+            let shape = Insights.weekdayShape(input.transactions, today: today)
+            if let first = shape.first {
+                let big = shape.reduce(first) { $1.typical > $0.typical ? $1 : $0 }
+                let avgDay = Double(shape.reduce(0) { $0 + $1.typical }) / Double(shape.count)
+                let ratio = avgDay > 0 ? Double(big.typical) / avgDay : 0
+                if ratio >= 1.3 {
+                    let name = dow[big.wd]
+                    let one = name.hasSuffix("s") ? String(name.dropLast()) : name
+                    out.append((HabitInsight(id: "weekday", title: "\(name) are your big day", stat: "~\(usd(Double(big.typical)))",
+                        detail: "A typical \(one) comes to about \(usd(Double(big.typical))), \(times(ratio)) your average day. That's fine: your budget and calendar already expect it, so it won't catch you off guard.",
+                        tone: "info"), ratio * 1.5))
+                }
             }
             for l in m.lumpy.prefix(2) {
                 let soon = today.days(until: l.nextAround) <= 45
