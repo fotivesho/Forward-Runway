@@ -245,9 +245,9 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
               aria-label="How much"
               className="w-full min-w-0 bg-transparent font-num text-6xl leading-none tracking-tight text-display tabular outline-none placeholder:text-faint"
               inputMode="decimal"
-              value={amount}
+              value={withCommas(amount)}
               placeholder="0"
-              onChange={(e) => { setAmount(e.target.value); setReserved(0); }}
+              onChange={(e) => { setAmount(e.target.value.replace(/[^0-9.]/g, "")); setReserved(0); }}
             />
           </label>
           <input
@@ -652,4 +652,11 @@ function cardName(name: string): string {
 /** "$1,460": whole dollars for buttons. */
 function formatCentsWhole(c: number): string {
   return "$" + Math.round(c / 100).toLocaleString("en-US");
+}
+
+/** "2000" → "2,000" while typing (the decimals are left as typed), as in the afford pop-up. */
+function withCommas(v: string): string {
+  const [whole, dec] = v.split(".");
+  const w = (whole ?? "").replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  return dec != null ? `${w}.${dec}` : w;
 }

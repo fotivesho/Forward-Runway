@@ -526,7 +526,7 @@ export function planDailySpending(
   // Spending logged today is already out of the balance (and the pool), so
   // today's cap is what's still available today — no double subtraction.
   if (dayCaps[0] && dayCaps[0].spentCents > 0) {
-    notes.push(`You've already spent ${formatCents(dayCaps[0].spentCents)} today. The number shown is what's left for the rest of today.`);
+    notes.push(`You've already spent ${formatCents(Math.round(dayCaps[0].spentCents / 100) * 100).replace(/\.00$/, "")} today. The number shown is what's left for the rest of today.`);
   }
   if (allowance.status === "shortfall") {
     notes.unshift(allowance.explanation[0]!);

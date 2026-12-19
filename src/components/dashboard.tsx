@@ -62,7 +62,9 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
 
   return (
     <PlanProvider value={{ snapshot, today, nextPayday: m.nextPayday, events: m.planned, calendarIncomplete: m.coverage.incomplete }}>
-    <div className="mx-auto w-full max-w-2xl">
+    <div className="mx-auto w-full max-w-2xl xl:max-w-6xl">
+      {/* Phone: one column. Wide screens: the number and what's coming on the left, your days and the rest on the right. */}
+      <div className="flex flex-col gap-5 xl:grid xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] xl:items-start xl:gap-6">
       <div className="flex flex-col gap-5">
         {m.question && <QuestionCard question={m.question} accounts={accounts} today={today} />}
 
@@ -185,6 +187,8 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
           )}
           <ComingUpList m={m} today={today} plans={costly} accounts={accounts} base={base} />
         </Card>
+      </div>
+      <div className="flex flex-col gap-5">
         <DailyCaps m={m} today={today} past={run.results.slice(-7)} best={run.best} onPickDay={setStreakDay} />
         {streakDay && <StreakSheet snapshot={snapshot} today={today} start={streakDay} run={run.run} onClose={() => setStreakDay(null)} />}
         <NoticedLine items={recapWin ? lead.filter((n) => n.id !== recapWin.id) : lead} base={base} />
@@ -203,6 +207,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
             </div>
           </details>
         )}
+      </div>
       </div>
     </div>
     </PlanProvider>
@@ -282,7 +287,7 @@ function PlanCheckins({ items }: { items: ReturnType<typeof buildDashboard>["che
                 <span className="shrink-0 text-xs text-faint">{formatShort(r.date)}</span>
               </p>
               <p className="mt-0.5 text-xs text-muted">
-                Planned <Money cents={r.plannedCents} whole className="font-semibold text-ink" /> · came to <Money cents={r.actual!.cents} className={`font-semibold ${over ? "text-warn" : "text-brand"}`} /> <span className="text-faint">({r.actual!.description})</span>
+                Planned <Money cents={r.plannedCents} whole className="font-semibold text-ink" /> · came to <Money cents={r.actual!.cents} whole className={`font-semibold ${over ? "text-warn" : "text-brand"}`} /> <span className="text-faint">({r.actual!.description})</span>
               </p>
               {done[r.eventId] ? (
                 <p className="mt-2 text-xs text-brand" aria-live="polite">{demo ? "Demo: not saved. " : ""}{done[r.eventId]}</p>
@@ -315,8 +320,10 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
   const cols = Math.min(7, Math.max(visible.length, 4));
   // Until payday: what the limits add up to (plans on top), beside the spare cash the hero names, so the two never look like a mismatch.
   const toPay = days.filter((d) => !d.estimate && (!m.nextPayday || d.date < m.nextPayday));
-  const limitsSum = toPay.reduce((t, d) => t + Math.max(0, d.capCents - d.eventCents), 0);
-  const plansSum = toPay.reduce((t, d) => t + d.eventCents, 0);
+  // Summed in the whole dollars each day shows, so the total matches the strip to the dollar.
+  const whole = (c: number) => Math.round(c / 100) * 100;
+  const limitsSum = toPay.reduce((t, d) => t + whole(Math.max(0, d.capCents - d.eventCents)), 0);
+  const plansSum = toPay.reduce((t, d) => t + whole(d.eventCents), 0);
   const spare = Math.max(0, m.plan.poolCents - m.plan.days.reduce((t, d) => t + d.eventCents, 0));
   return (
     <section className="panel p-4 sm:p-5" aria-labelledby="caps-title">

@@ -31,7 +31,7 @@ struct AffordSheet: View {
     @State private var picked: AffordAction?
     @State private var preview: AffordCheck?
     /// Paying cash needs a change but your card covers it: the card leads (as on the website).
-    @State private var cardFits: (id: String, name: String, due: Day?)?
+    @State private var cardFits: (id: String, name: String, due: Day?, bill: Cents?)?
 
     enum When: Hashable { case today, tomorrow, payday, pick }
 
@@ -94,8 +94,8 @@ struct AffordSheet: View {
                                         .frame(width: 36, height: 36)
                                         .background(Theme.brand.gradient, in: .circle)
                                     VStack(alignment: .leading, spacing: 3) {
-                                        Text("Fits on your card").font(.headline).foregroundStyle(Theme.brand)
-                                        Text("Put it on your \(card.name)\(card.due.map { " and it's paid in full with the \($0.short) bill" } ?? "").")
+                                        Text("On credit · Fits").font(.headline).foregroundStyle(Theme.brand)
+                                        Text("Put it on your \(card.name)\(card.due.map { " and it's paid in full with the \($0.short) bill" + (card.bill.map { " (\(AffordText.dollars($0)))" } ?? "") } ?? "").")
                                             .font(.subheadline)
                                             .foregroundStyle(Theme.display)
                                             .multilineTextAlignment(.leading)
@@ -109,7 +109,7 @@ struct AffordSheet: View {
                             }
                             .buttonStyle(.plain)
                             .transition(.opacity)
-                            Text("WITH CASH").font(.caption.weight(.bold)).tracking(1).foregroundStyle(.secondary)
+                            Text("ON DEBIT").font(.caption.weight(.bold)).tracking(1).foregroundStyle(.secondary)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                         }
                         VerdictHero(check: check, title: label.trimmingCharacters(in: .whitespaces))
@@ -149,15 +149,15 @@ struct AffordSheet: View {
             let ctx = context
             let result = await Task.detached(priority: .userInitiated) { Afford.check(ctx, request) }.value
             if Task.isCancelled { return }
-            // Paying cash needs a change: would the card cover it, paid in full, keeping your minimum?
-            var fits: (id: String, name: String, due: Day?)?
+            // Paying cash needs a change: would the card cover it? The same test as Plan › What if.
+            var fits: (id: String, name: String, due: Day?, bill: Cents?)?
             let paysCash = payOptions.first { $0.id == payWith }.map { AccountKind(rawValue: $0.kindRaw) != .creditCard } ?? true
             if result.verdict != .yes, paysCash, let card = payOptions.first(where: { AccountKind(rawValue: $0.kindRaw) == .creditCard }) {
                 var onCard = request
                 onCard.paymentAccountId = card.id
                 let r = await Task.detached(priority: .userInitiated) { [onCard] in Afford.check(ctx, onCard) }.value
-                if r.verdict == .yes, (r.lowestUsual ?? r.lowest).after.cents >= ctx.input.settings.cashFloorCents {
-                    fits = (card.id, card.name, r.card?.due)
+                if r.verdict == .yes {
+                    fits = (card.id, card.name, r.card?.due, r.card?.withCents)
                 }
             }
             if Task.isCancelled { return }

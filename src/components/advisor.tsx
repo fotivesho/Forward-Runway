@@ -21,7 +21,7 @@ import { Info } from "./info";
 import { Check, Pencil } from "lucide-react";
 import { Modal } from "./modal";
 import { EstimateLine } from "./estimate-ui";
-import { estimatePlan, readTitle } from "@/lib/view/estimate";
+import { estimatePlan, readTitle, type Estimate } from "@/lib/view/estimate";
 import { exploreData } from "@/lib/view/explore";
 import { biasByCategory } from "@/lib/view/actuals";
 import { EditPlanButton, PlanCtx } from "./calendar-forms";
@@ -164,6 +164,8 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
   const needs = !duplicate && estimate.needsInput && event.capCents == null;
   const cents = check ? view.plannedCents : (advice?.capCents ?? estimate.cents);
   const verdictLabel = saved ? verdictWord(saved) : "";
+  // The estimate gets its own box only when it disagrees with what's planned; otherwise its range sits on the planned line.
+  const estimateDiffers = !!smart && Math.abs(smart.cents - view.plannedCents) >= Math.max(500, view.plannedCents * 0.1);
   const badge = needs ? (
     <StatusPill tone="info">Needs a cost</StatusPill>
   ) : saved && !advice?.userDecided ? (
@@ -227,7 +229,7 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
         onClose={() => setOpen(false)}
         iconNode={<PlanCategoryIcon view={view} large />}
         title={event.title}
-        subtitle={<>{formatShort(event.date)}{planCategory(view) && <> · {planCategory(view)}</>}{!needs && verdictLabel && <> · <span className={`font-semibold ${tone}`}>{verdictLabel}</span></>}</>}
+        subtitle={<>{formatShort(event.date)}{planCategory(view) && <> · {planCategory(view)}</>}{!needs && verdictLabel && !(check && !advice?.userDecided) && <> · <span className={`font-semibold ${tone}`}>{verdictLabel}</span></>}</>}
       >
         <div>
           {duplicate ? (
@@ -240,8 +242,8 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
             </>
           ) : (
             <>
-              {needs ? <NeedCost view={view} likely={smart?.cents ?? null} /> : <PlanAmount view={view} />}
-              {smart && !needs && (
+              {needs ? <NeedCost view={view} likely={smart?.cents ?? null} /> : <PlanAmount view={view} usual={smart && !estimateDiffers ? smart : null} />}
+              {smart && !needs && estimateDiffers && (
                 <div className="mb-3">
                   <EstimateLine e={smart} />
                   {(needs || Math.abs(smart.cents - view.plannedCents) >= Math.max(500, view.plannedCents * 0.1)) && (
@@ -345,13 +347,13 @@ function PlanSetSummary({ view }: { view: EventView }) {
 }
 
 /** The planned amount, tap to set your own (it then counts everywhere instead of the estimate). */
-function PlanAmount({ view, needs = false }: { view: EventView; /** No cost yet: open, empty, ready to type. */ needs?: boolean }) {
+function PlanAmount({ view, needs = false, usual = null }: { view: EventView; /** No cost yet: open, empty, ready to type. */ needs?: boolean; /** The estimate, when it agrees: its usual range sits on the same line. */ usual?: Estimate | null }) {
   const [edit, setEdit] = useState(needs);
   const e = view.event;
   if (!edit)
     return (
       <button type="button" onClick={() => setEdit(true)} className="mb-3 flex w-full items-center justify-between gap-2 rounded-xl border border-line px-3 py-2 text-left transition hover:bg-surface-2" aria-label="Change the planned amount">
-        <span className="text-xs text-muted">Planned{e.estimateConfirmed ? " · set by you" : ""}</span>
+        <span className="text-xs text-muted">Planned{e.estimateConfirmed ? " · set by you" : ""}{usual && <> · usually <Money cents={usual.low} whole />–<Money cents={usual.high} whole /></>}</span>
         <span className="flex items-center gap-1.5 font-num text-xl text-ink"><Money cents={view.plannedCents} whole /><Pencil size={13} strokeWidth={2.4} className="text-faint" aria-hidden /></span>
       </button>
     );

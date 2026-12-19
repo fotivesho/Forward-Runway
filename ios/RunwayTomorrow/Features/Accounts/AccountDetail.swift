@@ -419,7 +419,7 @@ private struct CardBillRow: View {
             let toCome = r.billCents - bill.onCard
             return "\(Format.dollars(bill.onCard)) on it so far" + (toCome > 0 ? " + ~\(Format.dollars(toCome)) still to come" : "")
         }
-        if r.projected { return "nothing on it yet" }
+        if r.projected { return "nothing on it yet: your usual card spending and plans" }
         return "you could pay up to \(Format.dollars(max(0, r.maxCents)))"
     }
 

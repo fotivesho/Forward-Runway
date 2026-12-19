@@ -506,8 +506,10 @@ private struct DayCapsStrip: View {
     private var untilPayday: String? {
         let toPay = days.filter { !$0.estimate && (payday == nil || $0.cap.date < payday!) }
         guard toPay.count > 1 else { return nil }
-        let limits = toPay.reduce(0) { $0 + max(0, $1.cap.capCents - $1.cap.eventCents) }
-        let plans = toPay.reduce(0) { $0 + $1.cap.eventCents }
+        // Summed in the whole dollars each day shows, so the total matches the strip to the dollar.
+        let whole: (Cents) -> Cents = { Cents(ForecastEngine.jsRound(Double($0) / 100)) * 100 }
+        let limits = toPay.reduce(0) { $0 + whole(max(0, $1.cap.capCents - $1.cap.eventCents)) }
+        let plans = toPay.reduce(0) { $0 + whole($1.cap.eventCents) }
         // The chips' own total first, so it adds up on screen; then how it splits between plans and spare cash.
         var text = "Until payday these add up to \(Format.dollars(limits + plans))"
         text += plans > 0 ? ": \(Format.dollars(plans)) for plans and \(Format.dollars(limits)) of" : " of"

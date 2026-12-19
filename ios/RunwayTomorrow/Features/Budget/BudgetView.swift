@@ -417,6 +417,13 @@ private struct BudgetHero: View {
             .font(.caption)
             .foregroundStyle(Self.mid)
             .padding(.top, 12)
+            // The sum, said once, so the key visibly adds up to the number on top (as on the website).
+            Divider().overlay(Self.line).padding(.top, 8)
+            Text("Together \(Format.dollars(auto + spentIn + aheadIn + leftIn + overIn)) against \(Format.dollars(income)) pay\(balanced ? "" : free < 0 ? " · \(Format.dollars(-free)) over" : " · \(Format.dollars(free)) not planned")")
+                .font(.caption)
+                .monospacedDigit()
+                .foregroundStyle(AutoColor.soft)
+                .padding(.top, 6)
             }
             if month.mode != .plan && (month.mode == .now || worst != nil) && verdict.map({ $0.status != .none }) != true {
                 Divider().overlay(Self.line).padding(.vertical, 10)

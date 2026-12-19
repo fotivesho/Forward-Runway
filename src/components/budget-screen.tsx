@@ -331,6 +331,11 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace,
         {overIn > 0 && <PayKey c={HERO.over} label="Over, with plans" cents={overIn} />}
         {!balanced && (free > 0 ? <PayKey c={C.free} label={mode === "past" ? "Left over" : "Not planned"} cents={free} stripes /> : <PayKey c={HERO.over} label="Over income" cents={-free} stripes />)}
       </p>
+      {/* The sum, said once, so the key visibly adds up to the number on top. */}
+      <p className="mt-2 border-t pt-2 text-[12px] tabular" style={{ borderColor: HERO.line, color: HERO.soft }} data-keysum={auto + spentIn + aheadIn + leftIn + overIn}>
+        Together <Money cents={auto + spentIn + aheadIn + leftIn + overIn} whole /> against <Money cents={income} whole /> pay
+        {!balanced && free < 0 ? <> · <Money cents={-free} whole /> over</> : !balanced && free > 0 ? <> · <Money cents={free} whole /> not planned</> : null}
+      </p>
       </details>
       {(note || save) && (
         <div className="mt-3 flex items-center justify-between gap-3 border-t pt-3" style={{ borderColor: HERO.line }}>

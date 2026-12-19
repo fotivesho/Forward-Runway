@@ -454,7 +454,7 @@ extension Advisor {
         // Spending logged today is already out of the balance (and the pool), so today's cap is what's still
         // available today — no double subtraction.
         if let first = dayCaps.first, first.spentCents > 0 {
-            notes.append("You've already spent \(Money.format(first.spentCents)) today. The number shown is what's left for the rest of today.")
+            notes.append("You've already spent \(Money.format(Cents(ForecastEngine.jsRound(Double(first.spentCents) / 100)) * 100).replacingOccurrences(of: ".00", with: "")) today. The number shown is what's left for the rest of today.")
         }
         if allowance.status == .shortfall {
             notes.insert(allowance.explanation[0], at: 0)

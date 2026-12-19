@@ -7,7 +7,7 @@ import { parseDollars } from "@/lib/money";
 import { checkAffordability } from "@/lib/engine";
 import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
 import type { buildDashboard } from "@/lib/view/dashboard";
-import { LOOK, explain } from "./afford-result";
+import { LOOK, dollars, explain } from "./afford-result";
 import { Modal } from "./modal";
 
 const QUICK = [50, 100, 250, 500, 1_000];
@@ -38,9 +38,8 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
     if (!input || !check || check.verdict === "yes" || !cents) return null;
     for (const c of snapshot.accounts.filter((a) => a.kind === "credit_card" && !a.archived)) {
       const r = checkAffordability({ input, events: m.planned, calendarIncomplete: m.coverage.incomplete, nextPayday: m.nextPayday, usualByDay: m.usualByDay }, { amountCents: cents, date, paymentAccountId: c.id, reservedCents: 0 });
-      // Only when the card bill, once paid, still keeps your balance above your minimum at your usual pace.
-      const low = (r.lowestUsual ?? r.lowest).after.cents;
-      if (r.verdict === "yes" && low >= input.settings.cashFloorCents) return { name: c.name, due: r.card?.due ?? null };
+      // The same test as Plan › What if: on the card, it fits.
+      if (r.verdict === "yes") return { name: c.name, due: r.card?.due ?? null, bill: r.card?.withCents ?? null };
     }
     return null;
   }, [input, check, cents, date, snapshot.accounts, m]);
@@ -95,12 +94,12 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
                 {/* When the card is the easy way, it leads; paying cash comes second, with what it takes. */}
                 {onCard && (
                   <div className={`rounded-2xl border !border-transparent p-4 ${LOOK.yes.panel}`}>
-                    <p className={`text-xs font-bold uppercase tracking-[0.1em] ${LOOK.yes.word}`}>{LOOK.yes.icon} Fits on your card</p>
-                    <p className="mt-1 text-base font-semibold leading-snug text-ink">Put it on your {onCard.name}{onCard.due ? <> and it&apos;s paid in full with the {formatShort(onCard.due)} bill</> : null}.</p>
+                    <p className={`text-xs font-bold uppercase tracking-[0.1em] ${LOOK.yes.word}`}>{LOOK.yes.icon} On credit · Fits</p>
+                    <p className="mt-1 text-base font-semibold leading-snug text-ink">Put it on your {onCard.name}{onCard.due ? <> and it&apos;s paid in full with the {formatShort(onCard.due)} bill{onCard.bill ? <> ({dollars(onCard.bill)})</> : null}</> : null}.</p>
                   </div>
                 )}
                 <div className={`rounded-2xl border !border-transparent ${onCard ? "p-3.5" : "p-4"} ${LOOK[check.verdict].panel}`}>
-                  <p className={`text-xs font-bold uppercase tracking-[0.1em] ${LOOK[check.verdict].word}`}>{LOOK[check.verdict].icon} {onCard ? `With cash · ${said.title}` : said.title}</p>
+                  <p className={`text-xs font-bold uppercase tracking-[0.1em] ${LOOK[check.verdict].word}`}>{LOOK[check.verdict].icon} {onCard ? `On debit · ${said.title}` : said.title}</p>
                   <p className={`mt-1 leading-snug text-ink ${onCard ? "text-sm" : "text-base font-semibold"}`}>{said.why}</p>
                 </div>
               </div>

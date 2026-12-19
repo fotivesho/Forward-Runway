@@ -49,7 +49,7 @@ public enum AffordText {
             return "Needs you to skip another plan."
         case .lean:
             if let m = groups(#"^Spend nothing extra until ([^.]+)\. After that, keep everyday spending about (\$[\d,.]+) a day lower until ([^.]+)\."#, a.detail) {
-                return "Fits if you spend nothing extra until \(m[1]), then about \(wholeText(m[2])) a day less until \(m[3])."
+                return "Fits if you spend $0 on everyday things through \(m[1]), then about \(wholeText(m[2])) a day less until \(m[3])."
             }
             if let m = groups(#"^Run lean until (.*)$"#, a.title) { return "Needs smaller daily limits until \(m[1])." }
             return a.title
