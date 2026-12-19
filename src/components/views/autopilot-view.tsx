@@ -5,6 +5,7 @@ import { addMonths, formatShort, startOfMonth, type ISODate } from "@/lib/dates"
 import type { Snapshot } from "@/lib/data/snapshot";
 import { budgetMonth, type MonthLine } from "@/lib/view/budget-month";
 import { autopilot, needsLook, type AutoGroupKey, type Autopilot, type Look } from "@/lib/view/autopilot";
+import { monthlyEquivalent } from "@/lib/view/dashboard";
 import type { DuplicateRules } from "@/lib/view/repeats";
 import type { RecurringSuggestion } from "@/lib/view/recurring";
 import { AutoHeader, AutoHero, CloseLink, FlowChart, GROUP_COLOR, GroupRow, ListHead, LookRow, Monogram, ShareBar, SortChips } from "@/components/autopilot";
@@ -148,13 +149,18 @@ function GroupScreen(p: AutoProps & { here: string; part: Exclude<Part, "look" |
   const paused = tiles.filter((t) => t.rule.active === false).sort(by.az);
   const oneOffs = lines.filter((l) => !l.ruleId);
   const total = lines.reduce((t, l) => t + l.cents, 0);
+  // A year counts each repeat by how often it comes (every 2 weeks is 26 a year, not 24); one-offs count once.
+  const yearCents = lines.reduce((t, l) => {
+    const r = l.ruleId ? snapshot.rules.find((x) => x.id === l.ruleId) : undefined;
+    return t + (r && r.schedule.frequency !== "once" ? monthlyEquivalent(r) * 12 : l.cents);
+  }, 0);
   const share = [...lines].sort((x, y) => y.cents - x.cents);
   const top3 = share.slice(0, 3).reduce((t, l) => t + l.cents, 0);
   const color = PART_COLOR[part];
   const chip = (key: string, label: string) => ({ href: `${p.here}?part=${part}${key === "big" ? "" : `&sort=${key}`}`, label, on: sort === key });
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
-      <AutoHeader back={p.here} title={PART_NAME[part]} line={part === "moves" ? "Card payments and transfers. They move money you already counted, so they aren't added again." : <><Money cents={total} whole className="font-bold text-ink" /> a month · about <Money cents={total * 12} whole className="font-bold text-ink" /> a year · {lines.length} {lines.length === 1 ? "item" : "items"}</>} />
+      <AutoHeader back={p.here} title={PART_NAME[part]} line={part === "moves" ? "Card payments and transfers. They move money you already counted, so they aren't added again." : <><Money cents={total} whole className="font-bold text-ink" /> this month · about <Money cents={yearCents} whole className="font-bold text-ink" /> a year · {lines.length} {lines.length === 1 ? "item" : "items"}</>} />
       {share.length > 1 && (
         <div>
           <ShareBar items={share.map((l) => ({ key: l.key, label: l.label, cents: l.cents }))} color={color} />

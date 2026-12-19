@@ -821,6 +821,11 @@ struct AutoGroupScreen: View {
         let d = AutoData.make(input, today: today, month: today.startOfMonth, done: CloudSync.lookDone().union(localDone.split(separator: "|").map(String.init)))
         let lines = key == "in" ? d.month.income.lines : key == "moves" ? [] : d.auto.groups.first { $0.key.rawValue == key }?.items ?? []
         let total = lines.reduce(0) { $0 + $1.cents }
+        // A year counts each repeat by how often it comes (every 2 weeks is 26 a year); one-offs count once.
+        let yearCents = lines.reduce(0) { t, l in
+            if let id = l.ruleId, let r = d.rules.first(where: { $0.id == id }), r.schedule.frequency != .once, let m = Patterns.monthlyEquivalent(r) { return t + m * 12 }
+            return t + l.cents
+        }
         let byId = Dictionary(lines.compactMap { l in l.ruleId.map { ($0, l) } }, uniquingKeysWith: { a, _ in a })
         let rules = d.rules.filter { autoGroup($0) == key }
         let live = sorted(rules.filter { $0.active != false && (byId[$0.id] != nil || key == "moves") }, byId, d)
@@ -833,7 +838,7 @@ struct AutoGroupScreen: View {
                 if key == "moves" {
                     Text("Card payments and transfers. They move money you already counted, so they aren't added again.").font(.subheadline).foregroundStyle(.secondary)
                 } else {
-                    Text("\(Text(Format.dollars(total)).bold().foregroundStyle(.primary)) a month · about \(Text(Format.dollars(total * 12)).bold().foregroundStyle(.primary)) a year · \(lines.count) \(lines.count == 1 ? "item" : "items")")
+                    Text("\(Text(Format.dollars(total)).bold().foregroundStyle(.primary)) this month · about \(Text(Format.dollars(yearCents)).bold().foregroundStyle(.primary)) a year · \(lines.count) \(lines.count == 1 ? "item" : "items")")
                         .font(.subheadline).foregroundStyle(.secondary)
                 }
                 if share.count > 1 {
