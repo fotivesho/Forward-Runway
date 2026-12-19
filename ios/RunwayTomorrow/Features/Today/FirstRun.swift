@@ -2,8 +2,8 @@ import SwiftData
 import SwiftUI
 import RunwayKit
 
-/// First launch: a short welcome, then either three quick questions (what's in checking, your pay,
-/// your minimum balance), signing in to a website account, or looking around the sample first.
+/// First launch: a short welcome, then either four quick questions (what's in checking, your pay,
+/// your big bills, your minimum balance), signing in to a website account, or looking around the sample first.
 /// The website's Get started asks the same things, in the same words.
 struct FirstRun: View {
     @Environment(\.modelContext) private var context
@@ -13,13 +13,24 @@ struct FirstRun: View {
 
     static let doneKey = "rt.setupDone"
 
-    private enum Step: Int { case welcome, account, checking, pay, minimum }
+    private enum Step: Int { case welcome, account, checking, pay, bills, minimum }
     @State private var step: Step = .welcome
     @State private var checking: Decimal = 0
     @State private var pay: Decimal = 0
     @State private var frequency: Frequency = .biweekly
     @State private var nextPayday = Calendar.current.date(byAdding: .day, value: 7, to: .now) ?? .now
     @State private var minimum: Decimal = 500
+    /// Rent and the other big bills, entered here so the first limit already leaves room for them.
+    @State private var bills: [BillDraft] = [BillDraft(name: "Rent", category: "Housing", day: 1), BillDraft(name: "", day: 15), BillDraft(name: "", day: 20)]
+
+    struct BillDraft: Identifiable {
+        let id = UUID()
+        var name: String
+        var category: String? = nil
+        var amount = ""
+        var day: Int
+        var cents: Cents { Cents(((Double(amount.replacingOccurrences(of: ",", with: "")) ?? 0) * 100).rounded()) }
+    }
 
     var body: some View {
         NavigationStack {
@@ -87,6 +98,13 @@ struct FirstRun: View {
                     }
                 }
             }
+        case .bills:
+            VStack(spacing: 18) {
+                title("Your big bills", "Rent and anything else large that leaves checking each month. Add the rest later.")
+                VStack(spacing: 10) {
+                    ForEach($bills) { $b in billRow($b) }
+                }
+            }
         case .minimum:
             VStack(spacing: 18) {
                 title("Your minimum balance", "The least you want in checking. Your daily limit keeps you above it, even on the tightest day.")
@@ -102,13 +120,48 @@ struct FirstRun: View {
                             .buttonStyle(.plain)
                     }
                 }
-                Text("Next, add rent and other bills in Money › Bills, or connect your bank from Accounts.")
+                Text("Later, add smaller bills in Money › Bills, or connect your bank from Accounts.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
                     .padding(.top, 8)
             }
         }
+    }
+
+    private func billRow(_ b: Binding<BillDraft>) -> some View {
+        HStack(spacing: 10) {
+            TextField("Bill name", text: b.name)
+                .font(.body.weight(.semibold))
+                .textInputAutocapitalization(.words)
+            HStack(spacing: 1) {
+                Text("$").foregroundStyle(.secondary)
+                TextField("0", text: b.amount)
+                    .keyboardType(.decimalPad)
+                    .monospacedDigit()
+                    .frame(width: 70)
+            }
+            .font(.body.weight(.semibold))
+            Menu {
+                Picker("Day", selection: b.day) {
+                    ForEach(1...28, id: \.self) { d in Text("the \(Self.ordinal(d))").tag(d) }
+                }
+            } label: {
+                Text("on \(Self.ordinal(b.wrappedValue.day))")
+                    .font(.subheadline.weight(.semibold))
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
+                    .glassEffect(.regular.tint(Theme.brand.opacity(0.12)), in: .capsule)
+            }
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 12)
+        .background(Theme.surface.opacity(0.8), in: .rect(cornerRadius: 16, style: .continuous))
+    }
+
+    private static func ordinal(_ n: Int) -> String {
+        let s = (11...13).contains(n % 100) ? "th" : [1: "st", 2: "nd", 3: "rd"][n % 10] ?? "th"
+        return "\(n)\(s)"
     }
 
     private var welcome: some View {
@@ -170,7 +223,7 @@ struct FirstRun: View {
     private var progress: some View {
         let n = step.rawValue - Step.checking.rawValue
         return HStack(spacing: 6) {
-            ForEach(0..<3, id: \.self) { i in
+            ForEach(0..<4, id: \.self) { i in
                 Capsule()
                     .fill(i <= n ? AnyShapeStyle(Theme.brand) : AnyShapeStyle(Theme.hairline))
                     .frame(height: 4)
@@ -178,7 +231,7 @@ struct FirstRun: View {
         }
         .padding(.horizontal, 24)
         .padding(.top, 8)
-        .accessibilityLabel("Step \(n + 1) of 3")
+        .accessibilityLabel("Step \(n + 1) of 4")
     }
 
     // MARK: Buttons
@@ -200,7 +253,9 @@ struct FirstRun: View {
             case .checking:
                 wide("Next") { go(.pay) }
             case .pay:
-                wide("Next") { go(.minimum) }.disabled(pay <= 0)
+                wide("Next") { go(.bills) }.disabled(pay <= 0)
+            case .bills:
+                wide(bills.contains { $0.cents > 0 } ? "Next" : "Skip for now") { go(.minimum) }
             case .minimum:
                 wide("Start") { save() }
             }
@@ -233,7 +288,8 @@ struct FirstRun: View {
         let account = AccountRecord(id: UUID().uuidString, name: "Checking", kindRaw: AccountKind.checking.rawValue,
                                     balanceCents: checking.cents, balanceAsOfISO: today.iso, isSpendable: true, sortOrder: 0)
         context.insert(account)
-        let start = frequency == .semimonthly ? today : Day(nextPayday)
+        // Pay that landed today is already in the balance, so the first one counted is tomorrow or later.
+        let start = frequency == .semimonthly ? today.adding(days: 1) : Day(nextPayday)
         let rule = RuleRecord(id: UUID().uuidString, name: "Paycheck", kindRaw: RuleKind.income.rawValue, amountCents: pay.cents,
                               accountId: account.id, frequencyRaw: frequency.rawValue, startISO: start.iso)
         rule.weekendAdjustRaw = WeekendAdjust.before.rawValue
@@ -245,6 +301,14 @@ struct FirstRun: View {
         default: break
         }
         context.insert(rule)
+        for b in bills where b.cents > 0 {
+            let name = b.name.trimmingCharacters(in: .whitespaces)
+            let bill = RuleRecord(id: UUID().uuidString, name: name.isEmpty ? "Bill" : name, kindRaw: RuleKind.bill.rawValue, amountCents: b.cents,
+                                  accountId: account.id, frequencyRaw: Frequency.monthly.rawValue, startISO: today.adding(days: 1).iso)
+            bill.dayOfMonth = b.day
+            bill.category = b.category ?? (name.lowercased().contains("rent") || name.lowercased().contains("mortgage") ? "Housing" : nil)
+            context.insert(bill)
+        }
         if let settings = try? context.fetch(FetchDescriptor<SettingsRecord>()).first {
             settings.cashFloorCents = minimum.cents
         } else {
