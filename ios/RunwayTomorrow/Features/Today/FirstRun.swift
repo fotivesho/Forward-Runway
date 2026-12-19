@@ -141,9 +141,11 @@ struct FirstRun: View {
             Menu {
                 Picker("Day", selection: b.day) {
                     ForEach(1...28, id: \.self) { d in Text("the \(Self.ordinal(d))").tag(d) }
+                    // 31 lands on each month's last day (Feb 28, Apr 30), like the website.
+                    Text("the last day").tag(31)
                 }
             } label: {
-                Text("on \(Self.ordinal(b.wrappedValue.day))")
+                Text(b.wrappedValue.day == 31 ? "last day" : "on \(Self.ordinal(b.wrappedValue.day))")
                     .font(.subheadline.weight(.semibold))
                     .padding(.horizontal, 10)
                     .padding(.vertical, 6)
