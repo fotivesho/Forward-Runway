@@ -122,7 +122,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
   // On the Debit / Credit switch: a ✓ beside the one that fits, only when debit and card answer differently.
   const payDiffers = payChecks.length > 1 && payChecks.some((o) => o.c.verdict !== payChecks[0]!.c.verdict);
   const fitsMark = (id: string | null) =>
-    payDiffers && payChecks.find((o) => o.id === id)?.c.verdict === "yes" ? <span aria-label="fits" className={`ml-1 text-xs font-bold ${payWith === id ? "" : "text-brand"}`}>✓</span> : null;
+    payDiffers && payChecks.find((o) => o.id === id)?.c.verdict === "yes" ? <span className={`ml-1.5 rounded-full px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ${payWith === id ? "bg-white/20" : "bg-brand/15 text-brand"}`}>fits</span> : null;
   const smaller = check && check.verdict !== "yes" ? [check.action, ...check.alternatives].find((x) => x.kind === "cheaper")?.apply?.capCents ?? null : null;
   // Waiting for a card's statement to close puts the purchase on the next bill, a month later.
   // Only offered when the close is known (it's on the check) and within a week.
@@ -183,6 +183,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
   // The headline names the starred option, the same answer the afford sheet and landing give.
   const said = check ? explain(check, reserved) : { title: "", why: "" };
   const [open, setOpen] = useState<string | null>(null);
+  const [otherDay, setOtherDay] = useState(false);
 
   // The ripple: cash ahead with your usual everyday spending, with and without this purchase.
   const model = useMemo(() => spendModel(snapshot, today), [snapshot, today]);
@@ -277,7 +278,12 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
             {times.slice(0, 3).map((t) => (
               <button key={t.date} type="button" className={chip(date === t.date)} onClick={() => setDate(t.date)}>{t.label}</button>
             ))}
-            <input type="date" aria-label="Pick a date" className="input min-h-9 w-auto !border-transparent bg-surface-2/80 py-1 text-[13px]" min={today} value={date} onChange={(e) => setDate(e.target.value)} />
+            {/* Any other day behind one chip, as in the Can I afford it? pop-up. */}
+            {otherDay || !times.slice(0, 3).some((t) => t.date === date) ? (
+              <input type="date" aria-label="Pick a date" className="input min-h-9 w-auto rounded-full !border-transparent bg-surface-2/80 py-1 text-[13px]" min={today} value={date} onChange={(e) => setDate(e.target.value)} />
+            ) : (
+              <button type="button" className={chip(false)} onClick={() => setOtherDay(true)}>Other day ›</button>
+            )}
             {cards.length > 0 && (
               <span className="ml-auto flex rounded-full bg-surface-2/80 p-0.5" role="group" aria-label="Pay with">
                 <button type="button" aria-pressed={payWith === null} className={seg(payWith === null)} onClick={() => setPayWith(null)}>Debit{fitsMark(null)}</button>
