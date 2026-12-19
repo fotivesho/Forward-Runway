@@ -252,9 +252,14 @@ export function RuleForm({
               { value: "after", label: "Monday after" },
             ]}
           />
-          <div className="col-span-2">
-            <CheckboxField name="isEstimate" label="The amount varies (an estimate)" defaultChecked={base?.isEstimate} />
-          </div>
+          {/* A paycheck you already have uses "My pay varies" on its own screen instead. */}
+          {kind === "income" && rule ? (
+            base?.isEstimate ? <input type="hidden" name="isEstimate" value="on" /> : null
+          ) : (
+            <div className="col-span-2">
+              <CheckboxField name="isEstimate" label="The amount varies (an estimate)" defaultChecked={base?.isEstimate} />
+            </div>
+          )}
         </div>
       </details>
       <Submit className="w-full">{rule ? "Save changes" : "Add"}</Submit>

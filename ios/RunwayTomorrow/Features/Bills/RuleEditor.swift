@@ -150,8 +150,11 @@ struct RuleEditor: View {
                             Label(kind == .loanPayment ? "Loan" : "Saved into", systemImage: "arrow.right.circle.fill")
                         }
                     }
-                    Toggle(isOn: $varies) {
-                        Label("Amount varies", systemImage: "plusminus.circle.fill")
+                    // A paycheck you already have uses "My pay varies" below instead (same as the website).
+                    if !(isIncome && rule != nil) {
+                        Toggle(isOn: $varies) {
+                            Label("Amount varies", systemImage: "plusminus.circle.fill")
+                        }
                     }
                     if rule != nil {
                         Toggle(isOn: $paused) {
