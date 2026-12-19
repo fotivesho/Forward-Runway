@@ -72,7 +72,7 @@ export function OnboardingView({ snapshot, today, demo = false }: ViewProps) {
           {cards.length > 0 && <ul className="mb-3 text-sm text-muted">{cards.map((c) => <li key={c.id}>{c.name}</li>)}</ul>}
           <AccountForm accounts={snapshot.accounts} today={today} initialKind="credit_card" />
         </Step>
-        <Step n={6} title="Savings & wedding fund" done={snapshot.goals.length > 0} optional why="Add the savings account first (as type Savings), then the goal. Goal money is kept apart from spendable cash and protected.">
+        <Step n={6} title="Savings goals" done={snapshot.goals.length > 0} optional why="Add the savings account first (as type Savings), then the goal. Goal money is kept apart from spendable cash and protected.">
           <AccountForm accounts={snapshot.accounts} today={today} initialKind="savings" />
           <div className="mt-4 border-t border-line pt-4"><GoalForm accounts={snapshot.accounts} /></div>
         </Step>

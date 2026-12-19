@@ -61,6 +61,8 @@ struct RootView: View {
     @AppStorage("rt.tab") private var tab = "today"
     @AppStorage("rt.moneyPart") private var moneyPart = "budget"
     @State private var asking = false
+    @AppStorage(FirstRun.doneKey) private var setupDone = false
+    @State private var settingUp = false
 
     var body: some View {
         TabView(selection: $tab) {
@@ -93,6 +95,7 @@ struct RootView: View {
             .accessibilityLabel("Ask about your money")
             .accessibilityHint("From \(AskSheet.screen(tab: tab, part: moneyPart))")
         }
+        .fullScreenCover(isPresented: $settingUp) { FirstRun() }
         .sheet(isPresented: $asking) {
             AskSheet(screen: AskSheet.screen(tab: tab, part: moneyPart))
                 .presentationDetents([.medium, .large])
@@ -105,6 +108,11 @@ struct RootView: View {
             SampleSeeder.seedLimitLogs(context)
             SampleSeeder.seedPlans(context)
             seeded = true
+            // First launch only: anyone already signed in or with their own accounts skips setup.
+            if !setupDone {
+                let own = ((try? context.fetch(FetchDescriptor<AccountRecord>())) ?? []).contains { !SampleSeeder.isSample($0.id) }
+                if own || CloudSync.shared.signedIn { setupDone = true } else { settingUp = true }
+            }
             await CloudSync.shared.sync(context)
         }
         // Signed in: back in the app, catch up with the website.
