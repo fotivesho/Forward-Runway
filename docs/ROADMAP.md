@@ -4,29 +4,25 @@ Last updated: Nov 30, 2026. The single place for "where are we and what's next".
 
 ## Where things stand
 
-**Built and live (web, runwaytomorrow.com):** Today (daily limit, streak, Noticed, Coming up),
-Money (Budget with months to step through, Activity, Insights), Plan (Days, Calendar, What if), Accounts (cards' bills, goals),
-Plaid bank sync, calendar sync, notes, own estimates, weekday views. Checks: unit tests,
-`npm run test:features` (feature contract), `npm run test:e2e` (smoke).
+Last updated: Dec 19, 2026.
 
-**Gaps before other people use it:**
-1. **New-user path.** Walk it as a brand-new user (one bank, no history): empty states, half-filled
-   insights, first day's limit. Biggest gap for launch.
-2. **Notifications** need the Vercel keys (VAPID, CRON_SECRET).
-3. **Plaid webhook** so new transactions show up within minutes (plus a free sync when the app opens).
-   No extra Plaid cost; "Transactions Refresh" (on-demand) is a paid add-on, skip it.
-4. **Real testers:** 5–10 friends.
+**Built and live:** the website (runwaytomorrow.com) and a native iPhone app (SwiftUI, same math as the
+website, checked by shared test fixtures, synced through your account). Today (daily number, game plan, streak),
+Money (Budget, Autopilot, Activity, Insights), Plan, Accounts, real bank sync (Plaid production), smart help.
 
-## Next steps, in order
+## Launch plan, in order
 
-0. Design pass (in progress): five rules (one hero per screen; colour only for meaning; one row shape; a few words per row; one number style). Done: Budget and its four tap-in screens, Activity, Insights, Plan, Accounts. Motion, Today and the pop-up and forms sweep done.
-1. ~~Plaid webhook + sync on open.~~ Done.
-2. ~~New-user walkthrough and fixes.~~ First pass done (empty account and 10-day bank history). Budget: suggest a savings amount from actual spending (not built yet).
-3. Wednesday setup on the MacBook (below).
-4. Speed pass (some screens recompute the whole forecast on every load).
-5. iOS wrapper (Capacitor) → TestFlight with friends.
-6. Polish from their feedback (motion, haptics, accessibility: contrast, VoiceOver, large text).
-7. App Review → launch.
+1. **Connect a bank inside the app** — built; banks that sign in on their own site need the Apple Developer
+   account (see `docs/PLAID.md`, "Connecting from the iPhone app").
+2. **First-time setup in the app:** three swipe screens (`docs/APP-STORE.md`), sign up, connect a bank, first number.
+3. **Face ID lock** (optional, on by default after setup asks).
+4. **Notifications in the app:** morning number, evening check-in, Sunday recap.
+5. **TestFlight** with 5–10 friends; fix what they hit.
+6. **Subscriptions:** one plan, first month free (pricing below), Apple in-app purchase, restore, trial reminder.
+7. **App Store listing:** screenshots, description, privacy label, support page → App Review.
+8. **Marketing campaign:** landing page story, launch posts, early-user deal.
+
+Needs you: the Apple Developer account ($99/yr) before steps 1 (big banks), 4, 5, 6 and 7.
 
 ## Wednesday on the MacBook (about an hour)
 

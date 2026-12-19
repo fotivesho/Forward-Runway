@@ -74,6 +74,22 @@ the next time the app opens. Optional: Plaid → Developers → Webhooks shows t
 The address is `https://runwaytomorrow.com/api/plaid/webhook` (set `PLAID_WEBHOOK_URL` in Vercel only if
 the site moves to another address).
 
+### Connecting from the iPhone app
+
+The app's **Connect a bank** (Accounts) asks the website for Plaid's token (`/api/mobile/bank`), opens
+Plaid's own screens, and the website saves the connection; the phone never sees bank keys.
+
+Banks that sign in on their own site (Chase, Bank of America, TD…) must hand you back to the app through a
+universal link. That needs the paid Apple Developer account, then:
+
+1. Vercel: `APPLE_APP_ID` = `YOURTEAMID.com.runwaytomorrow.app` (the team id is on developer.apple.com → Membership;
+   it isn't secret) and `PLAID_IOS_REDIRECT_URI` = `https://runwaytomorrow.com/plaid`. Redeploy.
+2. Plaid → Developers → API → Allowed redirect URIs: add `https://runwaytomorrow.com/plaid`.
+3. The app gets the Associated Domains capability `applinks:runwaytomorrow.com` (Claude adds it to `ios/project.yml`
+   once the team is set; a free personal team can't sign it).
+
+Until then, banks that sign in inside Plaid's window work in the app; the others connect on the website.
+
 ### Moving from Sandbox to your real bank
 
 1. On Accounts, use **Remove bank and its accounts** on the test bank so its fake accounts leave your forecast.

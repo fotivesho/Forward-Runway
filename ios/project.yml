@@ -24,6 +24,10 @@ settings:
 packages:
   RunwayKit:
     path: RunwayKit
+  # Plaid Link: connecting a bank inside the app (the same Plaid account as the website).
+  LinkKit:
+    url: https://github.com/plaid/plaid-link-ios-spm
+    from: 6.5.10
 
 targets:
   RunwayTomorrow:
@@ -33,6 +37,7 @@ targets:
       - path: RunwayTomorrow
     dependencies:
       - package: RunwayKit
+      - package: LinkKit
     settings:
       base:
         PRODUCT_NAME: RunwayTomorrow

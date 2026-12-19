@@ -277,6 +277,19 @@ final class CloudSync {
         }
     }
 
+    /// One step of connecting a bank, through the website (which keeps the bank's keys; the phone never sees them).
+    func bank(_ body: [String: String]) async -> BankReply {
+        guard signedIn else { return BankReply(ok: false, message: "Sign in first.") }
+        do {
+            let (_, session) = try await live()
+            return try await CloudAPI.bank(site: site, session, body: body)
+        } catch CloudError.signedOut {
+            return BankReply(ok: false, message: "Sign in again, then try once more.")
+        } catch {
+            return BankReply(ok: false, message: "Couldn't reach the website. Try again in a moment.")
+        }
+    }
+
     /// Insights' smart read, when you're signed in and smart help is on; nil otherwise or offline.
     func smartRead(make: Bool) async -> SmartRead.Answer? {
         guard signedIn, let pair = try? await live() else { return nil }

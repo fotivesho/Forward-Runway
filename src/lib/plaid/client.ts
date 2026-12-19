@@ -23,7 +23,7 @@ function plaidHttp(env: "sandbox" | "production", clientId: string, secret: stri
     return json as T;
   }
   return {
-    async createLinkToken(userId, accessToken) {
+    async createLinkToken(userId, accessToken, redirectUri) {
       const r = await call<{ link_token: string }>("/link/token/create", {
         client_name: APP_NAME.slice(0, 30),
         user: { client_user_id: userId },
@@ -32,7 +32,7 @@ function plaidHttp(env: "sandbox" | "production", clientId: string, secret: stri
           : { products: ["transactions"], optional_products: ["liabilities"], transactions: { days_requested: 730 } }),
         country_codes: ["US"],
         language: "en",
-        ...(plaidEnv("PLAID_REDIRECT_URI") ? { redirect_uri: plaidEnv("PLAID_REDIRECT_URI") } : {}),
+        ...((redirectUri ?? plaidEnv("PLAID_REDIRECT_URI")) ? { redirect_uri: redirectUri ?? plaidEnv("PLAID_REDIRECT_URI") } : {}),
         ...(webhookUrl() ? { webhook: webhookUrl() } : {}),
       });
       return r.link_token;

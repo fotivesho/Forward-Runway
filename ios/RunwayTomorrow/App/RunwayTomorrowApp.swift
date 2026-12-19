@@ -45,6 +45,8 @@ struct RunwayTomorrowApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()
+                // A bank that signs in on its own site hands you back to the app here.
+                .onOpenURL { BankLink.shared.resume($0) }
         }
         .modelContainer(container)
     }

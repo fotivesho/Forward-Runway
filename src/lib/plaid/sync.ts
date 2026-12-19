@@ -47,11 +47,11 @@ export function bankErrorMessage(e: unknown): { status: "needs_reauth" | "error"
   return { status: "error", message: "Couldn't reach your bank just now. Try again in a little while." };
 }
 
-export async function linkToken(userId: string, connectionId?: string): Promise<string> {
-  if (!connectionId) return api().createLinkToken(userId);
+export async function linkToken(userId: string, connectionId?: string, redirectUri?: string): Promise<string> {
+  if (!connectionId) return api().createLinkToken(userId, undefined, redirectUri);
   const { data } = await admin().from("bank_secrets").select("access_token_enc").eq("connection_id", connectionId).eq("user_id", userId).maybeSingle();
   if (!data) throw new Error("That bank connection no longer exists.");
-  return api().createLinkToken(userId, decryptToken(String(data.access_token_enc), key()));
+  return api().createLinkToken(userId, decryptToken(String(data.access_token_enc), key()), redirectUri);
 }
 
 /** After Plaid Link: keep the (encrypted) token, record the connection, and pull everything in. */

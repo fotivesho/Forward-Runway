@@ -10,6 +10,7 @@ struct CloudCard: View {
     @State private var confirmingSignOut = false
     @State private var comparing = false
     @State private var voicing = false
+    @State private var bank = BankLink.shared
 
     var body: some View {
         Group {
@@ -55,6 +56,45 @@ struct CloudCard: View {
     }
 
     private var signedIn: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            account
+            connect
+        }
+        .padding(14)
+        .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+        .animation(.snappy, value: cloud.status)
+        .animation(.snappy, value: bank.working)
+    }
+
+    /// Connect a bank (Plaid, read-only): balances, card bills and transactions come in on their own.
+    private var connect: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Button {
+                Task { await bank.connect(context) }
+            } label: {
+                HStack(spacing: 8) {
+                    if bank.working { ProgressView().tint(Theme.onBrand) } else { Image(systemName: "building.columns.fill") }
+                    Text(bank.working ? "Connecting…" : "Connect a bank")
+                }
+                .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.brand)
+            .disabled(bank.working)
+            if let m = bank.message {
+                Text(m)
+                    .font(.footnote)
+                    .foregroundStyle(bank.failed ? Theme.warn : .secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .transition(.opacity)
+            } else {
+                Text("Read-only through Plaid. We never move money.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    private var account: some View {
         HStack(spacing: 12) {
             IconBadge(symbol: symbol, tint: tint, size: 40)
                 .symbolEffect(.pulse, isActive: cloud.status == .syncing)
@@ -88,9 +128,6 @@ struct CloudCard: View {
             .buttonBorderShape(.circle)
             .accessibilityLabel("Account options")
         }
-        .padding(14)
-        .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
-        .animation(.snappy, value: cloud.status)
     }
 
     private var isProblem: Bool { if case .problem = cloud.status { return true }; return false }

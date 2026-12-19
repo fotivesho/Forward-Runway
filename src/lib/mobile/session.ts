@@ -6,7 +6,7 @@ import { loadSnapshot } from "@/lib/data/load";
 import { todayInZone, type ISODate } from "@/lib/dates";
 import type { Snapshot } from "@/lib/data/snapshot";
 
-export type MobileSession = { db: AppSupabaseClient; snapshot: Snapshot; today: ISODate };
+export type MobileSession = { db: AppSupabaseClient; snapshot: Snapshot; today: ISODate; userId: string };
 
 /**
  * The iPhone app's session: its own bearer token, so every query runs under row-level security as
@@ -26,5 +26,5 @@ export async function mobileSession(req: Request): Promise<MobileSession | NextR
   if (error || !data.user) return NextResponse.json({ error: "Sign in again." }, { status: 401 });
   const db = client as unknown as AppSupabaseClient;
   const snapshot = await loadSnapshot(db);
-  return { db, snapshot, today: todayInZone(snapshot.profile.timezone || "America/New_York") };
+  return { db, snapshot, today: todayInZone(snapshot.profile.timezone || "America/New_York"), userId: data.user.id };
 }

@@ -13,6 +13,13 @@ nonisolated struct CloudConfig: Codable, Sendable, Equatable {
     var schema: String
 }
 
+/// The website's answer about a bank connection: Plaid Link's token to start with, or how it went.
+nonisolated struct BankReply: Decodable, Sendable {
+    let ok: Bool
+    var message: String? = nil
+    var token: String? = nil
+}
+
 nonisolated struct CloudSession: Codable, Sendable, Equatable {
     var accessToken: String
     var refreshToken: String
@@ -218,6 +225,20 @@ nonisolated enum CloudAPI {
         req.setValue("Bearer \(s.accessToken)", forHTTPHeaderField: "Authorization")
         req.timeoutInterval = 30
         return req
+    }
+
+    /// Connecting a bank (/api/mobile/bank): start Plaid Link, finish it, or ask the bank for what's new.
+    static func bank(site: String, _ s: CloudSession, body: [String: String]) async throws -> BankReply {
+        var req = try mobile(site, s, "bank")
+        req.httpMethod = "POST"
+        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        req.timeoutInterval = 90
+        req.httpBody = try JSONSerialization.data(withJSONObject: body)
+        let (data, response) = try await fetch(req)
+        let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+        if status == 401 { throw CloudError.signedOut }
+        if let reply = try? JSONDecoder().decode(BankReply.self, from: data) { return reply }
+        throw CloudError.server("The website couldn't connect the bank (error \(status)).")
     }
 
     /// Ask about your money through the website (/api/mobile/ask): the same facts and limits as the site.

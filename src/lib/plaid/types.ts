@@ -52,7 +52,8 @@ export interface SyncPage {
 /** What the rest of the app needs from Plaid, so a fake bank can stand in for tests and demos. */
 export interface BankApi {
   /** With an access token, opens Link in update mode, for a bank that needs you to sign in again. */
-  createLinkToken(userId: string, accessToken?: string): Promise<string>;
+  /** redirectUri: where a bank that signs in on its own site sends you back (the app passes its own). */
+  createLinkToken(userId: string, accessToken?: string, redirectUri?: string): Promise<string>;
   exchangePublicToken(publicToken: string): Promise<{ accessToken: string; itemId: string }>;
   getAccounts(accessToken: string): Promise<{ accounts: PlaidAccount[]; institutionName: string | null }>;
   getLiabilities(accessToken: string): Promise<PlaidCreditLiability[]>;
