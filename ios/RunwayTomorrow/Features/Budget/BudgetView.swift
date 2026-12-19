@@ -902,7 +902,10 @@ struct HistoryCard: View {
     private var chart: some View {
         let height: CGFloat = 120
         let max = CGFloat(history.maxCents)
-        return ZStack(alignment: .bottom) {
+        let anyCurrent = history.bars.contains { $0.current }
+        let anyHot = avg > 0 && history.bars.contains { Double($0.cents) > Double(avg) * 1.1 }
+        return VStack(alignment: .leading, spacing: 6) {
+        ZStack(alignment: .bottom) {
             if avg > 0 {
                 let y = height * CGFloat(avg) / max
                 HStack(spacing: 6) {
@@ -941,7 +944,21 @@ struct HistoryCard: View {
             }
         }
         .frame(height: height + 22)
+            if anyCurrent || anyHot {
+                HStack(spacing: 12) {
+                    if anyCurrent { key(Theme.brand.opacity(0.6), "Lighter: this month so far") }
+                    if anyHot { key(Theme.warn, "Over \(usualCents != nil ? "usual" : "avg")") }
+                }
+            }
+        }
         .sensoryFeedback(.selection, trigger: picked)
+    }
+
+    private func key(_ color: Color, _ text: String) -> some View {
+        HStack(spacing: 4) {
+            Circle().fill(color).frame(width: 8, height: 8)
+            Text(text).font(.caption2).foregroundStyle(.secondary)
+        }
     }
 }
 
