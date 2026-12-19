@@ -62,7 +62,7 @@ export function NoticedView({ items, base, smart = false }: { items: Noticed[]; 
             <Glyph name={lead!.icon} size="md" />
             <div className="min-w-0 flex-1">
               <p className="font-serif text-xl font-bold leading-snug text-ink">{lead!.title}</p>
-              <p className={`mt-1 font-num text-5xl leading-none tracking-tight ${STAT[lead!.tone]}`}>{lead!.stat}</p>
+              <p className={`mt-1 font-num whitespace-nowrap text-4xl leading-none tracking-tight ${STAT[lead!.tone]}`}>{lead!.stat}</p>
             </div>
           </div>
           <p className="mt-3 text-sm leading-relaxed text-muted">{lead!.detail}</p>

@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { formatShort } from "@/lib/dates";
 import { GROUPS, type CategoryItem, type SpendingReport } from "@/lib/view/budget";
 import { categoryHistory, categoryRows, periodFrac, vsAverage } from "@/lib/view/category-history";
+import { isBillLike } from "@/lib/view/insights";
 
 const TONE = { warn: "text-warn", brand: "text-brand", muted: "text-muted" } as const;
 import type { CategoryGroup } from "@/lib/data/snapshot";
@@ -53,6 +54,7 @@ export function ReportsView({
   const [focus, setFocus] = useState<"all" | CategoryGroup>("all");
   const [cat, setCat] = useState<string | null>(null);
   const [quietOpen, setQuietOpen] = useState(false);
+  const [billsOpen, setBillsOpen] = useState(false);
   const [pick, setPick] = useState<string | null>(null); // a period's start date
   const source = by === "month" ? byMonth : byPeriod;
   const data = source.slice(-range);
@@ -155,7 +157,7 @@ export function ReportsView({
           <span className="text-xs text-muted">{picked ? `${periodName(picked)} vs avg` : frac < 0.2 ? "Early in the month: your averages" : frac < 1 ? "So far vs your usual pace" : "vs avg"}</span>
         </div>
         <ul className="mt-2 divide-y divide-line">
-          {(quietOpen ? rows : rows.filter((r) => r.now > 0 || rows.every((x) => x.now <= 0))).map((r) => {
+          {(quietOpen ? rows : rows.filter((r) => r.now > 0 || rows.every((x) => x.now <= 0))).filter((r) => billsOpen || !isBillLike(r.c) || rows.every((x) => isBillLike(x.c))).map((r) => {
             return (
               <li key={r.c}>
                 <button type="button" onClick={() => setCat(r.c)} aria-haspopup="dialog" className="flex w-full items-center gap-3 rounded-lg px-1 py-2 text-left transition hover:bg-surface-2/60">
@@ -165,7 +167,7 @@ export function ReportsView({
                     {u(r.c) ? (
                       <span className="block text-[13px] text-faint">usually <Money cents={u(r.c)!.usualCents} whole /> a month</span>
                     ) : (
-                      <span className="block text-[13px] text-faint">avg <Money cents={r.avg} whole /> a {by === "month" ? "month" : "pay period"}</span>
+                      <span className="block text-[13px] text-faint">{r.avg > 0 ? <>avg <Money cents={r.avg} whole /> a {by === "month" ? "month" : "pay period"}</> : <>New this {by === "month" ? "month" : "pay period"}</>}</span>
                     )}
                   </span>
                   <span className="text-right text-sm tabular">
@@ -178,6 +180,12 @@ export function ReportsView({
             );
           })}
         </ul>
+        {/* Bills and fixed costs live in Bills: folded here so the list is your everyday spending, like the card above. */}
+        {!billsOpen && rows.some((r) => isBillLike(r.c)) && rows.some((r) => !isBillLike(r.c)) && (
+          <button type="button" onClick={() => setBillsOpen(true)} className="mt-2 w-full rounded-xl px-1 py-2 text-left text-sm font-semibold text-muted transition hover:text-ink">
+            Bills & fixed: {rows.filter((r) => isBillLike(r.c)).map((r) => r.c).join(", ")} ›
+          </button>
+        )}
         {!quietOpen && rows.some((r) => r.now <= 0) && rows.some((r) => r.now > 0) && (
           <button type="button" onClick={() => setQuietOpen(true)} className="mt-2 w-full rounded-xl px-1 py-2 text-left text-sm font-semibold text-muted transition hover:text-ink">
             {rows.filter((r) => r.now <= 0).length} more with nothing yet {picked ? "" : "this month"} ›

@@ -639,6 +639,7 @@ private struct CategoriesCard: View {
     }
 
     @State private var showQuiet = false
+    @State private var showBills = false
     @State private var opened: Opened?
 
     var body: some View {
@@ -646,7 +647,10 @@ private struct CategoriesCard: View {
             let frac = CategoryHistory.frac(last, today: today)
             let rows = CategoryHistory.rows(report, target: last)
             let quiet = rows.filter { $0.now <= 0 }
-            let shown = showQuiet || quiet.count == rows.count ? rows : rows.filter { $0.now > 0 }
+            let bills = rows.filter { Insights.isBillLike($0.c) }
+            // Bills and fixed costs live in Bills: folded here so the list is your everyday spending, like the card above.
+            let foldBills = !showBills && !bills.isEmpty && bills.count < rows.count
+            let shown = (showQuiet || quiet.count == rows.count ? rows : rows.filter { $0.now > 0 }).filter { !foldBills || !Insights.isBillLike($0.c) }
             if !rows.isEmpty {
                 VStack(alignment: .leading, spacing: 10) {
                     HStack(alignment: .firstTextBaseline) {
@@ -661,6 +665,22 @@ private struct CategoriesCard: View {
                             if i > 0 { Divider().padding(.leading, 66) }
                             Button { opened = Opened(c: r.c) } label: { row(r, frac: frac) }
                                 .buttonStyle(.plain)
+                        }
+                        if foldBills {
+                            Divider()
+                            Button { withAnimation(.smooth) { showBills = true } } label: {
+                                HStack {
+                                    Text("Bills & fixed: \(bills.map(\.c).joined(separator: ", "))")
+                                        .multilineTextAlignment(.leading)
+                                    Spacer()
+                                    Image(systemName: "chevron.down")
+                                }
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(.secondary)
+                                .padding(16)
+                                .contentShape(.rect)
+                            }
+                            .buttonStyle(.plain)
                         }
                         if !showQuiet && !quiet.isEmpty && quiet.count < rows.count {
                             Divider()
@@ -702,7 +722,7 @@ private struct CategoriesCard: View {
             Glyph(style: CategoryStyle.of(r.c) ?? CategoryStyle.other, size: 38)
             VStack(alignment: .leading, spacing: 2) {
                 Text(r.c).font(.body.weight(.semibold)).lineLimit(1)
-                Text(u.map { "usually \(Format.dollars($0.usualCents)) a month" } ?? "avg \(Format.dollars(r.avg)) a month").font(.caption).foregroundStyle(.secondary)
+                Text(u.map { "usually \(Format.dollars($0.usualCents)) a month" } ?? (r.avg > 0 ? "avg \(Format.dollars(r.avg)) a month" : "New this month")).font(.caption).foregroundStyle(.secondary)
             }
             Spacer(minLength: 8)
             VStack(alignment: .trailing, spacing: 2) {
