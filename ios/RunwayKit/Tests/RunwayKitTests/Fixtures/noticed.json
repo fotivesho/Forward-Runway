@@ -129,7 +129,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {
@@ -4038,9 +4038,9 @@
     "icon": "Subscriptions",
     "tone": "info",
     "title": "3 subscriptions",
-    "stat": "$828/yr",
-    "detail": "Your subscriptions add up to $69 a month. If there's one you don't use, cancelling it adds that money straight back to what you can spend.",
-    "impactCents": 1150,
+    "stat": "$840/yr",
+    "detail": "Your subscriptions add up to $70 a month. If there's one you don't use, cancelling it adds that money straight back to what you can spend.",
+    "impactCents": 1167,
     "actions": [
      {
       "label": "See your bills",
@@ -4193,7 +4193,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {
@@ -8167,9 +8167,9 @@
     "icon": "Subscriptions",
     "tone": "info",
     "title": "3 subscriptions",
-    "stat": "$828/yr",
-    "detail": "Your subscriptions add up to $69 a month. If there's one you don't use, cancelling it adds that money straight back to what you can spend.",
-    "impactCents": 1150,
+    "stat": "$840/yr",
+    "detail": "Your subscriptions add up to $70 a month. If there's one you don't use, cancelling it adds that money straight back to what you can spend.",
+    "impactCents": 1167,
     "actions": [
      {
       "label": "See your bills",
@@ -8310,7 +8310,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {
@@ -12150,9 +12150,9 @@
     "icon": "Subscriptions",
     "tone": "info",
     "title": "3 subscriptions",
-    "stat": "$828/yr",
-    "detail": "Your subscriptions add up to $69 a month. If there's one you don't use, cancelling it adds that money straight back to what you can spend.",
-    "impactCents": 1150,
+    "stat": "$840/yr",
+    "detail": "Your subscriptions add up to $70 a month. If there's one you don't use, cancelling it adds that money straight back to what you can spend.",
+    "impactCents": 1167,
     "actions": [
      {
       "label": "See your bills",
@@ -12334,7 +12334,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {
@@ -16174,9 +16174,9 @@
     "icon": "Subscriptions",
     "tone": "info",
     "title": "3 subscriptions",
-    "stat": "$828/yr",
-    "detail": "Your subscriptions add up to $69 a month. If there's one you don't use, cancelling it adds that money straight back to what you can spend.",
-    "impactCents": 1150,
+    "stat": "$840/yr",
+    "detail": "Your subscriptions add up to $70 a month. If there's one you don't use, cancelling it adds that money straight back to what you can spend.",
+    "impactCents": 1167,
     "actions": [
      {
       "label": "See your bills",
@@ -16358,7 +16358,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {
@@ -20237,9 +20237,9 @@
     "icon": "Subscriptions",
     "tone": "info",
     "title": "3 subscriptions",
-    "stat": "$828/yr",
-    "detail": "Your subscriptions add up to $69 a month. If there's one you don't use, cancelling it adds that money straight back to what you can spend.",
-    "impactCents": 1150,
+    "stat": "$840/yr",
+    "detail": "Your subscriptions add up to $70 a month. If there's one you don't use, cancelling it adds that money straight back to what you can spend.",
+    "impactCents": 1167,
     "actions": [
      {
       "label": "See your bills",
@@ -20392,7 +20392,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {
@@ -24297,9 +24297,9 @@
     "icon": "Subscriptions",
     "tone": "info",
     "title": "3 subscriptions",
-    "stat": "$828/yr",
-    "detail": "Your subscriptions add up to $69 a month. If there's one you don't use, cancelling it adds that money straight back to what you can spend.",
-    "impactCents": 1150,
+    "stat": "$840/yr",
+    "detail": "Your subscriptions add up to $70 a month. If there's one you don't use, cancelling it adds that money straight back to what you can spend.",
+    "impactCents": 1167,
     "actions": [
      {
       "label": "See your bills",
@@ -24452,7 +24452,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {
@@ -28349,9 +28349,9 @@
     "icon": "Subscriptions",
     "tone": "info",
     "title": "3 subscriptions",
-    "stat": "$828/yr",
-    "detail": "Your subscriptions add up to $69 a month. If there's one you don't use, cancelling it adds that money straight back to what you can spend.",
-    "impactCents": 1150,
+    "stat": "$840/yr",
+    "detail": "Your subscriptions add up to $70 a month. If there's one you don't use, cancelling it adds that money straight back to what you can spend.",
+    "impactCents": 1167,
     "actions": [
      {
       "label": "See your bills",
@@ -28504,7 +28504,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {
@@ -32330,9 +32330,9 @@
     "icon": "Subscriptions",
     "tone": "info",
     "title": "3 subscriptions",
-    "stat": "$828/yr",
-    "detail": "Your subscriptions add up to $69 a month. If there's one you don't use, cancelling it adds that money straight back to what you can spend.",
-    "impactCents": 1150,
+    "stat": "$840/yr",
+    "detail": "Your subscriptions add up to $70 a month. If there's one you don't use, cancelling it adds that money straight back to what you can spend.",
+    "impactCents": 1167,
     "actions": [
      {
       "label": "See your bills",
@@ -32514,7 +32514,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {
@@ -36444,9 +36444,9 @@
     "icon": "Subscriptions",
     "tone": "info",
     "title": "4 subscriptions",
-    "stat": "$948/yr",
-    "detail": "Your subscriptions add up to $79 a month. If there's one you don't use, cancelling it adds that money straight back to what you can spend.",
-    "impactCents": 1317,
+    "stat": "$960/yr",
+    "detail": "Your subscriptions add up to $80 a month. If there's one you don't use, cancelling it adds that money straight back to what you can spend.",
+    "impactCents": 1333,
     "actions": [
      {
       "label": "See your bills",
@@ -36657,7 +36657,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {
@@ -40587,9 +40587,9 @@
     "icon": "Subscriptions",
     "tone": "info",
     "title": "4 subscriptions",
-    "stat": "$948/yr",
-    "detail": "Your subscriptions add up to $79 a month. If there's one you don't use, cancelling it adds that money straight back to what you can spend.",
-    "impactCents": 1317,
+    "stat": "$960/yr",
+    "detail": "Your subscriptions add up to $80 a month. If there's one you don't use, cancelling it adds that money straight back to what you can spend.",
+    "impactCents": 1333,
     "actions": [
      {
       "label": "See your bills",
@@ -40800,7 +40800,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {
@@ -44718,9 +44718,9 @@
     "icon": "Subscriptions",
     "tone": "info",
     "title": "4 subscriptions",
-    "stat": "$948/yr",
-    "detail": "Your subscriptions add up to $79 a month. If there's one you don't use, cancelling it adds that money straight back to what you can spend.",
-    "impactCents": 1317,
+    "stat": "$960/yr",
+    "detail": "Your subscriptions add up to $80 a month. If there's one you don't use, cancelling it adds that money straight back to what you can spend.",
+    "impactCents": 1333,
     "actions": [
      {
       "label": "See your bills",
@@ -44931,7 +44931,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {
@@ -49642,9 +49642,9 @@
     "icon": "Subscriptions",
     "tone": "info",
     "title": "3 subscriptions",
-    "stat": "$828/yr",
-    "detail": "Your subscriptions add up to $69 a month. If there's one you don't use, cancelling it adds that money straight back to what you can spend.",
-    "impactCents": 1150,
+    "stat": "$840/yr",
+    "detail": "Your subscriptions add up to $70 a month. If there's one you don't use, cancelling it adds that money straight back to what you can spend.",
+    "impactCents": 1167,
     "actions": [
      {
       "label": "See your bills",
@@ -49826,7 +49826,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {
@@ -54509,7 +54509,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {
@@ -58414,9 +58414,9 @@
     "icon": "Subscriptions",
     "tone": "info",
     "title": "3 subscriptions",
-    "stat": "$828/yr",
-    "detail": "Your subscriptions add up to $69 a month. If there's one you don't use, cancelling it adds that money straight back to what you can spend.",
-    "impactCents": 1150,
+    "stat": "$840/yr",
+    "detail": "Your subscriptions add up to $70 a month. If there's one you don't use, cancelling it adds that money straight back to what you can spend.",
+    "impactCents": 1167,
     "actions": [
      {
       "label": "See your bills",

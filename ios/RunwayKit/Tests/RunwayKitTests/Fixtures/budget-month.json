@@ -132,7 +132,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {
@@ -3791,7 +3791,7 @@
     ]
    },
    "bills": {
-    "cents": 192398,
+    "cents": 192498,
     "done": 169000,
     "lines": [
      {
@@ -3829,7 +3829,7 @@
       "ruleId": "00000000-0000-4000-a000-000000000016",
       "label": "Music app",
       "category": "Subscriptions",
-      "cents": 1099,
+      "cents": 1199,
       "doneCents": 0,
       "date": "2026-12-26",
       "done": false
@@ -3962,9 +3962,9 @@
      }
     ]
    },
-   "plannedCents": 478898,
+   "plannedCents": 478998,
    "goneCents": 179370,
-   "freeCents": 21102
+   "freeCents": 21002
   }
  },
  {
@@ -4103,7 +4103,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {
@@ -7762,7 +7762,7 @@
     ]
    },
    "bills": {
-    "cents": 192398,
+    "cents": 192498,
     "done": 169000,
     "lines": [
      {
@@ -7800,7 +7800,7 @@
       "ruleId": "00000000-0000-4000-a000-000000000016",
       "label": "Music app",
       "category": "Subscriptions",
-      "cents": 1099,
+      "cents": 1199,
       "doneCents": 0,
       "date": "2026-12-26",
       "done": false
@@ -7939,9 +7939,9 @@
      }
     ]
    },
-   "plannedCents": 456898,
+   "plannedCents": 456998,
    "goneCents": 179370,
-   "freeCents": 43102
+   "freeCents": 43002
   }
  },
  {
@@ -8077,7 +8077,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {
@@ -12012,7 +12012,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {
@@ -15671,7 +15671,7 @@
     ]
    },
    "bills": {
-    "cents": 192398,
+    "cents": 192498,
     "done": 0,
     "lines": [
      {
@@ -15729,7 +15729,7 @@
       "ruleId": "00000000-0000-4000-a000-000000000016",
       "label": "Music app",
       "category": "Subscriptions",
-      "cents": 1099,
+      "cents": 1199,
       "doneCents": 0,
       "date": "2027-01-26",
       "done": false
@@ -15842,9 +15842,9 @@
      }
     ]
    },
-   "plannedCents": 463898,
+   "plannedCents": 463998,
    "goneCents": 0,
-   "freeCents": 36102
+   "freeCents": 36002
   }
  },
  {
@@ -15980,7 +15980,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {
@@ -19948,7 +19948,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {
@@ -23898,7 +23898,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {
@@ -27564,7 +27564,7 @@
     ]
    },
    "bills": {
-    "cents": 192398,
+    "cents": 192498,
     "done": 169000,
     "lines": [
      {
@@ -27602,7 +27602,7 @@
       "ruleId": "00000000-0000-4000-a000-000000000016",
       "label": "Music app",
       "category": "Subscriptions",
-      "cents": 1099,
+      "cents": 1199,
       "doneCents": 0,
       "date": "2026-12-26",
       "done": false
@@ -27735,9 +27735,9 @@
      }
     ]
    },
-   "plannedCents": 473398,
+   "plannedCents": 473498,
    "goneCents": 179370,
-   "freeCents": 26602
+   "freeCents": 26502
   }
  },
  {
@@ -27937,7 +27937,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {
@@ -31596,7 +31596,7 @@
     ]
    },
    "bills": {
-    "cents": 232398,
+    "cents": 232498,
     "done": 169000,
     "lines": [
      {
@@ -31643,7 +31643,7 @@
       "ruleId": "00000000-0000-4000-a000-000000000016",
       "label": "Music app",
       "category": "Subscriptions",
-      "cents": 1099,
+      "cents": 1199,
       "doneCents": 0,
       "date": "2026-12-26",
       "done": false
@@ -31824,9 +31824,9 @@
      }
     ]
    },
-   "plannedCents": 589898,
+   "plannedCents": 589998,
    "goneCents": 179370,
-   "freeCents": -89898
+   "freeCents": -89998
   }
  },
  {
@@ -32028,7 +32028,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {
@@ -35687,7 +35687,7 @@
     ]
    },
    "bills": {
-    "cents": 232398,
+    "cents": 232498,
     "done": 169000,
     "lines": [
      {
@@ -35734,7 +35734,7 @@
       "ruleId": "00000000-0000-4000-a000-000000000016",
       "label": "Music app",
       "category": "Subscriptions",
-      "cents": 1099,
+      "cents": 1199,
       "doneCents": 0,
       "date": "2026-12-26",
       "done": false
@@ -35915,9 +35915,9 @@
      }
     ]
    },
-   "plannedCents": 548398,
+   "plannedCents": 548498,
    "goneCents": 179370,
-   "freeCents": -48398
+   "freeCents": -48498
   }
  },
  {
@@ -36117,7 +36117,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {
@@ -39776,7 +39776,7 @@
     ]
    },
    "bills": {
-    "cents": 192398,
+    "cents": 192498,
     "done": 0,
     "lines": [
      {
@@ -39834,7 +39834,7 @@
       "ruleId": "00000000-0000-4000-a000-000000000016",
       "label": "Music app",
       "category": "Subscriptions",
-      "cents": 1099,
+      "cents": 1199,
       "doneCents": 0,
       "date": "2027-01-26",
       "done": false
@@ -39960,9 +39960,9 @@
      }
     ]
    },
-   "plannedCents": 527398,
+   "plannedCents": 527498,
    "goneCents": 0,
-   "freeCents": -27398
+   "freeCents": -27498
   }
  },
  {
@@ -40162,7 +40162,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {
@@ -44194,7 +44194,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {
@@ -47853,7 +47853,7 @@
     ]
    },
    "bills": {
-    "cents": 192398,
+    "cents": 192498,
     "done": 169000,
     "lines": [
      {
@@ -47891,7 +47891,7 @@
       "ruleId": "00000000-0000-4000-a000-000000000016",
       "label": "Music app",
       "category": "Subscriptions",
-      "cents": 1099,
+      "cents": 1199,
       "doneCents": 0,
       "date": "2026-12-26",
       "done": false
@@ -48018,9 +48018,9 @@
      }
     ]
    },
-   "plannedCents": 367898,
+   "plannedCents": 367998,
    "goneCents": 169000,
-   "freeCents": 132102
+   "freeCents": 132002
   }
  },
  {
@@ -48263,7 +48263,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {
@@ -51922,7 +51922,7 @@
     ]
    },
    "bills": {
-    "cents": 232398,
+    "cents": 232498,
     "done": 169000,
     "lines": [
      {
@@ -51969,7 +51969,7 @@
       "ruleId": "00000000-0000-4000-a000-000000000016",
       "label": "Music app",
       "category": "Subscriptions",
-      "cents": 1099,
+      "cents": 1199,
       "doneCents": 0,
       "date": "2026-12-26",
       "done": false
@@ -52143,9 +52143,9 @@
      }
     ]
    },
-   "plannedCents": 473898,
+   "plannedCents": 473998,
    "goneCents": 169000,
-   "freeCents": 26102
+   "freeCents": 26002
   }
  },
  {
@@ -52323,7 +52323,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {
@@ -55982,7 +55982,7 @@
     ]
    },
    "bills": {
-    "cents": 192398,
+    "cents": 192498,
     "done": 0,
     "lines": [
      {
@@ -56040,7 +56040,7 @@
       "ruleId": "00000000-0000-4000-a000-000000000016",
       "label": "Music app",
       "category": "Subscriptions",
-      "cents": 1099,
+      "cents": 1199,
       "doneCents": 0,
       "date": "2027-01-26",
       "done": false
@@ -56147,9 +56147,9 @@
      }
     ]
    },
-   "plannedCents": 364898,
+   "plannedCents": 364998,
    "goneCents": 0,
-   "freeCents": 135102
+   "freeCents": 135002
   }
  },
  {
@@ -56325,7 +56325,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {

@@ -129,7 +129,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {
@@ -4161,7 +4161,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {
@@ -7965,7 +7965,7 @@
      },
      {
       "due": "2027-02-15",
-      "billCents": 199572,
+      "billCents": 199672,
       "projected": true,
       "lines": [
        {
@@ -7999,7 +7999,7 @@
       ],
       "maxCents": 480712,
       "parts": {
-       "scheduledCents": 63398,
+       "scheduledCents": 63498,
        "plansCents": 0,
        "everydayCents": 136174
       },
@@ -8202,7 +8202,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {
@@ -11997,7 +11997,7 @@
      },
      {
       "due": "2027-04-15",
-      "billCents": 187262,
+      "billCents": 187362,
       "projected": true,
       "lines": [
        {
@@ -12031,7 +12031,7 @@
       ],
       "maxCents": 509567,
       "parts": {
-       "scheduledCents": 79599,
+       "scheduledCents": 79699,
        "plansCents": 0,
        "everydayCents": 107663
       },
@@ -12045,12 +12045,12 @@
      "due": "2027-04-15",
      "closes": "2027-03-20",
      "onCardCents": 38000,
-     "comingCents": 149262,
-     "billCents": 187262,
+     "comingCents": 149362,
+     "billCents": 187362,
      "maxCents": 509567,
-     "gapCents": 322305,
+     "gapCents": 322205,
      "daysLeft": 23,
-     "perDayCents": 14013,
+     "perDayCents": 14008,
      "billLines": [
       {
        "label": "On the card now",
@@ -12058,7 +12058,7 @@
       },
       {
        "label": "Card bills & subscriptions still to post",
-       "cents": 41599
+       "cents": 41699
       },
       {
        "label": "Your plans on it",
@@ -12234,7 +12234,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {
@@ -16266,7 +16266,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {
@@ -20319,7 +20319,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {

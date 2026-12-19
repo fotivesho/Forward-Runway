@@ -133,7 +133,7 @@
     "id": "00000000-0000-4000-a000-000000000016",
     "name": "Music app",
     "kind": "subscription",
-    "amountCents": 1099,
+    "amountCents": 1199,
     "accountId": "00000000-0000-4000-8000-000000000004",
     "category": "Subscriptions",
     "schedule": {
@@ -3778,9 +3778,9 @@
    "00000000-0000-4000-8000-000000000001"
   ],
   "startingCashCents": 284000,
-  "endingCashCents": 575151,
+  "endingCashCents": 575051,
   "totalInflowsCents": 1000000,
-  "totalOutflowsCents": 708849,
+  "totalOutflowsCents": 708949,
   "lowest": {
    "date": "2027-03-01",
    "cents": 87750
@@ -3795,10 +3795,10 @@
    "00000000-0000-4000-8000-000000000005": -1120000
   },
   "closingByAccount": {
-   "00000000-0000-4000-8000-000000000001": 575151,
+   "00000000-0000-4000-8000-000000000001": 575051,
    "00000000-0000-4000-8000-000000000002": 420000,
    "00000000-0000-4000-8000-000000000003": 1080000,
-   "00000000-0000-4000-8000-000000000004": -75197,
+   "00000000-0000-4000-8000-000000000004": -75297,
    "00000000-0000-4000-8000-000000000005": -1056000
   },
   "days": [
@@ -4375,8 +4375,8 @@
     "date": "2027-04-15",
     "openingCents": 698750,
     "inflowsCents": 0,
-    "outflowsCents": 109599,
-    "closingCents": 589151,
+    "outflowsCents": 109699,
+    "closingCents": 589051,
     "items": [
      {
       "id": "rule:00000000-0000-4000-a000-000000000008:2027-04-15",
@@ -4389,7 +4389,7 @@
       "id": "card:00000000-0000-4000-8000-000000000004:2027-03-20",
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cashEffectCents": -79599,
+      "cashEffectCents": -79699,
       "isEstimate": true
      }
     ],
@@ -4397,28 +4397,28 @@
    },
    {
     "date": "2027-04-16",
-    "openingCents": 589151,
+    "openingCents": 589051,
     "inflowsCents": 0,
     "outflowsCents": 0,
-    "closingCents": 589151,
+    "closingCents": 589051,
     "items": [],
     "nonCashItems": []
    },
    {
     "date": "2027-04-17",
-    "openingCents": 589151,
+    "openingCents": 589051,
     "inflowsCents": 0,
     "outflowsCents": 0,
-    "closingCents": 589151,
+    "closingCents": 589051,
     "items": [],
     "nonCashItems": []
    },
    {
     "date": "2027-04-18",
-    "openingCents": 589151,
+    "openingCents": 589051,
     "inflowsCents": 0,
     "outflowsCents": 14000,
-    "closingCents": 575151,
+    "closingCents": 575051,
     "items": [
      {
       "id": "rule:00000000-0000-4000-a000-000000000003:2027-04-18",
@@ -4434,10 +4434,10 @@
    },
    {
     "date": "2027-04-19",
-    "openingCents": 575151,
+    "openingCents": 575051,
     "inflowsCents": 0,
     "outflowsCents": 0,
-    "closingCents": 575151,
+    "closingCents": 575051,
     "items": [],
     "nonCashItems": [
      "rule:00000000-0000-4000-a000-000000000016:2027-04-19"
@@ -4445,28 +4445,28 @@
    },
    {
     "date": "2027-04-20",
-    "openingCents": 575151,
+    "openingCents": 575051,
     "inflowsCents": 0,
     "outflowsCents": 0,
-    "closingCents": 575151,
+    "closingCents": 575051,
     "items": [],
     "nonCashItems": []
    },
    {
     "date": "2027-04-21",
-    "openingCents": 575151,
+    "openingCents": 575051,
     "inflowsCents": 0,
     "outflowsCents": 0,
-    "closingCents": 575151,
+    "closingCents": 575051,
     "items": [],
     "nonCashItems": []
    },
    {
     "date": "2027-04-22",
-    "openingCents": 575151,
+    "openingCents": 575051,
     "inflowsCents": 0,
     "outflowsCents": 0,
-    "closingCents": 575151,
+    "closingCents": 575051,
     "items": [],
     "nonCashItems": [
      "rule:00000000-0000-4000-a000-000000000005:2027-04-22"
@@ -4474,28 +4474,28 @@
    },
    {
     "date": "2027-04-23",
-    "openingCents": 575151,
+    "openingCents": 575051,
     "inflowsCents": 0,
     "outflowsCents": 0,
-    "closingCents": 575151,
+    "closingCents": 575051,
     "items": [],
     "nonCashItems": []
    },
    {
     "date": "2027-04-24",
-    "openingCents": 575151,
+    "openingCents": 575051,
     "inflowsCents": 0,
     "outflowsCents": 0,
-    "closingCents": 575151,
+    "closingCents": 575051,
     "items": [],
     "nonCashItems": []
    },
    {
     "date": "2027-04-25",
-    "openingCents": 575151,
+    "openingCents": 575051,
     "inflowsCents": 0,
     "outflowsCents": 0,
-    "closingCents": 575151,
+    "closingCents": 575051,
     "items": [],
     "nonCashItems": [
      "rule:00000000-0000-4000-a000-000000000009:2027-04-25"
@@ -4503,10 +4503,10 @@
    },
    {
     "date": "2027-04-26",
-    "openingCents": 575151,
+    "openingCents": 575051,
     "inflowsCents": 0,
     "outflowsCents": 0,
-    "closingCents": 575151,
+    "closingCents": 575051,
     "items": [],
     "nonCashItems": []
    }
@@ -4515,7 +4515,7 @@
    {
     "accountId": "00000000-0000-4000-8000-000000000004",
     "currentOwedCents": 124000,
-    "projectedChargesCents": 116796,
+    "projectedChargesCents": 116996,
     "statements": [
      {
       "closingDate": "2027-02-20",
@@ -4531,9 +4531,9 @@
       "closingDate": "2027-03-20",
       "dueDate": "2027-04-15",
       "payDate": "2027-04-15",
-      "balanceCents": 79599,
+      "balanceCents": 79699,
       "paidOrScheduledCents": 0,
-      "autoPaymentCents": 79599,
+      "autoPaymentCents": 79699,
       "isProjected": true,
       "status": "projected"
      },
@@ -4541,7 +4541,7 @@
       "closingDate": "2027-04-20",
       "dueDate": "2027-05-15",
       "payDate": "2027-05-17",
-      "balanceCents": 63398,
+      "balanceCents": 63498,
       "paidOrScheduledCents": 0,
       "autoPaymentCents": 0,
       "isProjected": true,

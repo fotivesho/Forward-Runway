@@ -129,7 +129,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {
@@ -3830,7 +3830,7 @@
     "end": "2026-12-31",
     "current": true,
     "inCents": 500000,
-    "outCents": 325648,
+    "outCents": 325748,
     "savingsCents": 60000
    }
   ],
@@ -4071,7 +4071,7 @@
     {
      "name": "Music app",
      "category": "Subscriptions",
-     "monthlyCents": 1099,
+     "monthlyCents": 1199,
      "kind": "bill",
      "note": "on card"
     },
@@ -4135,7 +4135,7 @@
      "key": "2026-12-01",
      "label": "Dec",
      "title": "December 2026",
-     "cents": 284398,
+     "cents": 284498,
      "kind": "now",
      "doneCents": 165000
     },
@@ -4143,14 +4143,14 @@
      "key": "2027-01-01",
      "label": "Jan",
      "title": "January 2027",
-     "cents": 284398,
+     "cents": 284498,
      "kind": "ahead"
     },
     {
      "key": "2027-02-01",
      "label": "Feb",
      "title": "February 2027",
-     "cents": 284398,
+     "cents": 284498,
      "kind": "ahead"
     }
    ],
@@ -4637,7 +4637,7 @@
       "label": "Music app",
       "category": "Subscriptions",
       "account": "Visa Rewards",
-      "cents": 1099,
+      "cents": 1199,
       "when": "coming",
       "kind": "bill"
      },
@@ -4729,7 +4729,7 @@
       "label": "Music app",
       "category": "Subscriptions",
       "account": "Visa Rewards",
-      "cents": 1099,
+      "cents": 1199,
       "when": "coming",
       "kind": "bill"
      },
@@ -4821,7 +4821,7 @@
       "label": "Music app",
       "category": "Subscriptions",
       "account": "Visa Rewards",
-      "cents": 1099,
+      "cents": 1199,
       "when": "coming",
       "kind": "bill"
      },
@@ -5029,7 +5029,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {
@@ -8971,7 +8971,7 @@
     {
      "name": "Music app",
      "category": "Subscriptions",
-     "monthlyCents": 1099,
+     "monthlyCents": 1199,
      "kind": "bill",
      "note": "on card"
     },
@@ -9043,14 +9043,14 @@
      "key": "2027-01-01",
      "label": "Jan",
      "title": "January 2027",
-     "cents": 284398,
+     "cents": 284498,
      "kind": "ahead"
     },
     {
      "key": "2027-02-01",
      "label": "Feb",
      "title": "February 2027",
-     "cents": 284398,
+     "cents": 284498,
      "kind": "ahead"
     }
    ],
@@ -9670,7 +9670,7 @@
       "label": "Music app",
       "category": "Subscriptions",
       "account": "Visa Rewards",
-      "cents": 1099,
+      "cents": 1199,
       "when": "coming",
       "kind": "bill"
      },
@@ -9762,7 +9762,7 @@
       "label": "Music app",
       "category": "Subscriptions",
       "account": "Visa Rewards",
-      "cents": 1099,
+      "cents": 1199,
       "when": "coming",
       "kind": "bill"
      },
@@ -9930,7 +9930,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {
@@ -13860,7 +13860,7 @@
     {
      "name": "Music app",
      "category": "Subscriptions",
-     "monthlyCents": 1099,
+     "monthlyCents": 1199,
      "kind": "bill",
      "note": "on card"
     },
@@ -13932,14 +13932,14 @@
      "key": "2027-03-01",
      "label": "Mar",
      "title": "March 2027",
-     "cents": 284398,
+     "cents": 284498,
      "kind": "ahead"
     },
     {
      "key": "2027-04-01",
      "label": "Apr",
      "title": "April 2027",
-     "cents": 449398,
+     "cents": 449498,
      "kind": "ahead"
     }
    ],
@@ -14529,7 +14529,7 @@
       "label": "Music app",
       "category": "Subscriptions",
       "account": "Visa Rewards",
-      "cents": 1099,
+      "cents": 1199,
       "when": "coming",
       "kind": "bill"
      },
@@ -14631,7 +14631,7 @@
       "label": "Music app",
       "category": "Subscriptions",
       "account": "Visa Rewards",
-      "cents": 1099,
+      "cents": 1199,
       "when": "coming",
       "kind": "bill"
      },
@@ -14829,7 +14829,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {
@@ -18518,7 +18518,7 @@
     "end": "2027-07-31",
     "current": true,
     "inCents": 500000,
-    "outCents": 490648,
+    "outCents": 490748,
     "savingsCents": 60000
    }
   ],
@@ -18759,7 +18759,7 @@
     {
      "name": "Music app",
      "category": "Subscriptions",
-     "monthlyCents": 1099,
+     "monthlyCents": 1199,
      "kind": "bill",
      "note": "on card"
     },
@@ -18823,7 +18823,7 @@
      "key": "2027-07-01",
      "label": "Jul",
      "title": "July 2027",
-     "cents": 449398,
+     "cents": 449498,
      "kind": "now",
      "doneCents": 165000
     },
@@ -18831,14 +18831,14 @@
      "key": "2027-08-01",
      "label": "Aug",
      "title": "August 2027",
-     "cents": 119398,
+     "cents": 119498,
      "kind": "ahead"
     },
     {
      "key": "2027-09-01",
      "label": "Sep",
      "title": "September 2027",
-     "cents": 284398,
+     "cents": 284498,
      "kind": "ahead"
     }
    ],
@@ -19335,7 +19335,7 @@
       "label": "Music app",
       "category": "Subscriptions",
       "account": "Visa Rewards",
-      "cents": 1099,
+      "cents": 1199,
       "when": "coming",
       "kind": "bill"
      },
@@ -19427,7 +19427,7 @@
       "label": "Music app",
       "category": "Subscriptions",
       "account": "Visa Rewards",
-      "cents": 1099,
+      "cents": 1199,
       "when": "coming",
       "kind": "bill"
      },
@@ -19509,7 +19509,7 @@
       "label": "Music app",
       "category": "Subscriptions",
       "account": "Visa Rewards",
-      "cents": 1099,
+      "cents": 1199,
       "when": "coming",
       "kind": "bill"
      },

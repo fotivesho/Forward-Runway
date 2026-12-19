@@ -23,7 +23,7 @@
     ]
    },
    "bills": {
-    "cents": 192398,
+    "cents": 192498,
     "done": 169000,
     "lines": [
      {
@@ -61,7 +61,7 @@
       "ruleId": "00000000-0000-4000-a000-000000000016",
       "label": "Music app",
       "category": "Subscriptions",
-      "cents": 1099,
+      "cents": 1199,
       "doneCents": 0,
       "date": "2026-12-26",
       "done": false
@@ -194,9 +194,9 @@
      }
     ]
    },
-   "plannedCents": 478898,
+   "plannedCents": 478998,
    "goneCents": 179370,
-   "freeCents": 21102
+   "freeCents": 21002
   },
   "cash": 0,
   "tight": false,
@@ -275,7 +275,7 @@
     ]
    },
    "bills": {
-    "cents": 192398,
+    "cents": 192498,
     "done": 169000,
     "lines": [
      {
@@ -313,7 +313,7 @@
       "ruleId": "00000000-0000-4000-a000-000000000016",
       "label": "Music app",
       "category": "Subscriptions",
-      "cents": 1099,
+      "cents": 1199,
       "doneCents": 0,
       "date": "2026-12-26",
       "done": false
@@ -446,9 +446,9 @@
      }
     ]
    },
-   "plannedCents": 478898,
+   "plannedCents": 478998,
    "goneCents": 179370,
-   "freeCents": 21102
+   "freeCents": 21002
   },
   "cash": 2000,
   "tight": false,
@@ -527,7 +527,7 @@
     ]
    },
    "bills": {
-    "cents": 192398,
+    "cents": 192498,
     "done": 169000,
     "lines": [
      {
@@ -565,7 +565,7 @@
       "ruleId": "00000000-0000-4000-a000-000000000016",
       "label": "Music app",
       "category": "Subscriptions",
-      "cents": 1099,
+      "cents": 1199,
       "doneCents": 0,
       "date": "2026-12-26",
       "done": false
@@ -698,9 +698,9 @@
      }
     ]
    },
-   "plannedCents": 478898,
+   "plannedCents": 478998,
    "goneCents": 179370,
-   "freeCents": 21102
+   "freeCents": 21002
   },
   "cash": 50000,
   "tight": false,
@@ -779,7 +779,7 @@
     ]
    },
    "bills": {
-    "cents": 192398,
+    "cents": 192498,
     "done": 169000,
     "lines": [
      {
@@ -817,7 +817,7 @@
       "ruleId": "00000000-0000-4000-a000-000000000016",
       "label": "Music app",
       "category": "Subscriptions",
-      "cents": 1099,
+      "cents": 1199,
       "doneCents": 0,
       "date": "2026-12-26",
       "done": false
@@ -950,9 +950,9 @@
      }
     ]
    },
-   "plannedCents": 478898,
+   "plannedCents": 478998,
    "goneCents": 179370,
-   "freeCents": 21102
+   "freeCents": 21002
   },
   "cash": 9000,
   "tight": true,
@@ -1031,7 +1031,7 @@
     ]
    },
    "bills": {
-    "cents": 192398,
+    "cents": 192498,
     "done": 169000,
     "lines": [
      {
@@ -1069,7 +1069,7 @@
       "ruleId": "00000000-0000-4000-a000-000000000016",
       "label": "Music app",
       "category": "Subscriptions",
-      "cents": 1099,
+      "cents": 1199,
       "doneCents": 0,
       "date": "2026-12-26",
       "done": false
@@ -1209,9 +1209,9 @@
      }
     ]
    },
-   "plannedCents": 478898,
+   "plannedCents": 478998,
    "goneCents": 179370,
-   "freeCents": 21102
+   "freeCents": 21002
   },
   "cash": 50000,
   "tight": false,
@@ -1290,7 +1290,7 @@
     ]
    },
    "bills": {
-    "cents": 192398,
+    "cents": 192498,
     "done": 169000,
     "lines": [
      {
@@ -1328,7 +1328,7 @@
       "ruleId": "00000000-0000-4000-a000-000000000016",
       "label": "Music app",
       "category": "Subscriptions",
-      "cents": 1099,
+      "cents": 1199,
       "doneCents": 0,
       "date": "2026-12-26",
       "done": false
@@ -1461,9 +1461,9 @@
      }
     ]
    },
-   "plannedCents": 478898,
+   "plannedCents": 478998,
    "goneCents": 179370,
-   "freeCents": 21102
+   "freeCents": 21002
   },
   "cash": 50000,
   "tight": false,
@@ -1542,7 +1542,7 @@
     ]
    },
    "bills": {
-    "cents": 192398,
+    "cents": 192498,
     "done": 169000,
     "lines": [
      {
@@ -1580,7 +1580,7 @@
       "ruleId": "00000000-0000-4000-a000-000000000016",
       "label": "Music app",
       "category": "Subscriptions",
-      "cents": 1099,
+      "cents": 1199,
       "doneCents": 0,
       "date": "2026-12-26",
       "done": false
@@ -1646,9 +1646,9 @@
      }
     ]
    },
-   "plannedCents": 478898,
+   "plannedCents": 478998,
    "goneCents": 179370,
-   "freeCents": 21102
+   "freeCents": 21002
   },
   "cash": 50000,
   "tight": false,
@@ -1727,7 +1727,7 @@
     ]
    },
    "bills": {
-    "cents": 192398,
+    "cents": 192498,
     "done": 169000,
     "lines": [
      {
@@ -1765,7 +1765,7 @@
       "ruleId": "00000000-0000-4000-a000-000000000016",
       "label": "Music app",
       "category": "Subscriptions",
-      "cents": 1099,
+      "cents": 1199,
       "doneCents": 0,
       "date": "2026-12-26",
       "done": false
@@ -1824,9 +1824,9 @@
     "planned": 40000,
     "categories": []
    },
-   "plannedCents": 478898,
+   "plannedCents": 478998,
    "goneCents": 179370,
-   "freeCents": 21102
+   "freeCents": 21002
   },
   "cash": 7000,
   "tight": false,
@@ -1905,7 +1905,7 @@
     ]
    },
    "bills": {
-    "cents": 192398,
+    "cents": 192498,
     "done": 169000,
     "lines": [
      {
@@ -1943,7 +1943,7 @@
       "ruleId": "00000000-0000-4000-a000-000000000016",
       "label": "Music app",
       "category": "Subscriptions",
-      "cents": 1099,
+      "cents": 1199,
       "doneCents": 0,
       "date": "2026-12-26",
       "done": false
@@ -2076,9 +2076,9 @@
      }
     ]
    },
-   "plannedCents": 478898,
+   "plannedCents": 478998,
    "goneCents": 179370,
-   "freeCents": 21102
+   "freeCents": 21002
   },
   "cash": 7000,
   "tight": false,

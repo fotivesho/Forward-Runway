@@ -72,7 +72,7 @@
     "id": "00000000-0000-4000-a000-000000000016",
     "name": "Music app",
     "kind": "subscription",
-    "amountCents": 1099,
+    "amountCents": 1199,
     "accountId": "00000000-0000-4000-8000-000000000004",
     "category": "Subscriptions",
     "schedule": {
@@ -4191,12 +4191,12 @@
        "key": "a-2026-12-26",
        "label": "12/26",
        "title": "Dec 26",
-       "cents": 1099,
+       "cents": 1199,
        "kind": "ahead",
        "occurrence": {
         "originalDate": "2026-12-26",
         "date": "2026-12-26",
-        "amountCents": 1099,
+        "amountCents": 1199,
         "overridden": false
        }
       },
@@ -4204,20 +4204,20 @@
        "key": "a-2027-01-26",
        "label": "1/26",
        "title": "Jan 26",
-       "cents": 1099,
+       "cents": 1199,
        "kind": "ahead",
        "occurrence": {
         "originalDate": "2027-01-26",
         "date": "2027-01-26",
-        "amountCents": 1099,
+        "amountCents": 1199,
         "overridden": false
        }
       }
      ],
      "unit": "charge",
      "count": 6,
-     "usualCents": 1100,
-     "totalCents": 8998
+     "usualCents": 1150,
+     "totalCents": 9198
     }
    },
    {
@@ -4696,7 +4696,7 @@
     "id": "00000000-0000-4000-a000-000000000016",
     "name": "Music app",
     "kind": "subscription",
-    "amountCents": 1099,
+    "amountCents": 1199,
     "accountId": "00000000-0000-4000-8000-000000000004",
     "category": "Subscriptions",
     "schedule": {
@@ -8820,12 +8820,12 @@
        "key": "a-2027-01-10",
        "label": "1/10",
        "title": "Jan 10",
-       "cents": 1099,
+       "cents": 1199,
        "kind": "ahead",
        "occurrence": {
         "originalDate": "2027-01-10",
         "date": "2027-01-10",
-        "amountCents": 1099,
+        "amountCents": 1199,
         "overridden": false
        }
       },
@@ -8833,20 +8833,20 @@
        "key": "a-2027-02-10",
        "label": "2/10",
        "title": "Feb 10",
-       "cents": 1099,
+       "cents": 1199,
        "kind": "ahead",
        "occurrence": {
         "originalDate": "2027-02-10",
         "date": "2027-02-10",
-        "amountCents": 1099,
+        "amountCents": 1199,
         "overridden": false
        }
       }
      ],
      "unit": "charge",
      "count": 6,
-     "usualCents": 1100,
-     "totalCents": 8998
+     "usualCents": 1150,
+     "totalCents": 9198
     }
    },
    {
@@ -9325,7 +9325,7 @@
     "id": "00000000-0000-4000-a000-000000000016",
     "name": "Music app",
     "kind": "subscription",
-    "amountCents": 1099,
+    "amountCents": 1199,
     "accountId": "00000000-0000-4000-8000-000000000004",
     "category": "Subscriptions",
     "schedule": {
@@ -13444,12 +13444,12 @@
        "key": "a-2027-03-19",
        "label": "3/19",
        "title": "Mar 19",
-       "cents": 1099,
+       "cents": 1199,
        "kind": "ahead",
        "occurrence": {
         "originalDate": "2027-03-19",
         "date": "2027-03-19",
-        "amountCents": 1099,
+        "amountCents": 1199,
         "overridden": false
        }
       },
@@ -13457,20 +13457,20 @@
        "key": "a-2027-04-19",
        "label": "4/19",
        "title": "Apr 19",
-       "cents": 1099,
+       "cents": 1199,
        "kind": "ahead",
        "occurrence": {
         "originalDate": "2027-04-19",
         "date": "2027-04-19",
-        "amountCents": 1099,
+        "amountCents": 1199,
         "overridden": false
        }
       }
      ],
      "unit": "charge",
      "count": 6,
-     "usualCents": 1100,
-     "totalCents": 8998
+     "usualCents": 1150,
+     "totalCents": 9198
     }
    },
    {

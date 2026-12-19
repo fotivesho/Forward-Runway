@@ -133,7 +133,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {
@@ -3915,7 +3915,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {
@@ -7706,7 +7706,7 @@
      "id": "00000000-0000-4000-a000-000000000016",
      "name": "Music app",
      "kind": "subscription",
-     "amountCents": 1099,
+     "amountCents": 1199,
      "accountId": "00000000-0000-4000-8000-000000000004",
      "category": "Subscriptions",
      "schedule": {
@@ -11356,16 +11356,16 @@
    "horizon": 90,
    "expected": {
     "verdict": "fits",
-    "summary": "Covered by cash flow. Your daily allowance goes from $105.79 to $104.69 this pay period.",
+    "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $104.65 this pay period.",
     "baseline": {
      "lowestCents": 282750,
      "lowestDate": "2026-12-03",
-     "dailyAllowanceCents": 10579
+     "dailyAllowanceCents": 10575
     },
     "withPurchase": {
      "lowestCents": 272850,
      "lowestDate": "2026-12-05",
-     "dailyAllowanceCents": 10469
+     "dailyAllowanceCents": 10465
     },
     "shortfallCents": 0,
     "transferDate": null,
@@ -11405,16 +11405,16 @@
    "horizon": 90,
    "expected": {
     "verdict": "fits",
-    "summary": "Covered by cash flow. Your daily allowance goes from $105.79 to $79.19 this pay period.",
+    "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $79.16 this pay period.",
     "baseline": {
      "lowestCents": 282750,
      "lowestDate": "2026-12-03",
-     "dailyAllowanceCents": 10579
+     "dailyAllowanceCents": 10575
     },
     "withPurchase": {
      "lowestCents": 130750,
      "lowestDate": "2026-12-18",
-     "dailyAllowanceCents": 7919
+     "dailyAllowanceCents": 7916
     },
     "shortfallCents": 0,
     "transferDate": null,
@@ -11458,7 +11458,7 @@
     "baseline": {
      "lowestCents": 282750,
      "lowestDate": "2026-12-03",
-     "dailyAllowanceCents": 10579
+     "dailyAllowanceCents": 10575
     },
     "withPurchase": {
      "lowestCents": -774250,
@@ -11532,7 +11532,7 @@
     "baseline": {
      "lowestCents": 282750,
      "lowestDate": "2026-12-03",
-     "dailyAllowanceCents": 10579
+     "dailyAllowanceCents": 10575
     },
     "withPurchase": {
      "lowestCents": -774250,
@@ -11607,7 +11607,7 @@
     "baseline": {
      "lowestCents": 282750,
      "lowestDate": "2026-12-03",
-     "dailyAllowanceCents": 10579
+     "dailyAllowanceCents": 10575
     },
     "withPurchase": {
      "lowestCents": -5574250,
@@ -11678,16 +11678,16 @@
    "horizon": 90,
    "expected": {
     "verdict": "fits",
-    "summary": "Covered by cash flow. Your daily allowance goes from $105.79 to $97.60 this pay period.",
+    "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $97.56 this pay period.",
     "baseline": {
      "lowestCents": 282750,
      "lowestDate": "2026-12-03",
-     "dailyAllowanceCents": 10579
+     "dailyAllowanceCents": 10575
     },
     "withPurchase": {
      "lowestCents": 282750,
      "lowestDate": "2026-12-03",
-     "dailyAllowanceCents": 9760
+     "dailyAllowanceCents": 9756
     },
     "shortfallCents": 0,
     "transferDate": null,
@@ -11736,16 +11736,16 @@
    "horizon": 90,
    "expected": {
     "verdict": "fits",
-    "summary": "Covered by cash flow. Your daily allowance goes from $105.79 to $72.60 this pay period.",
+    "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $72.56 this pay period.",
     "baseline": {
      "lowestCents": 282750,
      "lowestDate": "2026-12-03",
-     "dailyAllowanceCents": 10579
+     "dailyAllowanceCents": 10575
     },
     "withPurchase": {
      "lowestCents": 235250,
      "lowestDate": "2027-01-15",
-     "dailyAllowanceCents": 7260
+     "dailyAllowanceCents": 7256
     },
     "shortfallCents": 0,
     "transferDate": null,
@@ -12326,16 +12326,16 @@
    "horizon": 90,
    "expected": {
     "verdict": "fits",
-    "summary": "Covered by cash flow. Your daily allowance goes from $127.60 to $126.50 this pay period.",
+    "summary": "Covered by cash flow. Your daily allowance goes from $127.56 to $126.46 this pay period.",
     "baseline": {
      "lowestCents": 282750,
      "lowestDate": "2027-07-02",
-     "dailyAllowanceCents": 12760
+     "dailyAllowanceCents": 12756
     },
     "withPurchase": {
      "lowestCents": 272850,
      "lowestDate": "2027-07-04",
-     "dailyAllowanceCents": 12650
+     "dailyAllowanceCents": 12646
     },
     "shortfallCents": 0,
     "transferDate": null,
@@ -12375,11 +12375,11 @@
    "horizon": 90,
    "expected": {
     "verdict": "fits",
-    "summary": "Covered by cash flow. Your daily allowance goes from $127.60 to $94.27 this pay period.",
+    "summary": "Covered by cash flow. Your daily allowance goes from $127.56 to $94.27 this pay period.",
     "baseline": {
      "lowestCents": 282750,
      "lowestDate": "2027-07-02",
-     "dailyAllowanceCents": 12760
+     "dailyAllowanceCents": 12756
     },
     "withPurchase": {
      "lowestCents": 130750,
@@ -12428,7 +12428,7 @@
     "baseline": {
      "lowestCents": 282750,
      "lowestDate": "2027-07-02",
-     "dailyAllowanceCents": 12760
+     "dailyAllowanceCents": 12756
     },
     "withPurchase": {
      "lowestCents": -774250,
@@ -12502,7 +12502,7 @@
     "baseline": {
      "lowestCents": 282750,
      "lowestDate": "2027-07-02",
-     "dailyAllowanceCents": 12760
+     "dailyAllowanceCents": 12756
     },
     "withPurchase": {
      "lowestCents": -774250,
@@ -12577,7 +12577,7 @@
     "baseline": {
      "lowestCents": 282750,
      "lowestDate": "2027-07-02",
-     "dailyAllowanceCents": 12760
+     "dailyAllowanceCents": 12756
     },
     "withPurchase": {
      "lowestCents": -5574250,
@@ -12648,16 +12648,16 @@
    "horizon": 90,
    "expected": {
     "verdict": "fits",
-    "summary": "Covered by cash flow. Your daily allowance goes from $127.60 to $119.19 this pay period.",
+    "summary": "Covered by cash flow. Your daily allowance goes from $127.56 to $119.16 this pay period.",
     "baseline": {
      "lowestCents": 282750,
      "lowestDate": "2027-07-02",
-     "dailyAllowanceCents": 12760
+     "dailyAllowanceCents": 12756
     },
     "withPurchase": {
      "lowestCents": 282750,
      "lowestDate": "2027-07-02",
-     "dailyAllowanceCents": 11919
+     "dailyAllowanceCents": 11916
     },
     "shortfallCents": 0,
     "transferDate": null,
@@ -12706,16 +12706,16 @@
    "horizon": 90,
    "expected": {
     "verdict": "fits",
-    "summary": "Covered by cash flow. Your daily allowance goes from $127.60 to $94.19 this pay period.",
+    "summary": "Covered by cash flow. Your daily allowance goes from $127.56 to $94.16 this pay period.",
     "baseline": {
      "lowestCents": 282750,
      "lowestDate": "2027-07-02",
-     "dailyAllowanceCents": 12760
+     "dailyAllowanceCents": 12756
     },
     "withPurchase": {
      "lowestCents": 235250,
      "lowestDate": "2027-08-16",
-     "dailyAllowanceCents": 9419
+     "dailyAllowanceCents": 9416
     },
     "shortfallCents": 0,
     "transferDate": null,
