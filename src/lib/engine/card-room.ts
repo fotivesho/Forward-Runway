@@ -23,7 +23,7 @@ export interface CardRoomResult {
  * The one "max card bill" used everywhere (What if, Accounts, Forecast): your cash, plus paychecks
  * before the due date, minus every other bill, card payment and plan before then, the everyday
  * spending you usually do until then, what you'll still need afterwards until the next payday, and
- * your cushion. It never assumes the expected bill fits: if money is already short, max is lower.
+ * your minimum. It never assumes the expected bill fits: if money is already short, max is lower.
  */
 export function cardRoomFor(input: EngineInput, accountId: string, f: Forecast = buildForecast(input, 90)): CardRoomResult[] {
   const card = f.cards.find((c) => c.accountId === accountId);
@@ -77,7 +77,7 @@ export function cardRoomFor(input: EngineInput, accountId: string, f: Forecast =
       { label: "Plans before then", cents: -plansBy },
       { label: "Everyday until then", cents: -Math.round(usual) },
       { label: nextPay < 0 ? "Kept for the month after" : "Kept for the days after", cents: -Math.round(stillNeeded) },
-      { label: "Your cushion", cents: -f.floorCents },
+      { label: "Your minimum", cents: -f.floorCents },
     ];
     out.push({
       due: st.dueDate,

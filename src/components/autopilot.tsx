@@ -36,7 +36,7 @@ export function AutoHero({ a, monthName, flowHref, mode }: { a: Autopilot; month
   const total = Math.max(1, a.outCents + yours);
   const still = a.outCents - a.doneCents;
   return (
-    <section className="rounded-[24px] bg-[#12271a] p-4 text-[#f6f1e4] sm:p-5" aria-label="Autopilot this month">
+    <section className="rounded-[24px] bg-[#12271a] p-4 text-[#f6f1e4] sm:p-5" aria-label="Bills this month">
       <div className="flex items-baseline justify-between gap-2">
         <p className="text-[13px] text-[#b4bcaa]">{monthName} pay <Money cents={a.payCents} whole className="font-bold text-[#f6f1e4]" /></p>
         <Link href={flowHref} className="press inline-flex items-center text-[13px] font-bold text-[#7fd39a]">See the flow <ChevronRight size={15} aria-hidden /></Link>
@@ -127,7 +127,7 @@ export function ListHead({ title, searchHref }: { title: string; searchHref?: st
 }
 
 /** A screen inside Autopilot: back, a serif title and a line of totals. */
-export function AutoHeader({ back, backLabel = "Autopilot", title, line }: { back: string; backLabel?: string; title: string; line?: React.ReactNode }) {
+export function AutoHeader({ back, backLabel = "Bills", title, line }: { back: string; backLabel?: string; title: string; line?: React.ReactNode }) {
   return (
     <header className="pt-1">
       <Link href={back} className="-ml-1 inline-flex items-center text-[15px] font-semibold text-brand">
@@ -203,7 +203,7 @@ export function FlowChart({ a, mode, hide }: { a: Autopilot; mode: "now" | "past
           <text key="ysa" x={278} y={Y2 + Math.min(s1 / 2, 40) + 13} fontWeight={700}>{usd(spentAll)}</text>,
         );
         if (over > 0) {
-          // Spent more than yours: the extra came from somewhere else (savings, the card, the cushion).
+          // Spent more than yours: the extra came from somewhere else (savings, the card, your minimum).
           const oh = Math.min(70, Math.max(10, over * k));
           bottomY = Math.max(bottomY, Y2 + s1 + gap + oh);
           parts.push(

@@ -24,7 +24,7 @@ public struct Allowance: Codable, Sendable, Hashable {
     }
 
     public var status: AllowanceStatus
-    /// Most you could spend today without any future day dropping below your floor.
+    /// Most you could spend today without any future day dropping below your minimum.
     public var safeToSpendCents: Cents
     /// How far cash dips below the floor before any flexible spending (0 if none). A cash-flow problem: it's
     /// fixed by moving money in, and only cuts spending when spending would deepen it.
@@ -207,7 +207,7 @@ public enum Advisor {
                 + (nextIncome.map { ", before your next income on \($0.date.short)" } ?? "") + "."
 
         if minSlack < 0 && current.dailyRateCents == 0 {
-            explanation.append("Even if you spend nothing extra, your account is on track to drop \(Money.format(-minSlack)) below your \(Money.format(floor)) cushion on \(days[minIdx].date.short).\(cause)")
+            explanation.append("Even if you spend nothing extra, your account is on track to drop \(Money.format(-minSlack)) below your \(Money.format(floor)) minimum on \(days[minIdx].date.short).\(cause)")
             explanation.append("So everyday spending is set to $0 for now, to protect your bills. To fix it: move money from savings, pay less on a card this month, push back a bill, or add income. What if shows the options.")
             return Allowance(
                 status: .shortfall, safeToSpendCents: 0, shortfallCents: -minSlack, shortfallDate: days[minIdx].date,
@@ -218,10 +218,10 @@ public enum Advisor {
 
         let status: AllowanceStatus = current.dailyRateCents < 1_500 || Double(minSlack) < Double(floor) * 0.25 ? .tight : .ok
         if minSlack < 0 {
-            explanation.append("Your account is on track to drop \(Money.format(-minSlack)) below your \(Money.format(floor)) cushion on \(days[minIdx].date.short).\(cause) Move that much in before then.")
+            explanation.append("Your account is on track to drop \(Money.format(-minSlack)) below your \(Money.format(floor)) minimum on \(days[minIdx].date.short).\(cause) Move that much in before then.")
             explanation.append("That's cash flow, not spending: what you put on your card now is paid later, so your limits stay at what next month's card bill can take.")
         } else {
-            explanation.append("Lowest projected cash is \(Money.format(days[minIdx].closingCents)) on \(days[minIdx].date.short), \(Money.format(minSlack)) above your floor.")
+            explanation.append("Lowest projected cash is \(Money.format(days[minIdx].closingCents)) on \(days[minIdx].date.short), \(Money.format(minSlack)) above your minimum.")
             explanation.append("This pay period (\(current.start.short)–\(current.end.short)) can absorb \(Money.format(current.budgetCents)) of flexible spending while every bill, card payment and savings transfer still clears.")
         }
         if let cardFirst {
@@ -387,8 +387,8 @@ extension Advisor {
                     recommendation: later != nil ? .postpone : .skip,
                     capCents: 0,
                     estimateCents: e.estimateCents,
-                    reason: later.map { "Cash is projected to fall below your floor; after \(allowance.periods[$0].start.short) there's room for it." }
-                        ?? "Cash is projected to fall below your floor. Skipping keeps bills and card payments covered.",
+                    reason: later.map { "Cash is projected to fall below your minimum; after \(allowance.periods[$0].start.short) there's room for it." }
+                        ?? "Cash is projected to fall below your minimum. Skipping keeps bills and card payments covered.",
                     suggestedDate: later.map { allowance.periods[$0].start },
                     impacts: impacts,
                     userDecided: false
@@ -500,7 +500,7 @@ extension Advisor {
             let before = forecast.days.filter { $0.date < cashDate }
             let lowBefore = before.map(\.closingCents).min() ?? Int.max
             let newLow = min(lowBefore, low.closingCents - cents)
-            out.append("Lowest projected cash goes from \(Money.format(forecast.lowest.cents)) to \(Money.format(newLow))\(newLow < forecast.floorCents ? " — below your floor" : "").")
+            out.append("Lowest projected cash goes from \(Money.format(forecast.lowest.cents)) to \(Money.format(newLow))\(newLow < forecast.floorCents ? " — below your minimum" : "").")
         }
         let debts = input.accounts.filter { $0.kind == .loan && ($0.balanceCents ?? 0) > 0 && ($0.aprBps ?? 0) > 0 }
         if let worst = debts.stableSorted(by: { ($0.aprBps ?? 0) > ($1.aprBps ?? 0) }).first {

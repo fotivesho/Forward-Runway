@@ -1,6 +1,6 @@
 /**
  * Plan › Days: every day ahead, one line each (its limit and where your balance lands), the lowest
- * day, and, below your cushion, how much to move and by when. Pure, shared by the website and the iPhone.
+ * day, and, below your minimum, how much to move and by when. Pure, shared by the website and the iPhone.
  */
 import { addDays, dayOfWeek, nextBusinessDay, type ISODate } from "../dates";
 import type { Cents } from "../money";
@@ -49,7 +49,7 @@ export interface PlanDayRow {
   tripLikely: boolean;
   lean: boolean;
   low: boolean;
-  /** Below your cushion from here: the move goes on this day. */
+  /** Below your minimum from here: the move goes on this day. */
   moveHere: boolean;
   /** What the day's everyday limit is, plans aside (for its weekday history). */
   everydayLimit: Cents;
@@ -59,7 +59,7 @@ export interface PlanDays {
   rows: PlanDayRow[];
   /** The lowest day at your limits. */
   limitsLow: { date: ISODate; cents: Cents };
-  /** To move so you stay above your cushion at your usual pace (0 when you do). */
+  /** To move so you stay above your minimum at your usual pace (0 when you do). */
   need: Cents;
   firstUnder: ISODate | null;
   moveBy: ISODate;
@@ -116,9 +116,9 @@ export function planDays(
   const cash = everydayCash(input, f, baseOn);
   const atLimits = new Map(f.days.map((d, i) => [d.date, d.closingCents - cash.cumulative[i]!]));
   const limitsLow = [...atLimits.entries()].reduce((b, e) => (e[1] < b[1] ? e : b), [f.days[0]!.date, Infinity] as [ISODate, number]);
-  // Below your cushion at your usual pace (the cautious view): how much to move, from where, by when.
+  // Below your minimum at your usual pace (the cautious view): how much to move, from where, by when.
   const usualLow = f.days.reduce((b, d) => { const v = realOn(d.date); return v != null && (b == null || v < b.cents) ? { date: d.date, cents: v } : b; }, null as { date: ISODate; cents: number } | null);
-  // The first day your balance goes under the cushion is when money has to be there; it's sized to
+  // The first day your balance goes under your minimum is when money has to be there; it's sized to
   // cover the lowest point after it, so one move covers every dip.
   const firstUnder = usualLow && usualLow.cents < f.floorCents ? f.days.find((d) => { const v = realOn(d.date); return v != null && v < f.floorCents; })?.date ?? usualLow.date : null;
   const need = firstUnder && usualLow ? Math.ceil((f.floorCents - usualLow.cents) / 5_000) * 5_000 : 0;

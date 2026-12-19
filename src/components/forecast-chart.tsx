@@ -57,7 +57,7 @@ export function ForecastChart({
   const fmtAxis = (v: number) => (hide ? "" : formatCents(Math.round(v * 100), { compact: true }));
   const summary = `Projected cash from ${formatShort(days[0]!.date)} to ${formatShort(days[days.length - 1]!.date)}. Lowest ${
     hide ? "hidden" : formatCents(lowest.cents)
-  } on ${formatShort(lowest.date)}. Cash floor ${hide ? "hidden" : formatCents(floorCents)}. The daily timeline below lists every value.`;
+  } on ${formatShort(lowest.date)}. Minimum balance ${hide ? "hidden" : formatCents(floorCents)}. The daily timeline below lists every value.`;
 
   return (
     <figure className="m-0">
@@ -71,7 +71,7 @@ export function ForecastChart({
           </span>
         )}
         <span className="inline-flex items-center gap-1.5">
-          <span className="inline-block w-4 border-t border-dashed" style={{ borderColor: FLOOR }} /> Cash floor
+          <span className="inline-block w-4 border-t border-dashed" style={{ borderColor: FLOOR }} /> Minimum balance
         </span>
       </div>
       <div role="img" aria-label={summary} style={{ height }}>
@@ -131,7 +131,7 @@ export function ForecastChart({
               y={floorCents / 100}
               stroke={FLOOR}
               strokeDasharray="4 4"
-              label={{ value: hide ? "Floor" : `Floor ${formatCents(floorCents, { compact: true })}`, fill: LABEL, fontSize: 11, position: "insideBottomRight" }}
+              label={{ value: hide ? "Minimum" : `Minimum ${formatCents(floorCents, { compact: true })}`, fill: LABEL, fontSize: 11, position: "insideBottomRight" }}
             />
             <Area type="stepAfter" dataKey="closing" stroke={SERIES_BALANCE} strokeWidth={2} fill="url(#fr-balance)" isAnimationActive={false} activeDot={{ r: 5, stroke: RING, strokeWidth: 2 }} />
             {allowanceByDay && (

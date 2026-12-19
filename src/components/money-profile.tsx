@@ -147,7 +147,7 @@ const E100: Record<Every100Key, { label: string; color: string }> = {
   subs: { label: "Subscriptions", color: GROUP_COLOR.subs },
   save: { label: "Savings", color: GROUP_COLOR.save },
   everyday: { label: "Everyday", color: "#3f8f5a" },
-  left: { label: "No job yet", color: "#8f9c8c" },
+  left: { label: "Not planned", color: "#8f9c8c" },
 };
 
 /** Every $100 of this month's pay as 100 dots. */

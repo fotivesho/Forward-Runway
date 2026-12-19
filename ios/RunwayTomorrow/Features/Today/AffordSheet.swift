@@ -4,7 +4,7 @@ import RunwayKit
 
 /// "Can I afford it?": the web's own check (Afford.check, a port of afford.ts). It asks whether the purchase
 /// fits in the free spending money of the pay period when the cash actually leaves (the day for debit, the
-/// statement's due date for a card), keeps cash above your cushion, and offers options with their trade-offs.
+/// statement's due date for a card), keeps cash above your minimum, and offers options with their trade-offs.
 /// Protected savings are never suggested.
 struct AffordSheet: View {
     /// Next payday, offered as a quick date.
@@ -305,7 +305,7 @@ struct VerdictHero: View {
 }
 
 /// Where the money comes from and when: the card bill against its max (the threshold), or this pay period's
-/// spending money; then the lowest point against your cushion.
+/// spending money; then the lowest point against your minimum.
 struct MoneyCard: View {
     let check: AffordCheck
     let today: Day
@@ -330,7 +330,7 @@ struct MoneyCard: View {
             let lows = check.lowestUsual ?? check.lowest
             LowPointBars(before: lows.before.cents, after: lows.after.cents, afterDate: lows.after.date, floorCents: check.floorCents)
             if let short = check.alreadyShort {
-                Label("Already \(Format.dollars(short.cents)) under your cushion on \(short.date.short) without this", systemImage: "exclamationmark.triangle.fill")
+                Label("Already \(Format.dollars(short.cents)) under your minimum on \(short.date.short) without this", systemImage: "exclamationmark.triangle.fill")
                     .font(.caption)
                     .foregroundStyle(Theme.warn)
             }
@@ -615,7 +615,7 @@ private struct PayTile: View {
 }
 
 
-/// Lowest point now vs. after buying, as two bars with your cushion marked.
+/// Lowest point now vs. after buying, as two bars with your minimum marked.
 private struct LowPointBars: View {
     let before: Cents
     let after: Cents
@@ -639,7 +639,7 @@ private struct LowPointBars: View {
             if floorCents > 0 {
                 HStack(spacing: 6) {
                     Capsule().fill(Theme.warn).frame(width: 2, height: 10)
-                    Text("Cushion \(Format.dollars(floorCents))")
+                    Text("Minimum \(Format.dollars(floorCents))")
                 }
                 .font(.caption2.weight(.medium))
                 .foregroundStyle(.secondary)

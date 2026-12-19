@@ -3993,7 +3993,7 @@
      "budgetCents": 42316
     },
     "explanation": [
-     "Lowest projected cash is $2,827.50 on Dec 3, $2,327.50 above your floor.",
+     "Lowest projected cash is $2,827.50 on Dec 3, $2,327.50 above your minimum.",
      "This pay period (Dec 3–Dec 6) can absorb $423.16 of flexible spending while every bill, card payment and savings transfer still clears."
     ],
     "cardFirst": null,
@@ -8294,7 +8294,7 @@
      "budgetCents": 41880
     },
     "explanation": [
-     "Lowest projected cash is $877.50 on Mar 1, $377.50 above your floor.",
+     "Lowest projected cash is $877.50 on Mar 1, $377.50 above your minimum.",
      "This pay period (Feb 26–Mar 1) can absorb $418.80 of flexible spending while every bill, card payment and savings transfer still clears."
     ],
     "cardFirst": null,
@@ -8572,7 +8572,7 @@
      "estimateCents": 300000,
      "reason": "At $3,000.00 it doesn't fit in any pay period in this forecast without cutting into bills, card payments or savings.",
      "impacts": [
-      "Lowest projected cash goes from $877.50 to −$1,102.50 — below your floor.",
+      "Lowest projected cash goes from $877.50 to −$1,102.50 — below your minimum.",
       "Put toward Car Loan (6.90% APR) instead, it would save about $207.00 in interest over a year.",
       "That's about 113 days of Wedding contributions."
      ],
@@ -12608,7 +12608,7 @@
      "budgetCents": 7836
     },
     "explanation": [
-     "Your account is on track to drop $1,292.50 below your $500.00 cushion on Dec 18. Mainly New laptop and phone ($4,500.00 on Dec 10) and Visa Rewards statement payment (in full) ($860.00 on Dec 15), before your next income on Dec 21. Move that much in before then.",
+     "Your account is on track to drop $1,292.50 below your $500.00 minimum on Dec 18. Mainly New laptop and phone ($4,500.00 on Dec 10) and Visa Rewards statement payment (in full) ($860.00 on Dec 15), before your next income on Dec 21. Move that much in before then.",
      "That's cash flow, not spending: what you put on your card now is paid later, so your limits stay at what next month's card bill can take.",
      "Your cash is set aside for bills until Dec 18: put everyday spending on your card until then. It's paid later, from later paychecks."
     ],
@@ -12766,7 +12766,7 @@
      "estimateCents": 8000,
      "reason": "You chose to go ahead with a $30.00 cap.",
      "impacts": [
-      "Lowest projected cash goes from −$792.50 to −$822.50 — below your floor.",
+      "Lowest projected cash goes from −$792.50 to −$822.50 — below your minimum.",
       "Put toward Car Loan (6.90% APR) instead, it would save about $2.07 in interest over a year.",
       "That's about 1 day of Wedding contributions."
      ],
@@ -12779,7 +12779,7 @@
      "estimateCents": 20000,
      "reason": "You chose to skip this.",
      "impacts": [
-      "Lowest projected cash goes from −$792.50 to −$992.50 — below your floor.",
+      "Lowest projected cash goes from −$792.50 to −$992.50 — below your minimum.",
       "Put toward Car Loan (6.90% APR) instead, it would save about $13.80 in interest over a year.",
       "That's about 8 days of Wedding contributions."
      ],
@@ -12792,7 +12792,7 @@
      "estimateCents": 30000,
      "reason": "You chose a cheaper version capped at $150.00.",
      "impacts": [
-      "Lowest projected cash goes from −$792.50 to −$942.50 — below your floor.",
+      "Lowest projected cash goes from −$792.50 to −$942.50 — below your minimum.",
       "Put toward Car Loan (6.90% APR) instead, it would save about $10.35 in interest over a year.",
       "That's about 6 days of Wedding contributions."
      ],
@@ -12805,7 +12805,7 @@
      "estimateCents": 40000,
      "reason": "Nothing is left for it this period (estimate $400.00).",
      "impacts": [
-      "Lowest projected cash goes from −$792.50 to −$1,192.50 — below your floor.",
+      "Lowest projected cash goes from −$792.50 to −$1,192.50 — below your minimum.",
       "Put toward Car Loan (6.90% APR) instead, it would save about $27.60 in interest over a year.",
       "That's about 15 days of Wedding contributions."
      ],
@@ -12819,7 +12819,7 @@
      "suggestedDate": "2026-12-21",
      "reason": "Doesn't fit before payday (only $0.00 free). It fits on or after Dec 21.",
      "impacts": [
-      "Lowest projected cash goes from −$792.50 to −$852.50 — below your floor.",
+      "Lowest projected cash goes from −$792.50 to −$852.50 — below your minimum.",
       "Put toward Car Loan (6.90% APR) instead, it would save about $4.14 in interest over a year.",
       "That's about 2 days of Wedding contributions."
      ],
@@ -12842,7 +12842,7 @@
      "suggestedDate": "2026-12-21",
      "reason": "Doesn't fit before payday (only $0.00 free). It fits on or after Dec 21.",
      "impacts": [
-      "Lowest projected cash goes from −$792.50 to −$1,042.50 — below your floor.",
+      "Lowest projected cash goes from −$792.50 to −$1,042.50 — below your minimum.",
       "Put toward Car Loan (6.90% APR) instead, it would save about $17.25 in interest over a year.",
       "That's about 9 days of Wedding contributions."
      ],
@@ -12865,7 +12865,7 @@
      "suggestedDate": "2026-12-21",
      "reason": "Doesn't fit before payday (only $0.00 free). It fits on or after Dec 21.",
      "impacts": [
-      "Lowest projected cash goes from −$792.50 to −$1,692.50 — below your floor.",
+      "Lowest projected cash goes from −$792.50 to −$1,692.50 — below your minimum.",
       "Put toward Car Loan (6.90% APR) instead, it would save about $62.10 in interest over a year.",
       "That's about 34 days of Wedding contributions."
      ],
@@ -12880,7 +12880,7 @@
      "reason": "Doesn't fit before payday (only $0.00 free). It fits on or after Dec 21.",
      "impacts": [
       "On Visa Rewards: lands on the statement closing Dec 20, paid from checking Jan 15. Cash isn't touched until then.",
-      "Lowest projected cash goes from −$792.50 to −$792.50 — below your floor.",
+      "Lowest projected cash goes from −$792.50 to −$792.50 — below your minimum.",
       "Put toward Car Loan (6.90% APR) instead, it would save about $10.35 in interest over a year.",
       "That's about 6 days of Wedding contributions."
      ],
@@ -12893,7 +12893,7 @@
      "estimateCents": 300000,
      "reason": "At $3,000.00 it doesn't fit in any pay period in this forecast without cutting into bills, card payments or savings.",
      "impacts": [
-      "Lowest projected cash goes from −$792.50 to −$3,792.50 — below your floor.",
+      "Lowest projected cash goes from −$792.50 to −$3,792.50 — below your minimum.",
       "Put toward Car Loan (6.90% APR) instead, it would save about $207.00 in interest over a year.",
       "That's about 113 days of Wedding contributions."
      ],
@@ -12906,7 +12906,7 @@
      "estimateCents": 120000,
      "reason": "At $1,200.00 it doesn't fit in any pay period in this forecast without cutting into bills, card payments or savings.",
      "impacts": [
-      "Lowest projected cash goes from −$792.50 to −$792.50 — below your floor.",
+      "Lowest projected cash goes from −$792.50 to −$792.50 — below your minimum.",
       "Put toward Car Loan (6.90% APR) instead, it would save about $82.80 in interest over a year.",
       "That's about 45 days of Wedding contributions."
      ],
@@ -13478,7 +13478,7 @@
      "budgetCents": 0
     },
     "explanation": [
-     "Even if you spend nothing extra, your account is on track to drop $270.00 below your $1,000.00 cushion on Feb 12. Mainly Rent ($1,400.00 on Feb 2) and New laptop ($800.00 on Feb 7), before your next income on Feb 13.",
+     "Even if you spend nothing extra, your account is on track to drop $270.00 below your $1,000.00 minimum on Feb 12. Mainly Rent ($1,400.00 on Feb 2) and New laptop ($800.00 on Feb 7), before your next income on Feb 13.",
      "So everyday spending is set to $0 for now, to protect your bills. To fix it: move money from savings, pay less on a card this month, push back a bill, or add income. What if shows the options."
     ],
     "cardFirst": null,
@@ -13614,7 +13614,7 @@
     "eventIds": []
    },
    "notes": [
-    "Even if you spend nothing extra, your account is on track to drop $270.00 below your $1,000.00 cushion on Feb 12. Mainly Rent ($1,400.00 on Feb 2) and New laptop ($800.00 on Feb 7), before your next income on Feb 13."
+    "Even if you spend nothing extra, your account is on track to drop $270.00 below your $1,000.00 minimum on Feb 12. Mainly Rent ($1,400.00 on Feb 2) and New laptop ($800.00 on Feb 7), before your next income on Feb 13."
    ]
   }
  },
@@ -13705,7 +13705,7 @@
      "budgetCents": 0
     },
     "explanation": [
-     "Even if you spend nothing extra, your account is on track to drop $1,000.00 below your $1,000.00 cushion on May 20.",
+     "Even if you spend nothing extra, your account is on track to drop $1,000.00 below your $1,000.00 minimum on May 20.",
      "So everyday spending is set to $0 for now, to protect your bills. To fix it: move money from savings, pay less on a card this month, push back a bill, or add income. What if shows the options."
     ],
     "cardFirst": null,
@@ -13898,7 +13898,7 @@
     "eventIds": []
    },
    "notes": [
-    "Even if you spend nothing extra, your account is on track to drop $1,000.00 below your $1,000.00 cushion on May 20."
+    "Even if you spend nothing extra, your account is on track to drop $1,000.00 below your $1,000.00 minimum on May 20."
    ]
   }
  }

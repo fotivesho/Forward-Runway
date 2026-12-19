@@ -11793,7 +11793,7 @@
    "horizon": 90,
    "expected": {
     "verdict": "fits_with_savings",
-    "summary": "Cash would dip $1,391.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,391.50 from savings to cover it.",
+    "summary": "Cash would dip $1,391.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,391.50 from savings to cover it.",
     "baseline": {
      "lowestCents": -79250,
      "lowestDate": "2026-12-18",
@@ -11866,7 +11866,7 @@
    "horizon": 90,
    "expected": {
     "verdict": "fits_with_savings",
-    "summary": "Cash would dip $3,692.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $3,692.50 from savings to cover it.",
+    "summary": "Cash would dip $3,692.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $3,692.50 from savings to cover it.",
     "baseline": {
      "lowestCents": -79250,
      "lowestDate": "2026-12-18",
@@ -12163,7 +12163,7 @@
    "horizon": 90,
    "expected": {
     "verdict": "fits_with_savings",
-    "summary": "Cash would dip $1,292.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
+    "summary": "Cash would dip $1,292.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
     "baseline": {
      "lowestCents": -79250,
      "lowestDate": "2026-12-18",
@@ -12245,7 +12245,7 @@
    "horizon": 90,
    "expected": {
     "verdict": "fits_with_savings",
-    "summary": "Cash would dip $2,647.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $2,647.50 from savings to cover it.",
+    "summary": "Cash would dip $2,647.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $2,647.50 from savings to cover it.",
     "baseline": {
      "lowestCents": -79250,
      "lowestDate": "2026-12-18",

@@ -171,7 +171,7 @@ export function PlanCalendar({
             <span className="block">The small amount under each date is how much you can spend that day on everyday things and still cover every bill, savings transfer and plan.</span>
             <span className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
               <span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-brand align-middle" />You&apos;re good</span>
-              <span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-warn align-middle" />Doable</span>
+              <span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-warn align-middle" />With a change</span>
               <span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-danger align-middle" />Not yet</span>
               <span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-info align-middle" />Needs a cost</span>
               <span><span className="mr-1 rounded bg-brand px-1 text-[9px] font-bold uppercase text-brand-ink">Pay</span>Payday</span>

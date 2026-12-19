@@ -57,7 +57,7 @@ struct BillsScreen: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 28) {
-                    PillSwitch(options: [PillOption(value: MoneyPart.budget, label: "Budget"), PillOption(value: .bills, label: "Autopilot"), PillOption(value: .activity, label: "Activity"), PillOption(value: .insights, label: "Insights")], selection: $part.animation(.smooth))
+                    PillSwitch(options: [PillOption(value: MoneyPart.budget, label: "Budget"), PillOption(value: .bills, label: "Bills"), PillOption(value: .activity, label: "Activity"), PillOption(value: .insights, label: "Insights")], selection: $part.animation(.smooth))
                     if part == .budget {
                         BudgetView(today: today)
                     } else if part == .activity {
@@ -1146,7 +1146,7 @@ struct FlowCanvas: View {
                         text("Spent", x2 + 20, sm - 7, .caption, AutoColor.soft)
                         text(Format.dollars(spentAll), x2 + 20, sm + 8, .footnote.bold(), AutoColor.cream)
                         if over > 0 {
-                            // Spent more than yours: the extra came from somewhere else (savings, the card, the cushion).
+                            // Spent more than yours: the extra came from somewhere else (savings, the card, your minimum).
                             let oh = min(70, max(10, CGFloat(over) * k))
                             ctx.fill(Path(roundedRect: CGRect(x: x2, y: y2 + s1 + gap, width: 12, height: oh), cornerRadius: 2), with: .color(AutoColor.over))
                             text("Over by", x2 + 20, y2 + s1 + gap + 8, .caption, AutoColor.over)

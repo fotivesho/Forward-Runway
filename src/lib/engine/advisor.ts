@@ -22,7 +22,7 @@ export type AllowanceStatus = "ok" | "tight" | "shortfall";
 
 export interface Allowance {
   status: AllowanceStatus;
-  /** Most you could spend today without any future day dropping below your floor. */
+  /** Most you could spend today without any future day dropping below your minimum. */
   safeToSpendCents: Cents;
   /**
    * How far cash dips below the floor before any flexible spending (0 if none). A cash-flow problem:
@@ -213,7 +213,7 @@ export function computeAllowance(forecast: Forecast, split: PaySplit = []): Allo
 
   if (minSlack < 0 && current.dailyRateCents === 0) {
     explanation.push(
-      `Even if you spend nothing extra, your account is on track to drop ${formatCents(-minSlack)} below your ${formatCents(floor)} cushion on ${formatShort(days[minIdx]!.date)}.${cause}`,
+      `Even if you spend nothing extra, your account is on track to drop ${formatCents(-minSlack)} below your ${formatCents(floor)} minimum on ${formatShort(days[minIdx]!.date)}.${cause}`,
       "So everyday spending is set to $0 for now, to protect your bills. To fix it: move money from savings, pay less on a card this month, push back a bill, or add income. What if shows the options.",
     );
     return {
@@ -234,12 +234,12 @@ export function computeAllowance(forecast: Forecast, split: PaySplit = []): Allo
   const status: AllowanceStatus = current.dailyRateCents < 1_500 || minSlack < floor * 0.25 ? "tight" : "ok";
   if (minSlack < 0) {
     explanation.push(
-      `Your account is on track to drop ${formatCents(-minSlack)} below your ${formatCents(floor)} cushion on ${formatShort(days[minIdx]!.date)}.${cause} Move that much in before then.`,
+      `Your account is on track to drop ${formatCents(-minSlack)} below your ${formatCents(floor)} minimum on ${formatShort(days[minIdx]!.date)}.${cause} Move that much in before then.`,
       `That's cash flow, not spending: what you put on your card now is paid later, so your limits stay at what next month's card bill can take.`,
     );
   } else {
     explanation.push(
-      `Lowest projected cash is ${formatCents(days[minIdx]!.closingCents)} on ${formatShort(days[minIdx]!.date)}, ${formatCents(minSlack)} above your floor.`,
+      `Lowest projected cash is ${formatCents(days[minIdx]!.closingCents)} on ${formatShort(days[minIdx]!.date)}, ${formatCents(minSlack)} above your minimum.`,
       `This pay period (${formatShort(current.start)}–${formatShort(current.end)}) can absorb ${formatCents(current.budgetCents)} of flexible spending while every bill, card payment and savings transfer still clears.`,
     );
   }
@@ -426,8 +426,8 @@ export function planDailySpending(
         suggestedDate: later != null ? allowance.periods[later]!.start : undefined,
         reason:
           later != null
-            ? `Cash is projected to fall below your floor; after ${formatShort(allowance.periods[later]!.start)} there's room for it.`
-            : "Cash is projected to fall below your floor. Skipping keeps bills and card payments covered.",
+            ? `Cash is projected to fall below your minimum; after ${formatShort(allowance.periods[later]!.start)} there's room for it.`
+            : "Cash is projected to fall below your minimum. Skipping keeps bills and card payments covered.",
         impacts,
         userDecided: false,
       });
@@ -596,7 +596,7 @@ export function eventImpacts(input: EngineInput, forecast: Forecast, e: PlannedE
     const lowBefore = before.length ? Math.min(...before.map((d) => d.closingCents)) : Number.POSITIVE_INFINITY;
     const newLow = Math.min(lowBefore, low.closingCents - cents);
     out.push(
-      `Lowest projected cash goes from ${formatCents(forecast.lowest.cents)} to ${formatCents(newLow)}${newLow < forecast.floorCents ? " — below your floor" : ""}.`,
+      `Lowest projected cash goes from ${formatCents(forecast.lowest.cents)} to ${formatCents(newLow)}${newLow < forecast.floorCents ? " — below your minimum" : ""}.`,
     );
   }
   const debts = input.accounts.filter((a) => a.kind === "loan" && (a.balanceCents ?? 0) > 0 && (a.aprBps ?? 0) > 0);

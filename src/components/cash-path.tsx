@@ -80,7 +80,7 @@ export function CashPath({
               {l.label} <Money cents={l.cents[l.cents.length - 1]!} whole className="font-semibold text-muted" />
             </li>
           ))}
-          {floorCents != null && <li className="flex items-center gap-1 text-faint"><span className="inline-block w-3 border-t border-dashed border-faint" />Floor</li>}
+          {floorCents != null && <li className="flex items-center gap-1 text-faint"><span className="inline-block w-3 border-t border-dashed border-faint" />Minimum</li>}
         </ul>
       )}
     </figure>

@@ -65,10 +65,10 @@ struct RunwayHeadline: View {
             return "Cash runs out \(Format.shortDate(out)) unless something changes."
         }
         if let under = s.firstBelowFloor {
-            return "Dips under your \(cushion) cushion on \(Format.shortDate(under))."
+            return "Dips under your \(cushion) minimum on \(Format.shortDate(under))."
         }
         if s.floorCents <= 0 { return "Cash stays positive for the next 6 months." }
-        return "Above your \(cushion) cushion for the next 6 months."
+        return "Above your \(cushion) minimum for the next 6 months."
     }
 
     // MARK: Scrubbing

@@ -76,7 +76,7 @@ export function Timeline({ days, selected, mode = "balance", onlyActive = true }
                   {d.negative ? (
                     <span className="ml-2"><Badge tone="bad">Below $0</Badge></span>
                   ) : d.belowFloor ? (
-                    <span className="ml-2"><Badge tone="warn">Below floor</Badge></span>
+                    <span className="ml-2"><Badge tone="warn">Below minimum</Badge></span>
                   ) : null}
                 </p>
                 {mode === "balance" ? (

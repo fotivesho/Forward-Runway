@@ -36,7 +36,7 @@ const OWN_KINDS: Array<[string | null, string]> = [
   ["Dining", "Dining out"], ["Shopping", "Shopping"], ["Entertainment", "Event or show"], ["Travel", "Trip"], ["Gifts", "Gift"],
   ["Celebrations", "Party"], ["Personal care", "Self-care"], ["Home", "Home"], ["Car", "Car"], [null, "Something else"],
 ];
-const VERDICT_SHORT = { yes: "Good", yes_with_plan: "Doable", not_yet: "Not yet" } as const;
+const VERDICT_SHORT = { yes: "Good", yes_with_plan: "With a change", not_yet: "Not yet" } as const;
 
 /**
  * What if: the money question, answered in one place. Your numbers up top, one question box,
@@ -138,7 +138,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
       return later.verdict === "yes" ? [{ id: c.id, name: cardName(c.name), date: d2, due: later.card?.due ?? null }] : [];
     });
   }, [valid, hasAccounts, cards, payWith, check, ctx, cents, date, reserved]);
-  // Already under your cushion (or the card bill already over what cash covers): the fix is one move
+  // Already under your minimum (or the card bill already over what cash covers): the fix is one move
   // from savings that covers the whole gap, by two days before the low point. Never a protected fund.
   const low = check ? (check.lowestUsual ?? check.lowest) : null;
   const alreadyShort = !!check && !!low && (low.before.cents < check.floorCents || (!!check.card && !check.cash.beyondHorizon && check.card.usualCents > check.card.capCents));
@@ -378,7 +378,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
                           <p className="flex items-center justify-between text-sm font-bold text-ink">
                             <span>Next 60 days</span>
                             <Info label="The ripple">
-                              Your checking balance over the next 60 days, with and without this purchase. Both lines include paychecks, bills and your usual everyday spending. The gap between them is the purchase. The dashed line is your cushion: if the colored line dips below it, money gets tight that day.
+                              Your checking balance over the next 60 days, with and without this purchase. Both lines include paychecks, bills and your usual everyday spending. The gap between them is the purchase. The dashed line is your minimum: if the colored line dips below it, money gets tight that day.
                             </Info>
                           </p>
                           <div className="mt-2">
@@ -394,7 +394,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
                           {ripple.usualCents > 0 && (
                             <p className="mt-2 text-xs text-muted">
                               Usual spend to {formatShort(m.plan.allowance.current.end)} ~<Money cents={ripple.usualCents} whole className="font-semibold text-ink" />
-                              {ripple.lowWith < snapshot.settings.cashFloorCents && Math.min(...ripple.without) >= snapshot.settings.cashFloorCents && <span className="font-semibold text-warn"> · dips under your floor {formatShort(ripple.lowDate)}</span>}
+                              {ripple.lowWith < snapshot.settings.cashFloorCents && Math.min(...ripple.without) >= snapshot.settings.cashFloorCents && <span className="font-semibold text-warn"> · dips under your minimum {formatShort(ripple.lowDate)}</span>}
                             </p>
                           )}
                         </div>
@@ -448,7 +448,7 @@ function describe(adj: Adjustment, snapshot: Snapshot): string {
     case "set_balance":
       return `Set balance to $${(adj.balanceCents / 100).toFixed(2)}`;
     case "set_floor":
-      return `Cash floor $${(adj.cents / 100).toFixed(2)}`;
+      return `Minimum balance $${(adj.cents / 100).toFixed(2)}`;
   }
 }
 
@@ -491,7 +491,7 @@ function ScenarioBuilder({ snapshot, input, today }: { snapshot: Snapshot; input
       if (!d) return setError("That item has no upcoming dates.");
       adj = { type, ruleId: rule.id, date: d };
     } else if (type === "set_floor") {
-      if (cents == null || cents < 0) return setError("Enter a floor amount.");
+      if (cents == null || cents < 0) return setError("Enter a minimum balance.");
       adj = { type, cents };
     }
     if (adj) {
@@ -502,7 +502,7 @@ function ScenarioBuilder({ snapshot, input, today }: { snapshot: Snapshot; input
   }
 
   return (
-    <Card title={<>What-if scenarios <Info label="What-if scenarios">Try a change and see its effect, without changing anything real. For example: a raise, cancelling a subscription, skipping a bill once, or a bigger cushion. Nothing is saved unless you save the scenario.</Info></>} id="scenarios">
+    <Card title={<>What-if scenarios <Info label="What-if scenarios">Try a change and see its effect, without changing anything real. For example: a raise, cancelling a subscription, skipping a bill once, or a bigger minimum balance. Nothing is saved unless you save the scenario.</Info></>} id="scenarios">
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="flex flex-col gap-1">
           <span className="text-sm font-medium">Change</span>
@@ -510,7 +510,7 @@ function ScenarioBuilder({ snapshot, input, today }: { snapshot: Snapshot; input
             options={[
               { value: "add_one_time", label: "Add a one-time amount", icon: "plan" },
               ...(snapshot.rules.length ? [{ value: "change_rule_amount", label: "Change a recurring amount", icon: "bill" }, { value: "pause_rule", label: "Stop a recurring item", icon: "Subscriptions" }, { value: "skip_occurrence", label: "Skip one date", icon: "plan" }] : []),
-              { value: "set_floor", label: "Different cash floor", icon: "save" },
+              { value: "set_floor", label: "Different minimum balance", icon: "save" },
             ]} />
         </div>
         {type === "add_one_time" && (
@@ -533,7 +533,7 @@ function ScenarioBuilder({ snapshot, input, today }: { snapshot: Snapshot; input
           </div>
         )}
         {type !== "pause_rule" && type !== "skip_occurrence" && (
-          <div className="flex flex-col gap-1"><label htmlFor="s-amt" className="text-sm font-medium">{type === "set_floor" ? "Floor" : type === "change_rule_amount" ? "New amount" : "Amount"}</label><input id="s-amt" className="input" inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="0.00" /></div>
+          <div className="flex flex-col gap-1"><label htmlFor="s-amt" className="text-sm font-medium">{type === "set_floor" ? "Minimum balance" : type === "change_rule_amount" ? "New amount" : "Amount"}</label><input id="s-amt" className="input" inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="0.00" /></div>
         )}
         <div className="flex items-end"><button type="button" className="btn btn-secondary w-full" onClick={add}>Add to scenario</button></div>
       </div>
@@ -565,7 +565,7 @@ function ScenarioBuilder({ snapshot, input, today }: { snapshot: Snapshot; input
               </div>
             ))}
           </dl>
-          {cmp.scenario.firstBelowFloor && <Notice tone="warn">In this scenario cash falls below your floor on {formatShort(cmp.scenario.firstBelowFloor)}.</Notice>}
+          {cmp.scenario.firstBelowFloor && <Notice tone="warn">In this scenario cash falls below your minimum on {formatShort(cmp.scenario.firstBelowFloor)}.</Notice>}
           <ForecastChart days={cmp.scenario.days} floorCents={cmp.scenario.floorCents} lowest={cmp.scenario.lowest} />
           <ActionForm action={saveScenario} aria-label="Save scenario" className="flex flex-wrap items-end gap-2" onSuccess={() => setName("")}>
             <input type="hidden" name="adjustments" value={JSON.stringify(adjs)} />

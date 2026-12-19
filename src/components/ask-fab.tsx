@@ -12,7 +12,7 @@ type Turn = { q: string; a: string | null; error?: string; followUps: string[] }
 /** What you're looking at, and questions worth asking there. */
 function screenFor(path: string): { name: string; chips: string[] } {
   const p = path.replace(/^\/(app|demo)/, "") || "/";
-  if (p.startsWith("/spend/bills")) return { name: "Autopilot", chips: ["What are all my subscriptions?", "Which bills went up lately?", "How much goes out on autopilot each month?"] };
+  if (p.startsWith("/spend/bills")) return { name: "Bills", chips: ["What are all my subscriptions?", "Which bills went up lately?", "How much goes out on autopilot each month?"] };
   if (p.startsWith("/spend/trends") || p.startsWith("/spend/patterns") || p.startsWith("/spend/reports") || p.startsWith("/spend/flow"))
     return { name: "Insights", chips: ["What kind of spender am I?", "Why do my weekends cost more?", "What's one easy thing I could change?"] };
   if (p.startsWith("/spend/transactions") || p.startsWith("/activity")) return { name: "Activity", chips: ["What did I spend most on this week?", "Any charges that look unusual?", "How much do I spend on coffee?"] };

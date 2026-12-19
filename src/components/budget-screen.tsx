@@ -350,7 +350,7 @@ export function SummaryRow({ href, icon, name, sub, cents, shift, done, pace }: 
 
 const FREQ: Record<string, string> = { weekly: "weekly", biweekly: "every two weeks", semimonthly: "twice a month", monthly: "monthly" };
 
-/** "Found for you": something in your history that looks like it repeats. */
+/** "Looks like it repeats": something in your history that looks like it repeats. */
 export function FoundRow({ suggestions, accounts, today }: { suggestions: RecurringSuggestion[]; accounts: Account[]; today: ISODate }) {
   const [open, setOpen] = useState(false);
   // "See what repeats" (after an import, or a new monthly charge) links straight here.
@@ -361,7 +361,7 @@ export function FoundRow({ suggestions, accounts, today }: { suggestions: Recurr
   const s = suggestions[0]!;
   return (
     <div id="found" className="scroll-mt-20">
-    <ListGroup label="Found for you">
+    <ListGroup label="Looks like it repeats">
       <button type="button" onClick={() => setOpen(true)} className="press flex w-full items-center gap-3 px-4 py-3 text-left">
         <Glyph name={s.category ?? "bill"} size="md" />
         <span className="min-w-0 flex-1">

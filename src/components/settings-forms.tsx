@@ -44,7 +44,7 @@ export function SettingsForm({ snapshot }: { snapshot: Snapshot }) {
   const s = snapshot.settings;
   return (
     <ActionForm action={saveSettings} className="grid gap-3 sm:grid-cols-2" aria-label="Forecast settings">
-      <MoneyField name="cashFloor" label="Cash floor" defaultValue={centsToInput(s.cashFloorCents)} hint="Your cushion: the least you ever want in checking. Daily spending limits are set so your balance never drops below it, even on the tightest day." required />
+      <MoneyField name="cashFloor" label="Minimum balance" defaultValue={centsToInput(s.cashFloorCents)} hint="The least you ever want in checking. Daily spending limits are set so your balance never drops below it, even on the tightest day." required />
       <SelectField name="defaultHorizonDays" label="Default forecast length" defaultValue={String(s.defaultHorizonDays)} options={[{ value: "30", label: "30 days" }, { value: "60", label: "60 days" }, { value: "90", label: "90 days" }]} />
       <Field name="staleAfterDays" type="number" min={1} max={60} label="Treat cash balances as out of date after (days)" defaultValue={s.staleAfterDays} required />
       <Field name="unseenPlansBufferPct" type="number" min={0} max={50} label="Buffer for plans I can't see (%)" defaultValue={s.unseenPlansBufferPct} hint="If a calendar isn’t connected or stops syncing, there may be plans we can’t see. This keeps a small share of your spending money aside, just in case." required />

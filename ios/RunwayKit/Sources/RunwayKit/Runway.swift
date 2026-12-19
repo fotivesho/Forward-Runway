@@ -1,16 +1,16 @@
 import Foundation
 
-/// The forecast in a sentence: how long your cash stays above your cushion, and its low point.
+/// The forecast in a sentence: how long your cash stays above your minimum, and its low point.
 public struct RunwaySummary: Sendable, Hashable {
     public let today: Day
     public let horizonDays: Int
     public let floorCents: Cents
-    /// Days until cash first dips below the cushion (0 = it already has); nil when it never does in the horizon.
+    /// Days until cash first dips below your minimum (0 = it already has); nil when it never does in the horizon.
     public private(set) var daysAboveFloor: Int?
     public private(set) var firstBelowFloor: Day?
     public private(set) var firstNegative: Day?
     public private(set) var lowest: LowPoint
-    /// How far the lowest point stays above the cushion (negative when it goes under).
+    /// How far the lowest point stays above your minimum (negative when it goes under).
     public private(set) var headroomCents: Cents
     public let startingCashCents: Cents
     public private(set) var endingCashCents: Cents
@@ -51,7 +51,7 @@ public struct RunwaySummary: Sendable, Hashable {
         case calm, tight, short
     }
 
-    /// Calm with room to spare, tight when the cushion is reached, short when cash runs out.
+    /// Calm with room to spare, tight when your minimum is reached, short when cash runs out.
     public var tone: Tone {
         if firstNegative != nil { return .short }
         if firstBelowFloor != nil { return .tight }

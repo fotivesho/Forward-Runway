@@ -303,10 +303,10 @@ struct TodayScreen: View {
                 AffordSheet(payday: a.periods.dropFirst().first(where: \.startsWithIncome)?.start)
             }
             if let date = a.shortfallDate {
-                // A dip below your cushion is cash flow: moving money in fixes it (it only zeroes the limit when
+                // A dip below your minimum is cash flow: moving money in fixes it (it only zeroes the limit when
                 // spending would deepen it).
                 Button { fixing = Fixing(cents: a.shortfallCents, date: date, why: a.explanation) } label: {
-                    Label(a.status == .shortfall ? "Fix it" : "Cash dips \(Format.dollars(a.shortfallCents)) below your cushion \(date.short) · cover it",
+                    Label(a.status == .shortfall ? "Fix it" : "Cash dips \(Format.dollars(a.shortfallCents)) below your minimum \(date.short) · cover it",
                           systemImage: "wrench.and.screwdriver.fill")
                         .font(.subheadline.weight(.semibold))
                 }

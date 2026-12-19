@@ -307,7 +307,7 @@ export const goalSchema = z
 
 export const settingsSchema = z
   .object({
-    cashFloor: money("your cash floor"),
+    cashFloor: money("your minimum balance"),
     defaultHorizonDays: z.coerce.number().refine((h) => [30, 60, 90].includes(h), "Choose 30, 60 or 90 days."),
     staleAfterDays: z.coerce.number({ invalid_type_error: "Enter a number of days." }).int().min(1, "At least 1 day.").max(60, "At most 60 days."),
     autoPayStatements: checkbox,

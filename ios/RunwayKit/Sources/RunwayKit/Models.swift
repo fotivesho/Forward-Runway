@@ -320,7 +320,7 @@ public struct SavingsGoal: Codable, Sendable, Hashable, Identifiable {
 }
 
 public struct ForecastSettings: Codable, Sendable, Hashable {
-    /// The cushion: cash below this is "below your floor".
+    /// The cushion: cash below this is "below your minimum".
     public var cashFloorCents: Cents
     public var defaultHorizonDays: Int
     /// Spendable balances older than this many days are stale.

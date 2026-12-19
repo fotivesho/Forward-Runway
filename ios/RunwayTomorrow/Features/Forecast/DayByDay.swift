@@ -169,12 +169,12 @@ struct DayByDayCard: View {
     private static let longWeekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
     private static func weekday(_ d: Day) -> String { weekdays[d.weekday] }
 
-    // MARK: Below the cushion
+    // MARK: Below your minimum
 
     private var moveLine: some View {
         HStack(spacing: 8) {
             Image(systemName: "exclamationmark.triangle.fill").font(.caption)
-            Text("Below your cushion · move \(Format.dollars(days.need))\(days.from.map { " from \($0.name)" } ?? "") by \(Format.shortDate(days.moveBy))")
+            Text("Below your minimum · move \(Format.dollars(days.need))\(days.from.map { " from \($0.name)" } ?? "") by \(Format.shortDate(days.moveBy))")
                 .font(.caption)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 4)

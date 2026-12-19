@@ -45,7 +45,7 @@ struct WhatIfView: View {
             affordCard
             VStack(alignment: .leading, spacing: 12) {
                 SectionTitle(text: "Bigger what-ifs")
-                Text("Try a change and see its effect, without changing anything real: a raise, cancelling a subscription, skipping a bill once, or a bigger cushion.")
+                Text("Try a change and see its effect, without changing anything real: a raise, cancelling a subscription, skipping a bill once, or a bigger minimum balance.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                 changesCard
@@ -156,7 +156,7 @@ struct WhatIfView: View {
                 tile("Daily limit", c.baseDailyAllowanceCents, c.scenarioDailyAllowanceCents, c.dailyAllowanceDeltaCents)
             }
             if let d = c.scenario.firstBelowFloor {
-                Label("With these changes, cash falls under your \(Format.dollars(c.scenario.floorCents)) cushion on \(d.short).",
+                Label("With these changes, cash falls under your \(Format.dollars(c.scenario.floorCents)) minimum on \(d.short).",
                       systemImage: "exclamationmark.triangle.fill")
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(Theme.warn)
@@ -202,7 +202,7 @@ struct WhatIfView: View {
         .background(Theme.surface, in: .rect(cornerRadius: 18, style: .continuous))
     }
 
-    /// Cash each day, now (faint) and with the changes, against your cushion.
+    /// Cash each day, now (faint) and with the changes, against your minimum.
     private func chart(_ c: ScenarioComparison) -> some View {
         let tint = c.scenario.firstBelowFloor != nil ? Theme.warn : Theme.brand
         return VStack(alignment: .leading, spacing: 8) {
@@ -220,7 +220,7 @@ struct WhatIfView: View {
                         .interpolationMethod(.stepEnd)
                 }
                 if c.scenario.floorCents > 0 {
-                    RuleMark(y: .value("Cushion", Double(c.scenario.floorCents) / 100))
+                    RuleMark(y: .value("Minimum", Double(c.scenario.floorCents) / 100))
                         .foregroundStyle(Theme.warn.opacity(0.7))
                         .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 4]))
                 }
@@ -240,7 +240,7 @@ struct WhatIfView: View {
             HStack(spacing: 14) {
                 legend(Color.secondary.opacity(0.45), "Now")
                 legend(tint, "With changes")
-                if c.scenario.floorCents > 0 { legend(Theme.warn.opacity(0.7), "Cushion", dashed: true) }
+                if c.scenario.floorCents > 0 { legend(Theme.warn.opacity(0.7), "Minimum", dashed: true) }
             }
             .font(.caption)
             .foregroundStyle(.secondary)
@@ -319,7 +319,7 @@ struct WhatIfView: View {
         case let .pauseRule(id): return "Stop \(rule(id))"
         case let .skipOccurrence(id, date): return "Skip \(rule(id)) on \(date.short)"
         case let .setBalance(_, cents): return "Set balance to \(Format.dollars(cents))"
-        case let .setFloor(cents): return "Cash cushion \(Format.dollars(cents))"
+        case let .setFloor(cents): return "Minimum balance \(Format.dollars(cents))"
         }
     }
 
@@ -350,7 +350,7 @@ private struct AddChangeSheet: View {
             case .changeAmount: "Change an amount"
             case .stop: "Stop an item"
             case .skip: "Skip one date"
-            case .cushion: "Different cushion"
+            case .cushion: "Different minimum balance"
             }
         }
         var symbol: String {
@@ -558,7 +558,7 @@ private struct AddChangeSheet: View {
                 }
             }
         case .cushion:
-            AmountField(caption: "Cushion", amount: $amount)
+            AmountField(caption: "Minimum", amount: $amount)
             Text("The balance you'd like to keep in checking at all times. Now \(Format.dollars(input.settings.cashFloorCents)).")
                 .font(.footnote)
                 .foregroundStyle(.secondary)

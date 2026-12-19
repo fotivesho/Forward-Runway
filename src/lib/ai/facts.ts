@@ -46,7 +46,7 @@ export function voiceFor(v: AiVoice): string {
     "Never chain clauses with colons, semicolons, dashes or 'plus'. No 'so you've got', 'just not', 'the busy one', 'lands', 'slack'.",
     "At most two numbers in a sentence and three in the whole answer; pick the ones that matter.",
     "Get days right: use the weekday given with each date, and never put a plan on a different day than the facts say.",
-    "Never contradict the facts' warnings: if money dips below their cushion or there's a shortfall, don't say they have room.",
+    "Never contradict the facts' warnings: if money dips below their minimum or there's a shortfall, don't say they have room.",
     "Name real things: the place, the day, the plan ('Saturday's dinner at Mitsuru', 'rent on the 1st'), not 'expenses in this category'.",
     "Never open with 'Based on your spending', 'It looks like', 'According to', 'Great news' or their name. No filler, no hedging, no exclamation marks, no emojis.",
     "Contractions, everyday words. Dollars as $1,234, whole dollars unless cents matter.",

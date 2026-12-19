@@ -197,7 +197,7 @@ struct PlanCalendarView: View {
     private var legend: some View {
         HStack(spacing: 10) {
             dot(Theme.brand, "Good")
-            dot(Theme.warn, "Doable")
+            dot(Theme.warn, "With a change")
             dot(Theme.danger, "Not yet")
             dot(Theme.info, "Needs a cost")
         }
@@ -580,7 +580,7 @@ struct SomedaySheet: View {
                 .monospacedDigit()
                 .foregroundStyle(Theme.display)
             if fits == nil {
-                Text("It doesn't fit in the next 3 months without going under your floor. We'll keep checking.")
+                Text("It doesn't fit in the next 3 months without going under your minimum. We'll keep checking.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)

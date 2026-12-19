@@ -57,7 +57,7 @@ export function ForecastView({ snapshot, today }: { snapshot: Snapshot; today: I
               <h2 id="fc-title" className="text-sm font-bold text-muted">
                 Lowest ahead
                 <Info label="How this is worked out">
-                  The lowest your checking balance will get, looking ahead. We start from today&apos;s balance, add each paycheck, subtract each bill, card payment and plan{life.hasModel ? ", and also subtract your usual everyday spending (learned from your habits)" : ""}. The lowest point is when money is tightest. If it stays above your cushion, you&apos;re safe. The faint line shows scheduled items only.
+                  The lowest your checking balance will get, looking ahead. We start from today&apos;s balance, add each paycheck, subtract each bill, card payment and plan{life.hasModel ? ", and also subtract your usual everyday spending (learned from your habits)" : ""}. The lowest point is when money is tightest. If it stays above your minimum, you&apos;re safe. The faint line shows scheduled items only.
                 </Info>
               </h2>
               <div role="group" aria-label="Forecast horizon" className="flex rounded-full bg-surface-3 p-1">
@@ -72,7 +72,7 @@ export function ForecastView({ snapshot, today }: { snapshot: Snapshot; today: I
             <p className={`font-num mt-3 text-6xl leading-none tracking-tight tabular ${below ? "text-warn" : "text-display"}`}><CountUpMoney cents={life.low.cents} whole sign={life.low.cents < 0} /></p>
             <p className="mt-2 text-sm">
               <span className={`font-semibold ${below ? "text-warn" : "text-brand"}`}>
-                {below ? <><Money cents={f.floorCents - life.low.cents} whole /> under your floor</> : <><Money cents={life.low.cents - f.floorCents} whole /> above your floor</>}
+                {below ? <><Money cents={f.floorCents - life.low.cents} whole /> under your minimum</> : <><Money cents={life.low.cents - f.floorCents} whole /> above your minimum</>}
               </span>
               <span className="text-faint"> · {formatShort(life.low.date)}</span>
             </p>
@@ -219,7 +219,7 @@ export function CardBillForecast({ card, snapshot, today, realOn }: { card: Retu
  * Every day ahead, one quiet line each: the day, its limit, and where your balance lands. Tap a day
  * for the rest: why the limit is what it is, plans, bills and paychecks, and usual everyday spending.
  */
-/** Below your cushion: one quiet line, how much to move and by when, a tap to plan it. */
+/** Below your minimum: one quiet line, how much to move and by when, a tap to plan it. */
 function MoveLine({ need, by, from }: { need: number; by: ISODate; from: { id: string; name: string } | null }) {
   const router = useRouter();
   const [done, setDone] = useState<string | null>(null);
@@ -227,7 +227,7 @@ function MoveLine({ need, by, from }: { need: number; by: ISODate; from: { id: s
   const demo = typeof window !== "undefined" && window.location.pathname.startsWith("/demo");
   return (
     <p className="flex flex-wrap items-center gap-x-2 px-1 pb-2 text-[11px] text-warn">
-      <span>Below your cushion · move <Money cents={need} whole className="font-semibold" />{from ? <> from {from.name}</> : null} by {formatShort(by)}</span>
+      <span>Below your minimum · move <Money cents={need} whole className="font-semibold" />{from ? <> from {from.name}</> : null} by {formatShort(by)}</span>
       {from && (done ? <span className="text-brand">{done}</span> : (
         <button type="button" disabled={busy} className="font-semibold text-brand underline underline-offset-2"
           onClick={() => start(async () => {
@@ -327,7 +327,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
       <div className="flex items-center justify-between gap-2">
       <h2 id="days-title" className="flex items-center text-base font-bold text-ink">
         Day by day
-        <Info label="Day by day">Each day&apos;s <b>limit</b> (a reasonable most to spend that day, the same as on Today) and your checking balance at the <b>end of the day</b> at your usual pace (the line above), after bills, paychecks and plans. Card purchases count when their statement is paid. Tap a day to see how your last few of that weekday went, and where you&apos;d end up if you keep to your limits. If that dips below your cushion, the day says how much to move and by when. Limits after your next payday are a first look (~).</Info>
+        <Info label="Day by day">Each day&apos;s <b>limit</b> (a reasonable most to spend that day, the same as on Today) and your checking balance at the <b>end of the day</b> at your usual pace (the line above), after bills, paychecks and plans. Card purchases count when their statement is paid. Tap a day to see how your last few of that weekday went, and where you&apos;d end up if you keep to your limits. If that dips below your minimum, the day says how much to move and by when. Limits after your next payday are a first look (~).</Info>
       </h2>
         <div role="group" aria-label="How far ahead" className="flex rounded-full border border-line p-0.5">
           {HORIZONS.map((h) => (

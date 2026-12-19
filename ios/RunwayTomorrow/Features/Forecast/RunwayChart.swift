@@ -88,11 +88,11 @@ struct RunwayChart: View {
             }
 
             if showsCushion {
-                RuleMark(y: .value("Cushion", floorDollars))
+                RuleMark(y: .value("Minimum", floorDollars))
                     .foregroundStyle(Theme.warn.opacity(0.55))
                     .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 4]))
                     .annotation(position: .top, alignment: .leading, spacing: 3) {
-                        Text("Cushion \(Format.dollars(floorCents))")
+                        Text("Minimum \(Format.dollars(floorCents))")
                             .font(.caption2.weight(.medium))
                             .foregroundStyle(.secondary)
                             .fixedSize()

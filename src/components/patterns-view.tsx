@@ -82,7 +82,7 @@ export function PatternsView({
                   This is our best guess at the everyday spending you'll do before your next payday: groceries, coffee, takeout, rides. We learn it from your last {learnedDays} days: how much you usually spend a day, which weekdays cost more, and whether you spend more right after payday. Bills and calendar plans aren&apos;t included here, because the app already counts them separately.
                 </Info>
               </h2>
-              {short ? <Badge tone="warn">Tight</Badge> : <Badge tone="good">Covered</Badge>}
+              {short ? <Badge tone="warn">Tight</Badge> : <Badge tone="good">Enough</Badge>}
             </div>
             <p className="mt-2 font-num text-6xl leading-none tracking-tight text-display">~<Money cents={pace.usualCents} whole /></p>
             <p className="mt-1 text-sm text-muted">

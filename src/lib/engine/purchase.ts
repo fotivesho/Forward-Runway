@@ -169,7 +169,7 @@ export function planPurchase(input: EngineInput, req: PurchaseRequest, horizonDa
     steps.push(`Buy on ${formatShort(req.date)}${payAcct ? ` with ${payAcct.name}` : ""}.`);
   } else if (remaining <= 0 && !sources.some((s) => s.protected && s.useCents > 0)) {
     verdict = "fits_with_savings";
-    summary = `Cash would dip ${formatCents(need)} below your floor${caused < need ? ` (${formatCents(need - caused)} of that gap exists even without this purchase)` : ""}. Move ${formatCents(moved)} from savings to cover it.`;
+    summary = `Cash would dip ${formatCents(need)} below your minimum${caused < need ? ` (${formatCents(need - caused)} of that gap exists even without this purchase)` : ""}. Move ${formatCents(moved)} from savings to cover it.`;
   } else if (remaining <= 0) {
     verdict = "needs_protected_savings";
     summary = `Covering it needs ${formatCents(need)}, including money from protected savings.`;

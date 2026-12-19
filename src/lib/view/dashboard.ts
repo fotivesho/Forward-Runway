@@ -486,7 +486,7 @@ export function buildDashboard(s: Snapshot, today: ISODate, horizon: number, now
 
 /**
  * Why it's lean, in plain words: the biggest payment up to your tightest day, and about how much
- * more cash would let every day until then run at your usual pace with your cushion intact.
+ * more cash would let every day until then run at your usual pace with your minimum intact.
  */
 function leanWhy(s: Snapshot, today: ISODate, f: ReturnType<typeof buildForecast>, shortCents: Cents, until: ISODate, bindDate: ISODate, split: PaySplit): NonNullable<DashboardModel["lean"]> {
   const days = f.days;

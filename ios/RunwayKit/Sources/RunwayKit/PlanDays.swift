@@ -1,7 +1,7 @@
 import Foundation
 
 // Port of src/lib/view/plan-days.ts: Plan › Days. Every day ahead, one line each (its limit and where
-// your balance lands), the lowest day, and, below your cushion, how much to move and by when.
+// your balance lands), the lowest day, and, below your minimum, how much to move and by when.
 
 public struct DayLimit: Codable, Sendable, Hashable {
     /// Left to spend (today: after what's already spent).
@@ -52,7 +52,7 @@ public struct PlanDayRow: Codable, Sendable, Hashable, Identifiable {
     public var tripLikely: Bool
     public var lean: Bool
     public var low: Bool
-    /// Below your cushion from here: the move goes on this day.
+    /// Below your minimum from here: the move goes on this day.
     public var moveHere: Bool
     /// The day's everyday limit, plans aside (for its weekday history).
     public var everydayLimit: Cents
@@ -73,7 +73,7 @@ public struct PlanDays: Codable, Sendable, Hashable {
     public var rows: [PlanDayRow]
     /// The lowest day at your limits.
     public var limitsLow: Low
-    /// To move so you stay above your cushion at your usual pace (0 when you do).
+    /// To move so you stay above your minimum at your usual pace (0 when you do).
     public var need: Cents
     public var firstUnder: Day?
     public var moveBy: Day
@@ -126,12 +126,12 @@ public struct PlanDays: Codable, Sendable, Hashable {
             if atLimits[d.date] == nil { atLimits[d.date] = v }
             if Double(v) < low.1 { low = (d.date, Double(v)) }
         }
-        // Below your cushion at your usual pace (the cautious view): how much to move, from where, by when.
+        // Below your minimum at your usual pace (the cautious view): how much to move, from where, by when.
         var usualLow: Low?
         for d in f.days {
             if let v = realOn(d.date), usualLow == nil || v < usualLow!.cents { usualLow = Low(date: d.date, cents: v) }
         }
-        // The first day under the cushion is when money has to be there; it's sized to cover the lowest
+        // The first day under your minimum is when money has to be there; it's sized to cover the lowest
         // point after it, so one move covers every dip.
         var firstUnder: Day?
         if let u = usualLow, u.cents < f.floorCents {

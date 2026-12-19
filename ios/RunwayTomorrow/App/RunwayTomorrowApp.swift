@@ -167,7 +167,7 @@ struct AskSheet: View {
         switch tab {
         case "money":
             switch part {
-            case "bills": "Autopilot"
+            case "bills": "Bills"
             case "activity": "Activity"
             case "insights": "Insights"
             default: "Budget"
@@ -181,7 +181,7 @@ struct AskSheet: View {
     private var chips: [String] {
         if let last = turns.last { return last.followUps }
         switch screen {
-        case "Autopilot": return ["What are all my subscriptions?", "Which bills went up lately?", "How much goes out on autopilot each month?"]
+        case "Bills": return ["What are all my subscriptions?", "Which bills went up lately?", "How much goes out on autopilot each month?"]
         case "Activity": return ["What did I spend most on this week?", "Any charges that look unusual?", "How much do I spend on coffee?"]
         case "Insights": return ["What kind of spender am I?", "Why do my weekends cost more?", "What's one easy thing I could change?"]
         case "Budget": return ["Which budget am I furthest over?", "How does this month compare to usual?", "Where is most of my money going?"]

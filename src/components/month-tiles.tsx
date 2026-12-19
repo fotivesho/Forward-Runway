@@ -305,7 +305,7 @@ function WhereItGoes({ income, out, today, expectedPerDayCents, calendarHref, li
       <p className="flex items-center text-sm font-bold text-ink">
         Where it goes
         <Info label="Where it goes">
-          <b>Fixed</b> is what&apos;s already spoken for: repeating bills and savings moves, paid or still coming. <b>Plans</b> are the calendar plans still ahead this month, at their estimated cost. Income minus both is what you have to <b>live on</b>. Everyday spending so far comes out of that, and what&apos;s <b>left</b> is spread over the days remaining. <b>Today&apos;s limit</b> is the same number as on Today: a reasonable most to spend today, after bills, plans, card payments and your floor until payday. <b>A usual day</b> is what everyday life typically costs you. Tap any part to see what&apos;s in it.
+          <b>Fixed</b> is what&apos;s already spoken for: repeating bills and savings moves, paid or still coming. <b>Plans</b> are the calendar plans still ahead this month, at their estimated cost. Income minus both is what you have to <b>live on</b>. Everyday spending so far comes out of that, and what&apos;s <b>left</b> is spread over the days remaining. <b>Today&apos;s limit</b> is the same number as on Today: a reasonable most to spend today, after bills, plans, card payments and your minimum until payday. <b>A usual day</b> is what everyday life typically costs you. Tap any part to see what&apos;s in it.
         </Info>
       </p>
       <div className="mt-3 flex h-3 overflow-hidden rounded-full bg-surface-3" aria-hidden>

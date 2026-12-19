@@ -162,7 +162,7 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
   const betterOther = other && check && rank[other.verdict] < rank[check.verdict];
   const needs = !duplicate && estimate.needsInput && event.capCents == null;
   const cents = check ? view.plannedCents : (advice?.capCents ?? estimate.cents);
-  const verdictLabel = saved ? (saved.verdict === "yes" ? (saved.headline === "Yes, it's already planned." ? "Covered" : "You're good") : saved.verdict === "yes_with_plan" ? "Doable" : "Not yet") : "";
+  const verdictLabel = saved ? (saved.verdict === "yes" ? (saved.headline === "Yes, it's already planned." ? "Planned" : "You're good") : saved.verdict === "yes_with_plan" ? "With a change" : "Not yet") : "";
   const badge = needs ? (
     <StatusPill tone="info">Needs a cost</StatusPill>
   ) : saved && !advice?.userDecided ? (
@@ -274,7 +274,7 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
                   </div>
                   {betterOther && (
                     <button type="button" onClick={() => setCredit(!credit)} className={`rounded-full border px-2 py-0.5 text-[11px] font-medium ${LOOK[other!.verdict].badge}`}>
-                      {LOOK[other!.verdict].icon} {other!.verdict === "yes" ? "You're good" : "Doable"} on {credit ? "debit" : "credit"}
+                      {LOOK[other!.verdict].icon} {other!.verdict === "yes" ? "You're good" : "With a change"} on {credit ? "debit" : "credit"}
                     </button>
                   )}
                 </div>
@@ -466,7 +466,7 @@ function PlanMenu({ view, onOpen }: { view: EventView; onOpen: () => void }) {
           </div>
           {answer && date && (
             <p className="text-xs text-muted">
-              On {formatShort(date)}: <span className={answer.verdict === "yes" ? "font-semibold text-brand" : answer.verdict === "yes_with_plan" ? "font-semibold text-warn" : "font-semibold text-danger"}>{answer.verdict === "yes" ? "You're good" : answer.verdict === "yes_with_plan" ? "Doable" : "Not yet"}</span>
+              On {formatShort(date)}: <span className={answer.verdict === "yes" ? "font-semibold text-brand" : answer.verdict === "yes_with_plan" ? "font-semibold text-warn" : "font-semibold text-danger"}>{answer.verdict === "yes" ? "You're good" : answer.verdict === "yes_with_plan" ? "With a change" : "Not yet"}</span>
             </p>
           )}
           <div className="flex gap-2">

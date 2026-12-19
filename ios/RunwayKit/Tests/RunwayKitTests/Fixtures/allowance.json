@@ -3865,7 +3865,7 @@
     "budgetCents": 42316
    },
    "explanation": [
-    "Lowest projected cash is $2,827.50 on Dec 3, $2,327.50 above your floor.",
+    "Lowest projected cash is $2,827.50 on Dec 3, $2,327.50 above your minimum.",
     "This pay period (Dec 3–Dec 6) can absorb $423.16 of flexible spending while every bill, card payment and savings transfer still clears."
    ],
    "cardFirst": null,
@@ -7790,7 +7790,7 @@
     "budgetCents": 50100
    },
    "explanation": [
-    "Lowest projected cash is $2,827.50 on Dec 3, $2,327.50 above your floor.",
+    "Lowest projected cash is $2,827.50 on Dec 3, $2,327.50 above your minimum.",
     "This pay period (Dec 3–Dec 6) can absorb $501.00 of flexible spending while every bill, card payment and savings transfer still clears."
    ],
    "cardFirst": null,
@@ -11659,7 +11659,7 @@
     "budgetCents": 35036
    },
    "explanation": [
-    "Lowest projected cash is $877.50 on Mar 1, $377.50 above your floor.",
+    "Lowest projected cash is $877.50 on Mar 1, $377.50 above your minimum.",
     "This pay period (Feb 26–Mar 1) can absorb $350.36 of flexible spending while every bill, card payment and savings transfer still clears."
    ],
    "cardFirst": null,
@@ -15582,7 +15582,7 @@
     "budgetCents": 51040
    },
    "explanation": [
-    "Lowest projected cash is $2,827.50 on Jul 2, $2,327.50 above your floor.",
+    "Lowest projected cash is $2,827.50 on Jul 2, $2,327.50 above your minimum.",
     "This pay period (Jul 2–Jul 5) can absorb $510.40 of flexible spending while every bill, card payment and savings transfer still clears."
    ],
    "cardFirst": null,
@@ -16213,7 +16213,7 @@
     "budgetCents": 0
    },
    "explanation": [
-    "Even if you spend nothing extra, your account is on track to drop $270.00 below your $1,000.00 cushion on Feb 12. Mainly Rent ($1,400.00 on Feb 2) and New laptop ($800.00 on Feb 7), before your next income on Feb 13.",
+    "Even if you spend nothing extra, your account is on track to drop $270.00 below your $1,000.00 minimum on Feb 12. Mainly Rent ($1,400.00 on Feb 2) and New laptop ($800.00 on Feb 7), before your next income on Feb 13.",
     "So everyday spending is set to $0 for now, to protect your bills. To fix it: move money from savings, pay less on a card this month, push back a bill, or add income. What if shows the options."
    ],
    "cardFirst": null,
@@ -16796,7 +16796,7 @@
     "budgetCents": 0
    },
    "explanation": [
-    "Even if you spend nothing extra, your account is on track to drop $270.00 below your $1,000.00 cushion on Feb 12. Mainly Rent ($1,400.00 on Feb 2) and New laptop ($800.00 on Feb 7), before your next income on Feb 13.",
+    "Even if you spend nothing extra, your account is on track to drop $270.00 below your $1,000.00 minimum on Feb 12. Mainly Rent ($1,400.00 on Feb 2) and New laptop ($800.00 on Feb 7), before your next income on Feb 13.",
     "So everyday spending is set to $0 for now, to protect your bills. To fix it: move money from savings, pay less on a card this month, push back a bill, or add income. What if shows the options."
    ],
    "cardFirst": null,
@@ -16917,7 +16917,7 @@
     "budgetCents": 0
    },
    "explanation": [
-    "Even if you spend nothing extra, your account is on track to drop $1,000.00 below your $1,000.00 cushion on May 20.",
+    "Even if you spend nothing extra, your account is on track to drop $1,000.00 below your $1,000.00 minimum on May 20.",
     "So everyday spending is set to $0 for now, to protect your bills. To fix it: move money from savings, pay less on a card this month, push back a bill, or add income. What if shows the options."
    ],
    "cardFirst": null,
@@ -20807,7 +20807,7 @@
     "budgetCents": 7836
    },
    "explanation": [
-    "Your account is on track to drop $1,292.50 below your $500.00 cushion on Dec 18. Mainly New laptop and phone ($4,500.00 on Dec 10) and Visa Rewards statement payment (in full) ($860.00 on Dec 15), before your next income on Dec 21. Move that much in before then.",
+    "Your account is on track to drop $1,292.50 below your $500.00 minimum on Dec 18. Mainly New laptop and phone ($4,500.00 on Dec 10) and Visa Rewards statement payment (in full) ($860.00 on Dec 15), before your next income on Dec 21. Move that much in before then.",
     "That's cash flow, not spending: what you put on your card now is paid later, so your limits stay at what next month's card bill can take.",
     "Your cash is set aside for bills until Dec 18: put everyday spending on your card until then. It's paid later, from later paychecks."
    ],
@@ -24755,7 +24755,7 @@
     "budgetCents": 31224
    },
    "explanation": [
-    "Lowest projected cash is $1,207.50 on Dec 18, $707.50 above your floor.",
+    "Lowest projected cash is $1,207.50 on Dec 18, $707.50 above your minimum.",
     "This pay period (Dec 3–Dec 6) can absorb $312.24 of flexible spending while every bill, card payment and savings transfer still clears."
    ],
    "cardFirst": null,
@@ -28729,7 +28729,7 @@
     "budgetCents": 28132
    },
    "explanation": [
-    "Lowest projected cash is $507.50 on Dec 18, $7.50 above your floor.",
+    "Lowest projected cash is $507.50 on Dec 18, $7.50 above your minimum.",
     "This pay period (Dec 3–Dec 6) can absorb $281.32 of flexible spending while every bill, card payment and savings transfer still clears.",
     "Your cash is set aside for bills until Dec 20: put everyday spending on your card until then. It's paid later, from later paychecks."
    ],

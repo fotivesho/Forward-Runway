@@ -90,7 +90,7 @@ struct ForecastScreen: View {
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { today = Day.today() }
         }
-        // Haptics: a tick per day while scrubbing, a firmer tap on days money moves, a warning crossing the cushion.
+        // Haptics: a tick per day while scrubbing, a firmer tap on days money moves, a warning crossing your minimum.
         .sensoryFeedback(trigger: model.selectedDay) { old, new in feedback(from: old, to: new) }
         .sensoryFeedback(.selection, trigger: model.horizon)
     }
@@ -194,9 +194,9 @@ struct ForecastOptionsMenu: View {
 
     var body: some View {
         Menu {
-            Picker("Cushion", selection: binding(\.cashFloorCents)) {
+            Picker("Minimum", selection: binding(\.cashFloorCents)) {
                 ForEach(Self.cushions, id: \.self) { cents in
-                    Text(cents == 0 ? "No cushion" : Format.dollars(cents)).tag(cents)
+                    Text(cents == 0 ? "No minimum" : Format.dollars(cents)).tag(cents)
                 }
             }
             .pickerStyle(.menu)

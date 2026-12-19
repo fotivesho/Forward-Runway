@@ -23369,7 +23369,7 @@
        "cents": -49960
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -23611,7 +23611,7 @@
        "cents": -49960
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -24065,7 +24065,7 @@
        "cents": -49960
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -24307,7 +24307,7 @@
        "cents": -49960
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -25142,7 +25142,7 @@
        "cents": -49960
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -25875,7 +25875,7 @@
        "cents": -49960
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -26223,7 +26223,7 @@
     ],
     "plan": {
      "verdict": "fits_with_savings",
-     "summary": "Cash would dip $1,672.50 below your floor. Move $1,672.50 from savings to cover it.",
+     "summary": "Cash would dip $1,672.50 below your minimum. Move $1,672.50 from savings to cover it.",
      "baseline": {
       "lowestCents": 282750,
       "lowestDate": "2026-12-03",
@@ -26352,7 +26352,7 @@
      ],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $1,672.50 below your floor. Move $1,672.50 from savings to cover it.",
+      "summary": "Cash would dip $1,672.50 below your minimum. Move $1,672.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
@@ -26584,7 +26584,7 @@
        "cents": -49960
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -26754,7 +26754,7 @@
         "cents": -49960
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -26923,7 +26923,7 @@
         "cents": -49960
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -27092,7 +27092,7 @@
         "cents": -49960
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -27226,7 +27226,7 @@
     ],
     "plan": {
      "verdict": "fits_with_savings",
-     "summary": "Cash would dip $792.50 below your floor. Move $792.50 from savings to cover it.",
+     "summary": "Cash would dip $792.50 below your minimum. Move $792.50 from savings to cover it.",
      "baseline": {
       "lowestCents": 282750,
       "lowestDate": "2026-12-03",
@@ -27355,7 +27355,7 @@
      ],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $792.50 below your floor. Move $792.50 from savings to cover it.",
+      "summary": "Cash would dip $792.50 below your minimum. Move $792.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
@@ -27587,7 +27587,7 @@
        "cents": -49960
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -27757,7 +27757,7 @@
         "cents": -49960
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -27926,7 +27926,7 @@
         "cents": -49960
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -28095,7 +28095,7 @@
         "cents": -49960
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -28229,7 +28229,7 @@
     ],
     "plan": {
      "verdict": "fits_with_savings",
-     "summary": "Cash would dip $242.50 below your floor. Move $242.50 from savings to cover it.",
+     "summary": "Cash would dip $242.50 below your minimum. Move $242.50 from savings to cover it.",
      "baseline": {
       "lowestCents": 282750,
       "lowestDate": "2026-12-03",
@@ -28358,7 +28358,7 @@
      ],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $242.50 below your floor. Move $242.50 from savings to cover it.",
+      "summary": "Cash would dip $242.50 below your minimum. Move $242.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
@@ -29162,7 +29162,7 @@
        "cents": -49960
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -29330,7 +29330,7 @@
         "cents": -49960
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -29689,7 +29689,7 @@
        "cents": -49960
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -29857,7 +29857,7 @@
         "cents": -49960
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -31071,7 +31071,7 @@
        "cents": -3050
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -31313,7 +31313,7 @@
        "cents": -3050
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -31767,7 +31767,7 @@
        "cents": -3050
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -32009,7 +32009,7 @@
        "cents": -3050
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -32783,7 +32783,7 @@
        "cents": -3050
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -33025,7 +33025,7 @@
        "cents": -3050
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -33373,7 +33373,7 @@
     ],
     "plan": {
      "verdict": "fits_with_savings",
-     "summary": "Cash would dip $1,672.50 below your floor. Move $1,672.50 from savings to cover it.",
+     "summary": "Cash would dip $1,672.50 below your minimum. Move $1,672.50 from savings to cover it.",
      "baseline": {
       "lowestCents": 282750,
       "lowestDate": "2026-12-03",
@@ -33502,7 +33502,7 @@
      ],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $1,672.50 below your floor. Move $1,672.50 from savings to cover it.",
+      "summary": "Cash would dip $1,672.50 below your minimum. Move $1,672.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
@@ -33734,7 +33734,7 @@
        "cents": -3050
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -33892,7 +33892,7 @@
         "cents": -3050
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -34048,7 +34048,7 @@
         "cents": -3050
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -34182,7 +34182,7 @@
     ],
     "plan": {
      "verdict": "fits_with_savings",
-     "summary": "Cash would dip $792.50 below your floor. Move $792.50 from savings to cover it.",
+     "summary": "Cash would dip $792.50 below your minimum. Move $792.50 from savings to cover it.",
      "baseline": {
       "lowestCents": 282750,
       "lowestDate": "2026-12-03",
@@ -34311,7 +34311,7 @@
      ],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $792.50 below your floor. Move $792.50 from savings to cover it.",
+      "summary": "Cash would dip $792.50 below your minimum. Move $792.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
@@ -34543,7 +34543,7 @@
        "cents": -3050
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -34701,7 +34701,7 @@
         "cents": -3050
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -34857,7 +34857,7 @@
         "cents": -3050
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -34991,7 +34991,7 @@
     ],
     "plan": {
      "verdict": "fits_with_savings",
-     "summary": "Cash would dip $242.50 below your floor. Move $242.50 from savings to cover it.",
+     "summary": "Cash would dip $242.50 below your minimum. Move $242.50 from savings to cover it.",
      "baseline": {
       "lowestCents": 282750,
       "lowestDate": "2026-12-03",
@@ -35120,7 +35120,7 @@
      ],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $242.50 below your floor. Move $242.50 from savings to cover it.",
+      "summary": "Cash would dip $242.50 below your minimum. Move $242.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
@@ -35924,7 +35924,7 @@
        "cents": -3050
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -36092,7 +36092,7 @@
         "cents": -3050
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -36451,7 +36451,7 @@
        "cents": -3050
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -36619,7 +36619,7 @@
         "cents": -3050
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -37833,7 +37833,7 @@
        "cents": -195702
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -37995,7 +37995,7 @@
         "cents": -195702
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -38156,7 +38156,7 @@
         "cents": -195702
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -38424,7 +38424,7 @@
        "cents": -195702
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -38586,7 +38586,7 @@
         "cents": -195702
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -38747,7 +38747,7 @@
         "cents": -195702
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -39227,7 +39227,7 @@
        "cents": -195702
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -39389,7 +39389,7 @@
         "cents": -195702
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -39550,7 +39550,7 @@
         "cents": -195702
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -39818,7 +39818,7 @@
        "cents": -195702
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -39980,7 +39980,7 @@
         "cents": -195702
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -40141,7 +40141,7 @@
         "cents": -195702
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -41002,7 +41002,7 @@
        "cents": -195702
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -41164,7 +41164,7 @@
         "cents": -195702
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -41325,7 +41325,7 @@
         "cents": -195702
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -42084,7 +42084,7 @@
        "cents": -195702
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -42246,7 +42246,7 @@
         "cents": -195702
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -42407,7 +42407,7 @@
         "cents": -195702
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -42781,7 +42781,7 @@
     ],
     "plan": {
      "verdict": "fits_with_savings",
-     "summary": "Cash would dip $1,672.50 below your floor. Move $1,672.50 from savings to cover it.",
+     "summary": "Cash would dip $1,672.50 below your minimum. Move $1,672.50 from savings to cover it.",
      "baseline": {
       "lowestCents": 282750,
       "lowestDate": "2026-12-03",
@@ -42910,7 +42910,7 @@
      ],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $1,672.50 below your floor. Move $1,672.50 from savings to cover it.",
+      "summary": "Cash would dip $1,672.50 below your minimum. Move $1,672.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
@@ -43142,7 +43142,7 @@
        "cents": -195702
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -43278,7 +43278,7 @@
     ],
     "plan": {
      "verdict": "fits_with_savings",
-     "summary": "Cash would dip $792.50 below your floor. Move $792.50 from savings to cover it.",
+     "summary": "Cash would dip $792.50 below your minimum. Move $792.50 from savings to cover it.",
      "baseline": {
       "lowestCents": 282750,
       "lowestDate": "2026-12-03",
@@ -43407,7 +43407,7 @@
      ],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $792.50 below your floor. Move $792.50 from savings to cover it.",
+      "summary": "Cash would dip $792.50 below your minimum. Move $792.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
@@ -43639,7 +43639,7 @@
        "cents": -195702
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -43775,7 +43775,7 @@
     ],
     "plan": {
      "verdict": "fits_with_savings",
-     "summary": "Cash would dip $242.50 below your floor. Move $242.50 from savings to cover it.",
+     "summary": "Cash would dip $242.50 below your minimum. Move $242.50 from savings to cover it.",
      "baseline": {
       "lowestCents": 282750,
       "lowestDate": "2026-12-03",
@@ -43904,7 +43904,7 @@
      ],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $242.50 below your floor. Move $242.50 from savings to cover it.",
+      "summary": "Cash would dip $242.50 below your minimum. Move $242.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
@@ -44708,7 +44708,7 @@
        "cents": -195702
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -45093,7 +45093,7 @@
        "cents": -195702
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -46007,7 +46007,7 @@
     "alternatives": [],
     "plan": {
      "verdict": "fits_with_savings",
-     "summary": "Cash would dip $1,317.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,317.50 from savings to cover it.",
+     "summary": "Cash would dip $1,317.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,317.50 from savings to cover it.",
      "baseline": {
       "lowestCents": -79250,
       "lowestDate": "2026-12-18",
@@ -46130,7 +46130,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $1,317.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,317.50 from savings to cover it.",
+      "summary": "Cash would dip $1,317.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,317.50 from savings to cover it.",
       "baseline": {
        "lowestCents": -79250,
        "lowestDate": "2026-12-18",
@@ -46279,7 +46279,7 @@
        "cents": -3050
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -46301,7 +46301,7 @@
     "alternatives": [],
     "plan": {
      "verdict": "fits_with_savings",
-     "summary": "Cash would dip $1,292.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
+     "summary": "Cash would dip $1,292.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
      "baseline": {
       "lowestCents": -79250,
       "lowestDate": "2026-12-18",
@@ -46449,7 +46449,7 @@
         "cents": -3050
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -46471,7 +46471,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $1,292.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
+      "summary": "Cash would dip $1,292.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
       "baseline": {
        "lowestCents": -79250,
        "lowestDate": "2026-12-18",
@@ -46610,7 +46610,7 @@
     "alternatives": [],
     "plan": {
      "verdict": "fits_with_savings",
-     "summary": "Cash would dip $1,317.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,317.50 from savings to cover it.",
+     "summary": "Cash would dip $1,317.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,317.50 from savings to cover it.",
      "baseline": {
       "lowestCents": -79250,
       "lowestDate": "2026-12-18",
@@ -46733,7 +46733,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $1,317.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,317.50 from savings to cover it.",
+      "summary": "Cash would dip $1,317.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,317.50 from savings to cover it.",
       "baseline": {
        "lowestCents": -79250,
        "lowestDate": "2026-12-18",
@@ -46882,7 +46882,7 @@
        "cents": -3050
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -46904,7 +46904,7 @@
     "alternatives": [],
     "plan": {
      "verdict": "fits_with_savings",
-     "summary": "Cash would dip $1,292.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
+     "summary": "Cash would dip $1,292.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
      "baseline": {
       "lowestCents": -79250,
       "lowestDate": "2026-12-18",
@@ -47052,7 +47052,7 @@
         "cents": -3050
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -47074,7 +47074,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $1,292.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
+      "summary": "Cash would dip $1,292.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
       "baseline": {
        "lowestCents": -79250,
        "lowestDate": "2026-12-18",
@@ -47204,7 +47204,7 @@
     "alternatives": [],
     "plan": {
      "verdict": "fits_with_savings",
-     "summary": "Cash would dip $1,292.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
+     "summary": "Cash would dip $1,292.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
      "baseline": {
       "lowestCents": -79250,
       "lowestDate": "2026-12-18",
@@ -47338,7 +47338,7 @@
     "alternatives": [],
     "plan": {
      "verdict": "fits_with_savings",
-     "summary": "Cash would dip $1,292.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
+     "summary": "Cash would dip $1,292.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
      "baseline": {
       "lowestCents": -79250,
       "lowestDate": "2026-12-18",
@@ -47479,7 +47479,7 @@
     "alternatives": [],
     "plan": {
      "verdict": "fits_with_savings",
-     "summary": "Cash would dip $1,592.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,592.50 from savings to cover it.",
+     "summary": "Cash would dip $1,592.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,592.50 from savings to cover it.",
      "baseline": {
       "lowestCents": -79250,
       "lowestDate": "2026-12-18",
@@ -47602,7 +47602,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $1,592.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,592.50 from savings to cover it.",
+      "summary": "Cash would dip $1,592.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,592.50 from savings to cover it.",
       "baseline": {
        "lowestCents": -79250,
        "lowestDate": "2026-12-18",
@@ -47751,7 +47751,7 @@
        "cents": -3050
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -47773,7 +47773,7 @@
     "alternatives": [],
     "plan": {
      "verdict": "fits_with_savings",
-     "summary": "Cash would dip $1,292.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
+     "summary": "Cash would dip $1,292.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
      "baseline": {
       "lowestCents": -79250,
       "lowestDate": "2026-12-18",
@@ -47921,7 +47921,7 @@
         "cents": -3050
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -47943,7 +47943,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $1,292.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
+      "summary": "Cash would dip $1,292.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
       "baseline": {
        "lowestCents": -79250,
        "lowestDate": "2026-12-18",
@@ -48082,7 +48082,7 @@
     "alternatives": [],
     "plan": {
      "verdict": "fits_with_savings",
-     "summary": "Cash would dip $1,592.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,592.50 from savings to cover it.",
+     "summary": "Cash would dip $1,592.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,592.50 from savings to cover it.",
      "baseline": {
       "lowestCents": -79250,
       "lowestDate": "2026-12-18",
@@ -48205,7 +48205,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $1,592.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,592.50 from savings to cover it.",
+      "summary": "Cash would dip $1,592.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,592.50 from savings to cover it.",
       "baseline": {
        "lowestCents": -79250,
        "lowestDate": "2026-12-18",
@@ -48354,7 +48354,7 @@
        "cents": -3050
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -48376,7 +48376,7 @@
     "alternatives": [],
     "plan": {
      "verdict": "fits_with_savings",
-     "summary": "Cash would dip $1,292.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
+     "summary": "Cash would dip $1,292.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
      "baseline": {
       "lowestCents": -79250,
       "lowestDate": "2026-12-18",
@@ -48524,7 +48524,7 @@
         "cents": -3050
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -48546,7 +48546,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $1,292.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
+      "summary": "Cash would dip $1,292.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
       "baseline": {
        "lowestCents": -79250,
        "lowestDate": "2026-12-18",
@@ -48691,7 +48691,7 @@
     ],
     "plan": {
      "verdict": "fits_with_savings",
-     "summary": "Cash would dip $1,292.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
+     "summary": "Cash would dip $1,292.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
      "baseline": {
       "lowestCents": -79250,
       "lowestDate": "2026-12-18",
@@ -48820,7 +48820,7 @@
      ],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $1,292.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
+      "summary": "Cash would dip $1,292.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
       "baseline": {
        "lowestCents": -79250,
        "lowestDate": "2026-12-18",
@@ -48971,7 +48971,7 @@
     ],
     "plan": {
      "verdict": "fits_with_savings",
-     "summary": "Cash would dip $1,292.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
+     "summary": "Cash would dip $1,292.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
      "baseline": {
       "lowestCents": -79250,
       "lowestDate": "2026-12-18",
@@ -49120,7 +49120,7 @@
      ],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $1,292.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
+      "summary": "Cash would dip $1,292.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
       "baseline": {
        "lowestCents": -79250,
        "lowestDate": "2026-12-18",
@@ -49250,7 +49250,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $1,292.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
+      "summary": "Cash would dip $1,292.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
       "baseline": {
        "lowestCents": -79250,
        "lowestDate": "2026-12-18",
@@ -49389,7 +49389,7 @@
     "alternatives": [],
     "plan": {
      "verdict": "fits_with_savings",
-     "summary": "Cash would dip $2,492.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $2,492.50 from savings to cover it.",
+     "summary": "Cash would dip $2,492.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $2,492.50 from savings to cover it.",
      "baseline": {
       "lowestCents": -79250,
       "lowestDate": "2026-12-18",
@@ -49512,7 +49512,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $2,492.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $2,492.50 from savings to cover it.",
+      "summary": "Cash would dip $2,492.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $2,492.50 from savings to cover it.",
       "baseline": {
        "lowestCents": -79250,
        "lowestDate": "2026-12-18",
@@ -49661,7 +49661,7 @@
        "cents": -3050
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -49683,7 +49683,7 @@
     "alternatives": [],
     "plan": {
      "verdict": "fits_with_savings",
-     "summary": "Cash would dip $1,292.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
+     "summary": "Cash would dip $1,292.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
      "baseline": {
       "lowestCents": -79250,
       "lowestDate": "2026-12-18",
@@ -49831,7 +49831,7 @@
         "cents": -3050
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -49853,7 +49853,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $1,292.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
+      "summary": "Cash would dip $1,292.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
       "baseline": {
        "lowestCents": -79250,
        "lowestDate": "2026-12-18",
@@ -49992,7 +49992,7 @@
     "alternatives": [],
     "plan": {
      "verdict": "fits_with_savings",
-     "summary": "Cash would dip $2,492.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $2,492.50 from savings to cover it.",
+     "summary": "Cash would dip $2,492.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $2,492.50 from savings to cover it.",
      "baseline": {
       "lowestCents": -79250,
       "lowestDate": "2026-12-18",
@@ -50115,7 +50115,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $2,492.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $2,492.50 from savings to cover it.",
+      "summary": "Cash would dip $2,492.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $2,492.50 from savings to cover it.",
       "baseline": {
        "lowestCents": -79250,
        "lowestDate": "2026-12-18",
@@ -50264,7 +50264,7 @@
        "cents": -3050
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -50286,7 +50286,7 @@
     "alternatives": [],
     "plan": {
      "verdict": "fits_with_savings",
-     "summary": "Cash would dip $1,292.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
+     "summary": "Cash would dip $1,292.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
      "baseline": {
       "lowestCents": -79250,
       "lowestDate": "2026-12-18",
@@ -50434,7 +50434,7 @@
         "cents": -3050
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -50456,7 +50456,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $1,292.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
+      "summary": "Cash would dip $1,292.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
       "baseline": {
        "lowestCents": -79250,
        "lowestDate": "2026-12-18",
@@ -50595,7 +50595,7 @@
     "alternatives": [],
     "plan": {
      "verdict": "fits_with_savings",
-     "summary": "Cash would dip $1,942.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,942.50 from savings to cover it.",
+     "summary": "Cash would dip $1,942.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,942.50 from savings to cover it.",
      "baseline": {
       "lowestCents": -79250,
       "lowestDate": "2026-12-18",
@@ -50718,7 +50718,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $1,942.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,942.50 from savings to cover it.",
+      "summary": "Cash would dip $1,942.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,942.50 from savings to cover it.",
       "baseline": {
        "lowestCents": -79250,
        "lowestDate": "2026-12-18",
@@ -50868,7 +50868,7 @@
     ],
     "plan": {
      "verdict": "fits_with_savings",
-     "summary": "Cash would dip $1,292.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
+     "summary": "Cash would dip $1,292.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
      "baseline": {
       "lowestCents": -79250,
       "lowestDate": "2026-12-18",
@@ -51017,7 +51017,7 @@
      ],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $1,292.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
+      "summary": "Cash would dip $1,292.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
       "baseline": {
        "lowestCents": -79250,
        "lowestDate": "2026-12-18",
@@ -51147,7 +51147,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $1,292.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
+      "summary": "Cash would dip $1,292.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
       "baseline": {
        "lowestCents": -79250,
        "lowestDate": "2026-12-18",
@@ -51558,7 +51558,7 @@
        "cents": -3050
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -51571,7 +51571,7 @@
     "alternatives": [],
     "plan": {
      "verdict": "fits_with_savings",
-     "summary": "Cash would dip $3,647.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $3,647.50 from savings to cover it.",
+     "summary": "Cash would dip $3,647.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $3,647.50 from savings to cover it.",
      "baseline": {
       "lowestCents": -79250,
       "lowestDate": "2026-12-18",
@@ -51984,7 +51984,7 @@
        "cents": -3050
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -51997,7 +51997,7 @@
     "alternatives": [],
     "plan": {
      "verdict": "fits_with_savings",
-     "summary": "Cash would dip $3,647.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $3,647.50 from savings to cover it.",
+     "summary": "Cash would dip $3,647.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $3,647.50 from savings to cover it.",
      "baseline": {
       "lowestCents": -79250,
       "lowestDate": "2026-12-18",
@@ -52411,7 +52411,7 @@
     ],
     "plan": {
      "verdict": "fits_with_savings",
-     "summary": "Cash would dip $1,292.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
+     "summary": "Cash would dip $1,292.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
      "baseline": {
       "lowestCents": -79250,
       "lowestDate": "2026-12-18",
@@ -52560,7 +52560,7 @@
      ],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $1,292.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
+      "summary": "Cash would dip $1,292.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
       "baseline": {
        "lowestCents": -79250,
        "lowestDate": "2026-12-18",
@@ -52690,7 +52690,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $1,292.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
+      "summary": "Cash would dip $1,292.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
       "baseline": {
        "lowestCents": -79250,
        "lowestDate": "2026-12-18",
@@ -52971,7 +52971,7 @@
        "cents": -3050
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -53267,7 +53267,7 @@
        "cents": -3050
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -53687,7 +53687,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $1,292.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
+      "summary": "Cash would dip $1,292.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
       "baseline": {
        "lowestCents": -79250,
        "lowestDate": "2026-12-18",
@@ -53818,7 +53818,7 @@
     "alternatives": [],
     "plan": {
      "verdict": "fits_with_savings",
-     "summary": "Cash would dip $1,292.51 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,292.51 from savings to cover it.",
+     "summary": "Cash would dip $1,292.51 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,292.51 from savings to cover it.",
      "baseline": {
       "lowestCents": -79250,
       "lowestDate": "2026-12-18",
@@ -53961,7 +53961,7 @@
     ],
     "plan": {
      "verdict": "fits_with_savings",
-     "summary": "Cash would dip $1,792.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,792.50 from savings to cover it.",
+     "summary": "Cash would dip $1,792.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,792.50 from savings to cover it.",
      "baseline": {
       "lowestCents": -79250,
       "lowestDate": "2026-12-18",
@@ -54093,7 +54093,7 @@
      ],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $1,792.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,792.50 from savings to cover it.",
+      "summary": "Cash would dip $1,792.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,792.50 from savings to cover it.",
       "baseline": {
        "lowestCents": -79250,
        "lowestDate": "2026-12-18",
@@ -54206,7 +54206,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $1,292.51 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,292.51 from savings to cover it.",
+      "summary": "Cash would dip $1,292.51 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,292.51 from savings to cover it.",
       "baseline": {
        "lowestCents": -79250,
        "lowestDate": "2026-12-18",
@@ -54338,7 +54338,7 @@
     "alternatives": [],
     "plan": {
      "verdict": "fits_with_savings",
-     "summary": "Cash would dip $1,292.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
+     "summary": "Cash would dip $1,292.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
      "baseline": {
       "lowestCents": -79250,
       "lowestDate": "2026-12-18",
@@ -54463,7 +54463,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $1,292.50 below your floor ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
+      "summary": "Cash would dip $1,292.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
       "baseline": {
        "lowestCents": -79250,
        "lowestDate": "2026-12-18",
@@ -54711,7 +54711,7 @@
        "cents": -78661
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -54953,7 +54953,7 @@
        "cents": -78661
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -55407,7 +55407,7 @@
        "cents": -78661
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -55649,7 +55649,7 @@
        "cents": -78661
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -55997,7 +55997,7 @@
     ],
     "plan": {
      "verdict": "fits_with_savings",
-     "summary": "Cash would dip $822.50 below your floor. Move $822.50 from savings to cover it.",
+     "summary": "Cash would dip $822.50 below your minimum. Move $822.50 from savings to cover it.",
      "baseline": {
       "lowestCents": 87750,
       "lowestDate": "2027-03-01",
@@ -56126,7 +56126,7 @@
      ],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $822.50 below your floor. Move $822.50 from savings to cover it.",
+      "summary": "Cash would dip $822.50 below your minimum. Move $822.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 87750,
        "lowestDate": "2027-03-01",
@@ -56358,7 +56358,7 @@
        "cents": -78661
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -57091,7 +57091,7 @@
        "cents": -78661
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -57439,7 +57439,7 @@
     ],
     "plan": {
      "verdict": "fits_with_savings",
-     "summary": "Cash would dip $3,622.50 below your floor. Move $3,622.50 from savings to cover it.",
+     "summary": "Cash would dip $3,622.50 below your minimum. Move $3,622.50 from savings to cover it.",
      "baseline": {
       "lowestCents": 87750,
       "lowestDate": "2027-03-01",
@@ -57568,7 +57568,7 @@
      ],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $3,622.50 below your floor. Move $3,622.50 from savings to cover it.",
+      "summary": "Cash would dip $3,622.50 below your minimum. Move $3,622.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 87750,
        "lowestDate": "2027-03-01",
@@ -57800,7 +57800,7 @@
        "cents": -78661
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -57952,7 +57952,7 @@
         "cents": -78661
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -58103,7 +58103,7 @@
         "cents": -78661
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -58237,7 +58237,7 @@
     ],
     "plan": {
      "verdict": "fits_with_savings",
-     "summary": "Cash would dip $2,602.50 below your floor. Move $2,602.50 from savings to cover it.",
+     "summary": "Cash would dip $2,602.50 below your minimum. Move $2,602.50 from savings to cover it.",
      "baseline": {
       "lowestCents": 87750,
       "lowestDate": "2027-03-01",
@@ -58366,7 +58366,7 @@
      ],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $2,602.50 below your floor. Move $2,602.50 from savings to cover it.",
+      "summary": "Cash would dip $2,602.50 below your minimum. Move $2,602.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 87750,
        "lowestDate": "2027-03-01",
@@ -58598,7 +58598,7 @@
        "cents": -78661
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -58750,7 +58750,7 @@
         "cents": -78661
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -58901,7 +58901,7 @@
         "cents": -78661
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -59035,7 +59035,7 @@
     ],
     "plan": {
      "verdict": "fits_with_savings",
-     "summary": "Cash would dip $242.50 below your floor. Move $242.50 from savings to cover it.",
+     "summary": "Cash would dip $242.50 below your minimum. Move $242.50 from savings to cover it.",
      "baseline": {
       "lowestCents": 87750,
       "lowestDate": "2027-03-01",
@@ -59164,7 +59164,7 @@
      ],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $242.50 below your floor. Move $242.50 from savings to cover it.",
+      "summary": "Cash would dip $242.50 below your minimum. Move $242.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 87750,
        "lowestDate": "2027-03-01",
@@ -59968,7 +59968,7 @@
        "cents": -78661
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -60136,7 +60136,7 @@
         "cents": -78661
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -60495,7 +60495,7 @@
        "cents": -78661
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -60663,7 +60663,7 @@
         "cents": -78661
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -61926,7 +61926,7 @@
        "cents": -3050
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -62172,7 +62172,7 @@
        "cents": -3050
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -62630,7 +62630,7 @@
        "cents": -3050
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -62876,7 +62876,7 @@
        "cents": -3050
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -63654,7 +63654,7 @@
        "cents": -3050
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -63900,7 +63900,7 @@
        "cents": -3050
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -64248,7 +64248,7 @@
     ],
     "plan": {
      "verdict": "fits_with_savings",
-     "summary": "Cash would dip $1,672.50 below your floor. Move $1,672.50 from savings to cover it.",
+     "summary": "Cash would dip $1,672.50 below your minimum. Move $1,672.50 from savings to cover it.",
      "baseline": {
       "lowestCents": 282750,
       "lowestDate": "2026-12-03",
@@ -64377,7 +64377,7 @@
      ],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $1,672.50 below your floor. Move $1,672.50 from savings to cover it.",
+      "summary": "Cash would dip $1,672.50 below your minimum. Move $1,672.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
@@ -64613,7 +64613,7 @@
        "cents": -3050
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -64749,7 +64749,7 @@
     ],
     "plan": {
      "verdict": "fits_with_savings",
-     "summary": "Cash would dip $292.50 below your floor. Move $292.50 from savings to cover it.",
+     "summary": "Cash would dip $292.50 below your minimum. Move $292.50 from savings to cover it.",
      "baseline": {
       "lowestCents": 282750,
       "lowestDate": "2026-12-03",
@@ -64878,7 +64878,7 @@
      ],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $292.50 below your floor. Move $292.50 from savings to cover it.",
+      "summary": "Cash would dip $292.50 below your minimum. Move $292.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
@@ -65114,7 +65114,7 @@
        "cents": -3050
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -66139,7 +66139,7 @@
        "cents": -3050
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -66311,7 +66311,7 @@
         "cents": -3050
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -66674,7 +66674,7 @@
        "cents": -3050
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ]
@@ -66846,7 +66846,7 @@
         "cents": -3050
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -67918,7 +67918,7 @@
        "cents": -22497
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ],
@@ -67960,7 +67960,7 @@
        "cents": -49960
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ],
@@ -68008,7 +68008,7 @@
        "cents": -22497
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ],
@@ -68050,7 +68050,7 @@
        "cents": -3050
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ],
@@ -68098,7 +68098,7 @@
        "cents": -50603
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ],
@@ -68140,7 +68140,7 @@
        "cents": -195702
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ],
@@ -68188,7 +68188,7 @@
        "cents": -22497
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ],
@@ -68230,7 +68230,7 @@
        "cents": -3050
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ],
@@ -68278,7 +68278,7 @@
        "cents": 0
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ],
@@ -68320,7 +68320,7 @@
        "cents": -78661
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ],
@@ -68372,7 +68372,7 @@
        "cents": -22497
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ],
@@ -68418,7 +68418,7 @@
        "cents": -3050
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ],

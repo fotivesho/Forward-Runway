@@ -76,7 +76,7 @@ export function OnboardingView({ snapshot, today, demo = false }: ViewProps) {
           <AccountForm accounts={snapshot.accounts} today={today} initialKind="savings" />
           <div className="mt-4 border-t border-line pt-4"><GoalForm accounts={snapshot.accounts} /></div>
         </Step>
-        <Step n={7} title="Your cash floor" done={!!snapshot.profile.onboardedAt} optional why="The least you want in checking at any time. Daily caps keep you above it.">
+        <Step n={7} title="Your minimum balance" done={!!snapshot.profile.onboardedAt} optional why="The least you want in checking at any time. Daily caps keep you above it.">
           <SettingsForm snapshot={snapshot} />
         </Step>
         <form action={completeOnboarding} className="panel flex flex-wrap items-center justify-between gap-3 p-4">

@@ -189,7 +189,7 @@ public enum Purchase {
             steps.append("Buy on \(req.date.short)\(withName).")
         } else if remaining <= 0 && !sources.contains(where: { $0.protected && $0.useCents > 0 }) {
             verdict = .fitsWithSavings
-            summary = "Cash would dip \(Money.format(need)) below your floor\(caused < need ? " (\(Money.format(need - caused)) of that gap exists even without this purchase)" : ""). Move \(Money.format(moved)) from savings to cover it."
+            summary = "Cash would dip \(Money.format(need)) below your minimum\(caused < need ? " (\(Money.format(need - caused)) of that gap exists even without this purchase)" : ""). Move \(Money.format(moved)) from savings to cover it."
         } else if remaining <= 0 {
             verdict = .needsProtectedSavings
             summary = "Covering it needs \(Money.format(need)), including money from protected savings."

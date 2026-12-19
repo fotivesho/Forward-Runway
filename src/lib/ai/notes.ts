@@ -47,7 +47,7 @@ export function todayFacts(m: DashboardModel): string {
     `Lowest bank balance in the next 30 days: ${usd(m.forecast.lowest.cents)} on ${when(m.forecast.lowest.date, today)}. They like to stay above ${usd(m.forecast.floorCents)}.`,
     m.lean ? `Money is tight: limits cover needs only until ${when(m.lean.until, today)}.` : "",
     m.plan.allowance.shortfallDate
-      ? `Warning shown on screen: ${usd(m.plan.allowance.shortfallCents)} short of their cushion by ${when(m.plan.allowance.shortfallDate, today)}, with a Fix it button. Don't call this week roomy.`
+      ? `Warning shown on screen: ${usd(m.plan.allowance.shortfallCents)} short of their minimum by ${when(m.plan.allowance.shortfallDate, today)}, with a Fix it button. Don't call this week roomy.`
       : "",
   ];
   // This month's budget: where it stands, and the categories that matter this week.
@@ -173,7 +173,7 @@ export function budgetInputs(s: Snapshot, today: ISODate, now: Date): { plan: Bu
 
 /**
  * Why money feels tight right now, from the app's own guardrails: lean days (cash for bills comes
- * first), cash dipping below your cushion, and a card bill bigger than what you can pay when it's
+ * first), cash dipping below your minimum, and a card bill bigger than what you can pay when it's
  * due. Null when none of them is on, so there's nothing to explain.
  */
 export function guardFacts(s: Snapshot, m: DashboardModel): string | null {
@@ -185,7 +185,7 @@ export function guardFacts(s: Snapshot, m: DashboardModel): string | null {
     .filter((x): x is { name: string; g: NonNullable<typeof x.g> } => !!x.g && x.g.billCents > 0 && x.g.gapCents < x.g.maxCents * 0.05);
   if (!m.lean && !a.shortfallDate && !cards.length) return null;
   const lines = [
-    `Today is ${formatWeekday(today)} ${formatShort(today)}. Today's limit: ${usd(m.spendToday.cents)}. They like to keep at least ${usd(m.forecast.floorCents)} in the bank (their cushion).`,
+    `Today is ${formatWeekday(today)} ${formatShort(today)}. Today's limit: ${usd(m.spendToday.cents)}. They like to keep at least ${usd(m.forecast.floorCents)} in the bank (their minimum).`,
     "How the app works: bills and card payments come first; what's left is spread over the days as daily limits. Spending on a card is paid when its bill is due, so today's card spending is paid from a later paycheck.",
   ];
   if (m.lean) {
@@ -194,7 +194,7 @@ export function guardFacts(s: Snapshot, m: DashboardModel): string | null {
     if (m.lean.moveCents > 0) lines.push(`About ${usd(m.lean.moveCents)} more cash by ${when(m.lean.moveBy, today)} would bring back limits at their usual pace${m.lean.from ? `; it could come from ${m.lean.from.name}` : ""}.`);
   }
   if (a.shortfallDate) {
-    lines.push(`CASH DIP: the bank balance would go ${usd(a.shortfallCents)} below their cushion on ${when(a.shortfallDate, today)} unless money is moved in.`);
+    lines.push(`CASH DIP: the bank balance would go ${usd(a.shortfallCents)} below their minimum on ${when(a.shortfallDate, today)} unless money is moved in.`);
     if (a.explanation.length) lines.push(`The app's own words: ${a.explanation.slice(0, 2).join(" ")}`);
   }
   if (a.cardFirst) lines.push(`The app suggests paying by card until ${when(a.cardFirst.until, today)}: cash is set aside for bills until then.`);
@@ -238,7 +238,7 @@ export function weekFacts(s: Snapshot, m: DashboardModel): string {
     coming.length ? "Next 7 days:" : "Nothing big due in the next 7 days.",
     ...coming.map((i) => `- ${when(i.date, today)}: ${i.label} ${i.cashEffectCents > 0 ? "+" : "−"}${usd(i.cashEffectCents)}`),
     plans.length ? `Plans next week: ${plans.map((v) => `${v.event.title.trim()} (${when(v.event.date, today)}, about ${usd(v.advice?.capCents ?? v.estimate.cents)})`).join("; ")}.` : "",
-    `Lowest bank balance in the next 30 days: ${usd(m.forecast.lowest.cents)} on ${when(m.forecast.lowest.date, today)}; their cushion is ${usd(m.forecast.floorCents)}.`,
+    `Lowest bank balance in the next 30 days: ${usd(m.forecast.lowest.cents)} on ${when(m.forecast.lowest.date, today)}; their minimum is ${usd(m.forecast.floorCents)}.`,
   ];
   return lines.filter(Boolean).join("\n");
 }

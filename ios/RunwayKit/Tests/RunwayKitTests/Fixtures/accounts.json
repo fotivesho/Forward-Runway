@@ -3823,7 +3823,7 @@
        "cents": -25046
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ],
@@ -3907,7 +3907,7 @@
         "cents": -25046
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ],
@@ -3952,7 +3952,7 @@
         "cents": -20813
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ],
@@ -4022,7 +4022,7 @@
        "cents": -20813
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ],
@@ -7867,7 +7867,7 @@
        "cents": -22496
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ],
@@ -7948,7 +7948,7 @@
         "cents": -22496
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ],
@@ -7993,7 +7993,7 @@
         "cents": -1231
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ],
@@ -8063,7 +8063,7 @@
        "cents": -22496
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ],
@@ -11896,7 +11896,7 @@
        "cents": 0
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ],
@@ -11980,7 +11980,7 @@
         "cents": 0
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ],
@@ -12025,7 +12025,7 @@
         "cents": -31859
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ],
@@ -12095,7 +12095,7 @@
        "cents": -31859
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ],
@@ -15928,7 +15928,7 @@
        "cents": -25046
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ],
@@ -16012,7 +16012,7 @@
         "cents": -25046
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ],
@@ -16057,7 +16057,7 @@
         "cents": -20813
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ],
@@ -16127,7 +16127,7 @@
        "cents": -20813
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ],
@@ -19971,7 +19971,7 @@
        "cents": -25046
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ],
@@ -20065,7 +20065,7 @@
         "cents": -25046
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ],
@@ -20110,7 +20110,7 @@
         "cents": -20813
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ],
@@ -20180,7 +20180,7 @@
        "cents": -20813
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ],
@@ -24024,7 +24024,7 @@
        "cents": -20812
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ],
@@ -24118,7 +24118,7 @@
         "cents": -20812
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ],
@@ -24163,7 +24163,7 @@
         "cents": 0
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ],
@@ -24233,7 +24233,7 @@
        "cents": 0
       },
       {
-       "label": "Your cushion",
+       "label": "Your minimum",
        "cents": -50000
       }
      ],

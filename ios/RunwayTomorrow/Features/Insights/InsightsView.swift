@@ -985,7 +985,7 @@ private struct Every100Card: View {
         case "subs": ("Subscriptions", AutoColor.of("subs"), 1)
         case "save": ("Savings", AutoColor.of("save"), 1)
         case "everyday": ("Everyday", Color(light: 0x3F8F5A, dark: 0x3F8F5A), 1)
-        default: ("No job yet", Color(light: 0x8F9C8C, dark: 0x8F9C8C), 0.55)
+        default: ("Not planned", Color(light: 0x8F9C8C, dark: 0x8F9C8C), 0.55)
         }
     }
 

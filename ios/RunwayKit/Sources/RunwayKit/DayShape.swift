@@ -249,7 +249,7 @@ public struct DayLimits: Sendable {
     public var lean: LeanWhy? = nil
 
     /// dashboard.ts leanWhy: the biggest payment up to your tightest day, and about how much more cash
-    /// would let every day until then run at your usual pace with your cushion intact.
+    /// would let every day until then run at your usual pace with your minimum intact.
     public struct LeanWhy: Codable, Sendable, Hashable {
         public struct Cause: Codable, Sendable, Hashable {
             public var label: String

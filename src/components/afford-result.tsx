@@ -154,7 +154,7 @@ export function AffordTiles({
           const floor = result.floorCents;
           const cushionAfter = low.after.cents - floor;
           const below = cushionAfter < 0;
-          // Floor at the line; the space to its right is the cushion you had before this purchase.
+          // Floor at the line; the space to its right is your minimum you had before this purchase.
           const cushionBefore = low.before.cents - floor;
           const pos = gauge(low.after.cents, floor, cushionBefore > 0 ? cushionBefore : floor);
           return (
@@ -164,7 +164,7 @@ export function AffordTiles({
               value={dollars(lowest)}
               aside={`floor ${dollars(floor)}`}
               tone={below ? "bad" : "good"}
-              status={below ? `${dollars(-cushionAfter)} below your floor` : `✓ ${dollars(cushionAfter)} above your floor`}
+              status={below ? `${dollars(-cushionAfter)} below your minimum` : `✓ ${dollars(cushionAfter)} above your minimum`}
             >
               <span className={`absolute inset-y-0 left-0 rounded-full transition-[width] duration-500 ${below ? "bg-danger" : "bg-brand"}`} style={{ width: w(pos) }} />
               <LimitLine />
@@ -215,17 +215,17 @@ function doableTitle(a: AffordCheck["action"]): string {
   const amt = a.title.match(/\$[\d,]+(?:\.\d\d)?/)?.[0];
   switch (a.kind) {
     case "move":
-      return amt ? `Doable with ${amt} from savings` : "Doable with savings";
+      return amt ? `Yes, with ${amt} from savings` : "Yes, with savings";
     case "skip_plan":
-      return "Doable if you skip a plan";
+      return "Yes, if you skip a plan";
     case "lean":
-      return "Doable if you run lean";
+      return "Yes, if you spend less";
     case "wait":
-      return "Doable if you wait";
+      return "Yes, if you wait";
     case "cheaper":
-      return amt ? `Doable at ${amt}` : "Doable for less";
+      return amt ? `Yes, at ${amt}` : "Yes, for less";
     default:
-      return "Doable";
+      return "Yes, with a change";
   }
 }
 
@@ -261,7 +261,7 @@ export function billNotes(check: AffordCheck): { borrow: React.ReactNode; max: R
         ) : null}
         <span className="mt-1.5 block">
           The bill, <B>{dollars(c.withCents)}</B>, is what&apos;s on the card{c.typicalCents > 0 ? <> plus about {dollars(c.typicalCents)} of usual card spending until it closes {formatShort(c.closes)}</> : null}, plus this purchase.
-          {c.capCents < 0 ? <> Max is below zero: cash is already short before this bill, so all of it, and a bit more to get back to your cushion, would come from savings.</> : <> Anything over max would come from savings.</>}
+          {c.capCents < 0 ? <> Max is below zero: cash is already short before this bill, so all of it, and a bit more to get back to your minimum, would come from savings.</> : <> Anything over max would come from savings.</>}
         </span>
       </>
     ) : null,
@@ -287,11 +287,11 @@ export function impactNote(check: AffordCheck, today?: ISODate): { tone: "loud" 
     const tiny = drop * 20 < floor - low.after.cents;
     return {
       tone: soon(low.before.date) ? "loud" : "quiet",
-      text: `You're already ${dollars(floor - low.before.cents)} under your cushion by ${formatShort(low.before.date)}. ${drop > 0 ? (tiny ? `This adds ${dollars(drop)}.` : `This makes it ${dollars(drop)} worse.`) : ""}`.trim(),
+      text: `You're already ${dollars(floor - low.before.cents)} under your minimum by ${formatShort(low.before.date)}. ${drop > 0 ? (tiny ? `This adds ${dollars(drop)}.` : `This makes it ${dollars(drop)} worse.`) : ""}`.trim(),
     };
   }
   if (check.verdict === "yes" && low.after.cents < floor) {
-    return { tone: soon(low.after.date) ? "loud" : "quiet", text: `At your usual pace you'd dip under your cushion around ${formatShort(low.after.date)}. This adds ${dollars(drop)}.` };
+    return { tone: soon(low.after.date) ? "loud" : "quiet", text: `At your usual pace you'd dip under your minimum around ${formatShort(low.after.date)}. This adds ${dollars(drop)}.` };
   }
   return null;
 }
@@ -313,7 +313,7 @@ export function explain(check: AffordCheck, reservedCents = 0): { title: string;
   const floor = check.floorCents;
   const after = (check.lowestUsual ?? check.lowest).after.cents;
   const already = (check.lowestUsual ?? check.lowest).before.cents < floor;
-  // Under the cushion because of this plan, not because money was already short.
+  // Under your minimum because of this plan, not because money was already short.
   const below = after < floor && !already;
   const card = check.card && !check.cash.beyondHorizon ? check.card : null;
 
@@ -321,7 +321,7 @@ export function explain(check: AffordCheck, reservedCents = 0): { title: string;
     if (reservedCents > 0 && check.headline === "Yes, it's already planned.") {
       return { title: "Already covered", why: `${dollars(reservedCents)} already set aside for this.` };
     }
-    // It fits your limits, but at your usual pace the balance dips under your cushion: say so in the title.
+    // It fits your limits, but at your usual pace the balance dips under your minimum: say so in the title.
     if (after < floor) {
       const w = explain({ ...check, lowestUsual: undefined, lowest: { ...check.lowest, after: { ...check.lowest.after, cents: Math.max(floor, check.lowest.after.cents) } } }, reservedCents);
       return { title: "Fits if you keep to your limits", why: w.why };
@@ -335,7 +335,7 @@ export function explain(check: AffordCheck, reservedCents = 0): { title: string;
     return { title: "You're good", why: `${dollars(r.after)} left for ${period} after this.` };
   }
   const gap = below
-    ? `Drops you to ${dollars(after)}, under your ${dollars(floor)} cushion.`
+    ? `Drops you to ${dollars(after)}, under your ${dollars(floor)} minimum.`
     : card
       ? `${card.name.split(" ")[0]} bill would be ${dollars(card.withCents - card.capCents)} more than you can pay.`
       : `${dollars(r.shortfall)} over your ${dollars(r.before)} for ${period}.`;
@@ -391,7 +391,7 @@ export function PlanImpact({
           <span className="mt-2 block text-muted">
             <strong className="font-semibold">Spending money</strong> is what&apos;s truly free this pay period: your paycheck minus bills, savings and other plans.
             <span className="mt-1 block"><strong className="font-semibold">Lowest balance</strong> is the lowest your bank account will dip in the next 90 days with everything scheduled and your usual everyday spending: the same line Forecast draws.</span>
-            <span className="mt-1 block"><strong className="font-semibold">Cushion</strong> ({dollars(floor)}) is a safety amount you never want your account to drop below.</span>
+            <span className="mt-1 block"><strong className="font-semibold">Minimum</strong> ({dollars(floor)}) is a safety amount you never want your account to drop below.</span>
           </span>
         </Info>
       </p>

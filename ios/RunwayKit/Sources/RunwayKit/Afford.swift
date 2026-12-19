@@ -148,7 +148,7 @@ public struct CardRoomResult: Codable, Sendable, Hashable {
 public enum CardRoom {
     /// The one "max card bill": cash, plus paychecks before the due date, minus every other bill, card payment
     /// and plan before then, usual everyday spending until then, what's still needed until the next payday,
-    /// and the cushion.
+    /// and your minimum.
     public static func forCard(_ input: EngineInput, accountId: String, forecast: Forecast? = nil) -> [CardRoomResult] {
         let f = forecast ?? ForecastEngine.build(input, horizonDays: 90)
         guard let card = f.cards.first(where: { $0.accountId == accountId }) else { return [] }
@@ -194,7 +194,7 @@ public enum CardRoom {
                 CardRoomLine(label: "Plans before then", cents: -plansBy),
                 CardRoomLine(label: "Everyday until then", cents: -usual),
                 CardRoomLine(label: nextPay == nil ? "Kept for the month after" : "Kept for the days after", cents: -stillNeeded),
-                CardRoomLine(label: "Your cushion", cents: -f.floorCents),
+                CardRoomLine(label: "Your minimum", cents: -f.floorCents),
             ]
             out.append(CardRoomResult(due: st.dueDate, billCents: bill, projected: st.isProjected, lines: lines, maxCents: lines.reduce(0) { $0 + $1.cents },
                                       parts: .init(scheduledCents: scheduled, plansCents: plansOnCard, everydayCents: onCard), savingsInCents: savingsIn))
@@ -298,7 +298,7 @@ public struct AffordCheck: Codable, Sendable, Hashable {
     /// The same, with usual everyday spending in it.
     public var lowestUsual: Lows?
     public var floorCents: Cents
-    /// Cash already dips under the cushion without this purchase (not this purchase's doing).
+    /// Cash already dips under your minimum without this purchase (not this purchase's doing).
     public var alreadyShort: LowPoint?
     /// When the money actually leaves cash.
     public var cash: Cash

@@ -45,7 +45,7 @@ struct ImpactSummary: View {
                 .tracking(0.6)
                 .foregroundStyle(.secondary)
             row(title: "Lowest point", before: c.base.lowest.cents, after: low.cents, tint: tint,
-                detail: low.cents < floor ? "Under your \(Format.dollars(floor)) cushion on \(low.date.short)" : "On \(low.date.short)")
+                detail: low.cents < floor ? "Under your \(Format.dollars(floor)) minimum on \(low.date.short)" : "On \(low.date.short)")
             row(title: "Daily limit", before: c.baseDailyAllowanceCents, after: c.scenarioDailyAllowanceCents,
                 tint: c.scenarioDailyAllowanceCents == 0 ? Theme.danger : Theme.brand, detail: "This pay period")
         }

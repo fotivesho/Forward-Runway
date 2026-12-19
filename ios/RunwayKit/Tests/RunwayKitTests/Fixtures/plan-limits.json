@@ -6004,7 +6004,7 @@
         "cents": -67615
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        },
        {
@@ -6348,7 +6348,7 @@
         "cents": -67615
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        },
        {
@@ -6675,7 +6675,7 @@
         "cents": -67615
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        },
        {
@@ -14461,7 +14461,7 @@
         "cents": -95566
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        },
        {
@@ -14788,7 +14788,7 @@
         "cents": -95566
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        },
        {
@@ -14944,7 +14944,7 @@
         "cents": -95566
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        },
        {
@@ -15167,7 +15167,7 @@
         "cents": -95566
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        },
        {
@@ -15549,7 +15549,7 @@
         "cents": -95566
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        },
        {
@@ -15876,7 +15876,7 @@
         "cents": -95566
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        },
        {
@@ -16203,7 +16203,7 @@
         "cents": -95566
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -22589,7 +22589,7 @@
     "estimateCents": 2500,
     "reason": "You chose to go ahead with a $25.00 cap.",
     "impacts": [
-     "Lowest projected cash goes from $287.50 to $262.50 — below your floor.",
+     "Lowest projected cash goes from $287.50 to $262.50 — below your minimum.",
      "Put toward Car Loan (6.90% APR) instead, it would save about $1.73 in interest over a year.",
      "That's about 1 day of Wedding contributions."
     ],
@@ -22602,7 +22602,7 @@
     "estimateCents": 16500,
     "reason": "You chose to skip this.",
     "impacts": [
-     "Lowest projected cash goes from $287.50 to $287.50 — below your floor.",
+     "Lowest projected cash goes from $287.50 to $287.50 — below your minimum.",
      "Put toward Car Loan (6.90% APR) instead, it would save about $11.39 in interest over a year.",
      "That's about 6 days of Wedding contributions."
     ],
@@ -22615,7 +22615,7 @@
     "estimateCents": 30000,
     "reason": "You chose to postpone this.",
     "impacts": [
-     "Lowest projected cash goes from $287.50 to $287.50 — below your floor.",
+     "Lowest projected cash goes from $287.50 to $287.50 — below your minimum.",
      "Put toward Car Loan (6.90% APR) instead, it would save about $20.70 in interest over a year.",
      "That's about 11 days of Wedding contributions."
     ],
@@ -22628,7 +22628,7 @@
     "estimateCents": 7000,
     "reason": "Fits this pay period. Keep it under $70.00.",
     "impacts": [
-     "Lowest projected cash goes from $287.50 to $217.50 — below your floor.",
+     "Lowest projected cash goes from $287.50 to $217.50 — below your minimum.",
      "Put toward Car Loan (6.90% APR) instead, it would save about $4.83 in interest over a year.",
      "That's about 3 days of Wedding contributions."
     ],
@@ -22651,7 +22651,7 @@
     "reason": "Only $95.00 fits this period (estimate $120.00). A cheaper version keeps you on track.",
     "impacts": [
      "On Visa Rewards: lands on the statement closing Dec 20, paid from checking Jan 15. Cash isn't touched until then.",
-     "Lowest projected cash goes from $287.50 to $287.50 — below your floor.",
+     "Lowest projected cash goes from $287.50 to $287.50 — below your minimum.",
      "Put toward Car Loan (6.90% APR) instead, it would save about $8.28 in interest over a year.",
      "That's about 5 days of Wedding contributions."
     ],
@@ -22673,7 +22673,7 @@
     "estimateCents": 8000,
     "reason": "Fits this pay period. Keep it under $80.00.",
     "impacts": [
-     "Lowest projected cash goes from $287.50 to $287.50 — below your floor.",
+     "Lowest projected cash goes from $287.50 to $287.50 — below your minimum.",
      "Put toward Car Loan (6.90% APR) instead, it would save about $5.52 in interest over a year.",
      "That's about 3 days of Wedding contributions."
     ],
@@ -22686,7 +22686,7 @@
     "estimateCents": 8000,
     "reason": "Fits this pay period. Keep it under $80.00.",
     "impacts": [
-     "Lowest projected cash goes from $287.50 to $287.50 — below your floor.",
+     "Lowest projected cash goes from $287.50 to $287.50 — below your minimum.",
      "Put toward Car Loan (6.90% APR) instead, it would save about $5.52 in interest over a year.",
      "That's about 3 days of Wedding contributions."
     ],
@@ -22717,7 +22717,7 @@
     "estimateCents": 60000,
     "reason": "Fits this pay period. Keep it under $600.00.",
     "impacts": [
-     "Lowest projected cash goes from $287.50 to $287.50 — below your floor.",
+     "Lowest projected cash goes from $287.50 to $287.50 — below your minimum.",
      "Put toward Car Loan (6.90% APR) instead, it would save about $41.40 in interest over a year.",
      "That's about 23 days of Wedding contributions."
     ],
@@ -22730,7 +22730,7 @@
     "estimateCents": 180000,
     "reason": "At $1,800.00 it doesn't fit in any pay period in this forecast without cutting into bills, card payments or savings.",
     "impacts": [
-     "Lowest projected cash goes from $287.50 to $287.50 — below your floor.",
+     "Lowest projected cash goes from $287.50 to $287.50 — below your minimum.",
      "Put toward Car Loan (6.90% APR) instead, it would save about $124.20 in interest over a year.",
      "That's about 68 days of Wedding contributions."
     ],
@@ -22743,7 +22743,7 @@
     "estimateCents": 45000,
     "reason": "Fits this pay period. Keep it under $450.00.",
     "impacts": [
-     "Lowest projected cash goes from $287.50 to $287.50 — below your floor.",
+     "Lowest projected cash goes from $287.50 to $287.50 — below your minimum.",
      "Put toward Car Loan (6.90% APR) instead, it would save about $31.05 in interest over a year.",
      "That's about 17 days of Wedding contributions."
     ],
@@ -22756,7 +22756,7 @@
     "estimateCents": 30000,
     "reason": "Only $210.00 fits this period (estimate $300.00). A cheaper version keeps you on track.",
     "impacts": [
-     "Lowest projected cash goes from $287.50 to $287.50 — below your floor.",
+     "Lowest projected cash goes from $287.50 to $287.50 — below your minimum.",
      "Put toward Car Loan (6.90% APR) instead, it would save about $20.70 in interest over a year.",
      "That's about 11 days of Wedding contributions."
     ],
@@ -22769,7 +22769,7 @@
     "estimateCents": 4500,
     "reason": "Fits this pay period. Keep it under $45.00.",
     "impacts": [
-     "Lowest projected cash goes from $287.50 to $287.50 — below your floor.",
+     "Lowest projected cash goes from $287.50 to $287.50 — below your minimum.",
      "Put toward Car Loan (6.90% APR) instead, it would save about $3.11 in interest over a year.",
      "That's about 2 days of Wedding contributions."
     ],
@@ -22782,7 +22782,7 @@
     "estimateCents": 30000,
     "reason": "Fits this pay period. Keep it under $300.00.",
     "impacts": [
-     "Lowest projected cash goes from $287.50 to $287.50 — below your floor.",
+     "Lowest projected cash goes from $287.50 to $287.50 — below your minimum.",
      "Put toward Car Loan (6.90% APR) instead, it would save about $20.70 in interest over a year.",
      "That's about 11 days of Wedding contributions."
     ],
@@ -24329,7 +24329,7 @@
      "estimateCents": 2500,
      "reason": "You chose to go ahead with a $25.00 cap.",
      "impacts": [
-      "Lowest projected cash goes from $287.50 to $262.50 — below your floor.",
+      "Lowest projected cash goes from $287.50 to $262.50 — below your minimum.",
       "Put toward Car Loan (6.90% APR) instead, it would save about $1.73 in interest over a year.",
       "That's about 1 day of Wedding contributions."
      ],
@@ -24382,7 +24382,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $212.51 below your floor ($212.50 of that gap exists even without this purchase). Move $212.51 from savings to cover it.",
+      "summary": "Cash would dip $212.51 below your minimum ($212.50 of that gap exists even without this purchase). Move $212.51 from savings to cover it.",
       "baseline": {
        "lowestCents": 28750,
        "lowestDate": "2026-12-05",
@@ -24495,7 +24495,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $212.51 below your floor ($212.50 of that gap exists even without this purchase). Move $212.51 from savings to cover it.",
+      "summary": "Cash would dip $212.51 below your minimum ($212.50 of that gap exists even without this purchase). Move $212.51 from savings to cover it.",
       "baseline": {
        "lowestCents": 28750,
        "lowestDate": "2026-12-05",
@@ -24634,7 +24634,7 @@
         "cents": -95566
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        },
        {
@@ -24651,7 +24651,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $212.50 below your floor ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
+      "summary": "Cash would dip $212.50 below your minimum ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 28750,
        "lowestDate": "2026-12-05",
@@ -24737,7 +24737,7 @@
      "estimateCents": 7000,
      "reason": "Fits this pay period. Keep it under $70.00.",
      "impacts": [
-      "Lowest projected cash goes from $287.50 to $217.50 — below your floor.",
+      "Lowest projected cash goes from $287.50 to $217.50 — below your minimum.",
       "Put toward Car Loan (6.90% APR) instead, it would save about $4.83 in interest over a year.",
       "That's about 3 days of Wedding contributions."
      ],
@@ -24790,7 +24790,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $212.51 below your floor ($212.50 of that gap exists even without this purchase). Move $212.51 from savings to cover it.",
+      "summary": "Cash would dip $212.51 below your minimum ($212.50 of that gap exists even without this purchase). Move $212.51 from savings to cover it.",
       "baseline": {
        "lowestCents": 28750,
        "lowestDate": "2026-12-05",
@@ -24903,7 +24903,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $212.51 below your floor ($212.50 of that gap exists even without this purchase). Move $212.51 from savings to cover it.",
+      "summary": "Cash would dip $212.51 below your minimum ($212.50 of that gap exists even without this purchase). Move $212.51 from savings to cover it.",
       "baseline": {
        "lowestCents": 28750,
        "lowestDate": "2026-12-05",
@@ -25042,7 +25042,7 @@
         "cents": -95566
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        },
        {
@@ -25059,7 +25059,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $212.50 below your floor ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
+      "summary": "Cash would dip $212.50 below your minimum ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 28750,
        "lowestDate": "2026-12-05",
@@ -25146,7 +25146,7 @@
      "reason": "Only $95.00 fits this period (estimate $120.00). A cheaper version keeps you on track.",
      "impacts": [
       "On Visa Rewards: lands on the statement closing Dec 20, paid from checking Jan 15. Cash isn't touched until then.",
-      "Lowest projected cash goes from $287.50 to $287.50 — below your floor.",
+      "Lowest projected cash goes from $287.50 to $287.50 — below your minimum.",
       "Put toward Car Loan (6.90% APR) instead, it would save about $8.28 in interest over a year.",
       "That's about 5 days of Wedding contributions."
      ],
@@ -25225,7 +25225,7 @@
         "cents": -95566
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        },
        {
@@ -25269,7 +25269,7 @@
      ],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $212.50 below your floor ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
+      "summary": "Cash would dip $212.50 below your minimum ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 28750,
        "lowestDate": "2026-12-05",
@@ -25408,7 +25408,7 @@
      ],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $237.50 below your floor ($212.50 of that gap exists even without this purchase). Move $237.50 from savings to cover it.",
+      "summary": "Cash would dip $237.50 below your minimum ($212.50 of that gap exists even without this purchase). Move $237.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 28750,
        "lowestDate": "2026-12-05",
@@ -25547,7 +25547,7 @@
         "cents": -95566
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        },
        {
@@ -25591,7 +25591,7 @@
      ],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $212.50 below your floor ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
+      "summary": "Cash would dip $212.50 below your minimum ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 28750,
        "lowestDate": "2026-12-05",
@@ -25711,7 +25711,7 @@
      "estimateCents": 16500,
      "reason": "You chose to skip this.",
      "impacts": [
-      "Lowest projected cash goes from $287.50 to $287.50 — below your floor.",
+      "Lowest projected cash goes from $287.50 to $287.50 — below your minimum.",
       "Put toward Car Loan (6.90% APR) instead, it would save about $11.39 in interest over a year.",
       "That's about 6 days of Wedding contributions."
      ],
@@ -25732,7 +25732,7 @@
      "estimateCents": 8000,
      "reason": "Fits this pay period. Keep it under $80.00.",
      "impacts": [
-      "Lowest projected cash goes from $287.50 to $287.50 — below your floor.",
+      "Lowest projected cash goes from $287.50 to $287.50 — below your minimum.",
       "Put toward Car Loan (6.90% APR) instead, it would save about $5.52 in interest over a year.",
       "That's about 3 days of Wedding contributions."
      ],
@@ -25785,7 +25785,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $212.50 below your floor ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
+      "summary": "Cash would dip $212.50 below your minimum ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 28750,
        "lowestDate": "2026-12-05",
@@ -25898,7 +25898,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $212.50 below your floor ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
+      "summary": "Cash would dip $212.50 below your minimum ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 28750,
        "lowestDate": "2026-12-05",
@@ -26037,7 +26037,7 @@
         "cents": -95566
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        },
        {
@@ -26054,7 +26054,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $212.50 below your floor ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
+      "summary": "Cash would dip $212.50 below your minimum ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 28750,
        "lowestDate": "2026-12-05",
@@ -26140,7 +26140,7 @@
      "estimateCents": 8000,
      "reason": "Fits this pay period. Keep it under $80.00.",
      "impacts": [
-      "Lowest projected cash goes from $287.50 to $287.50 — below your floor.",
+      "Lowest projected cash goes from $287.50 to $287.50 — below your minimum.",
       "Put toward Car Loan (6.90% APR) instead, it would save about $5.52 in interest over a year.",
       "That's about 3 days of Wedding contributions."
      ],
@@ -26193,7 +26193,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $212.50 below your floor ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
+      "summary": "Cash would dip $212.50 below your minimum ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 28750,
        "lowestDate": "2026-12-05",
@@ -26306,7 +26306,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $212.50 below your floor ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
+      "summary": "Cash would dip $212.50 below your minimum ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 28750,
        "lowestDate": "2026-12-05",
@@ -26445,7 +26445,7 @@
         "cents": -95566
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        },
        {
@@ -26462,7 +26462,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $212.50 below your floor ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
+      "summary": "Cash would dip $212.50 below your minimum ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 28750,
        "lowestDate": "2026-12-05",
@@ -26548,7 +26548,7 @@
      "estimateCents": 30000,
      "reason": "You chose to postpone this.",
      "impacts": [
-      "Lowest projected cash goes from $287.50 to $287.50 — below your floor.",
+      "Lowest projected cash goes from $287.50 to $287.50 — below your minimum.",
       "Put toward Car Loan (6.90% APR) instead, it would save about $20.70 in interest over a year.",
       "That's about 11 days of Wedding contributions."
      ],
@@ -26601,7 +26601,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $212.50 below your floor ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
+      "summary": "Cash would dip $212.50 below your minimum ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 28750,
        "lowestDate": "2026-12-05",
@@ -26714,7 +26714,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $212.50 below your floor ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
+      "summary": "Cash would dip $212.50 below your minimum ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 28750,
        "lowestDate": "2026-12-05",
@@ -26853,7 +26853,7 @@
         "cents": -95566
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]
@@ -26899,7 +26899,7 @@
      ],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $212.50 below your floor ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
+      "summary": "Cash would dip $212.50 below your minimum ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 28750,
        "lowestDate": "2026-12-05",
@@ -27019,7 +27019,7 @@
      "estimateCents": 60000,
      "reason": "Fits this pay period. Keep it under $600.00.",
      "impacts": [
-      "Lowest projected cash goes from $287.50 to $287.50 — below your floor.",
+      "Lowest projected cash goes from $287.50 to $287.50 — below your minimum.",
       "Put toward Car Loan (6.90% APR) instead, it would save about $41.40 in interest over a year.",
       "That's about 23 days of Wedding contributions."
      ],
@@ -27072,7 +27072,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $212.50 below your floor ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
+      "summary": "Cash would dip $212.50 below your minimum ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 28750,
        "lowestDate": "2026-12-05",
@@ -27185,7 +27185,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $212.50 below your floor ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
+      "summary": "Cash would dip $212.50 below your minimum ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 28750,
        "lowestDate": "2026-12-05",
@@ -27307,7 +27307,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $212.50 below your floor ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
+      "summary": "Cash would dip $212.50 below your minimum ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 28750,
        "lowestDate": "2026-12-05",
@@ -27393,7 +27393,7 @@
      "estimateCents": 180000,
      "reason": "At $1,800.00 it doesn't fit in any pay period in this forecast without cutting into bills, card payments or savings.",
      "impacts": [
-      "Lowest projected cash goes from $287.50 to $287.50 — below your floor.",
+      "Lowest projected cash goes from $287.50 to $287.50 — below your minimum.",
       "Put toward Car Loan (6.90% APR) instead, it would save about $124.20 in interest over a year.",
       "That's about 68 days of Wedding contributions."
      ],
@@ -27474,7 +27474,7 @@
      ],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $212.50 below your floor ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
+      "summary": "Cash would dip $212.50 below your minimum ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 28750,
        "lowestDate": "2026-12-05",
@@ -27615,7 +27615,7 @@
      ],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $212.50 below your floor ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
+      "summary": "Cash would dip $212.50 below your minimum ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 28750,
        "lowestDate": "2026-12-05",
@@ -27760,7 +27760,7 @@
      ],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $212.50 below your floor ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
+      "summary": "Cash would dip $212.50 below your minimum ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 28750,
        "lowestDate": "2026-12-05",
@@ -27846,7 +27846,7 @@
      "estimateCents": 45000,
      "reason": "Fits this pay period. Keep it under $450.00.",
      "impacts": [
-      "Lowest projected cash goes from $287.50 to $287.50 — below your floor.",
+      "Lowest projected cash goes from $287.50 to $287.50 — below your minimum.",
       "Put toward Car Loan (6.90% APR) instead, it would save about $31.05 in interest over a year.",
       "That's about 17 days of Wedding contributions."
      ],
@@ -27899,7 +27899,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $212.50 below your floor ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
+      "summary": "Cash would dip $212.50 below your minimum ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 28750,
        "lowestDate": "2026-12-05",
@@ -28012,7 +28012,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $212.50 below your floor ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
+      "summary": "Cash would dip $212.50 below your minimum ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 28750,
        "lowestDate": "2026-12-05",
@@ -28134,7 +28134,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $212.50 below your floor ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
+      "summary": "Cash would dip $212.50 below your minimum ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 28750,
        "lowestDate": "2026-12-05",
@@ -28220,7 +28220,7 @@
      "estimateCents": 30000,
      "reason": "Only $210.00 fits this period (estimate $300.00). A cheaper version keeps you on track.",
      "impacts": [
-      "Lowest projected cash goes from $287.50 to $287.50 — below your floor.",
+      "Lowest projected cash goes from $287.50 to $287.50 — below your minimum.",
       "Put toward Car Loan (6.90% APR) instead, it would save about $20.70 in interest over a year.",
       "That's about 11 days of Wedding contributions."
      ],
@@ -28273,7 +28273,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $212.50 below your floor ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
+      "summary": "Cash would dip $212.50 below your minimum ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 28750,
        "lowestDate": "2026-12-05",
@@ -28386,7 +28386,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $212.50 below your floor ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
+      "summary": "Cash would dip $212.50 below your minimum ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 28750,
        "lowestDate": "2026-12-05",
@@ -28508,7 +28508,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $212.50 below your floor ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
+      "summary": "Cash would dip $212.50 below your minimum ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 28750,
        "lowestDate": "2026-12-05",
@@ -28594,7 +28594,7 @@
      "estimateCents": 4500,
      "reason": "Fits this pay period. Keep it under $45.00.",
      "impacts": [
-      "Lowest projected cash goes from $287.50 to $287.50 — below your floor.",
+      "Lowest projected cash goes from $287.50 to $287.50 — below your minimum.",
       "Put toward Car Loan (6.90% APR) instead, it would save about $3.11 in interest over a year.",
       "That's about 2 days of Wedding contributions."
      ],
@@ -28647,7 +28647,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $212.50 below your floor ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
+      "summary": "Cash would dip $212.50 below your minimum ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 28750,
        "lowestDate": "2026-12-05",
@@ -28760,7 +28760,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $212.50 below your floor ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
+      "summary": "Cash would dip $212.50 below your minimum ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 28750,
        "lowestDate": "2026-12-05",
@@ -28882,7 +28882,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $212.50 below your floor ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
+      "summary": "Cash would dip $212.50 below your minimum ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 28750,
        "lowestDate": "2026-12-05",
@@ -28968,7 +28968,7 @@
      "estimateCents": 30000,
      "reason": "Fits this pay period. Keep it under $300.00.",
      "impacts": [
-      "Lowest projected cash goes from $287.50 to $287.50 — below your floor.",
+      "Lowest projected cash goes from $287.50 to $287.50 — below your minimum.",
       "Put toward Car Loan (6.90% APR) instead, it would save about $20.70 in interest over a year.",
       "That's about 11 days of Wedding contributions."
      ],
@@ -29021,7 +29021,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $212.50 below your floor ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
+      "summary": "Cash would dip $212.50 below your minimum ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 28750,
        "lowestDate": "2026-12-05",
@@ -29134,7 +29134,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $212.50 below your floor ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
+      "summary": "Cash would dip $212.50 below your minimum ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 28750,
        "lowestDate": "2026-12-05",
@@ -29256,7 +29256,7 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
-      "summary": "Cash would dip $212.50 below your floor ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
+      "summary": "Cash would dip $212.50 below your minimum ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
       "baseline": {
        "lowestCents": 28750,
        "lowestDate": "2026-12-05",
@@ -35741,7 +35741,7 @@
         "cents": -95566
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        },
        {
@@ -36068,7 +36068,7 @@
         "cents": -95566
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        },
        {
@@ -36224,7 +36224,7 @@
         "cents": -95566
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        },
        {
@@ -36447,7 +36447,7 @@
         "cents": -95566
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        },
        {
@@ -36829,7 +36829,7 @@
         "cents": -95566
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        },
        {
@@ -37156,7 +37156,7 @@
         "cents": -95566
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        },
        {
@@ -37483,7 +37483,7 @@
         "cents": -95566
        },
        {
-        "label": "Your cushion",
+        "label": "Your minimum",
         "cents": -50000
        }
       ]

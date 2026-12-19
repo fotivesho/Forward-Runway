@@ -227,7 +227,7 @@ export function HeroAfford({
                   before={shown.lowest.before.cents}
                   after={shown.lowest.after.cents}
                   tone={cushion < 0 ? C.bad : C.good}
-                  sub={cushion < 0 ? `${usd(-cushion)} under cushion` : `${usd(cushion)} above cushion`}
+                  sub={cushion < 0 ? `${usd(-cushion)} under your minimum` : `${usd(cushion)} above your minimum`}
                 />
               </div>
 

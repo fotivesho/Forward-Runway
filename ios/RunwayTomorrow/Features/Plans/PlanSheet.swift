@@ -298,7 +298,7 @@ private struct PlanDetail: View {
             PayWithSwitch(cards: cardChoice, selection: Binding(get: { credit ? (view.creditCardId ?? "") : "" }, set: { credit = !$0.isEmpty }))
             if let other, let check, Self.rank(other.verdict) < Self.rank(check.verdict) {
                 Button { credit.toggle() } label: {
-                    Label("\(other.verdict == .yes ? "You're good" : "Doable") on \(credit ? "debit" : "credit")", systemImage: "sparkles")
+                    Label("\(other.verdict == .yes ? "You're good" : "With a change") on \(credit ? "debit" : "credit")", systemImage: "sparkles")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(PlanTone.color(other.verdict))
                         .padding(.horizontal, 10)
@@ -439,7 +439,7 @@ private struct PlanDetail: View {
             if let a = moveAnswer, let moveTo {
                 HStack(spacing: 6) {
                     Text("On \(Format.shortDate(moveTo)):").foregroundStyle(.secondary)
-                    Text(a.verdict == .yes ? "You're good" : a.verdict == .yesWithPlan ? "Doable" : "Not yet")
+                    Text(a.verdict == .yes ? "You're good" : a.verdict == .yesWithPlan ? "With a change" : "Not yet")
                         .fontWeight(.semibold)
                         .foregroundStyle(PlanTone.color(a.verdict))
                 }
