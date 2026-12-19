@@ -33,6 +33,15 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
     [input, valid, hasAccounts, m, cents, date],
   );
   const said = check ? explain(check) : null;
+  // When debit needs a change but a card fits, say so here too (the same fix Plan › What if offers first).
+  const onCard = useMemo(() => {
+    if (!input || !check || check.verdict === "yes" || !cents) return null;
+    for (const c of snapshot.accounts.filter((a) => a.kind === "credit_card" && !a.archived)) {
+      const r = checkAffordability({ input, events: m.planned, calendarIncomplete: m.coverage.incomplete, nextPayday: m.nextPayday, usualByDay: m.usualByDay }, { amountCents: cents, date, paymentAccountId: c.id, reservedCents: 0 });
+      if (r.verdict === "yes") return { name: c.name, due: r.card?.due ?? null };
+    }
+    return null;
+  }, [input, check, cents, date, snapshot.accounts, m]);
 
   return (
     <>
@@ -82,6 +91,11 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
               <div className={`rounded-2xl border !border-transparent p-4 ${LOOK[check.verdict].panel}`}>
                 <p className={`text-xs font-bold uppercase tracking-[0.1em] ${LOOK[check.verdict].word}`}>{LOOK[check.verdict].icon} {said.title}</p>
                 <p className="mt-1 text-base font-semibold leading-snug text-ink">{said.why}</p>
+                {onCard && (
+                  <p className="mt-2 border-t border-line/60 pt-2 text-sm font-semibold text-brand">
+                    ✓ Or put it on your {onCard.name} and it fits{onCard.due ? `: it's paid with the ${formatShort(onCard.due)} bill` : ""}.
+                  </p>
+                )}
               </div>
             ) : (
               <p className="pt-6 text-center text-sm text-faint">
