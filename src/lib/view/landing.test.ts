@@ -56,7 +56,7 @@ describe("can I afford it: pay-period free money", () => {
         if (r.verdict === "yes") expect(r.room.shortfall === 0 || /a day less until/.test(r.action.detail)).toBe(true);
         // Not a yes: short of money, under the minimum, or leaving less than half your usual everyday spending.
         else expect(r.room.shortfall + Math.max(0, ctx.input.settings.cashFloorCents - r.lowest.after.cents) + (r.room.usualAhead != null && r.room.after * 2 < r.room.usualAhead ? 1 : 0)).toBeGreaterThan(0);
-        if (r.verdict === "yes" && r.room.usualAhead != null && r.headline !== "Yes, it's already planned.") expect(r.room.after * 2).toBeGreaterThanOrEqual(r.room.usualAhead);
+        if (r.verdict === "yes" && !r.room.cushion && r.room.usualAhead != null && r.headline !== "Yes, it's already planned.") expect(r.room.after * 2).toBeGreaterThanOrEqual(r.room.usualAhead);
       }
     }
   });
@@ -67,11 +67,19 @@ describe("can I afford it: pay-period free money", () => {
     expect(move).toBeTruthy();
     expect(move.title).not.toMatch(/Wedding/);
     const moved = Number(move.title.match(/\$([\d,]+(?:\.\d\d)?)/)![1]!.replace(/,/g, "")) * 100;
-    expect(moved).toBeGreaterThanOrEqual(r.room.shortfall);
     expect(moved % 100).toBe(0);
-    // The shortfall to the dollar, plus what keeps half your usual everyday spending until payday.
-    expect(moved - r.room.shortfall - (r.room.keep ?? 0)).toBeLessThan(100);
-    expect(moved - (r.room.keep ?? 0)).toBe(Math.ceil(r.room.shortfall / 100) * 100);
+    if (r.room.cushion) {
+      // The cushion already in checking covers the rest: savings just keeps your minimum, to the dollar.
+      expect(moved + r.room.cushion).toBeGreaterThanOrEqual(r.room.shortfall);
+      const low = r.lowestUsual!.after.cents;
+      expect(low + moved).toBeGreaterThanOrEqual(r.floorCents);
+      expect(low + moved - 100).toBeLessThan(r.floorCents);
+    } else {
+      expect(moved).toBeGreaterThanOrEqual(r.room.shortfall);
+      // The shortfall to the dollar, plus what keeps half your usual everyday spending until payday.
+      expect(moved - r.room.shortfall - (r.room.keep ?? 0)).toBeLessThan(100);
+      expect(moved - (r.room.keep ?? 0)).toBe(Math.ceil(r.room.shortfall / 100) * 100);
+    }
   });
 
   it("by card: cash leaves on the due date, measured against that pay period, with the payment shown", () => {
@@ -179,11 +187,14 @@ describe("plan options can be done in one tap", () => {
     const t = "2026-11-25";
     const m = buildDashboard(demoSnapshot(t, `${t}T15:00:00Z`), t, 30, new Date(`${t}T15:00:00Z`));
     const mia = m.allEvents.find((v) => v.event.title.startsWith("Flights"))!;
-    expect(mia.check!.verdict).toBe("yes_with_plan");
+    // The cushion already in checking can cover it; when it can't, the move carries the amount and date.
+    expect(["yes", "yes_with_plan"]).toContain(mia.check!.verdict);
     const opts = [mia.check!.action, ...mia.check!.alternatives];
-    const move = opts.find((o) => o.kind === "move")!;
-    expect(move.apply!.moves!.reduce((a, x) => a + x.cents, 0)).toBeGreaterThanOrEqual(mia.check!.room.shortfall);
-    expect(move.apply!.date).toBe(mia.event.date);
+    const move = opts.find((o) => o.kind === "move");
+    if (mia.check!.verdict === "yes_with_plan") {
+      expect(move!.apply!.moves!.reduce((a, x) => a + x.cents, 0)).toBeGreaterThanOrEqual(mia.check!.room.shortfall);
+      expect(move!.apply!.date).toBe(mia.event.date);
+    }
     const skip = opts.find((o) => o.kind === "skip_plan");
     if (skip) expect(skip.apply!.skipEventIds!.length).toBeGreaterThan(0);
     // Never moves money out of the protected wedding fund.

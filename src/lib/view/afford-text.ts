@@ -54,7 +54,7 @@ export function fitsOutright(check: AffordCheck): boolean {
  * period ends: it only holds if you spend a lot less. (Budgets sit a little under your usual pace by design.) */
 export function leavesTooLittle(check: AffordCheck): boolean {
   const r = check.room;
-  return check.verdict === "yes" && check.headline !== "Yes, it's already planned." && r.usualAhead != null && r.after * 2 < r.usualAhead;
+  return check.verdict === "yes" && check.headline !== "Yes, it's already planned." && !r.cushion && r.usualAhead != null && r.after * 2 < r.usualAhead;
 }
 
 /** The verdict as shown (its colour and word): a yes that only holds if you keep to your daily limits,
@@ -70,7 +70,8 @@ export function shownVerdict(check: AffordCheck): AffordCheck["verdict"] {
 export function todayLine(check: AffordCheck, amountCents: number, leftTodayCents: number): string | null {
   const left = Math.round(leftTodayCents / 100);
   const amt = Math.round(amountCents / 100);
-  if (left <= 0 || amt <= 0 || shownVerdict(check) !== "yes") return null;
+  // (Not when it comes from the cushion in checking: your limits don't change.)
+  if (left <= 0 || amt <= 0 || shownVerdict(check) !== "yes" || check.room.cushion) return null;
   if (amt <= left) return `Leaves ${dollars((left - amt) * 100)} of today's ${dollars(left * 100)} limit.`;
   return `That's ${dollars((amt - left) * 100)} over today's ${dollars(left * 100)} limit, so the days ahead get a little less.`;
 }
@@ -102,6 +103,15 @@ export function explain(check: AffordCheck, reservedCents = 0, fixLabel?: string
     // It fits your limits, but at your usual pace the balance dips under your minimum: say so in the title.
     if (after < floor) {
       return { title: "Only on your limits", why: `Only if you keep to your daily limits. At your usual pace your balance dips to ${dollars(after)} on ${formatShort(afterDate)}, ${dollars(floor - after)} under your ${dollars(floor)} minimum.` };
+    }
+    // Past this pay period's spare cash, covered by the cushion already in checking.
+    if (r.cushion) {
+      const past = r.cushion - (r.keep ?? 0);
+      const stays = `Your balance stays at least ${dollars(after - floor)} above your ${dollars(floor)} minimum.`;
+      if (past <= 0) return { title: "Fits", why: `It leaves ${dollars(r.after)} of your spare cash for ${period}; the cushion in checking covers the rest of your usual spending. ${stays}` };
+      // Spare cash and what's past it add up to the price exactly.
+      const pastUp = Math.ceil(past / 100) * 100;
+      return { title: "Fits", why: `It's ${dollars(pastUp)} more than your ${dollars(r.before + past - pastUp)} spare cash for ${period}, so that comes from the cushion in checking. ${stays}` };
     }
     if (leavesTooLittle(check)) {
       return { title: "With a change", why: `Fits if you spend less until ${formatShort(r.end)}: it leaves ${dollars(r.after)} for everyday things, and you usually spend about ${dollars(r.usualAhead!)}.` };
@@ -144,7 +154,9 @@ export function explain(check: AffordCheck, reservedCents = 0, fixLabel?: string
     const lessWhy = r.shortfall === 0 && !card && !below && r.usualAhead != null && r.after * 2 < r.usualAhead
       ? `It leaves ${dollars(r.after)} for everyday things until ${formatShort(r.end)}, and you usually spend about ${dollars(r.usualAhead)}.`
       : null;
-    const why = keepWhy ?? lessWhy ?? (r.shortfall > 0 && !card
+    // Savings tops up the cushion already in checking, just enough to keep your minimum.
+    const cushionWhy = check.action.kind === "move" && r.cushion && !card ? `${without} ${dip}${zero ? " Move it first;" : ""} The cushion in checking covers the rest.` : null;
+    const why = cushionWhy ?? keepWhy ?? lessWhy ?? (r.shortfall > 0 && !card
       ? check.action.kind === "move"
         ? `That's the part past your ${spare} spare cash for ${period}.`
         : `Your spare cash for ${period} is ${spare}, so the other ${extra} ${check.action.kind === "lean" ? "comes from your next pay periods" : "needs the change"}.`

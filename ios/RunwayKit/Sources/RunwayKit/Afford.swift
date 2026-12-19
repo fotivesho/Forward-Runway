@@ -263,6 +263,8 @@ public struct AffordCheck: Codable, Sendable, Hashable {
         public var usualAhead: Cents?
         /// In cash: the part of a savings move that keeps half of that for everyday things (on top of the shortfall).
         public var keep: Cents? = nil
+        /// In cash: the part covered by the cushion already in checking (past spare cash, at your minimum or above).
+        public var cushion: Cents? = nil
     }
 
     public struct Lows: Codable, Sendable, Hashable {
@@ -378,7 +380,11 @@ public enum Afford {
     }
 
     public static func check(_ ctx: AffordContext, _ req: AffordRequest) -> AffordCheck {
-        let input = ctx.input
+        // One of your own plans is already in the usual line (cash and card): check it with that left out, so it
+        // isn't counted twice (once there, once as the purchase).
+        let ownIndex = req.planId.flatMap { id in ctx.input.plans?.firstIndex { $0.id == id } }
+        var input = ctx.input
+        if let ownIndex { input.plans?.remove(at: ownIndex) }
         let reserved = max(0, req.reservedCents ?? 0)
         let amt = max(0, req.amountCents - reserved)
         let plan = Purchase.plan(input, PurchaseRequest(label: "Purchase", amountCents: max(1, amt), date: req.date, paymentAccountId: req.paymentAccountId))
@@ -460,17 +466,16 @@ public enum Afford {
         let keepHalf: Cents = room.usualAhead.map { !(reserved > 0 && amt == 0) ? Cents((Double($0) / 2).rounded(.up)) : 0 } ?? 0
         let keepShort = max(0, keepHalf - max(0, free - amt))
         let lowest = AffordCheck.Lows(before: base.lowest, after: withPurchase.lowest)
-        // One of your own plans is already in the usual line: leave it out for "before", and put it back in full for
-        // "after", counted the way Plan counts it (so "after" is Plan's own lowest point).
-        var usualIn = input
+        // Your own plan: "before" is without it, and "after" puts it back in full, counted the way Plan counts it
+        // (so "after" is Plan's own lowest point).
+        let usualIn = input
         var usualAfterIn = input
         var usualWith = withPurchase
-        if let id = req.planId, let i = input.plans?.firstIndex(where: { $0.id == id }), var mine = input.plans?[i] {
-            usualIn.plans?.remove(at: i)
+        if let ownIndex, var mine = ctx.input.plans?[ownIndex] {
             mine.date = req.date
             mine.cents = req.amountCents
             mine.paymentAccountId = req.paymentAccountId
-            usualAfterIn.plans = (usualIn.plans ?? []) + [mine]
+            usualAfterIn.plans = (input.plans ?? []) + [mine]
             usualWith = base
         }
         let lowestUsual = AffordCheck.Lows(before: usualLow(usualIn, base, ctx.usualByDay), after: usualLow(usualAfterIn, usualWith, ctx.usualByDay))
@@ -510,6 +515,19 @@ public enum Afford {
             return result(.yes, "Yes, it fits.", AffordAction(
                 kind: .go, title: "Go ahead",
                 detail: "After this you'll still have \(Money.format(left)) for everyday spending from \(range(pot.start, pot.end))\(perDay). Bills and savings stay covered."
+            ), [])
+        }
+
+        // More than this pay period's spare cash, but checking already holds a cushion above your minimum that
+        // covers it: at your usual pace (every bill, plan and everyday cost counted) the balance never goes under
+        // your minimum. That's money already there, so it's a plain yes: no move, and your daily limits don't change.
+        if !onCard && floorShort == 0 && (shortfall > 0 || keepShort > 0) && lowestUsual.after.cents >= floor {
+            room.cushion = shortfall + keepShort
+            if keepShort > 0 { room.keep = keepShort }
+            room.shortfall = 0
+            return result(.yes, "Yes, it fits.", AffordAction(
+                kind: .go, title: "Go ahead",
+                detail: "It's more than this pay period's spare cash, so \(money(ceilDiv(Double(shortfall + keepShort) / 100) * 100)) comes from the cushion already in checking. At your usual pace your balance stays at least \(money(ForecastEngine.jsRound(Double(lowestUsual.after.cents - floor) / 100) * 100)) above your minimum, and your daily limits don't change."
             ), [])
         }
 
@@ -573,10 +591,16 @@ public enum Afford {
         // In cash the move also keeps half your usual everyday spending until payday (when savings allow it).
         let withKeep = shortfall + keepShort
         let keepIt = keepShort > 0 && available >= max(withKeep, floorShort)
-        let gap = max(keepIt ? withKeep : shortfall, floorShort)
+        // In cash, the cushion already in checking covers part of it: savings only has to keep your balance at your
+        // minimum at your usual pace (when that's less).
+        let potGap = max(keepIt ? withKeep : shortfall, floorShort)
+        let cushionGap: Cents? = !onCard ? max(floorShort, floor - lowestUsual.after.cents) : nil
+        let usesCushion = cushionGap.map { $0 > 0 && $0 < potGap } ?? false
+        let gap = usesCushion ? cushionGap! : potGap
         let needFromSavings = min(available, round1(Double(gap)))
         let savingsCovers = gap > 0 && available >= gap
-        if keepIt && savingsCovers && floorShort <= withKeep { room.keep = needFromSavings - round1(Double(shortfall)) }
+        if usesCushion && savingsCovers { room.cushion = max(0, withKeep - needFromSavings) }
+        else if keepIt && savingsCovers && floorShort <= withKeep { room.keep = needFromSavings - round1(Double(shortfall)) }
         if savingsCovers {
             options.append((AffordAction(
                 kind: .move, title: "Move \(savingsTitle(needFromSavings)) by \(cash.date.short)",
@@ -706,7 +730,13 @@ public enum Afford {
         c.card?.capCents += extra
         c.lowest.after.cents += extra
         c.lowestUsual?.after.cents += extra
-        let fits = shortfall == 0 && (c.card.map { $0.withCents <= $0.capCents } ?? true) && c.lowest.after.cents >= c.floorCents
+        // In cash, the cushion already in checking covers the rest when your balance stays at your minimum.
+        let cushion = c.card == nil && shortfall > 0 && (c.lowestUsual.map { $0.after.cents >= c.floorCents } ?? false)
+        if cushion {
+            c.room.cushion = shortfall + (c.room.keep ?? 0)
+            c.room.shortfall = 0
+        }
+        let fits = (shortfall == 0 || cushion) && (c.card.map { $0.withCents <= $0.capCents } ?? true) && c.lowest.after.cents >= c.floorCents
         if fits { c.verdict = .yes }
         return c
     }

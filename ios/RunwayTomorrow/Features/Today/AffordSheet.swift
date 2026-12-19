@@ -539,7 +539,12 @@ private struct SpendingMoneyMeter: View {
                 }
             }
             .frame(height: 12)
-            if room.borrowed > 0 {
+            if let cushion = room.cushion, cushion > 0 {
+                // Past spare cash, covered by the cushion already in checking (as on the website).
+                Label("Plus \(Format.dollars(cushion)) from the cushion in checking", systemImage: "checkmark.shield.fill")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            } else if room.borrowed > 0 {
                 Label("\(Format.dollars(room.borrowed)) from your next paycheck", systemImage: "arrow.uturn.backward.circle.fill")
                     .font(.caption)
                     .foregroundStyle(.secondary)

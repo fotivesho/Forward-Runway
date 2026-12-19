@@ -56,7 +56,7 @@ export interface AffordCheck {
   /** `borrowed`: a small amount taken from the next pay period(s) in a plain "yes". */
   /** `usualAhead`: in cash, your usual everyday spending from today to the end of this pay period.
    * `keep`: in cash, the part of a savings move that keeps half of that for everyday things (on top of the shortfall). */
-  room: { start: ISODate; end: ISODate; before: Cents; after: Cents; shortfall: Cents; borrowed: Cents; usualAhead?: Cents; keep?: Cents };
+  room: { start: ISODate; end: ISODate; before: Cents; after: Cents; shortfall: Cents; borrowed: Cents; usualAhead?: Cents; keep?: Cents; cushion?: Cents };
   lowest: { before: { cents: Cents; date: ISODate }; after: { cents: Cents; date: ISODate } };
   /** The same, with your usual everyday spending in it (the line Forecast draws, and what max assumes). */
   lowestUsual?: { before: { cents: Cents; date: ISODate }; after: { cents: Cents; date: ISODate } };
@@ -120,10 +120,13 @@ const money = (c: Cents) => (c % 100 === 0 ? "$" + (c / 100).toLocaleString("en-
 const range = (a: ISODate, b: ISODate) => (a === b ? formatShort(a) : `${formatShort(a)}–${formatShort(b)}`);
 
 /** The forecast and day plan without the purchase: the same for every check against one context. */
-const baseFor = new WeakMap<AffordContext, { base: Forecast; dp: ReturnType<typeof planDailySpending> }>();
+const baseFor = new WeakMap<AffordContext, Map<string, { base: Forecast; dp: ReturnType<typeof planDailySpending> }>>();
 
 export function checkAffordability(ctx: AffordContext, req: AffordRequest): AffordCheck {
-  const { input } = ctx;
+  // One of your own plans is already in the usual line (cash and card): check it with that left out, so it
+  // isn't counted twice (once there, once as the purchase).
+  const own = req.planId ? ctx.input.plans?.find((p) => p.id === req.planId) : undefined;
+  const input = own ? { ...ctx.input, plans: ctx.input.plans!.filter((p) => p !== own) } : ctx.input;
   const reserved = Math.max(0, req.reservedCents ?? 0);
   /** New money beyond what's already set aside for this plan. */
   const amt = Math.max(0, req.amountCents - reserved);
@@ -132,11 +135,13 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
   const floor = input.settings.cashFloorCents;
 
   // --- The pots: free flexible money per pay period (after plans already budgeted) ------------
-  let cached = baseFor.get(ctx);
+  let byPlan = baseFor.get(ctx);
+  if (!byPlan) baseFor.set(ctx, (byPlan = new Map()));
+  let cached = byPlan.get(own?.id ?? "");
   if (!cached) {
     const b = buildForecast(input, 90);
     cached = { base: b, dp: planDailySpending(input, b, ctx.events, { calendarIncomplete: ctx.calendarIncomplete }) };
-    baseFor.set(ctx, cached);
+    byPlan.set(own?.id ?? "", cached);
   }
   const { base, dp } = cached;
   const periods = dp.allowance.periods;
@@ -227,11 +232,10 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
   const keepHalf = room.usualAhead != null && !(reserved > 0 && amt === 0) ? Math.ceil(room.usualAhead / 2) : 0;
   const keepShort = Math.max(0, keepHalf - Math.max(0, free - amt));
   const lowest = { before: base.lowest, after: withPurchase.lowest };
-  // One of your own plans is already in the usual line: leave it out for "before", and put it back in full for
-  // "after", counted the way Plan counts it (so "after" is Plan's own lowest point).
-  const own = req.planId ? input.plans?.find((p) => p.id === req.planId) : undefined;
-  const usualIn = own ? { ...input, plans: input.plans!.filter((p) => p !== own) } : input;
-  const usualAfterIn = own ? { ...input, plans: [...usualIn.plans!, { ...own, date: req.date, cents: req.amountCents, paymentAccountId: req.paymentAccountId ?? null }] } : input;
+  // Your own plan: "before" is without it, and "after" puts it back in full, counted the way Plan counts it
+  // (so "after" is Plan's own lowest point).
+  const usualIn = input;
+  const usualAfterIn = own ? { ...input, plans: [...input.plans!, { ...own, date: req.date, cents: req.amountCents, paymentAccountId: req.paymentAccountId ?? null }] } : input;
   const usualWith = own ? base : withPurchase;
   const lowestUsual = { before: usualLow(usualIn, base, ctx.usualByDay), after: usualLow(usualAfterIn, usualWith, ctx.usualByDay) };
   const belowZero = lowestUsual.after.cents < 0 ? firstBelowZero(usualAfterIn, usualWith, ctx.usualByDay) : null;
@@ -278,6 +282,20 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
       kind: "go",
       title: "Go ahead",
       detail: `After this you'll still have ${formatCents(left)} for everyday spending from ${range(pot.start, pot.end)}${daysLeft > 1 ? `, about ${formatCents(Math.floor(left / daysLeft))} a day` : ""}. Bills and savings stay covered.`,
+    }, []);
+  }
+
+  // More than this pay period's spare cash, but checking already holds a cushion above your minimum that
+  // covers it: at your usual pace (every bill, plan and everyday cost counted) the balance never goes under
+  // your minimum. That's money already there, so it's a plain yes: no move, and your daily limits don't change.
+  if (!(card && !cash.beyondHorizon) && floorShort === 0 && (shortfall > 0 || keepShort > 0) && lowestUsual.after.cents >= floor) {
+    room.cushion = shortfall + keepShort;
+    if (keepShort > 0) room.keep = keepShort;
+    room.shortfall = 0;
+    return result("yes", "Yes, it fits.", {
+      kind: "go",
+      title: "Go ahead",
+      detail: `It's more than this pay period's spare cash, so ${money(Math.ceil(room.cushion / 100) * 100)} comes from the cushion already in checking. At your usual pace your balance stays at least ${money(Math.round((lowestUsual.after.cents - floor) / 100) * 100)} above your minimum, and your daily limits don't change.`,
     }, []);
   }
 
@@ -344,10 +362,16 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
   // In cash the move also keeps half your usual everyday spending until payday (when savings allow it).
   const withKeep = shortfall + keepShort;
   const keepIt = keepShort > 0 && available >= Math.max(withKeep, floorShort);
-  const gap = Math.max(keepIt ? withKeep : shortfall, floorShort);
+  // In cash, the cushion already in checking covers part of it: savings only has to keep your balance at your
+  // minimum at your usual pace (when that's less).
+  const potGap = Math.max(keepIt ? withKeep : shortfall, floorShort);
+  const cushionGap = !(card && !cash.beyondHorizon) ? Math.max(floorShort, floor - lowestUsual.after.cents) : Number.POSITIVE_INFINITY;
+  const usesCushion = cushionGap > 0 && cushionGap < potGap;
+  const gap = usesCushion ? cushionGap : potGap;
   const needFromSavings = Math.min(available, round1(gap));
   const savingsCovers = gap > 0 && available >= gap;
-  if (keepIt && savingsCovers && floorShort <= withKeep) room.keep = needFromSavings - round1(shortfall);
+  if (usesCushion && savingsCovers) room.cushion = Math.max(0, withKeep - needFromSavings);
+  else if (keepIt && savingsCovers && floorShort <= withKeep) room.keep = needFromSavings - round1(shortfall);
   if (savingsCovers) {
     options.push({
       kind: "move",
@@ -478,7 +502,11 @@ export function previewOption(ctx: AffordContext, req: AffordRequest, option: Af
   const card = c.card ? { ...c.card, capCents: c.card.capCents + extra } : null;
   const lowest = { ...c.lowest, after: { ...c.lowest.after, cents: c.lowest.after.cents + extra } };
   const lowestUsual = c.lowestUsual && { ...c.lowestUsual, after: { ...c.lowestUsual.after, cents: c.lowestUsual.after.cents + extra } };
-  const fits = shortfall === 0 && (!card || card.withCents <= card.capCents) && lowest.after.cents >= c.floorCents;
+  // In cash, the cushion already in checking covers the rest when your balance stays at your minimum.
+  const cushion = !card && shortfall > 0 && !!lowestUsual && lowestUsual.after.cents >= c.floorCents;
+  if (cushion) room.cushion = shortfall + (c.room.keep ?? 0);
+  if (cushion) room.shortfall = 0;
+  const fits = (shortfall === 0 || cushion) && (!card || card.withCents <= card.capCents) && lowest.after.cents >= c.floorCents;
   return { ...c, room, card, lowest, lowestUsual, verdict: fits ? "yes" : c.verdict };
 }
 
