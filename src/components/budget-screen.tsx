@@ -327,7 +327,7 @@ const VERDICT: Record<Exclude<SpendToday["status"], "none">, { title: React.Reac
 const PayKey = ({ c, label, cents, stripes = false }: { c: string; label: string; cents: number; stripes?: boolean }) => (
   <span className="flex items-center gap-1.5">
     <span aria-hidden className="inline-block size-2.5 shrink-0 rounded-[3px]" style={{ background: stripes ? heroStripes(c) : c }} />
-    <span className="min-w-0 flex-1 truncate">{label}</span>
+    <span className="min-w-0 flex-1 leading-tight">{label}</span>
     <Money cents={cents} whole className="tabular font-semibold" />
   </span>
 );

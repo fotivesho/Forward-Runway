@@ -24,7 +24,7 @@ export default function DemoLayout({ children }: { children: React.ReactNode }) 
           <div role="note" className="mb-3 flex items-center justify-between gap-3 rounded-full bg-info/10 py-1.5 pl-4 pr-1.5 text-[13px]">
             <p className="min-w-0 truncate">
               <strong className="font-semibold text-ink">Demo</strong>
-              <span className="text-muted"> with fictional data · nothing is saved</span>
+              <span className="text-muted"> · fictional data</span>
             </p>
             <Link href="/login?mode=signup" className="btn btn-primary btn-sm shrink-0 !min-h-8 !px-3">Create yours</Link>
           </div>
