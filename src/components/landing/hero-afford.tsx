@@ -14,7 +14,7 @@ import { billNotes, explain } from "../afford-result";
 import { useCountUp } from "./motion";
 
 const OPTIONS = [
-  { label: "Concert", cents: 18_000, icon: "🎟️" },
+  { label: "Festival tickets", cents: 18_000, icon: "🎟️" },
   { label: "Weekend away", cents: 65_000, icon: "🏕️" },
   { label: "Laptop", cents: 240_000, icon: "💻" },
 ];

@@ -23,7 +23,7 @@ export interface AffordPreset {
 }
 
 export const AFFORD_PRESETS: AffordPreset[] = [
-  { label: "Concert tickets", short: "Concert", cents: 18_000, emoji: "🎟️" },
+  { label: "Festival tickets", short: "Festival", cents: 18_000, emoji: "🎟️" },
   { label: "Weekend trip", short: "Weekend trip", cents: 65_000, emoji: "🏕️" },
   { label: "New laptop", short: "Laptop", cents: 240_000, emoji: "💻" },
   { label: "Car repair", short: "Car repair", cents: 120_000, emoji: "🔧" },

@@ -68,7 +68,7 @@ export function CardGuards({ snapshot, today, note = null, place = "top" }: { sn
                     {!full && <> · ~<Money cents={g.billCents} whole /></>}
                   </span>
                 </span>
-                <StatusPill tone={!fits ? "bad" : tight ? "warn" : "good"}>{!fits ? "Over" : tight ? "Tight" : "On track"}</StatusPill>
+                <StatusPill tone={!fits ? "bad" : tight ? "warn" : "good"}>{!fits ? "Over" : tight ? "Tight" : "Fits"}</StatusPill>
                 <ChevronDown size={15} className={`shrink-0 text-faint transition ${full ? "rotate-180" : ""}`} aria-hidden />
               </button>
               {full && (

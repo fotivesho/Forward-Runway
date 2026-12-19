@@ -34,7 +34,7 @@ export function ProfileForm({ snapshot, detectTimezone = false }: { snapshot: Sn
   return (
     <ActionForm action={saveProfile} className="grid gap-3 sm:grid-cols-2" aria-label="Profile">
       <Field name="displayName" label="Your first name (optional)" defaultValue={snapshot.profile.displayName ?? ""} maxLength={80} autoComplete="given-name" />
-      <SelectField name="timezone" label="Time zone" value={tz} onChange={(e) => setTz(e.target.value)} options={zones(tz).map((z) => ({ value: z, label: z.replace(/_/g, " ") }))} hint="Sets when your day starts and ends, so “today” in the app matches your real day." />
+      <SelectField name="timezone" label="Time zone" value={tz} onChange={(e) => setTz(e.target.value)} options={zones(tz).map((z) => ({ value: z, label: zoneLabel(z) }))} hint="Sets when your day starts and ends, so “today” in the app matches your real day." />
       <div className="sm:col-span-2"><Submit>Save</Submit></div>
     </ActionForm>
   );
@@ -120,4 +120,15 @@ export function PasswordForm() {
       <p id="pw-msg" aria-live="polite" className={`text-xs sm:col-span-2 ${msg?.ok ? "text-brand" : "text-danger"}`}>{msg?.text}</p>
     </form>
   );
+}
+
+/** "New York · Eastern Standard Time" instead of the raw "America/New_York". */
+function zoneLabel(z: string): string {
+  const city = (z.split("/").pop() ?? z).replace(/_/g, " ");
+  try {
+    const name = new Intl.DateTimeFormat("en-US", { timeZone: z, timeZoneName: "long" }).formatToParts(new Date()).find((p) => p.type === "timeZoneName")?.value;
+    return name && name !== z ? `${city} · ${name}` : city;
+  } catch {
+    return city;
+  }
 }

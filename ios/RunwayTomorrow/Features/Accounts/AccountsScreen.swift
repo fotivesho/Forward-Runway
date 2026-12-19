@@ -352,7 +352,7 @@ private struct AccountRow: View {
                 // A card's one verdict under its balance: its next bill fits, or by how much it doesn't.
                 if kind == .creditCard, let room = line.room {
                     let fits = room.maxCents >= room.billCents
-                    Text(fits ? "✓ fits" : "\(Format.dollars(room.billCents - room.maxCents)) over")
+                    Text(fits ? "✓ Fits" : "\(Format.dollars(room.billCents - room.maxCents)) over")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(fits ? Theme.brand : Theme.warn)
                 }

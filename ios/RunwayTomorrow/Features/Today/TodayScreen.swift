@@ -753,7 +753,7 @@ struct CardGuardCard: View {
                     Image(systemName: !fits ? "exclamationmark.triangle.fill" : tight ? "minus.circle.fill" : "checkmark.circle.fill")
                         .font(.subheadline)
                         .foregroundStyle(tone)
-                        .accessibilityLabel(!fits ? "Over" : tight ? "Tight" : "On track")
+                        .accessibilityLabel(!fits ? "Over" : tight ? "Tight" : "Fits")
                     Image(systemName: "chevron.down")
                         .font(.caption2.weight(.bold))
                         .foregroundStyle(.tertiary)

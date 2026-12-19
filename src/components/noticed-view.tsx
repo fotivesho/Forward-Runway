@@ -199,7 +199,7 @@ export function NoticedLine({ items, base }: { items: Noticed[]; base: string })
       <Glyph name={lead.icon} size="sm" />
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-faint"><Lightbulb size={11} aria-hidden /> Noticed{items.length > 1 ? ` · ${items.length - 1} more` : ""}</span>
-        <span className="block truncate text-sm font-semibold text-ink">{lead.title}</span>
+        <span className="block text-sm font-semibold leading-snug text-ink">{lead.title}</span>
       </span>
       <span className={`shrink-0 font-num text-lg ${STAT[lead.tone]}`}>{lead.stat}</span>
       <span aria-hidden className="text-faint">›</span>
