@@ -81,8 +81,15 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
                       <span className="flex justify-between gap-2"><span>Your money for the {allowance.current.days} {allowance.current.days === 1 ? "day" : "days"} to payday</span><Money cents={plan.poolCents} whole /></span>
                       {plan.days.reduce((t, d) => t + d.eventCents, 0) > 0 && <span className="flex justify-between gap-2"><span>Plans</span><span>−<Money cents={plan.days.reduce((t, d) => t + d.eventCents, 0)} whole /></span></span>}
                       <span className="flex justify-between gap-2 font-semibold text-ink"><span>Spare cash</span><Money cents={Math.max(0, plan.poolCents - plan.days.reduce((t, d) => t + d.eventCents, 0))} whole /></span>
-                      {st.by === "budget" && st.perDayCents < allowance.current.dailyRateCents && <span className="mt-1 block text-[11px] text-ink">Your budgets set a slower pace than spare cash alone: <Money cents={st.perDayCents} whole /> a day.</span>}
-                      <span className="mt-1 block text-[11px] text-faint">Your money is spread evenly through {formatShort(allowance.periods.at(-1)?.end ?? allowance.current.end)}, later paychecks included, after every bill, card payment and savings move, keeping your minimum in checking. Most of what&apos;s in checking now is for bills before later paydays.</span>
+                      {/* The two rules side by side, so the number on screen is visibly the lower one. */}
+                      {st.budgetCents != null && (
+                        <span className="mt-1.5 block border-t border-line/60 pt-1.5">
+                          <span className="flex justify-between gap-2"><span>Cash allows today</span><Money cents={st.cashCents} whole /></span>
+                          <span className="flex justify-between gap-2"><span>Your budgets allow today</span><Money cents={st.budgetCents} whole /></span>
+                          <span className="flex justify-between gap-2 font-semibold text-ink"><span>Today&apos;s limit (the lower)</span><Money cents={st.cents} whole /></span>
+                        </span>
+                      )}
+                      <span className="mt-1 block text-[11px] text-faint">Most of what&apos;s in checking now is for bills before later paydays, so spare cash is smaller than your balance.</span>
                     </span>
                   )}
                   <span className="mt-1.5 block">If you have budgets, it also keeps you on them: what&apos;s left in this month&apos;s budgets is spread over the days left, and you see the lower of the two. Cash always comes first.</span>
@@ -382,6 +389,14 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
           {best >= 5 && <span className="text-[11px] text-faint">best {best} days</span>}
           <Info label="Your last days">A ✓ is a day you stayed under that morning&apos;s limit (gold: a lean day, on a smaller limit, that you still kept). Bills, plans already set aside and excluded charges don&apos;t count. A day over is spread across the next ones, and a single day never resets the count.</Info>
         </div>
+      )}
+      {/* A small key when the strip shows more than plain ticks. */}
+      {past.some((r) => !r.under || r.lean) && (
+        <p className="mt-1 flex flex-wrap gap-x-3 text-[10.5px] text-faint">
+          <span><span className="font-bold text-brand">✓</span> under</span>
+          {past.some((r) => r.under && r.lean) && <span><span className="font-bold text-warn">✓</span> lean day kept</span>}
+          {past.some((r) => !r.under) && <span><span className="font-bold text-out">+$</span> over</span>}
+        </p>
       )}
       {sel ? <DayCard sel={sel} fday={fday} planById={planById} today={today} onCard={(fday?.nonCashItems ?? []).filter((u) => u.kind === "card_purchase")} /> : <p className="mt-2 text-[12px] text-faint">Tap a day to see what&apos;s in it.{days.some((d) => d.estimate) ? " Faded days are estimates until their pay period starts." : ""}</p>}
     </section>

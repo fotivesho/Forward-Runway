@@ -296,6 +296,8 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace,
           <span>
             {/* Two ideas, linked: how spending is going, and what's planned against pay. */}
             Bills, budgets and plans add up to more than your{incomeHref ? <> <Link href={incomeHref} className="press underline decoration-[#4d7a5b] underline-offset-2"><Money cents={income} whole /></Link></> : <> <Money cents={income} whole /></>} pay{overPay ? "" : <> by <Money cents={-free} whole /></>}.
+            {/* It's a budgeting problem, not a cash one: say so, so it agrees with Today and Plan. */}
+            {overPay && <> Cash still covers every bill and plan; lower a budget by <Money cents={-free} whole /> to fit.</>}
           </span>
         ) : (
           <>

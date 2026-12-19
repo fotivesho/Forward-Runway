@@ -19,7 +19,7 @@ public enum AffordText {
     /// One answer word: Fits, Planned, With savings, With a change, Not yet.
     public static func word(_ c: AffordCheck) -> String {
         switch c.verdict {
-        case .yes: c.headline == "Yes, it's already planned." ? "Planned" : "Fits"
+        case .yes: c.headline == "Yes, it's already planned." ? "Fits · planned" : "Fits"
         case .yesWithPlan: c.action.kind == .move ? "With savings" : "With a change"
         case .notYet: "Not yet"
         }
@@ -83,7 +83,7 @@ public enum AffordText {
 
         if check.verdict == .yes {
             if reservedCents > 0 && check.headline == "Yes, it's already planned." {
-                return Said(title: "Planned", why: "\(dollars(reservedCents)) already set aside for this.")
+                return Said(title: "Fits · planned", why: "\(dollars(reservedCents)) already set aside for this.")
             }
             // It fits your limits, but at your usual pace the balance dips under your minimum.
             if after < floor {

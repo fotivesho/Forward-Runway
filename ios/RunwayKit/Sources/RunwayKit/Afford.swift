@@ -413,6 +413,12 @@ public enum Afford {
         let onCard = card != nil && !cash.beyondHorizon
         if onCard, let payAcct {
             let r = CardRoom.forCard(input, accountId: payAcct.id, forecast: base).first { $0.due == card!.due }
+            if let r {
+                // The bill as Accounts shows it, so "becomes $X" is that bill plus this purchase.
+                card!.usualCents = r.billCents
+                card!.typicalCents = max(0, r.billCents - card!.onCardCents)
+                card!.withCents = r.billCents + req.amountCents
+            }
             card!.capCents = (r.map(\.maxCents) ?? card!.usualCents + pot.free) + reserved
             if let r {
                 card!.capLines = reserved != 0 ? r.lines + [CardRoomLine(label: "Already set aside for this plan", cents: reserved)] : r.lines

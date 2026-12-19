@@ -340,7 +340,7 @@ private struct BudgetHero: View {
                 if verdict.map({ $0.status != .none }) == true && free < 0 && !balanced {
                     // Two ideas, linked: how spending is going, and what's planned against pay.
                     let calm = verdict?.status == .onTrack && net >= 0
-                    Text("Bills, budgets and plans add up to more than your \(Text(Format.dollars(income)).underline()) pay\(calm ? "" : " by \(Format.dollars(-free))").")
+                    Text("Bills, budgets and plans add up to more than your \(Text(Format.dollars(income)).underline()) pay\(calm ? "" : " by \(Format.dollars(-free))").\(calm ? " Cash still covers every bill and plan; lower a budget by \(Format.dollars(-free)) to fit." : "")")
                         .font(.caption)
                         .foregroundStyle(AutoColor.soft)
                         .multilineTextAlignment(.leading)

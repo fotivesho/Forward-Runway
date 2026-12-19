@@ -1,4 +1,5 @@
 "use client";
+import { verdictWord } from "@/lib/engine/afford";
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -21,7 +22,6 @@ const OPTIONS = [
 
 // Fixed colors: this card is always cream, whatever the page theme.
 const C = { ink: "#1f4531", body: "#1d3324", muted: "#4f6455", good: "#2e7346", warn: "#9a6a00", bad: "#b3261e", line: "#ddd3bb", soft: "#f3efe2" };
-const WORD = { yes: "Fits.", yes_with_plan: "With a change.", not_yet: "Not yet." } as const;
 const OPTION_ICON: Record<string, string> = { move: "🛟", skip_plan: "✂️", lean: "🥗", wait: "⏳", goal: "🎯", cheaper: "🏷️", go: "income" };
 const usd = (c: number) => (Math.abs(c) >= 100_000 ? formatCents(c, { compact: true }) : `${c < 0 ? "−" : ""}$${Math.round(Math.abs(c) / 100).toLocaleString("en-US")}`);
 
@@ -196,7 +196,7 @@ export function HeroAfford({
               <div className="flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-white shadow-lg transition-colors" style={{ background: VERDICT_BG[shown.verdict] }}>
                 <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/20 text-base font-bold">{VERDICT_ICON[shown.verdict]}</span>
                 <span className="min-w-0">
-                  <span className="font-display block text-2xl leading-none">{tried ? (shown.verdict === "yes" ? "Then it fits." : "Closer.") : WORD[shown.verdict]}</span>
+                  <span className="font-display block text-2xl leading-none">{tried ? (shown.verdict === "yes" ? "Then it fits." : "Closer.") : `${verdictWord(shown)}.`}</span>
                   <span className="mt-0.5 block text-[11px] leading-snug opacity-90">{tried ? `With: ${short(tried.title)}` : why}</span>
                 </span>
               </div>

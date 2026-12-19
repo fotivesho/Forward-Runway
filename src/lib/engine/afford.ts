@@ -185,6 +185,13 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
   // until the next payday, and your minimum. It never assumes the expected bill fits.
   if (card && !cash.beyondHorizon) {
     const r = cardRoomFor(input, payAcct!.id, base).find((x) => x.due === card!.due);
+    if (r) {
+      // The bill as Accounts shows it (scheduled charges, plans and usual spending on the card), so
+      // "becomes $X" is that bill plus this purchase.
+      card.usualCents = r.billCents;
+      card.typicalCents = Math.max(0, r.billCents - card.onCardCents);
+      card.withCents = r.billCents + req.amountCents;
+    }
     card.capCents = (r ? r.maxCents : card.usualCents + pot.free) + reserved;
     if (r) card.capLines = reserved ? [...r.lines, { label: "Already set aside for this plan", cents: reserved }] : r.lines;
   }
@@ -437,7 +444,7 @@ function usualLow(input: EngineInput, f: Forecast, byDay?: Record<ISODate, Cents
 
 /** The one word for a verdict, the same everywhere (sheet, landing, plans). */
 export function verdictWord(c: Pick<AffordCheck, "verdict" | "headline"> & { action?: { kind: string } }): string {
-  if (c.verdict === "yes") return c.headline === "Yes, it's already planned." ? "Planned" : "Fits";
+  if (c.verdict === "yes") return c.headline === "Yes, it's already planned." ? "Fits · planned" : "Fits";
   // Dipping into savings is a different kind of yes than a small trim, so it has its own word.
   if (c.verdict === "yes_with_plan") return c.action?.kind === "move" ? "With savings" : "With a change";
   return "Not yet";

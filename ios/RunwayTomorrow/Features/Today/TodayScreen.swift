@@ -357,10 +357,13 @@ struct TodayScreen: View {
         t += "Your money for the \(n) \(n == 1 ? "day" : "days") to payday: \(Format.dollars(plan.poolCents))\n"
         if plans > 0 { t += "Plans: −\(Format.dollars(plans))\n" }
         t += "Spare cash: \(Format.dollars(max(0, plan.poolCents - plans)))\n\n"
-        if let spend, spend.by == .budget, spend.perDayCents < a.current.dailyRateCents {
-            t += "Your budgets set a slower pace than spare cash alone: \(Format.dollars(spend.perDayCents)) a day.\n\n"
+        // The two rules side by side, so the number on screen is visibly the lower one (as on the website).
+        if let spend, let budget = spend.budgetCents {
+            t += "Cash allows today: \(Format.dollars(spend.cashCents))\n"
+            t += "Your budgets allow today: \(Format.dollars(budget))\n"
+            t += "Today's limit (the lower): \(Format.dollars(spend.cents))\n\n"
         }
-        t += "Your money is spread evenly through \((a.periods.last?.end ?? a.current.end).short), later paychecks included, after every bill, card payment and savings move, keeping your minimum in checking. Most of what's in checking now is for bills before later paydays."
+        t += "Most of what's in checking now is for bills before later paydays, so spare cash is smaller than your balance."
         return t
     }
 

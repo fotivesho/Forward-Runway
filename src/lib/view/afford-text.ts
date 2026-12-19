@@ -52,7 +52,7 @@ export function explain(check: AffordCheck, reservedCents = 0, fixLabel?: string
 
   if (check.verdict === "yes") {
     if (reservedCents > 0 && check.headline === "Yes, it's already planned.") {
-      return { title: "Planned", why: `${dollars(reservedCents)} already set aside for this.` };
+      return { title: "Fits · planned", why: `${dollars(reservedCents)} already set aside for this.` };
     }
     // It fits your limits, but at your usual pace the balance dips under your minimum: say so in the title.
     if (after < floor) {

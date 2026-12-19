@@ -17,7 +17,7 @@ extension EventView {
     var verdictLabel: String? {
         guard let c = check else { return nil }
         switch c.verdict {
-        case .yes: return c.headline == "Yes, it's already planned." ? "Planned" : "Fits"
+        case .yes: return c.headline == "Yes, it's already planned." ? "Fits · planned" : "Fits"
         case .yesWithPlan: return c.action.kind == .move ? "With savings" : "With a change"
         case .notYet: return "Not yet"
         }

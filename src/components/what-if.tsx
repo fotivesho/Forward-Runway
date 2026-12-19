@@ -106,7 +106,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
   const times = useMemo(() => {
     const list: Array<{ label: string; date: ISODate }> = [
       { label: "Today", date: today },
-      { label: "Saturday", date: saturday },
+      { label: dayOfWeek(today) === 6 ? `Next Sat ${formatShort(saturday)}` : `Sat ${formatShort(saturday)}`, date: saturday },
       ...(paydays[0] ? [{ label: `Payday ${formatWeekday(paydays[0])}`, date: paydays[0] }] : []),
       ...(paydays[1] ? [{ label: `Payday ${formatShort(paydays[1])}`, date: paydays[1] }] : []),
       { label: "In a month", date: addDays(today, 30) },

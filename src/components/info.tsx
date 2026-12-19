@@ -137,7 +137,7 @@ export function Info({ children, label = "More info", className = "", color }: {
             toggle();
           }
         }}
-        className={`info-dot relative ml-1 inline-flex h-[14px] w-[14px] cursor-pointer select-none items-center justify-center rounded-full font-serif text-[9px] italic leading-none transition-[transform,opacity] duration-150 active:scale-90 before:absolute before:-inset-2.5 before:content-[''] ${place && !closing ? "opacity-100" : "opacity-75 hover:opacity-100"} ${color ? "" : "text-faint"}`}
+        className={`info-dot relative ml-1 inline-flex h-[16px] w-[16px] cursor-pointer select-none items-center justify-center rounded-full font-serif text-[10px] italic leading-none transition-[transform,opacity] duration-150 active:scale-90 before:absolute before:-inset-[14px] before:content-[''] ${place && !closing ? "opacity-100" : "opacity-75 hover:opacity-100"} ${color ? "" : "text-faint"}`}
         style={color ? { color } : undefined}
       >
         i
