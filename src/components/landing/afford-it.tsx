@@ -1,6 +1,6 @@
 "use client";
 
-import { verdictWord } from "@/components/afford-result";
+import { verdictWord } from "@/lib/engine/afford";
 import Link from "next/link";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { addDays, dayOfWeek, formatShort, type ISODate } from "@/lib/dates";

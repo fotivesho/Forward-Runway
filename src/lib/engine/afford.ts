@@ -429,3 +429,9 @@ function usualLow(input: EngineInput, f: Forecast): { cents: Cents; date: ISODat
   }
   return Number.isFinite(low.cents) ? low : { cents: f.startingCashCents, date: f.startDate };
 }
+
+/** The one word for a verdict, the same everywhere (sheet, landing, plans). */
+export function verdictWord(c: Pick<AffordCheck, "verdict" | "headline">): string {
+  if (c.verdict === "yes") return c.headline === "Yes, it's already planned." ? "Planned" : "Fits";
+  return c.verdict === "yes_with_plan" ? "With a change" : "Not yet";
+}

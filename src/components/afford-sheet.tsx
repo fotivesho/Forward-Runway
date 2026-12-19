@@ -7,7 +7,8 @@ import { parseDollars } from "@/lib/money";
 import { checkAffordability } from "@/lib/engine";
 import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
 import type { buildDashboard } from "@/lib/view/dashboard";
-import { LOOK, explain, verdictWord } from "./afford-result";
+import { LOOK, explain } from "./afford-result";
+import { verdictWord } from "@/lib/engine/afford";
 import { Modal } from "./modal";
 
 const QUICK = [50, 100, 250, 500, 1_000];

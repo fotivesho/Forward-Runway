@@ -1,4 +1,4 @@
-import { verdictWord } from "@/components/afford-result";
+import { verdictWord } from "@/lib/engine/afford";
 import Link from "next/link";
 import { Plane, Sparkles } from "lucide-react";
 import { formatShort } from "@/lib/dates";

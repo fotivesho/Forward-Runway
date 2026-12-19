@@ -521,8 +521,3 @@ function ChosenBanner({ chosen, demo, card }: { chosen: { option: AffordCheck["a
   );
 }
 
-/** The answer in one of the app's few words: Fits, Planned, With a change, Not yet. The same on every screen. */
-export function verdictWord(c: Pick<AffordCheck, "verdict" | "headline">): string {
-  if (c.verdict === "yes") return c.headline === "Yes, it's already planned." ? "Planned" : "Fits";
-  return c.verdict === "yes_with_plan" ? "With a change" : "Not yet";
-}
