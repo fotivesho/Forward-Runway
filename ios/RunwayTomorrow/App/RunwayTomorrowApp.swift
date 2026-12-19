@@ -44,7 +44,7 @@ struct RunwayTomorrowApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView()
+            AppearanceRoot()
                 // A bank that signs in on its own site hands you back to the app here.
                 .onOpenURL { BankLink.shared.resume($0) }
         }
@@ -315,5 +315,14 @@ private struct ChipColumn: View {
                 .buttonStyle(.glass)
             }
         }
+    }
+}
+
+
+/// Auto, Light or Dark from Settings (as on the website); Auto follows the phone.
+private struct AppearanceRoot: View {
+    @AppStorage("rt.appearance") private var appearance = "auto"
+    var body: some View {
+        RootView().preferredColorScheme(appearance == "light" ? .light : appearance == "dark" ? .dark : nil)
     }
 }

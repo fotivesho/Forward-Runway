@@ -515,6 +515,15 @@ struct AppSettingsSheet: View {
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
     @Query private var settingsRows: [SettingsRecord]
+    @Query(sort: \AccountRecord.sortOrder) private var accounts: [AccountRecord]
+    @Query private var rules: [RuleRecord]
+    @Query private var transactions: [TransactionRecord]
+    @Query private var statements: [StatementRecord]
+    @Query private var goals: [GoalRecord]
+    @Query private var overrides: [OverrideRecord]
+    @Query private var transfers: [TransferRecord]
+    @AppStorage(PlanStore.key) private var plansData = Data()
+    @AppStorage("rt.appearance") private var appearance = "auto"
     @State private var cloud = CloudSync.shared
     @State private var minimum: Decimal = 500
     @State private var horizon = 30
@@ -545,13 +554,34 @@ struct AppSettingsSheet: View {
                 .listRowBackground(Color.clear)
 
                 Section {
+                    ChoiceChips(choices: [
+                        Choice(value: "auto", label: "Auto", symbol: "circle.lefthalf.filled"),
+                        Choice(value: "light", label: "Light", symbol: "sun.max.fill"),
+                        Choice(value: "dark", label: "Dark", symbol: "moon.fill"),
+                    ], selection: $appearance)
+                } header: {
+                    Text("Appearance")
+                }
+                .listRowBackground(Color.clear)
+
+                Section {
+                    // Everything the app knows, as one file you can save or send (the website's Export, in the same JSON shape it reads).
+                    ShareLink(item: exportJSON, preview: SharePreview("Runway Tomorrow data")) {
+                        Label("Export your data", systemImage: "square.and.arrow.up")
+                    }
+                } footer: {
+                    Text("Amounts are in cents. Keep it somewhere safe; it's all your numbers.")
+                }
+                .listRowBackground(Theme.surface)
+
+                Section {
                     if cloud.signedIn {
                         Button(role: .destructive) { confirmingDelete = true } label: {
                             if deleting { ProgressView() } else { Label("Delete my account", systemImage: "trash") }
                         }
                         .disabled(deleting)
                     } else {
-                        Text("Your numbers are only on this iPhone. Deleting the app removes them.")
+                        Text("Your numbers are only on this iPhone. Deleting the app removes them, so export a copy first, or sign in to keep them on runwaytomorrow.com too.")
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                     }
@@ -592,6 +622,14 @@ struct AppSettingsSheet: View {
             }
         }
         .presentationDragIndicator(.visible)
+    }
+
+    private var exportJSON: String {
+        let input = EngineMapping.input(today: Day.today(), accounts: accounts, rules: rules, transactions: transactions, statements: statements,
+                                        goals: goals, overrides: overrides, transfers: transfers, settings: settingsRows.first, plans: PlanStore.decode(plansData).events)
+        let enc = JSONEncoder()
+        enc.outputFormatting = [.prettyPrinted, .sortedKeys]
+        return (try? enc.encode(input)).flatMap { String(data: $0, encoding: .utf8) } ?? "{}"
     }
 
     private func save() {
