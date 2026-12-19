@@ -362,7 +362,7 @@ private struct BudgetHero: View {
             .accessibilityLabel("Income \(Format.dollars(income)): bills and savings \(Format.dollars(auto)), spent \(Format.dollars(spentIn)), plans ahead \(Format.dollars(aheadIn)), left to spend \(Format.dollars(leftIn)), \(free >= 0 ? "\(Format.dollars(free)) not planned" : "\(Format.dollars(-free)) over your income")")
             Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 6) {
                 GridRow {
-                    key(billsColor, "Fixed costs & savings", auto)
+                    key(billsColor, "Fixed & savings", auto)
                     key(spentColor, "Spent", spentIn)
                 }
                 if aheadIn > 0 {

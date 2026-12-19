@@ -297,7 +297,7 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace,
         {free < 0 && <span aria-hidden className="absolute -inset-y-1.5 w-[2px]" style={{ left: `calc(${incomeAt}% - 1px)`, background: HERO.cream }} />}
       </div>
       <p className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[12.5px]" style={{ color: HERO.mid }}>
-        <PayKey c={C.bills} label="Fixed costs & savings" cents={auto} />
+        <PayKey c={C.bills} label="Fixed & savings" cents={auto} />
         <PayKey c={C.spent} label="Spent" cents={spentIn} />
         {aheadIn > 0 && <PayKey c={C.ahead} label="Plans ahead" cents={aheadIn} />}
         <PayKey c={C.left} label="Left to spend" cents={leftIn} />
