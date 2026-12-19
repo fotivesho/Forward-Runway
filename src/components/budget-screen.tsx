@@ -247,19 +247,14 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace,
   // Left is the rows' own sum: each budget minus its spent and plans, a category over its budget counting against it.
   const net = budgets - shown - aheadIn - (mode === "plan" ? 0 : overInRows);
   const leftIn = Math.max(0, net);
-  const ownBudgets = budgets - overInRows;
   // Spent past a category's budget: part of "planned", so it gets its own piece and the key adds up to it.
   const overIn = mode === "plan" ? 0 : Math.max(0, Math.min(overInRows, budgets - spentIn - aheadIn - leftIn));
   const incomeAt = (income / total) * 100;
   // One colour per meaning, and the key below lists them in the same order as the bar.
   const C = { bills: HERO.sage, spent: HERO.mint, ahead: "rgba(143,184,222,.8)", left: "rgba(127,211,154,.22)", free: "rgba(246,241,228,.55)" };
   void groups;
-  // Planned past your pay: that's the headline, not "on track" (spending pace can't fix it).
-  const head = verdict && verdict.status !== "none"
-    ? (free < 0 && !balanced && (verdict.status === "on_track" || verdict.status === "hot")
-      ? { title: <>Your plan is <Money cents={-free} whole /> more than you earn</>, color: "#f5c94f" }
-      : VERDICT[verdict.status])
-    : null;
+  // One word for how spending is going; planned past your pay gets its own plain line under the number.
+  const head = verdict && verdict.status !== "none" ? VERDICT[verdict.status] : null;
   return (
     <div className="mt-4 rounded-[24px] p-4 sm:p-5" style={{ background: HERO.bg, color: HERO.cream }}>
       {/* The one answer. This month: how it's going. Another month: does your pay cover it? */}
@@ -273,7 +268,7 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace,
           <p className="mt-1.5 font-display leading-none tabular">
             {/* Left to spend counts down to zero; past it, how far over (in red). */}
             <span className="text-[44px] sm:text-[48px]" style={{ color: net < 0 ? HERO.over : HERO.cream }}><Money cents={Math.abs(net)} whole /></span>
-            <span className="text-[16px]" style={{ color: HERO.soft }}> {net < 0 ? "over" : "left"} of <Money cents={ownBudgets} whole /></span>
+            <span className="text-[16px]" style={{ color: HERO.soft }}> {net < 0 ? "over budget" : "left to spend"}</span>
           </p>
         </>
       ) : balanced ? (
@@ -284,10 +279,21 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace,
         </p>
       )}
       <p className={`${verdict && verdict.status !== "none" ? "mt-3" : "mt-1.5"} text-[12.5px]`} style={{ color: HERO.soft }}>
-        {incomeHref ? <Link href={incomeHref} className="press underline decoration-[#4d7a5b] underline-offset-2">Income <Money cents={income} whole /></Link> : <>Income <Money cents={income} whole /></>} · planned <Money cents={planned} whole />
-        {verdict && verdict.status !== "none" && !balanced && free > 0 && <> · <span style={{ color: free > 0 ? HERO.mint : HERO.over }}><Money cents={Math.abs(free)} whole /> {free > 0 ? "not planned" : "more than your income"}</span></>}
+        {verdict && verdict.status !== "none" && free < 0 && !balanced ? (
+          <span style={{ color: "#f5c94f" }}>Your budget is <Money cents={-free} whole /> more than your pay{incomeHref ? <> (<Link href={incomeHref} className="press underline decoration-[#4d7a5b] underline-offset-2"><Money cents={income} whole /></Link>)</> : <> (<Money cents={income} whole />)</>}.</span>
+        ) : (
+          <>
+            {incomeHref ? <Link href={incomeHref} className="press underline decoration-[#4d7a5b] underline-offset-2">Income <Money cents={income} whole /></Link> : <>Income <Money cents={income} whole /></>} · planned <Money cents={planned} whole />
+            {verdict && verdict.status !== "none" && !balanced && free > 0 && <> · <span style={{ color: HERO.mint }}><Money cents={free} whole /> not planned</span></>}
+          </>
+        )}
       </p>
-      <div className="relative mt-4">
+      {/* The pay bar and its key, one tap away: the card leads with one number and one line. */}
+      <details className="group mt-3">
+        <summary className="press flex min-h-9 cursor-pointer list-none items-center gap-1.5 text-[12.5px] font-semibold [&::-webkit-details-marker]:hidden" style={{ color: HERO.mid }}>
+          See where your pay goes <span aria-hidden className="transition group-open:rotate-180">⌄</span>
+        </summary>
+      <div className="relative mt-2">
         <div role="img" aria-label={`Income ${fmt(income)}: bills and savings ${fmt(auto)}, spent ${fmt(spentIn)}, plans ahead ${fmt(aheadIn)}, left to spend ${fmt(leftIn)}, ${free >= 0 ? `${fmt(free)} not planned` : `${fmt(-free)} over your income`}`} className="flex h-[26px] gap-[2px] overflow-hidden rounded-[8px]">
           {auto > 0 && <span style={{ width: w(auto), background: C.bills }} />}
           {spentIn > 0 && <span style={{ width: w(spentIn), background: C.spent }} />}
@@ -307,6 +313,7 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace,
         {overIn > 0 && <PayKey c={HERO.over} label="Over, with plans" cents={overIn} />}
         {!balanced && (free > 0 ? <PayKey c={C.free} label={mode === "past" ? "Left over" : "Not planned"} cents={free} stripes /> : <PayKey c={HERO.over} label="Over income" cents={-free} stripes />)}
       </p>
+      </details>
       {(note || save) && (
         <div className="mt-3 flex items-center justify-between gap-3 border-t pt-3" style={{ borderColor: HERO.line }}>
           <p className="min-w-0 text-[13px] leading-snug" style={{ color: HERO.soft }}>{note}</p>

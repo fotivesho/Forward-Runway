@@ -263,6 +263,8 @@ private struct BudgetHero: View {
     var verdict: SpendToday? = nil
     /// Opens Income.
     var openIncome: () -> Void = {}
+    /// The pay bar and its key, one tap away (as on the website): the card leads with one number and one line.
+    @State private var showBar = false
 
     private static let mid = Color(red: 0.851, green: 0.863, blue: 0.812)
     private static let over = Color(red: 1, green: 0.541, blue: 0.478)
@@ -284,7 +286,6 @@ private struct BudgetHero: View {
         let overInRows = month.mode == .plan ? 0 : month.everyday.categories.reduce(0) { $0 + max(0, $1.spentCents + $1.plannedCents - $1.budgetCents) }
         let net = budgets - spent - aheadIn - overInRows
         let leftIn = max(0, net)
-        let ownBudgets = budgets - overInRows
         // Spent past a category's budget: part of "planned", so it gets its own piece, as on the website.
         let overIn = max(0, min(overInRows, budgets - spentIn - aheadIn - leftIn))
         let aheadColor = Color(red: 0.561, green: 0.722, blue: 0.871).opacity(0.8)
@@ -307,16 +308,15 @@ private struct BudgetHero: View {
             // The one answer. This month: how it's going. Another month: does your pay cover it?
             if let v = verdict, v.status != .none {
                 // The month at a glance: spent against budget, and one word for how it's going.
-                // Planned past your pay: that's the headline, not "on track" (spending pace can't fix it).
-                let pastPay = free < 0 && !balanced && (v.status == .onTrack || v.status == .hot)
-                let headColor = pastPay ? Color(red: 0.961, green: 0.788, blue: 0.31) : Self.color(v.status)
+                // One word for how spending is going; planned past your pay gets its own plain line under the number.
+                let headColor = Self.color(v.status)
                 HStack(spacing: 6) {
                     Circle().fill(headColor).frame(width: 8, height: 8)
-                    Text((pastPay ? "Your plan is \(Format.dollars(-free)) more than you earn" : Self.title(v.status)).uppercased())
+                    Text(Self.title(v.status).uppercased())
                         .font(.caption.weight(.bold)).tracking(1)
                 }
                 .foregroundStyle(headColor)
-                Text("\(Text(Format.dollars(abs(net))).font(.system(size: 44, design: .serif)).foregroundStyle(net < 0 ? Self.over : AutoColor.cream)) \(Text("\(net < 0 ? "over" : "left") of \(Format.dollars(ownBudgets))").font(.system(size: 16, design: .serif)).foregroundStyle(AutoColor.soft))")
+                Text("\(Text(Format.dollars(abs(net))).font(.system(size: 44, design: .serif)).foregroundStyle(net < 0 ? Self.over : AutoColor.cream)) \(Text(net < 0 ? "over budget" : "left to spend").font(.system(size: 16, design: .serif)).foregroundStyle(AutoColor.soft))")
                     .monospacedDigit()
                     .contentTransition(.numericText())
                     .padding(.top, 6)
@@ -331,12 +331,32 @@ private struct BudgetHero: View {
                     .contentTransition(.numericText())
             }
             Button(action: openIncome) {
-                Text("\(Text("Income \(Format.dollars(income))").underline(color: AutoColor.soft.opacity(0.5))) · planned \(Format.dollars(planned))\(freeNote)")
-                    .font(.caption)
-                    .foregroundStyle(AutoColor.soft)
+                if verdict.map({ $0.status != .none }) == true && free < 0 && !balanced {
+                    Text("Your budget is \(Format.dollars(-free)) more than your pay (\(Text(Format.dollars(income)).underline())).")
+                        .font(.caption)
+                        .foregroundStyle(Color(red: 0.961, green: 0.788, blue: 0.31))
+                } else {
+                    Text("\(Text("Income \(Format.dollars(income))").underline(color: AutoColor.soft.opacity(0.5))) · planned \(Format.dollars(planned))\(freeNote)")
+                        .font(.caption)
+                        .foregroundStyle(AutoColor.soft)
+                }
             }
             .buttonStyle(.plain)
             .padding(.top, verdict.map { $0.status != .none } == true ? 12 : 6)
+            Button {
+                withAnimation(.snappy) { showBar.toggle() }
+            } label: {
+                HStack(spacing: 4) {
+                    Text("See where your pay goes")
+                    Image(systemName: "chevron.down").rotationEffect(.degrees(showBar ? 180 : 0))
+                }
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(Self.mid)
+                .frame(minHeight: 36)
+            }
+            .buttonStyle(.plain)
+            .padding(.top, 6)
+            if showBar {
             GeometryReader { geo in
                 let W = geo.size.width
                 ZStack(alignment: .leading) {
@@ -360,7 +380,7 @@ private struct BudgetHero: View {
                 }
             }
             .frame(height: 26)
-            .padding(.top, 16)
+            .padding(.top, 8)
             .accessibilityElement()
             .accessibilityLabel("Income \(Format.dollars(income)): bills and savings \(Format.dollars(auto)), spent \(Format.dollars(spentIn)), plans ahead \(Format.dollars(aheadIn)), left to spend \(Format.dollars(leftIn)), \(free >= 0 ? "\(Format.dollars(free)) not planned" : "\(Format.dollars(-free)) over your income")")
             Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 6) {
@@ -388,6 +408,7 @@ private struct BudgetHero: View {
             .font(.caption)
             .foregroundStyle(Self.mid)
             .padding(.top, 12)
+            }
             if month.mode != .plan && (month.mode == .now || worst != nil) && verdict.map({ $0.status != .none }) != true {
                 Divider().overlay(Self.line).padding(.vertical, 10)
                 Text(noteText(ahead: ahead, worst: worst))
