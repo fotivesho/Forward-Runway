@@ -392,6 +392,11 @@ private struct BudgetHero: View {
             .padding(.top, 8)
             .accessibilityElement()
             .accessibilityLabel("Income \(Format.dollars(income)): bills and savings \(Format.dollars(auto)), spent \(Format.dollars(spentIn)), plans ahead \(Format.dollars(aheadIn)), left to spend \(Format.dollars(leftIn)), \(free >= 0 ? "\(Format.dollars(free)) not planned" : "\(Format.dollars(-free)) over your income")")
+            // The key in whole dollars that add up exactly: any rounding lands on "left to spend", the one
+            // piece no other screen totals, so fixed & savings still matches Bills (as on the website).
+            let whole: (Cents) -> Cents = { Cents(ForecastEngine.jsRound(Double($0) / 100)) * 100 }
+            let keySum = whole(auto + spentIn + aheadIn + leftIn + overIn)
+            let leftShown = max(0, keySum - whole(auto) - whole(spentIn) - whole(aheadIn) - whole(overIn))
             Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 6) {
                 GridRow {
                     key(billsColor, "Fixed & savings", auto)
@@ -400,15 +405,13 @@ private struct BudgetHero: View {
                 if aheadIn > 0 {
                     GridRow {
                         key(aheadColor, "Plans ahead", aheadIn)
-                        key(leftColor, "Left to spend", leftIn)
+                        key(leftColor, "Left to spend", leftShown)
                     }
                 }
                 GridRow {
-                    if aheadIn == 0 { key(leftColor, "Left to spend", leftIn) }
-                    if !balanced {
-                        if free > 0 { key(freeColor, month.mode == .past ? "Left over" : "Not planned", free, stripes: true) }
-                        else { key(Self.over, "Over income", -free, stripes: true) }
-                    }
+                    if aheadIn == 0 { key(leftColor, "Left to spend", leftShown) }
+                    // Past your pay is said on the total line below, not as another piece of the bar.
+                    if !balanced && free > 0 { key(freeColor, month.mode == .past ? "Left over" : "Not planned", free, stripes: true) }
                 }
                 if overIn > 0 {
                     GridRow { key(Self.over, "Over, with plans", overIn) }
@@ -419,7 +422,7 @@ private struct BudgetHero: View {
             .padding(.top, 12)
             // The sum, said once, so the key visibly adds up to the number on top (as on the website).
             Divider().overlay(Self.line).padding(.top, 8)
-            Text("Together \(Format.dollars(auto + spentIn + aheadIn + leftIn + overIn)) against \(Format.dollars(income)) pay\(balanced ? "" : free < 0 ? " · \(Format.dollars(-free)) over" : " · \(Format.dollars(free)) not planned")")
+            Text("Together \(Format.dollars(keySum)) against \(Format.dollars(income)) pay\(balanced ? "" : free < 0 ? " · \(Format.dollars(-free)) over" : " · \(Format.dollars(free)) not planned")")
                 .font(.caption)
                 .monospacedDigit()
                 .foregroundStyle(AutoColor.soft)

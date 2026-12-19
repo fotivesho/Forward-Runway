@@ -937,7 +937,7 @@ struct TransfersSection: View {
             SectionTitle(text: "Transfers & card payments")
             SurfaceCard {
                 if list.isEmpty {
-                    Text("None yet. Moving money to savings or paying off a card goes here.")
+                    Text("None added by hand. Repeating moves, like savings transfers and card payments, are under Bills.")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .frame(maxWidth: .infinity, alignment: .leading)

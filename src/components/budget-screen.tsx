@@ -250,6 +250,11 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace,
   // Spent past a category's budget: part of "planned", so it gets its own piece and the key adds up to it.
   const overIn = mode === "plan" ? 0 : Math.max(0, Math.min(overInRows, budgets - spentIn - aheadIn - leftIn));
   const incomeAt = (income / total) * 100;
+  // The key in whole dollars that add up exactly: any rounding lands on "left to spend", the one piece
+  // no other screen totals, so fixed & savings still matches Bills to the dollar.
+  const whole = (c: number) => Math.round(c / 100) * 100;
+  const keySum = whole(auto + spentIn + aheadIn + leftIn + overIn);
+  const leftShown = Math.max(0, keySum - whole(auto) - whole(spentIn) - whole(aheadIn) - whole(overIn));
   // One colour per meaning, and the key below lists them in the same order as the bar.
   const C = { bills: HERO.sage, spent: HERO.mint, ahead: "rgba(143,184,222,.8)", left: "rgba(127,211,154,.22)", free: "rgba(246,241,228,.55)" };
   void groups;
@@ -327,13 +332,14 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace,
         <PayKey c={C.bills} label="Fixed & savings" cents={auto} />
         <PayKey c={C.spent} label="Spent" cents={spentIn} />
         {aheadIn > 0 && <PayKey c={C.ahead} label="Plans ahead" cents={aheadIn} />}
-        <PayKey c={C.left} label="Left to spend" cents={leftIn} />
+        <PayKey c={C.left} label="Left to spend" cents={leftShown} />
         {overIn > 0 && <PayKey c={HERO.over} label="Over, with plans" cents={overIn} />}
-        {!balanced && (free > 0 ? <PayKey c={C.free} label={mode === "past" ? "Left over" : "Not planned"} cents={free} stripes /> : <PayKey c={HERO.over} label="Over income" cents={-free} stripes />)}
+        {/* Past your pay is said on the total line below, not as another piece of the bar. */}
+        {!balanced && free > 0 && <PayKey c={C.free} label={mode === "past" ? "Left over" : "Not planned"} cents={free} stripes />}
       </p>
       {/* The sum, said once, so the key visibly adds up to the number on top. */}
-      <p className="mt-2 border-t pt-2 text-[12px] tabular" style={{ borderColor: HERO.line, color: HERO.soft }} data-keysum={auto + spentIn + aheadIn + leftIn + overIn}>
-        Together <Money cents={auto + spentIn + aheadIn + leftIn + overIn} whole /> against <Money cents={income} whole /> pay
+      <p className="mt-2 border-t pt-2 text-[12px] tabular" style={{ borderColor: HERO.line, color: HERO.soft }} data-keysum={keySum}>
+        Together <Money cents={keySum} whole /> against <Money cents={income} whole /> pay
         {!balanced && free < 0 ? <> · <Money cents={-free} whole /> over</> : !balanced && free > 0 ? <> · <Money cents={free} whole /> not planned</> : null}
       </p>
       </details>

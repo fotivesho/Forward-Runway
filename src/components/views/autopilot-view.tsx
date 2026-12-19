@@ -97,7 +97,7 @@ export function AutopilotView(p: AutoProps) {
       {snapshot.rules.length === 0 ? (
         <p className="text-sm text-muted">Nothing repeats yet. Add your pay and bills, or tap a transaction and make it repeating.</p>
       ) : (
-        <AutoHero a={a} monthName={monthName(bm.start)} flowHref={`${base}/spend/flow`} mode={bm.mode} />
+        <AutoHero a={a} monthName={monthName(bm.start)} flowHref={`${base}/spend/flow`} mode={bm.mode} budgetsCents={bm.everyday.categories.reduce((t, c) => t + c.budgetCents, 0)} budgetHref={`${base}/spend`} />
       )}
       <LookRow count={lookCount} href={`${here}?part=look`} words={words} />
       {a.count > 0 && (

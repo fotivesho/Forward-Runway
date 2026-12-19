@@ -137,10 +137,11 @@ export function Info({ children, label = "More info", className = "", color }: {
             toggle();
           }
         }}
-        className={`info-dot relative ml-1 inline-flex h-[16px] w-[16px] cursor-pointer select-none items-center justify-center rounded-full font-serif text-[10px] italic leading-none transition-[transform,opacity] duration-150 active:scale-90 before:absolute before:-inset-[14px] before:content-[''] ${place && !closing ? "opacity-100" : "opacity-75 hover:opacity-100"} ${color ? "" : "text-faint"}`}
+        // A full 44pt tap target around a small 16px dot; the negative margins keep it from pushing the text around.
+        className={`group/info relative -my-[14px] -mr-[14px] ml-[-10px] inline-flex h-11 w-11 cursor-pointer select-none items-center justify-center align-middle ${color ? "" : "text-faint"}`}
         style={color ? { color } : undefined}
       >
-        i
+        <span aria-hidden className={`info-dot inline-flex h-[16px] w-[16px] items-center justify-center rounded-full font-serif text-[10px] italic leading-none transition-[transform,opacity] duration-150 group-active/info:scale-90 ${place && !closing ? "opacity-100" : "opacity-75 group-hover/info:opacity-100"}`}>i</span>
       </span>
       {place && (
         <InfoBubble bubbleRef={bubble} id={id} label={label} place={place} closing={closing} onClose={close} container={trigger.current?.closest("dialog[open]")}>

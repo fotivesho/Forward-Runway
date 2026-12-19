@@ -39,7 +39,7 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
     for (const c of snapshot.accounts.filter((a) => a.kind === "credit_card" && !a.archived)) {
       const r = checkAffordability({ input, events: m.planned, calendarIncomplete: m.coverage.incomplete, nextPayday: m.nextPayday, usualByDay: m.usualByDay }, { amountCents: cents, date, paymentAccountId: c.id, reservedCents: 0 });
       // The same test as Plan › What if: on the card, it fits.
-      if (r.verdict === "yes") return { name: c.name, due: r.card?.due ?? null, bill: r.card?.withCents ?? null };
+      if (r.verdict === "yes") { const low = (r.lowestUsual ?? r.lowest).after; return { name: c.name, due: r.card?.due ?? null, bill: r.card?.withCents ?? null, low }; }
     }
     return null;
   }, [input, check, cents, date, snapshot.accounts, m]);
@@ -95,7 +95,8 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
                 {onCard && (
                   <div className={`rounded-2xl border !border-transparent p-4 ${LOOK.yes.panel}`}>
                     <p className={`text-xs font-bold uppercase tracking-[0.1em] ${LOOK.yes.word}`}>{LOOK.yes.icon} On credit · Fits</p>
-                    <p className="mt-1 text-base font-semibold leading-snug text-ink">Put it on your {onCard.name}{onCard.due ? <> and it&apos;s paid in full with the {formatShort(onCard.due)} bill{onCard.bill ? <> ({dollars(onCard.bill)})</> : null}</> : null}.</p>
+                    <p className="mt-1 text-base font-semibold leading-snug text-ink">Put it on your {onCard.name}{onCard.due ? <> and it&apos;s paid in full with the {formatShort(onCard.due)} bill{onCard.bill ? <> (~{dollars(onCard.bill)})</> : null}</> : null}.</p>
+                    <p className="mt-1 text-sm text-muted">Your lowest balance stays {dollars(onCard.low.cents)} ({formatShort(onCard.low.date)}).</p>
                   </div>
                 )}
                 <div className={`rounded-2xl border !border-transparent ${onCard ? "p-3.5" : "p-4"} ${LOOK[check.verdict].panel}`}>

@@ -31,7 +31,7 @@ struct AffordSheet: View {
     @State private var picked: AffordAction?
     @State private var preview: AffordCheck?
     /// Paying cash needs a change but your card covers it: the card leads (as on the website).
-    @State private var cardFits: (id: String, name: String, due: Day?, bill: Cents?)?
+    @State private var cardFits: (id: String, name: String, due: Day?, bill: Cents?, low: Cents, lowDate: Day)?
 
     enum When: Hashable { case today, tomorrow, payday, pick }
 
@@ -95,11 +95,14 @@ struct AffordSheet: View {
                                         .background(Theme.brand.gradient, in: .circle)
                                     VStack(alignment: .leading, spacing: 3) {
                                         Text("On credit · Fits").font(.headline).foregroundStyle(Theme.brand)
-                                        Text("Put it on your \(card.name)\(card.due.map { " and it's paid in full with the \($0.short) bill" + (card.bill.map { " (\(AffordText.dollars($0)))" } ?? "") } ?? "").")
+                                        Text("Put it on your \(card.name)\(card.due.map { " and it's paid in full with the \($0.short) bill" + (card.bill.map { " (~\(AffordText.dollars($0)))" } ?? "") } ?? "").")
                                             .font(.subheadline)
                                             .foregroundStyle(Theme.display)
                                             .multilineTextAlignment(.leading)
                                             .fixedSize(horizontal: false, vertical: true)
+                                        Text("Your lowest balance stays \(AffordText.dollars(card.low)) (\(card.lowDate.short)).")
+                                            .font(.footnote)
+                                            .foregroundStyle(.secondary)
                                     }
                                     Spacer(minLength: 0)
                                     Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
@@ -150,14 +153,15 @@ struct AffordSheet: View {
             let result = await Task.detached(priority: .userInitiated) { Afford.check(ctx, request) }.value
             if Task.isCancelled { return }
             // Paying cash needs a change: would the card cover it? The same test as Plan › What if.
-            var fits: (id: String, name: String, due: Day?, bill: Cents?)?
+            var fits: (id: String, name: String, due: Day?, bill: Cents?, low: Cents, lowDate: Day)?
             let paysCash = payOptions.first { $0.id == payWith }.map { AccountKind(rawValue: $0.kindRaw) != .creditCard } ?? true
             if result.verdict != .yes, paysCash, let card = payOptions.first(where: { AccountKind(rawValue: $0.kindRaw) == .creditCard }) {
                 var onCard = request
                 onCard.paymentAccountId = card.id
                 let r = await Task.detached(priority: .userInitiated) { [onCard] in Afford.check(ctx, onCard) }.value
                 if r.verdict == .yes {
-                    fits = (card.id, card.name, r.card?.due, r.card?.withCents)
+                    let low = (r.lowestUsual ?? r.lowest).after
+                    fits = (card.id, card.name, r.card?.due, r.card?.withCents, low.cents, low.date)
                 }
             }
             if Task.isCancelled { return }

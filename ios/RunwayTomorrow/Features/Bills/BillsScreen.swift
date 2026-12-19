@@ -543,6 +543,8 @@ struct AutoHero: View {
     let a: Autopilot
     let mode: BudgetMonth.Mode
     let monthName: String
+    /// Everyday budgets for the month, set beside what's left after bills (as on the website).
+    var budgetsCents: Cents? = nil
 
     var body: some View {
         let yours = max(0, a.yoursCents)
@@ -609,6 +611,20 @@ struct AutoHero: View {
                     Text(Format.dollars(a.yoursCents)).monospacedDigit()
                 }
                 .font(.subheadline.weight(.bold)).foregroundStyle(AutoColor.yours)
+                // Beside it, the budgets that have to fit in it: the same gap Budget calls "over your pay".
+                if let b = budgetsCents, b > 0, abs(b - a.yoursCents) >= 500 {
+                    HStack(spacing: 4) {
+                        Text("Everyday budgets \(Format.dollars(b))")
+                        if b > a.yoursCents {
+                            Text("· \(Format.dollars(b - a.yoursCents)) more than this").fontWeight(.semibold).foregroundStyle(Color(light: 0xF5C94F, dark: 0xF5C94F))
+                        } else {
+                            Text("· \(Format.dollars(a.yoursCents - b)) not budgeted")
+                        }
+                    }
+                    .font(.caption)
+                    .monospacedDigit()
+                    .foregroundStyle(Color(light: 0xB4BCAA, dark: 0xB4BCAA))
+                }
             }
             .foregroundStyle(AutoColor.cream)
             .padding(.top, 4)
@@ -693,7 +709,7 @@ struct AutopilotView: View {
         let d = AutoData.make(input, today: today, month: today.startOfMonth, done: done)
         let a = d.auto
         VStack(alignment: .leading, spacing: 16) {
-            AutoHero(a: a, mode: d.month.mode, monthName: monthsLong[today.month - 1])
+            AutoHero(a: a, mode: d.month.mode, monthName: monthsLong[today.month - 1], budgetsCents: d.month.everyday.categories.reduce(0) { $0 + $1.budgetCents })
             let count = d.looks.count + dupeCount
             if count > 0 {
                 NavigationLink(value: AutoRoute.look) {

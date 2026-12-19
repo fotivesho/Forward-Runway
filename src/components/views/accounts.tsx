@@ -156,7 +156,7 @@ export function AccountsView({
       bar: { pct, tone: "good" },
       sub: (() => {
         // Its pace: the next move into it, and whether the moves get there by the target date.
-        const pace = reach == null ? null : reach >= g.targetCents ? <span className="text-brand">on track</span> : <span className="text-warn">on pace for <Money cents={Math.round(reach)} whole />{g.targetDate ? ` by ${formatShort(g.targetDate)}` : ""}</span>;
+        const pace = reach == null ? null : reach >= g.targetCents ? <span className="text-brand">on track</span> : <span className="text-warn">on pace for <Money cents={Math.round(reach)} whole />{g.targetDate ? ` by ${formatShort(g.targetDate)}` : ""}, <Money cents={g.targetCents - Math.round(reach)} whole /> short</span>;
         return (
           <>
             <Money cents={bal} whole /> saved of <Money cents={g.targetCents} whole />

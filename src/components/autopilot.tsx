@@ -35,7 +35,7 @@ export function Monogram({ name, color, size = 38 }: { name: string; color: stri
 }
 
 /** The hero: your pay as one bar, split into each group (solid = paid, stripes = still to come) and what's yours. */
-export function AutoHero({ a, monthName, flowHref, mode }: { a: Autopilot; monthName: string; flowHref: string; mode: "now" | "past" | "plan" }) {
+export function AutoHero({ a, monthName, flowHref, mode, budgetsCents, budgetHref }: { a: Autopilot; monthName: string; flowHref: string; mode: "now" | "past" | "plan"; /** Everyday budgets for the month, to set beside what's left after bills. */ budgetsCents?: number; budgetHref?: string }) {
   const yours = Math.max(0, a.yoursCents);
   const total = Math.max(1, a.outCents + yours);
   const still = a.outCents - a.doneCents;
@@ -77,6 +77,18 @@ export function AutoHero({ a, monthName, flowHref, mode }: { a: Autopilot; month
           <span className="flex-1">{a.yoursCents < 0 ? "Short this month" : "After bills & savings"}</span>
           <Money cents={a.yoursCents} whole />
         </div>
+        {/* Beside it, the budgets that have to fit in it: the same gap Budget calls "over your pay". */}
+        {budgetsCents != null && budgetsCents > 0 && Math.abs(budgetsCents - a.yoursCents) >= 500 && (
+          <p className="flex items-center gap-2 text-[12.5px] text-[#b4bcaa]">
+            <span className="flex-1">
+              Everyday budgets <Money cents={budgetsCents} whole className="font-bold text-[#f6f1e4]" />
+              {budgetsCents > a.yoursCents
+                ? <> · <span className="font-semibold text-[#f5c94f]"><Money cents={budgetsCents - a.yoursCents} whole /> more than this</span></>
+                : <> · <Money cents={a.yoursCents - budgetsCents} whole /> not budgeted</>}
+            </span>
+            {budgetHref && <Link href={budgetHref} className="press inline-flex items-center font-bold text-[#7fd39a]">Budget <ChevronRight size={14} aria-hidden /></Link>}
+          </p>
+        )}
       </div>
     </section>
   );

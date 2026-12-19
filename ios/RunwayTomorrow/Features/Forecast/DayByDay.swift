@@ -63,7 +63,7 @@ struct DayByDayCard: View {
             .padding(.horizontal, 4)
             .accessibilityElement(children: .combine)
             // Why a big limit can barely move the balance: card spending leaves checking on the bill's day.
-            Text("Spending on a card leaves checking when the card bill is paid, not on the day.")
+            Text("In checking is your balance at the end of each day. Most everyday spending is on a card, so it leaves checking when the card bill is paid, not on the day.")
                 .font(.caption2)
                 .foregroundStyle(.tertiary)
                 .padding(.horizontal, 4)
@@ -72,7 +72,7 @@ struct DayByDayCard: View {
                     Text("DAY")
                     Spacer()
                     Text("LIMIT").frame(width: 70, alignment: .trailing)
-                    Text("END OF DAY").frame(width: 96, alignment: .trailing)
+                    Text("IN CHECKING").frame(width: 96, alignment: .trailing)
                 }
                 .font(.caption2.weight(.semibold))
                 .foregroundStyle(.tertiary)

@@ -464,7 +464,7 @@ private struct GoalRow: View {
         let by = goal.targetISO.flatMap(Day.init(iso:)).map { " by \(Format.shortDate($0))" } ?? ""
         if let reach = line.reach {
             let ok = reach >= Double(goal.targetCents)
-            let pace = ok ? "on track" : "on pace for \(Format.dollars(Cents(reach.rounded())))\(by)"
+            let pace = ok ? "on track" : "on pace for \(Format.dollars(Cents(reach.rounded())))\(by), \(Format.dollars(goal.targetCents - Cents(reach.rounded()))) short"
             return Text("\(head) · \(Text(pace).fontWeight(.semibold).foregroundStyle(ok ? Theme.brand : Theme.warn))")
         }
         if !by.isEmpty { return Text("\(head) ·\(by)") }

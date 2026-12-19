@@ -351,9 +351,9 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
         <span className="flex items-center gap-1"><span aria-hidden className="font-semibold text-faint">~</span>First look</span>
       </p>
       {/* Why a big limit can barely move the balance: card spending leaves checking on the bill's day. */}
-      <p className="mt-1 px-1 text-[11px] text-faint">Spending on a card leaves checking when the card bill is paid, not on the day.</p>
+      <p className="mt-1 px-1 text-[11px] text-faint">In checking is your balance at the end of each day. Most everyday spending is on a card, so it leaves checking when the card bill is paid, not on the day.</p>
       <div className="mt-2 grid grid-cols-[minmax(0,1fr)_auto_auto] gap-x-3 px-1 text-[10px] font-semibold uppercase tracking-wide text-faint">
-        <span>Day</span><span className="w-16 text-right">Limit</span><span className="w-20 text-right">End of day</span>
+        <span>Day</span><span className="w-16 text-right">Limit</span><span className="w-20 text-right">In checking</span>
       </div>
       <ul className="mt-1 divide-y divide-line">
         {days.map((d) => {

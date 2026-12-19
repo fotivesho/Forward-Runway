@@ -123,7 +123,8 @@ export function buildLanding(today: ISODate, nowIso: string): LandingData {
       verdict: c.verdict,
       headline: c.headline,
       room: { before: c.room.before, after: c.room.after, end: c.room.end },
-      lowest: { before: c.lowest.before.cents, after: c.lowest.after.cents, date: c.lowest.after.date },
+      // Your usual pace, the same lowest point Plan, Accounts and the afford pop-up show.
+      lowest: { before: (c.lowestUsual ?? c.lowest).before.cents, after: (c.lowestUsual ?? c.lowest).after.cents, date: (c.lowestUsual ?? c.lowest).after.date },
       options: [c.action, ...c.alternatives].filter((a) => a.kind !== "none").map((a) => a.title).slice(0, 3),
     };
   })();
