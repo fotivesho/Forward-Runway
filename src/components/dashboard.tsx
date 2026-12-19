@@ -81,6 +81,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
                       <span className="flex justify-between gap-2"><span>Your money for the {allowance.current.days} {allowance.current.days === 1 ? "day" : "days"} to payday</span><Money cents={plan.poolCents} whole /></span>
                       {plan.days.reduce((t, d) => t + d.eventCents, 0) > 0 && <span className="flex justify-between gap-2"><span>Plans</span><span>−<Money cents={plan.days.reduce((t, d) => t + d.eventCents, 0)} whole /></span></span>}
                       <span className="flex justify-between gap-2 font-semibold text-ink"><span>Spare cash</span><Money cents={Math.max(0, plan.poolCents - plan.days.reduce((t, d) => t + d.eventCents, 0))} whole /></span>
+                      {st.by === "budget" && st.perDayCents < allowance.current.dailyRateCents && <span className="mt-1 block text-[11px] text-ink">Today&apos;s limit is lower than that: your budgets set the pace, at <Money cents={st.perDayCents} whole /> a day.</span>}
                       <span className="mt-1 block text-[11px] text-faint">About <Money cents={allowance.current.dailyRateCents} whole /> a day is your money spread evenly through {formatShort(allowance.periods.at(-1)?.end ?? allowance.current.end)}, later paychecks included, after every bill, card payment and savings move, keeping your minimum in checking. Most of what&apos;s in checking now is for bills before later paydays.</span>
                     </span>
                   )}

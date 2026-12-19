@@ -357,6 +357,9 @@ struct TodayScreen: View {
         t += "Your money for the \(n) \(n == 1 ? "day" : "days") to payday: \(Format.dollars(plan.poolCents))\n"
         if plans > 0 { t += "Plans: −\(Format.dollars(plans))\n" }
         t += "Spare cash: \(Format.dollars(max(0, plan.poolCents - plans)))\n\n"
+        if let spend, spend.by == .budget, spend.perDayCents < a.current.dailyRateCents {
+            t += "Today's limit is lower than that: your budgets set the pace, at \(Format.dollars(spend.perDayCents)) a day.\n\n"
+        }
         t += "About \(Format.dollars(a.current.dailyRateCents)) a day is your money spread evenly through \((a.periods.last?.end ?? a.current.end).short), later paychecks included, after every bill, card payment and savings move, keeping your minimum in checking. Most of what's in checking now is for bills before later paydays."
         return t
     }
