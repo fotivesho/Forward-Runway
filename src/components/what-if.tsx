@@ -46,7 +46,7 @@ const VERDICT_SHORT = { yes: "Fits", yes_with_plan: "With a change", not_yet: "N
 export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Snapshot; today: ISODate; nowIso: string; demo?: boolean }) {
   const input = useMemo(() => toEngineInput(snapshot, today), [snapshot, today]);
   const m = useMemo(() => buildDashboard(snapshot, today, 30, new Date(nowIso)), [snapshot, today, nowIso]);
-  const ctx = useMemo(() => ({ input, events: m.planned, calendarIncomplete: m.coverage.incomplete, nextPayday: m.nextPayday }), [input, m]);
+  const ctx = useMemo(() => ({ input, events: m.planned, calendarIncomplete: m.coverage.incomplete, nextPayday: m.nextPayday, usualByDay: m.usualByDay }), [input, m]);
   const cards = snapshot.accounts.filter((a) => a.kind === "credit_card" && !a.archived);
   const hasAccounts = snapshot.accounts.some((a) => !a.archived && a.isSpendable);
 

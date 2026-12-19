@@ -313,12 +313,16 @@ public struct AffordContext: Sendable, Hashable {
     public var events: [PlannedEvent]
     public var calendarIncomplete: Bool
     public var nextPayday: Day?
+    /// Usual everyday spending by day, as Plan's "with usual spending" line has it: when given, the
+    /// lowest point here is the same one Plan shows.
+    public var usualByDay: [Day: Cents]?
 
-    public init(input: EngineInput, events: [PlannedEvent] = [], calendarIncomplete: Bool, nextPayday: Day? = nil) {
+    public init(input: EngineInput, events: [PlannedEvent] = [], calendarIncomplete: Bool, nextPayday: Day? = nil, usualByDay: [Day: Cents]? = nil) {
         self.input = input
         self.events = events
         self.calendarIncomplete = calendarIncomplete
         self.nextPayday = nextPayday
+        self.usualByDay = usualByDay
     }
 }
 
@@ -422,7 +426,7 @@ public enum Afford {
         let shortfall = onCard ? max(0, card!.withCents - card!.capCents) : max(0, amt - free)
         var room = AffordCheck.Room(start: pot.start, end: pot.end, before: free, after: max(0, free - amt), shortfall: shortfall, borrowed: 0)
         let lowest = AffordCheck.Lows(before: base.lowest, after: withPurchase.lowest)
-        let lowestUsual = AffordCheck.Lows(before: usualLow(input, base), after: usualLow(input, withPurchase))
+        let lowestUsual = AffordCheck.Lows(before: usualLow(input, base, ctx.usualByDay), after: usualLow(input, withPurchase, ctx.usualByDay))
 
         func result(_ verdict: AffordVerdict, _ headline: String, _ action: AffordAction, _ alternatives: [AffordAction]) -> AffordCheck {
             AffordCheck(verdict: verdict, headline: headline, room: room, lowest: lowest, lowestUsual: lowestUsual, floorCents: floor,
@@ -637,8 +641,8 @@ public enum Afford {
     }
 
     /// The lowest the balance gets with usual everyday spending in it.
-    static func usualLow(_ input: EngineInput, _ f: Forecast) -> LowPoint {
-        let cash = EverydayCash.compute(input, f, perDay: EverydayCash.perDay(input))
+    static func usualLow(_ input: EngineInput, _ f: Forecast, _ byDay: [Day: Cents]? = nil) -> LowPoint {
+        let cash = byDay.map { m in EverydayCash.compute(input, f) { m[$0] ?? 0 } } ?? EverydayCash.compute(input, f, perDay: EverydayCash.perDay(input))
         var low: LowPoint?
         for (i, d) in f.days.enumerated() {
             let c = d.closingCents - cash.cumulative[i]

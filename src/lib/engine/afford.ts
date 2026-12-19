@@ -94,6 +94,9 @@ export interface AffordContext {
   events: PlannedEvent[];
   calendarIncomplete: boolean;
   nextPayday: ISODate | null;
+  /** Usual everyday spending by day, as Plan's "with usual spending" line has it: when given, the
+   * lowest point here is the same one Plan shows. */
+  usualByDay?: Record<ISODate, Cents>;
 }
 
 export interface AffordRequest {
@@ -195,7 +198,7 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
   const shortfall = card && !cash.beyondHorizon ? Math.max(0, card.withCents - card.capCents) : Math.max(0, amt - free);
   const room = { start: pot.start, end: pot.end, before: free, after: Math.max(0, free - amt), shortfall, borrowed: 0 };
   const lowest = { before: base.lowest, after: withPurchase.lowest };
-  const lowestUsual = { before: usualLow(input, base), after: usualLow(input, withPurchase) };
+  const lowestUsual = { before: usualLow(input, base, ctx.usualByDay), after: usualLow(input, withPurchase, ctx.usualByDay) };
 
   const result = (verdict: AffordVerdict, headline: string, action: AffordAction, alternatives: AffordAction[]): AffordCheck => ({
     verdict,
@@ -419,9 +422,9 @@ export function previewOption(ctx: AffordContext, req: AffordRequest, option: Af
 }
 
 /** The lowest your balance gets with your usual everyday spending in it (same estimate as max). */
-function usualLow(input: EngineInput, f: Forecast): { cents: Cents; date: ISODate } {
-  const b = spendingBaseline(input);
-  const cash = everydayCash(input, f, (d) => (b.reliable ? b.byWeekday[dayOfWeek(d)]! : b.avgDailyCents));
+function usualLow(input: EngineInput, f: Forecast, byDay?: Record<ISODate, Cents>): { cents: Cents; date: ISODate } {
+  const b = byDay ? null : spendingBaseline(input);
+  const cash = everydayCash(input, f, (d) => (byDay ? (byDay[d] ?? 0) : b!.reliable ? b!.byWeekday[dayOfWeek(d)]! : b!.avgDailyCents));
   let low = { cents: Number.POSITIVE_INFINITY, date: f.startDate };
   for (const [i, d] of f.days.entries()) {
     const c = d.closingCents - cash.cumulative[i]!;

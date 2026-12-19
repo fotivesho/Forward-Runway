@@ -48,8 +48,9 @@ struct AffordSheet: View {
     /// Same as Today: no calendars connected yet, so a small buffer is held back for plans we can't see.
     /// Your plans already have their slice of each pay period.
     private var context: AffordContext {
-        AffordContext(input: input, events: PlanStore.limits(input, PlanStore.decode(plansData)).planned,
-                      calendarIncomplete: PlanStore.calendarIncomplete, nextPayday: payday)
+        let limits = PlanStore.limits(input, PlanStore.decode(plansData))
+        return AffordContext(input: input, events: limits.planned,
+                             calendarIncomplete: PlanStore.calendarIncomplete, nextPayday: payday, usualByDay: limits.usualByDay)
     }
 
     private var payOptions: [AccountRecord] {

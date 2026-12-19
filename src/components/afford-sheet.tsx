@@ -28,7 +28,7 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
   const check = useMemo(
     () =>
       input && valid && hasAccounts
-        ? checkAffordability({ input, events: m.planned, calendarIncomplete: m.coverage.incomplete, nextPayday: m.nextPayday }, { amountCents: cents!, date, paymentAccountId: null, reservedCents: 0 })
+        ? checkAffordability({ input, events: m.planned, calendarIncomplete: m.coverage.incomplete, nextPayday: m.nextPayday, usualByDay: m.usualByDay }, { amountCents: cents!, date, paymentAccountId: null, reservedCents: 0 })
         : null,
     [input, valid, hasAccounts, m, cents, date],
   );

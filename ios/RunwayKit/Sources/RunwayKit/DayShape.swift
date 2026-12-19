@@ -245,6 +245,8 @@ public struct DayLimits: Sendable {
     public var planned: [PlannedEvent] = []
     /// Each later pay period's free everyday money (after bills, savings and plans) and what that is per day.
     public var payPeriods: [PayPeriodFree] = []
+    /// Usual everyday spending by day (Plan's line), for "Can I afford it?" to share Plan's lowest point.
+    public var usualByDay: [Day: Cents]? = nil
     /// When today is lean: until when, and why (dashboard.ts's lean).
     public var lean: LeanWhy? = nil
 
@@ -377,10 +379,12 @@ public struct DayLimits: Sendable {
             }
         }
 
+        // Plan's usual everyday spending by day, so every answer's lowest point is the one Plan shows.
+        let usualByDay = Patterns.spendModel(input, today: today).map { Patterns.predict($0, start: today, end: forecast90.endDate).byDay }
         // Each plan gets the same answer as "Can I afford it?", with its own cap already set aside.
         if !events.isEmpty {
             let nextPayday = forecast90.days.first { $0.date > today && $0.items.contains { $0.kind == .income && $0.cashEffectCents > 0 } }?.date
-            let ctx = AffordContext(input: input, events: planned, calendarIncomplete: calendarIncomplete, nextPayday: nextPayday)
+            let ctx = AffordContext(input: input, events: planned, calendarIncomplete: calendarIncomplete, nextPayday: nextPayday, usualByDay: usualByDay)
             let mainCard = input.accounts.first { $0.kind == .creditCard && $0.archived != true }
             for k in events.indices {
                 let v = events[k]
@@ -450,7 +454,7 @@ public struct DayLimits: Sendable {
                          bindDate: plan.allowance.bindDate, split: EverydayCash.paySplit(input))
             : nil
         return DayLimits(plan: plan, baselineByDay: baselineByDay, leanDates: leanDates, leanReasons: leanReasons, forecast90: forecast90,
-                         events: events, planned: planned, payPeriods: payPeriods, lean: lean)
+                         events: events, planned: planned, payPeriods: payPeriods, usualByDay: usualByDay, lean: lean)
     }
 }
 

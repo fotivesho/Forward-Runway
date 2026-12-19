@@ -30,7 +30,7 @@ import {
 } from "../engine";
 import { toEngineInput, type CalendarEvent, type Snapshot } from "../data/snapshot";
 import { dayShape, leanDays } from "./day-shape";
-import { spendModel } from "./patterns";
+import { predict, spendModel } from "./patterns";
 import { biasByCategory, planResults } from "./actuals";
 import { exploreData } from "./explore";
 import { estimatePlan, readTitle } from "./estimate";
@@ -85,6 +85,8 @@ export interface Question {
 
 export interface DashboardModel {
   today: ISODate;
+  /** Usual everyday spending by day (Plan's line), for "Can I afford it?" to share Plan's lowest point. */
+  usualByDay?: Record<ISODate, Cents>;
   horizon: number;
   forecast: Forecast;
   forecast90: Forecast;
@@ -310,7 +312,10 @@ export function buildDashboard(s: Snapshot, today: ISODate, horizon: number, now
   const nextPayday =
     forecast90.days.find((d) => d.date > today && d.items.some((i) => i.kind === "income" && i.cashEffectCents > 0))?.date ?? null;
   // Each plan gets the same answer as "Can I afford it?", with its own cap already set aside.
-  const ctx = { input, events: planned, calendarIncomplete: coverage.incomplete, nextPayday };
+  // Plan's usual everyday spending by day, so every answer's lowest point is the one Plan shows.
+  const usualModel = spendModel(s, today);
+  const usualByDay = usualModel ? predict(usualModel, today, forecast90.endDate).byDay : undefined;
+  const ctx = { input, events: planned, calendarIncomplete: coverage.incomplete, nextPayday, usualByDay };
   const mainCard = s.accounts.find((a) => a.kind === "credit_card" && !a.archived) ?? null;
   for (const v of events) {
     if (v.duplicate || v.plannedCents <= 0 || v.event.decision === "skip") continue;
@@ -434,6 +439,7 @@ export function buildDashboard(s: Snapshot, today: ISODate, horizon: number, now
 
   return {
     today,
+    usualByDay,
     horizon,
     forecast,
     forecast90,

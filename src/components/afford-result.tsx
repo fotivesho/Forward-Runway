@@ -312,6 +312,7 @@ export function explain(check: AffordCheck, reservedCents = 0): { title: string;
   const period = span(r.start, r.end);
   const floor = check.floorCents;
   const after = (check.lowestUsual ?? check.lowest).after.cents;
+  const afterDate = (check.lowestUsual ?? check.lowest).after.date;
   const already = (check.lowestUsual ?? check.lowest).before.cents < floor;
   // Under your minimum because of this plan, not because money was already short.
   const below = after < floor && !already;
@@ -335,7 +336,7 @@ export function explain(check: AffordCheck, reservedCents = 0): { title: string;
     return { title: "It fits", why: `${dollars(r.after)} left for ${period} after this.` };
   }
   const gap = below
-    ? `Drops you to ${dollars(after)}, under your ${dollars(floor)} minimum.`
+    ? `Drops you to ${dollars(after)} on ${formatShort(afterDate)}, under your ${dollars(floor)} minimum.`
     : card
       ? `${card.name.split(" ")[0]} bill would be ${dollars(card.withCents - card.capCents)} more than you can pay.`
       : `You have ${dollars(r.before)} for ${period}; this is ${dollars(r.shortfall)} more.`;

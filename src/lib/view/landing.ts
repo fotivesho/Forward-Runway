@@ -111,7 +111,7 @@ export function buildLanding(today: ISODate, nowIso: string): LandingData {
 
   // A specific plan, priced the way smart help would: a weekend away for two, two Saturdays out.
   const scenario = (() => {
-    const ctx = { input: toEngineInput(snapshot, today), events: m.planned, calendarIncomplete: m.coverage.incomplete, nextPayday: m.nextPayday };
+    const ctx = { input: toEngineInput(snapshot, today), events: m.planned, calendarIncomplete: m.coverage.incomplete, nextPayday: m.nextPayday, usualByDay: m.usualByDay };
     const date = addDays(today, ((6 - dayOfWeek(today) + 7) % 7 || 7) + 7);
     const tries = [72_000, 95_000, 120_000, 60_000].map((cents) => ({ cents, c: checkAffordability(ctx, { amountCents: cents, date }) }));
     const pick = tries.find((t) => t.c.verdict === "yes_with_plan") ?? tries[0]!;

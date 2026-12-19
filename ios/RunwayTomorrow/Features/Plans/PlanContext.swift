@@ -26,7 +26,7 @@ nonisolated struct PlanState: Sendable {
     /// The afford check's context; leave a plan out to check it as if it were new (changing or moving it).
     func context(without id: String? = nil) -> AffordContext {
         AffordContext(input: input, events: id == nil ? limits.planned : limits.planned.filter { $0.id != id },
-                      calendarIncomplete: PlanStore.calendarIncomplete, nextPayday: nextPayday)
+                      calendarIncomplete: PlanStore.calendarIncomplete, nextPayday: nextPayday, usualByDay: limits.usualByDay)
     }
 
     nonisolated static func build(_ input: EngineInput, _ book: PlanBook, own: [String: Cents] = [:], prefs: Budget.Prefs? = nil) -> PlanState {
