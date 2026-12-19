@@ -422,14 +422,6 @@ private struct GoalRow: View {
                     Text(goal.name)
                         .font(.body.weight(.semibold))
                         .lineLimit(1)
-                    if goal.isProtected {
-                        Text("Protected")
-                            .font(.caption2.weight(.semibold))
-                            .foregroundStyle(Theme.info)
-                            .padding(.horizontal, 6)
-                            .padding(.vertical, 2)
-                            .background(Theme.info.opacity(0.12), in: .capsule)
-                    }
                 }
                 sub
                     .font(.footnote)
@@ -461,9 +453,9 @@ private struct GoalRow: View {
         .accessibilityElement(children: .combine)
     }
 
-    /// "38% of $25,000 · on track" or "… · $1,200 short by Jun 1"; two lines when it doesn't fit.
+    /// "$9,600 saved of $25,000 · on track" or "… · $1,200 short by Jun 1"; two lines when it doesn't fit.
     private var sub: Text {
-        let head = "\(Int(line.pct.rounded()))% of \(Format.dollars(goal.targetCents))"
+        let head = "\(Format.dollars(line.balance)) saved of \(Format.dollars(goal.targetCents))"
         let by = goal.targetISO.flatMap(Day.init(iso:)).map { " by \(Format.shortDate($0))" } ?? ""
         if let reach = line.reach {
             let ok = reach >= Double(goal.targetCents)
