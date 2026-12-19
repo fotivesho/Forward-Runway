@@ -252,7 +252,9 @@ function PayVaries({ rule, pv }: { rule: RecurringRule; pv: NonNullable<RuleTile
 function RuleBody({ tile, onEditFrom }: { tile: RuleTile; onEditFrom: (d: ISODate) => void }) {
   const smart = useSmart();
   const { rule, history } = tile;
-  const bars = history?.bars ?? [];
+  // "My pay varies": coming paychecks are planned at the lower amount, so show them that way.
+  const floor = tile.payVaries?.floor ?? null;
+  const bars = (history?.bars ?? []).map((b) => (floor != null && b.kind === "ahead" && b.cents === rule.amountCents ? { ...b, cents: floor } : b));
   const income = rule.kind === "income";
   const [sel, setSel] = useState<string | null>(bars.find((b) => b.kind === "ahead")?.key ?? bars[bars.length - 1]?.key ?? null);
   const picked = bars.find((b) => b.key === sel);
