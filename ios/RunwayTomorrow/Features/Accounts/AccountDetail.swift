@@ -415,8 +415,8 @@ private struct CardBillRow: View {
 
     private var onCardText: String {
         if r.projected && bill.onCard > 0 { return "\(Format.dollars(bill.onCard)) on it so far" }
-        if r.projected { return "nothing on it yet · max \(Format.dollars(max(0, r.maxCents)))" }
-        return "max \(Format.dollars(max(0, r.maxCents)))"
+        if r.projected { return "nothing on it yet · you could pay up to \(Format.dollars(max(0, r.maxCents)))" }
+        return "you could pay up to \(Format.dollars(max(0, r.maxCents)))"
     }
 
     private var bar: some View {

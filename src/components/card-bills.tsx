@@ -79,7 +79,7 @@ export function CardBills({ snapshot, today, accountId }: { snapshot: Snapshot; 
                 <span className="mt-2 flex items-center justify-between gap-2 text-[13px]">
                   <span className={`font-semibold ${fits ? "text-brand" : "text-warn"}`}>{fits ? <>✓ Fits · <Money cents={gap} whole /> to spare</> : <><Money cents={gap} whole /> more than cash covers</>}</span>
                   <span className="flex items-center gap-1 text-faint">
-                    {r.projected && r.onCard > 0 ? <><Money cents={r.onCard} whole /> on it so far</> : r.projected ? <>nothing on it yet · max <Money cents={Math.max(0, r.maxCents)} whole /></> : <>max <Money cents={Math.max(0, r.maxCents)} whole /></>}
+                    {r.projected && r.onCard > 0 ? <><Money cents={r.onCard} whole /> on it so far</> : r.projected ? <>nothing on it yet · you could pay up to <Money cents={Math.max(0, r.maxCents)} whole /></> : <>you could pay up to <Money cents={Math.max(0, r.maxCents)} whole /></>}
                     <ChevronDown size={13} className={`transition ${on ? "rotate-180" : ""}`} aria-hidden />
                   </span>
                 </span>

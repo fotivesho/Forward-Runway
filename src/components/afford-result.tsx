@@ -338,7 +338,7 @@ export function explain(check: AffordCheck, reservedCents = 0): { title: string;
     ? `Drops you to ${dollars(after)}, under your ${dollars(floor)} minimum.`
     : card
       ? `${card.name.split(" ")[0]} bill would be ${dollars(card.withCents - card.capCents)} more than you can pay.`
-      : `${dollars(r.shortfall)} more than the ${dollars(r.before)} you have for ${period}.`;
+      : `You have ${dollars(r.before)} for ${period}; this is ${dollars(r.shortfall)} more.`;
   if (check.verdict === "yes_with_plan") return { title: doableTitle(check.action), why: gap };
   return { title: "Not yet", why: `${gap} Savings can't cover it yet.` };
 }

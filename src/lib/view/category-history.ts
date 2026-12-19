@@ -37,6 +37,8 @@ export function avgSince(periods: SpendingReport, c: string): number {
   return Math.round(list.reduce((t, m) => t + (m.categories[c] ?? 0), 0) / list.length);
 }
 
+const usd = (c: number) => `$${Math.round(Math.abs(c) / 100).toLocaleString("en-US")}`;
+
 /** This period against the average. `frac`: how far into the period (under 1 while it's still going). */
 export function vsAverage(now: number, avg: number, frac = 1): CategoryHistory["vs"] {
   if (avg <= 0) return now > 0 ? { text: "new", tone: "muted" } : null;
@@ -45,12 +47,13 @@ export function vsAverage(now: number, avg: number, frac = 1): CategoryHistory["
     if (frac < 0.2) return null;
     const p = Math.round((now / (avg * frac) - 1) * 100);
     if (Math.abs(p) < 10) return { text: "on pace", tone: "muted" };
-    return { text: `${p > 0 ? "+" : "−"}${Math.min(Math.abs(p), 999)}% vs pace`, tone: p > 0 ? "warn" : "brand" };
+    const d = Math.round(now - avg * frac);
+    return { text: `${d > 0 ? "+" : "−"}${usd(d)} vs pace`, tone: p > 0 ? "warn" : "brand" };
   }
   const pct = Math.round((now / avg - 1) * 100);
   if (Math.abs(pct) < 5) return { text: "≈ avg", tone: "muted" };
-  const shown = Math.abs(pct) >= 300 ? `${(now / avg).toFixed(0)}×` : `${pct > 0 ? "+" : "−"}${Math.abs(pct)}%`;
-  return { text: shown, tone: pct > 0 ? "warn" : "brand" };
+  // Dollars, not percent: what it means for your month.
+  return { text: `${now > avg ? "+" : "−"}${usd(now - avg)} vs avg`, tone: pct > 0 ? "warn" : "brand" };
 }
 
 export function categoryHistory(data: SpendingReport, cat: string, frac = 1, by: "month" | "period" = "month"): CategoryHistory {

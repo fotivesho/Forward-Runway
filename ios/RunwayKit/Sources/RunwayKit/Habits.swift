@@ -133,7 +133,7 @@ extension Patterns {
             if m.payday >= 1.3 {
                 let pd = ForecastEngine.jsRound(Double(m.perDayCents) * m.payday * Double(paydayWindow) / norm(m))
                 let usual = ForecastEngine.jsRound(Double(m.perDayCents) * Double(paydayWindow) / norm(m))
-                out.append((HabitInsight(id: "payday", title: "Payday splurge", stat: times(m.payday),
+                out.append((HabitInsight(id: "payday", title: "Payday splurge", stat: "+\(JS.usd(Double(pd - usual)))",
                     detail: "In the 3 days after you get paid, you usually spend about \(usd(Double(pd))), compared with \(usd(Double(usual))) over 3 normal days. It's very common. Planning one payday treat ahead of time keeps the rest of the pay period comfortable.",
                     tone: "warn"), m.payday * 2))
             }

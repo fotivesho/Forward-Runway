@@ -152,7 +152,7 @@ export function AccountsView({
       tag: g.protected !== false ? "Protected" : undefined,
       sub: (() => {
         // Its pace: the next move into it, and whether the moves get there by the target date.
-        const pace = reach == null ? null : reach >= g.targetCents ? <span className="text-brand">on track</span> : <span className="text-warn"><Money cents={g.targetCents - reach} whole /> short</span>;
+        const pace = reach == null ? null : reach >= g.targetCents ? <span className="text-brand">on track</span> : <span className="text-warn"><Money cents={g.targetCents - reach} whole /> short{g.targetDate ? ` by ${formatShort(g.targetDate)}` : ""}</span>;
         return (
           <>
             {Math.round(pct)}% of <Money cents={g.targetCents} whole />

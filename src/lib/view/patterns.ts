@@ -276,7 +276,7 @@ export function insights(s: Snapshot, today: ISODate, m: SpendModel | null = spe
       const pd = Math.round((m.perDayCents * m.payday * PAYDAY_WINDOW) / norm(m));
       const usual = Math.round((m.perDayCents * PAYDAY_WINDOW) / norm(m));
       out.push({
-        id: "payday", icon: "💸", stat: times(m.payday), tone: "warn", score: m.payday * 2,
+        id: "payday", icon: "💸", stat: `+${usd(pd - usual)}`, tone: "warn", score: m.payday * 2,
         title: "Payday splurge",
         detail: `In the 3 days after you get paid, you usually spend about ${usd(pd)}, compared with ${usd(usual)} over 3 normal days. It's very common. Planning one payday treat ahead of time keeps the rest of the pay period comfortable.`,
       });

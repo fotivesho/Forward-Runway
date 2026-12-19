@@ -3913,7 +3913,7 @@
      "avgCents": 11400,
      "nowCents": 0,
      "vs": {
-      "text": "−100% vs pace",
+      "text": "−$46 vs pace",
       "tone": "brand"
      },
      "trend": -21,
@@ -3967,7 +3967,7 @@
      "avgCents": 4545,
      "nowCents": 0,
      "vs": {
-      "text": "−100% vs pace",
+      "text": "−$18 vs pace",
       "tone": "brand"
      },
      "trend": 1,
@@ -4021,7 +4021,7 @@
      "avgCents": 32000,
      "nowCents": 0,
      "vs": {
-      "text": "−100% vs pace",
+      "text": "−$128 vs pace",
       "tone": "brand"
      },
      "trend": 0,
@@ -4075,7 +4075,7 @@
      "avgCents": 73724,
      "nowCents": 10370,
      "vs": {
-      "text": "−65% vs pace",
+      "text": "−$191 vs pace",
       "tone": "brand"
      },
      "trend": 9,
@@ -4111,7 +4111,7 @@
      "avgCents": 3850,
      "nowCents": 0,
      "vs": {
-      "text": "−100% vs pace",
+      "text": "−$15 vs pace",
       "tone": "brand"
      },
      "trend": null,
@@ -4219,7 +4219,7 @@
      "avgCents": 48475,
      "nowCents": 0,
      "vs": {
-      "text": "−100% vs pace",
+      "text": "−$194 vs pace",
       "tone": "brand"
      },
      "trend": -41,
@@ -4309,7 +4309,7 @@
      "avgCents": 4500,
      "nowCents": 0,
      "vs": {
-      "text": "−100% vs pace",
+      "text": "−$18 vs pace",
       "tone": "brand"
      },
      "trend": null,
@@ -4363,7 +4363,7 @@
      "avgCents": 42235,
      "nowCents": 0,
      "vs": {
-      "text": "−100% vs pace",
+      "text": "−$169 vs pace",
       "tone": "brand"
      },
      "trend": 61,
@@ -4417,7 +4417,7 @@
      "avgCents": 2939,
      "nowCents": 0,
      "vs": {
-      "text": "−100% vs pace",
+      "text": "−$12 vs pace",
       "tone": "brand"
      },
      "trend": 2,
@@ -4471,7 +4471,7 @@
      "avgCents": 9875,
      "nowCents": 0,
      "vs": {
-      "text": "−100% vs pace",
+      "text": "−$40 vs pace",
       "tone": "brand"
      },
      "trend": 12,
@@ -4525,7 +4525,7 @@
      "avgCents": 20500,
      "nowCents": 0,
      "vs": {
-      "text": "−100% vs pace",
+      "text": "−$82 vs pace",
       "tone": "brand"
      },
      "trend": 0,
@@ -8470,7 +8470,7 @@
      "avgCents": 11400,
      "nowCents": 0,
      "vs": {
-      "text": "−100% vs pace",
+      "text": "−$46 vs pace",
       "tone": "brand"
      },
      "trend": -21,
@@ -8632,7 +8632,7 @@
      "avgCents": 73761,
      "nowCents": 57385,
      "vs": {
-      "text": "+94% vs pace",
+      "text": "+$279 vs pace",
       "tone": "warn"
      },
      "trend": -5,
@@ -8776,7 +8776,7 @@
      "avgCents": 50045,
      "nowCents": 6325,
      "vs": {
-      "text": "−68% vs pace",
+      "text": "−$137 vs pace",
       "tone": "brand"
      },
      "trend": -14,
@@ -8866,7 +8866,7 @@
      "avgCents": 4500,
      "nowCents": 0,
      "vs": {
-      "text": "−100% vs pace",
+      "text": "−$18 vs pace",
       "tone": "brand"
      },
      "trend": null,
@@ -8920,7 +8920,7 @@
      "avgCents": 40240,
      "nowCents": 36225,
      "vs": {
-      "text": "−10%",
+      "text": "−$40 vs avg",
       "tone": "brand"
      },
      "trend": 10,
@@ -9028,7 +9028,7 @@
      "avgCents": 10765,
      "nowCents": 2375,
      "vs": {
-      "text": "−45% vs pace",
+      "text": "−$19 vs pace",
       "tone": "brand"
      },
      "trend": 4,
@@ -13015,7 +13015,7 @@
      "avgCents": 11400,
      "nowCents": 0,
      "vs": {
-      "text": "−100% vs pace",
+      "text": "−$46 vs pace",
       "tone": "brand"
      },
      "trend": -21,
@@ -13069,7 +13069,7 @@
      "avgCents": 4305,
      "nowCents": 5050,
      "vs": {
-      "text": "+17%",
+      "text": "+$7 vs avg",
       "tone": "warn"
      },
      "trend": -28,
@@ -13177,7 +13177,7 @@
      "avgCents": 73246,
      "nowCents": 66960,
      "vs": {
-      "text": "−9%",
+      "text": "−$63 vs avg",
       "tone": "brand"
      },
      "trend": 2,
@@ -13321,7 +13321,7 @@
      "avgCents": 51355,
      "nowCents": 6325,
      "vs": {
-      "text": "−69% vs pace",
+      "text": "−$142 vs pace",
       "tone": "brand"
      },
      "trend": -2,
@@ -13465,7 +13465,7 @@
      "avgCents": 39585,
      "nowCents": 48525,
      "vs": {
-      "text": "+23%",
+      "text": "+$89 vs avg",
       "tone": "warn"
      },
      "trend": -11,
@@ -13573,7 +13573,7 @@
      "avgCents": 10720,
      "nowCents": 5600,
      "vs": {
-      "text": "+31% vs pace",
+      "text": "+$13 vs pace",
       "tone": "warn"
      },
      "trend": -7,

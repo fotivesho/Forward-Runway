@@ -65,12 +65,13 @@ public struct CategoryHistory: Codable, Sendable, Hashable {
             if frac < 0.2 { return nil }
             let p = ForecastEngine.jsRound((n / (a * frac) - 1) * 100)
             if abs(p) < 10 { return Versus(text: "on pace", tone: .muted) }
-            return Versus(text: "\(p > 0 ? "+" : "−")\(min(abs(p), 999))% vs pace", tone: p > 0 ? .warn : .brand)
+            let d = ForecastEngine.jsRound(n - a * frac)
+            return Versus(text: "\(d > 0 ? "+" : "−")\(JS.usd(Double(abs(d)))) vs pace", tone: p > 0 ? .warn : .brand)
         }
         let pct = ForecastEngine.jsRound((n / a - 1) * 100)
         if abs(pct) < 5 { return Versus(text: "≈ avg", tone: .muted) }
-        let shown = abs(pct) >= 300 ? "\(Int((n / a).rounded()))×" : "\(pct > 0 ? "+" : "−")\(abs(pct))%"
-        return Versus(text: shown, tone: pct > 0 ? .warn : .brand)
+        // Dollars, not percent: what it means for your month.
+        return Versus(text: "\(now > avg ? "+" : "−")\(JS.usd(Double(abs(now - avg)))) vs avg", tone: pct > 0 ? .warn : .brand)
     }
 
     public static func of(_ data: [SpendingMonth], category cat: String, frac: Double = 1) -> CategoryHistory {
