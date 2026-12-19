@@ -811,7 +811,7 @@ private struct MonthPulseCard: View {
                 }
             }
             .font(.system(size: 30, design: .serif))
-            Text("You’ve spent **\(Format.dollars(m.spentCents))** on everyday things. By today you’ve usually spent \(Format.dollars(m.spentCents + gap)).")
+            Text("You’ve spent **\(Format.dollars(m.spentCents))** on everyday things. By this day you’ve usually spent \(Format.dollars(m.spentCents + gap)).")
                 .font(.subheadline).foregroundStyle(Hero.mid).fixedSize(horizontal: false, vertical: true)
             if !m.moved.isEmpty {
                 VStack(alignment: .leading, spacing: 0) {

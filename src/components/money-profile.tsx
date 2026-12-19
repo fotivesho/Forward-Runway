@@ -41,7 +41,7 @@ export function MonthPulse({ m }: { m: ActivityMonth }) {
         {even ? "Right on your usual pace" : <><span style={{ color: gap > 0 ? HERO.mint : HERO.over }}>{usd(gap)} {gap > 0 ? "less" : "more"}</span> than usual</>}
       </h2>
       <p className="mt-2 text-[14px] leading-snug" style={{ color: HERO.mid }}>
-        You&rsquo;ve spent <b className="font-semibold" style={{ color: HERO.cream }}>{usd(m.spentCents)}</b> on everyday things. By today youBy this day you usually have spent {usd(usualNow)}.rsquo;ve usually spent {usd(usualNow)}.
+        You&rsquo;ve spent <b className="font-semibold" style={{ color: HERO.cream }}>{usd(m.spentCents)}</b> on everyday things. By this day you&rsquo;ve usually spent {usd(usualNow)}.
       </p>
       {m.moved.length > 0 && (
         <div className="mt-4 rounded-2xl border p-3" style={{ borderColor: HERO.line }}>
