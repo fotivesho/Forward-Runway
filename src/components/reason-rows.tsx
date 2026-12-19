@@ -14,7 +14,7 @@ function parse(r: string): Row[] {
   let m = r.match(/^Usually: (.+)$/);
   if (m) return m[1]!.split(" · ").flatMap((x) => {
     const k = x.match(/^(.+?) \$([\d,]+)$/);
-    return k ? [{ cat: k[1]!, name: k[1]!, note: "usually", cents: Number(k[2]!.replace(/,/g, "")) * 100 }] : [];
+    return k ? [{ cat: k[1]!, name: k[1]!, note: "usual for this day", cents: Number(k[2]!.replace(/,/g, "")) * 100 }] : [];
   });
   m = r.match(/^(.+?) \$([\d,]+) · usual for (\w+?)s$/);
   if (m) return [{ cat: m[1]!, name: m[1]!, note: `usual ${m[3]}`, cents: Number(m[2]!.replace(/,/g, "")) * 100 }];
@@ -75,7 +75,7 @@ export function ReasonRows({ reasons, className = "", compact = false, date }: {
                   <span className="block text-ink">{x.name}</span>
                   {moved[x.cat] && moved[x.cat] !== "gone"
                     ? <span className="block text-xs text-brand">{moved[x.cat]}</span>
-                    : x.note && (!compact || x.name === "Small needs") && <span className="block text-xs text-faint">{x.note}</span>}
+                    : x.note && (!compact || x.name === "Small needs" || x.note === "usual for this day") && <span className="block text-xs text-faint">{x.note}</span>}
                 </span>
               </span>
               <span className="relative flex shrink-0 items-center gap-2">

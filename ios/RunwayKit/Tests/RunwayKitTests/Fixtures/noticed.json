@@ -7853,7 +7853,7 @@
     "tone": "warn",
     "category": "Shopping",
     "title": "Shopping keeps creeping up",
-    "stat": "+$335/mo",
+    "stat": "+$335 since Sep",
     "detail": "It's climbed three months running, from about $246 in September to $581 last month.",
     "impactCents": 33475,
     "bars": [
@@ -7998,7 +7998,7 @@
     "tone": "warn",
     "category": "Dining",
     "title": "Dining keeps creeping up",
-    "stat": "+$151/mo",
+    "stat": "+$151 since Sep",
     "detail": "It's climbed three months running, from about $697 in September to $848 last month.",
     "impactCents": 15095,
     "bars": [
@@ -24052,7 +24052,7 @@
     "tone": "warn",
     "category": "Shopping",
     "title": "Shopping keeps creeping up",
-    "stat": "+$399/mo",
+    "stat": "+$399 since Jan",
     "detail": "It's climbed three months running, from about $246 in January to $645 last month.",
     "impactCents": 39925,
     "bars": [
@@ -28100,7 +28100,7 @@
     "tone": "warn",
     "category": "Shopping",
     "title": "Shopping keeps creeping up",
-    "stat": "+$214/mo",
+    "stat": "+$214 since Apr",
     "detail": "It's climbed three months running, from about $386 in April to $600 last month.",
     "impactCents": 21400,
     "bars": [
@@ -28180,7 +28180,7 @@
     "tone": "warn",
     "category": "Dining",
     "title": "Dining keeps creeping up",
-    "stat": "+$170/mo",
+    "stat": "+$170 since Apr",
     "detail": "It's climbed three months running, from about $659 in April to $829 last month.",
     "impactCents": 17035,
     "bars": [
@@ -32164,7 +32164,7 @@
     "tone": "warn",
     "category": "Shopping",
     "title": "Shopping keeps creeping up",
-    "stat": "+$302/mo",
+    "stat": "+$302 since Nov",
     "detail": "It's climbed three months running, from about $205 in November to $507 last month.",
     "impactCents": 30175,
     "bars": [

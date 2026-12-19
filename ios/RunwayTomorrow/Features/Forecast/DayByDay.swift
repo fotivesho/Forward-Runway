@@ -344,7 +344,7 @@ struct ReasonRows: View {
         if let m = RowRX.match("^Usually: (.+)$", r) {
             return m[1]!.components(separatedBy: " · ").compactMap { x in
                 guard let k = RowRX.match("^(.+?) \\$([\\d,]+)$", x) else { return nil }
-                return Row(cat: k[1]!, name: k[1]!, note: "usually", cents: dollars(k[2]!))
+                return Row(cat: k[1]!, name: k[1]!, note: "usual for this day", cents: dollars(k[2]!))
             }
         }
         if let m = RowRX.match("^(.+?) \\$([\\d,]+) · usual for (\\w+?)s$", r) { return [Row(cat: m[1]!, name: m[1]!, note: "usual \(m[3]!)", cents: dollars(m[2]!))] }
@@ -384,7 +384,7 @@ struct ReasonRows: View {
                     Glyph(style: CategoryStyle.of(x.cat) ?? CategoryStyle.of(kind: .expense, category: x.cat), size: 26)
                     VStack(alignment: .leading, spacing: 1) {
                         Text(x.name).font(.subheadline).foregroundStyle(.primary)
-                        if let note = x.note, !compact || x.name == "Small needs" {
+                        if let note = x.note, !compact || x.name == "Small needs" || note == "usual for this day" {
                             Text(note).font(.caption).foregroundStyle(.secondary).lineLimit(2)
                         }
                     }

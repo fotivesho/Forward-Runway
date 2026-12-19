@@ -177,7 +177,7 @@ public struct Noticed: Codable, Sendable, Hashable, Identifiable {
             if !told.contains("hot-\(c)") && first <= 3 && a >= 5_000 && Double(b) >= Double(a) * 0.9 && last >= b && Double(last) >= Double(a) * 1.2
                 && last - a >= 3_000 && n[3..<6].allSatisfy({ $0 >= 2 }) {
                 out.append(Noticed(id: "creep-\(c)-\(starts[5].iso)", kind: "creep", icon: c, tone: "warn", title: "\(c) keeps creeping up",
-                    stat: "+\(usd(Double(last - a)))/mo",
+                    stat: "+\(usd(Double(last - a))) since \(monthName(3).prefix(3))",
                     detail: "It's climbed three months running, from about \(usd(Double(a))) in \(monthName(3)) to \(usd(Double(last))) last month.",
                     impactCents: Double(last - a), category: c, bars: barsFor(arr), avgCents: r(JS.median(full)), cap: capAt(c, JS.median(full))))
             }
