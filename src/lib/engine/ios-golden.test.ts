@@ -851,6 +851,8 @@ describe("iOS golden fixtures", () => {
         ev("x8", addDays(today, -13), "Dinner at Bistro Lune", { estimateCents: 6_000, estimateConfirmed: true, category: "Dining" }),
         // Two charges you said weren't it: the third one matches.
         ev("x9", addDays(today, -3), "Dinner at Casa Verde", { estimateCents: 8_000, estimateConfirmed: true, category: "Dining" }),
+        // Paired by hand: a charge the matcher would never pick (other name, days earlier, a different amount).
+        ev("x10", addDays(today, -5), "Birthday gift for Mom", { estimateCents: 5_000, estimateConfirmed: true, category: "Gifts" }),
       ],
       transactions: [
         ...snap.transactions,
@@ -859,12 +861,14 @@ describe("iOS golden fixtures", () => {
         { id: "cv1", date: addDays(today, -3), amountCents: 8_200, direction: "out", accountId: snap.accounts[0]!.id, description: "CASA VERDE", category: "Dining", status: "posted" },
         { id: "cv2", date: addDays(today, -3), amountCents: 7_000, direction: "out", accountId: snap.accounts[0]!.id, description: "Casa Verde NYC", category: "Dining", status: "posted" },
         { id: "cv3", date: addDays(today, -2), amountCents: 9_100, direction: "out", accountId: snap.accounts[0]!.id, description: "Corner Bar", category: "Dining", status: "posted" },
+        { id: "gm1", date: addDays(today, -9), amountCents: 3_100, direction: "out", accountId: snap.accounts[0]!.id, description: "AMAZON MKTPLACE", category: "Shopping", status: "posted" },
       ] as Snapshot["transactions"],
       corrections: [
         ...snap.corrections,
         { id: "c-pref", kind: "preference", matchKey: "plan_category:pottery class", value: { category: "Hobbies" }, updatedAt: `${today}T00:00:00.000Z` },
         { id: "c-check", kind: "preference", matchKey: "plan_check:e21", value: { ok: false }, updatedAt: `${today}T00:00:00.000Z` },
         { id: "c-not", kind: "preference", matchKey: "plan_check:x9", value: { ok: false, txnId: "cv2", not: ["cv1", "cv2"] }, updatedAt: `${today}T00:00:00.000Z` },
+        { id: "c-pin", kind: "preference", matchKey: "plan_check:x10", value: { ok: true, txnId: "gm1" }, updatedAt: `${today}T00:00:00.000Z` },
       ],
     };
     sync("plan-estimates.json", {

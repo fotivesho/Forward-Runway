@@ -1,5 +1,5 @@
 import { PlanResults } from "@/components/plan-results";
-import { accuracy, planResults } from "@/lib/view/actuals";
+import { accuracy, pairOptions, planResults } from "@/lib/view/actuals";
 import { typicalDays } from "@/lib/view/patterns";
 import { EventCard } from "@/components/advisor";
 import { AddPlanButton, PlanProvider, SyncButton } from "@/components/calendar-forms";
@@ -71,7 +71,8 @@ export function CalendarView({ snapshot, today, nowIso, demo = false }: ViewProp
           {aiState(snapshot, demo).on && <PlanMatchReview />}
           {(() => {
             const r = planResults(snapshot, today);
-            return <PlanResults results={r} acc={accuracy(r)} />;
+            const options = Object.fromEntries(r.map((x) => [x.eventId, pairOptions(snapshot, x.date, x.plannedCents)]));
+            return <PlanResults results={r} acc={accuracy(r)} options={options} />;
           })()}
           <CalendarsLine snapshot={snapshot} base={demo ? "/demo" : "/app"} />
         </div>

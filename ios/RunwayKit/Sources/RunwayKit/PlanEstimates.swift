@@ -674,6 +674,9 @@ public enum PlanResults {
         // Your answers to "How did it go?": a confirmed match, or a charge that wasn't it.
         var checks: [String: CorrectionRow.Value] = [:]
         for c in corrections where c.kind == "preference" && c.matchKey.hasPrefix("plan_check:") { checks[String(c.matchKey.dropFirst(11))] = c.value }
+        // Charges you paired by hand: each belongs to its plan, whatever its name, date or amount, and no other plan takes it.
+        var pinned: [String: String] = [:]
+        for (eventId, c) in checks where c.ok == true { if let id = c.txnId { pinned[id] = eventId } }
         for e in past {
             let planned = e.capCents ?? e.estimateCents
             let check = checks[e.id]
@@ -682,7 +685,10 @@ public enum PlanResults {
             let category = e.category ?? SmartEstimate.readTitle(e.title).category
             let words = SmartEstimate.norm("\(e.title) \(e.location ?? "")").split(separator: " ").map(String.init).filter { $0.count > 3 && !stop.contains($0) }
             var best: (id: String, score: Double, cents: Cents, description: String, date: Day)?
-            for t in input.transactions {
+            let own = check?.ok == true ? check?.txnId.flatMap { id in input.transactions.first { $0.id == id && $0.direction == .outflow } } : nil
+            if let own { best = (own.id, .infinity, own.amountCents, own.description, own.date) }
+            for t in own == nil ? input.transactions : [] {
+                if let p = pinned[t.id], p != e.id { continue }
                 if check?.ok == false && check?.txnId == t.id { continue }
                 if check?.not?.contains(t.id) == true { continue }
                 if check?.ok == true, let id = check?.txnId, id != t.id { continue }

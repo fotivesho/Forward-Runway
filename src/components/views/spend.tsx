@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { planResults, plansForPairing } from "@/lib/view/actuals";
 import { planCategory } from "@/lib/view/estimate";
 import type { Transfer } from "@/lib/engine/types";
 import { PlanProvider } from "@/components/calendar-forms";
@@ -341,7 +342,7 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
           {ai && <TidyNames count={namesToTidy(snapshot, namesTried(snapshot), 60).length} />}
           {ai && <CategoryFixReview smart initial={fixes} />}
           {ai && <MerchantMatchLoader />}
-          <TransactionList action={hasAccounts ? <AddButton soft what="transaction" accounts={accounts} today={today} /> : undefined} txns={txns} accounts={accounts} today={today} monthStart={monthStart} report={report} catItems={catItems} categories={yourCategories} rules={snapshot.rules} />
+          <TransactionList plans={plansForPairing(planResults(snapshot, today))} action={hasAccounts ? <AddButton soft what="transaction" accounts={accounts} today={today} /> : undefined} txns={txns} accounts={accounts} today={today} monthStart={monthStart} report={report} catItems={catItems} categories={yourCategories} rules={snapshot.rules} />
           <ListGroup label="Transfers & card payments">
             {transfers.length === 0 && <p className="px-4 py-3 text-sm text-muted">None added by hand. Repeating moves, like savings transfers and card payments, are under <Link href={`${base}/spend/bills`} className="font-semibold text-brand">Bills</Link>.</p>}
             {transfers.slice(0, 5).map((t) => <TransferRow key={t.id} t={t} name={accountName} />)}

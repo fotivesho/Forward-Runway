@@ -1,14 +1,16 @@
 import { formatShort } from "@/lib/dates";
-import type { Accuracy, PlanResult } from "@/lib/view/actuals";
+import type { Accuracy, PairOption, PlanResult } from "@/lib/view/actuals";
 import { Glyph } from "./icon";
 import { Info } from "./info";
 import { Money } from "./privacy";
 import { PlanResultMenu } from "./plan-result-menu";
 
 /** Finished plans: planned vs what they really cost, and how close the estimates get. */
-export function PlanResults({ results, acc, limit = 5, accLimit = 3 }: { results: PlanResult[]; acc: Accuracy[]; limit?: number; accLimit?: number }) {
+export function PlanResults({ results, acc, limit = 5, accLimit = 3, options = {} }: { results: PlanResult[]; acc: Accuracy[]; limit?: number; accLimit?: number; options?: Record<string, PairOption[]> }) {
   const matched = results.filter((r) => r.actual);
-  if (!matched.length) return null;
+  // Finished plans with no charge found: pair one by hand.
+  const waiting = results.filter((r) => !r.actual).slice(0, 3);
+  if (!matched.length && !waiting.length) return null;
   // The total is the rows you see, each rounded as shown, so it always adds up on screen.
   // A row that reads "on plan ✓" counts as $0, as it shows.
   const net = matched.slice(0, limit).reduce((a, r) => (Math.abs(r.diffCents!) < Math.max(200, r.plannedCents * 0.03) ? a : a + Math.round(r.diffCents! / 100) * 100), 0);
@@ -42,11 +44,28 @@ export function PlanResults({ results, acc, limit = 5, accLimit = 3 }: { results
                   {close ? "on plan ✓" : d > 0 ? <>+<Money cents={d} whole /> over</> : <><Money cents={-d} whole /> under ✓</>}
                 </span>
               </span>
-              <PlanResultMenu eventId={r.eventId} txnId={r.actual!.txnId} title={r.title} confirmed={!!r.confirmed} />
+              <PlanResultMenu eventId={r.eventId} txnId={r.actual!.txnId} title={r.title} confirmed={!!r.confirmed} options={options[r.eventId]} />
             </li>
           );
         })}
       </ul>
+      {waiting.length > 0 && (
+        <div className="mt-2 border-t border-line/60 pt-2">
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-faint">Waiting for a charge</p>
+          <ul className="mt-1 divide-y divide-line/60">
+            {waiting.map((r) => (
+              <li key={r.eventId} className="flex items-center gap-3 py-2">
+                <Glyph name={r.category} size="sm" />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-semibold leading-snug text-ink">{r.title}</span>
+                  <span className="block text-[11px] text-faint">{formatShort(r.date)} · planned <Money cents={r.plannedCents} whole /></span>
+                </span>
+                <PlanResultMenu eventId={r.eventId} txnId={null} title={r.title} confirmed={false} options={options[r.eventId]} label="Pair ›" />
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {acc.length > 0 && (
         <details className="mt-3 rounded-2xl bg-surface-2/60 p-3">
           <summary className="cursor-pointer text-xs font-bold text-ink">How close your estimates run ›</summary>

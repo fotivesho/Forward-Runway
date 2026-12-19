@@ -18,6 +18,7 @@ import { Dropdown, accountGlyph } from "./dropdown";
 import { CategoryReport } from "./reports-view";
 import type { CategoryItem, SpendingReport } from "@/lib/view/budget";
 import { Money } from "./privacy";
+import { PlansCtx, TxnPlan, type TxnPlanItem } from "./txn-plan";
 import { Badge, Disclosure, EmptyState } from "./ui";
 import { HistoryChart } from "./history-chart";
 import { Info } from "./info";
@@ -44,6 +45,7 @@ export function TransactionList({
   catItems = {},
   categories = [],
   rules = [],
+  plans = [],
   action,
 }: {
   /** Beside the search: "+ Add". */
@@ -60,6 +62,8 @@ export function TransactionList({
   categories?: string[];
   /** Repeating items, to tell when a transaction already is one. */
   rules?: RecurringRule[];
+  /** Finished plans and their charges, so a charge can be paired with its plan (or unpaired). */
+  plans?: TxnPlanItem[];
 }) {
   const [repeat, setRepeat] = useState(false);
   const home = usePathname()?.startsWith("/demo") ? "/demo" : "/app";
@@ -372,9 +376,11 @@ export function TransactionList({
               />
             </>
           ) : (
+            <PlansCtx.Provider value={plans}>
             <TxnBody txn={current} txns={txns} today={today} categories={categories} rules={rules} accountName={name} onRepeat={() => setRepeat(true)}>
               {!current.externalId && <TransactionForm key={current.id} accounts={accounts} today={today} txn={current} categories={categories} onDone={() => setOpen(null)} />}
             </TxnBody>
+            </PlansCtx.Provider>
           )}
         </Modal>
         </CatProvider>
@@ -393,6 +399,7 @@ function TxnBody({ txn, txns, today, categories, rules, accountName, onRepeat, c
       <CatAsk txn={txn} />
       {pickOpen && <CategoryMenu hidePill open onOpenChange={setPickOpen} value={cat ?? txn.category ?? null} direction={txn.direction} yours={categories} onPick={set} />}
       <RepeatsCard txn={txn} txns={txns} rules={rules} h={h} today={today} accountName={accountName} onMore={onRepeat} />
+      <TxnPlan txn={txn} />
       <MatchedNames txn={txn} h={h} />
       {h ? <Insights txn={txn} h={h} today={today} accountName={accountName} /> : <FirstTime txn={txn} txns={txns} today={today} rules={rules} />}
       <TxnNote key={txn.id} txn={txn} />

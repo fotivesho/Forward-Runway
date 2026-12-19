@@ -46,6 +46,9 @@ export function planResults(s: Snapshot, today: ISODate, days = 60): PlanResult[
   // `not`: every charge you said wasn't it, so it keeps looking (the real one may not have posted yet).
   const checks = new Map<string, { ok?: boolean; txnId?: string; not?: string[] }>();
   for (const c of s.corrections) if (c.kind === "preference" && c.matchKey.startsWith("plan_check:")) checks.set(c.matchKey.slice(11), c.value as { ok?: boolean; txnId?: string; not?: string[] });
+  // Charges you paired by hand: each belongs to its plan, whatever its name, date or amount, and no other plan takes it.
+  const pinned = new Map<string, string>();
+  for (const [eventId, c] of checks) if (c.ok === true && c.txnId) pinned.set(c.txnId, eventId);
   for (const e of events) {
     const planned = e.capCents ?? e.estimateCents;
     const check = checks.get(e.id);
@@ -54,7 +57,10 @@ export function planResults(s: Snapshot, today: ISODate, days = 60): PlanResult[
     const category = e.category ?? readTitle(e.title).category;
     const words = norm(`${e.title} ${e.location ?? ""}`).split(" ").filter((w) => w.length > 3 && !STOP.has(w));
     let best: { id: string; score: number; cents: Cents; description: string; date: ISODate } | null = null;
-    for (const t of s.transactions) {
+    const own = check?.ok === true && check.txnId ? s.transactions.find((t) => t.id === check.txnId && t.direction === "out") : undefined;
+    if (own) best = { id: own.id, score: Number.POSITIVE_INFINITY, cents: own.amountCents, description: own.description, date: own.date };
+    for (const t of own ? [] : s.transactions) {
+      if (pinned.has(t.id) && pinned.get(t.id) !== e.id) continue;
       if (check?.ok === false && check.txnId === t.id) continue;
       if (check?.not?.includes(t.id)) continue;
       if (check?.ok === true && check.txnId && check.txnId !== t.id) continue;
@@ -105,4 +111,31 @@ export function biasByCategory(s: Snapshot, today: ISODate): Record<string, numb
   const out: Record<string, number> = {};
   for (const a of accuracy(planResults(s, today))) if (a.plans >= 2 && Math.abs(a.bias - 1) >= 0.03) out[a.category] = Math.min(1.5, Math.max(0.67, a.bias));
   return out;
+}
+
+/** A finished plan and the charge it's paired with (if any), for the transaction pop-up. */
+export interface TxnPlanItem {
+  eventId: string;
+  title: string;
+  date: ISODate;
+  plannedCents: number;
+  txnId: string | null;
+  confirmed: boolean;
+}
+
+/** The plans a charge can be paired with: finished ones from the last 60 days, with their current pair. */
+export function plansForPairing(results: PlanResult[]): TxnPlanItem[] {
+  return results.map((r) => ({ eventId: r.eventId, title: r.title, date: r.date, plannedCents: r.plannedCents, txnId: r.actual?.txnId ?? null, confirmed: !!r.confirmed }));
+}
+
+/** A charge you could pair a plan with. */
+export interface PairOption { id: string; description: string; date: ISODate; cents: Cents }
+
+/** Charges near a plan's date (ten days either side), closest day first, then closest amount. */
+export function pairOptions(s: Snapshot, date: ISODate, plannedCents: number, n = 6): PairOption[] {
+  return s.transactions
+    .filter((t) => t.status === "posted" && t.direction === "out" && !notSpendingTxn(t) && Math.abs(diffDays(date, t.date)) <= 10)
+    .sort((a, b) => Math.abs(diffDays(date, a.date)) - Math.abs(diffDays(date, b.date)) || Math.abs(a.amountCents - plannedCents) - Math.abs(b.amountCents - plannedCents))
+    .slice(0, n)
+    .map((t) => ({ id: t.id, description: t.description, date: t.date, cents: t.amountCents }));
 }
