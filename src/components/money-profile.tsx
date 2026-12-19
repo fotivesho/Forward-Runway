@@ -185,13 +185,13 @@ export function RunwayCard({ runway }: { runway: NonNullable<MoneyProfile["runwa
     <section aria-labelledby="runway-title" className="panel p-4 sm:p-5">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 id="runway-title" className="text-[15px] font-semibold text-ink">Your runway</h2>
+          <h2 id="runway-title" className="text-[15px] font-semibold text-ink">Emergency cushion</h2>
           <p className="mt-0.5 font-display text-[32px] leading-none text-ink">{runway.months} <span className="text-[18px]">months</span></p>
         </div>
         <ShieldCheck size={22} className="mt-1 text-brand" aria-hidden />
       </div>
       <p className="mt-2 text-[13px] leading-snug text-muted">
-        If pay stopped today, your savings (<Money cents={runway.savingsCents} whole />) would cover home, bills and subscriptions (<Money cents={runway.monthlyCents} whole /> a month) this long.
+        If pay stopped today, your savings (<Money cents={runway.savingsCents} whole />) would cover housing, bills and subscriptions (<Money cents={runway.monthlyCents} whole /> a month) this long.
       </p>
       <div className="mt-3">
         <div className="relative h-2.5 rounded-full bg-line/80">

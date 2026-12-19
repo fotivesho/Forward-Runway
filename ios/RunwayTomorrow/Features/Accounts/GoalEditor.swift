@@ -11,6 +11,8 @@ struct GoalEditor: View {
     private var accounts: [AccountRecord]
 
     let goal: GoalRecord?
+    /// Its progress (Accounts' goal line), shown above the form, as on the website.
+    var line: GoalLine? = nil
 
     @State private var name: String
     @State private var kind: GoalKind
@@ -23,8 +25,9 @@ struct GoalEditor: View {
     @State private var confirmingDelete = false
     @State private var openedAccount: AccountRecord?
 
-    init(goal: GoalRecord?) {
+    init(goal: GoalRecord?, line: GoalLine? = nil) {
         self.goal = goal
+        self.line = line
         _name = State(initialValue: goal?.name ?? "")
         _kind = State(initialValue: goal.flatMap { GoalKind(rawValue: $0.kindRaw) } ?? .wedding)
         _accountId = State(initialValue: goal?.accountId ?? "")
@@ -51,11 +54,36 @@ struct GoalEditor: View {
 
     private var held: AccountRecord? { holders.first { $0.id == accountId } }
 
+    /// Saved, what's going in, and what it takes to get there on time (the website's goal detail).
+    private func progress(_ goal: GoalRecord, _ line: GoalLine) -> some View {
+        let left = max(0, goal.targetCents - line.balance)
+        let by = goal.targetISO.flatMap(Day.init(iso:))
+        let months = by.map { max(1, Double(Day.today().days(until: $0)) / 30.4) }
+        let need = months.map { Cents((Double(left) / $0 / 100).rounded(.up)) * 100 }
+        return Section {
+            VStack(alignment: .leading, spacing: 6) {
+                Text("\(Format.dollars(line.balance)) saved of \(Format.dollars(goal.targetCents)) · \(Format.dollars(left)) to go")
+                    .font(.subheadline.weight(.semibold))
+                if let next = line.next {
+                    Text("Next in: \(Format.dollars(next.cents)) on \(Format.shortDate(next.date))")
+                }
+                if let need, let by, left > 0 {
+                    Text("To reach it by \(Format.shortDate(by)): about \(Format.dollars(need)) a month"
+                         + (line.reach.map { " · at your current pace you'd have \(Format.dollars(Cents($0.rounded())))" } ?? ""))
+                }
+            }
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+            .padding(.vertical, 4)
+        }
+    }
+
     private var canSave: Bool { !name.trimmingCharacters(in: .whitespaces).isEmpty && target.cents >= 1 }
 
     var body: some View {
         NavigationStack {
             Form {
+                if let goal, let line { progress(goal, line) }
                 Section {
                     AmountField(caption: "Target", amount: $target, autofocus: goal == nil)
                 }

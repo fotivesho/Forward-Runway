@@ -72,7 +72,7 @@ struct AccountsScreen: View {
                 }
             }
             .sheet(item: $opened) { AccountDetail(account: $0) }
-            .sheet(item: $editingGoal) { GoalEditor(goal: $0) }
+            .sheet(item: $editingGoal) { g in GoalEditor(goal: g, line: model?.goals.first { $0.id == g.id }) }
             .sheet(isPresented: $addingGoal) { GoalEditor(goal: nil) }
             .sheet(isPresented: $adding) { AccountEditor(account: nil) }
             .task(id: engineInput) {

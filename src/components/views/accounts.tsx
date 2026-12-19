@@ -10,7 +10,7 @@ import { AccountGrid, AddInModal, type AccountTile } from "@/components/account-
 import { Info } from "@/components/info";
 import type { ViewProps } from "./types";
 import { BankConnections, type BankConnectionView } from "@/components/bank-connect";
-import { formatShort } from "@/lib/dates";
+import { diffDays, formatShort } from "@/lib/dates";
 import { archiveAccount, deleteAccount, deleteGoal, deleteStatement, markStatementPaid } from "@/app/app/actions";
 import { ReplaceWithBankForm } from "@/components/replace-with-bank";
 import { BankAccountPanel } from "@/components/bank-account-panel";
@@ -161,6 +161,19 @@ export function AccountsView({
       })(),
       detail: (
         <div className="grid gap-3">
+          {/* Progress first: saved, what's going in, and what it takes to get there on time. */}
+          {(() => {
+            const left = Math.max(0, g.targetCents - bal);
+            const months = g.targetDate ? Math.max(1, diffDays(today, g.targetDate) / 30.4) : null;
+            const need = months ? Math.ceil(left / months / 100) * 100 : null;
+            return (
+              <div className="rounded-xl bg-surface-2/60 p-3 text-[13px] text-muted">
+                <p><Money cents={bal} whole className="font-semibold text-ink" /> saved of <Money cents={g.targetCents} whole /> · <Money cents={left} whole /> to go</p>
+                {occ && <p className="mt-1">Next in: <Money cents={occ.cents} whole className="font-semibold text-ink" /> on {formatShort(occ.date)}</p>}
+                {need != null && left > 0 && <p className="mt-1">To reach it by {formatShort(g.targetDate!)}: about <Money cents={need} whole className="font-semibold text-ink" /> a month{reach != null ? <> · at your current pace you&apos;d have <Money cents={Math.round(reach)} whole className="font-semibold text-ink" /></> : null}</p>}
+              </div>
+            );
+          })()}
           {(() => {
             const acct = active.find((x) => x.id === g.accountId);
             return acct ? (acct.bankConnectionId ? <p className="text-xs text-muted">Held in {acct.name}, kept up to date by your bank.</p> : <BalanceForm account={acct} today={today} />) : null;

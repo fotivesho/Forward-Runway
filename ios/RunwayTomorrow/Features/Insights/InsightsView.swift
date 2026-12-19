@@ -1106,7 +1106,7 @@ private struct RunwayCard: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Your runway").font(.title3.weight(.bold)).foregroundStyle(Theme.display)
+                    Text("Emergency cushion").font(.title3.weight(.bold)).foregroundStyle(Theme.display)
                     HStack(alignment: .firstTextBaseline, spacing: 4) {
                         Text(runway.months.formatted(.number.precision(.fractionLength(0...1)))).scaledFont(32, design: .serif)
                         Text("months").scaledFont(18, design: .serif)
@@ -1117,7 +1117,7 @@ private struct RunwayCard: View {
                 Spacer()
                 Image(systemName: "checkmark.shield").font(.title3).foregroundStyle(Theme.brand)
             }
-            Text("If pay stopped today, your savings (\(Format.dollars(runway.savingsCents))) would cover home, bills and subscriptions (\(Format.dollars(runway.monthlyCents)) a month) this long.")
+            Text("If pay stopped today, your savings (\(Format.dollars(runway.savingsCents))) would cover housing, bills and subscriptions (\(Format.dollars(runway.monthlyCents)) a month) this long.")
                 .font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             GeometryReader { geo in
                 ZStack(alignment: .leading) {

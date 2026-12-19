@@ -85,7 +85,7 @@ export function BalanceForm({ account, today }: { account: Account; today: ISODa
   return (
     <ActionForm action={updateBalance} className="grid grid-cols-[1fr_1fr] gap-2 sm:grid-cols-[1fr_1fr_auto] sm:items-end" aria-label={`Update ${account.name} balance`}>
       <input type="hidden" name="accountId" value={account.id} />
-      <MoneyField name="balance" label={isLiability(account) ? "Owed now" : "Balance now"} required />
+      <MoneyField name="balance" label={isLiability(account) ? "Owed now" : "Balance now"} defaultValue={centsToInput(account.balanceCents)} required />
       <Field name="balanceAsOf" type="date" label="As of" defaultValue={today} required />
       <Submit className="col-span-2 sm:col-span-1">Update</Submit>
     </ActionForm>
