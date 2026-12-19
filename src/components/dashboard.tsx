@@ -80,19 +80,23 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
                   {/* How spare cash is worked out, with the real numbers, so a big checking balance and a small spare figure add up. */}
                   {allowance.current.days > 0 && (
                     <span className="mt-2 block rounded-lg bg-surface-2/70 p-2 tabular">
-                      <span className="flex justify-between gap-2"><span>Your money for the {allowance.current.days} {allowance.current.days === 1 ? "day" : "days"} to payday</span><Money cents={plan.poolCents} whole /></span>
-                      {plan.days.reduce((t, d) => t + d.eventCents, 0) > 0 && <span className="flex justify-between gap-2"><span>Plans</span><span>−<Money cents={plan.days.reduce((t, d) => t + d.eventCents, 0)} whole /></span></span>}
-                      <span className="flex justify-between gap-2 font-semibold text-ink"><span>Spare cash</span><Money cents={Math.max(0, plan.poolCents - plan.days.reduce((t, d) => t + d.eventCents, 0))} whole /></span>
-                      {/* The two rules side by side, so the number on screen is visibly the lower one. */}
-                      {st.budgetCents != null && (
-                        <span className="mt-1.5 block border-t border-line/60 pt-1.5">
-                          <span className="flex justify-between gap-2"><span>Cash allows today</span><Money cents={st.cashCents} whole /></span>
-                          <span className="block text-[11px] text-faint">Your spare cash shared over the days to payday, with more on days you usually spend more.</span>
+                      {/* Three numbers at most: the two rules, and the lower one you see. The rest is one tap deeper. */}
+                      {st.budgetCents != null ? (
+                        <>
+                          <span className="flex justify-between gap-2"><span>Your cash allows today</span><Money cents={st.cashCents} whole /></span>
                           <span className="flex justify-between gap-2"><span>Your budgets allow today</span><Money cents={st.budgetCents} whole /></span>
                           <span className="flex justify-between gap-2 font-semibold text-ink"><span>Today&apos;s limit (the lower)</span><Money cents={st.cents} whole /></span>
-                        </span>
+                        </>
+                      ) : (
+                        <span className="flex justify-between gap-2 font-semibold text-ink"><span>Spare cash until payday</span><Money cents={Math.max(0, plan.poolCents - plan.days.reduce((t, d) => t + d.eventCents, 0))} whole /></span>
                       )}
-                      <span className="mt-1 block text-[11px] text-faint">Most of what&apos;s in checking now is for bills before later paydays, so spare cash is smaller than your balance.</span>
+                      <details className="mt-1.5 border-t border-line/60 pt-1.5">
+                        <summary className="cursor-pointer text-[12px] font-semibold text-brand">How your cash is worked out</summary>
+                        <span className="mt-1 flex justify-between gap-2"><span>Your money for the {allowance.current.days} {allowance.current.days === 1 ? "day" : "days"} to payday</span><Money cents={plan.poolCents} whole /></span>
+                        {plan.days.reduce((t, d) => t + d.eventCents, 0) > 0 && <span className="flex justify-between gap-2"><span>Plans</span><span>−<Money cents={plan.days.reduce((t, d) => t + d.eventCents, 0)} whole /></span></span>}
+                        <span className="flex justify-between gap-2 font-semibold text-ink"><span>Spare cash</span><Money cents={Math.max(0, plan.poolCents - plan.days.reduce((t, d) => t + d.eventCents, 0))} whole /></span>
+                        <span className="mt-1 block text-[11px] text-faint">Spare cash is shared over the days to payday, with more on days you usually spend more. Most of what&apos;s in checking now is for bills before later paydays, so it&apos;s smaller than your balance.</span>
+                      </details>
                     </span>
                   )}
                   <span className="mt-1.5 block">If you have budgets, it also keeps you on them: what&apos;s left in this month&apos;s budgets is spread over the days left, and you see the lower of the two. Cash always comes first.</span>

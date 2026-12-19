@@ -7,7 +7,7 @@ import { addDays, dayOfWeek, diffDays, formatShort, formatWeekday, isISODate, ty
 import { parseDollars } from "@/lib/money";
 import { checkAffordability, compareScenario, everydayCash, previewOption, nextOccurrence, ruleOccurrences, type Adjustment } from "@/lib/engine";
 import { LOOK, NoteLine, PlanImpact, explain, impactNote } from "./afford-result";
-import { fitsOutright, shownVerdict } from "@/lib/view/afford-text";
+import { dollars, fitsOutright, shownVerdict } from "@/lib/view/afford-text";
 import { Info } from "./info";
 import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
 import { ForecastChart } from "./forecast-chart";
@@ -336,7 +336,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
                         className={`btn ${fix ? "btn-secondary" : "btn-primary"} w-full`}
                         disabled={!!added}
                         onClick={async () => {
-                          const title = what.trim() || "Purchase";
+                          const title = what.trim() || ownCat || `${dollars(cents ?? 0)} purchase`;
                           if (demo) return setAdded(`Demo: "${title}" would be added to your plans on ${formatShort(date)}.`);
                           const f = new FormData();
                           f.set("title", title);

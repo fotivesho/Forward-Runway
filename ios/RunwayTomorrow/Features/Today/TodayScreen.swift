@@ -354,16 +354,18 @@ struct TodayScreen: View {
         let plans = plan.days.reduce(0) { $0 + $1.eventCents }
         let n = a.current.days
         var t = "How much you can spend today on everyday things and still have every bill, card payment, savings move and plan covered until payday.\n\n"
-        t += "Your money for the \(n) \(n == 1 ? "day" : "days") to payday: \(Format.dollars(plan.poolCents))\n"
-        if plans > 0 { t += "Plans: −\(Format.dollars(plans))\n" }
-        t += "Spare cash: \(Format.dollars(max(0, plan.poolCents - plans)))\n\n"
-        // The two rules side by side, so the number on screen is visibly the lower one (as on the website).
+        // The two rules first, so the number on screen is visibly the lower one; how cash is worked out after (as on the website).
         if let spend, let budget = spend.budgetCents {
-            t += "Cash allows today: \(Format.dollars(spend.cashCents)) (your spare cash shared over the days to payday, with more on days you usually spend more)\n"
+            t += "Your cash allows today: \(Format.dollars(spend.cashCents))\n"
             t += "Your budgets allow today: \(Format.dollars(budget))\n"
             t += "Today's limit (the lower): \(Format.dollars(spend.cents))\n\n"
         }
-        t += "Most of what's in checking now is for bills before later paydays, so spare cash is smaller than your balance."
+        t += "How your cash is worked out\n"
+        t += "Your money for the \(n) \(n == 1 ? "day" : "days") to payday: \(Format.dollars(plan.poolCents))\n"
+        if plans > 0 { t += "Plans: −\(Format.dollars(plans))\n" }
+        t += "Spare cash: \(Format.dollars(max(0, plan.poolCents - plans)))\n\n"
+        t += "Spare cash is shared over the days to payday, with more on days you usually spend more. "
+        t += "Most of what's in checking now is for bills before later paydays, so it's smaller than your balance."
         return t
     }
 
