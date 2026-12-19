@@ -66,7 +66,10 @@ public enum AffordText {
         let amt = groups(#"\$[\d,]+(?:\.\d\d)?"#, a.title)?.first
         switch a.kind {
         case .move:
-            return amt.map { "Needs \(wholeText($0)) from savings." } ?? "Needs money from savings."
+            // Name the account when it all comes from one ("Needs $1,186 from Emergency fund.").
+            let from = groups(#"^Move \$[\d,.]+ from (.+?) by [A-Z][a-z]{2} \d+$"#, a.title)?[1]
+            let src = from.flatMap { $0.contains(" and ") ? nil : $0 } ?? "savings"
+            return amt.map { "Needs \(wholeText($0)) from \(src)." } ?? "Needs money from savings."
         case .skipPlan:
             return "Needs you to skip another plan."
         case .lean:

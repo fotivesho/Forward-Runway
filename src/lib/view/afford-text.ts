@@ -21,7 +21,11 @@ export function doableTitle(a: AffordCheck["action"]): string {
   const amt = a.title.match(/\$[\d,]+(?:\.\d\d)?/)?.[0];
   switch (a.kind) {
     case "move":
-      return amt ? `Needs ${wholeText(amt)} from savings.` : "Needs money from savings.";
+    {
+      // Name the account when it all comes from one ("Needs $1,186 from Emergency fund.").
+      const from = a.title.match(/^Move \$[\d,.]+ from (.+?) by [A-Z][a-z]{2} \d+$/)?.[1];
+      return amt ? `Needs ${wholeText(amt)} from ${from && !from.includes(" and ") ? from : "savings"}.` : "Needs money from savings.";
+    }
     case "skip_plan":
       return "Needs you to skip another plan.";
     case "lean": {
