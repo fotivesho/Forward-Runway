@@ -187,7 +187,7 @@ export function ReportsView({
 
       {cat && (
         <Modal open onClose={() => setCat(null)} icon={cat} title={cat} action={<CategoryEditButton name={cat} onChanged={() => setCat(null)} />} subtitle={<>Last {range} {by === "month" ? "months" : "pay periods"}</>}>
-          <CategoryReport cat={cat} data={data} items={items[cat] ?? []} by={by} periodName={periodName} />
+          <CategoryReport cat={cat} data={data} items={items[cat] ?? []} by={by} periodName={periodName} usualCents={live ? u(cat)?.usualCents : undefined} />
         </Modal>
       )}
     </div>
@@ -202,14 +202,15 @@ export function ReportsView({
  */
 export const monthPeriodName = (m: SpendingReport[number]) => `${m.label} ${m.month.slice(0, 4)}`;
 
-export function CategoryReport({ cat, data, items, by = "month", periodName = monthPeriodName, children }: { cat: string; data: SpendingReport; items: CategoryItem[]; by?: "month" | "period"; periodName?: (m: SpendingReport[number]) => string; children?: React.ReactNode }) {
+export function CategoryReport({ cat, data, items, by = "month", periodName = monthPeriodName, usualCents, children }: { cat: string; data: SpendingReport; items: CategoryItem[]; by?: "month" | "period"; periodName?: (m: SpendingReport[number]) => string; /** Your usual month for it (the same number as the row that opened this), used instead of a plain average so the two agree. */ usualCents?: number; children?: React.ReactNode }) {
   const hide = useHideAmounts();
   const [pick, setPick] = useState<string | null>(null);
   const [all, setAll] = useState(false);
   const drillCtx = useTxnDrill();
   const [drill, setDrill] = useState<string | null>(null);
   const h = categoryHistory(data, cat, 1, by);
-  const avg = h.avgCents;
+  const avg = usualCents ?? h.avgCents;
+  const avgWord = usualCents != null ? "usually" : "avg";
   const shown = data.slice(data.length - h.bars.length);
   const max = h.maxCents;
   const now = data[data.length - 1]!;
@@ -237,7 +238,7 @@ export function CategoryReport({ cat, data, items, by = "month", periodName = mo
           <VsAvg now={nowCents} avg={avg} small frac={now.current ? Math.min(1, (diffDays(now.month, localToday()) + 1) / (diffDays(now.month, now.end) + 1)) : 1} />
         </li>
         <li className="rounded-xl bg-surface-2/60 px-1 py-2">
-          <span className="block text-[11px] text-faint">Average</span>
+          <span className="block text-[11px] text-faint">{usualCents != null ? "Usually" : "Average"}</span>
           <span className="block font-num text-lg leading-tight text-display"><Money cents={avg} whole /></span>
           <span className="block text-[10px] text-faint">a {unit}</span>
         </li>
@@ -253,7 +254,7 @@ export function CategoryReport({ cat, data, items, by = "month", periodName = mo
 
       {children}
       <div className="relative pt-2">
-        {avg > 0 && <AvgLine bottom={`calc(1.5rem + ${(avg / max) * 8}rem)`} label={`avg ${hide ? "" : shortMoney(avg)}`} />}
+        {avg > 0 && <AvgLine bottom={`calc(1.5rem + ${(avg / max) * 8}rem)`} label={`${avgWord} ${hide ? "" : shortMoney(avg)}`} />}
         <ol className="grid items-end gap-1.5" style={{ gridTemplateColumns: `repeat(${shown.length}, minmax(0, 1fr))` }} aria-label={`${cat} by ${unit}. Tap a bar to list it.`}>
           {shown.map((m) => {
             const v = m.categories[cat] ?? 0;

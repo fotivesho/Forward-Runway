@@ -830,6 +830,9 @@ private struct CategorySheet: View {
 struct HistoryCard: View {
     let history: CategoryHistory
     @Binding var picked: Day?
+    /// Your usual month for it (the same number as the row that opened this), shown instead of a plain average so the two agree.
+    var usualCents: Cents? = nil
+    private var avg: Cents { usualCents ?? history.avgCents }
 
     private func color(_ tone: CategoryHistory.Tone) -> Color {
         switch tone {
@@ -844,7 +847,7 @@ struct HistoryCard: View {
             HStack(spacing: 8) {
                 tile(Day.today().date().formatted(.dateTime.month(.wide)), Format.dollars(history.nowCents), sub: history.vs?.text ?? "", subTone: history.vs?.tone ?? .muted,
                      valueTone: (history.vs?.tone ?? .muted) == .warn ? Theme.warn : Theme.display)
-                tile("Average", Format.dollars(history.avgCents), sub: "a month", subTone: .muted, valueTone: Theme.display)
+                tile(usualCents != nil ? "Usually" : "Average", Format.dollars(avg), sub: "a month", subTone: .muted, valueTone: Theme.display)
                 if let text = history.trendText {
                     tile("Trend", text, sub: history.trendLabel, subTone: .muted, valueTone: color(history.trendTone),
                          symbol: history.trendTone == .muted ? "minus" : (history.trend ?? 0) > 0 ? "arrow.up.right" : "arrow.down.right")
@@ -879,11 +882,11 @@ struct HistoryCard: View {
         let height: CGFloat = 120
         let max = CGFloat(history.maxCents)
         return ZStack(alignment: .bottom) {
-            if history.avgCents > 0 {
-                let y = height * CGFloat(history.avgCents) / max
+            if avg > 0 {
+                let y = height * CGFloat(avg) / max
                 HStack(spacing: 6) {
                     Line().stroke(Color.secondary.opacity(0.6), style: StrokeStyle(lineWidth: 1, dash: [3, 3])).frame(height: 1)
-                    Text("avg \(Format.dollars(history.avgCents))").font(.caption2).foregroundStyle(.secondary).fixedSize()
+                    Text("\(usualCents != nil ? "usually" : "avg") \(Format.dollars(avg))").font(.caption2).foregroundStyle(.secondary).fixedSize()
                 }
                 .offset(y: -(y + 13))
                 .frame(maxHeight: .infinity, alignment: .bottom)
@@ -891,7 +894,7 @@ struct HistoryCard: View {
             HStack(alignment: .bottom, spacing: 8) {
                 ForEach(history.bars) { bar in
                     let on = picked == bar.month || (picked == nil && bar.current)
-                    let hot = history.avgCents > 0 && Double(bar.cents) > Double(history.avgCents) * 1.1
+                    let hot = avg > 0 && Double(bar.cents) > Double(avg) * 1.1
                     let tint = hot ? Theme.warn : Theme.brand
                     Button {
                         withAnimation(.snappy) { picked = bar.current || picked == bar.month ? nil : bar.month }

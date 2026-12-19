@@ -680,7 +680,8 @@ private struct CategoriesCard: View {
                     }
                 }
                 .sheet(item: $opened) { o in
-                    CategoryTrendSheet(category: o.c, report: report, items: items[o.c] ?? [], today: today)
+                    CategoryTrendSheet(category: o.c, report: report, items: items[o.c] ?? [], today: today,
+                                       usualCents: usualPart(o.c, frac: CategoryHistory.frac(last, today: today))?.usualCents)
                 }
             }
         }
@@ -735,6 +736,7 @@ private struct CategoryTrendSheet: View {
     let report: [SpendingMonth]
     let items: [CategoryItem]
     let today: Day
+    var usualCents: Cents? = nil
 
     @Environment(\.dismiss) private var dismiss
     @Query(sort: \TransactionRecord.dateISO, order: .reverse) private var transactions: [TransactionRecord]
@@ -755,7 +757,7 @@ private struct CategoryTrendSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
-                    HistoryCard(history: history, picked: $picked)
+                    HistoryCard(history: history, picked: $picked, usualCents: usualCents)
                     if list.isEmpty {
                         Text("Nothing here.").font(.subheadline).foregroundStyle(.secondary)
                     }
