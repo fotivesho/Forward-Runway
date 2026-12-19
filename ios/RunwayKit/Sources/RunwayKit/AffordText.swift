@@ -80,6 +80,7 @@ public enum AffordText {
         case .skipPlan:
             return "Needs you to skip another plan."
         case .lean:
+            if a.title.hasPrefix("Spend less until ") { return "Fits if you spend less until \(a.title.dropFirst(17))." }
             if let m = groups(#"^Spend nothing extra until ([^.]+)\. After that, keep everyday spending about (\$[\d,.]+) a day lower until ([^.]+)\."#, a.detail) {
                 return "Fits if you spend $0 on everyday things through \(m[1]), then about \(wholeText(m[2])) a day less until \(m[3])."
             }
@@ -151,7 +152,16 @@ public enum AffordText {
         if check.verdict == .yesWithPlan {
             let without = check.action.kind == .move ? "If you don't move savings," : "Without the change,"
             let why: String
-            if r.shortfall > 0 && card == nil {
+            let extraUp = dollars(Cents((Double(r.shortfall) / 100).rounded(.up)) * 100)
+            // Half your usual everyday spending until payday is kept too: say how much of the move that is.
+            let usual = r.usualAhead.map { " (you usually spend about \(dollars($0)) until \(r.end.short))" } ?? ""
+            if check.action.kind == .move, let keep = r.keep, keep > 0, card == nil {
+                why = r.shortfall > 0
+                    ? "That's \(extraUp) past your \(spare) spare cash for \(period), plus \(dollars(keep)) to keep for everyday things\(usual)."
+                    : "It would leave \(dollars(r.after)) for everyday things; this keeps \(dollars(r.after + keep))\(usual)."
+            } else if r.shortfall == 0, card == nil, !below, let u = r.usualAhead, r.after * 2 < u {
+                why = "It leaves \(dollars(r.after)) for everyday things until \(r.end.short), and you usually spend about \(dollars(u))."
+            } else if r.shortfall > 0 && card == nil {
                 let extra = dollars(Cents((Double(r.shortfall) / 100).rounded(.up)) * 100)
                 why = check.action.kind == .move
                     ? "That's the part past your \(spare) spare cash for \(period)."

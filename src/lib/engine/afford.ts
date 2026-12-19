@@ -54,8 +54,9 @@ export interface AffordCheck {
   headline: string;
   /** Free flexible money in the pay period when the cash leaves, before and after this purchase. */
   /** `borrowed`: a small amount taken from the next pay period(s) in a plain "yes". */
-  /** `usualAhead`: in cash, your usual everyday spending from today to the end of this pay period. */
-  room: { start: ISODate; end: ISODate; before: Cents; after: Cents; shortfall: Cents; borrowed: Cents; usualAhead?: Cents };
+  /** `usualAhead`: in cash, your usual everyday spending from today to the end of this pay period.
+   * `keep`: in cash, the part of a savings move that keeps half of that for everyday things (on top of the shortfall). */
+  room: { start: ISODate; end: ISODate; before: Cents; after: Cents; shortfall: Cents; borrowed: Cents; usualAhead?: Cents; keep?: Cents };
   lowest: { before: { cents: Cents; date: ISODate }; after: { cents: Cents; date: ISODate } };
   /** The same, with your usual everyday spending in it (the line Forecast draws, and what max assumes). */
   lowestUsual?: { before: { cents: Cents; date: ISODate }; after: { cents: Cents; date: ISODate } };
@@ -215,6 +216,10 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
     }
     room.usualAhead = usual;
   }
+  // In cash, a purchase has to leave half your usual everyday spending until payday to be a clean fit; what it
+  // leaves short of that (on top of any shortfall) is part of the change: from savings, or by spending less.
+  const keepHalf = room.usualAhead != null && !(reserved > 0 && amt === 0) ? Math.ceil(room.usualAhead / 2) : 0;
+  const keepShort = Math.max(0, keepHalf - Math.max(0, free - amt));
   const lowest = { before: base.lowest, after: withPurchase.lowest };
   const lowestUsual = { before: usualLow(input, base, ctx.usualByDay), after: usualLow(input, withPurchase, ctx.usualByDay) };
 
@@ -243,7 +248,7 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
   }
 
   // Fits in this period's free money and keeps cash above the floor.
-  if (shortfall === 0 && floorShort === 0) {
+  if (shortfall === 0 && floorShort === 0 && keepShort === 0) {
     const daysLeft = Math.max(1, diffDays(maxDate(pot.start, input.today), pot.end) + 1);
     const left = free - amt;
     if (card && !cash.beyondHorizon) {
@@ -268,7 +273,7 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
   const normalPerDay = nextDays > 0 ? Math.floor(nextFree / nextDays) : 0;
   const leanPerDay = nextDays > 0 ? Math.floor((nextFree - shortfall) / nextDays) : 0;
   const perDayCost = normalPerDay - leanPerDay;
-  if (floorShort === 0 && !(card && !cash.beyondHorizon) && next.length && shortfall <= nextFree * 0.6 && perDayCost <= Math.max(200, normalPerDay * 0.1)) {
+  if (floorShort === 0 && keepShort === 0 && !(card && !cash.beyondHorizon) && next.length && shortfall <= nextFree * 0.6 && perDayCost <= Math.max(200, normalPerDay * 0.1)) {
     room.borrowed = shortfall;
     room.shortfall = 0;
     return result("yes", "Yes, it fits.", {
@@ -320,9 +325,13 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
   };
 
   // 1. Use savings.
-  const gap = Math.max(shortfall, floorShort);
+  // In cash the move also keeps half your usual everyday spending until payday (when savings allow it).
+  const withKeep = shortfall + keepShort;
+  const keepIt = keepShort > 0 && available >= Math.max(withKeep, floorShort);
+  const gap = Math.max(keepIt ? withKeep : shortfall, floorShort);
   const needFromSavings = Math.min(available, round1(gap));
   const savingsCovers = gap > 0 && available >= gap;
+  if (keepIt && savingsCovers && floorShort <= withKeep) room.keep = needFromSavings - round1(shortfall);
   if (savingsCovers) {
     options.push({
       kind: "move",
@@ -339,7 +348,15 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
     // Not on a card (its max bill already counts every pay period until it's due). It means $0 for everyday
     // things until payday, so it leads only when that's a day or two; otherwise savings or waiting come first.
     const zeroDays = Math.max(0, diffDays(maxDate(pot.start, input.today), pot.end) + 1);
-    if (!(card && !cash.beyondHorizon) && next.length && nextDays > 0 && shortfall <= nextFree * 0.6) {
+    if (shortfall === 0 && keepShort > 0) {
+      // It fits, but leaves less than half your usual everyday spending: spending less is the change.
+      options.push({
+        kind: "lean",
+        rank: 4,
+        title: `Spend less until ${formatShort(pot.end)}`,
+        detail: `It leaves ${formatCents(Math.max(0, free - amt))} for everyday things until ${formatShort(pot.end)}, and you usually spend about ${formatCents(room.usualAhead ?? 0)}. Spend less until then and nothing else changes.`,
+      });
+    } else if (!(card && !cash.beyondHorizon) && next.length && nextDays > 0 && shortfall <= nextFree * 0.6) {
       options.push({
         kind: "lean",
         rank: shortfall <= nextFree * 0.25 && zeroDays <= 2 ? 1 : 4,
@@ -350,14 +367,15 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
 
     // 3. Skip a plan that's already budgeted in that pay period (your calendar's planned spending).
     const cuttable = pot.plans.filter((x) => !x.e.essential).sort((a, b) => a.a.capCents - b.a.capCents);
-    const single = cuttable.find((x) => x.a.capCents >= shortfall);
+    const need = shortfall + keepShort;
+    const single = cuttable.find((x) => x.a.capCents >= need);
     const pair = !single && cuttable.length >= 2 ? cuttable.slice(-2) : null;
     if (single) {
       options.push({ kind: "skip_plan", rank: 2, title: `Skip ${single.e.title}`, detail: `Cancel or move ${single.e.title} (${formatShort(single.e.date)}). The ${money(single.a.capCents)} set aside for it pays for this instead. Nothing else changes.`, apply: { skipEventIds: [single.e.id], freesCents: single.a.capCents } });
-    } else if (pair && pair[0]!.a.capCents + pair[1]!.a.capCents >= shortfall) {
+    } else if (pair && pair[0]!.a.capCents + pair[1]!.a.capCents >= need) {
       const freed = pair[0]!.a.capCents + pair[1]!.a.capCents;
       options.push({ kind: "skip_plan", rank: 5, title: `Skip ${pair[0]!.e.title} and ${pair[1]!.e.title}`, detail: `Cancel or move both. The ${money(freed)} set aside for them that pay period pays for this instead. Nothing else changes.`, apply: { skipEventIds: [pair[0]!.e.id, pair[1]!.e.id], freesCents: freed } });
-    } else if (cuttable.length && savingsCovers) {
+    } else if (cuttable.length && savingsCovers && shortfall > 0) {
       // Not enough on its own: skip the biggest plan and cover the rest from savings (a smaller move).
       const biggest = cuttable[cuttable.length - 1]!;
       const rest = Math.min(available, round1(shortfall - biggest.a.capCents));
@@ -378,7 +396,7 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
   }
 
   // 5. Too big for savings: make it a goal you save for, at a pace your budget can carry.
-  if (!savingsCovers && gap > 0 && monthlyFree > 0) {
+  if (!savingsCovers && (shortfall > 0 || floorShort > 0) && monthlyFree > 0) {
     const monthly = Math.max(1_000, round10(Math.min(monthlyFree * 0.4, req.amountCents)));
     const months = Math.max(1, Math.ceil(amt / monthly));
     const ready = addMonths(input.today, months);

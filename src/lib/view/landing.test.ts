@@ -54,7 +54,9 @@ describe("can I afford it: pay-period free money", () => {
       for (const date of ["2026-11-25", "2026-11-28", "2026-11-29"]) {
         const r = check(cents, date);
         if (r.verdict === "yes") expect(r.room.shortfall === 0 || /a day less until/.test(r.action.detail)).toBe(true);
-        else expect(r.room.shortfall + Math.max(0, ctx.input.settings.cashFloorCents - r.lowest.after.cents)).toBeGreaterThan(0);
+        // Not a yes: short of money, under the minimum, or leaving less than half your usual everyday spending.
+        else expect(r.room.shortfall + Math.max(0, ctx.input.settings.cashFloorCents - r.lowest.after.cents) + (r.room.usualAhead != null && r.room.after * 2 < r.room.usualAhead ? 1 : 0)).toBeGreaterThan(0);
+        if (r.verdict === "yes" && r.room.usualAhead != null && r.headline !== "Yes, it's already planned.") expect(r.room.after * 2).toBeGreaterThanOrEqual(r.room.usualAhead);
       }
     }
   });
@@ -67,7 +69,9 @@ describe("can I afford it: pay-period free money", () => {
     const moved = Number(move.title.match(/\$([\d,]+(?:\.\d\d)?)/)![1]!.replace(/,/g, "")) * 100;
     expect(moved).toBeGreaterThanOrEqual(r.room.shortfall);
     expect(moved % 100).toBe(0);
-    expect(moved - r.room.shortfall).toBeLessThan(100);
+    // The shortfall to the dollar, plus what keeps half your usual everyday spending until payday.
+    expect(moved - r.room.shortfall - (r.room.keep ?? 0)).toBeLessThan(100);
+    expect(moved - (r.room.keep ?? 0)).toBe(Math.ceil(r.room.shortfall / 100) * 100);
   });
 
   it("by card: cash leaves on the due date, measured against that pay period, with the payment shown", () => {

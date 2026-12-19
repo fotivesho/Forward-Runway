@@ -261,6 +261,8 @@ public struct AffordCheck: Codable, Sendable, Hashable {
         public var borrowed: Cents
         /// In cash: your usual everyday spending from today to the end of this pay period.
         public var usualAhead: Cents?
+        /// In cash: the part of a savings move that keeps half of that for everyday things (on top of the shortfall).
+        public var keep: Cents? = nil
     }
 
     public struct Lows: Codable, Sendable, Hashable {
@@ -441,6 +443,10 @@ public enum Afford {
             while d <= pot.end { usual += per(d); d = d.adding(days: 1) }
             room.usualAhead = usual
         }
+        // In cash, a purchase has to leave half your usual everyday spending until payday to be a clean fit; what it
+        // leaves short of that (on top of any shortfall) is part of the change: from savings, or by spending less.
+        let keepHalf: Cents = room.usualAhead.map { !(reserved > 0 && amt == 0) ? Cents((Double($0) / 2).rounded(.up)) : 0 } ?? 0
+        let keepShort = max(0, keepHalf - max(0, free - amt))
         let lowest = AffordCheck.Lows(before: base.lowest, after: withPurchase.lowest)
         let lowestUsual = AffordCheck.Lows(before: usualLow(input, base, ctx.usualByDay), after: usualLow(input, withPurchase, ctx.usualByDay))
 
@@ -459,7 +465,7 @@ public enum Afford {
         }
 
         // Fits in this period's free money and keeps cash above the floor.
-        if shortfall == 0 && floorShort == 0 {
+        if shortfall == 0 && floorShort == 0 && keepShort == 0 {
             let daysLeft = max(1, max(pot.start, input.today).days(until: pot.end) + 1)
             let left = free - amt
             if onCard, let card {
@@ -485,7 +491,7 @@ public enum Afford {
         let normalPerDay = nextDays > 0 ? Advisor.floorDiv(nextFree, nextDays) : 0
         let leanPerDay = nextDays > 0 ? Advisor.floorDiv(nextFree - shortfall, nextDays) : 0
         let perDayCost = normalPerDay - leanPerDay
-        if floorShort == 0, !onCard, let lastNext = next.last, Double(shortfall) <= Double(nextFree) * 0.6,
+        if floorShort == 0, keepShort == 0, !onCard, let lastNext = next.last, Double(shortfall) <= Double(nextFree) * 0.6,
            Double(perDayCost) <= max(200, Double(normalPerDay) * 0.1) {
             room.borrowed = shortfall
             room.shortfall = 0
@@ -535,9 +541,13 @@ public enum Afford {
         }
 
         // 1. Use savings.
-        let gap = max(shortfall, floorShort)
+        // In cash the move also keeps half your usual everyday spending until payday (when savings allow it).
+        let withKeep = shortfall + keepShort
+        let keepIt = keepShort > 0 && available >= max(withKeep, floorShort)
+        let gap = max(keepIt ? withKeep : shortfall, floorShort)
         let needFromSavings = min(available, round1(Double(gap)))
         let savingsCovers = gap > 0 && available >= gap
+        if keepIt && savingsCovers && floorShort <= withKeep { room.keep = needFromSavings - round1(Double(shortfall)) }
         if savingsCovers {
             options.append((AffordAction(
                 kind: .move, title: "Move \(savingsTitle(needFromSavings)) by \(cash.date.short)",
@@ -552,7 +562,14 @@ public enum Afford {
             // Not on a card (its max bill already counts every pay period until it's due). It means $0 for everyday
             // things until payday, so it leads only when that's a day or two; otherwise savings or waiting come first.
             let zeroDays = max(0, max(pot.start, input.today).days(until: pot.end) + 1)
-            if !onCard, let lastNext = next.last, nextDays > 0, Double(shortfall) <= Double(nextFree) * 0.6 {
+            if shortfall == 0 && keepShort > 0 {
+                // It fits, but leaves less than half your usual everyday spending: spending less is the change.
+                options.append((AffordAction(
+                    kind: .lean, title: "Spend less until \(pot.end.short)",
+                    detail: "It leaves \(Money.format(max(0, free - amt))) for everyday things until \(pot.end.short), and you usually spend about \(Money.format(room.usualAhead ?? 0)). Spend less until then and nothing else changes.",
+                    apply: nil
+                ), 4))
+            } else if !onCard, let lastNext = next.last, nextDays > 0, Double(shortfall) <= Double(nextFree) * 0.6 {
                 options.append((AffordAction(
                     kind: .lean, title: "Run lean until \(lastNext.end.short)",
                     detail: "Spend nothing extra until \(pot.end.short). After that, keep everyday spending about \(Money.format(max(100, perDayCost))) a day lower until \(lastNext.end.short). That small trim pays for it, and savings stay untouched.",
@@ -562,7 +579,8 @@ public enum Afford {
 
             // 3. Skip a plan already budgeted in that pay period.
             let cuttable = pot.plans.filter { $0.event.essential != true }.stableSorted { $0.advice.capCents < $1.advice.capCents }
-            let single = cuttable.first { $0.advice.capCents >= shortfall }
+            let need = shortfall + keepShort
+            let single = cuttable.first { $0.advice.capCents >= need }
             let pair = single == nil && cuttable.count >= 2 ? Array(cuttable.suffix(2)) : nil
             if let single {
                 options.append((AffordAction(
@@ -570,14 +588,14 @@ public enum Afford {
                     detail: "Cancel or move \(single.event.title) (\(single.event.date.short)). The \(money(single.advice.capCents)) set aside for it pays for this instead. Nothing else changes.",
                     apply: .init(skipEventIds: [single.event.id], freesCents: single.advice.capCents)
                 ), 2))
-            } else if let pair, pair[0].advice.capCents + pair[1].advice.capCents >= shortfall {
+            } else if let pair, pair[0].advice.capCents + pair[1].advice.capCents >= need {
                 let freed = pair[0].advice.capCents + pair[1].advice.capCents
                 options.append((AffordAction(
                     kind: .skipPlan, title: "Skip \(pair[0].event.title) and \(pair[1].event.title)",
                     detail: "Cancel or move both. The \(money(freed)) set aside for them that pay period pays for this instead. Nothing else changes.",
                     apply: .init(skipEventIds: [pair[0].event.id, pair[1].event.id], freesCents: freed)
                 ), 5))
-            } else if let biggest = cuttable.last, savingsCovers {
+            } else if let biggest = cuttable.last, savingsCovers, shortfall > 0 {
                 let rest = min(available, round1(Double(shortfall - biggest.advice.capCents)))
                 options.append((AffordAction(
                     kind: .skipPlan, title: "Skip \(biggest.event.title) and move \(money(rest))",
@@ -598,7 +616,7 @@ public enum Afford {
         }
 
         // 5. Too big for savings: save up for it.
-        if !savingsCovers && gap > 0 && monthlyFree > 0 {
+        if !savingsCovers && (shortfall > 0 || floorShort > 0) && monthlyFree > 0 {
             let monthly = max(1_000, round10(min(monthlyFree * 0.4, Double(req.amountCents))))
             let monthsNeeded = max(1, ceilDiv(Double(amt) / Double(monthly)))
             let ready = input.today.adding(months: monthsNeeded)

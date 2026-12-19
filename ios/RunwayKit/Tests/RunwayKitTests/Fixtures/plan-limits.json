@@ -6807,7 +6807,8 @@
       "after": 0,
       "shortfall": 61334,
       "borrowed": 0,
-      "usualAhead": 65868
+      "usualAhead": 65868,
+      "keep": 32900
      },
      "lowest": {
       "before": {
@@ -6839,13 +6840,13 @@
      "card": null,
      "action": {
       "kind": "move",
-      "title": "Move $614 from Emergency fund by Jan 12",
-      "detail": "Move $614 from Emergency fund into checking by Jan 12, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $307/month for 2 months to refill your savings.",
+      "title": "Move $943 from Emergency fund by Jan 12",
+      "detail": "Move $943 from Emergency fund into checking by Jan 12, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $472/month for 2 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 61400
+         "cents": 94300
         }
        ],
        "date": "2027-01-12"
@@ -6935,7 +6936,8 @@
       "after": 0,
       "shortfall": 61334,
       "borrowed": 0,
-      "usualAhead": 65868
+      "usualAhead": 65868,
+      "keep": 32900
      },
      "lowest": {
       "before": {
@@ -6967,13 +6969,13 @@
      "card": null,
      "action": {
       "kind": "move",
-      "title": "Move $614 from Emergency fund by Jan 12",
-      "detail": "Move $614 from Emergency fund into checking by Jan 12, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $307/month for 2 months to refill your savings.",
+      "title": "Move $943 from Emergency fund by Jan 12",
+      "detail": "Move $943 from Emergency fund into checking by Jan 12, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $472/month for 2 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 61400
+         "cents": 94300
         }
        ],
        "date": "2027-01-12"
@@ -16664,7 +16666,8 @@
       "after": 0,
       "shortfall": 106334,
       "borrowed": 0,
-      "usualAhead": 65868
+      "usualAhead": 65868,
+      "keep": 32900
      },
      "lowest": {
       "before": {
@@ -16696,13 +16699,13 @@
      "card": null,
      "action": {
       "kind": "move",
-      "title": "Move $1,064 from Emergency fund by Jan 12",
-      "detail": "Move $1,064 from Emergency fund into checking by Jan 12, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $532/month for 2 months to refill your savings.",
+      "title": "Move $1,393 from Emergency fund by Jan 12",
+      "detail": "Move $1,393 from Emergency fund into checking by Jan 12, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $465/month for 3 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 106400
+         "cents": 139300
         }
        ],
        "date": "2027-01-12"
@@ -16792,7 +16795,8 @@
       "after": 0,
       "shortfall": 106334,
       "borrowed": 0,
-      "usualAhead": 65868
+      "usualAhead": 65868,
+      "keep": 32900
      },
      "lowest": {
       "before": {
@@ -16824,13 +16828,13 @@
      "card": null,
      "action": {
       "kind": "move",
-      "title": "Move $1,064 from Emergency fund by Jan 12",
-      "detail": "Move $1,064 from Emergency fund into checking by Jan 12, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $532/month for 2 months to refill your savings.",
+      "title": "Move $1,393 from Emergency fund by Jan 12",
+      "detail": "Move $1,393 from Emergency fund into checking by Jan 12, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $465/month for 3 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 106400
+         "cents": 139300
         }
        ],
        "date": "2027-01-12"
@@ -25411,7 +25415,8 @@
       "after": 0,
       "shortfall": 2500,
       "borrowed": 0,
-      "usualAhead": 19110
+      "usualAhead": 19110,
+      "keep": 9600
      },
      "lowest": {
       "before": {
@@ -25443,13 +25448,13 @@
      "card": null,
      "action": {
       "kind": "move",
-      "title": "Move $25 from Emergency fund by Dec 7",
-      "detail": "Move $25 from Emergency fund into checking by Dec 7, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $13/month for 2 months to refill your savings.",
+      "title": "Move $121 from Emergency fund by Dec 7",
+      "detail": "Move $121 from Emergency fund into checking by Dec 7, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $61/month for 2 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 2500
+         "cents": 12100
         }
        ],
        "date": "2026-12-07"
@@ -27463,7 +27468,8 @@
       "after": 0,
       "shortfall": 136842,
       "borrowed": 0,
-      "usualAhead": 65868
+      "usualAhead": 65868,
+      "keep": 32900
      },
      "lowest": {
       "before": {
@@ -27495,13 +27501,13 @@
      "card": null,
      "action": {
       "kind": "move",
-      "title": "Move $1,369 from Emergency fund by Jan 12",
-      "detail": "Move $1,369 from Emergency fund into checking by Jan 12, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $229/month for 6 months to refill your savings.",
+      "title": "Move $1,698 from Emergency fund by Jan 12",
+      "detail": "Move $1,698 from Emergency fund into checking by Jan 12, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $283/month for 6 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 136900
+         "cents": 169800
         }
        ],
        "date": "2027-01-12"
@@ -27605,7 +27611,8 @@
       "after": 0,
       "shortfall": 136842,
       "borrowed": 0,
-      "usualAhead": 65868
+      "usualAhead": 65868,
+      "keep": 32900
      },
      "lowest": {
       "before": {
@@ -27637,13 +27644,13 @@
      "card": null,
      "action": {
       "kind": "move",
-      "title": "Move $1,369 from Emergency fund by Jan 12",
-      "detail": "Move $1,369 from Emergency fund into checking by Jan 12, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $229/month for 6 months to refill your savings.",
+      "title": "Move $1,698 from Emergency fund by Jan 12",
+      "detail": "Move $1,698 from Emergency fund into checking by Jan 12, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $283/month for 6 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 136900
+         "cents": 169800
         }
        ],
        "date": "2027-01-12"
@@ -37994,7 +38001,8 @@
       "after": 0,
       "shortfall": 128634,
       "borrowed": 0,
-      "usualAhead": 65868
+      "usualAhead": 65868,
+      "keep": 32900
      },
      "lowest": {
       "before": {
@@ -38026,13 +38034,13 @@
      "card": null,
      "action": {
       "kind": "move",
-      "title": "Move $1,287 from Emergency fund by Jan 12",
-      "detail": "Move $1,287 from Emergency fund into checking by Jan 12, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $429/month for 3 months to refill your savings.",
+      "title": "Move $1,616 from Emergency fund by Jan 12",
+      "detail": "Move $1,616 from Emergency fund into checking by Jan 12, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $270/month for 6 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 128700
+         "cents": 161600
         }
        ],
        "date": "2027-01-12"
@@ -38122,7 +38130,8 @@
       "after": 0,
       "shortfall": 128634,
       "borrowed": 0,
-      "usualAhead": 65868
+      "usualAhead": 65868,
+      "keep": 32900
      },
      "lowest": {
       "before": {
@@ -38154,13 +38163,13 @@
      "card": null,
      "action": {
       "kind": "move",
-      "title": "Move $1,287 from Emergency fund by Jan 12",
-      "detail": "Move $1,287 from Emergency fund into checking by Jan 12, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $429/month for 3 months to refill your savings.",
+      "title": "Move $1,616 from Emergency fund by Jan 12",
+      "detail": "Move $1,616 from Emergency fund into checking by Jan 12, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $270/month for 6 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 128700
+         "cents": 161600
         }
        ],
        "date": "2027-01-12"
