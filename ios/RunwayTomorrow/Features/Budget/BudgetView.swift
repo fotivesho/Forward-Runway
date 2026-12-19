@@ -844,6 +844,17 @@ struct HistoryCard: View {
     var usualCents: Cents? = nil
     private var avg: Cents { usualCents ?? history.avgCents }
 
+    /// With your usual month known: this month against where you usually are by today, the same "vs usual" as Insights.
+    private var vs: (text: String, tone: CategoryHistory.Tone)? {
+        guard let usualCents else { return history.vs.map { ($0.text, $0.tone) } }
+        let today = Day.today()
+        let start = today.startOfMonth
+        let frac = min(1, Double(start.days(until: today) + 1) / Double(start.days(until: start.endOfMonth) + 1))
+        let d = history.nowCents - Cents((Double(usualCents) * frac).rounded())
+        if abs(d) < 2_500 { return ("on pace", .muted) }
+        return ("\(d > 0 ? "+" : "−")\(Format.dollars(abs(d))) vs usual", d > 0 ? .warn : .brand)
+    }
+
     private func color(_ tone: CategoryHistory.Tone) -> Color {
         switch tone {
         case .warn: Theme.warn
@@ -855,8 +866,8 @@ struct HistoryCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             HStack(spacing: 8) {
-                tile(Day.today().date().formatted(.dateTime.month(.wide)), Format.dollars(history.nowCents), sub: history.vs?.text ?? "", subTone: history.vs?.tone ?? .muted,
-                     valueTone: (history.vs?.tone ?? .muted) == .warn ? Theme.warn : Theme.display)
+                tile(Day.today().date().formatted(.dateTime.month(.wide)), Format.dollars(history.nowCents), sub: vs?.text ?? "", subTone: vs?.tone ?? .muted,
+                     valueTone: (vs?.tone ?? .muted) == .warn ? Theme.warn : Theme.display)
                 tile(usualCents != nil ? "Usually" : "Average", Format.dollars(avg), sub: "a month", subTone: .muted, valueTone: Theme.display)
                 if let text = history.trendText {
                     tile("Trend", text, sub: history.trendLabel, subTone: .muted, valueTone: color(history.trendTone),

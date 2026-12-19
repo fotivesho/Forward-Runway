@@ -253,7 +253,10 @@ export function CategoryReport({ cat, data, items, by = "month", periodName = mo
         <li className="rounded-xl bg-surface-2/60 px-1 py-2">
           <span className="block text-[11px] text-faint">This {unit}</span>
           <span className={`block font-num text-lg leading-tight ${pace > 1.1 ? "text-warn" : "text-display"}`}><Money cents={nowCents} whole /></span>
-          <VsAvg now={nowCents} avg={avg} small frac={now.current ? Math.min(1, (diffDays(now.month, localToday()) + 1) / (diffDays(now.month, now.end) + 1)) : 1} />
+          {/* With your usual month known, the same "vs usual by today" the Insights row shows. */}
+          {usualCents != null && now.current
+            ? <VsUsual small now={nowCents} byNow={Math.round(usualCents * Math.min(1, (diffDays(now.month, localToday()) + 1) / (diffDays(now.month, now.end) + 1)))} />
+            : <VsAvg now={nowCents} avg={avg} small frac={now.current ? Math.min(1, (diffDays(now.month, localToday()) + 1) / (diffDays(now.month, now.end) + 1)) : 1} />}
         </li>
         <li className="rounded-xl bg-surface-2/60 px-1 py-2">
           <span className="block text-[11px] text-faint">{usualCents != null ? "Usually" : "Average"}</span>
@@ -350,10 +353,11 @@ const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "Ju
 const monthYear = (key: string) => `${MONTH_NAMES[Number(key.slice(5, 7)) - 1]} ${key.slice(0, 4)}`;
 
 /** This month so far against your usual by this day, in dollars (the top card's numbers): "+$173", "−$40", "on pace". */
-function VsUsual({ now, byNow }: { now: number; byNow: number }) {
+function VsUsual({ now, byNow, small }: { now: number; byNow: number; small?: boolean }) {
   const d = now - byNow;
-  if (Math.abs(d) < 2_500) return <span className="block text-[13px] text-faint">on pace</span>;
-  return <span className={`block text-[13px] font-semibold ${d > 0 ? "text-warn" : "text-brand"}`}>{d > 0 ? "+" : "−"}<Money cents={Math.abs(d)} whole /> vs usual</span>;
+  const size = small ? "text-[10px]" : "text-[13px]";
+  if (Math.abs(d) < 2_500) return <span className={`block ${size} text-faint`}>on pace</span>;
+  return <span className={`block ${size} font-semibold ${d > 0 ? "text-warn" : "text-brand"}`}>{d > 0 ? "+" : "−"}<Money cents={Math.abs(d)} whole /> vs usual</span>;
 }
 
 /** How far from average: "+20%" in amber when higher, "−15%" in green when lower, "≈ avg" when close. */
