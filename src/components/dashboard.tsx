@@ -384,7 +384,7 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
           <Info label="Your last days">A ✓ is a day you stayed under that morning&apos;s limit (gold: a lean day kept). Bills, plans already set aside and excluded charges don&apos;t count. A day over is spread across the next ones, and a single day never resets the count.</Info>
         </div>
       )}
-      {sel ? <DayCard sel={sel} fday={fday} planById={planById} today={today} /> : <p className="mt-2 text-[12px] text-faint">Tap a day to see what&apos;s in it.</p>}
+      {sel ? <DayCard sel={sel} fday={fday} planById={planById} today={today} /> : <p className="mt-2 text-[12px] text-faint">Tap a day to see what&apos;s in it.{days.some((d) => d.estimate) ? " Faded days are estimates until their pay period starts." : ""}</p>}
     </section>
   );
 }

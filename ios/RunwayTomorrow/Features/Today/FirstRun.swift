@@ -141,7 +141,7 @@ struct FirstRun: View {
                             .buttonStyle(.plain)
                     }
                 }
-                Text("Later, add smaller bills in Money › Bills, or connect your bank from Accounts.")
+                Text("Your first limits split what's left after bills evenly across the days to payday. As your spending comes in, they follow your habits: more on busy days, less on quiet ones. Add smaller bills in Money › Bills, or connect your bank from Accounts.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)

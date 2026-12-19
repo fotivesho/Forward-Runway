@@ -76,11 +76,11 @@ export function OnboardingView({ snapshot, today, demo = false }: ViewProps) {
           <AccountForm accounts={snapshot.accounts} today={today} initialKind="savings" />
           <div className="mt-4 border-t border-line pt-4"><GoalForm accounts={snapshot.accounts} /></div>
         </Step>
-        <Step n={7} again="Change" title="Your minimum balance" done={!!snapshot.profile.onboardedAt} optional why="The least you want in checking at any time. Daily caps keep you above it.">
+        <Step n={7} again="Change" title="Your minimum balance" done={!!snapshot.profile.onboardedAt} optional why="The least you want in checking at any time. Daily limits keep you above it.">
           <SettingsForm snapshot={snapshot} />
         </Step>
         <form action={completeOnboarding} className="panel flex flex-wrap items-center justify-between gap-3 p-4">
-          <p className="text-sm text-muted">{ready ? "You're ready. You can keep adding details anytime." : "Add a checking balance and a payday to get a reliable forecast. You can also continue now and answer later."}</p>
+          <p className="text-sm text-muted">{ready ? "You're ready. Your first limits split what's left after bills evenly across the days to payday; as your spending comes in, they follow your habits. You can keep adding details anytime." : "Add a checking balance and a payday to get a reliable forecast. You can also continue now and answer later."}</p>
           <button className="btn btn-primary" disabled={demo}>{ready ? "See my runway" : "Continue anyway"}</button>
         </form>
       </div>
