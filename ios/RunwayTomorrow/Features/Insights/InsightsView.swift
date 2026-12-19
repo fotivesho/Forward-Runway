@@ -37,6 +37,7 @@ struct InsightsView: View {
     }
 
     @State private var cards: Cards?
+    @State private var showMore = false
     /// Smart help's read from the website, when you're signed in with it on.
     @State private var smart: SmartRead?
 
@@ -58,23 +59,35 @@ struct InsightsView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 28) {
             if let cards {
+                // The short page: this month vs usual, what we noticed, and categories. The rest waits under More insights.
                 if let m = cards.month, m.usualMonthCents > 0 { MonthPulseCard(m: m) }
-                if let p = cards.profile {
-                    if let move = p.move { BestMoveCard(move: move, note: smart?.move, month: today.startOfMonth.iso) }
-                    ProfileHeroCard(p: p, smart: smart)
-                    if let parts = p.every100 { Every100Card(parts: parts) }
-                    if let runway = p.runway { RunwayCard(runway: runway) }
-                    if let smart, !(smart.observations.isEmpty && smart.suggestions.isEmpty) { PatternsCard(read: smart) }
-                }
                 VStack(alignment: .leading, spacing: 12) {
                     SectionTitle(text: "Noticed")
                     NoticedSection(items: cards.noticed, today: today)
                 }
-                if !cards.kept.isEmpty { KeptOutCard(kept: cards.kept) }
-                CategoriesCard(report: cards.report, items: cards.items, today: today)
-                WeekCard(days: cards.week)
-                if let fixed = cards.fixed { FixedCostsCard(fixed: fixed) }
-                CashFlowCard(months: cards.months, periods: cards.periods)
+                CategoriesCard(report: cards.report, items: cards.items, today: today, usual: cards.month?.usual ?? [])
+                Button {
+                    withAnimation(.smooth) { showMore.toggle() }
+                } label: {
+                    Label(showMore ? "Fewer insights" : "More insights", systemImage: showMore ? "chevron.up" : "chevron.down")
+                        .font(.subheadline.weight(.semibold))
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                }
+                .buttonStyle(.glass)
+                .tint(Theme.display)
+                if showMore {
+                    if let p = cards.profile {
+                        if let move = p.move { BestMoveCard(move: move, note: smart?.move, month: today.startOfMonth.iso) }
+                        ProfileHeroCard(p: p, smart: smart)
+                        if let parts = p.every100 { Every100Card(parts: parts) }
+                        if let runway = p.runway { RunwayCard(runway: runway) }
+                        if let smart, !(smart.observations.isEmpty && smart.suggestions.isEmpty) { PatternsCard(read: smart) }
+                    }
+                    if !cards.kept.isEmpty { KeptOutCard(kept: cards.kept) }
+                    WeekCard(days: cards.week)
+                    if let fixed = cards.fixed { FixedCostsCard(fixed: fixed) }
+                    CashFlowCard(months: cards.months, periods: cards.periods)
+                }
             } else {
                 ProgressView()
                     .frame(maxWidth: .infinity, minHeight: 200)
@@ -604,6 +617,8 @@ private struct CategoriesCard: View {
     let report: [SpendingMonth]
     let items: [String: [CategoryItem]]
     let today: Day
+    /// This month so far against your usual month: the same usual as the card at the top, so the two agree.
+    var usual: [ActivityMonth.UsualPart] = []
 
     struct Opened: Identifiable {
         let c: String
@@ -658,18 +673,35 @@ private struct CategoriesCard: View {
         }
     }
 
+    /// As on the website: while the month is under way (20% in or more), rows read against your usual month.
+    private func usualPart(_ c: String, frac: Double) -> ActivityMonth.UsualPart? {
+        guard frac >= 0.2, frac < 1 else { return nil }
+        return usual.first { $0.category == c && $0.usualCents > 0 }
+    }
+
     private func row(_ r: CategoryHistory.Row, frac: Double) -> some View {
-        let vs = CategoryHistory.versus(r.now, r.avg, frac: frac)
+        let u = usualPart(r.c, frac: frac)
+        let vs = u == nil ? CategoryHistory.versus(r.now, r.avg, frac: frac) : nil
+        let monthLen = Day.daysInMonth(year: today.year, month: today.month)
+        let gap = u.map { $0.nowCents - Int((Double($0.usualCents * today.dayOfMonth) / Double(monthLen)).rounded()) }
         return HStack(spacing: 12) {
             Glyph(style: CategoryStyle.of(r.c) ?? CategoryStyle.other, size: 38)
             VStack(alignment: .leading, spacing: 2) {
                 Text(r.c).font(.body.weight(.semibold)).lineLimit(1)
-                Text("avg \(Format.dollars(r.avg)) a month").font(.caption).foregroundStyle(.secondary)
+                Text(u.map { "usually \(Format.dollars($0.usualCents)) a month" } ?? "avg \(Format.dollars(r.avg)) a month").font(.caption).foregroundStyle(.secondary)
             }
             Spacer(minLength: 8)
             VStack(alignment: .trailing, spacing: 2) {
-                Text(Format.dollars(r.now)).font(.body.weight(.semibold)).monospacedDigit()
-                if let vs {
+                Text(Format.dollars(u?.nowCents ?? r.now)).font(.body.weight(.semibold)).monospacedDigit()
+                if let gap {
+                    if abs(gap) < 2_500 {
+                        Text("on pace").font(.caption2).foregroundStyle(.secondary)
+                    } else {
+                        Text("\(gap > 0 ? "+" : "−")\(Format.dollars(abs(gap))) vs usual")
+                            .font(.caption2.weight(.semibold))
+                            .foregroundStyle(gap > 0 ? Theme.warn : Theme.brand)
+                    }
+                } else if let vs {
                     Text(vs.text)
                         .font(.caption2.weight(vs.tone == .muted ? .regular : .semibold))
                         .foregroundStyle(vs.tone == .warn ? Theme.warn : vs.tone == .brand ? Theme.brand : Color.secondary)

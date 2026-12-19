@@ -114,26 +114,34 @@ export async function TrendsPage({ snapshot, today, demo = false }: ViewProps) {
         <TxnDrillProvider txns={snapshot.transactions} accounts={snapshot.accounts} today={today}>
           <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
             <MonthPulse m={pulse} />
-            {profile.move && <BestMove move={profile.move} note={trends?.move} month={today.slice(0, 7)} smart={ai.on} />}
-            <ProfileHero p={profile} name={trends?.profile} summary={trends?.summary} smart={ai.on} />
-            {trendSource && !trendSaved && <SmartNoteLoader kind="trends" />}
-            {(profile.every100 || profile.runway) && (
-              <div className="grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-2">
-                {profile.every100 && <Every100 parts={profile.every100} />}
-                {profile.runway && <RunwayCard runway={profile.runway} />}
-              </div>
-            )}
-            {trends && (trends.observations.length > 0 || trends.suggestions.length > 0) && <SmartTrends read={trends} patterns />}
-            {ai.on ? <SmartMonth initial={story} /> : ai.configured ? <SmartInvite base="/app" /> : null}
             <NoticedView items={shown} base={demo ? "/demo" : "/app"} smart={ai.on} />
             {ai.on && !smartSaved && found.length > 0 && <SmartInsightsLoader />}
-            <OneOffReview smart={ai.on} initial={spotted?.groups ?? null} confirmed={kept} demo={demo} />
             <ReportsView chart={false} today={today} byMonth={byMonth} byPeriod={byPeriod} groupOf={Object.fromEntries([...names].map((c) => [c, groupOf(c, snapshot)]))} items={categoryItems(snapshot, today, from)} usual={pulse.usual} />
           </div>
+          {/* The short page is this month vs usual, what we noticed, and categories. Everything else waits here. */}
+          <details className="group mt-6">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-center gap-1.5 rounded-full border border-line bg-surface-2/60 text-sm font-semibold text-ink [&::-webkit-details-marker]:hidden">
+              More insights <span aria-hidden className="text-faint transition group-open:rotate-180">⌄</span>
+            </summary>
+            <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6">
+              {profile.move && <BestMove move={profile.move} note={trends?.move} month={today.slice(0, 7)} smart={ai.on} />}
+              <ProfileHero p={profile} name={trends?.profile} summary={trends?.summary} smart={ai.on} />
+              {trendSource && !trendSaved && <SmartNoteLoader kind="trends" />}
+              {(profile.every100 || profile.runway) && (
+                <div className="grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-2">
+                  {profile.every100 && <Every100 parts={profile.every100} />}
+                  {profile.runway && <RunwayCard runway={profile.runway} />}
+                </div>
+              )}
+              {trends && (trends.observations.length > 0 || trends.suggestions.length > 0) && <SmartTrends read={trends} patterns />}
+              {ai.on ? <SmartMonth initial={story} /> : ai.configured ? <SmartInvite base="/app" /> : null}
+              <OneOffReview smart={ai.on} initial={spotted?.groups ?? null} confirmed={kept} demo={demo} />
+              <WeekdayView txns={snapshot.transactions} today={today} base={demo ? "/demo" : "/app"} />
+              <FixedCostsCard snapshot={snapshot} today={today} />
+              <CashFlowCard months={cashFlow(snapshot, today, monthBuckets(today))} periods={periods ? cashFlow(snapshot, today, periods) : null} />
+            </div>
+          </details>
         </TxnDrillProvider>
-        <WeekdayView txns={snapshot.transactions} today={today} base={demo ? "/demo" : "/app"} />
-        <FixedCostsCard snapshot={snapshot} today={today} />
-        <CashFlowCard months={cashFlow(snapshot, today, monthBuckets(today))} periods={periods ? cashFlow(snapshot, today, periods) : null} />
       </div>
     </>
   );
