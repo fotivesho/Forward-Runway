@@ -24017,7 +24017,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "It's more than this pay period's spare cash, so $162 comes from the cushion already in checking. At your usual pace your balance stays at least $1,959 above your minimum, and your daily limits don't change."
+     "detail": "It's more than this pay period's spare cash, so $162 comes from the extra money already in checking. At your usual pace your balance stays at least $1,959 above your minimum, and your daily limits don't change."
     },
     "alternatives": [],
     "plan": {
@@ -24068,7 +24068,7 @@
    ],
    "said": {
     "title": "Fits",
-    "why": "It's $31 more than your $269 spare cash for Dec 3–6, so that comes from the cushion in checking. Your balance stays at least $1,959 above your $500 minimum."
+    "why": "It's $31 more than your $269 spare cash for Dec 3–6, so that comes from the extra money already in checking. Your balance stays at least $1,959 above your $500 minimum."
    },
    "todayLine": null
   },
@@ -24276,7 +24276,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "It's more than this pay period's spare cash, so $16 comes from the cushion already in checking. At your usual pace your balance stays at least $2,259 above your minimum, and your daily limits don't change."
+     "detail": "It's more than this pay period's spare cash, so $16 comes from the extra money already in checking. At your usual pace your balance stays at least $2,259 above your minimum, and your daily limits don't change."
     },
     "alternatives": [],
     "plan": {
@@ -24327,7 +24327,7 @@
    ],
    "said": {
     "title": "Fits",
-    "why": "It leaves $408 of your spare cash for Dec 7–20; the cushion in checking covers the rest of your usual spending. Your balance stays at least $2,259 above your $500 minimum."
+    "why": "It leaves $408 of your spare cash for Dec 7–20; the extra money already in checking covers the rest of your usual spending. Your balance stays at least $2,259 above your $500 minimum."
    },
    "todayLine": null
   },
@@ -24792,7 +24792,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "It's more than this pay period's spare cash, so $1,062 comes from the cushion already in checking. At your usual pace your balance stays at least $1,059 above your minimum, and your daily limits don't change."
+     "detail": "It's more than this pay period's spare cash, so $1,062 comes from the extra money already in checking. At your usual pace your balance stays at least $1,059 above your minimum, and your daily limits don't change."
     },
     "alternatives": [],
     "plan": {
@@ -24843,7 +24843,7 @@
    ],
    "said": {
     "title": "Fits",
-    "why": "It's $931 more than your $269 spare cash for Dec 3–6, so that comes from the cushion in checking. Your balance stays at least $1,059 above your $500 minimum."
+    "why": "It's $931 more than your $269 spare cash for Dec 3–6, so that comes from the extra money already in checking. Your balance stays at least $1,059 above your $500 minimum."
    },
    "todayLine": null
   },
@@ -25051,7 +25051,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "It's more than this pay period's spare cash, so $916 comes from the cushion already in checking. At your usual pace your balance stays at least $1,633 above your minimum, and your daily limits don't change."
+     "detail": "It's more than this pay period's spare cash, so $916 comes from the extra money already in checking. At your usual pace your balance stays at least $1,633 above your minimum, and your daily limits don't change."
     },
     "alternatives": [],
     "plan": {
@@ -25102,7 +25102,7 @@
    ],
    "said": {
     "title": "Fits",
-    "why": "It's $492 more than your $708 spare cash for Dec 7–20, so that comes from the cushion in checking. Your balance stays at least $1,633 above your $500 minimum."
+    "why": "It's $492 more than your $708 spare cash for Dec 7–20, so that comes from the extra money already in checking. Your balance stays at least $1,633 above your $500 minimum."
    },
    "todayLine": null
   },
@@ -25310,7 +25310,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "It's more than this pay period's spare cash, so $366 comes from the cushion already in checking. At your usual pace your balance stays at least $1,633 above your minimum, and your daily limits don't change."
+     "detail": "It's more than this pay period's spare cash, so $366 comes from the extra money already in checking. At your usual pace your balance stays at least $1,633 above your minimum, and your daily limits don't change."
     },
     "alternatives": [],
     "plan": {
@@ -25361,7 +25361,7 @@
    ],
    "said": {
     "title": "Fits",
-    "why": "It leaves $58 of your spare cash for Dec 21–Jan 3; the cushion in checking covers the rest of your usual spending. Your balance stays at least $1,633 above your $500 minimum."
+    "why": "It leaves $58 of your spare cash for Dec 21–Jan 3; the extra money already in checking covers the rest of your usual spending. Your balance stays at least $1,633 above your $500 minimum."
    },
    "todayLine": null
   },
@@ -25842,7 +25842,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $2,121 comes from the cushion already in checking. At your usual pace your balance stays at least $0 above your minimum, and your daily limits don't change."
+      "detail": "It's more than this pay period's spare cash, so $2,121 comes from the extra money already in checking. At your usual pace your balance stays at least $0 above your minimum, and your daily limits don't change."
      },
      "alternatives": [],
      "plan": {
@@ -25891,7 +25891,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,741 from Emergency fund. If you don't move savings, checking would go below $0 on Dec 4, down to −$1,241 on Dec 6: you could be charged an overdraft fee. Move it first. The cushion in checking covers the rest."
+    "why": "Needs $1,741 from Emergency fund. If you don't move savings, checking would go below $0 on Dec 4, down to −$1,241 on Dec 6: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null
   },
@@ -26905,7 +26905,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,975 comes from the cushion already in checking. At your usual pace your balance stays at least $574 above your minimum, and your daily limits don't change."
+      "detail": "It's more than this pay period's spare cash, so $1,975 comes from the extra money already in checking. At your usual pace your balance stays at least $574 above your minimum, and your daily limits don't change."
      },
      "alternatives": [],
      "plan": {
@@ -26954,7 +26954,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,168 from Emergency fund. If you don't move savings, checking would go below $0 on Dec 15, down to −$667 on Jan 17: you could be charged an overdraft fee. Move it first. The cushion in checking covers the rest."
+    "why": "Needs $1,168 from Emergency fund. If you don't move savings, checking would go below $0 on Dec 15, down to −$667 on Jan 17: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null
   },
@@ -27968,7 +27968,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,425 comes from the cushion already in checking. At your usual pace your balance stays at least $574 above your minimum, and your daily limits don't change."
+      "detail": "It's more than this pay period's spare cash, so $1,425 comes from the extra money already in checking. At your usual pace your balance stays at least $574 above your minimum, and your daily limits don't change."
      },
      "alternatives": [],
      "plan": {
@@ -28017,7 +28017,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,168 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 2, down to −$667 on Jan 17: you could be charged an overdraft fee. Move it first. The cushion in checking covers the rest."
+    "why": "Needs $1,168 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 2, down to −$667 on Jan 17: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null
   },
@@ -28671,7 +28671,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $2,121 comes from the cushion already in checking. At your usual pace your balance stays at least $0 above your minimum, and your daily limits don't change."
+      "detail": "It's more than this pay period's spare cash, so $2,121 comes from the extra money already in checking. At your usual pace your balance stays at least $0 above your minimum, and your daily limits don't change."
      },
      "alternatives": [],
      "plan": {
@@ -29230,7 +29230,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,975 comes from the cushion already in checking. At your usual pace your balance stays at least $574 above your minimum, and your daily limits don't change."
+      "detail": "It's more than this pay period's spare cash, so $1,975 comes from the extra money already in checking. At your usual pace your balance stays at least $574 above your minimum, and your daily limits don't change."
      },
      "alternatives": [],
      "plan": {
@@ -29789,7 +29789,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,425 comes from the cushion already in checking. At your usual pace your balance stays at least $574 above your minimum, and your daily limits don't change."
+      "detail": "It's more than this pay period's spare cash, so $1,425 comes from the extra money already in checking. At your usual pace your balance stays at least $574 above your minimum, and your daily limits don't change."
      },
      "alternatives": [],
      "plan": {
@@ -30328,7 +30328,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "It's more than this pay period's spare cash, so $216 comes from the cushion already in checking. At your usual pace your balance stays at least $2,259 above your minimum, and your daily limits don't change."
+     "detail": "It's more than this pay period's spare cash, so $216 comes from the extra money already in checking. At your usual pace your balance stays at least $2,259 above your minimum, and your daily limits don't change."
     },
     "alternatives": [],
     "plan": {
@@ -30379,7 +30379,7 @@
    ],
    "said": {
     "title": "Fits",
-    "why": "It leaves $208 of your spare cash for Dec 7–20; the cushion in checking covers the rest of your usual spending. Your balance stays at least $2,259 above your $500 minimum."
+    "why": "It leaves $208 of your spare cash for Dec 7–20; the extra money already in checking covers the rest of your usual spending. Your balance stays at least $2,259 above your $500 minimum."
    },
    "todayLine": null
   },
@@ -30436,7 +30436,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "It's more than this pay period's spare cash, so $470 comes from the cushion already in checking. At your usual pace your balance stays at least $2,259 above your minimum, and your daily limits don't change."
+     "detail": "It's more than this pay period's spare cash, so $470 comes from the extra money already in checking. At your usual pace your balance stays at least $2,259 above your minimum, and your daily limits don't change."
     },
     "alternatives": [],
     "plan": {
@@ -30489,7 +30489,7 @@
    ],
    "said": {
     "title": "Fits",
-    "why": "It's $421 more than your $179 spare cash for Mar 1–2, so that comes from the cushion in checking. Your balance stays at least $2,259 above your $500 minimum."
+    "why": "It's $421 more than your $179 spare cash for Mar 1–2, so that comes from the extra money already in checking. Your balance stays at least $2,259 above your $500 minimum."
    },
    "todayLine": null
   },
@@ -31316,7 +31316,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "It's more than this pay period's spare cash, so $8 comes from the cushion already in checking. At your usual pace your balance stays at least $1,959 above your minimum, and your daily limits don't change."
+     "detail": "It's more than this pay period's spare cash, so $8 comes from the extra money already in checking. At your usual pace your balance stays at least $1,959 above your minimum, and your daily limits don't change."
     },
     "alternatives": [],
     "plan": {
@@ -31367,7 +31367,7 @@
    ],
    "said": {
     "title": "Fits",
-    "why": "It leaves $123 of your spare cash for Dec 3–6; the cushion in checking covers the rest of your usual spending. Your balance stays at least $1,959 above your $500 minimum."
+    "why": "It leaves $123 of your spare cash for Dec 3–6; the extra money already in checking covers the rest of your usual spending. Your balance stays at least $1,959 above your $500 minimum."
    },
    "todayLine": null
   },
@@ -32089,7 +32089,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "It's more than this pay period's spare cash, so $908 comes from the cushion already in checking. At your usual pace your balance stays at least $1,059 above your minimum, and your daily limits don't change."
+     "detail": "It's more than this pay period's spare cash, so $908 comes from the extra money already in checking. At your usual pace your balance stays at least $1,059 above your minimum, and your daily limits don't change."
     },
     "alternatives": [],
     "plan": {
@@ -32140,7 +32140,7 @@
    ],
    "said": {
     "title": "Fits",
-    "why": "It's $777 more than your $423 spare cash for Dec 3–6, so that comes from the cushion in checking. Your balance stays at least $1,059 above your $500 minimum."
+    "why": "It's $777 more than your $423 spare cash for Dec 3–6, so that comes from the extra money already in checking. Your balance stays at least $1,059 above your $500 minimum."
    },
    "todayLine": null
   },
@@ -32348,7 +32348,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "It's more than this pay period's spare cash, so $144 comes from the cushion already in checking. At your usual pace your balance stays at least $1,719 above your minimum, and your daily limits don't change."
+     "detail": "It's more than this pay period's spare cash, so $144 comes from the extra money already in checking. At your usual pace your balance stays at least $1,719 above your minimum, and your daily limits don't change."
     },
     "alternatives": [],
     "plan": {
@@ -32399,7 +32399,7 @@
    ],
    "said": {
     "title": "Fits",
-    "why": "It leaves $281 of your spare cash for Dec 7–20; the cushion in checking covers the rest of your usual spending. Your balance stays at least $1,719 above your $500 minimum."
+    "why": "It leaves $281 of your spare cash for Dec 7–20; the extra money already in checking covers the rest of your usual spending. Your balance stays at least $1,719 above your $500 minimum."
    },
    "todayLine": null
   },
@@ -32607,7 +32607,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "It's more than this pay period's spare cash, so $144 comes from the cushion already in checking. At your usual pace your balance stays at least $2,048 above your minimum, and your daily limits don't change."
+     "detail": "It's more than this pay period's spare cash, so $144 comes from the extra money already in checking. At your usual pace your balance stays at least $2,048 above your minimum, and your daily limits don't change."
     },
     "alternatives": [],
     "plan": {
@@ -32658,7 +32658,7 @@
    ],
    "said": {
     "title": "Fits",
-    "why": "It leaves $281 of your spare cash for Dec 21–Jan 3; the cushion in checking covers the rest of your usual spending. Your balance stays at least $2,048 above your $500 minimum."
+    "why": "It leaves $281 of your spare cash for Dec 21–Jan 3; the extra money already in checking covers the rest of your usual spending. Your balance stays at least $2,048 above your $500 minimum."
    },
    "todayLine": null
   },
@@ -33139,7 +33139,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,967 comes from the cushion already in checking. At your usual pace your balance stays at least $0 above your minimum, and your daily limits don't change."
+      "detail": "It's more than this pay period's spare cash, so $1,967 comes from the extra money already in checking. At your usual pace your balance stays at least $0 above your minimum, and your daily limits don't change."
      },
      "alternatives": [],
      "plan": {
@@ -33188,7 +33188,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,741 from Emergency fund. If you don't move savings, checking would go below $0 on Dec 4, down to −$1,241 on Dec 6: you could be charged an overdraft fee. Move it first. The cushion in checking covers the rest."
+    "why": "Needs $1,741 from Emergency fund. If you don't move savings, checking would go below $0 on Dec 4, down to −$1,241 on Dec 6: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null
   },
@@ -33988,7 +33988,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,203 comes from the cushion already in checking. At your usual pace your balance stays at least $660 above your minimum, and your daily limits don't change."
+      "detail": "It's more than this pay period's spare cash, so $1,203 comes from the extra money already in checking. At your usual pace your balance stays at least $660 above your minimum, and your daily limits don't change."
      },
      "alternatives": [],
      "plan": {
@@ -34037,7 +34037,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,082 from Emergency fund. If you don't move savings, checking would go below $0 on Dec 15, down to −$581 on Dec 20: you could be charged an overdraft fee. Move it first. The cushion in checking covers the rest."
+    "why": "Needs $1,082 from Emergency fund. If you don't move savings, checking would go below $0 on Dec 15, down to −$581 on Dec 20: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null
   },
@@ -34837,7 +34837,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,203 comes from the cushion already in checking. At your usual pace your balance stays at least $989 above your minimum, and your daily limits don't change."
+      "detail": "It's more than this pay period's spare cash, so $1,203 comes from the extra money already in checking. At your usual pace your balance stays at least $989 above your minimum, and your daily limits don't change."
      },
      "alternatives": [],
      "plan": {
@@ -34886,7 +34886,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $753 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 2, down to −$252 on Jan 3: you could be charged an overdraft fee. Move it first. The cushion in checking covers the rest."
+    "why": "Needs $753 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 2, down to −$252 on Jan 3: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null
   },
@@ -35221,7 +35221,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,967 comes from the cushion already in checking. At your usual pace your balance stays at least $0 above your minimum, and your daily limits don't change."
+      "detail": "It's more than this pay period's spare cash, so $1,967 comes from the extra money already in checking. At your usual pace your balance stays at least $0 above your minimum, and your daily limits don't change."
      },
      "alternatives": [],
      "plan": {
@@ -35780,7 +35780,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,203 comes from the cushion already in checking. At your usual pace your balance stays at least $660 above your minimum, and your daily limits don't change."
+      "detail": "It's more than this pay period's spare cash, so $1,203 comes from the extra money already in checking. At your usual pace your balance stays at least $660 above your minimum, and your daily limits don't change."
      },
      "alternatives": [],
      "plan": {
@@ -36339,7 +36339,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,203 comes from the cushion already in checking. At your usual pace your balance stays at least $989 above your minimum, and your daily limits don't change."
+      "detail": "It's more than this pay period's spare cash, so $1,203 comes from the extra money already in checking. At your usual pace your balance stays at least $989 above your minimum, and your daily limits don't change."
      },
      "alternatives": [],
      "plan": {
@@ -36984,7 +36984,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "It's more than this pay period's spare cash, so $438 comes from the cushion already in checking. At your usual pace your balance stays at least $2,259 above your minimum, and your daily limits don't change."
+     "detail": "It's more than this pay period's spare cash, so $438 comes from the extra money already in checking. At your usual pace your balance stays at least $2,259 above your minimum, and your daily limits don't change."
     },
     "alternatives": [],
     "plan": {
@@ -37037,7 +37037,7 @@
    ],
    "said": {
     "title": "Fits",
-    "why": "It's $389 more than your $211 spare cash for Mar 1–2, so that comes from the cushion in checking. Your balance stays at least $2,259 above your $500 minimum."
+    "why": "It's $389 more than your $211 spare cash for Mar 1–2, so that comes from the extra money already in checking. Your balance stays at least $2,259 above your $500 minimum."
    },
    "todayLine": null
   },
@@ -37093,7 +37093,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "It's more than this pay period's spare cash, so $32 comes from the cushion already in checking. At your usual pace your balance stays at least $103 above your minimum, and your daily limits don't change."
+     "detail": "It's more than this pay period's spare cash, so $32 comes from the extra money already in checking. At your usual pace your balance stays at least $103 above your minimum, and your daily limits don't change."
     },
     "alternatives": [],
     "plan": {
@@ -37144,7 +37144,7 @@
    ],
    "said": {
     "title": "Fits",
-    "why": "It leaves $99 of your spare cash for Dec 3–6; the cushion in checking covers the rest of your usual spending. Your balance stays at least $103 above your $500 minimum."
+    "why": "It leaves $99 of your spare cash for Dec 3–6; the extra money already in checking covers the rest of your usual spending. Your balance stays at least $103 above your $500 minimum."
    },
    "todayLine": null
   },
@@ -39263,7 +39263,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $135 comes from the cushion already in checking. At your usual pace your balance stays at least $0 above your minimum, and your daily limits don't change."
+      "detail": "It's more than this pay period's spare cash, so $135 comes from the extra money already in checking. At your usual pace your balance stays at least $0 above your minimum, and your daily limits don't change."
      },
      "alternatives": [],
      "plan": {
@@ -39312,7 +39312,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $172 from Emergency fund. If you don't move savings, your balance would dip to $328 on Jan 17, under your $500 minimum. The cushion in checking covers the rest."
+    "why": "Needs $172 from Emergency fund. If you don't move savings, your balance would dip to $328 on Jan 17, under your $500 minimum. The extra money already in checking covers the rest."
    },
    "todayLine": null
   },
@@ -41796,7 +41796,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $135 comes from the cushion already in checking. At your usual pace your balance stays at least $0 above your minimum, and your daily limits don't change."
+      "detail": "It's more than this pay period's spare cash, so $135 comes from the extra money already in checking. At your usual pace your balance stays at least $0 above your minimum, and your daily limits don't change."
      },
      "alternatives": [],
      "plan": {
@@ -41845,7 +41845,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,072 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 15, when the $785 Visa Rewards bill is paid, down to −$572 on Jan 17: you could be charged an overdraft fee. Move it first. The cushion in checking covers the rest."
+    "why": "Needs $1,072 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 15, when the $785 Visa Rewards bill is paid, down to −$572 on Jan 17: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null
   },
@@ -44545,7 +44545,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $135 comes from the cushion already in checking. At your usual pace your balance stays at least $0 above your minimum, and your daily limits don't change."
+      "detail": "It's more than this pay period's spare cash, so $135 comes from the extra money already in checking. At your usual pace your balance stays at least $0 above your minimum, and your daily limits don't change."
      },
      "alternatives": [],
      "plan": {
@@ -44594,7 +44594,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $3,872 from Emergency fund. If you don't move savings, checking would go below $0 on Dec 4, down to −$3,372 on Jan 17: you could be charged an overdraft fee. Move it first. The cushion in checking covers the rest."
+    "why": "Needs $3,872 from Emergency fund. If you don't move savings, checking would go below $0 on Dec 4, down to −$3,372 on Jan 17: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null
   },
@@ -46009,7 +46009,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $135 comes from the cushion already in checking. At your usual pace your balance stays at least $0 above your minimum, and your daily limits don't change."
+      "detail": "It's more than this pay period's spare cash, so $135 comes from the extra money already in checking. At your usual pace your balance stays at least $0 above your minimum, and your daily limits don't change."
      },
      "alternatives": [],
      "plan": {
@@ -58141,7 +58141,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "It's more than this pay period's spare cash, so $167 comes from the cushion already in checking. At your usual pace your balance stays at least $9 above your minimum, and your daily limits don't change."
+     "detail": "It's more than this pay period's spare cash, so $167 comes from the extra money already in checking. At your usual pace your balance stays at least $9 above your minimum, and your daily limits don't change."
     },
     "alternatives": [],
     "plan": {
@@ -58192,7 +58192,7 @@
    ],
    "said": {
     "title": "Fits",
-    "why": "It's $35 more than your $265 spare cash for Feb 26–Mar 1, so that comes from the cushion in checking. Your balance stays at least $9 above your $500 minimum."
+    "why": "It's $35 more than your $265 spare cash for Feb 26–Mar 1, so that comes from the extra money already in checking. Your balance stays at least $9 above your $500 minimum."
    },
    "todayLine": null
   },
@@ -58400,7 +58400,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "It's more than this pay period's spare cash, so $32 comes from the cushion already in checking. At your usual pace your balance stays at least $309 above your minimum, and your daily limits don't change."
+     "detail": "It's more than this pay period's spare cash, so $32 comes from the extra money already in checking. At your usual pace your balance stays at least $309 above your minimum, and your daily limits don't change."
     },
     "alternatives": [],
     "plan": {
@@ -58451,7 +58451,7 @@
    ],
    "said": {
     "title": "Fits",
-    "why": "It leaves $394 of your spare cash for Mar 2–15; the cushion in checking covers the rest of your usual spending. Your balance stays at least $309 above your $500 minimum."
+    "why": "It leaves $394 of your spare cash for Mar 2–15; the extra money already in checking covers the rest of your usual spending. Your balance stays at least $309 above your $500 minimum."
    },
    "todayLine": null
   },
@@ -59197,7 +59197,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $176 comes from the cushion already in checking. At your usual pace your balance stays at least $0 above your minimum, and your daily limits don't change."
+      "detail": "It's more than this pay period's spare cash, so $176 comes from the extra money already in checking. At your usual pace your balance stays at least $0 above your minimum, and your daily limits don't change."
      },
      "alternatives": [],
      "plan": {
@@ -59246,7 +59246,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $891 from Emergency fund. If you don't move savings, checking would go below $0 (to −$391) on Mar 1, when Rent ($1,650) comes out: you could be charged an overdraft fee. Move it first. The cushion in checking covers the rest."
+    "why": "Needs $891 from Emergency fund. If you don't move savings, checking would go below $0 (to −$391) on Mar 1, when Rent ($1,650) comes out: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null
   },
@@ -60181,7 +60181,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $382 comes from the cushion already in checking. At your usual pace your balance stays at least $77 above your minimum, and your daily limits don't change."
+      "detail": "It's more than this pay period's spare cash, so $382 comes from the extra money already in checking. At your usual pace your balance stays at least $77 above your minimum, and your daily limits don't change."
      },
      "alternatives": [],
      "plan": {
@@ -60272,7 +60272,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $41 comes from the cushion already in checking. At your usual pace your balance stays at least $309 above your minimum, and your daily limits don't change."
+      "detail": "It's more than this pay period's spare cash, so $41 comes from the extra money already in checking. At your usual pace your balance stays at least $309 above your minimum, and your daily limits don't change."
      },
      "alternatives": [],
      "plan": {
@@ -60321,7 +60321,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $92 from Emergency fund. If you don't move savings, your balance would dip to $408 on Mar 15, under your $500 minimum. The cushion in checking covers the rest."
+    "why": "Needs $92 from Emergency fund. If you don't move savings, your balance would dip to $408 on Mar 15, under your $500 minimum. The extra money already in checking covers the rest."
    },
    "todayLine": null
   },
@@ -60834,7 +60834,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "It's more than this pay period's spare cash, so $382 comes from the cushion already in checking. At your usual pace your balance stays at least $77 above your minimum, and your daily limits don't change."
+     "detail": "It's more than this pay period's spare cash, so $382 comes from the extra money already in checking. At your usual pace your balance stays at least $77 above your minimum, and your daily limits don't change."
     },
     "alternatives": [],
     "plan": {
@@ -60885,7 +60885,7 @@
    ],
    "said": {
     "title": "Fits",
-    "why": "It leaves $44 of your spare cash for Mar 16–29; the cushion in checking covers the rest of your usual spending. Your balance stays at least $77 above your $500 minimum."
+    "why": "It leaves $44 of your spare cash for Mar 16–29; the extra money already in checking covers the rest of your usual spending. Your balance stays at least $77 above your $500 minimum."
    },
    "todayLine": null
   },
@@ -61671,7 +61671,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $176 comes from the cushion already in checking. At your usual pace your balance stays at least $0 above your minimum, and your daily limits don't change."
+      "detail": "It's more than this pay period's spare cash, so $176 comes from the extra money already in checking. At your usual pace your balance stays at least $0 above your minimum, and your daily limits don't change."
      },
      "alternatives": [],
      "plan": {
@@ -61720,7 +61720,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $3,691 from Emergency fund. If you don't move savings, checking would go below $0 on Feb 27, down to −$3,191 on Mar 1: you could be charged an overdraft fee. Move it first. The cushion in checking covers the rest."
+    "why": "Needs $3,691 from Emergency fund. If you don't move savings, checking would go below $0 on Feb 27, down to −$3,191 on Mar 1: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null
   },
@@ -62520,7 +62520,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $41 comes from the cushion already in checking. At your usual pace your balance stays at least $309 above your minimum, and your daily limits don't change."
+      "detail": "It's more than this pay period's spare cash, so $41 comes from the extra money already in checking. At your usual pace your balance stays at least $309 above your minimum, and your daily limits don't change."
      },
      "alternatives": [],
      "plan": {
@@ -62569,7 +62569,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $2,892 from Emergency fund. If you don't move savings, checking would go below $0 on Mar 10, down to −$2,392 on Mar 15: you could be charged an overdraft fee. Move it first. The cushion in checking covers the rest."
+    "why": "Needs $2,892 from Emergency fund. If you don't move savings, checking would go below $0 on Mar 10, down to −$2,392 on Mar 15: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null
   },
@@ -63416,7 +63416,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $2,723 from Emergency fund. If you don't move savings, checking would go below $0 on Mar 28, down to −$2,223 on May 24: you could be charged an overdraft fee. Move it first. The cushion in checking covers the rest."
+    "why": "Needs $2,723 from Emergency fund. If you don't move savings, checking would go below $0 on Mar 28, down to −$2,223 on May 24: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null
   },
@@ -64070,7 +64070,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $176 comes from the cushion already in checking. At your usual pace your balance stays at least $0 above your minimum, and your daily limits don't change."
+      "detail": "It's more than this pay period's spare cash, so $176 comes from the extra money already in checking. At your usual pace your balance stays at least $0 above your minimum, and your daily limits don't change."
      },
      "alternatives": [],
      "plan": {
@@ -64629,7 +64629,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $41 comes from the cushion already in checking. At your usual pace your balance stays at least $309 above your minimum, and your daily limits don't change."
+      "detail": "It's more than this pay period's spare cash, so $41 comes from the extra money already in checking. At your usual pace your balance stays at least $309 above your minimum, and your daily limits don't change."
      },
      "alternatives": [],
      "plan": {
@@ -65725,7 +65725,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "It's more than this pay period's spare cash, so $232 comes from the cushion already in checking. At your usual pace your balance stays at least $309 above your minimum, and your daily limits don't change."
+     "detail": "It's more than this pay period's spare cash, so $232 comes from the extra money already in checking. At your usual pace your balance stays at least $309 above your minimum, and your daily limits don't change."
     },
     "alternatives": [],
     "plan": {
@@ -65776,7 +65776,7 @@
    ],
    "said": {
     "title": "Fits",
-    "why": "It leaves $194 of your spare cash for Mar 2–15; the cushion in checking covers the rest of your usual spending. Your balance stays at least $309 above your $500 minimum."
+    "why": "It leaves $194 of your spare cash for Mar 2–15; the extra money already in checking covers the rest of your usual spending. Your balance stays at least $309 above your $500 minimum."
    },
    "todayLine": null
   },
@@ -65842,7 +65842,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "It's more than this pay period's spare cash, so $472 comes from the cushion already in checking. At your usual pace your balance stays at least $309 above your minimum, and your daily limits don't change."
+     "detail": "It's more than this pay period's spare cash, so $472 comes from the extra money already in checking. At your usual pace your balance stays at least $309 above your minimum, and your daily limits don't change."
     },
     "alternatives": [],
     "plan": {
@@ -65901,7 +65901,7 @@
    ],
    "said": {
     "title": "Fits",
-    "why": "It's $423 more than your $177 spare cash for May 25–26, so that comes from the cushion in checking. Your balance stays at least $309 above your $500 minimum."
+    "why": "It's $423 more than your $177 spare cash for May 25–26, so that comes from the extra money already in checking. Your balance stays at least $309 above your $500 minimum."
    },
    "todayLine": null
   },
@@ -67523,7 +67523,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "It's more than this pay period's spare cash, so $886 comes from the cushion already in checking. At your usual pace your balance stays at least $1,059 above your minimum, and your daily limits don't change."
+     "detail": "It's more than this pay period's spare cash, so $886 comes from the extra money already in checking. At your usual pace your balance stays at least $1,059 above your minimum, and your daily limits don't change."
     },
     "alternatives": [],
     "plan": {
@@ -67574,7 +67574,7 @@
    ],
    "said": {
     "title": "Fits",
-    "why": "It's $755 more than your $445 spare cash for Dec 3–6, so that comes from the cushion in checking. Your balance stays at least $1,059 above your $500 minimum."
+    "why": "It's $755 more than your $445 spare cash for Dec 3–6, so that comes from the extra money already in checking. Your balance stays at least $1,059 above your $500 minimum."
    },
    "todayLine": null
   },
@@ -67786,7 +67786,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "It's more than this pay period's spare cash, so $66 comes from the cushion already in checking. At your usual pace your balance stays at least $2,219 above your minimum, and your daily limits don't change."
+     "detail": "It's more than this pay period's spare cash, so $66 comes from the extra money already in checking. At your usual pace your balance stays at least $2,219 above your minimum, and your daily limits don't change."
     },
     "alternatives": [],
     "plan": {
@@ -67837,7 +67837,7 @@
    ],
    "said": {
     "title": "Fits",
-    "why": "It leaves $358 of your spare cash for Dec 7–20; the cushion in checking covers the rest of your usual spending. Your balance stays at least $2,219 above your $500 minimum."
+    "why": "It leaves $358 of your spare cash for Dec 7–20; the extra money already in checking covers the rest of your usual spending. Your balance stays at least $2,219 above your $500 minimum."
    },
    "todayLine": null
   },
@@ -68049,7 +68049,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "It's more than this pay period's spare cash, so $66 comes from the cushion already in checking. At your usual pace your balance stays at least $2,259 above your minimum, and your daily limits don't change."
+     "detail": "It's more than this pay period's spare cash, so $66 comes from the extra money already in checking. At your usual pace your balance stays at least $2,259 above your minimum, and your daily limits don't change."
     },
     "alternatives": [],
     "plan": {
@@ -68100,7 +68100,7 @@
    ],
    "said": {
     "title": "Fits",
-    "why": "It leaves $358 of your spare cash for Dec 21–Jan 3; the cushion in checking covers the rest of your usual spending. Your balance stays at least $2,259 above your $500 minimum."
+    "why": "It leaves $358 of your spare cash for Dec 21–Jan 3; the extra money already in checking covers the rest of your usual spending. Your balance stays at least $2,259 above your $500 minimum."
    },
    "todayLine": null
   },
@@ -68585,7 +68585,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,945 comes from the cushion already in checking. At your usual pace your balance stays at least $0 above your minimum, and your daily limits don't change."
+      "detail": "It's more than this pay period's spare cash, so $1,945 comes from the extra money already in checking. At your usual pace your balance stays at least $0 above your minimum, and your daily limits don't change."
      },
      "alternatives": [],
      "plan": {
@@ -68634,7 +68634,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,741 from Emergency fund. If you don't move savings, checking would go below $0 on Dec 4, down to −$1,241 on Dec 6: you could be charged an overdraft fee. Move it first. The cushion in checking covers the rest."
+    "why": "Needs $1,741 from Emergency fund. If you don't move savings, checking would go below $0 on Dec 4, down to −$1,241 on Dec 6: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null
   },
@@ -69440,7 +69440,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,125 comes from the cushion already in checking. At your usual pace your balance stays at least $1,160 above your minimum, and your daily limits don't change."
+      "detail": "It's more than this pay period's spare cash, so $1,125 comes from the extra money already in checking. At your usual pace your balance stays at least $1,160 above your minimum, and your daily limits don't change."
      },
      "alternatives": [],
      "plan": {
@@ -69489,7 +69489,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $582 from Emergency fund. If you don't move savings, checking would go below $0 on Dec 18, when Electric & gas ($140) comes out, down to −$81 on Dec 20: you could be charged an overdraft fee. Move it first. The cushion in checking covers the rest."
+    "why": "Needs $582 from Emergency fund. If you don't move savings, checking would go below $0 on Dec 18, when Electric & gas ($140) comes out, down to −$81 on Dec 20: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null
   },
@@ -70233,7 +70233,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,125 comes from the cushion already in checking. At your usual pace your balance stays at least $1,489 above your minimum, and your daily limits don't change."
+      "detail": "It's more than this pay period's spare cash, so $1,125 comes from the extra money already in checking. At your usual pace your balance stays at least $1,489 above your minimum, and your daily limits don't change."
      },
      "alternatives": [],
      "plan": {
@@ -70282,7 +70282,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $253 from Emergency fund. If you don't move savings, your balance would dip to $247 on Jan 3, under your $500 minimum. The cushion in checking covers the rest."
+    "why": "Needs $253 from Emergency fund. If you don't move savings, your balance would dip to $247 on Jan 3, under your $500 minimum. The extra money already in checking covers the rest."
    },
    "todayLine": null
   },
@@ -70621,7 +70621,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,945 comes from the cushion already in checking. At your usual pace your balance stays at least $0 above your minimum, and your daily limits don't change."
+      "detail": "It's more than this pay period's spare cash, so $1,945 comes from the extra money already in checking. At your usual pace your balance stays at least $0 above your minimum, and your daily limits don't change."
      },
      "alternatives": [],
      "plan": {
@@ -71188,7 +71188,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,125 comes from the cushion already in checking. At your usual pace your balance stays at least $1,160 above your minimum, and your daily limits don't change."
+      "detail": "It's more than this pay period's spare cash, so $1,125 comes from the extra money already in checking. At your usual pace your balance stays at least $1,160 above your minimum, and your daily limits don't change."
      },
      "alternatives": [],
      "plan": {
@@ -71755,7 +71755,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,125 comes from the cushion already in checking. At your usual pace your balance stays at least $1,489 above your minimum, and your daily limits don't change."
+      "detail": "It's more than this pay period's spare cash, so $1,125 comes from the extra money already in checking. At your usual pace your balance stays at least $1,489 above your minimum, and your daily limits don't change."
      },
      "alternatives": [],
      "plan": {
@@ -72408,7 +72408,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "It's more than this pay period's spare cash, so $427 comes from the cushion already in checking. At your usual pace your balance stays at least $2,259 above your minimum, and your daily limits don't change."
+     "detail": "It's more than this pay period's spare cash, so $427 comes from the extra money already in checking. At your usual pace your balance stays at least $2,259 above your minimum, and your daily limits don't change."
     },
     "alternatives": [],
     "plan": {
@@ -72461,7 +72461,7 @@
    ],
    "said": {
     "title": "Fits",
-    "why": "It's $378 more than your $222 spare cash for Mar 1–2, so that comes from the cushion in checking. Your balance stays at least $2,259 above your $500 minimum."
+    "why": "It's $378 more than your $222 spare cash for Mar 1–2, so that comes from the extra money already in checking. Your balance stays at least $2,259 above your $500 minimum."
    },
    "todayLine": null
   }

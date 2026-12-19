@@ -263,7 +263,7 @@ public struct AffordCheck: Codable, Sendable, Hashable {
         public var usualAhead: Cents?
         /// In cash: the part of a savings move that keeps half of that for everyday things (on top of the shortfall).
         public var keep: Cents? = nil
-        /// In cash: the part covered by the cushion already in checking (past spare cash, at your minimum or above).
+        /// In cash: the part covered by the extra money already in checking (past spare cash, at your minimum or above).
         public var cushion: Cents? = nil
     }
 
@@ -527,7 +527,7 @@ public enum Afford {
             room.shortfall = 0
             return result(.yes, "Yes, it fits.", AffordAction(
                 kind: .go, title: "Go ahead",
-                detail: "It's more than this pay period's spare cash, so \(money(ceilDiv(Double(shortfall + keepShort) / 100) * 100)) comes from the cushion already in checking. At your usual pace your balance stays at least \(money(ForecastEngine.jsRound(Double(lowestUsual.after.cents - floor) / 100) * 100)) above your minimum, and your daily limits don't change."
+                detail: "It's more than this pay period's spare cash, so \(money(ceilDiv(Double(shortfall + keepShort) / 100) * 100)) comes from the extra money already in checking. At your usual pace your balance stays at least \(money(ForecastEngine.jsRound(Double(lowestUsual.after.cents - floor) / 100) * 100)) above your minimum, and your daily limits don't change."
             ), [])
         }
 
@@ -591,7 +591,7 @@ public enum Afford {
         // In cash the move also keeps half your usual everyday spending until payday (when savings allow it).
         let withKeep = shortfall + keepShort
         let keepIt = keepShort > 0 && available >= max(withKeep, floorShort)
-        // In cash, the cushion already in checking covers part of it: savings only has to keep your balance at your
+        // In cash, the extra money already in checking covers part of it: savings only has to keep your balance at your
         // minimum at your usual pace (when that's less).
         let potGap = max(keepIt ? withKeep : shortfall, floorShort)
         let cushionGap: Cents? = !onCard ? max(floorShort, floor - lowestUsual.after.cents) : nil
@@ -687,7 +687,7 @@ public enum Afford {
         // In cash it also leaves half your usual everyday spending until payday, so the smaller amount is a clean fit.
         // On a card, to the dollar, so it matches the card's "room for $X more".
         let keep: Cents = room.usualAhead.map { Cents((Double($0) / 2).rounded(.up)) } ?? 0
-        // In cash, the cushion already in checking counts too: the most that keeps your usual line at your minimum.
+        // In cash, the extra money already in checking counts too: the most that keeps your usual line at your minimum.
         let cashFits = max(min(free - keep, max(0, base.lowest.cents - floor)), min(lowestUsual.before.cents - floor, max(0, base.lowest.cents - floor)))
         let fitsAsIs = onCard ? card!.capCents - card!.usualCents : reserved + cashFits
         let cheaper = Advisor.floorDiv(max(0, fitsAsIs), 100) * 100
@@ -735,7 +735,7 @@ public enum Afford {
         c.card?.capCents += extra
         c.lowest.after.cents += extra
         c.lowestUsual?.after.cents += extra
-        // In cash, the cushion already in checking covers the rest when your balance stays at your minimum.
+        // In cash, the extra money already in checking covers the rest when your balance stays at your minimum.
         let cushion = c.card == nil && shortfall > 0 && (c.lowestUsual.map { $0.after.cents >= c.floorCents } ?? false)
         if cushion {
             c.room.cushion = shortfall + (c.room.keep ?? 0)

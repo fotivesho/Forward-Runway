@@ -295,7 +295,7 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
     return result("yes", "Yes, it fits.", {
       kind: "go",
       title: "Go ahead",
-      detail: `It's more than this pay period's spare cash, so ${money(Math.ceil(room.cushion / 100) * 100)} comes from the cushion already in checking. At your usual pace your balance stays at least ${money(Math.round((lowestUsual.after.cents - floor) / 100) * 100)} above your minimum, and your daily limits don't change.`,
+      detail: `It's more than this pay period's spare cash, so ${money(Math.ceil(room.cushion / 100) * 100)} comes from the extra money already in checking. At your usual pace your balance stays at least ${money(Math.round((lowestUsual.after.cents - floor) / 100) * 100)} above your minimum, and your daily limits don't change.`,
     }, []);
   }
 
@@ -362,7 +362,7 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
   // In cash the move also keeps half your usual everyday spending until payday (when savings allow it).
   const withKeep = shortfall + keepShort;
   const keepIt = keepShort > 0 && available >= Math.max(withKeep, floorShort);
-  // In cash, the cushion already in checking covers part of it: savings only has to keep your balance at your
+  // In cash, the extra money already in checking covers part of it: savings only has to keep your balance at your
   // minimum at your usual pace (when that's less).
   const potGap = Math.max(keepIt ? withKeep : shortfall, floorShort);
   const cushionGap = !(card && !cash.beyondHorizon) ? Math.max(floorShort, floor - lowestUsual.after.cents) : Number.POSITIVE_INFINITY;
@@ -456,7 +456,7 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
   // In cash it also leaves half your usual everyday spending until payday, so the smaller amount is a clean fit.
   // To the dollar, so it matches where the verdict turns (on a card, the card's "room for $X more").
   const keep = room.usualAhead != null ? Math.ceil(room.usualAhead / 2) : 0;
-  // In cash, the cushion already in checking counts too: the most that keeps your usual line at your minimum.
+  // In cash, the extra money already in checking counts too: the most that keeps your usual line at your minimum.
   const cashFits = Math.max(Math.min(free - keep, Math.max(0, base.lowest.cents - floor)), Math.min(lowestUsual.before.cents - floor, Math.max(0, base.lowest.cents - floor)));
   const fitsAsIs = card && !cash.beyondHorizon ? card.capCents - card.usualCents : reserved + cashFits;
   const cheaper = Math.floor(Math.max(0, fitsAsIs) / 100) * 100;
@@ -507,7 +507,7 @@ export function previewOption(ctx: AffordContext, req: AffordRequest, option: Af
   const card = c.card ? { ...c.card, capCents: c.card.capCents + extra } : null;
   const lowest = { ...c.lowest, after: { ...c.lowest.after, cents: c.lowest.after.cents + extra } };
   const lowestUsual = c.lowestUsual && { ...c.lowestUsual, after: { ...c.lowestUsual.after, cents: c.lowestUsual.after.cents + extra } };
-  // In cash, the cushion already in checking covers the rest when your balance stays at your minimum.
+  // In cash, the extra money already in checking covers the rest when your balance stays at your minimum.
   const cushion = !card && shortfall > 0 && !!lowestUsual && lowestUsual.after.cents >= c.floorCents;
   if (cushion) room.cushion = shortfall + (c.room.keep ?? 0);
   if (cushion) room.shortfall = 0;
