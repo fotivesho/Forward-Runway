@@ -272,8 +272,12 @@ private struct BudgetHero: View {
         let spentIn = min(spent, budgets)
         // Plans still ahead are spoken for: left is what the rows below add up to, as on the website.
         let aheadIn = month.mode == .plan ? 0 : min(month.everyday.planned, max(0, budgets - spentIn))
-        let leftIn = max(0, budgets - spent - aheadIn)
-        let aheadColor = AutoColor.yours.opacity(0.5)
+        // Left is the rows' own sum: a category past its budget (spent plus plans) counts against it, as on the website.
+        let overInRows = month.mode == .plan ? 0 : month.everyday.categories.reduce(0) { $0 + max(0, $1.spentCents + $1.plannedCents - $1.budgetCents) }
+        let net = budgets - spent - aheadIn - overInRows
+        let leftIn = max(0, net)
+        let ownBudgets = budgets - overInRows
+        let aheadColor = Color(red: 0.561, green: 0.722, blue: 0.871).opacity(0.8)
         let total = Double(max(income, planned, 1))
         let incomeAt = Double(income) / total
         let worst = month.everyday.categories.map { ($0.category, $0.spentCents - $0.budgetCents) }.filter { $0.1 > 50 }.max { $0.1 < $1.1 }
@@ -302,7 +306,7 @@ private struct BudgetHero: View {
                         .font(.caption.weight(.bold)).tracking(1)
                 }
                 .foregroundStyle(headColor)
-                Text("\(Text(Format.dollars(spent > budgets ? spent - budgets : leftIn)).font(.system(size: 44, design: .serif)).foregroundStyle(spent > budgets ? Self.over : AutoColor.cream)) \(Text("\(spent > budgets ? "over" : "left") of \(Format.dollars(budgets))").font(.system(size: 16, design: .serif)).foregroundStyle(AutoColor.soft))")
+                Text("\(Text(Format.dollars(abs(net))).font(.system(size: 44, design: .serif)).foregroundStyle(net < 0 ? Self.over : AutoColor.cream)) \(Text("\(net < 0 ? "over" : "left") of \(Format.dollars(ownBudgets))").font(.system(size: 16, design: .serif)).foregroundStyle(AutoColor.soft))")
                     .monospacedDigit()
                     .contentTransition(.numericText())
                     .padding(.top, 6)

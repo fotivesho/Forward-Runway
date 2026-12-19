@@ -152,7 +152,10 @@ export function BudgetHero({
   note,
   verdict,
   plannedAhead = 0,
+  overInRows = 0,
 }: {
+  /** What categories went past their own budget (spent plus plans): it comes out of what's left, so the rows below add up to the hero. */
+  overInRows?: number;
   /** How the month is going, and today's number (cash ceiling, budget pace): the month you're in. */
   verdict?: SpendToday | null;
   /** Everyday spending so far. */
@@ -205,7 +208,7 @@ export function BudgetHero({
   return (
     <section aria-label="This month" className="pt-1">
       <MonthBar label={month} nav={nav} />
-      <PayBar income={income} auto={b + sv} budgets={ev} spent={spent} ahead={plannedAhead} pace={pace} groups={groups} mode={mode} note={verdict && verdict.status !== "none" ? null : note} verdict={verdict}
+      <PayBar income={income} auto={b + sv} budgets={ev} spent={spent} ahead={plannedAhead} overInRows={overInRows} pace={pace} groups={groups} mode={mode} note={verdict && verdict.status !== "none" ? null : note} verdict={verdict}
         save={left > 0 && !balanced && mode !== "past" && monthStart ? <SaveTheRest cents={left} month={monthStart} accounts={savings} /> : null}
         incomeHref={incomeRow?.href} />
       {today && (
@@ -228,8 +231,8 @@ const heroStripes = (c: string) => `repeating-linear-gradient(135deg, ${c} 0 3px
  * as you spend, a mint tick where you should be today), then what's not planned yet (mint stripes).
  * When plans add up to more than pay, the part past the pay line turns red.
  */
-function PayBar({ income, auto, budgets, spent, ahead = 0, pace, groups, mode, note, save, incomeHref, verdict }: {
-  income: number; auto: number; budgets: number; spent: number; ahead?: number; pace?: number; groups: Array<{ key: AutoGroupKey; cents: number }>;
+function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace, groups, mode, note, save, incomeHref, verdict }: {
+  income: number; auto: number; budgets: number; spent: number; ahead?: number; overInRows?: number; pace?: number; groups: Array<{ key: AutoGroupKey; cents: number }>;
   mode: "now" | "past" | "plan"; note?: React.ReactNode; save?: React.ReactNode; incomeHref?: string; verdict?: SpendToday | null;
 }) {
   const planned = auto + budgets;
@@ -241,10 +244,13 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, pace, groups, mode, n
   const spentIn = Math.min(shown, budgets);
   // Plans still ahead are spoken for: left is what's in no budget row's plans yet, the same as the rows below add up to.
   const aheadIn = Math.min(ahead, Math.max(0, budgets - spentIn));
-  const leftIn = Math.max(0, budgets - shown - aheadIn);
+  // Left is the rows' own sum: each budget minus its spent and plans, a category over its budget counting against it.
+  const net = budgets - shown - aheadIn - (mode === "plan" ? 0 : overInRows);
+  const leftIn = Math.max(0, net);
+  const ownBudgets = budgets - overInRows;
   const incomeAt = (income / total) * 100;
   // One colour per meaning, and the key below lists them in the same order as the bar.
-  const C = { bills: HERO.sage, spent: HERO.mint, ahead: "rgba(127,211,154,.5)", left: "rgba(127,211,154,.22)", free: "rgba(246,241,228,.55)" };
+  const C = { bills: HERO.sage, spent: HERO.mint, ahead: "rgba(143,184,222,.8)", left: "rgba(127,211,154,.22)", free: "rgba(246,241,228,.55)" };
   void groups;
   // Planned past your pay: that's the headline, not "on track" (spending pace can't fix it).
   const head = verdict && verdict.status !== "none"
@@ -264,8 +270,8 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, pace, groups, mode, n
           </p>
           <p className="mt-1.5 font-display leading-none tabular">
             {/* Left to spend counts down to zero; past it, how far over (in red). */}
-            <span className="text-[44px] sm:text-[48px]" style={{ color: spent > budgets ? HERO.over : HERO.cream }}><Money cents={spent > budgets ? spent - budgets : leftIn} whole /></span>
-            <span className="text-[16px]" style={{ color: HERO.soft }}> {spent > budgets ? "over" : "left"} of <Money cents={budgets} whole /></span>
+            <span className="text-[44px] sm:text-[48px]" style={{ color: net < 0 ? HERO.over : HERO.cream }}><Money cents={Math.abs(net)} whole /></span>
+            <span className="text-[16px]" style={{ color: HERO.soft }}> {net < 0 ? "over" : "left"} of <Money cents={ownBudgets} whole /></span>
           </p>
         </>
       ) : balanced ? (
