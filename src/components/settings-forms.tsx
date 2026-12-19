@@ -45,12 +45,20 @@ export function SettingsForm({ snapshot }: { snapshot: Snapshot }) {
   return (
     <ActionForm action={saveSettings} className="grid gap-3 sm:grid-cols-2" aria-label="Forecast settings">
       <MoneyField name="cashFloor" label="Minimum balance" defaultValue={centsToInput(s.cashFloorCents)} hint="The least you ever want in checking. Daily spending limits are set so your balance never drops below it, even on the tightest day." required />
-      <SelectField name="defaultHorizonDays" label="Default forecast length" defaultValue={String(s.defaultHorizonDays)} options={[{ value: "30", label: "30 days" }, { value: "60", label: "60 days" }, { value: "90", label: "90 days" }]} />
-      <Field name="staleAfterDays" type="number" min={1} max={60} label="Treat cash balances as out of date after (days)" defaultValue={s.staleAfterDays} required />
-      <Field name="unseenPlansBufferPct" type="number" min={0} max={50} label="Buffer for plans I can't see (%)" defaultValue={s.unseenPlansBufferPct} hint="If a calendar isn’t connected or stops syncing, there may be plans we can’t see. This keeps a small share of your spare cash aside, just in case." required />
-      <div className="sm:col-span-2">
-        <CheckboxField name="autoPayStatements" label="Schedule card statement payments automatically" defaultChecked={s.autoPayStatements} hint="Assumes you pay each card bill in full on its due date, unless you’ve planned a payment yourself. Turn off only if you plan every card payment by hand." />
-      </div>
+      <SelectField name="defaultHorizonDays" label="How far ahead Plan looks" defaultValue={String(s.defaultHorizonDays)} options={[{ value: "30", label: "30 days" }, { value: "60", label: "60 days" }, { value: "90", label: "90 days" }]} />
+      {/* The rest rarely needs changing: tucked away so the page reads simply. */}
+      <details className="group sm:col-span-2">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-sm font-semibold text-ink [&::-webkit-details-marker]:hidden">
+          Advanced <span aria-hidden className="text-faint transition group-open:rotate-180">⌄</span>
+        </summary>
+        <div className="mt-2 grid gap-3 sm:grid-cols-2">
+          <Field name="staleAfterDays" type="number" min={1} max={60} label="Ask me to update a balance after (days)" defaultValue={s.staleAfterDays} hint="For accounts you update by hand. Bank-linked accounts update themselves." required />
+          <Field name="unseenPlansBufferPct" type="number" min={0} max={50} label="Set aside for plans not in your calendar (%)" defaultValue={s.unseenPlansBufferPct} hint="If a calendar isn’t connected or stops syncing, there may be plans we can’t see. This keeps a small share of your spare cash aside, just in case." required />
+          <div className="sm:col-span-2">
+            <CheckboxField name="autoPayStatements" label="Assume I pay each card bill in full" defaultChecked={s.autoPayStatements} hint="Each card bill is counted on its due date unless you’ve planned a payment yourself. Turn off only if you plan every card payment by hand." />
+          </div>
+        </div>
+      </details>
       <div className="sm:col-span-2"><Submit>Save settings</Submit></div>
     </ActionForm>
   );

@@ -7,7 +7,7 @@ import { completeOnboarding } from "@/app/app/actions";
 import { Info } from "@/components/info";
 import { APP_NAME } from "@/lib/brand";
 
-function Step({ n, title, done, optional, children, why }: { n: number; title: string; done: boolean; optional?: boolean; children: React.ReactNode; why: string }) {
+function Step({ n, title, done, optional, children, why, again = "Add another" }: { n: number; title: string; done: boolean; optional?: boolean; children: React.ReactNode; why: string; /** The link once done: "Add another", or "Change" for one-of-a-kind steps. */ again?: string }) {
   return (
     <section aria-labelledby={`step-${n}`} className={`panel p-4 sm:p-5 ${done ? "border-brand/40" : ""}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -18,7 +18,7 @@ function Step({ n, title, done, optional, children, why }: { n: number; title: s
         {done ? <Badge tone="good">Done</Badge> : optional ? <Badge>Optional</Badge> : <Badge tone="warn">To do</Badge>}
       </div>
       <div className="mt-3" />
-      {done ? <details><summary className="cursor-pointer text-sm text-brand">Add another</summary><div className="mt-3">{children}</div></details> : children}
+      {done ? <details><summary className="cursor-pointer text-sm text-brand">{again}</summary><div className="mt-3">{children}</div></details> : children}
     </section>
   );
 }
@@ -54,7 +54,7 @@ export function OnboardingView({ snapshot, today, demo = false }: ViewProps) {
         </div>
       )}
       <div className="flex flex-col gap-4">
-        <Step n={1} title="About you" done={!!snapshot.profile.onboardedAt || !!snapshot.profile.displayName} optional why="Your time zone decides what “today” is.">
+        <Step n={1} again="Change" title="About you" done={!!snapshot.profile.onboardedAt || !!snapshot.profile.displayName} optional why="Your time zone decides what “today” is.">
           <ProfileForm snapshot={snapshot} detectTimezone />
         </Step>
         <Step n={2} title="Checking account" done={cash.length > 0 && cash.every((c) => c.balanceCents != null)} why="Where your pay lands and bills come out. Enter today's balance.">
@@ -76,7 +76,7 @@ export function OnboardingView({ snapshot, today, demo = false }: ViewProps) {
           <AccountForm accounts={snapshot.accounts} today={today} initialKind="savings" />
           <div className="mt-4 border-t border-line pt-4"><GoalForm accounts={snapshot.accounts} /></div>
         </Step>
-        <Step n={7} title="Your minimum balance" done={!!snapshot.profile.onboardedAt} optional why="The least you want in checking at any time. Daily caps keep you above it.">
+        <Step n={7} again="Change" title="Your minimum balance" done={!!snapshot.profile.onboardedAt} optional why="The least you want in checking at any time. Daily caps keep you above it.">
           <SettingsForm snapshot={snapshot} />
         </Step>
         <form action={completeOnboarding} className="panel flex flex-wrap items-center justify-between gap-3 p-4">
