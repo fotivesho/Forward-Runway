@@ -280,7 +280,7 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace,
       )}
       <p className={`${verdict && verdict.status !== "none" ? "mt-3" : "mt-1.5"} text-[12.5px]`} style={{ color: HERO.soft }}>
         {verdict && verdict.status !== "none" && free < 0 && !balanced ? (
-          <span style={{ color: "#f5c94f" }}>Your budget is <Money cents={-free} whole /> more than your pay{incomeHref ? <> (<Link href={incomeHref} className="press underline decoration-[#4d7a5b] underline-offset-2"><Money cents={income} whole /></Link>)</> : <> (<Money cents={income} whole />)</>}.</span>
+          <span style={{ color: "#f5c94f" }}>You&apos;re on course to spend <Money cents={-free} whole /> more than your pay{incomeHref ? <> (<Link href={incomeHref} className="press underline decoration-[#4d7a5b] underline-offset-2"><Money cents={income} whole /></Link>)</> : <> (<Money cents={income} whole />)</>}.</span>
         ) : (
           <>
             {incomeHref ? <Link href={incomeHref} className="press underline decoration-[#4d7a5b] underline-offset-2">Income <Money cents={income} whole /></Link> : <>Income <Money cents={income} whole /></>} · planned <Money cents={planned} whole />

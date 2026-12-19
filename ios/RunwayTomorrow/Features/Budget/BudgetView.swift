@@ -332,7 +332,7 @@ private struct BudgetHero: View {
             }
             Button(action: openIncome) {
                 if verdict.map({ $0.status != .none }) == true && free < 0 && !balanced {
-                    Text("Your budget is \(Format.dollars(-free)) more than your pay (\(Text(Format.dollars(income)).underline())).")
+                    Text("You're on course to spend \(Format.dollars(-free)) more than your pay (\(Text(Format.dollars(income)).underline())).")
                         .font(.caption)
                         .foregroundStyle(Color(red: 0.961, green: 0.788, blue: 0.31))
                 } else {

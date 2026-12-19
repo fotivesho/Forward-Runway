@@ -222,9 +222,11 @@ function doableTitle(a: AffordCheck["action"]): string {
     case "lean":
       {
         // Say how much smaller: the per-day figure from the option's own detail.
-        const per = a.detail.match(/to about (\$[\d,.]+) a day/)?.[1];
-        const until = a.title.match(/^Run lean until (.*)$/)?.[1];
-        return per && until ? `Fits if you keep to about $${Math.round(Number(per.replace(/[$,]/g, ""))).toLocaleString("en-US")} a day until ${until}.` : a.title.replace(/^Run lean until (.*)$/, "Needs smaller daily limits until $1.");
+        // Name the real trim: nothing extra until payday, then less a day than usual (not just a number that
+        // could read as more than today's limit).
+        const m = a.detail.match(/^Spend nothing extra until ([^.]+)\. After that, keep everyday spending to about (\$[\d,.]+) a day instead of your usual (\$[\d,.]+) until ([^.]+)\./);
+        const whole = (x: string) => "$" + Math.round(Number(x.replace(/[$,]/g, ""))).toLocaleString("en-US");
+        return m ? `Fits if you spend nothing extra until ${m[1]}, then about ${whole(m[2]!)} a day instead of your usual ${whole(m[3]!)} until ${m[4]}.` : a.title.replace(/^Run lean until (.*)$/, "Needs smaller daily limits until $1.");
       }
     case "wait":
       return "Needs you to wait a little.";
@@ -345,7 +347,7 @@ export function explain(check: AffordCheck, reservedCents = 0, fixLabel?: string
     ? `Drops you to ${dollars(after)} on ${formatShort(afterDate)}, under your ${dollars(floor)} minimum.`
     : card
       ? `${card.name.split(" ")[0]} bill would be ${dollars(card.withCents - card.capCents)} more than you can pay.`
-      : `You have ${dollars(r.before)} for ${period}; this is ${dollars(r.shortfall)} more.`;
+      : `It's ${dollars(r.shortfall)} more than the ${dollars(r.before)} you have for ${period}.`;
   // Both reasons when both apply, so a savings amount bigger than the dip still adds up.
   const both = below && r.shortfall > 0 && !card
     ? `It's more than the ${dollars(r.before)} you have for ${period}${check.verdict === "yes_with_plan" ? ". Without the change" : ", and"} your balance would dip to ${dollars(after)} on ${formatShort(afterDate)}, under your ${dollars(floor)} minimum.`

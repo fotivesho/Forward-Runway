@@ -223,7 +223,7 @@ export function HeroAfford({
                     before={r.before}
                     after={Math.max(0, r.after)}
                     tone={r.shortfall > 0 ? C.warn : C.good}
-                    sub={r.shortfall > 0 ? `${usd(r.shortfall)} short` : `${usd(r.after)} left`}
+                    sub={r.shortfall > 0 ? (shown.verdict === "not_yet" ? `${usd(r.shortfall)} short` : `${usd(r.shortfall)} from the change`) : `${usd(r.after)} left`}
                   />
                 )}
                 <Meter
