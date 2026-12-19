@@ -109,6 +109,8 @@ export interface AffordRequest {
   paymentAccountId?: string | null;
   /** Checking one of your own calendar plans: the amount its cap already sets aside (never counted twice). */
   reservedCents?: Cents | null;
+  /** Checking one of your own calendar plans: its id, so the lowest point is worked out without it, then with it (never twice). */
+  planId?: string | null;
 }
 
 /** "$790" when the amount is whole dollars, "$66.52" otherwise. */
@@ -223,7 +225,13 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
   const keepHalf = room.usualAhead != null && !(reserved > 0 && amt === 0) ? Math.ceil(room.usualAhead / 2) : 0;
   const keepShort = Math.max(0, keepHalf - Math.max(0, free - amt));
   const lowest = { before: base.lowest, after: withPurchase.lowest };
-  const lowestUsual = { before: usualLow(input, base, ctx.usualByDay), after: usualLow(input, withPurchase, ctx.usualByDay) };
+  // One of your own plans is already in the usual line: leave it out for "before", and put it back in full for
+  // "after", counted the way Plan counts it (so "after" is Plan's own lowest point).
+  const own = req.planId ? input.plans?.find((p) => p.id === req.planId) : undefined;
+  const usualIn = own ? { ...input, plans: input.plans!.filter((p) => p !== own) } : input;
+  const usualAfterIn = own ? { ...input, plans: [...usualIn.plans!, { ...own, date: req.date, cents: req.amountCents, paymentAccountId: req.paymentAccountId ?? null }] } : input;
+  const usualWith = own ? base : withPurchase;
+  const lowestUsual = { before: usualLow(usualIn, base, ctx.usualByDay), after: usualLow(usualAfterIn, usualWith, ctx.usualByDay) };
 
   const result = (verdict: AffordVerdict, headline: string, action: AffordAction, alternatives: AffordAction[]): AffordCheck => ({
     verdict,
@@ -238,7 +246,7 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
     alternatives,
     plan,
     alreadyShort: floorShortBefore > 0 ? { cents: floorShortBefore, date: base.lowest.date } : null,
-    belowZero: lowestUsual.after.cents < 0 ? firstBelowZero(input, withPurchase, ctx.usualByDay) : null,
+    belowZero: lowestUsual.after.cents < 0 ? firstBelowZero(usualAfterIn, usualWith, ctx.usualByDay) : null,
   });
 
   // Already budgeted in full.

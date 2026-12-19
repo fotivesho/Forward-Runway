@@ -87,7 +87,7 @@ private struct PlanDetail: View {
 
     private var request: AffordRequest {
         AffordRequest(amountCents: view.plannedCents, date: event.date, paymentAccountId: view.checkCredit != nil && credit ? view.creditCardId : nil,
-                      reservedCents: view.advice?.capCents ?? 0)
+                      reservedCents: view.advice?.capCents ?? 0, planId: event.id)
     }
 
     var body: some View {
@@ -423,7 +423,7 @@ private struct PlanDetail: View {
     private var moveAnswer: AffordCheck? {
         guard let moveTo, view.plannedCents > 0 else { return nil }
         return Afford.check(state.context(without: event.id),
-                            AffordRequest(amountCents: view.plannedCents, date: moveTo, paymentAccountId: event.paymentAccountId))
+                            AffordRequest(amountCents: view.plannedCents, date: moveTo, paymentAccountId: event.paymentAccountId, planId: event.id))
     }
 
     private var moveCard: some View {
@@ -502,7 +502,7 @@ struct PlanEditor: View {
 
     private var check: AffordCheck? {
         guard !notSpending, !skipping, amount > 0, amount.cents <= 5_000_000 else { return nil }
-        return Afford.check(state.context(without: view.id), AffordRequest(amountCents: amount.cents, date: day, paymentAccountId: payWith.isEmpty ? nil : payWith))
+        return Afford.check(state.context(without: view.id), AffordRequest(amountCents: amount.cents, date: day, paymentAccountId: payWith.isEmpty ? nil : payWith, planId: view.id))
     }
 
     var body: some View {

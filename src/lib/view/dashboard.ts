@@ -319,7 +319,7 @@ export function buildDashboard(s: Snapshot, today: ISODate, horizon: number, now
   const mainCard = s.accounts.find((a) => a.kind === "credit_card" && !a.archived) ?? null;
   for (const v of events) {
     if (v.duplicate || v.plannedCents <= 0 || v.event.decision === "skip") continue;
-    const req = { amountCents: v.plannedCents, date: v.event.date, reservedCents: suggestedCap.get(v.event.id) ?? 0 };
+    const req = { amountCents: v.plannedCents, date: v.event.date, reservedCents: suggestedCap.get(v.event.id) ?? 0, planId: v.event.id };
     const payCard = s.accounts.find((a) => a.id === v.event.paymentAccountId && a.kind === "credit_card") ?? null;
     v.checkDebit = checkAffordability(ctx, { ...req, paymentAccountId: payCard ? null : v.event.paymentAccountId });
     const card = payCard ?? mainCard;

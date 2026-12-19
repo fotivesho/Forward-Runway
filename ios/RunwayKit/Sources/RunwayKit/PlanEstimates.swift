@@ -788,7 +788,7 @@ public extension EngineInput {
         var copy = self
         copy.plans = events
             .filter { !$0.cancelled && ($0.duplicateOf ?? "").isEmpty && $0.date >= today && $0.decision != .skip && $0.decision != .postpone && $0.estimateSource != "not_spending" }
-            .map { PlanCost(date: $0.date, cents: max(0, $0.capCents ?? $0.estimateCents ?? 0), paymentAccountId: $0.paymentAccountId) }
+            .map { PlanCost(id: $0.id, date: $0.date, cents: max(0, $0.capCents ?? $0.estimateCents ?? 0), paymentAccountId: $0.paymentAccountId) }
             .filter { $0.cents > 0 }
         return copy
     }

@@ -80,9 +80,9 @@ function EditPlanForm({ snapshot, today, nextPayday, events, calendarIncomplete,
   const check = useMemo(
     () =>
       !notSpending && !skipping && cents && cents > 0 && cents <= 5_000_000 && validDate
-        ? checkAffordability(ctx, { amountCents: cents, date, paymentAccountId: payWith || null })
+        ? checkAffordability(ctx, { amountCents: cents, date, paymentAccountId: payWith || null, planId: ev?.id ?? null })
         : null,
-    [ctx, cents, date, payWith, validDate, notSpending, skipping],
+    [ctx, cents, date, payWith, validDate, notSpending, skipping, ev?.id],
   );
   const short = title.length > 24 ? title.slice(0, 24) + "…" : title;
   return (

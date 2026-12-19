@@ -117,7 +117,7 @@ export function explain(check: AffordCheck, reservedCents = 0, fixLabel?: string
   const gap = below
     ? `Without a change, ${dip}`
     : card
-      ? `${card.name.split(" ")[0]} bill would be ${dollars(card.withCents - card.capCents)} more than you can pay.`
+      ? `${card.name.split(" ")[0]} bill would be ${dollars(Math.ceil((card.withCents - card.capCents) / 100) * 100)} more than you can pay.`
       : `That's ${dollars(Math.ceil(r.shortfall / 100) * 100)} more than your spare cash for ${period} (${spare}).`;
   // With a change: one reason, the one the change answers. Past your spare cash, say where the rest comes from,
   // so the amount in the change (from savings, or a few dollars a day less) is the gap you see.

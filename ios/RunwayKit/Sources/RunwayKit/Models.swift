@@ -357,11 +357,14 @@ public struct EngineInput: Codable, Sendable, Hashable {
     public var tripLater: [String: Day]?
 
     public struct PlanCost: Codable, Sendable, Hashable {
+        /// The calendar plan it comes from, so checking that plan can leave it out (never counted twice).
+        public var id: String? = nil
         public var date: Day
         public var cents: Cents
         public var paymentAccountId: String?
 
-        public init(date: Day, cents: Cents, paymentAccountId: String? = nil) {
+        public init(id: String? = nil, date: Day, cents: Cents, paymentAccountId: String? = nil) {
+            self.id = id
             self.date = date
             self.cents = cents
             self.paymentAccountId = paymentAccountId

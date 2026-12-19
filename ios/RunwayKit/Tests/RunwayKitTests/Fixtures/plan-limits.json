@@ -4132,6 +4132,7 @@
   "calendarIncomplete": false,
   "plans": [
    {
+    "id": "00000000-0000-4000-e000-000000000011",
     "date": "2027-01-12",
     "cents": 180000,
     "paymentAccountId": null
@@ -6839,8 +6840,8 @@
        "date": "2026-12-08"
       },
       "after": {
-       "cents": 99211,
-       "date": "2027-02-16"
+       "cents": 277781,
+       "date": "2026-12-08"
       }
      },
      "floorCents": 50000,
@@ -6969,8 +6970,8 @@
        "date": "2026-12-08"
       },
       "after": {
-       "cents": 99211,
-       "date": "2027-02-16"
+       "cents": 277781,
+       "date": "2026-12-08"
       }
      },
      "floorCents": 50000,
@@ -7097,8 +7098,8 @@
        "date": "2026-12-08"
       },
       "after": {
-       "cents": 99211,
-       "date": "2027-02-16"
+       "cents": 277781,
+       "date": "2026-12-08"
       }
      },
      "floorCents": 50000,
@@ -12401,26 +12402,31 @@
   "calendarIncomplete": false,
   "plans": [
    {
+    "id": "00000000-0000-4000-e000-000000000011",
     "date": "2027-01-12",
     "cents": 180000,
     "paymentAccountId": null
    },
    {
+    "id": "y2",
     "date": "2026-12-07",
     "cents": 12000,
     "paymentAccountId": "00000000-0000-4000-8000-000000000004"
    },
    {
+    "id": "y5",
     "date": "2026-12-25",
     "cents": 60000,
     "paymentAccountId": null
    },
    {
+    "id": "y6",
     "date": "2027-01-14",
     "cents": 45000,
     "paymentAccountId": null
    },
    {
+    "id": "y8",
     "date": "2026-12-05",
     "cents": 2500,
     "paymentAccountId": null
@@ -14283,7 +14289,7 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 159711,
+       "cents": 162211,
        "date": "2027-02-16"
       },
       "after": {
@@ -14371,7 +14377,7 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 159711,
+       "cents": 162211,
        "date": "2027-02-16"
       },
       "after": {
@@ -14458,7 +14464,7 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 159711,
+       "cents": 162211,
        "date": "2027-02-16"
       },
       "after": {
@@ -14947,7 +14953,7 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 159711,
+       "cents": 171711,
        "date": "2027-02-16"
       },
       "after": {
@@ -15086,7 +15092,7 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 159711,
+       "cents": 171711,
        "date": "2027-02-16"
       },
       "after": {
@@ -15173,7 +15179,7 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 159711,
+       "cents": 171711,
        "date": "2027-02-16"
       },
       "after": {
@@ -16433,7 +16439,7 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 159711,
+       "cents": 219711,
        "date": "2027-02-16"
       },
       "after": {
@@ -16521,7 +16527,7 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 159711,
+       "cents": 219711,
        "date": "2027-02-16"
       },
       "after": {
@@ -16608,7 +16614,7 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 159711,
+       "cents": 219711,
        "date": "2027-02-16"
       },
       "after": {
@@ -16732,11 +16738,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 159711,
-       "date": "2027-02-16"
+       "cents": 277131,
+       "date": "2026-12-08"
       },
       "after": {
-       "cents": -20289,
+       "cents": 159711,
        "date": "2027-02-16"
       }
      },
@@ -16835,10 +16841,7 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": {
-      "cents": -20289,
-      "date": "2027-02-16"
-     }
+     "belowZero": null
     },
     "checkDebit": {
      "verdict": "yes_with_plan",
@@ -16865,11 +16868,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 159711,
-       "date": "2027-02-16"
+       "cents": 277131,
+       "date": "2026-12-08"
       },
       "after": {
-       "cents": -20289,
+       "cents": 159711,
        "date": "2027-02-16"
       }
      },
@@ -16968,10 +16971,7 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": {
-      "cents": -20289,
-      "date": "2027-02-16"
-     }
+     "belowZero": null
     },
     "checkCredit": {
      "verdict": "yes_with_plan",
@@ -16996,11 +16996,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 159711,
-       "date": "2027-02-16"
+       "cents": 277131,
+       "date": "2026-12-08"
       },
       "after": {
-       "cents": -20289,
+       "cents": 159711,
        "date": "2027-02-16"
       }
      },
@@ -17093,10 +17093,7 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": {
-      "cents": -20289,
-      "date": "2027-02-16"
-     }
+     "belowZero": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -17140,7 +17137,7 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 159711,
+       "cents": 204711,
        "date": "2027-02-16"
       },
       "after": {
@@ -17228,7 +17225,7 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 159711,
+       "cents": 204711,
        "date": "2027-02-16"
       },
       "after": {
@@ -17315,7 +17312,7 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 159711,
+       "cents": 204711,
        "date": "2027-02-16"
       },
       "after": {
@@ -22614,26 +22611,31 @@
   "calendarIncomplete": false,
   "plans": [
    {
+    "id": "00000000-0000-4000-e000-000000000011",
     "date": "2027-01-12",
     "cents": 180000,
     "paymentAccountId": null
    },
    {
+    "id": "y2",
     "date": "2026-12-07",
     "cents": 12000,
     "paymentAccountId": "00000000-0000-4000-8000-000000000004"
    },
    {
+    "id": "y5",
     "date": "2026-12-25",
     "cents": 60000,
     "paymentAccountId": null
    },
    {
+    "id": "y6",
     "date": "2027-01-14",
     "cents": 45000,
     "paymentAccountId": null
    },
    {
+    "id": "y8",
     "date": "2026-12-05",
     "cents": 2500,
     "paymentAccountId": null
@@ -24498,7 +24500,7 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -94289,
+       "cents": -91789,
        "date": "2027-02-16"
       },
       "after": {
@@ -24616,7 +24618,7 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -94289,
+       "cents": -91789,
        "date": "2027-02-16"
       },
       "after": {
@@ -24733,7 +24735,7 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -94289,
+       "cents": -91789,
        "date": "2027-02-16"
       },
       "after": {
@@ -25342,11 +25344,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -94289,
+       "cents": -82289,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": -96789,
+       "cents": -94289,
        "date": "2027-02-16"
       }
      },
@@ -25511,7 +25513,7 @@
       "date": "2026-12-05"
      },
      "belowZero": {
-      "cents": -96789,
+      "cents": -94289,
       "date": "2027-02-16"
      }
     },
@@ -25540,11 +25542,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -94289,
+       "cents": -82289,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": -96789,
+       "cents": -94289,
        "date": "2027-02-16"
       }
      },
@@ -25639,7 +25641,7 @@
       "date": "2026-12-05"
      },
      "belowZero": {
-      "cents": -96789,
+      "cents": -94289,
       "date": "2027-02-16"
      }
     },
@@ -25666,11 +25668,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -94289,
+       "cents": -82289,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": -96789,
+       "cents": -94289,
        "date": "2027-02-16"
       }
      },
@@ -25835,7 +25837,7 @@
       "date": "2026-12-05"
      },
      "belowZero": {
-      "cents": -96789,
+      "cents": -94289,
       "date": "2027-02-16"
      }
     },
@@ -27260,7 +27262,7 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -94289,
+       "cents": -34289,
        "date": "2027-02-16"
       },
       "after": {
@@ -27378,7 +27380,7 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -94289,
+       "cents": -34289,
        "date": "2027-02-16"
       },
       "after": {
@@ -27495,7 +27497,7 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -94289,
+       "cents": -34289,
        "date": "2027-02-16"
       },
       "after": {
@@ -27649,11 +27651,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -94289,
-       "date": "2027-02-16"
+       "cents": 23131,
+       "date": "2026-12-08"
       },
       "after": {
-       "cents": -274289,
+       "cents": -94289,
        "date": "2027-02-16"
       }
      },
@@ -27767,8 +27769,8 @@
       "date": "2026-12-05"
      },
      "belowZero": {
-      "cents": -83141,
-      "date": "2027-01-15"
+      "cents": -94289,
+      "date": "2027-02-16"
      }
     },
     "checkDebit": {
@@ -27796,11 +27798,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -94289,
-       "date": "2027-02-16"
+       "cents": 23131,
+       "date": "2026-12-08"
       },
       "after": {
-       "cents": -274289,
+       "cents": -94289,
        "date": "2027-02-16"
       }
      },
@@ -27914,8 +27916,8 @@
       "date": "2026-12-05"
      },
      "belowZero": {
-      "cents": -83141,
-      "date": "2027-01-15"
+      "cents": -94289,
+      "date": "2027-02-16"
      }
     },
     "checkCredit": {
@@ -27941,11 +27943,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -94289,
-       "date": "2027-02-16"
+       "cents": 23131,
+       "date": "2026-12-08"
       },
       "after": {
-       "cents": -274289,
+       "cents": -94289,
        "date": "2027-02-16"
       }
      },
@@ -28066,7 +28068,7 @@
       "date": "2026-12-05"
      },
      "belowZero": {
-      "cents": -274289,
+      "cents": -94289,
       "date": "2027-02-16"
      }
     },
@@ -28112,7 +28114,7 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -94289,
+       "cents": -49289,
        "date": "2027-02-16"
       },
       "after": {
@@ -28230,7 +28232,7 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -94289,
+       "cents": -49289,
        "date": "2027-02-16"
       },
       "after": {
@@ -28347,7 +28349,7 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -94289,
+       "cents": -49289,
        "date": "2027-02-16"
       },
       "after": {
@@ -33937,26 +33939,31 @@
   "calendarIncomplete": true,
   "plans": [
    {
+    "id": "00000000-0000-4000-e000-000000000011",
     "date": "2027-01-12",
     "cents": 180000,
     "paymentAccountId": null
    },
    {
+    "id": "y2",
     "date": "2026-12-07",
     "cents": 12000,
     "paymentAccountId": "00000000-0000-4000-8000-000000000004"
    },
    {
+    "id": "y5",
     "date": "2026-12-25",
     "cents": 60000,
     "paymentAccountId": null
    },
    {
+    "id": "y6",
     "date": "2027-01-14",
     "cents": 45000,
     "paymentAccountId": null
    },
    {
+    "id": "y8",
     "date": "2026-12-05",
     "cents": 2500,
     "paymentAccountId": null
@@ -35819,7 +35826,7 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 159711,
+       "cents": 162211,
        "date": "2027-02-16"
       },
       "after": {
@@ -35907,7 +35914,7 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 159711,
+       "cents": 162211,
        "date": "2027-02-16"
       },
       "after": {
@@ -35994,7 +36001,7 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 159711,
+       "cents": 162211,
        "date": "2027-02-16"
       },
       "after": {
@@ -36483,7 +36490,7 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 159711,
+       "cents": 171711,
        "date": "2027-02-16"
       },
       "after": {
@@ -36622,7 +36629,7 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 159711,
+       "cents": 171711,
        "date": "2027-02-16"
       },
       "after": {
@@ -36709,7 +36716,7 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 159711,
+       "cents": 171711,
        "date": "2027-02-16"
       },
       "after": {
@@ -37969,7 +37976,7 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 159711,
+       "cents": 219711,
        "date": "2027-02-16"
       },
       "after": {
@@ -38057,7 +38064,7 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 159711,
+       "cents": 219711,
        "date": "2027-02-16"
       },
       "after": {
@@ -38144,7 +38151,7 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 159711,
+       "cents": 219711,
        "date": "2027-02-16"
       },
       "after": {
@@ -38268,11 +38275,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 159711,
-       "date": "2027-02-16"
+       "cents": 277131,
+       "date": "2026-12-08"
       },
       "after": {
-       "cents": -20289,
+       "cents": 159711,
        "date": "2027-02-16"
       }
      },
@@ -38371,10 +38378,7 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": {
-      "cents": -20289,
-      "date": "2027-02-16"
-     }
+     "belowZero": null
     },
     "checkDebit": {
      "verdict": "yes_with_plan",
@@ -38401,11 +38405,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 159711,
-       "date": "2027-02-16"
+       "cents": 277131,
+       "date": "2026-12-08"
       },
       "after": {
-       "cents": -20289,
+       "cents": 159711,
        "date": "2027-02-16"
       }
      },
@@ -38504,10 +38508,7 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": {
-      "cents": -20289,
-      "date": "2027-02-16"
-     }
+     "belowZero": null
     },
     "checkCredit": {
      "verdict": "yes_with_plan",
@@ -38532,11 +38533,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 159711,
-       "date": "2027-02-16"
+       "cents": 277131,
+       "date": "2026-12-08"
       },
       "after": {
-       "cents": -20289,
+       "cents": 159711,
        "date": "2027-02-16"
       }
      },
@@ -38629,10 +38630,7 @@
       ]
      },
      "alreadyShort": null,
-     "belowZero": {
-      "cents": -20289,
-      "date": "2027-02-16"
-     }
+     "belowZero": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -38676,7 +38674,7 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 159711,
+       "cents": 204711,
        "date": "2027-02-16"
       },
       "after": {
@@ -38764,7 +38762,7 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 159711,
+       "cents": 204711,
        "date": "2027-02-16"
       },
       "after": {
@@ -38851,7 +38849,7 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 159711,
+       "cents": 204711,
        "date": "2027-02-16"
       },
       "after": {

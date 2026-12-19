@@ -391,10 +391,10 @@ public struct DayLimits: Sendable {
                 if v.duplicate != nil || v.plannedCents <= 0 || v.event.decision == .skip { continue }
                 let reserved = suggestedCap[v.event.id] ?? 0
                 let payCard = input.accounts.first { $0.id == v.event.paymentAccountId && $0.kind == .creditCard }
-                events[k].checkDebit = Afford.check(ctx, AffordRequest(amountCents: v.plannedCents, date: v.event.date, paymentAccountId: payCard != nil ? nil : v.event.paymentAccountId, reservedCents: reserved))
+                events[k].checkDebit = Afford.check(ctx, AffordRequest(amountCents: v.plannedCents, date: v.event.date, paymentAccountId: payCard != nil ? nil : v.event.paymentAccountId, reservedCents: reserved, planId: v.event.id))
                 let card = payCard ?? mainCard
                 events[k].creditCardId = card?.id
-                events[k].checkCredit = card.map { Afford.check(ctx, AffordRequest(amountCents: v.plannedCents, date: v.event.date, paymentAccountId: $0.id, reservedCents: reserved)) }
+                events[k].checkCredit = card.map { Afford.check(ctx, AffordRequest(amountCents: v.plannedCents, date: v.event.date, paymentAccountId: $0.id, reservedCents: reserved, planId: v.event.id)) }
                 events[k].check = payCard != nil ? events[k].checkCredit : events[k].checkDebit
             }
         }

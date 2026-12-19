@@ -337,12 +337,15 @@ public struct AffordRequest: Codable, Sendable, Hashable {
     public var paymentAccountId: String?
     /// Checking one of your own calendar plans: the amount its cap already sets aside.
     public var reservedCents: Cents?
+    /// Checking one of your own calendar plans: its id, so the lowest point is worked out without it, then with it (never twice).
+    public var planId: String?
 
-    public init(amountCents: Cents, date: Day, paymentAccountId: String? = nil, reservedCents: Cents? = nil) {
+    public init(amountCents: Cents, date: Day, paymentAccountId: String? = nil, reservedCents: Cents? = nil, planId: String? = nil) {
         self.amountCents = amountCents
         self.date = date
         self.paymentAccountId = paymentAccountId
         self.reservedCents = reservedCents
+        self.planId = planId
     }
 }
 
@@ -450,9 +453,22 @@ public enum Afford {
         let keepHalf: Cents = room.usualAhead.map { !(reserved > 0 && amt == 0) ? Cents((Double($0) / 2).rounded(.up)) : 0 } ?? 0
         let keepShort = max(0, keepHalf - max(0, free - amt))
         let lowest = AffordCheck.Lows(before: base.lowest, after: withPurchase.lowest)
-        let lowestUsual = AffordCheck.Lows(before: usualLow(input, base, ctx.usualByDay), after: usualLow(input, withPurchase, ctx.usualByDay))
+        // One of your own plans is already in the usual line: leave it out for "before", and put it back in full for
+        // "after", counted the way Plan counts it (so "after" is Plan's own lowest point).
+        var usualIn = input
+        var usualAfterIn = input
+        var usualWith = withPurchase
+        if let id = req.planId, let i = input.plans?.firstIndex(where: { $0.id == id }), var mine = input.plans?[i] {
+            usualIn.plans?.remove(at: i)
+            mine.date = req.date
+            mine.cents = req.amountCents
+            mine.paymentAccountId = req.paymentAccountId
+            usualAfterIn.plans = (usualIn.plans ?? []) + [mine]
+            usualWith = base
+        }
+        let lowestUsual = AffordCheck.Lows(before: usualLow(usualIn, base, ctx.usualByDay), after: usualLow(usualAfterIn, usualWith, ctx.usualByDay))
 
-        let belowZero = lowestUsual.after.cents < 0 ? firstBelowZero(input, withPurchase, ctx.usualByDay) : nil
+        let belowZero = lowestUsual.after.cents < 0 ? firstBelowZero(usualAfterIn, usualWith, ctx.usualByDay) : nil
         func result(_ verdict: AffordVerdict, _ headline: String, _ action: AffordAction, _ alternatives: [AffordAction]) -> AffordCheck {
             AffordCheck(verdict: verdict, headline: headline, room: room, lowest: lowest, lowestUsual: lowestUsual, floorCents: floor,
                         alreadyShort: floorShortBefore > 0 ? LowPoint(date: base.lowest.date, cents: floorShortBefore) : nil,

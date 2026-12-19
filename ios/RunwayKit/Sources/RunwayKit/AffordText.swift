@@ -148,7 +148,7 @@ public enum AffordText {
         if below {
             gap = "Without a change, \(dip)"
         } else if let card {
-            gap = "\(first(card.name)) bill would be \(dollars(card.withCents - card.capCents)) more than you can pay."
+            gap = "\(first(card.name)) bill would be \(dollars(Cents((Double(card.withCents - card.capCents) / 100).rounded(.up)) * 100)) more than you can pay."
         } else {
             let up = Cents((Double(r.shortfall) / 100).rounded(.up)) * 100
             gap = "That's \(dollars(up)) more than your spare cash for \(period) (\(spare))."

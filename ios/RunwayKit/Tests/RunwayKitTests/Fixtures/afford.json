@@ -3784,6 +3784,7 @@
     },
     "plans": [
      {
+      "id": "00000000-0000-4000-e000-000000000011",
       "date": "2027-01-10",
       "cents": 180000,
       "paymentAccountId": null
@@ -11472,6 +11473,7 @@
     },
     "plans": [
      {
+      "id": "00000000-0000-4000-e000-000000000011",
       "date": "2027-01-10",
       "cents": 180000,
       "paymentAccountId": null
@@ -19275,6 +19277,7 @@
     },
     "plans": [
      {
+      "id": "00000000-0000-4000-e000-000000000011",
       "date": "2027-04-05",
       "cents": 180000,
       "paymentAccountId": null
@@ -51928,7 +51931,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,224 from Emergency fund. Visa bill would be $1,223 more than you can pay."
+    "why": "Needs $1,224 from Emergency fund. Visa bill would be $1,224 more than you can pay."
    },
    "todayLine": null
   },
@@ -52561,7 +52564,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,224 from Emergency fund. Visa bill would be $1,223 more than you can pay."
+    "why": "Needs $1,224 from Emergency fund. Visa bill would be $1,224 more than you can pay."
    },
    "todayLine": null
   },
@@ -53787,7 +53790,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,499 from Emergency fund. Visa bill would be $1,498 more than you can pay."
+    "why": "Needs $1,499 from Emergency fund. Visa bill would be $1,499 more than you can pay."
    },
    "todayLine": null
   },
@@ -54420,7 +54423,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,499 from Emergency fund. Visa bill would be $1,498 more than you can pay."
+    "why": "Needs $1,499 from Emergency fund. Visa bill would be $1,499 more than you can pay."
    },
    "todayLine": null
   },
@@ -55791,7 +55794,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $2,399 from Emergency fund. Visa bill would be $2,398 more than you can pay."
+    "why": "Needs $2,399 from Emergency fund. Visa bill would be $2,399 more than you can pay."
    },
    "todayLine": null
   },
@@ -56424,7 +56427,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $2,399 from Emergency fund. Visa bill would be $2,398 more than you can pay."
+    "why": "Needs $2,399 from Emergency fund. Visa bill would be $2,399 more than you can pay."
    },
    "todayLine": null
   },
@@ -57601,7 +57604,7 @@
    ],
    "said": {
     "title": "Not yet",
-    "why": "Visa bill would be $5,198 more than you can pay. Savings can't cover it yet."
+    "why": "Visa bill would be $5,199 more than you can pay. Savings can't cover it yet."
    },
    "todayLine": null
   },
@@ -58051,7 +58054,7 @@
    ],
    "said": {
     "title": "Not yet",
-    "why": "Visa bill would be $5,198 more than you can pay. Savings can't cover it yet."
+    "why": "Visa bill would be $5,199 more than you can pay. Savings can't cover it yet."
    },
    "todayLine": null
   },
@@ -59089,7 +59092,7 @@
    ],
    "said": {
     "title": "Not yet",
-    "why": "Visa bill would be $16,198 more than you can pay. Savings can't cover it yet."
+    "why": "Visa bill would be $16,199 more than you can pay. Savings can't cover it yet."
    },
    "todayLine": null
   },
@@ -59404,7 +59407,7 @@
    ],
    "said": {
     "title": "Not yet",
-    "why": "Visa bill would be $16,198 more than you can pay. Savings can't cover it yet."
+    "why": "Visa bill would be $16,199 more than you can pay. Savings can't cover it yet."
    },
    "todayLine": null
   },
