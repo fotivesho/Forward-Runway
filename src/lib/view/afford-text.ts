@@ -108,8 +108,11 @@ export function explain(check: AffordCheck, reservedCents = 0, fixLabel?: string
   // Spare cash as said beside a shortfall: whatever is past it (rounded up) and it add up to the price exactly.
   const spare = dollars(r.before + r.shortfall - Math.ceil(r.shortfall / 100) * 100);
   // Under $0 is an overdraft: say it in those words.
+  // Under $0: name the first day it happens (and how low it gets, when that's later).
+  const zero = check.belowZero ?? null;
+  const zeroAt = zero && zero.date !== afterDate ? `on ${formatShort(zero.date)}, down to ${dollars(after)} on ${formatShort(afterDate)}` : `(to ${dollars(after)}) on ${formatShort(afterDate)}`;
   const dip = after < 0
-    ? `checking would go below $0 (to ${dollars(after)}) on ${formatShort(afterDate)}: you could be charged an overdraft fee.`
+    ? `checking would go below $0 ${zeroAt}: you could be charged an overdraft fee.`
     : `your balance would dip to ${dollars(after)} on ${formatShort(afterDate)}, under your ${dollars(floor)} minimum.`;
   const gap = below
     ? `Without a change, ${dip}`
@@ -136,7 +139,11 @@ export function explain(check: AffordCheck, reservedCents = 0, fixLabel?: string
         ? `That's the part past your ${spare} spare cash for ${period}.`
         : `Your spare cash for ${period} is ${spare}, so the other ${extra} ${check.action.kind === "lean" ? "comes from your next pay periods" : "needs the change"}.`
       : below ? `${without} ${dip}` : gap);
-    return { title: verdictWord(check), why: `${fixLabel ? `${fixLabel}.` : doableTitle(check.action)} ${why}` };
+    // Savings fixes it, but only if it's moved first: say when checking would go under $0 without it.
+    const overdraft = zero && !card && check.action.kind === "move" && !why.includes("below $0")
+      ? ` Move it first: without it, checking goes below $0 on ${formatShort(zero.date)} (to ${dollars(zero.cents)}) and you could be charged an overdraft fee.`
+      : "";
+    return { title: verdictWord(check), why: `${fixLabel ? `${fixLabel}.` : doableTitle(check.action)} ${why}${overdraft}` };
   }
   // Both reasons when both apply, so a savings amount bigger than the dip still adds up.
   const both = below && r.shortfall > 0 && !card ? `It's more than your spare cash for ${period} (${spare}), and ${dip}` : gap;

@@ -64,6 +64,8 @@ export interface AffordCheck {
   floorCents: Cents;
   /** Cash already dips under your minimum without this purchase: how far, and when (not this purchase's doing). */
   alreadyShort?: { cents: Cents; date: ISODate } | null;
+  /** With this purchase and your usual everyday spending: the first day checking goes below $0 (an overdraft), if any. */
+  belowZero?: { cents: Cents; date: ISODate } | null;
   /** When the money actually leaves your cash. */
   cash: { date: ISODate; viaCard: string | null; statementCloses: ISODate | null; beyondHorizon: boolean };
   /** Paying by card: the statement it lands on, usual vs. with this purchase (incl. typical card spending). */
@@ -236,6 +238,7 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
     alternatives,
     plan,
     alreadyShort: floorShortBefore > 0 ? { cents: floorShortBefore, date: base.lowest.date } : null,
+    belowZero: lowestUsual.after.cents < 0 ? firstBelowZero(input, withPurchase, ctx.usualByDay) : null,
   });
 
   // Already budgeted in full.
@@ -476,6 +479,17 @@ function usualLow(input: EngineInput, f: Forecast, byDay?: Record<ISODate, Cents
     if (c < low.cents) low = { cents: c, date: d.date };
   }
   return Number.isFinite(low.cents) ? low : { cents: f.startingCashCents, date: f.startDate };
+}
+
+/** The first day the balance (with your usual everyday spending) goes under $0, and how far. */
+function firstBelowZero(input: EngineInput, f: Forecast, byDay?: Record<ISODate, Cents>): { cents: Cents; date: ISODate } | null {
+  const b = byDay ? null : spendingBaseline(input);
+  const cash = everydayCash(input, f, (d) => (byDay ? (byDay[d] ?? 0) : b!.reliable ? b!.byWeekday[dayOfWeek(d)]! : b!.avgDailyCents));
+  for (const [i, d] of f.days.entries()) {
+    const c = d.closingCents - cash.cumulative[i]!;
+    if (c < 0) return { cents: c, date: d.date };
+  }
+  return null;
 }
 
 /** The one word for a verdict, the same everywhere (sheet, landing, plans). */

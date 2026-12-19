@@ -5844,7 +5844,8 @@
        "Buy on Dec 6 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -5931,7 +5932,8 @@
        "Buy on Dec 6 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -6068,7 +6070,8 @@
        "On Visa Rewards it lands on the statement closing Dec 20 and is paid in full from cash on Jan 15 (projected statement $645.01). If it isn't paid in full, interest is about $0.00 a month at 24.99% APR."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -6190,7 +6193,8 @@
        "Buy on Dec 10 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -6277,7 +6281,8 @@
        "Buy on Dec 10 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -6414,7 +6419,8 @@
        "On Visa Rewards it lands on the statement closing Dec 20 and is paid in full from cash on Jan 15 (projected statement $645.01). If it isn't paid in full, interest is about $0.00 a month at 24.99% APR."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -6519,7 +6525,8 @@
        "Buy on Dec 13 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -6606,7 +6613,8 @@
        "Buy on Dec 13 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -6743,7 +6751,8 @@
        "On Visa Rewards it lands on the statement closing Dec 20 and is paid in full from cash on Jan 15 (projected statement $645.01). If it isn't paid in full, interest is about $0.00 a month at 24.99% APR."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -6924,7 +6933,8 @@
        "Buy on Jan 12 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkDebit": {
      "verdict": "yes_with_plan",
@@ -7053,7 +7063,8 @@
        "Buy on Jan 12 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkCredit": {
      "verdict": "yes_with_plan",
@@ -7174,7 +7185,8 @@
        "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $2,434.98). If it isn't paid in full, interest is about $37.49 a month at 24.99% APR."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -7279,7 +7291,8 @@
        "Buy on Jan 18 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -7366,7 +7379,8 @@
        "Buy on Jan 18 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -7469,7 +7483,8 @@
        "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $634.99). If it isn't paid in full, interest is about $0.00 a month at 24.99% APR."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -7574,7 +7589,8 @@
        "Buy on Jan 22 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -7661,7 +7677,8 @@
        "Buy on Jan 22 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -7765,7 +7782,8 @@
        "On Visa Rewards it lands on the statement closing Feb 20 and is paid in full from cash on Mar 15 (projected statement $534.99). If it isn't paid in full, interest is about $0.00 a month at 24.99% APR."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -7870,7 +7888,8 @@
        "Buy on Jan 25 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -7957,7 +7976,8 @@
        "Buy on Jan 25 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -8061,7 +8081,8 @@
        "On Visa Rewards it lands on the statement closing Feb 20 and is paid in full from cash on Mar 15 (projected statement $534.99). If it isn't paid in full, interest is about $0.00 a month at 24.99% APR."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    }
@@ -14314,7 +14335,8 @@
        "Buy on Dec 5 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -14401,7 +14423,8 @@
        "Buy on Dec 5 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -14538,7 +14561,8 @@
        "On Visa Rewards it lands on the statement closing Dec 20 and is paid in full from cash on Jan 15 (projected statement $645.01). If it isn't paid in full, interest is about $0.00 a month at 24.99% APR."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -14643,7 +14667,8 @@
        "Buy on Dec 6 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -14730,7 +14755,8 @@
        "Buy on Dec 6 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -14867,7 +14893,8 @@
        "On Visa Rewards it lands on the statement closing Dec 20 and is paid in full from cash on Jan 15 (projected statement $645.01). If it isn't paid in full, interest is about $0.00 a month at 24.99% APR."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -15023,7 +15050,8 @@
        "On Visa Rewards it lands on the statement closing Dec 20 and is paid in full from cash on Jan 15 (projected statement $645.01). If it isn't paid in full, interest is about $0.00 a month at 24.99% APR."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -15110,7 +15138,8 @@
        "Buy on Dec 7 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -15247,7 +15276,8 @@
        "On Visa Rewards it lands on the statement closing Dec 20 and is paid in full from cash on Jan 15 (projected statement $645.01). If it isn't paid in full, interest is about $0.00 a month at 24.99% APR."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -15407,7 +15437,8 @@
        "Buy on Dec 10 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -15494,7 +15525,8 @@
        "Buy on Dec 10 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -15631,7 +15663,8 @@
        "On Visa Rewards it lands on the statement closing Dec 20 and is paid in full from cash on Jan 15 (projected statement $645.01). If it isn't paid in full, interest is about $0.00 a month at 24.99% APR."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -15736,7 +15769,8 @@
        "Buy on Dec 13 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -15823,7 +15857,8 @@
        "Buy on Dec 13 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -15960,7 +15995,8 @@
        "On Visa Rewards it lands on the statement closing Dec 20 and is paid in full from cash on Jan 15 (projected statement $645.01). If it isn't paid in full, interest is about $0.00 a month at 24.99% APR."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -16065,7 +16101,8 @@
        "Buy on Dec 13 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -16152,7 +16189,8 @@
        "Buy on Dec 13 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkCredit": {
      "verdict": "yes_with_plan",
@@ -16307,7 +16345,8 @@
        "On Visa Rewards it lands on the statement closing Dec 20 and is paid in full from cash on Jan 15 (projected statement $945.00). If it isn't paid in full, interest is about $6.25 a month at 24.99% APR."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -16446,7 +16485,8 @@
        "Buy on Dec 25 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -16533,7 +16573,8 @@
        "Buy on Dec 25 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -16636,7 +16677,8 @@
        "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $634.99). If it isn't paid in full, interest is about $0.00 a month at 24.99% APR."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -16783,7 +16825,11 @@
        "Buy on Jan 12 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": {
+      "cents": -20289,
+      "date": "2027-02-16"
+     }
     },
     "checkDebit": {
      "verdict": "yes_with_plan",
@@ -16912,7 +16958,11 @@
        "Buy on Jan 12 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": {
+      "cents": -20289,
+      "date": "2027-02-16"
+     }
     },
     "checkCredit": {
      "verdict": "yes_with_plan",
@@ -17033,7 +17083,11 @@
        "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $2,434.98). If it isn't paid in full, interest is about $37.49 a month at 24.99% APR."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": {
+      "cents": -20289,
+      "date": "2027-02-16"
+     }
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -17138,7 +17192,8 @@
        "Buy on Jan 14 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -17225,7 +17280,8 @@
        "Buy on Jan 14 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -17328,7 +17384,8 @@
        "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $634.99). If it isn't paid in full, interest is about $0.00 a month at 24.99% APR."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -17433,7 +17490,8 @@
        "Buy on Jan 18 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -17520,7 +17578,8 @@
        "Buy on Jan 18 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -17623,7 +17682,8 @@
        "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $634.99). If it isn't paid in full, interest is about $0.00 a month at 24.99% APR."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -17728,7 +17788,8 @@
        "Buy on Jan 22 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -17815,7 +17876,8 @@
        "Buy on Jan 22 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -17919,7 +17981,8 @@
        "On Visa Rewards it lands on the statement closing Feb 20 and is paid in full from cash on Mar 15 (projected statement $534.99). If it isn't paid in full, interest is about $0.00 a month at 24.99% APR."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -18024,7 +18087,8 @@
        "Buy on Jan 25 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -18111,7 +18175,8 @@
        "Buy on Jan 25 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -18215,7 +18280,8 @@
        "On Visa Rewards it lands on the statement closing Feb 20 and is paid in full from cash on Mar 15 (projected statement $534.99). If it isn't paid in full, interest is about $0.00 a month at 24.99% APR."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -24504,6 +24570,10 @@
      "alreadyShort": {
       "cents": 21250,
       "date": "2026-12-05"
+     },
+     "belowZero": {
+      "cents": -94289,
+      "date": "2027-02-16"
      }
     },
     "checkDebit": {
@@ -24618,6 +24688,10 @@
      "alreadyShort": {
       "cents": 21250,
       "date": "2026-12-05"
+     },
+     "belowZero": {
+      "cents": -94289,
+      "date": "2027-02-16"
      }
     },
     "checkCredit": {
@@ -24782,6 +24856,10 @@
      "alreadyShort": {
       "cents": 21250,
       "date": "2026-12-05"
+     },
+     "belowZero": {
+      "cents": -94289,
+      "date": "2027-02-16"
      }
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
@@ -24914,6 +24992,10 @@
      "alreadyShort": {
       "cents": 21250,
       "date": "2026-12-05"
+     },
+     "belowZero": {
+      "cents": -94289,
+      "date": "2027-02-16"
      }
     },
     "checkDebit": {
@@ -25028,6 +25110,10 @@
      "alreadyShort": {
       "cents": 21250,
       "date": "2026-12-05"
+     },
+     "belowZero": {
+      "cents": -94289,
+      "date": "2027-02-16"
      }
     },
     "checkCredit": {
@@ -25192,6 +25278,10 @@
      "alreadyShort": {
       "cents": 21250,
       "date": "2026-12-05"
+     },
+     "belowZero": {
+      "cents": -94289,
+      "date": "2027-02-16"
      }
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
@@ -25403,6 +25493,10 @@
      "alreadyShort": {
       "cents": 21250,
       "date": "2026-12-05"
+     },
+     "belowZero": {
+      "cents": -96789,
+      "date": "2027-02-16"
      }
     },
     "checkDebit": {
@@ -25527,6 +25621,10 @@
      "alreadyShort": {
       "cents": 21250,
       "date": "2026-12-05"
+     },
+     "belowZero": {
+      "cents": -96789,
+      "date": "2027-02-16"
      }
     },
     "checkCredit": {
@@ -25719,6 +25817,10 @@
      "alreadyShort": {
       "cents": 21250,
       "date": "2026-12-05"
+     },
+     "belowZero": {
+      "cents": -96789,
+      "date": "2027-02-16"
      }
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
@@ -25906,6 +26008,10 @@
      "alreadyShort": {
       "cents": 21250,
       "date": "2026-12-05"
+     },
+     "belowZero": {
+      "cents": -94289,
+      "date": "2027-02-16"
      }
     },
     "checkDebit": {
@@ -26020,6 +26126,10 @@
      "alreadyShort": {
       "cents": 21250,
       "date": "2026-12-05"
+     },
+     "belowZero": {
+      "cents": -94289,
+      "date": "2027-02-16"
      }
     },
     "checkCredit": {
@@ -26184,6 +26294,10 @@
      "alreadyShort": {
       "cents": 21250,
       "date": "2026-12-05"
+     },
+     "belowZero": {
+      "cents": -94289,
+      "date": "2027-02-16"
      }
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
@@ -26316,6 +26430,10 @@
      "alreadyShort": {
       "cents": 21250,
       "date": "2026-12-05"
+     },
+     "belowZero": {
+      "cents": -94289,
+      "date": "2027-02-16"
      }
     },
     "checkDebit": {
@@ -26430,6 +26548,10 @@
      "alreadyShort": {
       "cents": 21250,
       "date": "2026-12-05"
+     },
+     "belowZero": {
+      "cents": -94289,
+      "date": "2027-02-16"
      }
     },
     "checkCredit": {
@@ -26594,6 +26716,10 @@
      "alreadyShort": {
       "cents": 21250,
       "date": "2026-12-05"
+     },
+     "belowZero": {
+      "cents": -94289,
+      "date": "2027-02-16"
      }
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
@@ -26726,6 +26852,10 @@
      "alreadyShort": {
       "cents": 21250,
       "date": "2026-12-05"
+     },
+     "belowZero": {
+      "cents": -124289,
+      "date": "2027-02-16"
      }
     },
     "checkDebit": {
@@ -26840,6 +26970,10 @@
      "alreadyShort": {
       "cents": 21250,
       "date": "2026-12-05"
+     },
+     "belowZero": {
+      "cents": -124289,
+      "date": "2027-02-16"
      }
     },
     "checkCredit": {
@@ -27028,6 +27162,10 @@
      "alreadyShort": {
       "cents": 21250,
       "date": "2026-12-05"
+     },
+     "belowZero": {
+      "cents": -124289,
+      "date": "2027-02-16"
      }
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
@@ -27194,6 +27332,10 @@
      "alreadyShort": {
       "cents": 21250,
       "date": "2026-12-05"
+     },
+     "belowZero": {
+      "cents": -94289,
+      "date": "2027-02-16"
      }
     },
     "checkDebit": {
@@ -27308,6 +27450,10 @@
      "alreadyShort": {
       "cents": 21250,
       "date": "2026-12-05"
+     },
+     "belowZero": {
+      "cents": -94289,
+      "date": "2027-02-16"
      }
     },
     "checkCredit": {
@@ -27438,6 +27584,10 @@
      "alreadyShort": {
       "cents": 21250,
       "date": "2026-12-05"
+     },
+     "belowZero": {
+      "cents": -94289,
+      "date": "2027-02-16"
      }
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
@@ -27599,6 +27749,10 @@
      "alreadyShort": {
       "cents": 21250,
       "date": "2026-12-05"
+     },
+     "belowZero": {
+      "cents": -83141,
+      "date": "2027-01-15"
      }
     },
     "checkDebit": {
@@ -27742,6 +27896,10 @@
      "alreadyShort": {
       "cents": 21250,
       "date": "2026-12-05"
+     },
+     "belowZero": {
+      "cents": -83141,
+      "date": "2027-01-15"
      }
     },
     "checkCredit": {
@@ -27890,6 +28048,10 @@
      "alreadyShort": {
       "cents": 21250,
       "date": "2026-12-05"
+     },
+     "belowZero": {
+      "cents": -274289,
+      "date": "2027-02-16"
      }
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
@@ -28022,6 +28184,10 @@
      "alreadyShort": {
       "cents": 21250,
       "date": "2026-12-05"
+     },
+     "belowZero": {
+      "cents": -94289,
+      "date": "2027-02-16"
      }
     },
     "checkDebit": {
@@ -28136,6 +28302,10 @@
      "alreadyShort": {
       "cents": 21250,
       "date": "2026-12-05"
+     },
+     "belowZero": {
+      "cents": -94289,
+      "date": "2027-02-16"
      }
     },
     "checkCredit": {
@@ -28266,6 +28436,10 @@
      "alreadyShort": {
       "cents": 21250,
       "date": "2026-12-05"
+     },
+     "belowZero": {
+      "cents": -94289,
+      "date": "2027-02-16"
      }
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
@@ -28398,6 +28572,10 @@
      "alreadyShort": {
       "cents": 21250,
       "date": "2026-12-05"
+     },
+     "belowZero": {
+      "cents": -103289,
+      "date": "2027-02-16"
      }
     },
     "checkDebit": {
@@ -28512,6 +28690,10 @@
      "alreadyShort": {
       "cents": 21250,
       "date": "2026-12-05"
+     },
+     "belowZero": {
+      "cents": -103289,
+      "date": "2027-02-16"
      }
     },
     "checkCredit": {
@@ -28642,6 +28824,10 @@
      "alreadyShort": {
       "cents": 21250,
       "date": "2026-12-05"
+     },
+     "belowZero": {
+      "cents": -103289,
+      "date": "2027-02-16"
      }
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
@@ -28774,6 +28960,10 @@
      "alreadyShort": {
       "cents": 21250,
       "date": "2026-12-05"
+     },
+     "belowZero": {
+      "cents": -94289,
+      "date": "2027-02-16"
      }
     },
     "checkDebit": {
@@ -28888,6 +29078,10 @@
      "alreadyShort": {
       "cents": 21250,
       "date": "2026-12-05"
+     },
+     "belowZero": {
+      "cents": -94289,
+      "date": "2027-02-16"
      }
     },
     "checkCredit": {
@@ -29019,6 +29213,10 @@
      "alreadyShort": {
       "cents": 21250,
       "date": "2026-12-05"
+     },
+     "belowZero": {
+      "cents": -94289,
+      "date": "2027-02-16"
      }
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
@@ -29151,6 +29349,10 @@
      "alreadyShort": {
       "cents": 21250,
       "date": "2026-12-05"
+     },
+     "belowZero": {
+      "cents": -94289,
+      "date": "2027-02-16"
      }
     },
     "checkDebit": {
@@ -29265,6 +29467,10 @@
      "alreadyShort": {
       "cents": 21250,
       "date": "2026-12-05"
+     },
+     "belowZero": {
+      "cents": -94289,
+      "date": "2027-02-16"
      }
     },
     "checkCredit": {
@@ -29396,6 +29602,10 @@
      "alreadyShort": {
       "cents": 21250,
       "date": "2026-12-05"
+     },
+     "belowZero": {
+      "cents": -94289,
+      "date": "2027-02-16"
      }
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
@@ -35649,7 +35859,8 @@
        "Buy on Dec 5 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -35736,7 +35947,8 @@
        "Buy on Dec 5 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -35873,7 +36085,8 @@
        "On Visa Rewards it lands on the statement closing Dec 20 and is paid in full from cash on Jan 15 (projected statement $645.01). If it isn't paid in full, interest is about $0.00 a month at 24.99% APR."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -35978,7 +36191,8 @@
        "Buy on Dec 6 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -36065,7 +36279,8 @@
        "Buy on Dec 6 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -36202,7 +36417,8 @@
        "On Visa Rewards it lands on the statement closing Dec 20 and is paid in full from cash on Jan 15 (projected statement $645.01). If it isn't paid in full, interest is about $0.00 a month at 24.99% APR."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -36358,7 +36574,8 @@
        "On Visa Rewards it lands on the statement closing Dec 20 and is paid in full from cash on Jan 15 (projected statement $645.01). If it isn't paid in full, interest is about $0.00 a month at 24.99% APR."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -36445,7 +36662,8 @@
        "Buy on Dec 7 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -36582,7 +36800,8 @@
        "On Visa Rewards it lands on the statement closing Dec 20 and is paid in full from cash on Jan 15 (projected statement $645.01). If it isn't paid in full, interest is about $0.00 a month at 24.99% APR."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -36742,7 +36961,8 @@
        "Buy on Dec 10 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -36829,7 +37049,8 @@
        "Buy on Dec 10 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -36966,7 +37187,8 @@
        "On Visa Rewards it lands on the statement closing Dec 20 and is paid in full from cash on Jan 15 (projected statement $645.01). If it isn't paid in full, interest is about $0.00 a month at 24.99% APR."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -37071,7 +37293,8 @@
        "Buy on Dec 13 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -37158,7 +37381,8 @@
        "Buy on Dec 13 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -37295,7 +37519,8 @@
        "On Visa Rewards it lands on the statement closing Dec 20 and is paid in full from cash on Jan 15 (projected statement $645.01). If it isn't paid in full, interest is about $0.00 a month at 24.99% APR."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -37400,7 +37625,8 @@
        "Buy on Dec 13 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -37487,7 +37713,8 @@
        "Buy on Dec 13 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkCredit": {
      "verdict": "yes_with_plan",
@@ -37642,7 +37869,8 @@
        "On Visa Rewards it lands on the statement closing Dec 20 and is paid in full from cash on Jan 15 (projected statement $945.00). If it isn't paid in full, interest is about $6.25 a month at 24.99% APR."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -37781,7 +38009,8 @@
        "Buy on Dec 25 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -37868,7 +38097,8 @@
        "Buy on Dec 25 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -37971,7 +38201,8 @@
        "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $634.99). If it isn't paid in full, interest is about $0.00 a month at 24.99% APR."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -38118,7 +38349,11 @@
        "Buy on Jan 12 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": {
+      "cents": -20289,
+      "date": "2027-02-16"
+     }
     },
     "checkDebit": {
      "verdict": "yes_with_plan",
@@ -38247,7 +38482,11 @@
        "Buy on Jan 12 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": {
+      "cents": -20289,
+      "date": "2027-02-16"
+     }
     },
     "checkCredit": {
      "verdict": "yes_with_plan",
@@ -38368,7 +38607,11 @@
        "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $2,434.98). If it isn't paid in full, interest is about $37.49 a month at 24.99% APR."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": {
+      "cents": -20289,
+      "date": "2027-02-16"
+     }
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -38473,7 +38716,8 @@
        "Buy on Jan 14 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -38560,7 +38804,8 @@
        "Buy on Jan 14 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -38663,7 +38908,8 @@
        "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $634.99). If it isn't paid in full, interest is about $0.00 a month at 24.99% APR."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -38768,7 +39014,8 @@
        "Buy on Jan 18 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -38855,7 +39102,8 @@
        "Buy on Jan 18 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -38958,7 +39206,8 @@
        "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $634.99). If it isn't paid in full, interest is about $0.00 a month at 24.99% APR."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -39063,7 +39312,8 @@
        "Buy on Jan 22 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -39150,7 +39400,8 @@
        "Buy on Jan 22 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -39254,7 +39505,8 @@
        "On Visa Rewards it lands on the statement closing Feb 20 and is paid in full from cash on Mar 15 (projected statement $534.99). If it isn't paid in full, interest is about $0.00 a month at 24.99% APR."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },
@@ -39359,7 +39611,8 @@
        "Buy on Jan 25 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkDebit": {
      "verdict": "yes",
@@ -39446,7 +39699,8 @@
        "Buy on Jan 25 with Everyday Checking."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "checkCredit": {
      "verdict": "yes",
@@ -39550,7 +39804,8 @@
        "On Visa Rewards it lands on the statement closing Feb 20 and is paid in full from cash on Mar 15 (projected statement $534.99). If it isn't paid in full, interest is about $0.00 a month at 24.99% APR."
       ]
      },
-     "alreadyShort": null
+     "alreadyShort": null,
+     "belowZero": null
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
    },

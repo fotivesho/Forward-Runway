@@ -303,6 +303,8 @@ public struct AffordCheck: Codable, Sendable, Hashable {
     public var floorCents: Cents
     /// Cash already dips under your minimum without this purchase (not this purchase's doing).
     public var alreadyShort: LowPoint?
+    /// With this purchase and your usual everyday spending: the first day checking goes below $0 (an overdraft), if any.
+    public var belowZero: LowPoint? = nil
     /// When the money actually leaves cash.
     public var cash: Cash
     public var card: Card?
@@ -450,9 +452,11 @@ public enum Afford {
         let lowest = AffordCheck.Lows(before: base.lowest, after: withPurchase.lowest)
         let lowestUsual = AffordCheck.Lows(before: usualLow(input, base, ctx.usualByDay), after: usualLow(input, withPurchase, ctx.usualByDay))
 
+        let belowZero = lowestUsual.after.cents < 0 ? firstBelowZero(input, withPurchase, ctx.usualByDay) : nil
         func result(_ verdict: AffordVerdict, _ headline: String, _ action: AffordAction, _ alternatives: [AffordAction]) -> AffordCheck {
             AffordCheck(verdict: verdict, headline: headline, room: room, lowest: lowest, lowestUsual: lowestUsual, floorCents: floor,
                         alreadyShort: floorShortBefore > 0 ? LowPoint(date: base.lowest.date, cents: floorShortBefore) : nil,
+                        belowZero: belowZero,
                         cash: cash, card: card, action: action, alternatives: alternatives, plan: plan)
         }
 
@@ -683,6 +687,16 @@ public enum Afford {
     }
 
     /// The lowest the balance gets with usual everyday spending in it.
+    /// The first day the balance (with your usual everyday spending) goes under $0, and how far.
+    static func firstBelowZero(_ input: EngineInput, _ f: Forecast, _ byDay: [Day: Cents]? = nil) -> LowPoint? {
+        let cash = byDay.map { m in EverydayCash.compute(input, f) { m[$0] ?? 0 } } ?? EverydayCash.compute(input, f, perDay: EverydayCash.perDay(input))
+        for (i, d) in f.days.enumerated() {
+            let c = d.closingCents - cash.cumulative[i]
+            if c < 0 { return LowPoint(date: d.date, cents: c) }
+        }
+        return nil
+    }
+
     static func usualLow(_ input: EngineInput, _ f: Forecast, _ byDay: [Day: Cents]? = nil) -> LowPoint {
         let cash = byDay.map { m in EverydayCash.compute(input, f) { m[$0] ?? 0 } } ?? EverydayCash.compute(input, f, perDay: EverydayCash.perDay(input))
         var low: LowPoint?
