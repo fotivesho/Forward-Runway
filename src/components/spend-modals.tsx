@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { deleteRule, setOverride, setRuleAmount, toggleRule } from "@/app/app/actions";
+import { deleteRule, setOverride, setPayFloor, setRuleAmount, toggleRule } from "@/app/app/actions";
+import { useRouter } from "next/navigation";
 import { AmountBox } from "./amount-box";
 import { DraftButton } from "./smart-help";
 import { useSmart } from "./smart-ctx";
@@ -39,6 +40,8 @@ export interface RuleTile {
   /** Autopilot rows: the group's colour, and a flag worth seeing ("up $15", "may have stopped"). */
   color?: string;
   badge?: { text: string; tone: "warn" | "ok" };
+  /** Income: "My pay varies" (the amount it's planned at, if set) and the lowest recent paycheck to suggest. */
+  payVaries?: { floor: number | null; suggest: { cents: number; count: number } | null };
 }
 
 /** Repeating items as tiles; tapping one opens it in a pop-up to edit, skip a date, pause or delete. */
@@ -189,11 +192,58 @@ export function RecurringTiles({ tiles, accounts, today, layout = "tiles", edit 
               </div>
             </div>
           ) : (
-            <RuleBody tile={open} onEditFrom={editFrom} />
+            <>
+              {open.payVaries && <PayVaries rule={open.rule} pv={open.payVaries} />}
+              <RuleBody tile={open} onEditFrom={editFrom} />
+            </>
           )}
         </Modal>
       )}
     </>
+  );
+}
+
+/**
+ * "My pay varies": plan this paycheck at a lower amount you choose (your lowest recent one is suggested), so the
+ * forecast, today's limit and "Can I afford it?" hold even in a short month. Same as the app's paycheck screen.
+ */
+function PayVaries({ rule, pv }: { rule: RecurringRule; pv: NonNullable<RuleTile["payVaries"]> }) {
+  const router = useRouter();
+  const demo = typeof window !== "undefined" && window.location.pathname.startsWith("/demo");
+  const [floor, setFloor] = useState<number | null>(pv.floor);
+  const [draft, setDraft] = useState(String(Math.round((pv.floor ?? pv.suggest?.cents ?? Math.round(rule.amountCents * 0.8)) / 100)));
+  const [note, setNote] = useState<string | null>(null);
+  const save = async (cents: number | null) => {
+    setFloor(cents);
+    if (demo) return setNote("Demo: not saved.");
+    const r = await setPayFloor(rule.id, cents);
+    setNote(r.ok ? null : "Couldn't save that. Try again.");
+    router.refresh();
+  };
+  const cents = Math.round(Number(draft.replace(/[^0-9.]/g, "")) * 100);
+  return (
+    <section aria-label="My pay varies" className="mb-4 rounded-2xl bg-surface-2/60 p-3.5">
+      <div className="flex items-center justify-between gap-3">
+        <p className="min-w-0 text-sm">
+          <span className="block font-semibold text-ink">My pay varies</span>
+          <span className="block text-[12.5px] text-muted">
+            {floor != null ? <>Planned at <Money cents={floor} whole /> a check (usually <Money cents={rule.amountCents} whole />). Your forecast, today&apos;s limit and &ldquo;Can I afford it?&rdquo; use the lower amount.</> : pv.suggest ? <>Your lowest of the last {pv.suggest.count} checks was <Money cents={pv.suggest.cents} whole />. Plan on that so a short month never surprises you.</> : <>Plan on a lower amount so a short month never surprises you.</>}
+          </span>
+        </p>
+        <button type="button" role="switch" aria-checked={floor != null} aria-label="My pay varies" onClick={() => save(floor != null ? null : cents > 0 ? cents : pv.suggest?.cents ?? Math.round(rule.amountCents * 0.8))}
+          className={`relative h-7 w-12 shrink-0 rounded-full transition ${floor != null ? "bg-brand" : "bg-surface-3"}`}>
+          <span className={`absolute top-0.5 h-6 w-6 rounded-full bg-white shadow transition-all ${floor != null ? "left-[22px]" : "left-0.5"}`} />
+        </button>
+      </div>
+      {floor != null && (
+        <form onSubmit={(e) => { e.preventDefault(); if (cents > 0) save(cents); }} className="mt-2.5 flex items-center gap-2">
+          <label className="text-[13px] text-muted" htmlFor="pay-floor">Plan on</label>
+          <input id="pay-floor" value={draft} onChange={(e) => setDraft(e.target.value)} inputMode="decimal" className="input w-28 !min-h-9 py-1.5 text-right" aria-label="Plan on this much per check" />
+          <button type="submit" className="press rounded-full bg-brand px-3.5 py-1.5 text-[13px] font-semibold text-brand-ink">Save</button>
+        </form>
+      )}
+      {note && <p className="mt-1.5 text-[12px] text-brand" aria-live="polite">{note}</p>}
+    </section>
   );
 }
 

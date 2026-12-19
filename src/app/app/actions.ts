@@ -409,6 +409,19 @@ export async function saveEverydayPay(value: string): Promise<{ ok: boolean }> {
   return { ok: !error };
 }
 
+/** "My pay varies": plan this paycheck at `cents` (your lowest likely pay), or back at its usual amount (null). */
+export async function setPayFloor(ruleId: string, cents: number | null): Promise<{ ok: boolean }> {
+  const { supabase } = await session();
+  if (!/^[0-9a-f-]{36}$/i.test(ruleId)) return { ok: false };
+  const key = `pay_varies:${ruleId}`;
+  const { error } =
+    cents != null && cents > 0 && cents <= 100_000_000
+      ? await supabase.from("corrections").upsert({ kind: "preference", match_key: key, value: { cents: Math.round(cents) } }, { onConflict: "user_id,kind,match_key" })
+      : await supabase.from("corrections").delete().eq("kind", "preference").eq("match_key", key);
+  revalidatePath("/app", "layout");
+  return { ok: !error };
+}
+
 /** The same bill set up twice: keep one, delete the others (their past charges stay). */
 export async function mergeRules(form: FormData) {
   const { supabase } = await session();

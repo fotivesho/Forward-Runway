@@ -10,6 +10,10 @@ struct RuleEditor: View {
     private var accounts: [AccountRecord]
 
     let rule: RuleRecord?
+    @Query private var transactionRecords: [TransactionRecord]
+    /// "My pay varies": the amount this paycheck is planned at (PayVariesStore, the website's pay_varies).
+    @AppStorage(PayVariesStore.key) private var floorsData = Data()
+    @State private var floorDraft: Decimal = 0
 
     @State private var amount: Decimal
     @State private var name: String
@@ -158,6 +162,10 @@ struct RuleEditor: View {
                 .listRowBackground(Theme.surface)
                 .tint(Theme.brand)
 
+                if isIncome, let rule {
+                    payVariesSection(rule)
+                }
+
                 Section {
                     ImpactCard { input in
                         input.rules.removeAll { $0.id == rule?.id }
@@ -207,7 +215,56 @@ struct RuleEditor: View {
         Text("Last day of the month").tag(-1)
     }
 
+    /// The lowest of your recent paychecks for it, to suggest (as the website's lowestRecentPay).
+    private func lowestRecent(_ rule: RuleRecord) -> PayVaries.Lowest? {
+        guard let r = EngineMapping.rule(rule) else { return nil }
+        return PayVaries.lowestRecent(transactionRecords.compactMap(EngineMapping.transaction), today: Day.today(), rule: r)
+    }
+
+    /// "My pay varies": plan this paycheck at a lower amount you choose, so the forecast, today's limit and
+    /// "Can I afford it?" hold even in a short month (as on the website's paycheck sheet).
+    @ViewBuilder private func payVariesSection(_ rule: RuleRecord) -> some View {
+        let floor = PayVariesStore.decode(floorsData)[rule.id]
+        let suggest = lowestRecent(rule)
+        Section {
+            Toggle(isOn: Binding(
+                get: { floor != nil },
+                set: { on in
+                    let start = suggest?.cents ?? Cents((Double(rule.amountCents) * 0.8).rounded())
+                    if on { floorDraft = Decimal(start) / 100 }
+                    PayVariesStore.set(rule.id, cents: on ? start : nil)
+                }
+            )) {
+                Label("My pay varies", systemImage: "chart.line.downtrend.xyaxis")
+            }
+            if floor != nil {
+                HStack {
+                    Text("Plan on")
+                    Spacer()
+                    TextField("Amount", value: $floorDraft, format: .currency(code: "USD").precision(.fractionLength(0)))
+                        .keyboardType(.decimalPad)
+                        .multilineTextAlignment(.trailing)
+                        .frame(maxWidth: 140)
+                        .onSubmit { if floorDraft.cents > 0 { PayVariesStore.set(rule.id, cents: floorDraft.cents) } }
+                }
+                .onAppear { if let floor { floorDraft = Decimal(floor) / 100 } }
+            }
+        } footer: {
+            if let floor {
+                Text("Planned at \(Format.dollars(floor)) a check (usually \(Format.dollars(rule.amountCents))). Your forecast, today's limit and Can I afford it? use the lower amount.")
+            } else if let suggest {
+                Text("Your lowest of the last \(suggest.count) checks was \(Format.dollars(suggest.cents)). Plan on that so a short month never surprises you.")
+            } else {
+                Text("Plan on a lower amount so a short month never surprises you.")
+            }
+        }
+        .listRowBackground(Theme.surface)
+        .tint(Theme.brand)
+    }
+
     private func save() {
+        // A changed "Plan on" amount is kept even if you didn't press return.
+        if let rule, PayVariesStore.load()[rule.id] != nil, floorDraft.cents > 0 { PayVariesStore.set(rule.id, cents: floorDraft.cents) }
         let record: RuleRecord
         if let rule {
             record = rule

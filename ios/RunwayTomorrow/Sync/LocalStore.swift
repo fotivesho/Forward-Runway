@@ -58,6 +58,9 @@ enum LocalStore {
         for (category, until) in TripLaterStore.load() {
             corrections.append(SyncTables.tripLaterRow(category: category, until: until))
         }
+        for (id, cents) in PayVariesStore.load() {
+            corrections.append(SyncTables.payVariesRow(ruleId: id, cents: cents))
+        }
         put(SyncTables.corrections, corrections)
         return out
     }
@@ -248,16 +251,19 @@ enum LocalStore {
         var book = PlanBook()
         book.events = rows(SyncTables.events).values.compactMap(SyncTables.event).sorted { ($0.date, $0.id) < ($1.date, $1.id) }
         var trips: [String: String] = [:]
+        var floors: [String: Cents] = [:]
         for row in rows(SyncTables.corrections).values.sorted(by: { ($0["match_key"]?.string ?? "") < ($1["match_key"]?.string ?? "") }) {
             switch SyncTables.owner(kind: row["kind"]?.string ?? "", matchKey: row["match_key"]?.string ?? "") {
             case .plans: if let c = SyncTables.correction(row) { book.corrections.append(c) }
             case .someday(let id): if let item = SyncTables.someday(id, row["value"]) { book.someday.append(item) }
             case .tripLater(let category): if let until = row["value"]?.object?["until"]?.string { trips[category] = until }
+            case .payVaries(let id): if let c = row["value"]?.object?["cents"]?.int, c > 0 { floors[id] = c }
             default: break
             }
         }
         if PlanStore.load() != book { PlanStore.save(book) }
         UserDefaults.standard.set((try? JSONEncoder().encode(trips)) ?? Data(), forKey: TripLaterStore.key)
+        UserDefaults.standard.set((try? JSONEncoder().encode(floors)) ?? Data(), forKey: PayVariesStore.key)
         UserDefaults.standard.set(SyncTables.excludedCategories(Array(rows(SyncTables.corrections).values)), forKey: CloudSync.excludedKey)
         // Month-by-month budgets set on the website ("budget_for:2026-12:Dining"), newest change first, as it reads them.
         let monthly = rows(SyncTables.corrections).values
@@ -308,6 +314,7 @@ enum LocalStore {
         try? context.save()
         PlanStore.save(PlanBook())
         UserDefaults.standard.removeObject(forKey: TripLaterStore.key)
+        UserDefaults.standard.removeObject(forKey: PayVariesStore.key)
         UserDefaults.standard.removeObject(forKey: CloudSync.excludedKey)
         UserDefaults.standard.removeObject(forKey: CloudSync.bufferKey)
         UserDefaults.standard.removeObject(forKey: CloudSync.everydayPayKey)

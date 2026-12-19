@@ -429,6 +429,28 @@ enum TripLaterStore {
     }
 }
 
+/// "My pay varies": paycheck rule id → the amount it's planned at. The website keeps these as corrections
+/// "pay_varies:<ruleId>"; the phone keeps them here, and every forecast reads them (PayVaries.withFloors).
+enum PayVariesStore {
+    static let key = "payVaries"
+
+    nonisolated static func decode(_ data: Data) -> [String: Cents] {
+        ((try? JSONDecoder().decode([String: Cents].self, from: data)) ?? [:]).filter { $0.value > 0 }
+    }
+
+    nonisolated static func load(_ defaults: UserDefaults = .standard) -> [String: Cents] {
+        decode(defaults.data(forKey: key) ?? Data())
+    }
+
+    /// actions.ts setPayFloor: plan this paycheck at `cents`, or back at its usual amount (nil).
+    static func set(_ ruleId: String, cents: Cents?, _ defaults: UserDefaults = .standard) {
+        var all = load(defaults)
+        all[ruleId] = cents.flatMap { $0 > 0 ? $0 : nil }
+        defaults.set((try? JSONEncoder().encode(all)) ?? Data(), forKey: key)
+        NotificationCenter.default.post(name: .localDataChanged, object: nil)
+    }
+}
+
 extension Notification.Name {
     /// Plans, wish list or "Not today" changed (kept outside the database, so sync listens for this).
     static let localDataChanged = Notification.Name("rt.localDataChanged")

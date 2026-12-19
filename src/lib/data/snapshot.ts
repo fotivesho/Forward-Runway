@@ -4,6 +4,7 @@ import type { ISODate } from "../dates";
 import type { Cents } from "../money";
 import type { Recommendation } from "../engine/advisor";
 import type { Adjustment } from "../engine/scenario";
+import { withPayFloors } from "../engine/pay-varies";
 import type {
   Account,
   CardStatement,
@@ -120,11 +121,23 @@ export const DEFAULT_SETTINGS: ForecastSettings = {
   unseenPlansBufferPct: 15,
 };
 
+/** "My pay varies" (corrections "pay_varies:<ruleId>" → { cents }): the amount each such paycheck is planned at. */
+export function payFloors(s: Pick<Snapshot, "corrections">): Record<string, Cents> {
+  const out: Record<string, Cents> = {};
+  for (const c of s.corrections) {
+    if (c.kind !== "preference" || !c.matchKey.startsWith("pay_varies:")) continue;
+    const cents = Number((c.value as { cents?: number } | null)?.cents ?? 0);
+    if (cents > 0) out[c.matchKey.slice(11)] = Math.round(cents);
+  }
+  return out;
+}
+
 export function toEngineInput(s: Snapshot, today: ISODate): EngineInput {
   return {
     today,
     accounts: s.accounts,
-    rules: s.rules,
+    // "My pay varies": those paychecks are planned at the amount you chose.
+    rules: withPayFloors(s.rules, payFloors(s)),
     overrides: s.overrides,
     transactions: s.transactions,
     transfers: s.transfers,

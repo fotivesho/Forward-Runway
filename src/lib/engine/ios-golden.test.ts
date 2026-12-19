@@ -17,6 +17,7 @@ import { describe, expect, test } from "vitest";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { buildForecast } from "./forecast";
+import { lowestRecentPay, withPayFloors } from "./pay-varies";
 import { compareScenario, type Adjustment } from "./scenario";
 import { planPurchase, type PurchaseRequest } from "./purchase";
 import { checkAffordability, previewOption, type AffordContext, type AffordRequest } from "./afford";
@@ -1419,6 +1420,22 @@ describe("iOS golden fixtures", () => {
         return { name, prev, now, nowAtPrev, moved: lowMoved(prev, now, nowAtPrev) };
       }),
     );
+  });
+
+  test("my pay varies", () => {
+    const input = toEngineInput(demoSnapshot("2026-12-19", "2026-12-19T15:00:00.000Z"), "2026-12-19");
+    const income = input.rules.filter((r) => r.kind === "income");
+    // A paycheck with a few smaller checks lately, and one with too little history to suggest anything.
+    const txns = [...input.transactions, ...[180_000, 210_000, 260_000].map((c, i) => ({ id: `pv${i}`, date: `2026-1${i}-0${i + 1}`, amountCents: c, direction: "in" as const, status: "posted" as const, accountId: income[0]!.accountId, description: "Paycheck" }))];
+    const floors: Record<string, number> = { [income[0]!.id]: 180_000, missing: 5_000 };
+    sync("pay-varies.json", {
+      rules: input.rules,
+      transactions: txns,
+      today: input.today,
+      floors,
+      out: withPayFloors(input.rules, floors),
+      lowest: income.map((r) => ({ id: r.id, plain: lowestRecentPay(input, r), withMore: lowestRecentPay({ transactions: txns, today: input.today }, r) })),
+    });
   });
 
   test("allocate and friendly rounding", () => {

@@ -296,6 +296,8 @@ public enum SyncTables {
         case txnNote(String), excludeTxn(String), oneOff(String), txnDate(String)
         /// "trip_later:<category>": not expected before a day.
         case tripLater(String)
+        /// "pay_varies:<ruleId>": that paycheck is planned at a lower amount you chose.
+        case payVaries(String)
         /// Everything else (the website's own preferences): kept as it is and never changed by the phone.
         case website
     }
@@ -311,6 +313,7 @@ public enum SyncTables {
         if let id = after("oneoff_txn:") { return .oneOff(Sync.id(id)) }
         if let id = after("txn_date:") { return .txnDate(Sync.id(id)) }
         if let cat = after("trip_later:") { return .tripLater(cat) }
+        if let id = after("pay_varies:") { return .payVaries(Sync.id(id)) }
         return .website
     }
 
@@ -382,6 +385,10 @@ public enum SyncTables {
     /// The day a "txn_date" correction moves its charge to.
     public static func txnDate(_ value: JSON?) -> Day? {
         value?.object?["date"]?.string.flatMap { Day(iso: $0) }
+    }
+
+    public static func payVariesRow(ruleId: String, cents: Cents) -> SyncRow {
+        correctionRow(kind: "preference", matchKey: "pay_varies:\(ruleId)", value: .object(["cents": .number(Double(cents))]))
     }
 
     public static func tripLaterRow(category: String, until: Day) -> SyncRow {

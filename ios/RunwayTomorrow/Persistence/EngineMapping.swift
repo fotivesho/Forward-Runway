@@ -52,6 +52,9 @@ enum EngineMapping {
         }
         // A repeating item's real charge marks that date as done, so it isn't counted twice (load.ts autoPosted).
         input.overrides += LoadSteps.autoPosted(rules: input.rules, transactions: input.transactions, overrides: input.overrides, today: today)
+        // "My pay varies": those paychecks are planned at the amount you chose (the website's pay_varies).
+        let floors = PayVariesStore.load()
+        if !floors.isEmpty { input.rules = PayVaries.withFloors(input.rules, floors) }
         // "Not today" on a likely trip, as the website's trip_later corrections.
         let later = TripLaterStore.load().filter { $0.value > today }
         if !later.isEmpty { input.tripLater = later }

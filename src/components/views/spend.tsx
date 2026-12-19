@@ -24,7 +24,8 @@ import { Glyph } from "@/components/icon";
 import type { ViewProps } from "./types";
 import { addDays, addMonths, diffDays, endOfMonth, formatShort, startOfMonth } from "@/lib/dates";
 import { predict, spendModel } from "@/lib/view/patterns";
-import { ruleOccurrences, type RecurringRule } from "@/lib/engine";
+import { lowestRecentPay, ruleOccurrences, type RecurringRule } from "@/lib/engine";
+import { payFloors } from "@/lib/data/snapshot";
 import { flowItems, monthBuckets } from "@/lib/view/spend";
 import { BudgetHero, BudgetList, DrillHeader, DrillStage, EverydayRows, FoundRow, ListGroup, SaveTrend, type EverydayRow } from "@/components/budget-screen";
 import { BudgetEditsProvider, type BudgetLine } from "@/components/budget-edits";
@@ -80,6 +81,7 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
     now: isNow ? null : "?",
   };
   const monthEnd = selEnd;
+  const floors = payFloors(snapshot);
   const tile = (r: RecurringRule): RuleTile => {
     const occurrences = ruleOccurrences(r, snapshot.overrides, addDays(today, -7), addDays(today, 60));
     const inMonth = ruleOccurrences(r, snapshot.overrides, selStart, monthEnd).filter((o) => o.date >= selStart && o.date <= monthEnd);
@@ -94,6 +96,7 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
       from: accountName(r.accountId),
       to: r.toAccountId ? accountName(r.toAccountId) : null,
       orphaned: [r.accountId, r.toAccountId].some((id) => id && accounts.find((a) => a.id === id)?.archived),
+      payVaries: r.kind === "income" ? { floor: floors[r.id] ?? null, suggest: lowestRecentPay({ transactions: snapshot.transactions, today }, r) } : undefined,
     };
   };
 
