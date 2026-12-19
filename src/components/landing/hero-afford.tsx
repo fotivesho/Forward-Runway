@@ -116,12 +116,14 @@ export function HeroAfford({
   // Say "credit card", not the card's name: this is about the idea, not one bank.
   // Tap an option: the same answer, with that option done.
   const base = check;
-  const opts: AffordAction[] = base && base.verdict !== "yes" ? [base.action, ...base.alternatives].filter((o) => o.kind !== "none" && o.apply).slice(0, 3) : [];
+  const opts: AffordAction[] = base && base.verdict !== "yes" ? [base.action, ...base.alternatives].filter((o) => o.kind !== "none" && o.apply && o.title !== "Go ahead").slice(0, 3) : [];
   const tried = opts.find((o) => o.title === trying);
   const shown = base && tried ? (previewOption(ctx, { amountCents: cents, date, paymentAccountId: credit && card ? card.id : null }, tried) ?? base) : base;
   const why = shown ? explain(shown).why.replace(`${card?.name.split(" ")[0] ?? "Card"} bill`, "Credit card bill") : "";
   const r = shown?.room;
-  const cushion = shown ? shown.lowest.after.cents - shown.floorCents : 0;
+  // The lowest at your usual pace: the same line as the app's Plan chart (and what this purchase really does to it).
+  const low = shown ? (shown.lowestUsual ?? shown.lowest) : null;
+  const cushion = shown && low ? low.after.cents - shown.floorCents : 0;
   const bill = shown?.card && !shown.cash.beyondHorizon ? shown.card : null;
   const VERDICT_BG = { yes: "linear-gradient(135deg,#2e7346,#1f5a37)", yes_with_plan: "linear-gradient(135deg,#a87708,#865d00)", not_yet: "linear-gradient(135deg,#c0392b,#8f1f17)" } as const;
   const VERDICT_ICON = { yes: "✓", yes_with_plan: "↺", not_yet: "✕" } as const;
@@ -223,9 +225,9 @@ export function HeroAfford({
                 )}
                 <Meter
                   label="Lowest balance"
-                  when={formatShort(shown.lowest.after.date)}
-                  before={shown.lowest.before.cents}
-                  after={shown.lowest.after.cents}
+                  when={formatShort(low!.after.date)}
+                  before={low!.before.cents}
+                  after={low!.after.cents}
                   tone={cushion < 0 ? C.bad : C.good}
                   sub={cushion < 0 ? `${usd(-cushion)} under your minimum` : `${usd(cushion)} above your minimum`}
                 />

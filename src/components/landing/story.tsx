@@ -124,7 +124,7 @@ export function Story({ d }: { d: LandingData }) {
         {result?.actual && (
           <p className="mt-3 border-t border-line pt-3 text-xs text-muted">
             <b className="text-ink">{result.title}</b>: planned {usd(result.plannedCents)}, really {usd(result.actual.cents)}.{" "}
-            <span className="font-semibold text-brand">{result.diffCents! < 0 ? `${usd(-result.diffCents!)} under` : "On plan"}</span>
+            <span className="font-semibold text-brand">{Math.abs(result.diffCents!) < Math.max(200, result.plannedCents * 0.03) ? "On plan" : result.diffCents! < 0 ? `${usd(-result.diffCents!)} under` : `${usd(result.diffCents!)} over`}</span>
           </p>
         )}
       </Chapter>
