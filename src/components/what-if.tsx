@@ -1,7 +1,7 @@
 "use client";
 
 import { verdictWord } from "@/lib/engine/afford";
-import { useDeferredValue, useMemo, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { addManualEvent, coverShortfall, deleteEvent, deleteScenario, saveScenario } from "@/app/app/actions";
 import { addDays, dayOfWeek, diffDays, formatShort, formatWeekday, isISODate, type ISODate } from "@/lib/dates";
 import { parseDollars } from "@/lib/money";
@@ -57,6 +57,18 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
   const [reserved, setReserved] = useState(0);
   const [added, setAdded] = useState<string | null>(null);
   const [addedId, setAddedId] = useState<string | null>(null);
+  // Came from "Can I afford it?": start from the amount and day typed there.
+  useEffect(() => {
+    try {
+      const q = new URLSearchParams(window.location.search);
+      const a = q.get("amount");
+      const d = q.get("date");
+      if (a && /^\d+(\.\d+)?$/.test(a)) setAmount(a);
+      if (d && isISODate(d) && d >= today) setDate(d as ISODate);
+    } catch {
+      /* no URL */
+    }
+  }, [today]);
   // "+ Your own": pick what it is, and the amount starts from what it usually costs you.
   const history = useMemo(() => exploreData(snapshot, today), [snapshot, today]);
   const bias = useMemo(() => biasByCategory(snapshot, today), [snapshot, today]);

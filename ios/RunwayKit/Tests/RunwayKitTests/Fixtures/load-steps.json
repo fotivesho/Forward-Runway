@@ -168,7 +168,7 @@
     },
     {
      "id": "00000000-0000-4000-a000-000000000009",
-     "name": "Groceries (planned)",
+     "name": "Weekly groceries",
      "kind": "expense",
      "amountCents": 10000,
      "accountId": "00000000-0000-4000-8000-000000000004",
@@ -3839,7 +3839,7 @@
     },
     {
      "id": "00000000-0000-4000-a000-000000000009",
-     "name": "Groceries (planned)",
+     "name": "Weekly groceries",
      "kind": "expense",
      "amountCents": 10000,
      "accountId": "00000000-0000-4000-8000-000000000004",
@@ -7435,7 +7435,7 @@
      "accountId": "00000000-0000-4000-8000-000000000004",
      "direction": "out",
      "amountCents": 9600,
-     "description": "Groceries (planned)",
+     "description": "Weekly groceries",
      "date": "2026-12-07",
      "status": "posted",
      "category": "Groceries"
@@ -7603,7 +7603,7 @@
     },
     {
      "id": "00000000-0000-4000-a000-000000000009",
-     "name": "Groceries (planned)",
+     "name": "Weekly groceries",
      "kind": "expense",
      "amountCents": 10000,
      "accountId": "00000000-0000-4000-8000-000000000004",
@@ -11286,7 +11286,7 @@
     },
     {
      "id": "00000000-0000-4000-a000-000000000009",
-     "name": "Groceries (planned)",
+     "name": "Weekly groceries",
      "kind": "expense",
      "amountCents": 10000,
      "accountId": "00000000-0000-4000-8000-000000000004",
@@ -14894,7 +14894,7 @@
      "accountId": "00000000-0000-4000-8000-000000000004",
      "direction": "out",
      "amountCents": 9600,
-     "description": "Groceries (planned)",
+     "description": "Weekly groceries",
      "date": "2026-12-22",
      "status": "posted",
      "category": "Groceries"
@@ -15062,7 +15062,7 @@
     },
     {
      "id": "00000000-0000-4000-a000-000000000009",
-     "name": "Groceries (planned)",
+     "name": "Weekly groceries",
      "kind": "expense",
      "amountCents": 10000,
      "accountId": "00000000-0000-4000-8000-000000000004",
@@ -18733,7 +18733,7 @@
     },
     {
      "id": "00000000-0000-4000-a000-000000000009",
-     "name": "Groceries (planned)",
+     "name": "Weekly groceries",
      "kind": "expense",
      "amountCents": 10000,
      "accountId": "00000000-0000-4000-8000-000000000004",
@@ -22329,7 +22329,7 @@
      "accountId": "00000000-0000-4000-8000-000000000004",
      "direction": "out",
      "amountCents": 9600,
-     "description": "Groceries (planned)",
+     "description": "Weekly groceries",
      "date": "2027-02-28",
      "status": "posted",
      "category": "Groceries"

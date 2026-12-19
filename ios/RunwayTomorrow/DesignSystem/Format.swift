@@ -6,6 +6,9 @@ enum Format {
     private static let wholeDollars: Decimal.FormatStyle.Currency = .currency(code: "USD").precision(.fractionLength(0))
     private static let withCents: Decimal.FormatStyle.Currency = .currency(code: "USD").precision(.fractionLength(2))
 
+    /// Cents rounded to the whole dollar, as shown: differences are taken between these so they add up on screen.
+    static func whole(_ cents: Cents) -> Cents { Cents((Double(cents) / 100).rounded()) * 100 }
+
     /// "$2,840"
     static func dollars(_ cents: Cents) -> String {
         (Decimal(cents) / 100).formatted(wholeDollars)

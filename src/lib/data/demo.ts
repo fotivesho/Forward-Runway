@@ -170,7 +170,7 @@ export function demoSnapshot(today: ISODate, nowIso: string): Snapshot {
       { id: "00000000-0000-4000-a000-000000000006", name: "Gym", kind: "subscription", amountCents: 4_000, accountId: ID.visa, category: "Fitness", schedule: { frequency: "monthly", startDate: daysAgo(200), dayOfMonth: 3 } },
       { id: "00000000-0000-4000-a000-000000000007", name: "Car loan payment", kind: "loan_payment", amountCents: 32_000, accountId: ID.checking, toAccountId: ID.carLoan, category: "Debt", schedule: { frequency: "monthly", startDate: daysAgo(200), dayOfMonth: 12 } },
       { id: "00000000-0000-4000-a000-000000000008", name: "Wedding savings", kind: "savings_transfer", amountCents: 30_000, accountId: ID.checking, toAccountId: ID.wedding, category: "Savings", schedule: { frequency: "semimonthly", startDate: daysAgo(200), dayOfMonth: 15, secondDayOfMonth: -1 } },
-      { id: "00000000-0000-4000-a000-000000000009", name: "Groceries (planned)", kind: "expense", amountCents: 10_000, accountId: ID.visa, category: "Groceries", isEstimate: true, schedule: { frequency: "weekly", startDate: inDays(2) } },
+      { id: "00000000-0000-4000-a000-000000000009", name: "Weekly groceries", kind: "expense", amountCents: 10_000, accountId: ID.visa, category: "Groceries", isEstimate: true, schedule: { frequency: "weekly", startDate: inDays(2) } },
     ],
     overrides: [],
     transactions,

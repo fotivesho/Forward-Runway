@@ -187,7 +187,7 @@
      },
      {
       "id": "00000000-0000-4000-a000-000000000009",
-      "name": "Groceries (planned)",
+      "name": "Weekly groceries",
       "kind": "expense",
       "amountCents": 10000,
       "accountId": "00000000-0000-4000-8000-000000000004",
@@ -4089,7 +4089,7 @@
      },
      {
       "id": "00000000-0000-4000-a000-000000000009",
-      "name": "Groceries (planned)",
+      "name": "Weekly groceries",
       "kind": "expense",
       "amountCents": 10000,
       "accountId": "00000000-0000-4000-8000-000000000004",
@@ -7875,7 +7875,7 @@
      },
      {
       "id": "00000000-0000-4000-a000-000000000009",
-      "name": "Groceries (planned)",
+      "name": "Weekly groceries",
       "kind": "expense",
       "amountCents": 10000,
       "accountId": "00000000-0000-4000-8000-000000000004",
@@ -11787,7 +11787,7 @@
      },
      {
       "id": "00000000-0000-4000-a000-000000000009",
-      "name": "Groceries (planned)",
+      "name": "Weekly groceries",
       "kind": "expense",
       "amountCents": 10000,
       "accountId": "00000000-0000-4000-8000-000000000004",
@@ -15690,7 +15690,7 @@
      },
      {
       "id": "00000000-0000-4000-a000-000000000009",
-      "name": "Groceries (planned)",
+      "name": "Weekly groceries",
       "kind": "expense",
       "amountCents": 10000,
       "accountId": "00000000-0000-4000-8000-000000000004",
@@ -19580,7 +19580,7 @@
      },
      {
       "id": "00000000-0000-4000-a000-000000000009",
-      "name": "Groceries (planned)",
+      "name": "Weekly groceries",
       "kind": "expense",
       "amountCents": 10000,
       "accountId": "00000000-0000-4000-8000-000000000004",
@@ -23204,8 +23204,8 @@
     "room": {
      "start": "2026-12-03",
      "end": "2026-12-06",
-     "before": 26955,
-     "after": 24455,
+     "before": 26900,
+     "after": 24400,
      "shortfall": 0,
      "borrowed": 0
     },
@@ -23240,7 +23240,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "After this you'll still have $244.55 for everyday spending from Dec 3–Dec 6, about $61.13 a day. Bills and savings stay covered."
+     "detail": "After this you'll still have $244.00 for everyday spending from Dec 3–Dec 6, about $61.00 a day. Bills and savings stay covered."
     },
     "alternatives": [],
     "plan": {
@@ -23900,10 +23900,10 @@
     "room": {
      "start": "2026-12-03",
      "end": "2026-12-06",
-     "before": 26955,
+     "before": 26900,
      "after": 0,
      "shortfall": 0,
-     "borrowed": 3045
+     "borrowed": 3100
     },
     "lowest": {
      "before": {
@@ -23936,7 +23936,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "This is a little more than this pay period's spending money. The extra $31 comes out of your next paycheck: about $1.09 a day less to spend until Jan 3. Bills and savings aren't touched."
+     "detail": "This is a little more than this pay period's spending money. The extra $31 comes out of your next paycheck: about $1.11 a day less to spend until Jan 3. Bills and savings aren't touched."
     },
     "alternatives": [],
     "plan": {
@@ -24596,9 +24596,9 @@
     "room": {
      "start": "2026-12-03",
      "end": "2026-12-06",
-     "before": 26955,
+     "before": 26900,
      "after": 0,
-     "shortfall": 93045,
+     "shortfall": 93100,
      "borrowed": 0
     },
     "lowest": {
@@ -24665,7 +24665,7 @@
      {
       "kind": "lean",
       "title": "Run lean until Jan 3",
-      "detail": "Spend nothing extra until Dec 6. After that, keep everyday spending to about $37.01 a day instead of $70.24 until Jan 3. That small trim pays for it, and savings stay untouched."
+      "detail": "Spend nothing extra until Dec 6. After that, keep everyday spending to about $36.99 a day instead of $70.24 until Jan 3. That small trim pays for it, and savings stay untouched."
      },
      {
       "kind": "cheaper",
@@ -24724,8 +24724,8 @@
      "room": {
       "start": "2026-12-03",
       "end": "2026-12-06",
-      "before": 26955,
-      "after": 55,
+      "before": 26900,
+      "after": 0,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -24793,7 +24793,7 @@
       {
        "kind": "lean",
        "title": "Run lean until Jan 3",
-       "detail": "Spend nothing extra until Dec 6. After that, keep everyday spending to about $37.01 a day instead of $70.24 until Jan 3. That small trim pays for it, and savings stay untouched."
+       "detail": "Spend nothing extra until Dec 6. After that, keep everyday spending to about $36.99 a day instead of $70.24 until Jan 3. That small trim pays for it, and savings stay untouched."
       },
       {
        "kind": "cheaper",
@@ -24851,8 +24851,8 @@
      "room": {
       "start": "2026-12-03",
       "end": "2026-12-06",
-      "before": 26955,
-      "after": 55,
+      "before": 26900,
+      "after": 0,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -24920,7 +24920,7 @@
       {
        "kind": "lean",
        "title": "Run lean until Jan 3",
-       "detail": "Spend nothing extra until Dec 6. After that, keep everyday spending to about $37.01 a day instead of $70.24 until Jan 3. That small trim pays for it, and savings stay untouched."
+       "detail": "Spend nothing extra until Dec 6. After that, keep everyday spending to about $36.99 a day instead of $70.24 until Jan 3. That small trim pays for it, and savings stay untouched."
       },
       {
        "kind": "cheaper",
@@ -24979,8 +24979,8 @@
      "room": {
       "start": "2026-12-03",
       "end": "2026-12-06",
-      "before": 26955,
-      "after": 955,
+      "before": 26900,
+      "after": 900,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -25015,7 +25015,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $9.55 for everyday spending from Dec 3–Dec 6, about $2.38 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $9.00 for everyday spending from Dec 3–Dec 6, about $2.25 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
@@ -26164,9 +26164,9 @@
     "room": {
      "start": "2026-12-03",
      "end": "2026-12-06",
-     "before": 26955,
+     "before": 26900,
      "after": 0,
-     "shortfall": 373045,
+     "shortfall": 373100,
      "borrowed": 0
     },
     "lowest": {
@@ -26293,8 +26293,8 @@
      "room": {
       "start": "2026-12-03",
       "end": "2026-12-06",
-      "before": 26955,
-      "after": 55,
+      "before": 26900,
+      "after": 0,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -26421,8 +26421,8 @@
      "room": {
       "start": "2026-12-03",
       "end": "2026-12-06",
-      "before": 26955,
-      "after": 955,
+      "before": 26900,
+      "after": 900,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -26457,7 +26457,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $9.55 for everyday spending from Dec 3–Dec 6, about $2.38 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $9.00 for everyday spending from Dec 3–Dec 6, about $2.25 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
@@ -28878,9 +28878,9 @@
     "room": {
      "start": "2026-12-03",
      "end": "2026-12-06",
-     "before": 26955,
+     "before": 26900,
      "after": 0,
-     "shortfall": 1473045,
+     "shortfall": 1473100,
      "borrowed": 0
     },
     "lowest": {
@@ -28999,8 +28999,8 @@
      "room": {
       "start": "2026-12-03",
       "end": "2026-12-06",
-      "before": 26955,
-      "after": 955,
+      "before": 26900,
+      "after": 900,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -29035,7 +29035,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $9.55 for everyday spending from Dec 3–Dec 6, about $2.38 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $9.00 for everyday spending from Dec 3–Dec 6, about $2.25 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
@@ -30400,8 +30400,8 @@
     "room": {
      "start": "2026-12-03",
      "end": "2026-12-06",
-     "before": 26955,
-     "after": 26955,
+     "before": 26900,
+     "after": 26900,
      "shortfall": 0,
      "borrowed": 0
     },
@@ -37668,8 +37668,8 @@
     "room": {
      "start": "2026-12-03",
      "end": "2026-12-06",
-     "before": 12436,
-     "after": 9936,
+     "before": 12400,
+     "after": 9900,
      "shortfall": 0,
      "borrowed": 0
     },
@@ -37704,7 +37704,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "After this you'll still have $99.36 for everyday spending from Dec 3–Dec 6, about $24.84 a day. Bills and savings stay covered."
+     "detail": "After this you'll still have $99.00 for everyday spending from Dec 3–Dec 6, about $24.75 a day. Bills and savings stay covered."
     },
     "alternatives": [],
     "plan": {
@@ -39062,10 +39062,10 @@
     "room": {
      "start": "2026-12-03",
      "end": "2026-12-06",
-     "before": 12436,
+     "before": 12400,
      "after": 0,
      "shortfall": 0,
-     "borrowed": 17564
+     "borrowed": 17600
     },
     "lowest": {
      "before": {
@@ -39098,7 +39098,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "This is a little more than this pay period's spending money. The extra $176 comes out of your next paycheck: about $6.28 a day less to spend until Jan 3. Bills and savings aren't touched."
+     "detail": "This is a little more than this pay period's spending money. The extra $176 comes out of your next paycheck: about $6.29 a day less to spend until Jan 3. Bills and savings aren't touched."
     },
     "alternatives": [],
     "plan": {
@@ -40456,9 +40456,9 @@
     "room": {
      "start": "2026-12-03",
      "end": "2026-12-06",
-     "before": 12436,
+     "before": 12400,
      "after": 0,
-     "shortfall": 107564,
+     "shortfall": 107600,
      "borrowed": 0
     },
     "lowest": {
@@ -40525,7 +40525,7 @@
      {
       "kind": "lean",
       "title": "Run lean until Jan 3",
-      "detail": "Spend nothing extra until Dec 6. After that, keep everyday spending to about $35.07 a day instead of $73.49 until Jan 3. That small trim pays for it, and savings stay untouched."
+      "detail": "Spend nothing extra until Dec 6. After that, keep everyday spending to about $35.06 a day instead of $73.49 until Jan 3. That small trim pays for it, and savings stay untouched."
      },
      {
       "kind": "cheaper",
@@ -40584,8 +40584,8 @@
      "room": {
       "start": "2026-12-03",
       "end": "2026-12-06",
-      "before": 12436,
-      "after": 36,
+      "before": 12400,
+      "after": 0,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -40653,7 +40653,7 @@
       {
        "kind": "lean",
        "title": "Run lean until Jan 3",
-       "detail": "Spend nothing extra until Dec 6. After that, keep everyday spending to about $35.07 a day instead of $73.49 until Jan 3. That small trim pays for it, and savings stay untouched."
+       "detail": "Spend nothing extra until Dec 6. After that, keep everyday spending to about $35.06 a day instead of $73.49 until Jan 3. That small trim pays for it, and savings stay untouched."
       },
       {
        "kind": "cheaper",
@@ -40711,8 +40711,8 @@
      "room": {
       "start": "2026-12-03",
       "end": "2026-12-06",
-      "before": 12436,
-      "after": 36,
+      "before": 12400,
+      "after": 0,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -40780,7 +40780,7 @@
       {
        "kind": "lean",
        "title": "Run lean until Jan 3",
-       "detail": "Spend nothing extra until Dec 6. After that, keep everyday spending to about $35.07 a day instead of $73.49 until Jan 3. That small trim pays for it, and savings stay untouched."
+       "detail": "Spend nothing extra until Dec 6. After that, keep everyday spending to about $35.06 a day instead of $73.49 until Jan 3. That small trim pays for it, and savings stay untouched."
       },
       {
        "kind": "cheaper",
@@ -40839,8 +40839,8 @@
      "room": {
       "start": "2026-12-03",
       "end": "2026-12-06",
-      "before": 12436,
-      "after": 436,
+      "before": 12400,
+      "after": 400,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -40875,7 +40875,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $4.36 for everyday spending from Dec 3–Dec 6, about $1.09 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $4.00 for everyday spending from Dec 3–Dec 6, about $1.00 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
@@ -42722,9 +42722,9 @@
     "room": {
      "start": "2026-12-03",
      "end": "2026-12-06",
-     "before": 12436,
+     "before": 12400,
      "after": 0,
-     "shortfall": 387564,
+     "shortfall": 387600,
      "borrowed": 0
     },
     "lowest": {
@@ -42851,8 +42851,8 @@
      "room": {
       "start": "2026-12-03",
       "end": "2026-12-06",
-      "before": 12436,
-      "after": 36,
+      "before": 12400,
+      "after": 0,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -42979,8 +42979,8 @@
      "room": {
       "start": "2026-12-03",
       "end": "2026-12-06",
-      "before": 12436,
-      "after": 436,
+      "before": 12400,
+      "after": 400,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -43015,7 +43015,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $4.36 for everyday spending from Dec 3–Dec 6, about $1.09 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $4.00 for everyday spending from Dec 3–Dec 6, about $1.00 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
@@ -44424,9 +44424,9 @@
     "room": {
      "start": "2026-12-03",
      "end": "2026-12-06",
-     "before": 12436,
+     "before": 12400,
      "after": 0,
-     "shortfall": 1487564,
+     "shortfall": 1487600,
      "borrowed": 0
     },
     "lowest": {
@@ -44545,8 +44545,8 @@
      "room": {
       "start": "2026-12-03",
       "end": "2026-12-06",
-      "before": 12436,
-      "after": 436,
+      "before": 12400,
+      "after": 400,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -44581,7 +44581,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $4.36 for everyday spending from Dec 3–Dec 6, about $1.09 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $4.00 for everyday spending from Dec 3–Dec 6, about $1.00 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
@@ -45662,8 +45662,8 @@
     "room": {
      "start": "2026-12-03",
      "end": "2026-12-06",
-     "before": 12436,
-     "after": 12436,
+     "before": 12400,
+     "after": 12400,
      "shortfall": 0,
      "borrowed": 0
     },
@@ -54546,8 +54546,8 @@
     "room": {
      "start": "2027-02-26",
      "end": "2027-03-01",
-     "before": 26574,
-     "after": 24074,
+     "before": 26500,
+     "after": 24000,
      "shortfall": 0,
      "borrowed": 0
     },
@@ -54582,7 +54582,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "After this you'll still have $240.74 for everyday spending from Feb 26–Mar 1, about $60.18 a day. Bills and savings stay covered."
+     "detail": "After this you'll still have $240.00 for everyday spending from Feb 26–Mar 1, about $60.00 a day. Bills and savings stay covered."
     },
     "alternatives": [],
     "plan": {
@@ -55242,10 +55242,10 @@
     "room": {
      "start": "2027-02-26",
      "end": "2027-03-01",
-     "before": 26574,
+     "before": 26500,
      "after": 0,
      "shortfall": 0,
-     "borrowed": 3426
+     "borrowed": 3500
     },
     "lowest": {
      "before": {
@@ -55278,7 +55278,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "This is a little more than this pay period's spending money. The extra $35 comes out of your next paycheck: about $1.23 a day less to spend until Mar 29. Bills and savings aren't touched."
+     "detail": "This is a little more than this pay period's spending money. The extra $35 comes out of your next paycheck: about $1.25 a day less to spend until Mar 29. Bills and savings aren't touched."
     },
     "alternatives": [],
     "plan": {
@@ -55938,9 +55938,9 @@
     "room": {
      "start": "2027-02-26",
      "end": "2027-03-01",
-     "before": 26574,
+     "before": 26500,
      "after": 0,
-     "shortfall": 93426,
+     "shortfall": 93500,
      "borrowed": 0
     },
     "lowest": {
@@ -56067,8 +56067,8 @@
      "room": {
       "start": "2027-02-26",
       "end": "2027-03-01",
-      "before": 26574,
-      "after": 74,
+      "before": 26500,
+      "after": 0,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -56195,8 +56195,8 @@
      "room": {
       "start": "2027-02-26",
       "end": "2027-03-01",
-      "before": 26574,
-      "after": 574,
+      "before": 26500,
+      "after": 500,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -56231,7 +56231,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $5.74 for everyday spending from Feb 26–Mar 1, about $1.43 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $5.00 for everyday spending from Feb 26–Mar 1, about $1.25 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
@@ -57380,9 +57380,9 @@
     "room": {
      "start": "2027-02-26",
      "end": "2027-03-01",
-     "before": 26574,
+     "before": 26500,
      "after": 0,
-     "shortfall": 373426,
+     "shortfall": 373500,
      "borrowed": 0
     },
     "lowest": {
@@ -57509,8 +57509,8 @@
      "room": {
       "start": "2027-02-26",
       "end": "2027-03-01",
-      "before": 26574,
-      "after": 74,
+      "before": 26500,
+      "after": 0,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -57637,8 +57637,8 @@
      "room": {
       "start": "2027-02-26",
       "end": "2027-03-01",
-      "before": 26574,
-      "after": 574,
+      "before": 26500,
+      "after": 500,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -57673,7 +57673,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $5.74 for everyday spending from Feb 26–Mar 1, about $1.43 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $5.00 for everyday spending from Feb 26–Mar 1, about $1.25 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
@@ -59684,9 +59684,9 @@
     "room": {
      "start": "2027-02-26",
      "end": "2027-03-01",
-     "before": 26574,
+     "before": 26500,
      "after": 0,
-     "shortfall": 1473426,
+     "shortfall": 1473500,
      "borrowed": 0
     },
     "lowest": {
@@ -59805,8 +59805,8 @@
      "room": {
       "start": "2027-02-26",
       "end": "2027-03-01",
-      "before": 26574,
-      "after": 574,
+      "before": 26500,
+      "after": 500,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -59841,7 +59841,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $5.74 for everyday spending from Feb 26–Mar 1, about $1.43 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $5.00 for everyday spending from Feb 26–Mar 1, about $1.25 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
@@ -61206,8 +61206,8 @@
     "room": {
      "start": "2027-02-26",
      "end": "2027-03-01",
-     "before": 26574,
-     "after": 26574,
+     "before": 26500,
+     "after": 26500,
      "shortfall": 0,
      "borrowed": 0
     },
@@ -61757,8 +61757,8 @@
     "room": {
      "start": "2026-12-03",
      "end": "2026-12-06",
-     "before": 44572,
-     "after": 42072,
+     "before": 44500,
+     "after": 42000,
      "shortfall": 0,
      "borrowed": 0
     },
@@ -61793,7 +61793,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "After this you'll still have $420.72 for everyday spending from Dec 3–Dec 6, about $105.18 a day. Bills and savings stay covered."
+     "detail": "After this you'll still have $420.00 for everyday spending from Dec 3–Dec 6, about $105.00 a day. Bills and savings stay covered."
     },
     "alternatives": [],
     "plan": {
@@ -62461,8 +62461,8 @@
     "room": {
      "start": "2026-12-03",
      "end": "2026-12-06",
-     "before": 44572,
-     "after": 14572,
+     "before": 44500,
+     "after": 14500,
      "shortfall": 0,
      "borrowed": 0
     },
@@ -62497,7 +62497,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "After this you'll still have $145.72 for everyday spending from Dec 3–Dec 6, about $36.43 a day. Bills and savings stay covered."
+     "detail": "After this you'll still have $145.00 for everyday spending from Dec 3–Dec 6, about $36.25 a day. Bills and savings stay covered."
     },
     "alternatives": [],
     "plan": {
@@ -63165,9 +63165,9 @@
     "room": {
      "start": "2026-12-03",
      "end": "2026-12-06",
-     "before": 44572,
+     "before": 44500,
      "after": 0,
-     "shortfall": 75428,
+     "shortfall": 75500,
      "borrowed": 0
     },
     "lowest": {
@@ -63201,7 +63201,7 @@
     "action": {
      "kind": "lean",
      "title": "Run lean until Jan 3",
-     "detail": "Spend nothing extra until Dec 6. After that, keep everyday spending to about $84.36 a day instead of $111.30 until Jan 3. That small trim pays for it, and savings stay untouched."
+     "detail": "Spend nothing extra until Dec 6. After that, keep everyday spending to about $84.33 a day instead of $111.30 until Jan 3. That small trim pays for it, and savings stay untouched."
     },
     "alternatives": [
      {
@@ -63284,8 +63284,8 @@
      "room": {
       "start": "2026-12-03",
       "end": "2026-12-06",
-      "before": 44572,
-      "after": 72,
+      "before": 44500,
+      "after": 0,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -63320,7 +63320,7 @@
      "action": {
       "kind": "lean",
       "title": "Run lean until Jan 3",
-      "detail": "Spend nothing extra until Dec 6. After that, keep everyday spending to about $84.36 a day instead of $111.30 until Jan 3. That small trim pays for it, and savings stay untouched."
+      "detail": "Spend nothing extra until Dec 6. After that, keep everyday spending to about $84.33 a day instead of $111.30 until Jan 3. That small trim pays for it, and savings stay untouched."
      },
      "alternatives": [
       {
@@ -63487,8 +63487,8 @@
      "room": {
       "start": "2026-12-03",
       "end": "2026-12-06",
-      "before": 44572,
-      "after": 572,
+      "before": 44500,
+      "after": 500,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -63523,7 +63523,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $5.72 for everyday spending from Dec 3–Dec 6, about $1.43 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $5.00 for everyday spending from Dec 3–Dec 6, about $1.25 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
@@ -64189,9 +64189,9 @@
     "room": {
      "start": "2026-12-03",
      "end": "2026-12-06",
-     "before": 44572,
+     "before": 44500,
      "after": 0,
-     "shortfall": 355428,
+     "shortfall": 355500,
      "borrowed": 0
     },
     "lowest": {
@@ -64318,8 +64318,8 @@
      "room": {
       "start": "2026-12-03",
       "end": "2026-12-06",
-      "before": 44572,
-      "after": 72,
+      "before": 44500,
+      "after": 0,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -64446,8 +64446,8 @@
      "room": {
       "start": "2026-12-03",
       "end": "2026-12-06",
-      "before": 44572,
-      "after": 572,
+      "before": 44500,
+      "after": 500,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -64482,7 +64482,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $5.72 for everyday spending from Dec 3–Dec 6, about $1.43 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $5.00 for everyday spending from Dec 3–Dec 6, about $1.25 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
@@ -65851,9 +65851,9 @@
     "room": {
      "start": "2026-12-03",
      "end": "2026-12-06",
-     "before": 44572,
+     "before": 44500,
      "after": 0,
-     "shortfall": 1455428,
+     "shortfall": 1455500,
      "borrowed": 0
     },
     "lowest": {
@@ -65972,8 +65972,8 @@
      "room": {
       "start": "2026-12-03",
       "end": "2026-12-06",
-      "before": 44572,
-      "after": 572,
+      "before": 44500,
+      "after": 500,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -66008,7 +66008,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $5.72 for everyday spending from Dec 3–Dec 6, about $1.43 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $5.00 for everyday spending from Dec 3–Dec 6, about $1.25 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
@@ -67389,8 +67389,8 @@
     "room": {
      "start": "2026-12-03",
      "end": "2026-12-06",
-     "before": 44572,
-     "after": 44572,
+     "before": 44500,
+     "after": 44500,
      "shortfall": 0,
      "borrowed": 0
     },

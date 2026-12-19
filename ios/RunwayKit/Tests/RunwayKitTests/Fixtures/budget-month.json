@@ -185,7 +185,7 @@
     },
     {
      "id": "00000000-0000-4000-a000-000000000009",
-     "name": "Groceries (planned)",
+     "name": "Weekly groceries",
      "kind": "expense",
      "amountCents": 10000,
      "accountId": "00000000-0000-4000-8000-000000000004",
@@ -3906,25 +3906,25 @@
       "planned": [
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2026-12-28",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2026-12-28"
        },
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2026-12-21",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2026-12-21"
        },
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2026-12-14",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2026-12-14"
        },
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2026-12-07",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2026-12-07"
        }
@@ -4156,7 +4156,7 @@
     },
     {
      "id": "00000000-0000-4000-a000-000000000009",
-     "name": "Groceries (planned)",
+     "name": "Weekly groceries",
      "kind": "expense",
      "amountCents": 10000,
      "accountId": "00000000-0000-4000-8000-000000000004",
@@ -7877,25 +7877,25 @@
       "planned": [
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2026-12-28",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2026-12-28"
        },
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2026-12-21",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2026-12-21"
        },
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2026-12-14",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2026-12-14"
        },
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2026-12-07",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2026-12-07"
        }
@@ -8130,7 +8130,7 @@
     },
     {
      "id": "00000000-0000-4000-a000-000000000009",
-     "name": "Groceries (planned)",
+     "name": "Weekly groceries",
      "kind": "expense",
      "amountCents": 10000,
      "accountId": "00000000-0000-4000-8000-000000000004",
@@ -12065,7 +12065,7 @@
     },
     {
      "id": "00000000-0000-4000-a000-000000000009",
-     "name": "Groceries (planned)",
+     "name": "Weekly groceries",
      "kind": "expense",
      "amountCents": 10000,
      "accountId": "00000000-0000-4000-8000-000000000004",
@@ -15774,25 +15774,25 @@
       "planned": [
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2027-01-25",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2027-01-25"
        },
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2027-01-18",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2027-01-18"
        },
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2027-01-11",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2027-01-11"
        },
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2027-01-04",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2027-01-04"
        }
@@ -16033,7 +16033,7 @@
     },
     {
      "id": "00000000-0000-4000-a000-000000000009",
-     "name": "Groceries (planned)",
+     "name": "Weekly groceries",
      "kind": "expense",
      "amountCents": 10000,
      "accountId": "00000000-0000-4000-8000-000000000004",
@@ -19766,13 +19766,13 @@
       "planned": [
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2026-12-29",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2026-12-29"
        },
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2026-12-22",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2026-12-22"
        }
@@ -20001,7 +20001,7 @@
     },
     {
      "id": "00000000-0000-4000-a000-000000000009",
-     "name": "Groceries (planned)",
+     "name": "Weekly groceries",
      "kind": "expense",
      "amountCents": 10000,
      "accountId": "00000000-0000-4000-8000-000000000004",
@@ -23716,7 +23716,7 @@
       "planned": [
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2027-02-28",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2027-02-28"
        }
@@ -23951,7 +23951,7 @@
     },
     {
      "id": "00000000-0000-4000-a000-000000000009",
-     "name": "Groceries (planned)",
+     "name": "Weekly groceries",
      "kind": "expense",
      "amountCents": 10000,
      "accountId": "00000000-0000-4000-8000-000000000004",
@@ -27679,25 +27679,25 @@
       "planned": [
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2026-12-28",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2026-12-28"
        },
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2026-12-21",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2026-12-21"
        },
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2026-12-14",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2026-12-14"
        },
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2026-12-07",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2026-12-07"
        }
@@ -27990,7 +27990,7 @@
     },
     {
      "id": "00000000-0000-4000-a000-000000000009",
-     "name": "Groceries (planned)",
+     "name": "Weekly groceries",
      "kind": "expense",
      "amountCents": 10000,
      "accountId": "00000000-0000-4000-8000-000000000004",
@@ -31736,25 +31736,25 @@
       "planned": [
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2026-12-28",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2026-12-28"
        },
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2026-12-21",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2026-12-21"
        },
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2026-12-14",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2026-12-14"
        },
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2026-12-07",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2026-12-07"
        }
@@ -32081,7 +32081,7 @@
     },
     {
      "id": "00000000-0000-4000-a000-000000000009",
-     "name": "Groceries (planned)",
+     "name": "Weekly groceries",
      "kind": "expense",
      "amountCents": 10000,
      "accountId": "00000000-0000-4000-8000-000000000004",
@@ -35827,25 +35827,25 @@
       "planned": [
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2026-12-28",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2026-12-28"
        },
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2026-12-21",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2026-12-21"
        },
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2026-12-14",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2026-12-14"
        },
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2026-12-07",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2026-12-07"
        }
@@ -36170,7 +36170,7 @@
     },
     {
      "id": "00000000-0000-4000-a000-000000000009",
-     "name": "Groceries (planned)",
+     "name": "Weekly groceries",
      "kind": "expense",
      "amountCents": 10000,
      "accountId": "00000000-0000-4000-8000-000000000004",
@@ -39898,25 +39898,25 @@
       "planned": [
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2027-01-25",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2027-01-25"
        },
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2027-01-18",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2027-01-18"
        },
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2027-01-11",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2027-01-11"
        },
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2027-01-04",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2027-01-04"
        }
@@ -40215,7 +40215,7 @@
     },
     {
      "id": "00000000-0000-4000-a000-000000000009",
-     "name": "Groceries (planned)",
+     "name": "Weekly groceries",
      "kind": "expense",
      "amountCents": 10000,
      "accountId": "00000000-0000-4000-8000-000000000004",
@@ -43966,13 +43966,13 @@
       "planned": [
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2026-12-29",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2026-12-29"
        },
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2026-12-22",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2026-12-22"
        }
@@ -44247,7 +44247,7 @@
     },
     {
      "id": "00000000-0000-4000-a000-000000000009",
-     "name": "Groceries (planned)",
+     "name": "Weekly groceries",
      "kind": "expense",
      "amountCents": 10000,
      "accountId": "00000000-0000-4000-8000-000000000004",
@@ -47956,25 +47956,25 @@
       "planned": [
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2026-12-28",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2026-12-28"
        },
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2026-12-21",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2026-12-21"
        },
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2026-12-14",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2026-12-14"
        },
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2026-12-07",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2026-12-07"
        }
@@ -48316,7 +48316,7 @@
     },
     {
      "id": "00000000-0000-4000-a000-000000000009",
-     "name": "Groceries (planned)",
+     "name": "Weekly groceries",
      "kind": "expense",
      "amountCents": 10000,
      "accountId": "00000000-0000-4000-8000-000000000004",
@@ -52043,25 +52043,25 @@
       "planned": [
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2026-12-28",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2026-12-28"
        },
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2026-12-21",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2026-12-21"
        },
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2026-12-14",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2026-12-14"
        },
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2026-12-07",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2026-12-07"
        }
@@ -52376,7 +52376,7 @@
     },
     {
      "id": "00000000-0000-4000-a000-000000000009",
-     "name": "Groceries (planned)",
+     "name": "Weekly groceries",
      "kind": "expense",
      "amountCents": 10000,
      "accountId": "00000000-0000-4000-8000-000000000004",
@@ -56085,25 +56085,25 @@
       "planned": [
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2027-01-25",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2027-01-25"
        },
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2027-01-18",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2027-01-18"
        },
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2027-01-11",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2027-01-11"
        },
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2027-01-04",
-        "label": "Groceries",
+        "label": "Weekly groceries",
         "cents": 10000,
         "date": "2027-01-04"
        }
@@ -56378,7 +56378,7 @@
     },
     {
      "id": "00000000-0000-4000-a000-000000000009",
-     "name": "Groceries (planned)",
+     "name": "Weekly groceries",
      "kind": "expense",
      "amountCents": 10000,
      "accountId": "00000000-0000-4000-8000-000000000004",

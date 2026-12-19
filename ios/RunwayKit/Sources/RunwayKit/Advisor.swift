@@ -346,8 +346,12 @@ extension Advisor {
         }
         // Event money left per period.
         let pct = options.calendarIncomplete ? min(50, max(0, input.settings.unseenPlansBufferPct)) : 0
-        let periodPools = allowance.periods.map { $0.budgetCents - ForecastEngine.jsRound(Double($0.budgetCents * pct) / 100) }
-        let bufferCents = allowance.current.budgetCents - periodPools[0]
+        // Whole dollars (rounded down), so spare cash, its gaps and savings moves all add up as shown.
+        let periodPools = allowance.periods.map { p -> Cents in
+            let pool = p.budgetCents - ForecastEngine.jsRound(Double(p.budgetCents * pct) / 100)
+            return Cents((Double(pool) / 100).rounded(.down)) * 100
+        }
+        let bufferCents = ForecastEngine.jsRound(Double(allowance.current.budgetCents * pct) / 100)
         if pct > 0 && bufferCents > 0 {
             notes.append("\(Money.format(bufferCents)) is kept aside this pay period, just in case. Some of your calendars aren't connected or didn't sync, so there may be plans we can't see yet.")
         }

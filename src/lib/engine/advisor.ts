@@ -354,8 +354,9 @@ export function planDailySpending(
   const periodIndex = (date: ISODate) => allowance.periods.findIndex((p) => date >= p.start && date <= p.end);
   // Event money left per period.
   const pct = options.calendarIncomplete ? Math.min(50, Math.max(0, input.settings.unseenPlansBufferPct)) : 0;
-  const periodPools = allowance.periods.map((p) => p.budgetCents - Math.round((p.budgetCents * pct) / 100));
-  const bufferCents = allowance.current.budgetCents - periodPools[0]!;
+  // Whole dollars (rounded down), so spare cash, its gaps and savings moves all add up as shown.
+  const periodPools = allowance.periods.map((p) => Math.floor((p.budgetCents - Math.round((p.budgetCents * pct) / 100)) / 100) * 100);
+  const bufferCents = Math.round((allowance.current.budgetCents * pct) / 100);
   if (pct > 0 && bufferCents > 0) {
     notes.push(
       `${formatCents(bufferCents)} is kept aside this pay period, just in case. Some of your calendars aren't connected or didn't sync, so there may be plans we can't see yet.`,

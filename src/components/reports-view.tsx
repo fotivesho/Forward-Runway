@@ -367,7 +367,8 @@ const monthYear = (key: string) => `${MONTH_NAMES[Number(key.slice(5, 7)) - 1]} 
 
 /** This month so far against your usual by this day, in dollars (the top card's numbers): "+$173", "−$40", "on pace". */
 function VsUsual({ now, byNow, small, short }: { now: number; byNow: number; small?: boolean; /** In a list row: "+$72 vs usual", so the name keeps its room. */ short?: boolean }) {
-  const d = now - byNow;
+  // From the whole dollars shown, so "$528 vs $457" reads "+$71", not "+$72".
+  const d = Math.round(now / 100) * 100 - Math.round(byNow / 100) * 100;
   const size = small ? "text-[10px]" : "text-[13px]";
   if (Math.abs(d) < 2_500) return <span className={`block ${size} whitespace-nowrap text-faint`}>{short ? "≈ usual" : "about usual so far"}</span>;
   if (short) return <span className={`block ${size} whitespace-nowrap font-semibold ${d > 0 ? "text-warn" : "text-brand"}`}>{d > 0 ? "+" : "−"}<Money cents={Math.abs(d)} whole /> vs usual</span>;

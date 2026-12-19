@@ -38,7 +38,9 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
     if (!input || !check || check.verdict === "yes" || !cents) return null;
     for (const c of snapshot.accounts.filter((a) => a.kind === "credit_card" && !a.archived)) {
       const r = checkAffordability({ input, events: m.planned, calendarIncomplete: m.coverage.incomplete, nextPayday: m.nextPayday, usualByDay: m.usualByDay }, { amountCents: cents, date, paymentAccountId: c.id, reservedCents: 0 });
-      if (r.verdict === "yes") return { name: c.name, due: r.card?.due ?? null };
+      // Only when the card bill, once paid, still keeps your balance above your minimum at your usual pace.
+      const low = (r.lowestUsual ?? r.lowest).after.cents;
+      if (r.verdict === "yes" && low >= input.settings.cashFloorCents) return { name: c.name, due: r.card?.due ?? null };
     }
     return null;
   }, [input, check, cents, date, snapshot.accounts, m]);
@@ -104,7 +106,7 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
             )}
           </div>
 
-          <Link href={base + "/plan/what-if#afford"} className="block text-center text-[13px] font-semibold text-brand">
+          <Link href={`${base}/plan/what-if${valid ? `?amount=${cents! / 100}&date=${date}` : ""}#afford`} className="block text-center text-[13px] font-semibold text-brand">
             Best day to buy, card or debit, and other options →
           </Link>
         </div>

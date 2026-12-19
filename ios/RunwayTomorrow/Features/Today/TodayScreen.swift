@@ -120,7 +120,7 @@ struct TodayScreen: View {
                         if pickedDay != nil, let picked = capDays.first(where: { $0.cap.date == (pickedDay ?? today) })
                             ?? plan.days.first.map({ DayLimits.CapDay(cap: $0, estimate: false) }) {
                             let d = picked.cap
-                            DayCard(cap: d, estimate: picked.estimate, items: forecast?.days.first(where: { $0.date == d.date })?.items ?? [], today: today,
+                            DayCard(cap: d, estimate: picked.estimate, items: forecast?.days.first(where: { $0.date == d.date }).map { $0.items + $0.nonCashItems.filter { $0.kind == .cardPurchase } } ?? [], today: today,
                                     plans: plans.filter { $0.event.date == d.date && !$0.isFree }, openPlan: { openPlan = $0 }) { it in
                                 removingMove = transfers.first { $0.id == it.sourceId }
                             }
@@ -354,7 +354,7 @@ struct TodayScreen: View {
         let plans = plan.days.reduce(0) { $0 + $1.eventCents }
         let n = a.current.days
         var t = "How much you can spend today on everyday things and still have every bill, card payment, savings move and plan covered until payday.\n\n"
-        t += "\(n) \(n == 1 ? "day" : "days") to payday at \(Format.dollars(a.current.dailyRateCents)): \(Format.dollars(plan.poolCents))\n"
+        t += "Your money for the \(n) \(n == 1 ? "day" : "days") to payday: \(Format.dollars(plan.poolCents))\n"
         if plans > 0 { t += "Plans: −\(Format.dollars(plans))\n" }
         t += "Spare cash: \(Format.dollars(max(0, plan.poolCents - plans)))\n\n"
         t += "About \(Format.dollars(a.current.dailyRateCents)) a day is your money spread evenly through \((a.periods.last?.end ?? a.current.end).short), later paychecks included, after every bill, card payment and savings move, keeping your minimum in checking. Most of what's in checking now is for bills before later paydays."
@@ -641,12 +641,15 @@ private struct DayCard: View {
                     ForEach(items, id: \.id) { it in
                         HStack(spacing: 10) {
                             Glyph(style: CategoryStyle.of(kind: it.kind, category: it.category), size: 28)
-                            Text(it.label).font(.subheadline).lineLimit(2)
+                            // A card purchase (like the weekly groceries) moves no cash that day: shown at its price, on your card.
+                            let onCard = it.cashEffectCents == 0 && it.kind == .cardPurchase
+                            let cents = onCard ? -it.postings.reduce(0) { $0 + max(0, -$1.deltaCents) } : it.cashEffectCents
+                            Text(onCard ? "\(it.label) · on your card" : it.label).font(.subheadline).lineLimit(2)
                             Spacer(minLength: 8)
-                            Text("\(it.cashEffectCents > 0 ? "+" : it.cashEffectCents < 0 ? "−" : "")\(Format.dollars(abs(it.cashEffectCents)))")
+                            Text("\(cents > 0 ? "+" : cents < 0 ? "−" : "")\(Format.dollars(abs(cents)))")
                                 .font(.subheadline.weight(.semibold))
                                 .monospacedDigit()
-                                .foregroundStyle(it.cashEffectCents > 0 ? Theme.brand : .primary)
+                                .foregroundStyle(cents > 0 ? Theme.brand : .primary)
                             if it.source == .transfer {
                                 Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
                             }

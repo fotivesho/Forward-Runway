@@ -188,7 +188,7 @@
     },
     {
      "id": "00000000-0000-4000-a000-000000000009",
-     "name": "Groceries (planned)",
+     "name": "Weekly groceries",
      "kind": "expense",
      "amountCents": 10000,
      "accountId": "00000000-0000-4000-8000-000000000004",
@@ -4091,16 +4091,16 @@
     ],
     "bindDate": "2027-03-02"
    },
-   "poolCents": 35955,
+   "poolCents": 35900,
    "bufferCents": 6345,
    "days": [
     {
      "date": "2026-12-03",
-     "baseCents": 12173,
+     "baseCents": 12148,
      "eventCents": 0,
-     "capCents": 12173,
+     "capCents": 12148,
      "spentCents": 1250,
-     "remainingCents": 12173,
+     "remainingCents": 12148,
      "eventIds": [],
      "reasons": [
       "Payday treat"
@@ -4108,22 +4108,22 @@
     },
     {
      "date": "2026-12-04",
-     "baseCents": 5217,
+     "baseCents": 5207,
      "eventCents": 3000,
-     "capCents": 8217,
+     "capCents": 8207,
      "spentCents": 0,
-     "remainingCents": 8217,
+     "remainingCents": 8207,
      "eventIds": [
       "ev-capped"
      ]
     },
     {
      "date": "2026-12-05",
-     "baseCents": 870,
+     "baseCents": 868,
      "eventCents": 6000,
-     "capCents": 6870,
+     "capCents": 6868,
      "spentCents": 0,
-     "remainingCents": 6870,
+     "remainingCents": 6868,
      "eventIds": [
       "ev-dinner",
       "ev-tbd"
@@ -4131,11 +4131,11 @@
     },
     {
      "date": "2026-12-06",
-     "baseCents": 8695,
+     "baseCents": 8677,
      "eventCents": 0,
-     "capCents": 8695,
+     "capCents": 8677,
      "spentCents": 0,
-     "remainingCents": 8695,
+     "remainingCents": 8677,
      "eventIds": [
       "ev-concert",
       "ev-free"
@@ -4223,7 +4223,7 @@
      "capCents": 0,
      "estimateCents": 25000,
      "suggestedDate": "2026-12-07",
-     "reason": "Doesn't fit before payday (only $148.43 free). It fits on or after Dec 7.",
+     "reason": "Doesn't fit before payday (only $147.88 free). It fits on or after Dec 7.",
      "impacts": [
       "Lowest projected cash goes from $2,827.50 to $2,577.50.",
       "Put toward Car Loan (6.90% APR) instead, it would save about $17.25 in interest over a year.",
@@ -4259,7 +4259,7 @@
      "capCents": 0,
      "estimateCents": 15000,
      "suggestedDate": "2026-12-21",
-     "reason": "Doesn't fit before payday (only $34.50 free). It fits on or after Dec 21.",
+     "reason": "Doesn't fit before payday (only $34.08 free). It fits on or after Dec 21.",
      "impacts": [
       "On Visa Rewards: lands on the statement closing Dec 20, paid from checking Jan 15. Cash isn't touched until then.",
       "Lowest projected cash goes from $2,827.50 to $2,827.50.",
@@ -4311,11 +4311,11 @@
    },
    "todayCap": {
     "date": "2026-12-03",
-    "baseCents": 12173,
+    "baseCents": 12148,
     "eventCents": 0,
-    "capCents": 12173,
+    "capCents": 12148,
     "spentCents": 1250,
-    "remainingCents": 12173,
+    "remainingCents": 12148,
     "eventIds": [],
     "reasons": [
      "Payday treat"
@@ -4516,7 +4516,7 @@
     },
     {
      "id": "00000000-0000-4000-a000-000000000009",
-     "name": "Groceries (planned)",
+     "name": "Weekly groceries",
      "kind": "expense",
      "amountCents": 10000,
      "accountId": "00000000-0000-4000-8000-000000000004",
@@ -8392,36 +8392,36 @@
     ],
     "bindDate": "2027-05-26"
    },
-   "poolCents": 41852,
+   "poolCents": 41800,
    "bufferCents": 0,
    "days": [
     {
      "date": "2027-02-26",
-     "baseCents": 3213,
+     "baseCents": 3200,
      "eventCents": 0,
-     "capCents": 3213,
+     "capCents": 3200,
      "spentCents": 1250,
-     "remainingCents": 3213,
+     "remainingCents": 3200,
      "eventIds": []
     },
     {
      "date": "2027-02-27",
-     "baseCents": 3213,
+     "baseCents": 3200,
      "eventCents": 3000,
-     "capCents": 6213,
+     "capCents": 6200,
      "spentCents": 0,
-     "remainingCents": 6213,
+     "remainingCents": 6200,
      "eventIds": [
       "ev-capped"
      ]
     },
     {
      "date": "2027-02-28",
-     "baseCents": 3213,
+     "baseCents": 3200,
      "eventCents": 6000,
-     "capCents": 9213,
+     "capCents": 9200,
      "spentCents": 0,
-     "remainingCents": 9213,
+     "remainingCents": 9200,
      "eventIds": [
       "ev-dinner",
       "ev-tbd"
@@ -8429,11 +8429,11 @@
     },
     {
      "date": "2027-03-01",
-     "baseCents": 3213,
+     "baseCents": 3200,
      "eventCents": 20000,
-     "capCents": 23213,
+     "capCents": 23200,
      "spentCents": 0,
-     "remainingCents": 23213,
+     "remainingCents": 23200,
      "eventIds": [
       "ev-concert",
       "ev-free"
@@ -8608,11 +8608,11 @@
    },
    "todayCap": {
     "date": "2027-02-26",
-    "baseCents": 3213,
+    "baseCents": 3200,
     "eventCents": 0,
-    "capCents": 3213,
+    "capCents": 3200,
     "spentCents": 1250,
-    "remainingCents": 3213,
+    "remainingCents": 3200,
     "eventIds": []
    },
    "notes": [
@@ -8809,7 +8809,7 @@
     },
     {
      "id": "00000000-0000-4000-a000-000000000009",
-     "name": "Groceries (planned)",
+     "name": "Weekly groceries",
      "kind": "expense",
      "amountCents": 10000,
      "accountId": "00000000-0000-4000-8000-000000000004",
@@ -12710,36 +12710,36 @@
     ],
     "bindDate": "2027-01-15"
    },
-   "poolCents": 7836,
+   "poolCents": 7800,
    "bufferCents": 0,
    "days": [
     {
      "date": "2026-12-03",
-     "baseCents": 1209,
+     "baseCents": 1200,
      "eventCents": 0,
-     "capCents": 1209,
+     "capCents": 1200,
      "spentCents": 1250,
-     "remainingCents": 1209,
+     "remainingCents": 1200,
      "eventIds": []
     },
     {
      "date": "2026-12-04",
-     "baseCents": 1209,
+     "baseCents": 1200,
      "eventCents": 3000,
-     "capCents": 4209,
+     "capCents": 4200,
      "spentCents": 0,
-     "remainingCents": 4209,
+     "remainingCents": 4200,
      "eventIds": [
       "ev-capped"
      ]
     },
     {
      "date": "2026-12-05",
-     "baseCents": 1209,
+     "baseCents": 1200,
      "eventCents": 0,
-     "capCents": 1209,
+     "capCents": 1200,
      "spentCents": 0,
-     "remainingCents": 1209,
+     "remainingCents": 1200,
      "eventIds": [
       "ev-dinner",
       "ev-tbd"
@@ -12747,11 +12747,11 @@
     },
     {
      "date": "2026-12-06",
-     "baseCents": 1209,
+     "baseCents": 1200,
      "eventCents": 0,
-     "capCents": 1209,
+     "capCents": 1200,
      "spentCents": 0,
-     "remainingCents": 1209,
+     "remainingCents": 1200,
      "eventIds": [
       "ev-concert",
       "ev-free"
@@ -12929,11 +12929,11 @@
    },
    "todayCap": {
     "date": "2026-12-03",
-    "baseCents": 1209,
+    "baseCents": 1200,
     "eventCents": 0,
-    "capCents": 1209,
+    "capCents": 1200,
     "spentCents": 1250,
-    "remainingCents": 1209,
+    "remainingCents": 1200,
     "eventIds": []
    },
    "notes": [

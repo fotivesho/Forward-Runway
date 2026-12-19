@@ -78,7 +78,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
                   {/* How spare cash is worked out, with the real numbers, so a big checking balance and a small spare figure add up. */}
                   {allowance.current.days > 0 && (
                     <span className="mt-2 block rounded-lg bg-surface-2/70 p-2 tabular">
-                      <span className="flex justify-between gap-2"><span>{allowance.current.days} {allowance.current.days === 1 ? "day" : "days"} to payday at <Money cents={allowance.current.dailyRateCents} whole /></span><Money cents={plan.poolCents} whole /></span>
+                      <span className="flex justify-between gap-2"><span>Your money for the {allowance.current.days} {allowance.current.days === 1 ? "day" : "days"} to payday</span><Money cents={plan.poolCents} whole /></span>
                       {plan.days.reduce((t, d) => t + d.eventCents, 0) > 0 && <span className="flex justify-between gap-2"><span>Plans</span><span>−<Money cents={plan.days.reduce((t, d) => t + d.eventCents, 0)} whole /></span></span>}
                       <span className="flex justify-between gap-2 font-semibold text-ink"><span>Spare cash</span><Money cents={Math.max(0, plan.poolCents - plan.days.reduce((t, d) => t + d.eventCents, 0))} whole /></span>
                       <span className="mt-1 block text-[11px] text-faint">About <Money cents={allowance.current.dailyRateCents} whole /> a day is your money spread evenly through {formatShort(allowance.periods.at(-1)?.end ?? allowance.current.end)}, later paychecks included, after every bill, card payment and savings move, keeping your minimum in checking. Most of what&apos;s in checking now is for bills before later paydays.</span>
@@ -384,7 +384,7 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
           <Info label="Your last days">A ✓ is a day you stayed under that morning&apos;s limit (gold: a lean day kept). Bills, plans already set aside and excluded charges don&apos;t count. A day over is spread across the next ones, and a single day never resets the count.</Info>
         </div>
       )}
-      {sel ? <DayCard sel={sel} fday={fday} planById={planById} today={today} /> : <p className="mt-2 text-[12px] text-faint">Tap a day to see what&apos;s in it.{days.some((d) => d.estimate) ? " Faded days are estimates until their pay period starts." : ""}</p>}
+      {sel ? <DayCard sel={sel} fday={fday} planById={planById} today={today} onCard={(fday?.nonCashItems ?? []).filter((u) => u.kind === "card_purchase")} /> : <p className="mt-2 text-[12px] text-faint">Tap a day to see what&apos;s in it.{days.some((d) => d.estimate) ? " Faded days are estimates until their pay period starts." : ""}</p>}
     </section>
   );
 }
@@ -428,7 +428,10 @@ function DayCard({
   fday,
   planById,
   today,
+  onCard = [],
 }: {
+  /** Card purchases due that day (like the weekly groceries): no cash leaves, but they're in Coming up, so they show here too. */
+  onCard?: ReturnType<typeof buildDashboard>["upcoming"];
   sel: ReturnType<typeof buildDashboard>["plan"]["days"][number];
   fday: ReturnType<typeof buildDashboard>["forecast90"]["days"][number] | undefined;
   planById: Map<string, ReturnType<typeof buildDashboard>["allEvents"][number]>;
@@ -440,6 +443,7 @@ function DayCard({
       return { id, glyph: "plan", label: v?.event.title ?? "Plan", cents: -(v?.advice?.capCents ?? 0) };
     }),
     ...(fday?.items ?? []).map((it) => ({ id: it.id, glyph: it.cashEffectCents > 0 ? "income" : (it.category ?? "spend"), label: it.label, cents: it.cashEffectCents })),
+    ...onCard.map((it) => ({ id: it.id, glyph: it.category ?? "card", label: `${it.label} · on your card`, cents: -it.postings.reduce((t, p) => t + Math.max(0, -p.deltaCents), 0) })),
   ];
   return (
     <div className="mt-4 border-t border-line/50 pt-3.5" aria-live="polite">

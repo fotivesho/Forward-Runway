@@ -74,7 +74,8 @@ describe("planDailySpending", () => {
     const full = planDailySpending(i, f, [], { calendarIncomplete: false });
     const partial = planDailySpending(i, f, [], { calendarIncomplete: true });
     expect(partial.bufferCents).toBeGreaterThan(0);
-    expect(partial.poolCents).toBe(full.poolCents - partial.bufferCents);
+    // Pools are whole dollars (rounded down), so within a dollar of full − buffer.
+    expect(Math.abs(partial.poolCents - (full.poolCents - partial.bufferCents))).toBeLessThan(100);
   });
 
   it("recommends cheaper, postpone or skip when an event doesn't fit", () => {

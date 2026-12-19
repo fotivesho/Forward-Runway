@@ -149,7 +149,7 @@ public enum SampleHousehold {
                 RecurringRule(id: "00000000-0000-4000-a000-000000000006", name: "Gym", kind: .subscription, amountCents: 4_000, accountId: ID.visa, category: "Fitness", schedule: Schedule(frequency: .monthly, startDate: daysAgo(200), dayOfMonth: 3)),
                 RecurringRule(id: "00000000-0000-4000-a000-000000000007", name: "Car loan payment", kind: .loanPayment, amountCents: 32_000, accountId: ID.checking, toAccountId: ID.carLoan, category: "Debt", schedule: Schedule(frequency: .monthly, startDate: daysAgo(200), dayOfMonth: 12)),
                 RecurringRule(id: "00000000-0000-4000-a000-000000000008", name: "Wedding savings", kind: .savingsTransfer, amountCents: 30_000, accountId: ID.checking, toAccountId: ID.wedding, category: "Savings", schedule: Schedule(frequency: .semimonthly, startDate: daysAgo(200), dayOfMonth: 15, secondDayOfMonth: -1)),
-                RecurringRule(id: "00000000-0000-4000-a000-000000000009", name: "Groceries (planned)", kind: .expense, amountCents: 10_000, accountId: ID.visa, category: "Groceries", schedule: Schedule(frequency: .weekly, startDate: inDays(2)), isEstimate: true),
+                RecurringRule(id: "00000000-0000-4000-a000-000000000009", name: "Weekly groceries", kind: .expense, amountCents: 10_000, accountId: ID.visa, category: "Groceries", schedule: Schedule(frequency: .weekly, startDate: inDays(2)), isEstimate: true),
             ],
             transactions: transactions,
             statements: [

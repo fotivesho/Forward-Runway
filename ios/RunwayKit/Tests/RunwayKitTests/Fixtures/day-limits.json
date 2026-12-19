@@ -182,7 +182,7 @@
     },
     {
      "id": "00000000-0000-4000-a000-000000000009",
-     "name": "Groceries (planned)",
+     "name": "Weekly groceries",
      "kind": "expense",
      "amountCents": 10000,
      "accountId": "00000000-0000-4000-8000-000000000004",
@@ -4835,11 +4835,11 @@
   "days": [
    {
     "date": "2026-12-05",
-    "baseCents": 19695,
+    "baseCents": 19673,
     "eventCents": 0,
-    "capCents": 19695,
+    "capCents": 19673,
     "spentCents": 1250,
-    "remainingCents": 19695,
+    "remainingCents": 19673,
     "eventIds": [],
     "reasons": [
      "Saturdays run high",
@@ -4849,11 +4849,11 @@
    },
    {
     "date": "2026-12-06",
-    "baseCents": 6006,
+    "baseCents": 6000,
     "eventCents": 0,
-    "capCents": 6006,
+    "capCents": 6000,
     "spentCents": 0,
-    "remainingCents": 6006,
+    "remainingCents": 6000,
     "eventIds": [],
     "reasons": [
      "Usually: Shopping $30"
@@ -4861,11 +4861,11 @@
    },
    {
     "date": "2026-12-07",
-    "baseCents": 4587,
+    "baseCents": 4583,
     "eventCents": 0,
-    "capCents": 4587,
+    "capCents": 4583,
     "spentCents": 0,
-    "remainingCents": 4587,
+    "remainingCents": 4583,
     "eventIds": [],
     "reasons": [
      "Mondays run quiet"
@@ -4873,11 +4873,11 @@
    },
    {
     "date": "2026-12-08",
-    "baseCents": 5851,
+    "baseCents": 5844,
     "eventCents": 0,
-    "capCents": 5851,
+    "capCents": 5844,
     "spentCents": 0,
-    "remainingCents": 5851,
+    "remainingCents": 5844,
     "eventIds": [],
     "reasons": [
      "Usually: Dining $8"
@@ -4886,11 +4886,11 @@
   ],
   "todayCap": {
    "date": "2026-12-05",
-   "baseCents": 19695,
+   "baseCents": 19673,
    "eventCents": 0,
-   "capCents": 19695,
+   "capCents": 19673,
    "spentCents": 1250,
-   "remainingCents": 19695,
+   "remainingCents": 19673,
    "eventIds": [],
    "reasons": [
     "Saturdays run high",
@@ -4985,10 +4985,10 @@
    "2027-03-02": 6076,
    "2027-03-03": 11686,
    "2027-03-04": 6367,
-   "2026-12-05": 19695,
-   "2026-12-06": 6006,
-   "2026-12-07": 4587,
-   "2026-12-08": 5851
+   "2026-12-05": 19673,
+   "2026-12-06": 6000,
+   "2026-12-07": 4583,
+   "2026-12-08": 5844
   },
   "leanDates": [],
   "leanReasons": {}
@@ -5176,7 +5176,7 @@
     },
     {
      "id": "00000000-0000-4000-a000-000000000009",
-     "name": "Groceries (planned)",
+     "name": "Weekly groceries",
      "kind": "expense",
      "amountCents": 10000,
      "accountId": "00000000-0000-4000-8000-000000000004",
@@ -9841,11 +9841,11 @@
   "days": [
    {
     "date": "2026-12-20",
-    "baseCents": 16771,
+    "baseCents": 16767,
     "eventCents": 0,
-    "capCents": 16771,
+    "capCents": 16767,
     "spentCents": 1250,
-    "remainingCents": 16771,
+    "remainingCents": 16767,
     "eventIds": [],
     "reasons": [
      "Sundays run high",
@@ -9855,11 +9855,11 @@
    },
    {
     "date": "2026-12-21",
-    "baseCents": 6512,
+    "baseCents": 6510,
     "eventCents": 0,
-    "capCents": 6512,
+    "capCents": 6510,
     "spentCents": 0,
-    "remainingCents": 6512,
+    "remainingCents": 6510,
     "eventIds": [],
     "reasons": [
      "Usually: Shopping $30"
@@ -9867,11 +9867,11 @@
    },
    {
     "date": "2026-12-22",
-    "baseCents": 4654,
+    "baseCents": 4653,
     "eventCents": 0,
-    "capCents": 4654,
+    "capCents": 4653,
     "spentCents": 0,
-    "remainingCents": 4654,
+    "remainingCents": 4653,
     "eventIds": [],
     "reasons": [
      "Tuesdays run quiet"
@@ -9879,11 +9879,11 @@
    },
    {
     "date": "2026-12-23",
-    "baseCents": 5971,
+    "baseCents": 5970,
     "eventCents": 0,
-    "capCents": 5971,
+    "capCents": 5970,
     "spentCents": 0,
-    "remainingCents": 5971,
+    "remainingCents": 5970,
     "eventIds": [],
     "reasons": [
      "Usually: Dining $8"
@@ -9892,11 +9892,11 @@
   ],
   "todayCap": {
    "date": "2026-12-20",
-   "baseCents": 16771,
+   "baseCents": 16767,
    "eventCents": 0,
-   "capCents": 16771,
+   "capCents": 16767,
    "spentCents": 1250,
-   "remainingCents": 16771,
+   "remainingCents": 16767,
    "eventIds": [],
    "reasons": [
     "Sundays run high",
@@ -9991,10 +9991,10 @@
    "2027-03-17": 5696,
    "2027-03-18": 27917,
    "2027-03-19": 16114,
-   "2026-12-20": 16771,
-   "2026-12-21": 6512,
-   "2026-12-22": 4654,
-   "2026-12-23": 5971
+   "2026-12-20": 16767,
+   "2026-12-21": 6510,
+   "2026-12-22": 4653,
+   "2026-12-23": 5970
   },
   "leanDates": [],
   "leanReasons": {}
@@ -10182,7 +10182,7 @@
     },
     {
      "id": "00000000-0000-4000-a000-000000000009",
-     "name": "Groceries (planned)",
+     "name": "Weekly groceries",
      "kind": "expense",
      "amountCents": 10000,
      "accountId": "00000000-0000-4000-8000-000000000004",
@@ -14848,11 +14848,11 @@
   "days": [
    {
     "date": "2027-02-26",
-    "baseCents": 16161,
+    "baseCents": 16127,
     "eventCents": 0,
-    "capCents": 16161,
+    "capCents": 16127,
     "spentCents": 1250,
-    "remainingCents": 16161,
+    "remainingCents": 16127,
     "eventIds": [],
     "reasons": [
      "Fridays run high",
@@ -14862,11 +14862,11 @@
    },
    {
     "date": "2027-02-27",
-    "baseCents": 9237,
+    "baseCents": 9218,
     "eventCents": 0,
-    "capCents": 9237,
+    "capCents": 9218,
     "spentCents": 0,
-    "remainingCents": 9237,
+    "remainingCents": 9218,
     "eventIds": [],
     "reasons": [
      "Saturdays run high",
@@ -14875,11 +14875,11 @@
    },
    {
     "date": "2027-02-28",
-    "baseCents": 4430,
+    "baseCents": 4421,
     "eventCents": 0,
-    "capCents": 4430,
+    "capCents": 4421,
     "spentCents": 0,
-    "remainingCents": 4430,
+    "remainingCents": 4421,
     "eventIds": [],
     "reasons": [
      "Sundays run quiet"
@@ -14887,11 +14887,11 @@
    },
    {
     "date": "2027-03-01",
-    "baseCents": 5746,
+    "baseCents": 5734,
     "eventCents": 0,
-    "capCents": 5746,
+    "capCents": 5734,
     "spentCents": 0,
-    "remainingCents": 5746,
+    "remainingCents": 5734,
     "eventIds": [],
     "reasons": [
      "Usually: Dining $8"
@@ -14900,11 +14900,11 @@
   ],
   "todayCap": {
    "date": "2027-02-26",
-   "baseCents": 16161,
+   "baseCents": 16127,
    "eventCents": 0,
-   "capCents": 16161,
+   "capCents": 16127,
    "spentCents": 1250,
-   "remainingCents": 16161,
+   "remainingCents": 16127,
    "eventIds": [],
    "reasons": [
     "Fridays run high",
@@ -14999,10 +14999,10 @@
    "2027-05-24": 5974,
    "2027-05-25": 11499,
    "2027-05-26": 6265,
-   "2027-02-26": 16161,
-   "2027-02-27": 9237,
-   "2027-02-28": 4430,
-   "2027-03-01": 5746
+   "2027-02-26": 16127,
+   "2027-02-27": 9218,
+   "2027-02-28": 4421,
+   "2027-03-01": 5734
   },
   "leanDates": [],
   "leanReasons": {}
@@ -15190,7 +15190,7 @@
     },
     {
      "id": "00000000-0000-4000-a000-000000000009",
-     "name": "Groceries (planned)",
+     "name": "Weekly groceries",
      "kind": "expense",
      "amountCents": 10000,
      "accountId": "00000000-0000-4000-8000-000000000004",
@@ -19856,11 +19856,11 @@
   "days": [
    {
     "date": "2027-07-02",
-    "baseCents": 19703,
+    "baseCents": 19671,
     "eventCents": 0,
-    "capCents": 19703,
+    "capCents": 19671,
     "spentCents": 1250,
-    "remainingCents": 19703,
+    "remainingCents": 19671,
     "eventIds": [],
     "reasons": [
      "Fridays run high",
@@ -19870,11 +19870,11 @@
    },
    {
     "date": "2027-07-03",
-    "baseCents": 11262,
+    "baseCents": 11244,
     "eventCents": 0,
-    "capCents": 11262,
+    "capCents": 11244,
     "spentCents": 0,
-    "remainingCents": 11262,
+    "remainingCents": 11244,
     "eventIds": [],
     "reasons": [
      "Saturdays run high",
@@ -19883,11 +19883,11 @@
    },
    {
     "date": "2027-07-04",
-    "baseCents": 5400,
+    "baseCents": 5391,
     "eventCents": 0,
-    "capCents": 5400,
+    "capCents": 5391,
     "spentCents": 0,
-    "remainingCents": 5400,
+    "remainingCents": 5391,
     "eventIds": [],
     "reasons": [
      "Sundays run quiet"
@@ -19895,11 +19895,11 @@
    },
    {
     "date": "2027-07-05",
-    "baseCents": 7005,
+    "baseCents": 6994,
     "eventCents": 0,
-    "capCents": 7005,
+    "capCents": 6994,
     "spentCents": 0,
-    "remainingCents": 7005,
+    "remainingCents": 6994,
     "eventIds": [],
     "reasons": [
      "Usually: Dining $8"
@@ -19908,11 +19908,11 @@
   ],
   "todayCap": {
    "date": "2027-07-02",
-   "baseCents": 19703,
+   "baseCents": 19671,
    "eventCents": 0,
-   "capCents": 19703,
+   "capCents": 19671,
    "spentCents": 1250,
-   "remainingCents": 19703,
+   "remainingCents": 19671,
    "eventIds": [],
    "reasons": [
     "Fridays run high",
@@ -20007,10 +20007,10 @@
    "2027-09-27": 7284,
    "2027-09-28": 14020,
    "2027-09-29": 7640,
-   "2027-07-02": 19703,
-   "2027-07-03": 11262,
-   "2027-07-04": 5400,
-   "2027-07-05": 7005
+   "2027-07-02": 19671,
+   "2027-07-03": 11244,
+   "2027-07-04": 5391,
+   "2027-07-05": 6994
   },
   "leanDates": [],
   "leanReasons": {}
@@ -20198,7 +20198,7 @@
     },
     {
      "id": "00000000-0000-4000-a000-000000000009",
-     "name": "Groceries (planned)",
+     "name": "Weekly groceries",
      "kind": "expense",
      "amountCents": 10000,
      "accountId": "00000000-0000-4000-8000-000000000004",
@@ -24851,11 +24851,11 @@
   "days": [
    {
     "date": "2026-12-05",
-    "baseCents": 14456,
+    "baseCents": 14442,
     "eventCents": 0,
-    "capCents": 14456,
+    "capCents": 14442,
     "spentCents": 1250,
-    "remainingCents": 14456,
+    "remainingCents": 14442,
     "eventIds": [],
     "reasons": [
      "Saturdays run high",
@@ -24865,11 +24865,11 @@
    },
    {
     "date": "2026-12-06",
-    "baseCents": 4409,
+    "baseCents": 4404,
     "eventCents": 0,
-    "capCents": 4409,
+    "capCents": 4404,
     "spentCents": 0,
-    "remainingCents": 4409,
+    "remainingCents": 4404,
     "eventIds": [],
     "reasons": [
      "Usually: Shopping $30"
@@ -24877,11 +24877,11 @@
    },
    {
     "date": "2026-12-07",
-    "baseCents": 3367,
+    "baseCents": 3364,
     "eventCents": 0,
-    "capCents": 3367,
+    "capCents": 3364,
     "spentCents": 0,
-    "remainingCents": 3367,
+    "remainingCents": 3364,
     "eventIds": [],
     "reasons": [
      "Mondays run quiet"
@@ -24889,11 +24889,11 @@
    },
    {
     "date": "2026-12-08",
-    "baseCents": 4295,
+    "baseCents": 4290,
     "eventCents": 0,
-    "capCents": 4295,
+    "capCents": 4290,
     "spentCents": 0,
-    "remainingCents": 4295,
+    "remainingCents": 4290,
     "eventIds": [],
     "reasons": [
      "Usually: Dining $8"
@@ -24902,11 +24902,11 @@
   ],
   "todayCap": {
    "date": "2026-12-05",
-   "baseCents": 14456,
+   "baseCents": 14442,
    "eventCents": 0,
-   "capCents": 14456,
+   "capCents": 14442,
    "spentCents": 1250,
-   "remainingCents": 14456,
+   "remainingCents": 14442,
    "eventIds": [],
    "reasons": [
     "Saturdays run high",
@@ -25001,10 +25001,10 @@
    "2027-03-02": 4461,
    "2027-03-03": 8581,
    "2027-03-04": 4675,
-   "2026-12-05": 14456,
-   "2026-12-06": 4409,
-   "2026-12-07": 3367,
-   "2026-12-08": 4295
+   "2026-12-05": 14442,
+   "2026-12-06": 4404,
+   "2026-12-07": 3364,
+   "2026-12-08": 4290
   },
   "leanDates": [],
   "leanReasons": {}
@@ -25192,7 +25192,7 @@
     },
     {
      "id": "00000000-0000-4000-a000-000000000009",
-     "name": "Groceries (planned)",
+     "name": "Weekly groceries",
      "kind": "expense",
      "amountCents": 10000,
      "accountId": "00000000-0000-4000-8000-000000000004",
@@ -29858,11 +29858,11 @@
   "days": [
    {
     "date": "2027-02-26",
-    "baseCents": 11794,
+    "baseCents": 11766,
     "eventCents": 0,
-    "capCents": 11794,
+    "capCents": 11766,
     "spentCents": 1250,
-    "remainingCents": 11794,
+    "remainingCents": 11766,
     "eventIds": [],
     "reasons": [
      "Fridays run high",
@@ -29872,11 +29872,11 @@
    },
    {
     "date": "2027-02-27",
-    "baseCents": 6742,
+    "baseCents": 6726,
     "eventCents": 0,
-    "capCents": 6742,
+    "capCents": 6726,
     "spentCents": 0,
-    "remainingCents": 6742,
+    "remainingCents": 6726,
     "eventIds": [],
     "reasons": [
      "Saturdays run high",
@@ -29885,11 +29885,11 @@
    },
    {
     "date": "2027-02-28",
-    "baseCents": 3233,
+    "baseCents": 3225,
     "eventCents": 0,
-    "capCents": 3233,
+    "capCents": 3225,
     "spentCents": 0,
-    "remainingCents": 3233,
+    "remainingCents": 3225,
     "eventIds": [],
     "reasons": [
      "Sundays run quiet"
@@ -29897,11 +29897,11 @@
    },
    {
     "date": "2027-03-01",
-    "baseCents": 4193,
+    "baseCents": 4183,
     "eventCents": 0,
-    "capCents": 4193,
+    "capCents": 4183,
     "spentCents": 0,
-    "remainingCents": 4193,
+    "remainingCents": 4183,
     "eventIds": [],
     "reasons": [
      "Usually: Dining $8"
@@ -29910,11 +29910,11 @@
   ],
   "todayCap": {
    "date": "2027-02-26",
-   "baseCents": 11794,
+   "baseCents": 11766,
    "eventCents": 0,
-   "capCents": 11794,
+   "capCents": 11766,
    "spentCents": 1250,
-   "remainingCents": 11794,
+   "remainingCents": 11766,
    "eventIds": [],
    "reasons": [
     "Fridays run high",
@@ -30009,10 +30009,10 @@
    "2027-05-24": 4360,
    "2027-05-25": 8394,
    "2027-05-26": 4573,
-   "2027-02-26": 11794,
-   "2027-02-27": 6742,
-   "2027-02-28": 3233,
-   "2027-03-01": 4193
+   "2027-02-26": 11766,
+   "2027-02-27": 6726,
+   "2027-02-28": 3225,
+   "2027-03-01": 4183
   },
   "leanDates": [],
   "leanReasons": {}
@@ -30200,7 +30200,7 @@
     },
     {
      "id": "00000000-0000-4000-a000-000000000009",
-     "name": "Groceries (planned)",
+     "name": "Weekly groceries",
      "kind": "expense",
      "amountCents": 10000,
      "accountId": "00000000-0000-4000-8000-000000000004",
@@ -34853,11 +34853,11 @@
   "days": [
    {
     "date": "2026-12-05",
-    "baseCents": 9076,
+    "baseCents": 9066,
     "eventCents": 0,
-    "capCents": 9076,
+    "capCents": 9066,
     "spentCents": 1250,
-    "remainingCents": 9076,
+    "remainingCents": 9066,
     "eventIds": [],
     "reasons": [
      "Saturdays run high",
@@ -34866,11 +34866,11 @@
    },
    {
     "date": "2026-12-06",
-    "baseCents": 4404,
+    "baseCents": 4399,
     "eventCents": 0,
-    "capCents": 4404,
+    "capCents": 4399,
     "spentCents": 0,
-    "remainingCents": 4404,
+    "remainingCents": 4399,
     "eventIds": [],
     "reasons": [
      "Usually: Shopping $30"
@@ -34878,11 +34878,11 @@
    },
    {
     "date": "2026-12-07",
-    "baseCents": 8758,
+    "baseCents": 8750,
     "eventCents": 0,
-    "capCents": 8758,
+    "capCents": 8750,
     "spentCents": 0,
-    "remainingCents": 8758,
+    "remainingCents": 8750,
     "eventIds": [],
     "reasons": [
      "Mondays run quiet",
@@ -34891,11 +34891,11 @@
    },
    {
     "date": "2026-12-08",
-    "baseCents": 4289,
+    "baseCents": 4285,
     "eventCents": 0,
-    "capCents": 4289,
+    "capCents": 4285,
     "spentCents": 0,
-    "remainingCents": 4289,
+    "remainingCents": 4285,
     "eventIds": [],
     "reasons": [
      "Usually: Dining $8"
@@ -34904,11 +34904,11 @@
   ],
   "todayCap": {
    "date": "2026-12-05",
-   "baseCents": 9076,
+   "baseCents": 9066,
    "eventCents": 0,
-   "capCents": 9076,
+   "capCents": 9066,
    "spentCents": 1250,
-   "remainingCents": 9076,
+   "remainingCents": 9066,
    "eventIds": [],
    "reasons": [
     "Saturdays run high",
@@ -35002,10 +35002,10 @@
    "2027-03-02": 4202,
    "2027-03-03": 6628,
    "2027-03-04": 6628,
-   "2026-12-05": 9076,
-   "2026-12-06": 4404,
-   "2026-12-07": 8758,
-   "2026-12-08": 4289
+   "2026-12-05": 9066,
+   "2026-12-06": 4399,
+   "2026-12-07": 8750,
+   "2026-12-08": 4285
   },
   "leanDates": [],
   "leanReasons": {}
@@ -35193,7 +35193,7 @@
     },
     {
      "id": "00000000-0000-4000-a000-000000000009",
-     "name": "Groceries (planned)",
+     "name": "Weekly groceries",
      "kind": "expense",
      "amountCents": 10000,
      "accountId": "00000000-0000-4000-8000-000000000004",
@@ -39858,11 +39858,11 @@
   "days": [
    {
     "date": "2026-12-20",
-    "baseCents": 9323,
+    "baseCents": 9321,
     "eventCents": 0,
-    "capCents": 9323,
+    "capCents": 9321,
     "spentCents": 1250,
-    "remainingCents": 9323,
+    "remainingCents": 9321,
     "eventIds": [],
     "reasons": [
      "Sundays run high",
@@ -39871,11 +39871,11 @@
    },
    {
     "date": "2026-12-21",
-    "baseCents": 6507,
+    "baseCents": 6506,
     "eventCents": 0,
-    "capCents": 6507,
+    "capCents": 6506,
     "spentCents": 0,
-    "remainingCents": 6507,
+    "remainingCents": 6506,
     "eventIds": [],
     "reasons": [
      "Usually: Shopping $30"
@@ -39883,11 +39883,11 @@
    },
    {
     "date": "2026-12-22",
-    "baseCents": 12113,
+    "baseCents": 12110,
     "eventCents": 0,
-    "capCents": 12113,
+    "capCents": 12110,
     "spentCents": 0,
-    "remainingCents": 12113,
+    "remainingCents": 12110,
     "eventIds": [],
     "reasons": [
      "Tuesdays run quiet",
@@ -39896,11 +39896,11 @@
    },
    {
     "date": "2026-12-23",
-    "baseCents": 5965,
+    "baseCents": 5963,
     "eventCents": 0,
-    "capCents": 5965,
+    "capCents": 5963,
     "spentCents": 0,
-    "remainingCents": 5965,
+    "remainingCents": 5963,
     "eventIds": [],
     "reasons": [
      "Usually: Dining $8"
@@ -39909,11 +39909,11 @@
   ],
   "todayCap": {
    "date": "2026-12-20",
-   "baseCents": 9323,
+   "baseCents": 9321,
    "eventCents": 0,
-   "capCents": 9323,
+   "capCents": 9321,
    "spentCents": 1250,
-   "remainingCents": 9323,
+   "remainingCents": 9321,
    "eventIds": [],
    "reasons": [
     "Sundays run high",
@@ -40007,10 +40007,10 @@
    "2027-03-17": 5367,
    "2027-03-18": 22016,
    "2027-03-19": 22016,
-   "2026-12-20": 9323,
-   "2026-12-21": 6507,
-   "2026-12-22": 12113,
-   "2026-12-23": 5965
+   "2026-12-20": 9321,
+   "2026-12-21": 6506,
+   "2026-12-22": 12110,
+   "2026-12-23": 5963
   },
   "leanDates": [],
   "leanReasons": {}

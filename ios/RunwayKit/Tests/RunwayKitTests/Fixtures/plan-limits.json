@@ -182,7 +182,7 @@
     },
     {
      "id": "00000000-0000-4000-a000-000000000009",
-     "name": "Groceries (planned)",
+     "name": "Weekly groceries",
      "kind": "expense",
      "amountCents": 10000,
      "accountId": "00000000-0000-4000-8000-000000000004",
@@ -4140,11 +4140,11 @@
   "days": [
    {
     "date": "2026-12-05",
-    "baseCents": 19355,
+    "baseCents": 19347,
     "eventCents": 0,
-    "capCents": 19355,
+    "capCents": 19347,
     "spentCents": 1250,
-    "remainingCents": 19355,
+    "remainingCents": 19347,
     "eventIds": [],
     "reasons": [
      "Saturdays run high",
@@ -4154,11 +4154,11 @@
    },
    {
     "date": "2026-12-06",
-    "baseCents": 5903,
+    "baseCents": 5900,
     "eventCents": 7000,
-    "capCents": 12903,
+    "capCents": 12900,
     "spentCents": 0,
-    "remainingCents": 12903,
+    "remainingCents": 12900,
     "eventIds": [
      "00000000-0000-4000-e000-000000000001"
     ],
@@ -4168,11 +4168,11 @@
    },
    {
     "date": "2026-12-07",
-    "baseCents": 4508,
+    "baseCents": 4506,
     "eventCents": 0,
-    "capCents": 4508,
+    "capCents": 4506,
     "spentCents": 0,
-    "remainingCents": 4508,
+    "remainingCents": 4506,
     "eventIds": [],
     "reasons": [
      "Mondays run quiet"
@@ -4180,11 +4180,11 @@
    },
    {
     "date": "2026-12-08",
-    "baseCents": 5750,
+    "baseCents": 5747,
     "eventCents": 0,
-    "capCents": 5750,
+    "capCents": 5747,
     "spentCents": 0,
-    "remainingCents": 5750,
+    "remainingCents": 5747,
     "eventIds": [],
     "reasons": [
      "Usually: Dining $8"
@@ -4193,11 +4193,11 @@
   ],
   "todayCap": {
    "date": "2026-12-05",
-   "baseCents": 19355,
+   "baseCents": 19347,
    "eventCents": 0,
-   "capCents": 19355,
+   "capCents": 19347,
    "spentCents": 1250,
-   "remainingCents": 19355,
+   "remainingCents": 19347,
    "eventIds": [],
    "reasons": [
     "Saturdays run high",
@@ -4412,10 +4412,10 @@
    "2027-03-02": 7148,
    "2027-03-03": 13748,
    "2027-03-04": 7491,
-   "2026-12-05": 19355,
-   "2026-12-06": 5903,
-   "2026-12-07": 4508,
-   "2026-12-08": 5750
+   "2026-12-05": 19347,
+   "2026-12-06": 5900,
+   "2026-12-07": 4506,
+   "2026-12-08": 5747
   },
   "leanDates": [
    "2027-01-06",
@@ -4437,8 +4437,8 @@
    {
     "start": "2026-12-05",
     "end": "2026-12-08",
-    "freeCents": 35516,
-    "perDayCents": 5750
+    "freeCents": 35500,
+    "perDayCents": 5747
    },
    {
     "start": "2026-12-09",
@@ -4486,11 +4486,11 @@
   "capDays": [
    {
     "date": "2026-12-05",
-    "baseCents": 19355,
+    "baseCents": 19347,
     "eventCents": 0,
-    "capCents": 19355,
+    "capCents": 19347,
     "spentCents": 1250,
-    "remainingCents": 19355,
+    "remainingCents": 19347,
     "eventIds": [],
     "reasons": [
      "Saturdays run high",
@@ -4500,11 +4500,11 @@
    },
    {
     "date": "2026-12-06",
-    "baseCents": 5903,
+    "baseCents": 5900,
     "eventCents": 7000,
-    "capCents": 12903,
+    "capCents": 12900,
     "spentCents": 0,
-    "remainingCents": 12903,
+    "remainingCents": 12900,
     "eventIds": [
      "00000000-0000-4000-e000-000000000001"
     ],
@@ -4514,11 +4514,11 @@
    },
    {
     "date": "2026-12-07",
-    "baseCents": 4508,
+    "baseCents": 4506,
     "eventCents": 0,
-    "capCents": 4508,
+    "capCents": 4506,
     "spentCents": 0,
-    "remainingCents": 4508,
+    "remainingCents": 4506,
     "eventIds": [],
     "reasons": [
      "Mondays run quiet"
@@ -4526,11 +4526,11 @@
    },
    {
     "date": "2026-12-08",
-    "baseCents": 5750,
+    "baseCents": 5747,
     "eventCents": 0,
-    "capCents": 5750,
+    "capCents": 5747,
     "spentCents": 0,
-    "remainingCents": 5750,
+    "remainingCents": 5747,
     "eventIds": [],
     "reasons": [
      "Usually: Dining $8"
@@ -5765,8 +5765,8 @@
      "room": {
       "start": "2026-12-05",
       "end": "2026-12-08",
-      "before": 35516,
-      "after": 35516,
+      "before": 35500,
+      "after": 35500,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -5851,8 +5851,8 @@
      "room": {
       "start": "2026-12-05",
       "end": "2026-12-08",
-      "before": 35516,
-      "after": 35516,
+      "before": 35500,
+      "after": 35500,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -8237,7 +8237,7 @@
     },
     {
      "id": "00000000-0000-4000-a000-000000000009",
-     "name": "Groceries (planned)",
+     "name": "Weekly groceries",
      "kind": "expense",
      "amountCents": 10000,
      "accountId": "00000000-0000-4000-8000-000000000004",
@@ -12391,11 +12391,11 @@
   "days": [
    {
     "date": "2026-12-05",
-    "baseCents": 11453,
+    "baseCents": 11444,
     "eventCents": 2500,
-    "capCents": 13953,
+    "capCents": 13944,
     "spentCents": 1250,
-    "remainingCents": 13953,
+    "remainingCents": 13944,
     "eventIds": [
      "y8"
     ],
@@ -12407,11 +12407,11 @@
    },
    {
     "date": "2026-12-06",
-    "baseCents": 3493,
+    "baseCents": 3490,
     "eventCents": 7000,
-    "capCents": 10493,
+    "capCents": 10490,
     "spentCents": 0,
-    "remainingCents": 10493,
+    "remainingCents": 10490,
     "eventIds": [
      "00000000-0000-4000-e000-000000000001"
     ],
@@ -12421,11 +12421,11 @@
    },
    {
     "date": "2026-12-07",
-    "baseCents": 2668,
+    "baseCents": 2666,
     "eventCents": 12000,
-    "capCents": 14668,
+    "capCents": 14666,
     "spentCents": 0,
-    "remainingCents": 14668,
+    "remainingCents": 14666,
     "eventIds": [
      "y2"
     ],
@@ -12435,11 +12435,11 @@
    },
    {
     "date": "2026-12-08",
-    "baseCents": 3402,
+    "baseCents": 3400,
     "eventCents": 0,
-    "capCents": 3402,
+    "capCents": 3400,
     "spentCents": 0,
-    "remainingCents": 3402,
+    "remainingCents": 3400,
     "eventIds": [],
     "reasons": [
      "Usually: Dining $8"
@@ -12448,11 +12448,11 @@
   ],
   "todayCap": {
    "date": "2026-12-05",
-   "baseCents": 11453,
+   "baseCents": 11444,
    "eventCents": 2500,
-   "capCents": 13953,
+   "capCents": 13944,
    "spentCents": 1250,
-   "remainingCents": 13953,
+   "remainingCents": 13944,
    "eventIds": [
     "y8"
    ],
@@ -12757,10 +12757,10 @@
    "2027-03-02": 7148,
    "2027-03-03": 13748,
    "2027-03-04": 7491,
-   "2026-12-05": 11453,
-   "2026-12-06": 3493,
-   "2026-12-07": 2668,
-   "2026-12-08": 3402
+   "2026-12-05": 11444,
+   "2026-12-06": 3490,
+   "2026-12-07": 2666,
+   "2026-12-08": 3400
   },
   "leanDates": [
    "2027-01-06",
@@ -12782,8 +12782,8 @@
    {
     "start": "2026-12-05",
     "end": "2026-12-08",
-    "freeCents": 21016,
-    "perDayCents": 3402
+    "freeCents": 21000,
+    "perDayCents": 3400
    },
    {
     "start": "2026-12-09",
@@ -12831,11 +12831,11 @@
   "capDays": [
    {
     "date": "2026-12-05",
-    "baseCents": 11453,
+    "baseCents": 11444,
     "eventCents": 2500,
-    "capCents": 13953,
+    "capCents": 13944,
     "spentCents": 1250,
-    "remainingCents": 13953,
+    "remainingCents": 13944,
     "eventIds": [
      "y8"
     ],
@@ -12847,11 +12847,11 @@
    },
    {
     "date": "2026-12-06",
-    "baseCents": 3493,
+    "baseCents": 3490,
     "eventCents": 7000,
-    "capCents": 10493,
+    "capCents": 10490,
     "spentCents": 0,
-    "remainingCents": 10493,
+    "remainingCents": 10490,
     "eventIds": [
      "00000000-0000-4000-e000-000000000001"
     ],
@@ -12861,11 +12861,11 @@
    },
    {
     "date": "2026-12-07",
-    "baseCents": 2668,
+    "baseCents": 2666,
     "eventCents": 12000,
-    "capCents": 14668,
+    "capCents": 14666,
     "spentCents": 0,
-    "remainingCents": 14668,
+    "remainingCents": 14666,
     "eventIds": [
      "y2"
     ],
@@ -12875,11 +12875,11 @@
    },
    {
     "date": "2026-12-08",
-    "baseCents": 3402,
+    "baseCents": 3400,
     "eventCents": 0,
-    "capCents": 3402,
+    "capCents": 3400,
     "spentCents": 0,
-    "remainingCents": 3402,
+    "remainingCents": 3400,
     "eventIds": [],
     "reasons": [
      "Usually: Dining $8"
@@ -14222,8 +14222,8 @@
      "room": {
       "start": "2026-12-05",
       "end": "2026-12-08",
-      "before": 21016,
-      "after": 21016,
+      "before": 21000,
+      "after": 21000,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -14308,8 +14308,8 @@
      "room": {
       "start": "2026-12-05",
       "end": "2026-12-08",
-      "before": 21016,
-      "after": 21016,
+      "before": 21000,
+      "after": 21000,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -14549,8 +14549,8 @@
      "room": {
       "start": "2026-12-05",
       "end": "2026-12-08",
-      "before": 21016,
-      "after": 21016,
+      "before": 21000,
+      "after": 21000,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -14635,8 +14635,8 @@
      "room": {
       "start": "2026-12-05",
       "end": "2026-12-08",
-      "before": 21016,
-      "after": 21016,
+      "before": 21000,
+      "after": 21000,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -15014,8 +15014,8 @@
      "room": {
       "start": "2026-12-05",
       "end": "2026-12-08",
-      "before": 21016,
-      "after": 21016,
+      "before": 21000,
+      "after": 21000,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -18356,7 +18356,7 @@
     },
     {
      "id": "00000000-0000-4000-a000-000000000009",
-     "name": "Groceries (planned)",
+     "name": "Weekly groceries",
      "kind": "expense",
      "amountCents": 10000,
      "accountId": "00000000-0000-4000-8000-000000000004",
@@ -22510,11 +22510,11 @@
   "days": [
    {
     "date": "2026-12-05",
-    "baseCents": 5291,
+    "baseCents": 5286,
     "eventCents": 2500,
-    "capCents": 7791,
+    "capCents": 7786,
     "spentCents": 1250,
-    "remainingCents": 7791,
+    "remainingCents": 7786,
     "eventIds": [
      "y8"
     ],
@@ -22526,11 +22526,11 @@
    },
    {
     "date": "2026-12-06",
-    "baseCents": 1613,
+    "baseCents": 1612,
     "eventCents": 7000,
-    "capCents": 8613,
+    "capCents": 8612,
     "spentCents": 0,
-    "remainingCents": 8613,
+    "remainingCents": 8612,
     "eventIds": [
      "00000000-0000-4000-e000-000000000001"
     ],
@@ -22540,11 +22540,11 @@
    },
    {
     "date": "2026-12-07",
-    "baseCents": 1233,
+    "baseCents": 1232,
     "eventCents": 12000,
-    "capCents": 13233,
+    "capCents": 13232,
     "spentCents": 0,
-    "remainingCents": 13233,
+    "remainingCents": 13232,
     "eventIds": [
      "y2"
     ],
@@ -22554,11 +22554,11 @@
    },
    {
     "date": "2026-12-08",
-    "baseCents": 1571,
+    "baseCents": 1570,
     "eventCents": 0,
-    "capCents": 1571,
+    "capCents": 1570,
     "spentCents": 0,
-    "remainingCents": 1571,
+    "remainingCents": 1570,
     "eventIds": [],
     "reasons": [
      "Usually: Dining $8"
@@ -22567,11 +22567,11 @@
   ],
   "todayCap": {
    "date": "2026-12-05",
-   "baseCents": 5291,
+   "baseCents": 5286,
    "eventCents": 2500,
-   "capCents": 7791,
+   "capCents": 7786,
    "spentCents": 1250,
-   "remainingCents": 7791,
+   "remainingCents": 7786,
    "eventIds": [
     "y8"
    ],
@@ -22876,10 +22876,10 @@
    "2027-03-02": 5249,
    "2027-03-03": 10095,
    "2027-03-04": 5500,
-   "2026-12-05": 5291,
-   "2026-12-06": 1613,
-   "2026-12-07": 1233,
-   "2026-12-08": 1571
+   "2026-12-05": 5286,
+   "2026-12-06": 1612,
+   "2026-12-07": 1232,
+   "2026-12-08": 1570
   },
   "leanDates": [
    "2027-01-06",
@@ -22901,8 +22901,8 @@
    {
     "start": "2026-12-05",
     "end": "2026-12-08",
-    "freeCents": 9708,
-    "perDayCents": 1571
+    "freeCents": 9700,
+    "perDayCents": 1570
    },
    {
     "start": "2026-12-09",
@@ -22950,11 +22950,11 @@
   "capDays": [
    {
     "date": "2026-12-05",
-    "baseCents": 5291,
+    "baseCents": 5286,
     "eventCents": 2500,
-    "capCents": 7791,
+    "capCents": 7786,
     "spentCents": 1250,
-    "remainingCents": 7791,
+    "remainingCents": 7786,
     "eventIds": [
      "y8"
     ],
@@ -22966,11 +22966,11 @@
    },
    {
     "date": "2026-12-06",
-    "baseCents": 1613,
+    "baseCents": 1612,
     "eventCents": 7000,
-    "capCents": 8613,
+    "capCents": 8612,
     "spentCents": 0,
-    "remainingCents": 8613,
+    "remainingCents": 8612,
     "eventIds": [
      "00000000-0000-4000-e000-000000000001"
     ],
@@ -22980,11 +22980,11 @@
    },
    {
     "date": "2026-12-07",
-    "baseCents": 1233,
+    "baseCents": 1232,
     "eventCents": 12000,
-    "capCents": 13233,
+    "capCents": 13232,
     "spentCents": 0,
-    "remainingCents": 13233,
+    "remainingCents": 13232,
     "eventIds": [
      "y2"
     ],
@@ -22994,11 +22994,11 @@
    },
    {
     "date": "2026-12-08",
-    "baseCents": 1571,
+    "baseCents": 1570,
     "eventCents": 0,
-    "capCents": 1571,
+    "capCents": 1570,
     "spentCents": 0,
-    "remainingCents": 1571,
+    "remainingCents": 1570,
     "eventIds": [],
     "reasons": [
      "Usually: Dining $8"
@@ -29526,7 +29526,7 @@
     },
     {
      "id": "00000000-0000-4000-a000-000000000009",
-     "name": "Groceries (planned)",
+     "name": "Weekly groceries",
      "kind": "expense",
      "amountCents": 10000,
      "accountId": "00000000-0000-4000-8000-000000000004",
@@ -33671,11 +33671,11 @@
   "days": [
    {
     "date": "2026-12-05",
-    "baseCents": 7978,
+    "baseCents": 7956,
     "eventCents": 2500,
-    "capCents": 10478,
+    "capCents": 10456,
     "spentCents": 1250,
-    "remainingCents": 10478,
+    "remainingCents": 10456,
     "eventIds": [
      "y8"
     ],
@@ -33687,11 +33687,11 @@
    },
    {
     "date": "2026-12-06",
-    "baseCents": 2433,
+    "baseCents": 2427,
     "eventCents": 7000,
-    "capCents": 9433,
+    "capCents": 9427,
     "spentCents": 0,
-    "remainingCents": 9433,
+    "remainingCents": 9427,
     "eventIds": [
      "00000000-0000-4000-e000-000000000001"
     ],
@@ -33701,11 +33701,11 @@
    },
    {
     "date": "2026-12-07",
-    "baseCents": 1858,
+    "baseCents": 1853,
     "eventCents": 12000,
-    "capCents": 13858,
+    "capCents": 13853,
     "spentCents": 0,
-    "remainingCents": 13858,
+    "remainingCents": 13853,
     "eventIds": [
      "y2"
     ],
@@ -33715,11 +33715,11 @@
    },
    {
     "date": "2026-12-08",
-    "baseCents": 2370,
+    "baseCents": 2364,
     "eventCents": 0,
-    "capCents": 2370,
+    "capCents": 2364,
     "spentCents": 0,
-    "remainingCents": 2370,
+    "remainingCents": 2364,
     "eventIds": [],
     "reasons": [
      "Usually: Dining $8"
@@ -33728,11 +33728,11 @@
   ],
   "todayCap": {
    "date": "2026-12-05",
-   "baseCents": 7978,
+   "baseCents": 7956,
    "eventCents": 2500,
-   "capCents": 10478,
+   "capCents": 10456,
    "spentCents": 1250,
-   "remainingCents": 10478,
+   "remainingCents": 10456,
    "eventIds": [
     "y8"
    ],
@@ -34037,10 +34037,10 @@
    "2027-03-02": 6076,
    "2027-03-03": 11686,
    "2027-03-04": 6367,
-   "2026-12-05": 7978,
-   "2026-12-06": 2433,
-   "2026-12-07": 1858,
-   "2026-12-08": 2370
+   "2026-12-05": 7956,
+   "2026-12-06": 2427,
+   "2026-12-07": 1853,
+   "2026-12-08": 2364
   },
   "leanDates": [
    "2027-01-06",
@@ -34062,8 +34062,8 @@
    {
     "start": "2026-12-05",
     "end": "2026-12-08",
-    "freeCents": 14639,
-    "perDayCents": 2370
+    "freeCents": 14600,
+    "perDayCents": 2364
    },
    {
     "start": "2026-12-09",
@@ -34111,11 +34111,11 @@
   "capDays": [
    {
     "date": "2026-12-05",
-    "baseCents": 7978,
+    "baseCents": 7956,
     "eventCents": 2500,
-    "capCents": 10478,
+    "capCents": 10456,
     "spentCents": 1250,
-    "remainingCents": 10478,
+    "remainingCents": 10456,
     "eventIds": [
      "y8"
     ],
@@ -34127,11 +34127,11 @@
    },
    {
     "date": "2026-12-06",
-    "baseCents": 2433,
+    "baseCents": 2427,
     "eventCents": 7000,
-    "capCents": 9433,
+    "capCents": 9427,
     "spentCents": 0,
-    "remainingCents": 9433,
+    "remainingCents": 9427,
     "eventIds": [
      "00000000-0000-4000-e000-000000000001"
     ],
@@ -34141,11 +34141,11 @@
    },
    {
     "date": "2026-12-07",
-    "baseCents": 1858,
+    "baseCents": 1853,
     "eventCents": 12000,
-    "capCents": 13858,
+    "capCents": 13853,
     "spentCents": 0,
-    "remainingCents": 13858,
+    "remainingCents": 13853,
     "eventIds": [
      "y2"
     ],
@@ -34155,11 +34155,11 @@
    },
    {
     "date": "2026-12-08",
-    "baseCents": 2370,
+    "baseCents": 2364,
     "eventCents": 0,
-    "capCents": 2370,
+    "capCents": 2364,
     "spentCents": 0,
-    "remainingCents": 2370,
+    "remainingCents": 2364,
     "eventIds": [],
     "reasons": [
      "Usually: Dining $8"
@@ -35502,8 +35502,8 @@
      "room": {
       "start": "2026-12-05",
       "end": "2026-12-08",
-      "before": 14639,
-      "after": 14639,
+      "before": 14600,
+      "after": 14600,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -35588,8 +35588,8 @@
      "room": {
       "start": "2026-12-05",
       "end": "2026-12-08",
-      "before": 14639,
-      "after": 14639,
+      "before": 14600,
+      "after": 14600,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -35829,8 +35829,8 @@
      "room": {
       "start": "2026-12-05",
       "end": "2026-12-08",
-      "before": 14639,
-      "after": 14639,
+      "before": 14600,
+      "after": 14600,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -35915,8 +35915,8 @@
      "room": {
       "start": "2026-12-05",
       "end": "2026-12-08",
-      "before": 14639,
-      "after": 14639,
+      "before": 14600,
+      "after": 14600,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -36294,8 +36294,8 @@
      "room": {
       "start": "2026-12-05",
       "end": "2026-12-08",
-      "before": 14639,
-      "after": 14639,
+      "before": 14600,
+      "after": 14600,
       "shortfall": 0,
       "borrowed": 0
      },

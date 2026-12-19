@@ -719,7 +719,7 @@ private struct CategoriesCard: View {
         let u = usualPart(r.c, frac: frac)
         let vs = u == nil ? CategoryHistory.versus(r.now, r.avg, frac: frac) : nil
         let monthLen = Day.daysInMonth(year: today.year, month: today.month)
-        let gap = u.map { $0.nowCents - Int((Double($0.usualCents * today.dayOfMonth) / Double(monthLen)).rounded()) }
+        let gap = u.map { Format.whole($0.nowCents) - Format.whole(Int((Double($0.usualCents * today.dayOfMonth) / Double(monthLen)).rounded())) }
         return HStack(spacing: 12) {
             Glyph(style: CategoryStyle.of(r.c) ?? CategoryStyle.other, size: 38)
             VStack(alignment: .leading, spacing: 2) {
@@ -886,7 +886,7 @@ private struct MonthPulseCard: View {
                 VStack(alignment: .leading, spacing: 0) {
                     Text("WHAT’S DIFFERENT").font(.caption2.weight(.semibold)).tracking(0.8).foregroundStyle(Hero.soft).padding(.bottom, 4)
                     ForEach(Array(m.moved.enumerated()), id: \.element.category) { i, x in
-                        let d = x.nowCents - x.byNowCents
+                        let d = Format.whole(x.nowCents) - Format.whole(x.byNowCents)
                         if i > 0 { Rectangle().fill(Hero.line).frame(height: 1) }
                         HStack(spacing: 10) {
                             Glyph(style: CategoryStyle.of(x.category) ?? CategoryStyle.other, size: 28)
