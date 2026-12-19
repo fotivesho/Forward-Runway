@@ -49,6 +49,8 @@ export interface AutoProps {
   dupes: DuplicateRules[];
   suggestions: RecurringSuggestion[];
   tile: (r: RecurringRule) => RuleTile;
+  /** Everyday this month exactly as Budget counts it (your budgets, with plans). */
+  everydayCents?: number;
 }
 
 /** The Autopilot tab: the month's repeating money as one picture, then groups you can open, then what needs a look. */
@@ -97,7 +99,7 @@ export function AutopilotView(p: AutoProps) {
       {snapshot.rules.length === 0 ? (
         <p className="text-sm text-muted">Nothing repeats yet. Add your pay and bills, or tap a transaction and make it repeating.</p>
       ) : (
-        <AutoHero a={a} monthName={monthName(bm.start)} flowHref={`${base}/spend/flow`} mode={bm.mode} budgetsCents={bm.everyday.categories.reduce((t, c) => t + c.budgetCents, 0)} budgetHref={`${base}/spend`} />
+        <AutoHero a={a} monthName={monthName(bm.start)} flowHref={`${base}/spend/flow`} mode={bm.mode} budgetsCents={p.everydayCents ?? bm.everyday.cents} budgetHref={`${base}/spend`} />
       )}
       <LookRow count={lookCount} href={`${here}?part=look`} words={words} />
       {a.count > 0 && (

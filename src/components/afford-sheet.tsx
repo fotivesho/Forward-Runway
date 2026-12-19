@@ -8,6 +8,7 @@ import { checkAffordability } from "@/lib/engine";
 import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
 import type { buildDashboard } from "@/lib/view/dashboard";
 import { LOOK, dollars, explain } from "./afford-result";
+import { fitsOutright } from "@/lib/view/afford-text";
 import { Modal } from "./modal";
 
 const QUICK = [50, 100, 250, 500, 1_000];
@@ -38,8 +39,8 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
     if (!input || !check || check.verdict === "yes" || !cents) return null;
     for (const c of snapshot.accounts.filter((a) => a.kind === "credit_card" && !a.archived)) {
       const r = checkAffordability({ input, events: m.planned, calendarIncomplete: m.coverage.incomplete, nextPayday: m.nextPayday, usualByDay: m.usualByDay }, { amountCents: cents, date, paymentAccountId: c.id, reservedCents: 0 });
-      // The same test as Plan › What if: on the card, it fits.
-      if (r.verdict === "yes") { const low = (r.lowestUsual ?? r.lowest).after; return { name: c.name, due: r.card?.due ?? null, bill: r.card?.withCents ?? null, low }; }
+      // The same test as Plan › What if: on the card it fits, and your balance stays above your minimum.
+      if (fitsOutright(r)) { const low = (r.lowestUsual ?? r.lowest).after; return { name: c.name, due: r.card?.due ?? null, bill: r.card?.withCents ?? null, low }; }
     }
     return null;
   }, [input, check, cents, date, snapshot.accounts, m]);

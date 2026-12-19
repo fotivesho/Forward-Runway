@@ -7,6 +7,7 @@ import { addDays, dayOfWeek, diffDays, formatShort, formatWeekday, isISODate, ty
 import { parseDollars } from "@/lib/money";
 import { checkAffordability, compareScenario, everydayCash, previewOption, nextOccurrence, ruleOccurrences, type Adjustment } from "@/lib/engine";
 import { LOOK, NoteLine, PlanImpact, explain, impactNote } from "./afford-result";
+import { fitsOutright } from "@/lib/view/afford-text";
 import { Info } from "./info";
 import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
 import { ForecastChart } from "./forecast-chart";
@@ -136,7 +137,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
   // On the Debit / Credit switch: a ✓ beside the one that fits, only when debit and card answer differently.
   const payDiffers = payChecks.length > 1 && payChecks.some((o) => o.c.verdict !== payChecks[0]!.c.verdict);
   const fitsMark = (id: string | null) =>
-    payDiffers && payChecks.find((o) => o.id === id)?.c.verdict === "yes" ? <span className={`ml-1.5 rounded-full px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ${payWith === id ? "bg-white/20" : "bg-brand/15 text-brand"}`}>fits</span> : null;
+    payDiffers && payChecks.some((o) => o.id === id && fitsOutright(o.c)) ? <span className={`ml-1.5 rounded-full px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ${payWith === id ? "bg-white/20" : "bg-brand/15 text-brand"}`}>fits</span> : null;
   const smaller = check && check.verdict !== "yes" ? [check.action, ...check.alternatives].find((x) => x.kind === "cheaper")?.apply?.capCents ?? null : null;
   // Waiting for a card's statement to close puts the purchase on the next bill, a month later.
   // Only offered when the close is known (it's on the check) and within a week.
@@ -178,7 +179,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
       ? null
       : smaller && !alreadyShort && cents && smaller * 2 >= cents
         ? { label: `Keep it to ${formatCentsWhole(smaller)}: fits`, go: () => setAmount(String(smaller / 100)) }
-        : other && other.c.verdict === "yes"
+        : other && fitsOutright(other.c)
           ? { label: `Put it on ${other.id ? other.name : "debit"} instead: fits`, go: () => setPayWith(other.id) }
           : afterClose[0]
             ? {
@@ -324,6 +325,10 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
             )}
             {fix?.sub && <p className="mt-1.5 text-center text-[13px] text-warn">{fix.sub}</p>}
             {moved && <p className="mt-1.5 text-center text-[13px] text-muted">{moved}</p>}
+            {/* A plan you already have: it's in your plans, so no "add" and no best day to hunt for. */}
+            {reserved > 0 ? (
+              <p className="mt-2 text-center text-[13px] text-muted">Already in your plans for {formatShort(date)}. Change it on Today or in Plan.</p>
+            ) : (
             <div className="mt-2">
                       <button
                         type="button"
@@ -345,6 +350,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
                         {added ? "✓ Added" : fix ? "Add to my plans as is" : "Add to my plans"}
                       </button>
             </div>
+            )}
             {added && (
               <p className="mt-2 flex items-center justify-between gap-2 text-xs text-muted">
                 <span>{added}</span>
@@ -363,7 +369,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
           </div>
 
           <ul className="mt-3 divide-y divide-line text-sm">
-            {timeChecks.length > 1 && (
+            {timeChecks.length > 1 && reserved === 0 && (
               <Line id="day" open={open} setOpen={setOpen} label="Best day"
                 value={firstGood ? <span className="font-semibold text-brand">✓ {formatShort(firstGood.date)}{times.find((t) => t.date === firstGood.date)?.label.startsWith("Payday") ? " (payday)" : firstGood.date === today ? " (today)" : ""}</span> : <span className="text-faint">none in the next month</span>}>
                       {timeChecks.length > 1 && (

@@ -38,6 +38,12 @@ export function doableTitle(a: AffordCheck["action"]): string {
   }
 }
 
+/** Fits with room to spare: yes, and even at your usual pace the balance stays at or above your minimum.
+ * The bar for suggesting another way to pay (a card) as the easy answer. */
+export function fitsOutright(check: AffordCheck): boolean {
+  return check.verdict === "yes" && (check.lowestUsual ?? check.lowest).after.cents >= check.floorCents;
+}
+
 /** The answer in plain words: a short headline and one sentence of why, with the real numbers. */
 export function explain(check: AffordCheck, reservedCents = 0, fixLabel?: string): { title: string; why: string } {
   const r = check.room;

@@ -614,7 +614,7 @@ struct AutoHero: View {
                 // Beside it, the budgets that have to fit in it: the same gap Budget calls "over your pay".
                 if let b = budgetsCents, b > 0, abs(b - a.yoursCents) >= 500 {
                     HStack(spacing: 4) {
-                        Text("Everyday budgets \(Format.dollars(b))")
+                        Text("Everyday with plans \(Format.dollars(b))")
                         if b > a.yoursCents {
                             Text("· \(Format.dollars(b - a.yoursCents)) more than this").fontWeight(.semibold).foregroundStyle(Color(light: 0xF5C94F, dark: 0xF5C94F))
                         } else {
@@ -695,6 +695,9 @@ struct AutopilotView: View {
     @Query private var settingsRows: [SettingsRecord]
     @AppStorage(PlanStore.key) private var plansData = Data()
     @AppStorage("autopilot.lookDone") private var localDone = ""
+    @Query(sort: \CategoryBudgetRecord.name) private var budgets: [CategoryBudgetRecord]
+    /// Everyday for the month exactly as Budget counts it (your budgets, with plans), set beside what's left.
+    @State private var everydayCents: Cents?
 
     let today: Day
     let dupeCount: Int
@@ -709,7 +712,7 @@ struct AutopilotView: View {
         let d = AutoData.make(input, today: today, month: today.startOfMonth, done: done)
         let a = d.auto
         VStack(alignment: .leading, spacing: 16) {
-            AutoHero(a: a, mode: d.month.mode, monthName: monthsLong[today.month - 1], budgetsCents: d.month.everyday.categories.reduce(0) { $0 + $1.budgetCents })
+            AutoHero(a: a, mode: d.month.mode, monthName: monthsLong[today.month - 1], budgetsCents: everydayCents)
             let count = d.looks.count + dupeCount
             if count > 0 {
                 NavigationLink(value: AutoRoute.look) {
@@ -751,6 +754,14 @@ struct AutopilotView: View {
                     .buttonStyle(.plain)
                 }
             }
+        }
+        .task(id: BudgetPlansKey(input: input, plans: plansData)) {
+            let own = Dictionary(budgets.map { ($0.name, $0.monthlyCents) }, uniquingKeysWith: { _, last in last })
+            let plans = await BudgetPlansKey.plans(input, PlanStore.decode(plansData))
+            let input = input, today = today, prefs = CloudSync.budgetPrefs()
+            everydayCents = await Task.detached(priority: .userInitiated) {
+                Budget.month(input, month: today.startOfMonth, own: own, plans: plans, prefs: prefs).everyday.cents
+            }.value
         }
     }
 

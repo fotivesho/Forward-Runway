@@ -4,6 +4,12 @@ import Foundation
 /// with whole-dollar numbers.
 public enum AffordText {
     /// Estimates read better in whole dollars: "$1,234", "−$12".
+    /// Fits with room to spare: yes, and even at your usual pace the balance stays at or above your minimum
+    /// (afford-text.ts fitsOutright). The bar for suggesting another way to pay (a card) as the easy answer.
+    public static func fitsOutright(_ check: AffordCheck) -> Bool {
+        check.verdict == .yes && (check.lowestUsual ?? check.lowest).after.cents >= check.floorCents
+    }
+
     public static func dollars(_ c: Cents) -> String {
         let r = ForecastEngine.jsRound(Double(c) / 100)
         return (c < 0 ? "\u{2212}$" : "$") + Money.grouped(UInt(abs(r)))

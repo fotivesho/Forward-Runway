@@ -359,7 +359,7 @@ struct TodayScreen: View {
         t += "Spare cash: \(Format.dollars(max(0, plan.poolCents - plans)))\n\n"
         // The two rules side by side, so the number on screen is visibly the lower one (as on the website).
         if let spend, let budget = spend.budgetCents {
-            t += "Cash allows today: \(Format.dollars(spend.cashCents))\n"
+            t += "Cash allows today: \(Format.dollars(spend.cashCents)) (your spare cash shared over the days to payday, with more on days you usually spend more)\n"
             t += "Your budgets allow today: \(Format.dollars(budget))\n"
             t += "Today's limit (the lower): \(Format.dollars(spend.cents))\n\n"
         }
@@ -559,7 +559,7 @@ private struct DayCapsStrip: View {
             }
             if shown.contains(where: \.estimate) {
                 HStack(spacing: 12) {
-                    Text("Faded days are estimates until their pay period starts.")
+                    Text("Faded days with ~ are estimates until their pay period starts.")
                     Spacer(minLength: 0)
                 }
                 .font(.caption)
@@ -576,7 +576,7 @@ private struct DayCapsStrip: View {
             Text(isToday ? "Today" : d.date.date().formatted(.dateTime.weekday(.abbreviated)))
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(isToday ? Theme.onBrand.opacity(0.85) : .secondary)
-            Text(Format.dollars(d.capCents))
+            Text((day.estimate ? "~" : "") + Format.dollars(d.capCents))
                 .font(.system(.headline, design: .serif).weight(.bold))
                 .monospacedDigit()
                 .foregroundStyle(isToday ? Theme.onBrand : Theme.display)

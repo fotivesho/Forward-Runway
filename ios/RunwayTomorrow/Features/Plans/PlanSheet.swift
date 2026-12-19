@@ -260,7 +260,7 @@ private struct PlanDetail: View {
                 } label: {
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Planned" + (event.estimateConfirmed ? " · set by you" : "") + (smart.map { " · usually \(Format.dollars($0.low))–\(Format.dollars($0.high))" } ?? ""))
+                            Text("Amount" + (event.estimateConfirmed ? " · set by you" : "") + (smart.map { " · usually \(Format.dollars($0.low))–\(Format.dollars($0.high))" } ?? ""))
                                 .font(.footnote.weight(.semibold))
                                 .foregroundStyle(.secondary)
                             Text(view.estimate.basis)

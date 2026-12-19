@@ -112,7 +112,7 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
   const apart = new Set(snapshot.corrections.filter((c) => c.kind === "preference" && c.matchKey.startsWith("rules_apart:")).map((c) => c.matchKey.slice("rules_apart:".length)));
   const dupes = duplicateRules(snapshot.rules, snapshot.transactions, today, apart, aliases);
   // Calendar plans (with their estimated cost), shared by the month picture and the budget.
-  const dash = section === "overview" ? buildDashboard(snapshot, today, 30, new Date(nowIso)) : null;
+  const dash = section === "overview" || section === "bills" ? buildDashboard(snapshot, today, 30, new Date(nowIso)) : null;
   const plans = dash ? dash.allEvents.map((v) => ({ id: v.event.id, title: v.event.title, date: v.event.date, cents: v.advice?.capCents ?? 0, category: planCategory(v) })) : [];
   // Per-category history for the one category pop-up used everywhere.
   const report = spendingReport(snapshot, today, 6);
@@ -256,7 +256,9 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
           const verdict = dash && isNow ? dash.spendToday : null;
           const drill = part ? { back: href(null, key), title: PARTS[part], month: monthTitle(selStart), nav: navFor(part) } : null;
           return (<BudgetEditsProvider lines={lines} month={{ income: incomeTotal, planned: billsTotal + saveTotal + everydayTotal }}>
-            {!part && (<Slide from="auto"><div key={key} className="month-fade grid grid-cols-[minmax(0,1fr)] gap-6">
+            {!part && (<Slide from="auto"><div key={key} className="month-fade grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] xl:items-start">
+              {/* Wide screens: the month's answer stays in view on the left; what it's made of on the right. */}
+              <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:sticky xl:top-6">
               <BudgetHero spent={spentTotal} plannedAhead={mode === "plan" ? 0 : plannedAhead} overInRows={overInRows} pace={mode === "now" ? dayFrac : undefined} groups={autopilot(bm, snapshot.rules).groups} note={budgetNote} verdict={verdict} setupHref={href("income", key)} out={billsDone + saveDone + spentTotal} month={monthTitle(selStart)} nav={navFor(null)} mode={mode} income={incomeTotal} bills={billsTotal} save={saveTotal} everyday={everydayTotal} today={dash && isNow && verdict ? { cents: verdict.cents, href: base, cashCents: verdict.cashCents, byBudget: verdict.by === "budget", perDayCents: verdict.perDayCents } : undefined} monthStart={selStart} savings={accounts.filter((a) => a.kind === "savings" && !a.archived).map((a) => ({ id: a.id, name: a.name }))}
                 incomeRow={{ href: href("income", key) }} />
               {budgetSmart?.smart?.headline && (
@@ -266,6 +268,8 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
                 </div>
               )}
               {budgetSmart && !budgetSmart.saved && <SmartNoteLoader kind="budget" />}
+              </div>
+              <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
               {sheetCtx(<BudgetList
                 fixed={[
                   ...(billsTotal > 0 || billTiles.length ? [{ key: "bills" as const, name: "Fixed costs", href: href("bills", key), cents: billsTotal, done: billsDone, items: linesFor(bm.bills.lines) }] : []),
@@ -274,6 +278,7 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
                 rows={shown} pace={mode === "now" ? dayFrac : undefined} mode={mode} monthKey={edit.month} monthName={monthName} history={report} items={catItems} plans={planViews} income={incomeTotal} />)}
               <DuplicateRulesCard dupes={dupes} accounts={accounts} />
               <FoundRow suggestions={suggestions} accounts={accounts} today={today} />
+              </div>
             </div></Slide>)}
 
             {part && drill && (<Slide key={part} from="right"><div key={key} className="month-fade grid grid-cols-[minmax(0,1fr)] gap-6">
@@ -327,7 +332,7 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
         })()}
 
         {section === "bills" && (
-          <AutopilotView snapshot={snapshot} today={today} base={base} part={partParam} sort={sort} q={q} accounts={accounts} hasAccounts={hasAccounts} ai={ai} dupes={dupes} suggestions={suggestions} tile={tile} />
+          <AutopilotView everydayCents={budgetMonth(snapshot, today, monthStart, plans).everyday.cents} snapshot={snapshot} today={today} base={base} part={partParam} sort={sort} q={q} accounts={accounts} hasAccounts={hasAccounts} ai={ai} dupes={dupes} suggestions={suggestions} tile={tile} />
         )}
 
         {section === "flow" && <FlowView snapshot={snapshot} today={today} base={base} month={monthParam} hide={!!snapshot.profile.hideAmounts} />}

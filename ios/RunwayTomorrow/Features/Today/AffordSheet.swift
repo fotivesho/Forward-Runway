@@ -152,14 +152,14 @@ struct AffordSheet: View {
             let ctx = context
             let result = await Task.detached(priority: .userInitiated) { Afford.check(ctx, request) }.value
             if Task.isCancelled { return }
-            // Paying cash needs a change: would the card cover it? The same test as Plan › What if.
+            // Paying cash needs a change: would the card cover it, keeping your minimum? The same test as Plan › What if.
             var fits: (id: String, name: String, due: Day?, bill: Cents?, low: Cents, lowDate: Day)?
             let paysCash = payOptions.first { $0.id == payWith }.map { AccountKind(rawValue: $0.kindRaw) != .creditCard } ?? true
             if result.verdict != .yes, paysCash, let card = payOptions.first(where: { AccountKind(rawValue: $0.kindRaw) == .creditCard }) {
                 var onCard = request
                 onCard.paymentAccountId = card.id
                 let r = await Task.detached(priority: .userInitiated) { [onCard] in Afford.check(ctx, onCard) }.value
-                if r.verdict == .yes {
+                if AffordText.fitsOutright(r) {
                     let low = (r.lowestUsual ?? r.lowest).after
                     fits = (card.id, card.name, r.card?.due, r.card?.withCents, low.cents, low.date)
                 }

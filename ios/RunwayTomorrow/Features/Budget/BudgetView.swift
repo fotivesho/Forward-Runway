@@ -725,7 +725,7 @@ private struct CategoryRow: View {
                              : "\(Format.dollars(abs(category.freeCents))) \(category.freeCents < -50 ? "over" : "left")")
                             .font(.subheadline.weight(.bold))
                             .foregroundStyle(category.freeCents < -50 ? overTint : Color.primary)
-                        Text(planOver ? "once plans happen" : "of \(Format.dollars(category.budgetCents))").font(.caption).foregroundStyle(.secondary)
+                        Text("of \(Format.dollars(category.budgetCents))" + (planOver ? " with plans" : "")).font(.caption).foregroundStyle(.secondary)
                     }
                     .monospacedDigit()
                     .frame(minWidth: 80, alignment: .trailing)

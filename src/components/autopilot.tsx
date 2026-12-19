@@ -81,7 +81,7 @@ export function AutoHero({ a, monthName, flowHref, mode, budgetsCents, budgetHre
         {budgetsCents != null && budgetsCents > 0 && Math.abs(budgetsCents - a.yoursCents) >= 500 && (
           <p className="flex items-center gap-2 text-[12.5px] text-[#b4bcaa]">
             <span className="flex-1">
-              Everyday budgets <Money cents={budgetsCents} whole className="font-bold text-[#f6f1e4]" />
+              Everyday with plans <Money cents={budgetsCents} whole className="font-bold text-[#f6f1e4]" />
               {budgetsCents > a.yoursCents
                 ? <> · <span className="font-semibold text-[#f5c94f]"><Money cents={budgetsCents - a.yoursCents} whole /> more than this</span></>
                 : <> · <Money cents={a.yoursCents - budgetsCents} whole /> not budgeted</>}

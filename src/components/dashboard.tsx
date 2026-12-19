@@ -87,6 +87,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
                       {st.budgetCents != null && (
                         <span className="mt-1.5 block border-t border-line/60 pt-1.5">
                           <span className="flex justify-between gap-2"><span>Cash allows today</span><Money cents={st.cashCents} whole /></span>
+                          <span className="block text-[11px] text-faint">Your spare cash shared over the days to payday, with more on days you usually spend more.</span>
                           <span className="flex justify-between gap-2"><span>Your budgets allow today</span><Money cents={st.budgetCents} whole /></span>
                           <span className="flex justify-between gap-2 font-semibold text-ink"><span>Today&apos;s limit (the lower)</span><Money cents={st.cents} whole /></span>
                         </span>
@@ -359,7 +360,7 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
               >
                 <span className={`block text-[11px] font-medium ${on ? "opacity-80" : "text-faint"}`}>{d.date === today ? (span > 7 ? "Now" : "Today") : span > 7 ? (d.date.endsWith("-01") || d === visible[0] ? formatShort(d.date).split(" ")[0] : Number(d.date.slice(8))) : formatWeekday(d.date)}</span>
                 {/* Estimates (after payday) are faded instead of "~", so the number always fits its chip. */}
-                <span className={`font-num block whitespace-nowrap tracking-tight ${d.capCents >= 100_000 ? (span > 7 ? "text-[11px] leading-[1.35rem]" : "text-[13px] leading-[1.9rem]") : d.capCents >= 10_000 ? (span > 7 ? "text-[13px] leading-[1.35rem]" : "text-[16px] leading-[1.9rem]") : span > 7 ? "text-[15px] leading-tight" : "text-[19px] leading-snug"} ${d.estimate && !on ? "opacity-55" : ""}`}><Money cents={d.capCents} whole /></span>
+                <span className={`font-num block whitespace-nowrap tracking-tight ${d.capCents >= 100_000 ? (span > 7 ? "text-[11px] leading-[1.35rem]" : "text-[13px] leading-[1.9rem]") : d.capCents >= 10_000 ? (span > 7 ? "text-[13px] leading-[1.35rem]" : "text-[16px] leading-[1.9rem]") : span > 7 ? "text-[15px] leading-tight" : "text-[19px] leading-snug"} ${d.estimate && !on ? "opacity-55" : ""}`}>{d.estimate ? "~" : ""}<Money cents={d.capCents} whole /></span>
                 {/* One row of small dots under the number: a plan (blue), a lean day (gold). */}
                 <span aria-hidden className="mt-0.5 flex h-1.5 justify-center gap-1">
                   {d.eventIds.length > 0 && <span className={`h-1.5 w-1.5 rounded-full ${on ? "bg-brand-ink/80" : "bg-info"}`} />}
@@ -405,7 +406,7 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
           {past.some((r) => !r.under) && <span><span className="font-bold text-out">+$</span> over</span>}
         </p>
       )}
-      {sel ? <DayCard sel={sel} fday={fday} planById={planById} today={today} onCard={(fday?.nonCashItems ?? []).filter((u) => u.kind === "card_purchase")} /> : <p className="mt-2 text-[12px] text-faint">Tap a day to see what&apos;s in it.{days.some((d) => d.estimate) ? " Faded days are estimates until their pay period starts." : ""}</p>}
+      {sel ? <DayCard sel={sel} fday={fday} planById={planById} today={today} onCard={(fday?.nonCashItems ?? []).filter((u) => u.kind === "card_purchase")} /> : <p className="mt-2 text-[12px] text-faint">Tap a day to see what&apos;s in it.{days.some((d) => d.estimate) ? " Faded days with ~ are estimates until their pay period starts." : ""}</p>}
     </section>
   );
 }
