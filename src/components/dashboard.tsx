@@ -366,7 +366,7 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
                   {d.eventIds.length > 0 && <span className={`h-1.5 w-1.5 rounded-full ${on ? "bg-brand-ink/80" : "bg-info"}`} />}
                   {d.lean && <span className={`h-1.5 w-1.5 rounded-full ${on ? "bg-brand-ink/80" : "bg-warn"}`} />}
                 </span>
-                {d.eventIds.length > 0 && <span className="sr-only">has a plan</span>}
+                {d.eventIds.length > 0 && <span className="sr-only">plan that day</span>}
                 {d.lean && <span className="sr-only">lean day</span>}
               </button>
             </li>
@@ -402,7 +402,7 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
       {past.some((r) => !r.under || r.lean) && (
         <p className="mt-1 flex flex-wrap gap-x-3 text-[10.5px] text-faint">
           <span><span className="font-bold text-brand">✓</span> under</span>
-          {past.some((r) => r.under && r.lean) && <span><span className="font-bold text-warn">✓</span> lean day kept</span>}
+          {past.some((r) => r.under && r.lean) && <span><span className="font-bold text-warn">✓</span> tight limit kept</span>}
           {past.some((r) => !r.under) && <span><span className="font-bold text-out">+$</span> over</span>}
         </p>
       )}

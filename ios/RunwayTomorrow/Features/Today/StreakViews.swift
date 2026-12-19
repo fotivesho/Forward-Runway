@@ -2,7 +2,7 @@ import SwiftUI
 import RunwayKit
 
 /// Your last days against each morning's limit, as the website's row under Day by day: a ✓ for a day
-/// under (gold for a lean day kept), "+$" for a day over, today dashed until it's over.
+/// under (gold for a tight limit kept), "+$" for a day over, today dashed until it's over.
 struct StreakRow: View {
     let past: [Streaks.DayResult]
     let best: Int
@@ -45,7 +45,7 @@ struct StreakRow: View {
                 .buttonStyle(.plain)
                 .accessibilityLabel("About your last days")
                 .popover(isPresented: $showingInfo) {
-                    Text("A ✓ is a day you stayed under that morning's limit (gold: a lean day kept). Bills, plans already set aside and excluded charges don't count. A day over is spread across the next ones, and a single day never resets the count.")
+                    Text("A ✓ is a day you stayed under that morning's limit (gold: a tight limit kept). Bills, plans already set aside and excluded charges don't count. A day over is spread across the next ones, and a single day never resets the count.")
                         .font(.footnote)
                         .padding()
                         .frame(width: 280)
@@ -56,7 +56,7 @@ struct StreakRow: View {
                 HStack(spacing: 10) {
                     Text("✓ under").foregroundStyle(Theme.brand)
                     if past.contains(where: { $0.under && $0.lean }) {
-                        Text("✓ lean day kept").foregroundStyle(Theme.warn)
+                        Text("✓ tight limit kept").foregroundStyle(Theme.warn)
                     }
                     if past.contains(where: { !$0.under }) {
                         Text("+$ over").foregroundStyle(Theme.outflow)
@@ -198,7 +198,7 @@ struct StreakSheet: View {
                 Text("\(date.date().formatted(.dateTime.weekday(.abbreviated))) \(date.short)").font(.subheadline.weight(.bold))
                 Spacer()
                 if let day {
-                    Text(day.under ? "✓ \(Format.dollars(max(0, day.limitCents - day.spentCents))) under\(day.lean ? " · lean day kept" : "")" : "\(Format.dollars(day.spentCents - day.limitCents)) over")
+                    Text(day.under ? "✓ \(Format.dollars(max(0, day.limitCents - day.spentCents))) under\(day.lean ? " · tight limit kept" : "")" : "\(Format.dollars(day.spentCents - day.limitCents)) over")
                         .font(.caption.weight(.bold))
                         .foregroundStyle(day.under ? (day.lean ? Theme.warn : Theme.brand) : Theme.outflow)
                 }
@@ -323,7 +323,7 @@ struct StreakSheet: View {
                     }
                 }
             }
-            Text("A ✓ is a day under that morning's limit (gold: a lean day kept). A number with no colour is a day with no limit written down.")
+            Text("A ✓ is a day under that morning's limit (gold: a tight limit kept). A number with no colour is a day with no limit written down.")
                 .font(.caption2).foregroundStyle(.tertiary)
         }
     }
