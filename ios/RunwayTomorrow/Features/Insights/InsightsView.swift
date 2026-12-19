@@ -501,7 +501,7 @@ private struct CashFlowCard: View {
         return Button(action: tap) {
             VStack(spacing: 4) {
                 Text("\(n >= 0 ? "+" : "−")\(compact(abs(n)))")
-                    .font(.system(size: 10, weight: .semibold))
+                    .scaledFont(10, weight: .semibold)
                     .monospacedDigit()
                     .foregroundStyle(n >= 0 ? Theme.inflow : Theme.outflow)
                     .lineLimit(1)
@@ -520,7 +520,7 @@ private struct CashFlowCard: View {
                     .opacity(d.current ? 0.6 : 1)
                 }
                 Text(d.label)
-                    .font(.system(size: 10, weight: on ? .bold : .regular))
+                    .scaledFont(10, weight: on ? .bold : .regular)
                     .foregroundStyle(on ? .primary : .secondary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)

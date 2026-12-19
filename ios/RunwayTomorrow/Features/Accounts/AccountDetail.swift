@@ -387,13 +387,14 @@ private struct CardBillRow: View {
                             .foregroundStyle(Theme.display)
                     }
                     bar
+                    // The answer on its own line; how the bill adds up under it (as on the website).
+                    Text(fits ? "✓ Fits · room for \(Format.dollars(gap)) more" : "\(Format.dollars(gap)) more than cash covers")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(tone)
                     HStack {
-                        Text(fits ? "✓ Fits · room for \(Format.dollars(gap)) more" : "\(Format.dollars(gap)) more than cash covers")
-                            .fontWeight(.semibold)
-                            .foregroundStyle(tone)
-                        Spacer(minLength: 8)
                         Text(onCardText)
                             .foregroundStyle(.secondary)
+                        Spacer(minLength: 8)
                         Image(systemName: "chevron.down")
                             .font(.caption.weight(.bold))
                             .foregroundStyle(.tertiary)
@@ -414,7 +415,10 @@ private struct CardBillRow: View {
     }
 
     private var onCardText: String {
-        if r.projected && bill.onCard > 0 { return "\(Format.dollars(bill.onCard)) on it so far" }
+        if r.projected && bill.onCard > 0 {
+            let toCome = r.billCents - bill.onCard
+            return "\(Format.dollars(bill.onCard)) on it so far" + (toCome > 0 ? " + ~\(Format.dollars(toCome)) still to come" : "")
+        }
         if r.projected { return "nothing on it yet" }
         return "you could pay up to \(Format.dollars(max(0, r.maxCents)))"
     }

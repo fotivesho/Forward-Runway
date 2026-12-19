@@ -156,7 +156,7 @@ struct PlanCalendarView: View {
                     .foregroundStyle(d == today ? Theme.brand : Theme.display)
                 if !past && !outside, let total = dayTotal(d) {
                     Text(Format.dollars(total))
-                        .font(.system(size: 9, weight: plans.isEmpty ? .medium : .bold))
+                        .scaledFont(9, weight: plans.isEmpty ? .medium : .bold)
                         .monospacedDigit()
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
@@ -188,7 +188,9 @@ struct PlanCalendarView: View {
 
     private func tag(_ text: String, _ color: Color) -> some View {
         Text(text.uppercased())
-            .font(.system(size: 6.5, weight: .heavy))
+            .scaledFont(8, weight: .heavy)
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
             .foregroundStyle(Theme.onBrand)
             .padding(.horizontal, 2)
             .background(color, in: .rect(cornerRadius: 2))

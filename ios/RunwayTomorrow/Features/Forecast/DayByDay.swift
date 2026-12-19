@@ -122,12 +122,12 @@ struct DayByDayCard: View {
                         if r.hasIn { dot(Theme.inflow) }
                         if r.hasOut { dot(Theme.outflow) }
                         if r.tripLikely {
-                            Image(systemName: "lightbulb.fill").font(.system(size: 10)).foregroundStyle(Theme.warn)
+                            Image(systemName: "lightbulb.fill").scaledFont(10).foregroundStyle(Theme.warn)
                                 .accessibilityLabel("usual trip likely")
                         }
                         if r.lean { Text("lean").font(.caption2.weight(.medium)).foregroundStyle(Theme.warn.opacity(0.85)) }
                         if isLow(r) {
-                            Text("LOWEST").font(.system(size: 9, weight: .heavy)).foregroundStyle(Theme.warn)
+                            Text("LOWEST").scaledFont(9, weight: .heavy).foregroundStyle(Theme.warn)
                         }
                     }
                     .lineLimit(1)
@@ -505,7 +505,7 @@ enum RowRX {
 private struct ReasonLabelStyle: LabelStyle {
     func makeBody(configuration: Configuration) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
-            configuration.icon.font(.system(size: 9)).foregroundStyle(Theme.brand)
+            configuration.icon.scaledFont(9).foregroundStyle(Theme.brand)
             configuration.title.font(.footnote).foregroundStyle(.secondary)
         }
     }
@@ -553,7 +553,7 @@ private struct PastWeekdaysChart: View {
                             .offset(y: -barHeight * frac(limit))
                     }
                 columns { d in
-                    Text("\(d.date.month)/\(d.date.dayOfMonth)").font(.system(size: 9)).foregroundStyle(.tertiary)
+                    Text("\(d.date.month)/\(d.date.dayOfMonth)").scaledFont(9).foregroundStyle(.tertiary)
                 }
             }
             .accessibilityElement(children: .ignore)
