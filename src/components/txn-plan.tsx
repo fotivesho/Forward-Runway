@@ -27,12 +27,14 @@ export function TxnPlan({ txn }: { txn: OneTimeTransaction }) {
   const saved = all.find((p) => p.txnId === txn.id);
   const pairedId = mine === undefined ? saved?.eventId ?? null : mine;
   const paired = pairedId ? all.find((p) => p.eventId === pairedId) ?? null : null;
+  // A plan's charge as it stands after what you did here: this charge is no longer its charge once unpaired.
+  const chargeOf = (p: TxnPlanItem) => (p.txnId === txn.id && pairedId !== p.eventId ? null : p.txnId);
   if (txn.direction !== "out" || all.length === 0) return null;
   // Plans within ten days of the charge, closest first; one already paired elsewhere still shows (pairing moves it).
   const near = all
     .filter((p) => Math.abs(diffDays(p.date, txn.date)) <= 10 && p.eventId !== pairedId)
     // Plans still waiting for a charge first, then the closest day.
-    .sort((a, b) => Number(!!a.txnId) - Number(!!b.txnId) || Math.abs(diffDays(a.date, txn.date)) - Math.abs(diffDays(b.date, txn.date)))
+    .sort((a, b) => Number(!!chargeOf(a)) - Number(!!chargeOf(b)) || Math.abs(diffDays(a.date, txn.date)) - Math.abs(diffDays(b.date, txn.date)))
     .slice(0, 4);
   if (!paired && near.length === 0) return null;
   const demo = typeof window !== "undefined" && window.location.pathname.startsWith("/demo");
@@ -43,7 +45,7 @@ export function TxnPlan({ txn }: { txn: OneTimeTransaction }) {
       if (demo) return setNote(`Paired with ${p.title}. Demo: not saved.`);
       const r = await checkPlan(p.eventId, true, txn.id);
       if (!r.ok) { setMine(undefined); return setNote("Couldn't save that. Try again."); }
-      setNote(p.txnId ? `Paired with ${p.title}. Its old charge is unpaired.` : `Paired with ${p.title}.`);
+      setNote(chargeOf(p) ? `Paired with ${p.title}. Its old charge is unpaired.` : `Paired with ${p.title}.`);
       router.refresh();
     });
   const unpair = (p: TxnPlanItem) =>
@@ -74,7 +76,7 @@ export function TxnPlan({ txn }: { txn: OneTimeTransaction }) {
             {near.map((p) => (
               <button key={p.eventId} type="button" disabled={busy} onClick={() => pair(p)}
                 className="min-h-9 rounded-full border border-line bg-surface px-3 text-left text-[13px] font-semibold text-ink transition active:scale-95 disabled:opacity-50">
-                {p.title} <span className="font-normal text-faint">· {formatShort(p.date)}{p.txnId ? " · has a charge, moves it" : ""}</span>
+                {p.title} <span className="font-normal text-faint">· {formatShort(p.date)}{chargeOf(p) ? " · has a charge, moves it" : ""}</span>
               </button>
             ))}
           </div>
