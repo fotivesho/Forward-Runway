@@ -511,7 +511,7 @@ export function previewOption(ctx: AffordContext, req: AffordRequest, option: Af
 }
 
 /** The lowest your balance gets with your usual everyday spending in it (same estimate as max). */
-function usualLow(input: EngineInput, f: Forecast, byDay?: Record<ISODate, Cents>): { cents: Cents; date: ISODate } {
+export function usualLow(input: EngineInput, f: Forecast, byDay?: Record<ISODate, Cents>): { cents: Cents; date: ISODate } {
   const b = byDay ? null : spendingBaseline(input);
   const cash = everydayCash(input, f, (d) => (byDay ? (byDay[d] ?? 0) : b!.reliable ? b!.byWeekday[dayOfWeek(d)]! : b!.avgDailyCents));
   let low = { cents: Number.POSITIVE_INFINITY, date: f.startDate };

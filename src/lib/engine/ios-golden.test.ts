@@ -18,6 +18,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { buildForecast } from "./forecast";
 import { lowestRecentPay, withPayFloors } from "./pay-varies";
+import { goalFit } from "./goal-fit";
 import { compareScenario, type Adjustment } from "./scenario";
 import { planPurchase, type PurchaseRequest } from "./purchase";
 import { checkAffordability, previewOption, type AffordContext, type AffordRequest } from "./afford";
@@ -1419,6 +1420,20 @@ describe("iOS golden fixtures", () => {
         const { input: _b, ...now } = n;
         return { name, prev, now, nowAtPrev, moved: lowMoved(prev, now, nowAtPrev) };
       }),
+    );
+  });
+
+  test("can we afford to save more for a goal", () => {
+    const today = "2026-12-19";
+    const snap = demoSnapshot(today, "2026-12-19T15:00:00.000Z");
+    const input = toEngineInput(snap, today);
+    const f = buildForecast(input, 90);
+    const model = spendModel(snap, today);
+    const byDay = model ? predict(model, today, f.endDate).byDay : {};
+    const goal = snap.goals.find((g) => g.kind === "wedding")!;
+    sync(
+      "goal-fit.json",
+      { input, byDay, accountId: goal.accountId, targetDate: goal.targetDate ?? null, cases: [50_000, 96_100, 156_100, 0].map((extra) => ({ extra, out: goalFit(input, goal, extra, byDay) })) },
     );
   });
 

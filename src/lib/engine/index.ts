@@ -10,3 +10,4 @@ export * from "./afford";
 export * from "./card-room";
 export * from "./everyday-cash";
 export * from "./pay-varies";
+export * from "./goal-fit";

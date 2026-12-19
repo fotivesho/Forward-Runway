@@ -13,6 +13,9 @@ struct GoalEditor: View {
     let goal: GoalRecord?
     /// Its progress (Accounts' goal line), shown above the form, as on the website.
     var line: GoalLine? = nil
+    /// Whether saving this much more a month fits your usual line (GoalFit), worked out off the main thread.
+    var fitFor: (@Sendable (Cents) -> GoalFit?)? = nil
+    @State private var fit: GoalFit?
 
     @State private var name: String
     @State private var kind: GoalKind
@@ -25,9 +28,10 @@ struct GoalEditor: View {
     @State private var confirmingDelete = false
     @State private var openedAccount: AccountRecord?
 
-    init(goal: GoalRecord?, line: GoalLine? = nil) {
+    init(goal: GoalRecord?, line: GoalLine? = nil, fitFor: (@Sendable (Cents) -> GoalFit?)? = nil) {
         self.goal = goal
         self.line = line
+        self.fitFor = fitFor
         _name = State(initialValue: goal?.name ?? "")
         _kind = State(initialValue: goal.flatMap { GoalKind(rawValue: $0.kindRaw) } ?? .wedding)
         _accountId = State(initialValue: goal?.accountId ?? "")
@@ -65,6 +69,9 @@ struct GoalEditor: View {
         let pace = line.reach.map { exact > 0 ? ($0 - Double(line.balance)) / exact : 0 } ?? 0
         let at: Day? = pace > 0 && Double(left) / pace <= 120 ? Day.today().adding(days: Int((Double(left) / pace * 30.4).rounded(.up))) : nil
         let atLabel = at.map { "\(Format.shortDate($0).split(separator: " ").first ?? "") \($0.year)" }
+        // Can you afford the monthly amount? The extra past today's pace (as on the website).
+        let onTrack = line.reach.map { Cents($0.rounded()) >= goal.targetCents } ?? false
+        let extra: Cents = need.map { left > 0 && !onTrack ? max(0, $0 - ForecastEngine.jsRound(max(0, pace) / 100) * 100) : 0 } ?? 0
         return Section {
             VStack(alignment: .leading, spacing: 6) {
                 Text("\(Format.dollars(line.balance)) saved of \(Format.dollars(goal.targetCents)) · \(Format.dollars(left)) to go")
@@ -79,6 +86,14 @@ struct GoalEditor: View {
                     } else {
                         Text((line.reach.map { "At your current pace you'll be \(Format.dollars(goal.targetCents - Cents($0.rounded()))) short by \(Format.shortDate(by)). " } ?? "")
                              + "Save about \(Format.dollars(need)) a month to make it" + ((kind == .wedding ? nil : atLabel).map { ", or keep your pace and aim for \($0)." } ?? "."))
+                    }
+                    if let fit, fit.extraCents == extra {
+                        let floor = fit.floorCents
+                        if fit.fits {
+                            Text("\(Text("That fits.").foregroundStyle(Theme.brand).fontWeight(.semibold)) Saving \(Format.dollars(fit.extraCents)) more a month keeps your balance at least \(Format.dollars(fit.low.cents - floor)) above your \(Format.dollars(floor)) minimum. It's about \(Format.dollars(fit.perDayCents)) a day less to spend.")
+                        } else {
+                            Text("\(Text("That doesn't fit yet.").foregroundStyle(Theme.warn).fontWeight(.semibold)) Saving \(Format.dollars(fit.extraCents)) more a month would take your balance to \(Format.dollars(fit.low.cents)) on \(Format.shortDate(fit.low.date)), under your \(Format.dollars(floor)) minimum." + ((fit.mostCents ?? 0) > 0 ? " The most that fits right now is \(Format.dollars(fit.mostCents ?? 0)) more a month." : ""))
+                        }
                     }
                     // One tap to act on it (as on the website): move the date to when today's pace gets there, then Save.
                     // A wedding's date is fixed: no moving it.
@@ -95,6 +110,10 @@ struct GoalEditor: View {
             .font(.footnote)
             .foregroundStyle(.secondary)
             .padding(.vertical, 4)
+            .task(id: extra) {
+                guard extra > 0, let fitFor else { fit = nil; return }
+                fit = await Task.detached(priority: .userInitiated) { fitFor(extra) }.value
+            }
         }
     }
 

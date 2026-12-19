@@ -14,7 +14,8 @@ import { addDays, diffDays, formatShort } from "@/lib/dates";
 import { archiveAccount, deleteAccount, deleteGoal, deleteStatement, markStatementPaid, setGoalDate } from "@/app/app/actions";
 import { ReplaceWithBankForm } from "@/components/replace-with-bank";
 import { BankAccountPanel } from "@/components/bank-account-panel";
-import { buildForecast } from "@/lib/engine";
+import { buildForecast, goalFit } from "@/lib/engine";
+import { predict, spendModel } from "@/lib/view/patterns";
 import { cardBills } from "@/lib/view/card-room";
 import { toEngineInput } from "@/lib/data/snapshot";
 import Link from "next/link";
@@ -37,6 +38,9 @@ export function AccountsView({
   const archived = accounts.filter((a) => a.archived);
   const input = toEngineInput(snapshot, today);
   const forecast = buildForecast(input, 90);
+  // Your usual everyday spending by day, so "can we afford to save more?" uses the same line as Plan.
+  const usualModel = spendModel(snapshot, today);
+  const usualByDay = usualModel ? predict(usualModel, today, forecast.endDate).byDay : undefined;
   const nowMs = Date.now();
   const fam = (k: string) => (k === "credit_card" ? "card" : k === "loan" ? "loan" : "cash");
   const ago = (iso: string | null) => {
@@ -176,6 +180,9 @@ export function AccountsView({
             const pace = reach != null && exact > 0 ? (reach - bal) / exact : 0;
             const at = pace > 0 && left / pace <= 120 ? addDays(today, Math.ceil((left / pace) * 30.4)) : null;
             const atLabel = at ? `${formatShort(at).split(" ")[0]} ${at.slice(0, 4)}` : null;
+            // Can you afford the monthly amount? The extra past today's pace, with your usual line in it.
+            const extra = need != null && left > 0 && !(reach != null && reach >= g.targetCents) ? Math.max(0, need - Math.round(Math.max(0, pace) / 100) * 100) : 0;
+            const fit = extra > 0 ? goalFit(input, g, extra, usualByDay) : null;
             return (
               <div className="rounded-xl bg-surface-2/60 p-3 text-[13px] text-muted">
                 <p><Money cents={bal} whole className="font-semibold text-ink" /> saved of <Money cents={g.targetCents} whole /> · <Money cents={left} whole /> to go</p>
@@ -183,6 +190,15 @@ export function AccountsView({
                 {need != null && left > 0 && (reach != null && reach >= g.targetCents
                   ? <p className="mt-1">On track for {formatShort(g.targetDate!)} at your current pace.</p>
                   : <p className="mt-1">{reach != null && <>At your current pace you&apos;ll be <Money cents={g.targetCents - Math.round(reach)} whole className="font-semibold text-warn" /> short by {formatShort(g.targetDate!)}. </>}Save about <Money cents={need} whole className="font-semibold text-ink" /> a month to make it{atLabel && g.kind !== "wedding" ? <>, or keep your pace and aim for <span className="font-semibold text-ink">{atLabel}</span></> : ""}.</p>)}
+                {fit && (
+                  <p className="mt-1">
+                    {fit.fits ? (
+                      <><span className="font-semibold text-brand">That fits.</span> Saving <Money cents={fit.extraCents} whole /> more a month keeps your balance at least <Money cents={fit.low.cents - fit.floorCents} whole /> above your <Money cents={fit.floorCents} whole /> minimum. It&apos;s about <Money cents={fit.perDayCents} whole /> a day less to spend.</>
+                    ) : (
+                      <><span className="font-semibold text-warn">That doesn&apos;t fit yet.</span> Saving <Money cents={fit.extraCents} whole /> more a month would take your balance to <Money cents={fit.low.cents} whole /> on {formatShort(fit.low.date)}, under your <Money cents={fit.floorCents} whole /> minimum.{fit.mostCents ? <> The most that fits right now is <Money cents={fit.mostCents} whole className="font-semibold text-ink" /> more a month.</> : null}</>
+                    )}
+                  </p>
+                )}
                 {/* A wedding's date is fixed: no moving it. */}
                 {g.kind !== "wedding" && need != null && left > 0 && at && atLabel && !(reach != null && reach >= g.targetCents) && (
                   <div className="mt-2"><QuickAction action={setGoalDate} fields={{ id: g.id, date: at }}>Move the date to {atLabel}</QuickAction></div>

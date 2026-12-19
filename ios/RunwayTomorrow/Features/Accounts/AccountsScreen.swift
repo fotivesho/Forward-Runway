@@ -77,7 +77,17 @@ struct AccountsScreen: View {
             }
             .sheet(isPresented: $settingsOpen) { AppSettingsSheet() }
             .sheet(item: $opened) { AccountDetail(account: $0) }
-            .sheet(item: $editingGoal) { g in GoalEditor(goal: g, line: model?.goals.first { $0.id == g.id }) }
+            .sheet(item: $editingGoal) { g in
+                // "Can we afford to save more?": your usual line with the extra in it (goal-fit.ts, as on the website).
+                let input = engineInput
+                let account = g.accountId
+                let by = g.targetISO.flatMap(Day.init(iso:))
+                let book = PlanStore.decode(plansData)
+                GoalEditor(goal: g, line: model?.goals.first { $0.id == g.id }, fitFor: { extra in
+                    let byDay = PlanStore.limits(input, book).usualByDay
+                    return GoalFit.check(input, accountId: account, targetDate: by, extraCents: extra, byDay: byDay)
+                })
+            }
             .sheet(isPresented: $addingGoal) { GoalEditor(goal: nil) }
             .sheet(isPresented: $adding) { AccountEditor(account: nil) }
             .task(id: engineInput) {
