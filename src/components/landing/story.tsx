@@ -224,7 +224,7 @@ export function Story({ d }: { d: LandingData }) {
         title="One calm number, every morning."
         body={
           <>
-            <p>Bills, plans, savings and your everyday habits, all counted. What&apos;s left is today&apos;s limit. No categories to babysit.</p>
+            <p>Bills, plans, savings and your everyday habits, all counted. What&apos;s left is today&apos;s limit. Budgets are there if you want them, never required.</p>
           </>
         }
       >
