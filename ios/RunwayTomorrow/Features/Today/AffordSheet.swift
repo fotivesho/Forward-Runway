@@ -35,7 +35,7 @@ struct AffordSheet: View {
     /// Paying cash needs a change but your card covers it: the card leads (as on the website).
     @State private var cardFits: (id: String, name: String, due: Day?, bill: Cents?, low: Cents, lowDate: Day)?
     /// Checked the card and it doesn't fit either (under your minimum): said, so it's clear it was considered.
-    @State private var cardMiss: (low: Cents, lowDate: Day)?
+    @State private var cardMiss: (name: String, low: Cents, lowDate: Day, room: Cents?, due: Day?)?
 
     enum When: Hashable { case today, tomorrow, payday, pick }
 
@@ -127,7 +127,9 @@ struct AffordSheet: View {
                                 .frame(maxWidth: .infinity, alignment: .leading)
                         }
                         if let miss = cardMiss {
-                            Text("On credit it doesn't fit either: your lowest balance would be \(AffordText.dollars(miss.low)) on \(miss.lowDate.short), under your \(AffordText.dollars(check.floorCents)) minimum.")
+                            Text(miss.room != nil && miss.due != nil
+                                 ? "On credit it doesn't fit either: your \(miss.name) has room for \(AffordText.dollars(miss.room!)) more on the \(miss.due!.short) bill."
+                                 : "On credit it doesn't fit either: your lowest balance would be \(AffordText.dollars(miss.low)) on \(miss.lowDate.short), under your \(AffordText.dollars(check.floorCents)) minimum.")
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -169,7 +171,7 @@ struct AffordSheet: View {
             if Task.isCancelled { return }
             // Paying cash needs a change: would the card cover it, keeping your minimum? The same test as Plan › What if.
             var fits: (id: String, name: String, due: Day?, bill: Cents?, low: Cents, lowDate: Day)?
-            var miss: (low: Cents, lowDate: Day)?
+            var miss: (name: String, low: Cents, lowDate: Day, room: Cents?, due: Day?)?
             let paysCash = payOptions.first { $0.id == payWith }.map { AccountKind(rawValue: $0.kindRaw) != .creditCard } ?? true
             if !AffordText.fitsOutright(result), paysCash, let card = payOptions.first(where: { AccountKind(rawValue: $0.kindRaw) == .creditCard }) {
                 var onCard = request
@@ -180,7 +182,12 @@ struct AffordSheet: View {
                     fits = (card.id, card.name, r.card?.due, r.card?.withCents, low.cents, low.date)
                 } else {
                     let low = (r.lowestUsual ?? r.lowest).after
-                    if low.cents < r.floorCents { miss = (low.cents, low.date) }
+                    // Over the card's max bill: name its room, the same number Accounts shows ("room for $X more").
+                    if let c = r.card, c.withCents > c.capCents {
+                        miss = (card.name, low.cents, low.date, max(0, Format.whole(c.capCents) - Format.whole(c.usualCents)), c.due)
+                    } else if low.cents < r.floorCents {
+                        miss = (card.name, low.cents, low.date, nil, nil)
+                    }
                 }
             }
             if Task.isCancelled { return }
@@ -251,7 +258,7 @@ struct AffordSheet: View {
             .sensoryFeedback(.selection, trigger: amount)
         }
         .padding(18)
-        .background { HeroGlow(tint: VerdictHero.style(check?.verdict).tint).clipShape(.rect(cornerRadius: 28, style: .continuous)) }
+        .background { HeroGlow(tint: VerdictHero.style(check.map(AffordText.shownVerdict)).tint).clipShape(.rect(cornerRadius: 28, style: .continuous)) }
         .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).strokeBorder(Theme.hairline.opacity(0.6), lineWidth: 0.5))
     }
 

@@ -1,6 +1,6 @@
 import { cardRoomFor } from "./card-room";
 import { everydayCash } from "./everyday-cash";
-import { addMonths, dayOfWeek, diffDays, formatShort, maxDate, parts as dateParts, type ISODate } from "../dates";
+import { addDays, addMonths, dayOfWeek, diffDays, formatShort, maxDate, parts as dateParts, type ISODate } from "../dates";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const formatMonthYear = (d: ISODate) => `${MONTHS[dateParts(d).m - 1]} ${dateParts(d).y}`;
@@ -54,7 +54,8 @@ export interface AffordCheck {
   headline: string;
   /** Free flexible money in the pay period when the cash leaves, before and after this purchase. */
   /** `borrowed`: a small amount taken from the next pay period(s) in a plain "yes". */
-  room: { start: ISODate; end: ISODate; before: Cents; after: Cents; shortfall: Cents; borrowed: Cents };
+  /** `usualAhead`: in cash, your usual everyday spending from today to the end of this pay period. */
+  room: { start: ISODate; end: ISODate; before: Cents; after: Cents; shortfall: Cents; borrowed: Cents; usualAhead?: Cents };
   lowest: { before: { cents: Cents; date: ISODate }; after: { cents: Cents; date: ISODate } };
   /** The same, with your usual everyday spending in it (the line Forecast draws, and what max assumes). */
   lowestUsual?: { before: { cents: Cents; date: ISODate }; after: { cents: Cents; date: ISODate } };
@@ -203,7 +204,17 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
   const spareCash = payAcct?.kind === "credit_card" || di < 0 ? pot.free : (dp.allowance.cashRoomCents[di] ?? pot.free);
   const free = Math.min(pot.free, spareCash);
   const shortfall = card && !cash.beyondHorizon ? Math.max(0, card.withCents - card.capCents) : Math.max(0, amt - free);
-  const room = { start: pot.start, end: pot.end, before: free, after: Math.max(0, free - amt), shortfall, borrowed: 0 };
+  const room: AffordCheck["room"] = { start: pot.start, end: pot.end, before: free, after: Math.max(0, free - amt), shortfall, borrowed: 0 };
+  // In cash, what you usually spend on everyday things until this pay period ends: a yes that leaves less
+  // than that only holds if you spend less, so it's shown as needing a change (afford-text.ts shownVerdict).
+  if (!(card && !cash.beyondHorizon)) {
+    const b = ctx.usualByDay ? null : spendingBaseline(input);
+    let usual = 0;
+    for (let d = maxDate(pot.start, input.today); d <= pot.end; d = addDays(d, 1)) {
+      usual += ctx.usualByDay ? (ctx.usualByDay[d] ?? 0) : b!.reliable ? b!.byWeekday[dayOfWeek(d)]! : b!.avgDailyCents;
+    }
+    room.usualAhead = usual;
+  }
   const lowest = { before: base.lowest, after: withPurchase.lowest };
   const lowestUsual = { before: usualLow(input, base, ctx.usualByDay), after: usualLow(input, withPurchase, ctx.usualByDay) };
 
@@ -250,13 +261,14 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
   }
 
   // A small shortfall that costs only a little everyday money over the next few weeks is a plain yes.
+  // Not on a card: its max bill already counts every pay period until it's due, so over it is over.
   const next = pots.slice(potIndex + 1, potIndex + 3);
   const nextFree = next.reduce((t, p) => t + p.free, 0);
   const nextDays = next.reduce((t, p) => t + p.days, 0);
   const normalPerDay = nextDays > 0 ? Math.floor(nextFree / nextDays) : 0;
   const leanPerDay = nextDays > 0 ? Math.floor((nextFree - shortfall) / nextDays) : 0;
   const perDayCost = normalPerDay - leanPerDay;
-  if (floorShort === 0 && next.length && shortfall <= nextFree * 0.6 && perDayCost <= Math.max(200, normalPerDay * 0.1)) {
+  if (floorShort === 0 && !(card && !cash.beyondHorizon) && next.length && shortfall <= nextFree * 0.6 && perDayCost <= Math.max(200, normalPerDay * 0.1)) {
     room.borrowed = shortfall;
     room.shortfall = 0;
     return result("yes", "Yes, it fits.", {

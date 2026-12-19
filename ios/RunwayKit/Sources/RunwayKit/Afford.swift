@@ -259,6 +259,8 @@ public struct AffordCheck: Codable, Sendable, Hashable {
         public var shortfall: Cents
         /// A small amount taken from the next pay period(s) in a plain "yes".
         public var borrowed: Cents
+        /// In cash: your usual everyday spending from today to the end of this pay period.
+        public var usualAhead: Cents?
     }
 
     public struct Lows: Codable, Sendable, Hashable {
@@ -430,6 +432,15 @@ public enum Afford {
         let free = min(pot.free, spareCash)
         let shortfall = onCard ? max(0, card!.withCents - card!.capCents) : max(0, amt - free)
         var room = AffordCheck.Room(start: pot.start, end: pot.end, before: free, after: max(0, free - amt), shortfall: shortfall, borrowed: 0)
+        // In cash, what you usually spend on everyday things until this pay period ends: a yes that leaves less
+        // than that only holds if you spend less, so it's shown as needing a change (AffordText.shownVerdict).
+        if !onCard {
+            let per: (Day) -> Cents = ctx.usualByDay.map { m in { m[$0] ?? 0 } } ?? EverydayCash.perDay(input)
+            var usual: Cents = 0
+            var d = max(pot.start, input.today)
+            while d <= pot.end { usual += per(d); d = d.adding(days: 1) }
+            room.usualAhead = usual
+        }
         let lowest = AffordCheck.Lows(before: base.lowest, after: withPurchase.lowest)
         let lowestUsual = AffordCheck.Lows(before: usualLow(input, base, ctx.usualByDay), after: usualLow(input, withPurchase, ctx.usualByDay))
 
@@ -474,7 +485,7 @@ public enum Afford {
         let normalPerDay = nextDays > 0 ? Advisor.floorDiv(nextFree, nextDays) : 0
         let leanPerDay = nextDays > 0 ? Advisor.floorDiv(nextFree - shortfall, nextDays) : 0
         let perDayCost = normalPerDay - leanPerDay
-        if floorShort == 0, let lastNext = next.last, Double(shortfall) <= Double(nextFree) * 0.6,
+        if floorShort == 0, !onCard, let lastNext = next.last, Double(shortfall) <= Double(nextFree) * 0.6,
            Double(perDayCost) <= max(200, Double(normalPerDay) * 0.1) {
             room.borrowed = shortfall
             room.shortfall = 0

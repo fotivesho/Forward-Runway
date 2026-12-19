@@ -5768,7 +5768,8 @@
       "before": 35500,
       "after": 35500,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 19110
      },
      "lowest": {
       "before": {
@@ -5854,7 +5855,8 @@
       "before": 35500,
       "after": 35500,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 19110
      },
      "lowest": {
       "before": {
@@ -6112,7 +6114,8 @@
       "before": 132666,
       "after": 132666,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -6198,7 +6201,8 @@
       "before": 132666,
       "after": 132666,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -6439,7 +6443,8 @@
       "before": 132666,
       "after": 132666,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -6525,7 +6530,8 @@
       "before": 132666,
       "after": 132666,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -6800,7 +6806,8 @@
       "before": 118666,
       "after": 0,
       "shortfall": 61334,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -6927,7 +6934,8 @@
       "before": 118666,
       "after": 0,
       "shortfall": 61334,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -7198,7 +7206,8 @@
       "before": 118666,
       "after": 118666,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -7284,7 +7293,8 @@
       "before": 118666,
       "after": 118666,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -7491,7 +7501,8 @@
       "before": 114166,
       "after": 114166,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -7577,7 +7588,8 @@
       "before": 114166,
       "after": 114166,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -7663,7 +7675,8 @@
       "before": 21240,
       "after": 21240,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 12362
      },
      "lowest": {
       "before": {
@@ -7784,7 +7797,8 @@
       "before": 114166,
       "after": 114166,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -7870,7 +7884,8 @@
       "before": 114166,
       "after": 114166,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -7956,7 +7971,8 @@
       "before": 21240,
       "after": 21240,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 12362
      },
      "lowest": {
       "before": {
@@ -14225,7 +14241,8 @@
       "before": 21000,
       "after": 21000,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 19110
      },
      "lowest": {
       "before": {
@@ -14311,7 +14328,8 @@
       "before": 21000,
       "after": 21000,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 19110
      },
      "lowest": {
       "before": {
@@ -14552,7 +14570,8 @@
       "before": 21000,
       "after": 21000,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 19110
      },
      "lowest": {
       "before": {
@@ -14638,7 +14657,8 @@
       "before": 21000,
       "after": 21000,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 19110
      },
      "lowest": {
       "before": {
@@ -15017,7 +15037,8 @@
       "before": 21000,
       "after": 21000,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 19110
      },
      "lowest": {
       "before": {
@@ -15313,7 +15334,8 @@
       "before": 132666,
       "after": 132666,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -15399,7 +15421,8 @@
       "before": 132666,
       "after": 132666,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -15640,7 +15663,8 @@
       "before": 132666,
       "after": 132666,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -15726,7 +15750,8 @@
       "before": 132666,
       "after": 132666,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -15967,7 +15992,8 @@
       "before": 132666,
       "after": 102666,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -16053,7 +16079,8 @@
       "before": 132666,
       "after": 102666,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -16351,7 +16378,8 @@
       "before": 88666,
       "after": 88666,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -16437,7 +16465,8 @@
       "before": 88666,
       "after": 88666,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -16644,7 +16673,8 @@
       "before": 73666,
       "after": 0,
       "shortfall": 106334,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -16771,7 +16801,8 @@
       "before": 73666,
       "after": 0,
       "shortfall": 106334,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -17042,7 +17073,8 @@
       "before": 73666,
       "after": 73666,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -17128,7 +17160,8 @@
       "before": 73666,
       "after": 73666,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -17335,7 +17368,8 @@
       "before": 73666,
       "after": 73666,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -17421,7 +17455,8 @@
       "before": 73666,
       "after": 73666,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -17628,7 +17663,8 @@
       "before": 114166,
       "after": 114166,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -17714,7 +17750,8 @@
       "before": 114166,
       "after": 114166,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -17800,7 +17837,8 @@
       "before": 21240,
       "after": 21240,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 12362
      },
      "lowest": {
       "before": {
@@ -17921,7 +17959,8 @@
       "before": 114166,
       "after": 114166,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -18007,7 +18046,8 @@
       "before": 114166,
       "after": 114166,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -18093,7 +18133,8 @@
       "before": 21240,
       "after": 21240,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 12362
      },
      "lowest": {
       "before": {
@@ -24371,7 +24412,8 @@
       "before": 0,
       "after": 0,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 19110
      },
      "lowest": {
       "before": {
@@ -24484,7 +24526,8 @@
       "before": 0,
       "after": 0,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 19110
      },
      "lowest": {
       "before": {
@@ -24779,7 +24822,8 @@
       "before": 0,
       "after": 0,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 19110
      },
      "lowest": {
       "before": {
@@ -24892,7 +24936,8 @@
       "before": 0,
       "after": 0,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 19110
      },
      "lowest": {
       "before": {
@@ -25380,7 +25425,8 @@
       "before": 0,
       "after": 0,
       "shortfall": 2500,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 19110
      },
      "lowest": {
       "before": {
@@ -25776,7 +25822,8 @@
       "before": 66750,
       "after": 66750,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -25889,7 +25936,8 @@
       "before": 66750,
       "after": 66750,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -26184,7 +26232,8 @@
       "before": 66750,
       "after": 66750,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -26297,7 +26346,8 @@
       "before": 66750,
       "after": 66750,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -26592,7 +26642,8 @@
       "before": 66750,
       "after": 36750,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -26705,7 +26756,8 @@
       "before": 66750,
       "after": 36750,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -27058,7 +27110,8 @@
       "before": 49158,
       "after": 49158,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -27171,7 +27224,8 @@
       "before": 49158,
       "after": 49158,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -27432,7 +27486,8 @@
       "before": 43158,
       "after": 0,
       "shortfall": 136842,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -27573,7 +27628,8 @@
       "before": 43158,
       "after": 0,
       "shortfall": 136842,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -27885,7 +27941,8 @@
       "before": 43158,
       "after": 43158,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -27998,7 +28055,8 @@
       "before": 43158,
       "after": 43158,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -28259,7 +28317,8 @@
       "before": 43158,
       "after": 34158,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -28372,7 +28431,8 @@
       "before": 43158,
       "after": 34158,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -28633,7 +28693,8 @@
       "before": 47678,
       "after": 47678,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -28746,7 +28807,8 @@
       "before": 47678,
       "after": 47678,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -28859,7 +28921,8 @@
       "before": 15596,
       "after": 15596,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 12362
      },
      "lowest": {
       "before": {
@@ -29007,7 +29070,8 @@
       "before": 47678,
       "after": 47678,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -29120,7 +29184,8 @@
       "before": 47678,
       "after": 47678,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -29233,7 +29298,8 @@
       "before": 15596,
       "after": 15596,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 12362
      },
      "lowest": {
       "before": {
@@ -35529,7 +35595,8 @@
       "before": 14600,
       "after": 14600,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 19110
      },
      "lowest": {
       "before": {
@@ -35615,7 +35682,8 @@
       "before": 14600,
       "after": 14600,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 19110
      },
      "lowest": {
       "before": {
@@ -35856,7 +35924,8 @@
       "before": 14600,
       "after": 14600,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 19110
      },
      "lowest": {
       "before": {
@@ -35942,7 +36011,8 @@
       "before": 14600,
       "after": 14600,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 19110
      },
      "lowest": {
       "before": {
@@ -36321,7 +36391,8 @@
       "before": 14600,
       "after": 14600,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 19110
      },
      "lowest": {
       "before": {
@@ -36617,7 +36688,8 @@
       "before": 110366,
       "after": 110366,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -36703,7 +36775,8 @@
       "before": 110366,
       "after": 110366,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -36944,7 +37017,8 @@
       "before": 110366,
       "after": 110366,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -37030,7 +37104,8 @@
       "before": 110366,
       "after": 110366,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -37271,7 +37346,8 @@
       "before": 110366,
       "after": 80366,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -37357,7 +37433,8 @@
       "before": 110366,
       "after": 80366,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -37655,7 +37732,8 @@
       "before": 66366,
       "after": 66366,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -37741,7 +37819,8 @@
       "before": 66366,
       "after": 66366,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -37948,7 +38027,8 @@
       "before": 51366,
       "after": 0,
       "shortfall": 128634,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -38075,7 +38155,8 @@
       "before": 51366,
       "after": 0,
       "shortfall": 128634,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -38346,7 +38427,8 @@
       "before": 51366,
       "after": 51366,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -38432,7 +38514,8 @@
       "before": 51366,
       "after": 51366,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -38639,7 +38722,8 @@
       "before": 51366,
       "after": 51366,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -38725,7 +38809,8 @@
       "before": 51366,
       "after": 51366,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -38932,7 +39017,8 @@
       "before": 91866,
       "after": 91866,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -39018,7 +39104,8 @@
       "before": 91866,
       "after": 91866,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -39104,7 +39191,8 @@
       "before": 18054,
       "after": 18054,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 12362
      },
      "lowest": {
       "before": {
@@ -39225,7 +39313,8 @@
       "before": 91866,
       "after": 91866,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -39311,7 +39400,8 @@
       "before": 91866,
       "after": 91866,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 65868
      },
      "lowest": {
       "before": {
@@ -39397,7 +39487,8 @@
       "before": 18054,
       "after": 18054,
       "shortfall": 0,
-      "borrowed": 0
+      "borrowed": 0,
+      "usualAhead": 12362
      },
      "lowest": {
       "before": {

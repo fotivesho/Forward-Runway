@@ -8,13 +8,20 @@ public enum AffordText {
     /// under your minimum at your usual pace, reads as needing a change, not as a clean fit.
     public static func shownVerdict(_ check: AffordCheck) -> AffordVerdict {
         if check.verdict != .yes || check.headline == "Yes, it's already planned." { return check.verdict }
-        return (check.lowestUsual ?? check.lowest).after.cents < check.floorCents ? .yesWithPlan : .yes
+        return (check.lowestUsual ?? check.lowest).after.cents < check.floorCents || leavesTooLittle(check) ? .yesWithPlan : .yes
+    }
+
+    /// In cash, a yes that leaves less than half of what you usually spend on everyday things before the pay
+    /// period ends: it only holds if you spend a lot less (afford-text.ts leavesTooLittle).
+    public static func leavesTooLittle(_ check: AffordCheck) -> Bool {
+        guard check.verdict == .yes, check.headline != "Yes, it's already planned.", let usual = check.room.usualAhead else { return false }
+        return check.room.after * 2 < usual
     }
 
     /// Fits with room to spare: yes, and even at your usual pace the balance stays at or above your minimum
     /// (afford-text.ts fitsOutright). The bar for suggesting another way to pay (a card) as the easy answer.
     public static func fitsOutright(_ check: AffordCheck) -> Bool {
-        check.verdict == .yes && (check.lowestUsual ?? check.lowest).after.cents >= check.floorCents
+        shownVerdict(check) == .yes && (check.lowestUsual ?? check.lowest).after.cents >= check.floorCents
     }
 
     /// What a purchase today does to today's limit, in whole dollars (afford-text.ts todayLine).
@@ -113,6 +120,9 @@ public enum AffordText {
             // It fits your limits, but at your usual pace the balance dips under your minimum.
             if after < floor {
                 return Said(title: "Only on your limits", why: "Only if you keep to your daily limits. At your usual pace your balance dips to \(dollars(after)) on \(afterDate.short), \(dollars(floor - after)) under your \(dollars(floor)) minimum.")
+            }
+            if leavesTooLittle(check) {
+                return Said(title: "With a change", why: "Fits if you spend less until \(r.end.short): it leaves \(dollars(r.after)) for everyday things, and you usually spend about \(dollars(r.usualAhead ?? 0)).")
             }
             if let card {
                 return Said(title: "Fits", why: "\(first(card.name)) bill \(card.due.short) becomes \(dollars(card.withCents)), payable in full.")

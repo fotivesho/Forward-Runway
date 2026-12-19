@@ -45,14 +45,22 @@ export function doableTitle(a: AffordCheck["action"]): string {
 /** Fits with room to spare: yes, and even at your usual pace the balance stays at or above your minimum.
  * The bar for suggesting another way to pay (a card) as the easy answer. */
 export function fitsOutright(check: AffordCheck): boolean {
-  return check.verdict === "yes" && (check.lowestUsual ?? check.lowest).after.cents >= check.floorCents;
+  return shownVerdict(check) === "yes" && (check.lowestUsual ?? check.lowest).after.cents >= check.floorCents;
+}
+
+/** In cash, a yes that leaves less than half of what you usually spend on everyday things before the pay
+ * period ends: it only holds if you spend a lot less. (Budgets sit a little under your usual pace by design.) */
+export function leavesTooLittle(check: AffordCheck): boolean {
+  const r = check.room;
+  return check.verdict === "yes" && check.headline !== "Yes, it's already planned." && r.usualAhead != null && r.after * 2 < r.usualAhead;
 }
 
 /** The verdict as shown (its colour and word): a yes that only holds if you keep to your daily limits,
- * dipping under your minimum at your usual pace, reads as needing a change, not as a clean fit. */
+ * dipping under your minimum at your usual pace, or that leaves less than you usually spend before payday,
+ * reads as needing a change, not as a clean fit. */
 export function shownVerdict(check: AffordCheck): AffordCheck["verdict"] {
   if (check.verdict !== "yes" || check.headline === "Yes, it's already planned.") return check.verdict;
-  return (check.lowestUsual ?? check.lowest).after.cents < check.floorCents ? "yes_with_plan" : "yes";
+  return (check.lowestUsual ?? check.lowest).after.cents < check.floorCents || leavesTooLittle(check) ? "yes_with_plan" : "yes";
 }
 
 /** What a purchase today does to today's limit, in whole dollars: "Leaves $32 of today's $57 limit." or, over it,
@@ -84,6 +92,9 @@ export function explain(check: AffordCheck, reservedCents = 0, fixLabel?: string
     // It fits your limits, but at your usual pace the balance dips under your minimum: say so in the title.
     if (after < floor) {
       return { title: "Only on your limits", why: `Only if you keep to your daily limits. At your usual pace your balance dips to ${dollars(after)} on ${formatShort(afterDate)}, ${dollars(floor - after)} under your ${dollars(floor)} minimum.` };
+    }
+    if (leavesTooLittle(check)) {
+      return { title: "With a change", why: `Fits if you spend less until ${formatShort(r.end)}: it leaves ${dollars(r.after)} for everyday things, and you usually spend about ${dollars(r.usualAhead!)}.` };
     }
     if (card) {
       return { title: "Fits", why: `${card.name.split(" ")[0]} bill ${formatShort(card.due)} becomes ${dollars(card.withCents)}, payable in full.` };
