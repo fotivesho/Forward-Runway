@@ -445,9 +445,27 @@ struct Monogram: View {
     let name: String
     let key: String
     var size: CGFloat = 38
+    /// Each group's symbol, so the list reads at a glance (letters only for an item of your own), as on the website.
+    private var symbol: String? {
+        switch name {
+        case "Money in": "banknote.fill"
+        case "Home": "house.fill"
+        case "Bills": "bolt.fill"
+        case "Subscriptions": "play.tv.fill"
+        case "Savings & debt": "building.columns.fill"
+        case "Moves", "Moves between accounts": "arrow.left.arrow.right"
+        default: nil
+        }
+    }
+
     var body: some View {
-        Text(monogramLetters(name))
-            .font(.system(size: size * 0.37, weight: .heavy))
+        Group {
+            if let symbol {
+                Image(systemName: symbol).font(.system(size: size * 0.42, weight: .semibold))
+            } else {
+                Text(monogramLetters(name)).font(.system(size: size * 0.37, weight: .heavy))
+            }
+        }
             .foregroundStyle(AutoColor.isLight(key) ? Color(light: 0x5A2F14, dark: 0x5A2F14) : .white)
             .frame(width: size, height: size)
             .background(AutoColor.of(key), in: .rect(cornerRadius: size * 0.29, style: .continuous))
