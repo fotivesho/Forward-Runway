@@ -127,7 +127,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
             {allowance.shortfallDate && (
               <ShortfallFix snapshot={snapshot} m={m} cents={allowance.shortfallCents} date={allowance.shortfallDate} why={`${allowance.explanation[0] ?? ""} ${allowance.explanation[1] ?? ""}`.trim()} base={base} />
             )}
-            {guardNote && (m.lean || allowance.shortfallDate) && <PlainWords text={guardNote} className="mt-3" />}
+            {guardNote && !note && (m.lean || allowance.shortfallDate) && <PlainWords text={guardNote} className="mt-3" />}
             {note && (
               <div className="mt-4 border-t border-line/70 pt-4">
                 <span className="mb-1 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-brand"><Sparkles size={12} aria-hidden /> Smart help</span>
@@ -143,16 +143,9 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
         </section>
 
         <LimitLogger cents={Math.max(0, st.cents + plan.todayCap.spentCents)} lean={!!m.lean} demo={demo} />
-        <CardGuards snapshot={snapshot} today={today} base={base} note={guardNote && !m.lean && !allowance.shortfallDate ? guardNote : null} />
-        {dayOfWeek(today) === 0 && <WeekRecap snapshot={snapshot} today={today} m={m} win={recapWin} smart={weekNote} />}
+        {/* Ranked by usefulness, like a daily brief: what's coming, your days, what we noticed, then the rest. */}
         <StaleBanks snapshot={snapshot} base={base} />
-        <NoticedLine items={recapWin ? lead.filter((n) => n.id !== recapWin.id) : lead} base={base} />
-        <MorningPrompt demo={demo} />
-        {m.found.length > 0 && <FoundRepeats items={m.found} />}
-        {m.checkins.length > 0 && <PlanCheckins items={m.checkins} />}
-        <DailyCaps m={m} today={today} past={run.results.slice(-7)} best={run.best} onPickDay={setStreakDay} />
-        {streakDay && <StreakSheet snapshot={snapshot} today={today} start={streakDay} run={run.run} onClose={() => setStreakDay(null)} />}
-
+        {dayOfWeek(today) === 0 && <WeekRecap snapshot={snapshot} today={today} m={m} win={recapWin} smart={weekNote} />}
         {/* Coming up: plans first (tap one for its answer), then bills and paydays. */}
         <Card
           id="plans"
@@ -172,7 +165,13 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
           )}
           <ComingUpList m={m} today={today} plans={costly} accounts={accounts} />
         </Card>
-        <CardGuards snapshot={snapshot} today={today} base={base} place="bottom" note={guardNote && !m.lean && !allowance.shortfallDate ? guardNote : null} />
+        <DailyCaps m={m} today={today} past={run.results.slice(-7)} best={run.best} onPickDay={setStreakDay} />
+        {streakDay && <StreakSheet snapshot={snapshot} today={today} start={streakDay} run={run.run} onClose={() => setStreakDay(null)} />}
+        <NoticedLine items={recapWin ? lead.filter((n) => n.id !== recapWin.id) : lead} base={base} />
+        {m.checkins.length > 0 && <PlanCheckins items={m.checkins} />}
+        {m.found.length > 0 && <FoundRepeats items={m.found} />}
+        <MorningPrompt demo={demo} />
+        <CardGuards snapshot={snapshot} today={today} base={base} place="any" note={guardNote && !m.lean && !allowance.shortfallDate ? guardNote : null} />
       </div>
     </div>
     </PlanProvider>

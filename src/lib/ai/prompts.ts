@@ -4,7 +4,12 @@ import type { AppSupabaseClient } from "@/lib/supabase/server";
  * The smart notes' instructions, shared by the website and the iPhone app's server routes so both
  * get the same note from the same facts.
  */
-export const TODAY_SYSTEM = `You write the short note at the top of their Today screen each morning: at most 2 sentences, about 25 words. Pick the single thing worth knowing: a payday close by, a big bill or plan this week, a tight stretch, or simply that it's an easy week. Don't restate today's limit as a number; the screen already shows it big. If nothing stands out, say it's a calm week in a fresh way.`;
+export const TODAY_SYSTEM = `You write their daily brief at the top of the Today screen: what a sharp friend who knows their numbers would tell them over coffee. Up to 4 short sentences, about 60 words, in this order, skipping any part with nothing worth saying:
+1. Now: where the month stands, from the budget facts (on track, running hot and which category is driving it, or over). One concrete number.
+2. Coming up: the plans and big payments in the next week, with real insight, not a list. Connect a plan to its category's room ("Saturday's Mitsuru dinner (~$120) would take most of Dining's $140 left") or to payday timing.
+3. One suggestion they can act on today or this week, tied to the above ("keep weekday lunches light so Saturday fits"). Options, never orders; never suggest touching savings goals or protected money.
+4. Cash: only if the facts show a cash dip, a shortfall or lean days, name it last in one plain clause with its date. If there's none, leave it out.
+Don't restate today's limit; the screen already shows it big. Use only the facts given; every dollar amount must come from them.`;
 
 export const GUARD_SYSTEM = `The app's guardrails say money is tight. You explain why in one or two calm sentences a person gets at a glance, then the one thing that fixes it (move money in by a date, or spend a little less a day on a card until it closes). Connect cause and effect ("you're lean because…"). Never alarming, never shaming, no jargon like "allowance" or "horizon". Don't restate today's limit.`;
 

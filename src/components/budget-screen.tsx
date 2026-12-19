@@ -12,7 +12,6 @@ import { formatShort } from "@/lib/dates";
 import { saveTheRest, setCategoryBudget, setRuleAmount } from "@/app/app/actions";
 import type { CategoryItem, SpendingReport } from "@/lib/view/budget";
 import { Glyph, styleFor } from "@/components/icon";
-import { GROUP_COLOR } from "./autopilot";
 import type { AutoGroupKey } from "@/lib/view/autopilot";
 import { AmountBox } from "./amount-box";
 import { useEdited, useEdits, useMonthLeft, useSectionShift, type BudgetSectionId } from "./budget-edits";
@@ -218,7 +217,7 @@ export function BudgetHero({
   );
 }
 
-const HERO = { bg: "#12271a", line: "#2b4a36", cream: "#f6f1e4", soft: "#b4bcaa", mid: "#d9dccf", mint: "#7fd39a", over: "#ff8a7a" };
+const HERO = { bg: "#12271a", line: "#2b4a36", cream: "#f6f1e4", soft: "#b4bcaa", mid: "#d9dccf", mint: "#7fd39a", sage: "#4f7a5e", over: "#ff8a7a" };
 const heroStripes = (c: string) => `repeating-linear-gradient(135deg, ${c} 0 3px, #1d3a28 3px 6px)`;
 
 /**
@@ -240,7 +239,7 @@ function PayBar({ income, auto, budgets, spent, pace, groups, mode, note, save, 
   const leftIn = Math.max(0, budgets - shown);
   const incomeAt = (income / total) * 100;
   // One colour per meaning, and the key below lists them in the same order as the bar.
-  const C = { bills: GROUP_COLOR.home, spent: HERO.cream, left: "rgba(246,241,228,.28)" };
+  const C = { bills: HERO.sage, spent: HERO.mint, left: "rgba(127,211,154,.22)", free: "rgba(246,241,228,.55)" };
   void groups;
   return (
     <div className="mt-4 rounded-[24px] p-4 sm:p-5" style={{ background: HERO.bg, color: HERO.cream }}>
@@ -254,8 +253,8 @@ function PayBar({ income, auto, budgets, spent, pace, groups, mode, note, save, 
           </p>
           <p className="mt-1.5 font-display leading-none tabular">
             {/* Left to spend counts down to zero; past it, how far over (in red). */}
-            <span className="text-[52px] sm:text-[60px]" style={{ color: spent > budgets ? HERO.over : HERO.cream }}><Money cents={Math.abs(budgets - spent)} whole /></span>
-            <span className="text-[22px]" style={{ color: HERO.soft }}> {spent > budgets ? "over" : "left"} of <Money cents={budgets} whole /></span>
+            <span className="text-[44px] sm:text-[48px]" style={{ color: spent > budgets ? HERO.over : HERO.cream }}><Money cents={Math.abs(budgets - spent)} whole /></span>
+            <span className="text-[16px]" style={{ color: HERO.soft }}> {spent > budgets ? "over" : "left"} of <Money cents={budgets} whole /></span>
           </p>
         </>
       ) : balanced ? (
@@ -274,7 +273,7 @@ function PayBar({ income, auto, budgets, spent, pace, groups, mode, note, save, 
           {auto > 0 && <span style={{ width: w(auto), background: C.bills }} />}
           {spentIn > 0 && <span style={{ width: w(spentIn), background: C.spent }} />}
           {leftIn > 0 && <span style={{ width: w(leftIn), background: C.left }} />}
-          {free > 0 && !balanced && <span className="flex-1" style={{ background: heroStripes(HERO.mint) }} />}
+          {free > 0 && !balanced && <span className="flex-1" style={{ background: heroStripes(C.free) }} />}
         </div>
         {free < 0 && !balanced && <span aria-hidden className="pointer-events-none absolute inset-y-0 right-0 rounded-r-[8px]" style={{ left: `${incomeAt}%`, background: `repeating-linear-gradient(135deg, ${HERO.over} 0 3px, transparent 3px 6px)` }} />}
         {free < 0 && <span aria-hidden className="absolute -inset-y-1.5 w-[2px]" style={{ left: `calc(${incomeAt}% - 1px)`, background: HERO.cream }} />}
@@ -283,7 +282,7 @@ function PayBar({ income, auto, budgets, spent, pace, groups, mode, note, save, 
         <PayKey c={C.bills} label="Bills" cents={auto} />
         <PayKey c={C.spent} label="Spent" cents={spentIn} />
         <PayKey c={C.left} label="Left to spend" cents={leftIn} />
-        {!balanced && (free > 0 ? <PayKey c={HERO.mint} label={mode === "past" ? "Left over" : "Not planned"} cents={free} stripes /> : <PayKey c={HERO.over} label="Over income" cents={-free} stripes />)}
+        {!balanced && (free > 0 ? <PayKey c={C.free} label={mode === "past" ? "Left over" : "Not planned"} cents={free} stripes /> : <PayKey c={HERO.over} label="Over income" cents={-free} stripes />)}
       </p>
       {(note || save) && (
         <div className="mt-3 flex items-center justify-between gap-3 border-t pt-3" style={{ borderColor: HERO.line }}>

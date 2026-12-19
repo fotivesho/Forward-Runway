@@ -45,11 +45,9 @@ struct BudgetView: View {
     }
 
     private var shownStart: Day { today.startOfMonth.adding(months: offset) }
-    private var month: BudgetMonth { Budget.month(input, month: shownStart, own: own, plans: monthPlans, prefs: CloudSync.budgetPrefs()) }
     /// The month's numbers, worked out off the main thread whenever your money, budgets or plans change,
     /// so tapping around the screen doesn't redo the whole month each time.
     @State private var computed: BudgetMonth?
-    private var monthKey: BudgetMonthKey { BudgetMonthKey(input: input, start: shownStart, own: own, plans: monthPlans, prefs: CloudSync.budgetPrefs()) }
     /// Your plans, as Budget counts them (worked out off the main thread when your money or plans change).
     @State private var monthPlans: [Budget.MonthPlan] = []
     /// This month: today's number and how it's going (cash is the ceiling, the budget sets the pace).
@@ -57,18 +55,24 @@ struct BudgetView: View {
     @AppStorage("rt.tab") private var tab = "today"
 
     var body: some View {
-        let m = computed.flatMap { $0.start == shownStart ? $0 : nil } ?? month
+        // Built once per render (it maps every transaction); the month itself is worked out off the main thread.
+        let input = self.input
+        let own = self.own
+        let prefs = CloudSync.budgetPrefs()
+        let monthKey = BudgetMonthKey(input: input, start: shownStart, own: own, plans: monthPlans, prefs: prefs)
         VStack(alignment: .leading, spacing: 14) {
             MonthBar(offset: $offset, forward: $forward, start: shownStart)
-            monthBody(m)
-                .id(offset)
-                .transition(.push(from: forward ? .trailing : .leading))
+            Group {
+                if let m = computed, m.start == shownStart { monthBody(m) } else { BudgetLoading() }
+            }
+            .id(offset)
+            .transition(.push(from: forward ? .trailing : .leading))
         }
         .clipped()
         .task(id: BudgetPlansKey(input: input, plans: plansData)) { monthPlans = await BudgetPlansKey.plans(input, PlanStore.decode(plansData)) }
         .task(id: monthKey) { computed = await monthKey.month() }
         .task(id: monthKey) {
-            let input = input, book = PlanStore.decode(plansData), own = own, prefs = CloudSync.budgetPrefs()
+            let book = PlanStore.decode(plansData)
             let s = await Task.detached(priority: .userInitiated) { PlanStore.spendToday(input, PlanStore.limits(input, book), own: own, prefs: prefs) }.value
             withAnimation(.smooth) { spend = s }
         }
@@ -130,14 +134,14 @@ struct BudgetView: View {
             if offset == 0, let h = smart?.headline { SmartHelpNote(text: h) }
             if !m.bills.lines.isEmpty {
                 FoldingSection(title: "Bills", share: share(m.bills.cents, m), cents: m.bills.cents, open: $billsOpen) {
-                    TriBar(spent: m.bills.done, planned: max(0, m.bills.cents - m.bills.done), budget: m.bills.cents, tint: Theme.brand.opacity(0.55))
+                    TriBar(spent: m.bills.done, planned: max(0, m.bills.cents - m.bills.done), budget: m.bills.cents, tint: Theme.brand, solidPlanned: true)
                 } content: {
                     lines(m.bills.lines, m, .bills)
                 }
             }
             if !m.save.lines.isEmpty {
                 FoldingSection(title: "Savings & debt", share: share(m.save.cents, m), cents: m.save.cents, open: $saveOpen) {
-                    TriBar(spent: m.save.done, planned: max(0, m.save.cents - m.save.done), budget: m.save.cents, tint: Theme.brand.opacity(0.55))
+                    TriBar(spent: m.save.done, planned: max(0, m.save.cents - m.save.done), budget: m.save.cents, tint: Theme.brand, solidPlanned: true)
                 } content: {
                     lines(m.save.lines, m, .save)
                 }
@@ -259,6 +263,7 @@ private struct BudgetHero: View {
     private static let mid = Color(red: 0.851, green: 0.863, blue: 0.812)
     private static let over = Color(red: 1, green: 0.541, blue: 0.478)
     private static let line = Color(red: 0.169, green: 0.29, blue: 0.212)
+    private static let sage = Color(red: 0.31, green: 0.478, blue: 0.369)
 
     var body: some View {
         let income = month.income.cents
@@ -280,8 +285,11 @@ private struct BudgetHero: View {
         let freeNote: Text = verdict.map({ $0.status != .none }) == true && !balanced
             ? Text(" · \(Text(freeWords).foregroundStyle(free > 0 ? AutoColor.yours : Self.over))")
             : Text("")
-        let billsColor = AutoColor.of("home")
-        let leftColor = AutoColor.cream.opacity(0.28)
+        // One green family: bills deep sage, spent mint, left a mint tint; what's not planned is cream stripes.
+        let billsColor = Self.sage
+        let spentColor = AutoColor.yours
+        let leftColor = AutoColor.yours.opacity(0.22)
+        let freeColor = AutoColor.cream.opacity(0.55)
         VStack(alignment: .leading, spacing: 0) {
             // The one answer. This month: how it's going. Another month: does your pay cover it?
             if let v = verdict, v.status != .none {
@@ -291,7 +299,7 @@ private struct BudgetHero: View {
                     Text(Self.title(v.status).uppercased()).font(.caption.weight(.bold)).tracking(1)
                 }
                 .foregroundStyle(Self.color(v.status))
-                Text("\(Text(Format.dollars(abs(budgets - spent))).font(.system(size: 52, design: .serif)).foregroundStyle(spent > budgets ? Self.over : AutoColor.cream)) \(Text("\(spent > budgets ? "over" : "left") of \(Format.dollars(budgets))").font(.system(size: 22, design: .serif)).foregroundStyle(AutoColor.soft))")
+                Text("\(Text(Format.dollars(abs(budgets - spent))).font(.system(size: 44, design: .serif)).foregroundStyle(spent > budgets ? Self.over : AutoColor.cream)) \(Text("\(spent > budgets ? "over" : "left") of \(Format.dollars(budgets))").font(.system(size: 16, design: .serif)).foregroundStyle(AutoColor.soft))")
                     .monospacedDigit()
                     .contentTransition(.numericText())
                     .padding(.top, 6)
@@ -317,9 +325,9 @@ private struct BudgetHero: View {
                 ZStack(alignment: .leading) {
                     HStack(spacing: 2) {
                         if auto > 0 { Rectangle().fill(billsColor).frame(width: max(0, W * Double(auto) / total - 2)) }
-                        if spentIn > 0 { Rectangle().fill(AutoColor.cream).frame(width: max(0, W * Double(spentIn) / total - 2)) }
+                        if spentIn > 0 { Rectangle().fill(spentColor).frame(width: max(0, W * Double(spentIn) / total - 2)) }
                         if leftIn > 0 { Rectangle().fill(leftColor).frame(width: max(0, W * Double(leftIn) / total - 2)) }
-                        if free > 0 && !balanced { Hatch(color: AutoColor.yours) }
+                        if free > 0 && !balanced { Hatch(color: freeColor) }
                     }
                     .frame(width: W, alignment: .leading)
                     .clipShape(.rect(cornerRadius: 8, style: .continuous))
@@ -339,12 +347,12 @@ private struct BudgetHero: View {
             Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 6) {
                 GridRow {
                     key(billsColor, "Bills", auto)
-                    key(AutoColor.cream, "Spent", spentIn)
+                    key(spentColor, "Spent", spentIn)
                 }
                 GridRow {
                     key(leftColor, "Left to spend", leftIn)
                     if !balanced {
-                        if free > 0 { key(AutoColor.yours, month.mode == .past ? "Left over" : "Not planned", free, stripes: true) }
+                        if free > 0 { key(freeColor, month.mode == .past ? "Left over" : "Not planned", free, stripes: true) }
                         else { key(Self.over, "Over income", -free, stripes: true) }
                     }
                 }
@@ -513,6 +521,8 @@ struct TriBar: View {
     let tint: Color
     var pace: Double? = nil
     var height: CGFloat = 5
+    /// Draw the planned part as a soft solid rather than stripes (bills still to come).
+    var solidPlanned = false
 
     var body: some View {
         GeometryReader { geo in
@@ -522,7 +532,12 @@ struct TriBar: View {
                 Capsule().fill(Theme.hairline.opacity(0.7))
                 HStack(spacing: 2) {
                     if spent > 0 { Capsule().fill(tint).frame(width: max(4, w * CGFloat(spent) / scale)) }
-                    if planned > 0 { StripedCapsule(tint: tint).frame(width: max(4, w * CGFloat(planned) / scale)) }
+                    if planned > 0 {
+                        Group {
+                            if solidPlanned { Capsule().fill(tint.opacity(0.3)) } else { StripedCapsule(tint: tint) }
+                        }
+                        .frame(width: max(4, w * CGFloat(planned) / scale))
+                    }
                 }
                 // Where an even pace would have you today; only while the bar is to budget scale (not once over).
                 if let pace, pace > 0, pace < 1, spent + planned <= budget {
@@ -1108,11 +1123,9 @@ private struct BudgetDrill: View {
                             statements: statements, goals: goals, overrides: overrides, transfers: transfers, settings: settingsRows.first, plans: PlanStore.decode(plansData).events)
     }
 
-    private var month: BudgetMonth {
-        let own = Dictionary(budgets.map { ($0.name, $0.monthlyCents) }, uniquingKeysWith: { _, last in last })
-        return Budget.month(input, month: today.startOfMonth.adding(months: offset), own: own, plans: monthPlans, prefs: CloudSync.budgetPrefs())
-    }
     @State private var monthPlans: [Budget.MonthPlan] = []
+    /// The month and everything landing in it, worked out off the main thread so this page opens at once.
+    @State private var shown: (month: BudgetMonth, ins: [Budget.FlowItem], outs: [Budget.FlowItem])?
 
     @State private var openedRule: RuleRecord?
     @State private var adding = false
@@ -1126,8 +1139,7 @@ private struct BudgetDrill: View {
     }
 
     /// Everything landing this month in this part (the same items Budget.month adds up).
-    private func items(_ month: BudgetMonth) -> [Budget.FlowItem] {
-        let flow = Budget.flowItems(input, start: month.start, end: month.end, plans: monthPlans)
+    private func items(_ flow: (ins: [Budget.FlowItem], outs: [Budget.FlowItem])) -> [Budget.FlowItem] {
         // Plans for bills or savings sit with them, as Budget.month counts them.
         func plan(_ i: Budget.FlowItem, _ set: Set<String>) -> Bool { i.kind == .plan && i.key.hasPrefix("p-") && (i.category.map { set.contains($0) } ?? false) }
         switch part {
@@ -1140,18 +1152,36 @@ private struct BudgetDrill: View {
     private func monthName(_ month: BudgetMonth) -> String { month.start.date().formatted(.dateTime.month(.wide)) }
 
     var body: some View {
-        let month = self.month
-        let section = self.section(month)
-        content(month, section)
-            .task(id: BudgetPlansKey(input: input, plans: plansData)) { monthPlans = await BudgetPlansKey.plans(input, PlanStore.decode(plansData)) }
+        let input = self.input
+        let start = today.startOfMonth.adding(months: offset)
+        let own = Dictionary(budgets.map { ($0.name, $0.monthlyCents) }, uniquingKeysWith: { _, last in last })
+        let key = BudgetMonthKey(input: input, start: start, own: own, plans: monthPlans, prefs: CloudSync.budgetPrefs())
+        Group {
+            if let shown {  // the last month stays up (label and numbers together) while the next is worked out
+                content(shown.month, section(shown.month), items((shown.ins, shown.outs)), input)
+            } else {
+                ProgressView().tint(Theme.brand).frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(Theme.background.ignoresSafeArea())
+                    .navigationTitle(part.title)
+            }
+        }
+        .task(id: BudgetPlansKey(input: input, plans: plansData)) { monthPlans = await BudgetPlansKey.plans(input, PlanStore.decode(plansData)) }
+        .task(id: key) {
+            let r = await Task.detached(priority: .userInitiated) { () -> (BudgetMonth, [Budget.FlowItem], [Budget.FlowItem]) in
+                let m = Budget.month(key.input, month: key.start, own: key.own, plans: key.plans, prefs: key.prefs)
+                let flow = Budget.flowItems(key.input, start: m.start, end: m.end, plans: key.plans)
+                return (m, flow.ins, flow.outs)
+            }.value
+            if !Task.isCancelled { shown = (r.0, r.1, r.2) }
+        }
     }
 
-    @ViewBuilder private func content(_ month: BudgetMonth, _ section: BudgetMonth.Part) -> some View {
+    @ViewBuilder private func content(_ month: BudgetMonth, _ section: BudgetMonth.Part, _ items: [Budget.FlowItem], _ input: EngineInput) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
                 MonthBar(offset: $offset, forward: $forward, start: month.start, align: .leading)
                 VStack(alignment: .leading, spacing: 24) {
-                    DrillStage(part: part, month: month, section: section, dots: items(month).map { MonthDot(date: $0.date, cents: $0.cents, label: stripPlanned($0.label), done: $0.when == .done) },
+                    DrillStage(part: part, month: month, section: section, dots: items.map { MonthDot(date: $0.date, cents: $0.cents, label: stripPlanned($0.label), done: $0.when == .done) },
                                today: today, monthName: monthName(month))
                     if part == .save { SaveTrend(input: input, month: month.start) }
                     list(month, section)
@@ -1553,6 +1583,22 @@ private struct SaveTrend: View {
 }
 
 /// When your money or plans change, Budget's plans are worked out again (off the main thread: it runs the advisor).
+/// The moment while the month is worked out: the hero's shape, quietly.
+private struct BudgetLoading: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            RoundedRectangle(cornerRadius: 24, style: .continuous)
+                .fill(AutoColor.ink)
+                .frame(height: 220)
+                .overlay { ProgressView().tint(AutoColor.soft) }
+            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                .fill(Theme.hairline.opacity(0.4))
+                .frame(height: 140)
+        }
+        .accessibilityLabel("Loading this month")
+    }
+}
+
 nonisolated struct BudgetMonthKey: Equatable, Sendable {
     let input: EngineInput
     let start: Day

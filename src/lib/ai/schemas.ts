@@ -72,7 +72,7 @@ export const smartInsights = z.object({
 });
 
 export const todayNote = z.object({
-  note: z.string().describe("One or two short sentences for this morning: the thing worth knowing today or this week, said like a friend. Only amounts from the facts."),
+  note: z.string().describe("The daily brief: up to 4 short sentences in order (where the month stands, what's coming with insight, one suggestion, then any cash issue last). Only amounts from the facts."),
 });
 
 export const budgetNotes = z.object({

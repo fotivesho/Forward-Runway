@@ -23,7 +23,7 @@ const needsLook = (g: { gapCents: number; maxCents: number }) => g.gapCents < 0 
  * Card bills on Today: one line each (tap to open). Up top, opened, only when one needs a look;
  * otherwise lower down. place says which spot this one is.
  */
-export function CardGuards({ snapshot, today, note = null, place = "top" }: { snapshot: Snapshot; today: ISODate; base?: string; /** Smart help's "why", when a card is tight or over. */ note?: string | null; place?: "top" | "bottom" }) {
+export function CardGuards({ snapshot, today, note = null, place = "top" }: { snapshot: Snapshot; today: ISODate; base?: string; /** Smart help's "why", when a card is tight or over. */ note?: string | null; place?: "top" | "bottom" | "any" }) {
   const [open, setOpen] = useState<string | null>(null);
   const [shown, setShown] = useState<Set<string> | null>(null);
   const guards = useMemo(
@@ -36,7 +36,7 @@ export function CardGuards({ snapshot, today, note = null, place = "top" }: { sn
     [snapshot, today],
   );
   const anyLook = guards.some((x) => needsLook(x.g));
-  if (guards.length === 0 || (place === "top") !== anyLook) return null;
+  if (guards.length === 0 || (place !== "any" && (place === "top") !== anyLook)) return null;
   const isShown = (id: string) => (shown ?? new Set(guards.filter((x) => needsLook(x.g)).map((x) => x.card.id))).has(id);
   const toggle = (id: string) => {
     const s = new Set(shown ?? guards.filter((x) => needsLook(x.g)).map((x) => x.card.id));

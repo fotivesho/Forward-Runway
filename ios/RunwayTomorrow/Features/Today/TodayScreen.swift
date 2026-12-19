@@ -91,6 +91,8 @@ struct TodayScreen: View {
     }
 
     var body: some View {
+        // Built once per render (it maps every transaction), not once per use.
+        let input = engineInput
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
@@ -100,11 +102,13 @@ struct TodayScreen: View {
                     }
                     if let plan {
                         hero(plan)
-                        if let lean, lean.cause != nil, plan.allowance.shortfallDate == nil {
-                            LeanWhyCard(lean: lean, today: today)
+                        // Ranked by usefulness, like a daily brief: what's coming, your days, what we noticed,
+                        // then card bills and the cash details.
+                        if today.weekday == 0, let week {
+                            WeekRecapCard(week: week, today: today, win: recapWin)
                         }
-                        if guards.contains(where: { CardGuardCard.needsLook($0.guard) }) { CardGuardCard(items: guards) }
-                        PeriodCard(plan: plan, today: today)
+                        UpcomingPlansCard(plans: plans.filter { $0.event.date >= today && $0.event.date <= today.adding(days: 30) && !$0.isFree },
+                                          today: today, open: { openPlan = $0 }, add: { addingPlan = true })
                         DayCapsStrip(days: capDays.isEmpty ? plan.days.map { DayLimits.CapDay(cap: $0, estimate: false) } : capDays, today: today,
                                      selected: Binding(get: { pickedDay ?? today }, set: { pickedDay = $0 }))
                         if let run { StreakRow(past: Array(run.results.suffix(7)), best: run.best) { streakDay = StreakSheet.Start(day: $0) } }
@@ -116,13 +120,12 @@ struct TodayScreen: View {
                                 removingMove = transfers.first { $0.id == it.sourceId }
                             }
                         }
-                        UpcomingPlansCard(plans: plans.filter { $0.event.date >= today && $0.event.date <= today.adding(days: 30) && !$0.isFree },
-                                          today: today, open: { openPlan = $0 }, add: { addingPlan = true })
-                        if !guards.isEmpty, !guards.contains(where: { CardGuardCard.needsLook($0.guard) }) { CardGuardCard(items: guards) }
-                        if today.weekday == 0, let week {
-                            WeekRecapCard(week: week, today: today, win: recapWin)
-                        }
+                        PeriodCard(plan: plan, today: today)
                         NoticedLine(items: noticed.prefix(4).filter { $0.id != recapWin?.id }) { showingNoticed = true }
+                        if !guards.isEmpty { CardGuardCard(items: guards) }
+                        if let lean, lean.cause != nil, plan.allowance.shortfallDate == nil {
+                            LeanWhyCard(lean: lean, today: today)
+                        }
                         if !plan.notes.isEmpty { notes(plan) }
                     }
                 }
@@ -141,13 +144,13 @@ struct TodayScreen: View {
                 PlanSheet(viewId: v.id)
             }
             .sheet(item: $streakDay) { s in
-                StreakSheet(input: engineInput, logs: logs, run: run?.run ?? 0, date: s.day)
+                StreakSheet(input: input, logs: logs, run: run?.run ?? 0, date: s.day)
             }
             .sheet(isPresented: $addingPlan) {
                 AddPlanSheet()
             }
             .sheet(item: $fixing) { f in
-                ShortfallSheet(input: engineInput, cents: f.cents, date: f.date, why: f.why)
+                ShortfallSheet(input: input, cents: f.cents, date: f.date, why: f.why)
             }
             .confirmationDialog(
                 removingMove.map { "Planned move of \(Format.dollars($0.amountCents))" } ?? "",
@@ -162,13 +165,12 @@ struct TodayScreen: View {
                 Text("It comes out of your forecast. If you already moved it in your bank, keep it.")
             }
         }
-        .task(id: LimitsKey(input: engineInput, plans: plansData)) { recompute() }
+        .task(id: LimitsKey(input: input, plans: plansData)) { await recompute(input) }
         .task(id: today) {
             let n = await CloudSync.shared.smartNotes(write: ["today", "guard"])
             withAnimation(.smooth) { smart = n }
         }
-        .task(id: StreakKey(input: engineInput, logs: logsData)) {
-            let input = engineInput
+        .task(id: StreakKey(input: input, logs: logsData)) {
             let saved = logs
             let sunday = today.weekday == 0
             let (r, w) = await Task.detached(priority: .userInitiated) {
@@ -177,9 +179,8 @@ struct TodayScreen: View {
             run = r
             week = w
         }
-        .task(id: NoticedKey(input: engineInput, memory: noticedData)) {
+        .task(id: NoticedKey(input: input, memory: noticedData)) {
             // Reading months of history takes a moment: done off the main thread.
-            let input = engineInput
             let memory = NoticedStore.decode(noticedData)
             let found = await Task.detached(priority: .userInitiated) {
                 Noticed.of(input, today: input.today, snoozed: memory.snoozed, ratings: memory.ratings)
@@ -191,23 +192,31 @@ struct TodayScreen: View {
         }
     }
 
-    private func recompute() {
-        let input = engineInput
+    private func recompute(_ input: EngineInput) async {
         // Same as the web: a 90-day forecast without everyday spending (the caps are what fund it), no
         // calendars connected yet (a small buffer is held back for plans we can't see), each day shaped by
         // your habits, and lean days (needs only) when nothing is free.
-        let limits = PlanStore.limits(input, PlanStore.decode(plansData))
+        // All of it is worked out off the main thread, so the screen opens and scrolls without waiting.
+        let book = PlanStore.decode(plansData)
+        let own = Dictionary(budgets.map { ($0.name, $0.monthlyCents) }, uniquingKeysWith: { _, last in last })
+        let prefs = CloudSync.budgetPrefs()
+        let (limits, days, spendNow, cards) = await Task.detached(priority: .userInitiated) {
+            let limits = PlanStore.limits(input, book)
+            let cards = input.accounts.filter { $0.kind == .creditCard && $0.archived != true }.compactMap { a in
+                CardGuard.of(CardBill.all(input, accountId: a.id), today: input.today)
+                    .flatMap { $0.billCents > 0 ? CardGuardCard.Item(id: a.id, name: a.name, guard: $0) : nil }
+            }.prefix(2).map { $0 }
+            return (limits, limits.capDays(), PlanStore.spendToday(input, limits, own: own, prefs: prefs), cards)
+        }.value
+        if Task.isCancelled { return }
         withAnimation(.smooth) {
             self.forecast = limits.forecast90
             plan = limits.plan
             plans = limits.events.filter { $0.duplicate == nil }
-            capDays = limits.capDays()
+            capDays = days
             lean = limits.lean
-            spend = PlanStore.spendToday(input, limits, own: Dictionary(budgets.map { ($0.name, $0.monthlyCents) }, uniquingKeysWith: { _, last in last }), prefs: CloudSync.budgetPrefs())
-            guards = input.accounts.filter { $0.kind == .creditCard && $0.archived != true }.compactMap { a in
-                CardGuard.of(CardBill.all(input, accountId: a.id), today: input.today)
-                    .flatMap { $0.billCents > 0 ? CardGuardCard.Item(id: a.id, name: a.name, guard: $0) : nil }
-            }.prefix(2).map { $0 }
+            spend = spendNow
+            guards = cards
         }
         if let plan { logToday(plan) }
     }
@@ -257,7 +266,7 @@ struct TodayScreen: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(Theme.info.opacity(0.1), in: .rect(cornerRadius: 16, style: .continuous))
             }
-            if let g = smart?.plainWords {
+            if smart?.today == nil, let g = smart?.plainWords {
                 Label {
                     Text(g).foregroundStyle(HeroInk.cream).fixedSize(horizontal: false, vertical: true)
                 } icon: {
@@ -639,7 +648,7 @@ private struct LeanWhyCard: View {
 /// question is whether that bill stays within what you can pay when it's due. One bar per card:
 /// on it so far, still coming at your usual pace (and plans), against the most you can pay.
 struct CardGuardCard: View {
-    struct Item: Identifiable, Equatable {
+    nonisolated struct Item: Identifiable, Equatable, Sendable {
         let id: String
         let name: String
         let `guard`: CardGuard
