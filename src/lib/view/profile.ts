@@ -150,7 +150,7 @@ const E100: Record<Every100Key, string> = { home: "home", bills: "bills", subs: 
 export function traitText(t: ProfileTrait): string {
   switch (t.kind) {
     case "pay": return `Paid ${t.frequency}`;
-    case "saves": return `Saves ${t.pct}% of pay`;
+    case "saves": return `${t.pct}% of pay to savings & debt`;
     case "autopilot": return `${t.count} bills on autopilot`;
     case "card": return `${t.pct}% on ${t.account}`;
     case "weekend": return `${t.pct}% spent Fri to Sun`;

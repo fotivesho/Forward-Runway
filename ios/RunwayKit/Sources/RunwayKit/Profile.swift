@@ -15,7 +15,7 @@ public struct MoneyProfile: Codable, Sendable, Hashable {
         public var text: String {
             switch self {
             case .pay(let f): "Paid \(f)"
-            case .saves(let p): "Saves \(p)% of pay"
+            case .saves(let p): "\(p)% of pay to savings & debt"
             case .autopilot(let n): "\(n) bills on autopilot"
             case .card(let p, let a): "\(p)% on \(a)"
             case .weekend(let p): "\(p)% spent Fri to Sun"
