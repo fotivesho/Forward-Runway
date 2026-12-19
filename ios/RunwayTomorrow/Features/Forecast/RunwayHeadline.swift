@@ -1,7 +1,7 @@
 import SwiftUI
 import RunwayKit
 
-/// The hero: how many days of runway you have. While you scrub the chart it becomes that day's balance.
+/// The hero: the lowest your cash gets ahead, and how far that is from your minimum. While you scrub the chart it becomes that day's balance.
 struct RunwayHeadline: View {
     let model: ForecastViewModel
 
@@ -17,58 +17,34 @@ struct RunwayHeadline: View {
         .animation(.snappy(duration: 0.25), value: model.selectedDay)
     }
 
-    // MARK: Runway
+    // MARK: Lowest ahead (same as the website's Plan hero)
 
     @ViewBuilder
     private func runwayView(_ s: RunwaySummary) -> some View {
-        Text(eyebrow(s))
-            .font(.footnote.weight(.semibold))
-            .textCase(.uppercase)
-            .tracking(0.6)
-            .foregroundStyle(Theme.tone(model.tone))
+        if let low = model.lowestPoint {
+            let below = low.cents < model.floorCents
+            Text("Lowest ahead")
+                .font(.footnote.weight(.semibold))
+                .textCase(.uppercase)
+                .tracking(0.6)
+                .foregroundStyle(.secondary)
 
-        HStack(alignment: .firstTextBaseline, spacing: 6) {
-            Text(daysText(s))
+            Text(Format.dollars(low.cents))
                 .font(.system(size: 64, weight: .bold, design: .serif))
                 .monospacedDigit()
-                .contentTransition(.numericText(value: Double(s.daysAboveFloor ?? s.horizonDays)))
-                .foregroundStyle(Theme.display)
-            Text(s.daysAboveFloor == 1 ? "day" : "days")
-                .font(.title2.weight(.semibold))
-                .foregroundStyle(.secondary)
-        }
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(daysText(s)) days of runway")
+                .contentTransition(.numericText(value: low.dollars))
+                .foregroundStyle(below ? Theme.warn : Theme.display)
+                .minimumScaleFactor(0.6)
+                .lineLimit(1)
 
-        Text(sentence(s))
+            HStack(spacing: 4) {
+                Text(below ? "\(Format.dollars(model.floorCents - low.cents)) under your minimum" : "\(Format.dollars(low.cents - model.floorCents)) above your minimum")
+                    .fontWeight(.semibold)
+                    .foregroundStyle(below ? Theme.warn : Theme.brand)
+                Text("· \(Format.shortDate(low.day))").foregroundStyle(.secondary)
+            }
             .font(.callout)
-            .foregroundStyle(.secondary)
-            .fixedSize(horizontal: false, vertical: true)
-    }
-
-    private func eyebrow(_ s: RunwaySummary) -> String {
-        switch s.tone {
-        case .calm: return "Runway"
-        case .tight: return "Runway · getting tight"
-        case .short: return "Runway · cash runs short"
         }
-    }
-
-    private func daysText(_ s: RunwaySummary) -> String {
-        if let days = s.daysAboveFloor { return "\(days)" }
-        return "\(s.horizonDays)+"
-    }
-
-    private func sentence(_ s: RunwaySummary) -> String {
-        let cushion = Format.dollars(s.floorCents)
-        if let out = s.firstNegative {
-            return "Cash runs out \(Format.shortDate(out)) unless something changes."
-        }
-        if let under = s.firstBelowFloor {
-            return "Dips under your \(cushion) minimum on \(Format.shortDate(under))."
-        }
-        if s.floorCents <= 0 { return "Cash stays positive for the next 6 months." }
-        return "Above your \(cushion) minimum for the next 6 months."
     }
 
     // MARK: Scrubbing
