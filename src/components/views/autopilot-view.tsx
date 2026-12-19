@@ -150,8 +150,8 @@ function GroupScreen(p: AutoProps & { here: string; part: Exclude<Part, "look" |
         <div>
           <ShareBar items={share.map((l) => ({ key: l.key, label: l.label, cents: l.cents }))} color={color} />
           <p className="mt-1.5 text-[13px] text-muted">
-            {share.length > 3 ? <>Your top 3 are <b className="text-ink">{Math.round((top3 / Math.max(1, total)) * 100)}%</b> of this. </> : null}
-            {share[0]!.label} alone is {Math.round((share[0]!.cents / Math.max(1, total)) * 100)}%.
+            {share.length > 3 ? <>Your top 3 are <b className="text-ink"><Money cents={top3} whole /></b> of <Money cents={total} whole />. </> : null}
+            {share[0]!.label} alone is <Money cents={share[0]!.cents} whole />{share.length > 3 ? "" : <> of <Money cents={total} whole /></>}.
           </p>
         </div>
       )}

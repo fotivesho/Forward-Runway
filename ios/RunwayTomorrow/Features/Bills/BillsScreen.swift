@@ -814,7 +814,7 @@ struct AutoGroupScreen: View {
                         }
                         .frame(height: 26).clipShape(.rect(cornerRadius: 8, style: .continuous))
                         let top3 = share.prefix(3).reduce(0) { $0 + $1.cents }
-                        Text((share.count > 3 ? "Your top 3 are \(Int((Double(top3) / Double(max(1, total)) * 100).rounded()))% of this. " : "") + "\(share[0].label) alone is \(Int((Double(share[0].cents) / Double(max(1, total)) * 100).rounded()))%.")
+                        Text((share.count > 3 ? "Your top 3 are \(Format.dollars(top3)) of \(Format.dollars(total)). " : "") + "\(share[0].label) alone is \(Format.dollars(share[0].cents))" + (share.count > 3 ? "." : " of \(Format.dollars(total))."))
                             .font(.footnote).foregroundStyle(.secondary)
                     }
                 }

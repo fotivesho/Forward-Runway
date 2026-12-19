@@ -274,7 +274,7 @@ public struct Noticed: Codable, Sendable, Hashable, Identifiable {
                     let more = shift > 0
                     out.append(Noticed(id: "mix-\(ym)", kind: "mix", icon: more ? "Dining" : "Groceries", tone: more ? "warn" : "good",
                         title: more ? "Eating out more, cooking less" : "Cooking more, eating out less",
-                        stat: "\(r(nowMix.pct * 100))% out",
+                        stat: "\(more ? "+" : "−")\(usd(abs(shift) * monthly))/mo",
                         detail: "\(r(nowMix.pct * 100))% of your food money went to eating out in the last two months, \(more ? "up" : "down") from \(r(wasMix.pct * 100))% before. That's about \(usd(abs(shift) * monthly)) a month \(more ? "more on restaurants than your old mix" : "kept compared with your old mix").",
                         impactCents: Double(r(abs(shift) * monthly))))
                 }

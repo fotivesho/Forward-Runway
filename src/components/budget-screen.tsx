@@ -594,7 +594,6 @@ function SheetBudget({ r, monthKey, monthName, mode }: { r: EverydayRow; monthKe
   };
   return (
     <div className="rounded-[20px] bg-surface p-4 shadow-[var(--card-shadow)]">
-      <MonthLeft name={monthName} past={mode === "past"} className="-mx-4 -mt-4 mb-3 rounded-t-[20px] px-4 py-2.5" />
       <div className="flex items-center justify-between gap-3">
         <span className="text-[15px] font-semibold text-ink">Budget for {monthName}</span>
         <AmountBox boxed editKey={`cat:${r.category}`} label={r.category} month={monthName} cents={budget} tone={over > 0 ? "danger" : "ink"} onSave={(c, scope) => setCategoryBudget(r.category, monthKey, c, scope)} />
