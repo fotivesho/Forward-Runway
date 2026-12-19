@@ -68,8 +68,13 @@ struct GoalEditor: View {
                     Text("Next in: \(Format.dollars(next.cents)) on \(Format.shortDate(next.date))")
                 }
                 if let need, let by, left > 0 {
-                    Text("To reach it by \(Format.shortDate(by)): about \(Format.dollars(need)) a month"
-                         + (line.reach.map { " · at your current pace you'd have \(Format.dollars(Cents($0.rounded())))" } ?? ""))
+                    // One story, as on the website: how short at today's pace, and what makes it.
+                    if let reach = line.reach, Cents(reach.rounded()) >= goal.targetCents {
+                        Text("On track for \(Format.shortDate(by)) at your current pace.")
+                    } else {
+                        Text((line.reach.map { "At your current pace you'll be \(Format.dollars(goal.targetCents - Cents($0.rounded()))) short by \(Format.shortDate(by)). " } ?? "")
+                             + "Save about \(Format.dollars(need)) a month to make it.")
+                    }
                 }
             }
             .font(.footnote)

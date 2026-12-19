@@ -170,7 +170,9 @@ export function AccountsView({
               <div className="rounded-xl bg-surface-2/60 p-3 text-[13px] text-muted">
                 <p><Money cents={bal} whole className="font-semibold text-ink" /> saved of <Money cents={g.targetCents} whole /> · <Money cents={left} whole /> to go</p>
                 {occ && <p className="mt-1">Next in: <Money cents={occ.cents} whole className="font-semibold text-ink" /> on {formatShort(occ.date)}</p>}
-                {need != null && left > 0 && <p className="mt-1">To reach it by {formatShort(g.targetDate!)}: about <Money cents={need} whole className="font-semibold text-ink" /> a month{reach != null ? <> · at your current pace you&apos;d have <Money cents={Math.round(reach)} whole className="font-semibold text-ink" /></> : null}</p>}
+                {need != null && left > 0 && (reach != null && reach >= g.targetCents
+                  ? <p className="mt-1">On track for {formatShort(g.targetDate!)} at your current pace.</p>
+                  : <p className="mt-1">{reach != null && <>At your current pace you&apos;ll be <Money cents={g.targetCents - Math.round(reach)} whole className="font-semibold text-warn" /> short by {formatShort(g.targetDate!)}. </>}Save about <Money cents={need} whole className="font-semibold text-ink" /> a month to make it.</p>)}
               </div>
             );
           })()}
