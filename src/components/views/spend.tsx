@@ -7,6 +7,8 @@ import { QuickAction } from "@/components/form";
 import { Money } from "@/components/privacy";
 import { AddButton, RecurringTiles, type RuleTile } from "@/components/spend-modals";
 import { TransactionList } from "@/components/transaction-list";
+import { UsualProvider } from "@/components/reports-view";
+import { activityMonth } from "@/lib/view/activity";
 import { MoneyTabs } from "@/components/money-tabs";
 import { autopilot } from "@/lib/view/autopilot";
 import { AutopilotView, FlowView } from "./autopilot-view";
@@ -122,9 +124,10 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
     return { saved, smart: saved ? applyBudgetNotes(saved.smart, saved.source, plan) : null };
   })() : null;
   const fixes = ai && (section === "transactions" || part === "everyday") ? (await categorySuggestions())?.fixes ?? null : null;
+  const usual = Object.fromEntries(activityMonth(snapshot.transactions, today, snapshot.rules).usual.filter((u) => u.usualCents > 0).map((u) => [u.category, u.usualCents]));
 
   return (
-    <>
+    <UsualProvider usual={usual}>
       {!part && !inside && <PageHeader
         title="Money"
         subtitle={section === "overview"
@@ -350,7 +353,7 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
         </>)}
 
       </div>
-    </>
+    </UsualProvider>
   );
 }
 

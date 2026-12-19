@@ -1,11 +1,17 @@
 "use client";
 
 import { diffDays } from "@/lib/dates";
-import { useMemo, useState } from "react";
+import { createContext, useContext, useMemo, useState } from "react";
 import { formatShort } from "@/lib/dates";
 import { GROUPS, type CategoryItem, type SpendingReport } from "@/lib/view/budget";
 import { categoryHistory, categoryRows, periodFrac, vsAverage } from "@/lib/view/category-history";
 import { isBillLike } from "@/lib/view/insights";
+
+/** Your usual month per category (the activity-month number), so every category sheet says the same "usually". */
+const UsualCtx = createContext<Record<string, number> | null>(null);
+export function UsualProvider({ usual, children }: { usual: Record<string, number>; children: React.ReactNode }) {
+  return <UsualCtx.Provider value={usual}>{children}</UsualCtx.Provider>;
+}
 
 const TONE = { warn: "text-warn", brand: "text-brand", muted: "text-muted" } as const;
 import type { CategoryGroup } from "@/lib/data/snapshot";
@@ -210,7 +216,9 @@ export function ReportsView({
  */
 export const monthPeriodName = (m: SpendingReport[number]) => `${m.label} ${m.month.slice(0, 4)}`;
 
-export function CategoryReport({ cat, data, items, by = "month", periodName = monthPeriodName, usualCents, children }: { cat: string; data: SpendingReport; items: CategoryItem[]; by?: "month" | "period"; periodName?: (m: SpendingReport[number]) => string; /** Your usual month for it (the same number as the row that opened this), used instead of a plain average so the two agree. */ usualCents?: number; children?: React.ReactNode }) {
+export function CategoryReport({ cat, data, items, by = "month", periodName = monthPeriodName, usualCents: given, children }: { cat: string; data: SpendingReport; items: CategoryItem[]; by?: "month" | "period"; periodName?: (m: SpendingReport[number]) => string; /** Your usual month for it (the same number as the row that opened this), used instead of a plain average so the two agree. */ usualCents?: number; children?: React.ReactNode }) {
+  const shared = useContext(UsualCtx);
+  const usualCents = given ?? (by === "month" && shared?.[cat] ? shared[cat] : undefined);
   const hide = useHideAmounts();
   const [pick, setPick] = useState<string | null>(null);
   const [all, setAll] = useState(false);
