@@ -65,15 +65,20 @@ public struct ActivityMonth: Codable, Sendable, Hashable {
 
     /// activity.ts activityMonth.
     /// Everyday spending only: bills, rent, loans, subscriptions and savings (the Autopilot side) are left out.
-    public static func of(_ txns: [OneTimeTransaction], today: Day, rules: [RecurringRule] = []) -> ActivityMonth {
+    /// activity.ts everydayTxn: everyday spending, as the Activity card counts it. Other screens use this to agree with it.
+    public static func everyday(rules: [RecurringRule] = []) -> (OneTimeTransaction) -> Bool {
         let kinds: Set<RuleKind> = [.bill, .subscription, .loanPayment, .savingsTransfer]
         let autopilot = rules.filter { $0.active != false && $0.toAccountId == nil && kinds.contains($0.kind) }
         let bills: Set<String> = ["Housing", "Utilities", "Insurance", "Subscriptions", "Debt"]
-        func counts(_ t: OneTimeTransaction) -> Bool {
+        return { t in
             guard t.direction == .outflow, t.status == .posted, !Patterns.notSpendingTxn(t) else { return false }
             guard t.flexible != false, !bills.contains(t.category ?? "") else { return false }
             return !autopilot.contains { Budget.looksLike($0, t) }
         }
+    }
+
+    public static func of(_ txns: [OneTimeTransaction], today: Day, rules: [RecurringRule] = []) -> ActivityMonth {
+        let counts = everyday(rules: rules)
         let monthStart = today.startOfMonth
         let dayCount = today.dayOfMonth
         let monthDays = Day.daysInMonth(year: today.year, month: today.month)

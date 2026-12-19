@@ -64,10 +64,14 @@ function middle(xs: number[]): number {
   return n % 2 === 1 ? s[(n - 1) / 2]! : Math.round((s[n / 2 - 1]! + s[n / 2]!) / 2);
 }
 
-export function activityMonth(txns: OneTimeTransaction[], today: ISODate, rules: RecurringRule[] = []): ActivityMonth {
+/** Everyday spending, as the Activity card counts it: not bills, rent, loans, subscriptions or savings. Other screens use this to agree with it. */
+export function everydayTxn(rules: RecurringRule[] = []): (t: OneTimeTransaction) => boolean {
   const autopilot = rules.filter((r) => r.active !== false && !r.toAccountId && AUTOPILOT_KINDS.includes(r.kind));
-  const counts = (t: OneTimeTransaction) =>
-    spending(t) && t.flexible !== false && !BILL_CATEGORIES.has(t.category ?? "") && !autopilot.some((r) => looksLike(r, t));
+  return (t) => spending(t) && t.flexible !== false && !BILL_CATEGORIES.has(t.category ?? "") && !autopilot.some((r) => looksLike(r, t));
+}
+
+export function activityMonth(txns: OneTimeTransaction[], today: ISODate, rules: RecurringRule[] = []): ActivityMonth {
+  const counts = everydayTxn(rules);
   const monthStart = `${today.slice(0, 7)}-01` as ISODate;
   const dayCount = Number(today.slice(8, 10));
   const monthDays = daysInMonth(Number(today.slice(0, 4)), Number(today.slice(5, 7)));

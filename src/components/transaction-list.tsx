@@ -4,7 +4,7 @@ import { createContext, useContext, useEffect, useRef, useState, useTransition }
 import { CategoryMenu } from "./category-menu";
 import { Check, Pencil, Repeat, Search, Lightbulb, SlidersHorizontal } from "lucide-react";
 import { ActivityHero } from "./activity-hero";
-import { activityMonth } from "@/lib/view/activity";
+import { activityMonth, everydayTxn } from "@/lib/view/activity";
 import { NewCategoryButton } from "./new-category";
 import { bulkTransactions, deleteRule, deleteTransaction, excludeTransaction, markOneOff, saveMonthEstimate, saveRule, saveTxnNote, setTransactionCategory, setTransactionDate, updateTransactionQuick } from "@/app/app/actions";
 import { usePathname, useRouter } from "next/navigation";
@@ -112,13 +112,18 @@ export function TransactionList({
   const acctName = acct ? name(acct) : null;
   // Chips: spending per category for the chosen account and time (this month by default), biggest first.
   const chipFrom = r?.from ?? monthStart;
+  const everyday = everydayTxn(rules);
   const totals = new Map<string, number>();
+  const fixedTotals = new Map<string, number>();
   for (const t of txns) {
     if (t.direction !== "out" || t.status !== "posted" || t.date < chipFrom || t.date > today || (r && t.date > r.to) || (acct && t.accountId !== acct) || (wd && dayOfWeek(t.date) !== Number(wd)) || notSpendingTxn(t)) continue;
     const c = t.category ?? "Other";
-    totals.set(c, (totals.get(c) ?? 0) + t.amountCents);
+    // Everyday spending (what the card above counts) in its own chips; bills and repeating charges after, apart.
+    const fixed = !everyday(t);
+    (fixed ? fixedTotals : totals).set(c, ((fixed ? fixedTotals : totals).get(c) ?? 0) + t.amountCents);
   }
   const chips = [...totals.entries()].sort((a, b) => b[1] - a[1]);
+  const fixedChips = [...fixedTotals.entries()].filter(([c]) => !totals.has(c)).sort((a, b) => b[1] - a[1]);
   // Every category you have transactions in, most used first, for the Category menu.
   const used = new Map<string, number>();
   for (const t of txns) {
@@ -201,7 +206,13 @@ export function TransactionList({
               <Glyph name={c} size="xs" bare /> {c} <Money cents={cents} whole className="font-semibold" />
             </button>
           ))}
-          {cat && !totals.has(cat) && (
+          {fixedChips.length > 0 && <span aria-hidden className="my-1.5 w-px shrink-0 bg-line" />}
+          {fixedChips.map(([c, cents]) => (
+            <button key={c} type="button" onClick={() => setCat(cat === c ? null : c)} aria-pressed={cat === c} aria-label={`${c}, bills ${Math.round(cents / 100)} dollars`} className={chip(cat === c)}>
+              <Glyph name={c} size="xs" bare /> {c} <span className="text-faint">bill <Money cents={cents} whole /></span>
+            </button>
+          ))}
+          {cat && !totals.has(cat) && !fixedTotals.has(cat) && (
             <button type="button" onClick={() => setCat(null)} aria-pressed className={chip(true)}>
               <Glyph name={cat} size="xs" bare /> {cat} ✕
             </button>
@@ -773,6 +784,7 @@ function Stat({ label, value, sub, small, tone }: { label: string; value: React.
     </li>
   );
 }
+
 
 const chip = (active: boolean) =>
   `inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-xs transition active:scale-95 ${active ? "bg-brand font-semibold text-brand-ink" : "bg-surface-2/80 text-muted"}`;

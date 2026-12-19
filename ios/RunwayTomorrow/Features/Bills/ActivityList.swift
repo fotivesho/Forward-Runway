@@ -96,23 +96,38 @@ struct ActivityList: View {
     }
 
     /// Spending per category for the chosen account and time (this month by default), biggest first.
-    private var chips: [(String, Cents)] {
+    private var chips: [(String, Cents)] { chipGroups.everyday }
+
+    /// Everyday spending (what the card above counts) in its own chips; bills and repeating charges after, apart. As on the website.
+    private var chipGroups: (everyday: [(String, Cents)], fixed: [(String, Cents)]) {
         let from = range?.from ?? monthStart
+        let everyday = ActivityMonth.everyday(rules: ruleRows.compactMap(EngineMapping.rule))
         var totals: [String: Cents] = [:]
         var order: [String] = []
+        var fixedTotals: [String: Cents] = [:]
+        var fixedOrder: [String] = []
         for t in transactions {
             guard let d = date(t), isOut(t), t.statusRaw == TxnStatus.posted.rawValue, d >= from, d <= today,
                   range?.to.map({ d <= $0 }) ?? true, accountId.map({ t.accountId == $0 }) ?? true,
                   weekday.map({ d.weekday == $0 }) ?? true,
                   !(t.category.map { Self.notSpending.contains($0) } ?? false), t.excluded != true else { continue }
             let c = t.category ?? "Other"
-            if totals[c] == nil { order.append(c) }
-            totals[c, default: 0] += t.amountCents
+            let fixed = !(EngineMapping.transaction(t).map(everyday) ?? false)
+            if fixed {
+                if fixedTotals[c] == nil { fixedOrder.append(c) }
+                fixedTotals[c, default: 0] += t.amountCents
+            } else {
+                if totals[c] == nil { order.append(c) }
+                totals[c, default: 0] += t.amountCents
+            }
         }
         // Biggest first; ties keep their order (as the web's stable sort).
-        return order.enumerated()
-            .sorted { totals[$0.element]! != totals[$1.element]! ? totals[$0.element]! > totals[$1.element]! : $0.offset < $1.offset }
-            .map { ($0.element, totals[$0.element]!) }
+        func sorted(_ order: [String], _ totals: [String: Cents]) -> [(String, Cents)] {
+            order.enumerated()
+                .sorted { totals[$0.element]! != totals[$1.element]! ? totals[$0.element]! > totals[$1.element]! : $0.offset < $1.offset }
+                .map { ($0.element, totals[$0.element]!) }
+        }
+        return (sorted(order, totals), sorted(fixedOrder.filter { totals[$0] == nil }, fixedTotals))
     }
 
     private var shown: [TransactionRecord] {
@@ -191,7 +206,7 @@ struct ActivityList: View {
                     .transition(.opacity)
             }
             if showFilters || moreFilters { filters.transition(.opacity) }
-            if !chips.isEmpty || category != nil { categoryChips }
+            if category != nil || !(chipGroups.everyday.isEmpty && chipGroups.fixed.isEmpty) { categoryChips }
             if filtered { summary }
             let g = groups
             if g.isEmpty {
@@ -323,12 +338,19 @@ struct ActivityList: View {
         ScrollView(.horizontal) {
             HStack(spacing: 8) {
                 chip(label: "All", style: nil, cents: nil, isOn: category == nil) { category = nil }
-                ForEach(chips, id: \.0) { c, cents in
+                let groups = chipGroups
+                ForEach(groups.everyday, id: \.0) { c, cents in
                     chip(label: c, style: CategoryStyle.of(c) ?? CategoryStyle.other, cents: cents, isOn: category == c) {
                         category = category == c ? nil : c
                     }
                 }
-                if let category, !chips.contains(where: { $0.0 == category }) {
+                if !groups.fixed.isEmpty { Divider().frame(height: 22) }
+                ForEach(groups.fixed, id: \.0) { c, cents in
+                    chip(label: c, style: CategoryStyle.of(c) ?? CategoryStyle.other, cents: cents, isOn: category == c, bill: true) {
+                        category = category == c ? nil : c
+                    }
+                }
+                if let category, !groups.everyday.contains(where: { $0.0 == category }), !groups.fixed.contains(where: { $0.0 == category }) {
                     chip(label: category, style: CategoryStyle.of(category) ?? CategoryStyle.other, cents: nil, isOn: true) { self.category = nil }
                 }
             }
@@ -337,7 +359,7 @@ struct ActivityList: View {
         .scrollIndicators(.hidden)
     }
 
-    private func chip(label: String, style: GlyphStyle?, cents: Cents?, isOn: Bool, action: @escaping () -> Void) -> some View {
+    private func chip(label: String, style: GlyphStyle?, cents: Cents?, isOn: Bool, bill: Bool = false, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack(spacing: 6) {
                 if let style {
@@ -347,7 +369,11 @@ struct ActivityList: View {
                 }
                 Text(label)
                 if let cents {
-                    Text(Format.dollars(cents)).monospacedDigit().fontWeight(.bold)
+                    if bill {
+                        Text("bill \(Format.dollars(cents))").monospacedDigit().foregroundStyle(isOn ? Theme.onBrand : Color.secondary)
+                    } else {
+                        Text(Format.dollars(cents)).monospacedDigit().fontWeight(.bold)
+                    }
                 }
             }
             .font(.subheadline.weight(.medium))
