@@ -35,7 +35,7 @@ export function ProfileForm({ snapshot, detectTimezone = false }: { snapshot: Sn
     <ActionForm action={saveProfile} className="grid gap-3 sm:grid-cols-2" aria-label="Profile">
       <Field name="displayName" label="Your first name (optional)" defaultValue={snapshot.profile.displayName ?? ""} maxLength={80} autoComplete="given-name" />
       <SelectField name="timezone" label="Time zone" value={tz} onChange={(e) => setTz(e.target.value)} options={zones(tz).map((z) => ({ value: z, label: zoneLabel(z) }))} hint="Sets when your day starts and ends, so “today” in the app matches your real day." />
-      <div className="sm:col-span-2"><Submit>Save</Submit></div>
+      <div className="sm:col-span-2"><Submit>Save profile</Submit></div>
     </ActionForm>
   );
 }
