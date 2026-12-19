@@ -38,7 +38,7 @@ export function CardRoomView({ rooms }: { rooms: CardRoom[] }) {
       </p>
       <p className={`text-xs ${fits ? "text-brand" : "text-warn"}`}>
         {r.projected ? "Expected bill" : "This bill"} <Money cents={r.billCents} whole /> ·{" "}
-        {fits ? <>fits, with <Money cents={gap} whole /> cash left after paying it</> : <><Money cents={gap} whole /> more than cash allows: the rest would come from savings</>}
+        {fits ? <>fits, with room for <Money cents={gap} whole /> more</> : <><Money cents={gap} whole /> more than cash allows: the rest would come from savings</>}
       </p>
       <details className="group mt-2">
         <summary className="cursor-pointer list-none text-xs font-semibold text-brand">How it adds up <span aria-hidden className="inline-block transition group-open:rotate-180">▾</span></summary>

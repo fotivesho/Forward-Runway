@@ -347,7 +347,7 @@ export function explain(check: AffordCheck, reservedCents = 0, fixLabel?: string
     ? `Drops you to ${dollars(after)} on ${formatShort(afterDate)}, under your ${dollars(floor)} minimum.`
     : card
       ? `${card.name.split(" ")[0]} bill would be ${dollars(card.withCents - card.capCents)} more than you can pay.`
-      : `That's ${dollars(r.shortfall)} more than your spare cash for ${period} (${dollars(r.before)}).`;
+      : `That's ${dollars(Math.ceil(r.shortfall / 100) * 100)} more than your spare cash for ${period} (${dollars(r.before)}).`;
   // Both reasons when both apply, so a savings amount bigger than the dip still adds up.
   const both = below && r.shortfall > 0 && !card
     ? `It's more than your spare cash for ${period} (${dollars(r.before)})${check.verdict === "yes_with_plan" ? ". Without the change" : ", and"} your balance would dip to ${dollars(after)} on ${formatShort(afterDate)}, under your ${dollars(floor)} minimum.`

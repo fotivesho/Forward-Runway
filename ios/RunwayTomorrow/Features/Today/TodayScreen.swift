@@ -817,7 +817,7 @@ struct CardGuardCard: View {
             .foregroundStyle(.secondary)
             Group {
                 if fits {
-                    Text("\(Text("✓ \(Format.dollars(g.gapCents)) cash left after paying it").fontWeight(.semibold).foregroundStyle(.primary)) at your usual pace. You can pay it in full on \(g.due.short).")
+                    Text("\(Text("✓ Room for \(Format.dollars(g.gapCents)) more").fontWeight(.semibold).foregroundStyle(.primary)) on this bill at your usual pace, and your balance stays above your minimum. You can pay it in full on \(g.due.short).")
                 } else if let per = g.perDayCents, let closes = g.closes {
                     Text("\(Text("\(Format.dollars(-g.gapCents)) more than you can pay").fontWeight(.semibold).foregroundStyle(.primary)) on \(g.due.short). Spend about \(Text("\(Format.dollars(per)) a day less").fontWeight(.semibold).foregroundStyle(.primary)) on it until \(closes.short) and it fits.")
                 } else {

@@ -388,7 +388,7 @@ private struct CardBillRow: View {
                     }
                     bar
                     HStack {
-                        Text(fits ? "✓ Fits · \(Format.dollars(gap)) cash left after paying it" : "\(Format.dollars(gap)) more than cash covers")
+                        Text(fits ? "✓ Fits · room for \(Format.dollars(gap)) more" : "\(Format.dollars(gap)) more than cash covers")
                             .fontWeight(.semibold)
                             .foregroundStyle(tone)
                         Spacer(minLength: 8)

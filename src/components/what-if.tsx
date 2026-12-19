@@ -99,7 +99,8 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
       { label: "In a month", date: addDays(today, 30) },
     ];
     const seen = new Set<string>();
-    return list.filter((t) => (seen.has(t.date) ? false : (seen.add(t.date), true)));
+    // In date order, so "Best day" is the earliest that fits (as on the landing page and Someday).
+    return list.filter((t) => (seen.has(t.date) ? false : (seen.add(t.date), true))).sort((a, b) => (a.date < b.date ? -1 : 1));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [today, saturday, paydays.join()]);
   const timeChecks = useMemo(

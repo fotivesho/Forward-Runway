@@ -96,7 +96,7 @@ export function CardGuards({ snapshot, today, note = null, place = "top" }: { sn
               <p className={`mt-3 rounded-xl px-3 py-2 text-[13px] leading-snug ${fits ? "bg-brand/[0.07] text-muted" : "bg-danger/[0.08] text-muted"}`}>
                 {fits ? (
                   <>
-                    <b className="text-ink">✓ <Money cents={g.gapCents} whole /> cash left after paying it</b> at your usual pace. You can pay it in full on {formatShort(g.due)}.
+                    <b className="text-ink">✓ Room for <Money cents={g.gapCents} whole /> more</b> on this bill at your usual pace, and your balance stays above your minimum. You can pay it in full on {formatShort(g.due)}.
                   </>
                 ) : (
                   <>
