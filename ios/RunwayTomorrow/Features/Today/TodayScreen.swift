@@ -110,7 +110,9 @@ struct TodayScreen: View {
                         UpcomingPlansCard(plans: plans.filter { $0.event.date >= today && $0.event.date <= today.adding(days: 30) && !$0.isFree },
                                           today: today, open: { openPlan = $0 }, add: { addingPlan = true })
                         DayCapsStrip(days: capDays.isEmpty ? plan.days.map { DayLimits.CapDay(cap: $0, estimate: false) } : capDays, today: today,
-                                     selected: Binding(get: { pickedDay ?? today }, set: { pickedDay = $0 }))
+                                     selected: Binding(get: { pickedDay ?? today }, set: { pickedDay = $0 }),
+                                     payday: plan.allowance.periods.dropFirst().first(where: \.startsWithIncome)?.start,
+                                     spareCents: max(0, plan.poolCents - plan.days.reduce(0) { $0 + $1.eventCents }))
                         if let run { StreakRow(past: Array(run.results.suffix(7)), best: run.best) { streakDay = StreakSheet.Start(day: $0) } }
                         if let picked = capDays.first(where: { $0.cap.date == (pickedDay ?? today) })
                             ?? plan.days.first.map({ DayLimits.CapDay(cap: $0, estimate: false) }) {
@@ -330,7 +332,7 @@ struct TodayScreen: View {
             let planned = spend.cents > spend.perDayCents ? " · includes \(Format.dollars(spend.cents - spend.perDayCents)) planned" : ""
             // The same pool "Can I afford it?" uses: this pay period's spending money, less plans already in it.
             let free = max(0, plan.poolCents - plan.days.reduce(0) { $0 + $1.eventCents })
-            return "keeps you on budget\(planned) · \(Format.dollars(free)) free until payday"
+            return "keeps you on budget\(planned) · \(Format.dollars(free)) spare cash until payday"
         }
         var text = "\(Format.dollars(plan.poolCents)) left to \(a.current.end.short)"
         if let next = a.periods.dropFirst().first(where: \.startsWithIncome) {
@@ -449,14 +451,30 @@ private struct DayCapsStrip: View {
     let days: [DayLimits.CapDay]
     let today: Day
     @Binding var selected: Day
+    /// Next payday and the spare cash until then (the hero's number), for the line under the strip.
+    var payday: Day? = nil
+    var spareCents: Cents = 0
     @AppStorage("rt.capSpan") private var span = "7"
+
+    /// Until payday: what the limits add up to (plans on top), beside the spare cash, as on the website.
+    private var untilPayday: String? {
+        let toPay = days.filter { !$0.estimate && (payday == nil || $0.cap.date < payday!) }
+        guard toPay.count > 1 else { return nil }
+        let limits = toPay.reduce(0) { $0 + max(0, $1.cap.capCents - $1.cap.eventCents) }
+        let plans = toPay.reduce(0) { $0 + $1.cap.eventCents }
+        var text = "Until payday these add up to \(Format.dollars(limits))"
+        if plans > 0 { text += ", plus \(Format.dollars(plans)) for plans" }
+        text += "."
+        if spareCents > limits + 500 { text += " Spare cash: \(Format.dollars(spareCents)); the limits keep you on budget." }
+        return text
+    }
 
     private var shown: ArraySlice<DayLimits.CapDay> { days.prefix(Int(span) ?? 7) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                SectionTitle(text: "Day by day")
+                SectionTitle(text: "Daily limits")
                 if days.count > 7 {
                     PillSwitch(options: [PillOption(value: "7", label: "7d"), PillOption(value: "30", label: "30d"), PillOption(value: "90", label: "90d")],
                                selection: $span)
@@ -477,6 +495,12 @@ private struct DayCapsStrip: View {
             .scrollIndicators(.hidden)
             .onChange(of: span) {
                 if !shown.contains(where: { $0.cap.date == selected }) { selected = today }
+            }
+            if let untilPayday {
+                Text(untilPayday)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             if shown.contains(where: \.estimate) {
                 HStack(spacing: 12) {

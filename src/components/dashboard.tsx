@@ -107,7 +107,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
                 <><Money cents={allowance.shortfallCents} whole /> short on {formatShort(allowance.shortfallDate!)}</>
               ) : (
                 st.by === "budget" ? (
-                  <>keeps you on budget{st.cents > st.perDayCents ? <> · includes <Money cents={st.cents - st.perDayCents} whole className="text-muted" /> planned</> : null} · <Money cents={Math.max(0, plan.poolCents - plan.days.reduce((t, d) => t + d.eventCents, 0))} whole className="text-muted" /> free until payday</>
+                  <>keeps you on budget{st.cents > st.perDayCents ? <> · includes <Money cents={st.cents - st.perDayCents} whole className="text-muted" /> planned</> : null} · <Money cents={Math.max(0, plan.poolCents - plan.days.reduce((t, d) => t + d.eventCents, 0))} whole className="text-muted" /> spare cash until payday</>
                 ) : (
                   <>
                     <Money cents={plan.poolCents} whole className="text-muted" /> left to {formatShort(allowance.current.end)}
@@ -284,6 +284,11 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
   const fday = sel ? m.forecast90.days.find((d) => d.date === sel.date) : undefined;
   const planById = new Map(m.allEvents.map((v) => [v.event.id, v]));
   const cols = Math.min(7, Math.max(visible.length, 4));
+  // Until payday: what the limits add up to (plans on top), beside the spare cash the hero names, so the two never look like a mismatch.
+  const toPay = days.filter((d) => !d.estimate && (!m.nextPayday || d.date < m.nextPayday));
+  const limitsSum = toPay.reduce((t, d) => t + Math.max(0, d.capCents - d.eventCents), 0);
+  const plansSum = toPay.reduce((t, d) => t + d.eventCents, 0);
+  const spare = Math.max(0, m.plan.poolCents - m.plan.days.reduce((t, d) => t + d.eventCents, 0));
   return (
     <section className="panel p-4 sm:p-5" aria-labelledby="caps-title">
       <div className="mb-3 flex items-center justify-between gap-2">
@@ -325,6 +330,12 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
           );
         })}
       </ol>
+      {toPay.length > 1 && (
+        <p className="mt-2.5 text-[12px] text-faint">
+          Until payday these add up to <Money cents={limitsSum} whole className="font-semibold text-muted" />{plansSum > 0 && <>, plus <Money cents={plansSum} whole className="font-semibold text-muted" /> for plans</>}.
+          {spare > limitsSum + 500 && <> Spare cash: <Money cents={spare} whole className="font-semibold text-muted" />; the limits keep you on budget.</>}
+        </p>
+      )}
       {(
         <div className="mt-3 flex items-center gap-2" aria-label="Your last days">
           <span className="text-[11px] text-faint">{past.length >= 3 ? `Last ${past.length}` : "Streak"}</span>

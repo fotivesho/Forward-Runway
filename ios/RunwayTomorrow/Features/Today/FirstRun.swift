@@ -183,7 +183,7 @@ struct FirstRun: View {
                     .multilineTextAlignment(.center)
             }
             VStack(alignment: .leading, spacing: 18) {
-                point("sunrise", "Today's limit", "How much you can spend today and still pay every bill until payday.")
+                point("sunrise", "Today's limit", "How much you can spend today and stay on budget, with every bill until payday already covered.")
                 point("questionmark.circle", "Can I afford it?", "One clear answer before you buy.")
                 point("calendar", "See ahead", "Your balance weeks out, with paydays, bills and plans.")
             }
