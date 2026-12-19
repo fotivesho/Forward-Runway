@@ -10,6 +10,7 @@ import type { buildDashboard } from "@/lib/view/dashboard";
 import { LOOK, dollars, explain } from "./afford-result";
 import { fitsOutright, shownVerdict, todayLine } from "@/lib/view/afford-text";
 import { Modal } from "./modal";
+import { DayStrip } from "./day-strip";
 
 const QUICK = [50, 100, 250, 500, 1_000];
 
@@ -91,7 +92,7 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
               </button>
             ))}
             {picking || !whenChips(today, m.nextPayday).some((c) => c.date === date) ? (
-              <input type="date" aria-label="Another day" className="input min-h-8 w-auto rounded-full py-0.5 text-[13px]" min={today} value={date} onChange={(e) => e.target.value && setDate(e.target.value as ISODate)} />
+              <DayStrip today={today} value={date} onChange={setDate} />
             ) : (
               <button type="button" onClick={() => setPicking(true)} className="min-h-8 rounded-full border border-line bg-surface-2/70 px-3 font-semibold text-ink">Other day ›</button>
             )}

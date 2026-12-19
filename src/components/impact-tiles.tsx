@@ -96,6 +96,8 @@ function CardTile({ card }: { card: NonNullable<AffordCheck["card"]> }) {
   const usual = Math.max(0, Math.min(bill, card.usualCents));
   const cap = Math.max(0, Math.min(bill, card.capCents));
   const over = card.withCents - card.capCents; // can exceed the bill when cash is already short
+  // Said in whole dollars rounded up, the same as the "Move $X from savings" option beside it.
+  const overSaid = Math.ceil(over / 100) * 100;
   const name = card.name.replace(/^credit card\s*/i, "Card ").trim();
   const short = /^Card\b/.test(name) ? name : name.split(" ")[0]!;
   const segs: Seg[] = [
@@ -108,9 +110,9 @@ function CardTile({ card }: { card: NonNullable<AffordCheck["card"]> }) {
     over <= 0 ? (
       <>Bill goes to <B>{d(bill)}</B>, <B className="text-brand">all paid from cash</B>.</>
     ) : card.capCents <= 0 ? (
-      <>Bill goes to <B>{d(bill)}</B>. Cash can&apos;t cover it, so <B className="text-warn">{d(over)} comes from savings</B>.</>
+      <>Bill goes to <B>{d(bill)}</B>. Cash can&apos;t cover it, so <B className="text-warn">{d(overSaid)} comes from savings</B>.</>
     ) : (
-      <>Bill goes to <B>{d(bill)}</B>. Cash covers {d(card.capCents)}; <B className="text-warn">{d(over)} comes from savings</B>.</>
+      <>Bill goes to <B>{d(bill)}</B>. Cash covers {d(card.capCents)}; <B className="text-warn">{d(overSaid)} comes from savings</B>.</>
     );
   return (
     <Shell label={`${short} bill`} when={`due ${formatShort(card.due)}`}>

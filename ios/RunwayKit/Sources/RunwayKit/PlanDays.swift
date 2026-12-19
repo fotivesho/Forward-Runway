@@ -167,7 +167,7 @@ public struct PlanDays: Codable, Sendable, Hashable {
                 land: atLimits[d.date] ?? realOn(d.date),
                 usualLand: realOn(d.date),
                 label: ps.first { $0.plannedCents > 0 }?.title ?? bigLabel,
-                plans: ps,
+                plans: ps.filter { $0.plannedCents > 0 || $0.capCents > 0 },  // a work meeting is not a money item
                 hasIn: d.items.contains { $0.cashEffectCents > 0 },
                 hasOut: d.items.contains { $0.cashEffectCents < 0 },
                 tripLikely: l?.reasons.contains { $0.contains(" likely") } ?? false,

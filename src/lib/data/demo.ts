@@ -221,7 +221,7 @@ export function demoSnapshot(today: ISODate, nowIso: string): Snapshot {
           const k = 14 - i;
           const date = daysAgo(k);
           const spent = transactions.filter((t) => t.date === date && t.direction === "out" && t.flexible !== false && t.status === "posted").reduce((a, t) => a + t.amountCents, 0);
-          const cents = k === 9 ? Math.max(0, spent - 2_400) : Math.max(spent + 1_500, 3_000 + Math.min(3_000, Math.round(carry / 4)));
+          const cents = k === 9 ? Math.max(0, spent - 2_400) : Math.max(spent + 600 + ((k * 1_700) % 2_900), 3_000 + Math.min(3_000, Math.round(carry / 4)));
           carry = Math.max(0, carry + cents - spent);
           return { id: `00000000-0000-4000-d100-${String(k).padStart(12, "0")}`, kind: "preference" as const, matchKey: `limit_log:${date}`, value: { cents, lean: k === 4 || k === 11 }, updatedAt: hoursAgo(k * 24) };
         });

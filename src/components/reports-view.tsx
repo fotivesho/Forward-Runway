@@ -263,9 +263,10 @@ export function CategoryReport({ cat, data, items, by = "month", periodName = mo
             : <VsAvg now={nowCents} avg={avg} small frac={now.current ? Math.min(1, (diffDays(now.month, localToday()) + 1) / (diffDays(now.month, now.end) + 1)) : 1} />}
         </li>
         <li className="rounded-xl bg-surface-2/60 px-1 py-2">
-          <span className="block text-[11px] text-faint">{usualCents != null ? "Usually" : "Average"}</span>
-          <span className="block font-num text-lg leading-tight text-display"><Money cents={avg} whole /></span>
-          <span className="block text-[10px] text-faint">a {unit}</span>
+          {/* Nothing before this month: new, not "average $0". */}
+          <span className="block text-[11px] text-faint">{usualCents != null ? "Usually" : avg > 0 ? "Average" : "History"}</span>
+          <span className="block font-num text-lg leading-tight text-display">{usualCents != null || avg > 0 ? <Money cents={avg} whole /> : "New"}</span>
+          <span className="block text-[10px] text-faint">{usualCents != null || avg > 0 ? `a ${unit}` : `this ${unit}`}</span>
         </li>
         {prevBar != null && <li className="rounded-xl bg-surface-2/60 px-1 py-2">
           <span className="block text-[11px] text-faint">Last {unit}</span>

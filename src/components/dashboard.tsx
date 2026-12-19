@@ -465,7 +465,7 @@ function DayCard({
       return { id, glyph: "plan", label: v?.event.title ?? "Plan", cents: -(v?.advice?.capCents ?? 0) };
     }),
     ...(fday?.items ?? []).map((it) => ({ id: it.id, glyph: it.cashEffectCents > 0 ? "income" : (it.category ?? "spend"), label: it.label, cents: it.cashEffectCents })),
-    ...onCard.map((it) => ({ id: it.id, glyph: it.category ?? "card", label: `${it.label} · on your card`, cents: -it.postings.reduce((t, p) => t + Math.max(0, -p.deltaCents), 0) })),
+    ...onCard.map((it) => ({ id: it.id, glyph: it.category ?? "card", label: `${it.label} · on your card, set aside already`, cents: -it.postings.reduce((t, p) => t + Math.max(0, -p.deltaCents), 0) })),
   ];
   return (
     <div className="mt-4 border-t border-line/50 pt-3.5" aria-live="polite">

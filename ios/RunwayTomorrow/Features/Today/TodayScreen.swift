@@ -668,7 +668,7 @@ private struct DayCard: View {
                             // A card purchase (like the weekly groceries) moves no cash that day: shown at its price, on your card.
                             let onCard = it.cashEffectCents == 0 && it.kind == .cardPurchase
                             let cents = onCard ? -it.postings.reduce(0) { $0 + max(0, -$1.deltaCents) } : it.cashEffectCents
-                            Text(onCard ? "\(it.label) · on your card" : it.label).font(.subheadline).lineLimit(2)
+                            Text(onCard ? "\(it.label) · on your card, set aside already" : it.label).font(.subheadline).lineLimit(2)
                             Spacer(minLength: 8)
                             Text("\(cents > 0 ? "+" : cents < 0 ? "−" : "")\(Format.dollars(abs(cents)))")
                                 .font(.subheadline.weight(.semibold))

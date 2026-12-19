@@ -14,6 +14,7 @@ import { ForecastChart } from "./forecast-chart";
 import { CashPath } from "./cash-path";
 import { ChevronDown, Plus } from "lucide-react";
 import { Modal } from "./modal";
+import { DayStrip } from "./day-strip";
 import { Dropdown } from "./dropdown";
 import { exploreData } from "@/lib/view/explore";
 import { estimatePlan } from "@/lib/view/estimate";
@@ -295,7 +296,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
             ))}
             {/* Any other day behind one chip, as in the Can I afford it? pop-up. */}
             {otherDay || !times.slice(0, 3).some((t) => t.date === date) ? (
-              <input type="date" aria-label="Pick a date" className="input min-h-9 w-auto rounded-full !border-transparent bg-surface-2/80 py-1 text-[13px]" min={today} value={date} onChange={(e) => setDate(e.target.value)} />
+              <DayStrip today={today} value={date as ISODate} onChange={setDate} />
             ) : (
               <button type="button" className={chip(false)} onClick={() => setOtherDay(true)}>Other day ›</button>
             )}

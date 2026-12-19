@@ -145,7 +145,8 @@ export function planDays(
       land: atLimits.get(d.date) ?? realOn(d.date),
       usualLand: realOn(d.date),
       label: ps.find((p) => p.plannedCents > 0)?.title ?? (big && Math.abs(big.cashEffectCents) >= 2_500 ? big.label : null),
-      plans: ps,
+      // Only plans that cost something: a work meeting is not a money item.
+      plans: ps.filter((p) => p.plannedCents > 0 || p.capCents > 0),
       hasIn: d.items.some((i) => i.cashEffectCents > 0),
       hasOut: d.items.some((i) => i.cashEffectCents < 0),
       tripLikely: !!l?.reasons.some((r) => / likely/.test(r)),

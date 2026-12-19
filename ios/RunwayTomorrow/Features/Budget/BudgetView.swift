@@ -926,7 +926,9 @@ struct HistoryCard: View {
             HStack(spacing: 8) {
                 tile(Day.today().date().formatted(.dateTime.month(.wide)), Format.dollars(history.nowCents), sub: vs?.text ?? "", subTone: vs?.tone ?? .muted,
                      valueTone: (vs?.tone ?? .muted) == .warn ? Theme.warn : Theme.display)
-                tile(usualCents != nil ? "Usually" : "Average", Format.dollars(avg), sub: "a month", subTone: .muted, valueTone: Theme.display)
+                // Nothing before this month: new, not "average $0" (as on the website).
+                tile(usualCents != nil ? "Usually" : avg > 0 ? "Average" : "History", usualCents != nil || avg > 0 ? Format.dollars(avg) : "New",
+                     sub: usualCents != nil || avg > 0 ? "a month" : "this month", subTone: .muted, valueTone: Theme.display)
                 // Last month: a plain fact, so it can't disagree with what Insights noticed (as on the website).
                 if let i = history.bars.firstIndex(where: { $0.current }), i > 0 {
                     let prev = history.bars[i - 1]

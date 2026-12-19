@@ -3782,27 +3782,27 @@
   "logs": [
    {
     "date": "2026-11-11",
-    "cents": 9275,
+    "cents": 8975,
     "lean": false
    },
    {
     "date": "2026-11-12",
-    "cents": 8400,
+    "cents": 9300,
     "lean": false
    },
    {
     "date": "2026-11-13",
-    "cents": 3750,
+    "cents": 3900,
     "lean": false
    },
    {
     "date": "2026-11-14",
-    "cents": 8975,
+    "cents": 9375,
     "lean": true
    },
    {
     "date": "2026-11-15",
-    "cents": 13475,
+    "cents": 15075,
     "lean": false
    },
    {
@@ -3812,27 +3812,27 @@
    },
    {
     "date": "2026-11-17",
-    "cents": 14125,
+    "cents": 15225,
     "lean": false
    },
    {
     "date": "2026-11-18",
-    "cents": 8050,
+    "cents": 7450,
     "lean": false
    },
    {
     "date": "2026-11-19",
-    "cents": 5750,
+    "cents": 6350,
     "lean": false
    },
    {
     "date": "2026-11-20",
-    "cents": 7825,
+    "cents": 9625,
     "lean": false
    },
    {
     "date": "2026-11-21",
-    "cents": 15170,
+    "cents": 15270,
     "lean": true
    },
    {
@@ -3859,35 +3859,35 @@
    "results": [
     {
      "date": "2026-11-11",
-     "limitCents": 9275,
+     "limitCents": 8975,
      "spentCents": 7775,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-12",
-     "limitCents": 8400,
+     "limitCents": 9300,
      "spentCents": 6900,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-13",
-     "limitCents": 3750,
+     "limitCents": 3900,
      "spentCents": 2250,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-14",
-     "limitCents": 8975,
+     "limitCents": 9375,
      "spentCents": 7475,
      "under": true,
      "lean": true
     },
     {
      "date": "2026-11-15",
-     "limitCents": 13475,
+     "limitCents": 15075,
      "spentCents": 11975,
      "under": true,
      "lean": false
@@ -3901,35 +3901,35 @@
     },
     {
      "date": "2026-11-17",
-     "limitCents": 14125,
+     "limitCents": 15225,
      "spentCents": 12625,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-18",
-     "limitCents": 8050,
+     "limitCents": 7450,
      "spentCents": 6550,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-19",
-     "limitCents": 5750,
+     "limitCents": 6350,
      "spentCents": 4250,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-20",
-     "limitCents": 7825,
+     "limitCents": 9625,
      "spentCents": 6325,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-21",
-     "limitCents": 15170,
+     "limitCents": 15270,
      "spentCents": 13670,
      "under": true,
      "lean": true
@@ -3983,35 +3983,35 @@
    "results": [
     {
      "date": "2026-11-11",
-     "limitCents": 9275,
+     "limitCents": 8975,
      "spentCents": 7775,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-12",
-     "limitCents": 8400,
+     "limitCents": 9300,
      "spentCents": 6900,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-13",
-     "limitCents": 3750,
+     "limitCents": 3900,
      "spentCents": 2250,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-14",
-     "limitCents": 8975,
+     "limitCents": 9375,
      "spentCents": 7475,
      "under": true,
      "lean": true
     },
     {
      "date": "2026-11-15",
-     "limitCents": 13475,
+     "limitCents": 15075,
      "spentCents": 11975,
      "under": true,
      "lean": false
@@ -4025,35 +4025,35 @@
     },
     {
      "date": "2026-11-17",
-     "limitCents": 14125,
+     "limitCents": 15225,
      "spentCents": 12625,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-18",
-     "limitCents": 8050,
+     "limitCents": 7450,
      "spentCents": 6550,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-19",
-     "limitCents": 5750,
+     "limitCents": 6350,
      "spentCents": 4250,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-20",
-     "limitCents": 7825,
+     "limitCents": 9625,
      "spentCents": 6325,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-21",
-     "limitCents": 15170,
+     "limitCents": 15270,
      "spentCents": 13670,
      "under": true,
      "lean": true
@@ -7962,27 +7962,27 @@
   "logs": [
    {
     "date": "2026-11-11",
-    "cents": 9275,
+    "cents": 8975,
     "lean": false
    },
    {
     "date": "2026-11-12",
-    "cents": 8400,
+    "cents": 9300,
     "lean": false
    },
    {
     "date": "2026-11-13",
-    "cents": 3750,
+    "cents": 3900,
     "lean": false
    },
    {
     "date": "2026-11-14",
-    "cents": 8975,
+    "cents": 9375,
     "lean": true
    },
    {
     "date": "2026-11-15",
-    "cents": 13475,
+    "cents": 15075,
     "lean": false
    },
    {
@@ -7992,27 +7992,27 @@
    },
    {
     "date": "2026-11-17",
-    "cents": 14125,
+    "cents": 15225,
     "lean": false
    },
    {
     "date": "2026-11-18",
-    "cents": 8050,
+    "cents": 7450,
     "lean": false
    },
    {
     "date": "2026-11-19",
-    "cents": 5750,
+    "cents": 6350,
     "lean": false
    },
    {
     "date": "2026-11-20",
-    "cents": 7825,
+    "cents": 9625,
     "lean": false
    },
    {
     "date": "2026-11-21",
-    "cents": 15170,
+    "cents": 15270,
     "lean": true
    },
    {
@@ -8034,35 +8034,35 @@
    "results": [
     {
      "date": "2026-11-11",
-     "limitCents": 9275,
+     "limitCents": 8975,
      "spentCents": 7775,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-12",
-     "limitCents": 8400,
+     "limitCents": 9300,
      "spentCents": 6900,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-13",
-     "limitCents": 3750,
+     "limitCents": 3900,
      "spentCents": 2250,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-14",
-     "limitCents": 8975,
+     "limitCents": 9375,
      "spentCents": 7475,
      "under": true,
      "lean": true
     },
     {
      "date": "2026-11-15",
-     "limitCents": 13475,
+     "limitCents": 15075,
      "spentCents": 11975,
      "under": true,
      "lean": false
@@ -8076,35 +8076,35 @@
     },
     {
      "date": "2026-11-17",
-     "limitCents": 14125,
+     "limitCents": 15225,
      "spentCents": 12625,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-18",
-     "limitCents": 8050,
+     "limitCents": 7450,
      "spentCents": 6550,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-19",
-     "limitCents": 5750,
+     "limitCents": 6350,
      "spentCents": 4250,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-20",
-     "limitCents": 7825,
+     "limitCents": 9625,
      "spentCents": 6325,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-21",
-     "limitCents": 15170,
+     "limitCents": 15270,
      "spentCents": 13670,
      "under": true,
      "lean": true
@@ -8151,35 +8151,35 @@
    "results": [
     {
      "date": "2026-11-11",
-     "limitCents": 9275,
+     "limitCents": 8975,
      "spentCents": 7775,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-12",
-     "limitCents": 8400,
+     "limitCents": 9300,
      "spentCents": 6900,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-13",
-     "limitCents": 3750,
+     "limitCents": 3900,
      "spentCents": 2250,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-14",
-     "limitCents": 8975,
+     "limitCents": 9375,
      "spentCents": 7475,
      "under": true,
      "lean": true
     },
     {
      "date": "2026-11-15",
-     "limitCents": 13475,
+     "limitCents": 15075,
      "spentCents": 11975,
      "under": true,
      "lean": false
@@ -8193,35 +8193,35 @@
     },
     {
      "date": "2026-11-17",
-     "limitCents": 14125,
+     "limitCents": 15225,
      "spentCents": 12625,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-18",
-     "limitCents": 8050,
+     "limitCents": 7450,
      "spentCents": 6550,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-19",
-     "limitCents": 5750,
+     "limitCents": 6350,
      "spentCents": 4250,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-20",
-     "limitCents": 7825,
+     "limitCents": 9625,
      "spentCents": 6325,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-21",
-     "limitCents": 15170,
+     "limitCents": 15270,
      "spentCents": 13670,
      "under": true,
      "lean": true
@@ -12123,27 +12123,27 @@
   "logs": [
    {
     "date": "2026-11-15",
-    "cents": 9275,
+    "cents": 8975,
     "lean": false
    },
    {
     "date": "2026-11-16",
-    "cents": 8400,
+    "cents": 9300,
     "lean": false
    },
    {
     "date": "2026-11-17",
-    "cents": 3750,
+    "cents": 3900,
     "lean": false
    },
    {
     "date": "2026-11-18",
-    "cents": 6850,
+    "cents": 7250,
     "lean": true
    },
    {
     "date": "2026-11-19",
-    "cents": 13475,
+    "cents": 15075,
     "lean": false
    },
    {
@@ -12153,27 +12153,27 @@
    },
    {
     "date": "2026-11-21",
-    "cents": 17750,
+    "cents": 18850,
     "lean": false
    },
    {
     "date": "2026-11-22",
-    "cents": 8050,
+    "cents": 7450,
     "lean": false
    },
    {
     "date": "2026-11-23",
-    "cents": 5750,
+    "cents": 6350,
     "lean": false
    },
    {
     "date": "2026-11-24",
-    "cents": 7825,
+    "cents": 9625,
     "lean": false
    },
    {
     "date": "2026-11-25",
-    "cents": 10620,
+    "cents": 10720,
     "lean": true
    },
    {
@@ -12188,7 +12188,7 @@
    },
    {
     "date": "2026-11-28",
-    "cents": 6050,
+    "cents": 6850,
     "lean": false
    }
   ],
@@ -12200,35 +12200,35 @@
    "results": [
     {
      "date": "2026-11-15",
-     "limitCents": 9275,
+     "limitCents": 8975,
      "spentCents": 7775,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-16",
-     "limitCents": 8400,
+     "limitCents": 9300,
      "spentCents": 6900,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-17",
-     "limitCents": 3750,
+     "limitCents": 3900,
      "spentCents": 750,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-18",
-     "limitCents": 6850,
+     "limitCents": 7250,
      "spentCents": 5350,
      "under": true,
      "lean": true
     },
     {
      "date": "2026-11-19",
-     "limitCents": 13475,
+     "limitCents": 15075,
      "spentCents": 11975,
      "under": true,
      "lean": false
@@ -12242,35 +12242,35 @@
     },
     {
      "date": "2026-11-21",
-     "limitCents": 17750,
+     "limitCents": 18850,
      "spentCents": 16250,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-22",
-     "limitCents": 8050,
+     "limitCents": 7450,
      "spentCents": 6550,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-23",
-     "limitCents": 5750,
+     "limitCents": 6350,
      "spentCents": 4250,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-24",
-     "limitCents": 7825,
+     "limitCents": 9625,
      "spentCents": 6325,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-25",
-     "limitCents": 10620,
+     "limitCents": 10720,
      "spentCents": 9120,
      "under": true,
      "lean": true
@@ -12291,7 +12291,7 @@
     },
     {
      "date": "2026-11-28",
-     "limitCents": 6050,
+     "limitCents": 6850,
      "spentCents": 4550,
      "under": true,
      "lean": false
@@ -12303,21 +12303,21 @@
    "days": [
     {
      "date": "2026-11-23",
-     "limitCents": 5750,
+     "limitCents": 6350,
      "spentCents": 4250,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-24",
-     "limitCents": 7825,
+     "limitCents": 9625,
      "spentCents": 6325,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-25",
-     "limitCents": 10620,
+     "limitCents": 10720,
      "spentCents": 9120,
      "under": true,
      "lean": true
@@ -12338,7 +12338,7 @@
     },
     {
      "date": "2026-11-28",
-     "limitCents": 6050,
+     "limitCents": 6850,
      "spentCents": 4550,
      "under": true,
      "lean": false
@@ -12346,41 +12346,41 @@
    ],
    "under": 6,
    "spentCents": 25495,
-   "limitCents": 42245
+   "limitCents": 45545
   },
   "history": {
    "results": [
     {
      "date": "2026-11-15",
-     "limitCents": 9275,
+     "limitCents": 8975,
      "spentCents": 7775,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-16",
-     "limitCents": 8400,
+     "limitCents": 9300,
      "spentCents": 6900,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-17",
-     "limitCents": 3750,
+     "limitCents": 3900,
      "spentCents": 750,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-18",
-     "limitCents": 6850,
+     "limitCents": 7250,
      "spentCents": 5350,
      "under": true,
      "lean": true
     },
     {
      "date": "2026-11-19",
-     "limitCents": 13475,
+     "limitCents": 15075,
      "spentCents": 11975,
      "under": true,
      "lean": false
@@ -12394,35 +12394,35 @@
     },
     {
      "date": "2026-11-21",
-     "limitCents": 17750,
+     "limitCents": 18850,
      "spentCents": 16250,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-22",
-     "limitCents": 8050,
+     "limitCents": 7450,
      "spentCents": 6550,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-23",
-     "limitCents": 5750,
+     "limitCents": 6350,
      "spentCents": 4250,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-24",
-     "limitCents": 7825,
+     "limitCents": 9625,
      "spentCents": 6325,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-25",
-     "limitCents": 10620,
+     "limitCents": 10720,
      "spentCents": 9120,
      "under": true,
      "lean": true
@@ -12443,7 +12443,7 @@
     },
     {
      "date": "2026-11-28",
-     "limitCents": 6050,
+     "limitCents": 6850,
      "spentCents": 4550,
      "under": true,
      "lean": false
@@ -16338,27 +16338,27 @@
   "logs": [
    {
     "date": "2026-11-15",
-    "cents": 9275,
+    "cents": 8975,
     "lean": false
    },
    {
     "date": "2026-11-16",
-    "cents": 8400,
+    "cents": 9300,
     "lean": false
    },
    {
     "date": "2026-11-17",
-    "cents": 3750,
+    "cents": 3900,
     "lean": false
    },
    {
     "date": "2026-11-18",
-    "cents": 6850,
+    "cents": 7250,
     "lean": true
    },
    {
     "date": "2026-11-19",
-    "cents": 13475,
+    "cents": 15075,
     "lean": false
    },
    {
@@ -16368,27 +16368,27 @@
    },
    {
     "date": "2026-11-21",
-    "cents": 17750,
+    "cents": 18850,
     "lean": false
    },
    {
     "date": "2026-11-22",
-    "cents": 8050,
+    "cents": 7450,
     "lean": false
    },
    {
     "date": "2026-11-23",
-    "cents": 5750,
+    "cents": 6350,
     "lean": false
    },
    {
     "date": "2026-11-24",
-    "cents": 7825,
+    "cents": 9625,
     "lean": false
    },
    {
     "date": "2026-11-25",
-    "cents": 10620,
+    "cents": 10720,
     "lean": true
    },
    {
@@ -16398,7 +16398,7 @@
    },
    {
     "date": "2026-11-28",
-    "cents": 6050,
+    "cents": 6850,
     "lean": false
    }
   ],
@@ -16410,35 +16410,35 @@
    "results": [
     {
      "date": "2026-11-15",
-     "limitCents": 9275,
+     "limitCents": 8975,
      "spentCents": 7775,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-16",
-     "limitCents": 8400,
+     "limitCents": 9300,
      "spentCents": 6900,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-17",
-     "limitCents": 3750,
+     "limitCents": 3900,
      "spentCents": 750,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-18",
-     "limitCents": 6850,
+     "limitCents": 7250,
      "spentCents": 5350,
      "under": true,
      "lean": true
     },
     {
      "date": "2026-11-19",
-     "limitCents": 13475,
+     "limitCents": 15075,
      "spentCents": 11975,
      "under": true,
      "lean": false
@@ -16452,35 +16452,35 @@
     },
     {
      "date": "2026-11-21",
-     "limitCents": 17750,
+     "limitCents": 18850,
      "spentCents": 16250,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-22",
-     "limitCents": 8050,
+     "limitCents": 7450,
      "spentCents": 6550,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-23",
-     "limitCents": 5750,
+     "limitCents": 6350,
      "spentCents": 4250,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-24",
-     "limitCents": 7825,
+     "limitCents": 9625,
      "spentCents": 6325,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-25",
-     "limitCents": 10620,
+     "limitCents": 10720,
      "spentCents": 9120,
      "under": true,
      "lean": true
@@ -16494,7 +16494,7 @@
     },
     {
      "date": "2026-11-28",
-     "limitCents": 6050,
+     "limitCents": 6850,
      "spentCents": 4550,
      "under": true,
      "lean": false
@@ -16506,21 +16506,21 @@
    "days": [
     {
      "date": "2026-11-23",
-     "limitCents": 5750,
+     "limitCents": 6350,
      "spentCents": 4250,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-24",
-     "limitCents": 7825,
+     "limitCents": 9625,
      "spentCents": 6325,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-25",
-     "limitCents": 10620,
+     "limitCents": 10720,
      "spentCents": 9120,
      "under": true,
      "lean": true
@@ -16534,7 +16534,7 @@
     },
     {
      "date": "2026-11-28",
-     "limitCents": 6050,
+     "limitCents": 6850,
      "spentCents": 4550,
      "under": true,
      "lean": false
@@ -16542,41 +16542,41 @@
    ],
    "under": 5,
    "spentCents": 25495,
-   "limitCents": 36245
+   "limitCents": 39545
   },
   "history": {
    "results": [
     {
      "date": "2026-11-15",
-     "limitCents": 9275,
+     "limitCents": 8975,
      "spentCents": 7775,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-16",
-     "limitCents": 8400,
+     "limitCents": 9300,
      "spentCents": 6900,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-17",
-     "limitCents": 3750,
+     "limitCents": 3900,
      "spentCents": 750,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-18",
-     "limitCents": 6850,
+     "limitCents": 7250,
      "spentCents": 5350,
      "under": true,
      "lean": true
     },
     {
      "date": "2026-11-19",
-     "limitCents": 13475,
+     "limitCents": 15075,
      "spentCents": 11975,
      "under": true,
      "lean": false
@@ -16590,35 +16590,35 @@
     },
     {
      "date": "2026-11-21",
-     "limitCents": 17750,
+     "limitCents": 18850,
      "spentCents": 16250,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-22",
-     "limitCents": 8050,
+     "limitCents": 7450,
      "spentCents": 6550,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-23",
-     "limitCents": 5750,
+     "limitCents": 6350,
      "spentCents": 4250,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-24",
-     "limitCents": 7825,
+     "limitCents": 9625,
      "spentCents": 6325,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-25",
-     "limitCents": 10620,
+     "limitCents": 10720,
      "spentCents": 9120,
      "under": true,
      "lean": true
@@ -16632,7 +16632,7 @@
     },
     {
      "date": "2026-11-28",
-     "limitCents": 6050,
+     "limitCents": 6850,
      "spentCents": 4550,
      "under": true,
      "lean": false
@@ -20527,27 +20527,27 @@
   "logs": [
    {
     "date": "2026-11-22",
-    "cents": 9275,
+    "cents": 8975,
     "lean": false
    },
    {
     "date": "2026-11-23",
-    "cents": 8400,
+    "cents": 9300,
     "lean": false
    },
    {
     "date": "2026-11-24",
-    "cents": 3750,
+    "cents": 3900,
     "lean": false
    },
    {
     "date": "2026-11-25",
-    "cents": 6850,
+    "cents": 7250,
     "lean": true
    },
    {
     "date": "2026-11-26",
-    "cents": 13475,
+    "cents": 15075,
     "lean": false
    },
    {
@@ -20557,27 +20557,27 @@
    },
    {
     "date": "2026-11-28",
-    "cents": 17750,
+    "cents": 18850,
     "lean": false
    },
    {
     "date": "2026-11-29",
-    "cents": 8050,
+    "cents": 7450,
     "lean": false
    },
    {
     "date": "2026-11-30",
-    "cents": 5750,
+    "cents": 6350,
     "lean": false
    },
    {
     "date": "2026-12-01",
-    "cents": 7825,
+    "cents": 9625,
     "lean": false
    },
    {
     "date": "2026-12-02",
-    "cents": 10620,
+    "cents": 10720,
     "lean": true
    },
    {
@@ -20592,7 +20592,7 @@
    },
    {
     "date": "2026-12-05",
-    "cents": 6050,
+    "cents": 6850,
     "lean": false
    }
   ],
@@ -20604,35 +20604,35 @@
    "results": [
     {
      "date": "2026-11-22",
-     "limitCents": 9275,
+     "limitCents": 8975,
      "spentCents": 7775,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-23",
-     "limitCents": 8400,
+     "limitCents": 9300,
      "spentCents": 6900,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-24",
-     "limitCents": 3750,
+     "limitCents": 3900,
      "spentCents": 750,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-25",
-     "limitCents": 6850,
+     "limitCents": 7250,
      "spentCents": 5350,
      "under": true,
      "lean": true
     },
     {
      "date": "2026-11-26",
-     "limitCents": 13475,
+     "limitCents": 15075,
      "spentCents": 11975,
      "under": true,
      "lean": false
@@ -20646,35 +20646,35 @@
     },
     {
      "date": "2026-11-28",
-     "limitCents": 17750,
+     "limitCents": 18850,
      "spentCents": 16250,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-29",
-     "limitCents": 8050,
+     "limitCents": 7450,
      "spentCents": 6550,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-30",
-     "limitCents": 5750,
+     "limitCents": 6350,
      "spentCents": 4250,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-01",
-     "limitCents": 7825,
+     "limitCents": 9625,
      "spentCents": 6325,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-02",
-     "limitCents": 10620,
+     "limitCents": 10720,
      "spentCents": 9120,
      "under": true,
      "lean": true
@@ -20695,7 +20695,7 @@
     },
     {
      "date": "2026-12-05",
-     "limitCents": 6050,
+     "limitCents": 6850,
      "spentCents": 4550,
      "under": true,
      "lean": false
@@ -20707,21 +20707,21 @@
    "days": [
     {
      "date": "2026-11-30",
-     "limitCents": 5750,
+     "limitCents": 6350,
      "spentCents": 4250,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-01",
-     "limitCents": 7825,
+     "limitCents": 9625,
      "spentCents": 6325,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-02",
-     "limitCents": 10620,
+     "limitCents": 10720,
      "spentCents": 9120,
      "under": true,
      "lean": true
@@ -20742,7 +20742,7 @@
     },
     {
      "date": "2026-12-05",
-     "limitCents": 6050,
+     "limitCents": 6850,
      "spentCents": 4550,
      "under": true,
      "lean": false
@@ -20750,41 +20750,41 @@
    ],
    "under": 6,
    "spentCents": 25495,
-   "limitCents": 42245
+   "limitCents": 45545
   },
   "history": {
    "results": [
     {
      "date": "2026-11-22",
-     "limitCents": 9275,
+     "limitCents": 8975,
      "spentCents": 7775,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-23",
-     "limitCents": 8400,
+     "limitCents": 9300,
      "spentCents": 6900,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-24",
-     "limitCents": 3750,
+     "limitCents": 3900,
      "spentCents": 750,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-25",
-     "limitCents": 6850,
+     "limitCents": 7250,
      "spentCents": 5350,
      "under": true,
      "lean": true
     },
     {
      "date": "2026-11-26",
-     "limitCents": 13475,
+     "limitCents": 15075,
      "spentCents": 11975,
      "under": true,
      "lean": false
@@ -20798,35 +20798,35 @@
     },
     {
      "date": "2026-11-28",
-     "limitCents": 17750,
+     "limitCents": 18850,
      "spentCents": 16250,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-29",
-     "limitCents": 8050,
+     "limitCents": 7450,
      "spentCents": 6550,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-30",
-     "limitCents": 5750,
+     "limitCents": 6350,
      "spentCents": 4250,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-01",
-     "limitCents": 7825,
+     "limitCents": 9625,
      "spentCents": 6325,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-02",
-     "limitCents": 10620,
+     "limitCents": 10720,
      "spentCents": 9120,
      "under": true,
      "lean": true
@@ -20847,7 +20847,7 @@
     },
     {
      "date": "2026-12-05",
-     "limitCents": 6050,
+     "limitCents": 6850,
      "spentCents": 4550,
      "under": true,
      "lean": false
@@ -24742,27 +24742,27 @@
   "logs": [
    {
     "date": "2026-11-22",
-    "cents": 9275,
+    "cents": 8975,
     "lean": false
    },
    {
     "date": "2026-11-23",
-    "cents": 8400,
+    "cents": 9300,
     "lean": false
    },
    {
     "date": "2026-11-24",
-    "cents": 3750,
+    "cents": 3900,
     "lean": false
    },
    {
     "date": "2026-11-25",
-    "cents": 6850,
+    "cents": 7250,
     "lean": true
    },
    {
     "date": "2026-11-26",
-    "cents": 13475,
+    "cents": 15075,
     "lean": false
    },
    {
@@ -24772,27 +24772,27 @@
    },
    {
     "date": "2026-11-28",
-    "cents": 17750,
+    "cents": 18850,
     "lean": false
    },
    {
     "date": "2026-11-29",
-    "cents": 8050,
+    "cents": 7450,
     "lean": false
    },
    {
     "date": "2026-11-30",
-    "cents": 5750,
+    "cents": 6350,
     "lean": false
    },
    {
     "date": "2026-12-01",
-    "cents": 7825,
+    "cents": 9625,
     "lean": false
    },
    {
     "date": "2026-12-02",
-    "cents": 10620,
+    "cents": 10720,
     "lean": true
    },
    {
@@ -24802,7 +24802,7 @@
    },
    {
     "date": "2026-12-05",
-    "cents": 6050,
+    "cents": 6850,
     "lean": false
    }
   ],
@@ -24814,35 +24814,35 @@
    "results": [
     {
      "date": "2026-11-22",
-     "limitCents": 9275,
+     "limitCents": 8975,
      "spentCents": 7775,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-23",
-     "limitCents": 8400,
+     "limitCents": 9300,
      "spentCents": 6900,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-24",
-     "limitCents": 3750,
+     "limitCents": 3900,
      "spentCents": 750,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-25",
-     "limitCents": 6850,
+     "limitCents": 7250,
      "spentCents": 5350,
      "under": true,
      "lean": true
     },
     {
      "date": "2026-11-26",
-     "limitCents": 13475,
+     "limitCents": 15075,
      "spentCents": 11975,
      "under": true,
      "lean": false
@@ -24856,35 +24856,35 @@
     },
     {
      "date": "2026-11-28",
-     "limitCents": 17750,
+     "limitCents": 18850,
      "spentCents": 16250,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-29",
-     "limitCents": 8050,
+     "limitCents": 7450,
      "spentCents": 6550,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-30",
-     "limitCents": 5750,
+     "limitCents": 6350,
      "spentCents": 4250,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-01",
-     "limitCents": 7825,
+     "limitCents": 9625,
      "spentCents": 6325,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-02",
-     "limitCents": 10620,
+     "limitCents": 10720,
      "spentCents": 9120,
      "under": true,
      "lean": true
@@ -24898,7 +24898,7 @@
     },
     {
      "date": "2026-12-05",
-     "limitCents": 6050,
+     "limitCents": 6850,
      "spentCents": 4550,
      "under": true,
      "lean": false
@@ -24910,21 +24910,21 @@
    "days": [
     {
      "date": "2026-11-30",
-     "limitCents": 5750,
+     "limitCents": 6350,
      "spentCents": 4250,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-01",
-     "limitCents": 7825,
+     "limitCents": 9625,
      "spentCents": 6325,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-02",
-     "limitCents": 10620,
+     "limitCents": 10720,
      "spentCents": 9120,
      "under": true,
      "lean": true
@@ -24938,7 +24938,7 @@
     },
     {
      "date": "2026-12-05",
-     "limitCents": 6050,
+     "limitCents": 6850,
      "spentCents": 4550,
      "under": true,
      "lean": false
@@ -24946,41 +24946,41 @@
    ],
    "under": 5,
    "spentCents": 25495,
-   "limitCents": 36245
+   "limitCents": 39545
   },
   "history": {
    "results": [
     {
      "date": "2026-11-22",
-     "limitCents": 9275,
+     "limitCents": 8975,
      "spentCents": 7775,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-23",
-     "limitCents": 8400,
+     "limitCents": 9300,
      "spentCents": 6900,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-24",
-     "limitCents": 3750,
+     "limitCents": 3900,
      "spentCents": 750,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-25",
-     "limitCents": 6850,
+     "limitCents": 7250,
      "spentCents": 5350,
      "under": true,
      "lean": true
     },
     {
      "date": "2026-11-26",
-     "limitCents": 13475,
+     "limitCents": 15075,
      "spentCents": 11975,
      "under": true,
      "lean": false
@@ -24994,35 +24994,35 @@
     },
     {
      "date": "2026-11-28",
-     "limitCents": 17750,
+     "limitCents": 18850,
      "spentCents": 16250,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-29",
-     "limitCents": 8050,
+     "limitCents": 7450,
      "spentCents": 6550,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-30",
-     "limitCents": 5750,
+     "limitCents": 6350,
      "spentCents": 4250,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-01",
-     "limitCents": 7825,
+     "limitCents": 9625,
      "spentCents": 6325,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-02",
-     "limitCents": 10620,
+     "limitCents": 10720,
      "spentCents": 9120,
      "under": true,
      "lean": true
@@ -25036,7 +25036,7 @@
     },
     {
      "date": "2026-12-05",
-     "limitCents": 6050,
+     "limitCents": 6850,
      "spentCents": 4550,
      "under": true,
      "lean": false
@@ -28931,27 +28931,27 @@
   "logs": [
    {
     "date": "2026-12-06",
-    "cents": 9275,
+    "cents": 8975,
     "lean": false
    },
    {
     "date": "2026-12-07",
-    "cents": 8400,
+    "cents": 9300,
     "lean": false
    },
    {
     "date": "2026-12-08",
-    "cents": 3750,
+    "cents": 3900,
     "lean": false
    },
    {
     "date": "2026-12-09",
-    "cents": 6850,
+    "cents": 7250,
     "lean": true
    },
    {
     "date": "2026-12-10",
-    "cents": 13475,
+    "cents": 15075,
     "lean": false
    },
    {
@@ -28961,27 +28961,27 @@
    },
    {
     "date": "2026-12-12",
-    "cents": 17750,
+    "cents": 18850,
     "lean": false
    },
    {
     "date": "2026-12-13",
-    "cents": 8050,
+    "cents": 7450,
     "lean": false
    },
    {
     "date": "2026-12-14",
-    "cents": 5750,
+    "cents": 6350,
     "lean": false
    },
    {
     "date": "2026-12-15",
-    "cents": 7825,
+    "cents": 9625,
     "lean": false
    },
    {
     "date": "2026-12-16",
-    "cents": 10620,
+    "cents": 10720,
     "lean": true
    },
    {
@@ -28996,7 +28996,7 @@
    },
    {
     "date": "2026-12-19",
-    "cents": 6050,
+    "cents": 6850,
     "lean": false
    }
   ],
@@ -29008,35 +29008,35 @@
    "results": [
     {
      "date": "2026-12-06",
-     "limitCents": 9275,
+     "limitCents": 8975,
      "spentCents": 7775,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-07",
-     "limitCents": 8400,
+     "limitCents": 9300,
      "spentCents": 6900,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-08",
-     "limitCents": 3750,
+     "limitCents": 3900,
      "spentCents": 750,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-09",
-     "limitCents": 6850,
+     "limitCents": 7250,
      "spentCents": 5350,
      "under": true,
      "lean": true
     },
     {
      "date": "2026-12-10",
-     "limitCents": 13475,
+     "limitCents": 15075,
      "spentCents": 11975,
      "under": true,
      "lean": false
@@ -29050,35 +29050,35 @@
     },
     {
      "date": "2026-12-12",
-     "limitCents": 17750,
+     "limitCents": 18850,
      "spentCents": 16250,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-13",
-     "limitCents": 8050,
+     "limitCents": 7450,
      "spentCents": 6550,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-14",
-     "limitCents": 5750,
+     "limitCents": 6350,
      "spentCents": 4250,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-15",
-     "limitCents": 7825,
+     "limitCents": 9625,
      "spentCents": 6325,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-16",
-     "limitCents": 10620,
+     "limitCents": 10720,
      "spentCents": 9120,
      "under": true,
      "lean": true
@@ -29099,7 +29099,7 @@
     },
     {
      "date": "2026-12-19",
-     "limitCents": 6050,
+     "limitCents": 6850,
      "spentCents": 4550,
      "under": true,
      "lean": false
@@ -29111,21 +29111,21 @@
    "days": [
     {
      "date": "2026-12-14",
-     "limitCents": 5750,
+     "limitCents": 6350,
      "spentCents": 4250,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-15",
-     "limitCents": 7825,
+     "limitCents": 9625,
      "spentCents": 6325,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-16",
-     "limitCents": 10620,
+     "limitCents": 10720,
      "spentCents": 9120,
      "under": true,
      "lean": true
@@ -29146,7 +29146,7 @@
     },
     {
      "date": "2026-12-19",
-     "limitCents": 6050,
+     "limitCents": 6850,
      "spentCents": 4550,
      "under": true,
      "lean": false
@@ -29154,41 +29154,41 @@
    ],
    "under": 6,
    "spentCents": 25495,
-   "limitCents": 42245
+   "limitCents": 45545
   },
   "history": {
    "results": [
     {
      "date": "2026-12-06",
-     "limitCents": 9275,
+     "limitCents": 8975,
      "spentCents": 7775,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-07",
-     "limitCents": 8400,
+     "limitCents": 9300,
      "spentCents": 6900,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-08",
-     "limitCents": 3750,
+     "limitCents": 3900,
      "spentCents": 750,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-09",
-     "limitCents": 6850,
+     "limitCents": 7250,
      "spentCents": 5350,
      "under": true,
      "lean": true
     },
     {
      "date": "2026-12-10",
-     "limitCents": 13475,
+     "limitCents": 15075,
      "spentCents": 11975,
      "under": true,
      "lean": false
@@ -29202,35 +29202,35 @@
     },
     {
      "date": "2026-12-12",
-     "limitCents": 17750,
+     "limitCents": 18850,
      "spentCents": 16250,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-13",
-     "limitCents": 8050,
+     "limitCents": 7450,
      "spentCents": 6550,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-14",
-     "limitCents": 5750,
+     "limitCents": 6350,
      "spentCents": 4250,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-15",
-     "limitCents": 7825,
+     "limitCents": 9625,
      "spentCents": 6325,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-16",
-     "limitCents": 10620,
+     "limitCents": 10720,
      "spentCents": 9120,
      "under": true,
      "lean": true
@@ -29251,7 +29251,7 @@
     },
     {
      "date": "2026-12-19",
-     "limitCents": 6050,
+     "limitCents": 6850,
      "spentCents": 4550,
      "under": true,
      "lean": false
@@ -33146,27 +33146,27 @@
   "logs": [
    {
     "date": "2026-12-06",
-    "cents": 9275,
+    "cents": 8975,
     "lean": false
    },
    {
     "date": "2026-12-07",
-    "cents": 8400,
+    "cents": 9300,
     "lean": false
    },
    {
     "date": "2026-12-08",
-    "cents": 3750,
+    "cents": 3900,
     "lean": false
    },
    {
     "date": "2026-12-09",
-    "cents": 6850,
+    "cents": 7250,
     "lean": true
    },
    {
     "date": "2026-12-10",
-    "cents": 13475,
+    "cents": 15075,
     "lean": false
    },
    {
@@ -33176,27 +33176,27 @@
    },
    {
     "date": "2026-12-12",
-    "cents": 17750,
+    "cents": 18850,
     "lean": false
    },
    {
     "date": "2026-12-13",
-    "cents": 8050,
+    "cents": 7450,
     "lean": false
    },
    {
     "date": "2026-12-14",
-    "cents": 5750,
+    "cents": 6350,
     "lean": false
    },
    {
     "date": "2026-12-15",
-    "cents": 7825,
+    "cents": 9625,
     "lean": false
    },
    {
     "date": "2026-12-16",
-    "cents": 10620,
+    "cents": 10720,
     "lean": true
    },
    {
@@ -33206,7 +33206,7 @@
    },
    {
     "date": "2026-12-19",
-    "cents": 6050,
+    "cents": 6850,
     "lean": false
    }
   ],
@@ -33218,35 +33218,35 @@
    "results": [
     {
      "date": "2026-12-06",
-     "limitCents": 9275,
+     "limitCents": 8975,
      "spentCents": 7775,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-07",
-     "limitCents": 8400,
+     "limitCents": 9300,
      "spentCents": 6900,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-08",
-     "limitCents": 3750,
+     "limitCents": 3900,
      "spentCents": 750,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-09",
-     "limitCents": 6850,
+     "limitCents": 7250,
      "spentCents": 5350,
      "under": true,
      "lean": true
     },
     {
      "date": "2026-12-10",
-     "limitCents": 13475,
+     "limitCents": 15075,
      "spentCents": 11975,
      "under": true,
      "lean": false
@@ -33260,35 +33260,35 @@
     },
     {
      "date": "2026-12-12",
-     "limitCents": 17750,
+     "limitCents": 18850,
      "spentCents": 16250,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-13",
-     "limitCents": 8050,
+     "limitCents": 7450,
      "spentCents": 6550,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-14",
-     "limitCents": 5750,
+     "limitCents": 6350,
      "spentCents": 4250,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-15",
-     "limitCents": 7825,
+     "limitCents": 9625,
      "spentCents": 6325,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-16",
-     "limitCents": 10620,
+     "limitCents": 10720,
      "spentCents": 9120,
      "under": true,
      "lean": true
@@ -33302,7 +33302,7 @@
     },
     {
      "date": "2026-12-19",
-     "limitCents": 6050,
+     "limitCents": 6850,
      "spentCents": 4550,
      "under": true,
      "lean": false
@@ -33314,21 +33314,21 @@
    "days": [
     {
      "date": "2026-12-14",
-     "limitCents": 5750,
+     "limitCents": 6350,
      "spentCents": 4250,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-15",
-     "limitCents": 7825,
+     "limitCents": 9625,
      "spentCents": 6325,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-16",
-     "limitCents": 10620,
+     "limitCents": 10720,
      "spentCents": 9120,
      "under": true,
      "lean": true
@@ -33342,7 +33342,7 @@
     },
     {
      "date": "2026-12-19",
-     "limitCents": 6050,
+     "limitCents": 6850,
      "spentCents": 4550,
      "under": true,
      "lean": false
@@ -33350,41 +33350,41 @@
    ],
    "under": 5,
    "spentCents": 25495,
-   "limitCents": 36245
+   "limitCents": 39545
   },
   "history": {
    "results": [
     {
      "date": "2026-12-06",
-     "limitCents": 9275,
+     "limitCents": 8975,
      "spentCents": 7775,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-07",
-     "limitCents": 8400,
+     "limitCents": 9300,
      "spentCents": 6900,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-08",
-     "limitCents": 3750,
+     "limitCents": 3900,
      "spentCents": 750,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-09",
-     "limitCents": 6850,
+     "limitCents": 7250,
      "spentCents": 5350,
      "under": true,
      "lean": true
     },
     {
      "date": "2026-12-10",
-     "limitCents": 13475,
+     "limitCents": 15075,
      "spentCents": 11975,
      "under": true,
      "lean": false
@@ -33398,35 +33398,35 @@
     },
     {
      "date": "2026-12-12",
-     "limitCents": 17750,
+     "limitCents": 18850,
      "spentCents": 16250,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-13",
-     "limitCents": 8050,
+     "limitCents": 7450,
      "spentCents": 6550,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-14",
-     "limitCents": 5750,
+     "limitCents": 6350,
      "spentCents": 4250,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-15",
-     "limitCents": 7825,
+     "limitCents": 9625,
      "spentCents": 6325,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-16",
-     "limitCents": 10620,
+     "limitCents": 10720,
      "spentCents": 9120,
      "under": true,
      "lean": true
@@ -33440,7 +33440,7 @@
     },
     {
      "date": "2026-12-19",
-     "limitCents": 6050,
+     "limitCents": 6850,
      "spentCents": 4550,
      "under": true,
      "lean": false

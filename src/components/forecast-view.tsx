@@ -57,7 +57,7 @@ export function ForecastView({ snapshot, today }: { snapshot: Snapshot; today: I
               <h2 id="fc-title" className="text-sm font-bold text-muted">
                 Lowest in {horizon} days
                 <Info label="How this is worked out">
-                  The lowest your checking balance will get, looking ahead. We start from today&apos;s balance, add each paycheck, subtract each bill, card payment and plan{life.hasModel ? ", and also subtract your usual everyday spending (learned from your habits)" : ""}. The lowest point is when money is tightest. If it stays above your minimum, you&apos;re safe. The faint line shows scheduled items only.
+                  The lowest your checking balance will get, looking ahead. We start from today&apos;s balance, add each paycheck, subtract each bill, card payment and plan{life.hasModel ? ", and also subtract your usual everyday spending (learned from your habits)" : ""}. The lowest point is when money is tightest. If it stays above your minimum, you&apos;re safe.
                 </Info>
               </h2>
               <div role="group" aria-label="Forecast horizon" className="flex rounded-full bg-surface-3 p-1">
@@ -83,14 +83,13 @@ export function ForecastView({ snapshot, today }: { snapshot: Snapshot; today: I
                 height={150}
                 markLowest
                 lines={[
-                  ...(life.hasModel ? [{ id: "sched", label: "Bills & pay only", cents: f.days.map((d) => d.closingCents), color: "text-muted", faint: true }] : []),
                   { id: "real", label: life.hasModel ? "With usual spending" : "Cash", cents: life.real, color: below ? "text-warn" : "text-brand" },
                 ]}
               />
             </div>
           </div>
           <p className="flex items-center justify-between gap-2 border-t border-line px-4 py-3 text-sm sm:px-5">
-            <span className="text-muted">On {formatShort(f.endDate)}</span>
+            <span className="text-muted">Ends {formatShort(f.endDate)} at</span>
             <span><Money cents={end} whole className="font-semibold text-ink" /> <span className="text-xs text-faint">after {paydays.length} payday{paydays.length === 1 ? "" : "s"} and {bills.length} bill{bills.length === 1 ? "" : "s"}</span></span>
           </p>
         </section>
@@ -351,7 +350,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
         <span className="flex items-center gap-1"><span aria-hidden className="font-semibold text-faint">~</span>First look</span>
       </p>
       {/* Why a big limit can barely move the balance: card spending leaves checking on the bill's day. */}
-      <p className="mt-1 px-1 text-[11px] text-faint">In checking is your balance at the end of each day. Most everyday spending is on a card, so it leaves checking when the card bill is paid, not on the day.</p>
+      <p className="mt-1 px-1 text-[11px] text-faint">In checking: your balance at each day's end. Card spending leaves it when the bill is paid.</p>
       <div className="mt-2 grid grid-cols-[minmax(0,1fr)_auto_auto] gap-x-3 px-1 text-[10px] font-semibold uppercase tracking-wide text-faint">
         <span>Day</span><span className="w-16 text-right">Limit</span><span className="w-20 text-right">In checking</span>
       </div>

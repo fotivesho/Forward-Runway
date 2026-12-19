@@ -16,7 +16,9 @@ function placeFor(el: HTMLElement, height = 160): Place {
   const w = Math.min(320, window.innerWidth - 40);
   const left = (window.innerWidth - w) / 2;
   const originX = Math.max(12, Math.min(w - 12, r.left + r.width / 2 - left));
-  const below = h - r.bottom - 22;
+  // The phone tab bar sits over the bottom of the screen: keep the bubble clear of it.
+  const dock = (document.querySelector("nav.dock") as HTMLElement | null)?.offsetHeight ?? 0;
+  const below = h - r.bottom - 22 - dock;
   const above = r.top - 22;
   if (height <= below) return { top: r.bottom + 10, originX };
   if (height <= above) return { bottom: h - r.top + 10, originX };
