@@ -477,9 +477,11 @@ private struct DayCapsStrip: View {
         guard toPay.count > 1 else { return nil }
         let limits = toPay.reduce(0) { $0 + max(0, $1.cap.capCents - $1.cap.eventCents) }
         let plans = toPay.reduce(0) { $0 + $1.cap.eventCents }
-        var text = "Until payday these add up to \(Format.dollars(limits))"
-        text += spareCents > limits + 500 ? " of your \(Format.dollars(spareCents)) spare cash, so \(Format.dollars(spareCents - limits)) stays free." : "."
-        if plans > 0 { text += " Plans (\(Format.dollars(plans))) are already set aside." }
+        // The chips' own total first, so it adds up on screen; then how it splits between plans and spare cash.
+        var text = "Until payday these add up to \(Format.dollars(limits + plans))"
+        text += plans > 0 ? ": \(Format.dollars(plans)) for plans and \(Format.dollars(limits)) of" : " of"
+        text += " your \(Format.dollars(spareCents)) spare cash"
+        text += spareCents > limits + 500 ? ", so \(Format.dollars(spareCents - limits)) stays free." : "."
         return text
     }
 

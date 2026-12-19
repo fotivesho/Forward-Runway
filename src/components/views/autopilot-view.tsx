@@ -92,7 +92,7 @@ export function AutopilotView(p: AutoProps) {
   const moves = snapshot.rules.filter((r) => r.active !== false && groupOf(r) === "moves");
   const pay = Math.max(1, a.payCents);
   return (
-    <div className="grid gap-4">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
       {p.ai && <MerchantMatchLoader />}
       {snapshot.rules.length === 0 ? (
         <p className="text-sm text-muted">Nothing repeats yet. Add your pay and bills, or tap a transaction and make it repeating.</p>
@@ -151,7 +151,7 @@ function GroupScreen(p: AutoProps & { here: string; part: Exclude<Part, "look" |
   const color = PART_COLOR[part];
   const chip = (key: string, label: string) => ({ href: `${p.here}?part=${part}${key === "big" ? "" : `&sort=${key}`}`, label, on: sort === key });
   return (
-    <div className="grid gap-4">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
       <AutoHeader back={p.here} title={PART_NAME[part]} line={part === "moves" ? "Card payments and transfers. They move money you already counted, so they aren't added again." : <><Money cents={total} whole className="font-bold text-ink" /> a month · about <Money cents={total * 12} whole className="font-bold text-ink" /> a year · {lines.length} {lines.length === 1 ? "item" : "items"}</>} />
       {share.length > 1 && (
         <div>
@@ -186,7 +186,7 @@ function LookScreen(p: AutoProps & { here: string; looks: Look[]; autoTile: (r: 
   const rule = (id: string) => p.snapshot.rules.find((r) => r.id === id);
   const n = p.looks.length + p.dupes.length;
   return (
-    <div className="grid gap-4">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
       <AutoHeader back={p.here} title="Needs a look" line={n === 0 ? "All clear. Nothing changed." : `${n} ${n === 1 ? "thing" : "things"} changed. One tap each.`} />
       {p.looks.map((l) => {
         const r = rule(l.ruleId);
@@ -224,7 +224,7 @@ function SearchScreen(p: AutoProps & { here: string; autoTile: (r: RecurringRule
   const q = (p.q ?? "").trim().toLowerCase();
   const tiles = p.snapshot.rules.filter((r) => !q || r.name.toLowerCase().includes(q) || (r.category ?? "").toLowerCase().includes(q)).sort((x, y) => x.name.localeCompare(y.name)).map(p.autoTile);
   return (
-    <div className="grid gap-4">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
       <AutoHeader back={p.here} title="Everything that repeats" line={`${tiles.length} ${tiles.length === 1 ? "item" : "items"}`} />
       <form action={p.here} className="flex gap-2">
         <input type="hidden" name="part" value="all" />

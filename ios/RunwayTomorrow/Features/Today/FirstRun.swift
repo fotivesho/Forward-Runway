@@ -2,8 +2,8 @@ import SwiftData
 import SwiftUI
 import RunwayKit
 
-/// First launch: a short welcome, then either four quick questions (what's in checking, your pay,
-/// your big bills, your minimum balance), signing in to a website account, or looking around the sample first.
+/// First launch: a short welcome, then either five quick questions (what's in checking, your pay,
+/// your big bills, a credit card, your minimum balance), signing in to a website account, or looking around the sample first.
 /// The website's Get started asks the same things, in the same words.
 struct FirstRun: View {
     @Environment(\.modelContext) private var context
@@ -13,13 +13,18 @@ struct FirstRun: View {
 
     static let doneKey = "rt.setupDone"
 
-    private enum Step: Int { case welcome, account, checking, pay, bills, minimum }
+    private enum Step: Int { case welcome, account, checking, pay, bills, card, minimum }
     @State private var step: Step = .welcome
     @State private var checking: Decimal = 0
     @State private var pay: Decimal = 0
     @State private var frequency: Frequency = .biweekly
     @State private var nextPayday = Calendar.current.date(byAdding: .day, value: 7, to: .now) ?? .now
     @State private var minimum: Decimal = 500
+    /// A credit card, if you use one: what you owe and its two dates, so its bill shows up (as the website's Credit cards step).
+    @State private var hasCard = false
+    @State private var cardOwed: Decimal = 0
+    @State private var cardClose = 20
+    @State private var cardDue = 15
     /// Rent and the other big bills, entered here so the first limit already leaves room for them.
     @State private var bills: [BillDraft] = [BillDraft(name: "Rent", category: "Housing", day: 1), BillDraft(name: "", day: 15), BillDraft(name: "", day: 20)]
 
@@ -101,6 +106,26 @@ struct FirstRun: View {
                     ForEach($bills) { $b in billRow($b) }
                 }
             }
+        case .card:
+            VStack(spacing: 18) {
+                title("A credit card?", "Purchases on a card leave checking when you pay the statement, not the day you buy. Add the one you use most; more later in Accounts.")
+                ChoiceChips(choices: [
+                    Choice(value: false, label: "No card", symbol: "banknote"),
+                    Choice(value: true, label: "I use one", symbol: "creditcard"),
+                ], selection: $hasCard)
+                if hasCard {
+                    AmountField(caption: "Owed on it now", amount: $cardOwed)
+                    SurfaceCard {
+                        VStack(spacing: 0) {
+                            dayMenu("Statement closes", $cardClose)
+                            Divider().overlay(Theme.hairline)
+                            dayMenu("Payment due", $cardDue)
+                        }
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 4)
+                    }
+                }
+            }
         case .minimum:
             VStack(spacing: 18) {
                 title("Your minimum balance", "The least you want in checking. Your daily limit keeps you above it, even on the tightest day.")
@@ -155,6 +180,16 @@ struct FirstRun: View {
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
         .background(Theme.surface.opacity(0.8), in: .rect(cornerRadius: 16, style: .continuous))
+    }
+
+    private func dayMenu(_ label: String, _ day: Binding<Int>) -> some View {
+        Picker(label, selection: day) {
+            ForEach(1...28, id: \.self) { Text("The \(Self.ordinal($0))").tag($0) }
+            Text("Last day of the month").tag(-1)
+        }
+        .pickerStyle(.menu)
+        .tint(Theme.brand)
+        .frame(minHeight: 44)
     }
 
     private static func ordinal(_ n: Int) -> String {
@@ -221,7 +256,7 @@ struct FirstRun: View {
     private var progress: some View {
         let n = step.rawValue - Step.checking.rawValue
         return HStack(spacing: 6) {
-            ForEach(0..<4, id: \.self) { i in
+            ForEach(0..<5, id: \.self) { i in
                 Capsule()
                     .fill(i <= n ? AnyShapeStyle(Theme.brand) : AnyShapeStyle(Theme.hairline))
                     .frame(height: 4)
@@ -229,7 +264,7 @@ struct FirstRun: View {
         }
         .padding(.horizontal, 24)
         .padding(.top, 8)
-        .accessibilityLabel("Step \(n + 1) of 4")
+        .accessibilityLabel("Step \(n + 1) of 5")
     }
 
     // MARK: Buttons
@@ -253,7 +288,9 @@ struct FirstRun: View {
             case .pay:
                 wide("Next") { go(.bills) }.disabled(pay <= 0)
             case .bills:
-                wide(bills.contains { $0.cents > 0 } ? "Next" : "Skip for now") { go(.minimum) }
+                wide(bills.contains { $0.cents > 0 } ? "Next" : "Skip for now") { go(.card) }
+            case .card:
+                wide("Next") { go(.minimum) }
             case .minimum:
                 wide("Start") { save() }
             }
@@ -307,10 +344,19 @@ struct FirstRun: View {
             bill.category = b.category ?? (name.lowercased().contains("rent") || name.lowercased().contains("mortgage") ? "Housing" : nil)
             context.insert(bill)
         }
+        if hasCard {
+            let card = AccountRecord(id: UUID().uuidString, name: "Credit card", kindRaw: AccountKind.creditCard.rawValue,
+                                     balanceCents: cardOwed.cents, balanceAsOfISO: today.iso, isSpendable: false, sortOrder: 1)
+            card.statementCloseDay = cardClose
+            card.paymentDueDay = cardDue
+            card.paymentAccountId = account.id
+            card.payInFull = true
+            context.insert(card)
+        }
         if let settings = try? context.fetch(FetchDescriptor<SettingsRecord>()).first {
             settings.cashFloorCents = minimum.cents
         } else {
-            context.insert(SettingsRecord(cashFloorCents: minimum.cents, everydayPerDayCents: 0, horizonDays: 90))
+            context.insert(SettingsRecord(cashFloorCents: minimum.cents, everydayPerDayCents: 0, horizonDays: 30))
         }
         try? context.save()
         tab = "today"
