@@ -3,7 +3,7 @@
 import { verdictWord } from "@/lib/engine/afford";
 import { useDeferredValue, useMemo, useState } from "react";
 import { addManualEvent, coverShortfall, deleteScenario, saveScenario } from "@/app/app/actions";
-import { addDays, dayOfWeek, diffDays, formatShort, isISODate, type ISODate } from "@/lib/dates";
+import { addDays, dayOfWeek, diffDays, formatShort, formatWeekday, isISODate, type ISODate } from "@/lib/dates";
 import { parseDollars } from "@/lib/money";
 import { checkAffordability, compareScenario, everydayCash, previewOption, nextOccurrence, ruleOccurrences, type Adjustment } from "@/lib/engine";
 import { LOOK, NoteLine, PlanImpact, explain, impactNote } from "./afford-result";
@@ -93,9 +93,9 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
   const times = useMemo(() => {
     const list: Array<{ label: string; date: ISODate }> = [
       { label: "Today", date: today },
-      { label: "Sat", date: saturday },
-      ...(paydays[0] ? [{ label: "Payday", date: paydays[0] }] : []),
-      ...(paydays[1] ? [{ label: "Payday 2", date: paydays[1] }] : []),
+      { label: "Saturday", date: saturday },
+      ...(paydays[0] ? [{ label: `Payday ${formatWeekday(paydays[0])}`, date: paydays[0] }] : []),
+      ...(paydays[1] ? [{ label: `Payday ${formatShort(paydays[1])}`, date: paydays[1] }] : []),
       { label: "In a month", date: addDays(today, 30) },
     ];
     const seen = new Set<string>();

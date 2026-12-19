@@ -31,7 +31,7 @@ struct AffordSheet: View {
     @State private var picked: AffordAction?
     @State private var preview: AffordCheck?
 
-    enum When: Hashable { case today, payday, pick }
+    enum When: Hashable { case today, tomorrow, payday, pick }
 
     private struct CheckKey: Hashable {
         let input: EngineInput
@@ -63,6 +63,7 @@ struct AffordSheet: View {
     private var day: Day {
         switch when {
         case .today: return today
+        case .tomorrow: return today.adding(days: 1)
         case .payday: return payday ?? today
         case .pick: return max(today, Day(pickedDate))
         }
@@ -235,11 +236,14 @@ struct AffordSheet: View {
     }
 
     private var whenChoices: [Choice<When>] {
-        var choices = [Choice(value: When.today, label: "Today", symbol: "sun.max.fill")]
-        if let payday, payday > today {
-            choices.append(Choice(value: .payday, label: "Payday", symbol: "arrow.down.circle.fill"))
+        // Same chips as the website: Today, Tomorrow, Payday {weekday}, Other day.
+        var choices = [Choice(value: When.today, label: "Today", symbol: "sun.max.fill"),
+                       Choice(value: When.tomorrow, label: "Tomorrow", symbol: "sunrise.fill")]
+        if let payday, payday > today.adding(days: 1) {
+            let wd = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][payday.weekday]
+            choices.append(Choice(value: .payday, label: "Payday \(wd)", symbol: "arrow.down.circle.fill"))
         }
-        choices.append(Choice(value: .pick, label: "Pick", symbol: "calendar"))
+        choices.append(Choice(value: .pick, label: "Other day", symbol: "calendar"))
         return choices
     }
 
