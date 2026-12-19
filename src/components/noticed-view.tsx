@@ -11,6 +11,7 @@ import { sameThing } from "@/lib/view/history";
 import { DemoCtx } from "./form";
 import { Glyph } from "@/components/icon";
 import { HistoryChart } from "./history-chart";
+import { useUsualMonth } from "./reports-view";
 import { Info } from "./info";
 import { Modal } from "./modal";
 import { Money } from "./privacy";
@@ -31,6 +32,8 @@ const RING = { good: "border-brand/40", warn: "border-warn/45", info: "border-li
  */
 export function NoticedView({ items, base, smart = false }: { items: Noticed[]; base: string; smart?: boolean }) {
   const [open, setOpen] = useState<Noticed | null>(null);
+  // The chart's line is the category's usual month, the same "usually" as the category list.
+  const leadUsual = useUsualMonth(items[0]?.category);
   if (!items.length) {
     return (
       <section aria-labelledby="noticed-title" className="space-y-3">
@@ -69,7 +72,7 @@ export function NoticedView({ items, base, smart = false }: { items: Noticed[]; 
         </button>
         {lead!.bars && lead!.bars.length > 1 && (
           <div className="px-5 pb-1">
-            <HistoryChart bars={lead!.bars} tone={lead!.tone === "good" ? "in" : "out"} selected={null} onSelect={() => setOpen(lead!)} />
+            <HistoryChart bars={lead!.bars} usual={leadUsual} tone={lead!.tone === "good" ? "in" : "out"} selected={null} onSelect={() => setOpen(lead!)} />
           </div>
         )}
         <div className="flex flex-wrap items-center gap-2 px-5 pb-4 pt-2">
@@ -110,6 +113,7 @@ function NoticedModal({ n, base, onClose }: { n: Noticed; base: string; onClose:
   const aliases = useAliases();
   const [txn, setTxn] = useState<string | null>(null);
   const [sel, setSel] = useState<string | null>(null);
+  const usualMonth = useUsualMonth(n.category);
   const [rated, setRated] = useState<boolean | null>(null);
   const [busy, start] = useTransition();
   // The charges behind it: the ones it names, or this month's in its category / at its merchant.
@@ -141,7 +145,7 @@ function NoticedModal({ n, base, onClose }: { n: Noticed; base: string; onClose:
       ) : (
         <div className="space-y-4">
           <p className="text-sm leading-relaxed text-ink">{n.detail}</p>
-          {n.bars && n.bars.length > 1 && <HistoryChart bars={n.bars} tone={n.tone === "good" ? "in" : "out"} selected={sel} onSelect={(k) => setSel(sel === k ? null : k)} />}
+          {n.bars && n.bars.length > 1 && <HistoryChart bars={n.bars} usual={usualMonth} tone={n.tone === "good" ? "in" : "out"} selected={sel} onSelect={(k) => setSel(sel === k ? null : k)} />}
           {evidence.length > 0 && (
             <div>
               <p className="mb-1 text-xs font-bold text-ink">{n.txnIds?.length ? "The charges" : sel ? "That month" : "This month"}</p>

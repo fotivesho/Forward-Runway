@@ -12,6 +12,11 @@ const UsualCtx = createContext<Record<string, number> | null>(null);
 export function UsualProvider({ usual, children }: { usual: Record<string, number>; children: React.ReactNode }) {
   return <UsualCtx.Provider value={usual}>{children}</UsualCtx.Provider>;
 }
+/** A category's usual month (the same "usually" as the category list), when the screen provides it. */
+export function useUsualMonth(category?: string): number | undefined {
+  const m = useContext(UsualCtx);
+  return category && m?.[category] ? m[category] : undefined;
+}
 
 const TONE = { warn: "text-warn", brand: "text-brand", muted: "text-muted" } as const;
 import type { CategoryGroup } from "@/lib/data/snapshot";

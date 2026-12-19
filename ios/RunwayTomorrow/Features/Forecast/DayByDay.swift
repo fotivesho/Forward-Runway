@@ -424,7 +424,7 @@ struct ReasonRows: View {
             let usual = rows.filter { $0.note == "usual for this day" }.reduce(0) { $0 + ($1.cents ?? 0) }
             let over = capCents.map { usual - $0 } ?? 0
             if let date, over > 500 {
-                Text("You usually spend \(Format.dollars(usual)) on \(Self.weekdays[date.weekday])s: \(Format.dollars(over)) more than this limit.")
+                Text("Your usual spending comes to about \(Format.dollars(usual)) this \(Self.weekdays[date.weekday]): \(Format.dollars(over)) more than this limit.")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(Theme.warn)
             }

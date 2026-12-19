@@ -7,7 +7,7 @@ import { CashFlowCard } from "@/components/spend-insights";
 import { cashFlow, monthBuckets, payPeriodBuckets } from "@/lib/view/spend";
 import { BudgetView } from "@/components/budget-view";
 import { MoneyTabs } from "@/components/money-tabs";
-import { ReportsView } from "@/components/reports-view";
+import { ReportsView, UsualProvider } from "@/components/reports-view";
 import { PageHeader } from "@/components/ui";
 import type { ViewProps } from "./types";
 import { buildDashboard } from "@/lib/view/dashboard";
@@ -114,7 +114,7 @@ export async function TrendsPage({ snapshot, today, demo = false }: ViewProps) {
         <TxnDrillProvider txns={snapshot.transactions} accounts={snapshot.accounts} today={today}>
           <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
             <MonthPulse m={pulse} />
-            <NoticedView items={shown} base={demo ? "/demo" : "/app"} smart={ai.on} />
+            <UsualProvider usual={Object.fromEntries(pulse.usual.filter((u) => u.usualCents > 0).map((u) => [u.category, u.usualCents]))}><NoticedView items={shown} base={demo ? "/demo" : "/app"} smart={ai.on} /></UsualProvider>
             {ai.on && !smartSaved && found.length > 0 && <SmartInsightsLoader />}
             <ReportsView chart={false} today={today} byMonth={byMonth} byPeriod={byPeriod} groupOf={Object.fromEntries([...names].map((c) => [c, groupOf(c, snapshot)]))} items={categoryItems(snapshot, today, from)} usual={pulse.usual} />
           </div>
