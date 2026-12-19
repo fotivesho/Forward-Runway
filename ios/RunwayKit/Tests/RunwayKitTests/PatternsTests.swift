@@ -57,6 +57,7 @@ struct PatternsTests {
         let everyday: Cents
         let low: LowPoint
         let hasModel: Bool
+        let why: [LowWhy.Row]
     }
 
     static func close(_ a: Double, _ b: Double) -> Bool { abs(a - b) <= 1e-9 * max(1, abs(b)) }
@@ -72,6 +73,8 @@ struct PatternsTests {
             #expect(line.everyday == c.line.everyday, "\(c.name) everyday total")
             #expect(line.low == c.line.low, "\(c.name) low point")
             #expect(line.hasModel == c.line.hasModel, "\(c.name) has model")
+            let f = ForecastEngine.build(c.input, horizonDays: c.line.horizon)
+            #expect(LowWhy.rows(c.input, f, byDay: line.byDay, lowDate: line.low.date) == c.line.why, "\(c.name) why the low")
 
             let model = Patterns.spendModel(c.input, today: c.input.today)
             guard let web = c.model else {

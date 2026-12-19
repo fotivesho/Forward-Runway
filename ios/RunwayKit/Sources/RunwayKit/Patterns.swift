@@ -251,3 +251,47 @@ public struct RealLine: Sendable, Hashable {
         return RealLine(real: real, everyday: everyday, low: LowPoint(date: f.days[low].date, cents: real[low]), hasModel: p != nil, byDay: byDay)
     }
 }
+
+/// Why the lowest day is as low as it is (real-line.ts lowWhy): today's cash, then each kind of money in and out up
+/// to that day. Every row is whole dollars and they add up to the low as shown (everyday spending takes the rounding).
+public enum LowWhy {
+    public struct Row: Codable, Sendable, Hashable {
+        public var key: String
+        public var label: String
+        /// Whole dollars, in cents; signed (money in +, out −).
+        public var cents: Cents
+    }
+
+    private static func whole(_ c: Cents) -> Cents { ForecastEngine.jsRound(Double(c) / 100) * 100 }
+
+    public static func rows(_ input: EngineInput, _ f: Forecast, byDay: [Day: Cents], lowDate: Day) -> [Row] {
+        guard let li = f.days.firstIndex(where: { $0.date == lowDate }) else { return [] }
+        var pay: Cents = 0, bills: Cents = 0, cards: Cents = 0, savings: Cents = 0, other: Cents = 0
+        for d in f.days[...li] {
+            for it in d.items {
+                let c = it.cashEffectCents
+                if c == 0 { continue }
+                if it.kind == .income && it.source == .rule { pay += c }
+                else if it.kind == .cardPayment || it.source == .cardStatement || it.source == .cardProjected { cards += c }
+                else if it.kind == .savingsTransfer || it.kind == .goalReserve { savings += c }
+                else if it.source == .rule && [.bill, .subscription, .loanPayment, .expense].contains(it.kind) { bills += c }
+                else { other += c }
+            }
+        }
+        let cash = EverydayCash.compute(input, f) { byDay[$0] ?? 0 }
+        let plans = cash.plansCumulative[li]
+        let low = f.days[li].closingCents - cash.cumulative[li]
+        var rows = [
+            Row(key: "start", label: "In checking today", cents: whole(f.days[0].openingCents)),
+            Row(key: "pay", label: "Paychecks", cents: whole(pay)),
+            Row(key: "bills", label: "Bills and subscriptions", cents: whole(bills)),
+            Row(key: "cards", label: "Card bills", cents: whole(cards)),
+            Row(key: "savings", label: "To savings", cents: whole(savings)),
+            Row(key: "other", label: "Other money in and out", cents: whole(other)),
+            Row(key: "plans", label: "Plans", cents: -whole(plans)),
+        ]
+        let known = rows.reduce(0) { $0 + $1.cents }
+        rows.append(Row(key: "everyday", label: "Usual everyday spending", cents: whole(low) - known))
+        return rows.filter { $0.key == "start" || $0.cents != 0 }
+    }
+}

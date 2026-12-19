@@ -31,7 +31,7 @@ import { allocate, formatCents, friendlyRoundDown, friendlyRoundUp } from "../mo
 import { demoSnapshot } from "../data/demo";
 import { toEngineInput, type Snapshot } from "../data/snapshot";
 import { predict, spendModel } from "../view/patterns";
-import { realLine } from "../view/real-line";
+import { lowWhy, realLine } from "../view/real-line";
 import { budgetMonth, type BudgetMonth } from "../view/budget-month";
 import { paceLimit, spendToday } from "../view/spend-today";
 import { categoryHistory } from "../view/category-history";
@@ -1392,7 +1392,7 @@ describe("iOS golden fixtures", () => {
           : [];
         const f = buildForecast(input, 90);
         const line = realLine(input as unknown as Snapshot, input.today, f, input);
-        return { name, input, model, windows, line: { horizon: 90, real: line.real, everyday: line.everyday, low: line.low, hasModel: line.hasModel } };
+        return { name, input, model, windows, line: { horizon: 90, real: line.real, everyday: line.everyday, low: line.low, hasModel: line.hasModel, why: lowWhy(input, f, line.byDay, line.low.date) } };
       }),
     );
   });

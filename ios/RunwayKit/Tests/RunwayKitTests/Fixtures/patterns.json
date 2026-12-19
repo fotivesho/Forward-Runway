@@ -4196,7 +4196,24 @@
     "cents": 277742,
     "date": "2026-12-06"
    },
-   "hasModel": true
+   "hasModel": true,
+   "why": [
+    {
+     "key": "start",
+     "label": "In checking today",
+     "cents": 284000
+    },
+    {
+     "key": "other",
+     "label": "Other money in and out",
+     "cents": -1200
+    },
+    {
+     "key": "everyday",
+     "label": "Usual everyday spending",
+     "cents": -5100
+    }
+   ]
   }
  },
  {
@@ -8396,7 +8413,24 @@
     "cents": 278378,
     "date": "2026-12-24"
    },
-   "hasModel": true
+   "hasModel": true,
+   "why": [
+    {
+     "key": "start",
+     "label": "In checking today",
+     "cents": 284000
+    },
+    {
+     "key": "other",
+     "label": "Other money in and out",
+     "cents": -1200
+    },
+    {
+     "key": "everyday",
+     "label": "Usual everyday spending",
+     "cents": -4400
+    }
+   ]
   }
  },
  {
@@ -12584,7 +12618,34 @@
     "cents": 82742,
     "date": "2027-03-01"
    },
-   "hasModel": true
+   "hasModel": true,
+   "why": [
+    {
+     "key": "start",
+     "label": "In checking today",
+     "cents": 284000
+    },
+    {
+     "key": "bills",
+     "label": "Bills and subscriptions",
+     "cents": -165000
+    },
+    {
+     "key": "savings",
+     "label": "To savings",
+     "cents": -30000
+    },
+    {
+     "key": "other",
+     "label": "Other money in and out",
+     "cents": -1200
+    },
+    {
+     "key": "everyday",
+     "label": "Usual everyday spending",
+     "cents": -5100
+    }
+   ]
   }
  },
  {
@@ -16784,7 +16845,34 @@
     "cents": 83378,
     "date": "2028-03-03"
    },
-   "hasModel": true
+   "hasModel": true,
+   "why": [
+    {
+     "key": "start",
+     "label": "In checking today",
+     "cents": 284000
+    },
+    {
+     "key": "bills",
+     "label": "Bills and subscriptions",
+     "cents": -165000
+    },
+    {
+     "key": "savings",
+     "label": "To savings",
+     "cents": -30000
+    },
+    {
+     "key": "other",
+     "label": "Other money in and out",
+     "cents": -1200
+    },
+    {
+     "key": "everyday",
+     "label": "Usual everyday spending",
+     "cents": -4400
+    }
+   ]
   }
  },
  {
@@ -21126,7 +21214,24 @@
     "cents": 273484,
     "date": "2026-12-06"
    },
-   "hasModel": true
+   "hasModel": true,
+   "why": [
+    {
+     "key": "start",
+     "label": "In checking today",
+     "cents": 284000
+    },
+    {
+     "key": "other",
+     "label": "Other money in and out",
+     "cents": -1200
+    },
+    {
+     "key": "everyday",
+     "label": "Usual everyday spending",
+     "cents": -9300
+    }
+   ]
   }
  },
  {
@@ -25335,7 +25440,44 @@
     "cents": -101490,
     "date": "2026-12-20"
    },
-   "hasModel": true
+   "hasModel": true,
+   "why": [
+    {
+     "key": "start",
+     "label": "In checking today",
+     "cents": 284000
+    },
+    {
+     "key": "pay",
+     "label": "Paychecks",
+     "cents": 250000
+    },
+    {
+     "key": "bills",
+     "label": "Bills and subscriptions",
+     "cents": -46000
+    },
+    {
+     "key": "cards",
+     "label": "Card bills",
+     "cents": -86000
+    },
+    {
+     "key": "savings",
+     "label": "To savings",
+     "cents": -30000
+    },
+    {
+     "key": "other",
+     "label": "Other money in and out",
+     "cents": -451200
+    },
+    {
+     "key": "everyday",
+     "label": "Usual everyday spending",
+     "cents": -22300
+    }
+   ]
   }
  },
  {
@@ -25857,7 +25999,39 @@
     "cents": 73000,
     "date": "2026-02-12"
    },
-   "hasModel": false
+   "hasModel": false,
+   "why": [
+    {
+     "key": "start",
+     "label": "In checking today",
+     "cents": 160000
+    },
+    {
+     "key": "pay",
+     "label": "Paychecks",
+     "cents": 240000
+    },
+    {
+     "key": "bills",
+     "label": "Bills and subscriptions",
+     "cents": -172000
+    },
+    {
+     "key": "cards",
+     "label": "Card bills",
+     "cents": -35000
+    },
+    {
+     "key": "savings",
+     "label": "To savings",
+     "cents": -40000
+    },
+    {
+     "key": "other",
+     "label": "Other money in and out",
+     "cents": -80000
+    }
+   ]
   }
  }
 ]

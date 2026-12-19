@@ -54,6 +54,8 @@ final class ForecastViewModel {
     private(set) var everydayCents: Cents = 0
     /// True once there's three weeks of history to learn everyday spending from.
     private(set) var hasEverydayModel = false
+    /// Why the lowest day is as low as it is: today's cash, then each kind of money in and out (real-line.ts lowWhy).
+    private(set) var lowWhy: [LowWhy.Row] = []
     private(set) var issues: [ForecastIssue] = []
     /// The day being scrubbed on the chart, if any.
     private(set) var selectedDay: Day?
@@ -129,6 +131,7 @@ final class ForecastViewModel {
         let line = RealLine.compute(input, full)
         everydayCents = line.everyday
         hasEverydayModel = line.hasModel
+        lowWhy = LowWhy.rows(input, full, byDay: line.byDay, lowDate: line.low.date)
 
         points = full.days.enumerated().map { i, d in
             BalancePoint(

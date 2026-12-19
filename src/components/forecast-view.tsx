@@ -8,7 +8,7 @@ import { addDays, dayOfWeek, diffDays, eachDay, formatShort, formatWeekday, type
 import { tidyLabel } from "@/lib/labels";
 import { ReasonRows } from "@/components/reason-rows";
 import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
-import { realLine } from "@/lib/view/real-line";
+import { lowWhy, realLine } from "@/lib/view/real-line";
 import { CashPath } from "./cash-path";
 import { Glyph } from "./icon";
 import { Info } from "./info";
@@ -34,6 +34,7 @@ export function ForecastView({ snapshot, today }: { snapshot: Snapshot; today: I
   const [horizon, setHorizon] = useState<number>(snapshot.settings.defaultHorizonDays);
   const f = useMemo(() => buildForecast(toEngineInput(snapshot, today), horizon), [snapshot, today, horizon]);
   const life = useMemo(() => realLine(snapshot, today, f), [snapshot, today, f]);
+  const why = useMemo(() => lowWhy(toEngineInput(snapshot, today), f, life.byDay, life.low.date), [snapshot, today, f, life]);
   if (snapshot.accounts.length === 0) return <EmptyState icon="plan" title="Your days ahead show up here" action={<a className="btn btn-primary btn-sm" href="/app/onboarding">Set up</a>}>Add your checking account and payday, and every day ahead gets a limit and a balance.</EmptyState>;
 
   const end = life.real.at(-1) ?? f.endingCashCents;
@@ -76,6 +77,26 @@ export function ForecastView({ snapshot, today }: { snapshot: Snapshot; today: I
               </span>
               <span className="text-faint"> · {formatShort(life.low.date)}</span>
             </p>
+            {why.length > 1 && (
+              <details className="group mt-3 rounded-2xl bg-surface-3/60 px-3.5 py-2.5">
+                <summary className="flex cursor-pointer list-none items-center justify-between text-[13px] font-semibold text-ink">
+                  Why it gets this low by {formatShort(life.low.date)}
+                  <ChevronDown aria-hidden className="h-4 w-4 text-faint transition group-open:rotate-180" />
+                </summary>
+                <ul className="mt-2 space-y-1.5 text-[13px]">
+                  {why.map((r) => (
+                    <li key={r.key} className="flex justify-between gap-3">
+                      <span className="text-muted">{r.label}{r.key === "everyday" ? " (estimate)" : ""}</span>
+                      <span className={`tabular font-semibold ${r.key === "start" ? "text-ink" : r.cents > 0 ? "text-brand" : "text-ink"}`}>{r.key === "start" ? "" : r.cents > 0 ? "+" : "−"}<Money cents={Math.abs(r.cents)} whole /></span>
+                    </li>
+                  ))}
+                  <li className="flex justify-between gap-3 border-t border-line pt-1.5 font-bold">
+                    <span className="text-ink">Lowest, {formatShort(life.low.date)}</span>
+                    <span className={`tabular ${below ? "text-warn" : "text-ink"}`}><Money cents={why.reduce((t, r) => t + r.cents, 0)} whole sign={life.low.cents < 0} /></span>
+                  </li>
+                </ul>
+              </details>
+            )}
             <div className="mt-4">
               <CashPath
                 dates={f.days.map((d) => d.date)}

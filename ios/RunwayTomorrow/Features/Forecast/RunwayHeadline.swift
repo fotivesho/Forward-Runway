@@ -44,7 +44,46 @@ struct RunwayHeadline: View {
                 Text("· \(Format.shortDate(low.day))").foregroundStyle(.secondary)
             }
             .font(.callout)
+            if model.lowWhy.count > 1 { whyLow(low, below: below) }
         }
+    }
+
+    /// The same breakdown as the website's Plan hero: from today's cash to the lowest day, adding up exactly.
+    private func whyLow(_ low: BalancePoint, below: Bool) -> some View {
+        DisclosureGroup {
+            VStack(spacing: 6) {
+                ForEach(model.lowWhy, id: \.key) { r in
+                    HStack {
+                        Text(r.label + (r.key == "everyday" ? " (estimate)" : "")).foregroundStyle(.secondary)
+                        Spacer(minLength: 8)
+                        Text((r.key == "start" ? "" : r.cents > 0 ? "+" : "−") + Format.dollars(abs(r.cents)))
+                            .fontWeight(.semibold)
+                            .monospacedDigit()
+                            .foregroundStyle(r.key != "start" && r.cents > 0 ? Theme.brand : Theme.display)
+                    }
+                }
+                Divider().overlay(Theme.hairline)
+                HStack {
+                    Text("Lowest, \(Format.shortDate(low.day))").fontWeight(.bold)
+                    Spacer()
+                    Text(Format.dollars(model.lowWhy.reduce(0) { $0 + $1.cents }))
+                        .fontWeight(.bold)
+                        .monospacedDigit()
+                        .foregroundStyle(below ? Theme.warn : Theme.display)
+                }
+            }
+            .font(.footnote)
+            .padding(.top, 8)
+        } label: {
+            Text("Why it gets this low by \(Format.shortDate(low.day))")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(Theme.display)
+        }
+        .tint(.secondary)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
+        .background(Theme.surface.opacity(0.6), in: .rect(cornerRadius: 16, style: .continuous))
+        .padding(.top, 6)
     }
 
     // MARK: Scrubbing
