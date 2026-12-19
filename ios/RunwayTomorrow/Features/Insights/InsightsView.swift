@@ -646,11 +646,13 @@ private struct CategoriesCard: View {
         if let last = report.last {
             let frac = CategoryHistory.frac(last, today: today)
             let rows = CategoryHistory.rows(report, target: last)
+            // Bills and anything with no everyday spending (a gym membership): the same line Budget draws.
+            let fixedCat = { (c: String) in Insights.isBillLike(c) || (!usual.isEmpty && !usual.contains { $0.category == c }) }
+            let bills = rows.filter { fixedCat($0.c) }
             let quiet = rows.filter { $0.now <= 0 }
-            let bills = rows.filter { Insights.isBillLike($0.c) }
             // Bills and fixed costs live in Bills: folded here so the list is your everyday spending, like the card above.
             let foldBills = !showBills && !bills.isEmpty && bills.count < rows.count
-            let shown = (showQuiet || quiet.count == rows.count ? rows : rows.filter { $0.now > 0 }).filter { !foldBills || !Insights.isBillLike($0.c) }
+            let shown = (showQuiet || quiet.count == rows.count ? rows : rows.filter { $0.now > 0 }).filter { !foldBills || !fixedCat($0.c) }
             if !rows.isEmpty {
                 VStack(alignment: .leading, spacing: 10) {
                     HStack(alignment: .firstTextBaseline) {
