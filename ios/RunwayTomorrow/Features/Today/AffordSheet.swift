@@ -636,7 +636,7 @@ private struct LowPointBars: View {
         let top = Double(max(before, after, floorCents, 1))
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline) {
-                Text("Lowest point")
+                Text("Lowest in 90 days")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.secondary)
                 Spacer()

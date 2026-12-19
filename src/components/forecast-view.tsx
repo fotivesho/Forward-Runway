@@ -55,7 +55,7 @@ export function ForecastView({ snapshot, today }: { snapshot: Snapshot; today: I
           <div className="p-4 sm:p-5">
             <div className="flex items-center justify-between gap-2">
               <h2 id="fc-title" className="text-sm font-bold text-muted">
-                Lowest ahead
+                Lowest in {horizon} days
                 <Info label="How this is worked out">
                   The lowest your checking balance will get, looking ahead. We start from today&apos;s balance, add each paycheck, subtract each bill, card payment and plan{life.hasModel ? ", and also subtract your usual everyday spending (learned from your habits)" : ""}. The lowest point is when money is tightest. If it stays above your minimum, you&apos;re safe. The faint line shows scheduled items only.
                 </Info>

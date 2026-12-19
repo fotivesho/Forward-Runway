@@ -119,7 +119,6 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
   const firstGood = timeChecks.find((t) => t.c.verdict === "yes");
   // The other way to pay, and the cheapest fix that works: another card, then another day; savings and the rest stay in the options.
   const other = payChecks.find((o) => o.id !== payWith) ?? null;
-  const said = check ? explain(check, reserved) : { title: "", why: "" };
   // On the Debit / Credit switch: a ✓ beside the one that fits, only when debit and card answer differently.
   const payDiffers = payChecks.length > 1 && payChecks.some((o) => o.c.verdict !== payChecks[0]!.c.verdict);
   const fitsMark = (id: string | null) =>
@@ -181,6 +180,8 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
   // move only shows when nothing cheaper works and this purchase needs one.
   const fix: { label: string; sub?: string; go: () => void } | null =
     (note?.tone === "loud" ? move ?? cheaper : cheaper ?? (check && check.verdict !== "yes" ? move : null)) ?? null;
+  // The headline names the same fix the button below offers, so there's one answer.
+  const said = check ? explain(check, reserved, fix && fix !== move ? fix.label.replace(/: fits$/, "") : undefined) : { title: "", why: "" };
   const [open, setOpen] = useState<string | null>(null);
 
   // The ripple: cash ahead with your usual everyday spending, with and without this purchase.

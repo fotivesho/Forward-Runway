@@ -219,7 +219,7 @@ function doableTitle(a: AffordCheck["action"]): string {
     case "skip_plan":
       return "Needs you to skip another plan.";
     case "lean":
-      return "Needs you to spend less until payday.";
+      return a.title.replace(/^Run lean until (.*)$/, "Needs smaller daily limits until $1.");
     case "wait":
       return "Needs you to wait a little.";
     case "cheaper":
@@ -307,7 +307,7 @@ export function NoteLine({ note }: { note: { tone: "loud" | "quiet"; text: strin
 }
 
 /** The answer in plain words: a short headline and one sentence of why, with the real numbers. */
-export function explain(check: AffordCheck, reservedCents = 0): { title: string; why: string } {
+export function explain(check: AffordCheck, reservedCents = 0, fixLabel?: string): { title: string; why: string } {
   const r = check.room;
   const period = span(r.start, r.end);
   const floor = check.floorCents;
@@ -340,8 +340,12 @@ export function explain(check: AffordCheck, reservedCents = 0): { title: string;
     : card
       ? `${card.name.split(" ")[0]} bill would be ${dollars(card.withCents - card.capCents)} more than you can pay.`
       : `You have ${dollars(r.before)} for ${period}; this is ${dollars(r.shortfall)} more.`;
-  if (check.verdict === "yes_with_plan") return { title: "With a change", why: `${doableTitle(check.action)} ${check.action.kind === "move" && below ? `Without it: ${gap.charAt(0).toLowerCase()}${gap.slice(1)}` : gap}` };
-  return { title: "Not yet", why: `${gap} Savings can't cover it yet.` };
+  // Both reasons when both apply, so a savings amount bigger than the dip still adds up.
+  const both = below && r.shortfall > 0 && !card
+    ? `It's more than the ${dollars(r.before)} you have for ${period}, and your balance would dip to ${dollars(after)} on ${formatShort(afterDate)}.`
+    : gap;
+  if (check.verdict === "yes_with_plan") return { title: "With a change", why: `${fixLabel ? `${fixLabel}.` : doableTitle(check.action)} ${both}` };
+  return { title: "Not yet", why: `${both} Savings can't cover it yet.` };
 }
 
 /**

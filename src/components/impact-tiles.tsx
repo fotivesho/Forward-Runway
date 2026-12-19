@@ -138,7 +138,7 @@ function LowTile({ before, after, date, floor }: { before: number; after: number
   else say = <>Drops <B>{d(drop)}</B> to <B>{d(after)}</B>, <B className="text-danger">{d(floor - after)} under your minimum</B>.</>;
   const c = x(floor);
   return (
-    <Shell label="Lowest balance" when={formatShort(date)}>
+    <Shell label="Lowest in 90 days" when={formatShort(date)}>
       <div className="relative mx-2 mb-1 mt-3 h-9" role="img" aria-label={`Lowest balance from ${d(before)} to ${d(after)}, minimum ${d(floor)}`}>
         <div className="absolute inset-x-0 top-[13px] h-1.5 rounded-full" style={{ background: `linear-gradient(90deg, color-mix(in srgb, var(--color-danger) 30%, transparent) ${c}%, color-mix(in srgb, var(--color-brand) 25%, transparent) ${c}%)` }} />
         <div className="absolute top-[4px] h-6 border-l-2 border-dashed border-muted" style={{ left: `${c}%` }} />

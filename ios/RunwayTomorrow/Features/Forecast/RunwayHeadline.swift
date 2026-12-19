@@ -23,7 +23,7 @@ struct RunwayHeadline: View {
     private func runwayView(_ s: RunwaySummary) -> some View {
         if let low = model.lowestPoint {
             let below = low.cents < model.floorCents
-            Text("Lowest ahead")
+            Text("Lowest in \(model.horizon.rawValue) days")
                 .font(.footnote.weight(.semibold))
                 .textCase(.uppercase)
                 .tracking(0.6)
