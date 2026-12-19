@@ -50,6 +50,7 @@ struct PlanEstimatesTests {
         let sources: [CalendarSourceName]
         let expected: [Expected]
         let results: [PlanResult]
+        let pairs: [[PairOption]]
         let bias: [String: Double]
     }
 
@@ -113,6 +114,7 @@ struct PlanEstimatesTests {
             #expect(SmartEstimate.spending(v.input).count == (n == 0 ? f.explore.count : f.explore.count + 6), "spending \(n)")
             #expect(EventViews.categoryAverages(v.input) == (n == 0 ? f.averages : EventViews.categoryAverages(v.input)), "averages")
             #expect(PlanResults.of(v.input, events: v.events, corrections: v.corrections) == v.results, "results \(n)")
+            #expect(v.results.map { PlanResults.pairOptions(v.input, date: $0.date, plannedCents: $0.plannedCents) } == v.pairs, "pairs \(n)")
             let bias = PlanResults.bias(v.input, events: v.events, corrections: v.corrections)
             #expect(bias.keys.sorted() == v.bias.keys.sorted(), "bias keys \(n)")
             for (k, b) in v.bias { #expect(abs((bias[k] ?? 0) - b) < 1e-12, "bias \(k)") }

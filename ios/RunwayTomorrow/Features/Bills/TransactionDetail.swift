@@ -25,6 +25,8 @@ struct TransactionDetail: View {
     @State private var repeating = false
     @State private var showRule: RuleRecord?
     @State private var offer: Repeats.Offer?
+    @State private var planNote: String?
+    @AppStorage(PlanStore.key) private var plansData = Data()
 
     private let aliases = CloudSync.aliases()
     private var txn: OneTimeTransaction? { EngineMapping.transaction(record) }
@@ -58,6 +60,7 @@ struct TransactionDetail: View {
                 VStack(alignment: .leading, spacing: 22) {
                     header
                     repeatsCard
+                    planCard
                     if let h = history {
                         insights(h)
                     } else {
@@ -144,6 +147,69 @@ struct TransactionDetail: View {
         .padding(.horizontal, 16)
         .background {
             HeroGlow(tint: tint).clipShape(.rect(cornerRadius: 28, style: .continuous))
+        }
+    }
+
+    // MARK: Plan
+
+    /// txn-plan.tsx: "Was this for a plan?" right on the charge. Pair it with one tap, or unpair it; the plan then
+    /// uses this charge for "How did it go?" and for how your estimates learn.
+    @ViewBuilder private var planCard: some View {
+        if !isIn, let txn {
+            let book = PlanStore.decode(plansData)
+            let all = PlanResults.of(EngineInput(today: today, transactions: txns), events: book.events, corrections: book.corrections)
+            let paired = all.first { $0.actual?.txnId == txn.id }
+            let near = all
+                .filter { abs($0.date.days(until: txn.date)) <= 10 && $0.eventId != paired?.eventId }
+                .sorted { abs($0.date.days(until: txn.date)) < abs($1.date.days(until: txn.date)) }
+                .prefix(4)
+            if paired != nil || !near.isEmpty {
+                VStack(alignment: .leading, spacing: 10) {
+                    if let p = paired {
+                        HStack(spacing: 12) {
+                            Glyph(style: CategoryStyle.of(p.category) ?? CategoryStyle.plan, size: 36)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("FOR A PLAN").font(.caption2.weight(.bold)).foregroundStyle(.secondary)
+                                Text(p.title).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.display).lineLimit(1)
+                                Text("\(Format.shortDate(p.date)) · planned \(Format.dollars(p.plannedCents)) · spent \(Format.dollars(txn.amountCents))")
+                                    .font(.caption).foregroundStyle(.secondary).monospacedDigit()
+                            }
+                            Spacer(minLength: 8)
+                            Button("Unpair") {
+                                withAnimation(.smooth) { PlanStore.unmatchPlan(p.eventId, txnId: txn.id) }
+                                planNote = "Unpaired. \(p.title) will look for another charge."
+                            }
+                            .font(.footnote.weight(.semibold))
+                            .buttonStyle(.bordered)
+                            .buttonBorderShape(.capsule)
+                            .tint(Theme.brand)
+                        }
+                    } else {
+                        Text("WAS THIS FOR A PLAN?").font(.caption2.weight(.bold)).foregroundStyle(.secondary)
+                        ChipFlow(spacing: 6) {
+                            ForEach(Array(near), id: \.eventId) { p in
+                                Button {
+                                    withAnimation(.smooth) { PlanStore.checkPlan(p.eventId, txnId: txn.id) }
+                                    planNote = "Paired with \(p.title)."
+                                } label: {
+                                    (Text(p.title).fontWeight(.semibold) + Text(" · \(Format.shortDate(p.date))").foregroundStyle(.secondary))
+                                        .font(.footnote)
+                                        .padding(.horizontal, 12)
+                                        .padding(.vertical, 8)
+                                        .background(Theme.background, in: .capsule)
+                                        .overlay(Capsule().stroke(Theme.hairline))
+                                }
+                                .buttonStyle(.plain)
+                                .foregroundStyle(Theme.display)
+                            }
+                        }
+                    }
+                    if let planNote { Text(planNote).font(.caption).foregroundStyle(.secondary) }
+                }
+                .padding(14)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Theme.surface, in: .rect(cornerRadius: 18, style: .continuous))
+            }
         }
     }
 

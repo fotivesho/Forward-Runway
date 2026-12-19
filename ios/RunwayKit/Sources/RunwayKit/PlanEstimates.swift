@@ -652,6 +652,14 @@ public struct PlanResult: Codable, Sendable, Hashable {
     public var diffCents: Cents?
 }
 
+/// A charge you could pair a plan with (actuals.ts PairOption).
+public struct PairOption: Codable, Sendable, Hashable {
+    public var id: String
+    public var description: String
+    public var date: Day
+    public var cents: Cents
+}
+
 public struct PlanAccuracy: Codable, Sendable, Hashable {
     public var category: String
     public var plans: Int
@@ -709,6 +717,22 @@ public enum PlanResults {
                                   confirmed: check?.ok == true, diffCents: best.map { $0.cents - planned }))
         }
         return out.reversed()
+    }
+
+    /// actuals.ts pairOptions: charges near a plan's date (ten days either side), closest day first, then closest amount.
+    public static func pairOptions(_ input: EngineInput, date: Day, plannedCents: Cents, n: Int = 6) -> [PairOption] {
+        let near = input.transactions.filter { t in
+            t.status == .posted && t.direction == .outflow && !Patterns.notSpendingTxn(t) && abs(date.days(until: t.date)) <= 10
+        }
+        let sorted = near.enumerated().sorted { x, y in
+            let a = x.element, b = y.element
+            let da = abs(date.days(until: a.date)), db = abs(date.days(until: b.date))
+            if da != db { return da < db }
+            let ga = abs(a.amountCents - plannedCents), gb = abs(b.amountCents - plannedCents)
+            if ga != gb { return ga < gb }
+            return x.offset < y.offset
+        }
+        return sorted.prefix(n).map { PairOption(id: $0.element.id, description: $0.element.description, date: $0.element.date, cents: $0.element.amountCents) }
     }
 
     public static func accuracy(_ results: [PlanResult]) -> [PlanAccuracy] {

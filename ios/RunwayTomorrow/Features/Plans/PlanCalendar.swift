@@ -393,8 +393,9 @@ struct PlanResultsCard: View {
     var body: some View {
         let results = PlanResults.of(state.input, events: state.book.events, corrections: state.book.corrections)
         let matched = results.filter { $0.actual != nil }
+        let waiting = Array(results.filter { $0.actual == nil }.prefix(3))
         let acc = PlanResults.accuracy(results)
-        if !matched.isEmpty {
+        if !matched.isEmpty || !waiting.isEmpty {
             // The total is the rows you see, each rounded as shown, so it always adds up on screen.
             // A row that reads "on plan ✓" counts as $0, as it shows.
             let net = matched.prefix(5).reduce(0) { t, r in
@@ -402,12 +403,25 @@ struct PlanResultsCard: View {
                 return Double(abs(d)) < max(200, Double(r.plannedCents) * 0.03) ? t : t + Cents((Double(d) / 100 + 0.5).rounded(.down)) * 100
             }
             VStack(alignment: .leading, spacing: 12) {
-                SectionTitle(text: "How your plans went", trailing: net > 0 ? "+\(Format.dollars(net)) over" : "\(Format.dollars(-net)) under")
-                SurfaceCard {
-                    ForEach(Array(matched.prefix(5).enumerated()), id: \.element.eventId) { i, r in
-                        if i > 0 { RowDivider() }
-                        row(r)
+                SectionTitle(text: "How your plans went", trailing: matched.isEmpty ? nil : net > 0 ? "+\(Format.dollars(net)) over" : "\(Format.dollars(-net)) under")
+                if !matched.isEmpty {
+                    SurfaceCard {
+                        ForEach(Array(matched.prefix(5).enumerated()), id: \.element.eventId) { i, r in
+                            if i > 0 { RowDivider() }
+                            row(r)
+                        }
                     }
+                }
+                if !waiting.isEmpty {
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text("WAITING FOR A CHARGE").font(.caption2.weight(.bold)).foregroundStyle(.secondary)
+                            .padding(.horizontal, 14).padding(.top, 12)
+                        ForEach(Array(waiting.enumerated()), id: \.element.eventId) { i, r in
+                            if i > 0 { RowDivider() }
+                            waitingRow(r)
+                        }
+                    }
+                    .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
                 }
                 if !acc.isEmpty {
                     VStack(alignment: .leading, spacing: 10) {
@@ -462,7 +476,8 @@ struct PlanResultsCard: View {
                     if r.confirmed != true {
                         Button("That's the charge", systemImage: "checkmark") { withAnimation(.smooth) { PlanStore.checkPlan(r.eventId, txnId: txn) } }
                     }
-                    Button("Not this charge · keeps looking", systemImage: "arrow.uturn.backward") {
+                    pickMenu(r, current: txn)
+                    Button("Unpair · keeps looking", systemImage: "arrow.uturn.backward") {
                         withAnimation(.smooth) { PlanStore.unmatchPlan(r.eventId, txnId: txn) }
                     }
                     Divider()
@@ -476,6 +491,44 @@ struct PlanResultsCard: View {
                 }
                 .accessibilityLabel("Is this the charge for \(r.title)?")
             }
+        }
+        .padding(14)
+    }
+
+    /// plan-result-menu.tsx "Pick a different charge": charges ten days either side, closest first.
+    @ViewBuilder private func pickMenu(_ r: PlanResult, current: String?) -> some View {
+        let options = PlanResults.pairOptions(state.input, date: r.date, plannedCents: r.plannedCents).filter { $0.id != current }
+        if !options.isEmpty {
+            Menu(current == nil ? "Pick the charge" : "Pick a different charge", systemImage: "arrow.left.arrow.right") {
+                ForEach(options, id: \.id) { o in
+                    Button("\(o.description) · \(Format.shortDate(o.date)) · \(Format.exact(o.cents))") {
+                        withAnimation(.smooth) { PlanStore.checkPlan(r.eventId, txnId: o.id) }
+                    }
+                }
+            }
+        }
+    }
+
+    private func waitingRow(_ r: PlanResult) -> some View {
+        HStack(spacing: 12) {
+            Glyph(style: CategoryStyle.of(r.category) ?? CategoryStyle.plan, size: 34)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(r.title).font(.subheadline.weight(.semibold)).lineLimit(2)
+                Text("\(Format.shortDate(r.date)) · planned \(Format.dollars(r.plannedCents))").font(.caption).foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 8)
+            Menu {
+                pickMenu(r, current: nil)
+                Divider()
+                Button("I didn't spend on it", systemImage: "nosign") { withAnimation(.smooth) { PlanStore.unmatchPlan(r.eventId, txnId: nil) } }
+            } label: {
+                Text("Pair ›")
+                    .font(.footnote.weight(.semibold))
+                    .padding(.horizontal, 12).padding(.vertical, 6)
+                    .background(Theme.brand.opacity(0.15), in: .capsule)
+                    .foregroundStyle(Theme.brand)
+            }
+            .accessibilityLabel("Pair \(r.title) with a charge")
         }
         .padding(14)
     }

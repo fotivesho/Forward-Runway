@@ -55,7 +55,7 @@ import { accountLines, goalLines, netWorth } from "../view/accounts";
 import { buildEventViews, categoryAverages, eventCorrections } from "../view/dashboard";
 import { estimatePlan, planCategory, readTitle } from "../view/estimate";
 import { categoryList, exploreData, profileCategory } from "../view/explore";
-import { biasByCategory, planResults } from "../view/actuals";
+import { biasByCategory, pairOptions, planResults } from "../view/actuals";
 import { estimateEventCost, normalizeTitle, similarity } from "../calendar/estimate";
 import { findDuplicates } from "../calendar/duplicates";
 import { autoPosted } from "../data/match";
@@ -834,6 +834,7 @@ describe("iOS golden fixtures", () => {
       sources: s.calendarSources.map((c) => ({ id: c.id, name: c.name })),
       expected: buildEventViews(s, today, addDays(today, -60), addDays(today, 90)).map((v) => ({ id: v.event.id, category: v.event.category, estimate: v.estimate, plannedCents: v.plannedCents, duplicate: v.duplicate, sourceName: v.sourceName })),
       results: planResults(s, today),
+      pairs: planResults(s, today).map((r) => pairOptions(s, r.date, r.plannedCents)),
       bias: biasByCategory(s, today),
     });
     const busy: Snapshot = {

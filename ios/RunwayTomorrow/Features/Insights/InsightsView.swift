@@ -963,7 +963,7 @@ private struct ProfileHeroCard: View {
 }
 
 /// Wraps its children onto new lines, like chips.
-private struct ChipFlow: Layout {
+struct ChipFlow: Layout {
     var spacing: CGFloat = 6
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
