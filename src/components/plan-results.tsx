@@ -9,7 +9,8 @@ import { PlanResultMenu } from "./plan-result-menu";
 export function PlanResults({ results, acc, limit = 5, accLimit = 3 }: { results: PlanResult[]; acc: Accuracy[]; limit?: number; accLimit?: number }) {
   const matched = results.filter((r) => r.actual);
   if (!matched.length) return null;
-  const net = matched.reduce((a, r) => a + r.diffCents!, 0);
+  // The total is the rows you see, each rounded as shown, so it always adds up on screen.
+  const net = matched.slice(0, limit).reduce((a, r) => a + Math.round(r.diffCents! / 100) * 100, 0);
   return (
     <section className="panel p-4 sm:p-5" aria-labelledby="results-title">
       <div className="flex items-baseline justify-between gap-2">
@@ -46,8 +47,8 @@ export function PlanResults({ results, acc, limit = 5, accLimit = 3 }: { results
         })}
       </ul>
       {acc.length > 0 && (
-        <div className="mt-3 rounded-2xl bg-surface-2/60 p-3">
-          <p className="text-xs font-bold text-ink">How close your estimates run</p>
+        <details className="mt-3 rounded-2xl bg-surface-2/60 p-3">
+          <summary className="cursor-pointer text-xs font-bold text-ink">How close your estimates run ›</summary>
           <ul className="mt-2 space-y-2">
             {acc.slice(0, accLimit).map((a) => {
               const within = Math.round(a.withinPct * 100);
@@ -62,7 +63,7 @@ export function PlanResults({ results, acc, limit = 5, accLimit = 3 }: { results
               );
             })}
           </ul>
-        </div>
+        </details>
       )}
     </section>
   );

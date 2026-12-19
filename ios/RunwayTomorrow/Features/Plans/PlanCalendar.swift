@@ -393,7 +393,8 @@ struct PlanResultsCard: View {
         let matched = results.filter { $0.actual != nil }
         let acc = PlanResults.accuracy(results)
         if !matched.isEmpty {
-            let net = matched.reduce(0) { $0 + ($1.diffCents ?? 0) }
+            // The total is the rows you see, each rounded as shown, so it always adds up on screen.
+            let net = matched.prefix(5).reduce(0) { $0 + Cents((Double($1.diffCents ?? 0) / 100 + 0.5).rounded(.down)) * 100 }
             VStack(alignment: .leading, spacing: 12) {
                 SectionTitle(text: "How your plans went", trailing: net > 0 ? "+\(Format.dollars(net)) over" : "\(Format.dollars(-net)) under")
                 SurfaceCard {
