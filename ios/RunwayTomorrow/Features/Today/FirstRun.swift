@@ -79,22 +79,18 @@ struct FirstRun: View {
             VStack(spacing: 18) {
                 title("Your take-home pay", "What lands in checking each payday, after taxes.")
                 AmountField(caption: "Each paycheck", amount: $pay, autofocus: true)
-                SurfaceCard {
-                    VStack(spacing: 0) {
-                        Picker("How often", selection: $frequency) {
-                            Text("Every week").tag(Frequency.weekly)
-                            Text("Every 2 weeks").tag(Frequency.biweekly)
-                            Text("15th and last day").tag(Frequency.semimonthly)
-                            Text("Once a month").tag(Frequency.monthly)
-                        }
-                        .padding(.horizontal, 16)
-                        .padding(.vertical, 8)
-                        if frequency != .semimonthly {
-                            Divider().padding(.leading, 16)
-                            DatePicker("Next payday", selection: $nextPayday, in: Date.now..., displayedComponents: .date)
-                                .padding(.horizontal, 16)
-                                .padding(.vertical, 8)
-                        }
+                ChoiceChips(choices: [
+                    Choice(value: Frequency.weekly, label: "Every week", symbol: "calendar"),
+                    Choice(value: Frequency.biweekly, label: "Every 2 weeks", symbol: "calendar.badge.clock"),
+                    Choice(value: Frequency.semimonthly, label: "15th and last day", symbol: "calendar.day.timeline.left"),
+                    Choice(value: Frequency.monthly, label: "Once a month", symbol: "calendar.circle"),
+                ], selection: $frequency)
+                if frequency != .semimonthly {
+                    SurfaceCard {
+                        DatePicker("Next payday", selection: $nextPayday, in: Date.now..., displayedComponents: .date)
+                            .tint(Theme.brand)
+                            .padding(.horizontal, 16)
+                            .padding(.vertical, 8)
                     }
                 }
             }
