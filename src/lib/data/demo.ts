@@ -45,6 +45,16 @@ export function demoSnapshot(today: ISODate, nowIso: string): Snapshot {
     ["Transport", 1_200, 3_500],
     ["Shopping", 2_000, 7_000],
   ];
+  // Fictional shops, so a row reads "Pho Garden · Dining", not "Dining · Dining". Picked by date, not at random,
+  // so the amounts and dates stay exactly as they were.
+  const MERCHANTS: Record<string, string[]> = {
+    Groceries: ["Green Basket", "Harbor Market", "Fresh Fields"],
+    Dining: ["Pho Garden", "Luna Tacos", "Basil & Rye"],
+    Coffee: ["Bean There", "Morning Cup"],
+    Transport: ["Metro Fare", "City Rideshare"],
+    Shopping: ["Corner Goods", "Nova Home", "Thread & Co"],
+  };
+  const shop = (cat: string, n: number) => MERCHANTS[cat]?.[n % MERCHANTS[cat]!.length] ?? cat;
   const transactions: OneTimeTransaction[] = [];
   for (let i = 40; i >= 1; i--) {
     const count = rand() < 0.35 ? 0 : rand() < 0.6 ? 1 : 2;
@@ -57,7 +67,7 @@ export function demoSnapshot(today: ISODate, nowIso: string): Snapshot {
         amountCents: amount,
         direction: "out",
         accountId: rand() < 0.55 ? ID.visa : ID.checking,
-        description: cat === "Coffee" ? "Coffee" : `${cat}`,
+        description: shop(cat, i + k),
         category: cat,
         status: "posted",
         cleared: true, // already in the demo balances
@@ -79,7 +89,7 @@ export function demoSnapshot(today: ISODate, nowIso: string): Snapshot {
         amountCents: amount,
         direction: "out",
         accountId: older() < 0.55 ? ID.visa : ID.checking,
-        description: cat,
+        description: shop(cat, i + k),
         category: cat,
         status: "posted",
         cleared: true,
@@ -97,8 +107,8 @@ export function demoSnapshot(today: ISODate, nowIso: string): Snapshot {
     });
   for (let k = 0; k < 13; k++) {
     const payday = 10 + 14 * k; // paydays were 10, 24, 38… days ago
-    add(payday, 4_000 + life() * 4_000, "Shopping");
-    if (payday - 1 >= 1) add(payday - 1, 2_500 + life() * 2_500, "Dining");
+    add(payday, 4_000 + life() * 4_000, "Shopping", "Nova Home");
+    if (payday - 1 >= 1) add(payday - 1, 2_500 + life() * 2_500, "Dining", "Basil & Rye");
   }
   for (let i = 180; i >= 1; i--) {
     const day = daysAgo(i);

@@ -47,6 +47,19 @@ public enum SampleHousehold {
             ("Transport", 1_200, 3_500),
             ("Shopping", 2_000, 7_000),
         ]
+        // Fictional shops, so a row reads "Pho Garden · Dining", not "Dining · Dining". Picked by date, not at random,
+        // so the amounts and dates stay exactly as they were. The same as the website's demo.
+        let merchants: [String: [String]] = [
+            "Groceries": ["Green Basket", "Harbor Market", "Fresh Fields"],
+            "Dining": ["Pho Garden", "Luna Tacos", "Basil & Rye"],
+            "Coffee": ["Bean There", "Morning Cup"],
+            "Transport": ["Metro Fare", "City Rideshare"],
+            "Shopping": ["Corner Goods", "Nova Home", "Thread & Co"],
+        ]
+        func shop(_ cat: String, _ n: Int) -> String {
+            guard let list = merchants[cat] else { return cat }
+            return list[n % list.count]
+        }
         var transactions: [OneTimeTransaction] = []
         func history(_ rand: inout LCG, days: StrideThrough<Int>, idBlock: String) {
             for i in days {
@@ -57,7 +70,7 @@ public enum SampleHousehold {
                     let account = rand.next() < 0.55 ? ID.visa : ID.checking
                     transactions.append(OneTimeTransaction(
                         id: "00000000-0000-4000-\(idBlock)-\(pad(i * 10 + k, 12))", date: daysAgo(i), amountCents: amount,
-                        direction: .outflow, accountId: account, description: cat, category: cat, status: .posted, cleared: true, flexible: true
+                        direction: .outflow, accountId: account, description: shop(cat, i + k), category: cat, status: .posted, cleared: true, flexible: true
                     ))
                 }
             }
@@ -80,8 +93,8 @@ public enum SampleHousehold {
         }
         for k in 0..<13 {
             let payday = 10 + 14 * k
-            add(payday, 4_000 + life.next() * 4_000, "Shopping")
-            if payday - 1 >= 1 { add(payday - 1, 2_500 + life.next() * 2_500, "Dining") }
+            add(payday, 4_000 + life.next() * 4_000, "Shopping", "Nova Home")
+            if payday - 1 >= 1 { add(payday - 1, 2_500 + life.next() * 2_500, "Dining", "Basil & Rye") }
         }
         for i in stride(from: 180, through: 1, by: -1) {
             if daysAgo(i).weekday == 6 { add(i, 3_000 + life.next() * 2_500, "Dining", "Dinner out") }
