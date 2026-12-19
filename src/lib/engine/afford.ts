@@ -436,7 +436,9 @@ function usualLow(input: EngineInput, f: Forecast, byDay?: Record<ISODate, Cents
 }
 
 /** The one word for a verdict, the same everywhere (sheet, landing, plans). */
-export function verdictWord(c: Pick<AffordCheck, "verdict" | "headline">): string {
+export function verdictWord(c: Pick<AffordCheck, "verdict" | "headline"> & { action?: { kind: string } }): string {
   if (c.verdict === "yes") return c.headline === "Yes, it's already planned." ? "Planned" : "Fits";
-  return c.verdict === "yes_with_plan" ? "With a change" : "Not yet";
+  // Dipping into savings is a different kind of yes than a small trim, so it has its own word.
+  if (c.verdict === "yes_with_plan") return c.action?.kind === "move" ? "With savings" : "With a change";
+  return "Not yet";
 }

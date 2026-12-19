@@ -261,7 +261,8 @@ struct VerdictHero: View {
     static func word(_ c: AffordCheck) -> String {
         switch c.verdict {
         case .yes: c.headline == "Yes, it's already planned." ? "Planned" : "Fits"
-        case .yesWithPlan: "With a change"
+        // Dipping into savings is a different kind of yes than a small trim (as on the website).
+        case .yesWithPlan: c.action.kind == .move ? "With savings" : "With a change"
         case .notYet: "Not yet"
         }
     }

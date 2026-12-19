@@ -1,5 +1,6 @@
 "use client";
 
+import { verdictWord } from "@/lib/engine/afford";
 import { useDeferredValue, useMemo, useState } from "react";
 import { addManualEvent, coverShortfall, deleteScenario, saveScenario } from "@/app/app/actions";
 import { addDays, dayOfWeek, diffDays, formatShort, isISODate, type ISODate } from "@/lib/dates";
@@ -36,7 +37,6 @@ const OWN_KINDS: Array<[string | null, string]> = [
   ["Dining", "Dining out"], ["Shopping", "Shopping"], ["Entertainment", "Event or show"], ["Travel", "Trip"], ["Gifts", "Gift"],
   ["Celebrations", "Party"], ["Personal care", "Self-care"], ["Home", "Home"], ["Car", "Car"], [null, "Something else"],
 ];
-const VERDICT_SHORT = { yes: "Fits", yes_with_plan: "With a change", not_yet: "Not yet" } as const;
 
 /**
  * What if: the money question, answered in one place. Your numbers up top, one question box,
@@ -344,7 +344,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
                               >
                                 <span className="block truncate text-[10px] text-muted">{t.label}</span>
                                 <span className="block text-[11px] font-semibold text-ink">{formatShort(t.date)}</span>
-                                <span className={`block text-[11px] font-bold ${LOOK[t.c.verdict].word}`}>{LOOK[t.c.verdict].icon} {VERDICT_SHORT[t.c.verdict]}</span>
+                                <span className={`block text-[11px] font-bold ${LOOK[t.c.verdict].word}`}>{LOOK[t.c.verdict].icon} {verdictWord(t.c)}</span>
                               </button>
                             ))}
                           </div>

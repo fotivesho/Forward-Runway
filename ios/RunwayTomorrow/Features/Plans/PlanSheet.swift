@@ -439,7 +439,7 @@ private struct PlanDetail: View {
             if let a = moveAnswer, let moveTo {
                 HStack(spacing: 6) {
                     Text("On \(Format.shortDate(moveTo)):").foregroundStyle(.secondary)
-                    Text(a.verdict == .yes ? "Fits" : a.verdict == .yesWithPlan ? "With a change" : "Not yet")
+                    Text(VerdictHero.word(a))
                         .fontWeight(.semibold)
                         .foregroundStyle(PlanTone.color(a.verdict))
                 }

@@ -1,4 +1,5 @@
 "use client";
+import { verdictWord } from "@/lib/engine/afford";
 import { planCategory } from "@/lib/view/estimate";
 import { PlanCategoryIcon } from "./plan-category-icon";
 
@@ -162,7 +163,7 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
   const betterOther = other && check && rank[other.verdict] < rank[check.verdict];
   const needs = !duplicate && estimate.needsInput && event.capCents == null;
   const cents = check ? view.plannedCents : (advice?.capCents ?? estimate.cents);
-  const verdictLabel = saved ? (saved.verdict === "yes" ? (saved.headline === "Yes, it's already planned." ? "Planned" : "Fits") : saved.verdict === "yes_with_plan" ? "With a change" : "Not yet") : "";
+  const verdictLabel = saved ? verdictWord(saved) : "";
   const badge = needs ? (
     <StatusPill tone="info">Needs a cost</StatusPill>
   ) : saved && !advice?.userDecided ? (
@@ -466,7 +467,7 @@ function PlanMenu({ view, onOpen }: { view: EventView; onOpen: () => void }) {
           </div>
           {answer && date && (
             <p className="text-xs text-muted">
-              On {formatShort(date)}: <span className={answer.verdict === "yes" ? "font-semibold text-brand" : answer.verdict === "yes_with_plan" ? "font-semibold text-warn" : "font-semibold text-danger"}>{answer.verdict === "yes" ? "Fits" : answer.verdict === "yes_with_plan" ? "With a change" : "Not yet"}</span>
+              On {formatShort(date)}: <span className={answer.verdict === "yes" ? "font-semibold text-brand" : answer.verdict === "yes_with_plan" ? "font-semibold text-warn" : "font-semibold text-danger"}>{verdictWord(answer)}</span>
             </p>
           )}
           <div className="flex gap-2">
