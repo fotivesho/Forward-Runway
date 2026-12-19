@@ -341,7 +341,7 @@ export function explain(check: AffordCheck, reservedCents = 0, fixLabel?: string
     if (r.borrowed > 0) {
       return { title: "Fits", why: `Just: uses ${dollars(r.borrowed)} of next pay period's money.` };
     }
-    return { title: "Fits", why: `${dollars(r.after)} left for ${period} after this.` };
+    return { title: "Fits", why: `Your spare cash for ${period} goes from ${dollars(r.before)} to ${dollars(r.after)}.` };
   }
   const gap = below
     ? `Drops you to ${dollars(after)} on ${formatShort(afterDate)}, under your ${dollars(floor)} minimum.`

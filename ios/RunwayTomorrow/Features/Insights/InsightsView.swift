@@ -731,9 +731,9 @@ private struct CategoriesCard: View {
                 Text(Format.dollars(u?.nowCents ?? r.now)).font(.body.weight(.semibold)).monospacedDigit()
                 if let gap {
                     if abs(gap) < 2_500 {
-                        Text("on pace").font(.caption2).foregroundStyle(.secondary)
+                        Text("about usual so far").font(.caption2).foregroundStyle(.secondary)
                     } else {
-                        Text("\(Format.dollars(abs(gap))) \(gap > 0 ? "ahead of" : "under") pace")
+                        Text("\(Format.dollars(abs(gap))) \(gap > 0 ? "more" : "less") than usual so far")
                             .font(.caption2.weight(.semibold))
                             .foregroundStyle(gap > 0 ? Theme.warn : Theme.brand)
                     }

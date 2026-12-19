@@ -115,7 +115,8 @@ struct TodayScreen: View {
                                      payday: plan.allowance.periods.dropFirst().first(where: \.startsWithIncome)?.start,
                                      spareCents: max(0, plan.poolCents - plan.days.reduce(0) { $0 + $1.eventCents }))
                         if let run { StreakRow(past: Array(run.results.suffix(7)), best: run.best) { streakDay = StreakSheet.Start(day: $0) } }
-                        if let picked = capDays.first(where: { $0.cap.date == (pickedDay ?? today) })
+                        // A day's breakdown opens when you tap it (the hero already answers today), as on the website.
+                        if pickedDay != nil, let picked = capDays.first(where: { $0.cap.date == (pickedDay ?? today) })
                             ?? plan.days.first.map({ DayLimits.CapDay(cap: $0, estimate: false) }) {
                             let d = picked.cap
                             DayCard(cap: d, estimate: picked.estimate, items: forecast?.days.first(where: { $0.date == d.date })?.items ?? [], today: today,

@@ -1,9 +1,10 @@
+import { Fold } from "@/components/fold";
 import { CategoryManager } from "@/components/category-manager";
 import { CalendarSettings } from "@/components/calendar-settings";
 import { CATEGORY_LIST, isNotSpending } from "@/lib/categories";
 import { QuickAction } from "@/components/form";
 import { DeleteAccountForm, DeleteDataForm, ImportForm, PasswordForm, ProfileForm, SettingsForm } from "@/components/settings-forms";
-import { Card, Disclosure, EmptyState, PageHeader } from "@/components/ui";
+import { Disclosure, EmptyState, PageHeader } from "@/components/ui";
 import { ThemeToggle } from "@/components/theme";
 import { MorningToggle, NotifyChoices } from "@/components/morning-toggle";
 import { PayWith } from "@/components/pay-with";
@@ -30,21 +31,21 @@ export function SettingsView({ snapshot, user, demo = false }: ViewProps) {
     <>
       <PageHeader title="Settings" subtitle={user.email ? `Signed in as ${user.email}` : undefined} />
       <div className="grid gap-4">
-        <Card title="Profile"><ProfileForm snapshot={snapshot} /></Card>
-        <Card title={<>Appearance <Info label="Appearance">&ldquo;Auto&rdquo; matches your phone or computer&apos;s light or dark setting. Whatever you pick is saved to your account and used on every device.</Info></>}>
+        <Fold title="Profile"><ProfileForm snapshot={snapshot} /></Fold>
+        <Fold title={<>Appearance <Info label="Appearance">&ldquo;Auto&rdquo; matches your phone or computer&apos;s light or dark setting. Whatever you pick is saved to your account and used on every device.</Info></>}>
           <ThemeToggle saved={snapshot.profile.theme} persist={!demo} showLabels />
-        </Card>
-        <Card title={<>Morning note <Info label="Morning note">Each morning, a notification with today&apos;s limit and the one thing worth knowing about the day (a plan, payday, a grocery run that&apos;s due). Tap it to open your day. It&apos;s set per device.</Info></>}>
+        </Fold>
+        <Fold title={<>Morning note <Info label="Morning note">Each morning, a notification with today&apos;s limit and the one thing worth knowing about the day (a plan, payday, a grocery run that&apos;s due). Tap it to open your day. It&apos;s set per device.</Info></>}>
           <MorningToggle demo={demo} />
           <NotifyChoices demo={demo} evening={(snapshot.corrections.find((c) => c.kind === "preference" && c.matchKey === "notify_evening")?.value as { on?: boolean } | undefined)?.on !== false} recap={(snapshot.corrections.find((c) => c.kind === "preference" && c.matchKey === "notify_recap")?.value as { on?: boolean } | undefined)?.on !== false} />
-        </Card>
+        </Fold>
         {!demo && aiState(snapshot).configured && (
-          <Card id="smart-help" title={<>Smart help <Info label="Smart help">Optional AI that explains your money in plain words. It reads the same numbers you see; your forecast, limits and insights are worked out by the app itself either way.</Info></>}>
+          <Fold id="smart-help" title={<>Smart help <Info label="Smart help">Optional AI that explains your money in plain words. It reads the same numbers you see; your forecast, limits and insights are worked out by the app itself either way.</Info></>}>
             <SmartHelpSwitch configured on={aiState(snapshot).on} />
             {aiState(snapshot).on && <AiVoicePicker initial={aiVoicePref(snapshot)} />}
-          </Card>
+          </Fold>
         )}
-        <Card title={<>Everyday purchases <Info label="Everyday purchases">Card purchases leave your cash on the statement&apos;s due date, not the day you buy. Debit purchases leave the same day. Auto reads it from your recent history. This changes when your forecast shows money leaving, not your daily limits.</Info></>}>
+        <Fold title={<>Everyday purchases <Info label="Everyday purchases">Card purchases leave your cash on the statement&apos;s due date, not the day you buy. Debit purchases leave the same day. Auto reads it from your recent history. This changes when your forecast shows money leaving, not your daily limits.</Info></>}>
           {(() => {
             const input = toEngineInput(snapshot, new Date().toISOString().slice(0, 10));
             const split = everydayPaySplit({ ...input, everydayPay: "auto" });
@@ -52,10 +53,10 @@ export function SettingsView({ snapshot, user, demo = false }: ViewProps) {
             const auto = split.length ? split.map((x) => `${Math.round(x.share * 100)}% ${cards.find((c) => c.id === x.accountId)?.name ?? "card"}`).join(", ") + (split.reduce((t, x) => t + x.share, 0) < 0.98 ? ", rest debit" : "") : "mostly debit";
             return <PayWith value={input.everydayPay ?? "auto"} cards={cards.map((c) => ({ id: c.id, name: c.name }))} auto={auto} />;
           })()}
-        </Card>
-        <Card id="calendars" title={<>Calendars <Info label="Calendars">Plans come from the calendars you connect here. We read them on a schedule and price each plan; only calendars you add are read.</Info></>}><CalendarSettings snapshot={snapshot} /></Card>
-        <Card title="Forecast & advice"><SettingsForm snapshot={snapshot} /></Card>
-        <Card id="categories" title={<>Categories <Info label="Categories">Rename any category, built-in ones too, or delete one by moving what&apos;s in it to another. Everything in it moves: transactions, repeating items, plans, its budget and symbol. New transactions from your bank that would have landed in the old one land in the new one.</Info></>}>
+        </Fold>
+        <Fold id="calendars" title={<>Calendars <Info label="Calendars">Plans come from the calendars you connect here. We read them on a schedule and price each plan; only calendars you add are read.</Info></>}><CalendarSettings snapshot={snapshot} /></Fold>
+        <Fold title="Forecast & advice" open><SettingsForm snapshot={snapshot} /></Fold>
+        <Fold id="categories" title={<>Categories <Info label="Categories">Rename any category, built-in ones too, or delete one by moving what&apos;s in it to another. Everything in it moves: transactions, repeating items, plans, its budget and symbol. New transactions from your bank that would have landed in the old one land in the new one.</Info></>}>
           {(() => {
             const hidden = snapshot.hiddenCategories ?? [];
             const count = new Map<string, number>();
@@ -65,8 +66,8 @@ export function SettingsView({ snapshot, user, demo = false }: ViewProps) {
               .sort((a, b) => (count.get(b) ?? 0) - (count.get(a) ?? 0) || a.localeCompare(b));
             return <CategoryManager categories={names.map((n) => ({ name: n, count: count.get(n) ?? 0 }))} hidden={hidden} />;
           })()}
-        </Card>
-        <Card title={<>What {APP_NAME} remembers <Info label="What we remember">When you correct a cost or make a decision, we remember it so you don&apos;t have to repeat yourself next time. Remove anything you&apos;d rather we forget.</Info></>} id="memory">
+        </Fold>
+        <Fold title={<>What {APP_NAME} remembers <Info label="What we remember">When you correct a cost or make a decision, we remember it so you don&apos;t have to repeat yourself next time. Remove anything you&apos;d rather we forget.</Info></>} id="memory">
           <h3 className="text-sm font-bold text-ink">Event cost corrections</h3>
           {corrections.length === 0 ? (
             <p className="text-sm text-faint">None yet. Correct an event's cost and tick “Remember this for similar events”.</p>
@@ -103,8 +104,8 @@ export function SettingsView({ snapshot, user, demo = false }: ViewProps) {
               <div className="mt-2"><QuickAction action={clearDecisions} fields={{}} confirm="Clear your decision history?" variant="secondary">Clear history</QuickAction></div>
             </>
           )}
-        </Card>
-        <Card title="Privacy" id="privacy">
+        </Fold>
+        <Fold title="Privacy" id="privacy">
           <div className="space-y-5">
             <div>
               <h3 className="mb-2 text-sm font-bold text-ink">Hide amounts on screen <Info label="Hide amounts on screen">Hides every dollar amount on screen until you turn it back on. Handy when someone&apos;s looking over your shoulder.</Info></h3>
@@ -136,7 +137,7 @@ export function SettingsView({ snapshot, user, demo = false }: ViewProps) {
               <DeleteAccountForm />
             </div>
           </div>
-        </Card>
+        </Fold>
         {snapshot.accounts.length === 0 && <EmptyState title="Nothing set up yet" action={<a className="btn btn-primary" href={base + "/onboarding"}>Start setup</a>} />}
       </div>
     </>

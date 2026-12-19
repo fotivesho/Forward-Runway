@@ -369,8 +369,9 @@ const monthYear = (key: string) => `${MONTH_NAMES[Number(key.slice(5, 7)) - 1]} 
 function VsUsual({ now, byNow, small }: { now: number; byNow: number; small?: boolean }) {
   const d = now - byNow;
   const size = small ? "text-[10px]" : "text-[13px]";
-  if (Math.abs(d) < 2_500) return <span className={`block ${size} text-faint`}>on pace</span>;
-  return <span className={`block ${size} font-semibold ${d > 0 ? "text-warn" : "text-brand"}`}><Money cents={Math.abs(d)} whole /> {d > 0 ? "ahead of" : "under"} pace</span>;
+  if (Math.abs(d) < 2_500) return <span className={`block ${size} text-faint`}>about usual so far</span>;
+  // Against your usual by this day (not the budget), so it says "usual".
+  return <span className={`block ${size} font-semibold ${d > 0 ? "text-warn" : "text-brand"}`}><Money cents={Math.abs(d)} whole /> {d > 0 ? "more" : "less"} than usual so far</span>;
 }
 
 /** How far from average: "+20%" in amber when higher, "−15%" in green when lower, "≈ avg" when close. */

@@ -878,8 +878,9 @@ struct HistoryCard: View {
         let start = today.startOfMonth
         let frac = min(1, Double(start.days(until: today) + 1) / Double(start.days(until: start.endOfMonth) + 1))
         let d = history.nowCents - Cents((Double(usualCents) * frac).rounded())
-        if abs(d) < 2_500 { return ("on pace", .muted) }
-        return ("\(Format.dollars(abs(d))) \(d > 0 ? "ahead of" : "under") pace", d > 0 ? .warn : .brand)
+        if abs(d) < 2_500 { return ("about usual so far", .muted) }
+        // Against your usual by this day (not the budget), so it says "usual", as on the website.
+        return ("\(Format.dollars(abs(d))) \(d > 0 ? "more" : "less") than usual so far", d > 0 ? .warn : .brand)
     }
 
     private func color(_ tone: CategoryHistory.Tone) -> Color {
