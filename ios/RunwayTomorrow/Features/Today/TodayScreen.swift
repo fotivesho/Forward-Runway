@@ -463,9 +463,8 @@ private struct DayCapsStrip: View {
         let limits = toPay.reduce(0) { $0 + max(0, $1.cap.capCents - $1.cap.eventCents) }
         let plans = toPay.reduce(0) { $0 + $1.cap.eventCents }
         var text = "Until payday these add up to \(Format.dollars(limits))"
-        if plans > 0 { text += ", plus \(Format.dollars(plans)) for plans" }
-        text += "."
-        if spareCents > limits + 500 { text += " Spare cash: \(Format.dollars(spareCents)); the limits keep you on budget." }
+        text += spareCents > limits + 500 ? " of your \(Format.dollars(spareCents)) spare cash, so \(Format.dollars(spareCents - limits)) stays free." : "."
+        if plans > 0 { text += " Plans (\(Format.dollars(plans))) are already set aside." }
         return text
     }
 

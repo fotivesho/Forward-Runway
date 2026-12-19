@@ -454,7 +454,7 @@ private struct SpendingMoneyMeter: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline) {
-                Text(room.start == room.end ? "Spending money, \(room.start.short)" : "Spending money, \(room.start.short)–\(room.end.short)")
+                Text(room.start == room.end ? "Spare cash, \(room.start.short)" : "Spare cash, \(room.start.short)–\(room.end.short)")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.secondary)
                 Spacer()

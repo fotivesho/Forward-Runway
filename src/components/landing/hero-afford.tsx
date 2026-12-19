@@ -215,7 +215,7 @@ export function HeroAfford({
                   />
                 ) : (
                   <Meter
-                    label="Spending money"
+                    label="Spare cash"
                     when={`${formatShort(r.start)}–${formatShort(r.end)}`}
                     before={r.before}
                     after={Math.max(0, r.after)}

@@ -147,7 +147,7 @@ export function Story({ d }: { d: LandingData }) {
           <p className={`font-display mt-4 text-4xl leading-none ${d.scenario.verdict === "yes" ? "text-brand" : d.scenario.verdict === "not_yet" ? "text-danger" : "text-warn"}`}>{verdictWord(d.scenario)}</p>
           <dl className="mt-5 divide-y divide-line border-y border-line">
             <div className="flex items-baseline justify-between gap-3 py-3">
-              <dt className="text-sm text-muted">Free to spend until {formatShort(d.scenario.room.end)}</dt>
+              <dt className="text-sm text-muted">Spare cash until {formatShort(d.scenario.room.end)}</dt>
               <dd className="font-num text-lg text-ink"><span className="mr-1.5 text-sm text-faint line-through">{usd(d.scenario.room.before)}</span>{usd(d.scenario.room.after)}</dd>
             </div>
             <div className="flex items-baseline justify-between gap-3 py-3">

@@ -76,9 +76,9 @@ function PotTile({ check, reservedCents }: { check: AffordCheck; reservedCents: 
     say = <>Takes <B>{d(take)}</B> of your {d(r.before)}. <B className="text-brand">{d(left)} left</B>, about {d(Math.floor(left / days))} a day.</>;
   }
   return (
-    <Shell label="Spending money" when={when}>
+    <Shell label="Spare cash" when={when}>
       <Parts
-        label={`Spending money: ${d(left)} left, ${d(take)} this${over > 0 ? `, ${d(over)} short` : ""}`}
+        label={`Spare cash: ${d(left)} left, ${d(take)} this${over > 0 ? `, ${d(over)} short` : ""}`}
         segs={[
           { key: "left", cents: left, bg: "var(--color-brand)" },
           { key: "this", cents: take, bg: GOLD },

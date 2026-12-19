@@ -332,8 +332,9 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
       </ol>
       {toPay.length > 1 && (
         <p className="mt-2.5 text-[12px] text-faint">
-          Until payday these add up to <Money cents={limitsSum} whole className="font-semibold text-muted" />{plansSum > 0 && <>, plus <Money cents={plansSum} whole className="font-semibold text-muted" /> for plans</>}.
-          {spare > limitsSum + 500 && <> Spare cash: <Money cents={spare} whole className="font-semibold text-muted" />; the limits keep you on budget.</>}
+          Until payday these add up to <Money cents={limitsSum} whole className="font-semibold text-muted" />
+          {spare > limitsSum + 500 ? <> of your <Money cents={spare} whole className="font-semibold text-muted" /> spare cash, so <Money cents={spare - limitsSum} whole className="font-semibold text-muted" /> stays free.</> : "."}
+          {plansSum > 0 && <> Plans (<Money cents={plansSum} whole className="font-semibold text-muted" />) are already set aside.</>}
         </p>
       )}
       {(
