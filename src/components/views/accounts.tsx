@@ -10,7 +10,7 @@ import { AccountGrid, AddInModal, type AccountTile } from "@/components/account-
 import { Info } from "@/components/info";
 import type { ViewProps } from "./types";
 import { BankConnections, type BankConnectionView } from "@/components/bank-connect";
-import { diffDays, formatShort } from "@/lib/dates";
+import { addDays, diffDays, formatShort } from "@/lib/dates";
 import { archiveAccount, deleteAccount, deleteGoal, deleteStatement, markStatementPaid } from "@/app/app/actions";
 import { ReplaceWithBankForm } from "@/components/replace-with-bank";
 import { BankAccountPanel } from "@/components/bank-account-panel";
@@ -166,13 +166,18 @@ export function AccountsView({
             const left = Math.max(0, g.targetCents - bal);
             const months = g.targetDate ? Math.max(1, diffDays(today, g.targetDate) / 30.4) : null;
             const need = months ? Math.ceil(left / months / 100) * 100 : null;
+            // Keep today's pace instead: roughly when it gets there, so short isn't the only answer.
+            const exact = g.targetDate ? diffDays(today, g.targetDate) / 30.4 : 0;
+            const pace = reach != null && exact > 0 ? (reach - bal) / exact : 0;
+            const at = pace > 0 && left / pace <= 120 ? addDays(today, Math.ceil((left / pace) * 30.4)) : null;
+            const atLabel = at ? `${formatShort(at).split(" ")[0]} ${at.slice(0, 4)}` : null;
             return (
               <div className="rounded-xl bg-surface-2/60 p-3 text-[13px] text-muted">
                 <p><Money cents={bal} whole className="font-semibold text-ink" /> saved of <Money cents={g.targetCents} whole /> · <Money cents={left} whole /> to go</p>
                 {occ && <p className="mt-1">Next in: <Money cents={occ.cents} whole className="font-semibold text-ink" /> on {formatShort(occ.date)}</p>}
                 {need != null && left > 0 && (reach != null && reach >= g.targetCents
                   ? <p className="mt-1">On track for {formatShort(g.targetDate!)} at your current pace.</p>
-                  : <p className="mt-1">{reach != null && <>At your current pace you&apos;ll be <Money cents={g.targetCents - Math.round(reach)} whole className="font-semibold text-warn" /> short by {formatShort(g.targetDate!)}. </>}Save about <Money cents={need} whole className="font-semibold text-ink" /> a month to make it.</p>)}
+                  : <p className="mt-1">{reach != null && <>At your current pace you&apos;ll be <Money cents={g.targetCents - Math.round(reach)} whole className="font-semibold text-warn" /> short by {formatShort(g.targetDate!)}. </>}Save about <Money cents={need} whole className="font-semibold text-ink" /> a month to make it{atLabel ? <>, or keep your pace and aim for <span className="font-semibold text-ink">{atLabel}</span></> : ""}.</p>)}
               </div>
             );
           })()}

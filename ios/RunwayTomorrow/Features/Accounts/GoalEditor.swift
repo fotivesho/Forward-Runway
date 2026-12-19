@@ -60,6 +60,11 @@ struct GoalEditor: View {
         let by = goal.targetISO.flatMap(Day.init(iso:))
         let months = by.map { max(1, Double(Day.today().days(until: $0)) / 30.4) }
         let need = months.map { Cents((Double(left) / $0 / 100).rounded(.up)) * 100 }
+        // Keep today's pace instead: roughly when it gets there, as on the website.
+        let exact = by.map { Double(Day.today().days(until: $0)) / 30.4 } ?? 0
+        let pace = line.reach.map { exact > 0 ? ($0 - Double(line.balance)) / exact : 0 } ?? 0
+        let at: Day? = pace > 0 && Double(left) / pace <= 120 ? Day.today().adding(days: Int((Double(left) / pace * 30.4).rounded(.up))) : nil
+        let atLabel = at.map { "\(Format.shortDate($0).split(separator: " ").first ?? "") \($0.year)" }
         return Section {
             VStack(alignment: .leading, spacing: 6) {
                 Text("\(Format.dollars(line.balance)) saved of \(Format.dollars(goal.targetCents)) · \(Format.dollars(left)) to go")
@@ -73,7 +78,7 @@ struct GoalEditor: View {
                         Text("On track for \(Format.shortDate(by)) at your current pace.")
                     } else {
                         Text((line.reach.map { "At your current pace you'll be \(Format.dollars(goal.targetCents - Cents($0.rounded()))) short by \(Format.shortDate(by)). " } ?? "")
-                             + "Save about \(Format.dollars(need)) a month to make it.")
+                             + "Save about \(Format.dollars(need)) a month to make it" + (atLabel.map { ", or keep your pace and aim for \($0)." } ?? "."))
                     }
                 }
             }
