@@ -6,6 +6,13 @@ public enum AffordText {
     /// Estimates read better in whole dollars: "$1,234", "−$12".
     /// Fits with room to spare: yes, and even at your usual pace the balance stays at or above your minimum
     /// (afford-text.ts fitsOutright). The bar for suggesting another way to pay (a card) as the easy answer.
+    /// The verdict as shown (afford-text.ts shownVerdict): a yes that only holds on your daily limits, dipping
+    /// under your minimum at your usual pace, reads as needing a change, not as a clean fit.
+    public static func shownVerdict(_ check: AffordCheck) -> AffordVerdict {
+        if check.verdict != .yes || check.headline == "Yes, it's already planned." { return check.verdict }
+        return (check.lowestUsual ?? check.lowest).after.cents < check.floorCents ? .yesWithPlan : .yes
+    }
+
     public static func fitsOutright(_ check: AffordCheck) -> Bool {
         check.verdict == .yes && (check.lowestUsual ?? check.lowest).after.cents >= check.floorCents
     }
@@ -93,11 +100,7 @@ public enum AffordText {
             }
             // It fits your limits, but at your usual pace the balance dips under your minimum.
             if after < floor {
-                var c = check
-                c.lowestUsual = nil
-                c.lowest.after.cents = max(floor, check.lowest.after.cents)
-                let w = explain(c, reservedCents: reservedCents)
-                return Said(title: "Fits", why: "If you keep to your daily limits. \(w.why)")
+                return Said(title: "Only on your limits", why: "Only if you keep to your daily limits. At your usual pace your balance dips to \(dollars(after)) on \(afterDate.short), \(dollars(floor - after)) under your \(dollars(floor)) minimum.")
             }
             if let card {
                 return Said(title: "Fits", why: "\(first(card.name)) bill \(card.due.short) becomes \(dollars(card.withCents)), payable in full.")

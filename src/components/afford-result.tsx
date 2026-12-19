@@ -19,7 +19,7 @@ export const LOOK = {
 } as const;
 
 export { dollars, span } from "@/lib/view/afford-text";
-import { dollars, span, explain } from "@/lib/view/afford-text";
+import { dollars, span, explain, shownVerdict } from "@/lib/view/afford-text";
 export { explain };
 
 /** One answer tile: label, big number with a small note beside it, a bar, and a status line. */
@@ -316,7 +316,7 @@ export function PlanImpact({
   const tried = trying ? [base.action, ...base.alternatives].find((x) => x.title === trying) : undefined;
   const previewed = tried && preview ? preview(tried) : null;
   const check = previewed ?? base;
-  const look = LOOK[check.verdict];
+  const look = LOOK[shownVerdict(check)];
   const floor = check.floorCents;
   const { title, why } = explain(check, reservedCents);
   const [chosen, setChosen] = useState<{ option: AffordCheck["action"]; payWith?: string | null; decline?: boolean } | null>(null);

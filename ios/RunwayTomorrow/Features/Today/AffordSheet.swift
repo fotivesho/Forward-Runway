@@ -32,6 +32,8 @@ struct AffordSheet: View {
     @State private var preview: AffordCheck?
     /// Paying cash needs a change but your card covers it: the card leads (as on the website).
     @State private var cardFits: (id: String, name: String, due: Day?, bill: Cents?, low: Cents, lowDate: Day)?
+    /// Checked the card and it doesn't fit either (under your minimum): said, so it's clear it was considered.
+    @State private var cardMiss: (low: Cents, lowDate: Day)?
 
     enum When: Hashable { case today, tomorrow, payday, pick }
 
@@ -117,6 +119,12 @@ struct AffordSheet: View {
                         }
                         VerdictHero(check: check, title: label.trimmingCharacters(in: .whitespaces))
                             .transition(.move(edge: .bottom).combined(with: .opacity))
+                        if let miss = cardMiss {
+                            Text("On credit it doesn't fit either: your lowest balance would be \(AffordText.dollars(miss.low)) on \(miss.lowDate.short), under your \(AffordText.dollars(check.floorCents)) minimum.")
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                        }
                         MoneyCard(check: check, today: today, purchaseDay: day)
                         OptionsList(check: check, picked: picked, preview: preview) { option in
                             pick(option)
@@ -143,7 +151,7 @@ struct AffordSheet: View {
         .tint(Theme.brand)
         .task(id: CheckKey(input: input, request: request)) {
             guard let request else {
-                withAnimation(.smooth) { check = nil; cardFits = nil }
+                withAnimation(.smooth) { check = nil; cardFits = nil; cardMiss = nil }
                 return
             }
             // A short pause so typing "1200" checks once, not four times.
@@ -154,19 +162,24 @@ struct AffordSheet: View {
             if Task.isCancelled { return }
             // Paying cash needs a change: would the card cover it, keeping your minimum? The same test as Plan › What if.
             var fits: (id: String, name: String, due: Day?, bill: Cents?, low: Cents, lowDate: Day)?
+            var miss: (low: Cents, lowDate: Day)?
             let paysCash = payOptions.first { $0.id == payWith }.map { AccountKind(rawValue: $0.kindRaw) != .creditCard } ?? true
-            if result.verdict != .yes, paysCash, let card = payOptions.first(where: { AccountKind(rawValue: $0.kindRaw) == .creditCard }) {
+            if !AffordText.fitsOutright(result), paysCash, let card = payOptions.first(where: { AccountKind(rawValue: $0.kindRaw) == .creditCard }) {
                 var onCard = request
                 onCard.paymentAccountId = card.id
                 let r = await Task.detached(priority: .userInitiated) { [onCard] in Afford.check(ctx, onCard) }.value
                 if AffordText.fitsOutright(r) {
                     let low = (r.lowestUsual ?? r.lowest).after
                     fits = (card.id, card.name, r.card?.due, r.card?.withCents, low.cents, low.date)
+                } else {
+                    let low = (r.lowestUsual ?? r.lowest).after
+                    if low.cents < r.floorCents { miss = (low.cents, low.date) }
                 }
             }
             if Task.isCancelled { return }
             withAnimation(.smooth) {
                 cardFits = fits
+                cardMiss = miss
                 check = result
                 picked = nil
                 preview = nil
@@ -323,7 +336,7 @@ struct VerdictHero: View {
     }
 
     var body: some View {
-        let style = Self.style(check.verdict)
+        let style = Self.style(AffordText.shownVerdict(check))
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 14) {
                 Image(systemName: style.symbol)

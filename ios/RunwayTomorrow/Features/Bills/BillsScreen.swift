@@ -616,9 +616,9 @@ struct AutoHero: View {
                     HStack(spacing: 4) {
                         Text("Everyday with plans \(Format.dollars(b))")
                         if b > a.yoursCents {
-                            Text("· \(Format.dollars(b - a.yoursCents)) more than this").fontWeight(.semibold).foregroundStyle(Color(light: 0xF5C94F, dark: 0xF5C94F))
+                            Text("· \(Format.dollars((Cents((Double(b) / 100).rounded()) - Cents((Double(a.yoursCents) / 100).rounded())) * 100)) more than this").fontWeight(.semibold).foregroundStyle(Color(light: 0xF5C94F, dark: 0xF5C94F))
                         } else {
-                            Text("· \(Format.dollars(a.yoursCents - b)) not budgeted")
+                            Text("· \(Format.dollars((Cents((Double(a.yoursCents) / 100).rounded()) - Cents((Double(b) / 100).rounded())) * 100)) not budgeted")
                         }
                     }
                     .font(.caption)

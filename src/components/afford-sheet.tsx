@@ -8,7 +8,7 @@ import { checkAffordability } from "@/lib/engine";
 import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
 import type { buildDashboard } from "@/lib/view/dashboard";
 import { LOOK, dollars, explain } from "./afford-result";
-import { fitsOutright } from "@/lib/view/afford-text";
+import { fitsOutright, shownVerdict } from "@/lib/view/afford-text";
 import { Modal } from "./modal";
 
 const QUICK = [50, 100, 250, 500, 1_000];
@@ -35,15 +35,21 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
   );
   const said = check ? explain(check) : null;
   // When debit needs a change but a card fits, say so here too (the same fix Plan › What if offers first).
-  const onCard = useMemo(() => {
-    if (!input || !check || check.verdict === "yes" || !cents) return null;
+  const cardTry = useMemo(() => {
+    if (!input || !check || fitsOutright(check) || !cents) return null;
+    let miss: { name: string; low: { cents: number; date: ISODate } } | null = null;
     for (const c of snapshot.accounts.filter((a) => a.kind === "credit_card" && !a.archived)) {
       const r = checkAffordability({ input, events: m.planned, calendarIncomplete: m.coverage.incomplete, nextPayday: m.nextPayday, usualByDay: m.usualByDay }, { amountCents: cents, date, paymentAccountId: c.id, reservedCents: 0 });
+      const low = (r.lowestUsual ?? r.lowest).after;
       // The same test as Plan › What if: on the card it fits, and your balance stays above your minimum.
-      if (fitsOutright(r)) { const low = (r.lowestUsual ?? r.lowest).after; return { name: c.name, due: r.card?.due ?? null, bill: r.card?.withCents ?? null, low }; }
+      if (fitsOutright(r)) return { fits: { name: c.name, due: r.card?.due ?? null, bill: r.card?.withCents ?? null, low }, miss: null };
+      miss ??= { name: c.name, low };
     }
-    return null;
+    return { fits: null, miss };
   }, [input, check, cents, date, snapshot.accounts, m]);
+  const onCard = cardTry?.fits ?? null;
+  // Checked the card and it doesn't fit either: say so, so it's clear it was considered.
+  const cardMiss = cardTry?.miss ?? null;
 
   return (
     <>
@@ -100,10 +106,13 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
                     <p className="mt-1 text-sm text-muted">Your lowest balance stays {dollars(onCard.low.cents)} ({formatShort(onCard.low.date)}).</p>
                   </div>
                 )}
-                <div className={`rounded-2xl border !border-transparent ${onCard ? "p-3.5" : "p-4"} ${LOOK[check.verdict].panel}`}>
-                  <p className={`text-xs font-bold uppercase tracking-[0.1em] ${LOOK[check.verdict].word}`}>{LOOK[check.verdict].icon} {onCard ? `On debit · ${said.title}` : said.title}</p>
+                <div className={`rounded-2xl border !border-transparent ${onCard ? "p-3.5" : "p-4"} ${LOOK[shownVerdict(check)].panel}`}>
+                  <p className={`text-xs font-bold uppercase tracking-[0.1em] ${LOOK[shownVerdict(check)].word}`}>{LOOK[shownVerdict(check)].icon} {onCard ? `On debit · ${said.title}` : said.title}</p>
                   <p className={`mt-1 leading-snug text-ink ${onCard ? "text-sm" : "text-base font-semibold"}`}>{said.why}</p>
                 </div>
+                {cardMiss && cardMiss.low.cents < check.floorCents && (
+                  <p className="px-1 text-[13px] text-muted">On credit it doesn&apos;t fit either: your lowest balance would be {dollars(cardMiss.low.cents)} on {formatShort(cardMiss.low.date)}, under your {dollars(check.floorCents)} minimum.</p>
+                )}
               </div>
             ) : (
               <p className="pt-6 text-center text-sm text-faint">

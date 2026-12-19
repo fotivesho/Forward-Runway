@@ -7,7 +7,7 @@ import { addDays, dayOfWeek, diffDays, formatShort, formatWeekday, isISODate, ty
 import { parseDollars } from "@/lib/money";
 import { checkAffordability, compareScenario, everydayCash, previewOption, nextOccurrence, ruleOccurrences, type Adjustment } from "@/lib/engine";
 import { LOOK, NoteLine, PlanImpact, explain, impactNote } from "./afford-result";
-import { fitsOutright } from "@/lib/view/afford-text";
+import { fitsOutright, shownVerdict } from "@/lib/view/afford-text";
 import { Info } from "./info";
 import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
 import { ForecastChart } from "./forecast-chart";
@@ -131,7 +131,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
         : [],
     [ctx, valid, cents, date, cards, reserved],
   );
-  const firstGood = timeChecks.find((t) => t.c.verdict === "yes");
+  const firstGood = timeChecks.find((t) => fitsOutright(t.c));
   // The other way to pay, and the cheapest fix that works: another card, then another day; savings and the rest stay in the options.
   const other = payChecks.find((o) => o.id !== payWith) ?? null;
   // On the Debit / Credit switch: a ✓ beside the one that fits, only when debit and card answer differently.
@@ -314,9 +314,9 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
       {/* The answer: the verdict, why in one line, the cheapest fix as one tap, then short lines that open the detail */}
       {check && (
         <section className="panel p-4 sm:p-5" aria-live="polite" aria-labelledby="wi-a">
-          <div className={`rounded-2xl p-4 ${LOOK[check.verdict].panel} !border-transparent border`}>
-            <h2 id="wi-a" className={`text-lg font-bold leading-snug ${LOOK[check.verdict].word}`}>{LOOK[check.verdict].icon} {said.title}</h2>
-            {!note && <p className={`mt-1 text-sm ${LOOK[check.verdict].word}`}>{said.why}</p>}
+          <div className={`rounded-2xl p-4 ${LOOK[shownVerdict(check)].panel} !border-transparent border`}>
+            <h2 id="wi-a" className={`text-lg font-bold leading-snug ${LOOK[shownVerdict(check)].word}`}>{LOOK[shownVerdict(check)].icon} {said.title}</h2>
+            {!note && <p className={`mt-1 text-sm ${LOOK[shownVerdict(check)].word}`}>{said.why}</p>}
             <NoteLine note={note} />
             {fix && (
               <button type="button" className="btn btn-primary mt-3 w-full" onClick={fix.go}>
@@ -369,7 +369,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
           </div>
 
           <ul className="mt-3 divide-y divide-line text-sm">
-            {timeChecks.length > 1 && reserved === 0 && (
+            {timeChecks.length > 1 && reserved === 0 && firstGood && (
               <Line id="day" open={open} setOpen={setOpen} label="Best day"
                 value={firstGood ? <span className="font-semibold text-brand">✓ {formatShort(firstGood.date)}{times.find((t) => t.date === firstGood.date)?.label.startsWith("Payday") ? " (payday)" : firstGood.date === today ? " (today)" : ""}</span> : <span className="text-faint">none in the next month</span>}>
                       {timeChecks.length > 1 && (
@@ -381,11 +381,11 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
                                 type="button"
                                 onClick={() => setDate(t.date)}
                                 aria-pressed={date === t.date}
-                                className={`rounded-lg border px-1 py-1.5 text-center transition ${LOOK[t.c.verdict].panel} ${date === t.date ? "ring-2 ring-ink/40" : ""}`}
+                                className={`rounded-lg border px-1 py-1.5 text-center transition ${LOOK[shownVerdict(t.c)].panel} ${date === t.date ? "ring-2 ring-ink/40" : ""}`}
                               >
                                 <span className="block truncate text-[10px] text-muted">{t.label}</span>
                                 <span className="block text-[11px] font-semibold text-ink">{formatShort(t.date)}</span>
-                                <span className={`block text-[11px] font-bold ${LOOK[t.c.verdict].word}`}>{LOOK[t.c.verdict].icon} {verdictWord(t.c)}</span>
+                                <span className={`block text-[11px] font-bold ${LOOK[shownVerdict(t.c)].word}`}>{LOOK[shownVerdict(t.c)].icon} {shownVerdict(t.c) !== t.c.verdict ? "On limits" : verdictWord(t.c)}</span>
                               </button>
                             ))}
                           </div>

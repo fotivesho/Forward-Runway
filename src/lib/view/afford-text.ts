@@ -44,6 +44,13 @@ export function fitsOutright(check: AffordCheck): boolean {
   return check.verdict === "yes" && (check.lowestUsual ?? check.lowest).after.cents >= check.floorCents;
 }
 
+/** The verdict as shown (its colour and word): a yes that only holds if you keep to your daily limits,
+ * dipping under your minimum at your usual pace, reads as needing a change, not as a clean fit. */
+export function shownVerdict(check: AffordCheck): AffordCheck["verdict"] {
+  if (check.verdict !== "yes" || check.headline === "Yes, it's already planned.") return check.verdict;
+  return (check.lowestUsual ?? check.lowest).after.cents < check.floorCents ? "yes_with_plan" : "yes";
+}
+
 /** The answer in plain words: a short headline and one sentence of why, with the real numbers. */
 export function explain(check: AffordCheck, reservedCents = 0, fixLabel?: string): { title: string; why: string } {
   const r = check.room;
@@ -62,8 +69,7 @@ export function explain(check: AffordCheck, reservedCents = 0, fixLabel?: string
     }
     // It fits your limits, but at your usual pace the balance dips under your minimum: say so in the title.
     if (after < floor) {
-      const w = explain({ ...check, lowestUsual: undefined, lowest: { ...check.lowest, after: { ...check.lowest.after, cents: Math.max(floor, check.lowest.after.cents) } } }, reservedCents);
-      return { title: "Fits", why: `If you keep to your daily limits. ${w.why}` };
+      return { title: "Only on your limits", why: `Only if you keep to your daily limits. At your usual pace your balance dips to ${dollars(after)} on ${formatShort(afterDate)}, ${dollars(floor - after)} under your ${dollars(floor)} minimum.` };
     }
     if (card) {
       return { title: "Fits", why: `${card.name.split(" ")[0]} bill ${formatShort(card.due)} becomes ${dollars(card.withCents)}, payable in full.` };
