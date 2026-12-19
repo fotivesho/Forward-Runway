@@ -166,7 +166,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
               <p className="mt-1 text-xs text-muted">{m.coverage.notes.join(" ")} A small buffer is held back for plans we can't see.</p>
             </details>
           )}
-          <ComingUpList m={m} today={today} plans={costly} accounts={accounts} />
+          <ComingUpList m={m} today={today} plans={costly} accounts={accounts} base={base} />
         </Card>
         <DailyCaps m={m} today={today} past={run.results.slice(-7)} best={run.best} onPickDay={setStreakDay} />
         {streakDay && <StreakSheet snapshot={snapshot} today={today} start={streakDay} run={run.run} onClose={() => setStreakDay(null)} />}
@@ -462,7 +462,7 @@ function DayCard({
 const KIND_GLYPH: Record<string, string> = { income: "income", bill: "bill", subscription: "Subscriptions", loan_payment: "Debt", card_payment: "card", savings_transfer: "save", expense: "spend" };
 
 /** The next 7 days, scheduled: bills, paydays and transfers. */
-function ComingUpList({ m, today, plans = [], accounts = [] }: { m: ReturnType<typeof buildDashboard>; today: ISODate; plans?: ReturnType<typeof buildDashboard>["events"]; accounts?: Snapshot["accounts"] }) {
+function ComingUpList({ m, today, plans = [], accounts = [], base }: { m: ReturnType<typeof buildDashboard>; today: ISODate; plans?: ReturnType<typeof buildDashboard>["events"]; accounts?: Snapshot["accounts"]; base?: string }) {
   const end = addDays(today, 6);
   const when = (d: ISODate) => (d === today ? "Today" : d === addDays(today, 1) ? "Tomorrow" : `${formatWeekday(d)} ${formatShort(d)}`);
   // Spending that already happened today isn't "coming up".
@@ -470,14 +470,24 @@ function ComingUpList({ m, today, plans = [], accounts = [] }: { m: ReturnType<t
   const scheduled = ahead.filter((it) => it.date <= end);
   const later = ahead.filter((it) => it.date > end).slice(0, 3);
   const amount = (it: (typeof m.upcoming)[number]) => (it.cashEffectCents === 0 ? -it.postings.reduce((t, p) => t + Math.max(0, -p.deltaCents), 0) : it.cashEffectCents);
-  const row = (it: (typeof m.upcoming)[number]) => (
-    <li key={it.id} className="flex items-center gap-3 py-2">
+  const inner = (it: (typeof m.upcoming)[number]) => (
+    <>
       <Glyph name={KIND_GLYPH[it.kind] ?? it.category ?? "bill"} size="sm" />
       <span className="min-w-0 flex-1">
         <span className="block text-sm font-semibold leading-snug text-ink">{it.label}</span>
         <span className="block text-[11px] text-faint">{it.date === today ? "Today" : it.date === addDays(today, 1) ? "Tomorrow" : `${formatWeekday(it.date)} ${formatShort(it.date)}`}</span>
       </span>
       <Money cents={amount(it)} whole sign tone={amount(it) > 0 ? "in" : undefined} className={`text-sm font-bold tabular ${amount(it) > 0 ? "" : "text-ink"}`} />
+    </>
+  );
+  // A bill or payday opens Bills, where it can be changed, skipped or stopped.
+  const row = (it: (typeof m.upcoming)[number]) => (
+    <li key={it.id}>
+      {base && it.source === "rule" ? (
+        <Link href={`${base}/spend/bills`} className="press flex items-center gap-3 py-2">{inner(it)}<span aria-hidden className="text-faint">›</span></Link>
+      ) : (
+        <span className="flex items-center gap-3 py-2">{inner(it)}</span>
+      )}
     </li>
   );
   // Plans and bills together, in date order: the week ahead, then the rest folded under Later.
