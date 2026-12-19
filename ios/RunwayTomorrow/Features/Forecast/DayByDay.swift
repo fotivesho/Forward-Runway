@@ -62,6 +62,11 @@ struct DayByDayCard: View {
             .foregroundStyle(.secondary)
             .padding(.horizontal, 4)
             .accessibilityElement(children: .combine)
+            // Why a big limit can barely move the balance: card spending leaves checking on the bill's day.
+            Text("Spending on a card leaves checking when the card bill is paid, not on the day.")
+                .font(.caption2)
+                .foregroundStyle(.tertiary)
+                .padding(.horizontal, 4)
             VStack(spacing: 0) {
                 HStack {
                     Text("DAY")

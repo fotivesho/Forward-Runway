@@ -81,33 +81,38 @@ export function AccountsView({
             <div className="mt-2"><ReplaceWithBankForm from={a.id} options={options.map((b) => ({ id: b.id, name: b.name }))} /></div>
           </div>
         )}
-        {(a.kind === "credit_card" || a.kind === "checking" || a.kind === "savings") && <ImportStatement accountId={a.id} accountName={a.name} card={a.kind === "credit_card"} smart={smartOn} />}
-        <BalanceForm account={a} today={today} />
-        {a.kind === "credit_card" && (
-          <section>
-            <h3 className="mb-1 text-sm font-bold text-ink">Statements</h3>
-            <ul className="divide-y divide-line text-sm">
-              {statements.slice(0, 6).map((st) => (
-                <li key={st.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
-                  <span>
-                    <Money cents={st.statementBalanceCents} whole /> · due {formatShort(st.dueDate)}{" "}
-                    {st.status === "paid" ? <Badge tone="good">Paid</Badge> : st.status === "partial" ? <Badge tone="warn">Part paid</Badge> : st.dueDate < today ? <Badge tone="bad">Past due</Badge> : <Badge tone="info">Unpaid</Badge>}
-                  </span>
-                  <span className="flex gap-1">
-                    {st.status !== "paid" && <QuickAction action={markStatementPaid} fields={{ id: st.id }} variant="secondary">Paid</QuickAction>}
-                    <QuickAction action={deleteStatement} fields={{ id: st.id }} confirm="Delete this statement?" label="Delete statement">✕</QuickAction>
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-2"><Disclosure summary="Add a statement"><StatementForm card={a} /></Disclosure></div>
-          </section>
-        )}
-        <Disclosure summary="Edit details"><AccountForm account={a} accounts={accounts} today={today} /></Disclosure>
-        <div className="flex flex-wrap gap-2">
-          <QuickAction action={archiveAccount} fields={{ id: a.id, archived: "true" }} variant="secondary">Archive</QuickAction>
-          <QuickAction action={deleteAccount} fields={{ id: a.id }} variant="danger" confirm={`Delete ${a.name} and everything linked to it? This can't be undone.`}>Delete</QuickAction>
-        </div>
+        {/* The overview stays on top; updating the balance, statements and editing are one tap away. */}
+        <Disclosure summary={a.kind === "credit_card" ? "Update or edit this card" : "Update or edit this account"}>
+          <div className="grid gap-4">
+          {(a.kind === "credit_card" || a.kind === "checking" || a.kind === "savings") && <ImportStatement accountId={a.id} accountName={a.name} card={a.kind === "credit_card"} smart={smartOn} />}
+          <BalanceForm account={a} today={today} />
+          {a.kind === "credit_card" && (
+            <section>
+              <h3 className="mb-1 text-sm font-bold text-ink">Statements</h3>
+              <ul className="divide-y divide-line text-sm">
+                {statements.slice(0, 6).map((st) => (
+                  <li key={st.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
+                    <span>
+                      <Money cents={st.statementBalanceCents} whole /> · due {formatShort(st.dueDate)}{" "}
+                      {st.status === "paid" ? <Badge tone="good">Paid</Badge> : st.status === "partial" ? <Badge tone="warn">Part paid</Badge> : st.dueDate < today ? <Badge tone="bad">Past due</Badge> : <Badge tone="info">Unpaid</Badge>}
+                    </span>
+                    <span className="flex gap-1">
+                      {st.status !== "paid" && <QuickAction action={markStatementPaid} fields={{ id: st.id }} variant="secondary">Paid</QuickAction>}
+                      <QuickAction action={deleteStatement} fields={{ id: st.id }} confirm="Delete this statement?" label="Delete statement">✕</QuickAction>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-2"><Disclosure summary="Add a statement"><StatementForm card={a} /></Disclosure></div>
+            </section>
+          )}
+          <Disclosure summary="Edit details"><AccountForm account={a} accounts={accounts} today={today} /></Disclosure>
+          <div className="flex flex-wrap gap-2">
+            <QuickAction action={archiveAccount} fields={{ id: a.id, archived: "true" }} variant="secondary">Archive</QuickAction>
+            <QuickAction action={deleteAccount} fields={{ id: a.id }} variant="danger" confirm={`Delete ${a.name} and everything linked to it? This can't be undone.`}>Delete</QuickAction>
+          </div>
+          </div>
+        </Disclosure>
       </div>
     );
   };

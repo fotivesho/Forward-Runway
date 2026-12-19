@@ -35,7 +35,7 @@ struct StreakRow: View {
                     }
                 }
                 if best >= 5 {
-                    Text("best \(best)")
+                    Text("best \(best) days")
                         .font(.caption2)
                         .foregroundStyle(.tertiary)
                 }

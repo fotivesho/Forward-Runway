@@ -268,9 +268,18 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace,
             {head!.title}
           </p>
           <p className="mt-1.5 font-display leading-none tabular">
-            {/* Left to spend counts down to zero; past it, how far over (in red). */}
-            <span className="text-[44px] sm:text-[48px]" style={{ color: net < 0 ? HERO.over : HERO.cream }}><Money cents={Math.abs(net)} whole /></span>
-            <span className="text-[16px]" style={{ color: HERO.soft }}> {net < 0 ? "over budget" : "left to spend"}</span>
+            {/* Left to spend counts down to zero; past it, how far over (in red). Planned past your pay leads, so the headline and the number agree. */}
+            {pastPay && net >= 0 ? (
+              <>
+                <span className="text-[44px] sm:text-[48px]" style={{ color: "#f5c94f" }}><Money cents={-free} whole /></span>
+                <span className="text-[16px]" style={{ color: HERO.soft }}> over your pay</span>
+              </>
+            ) : (
+              <>
+                <span className="text-[44px] sm:text-[48px]" style={{ color: net < 0 ? HERO.over : HERO.cream }}><Money cents={Math.abs(net)} whole /></span>
+                <span className="text-[16px]" style={{ color: HERO.soft }}> {net < 0 ? "over budget" : "left to spend"}</span>
+              </>
+            )}
           </p>
         </>
       ) : balanced ? (
@@ -282,7 +291,10 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace,
       )}
       <p className={`${verdict && verdict.status !== "none" ? "mt-3" : "mt-1.5"} text-[12.5px]`} style={{ color: HERO.soft }}>
         {verdict && verdict.status !== "none" && free < 0 && !balanced ? (
-          <span style={{ color: "#f5c94f" }}>Bills, budgets and plans add up to <Money cents={-free} whole /> more than your{incomeHref ? <> <Link href={incomeHref} className="press underline decoration-[#4d7a5b] underline-offset-2"><Money cents={income} whole /></Link></> : <> <Money cents={income} whole /></>} pay.</span>
+          <span>
+            {/* Two ideas, linked: how spending is going, and what's planned against pay. */}
+            {verdict.status === "on_track" && net >= 0 ? <>Spending is on track, with <Money cents={net} whole /> left in budgets. But bills, budgets and plans</> : <>Bills, budgets and plans</>} add up to more than your{incomeHref ? <> <Link href={incomeHref} className="press underline decoration-[#4d7a5b] underline-offset-2"><Money cents={income} whole /></Link></> : <> <Money cents={income} whole /></>} pay{verdict.status === "on_track" && net >= 0 ? "" : <> by <Money cents={-free} whole /></>}.
+          </span>
         ) : (
           <>
             {incomeHref ? <Link href={incomeHref} className="press underline decoration-[#4d7a5b] underline-offset-2">Income <Money cents={income} whole /></Link> : <>Income <Money cents={income} whole /></>} · planned <Money cents={planned} whole />
@@ -597,6 +609,8 @@ function SheetBudget({ r, monthKey, monthName, mode }: { r: EverydayRow; monthKe
   const planned = r.planned.reduce((t, p) => t + p.cents, 0);
   const used = r.spentCents + planned;
   const over = used - budget;
+  // Over only because of plans: amber, since those plans fit your money.
+  const tone = over > 0 && r.spentCents <= budget && mode !== "past" ? "warn" : "danger";
   const fit = () => {
     edited.set?.(used);
     if (demo) return;
@@ -609,14 +623,14 @@ function SheetBudget({ r, monthKey, monthName, mode }: { r: EverydayRow; monthKe
     <div className="rounded-[20px] bg-surface p-4 shadow-[var(--card-shadow)]">
       <div className="flex items-center justify-between gap-3">
         <span className="text-[15px] font-semibold text-ink">Budget for {monthName}</span>
-        <AmountBox boxed editKey={`cat:${r.category}`} label={r.category} month={monthName} cents={budget} tone={over > 0 ? "danger" : "ink"} onSave={(c, scope) => setCategoryBudget(r.category, monthKey, c, scope)} />
+        <AmountBox boxed editKey={`cat:${r.category}`} label={r.category} month={monthName} cents={budget} tone={over > 0 ? tone : "ink"} onSave={(c, scope) => setCategoryBudget(r.category, monthKey, c, scope)} />
       </div>
-      <TriBar spent={r.spentCents} planned={planned} budget={r.budgetCents} color={over > 0 ? "var(--color-danger)" : "var(--color-brand)"} />
+      <TriBar spent={r.spentCents} planned={planned} budget={r.budgetCents} color={over > 0 ? `var(--color-${tone})` : "var(--color-brand)"} />
       <p className="mt-2 text-[13px] text-faint">
         {mode === "plan" && r.spentCents === 0 ? "Nothing spent yet" : <>Spent <Money cents={r.spentCents} whole className="font-semibold text-ink" /></>}
         {planned > 0 && <> · Planned <Money cents={planned} whole className="font-semibold text-ink" /></>}
         {" · "}
-        {over > 0 ? <span className="font-semibold text-danger"><Money cents={over} whole /> over</span> : <><Money cents={-over} whole className="font-semibold text-ink" /> left</>}
+        {over > 0 ? <span className={`font-semibold ${tone === "warn" ? "text-warn" : "text-danger"}`}><Money cents={over} whole /> over{tone === "warn" ? " once plans happen" : ""}</span> : <><Money cents={-over} whole className="font-semibold text-ink" /> left</>}
       </p>
       {over > 0 && planned > 0 && mode !== "past" && (
         <button type="button" onClick={fit} className="press mt-3 w-full rounded-full bg-brand/15 py-2.5 text-sm font-semibold text-brand">
@@ -840,7 +854,7 @@ export function BudgetList({ fixed, rows, pace, mode, monthKey, monthName, histo
               )}
               {rows.map((r) => {
                 const p = r.planned.reduce((t, x) => t + x.cents, 0);
-                const { free, isOver, tone } = statusOf(r, mode, pace);
+                const { free, isOver, planOver, tone } = statusOf(r, mode, pace);
                 const catColor = styleFor(r.category)?.[1] ?? "var(--color-brand)";
                 return (
                   <div key={r.category} className="flex items-center gap-3 px-4 py-2.5">
@@ -849,15 +863,15 @@ export function BudgetList({ fixed, rows, pace, mode, monthKey, monthName, histo
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-[15.5px] font-semibold text-ink">{r.category}<span className="ml-1.5 text-[12px] font-normal text-faint tabular">{pctOf(r.budgetCents, income)}</span></span>
                         <span className="block [&>span]:mt-1.5 [&>span]:h-[5px]">
-                          <TriBar spent={r.spentCents} planned={p} budget={r.budgetCents} color={isOver ? "var(--color-danger)" : catColor} pace={mode === "now" ? pace : undefined} />
+                          <TriBar spent={r.spentCents} planned={p} budget={r.budgetCents} color={isOver ? tone : catColor} pace={mode === "now" ? pace : undefined} />
                         </span>
                       </span>
                       {!editing && (
-                        <span className="w-[86px] shrink-0 text-right leading-tight">
-                          <span className="block text-[15px] font-bold tabular" style={{ color: isOver ? "var(--color-danger)" : tone === "var(--color-warn)" ? tone : undefined }}>
+                        <span className="w-[96px] shrink-0 text-right leading-tight">
+                          <span className="block text-[15px] font-bold tabular" style={{ color: isOver || tone === "var(--color-warn)" ? tone : undefined }}>
                             <Money cents={Math.abs(free)} whole /> {isOver ? "over" : mode === "past" ? "unspent" : "left"}
                           </span>
-                          <span className="block text-[12px] text-faint">of <Money cents={r.budgetCents} whole /></span>
+                          <span className="block text-[12px] text-faint">{planOver ? "once plans happen" : <>of <Money cents={r.budgetCents} whole /></>}</span>
                         </span>
                       )}
                     </button>
@@ -882,9 +896,11 @@ function statusOf(r: EverydayRow, mode: "now" | "past" | "plan", pace?: number) 
   const planned = r.planned.reduce((t, p) => t + p.cents, 0);
   const free = r.budgetCents - r.spentCents - planned;
   const isOver = free < -50;
+  // Over only once plans happen (what's spent is still inside the budget): amber, not red, since those plans fit your money.
+  const planOver = isOver && r.spentCents <= r.budgetCents && mode !== "past";
   const hot = !isOver && mode === "now" && pace != null && r.spentCents > r.budgetCents * pace + Math.max(2500, r.budgetCents * 0.1);
-  const tone = isOver ? "var(--color-danger)" : hot ? "var(--color-warn)" : "var(--color-brand)";
-  return { free, isOver, hot, tone };
+  const tone = planOver ? "var(--color-warn)" : isOver ? "var(--color-danger)" : hot ? "var(--color-warn)" : "var(--color-brand)";
+  return { free, isOver, planOver, hot, tone };
 }
 
 /** Something landing on a day of the month, for a drill screen's timeline. */

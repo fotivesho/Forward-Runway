@@ -92,7 +92,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
                 </Info>
               </h2>
               {run.run >= 2 ? (
-                <StatusPill tone="good">✓ {run.run} days under</StatusPill>
+                <StatusPill tone="good">✓ {run.run}-day streak</StatusPill>
               ) : run.recentOf >= 5 && run.recentUnder < run.recentOf ? (
                 <StatusPill tone={m.lean ? "warn" : "good"}>{run.recentUnder} of the last {run.recentOf}</StatusPill>
               ) : m.lean ? (
@@ -381,8 +381,8 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
               <li key={`e${k}`} aria-hidden className="h-6 flex-1 rounded-md bg-surface-2/70" />
             ))}
           </ol>
-          {best >= 5 && <span className="text-[11px] text-faint">best {best}</span>}
-          <Info label="Your last days">A ✓ is a day you stayed under that morning&apos;s limit (gold: a lean day kept). Bills, plans already set aside and excluded charges don&apos;t count. A day over is spread across the next ones, and a single day never resets the count.</Info>
+          {best >= 5 && <span className="text-[11px] text-faint">best {best} days</span>}
+          <Info label="Your last days">A ✓ is a day you stayed under that morning&apos;s limit (gold: a lean day, on a smaller limit, that you still kept). Bills, plans already set aside and excluded charges don&apos;t count. A day over is spread across the next ones, and a single day never resets the count.</Info>
         </div>
       )}
       {sel ? <DayCard sel={sel} fday={fday} planById={planById} today={today} onCard={(fday?.nonCashItems ?? []).filter((u) => u.kind === "card_purchase")} /> : <p className="mt-2 text-[12px] text-faint">Tap a day to see what&apos;s in it.{days.some((d) => d.estimate) ? " Faded days are estimates until their pay period starts." : ""}</p>}
@@ -494,11 +494,14 @@ function ComingUpList({ m, today, plans = [], accounts = [], base }: { m: Return
       <Money cents={amount(it)} whole sign tone={amount(it) > 0 ? "in" : undefined} className={`text-sm font-bold tabular ${amount(it) > 0 ? "" : "text-ink"}`} />
     </>
   );
-  // A bill or payday opens Bills, where it can be changed, skipped or stopped.
+  // A bill or payday opens Bills, where it can be changed, skipped or stopped; a repeating everyday buy
+  // (weekly groceries) opens its category in Money, where it's planned.
+  const hrefOf = (it: (typeof m.upcoming)[number]) =>
+    (it.kind === "expense" || it.kind === "card_purchase") && it.category && it.category !== "Subscriptions" ? `${base}/spend?part=everyday&cat=${encodeURIComponent(it.category)}` : `${base}/spend/bills`;
   const row = (it: (typeof m.upcoming)[number]) => (
     <li key={it.id}>
       {base && it.source === "rule" ? (
-        <Link href={`${base}/spend/bills`} className="press flex items-center gap-3 py-2">{inner(it)}<span aria-hidden className="text-faint">›</span></Link>
+        <Link href={hrefOf(it)} className="press flex items-center gap-3 py-2">{inner(it)}<span aria-hidden className="text-faint">›</span></Link>
       ) : (
         <span className="flex items-center gap-3 py-2">{inner(it)}</span>
       )}

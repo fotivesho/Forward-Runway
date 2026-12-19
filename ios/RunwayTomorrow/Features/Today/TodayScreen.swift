@@ -421,7 +421,7 @@ private struct StatusPill: View {
     var body: some View {
         // As the website: a run of days under comes first, then how the last ten went, then the status.
         let (text, symbol, color): (String, String, Color) = if let run, run.run >= 2 {
-            ("\(run.run) days under", "checkmark.circle.fill", Theme.brand)
+            ("\(run.run)-day streak", "checkmark.circle.fill", Theme.brand)
         } else if let run, run.recentOf >= 5, run.recentUnder < run.recentOf {
             ("\(run.recentUnder) of the last \(run.recentOf)", "checkmark.circle.fill", Theme.brand)
         } else if status == .ok, budget == .over {

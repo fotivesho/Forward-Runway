@@ -29,7 +29,7 @@ export function AmountBox({
   month: string;
   onSave: (cents: number, scope: "month" | "on") => Promise<{ ok: boolean }>;
   label: string;
-  tone?: "ink" | "danger";
+  tone?: "ink" | "danger" | "warn";
   /** Budget: shares the new amount with the month's totals while it saves. */
   editKey?: string;
 }) {
@@ -98,7 +98,7 @@ export function AmountBox({
             ? `flex h-8 min-w-[76px] items-center justify-end rounded-lg border border-line bg-surface-2 px-2.5 text-[15px] font-semibold tabular text-ink transition active:scale-95 ${busy ? "opacity-60" : ""}`
             : of
             ? `-mr-1 flex items-center justify-end gap-0.5 rounded-md px-1 py-0.5 text-[13px] tabular text-faint transition active:bg-surface-2 ${busy ? "opacity-60" : ""}`
-            : `-mr-1.5 flex h-9 items-center justify-end rounded-lg px-1.5 text-[16px] font-semibold tabular transition active:bg-surface-2 ${tone === "danger" ? "text-danger" : "text-ink"} ${busy ? "opacity-60" : ""}`}
+            : `-mr-1.5 flex h-9 items-center justify-end rounded-lg px-1.5 text-[16px] font-semibold tabular transition active:bg-surface-2 ${tone === "danger" ? "text-danger" : tone === "warn" ? "text-warn" : "text-ink"} ${busy ? "opacity-60" : ""}`}
         >
           {of && <span>of</span>}
           <Money cents={shown} whole className={of ? "font-semibold text-muted underline decoration-dotted decoration-faint/60 underline-offset-[3px]" : ""} />

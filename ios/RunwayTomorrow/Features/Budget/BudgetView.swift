@@ -257,6 +257,8 @@ struct BudgetView: View {
 /// (cream fills as you spend, a mint tick where you should be today), then what's not planned yet
 /// (mint stripes). When plans add up to more than pay, the part past the pay line turns red.
 private struct BudgetHero: View {
+    /// The hero number grows with the reader's text size.
+    @ScaledMetric(relativeTo: .largeTitle) var heroSize: CGFloat = 44
     let month: BudgetMonth
     var groups: [Autopilot.Group] = []
     /// This month: how it's going and today's number (spend-today.ts).
@@ -318,7 +320,9 @@ private struct BudgetHero: View {
                         .font(.caption.weight(.bold)).tracking(1)
                 }
                 .foregroundStyle(headColor)
-                Text("\(Text(Format.dollars(abs(net))).font(.system(size: 44, design: .serif)).foregroundStyle(net < 0 ? Self.over : AutoColor.cream)) \(Text(net < 0 ? "over budget" : "left to spend").font(.system(size: 16, design: .serif)).foregroundStyle(AutoColor.soft))")
+                // Planned past your pay leads, so the headline and the number agree (as on the website).
+                let overPay = pastPay && net >= 0
+                Text("\(Text(Format.dollars(overPay ? -free : abs(net))).font(.system(size: heroSize, design: .serif)).foregroundStyle(overPay ? headColor : net < 0 ? Self.over : AutoColor.cream)) \(Text(overPay ? "over your pay" : net < 0 ? "over budget" : "left to spend").font(.system(size: heroSize * 16 / 44, design: .serif)).foregroundStyle(AutoColor.soft))")
                     .monospacedDigit()
                     .contentTransition(.numericText())
                     .padding(.top, 6)
@@ -334,9 +338,12 @@ private struct BudgetHero: View {
             }
             Button(action: openIncome) {
                 if verdict.map({ $0.status != .none }) == true && free < 0 && !balanced {
-                    Text("Bills, budgets and plans add up to \(Format.dollars(-free)) more than your \(Text(Format.dollars(income)).underline()) pay.")
+                    // Two ideas, linked: how spending is going, and what's planned against pay.
+                    let calm = verdict?.status == .onTrack && net >= 0
+                    Text("\(calm ? "Spending is on track, with \(Format.dollars(net)) left in budgets. But bills, budgets and plans" : "Bills, budgets and plans") add up to more than your \(Text(Format.dollars(income)).underline()) pay\(calm ? "" : " by \(Format.dollars(-free))").")
                         .font(.caption)
-                        .foregroundStyle(Color(red: 0.961, green: 0.788, blue: 0.31))
+                        .foregroundStyle(AutoColor.soft)
+                        .multilineTextAlignment(.leading)
                 } else {
                     Text("\(Text("Income \(Format.dollars(income))").underline(color: AutoColor.soft.opacity(0.5))) · planned \(Format.dollars(planned))\(freeNote)")
                         .font(.caption)
@@ -677,6 +684,10 @@ private struct CategoryRow: View {
     var note: String? = nil
     let tap: () -> Void
 
+    /// Over only once plans happen (what's spent is still inside the budget): amber, as on the website.
+    private var planOver: Bool { category.freeCents < -50 && category.spentCents <= category.budgetCents }
+    private var overTint: Color { planOver ? Theme.warn : Theme.danger }
+
     var body: some View {
         Button(action: tap) {
             VStack(alignment: .leading, spacing: 6) {
@@ -695,14 +706,14 @@ private struct CategoryRow: View {
                         Spacer(minLength: 8)
                     }
                     TriBar(spent: category.spentCents, planned: category.plannedCents, budget: category.budgetCents,
-                           tint: category.freeCents < -50 ? Theme.danger : (CategoryStyle.of(category.category) ?? CategoryStyle.other).tint, pace: pace, height: 5)
+                           tint: category.freeCents < -50 ? overTint : (CategoryStyle.of(category.category) ?? CategoryStyle.other).tint, pace: pace, height: 5)
                 }
                 if !editing {
                     VStack(alignment: .trailing, spacing: 1) {
                         Text("\(Format.dollars(abs(category.freeCents))) \(category.freeCents < -50 ? "over" : "left")")
                             .font(.subheadline.weight(.bold))
-                            .foregroundStyle(category.freeCents < -50 ? Theme.danger : tone == Theme.warn ? Theme.warn : Color.primary)
-                        Text("of \(Format.dollars(category.budgetCents))").font(.caption).foregroundStyle(.secondary)
+                            .foregroundStyle(category.freeCents < -50 ? overTint : tone == Theme.warn ? Theme.warn : Color.primary)
+                        Text(planOver ? "once plans happen" : "of \(Format.dollars(category.budgetCents))").font(.caption).foregroundStyle(.secondary)
                     }
                     .monospacedDigit()
                     .frame(minWidth: 80, alignment: .trailing)
