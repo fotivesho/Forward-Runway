@@ -342,7 +342,7 @@ export function explain(check: AffordCheck, reservedCents = 0, fixLabel?: string
       : `You have ${dollars(r.before)} for ${period}; this is ${dollars(r.shortfall)} more.`;
   // Both reasons when both apply, so a savings amount bigger than the dip still adds up.
   const both = below && r.shortfall > 0 && !card
-    ? `It's more than the ${dollars(r.before)} you have for ${period}, and your balance would dip to ${dollars(after)} on ${formatShort(afterDate)}.`
+    ? `It's more than the ${dollars(r.before)} you have for ${period}${check.verdict === "yes_with_plan" ? ". Without the change" : ", and"} your balance would dip to ${dollars(after)} on ${formatShort(afterDate)}, under your ${dollars(floor)} minimum.`
     : gap;
   if (check.verdict === "yes_with_plan") return { title: "With a change", why: `${fixLabel ? `${fixLabel}.` : doableTitle(check.action)} ${both}` };
   return { title: "Not yet", why: `${both} Savings can't cover it yet.` };

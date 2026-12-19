@@ -367,7 +367,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
               {/* Savings you could draw on (the spending money and lowest balance are in the tiles above) */}
               <p className="flex items-center justify-between rounded-xl bg-surface-2/60 px-3.5 py-2.5 text-sm">
                 <span className="text-muted">Savings you could use</span>
-                <span><Money cents={savings} whole className="font-semibold text-ink" /> <span className="text-xs text-faint">not protected</span></span>
+                <Money cents={savings} whole className="font-semibold text-ink" />
               </p>
                       {ripple && (
                         <div className="rounded-xl bg-surface-2/60 p-3">
