@@ -122,7 +122,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
   // On the Debit / Credit switch: a ✓ beside the one that fits, only when debit and card answer differently.
   const payDiffers = payChecks.length > 1 && payChecks.some((o) => o.c.verdict !== payChecks[0]!.c.verdict);
   const fitsMark = (id: string | null) =>
-    payDiffers && payChecks.find((o) => o.id === id)?.c.verdict === "yes" ? <span className={`ml-1 text-[10px] font-bold uppercase tracking-wide ${payWith === id ? "" : "text-brand"}`}>fits</span> : null;
+    payDiffers && payChecks.find((o) => o.id === id)?.c.verdict === "yes" ? <span aria-label="fits" className={`ml-1 text-xs font-bold ${payWith === id ? "" : "text-brand"}`}>✓</span> : null;
   const smaller = check && check.verdict !== "yes" ? [check.action, ...check.alternatives].find((x) => x.kind === "cheaper")?.apply?.capCents ?? null : null;
   // Waiting for a card's statement to close puts the purchase on the next bill, a month later.
   // Only offered when the close is known (it's on the check) and within a week.
@@ -180,8 +180,8 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
   // move only shows when nothing cheaper works and this purchase needs one.
   const fix: { label: string; sub?: string; go: () => void } | null =
     (note?.tone === "loud" ? move ?? cheaper : cheaper ?? (check && check.verdict !== "yes" ? move : null)) ?? null;
-  // The headline names the same fix the button below offers, so there's one answer.
-  const said = check ? explain(check, reserved, fix && fix !== move ? fix.label.replace(/: fits$/, "") : undefined) : { title: "", why: "" };
+  // The headline names the starred option, the same answer the afford sheet and landing give.
+  const said = check ? explain(check, reserved) : { title: "", why: "" };
   const [open, setOpen] = useState<string | null>(null);
 
   // The ripple: cash ahead with your usual everyday spending, with and without this purchase.
@@ -222,11 +222,6 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
         <div className="bg-gradient-to-br from-surface-3 to-surface p-4 sm:p-5">
           <div className="flex items-center justify-between gap-2">
             <h2 id="wi-q" className="text-base font-bold text-ink">What if I spend</h2>
-            {check && (
-              <span className={`rounded-full border px-2.5 py-0.5 text-xs font-bold ${LOOK[check.verdict].badge}`} aria-live="polite">
-                {LOOK[check.verdict].icon} {VERDICT_SHORT[check.verdict]}
-              </span>
-            )}
           </div>
           <label className="mt-1 flex items-baseline gap-1">
             <span className="text-4xl font-bold text-muted">$</span>
@@ -304,7 +299,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
             <NoteLine note={note} />
             {fix && (
               <button type="button" className="btn btn-primary mt-3 w-full" onClick={fix.go}>
-                {fix.label}
+                {fix === move ? fix.label : `Or ${fix.label.charAt(0).toLowerCase()}${fix.label.slice(1).replace(/: fits$/, " and it fits")}`}
               </button>
             )}
             {fix?.sub && <p className="mt-1.5 text-center text-[13px] text-warn">{fix.sub}</p>}

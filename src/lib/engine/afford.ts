@@ -266,6 +266,8 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
   const monthlyFree = (pots.reduce((t, p) => t + p.free, 0) / spanDays) * 30;
   const rebuildMonths = (cents: Cents) => [2, 3, 6, 12].find((m) => cents / m <= monthlyFree * 0.25) ?? 12;
   const round10 = (c: Cents) => Math.ceil(c / 1_000) * 1_000;
+  // Savings moves are the exact gap, to the dollar, so "this is $325 more" and "move $325" agree.
+  const round1 = (c: Cents) => Math.ceil(c / 100) * 100;
 
   // Unprotected savings only: the wedding fund (and any protected goal) is never suggested.
   const unprotected = plan.sources.filter((s) => !s.protected && s.availableCents > 0);
@@ -300,7 +302,7 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
 
   // 1. Use savings.
   const gap = Math.max(shortfall, floorShort);
-  const needFromSavings = Math.min(available, round10(gap));
+  const needFromSavings = Math.min(available, round1(gap));
   const savingsCovers = gap > 0 && available >= gap;
   if (savingsCovers) {
     options.push({
@@ -336,7 +338,7 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
     } else if (cuttable.length && savingsCovers) {
       // Not enough on its own: skip the biggest plan and cover the rest from savings (a smaller move).
       const biggest = cuttable[cuttable.length - 1]!;
-      const rest = Math.min(available, round10(shortfall - biggest.a.capCents));
+      const rest = Math.min(available, round1(shortfall - biggest.a.capCents));
       options.push({
         kind: "skip_plan",
         rank: 3.5,

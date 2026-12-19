@@ -59,14 +59,15 @@ describe("can I afford it: pay-period free money", () => {
     }
   });
 
-  it("a savings move covers the shortfall, is a round amount, and never uses the wedding fund", () => {
+  it("a savings move covers the shortfall to the dollar, and never uses the wedding fund", () => {
     const r = check(170_000, "2026-11-25");
     const move = [r.action, ...r.alternatives].find((a) => a.kind === "move")!;
     expect(move).toBeTruthy();
     expect(move.title).not.toMatch(/Wedding/);
     const moved = Number(move.title.match(/\$([\d,]+(?:\.\d\d)?)/)![1]!.replace(/,/g, "")) * 100;
     expect(moved).toBeGreaterThanOrEqual(r.room.shortfall);
-    expect(moved % 1_000).toBe(0);
+    expect(moved % 100).toBe(0);
+    expect(moved - r.room.shortfall).toBeLessThan(100);
   });
 
   it("by card: cash leaves on the due date, measured against that pay period, with the payment shown", () => {

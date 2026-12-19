@@ -30,7 +30,7 @@ export interface LandingData {
   today: ISODate;
   snapshot: Snapshot;
   /** What the advisor needs to re-run Today's number with a hypothetical purchase. */
-  afford: { events: PlannedEvent[]; calendarIncomplete: boolean };
+  afford: { events: PlannedEvent[]; calendarIncomplete: boolean; usualByDay?: Record<ISODate, Cents> };
   hero: {
     safeTodayCents: Cents;
     poolCents: Cents;
@@ -132,7 +132,7 @@ export function buildLanding(today: ISODate, nowIso: string): LandingData {
     today,
     snapshot,
     scenario,
-    afford: { events: m.planned, calendarIncomplete: m.coverage.incomplete },
+    afford: { events: m.planned, calendarIncomplete: m.coverage.incomplete, usualByDay: m.usualByDay },
     overview: { cash: m.cash, savings: m.savings, goals: m.goals, cards: m.cards, loans: m.loans },
     story: (() => {
       const upcoming = m.allEvents.filter((v) => !v.duplicate && v.event.date >= today).sort((a, b) => (a.event.date < b.event.date ? -1 : 1));

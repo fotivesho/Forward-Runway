@@ -485,6 +485,8 @@ public enum Afford {
         let monthlyFree = Double(pots.reduce(0) { $0 + $1.free }) / Double(spanDays) * 30
         func rebuildMonths(_ cents: Cents) -> Int { [2, 3, 6, 12].first { Double(cents) / Double($0) <= monthlyFree * 0.25 } ?? 12 }
         func round10(_ c: Double) -> Cents { ceilDiv(c / 1_000) * 1_000 }
+        // Savings moves are the exact gap, to the dollar, as on the website.
+        func round1(_ c: Double) -> Cents { ceilDiv(c / 100) * 100 }
 
         // Unprotected savings only: protected goals are never suggested.
         let unprotected = plan.sources.filter { !$0.protected && $0.availableCents > 0 }
@@ -518,7 +520,7 @@ public enum Afford {
 
         // 1. Use savings.
         let gap = max(shortfall, floorShort)
-        let needFromSavings = min(available, round10(Double(gap)))
+        let needFromSavings = min(available, round1(Double(gap)))
         let savingsCovers = gap > 0 && available >= gap
         if savingsCovers {
             options.append((AffordAction(
@@ -557,7 +559,7 @@ public enum Afford {
                     apply: .init(skipEventIds: [pair[0].event.id, pair[1].event.id], freesCents: freed)
                 ), 5))
             } else if let biggest = cuttable.last, savingsCovers {
-                let rest = min(available, round10(Double(shortfall - biggest.advice.capCents)))
+                let rest = min(available, round1(Double(shortfall - biggest.advice.capCents)))
                 options.append((AffordAction(
                     kind: .skipPlan, title: "Skip \(biggest.event.title) and move \(money(rest))",
                     detail: "Cancel or move \(biggest.event.title): its \(money(biggest.advice.capCents)) goes toward this. The other \(money(rest)) comes from savings. Afterwards, \(rebuildText(rest)) to refill them.",

@@ -64,14 +64,17 @@ export function HeroAfford({
   today,
   events,
   calendarIncomplete,
+  usualByDay,
 }: {
   hero: LandingData["hero"];
   snapshot: Snapshot;
   today: ISODate;
   events: PlannedEvent[];
   calendarIncomplete: boolean;
+  /** Your usual everyday spending by day: the same line the app's Plan chart and afford sheet use. */
+  usualByDay?: Record<ISODate, number>;
 }) {
-  const ctx = useMemo(() => ({ input: toEngineInput(snapshot, today), events, calendarIncomplete, nextPayday: hero.nextPayday }), [snapshot, today, events, calendarIncomplete, hero.nextPayday]);
+  const ctx = useMemo(() => ({ input: toEngineInput(snapshot, today), events, calendarIncomplete, nextPayday: hero.nextPayday, usualByDay }), [snapshot, today, events, calendarIncomplete, hero.nextPayday, usualByDay]);
   const card = snapshot.accounts.find((a) => a.kind === "credit_card" && !a.archived) ?? null;
   const [pick, setPick] = useState<number | null>(null);
   const [date, setDate] = useState<ISODate>(today);
@@ -116,7 +119,7 @@ export function HeroAfford({
   // Say "credit card", not the card's name: this is about the idea, not one bank.
   // Tap an option: the same answer, with that option done.
   const base = check;
-  const opts: AffordAction[] = base && base.verdict !== "yes" ? [base.action, ...base.alternatives].filter((o) => o.kind !== "none" && o.apply && o.title !== "Go ahead").slice(0, 3) : [];
+  const opts: AffordAction[] = base && base.verdict !== "yes" ? [base.action, ...base.alternatives].filter((o) => o.kind !== "none" && o.title !== "Go ahead").slice(0, 3) : [];
   const tried = opts.find((o) => o.title === trying);
   const shown = base && tried ? (previewOption(ctx, { amountCents: cents, date, paymentAccountId: credit && card ? card.id : null }, tried) ?? base) : base;
   const why = shown ? explain(shown).why.replace(`${card?.name.split(" ")[0] ?? "Card"} bill`, "Credit card bill") : "";

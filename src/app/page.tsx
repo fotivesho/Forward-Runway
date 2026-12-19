@@ -52,7 +52,7 @@ export default async function Landing({ searchParams }: { searchParams: Promise<
             </p>
           </div>
           <div className="fade-up lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center" style={{ animationDelay: "200ms" }}>
-            <HeroAfford hero={d.hero} snapshot={d.snapshot} today={d.today} events={d.afford.events} calendarIncomplete={d.afford.calendarIncomplete} />
+            <HeroAfford hero={d.hero} snapshot={d.snapshot} today={d.today} events={d.afford.events} calendarIncomplete={d.afford.calendarIncomplete} usualByDay={d.afford.usualByDay} />
           </div>
           <div className="fade-up lg:col-start-1 lg:row-start-2 lg:self-start" style={{ animationDelay: "360ms" }}>
             <div className="grid grid-cols-[1.3fr_1fr] gap-2 sm:flex sm:gap-3">

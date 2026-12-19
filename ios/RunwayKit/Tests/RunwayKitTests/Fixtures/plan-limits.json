@@ -6838,13 +6838,13 @@
      "alternatives": [
       {
        "kind": "move",
-       "title": "Move $620 from Emergency Savings by Jan 12",
-       "detail": "Move $620 from Emergency Savings into checking by Jan 12, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $310/month for 2 months to refill your savings.",
+       "title": "Move $614 from Emergency Savings by Jan 12",
+       "detail": "Move $614 from Emergency Savings into checking by Jan 12, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $307/month for 2 months to refill your savings.",
        "apply": {
         "moves": [
          {
           "fromAccountId": "00000000-0000-4000-8000-000000000002",
-          "cents": 62000
+          "cents": 61400
          }
         ],
         "date": "2027-01-12"
@@ -6852,8 +6852,8 @@
       },
       {
        "kind": "skip_plan",
-       "title": "Skip Weekend trip to the lake and move $320",
-       "detail": "Cancel or move Weekend trip to the lake: its $300 goes toward this. The other $320 comes from savings. Afterwards, rebuild it with $160/month for 2 months to refill them.",
+       "title": "Skip Weekend trip to the lake and move $314",
+       "detail": "Cancel or move Weekend trip to the lake: its $300 goes toward this. The other $314 comes from savings. Afterwards, rebuild it with $157/month for 2 months to refill them.",
        "apply": {
         "skipEventIds": [
          "00000000-0000-4000-e000-000000000007"
@@ -6862,7 +6862,7 @@
         "moves": [
          {
           "fromAccountId": "00000000-0000-4000-8000-000000000002",
-          "cents": 32000
+          "cents": 31400
          }
         ],
         "date": "2027-01-12"
@@ -6965,13 +6965,13 @@
      "alternatives": [
       {
        "kind": "move",
-       "title": "Move $620 from Emergency Savings by Jan 12",
-       "detail": "Move $620 from Emergency Savings into checking by Jan 12, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $310/month for 2 months to refill your savings.",
+       "title": "Move $614 from Emergency Savings by Jan 12",
+       "detail": "Move $614 from Emergency Savings into checking by Jan 12, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $307/month for 2 months to refill your savings.",
        "apply": {
         "moves": [
          {
           "fromAccountId": "00000000-0000-4000-8000-000000000002",
-          "cents": 62000
+          "cents": 61400
          }
         ],
         "date": "2027-01-12"
@@ -6979,8 +6979,8 @@
       },
       {
        "kind": "skip_plan",
-       "title": "Skip Weekend trip to the lake and move $320",
-       "detail": "Cancel or move Weekend trip to the lake: its $300 goes toward this. The other $320 comes from savings. Afterwards, rebuild it with $160/month for 2 months to refill them.",
+       "title": "Skip Weekend trip to the lake and move $314",
+       "detail": "Cancel or move Weekend trip to the lake: its $300 goes toward this. The other $314 comes from savings. Afterwards, rebuild it with $157/month for 2 months to refill them.",
        "apply": {
         "skipEventIds": [
          "00000000-0000-4000-e000-000000000007"
@@ -6989,7 +6989,7 @@
         "moves": [
          {
           "fromAccountId": "00000000-0000-4000-8000-000000000002",
-          "cents": 32000
+          "cents": 31400
          }
         ],
         "date": "2027-01-12"
@@ -7101,13 +7101,13 @@
      "alternatives": [
       {
        "kind": "move",
-       "title": "Move $320 from Emergency Savings by Feb 16",
-       "detail": "Move $320 from Emergency Savings into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $160/month for 2 months to refill your savings.",
+       "title": "Move $314 from Emergency Savings by Feb 16",
+       "detail": "Move $314 from Emergency Savings into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $157/month for 2 months to refill your savings.",
        "apply": {
         "moves": [
          {
           "fromAccountId": "00000000-0000-4000-8000-000000000002",
-          "cents": 32000
+          "cents": 31400
          }
         ],
         "date": "2027-02-16"
@@ -16649,13 +16649,13 @@
      "card": null,
      "action": {
       "kind": "move",
-      "title": "Move $1,070 from Emergency Savings by Jan 12",
-      "detail": "Move $1,070 from Emergency Savings into checking by Jan 12, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $535/month for 2 months to refill your savings.",
+      "title": "Move $1,064 from Emergency Savings by Jan 12",
+      "detail": "Move $1,064 from Emergency Savings into checking by Jan 12, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $532/month for 2 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 107000
+         "cents": 106400
         }
        ],
        "date": "2027-01-12"
@@ -16664,8 +16664,8 @@
      "alternatives": [
       {
        "kind": "skip_plan",
-       "title": "Skip Hotel 3 nights in Denver and move $620",
-       "detail": "Cancel or move Hotel 3 nights in Denver: its $450 goes toward this. The other $620 comes from savings. Afterwards, rebuild it with $310/month for 2 months to refill them.",
+       "title": "Skip Hotel 3 nights in Denver and move $614",
+       "detail": "Cancel or move Hotel 3 nights in Denver: its $450 goes toward this. The other $614 comes from savings. Afterwards, rebuild it with $307/month for 2 months to refill them.",
        "apply": {
         "skipEventIds": [
          "y6"
@@ -16674,7 +16674,7 @@
         "moves": [
          {
           "fromAccountId": "00000000-0000-4000-8000-000000000002",
-          "cents": 62000
+          "cents": 61400
          }
         ],
         "date": "2027-01-12"
@@ -16776,13 +16776,13 @@
      "card": null,
      "action": {
       "kind": "move",
-      "title": "Move $1,070 from Emergency Savings by Jan 12",
-      "detail": "Move $1,070 from Emergency Savings into checking by Jan 12, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $535/month for 2 months to refill your savings.",
+      "title": "Move $1,064 from Emergency Savings by Jan 12",
+      "detail": "Move $1,064 from Emergency Savings into checking by Jan 12, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $532/month for 2 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 107000
+         "cents": 106400
         }
        ],
        "date": "2027-01-12"
@@ -16791,8 +16791,8 @@
      "alternatives": [
       {
        "kind": "skip_plan",
-       "title": "Skip Hotel 3 nights in Denver and move $620",
-       "detail": "Cancel or move Hotel 3 nights in Denver: its $450 goes toward this. The other $620 comes from savings. Afterwards, rebuild it with $310/month for 2 months to refill them.",
+       "title": "Skip Hotel 3 nights in Denver and move $614",
+       "detail": "Cancel or move Hotel 3 nights in Denver: its $450 goes toward this. The other $614 comes from savings. Afterwards, rebuild it with $307/month for 2 months to refill them.",
        "apply": {
         "skipEventIds": [
          "y6"
@@ -16801,7 +16801,7 @@
         "moves": [
          {
           "fromAccountId": "00000000-0000-4000-8000-000000000002",
-          "cents": 62000
+          "cents": 61400
          }
         ],
         "date": "2027-01-12"
@@ -16918,13 +16918,13 @@
      "alternatives": [
       {
        "kind": "move",
-       "title": "Move $320 from Emergency Savings by Feb 16",
-       "detail": "Move $320 from Emergency Savings into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $160/month for 2 months to refill your savings.",
+       "title": "Move $314 from Emergency Savings by Feb 16",
+       "detail": "Move $314 from Emergency Savings into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $157/month for 2 months to refill your savings.",
        "apply": {
         "moves": [
          {
           "fromAccountId": "00000000-0000-4000-8000-000000000002",
-          "cents": 32000
+          "cents": 31400
          }
         ],
         "date": "2027-02-16"
@@ -25236,13 +25236,13 @@
      },
      "action": {
       "kind": "move",
-      "title": "Move $620 from Emergency Savings by Jan 15",
-      "detail": "Move $620 from Emergency Savings into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $310/month for 2 months to refill your savings.",
+      "title": "Move $613 from Emergency Savings by Jan 15",
+      "detail": "Move $613 from Emergency Savings into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $307/month for 2 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 62000
+         "cents": 61300
         }
        ],
        "date": "2027-01-15"
@@ -25384,13 +25384,13 @@
      "card": null,
      "action": {
       "kind": "move",
-      "title": "Move $30 from Emergency Savings by Dec 7",
-      "detail": "Move $30 from Emergency Savings into checking by Dec 7, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $15/month for 2 months to refill your savings.",
+      "title": "Move $25 from Emergency Savings by Dec 7",
+      "detail": "Move $25 from Emergency Savings into checking by Dec 7, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $13/month for 2 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 3000
+         "cents": 2500
         }
        ],
        "date": "2026-12-07"
@@ -25558,13 +25558,13 @@
      },
      "action": {
       "kind": "move",
-      "title": "Move $620 from Emergency Savings by Jan 15",
-      "detail": "Move $620 from Emergency Savings into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $310/month for 2 months to refill your savings.",
+      "title": "Move $613 from Emergency Savings by Jan 15",
+      "detail": "Move $613 from Emergency Savings into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $307/month for 2 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 62000
+         "cents": 61300
         }
        ],
        "date": "2027-01-15"
@@ -26860,13 +26860,13 @@
      },
      "action": {
       "kind": "move",
-      "title": "Move $890 from Emergency Savings by Jan 15",
-      "detail": "Move $890 from Emergency Savings into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $297/month for 3 months to refill your savings.",
+      "title": "Move $888 from Emergency Savings by Jan 15",
+      "detail": "Move $888 from Emergency Savings into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $296/month for 3 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 89000
+         "cents": 88800
         }
        ],
        "date": "2027-01-15"
@@ -26875,8 +26875,8 @@
      "alternatives": [
       {
        "kind": "skip_plan",
-       "title": "Skip Hotel 3 nights in Denver and move $440",
-       "detail": "Cancel or move Hotel 3 nights in Denver: its $450 goes toward this. The other $440 comes from savings. Afterwards, rebuild it with $220/month for 2 months to refill them.",
+       "title": "Skip Hotel 3 nights in Denver and move $438",
+       "detail": "Cancel or move Hotel 3 nights in Denver: its $450 goes toward this. The other $438 comes from savings. Afterwards, rebuild it with $219/month for 2 months to refill them.",
        "apply": {
         "skipEventIds": [
          "y6"
@@ -26885,7 +26885,7 @@
         "moves": [
          {
           "fromAccountId": "00000000-0000-4000-8000-000000000002",
-          "cents": 44000
+          "cents": 43800
          }
         ],
         "date": "2027-01-15"
@@ -27440,13 +27440,13 @@
      "card": null,
      "action": {
       "kind": "move",
-      "title": "Move $1,370 from Emergency Savings by Jan 12",
-      "detail": "Move $1,370 from Emergency Savings into checking by Jan 12, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $229/month for 6 months to refill your savings.",
+      "title": "Move $1,369 from Emergency Savings by Jan 12",
+      "detail": "Move $1,369 from Emergency Savings into checking by Jan 12, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $229/month for 6 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 137000
+         "cents": 136900
         }
        ],
        "date": "2027-01-12"
@@ -27455,8 +27455,8 @@
      "alternatives": [
       {
        "kind": "skip_plan",
-       "title": "Skip Hotel 3 nights in Denver and move $920",
-       "detail": "Cancel or move Hotel 3 nights in Denver: its $450 goes toward this. The other $920 comes from savings. Afterwards, rebuild it with $307/month for 3 months to refill them.",
+       "title": "Skip Hotel 3 nights in Denver and move $919",
+       "detail": "Cancel or move Hotel 3 nights in Denver: its $450 goes toward this. The other $919 comes from savings. Afterwards, rebuild it with $307/month for 3 months to refill them.",
        "apply": {
         "skipEventIds": [
          "y6"
@@ -27465,7 +27465,7 @@
         "moves": [
          {
           "fromAccountId": "00000000-0000-4000-8000-000000000002",
-          "cents": 92000
+          "cents": 91900
          }
         ],
         "date": "2027-01-12"
@@ -27581,13 +27581,13 @@
      "card": null,
      "action": {
       "kind": "move",
-      "title": "Move $1,370 from Emergency Savings by Jan 12",
-      "detail": "Move $1,370 from Emergency Savings into checking by Jan 12, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $229/month for 6 months to refill your savings.",
+      "title": "Move $1,369 from Emergency Savings by Jan 12",
+      "detail": "Move $1,369 from Emergency Savings into checking by Jan 12, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $229/month for 6 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 137000
+         "cents": 136900
         }
        ],
        "date": "2027-01-12"
@@ -27596,8 +27596,8 @@
      "alternatives": [
       {
        "kind": "skip_plan",
-       "title": "Skip Hotel 3 nights in Denver and move $920",
-       "detail": "Cancel or move Hotel 3 nights in Denver: its $450 goes toward this. The other $920 comes from savings. Afterwards, rebuild it with $307/month for 3 months to refill them.",
+       "title": "Skip Hotel 3 nights in Denver and move $919",
+       "detail": "Cancel or move Hotel 3 nights in Denver: its $450 goes toward this. The other $919 comes from savings. Afterwards, rebuild it with $307/month for 3 months to refill them.",
        "apply": {
         "skipEventIds": [
          "y6"
@@ -27606,7 +27606,7 @@
         "moves": [
          {
           "fromAccountId": "00000000-0000-4000-8000-000000000002",
-          "cents": 92000
+          "cents": 91900
          }
         ],
         "date": "2027-01-12"
@@ -27731,13 +27731,13 @@
      },
      "action": {
       "kind": "move",
-      "title": "Move $710 from Emergency Savings by Feb 16",
-      "detail": "Move $710 from Emergency Savings into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $355/month for 2 months to refill your savings.",
+      "title": "Move $709 from Emergency Savings by Feb 16",
+      "detail": "Move $709 from Emergency Savings into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $355/month for 2 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 71000
+         "cents": 70900
         }
        ],
        "date": "2027-02-16"
@@ -37929,13 +37929,13 @@
      "card": null,
      "action": {
       "kind": "move",
-      "title": "Move $1,290 from Emergency Savings by Jan 12",
-      "detail": "Move $1,290 from Emergency Savings into checking by Jan 12, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $430/month for 3 months to refill your savings.",
+      "title": "Move $1,287 from Emergency Savings by Jan 12",
+      "detail": "Move $1,287 from Emergency Savings into checking by Jan 12, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $429/month for 3 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 129000
+         "cents": 128700
         }
        ],
        "date": "2027-01-12"
@@ -37944,8 +37944,8 @@
      "alternatives": [
       {
        "kind": "skip_plan",
-       "title": "Skip Hotel 3 nights in Denver and move $840",
-       "detail": "Cancel or move Hotel 3 nights in Denver: its $450 goes toward this. The other $840 comes from savings. Afterwards, rebuild it with $420/month for 2 months to refill them.",
+       "title": "Skip Hotel 3 nights in Denver and move $837",
+       "detail": "Cancel or move Hotel 3 nights in Denver: its $450 goes toward this. The other $837 comes from savings. Afterwards, rebuild it with $419/month for 2 months to refill them.",
        "apply": {
         "skipEventIds": [
          "y6"
@@ -37954,7 +37954,7 @@
         "moves": [
          {
           "fromAccountId": "00000000-0000-4000-8000-000000000002",
-          "cents": 84000
+          "cents": 83700
          }
         ],
         "date": "2027-01-12"
@@ -38056,13 +38056,13 @@
      "card": null,
      "action": {
       "kind": "move",
-      "title": "Move $1,290 from Emergency Savings by Jan 12",
-      "detail": "Move $1,290 from Emergency Savings into checking by Jan 12, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $430/month for 3 months to refill your savings.",
+      "title": "Move $1,287 from Emergency Savings by Jan 12",
+      "detail": "Move $1,287 from Emergency Savings into checking by Jan 12, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $429/month for 3 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 129000
+         "cents": 128700
         }
        ],
        "date": "2027-01-12"
@@ -38071,8 +38071,8 @@
      "alternatives": [
       {
        "kind": "skip_plan",
-       "title": "Skip Hotel 3 nights in Denver and move $840",
-       "detail": "Cancel or move Hotel 3 nights in Denver: its $450 goes toward this. The other $840 comes from savings. Afterwards, rebuild it with $420/month for 2 months to refill them.",
+       "title": "Skip Hotel 3 nights in Denver and move $837",
+       "detail": "Cancel or move Hotel 3 nights in Denver: its $450 goes toward this. The other $837 comes from savings. Afterwards, rebuild it with $419/month for 2 months to refill them.",
        "apply": {
         "skipEventIds": [
          "y6"
@@ -38081,7 +38081,7 @@
         "moves": [
          {
           "fromAccountId": "00000000-0000-4000-8000-000000000002",
-          "cents": 84000
+          "cents": 83700
          }
         ],
         "date": "2027-01-12"
@@ -38192,13 +38192,13 @@
      },
      "action": {
       "kind": "move",
-      "title": "Move $540 from Emergency Savings by Feb 16",
-      "detail": "Move $540 from Emergency Savings into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $270/month for 2 months to refill your savings.",
+      "title": "Move $537 from Emergency Savings by Feb 16",
+      "detail": "Move $537 from Emergency Savings into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $269/month for 2 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 54000
+         "cents": 53700
         }
        ],
        "date": "2027-02-16"
