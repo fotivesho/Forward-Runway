@@ -1180,8 +1180,9 @@ struct FlowCanvas: View {
                         } else {
                             ctx.fill(ribbon(nx, ty + s1, x2, y2 + s1 + gap, s2, s2), with: .color(c.opacity(0.45)))
                             ctx.fill(Path(roundedRect: CGRect(x: x2, y: y2 + s1 + gap, width: 12, height: s2), cornerRadius: 2), with: .color(c))
-                            text("Not spent yet", x2 + 20, y2 + s1 + gap + s2 / 2 - 8, .caption, c)
+                            text("Unspent", x2 + 20, y2 + s1 + gap + s2 / 2 - 8, .caption, c)
                             text(Format.dollars(yours - spentAll), x2 + 20, y2 + s1 + gap + s2 / 2 + 9, .callout.weight(.heavy), c)
+                            text("before plans", x2 + 20, y2 + s1 + gap + s2 / 2 + 24, .caption2, AutoColor.soft)
                         }
                     }
                     text("After bills", lx, ty + h / 2 - 8, .subheadline.bold(), c)

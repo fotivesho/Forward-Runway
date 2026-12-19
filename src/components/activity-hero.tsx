@@ -114,7 +114,7 @@ function UsualMonth({ m, open, onClose }: { m: ActivityMonth; open: boolean; onC
     <Modal open={open} onClose={onClose} title="What's a normal month?" subtitle={<>About <Money cents={m.usualMonthCents} whole /> of everyday spending</>}>
       <div className="space-y-2.5 text-sm leading-relaxed text-muted">
         <p>It&apos;s what you usually spend on day-to-day things like groceries, eating out and shopping, based on your last 3 months.</p>
-        <p><span className="font-semibold text-ink">Not included:</span> rent, bills and subscriptions (they&apos;re about the same every month, so they live in Autopilot), and trips or big one-time buys (so one pricey month doesn&apos;t throw it off).</p>
+        <p><span className="font-semibold text-ink">Not included:</span> rent, bills and subscriptions (they&apos;re about the same every month, so they live in Bills), and trips or big one-time buys (so one pricey month doesn&apos;t throw it off).</p>
         <p><span className="font-semibold text-ink">Reading the chart:</span> the dashed line is a normal month adding up day by day. If your green line is above it, you&apos;re spending faster than usual. Below it, slower.</p>
       </div>
       <h3 className="mt-5 text-xs font-bold uppercase tracking-wide text-faint">Where it usually goes · this month so far</h3>

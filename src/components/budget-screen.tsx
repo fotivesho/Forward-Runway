@@ -254,7 +254,9 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace,
   const C = { bills: HERO.sage, spent: HERO.mint, ahead: "rgba(143,184,222,.8)", left: "rgba(127,211,154,.22)", free: "rgba(246,241,228,.55)" };
   void groups;
   // One word for how spending is going; planned past your pay gets its own plain line under the number.
-  const head = verdict && verdict.status !== "none" ? VERDICT[verdict.status] : null;
+  // "On track" can't sit over a line saying you'll run past your pay: then the one word says so.
+  const pastPay = free < 0 && !balanced;
+  const head = verdict && verdict.status !== "none" ? (verdict.status === "on_track" && pastPay ? { title: "Running past your pay", color: "#f5c94f" } : VERDICT[verdict.status]) : null;
   return (
     <div className="mt-4 rounded-[24px] p-4 sm:p-5" style={{ background: HERO.bg, color: HERO.cream }}>
       {/* The one answer. This month: how it's going. Another month: does your pay cover it? */}
@@ -280,7 +282,7 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace,
       )}
       <p className={`${verdict && verdict.status !== "none" ? "mt-3" : "mt-1.5"} text-[12.5px]`} style={{ color: HERO.soft }}>
         {verdict && verdict.status !== "none" && free < 0 && !balanced ? (
-          <span style={{ color: "#f5c94f" }}>You&apos;re on course to spend <Money cents={-free} whole /> more than your pay{incomeHref ? <> (<Link href={incomeHref} className="press underline decoration-[#4d7a5b] underline-offset-2"><Money cents={income} whole /></Link>)</> : <> (<Money cents={income} whole />)</>}.</span>
+          <span style={{ color: "#f5c94f" }}>Bills, budgets and plans add up to <Money cents={-free} whole /> more than your{incomeHref ? <> <Link href={incomeHref} className="press underline decoration-[#4d7a5b] underline-offset-2"><Money cents={income} whole /></Link></> : <> <Money cents={income} whole /></>} pay.</span>
         ) : (
           <>
             {incomeHref ? <Link href={incomeHref} className="press underline decoration-[#4d7a5b] underline-offset-2">Income <Money cents={income} whole /></Link> : <>Income <Money cents={income} whole /></>} · planned <Money cents={planned} whole />

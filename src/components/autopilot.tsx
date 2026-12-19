@@ -219,8 +219,10 @@ export function FlowChart({ a, mode, hide }: { a: Autopilot; mode: "now" | "past
           parts.push(
             <path key="yl" d={`M${NX},${ty + s1} C200,${ty + s1} 200,${Y2 + s1 + gap} ${X2},${Y2 + s1 + gap} L${X2},${Y2 + s1 + gap + s2} C200,${Y2 + s1 + gap + s2} 200,${ty + h} ${NX},${ty + h} Z`} fill="#7fd39a" fillOpacity={0.45} />,
             <rect key="ylr" x={X2} y={Y2 + s1 + gap} width={12} height={s2} rx={2} fill="#7fd39a" />,
-            <text key="ylt" x={278} y={Y2 + s1 + gap + s2 / 2 - 2} fontSize={12} fill="#7fd39a">Not spent yet</text>,
+            <text key="ylt" x={278} y={Y2 + s1 + gap + s2 / 2 - 2} fontSize={12} fill="#7fd39a">Unspent</text>,
             <text key="yla" x={278} y={Y2 + s1 + gap + s2 / 2 + 15} fontWeight={800} fontSize={16} fill="#7fd39a">{usd(yours - spentAll)}</text>,
+            // Before plans: Budget's "left to spend" also takes off plans still ahead, so it's smaller.
+            <text key="ylp" x={278} y={Y2 + s1 + gap + s2 / 2 + 29} fontSize={10} fill="#b4bcaa">before plans</text>,
           );
         }
       }

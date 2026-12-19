@@ -309,10 +309,12 @@ private struct BudgetHero: View {
             if let v = verdict, v.status != .none {
                 // The month at a glance: spent against budget, and one word for how it's going.
                 // One word for how spending is going; planned past your pay gets its own plain line under the number.
-                let headColor = Self.color(v.status)
+                // "On track" can't sit over a line saying you'll run past your pay: then the one word says so.
+                let pastPay = v.status == .onTrack && free < 0 && !balanced
+                let headColor = pastPay ? Self.color(.hot) : Self.color(v.status)
                 HStack(spacing: 6) {
                     Circle().fill(headColor).frame(width: 8, height: 8)
-                    Text(Self.title(v.status).uppercased())
+                    Text((pastPay ? "Running past your pay" : Self.title(v.status)).uppercased())
                         .font(.caption.weight(.bold)).tracking(1)
                 }
                 .foregroundStyle(headColor)
@@ -332,7 +334,7 @@ private struct BudgetHero: View {
             }
             Button(action: openIncome) {
                 if verdict.map({ $0.status != .none }) == true && free < 0 && !balanced {
-                    Text("You're on course to spend \(Format.dollars(-free)) more than your pay (\(Text(Format.dollars(income)).underline())).")
+                    Text("Bills, budgets and plans add up to \(Format.dollars(-free)) more than your \(Text(Format.dollars(income)).underline()) pay.")
                         .font(.caption)
                         .foregroundStyle(Color(red: 0.961, green: 0.788, blue: 0.31))
                 } else {

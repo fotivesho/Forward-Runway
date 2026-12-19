@@ -177,14 +177,14 @@ export function ReportsView({
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[16px] font-semibold text-ink">{r.c}</span>
                     {u(r.c) ? (
-                      <span className="block text-[13px] text-faint">usually <Money cents={u(r.c)!.usualCents} whole /> a month</span>
+                      <span className="block truncate text-[13px] text-faint">usually <Money cents={u(r.c)!.usualCents} whole />/mo</span>
                     ) : (
                       <span className="block text-[13px] text-faint">{r.avg > 0 ? <>avg <Money cents={r.avg} whole /> a {by === "month" ? "month" : "pay period"}</> : <>New this {by === "month" ? "month" : "pay period"}</>}</span>
                     )}
                   </span>
-                  <span className="text-right text-sm tabular">
+                  <span className="shrink-0 text-right text-sm tabular">
                     <Money cents={u(r.c)?.nowCents ?? r.now} whole className="font-semibold text-ink" />
-                    {u(r.c) ? <VsUsual now={u(r.c)!.nowCents} byNow={Math.round((u(r.c)!.usualCents * dayOfMonth) / monthLen)} /> : <VsAvg now={r.now} avg={r.avg} frac={frac} />}
+                    {u(r.c) ? <VsUsual short now={u(r.c)!.nowCents} byNow={Math.round((u(r.c)!.usualCents * dayOfMonth) / monthLen)} /> : <VsAvg now={r.now} avg={r.avg} frac={frac} />}
                   </span>
                   <span aria-hidden className="text-faint">›</span>
                 </button>
@@ -366,10 +366,11 @@ const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "Ju
 const monthYear = (key: string) => `${MONTH_NAMES[Number(key.slice(5, 7)) - 1]} ${key.slice(0, 4)}`;
 
 /** This month so far against your usual by this day, in dollars (the top card's numbers): "+$173", "−$40", "on pace". */
-function VsUsual({ now, byNow, small }: { now: number; byNow: number; small?: boolean }) {
+function VsUsual({ now, byNow, small, short }: { now: number; byNow: number; small?: boolean; /** In a list row: "+$72 vs usual", so the name keeps its room. */ short?: boolean }) {
   const d = now - byNow;
   const size = small ? "text-[10px]" : "text-[13px]";
-  if (Math.abs(d) < 2_500) return <span className={`block ${size} text-faint`}>about usual so far</span>;
+  if (Math.abs(d) < 2_500) return <span className={`block ${size} whitespace-nowrap text-faint`}>{short ? "≈ usual" : "about usual so far"}</span>;
+  if (short) return <span className={`block ${size} whitespace-nowrap font-semibold ${d > 0 ? "text-warn" : "text-brand"}`}>{d > 0 ? "+" : "−"}<Money cents={Math.abs(d)} whole /> vs usual</span>;
   // Against your usual by this day (not the budget), so it says "usual".
   return <span className={`block ${size} font-semibold ${d > 0 ? "text-warn" : "text-brand"}`}><Money cents={Math.abs(d)} whole /> {d > 0 ? "more" : "less"} than usual so far</span>;
 }
