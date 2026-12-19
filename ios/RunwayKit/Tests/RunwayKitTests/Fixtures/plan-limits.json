@@ -6892,10 +6892,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $850",
-       "detail": "Spend at most $850 on it. That fits in your spending money for Jan 6–Jan 19 without moving anything.",
+       "title": "Cut it to $857",
+       "detail": "Spend at most $857 on it. That fits in your spending money for Jan 6–Jan 19 without moving anything.",
        "apply": {
-        "capCents": 85000
+        "capCents": 85700
        }
       }
      ],
@@ -7022,10 +7022,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $850",
-       "detail": "Spend at most $850 on it. That fits in your spending money for Jan 6–Jan 19 without moving anything.",
+       "title": "Cut it to $857",
+       "detail": "Spend at most $857 on it. That fits in your spending money for Jan 6–Jan 19 without moving anything.",
        "apply": {
-        "capCents": 85000
+        "capCents": 85700
        }
       }
      ],
@@ -16892,10 +16892,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $400",
-       "detail": "Spend at most $400 on it. That fits in your spending money for Jan 6–Jan 19 without moving anything.",
+       "title": "Cut it to $407",
+       "detail": "Spend at most $407 on it. That fits in your spending money for Jan 6–Jan 19 without moving anything.",
        "apply": {
-        "capCents": 40000
+        "capCents": 40700
        }
       }
      ],
@@ -17022,10 +17022,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $400",
-       "detail": "Spend at most $400 on it. That fits in your spending money for Jan 6–Jan 19 without moving anything.",
+       "title": "Cut it to $407",
+       "detail": "Spend at most $407 on it. That fits in your spending money for Jan 6–Jan 19 without moving anything.",
        "apply": {
-        "capCents": 40000
+        "capCents": 40700
        }
       }
      ],
@@ -38675,10 +38675,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $180",
-       "detail": "Spend at most $180 on it. That fits in your spending money for Jan 6–Jan 19 without moving anything.",
+       "title": "Cut it to $184",
+       "detail": "Spend at most $184 on it. That fits in your spending money for Jan 6–Jan 19 without moving anything.",
        "apply": {
-        "capCents": 18000
+        "capCents": 18400
        }
       }
      ],
@@ -38805,10 +38805,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $180",
-       "detail": "Spend at most $180 on it. That fits in your spending money for Jan 6–Jan 19 without moving anything.",
+       "title": "Cut it to $184",
+       "detail": "Spend at most $184 on it. That fits in your spending money for Jan 6–Jan 19 without moving anything.",
        "apply": {
-        "capCents": 18000
+        "capCents": 18400
        }
       }
      ],

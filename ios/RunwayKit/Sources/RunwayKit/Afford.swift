@@ -652,7 +652,7 @@ public enum Afford {
         // On a card, to the dollar, so it matches the card's "room for $X more".
         let keep: Cents = room.usualAhead.map { Cents((Double($0) / 2).rounded(.up)) } ?? 0
         let fitsAsIs = onCard ? card!.capCents - card!.usualCents : reserved + min(free - keep, max(0, base.lowest.cents - floor))
-        let cheaper = onCard ? Advisor.floorDiv(max(0, fitsAsIs), 100) * 100 : Money.friendlyRoundDown(max(0, fitsAsIs))
+        let cheaper = Advisor.floorDiv(max(0, fitsAsIs), 100) * 100
         if cheaper >= 500 && cheaper < req.amountCents {
             let why = onCard
                 ? "That keeps your \(card!.name) bill under its max, so it's paid from cash"

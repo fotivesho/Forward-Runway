@@ -27,7 +27,8 @@ export function doableTitle(a: AffordCheck["action"]): string {
       return amt ? `Needs ${wholeText(amt)} from ${from && !from.includes(" and ") ? from : "savings"}.` : "Needs money from savings.";
     }
     case "skip_plan":
-      return "Needs you to skip another plan.";
+      // Name the plan ("Needs you to skip Ski weekend."), in whole dollars.
+      return a.title.startsWith("Skip ") ? `Needs you to skip ${a.title.slice(5).replace(/\$[\d,]+(?:\.\d\d)?/g, wholeText)}.` : "Needs you to skip another plan.";
     case "lean": {
       if (a.title.startsWith("Spend less until ")) return `Fits if you spend less until ${a.title.slice(17)}.`;
       // Name the real trim: nothing extra until payday, then a smaller daily amount until the date.

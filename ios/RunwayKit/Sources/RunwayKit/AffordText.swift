@@ -78,7 +78,15 @@ public enum AffordText {
             let src = from.flatMap { $0.contains(" and ") ? nil : $0 } ?? "savings"
             return amt.map { "Needs \(wholeText($0)) from \(src)." } ?? "Needs money from savings."
         case .skipPlan:
-            return "Needs you to skip another plan."
+            // Name the plan ("Needs you to skip Ski weekend."), in whole dollars.
+            guard a.title.hasPrefix("Skip ") else { return "Needs you to skip another plan." }
+            var rest = String(a.title.dropFirst(5))
+            if let re = try? NSRegularExpression(pattern: #"\$[\d,]+(?:\.\d\d)?"#) {
+                for m in re.matches(in: rest, range: NSRange(rest.startIndex..., in: rest)).reversed() {
+                    if let r = Range(m.range, in: rest) { rest.replaceSubrange(r, with: wholeText(String(rest[r]))) }
+                }
+            }
+            return "Needs you to skip \(rest)."
         case .lean:
             if a.title.hasPrefix("Spend less until ") { return "Fits if you spend less until \(a.title.dropFirst(17))." }
             if let m = groups(#"^Spend nothing extra until ([^.]+)\. After that, keep everyday spending about (\$[\d,.]+) a day lower until ([^.]+)\."#, a.detail) {

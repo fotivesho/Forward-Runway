@@ -24050,10 +24050,10 @@
      },
      {
       "kind": "cheaper",
-      "title": "Cut it to $130",
-      "detail": "Spend at most $130 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
+      "title": "Cut it to $138",
+      "detail": "Spend at most $138 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
       "apply": {
-       "capCents": 13000
+       "capCents": 13800
       }
      }
     ],
@@ -24184,10 +24184,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $130",
-       "detail": "Spend at most $130 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
+       "title": "Cut it to $138",
+       "detail": "Spend at most $138 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
        "apply": {
-        "capCents": 13000
+        "capCents": 13800
        }
       }
      ],
@@ -24317,10 +24317,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $130",
-       "detail": "Spend at most $130 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
+       "title": "Cut it to $138",
+       "detail": "Spend at most $138 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
        "apply": {
-        "capCents": 13000
+        "capCents": 13800
        }
       }
      ],
@@ -24449,10 +24449,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $280",
-       "detail": "Spend at most $280 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
+       "title": "Cut it to $284",
+       "detail": "Spend at most $284 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
        "apply": {
-        "capCents": 28000
+        "capCents": 28400
        }
       }
      ],
@@ -24505,7 +24505,7 @@
       "start": "2026-12-03",
       "end": "2026-12-06",
       "before": 26900,
-      "after": 13900,
+      "after": 13100,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 26103
@@ -24517,7 +24517,7 @@
       },
       "after": {
        "date": "2026-12-04",
-       "cents": 269750
+       "cents": 268950
       }
      },
      "lowestUsual": {
@@ -24526,7 +24526,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 262947,
+       "cents": 262147,
        "date": "2026-12-06"
       }
      },
@@ -24541,21 +24541,21 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $139.00 for everyday spending from Dec 3–Dec 6, about $34.75 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $131.00 for everyday spending from Dec 3–Dec 6, about $32.75 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $104.43 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $104.36 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
        "dailyAllowanceCents": 10575
       },
       "withPurchase": {
-       "lowestCents": 269750,
+       "lowestCents": 268950,
        "lowestDate": "2026-12-04",
-       "dailyAllowanceCents": 10443
+       "dailyAllowanceCents": 10436
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -24833,10 +24833,10 @@
      },
      {
       "kind": "cheaper",
-      "title": "Cut it to $280",
-      "detail": "Spend at most $280 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
+      "title": "Cut it to $284",
+      "detail": "Spend at most $284 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
       "apply": {
-       "capCents": 28000
+       "capCents": 28400
       }
      }
     ],
@@ -24965,10 +24965,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $280",
-       "detail": "Spend at most $280 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
+       "title": "Cut it to $284",
+       "detail": "Spend at most $284 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
        "apply": {
-        "capCents": 28000
+        "capCents": 28400
        }
       }
      ],
@@ -25096,10 +25096,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $280",
-       "detail": "Spend at most $280 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
+       "title": "Cut it to $284",
+       "detail": "Spend at most $284 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
        "apply": {
-        "capCents": 28000
+        "capCents": 28400
        }
       }
      ],
@@ -25241,7 +25241,7 @@
       "start": "2026-12-07",
       "end": "2026-12-20",
       "before": 70842,
-      "after": 42842,
+      "after": 42442,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 84770
@@ -25277,12 +25277,12 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $428.42 for everyday spending from Dec 7–Dec 20, about $30.60 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $424.42 for everyday spending from Dec 7–Dec 20, about $30.31 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $102.83 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $102.69 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
@@ -25291,7 +25291,7 @@
       "withPurchase": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 10283
+       "dailyAllowanceCents": 10269
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -25325,7 +25325,7 @@
    ],
    "said": {
     "title": "With a change",
-    "why": "Needs you to skip another plan. It leaves $408 for everyday things until Dec 20, and you usually spend about $848."
+    "why": "Needs you to skip New coat. It leaves $408 for everyday things until Dec 20, and you usually spend about $848."
    },
    "todayLine": null
   },
@@ -25823,10 +25823,10 @@
      },
      {
       "kind": "cheaper",
-      "title": "Cut it to $130",
-      "detail": "Spend at most $130 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
+      "title": "Cut it to $138",
+      "detail": "Spend at most $138 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
       "apply": {
-       "capCents": 13000
+       "capCents": 13800
       }
      }
     ],
@@ -25954,10 +25954,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $130",
-       "detail": "Spend at most $130 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
+       "title": "Cut it to $138",
+       "detail": "Spend at most $138 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
        "apply": {
-        "capCents": 13000
+        "capCents": 13800
        }
       }
      ],
@@ -26084,10 +26084,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $130",
-       "detail": "Spend at most $130 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
+       "title": "Cut it to $138",
+       "detail": "Spend at most $138 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
        "apply": {
-        "capCents": 13000
+        "capCents": 13800
        }
       }
      ],
@@ -26141,7 +26141,7 @@
       "start": "2026-12-03",
       "end": "2026-12-06",
       "before": 26900,
-      "after": 13900,
+      "after": 13100,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 26103
@@ -26153,7 +26153,7 @@
       },
       "after": {
        "date": "2026-12-04",
-       "cents": 269750
+       "cents": 268950
       }
      },
      "lowestUsual": {
@@ -26162,7 +26162,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 262947,
+       "cents": 262147,
        "date": "2026-12-06"
       }
      },
@@ -26177,21 +26177,21 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $139.00 for everyday spending from Dec 3–Dec 6, about $34.75 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $131.00 for everyday spending from Dec 3–Dec 6, about $32.75 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $104.43 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $104.36 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
        "dailyAllowanceCents": 10575
       },
       "withPurchase": {
-       "lowestCents": 269750,
+       "lowestCents": 268950,
        "lowestDate": "2026-12-04",
-       "dailyAllowanceCents": 10443
+       "dailyAllowanceCents": 10436
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -26476,10 +26476,10 @@
      },
      {
       "kind": "cheaper",
-      "title": "Cut it to $280",
-      "detail": "Spend at most $280 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
+      "title": "Cut it to $284",
+      "detail": "Spend at most $284 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
       "apply": {
-       "capCents": 28000
+       "capCents": 28400
       }
      }
     ],
@@ -26615,10 +26615,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $280",
-       "detail": "Spend at most $280 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
+       "title": "Cut it to $284",
+       "detail": "Spend at most $284 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
        "apply": {
-        "capCents": 28000
+        "capCents": 28400
        }
       }
      ],
@@ -26753,10 +26753,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $280",
-       "detail": "Spend at most $280 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
+       "title": "Cut it to $284",
+       "detail": "Spend at most $284 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
        "apply": {
-        "capCents": 28000
+        "capCents": 28400
        }
       }
      ],
@@ -26866,10 +26866,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $830",
-       "detail": "Spend at most $830 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
+       "title": "Cut it to $834",
+       "detail": "Spend at most $834 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
        "apply": {
-        "capCents": 83000
+        "capCents": 83400
        }
       }
      ],
@@ -26922,7 +26922,7 @@
       "start": "2026-12-07",
       "end": "2026-12-20",
       "before": 70842,
-      "after": 42842,
+      "after": 42442,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 84770
@@ -26958,12 +26958,12 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $428.42 for everyday spending from Dec 7–Dec 20, about $30.60 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $424.42 for everyday spending from Dec 7–Dec 20, about $30.31 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $102.83 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $102.69 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
@@ -26972,7 +26972,7 @@
       "withPurchase": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 10283
+       "dailyAllowanceCents": 10269
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -27231,10 +27231,10 @@
      },
      {
       "kind": "cheaper",
-      "title": "Cut it to $830",
-      "detail": "Spend at most $830 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
+      "title": "Cut it to $834",
+      "detail": "Spend at most $834 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
       "apply": {
-       "capCents": 83000
+       "capCents": 83400
       }
      }
     ],
@@ -27344,10 +27344,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $830",
-       "detail": "Spend at most $830 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
+       "title": "Cut it to $834",
+       "detail": "Spend at most $834 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
        "apply": {
-        "capCents": 83000
+        "capCents": 83400
        }
       }
      ],
@@ -27401,7 +27401,7 @@
       "start": "2026-12-21",
       "end": "2027-01-03",
       "before": 125842,
-      "after": 42842,
+      "after": 42442,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 84770
@@ -27422,7 +27422,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 250283,
+       "cents": 249883,
        "date": "2027-01-17"
       }
      },
@@ -27437,12 +27437,12 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $428.42 for everyday spending from Dec 21–Jan 3, about $30.60 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $424.42 for everyday spending from Dec 21–Jan 3, about $30.31 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $96.70 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $96.56 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
@@ -27451,7 +27451,7 @@
       "withPurchase": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 9670
+       "dailyAllowanceCents": 9656
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -27705,10 +27705,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $130",
-      "detail": "Spend at most $130 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
+      "title": "Cut it to $138",
+      "detail": "Spend at most $138 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
       "apply": {
-       "capCents": 13000
+       "capCents": 13800
       }
      }
     ],
@@ -27840,10 +27840,10 @@
      "alternatives": [
       {
        "kind": "cheaper",
-       "title": "Cut it to $130",
-       "detail": "Spend at most $130 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
+       "title": "Cut it to $138",
+       "detail": "Spend at most $138 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
        "apply": {
-        "capCents": 13000
+        "capCents": 13800
        }
       }
      ],
@@ -27923,7 +27923,7 @@
       "start": "2026-12-03",
       "end": "2026-12-06",
       "before": 26900,
-      "after": 13900,
+      "after": 13100,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 26103
@@ -27935,7 +27935,7 @@
       },
       "after": {
        "date": "2026-12-04",
-       "cents": 269750
+       "cents": 268950
       }
      },
      "lowestUsual": {
@@ -27944,7 +27944,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 262947,
+       "cents": 262147,
        "date": "2026-12-06"
       }
      },
@@ -27959,21 +27959,21 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $139.00 for everyday spending from Dec 3–Dec 6, about $34.75 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $131.00 for everyday spending from Dec 3–Dec 6, about $32.75 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $104.43 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $104.36 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
        "dailyAllowanceCents": 10575
       },
       "withPurchase": {
-       "lowestCents": 269750,
+       "lowestCents": 268950,
        "lowestDate": "2026-12-04",
-       "dailyAllowanceCents": 10443
+       "dailyAllowanceCents": 10436
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -28745,10 +28745,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $280",
-      "detail": "Spend at most $280 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
+      "title": "Cut it to $284",
+      "detail": "Spend at most $284 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
       "apply": {
-       "capCents": 28000
+       "capCents": 28400
       }
      }
     ],
@@ -28880,10 +28880,10 @@
      "alternatives": [
       {
        "kind": "cheaper",
-       "title": "Cut it to $280",
-       "detail": "Spend at most $280 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
+       "title": "Cut it to $284",
+       "detail": "Spend at most $284 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
        "apply": {
-        "capCents": 28000
+        "capCents": 28400
        }
       }
      ],
@@ -28963,7 +28963,7 @@
       "start": "2026-12-07",
       "end": "2026-12-20",
       "before": 70842,
-      "after": 42842,
+      "after": 42442,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 84770
@@ -28999,12 +28999,12 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $428.42 for everyday spending from Dec 7–Dec 20, about $30.60 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $424.42 for everyday spending from Dec 7–Dec 20, about $30.31 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $102.83 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $102.69 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
@@ -29013,7 +29013,7 @@
       "withPurchase": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 10283
+       "dailyAllowanceCents": 10269
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -29785,10 +29785,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $830",
-      "detail": "Spend at most $830 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
+      "title": "Cut it to $834",
+      "detail": "Spend at most $834 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
       "apply": {
-       "capCents": 83000
+       "capCents": 83400
       }
      }
     ],
@@ -29920,10 +29920,10 @@
      "alternatives": [
       {
        "kind": "cheaper",
-       "title": "Cut it to $830",
-       "detail": "Spend at most $830 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
+       "title": "Cut it to $834",
+       "detail": "Spend at most $834 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
        "apply": {
-        "capCents": 83000
+        "capCents": 83400
        }
       }
      ],
@@ -30003,7 +30003,7 @@
       "start": "2026-12-21",
       "end": "2027-01-03",
       "before": 125842,
-      "after": 42842,
+      "after": 42442,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 84770
@@ -30024,7 +30024,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 250283,
+       "cents": 249883,
        "date": "2027-01-17"
       }
      },
@@ -30039,12 +30039,12 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $428.42 for everyday spending from Dec 21–Jan 3, about $30.60 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $424.42 for everyday spending from Dec 21–Jan 3, about $30.31 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $96.70 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $96.56 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
@@ -30053,7 +30053,7 @@
       "withPurchase": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 9670
+       "dailyAllowanceCents": 9656
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -30606,10 +30606,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $130",
-      "detail": "Spend at most $130 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
+      "title": "Cut it to $138",
+      "detail": "Spend at most $138 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
       "apply": {
-       "capCents": 13000
+       "capCents": 13800
       }
      }
     ],
@@ -30691,7 +30691,7 @@
       "start": "2026-12-03",
       "end": "2026-12-06",
       "before": 26900,
-      "after": 13900,
+      "after": 13100,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 26103
@@ -30703,7 +30703,7 @@
       },
       "after": {
        "date": "2026-12-04",
-       "cents": 269750
+       "cents": 268950
       }
      },
      "lowestUsual": {
@@ -30712,7 +30712,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 262947,
+       "cents": 262147,
        "date": "2026-12-06"
       }
      },
@@ -30727,21 +30727,21 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $139.00 for everyday spending from Dec 3–Dec 6, about $34.75 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $131.00 for everyday spending from Dec 3–Dec 6, about $32.75 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $104.43 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $104.36 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
        "dailyAllowanceCents": 10575
       },
       "withPurchase": {
-       "lowestCents": 269750,
+       "lowestCents": 268950,
        "lowestDate": "2026-12-04",
-       "dailyAllowanceCents": 10443
+       "dailyAllowanceCents": 10436
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -31155,10 +31155,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $280",
-      "detail": "Spend at most $280 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
+      "title": "Cut it to $284",
+      "detail": "Spend at most $284 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
       "apply": {
-       "capCents": 28000
+       "capCents": 28400
       }
      }
     ],
@@ -31240,7 +31240,7 @@
       "start": "2026-12-07",
       "end": "2026-12-20",
       "before": 70842,
-      "after": 42842,
+      "after": 42442,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 84770
@@ -31276,12 +31276,12 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $428.42 for everyday spending from Dec 7–Dec 20, about $30.60 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $424.42 for everyday spending from Dec 7–Dec 20, about $30.31 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $102.83 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $102.69 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
@@ -31290,7 +31290,7 @@
       "withPurchase": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 10283
+       "dailyAllowanceCents": 10269
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -31704,10 +31704,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $830",
-      "detail": "Spend at most $830 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
+      "title": "Cut it to $834",
+      "detail": "Spend at most $834 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
       "apply": {
-       "capCents": 83000
+       "capCents": 83400
       }
      }
     ],
@@ -31789,7 +31789,7 @@
       "start": "2026-12-21",
       "end": "2027-01-03",
       "before": 125842,
-      "after": 42842,
+      "after": 42442,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 84770
@@ -31810,7 +31810,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 250283,
+       "cents": 249883,
        "date": "2027-01-17"
       }
      },
@@ -31825,12 +31825,12 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $428.42 for everyday spending from Dec 21–Jan 3, about $30.60 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $424.42 for everyday spending from Dec 21–Jan 3, about $30.31 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $96.70 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $96.56 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
@@ -31839,7 +31839,7 @@
       "withPurchase": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 9670
+       "dailyAllowanceCents": 9656
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -32382,10 +32382,10 @@
      },
      {
       "kind": "cheaper",
-      "title": "Cut it to $680",
-      "detail": "Spend at most $680 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
+      "title": "Cut it to $684",
+      "detail": "Spend at most $684 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
       "apply": {
-       "capCents": 68000
+       "capCents": 68400
       }
      }
     ],
@@ -32503,10 +32503,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $680",
-       "detail": "Spend at most $680 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
+       "title": "Cut it to $684",
+       "detail": "Spend at most $684 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
        "apply": {
-        "capCents": 68000
+        "capCents": 68400
        }
       }
      ],
@@ -32648,7 +32648,7 @@
       "start": "2026-12-07",
       "end": "2026-12-20",
       "before": 70842,
-      "after": 42842,
+      "after": 42442,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 84770
@@ -32684,12 +32684,12 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $428.42 for everyday spending from Dec 7–Dec 20, about $30.60 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $424.42 for everyday spending from Dec 7–Dec 20, about $30.31 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $102.83 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $102.69 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
@@ -32698,7 +32698,7 @@
       "withPurchase": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 10283
+       "dailyAllowanceCents": 10269
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -33903,10 +33903,10 @@
      },
      {
       "kind": "cheaper",
-      "title": "Cut it to $290",
-      "detail": "Spend at most $290 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
+      "title": "Cut it to $292",
+      "detail": "Spend at most $292 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
       "apply": {
-       "capCents": 29000
+       "capCents": 29200
       }
      }
     ],
@@ -34024,10 +34024,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $290",
-       "detail": "Spend at most $290 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
+       "title": "Cut it to $292",
+       "detail": "Spend at most $292 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
        "apply": {
-        "capCents": 29000
+        "capCents": 29200
        }
       }
      ],
@@ -34169,7 +34169,7 @@
       "start": "2026-12-03",
       "end": "2026-12-06",
       "before": 42300,
-      "after": 13300,
+      "after": 13100,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 26103
@@ -34181,7 +34181,7 @@
       },
       "after": {
        "date": "2026-12-04",
-       "cents": 253750
+       "cents": 253550
       }
      },
      "lowestUsual": {
@@ -34190,7 +34190,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 246947,
+       "cents": 246747,
        "date": "2026-12-06"
       }
      },
@@ -34205,21 +34205,21 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $133.00 for everyday spending from Dec 3–Dec 6, about $33.25 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $131.00 for everyday spending from Dec 3–Dec 6, about $32.75 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $102.70 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $102.63 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
        "dailyAllowanceCents": 10575
       },
       "withPurchase": {
-       "lowestCents": 253750,
+       "lowestCents": 253550,
        "lowestDate": "2026-12-04",
-       "dailyAllowanceCents": 10270
+       "dailyAllowanceCents": 10263
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -34996,10 +34996,10 @@
      },
      {
       "kind": "cheaper",
-      "title": "Cut it to $290",
-      "detail": "Spend at most $290 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
+      "title": "Cut it to $292",
+      "detail": "Spend at most $292 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
       "apply": {
-       "capCents": 29000
+       "capCents": 29200
       }
      }
     ],
@@ -35117,10 +35117,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $290",
-       "detail": "Spend at most $290 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
+       "title": "Cut it to $292",
+       "detail": "Spend at most $292 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
        "apply": {
-        "capCents": 29000
+        "capCents": 29200
        }
       }
      ],
@@ -35238,10 +35238,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $1,050",
-       "detail": "Spend at most $1,050 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
+       "title": "Cut it to $1,056",
+       "detail": "Spend at most $1,056 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
        "apply": {
-        "capCents": 105000
+        "capCents": 105600
        }
       }
      ],
@@ -35294,7 +35294,7 @@
       "start": "2026-12-03",
       "end": "2026-12-06",
       "before": 42300,
-      "after": 13300,
+      "after": 13100,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 26103
@@ -35306,7 +35306,7 @@
       },
       "after": {
        "date": "2026-12-04",
-       "cents": 253750
+       "cents": 253550
       }
      },
      "lowestUsual": {
@@ -35315,7 +35315,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 246947,
+       "cents": 246747,
        "date": "2026-12-06"
       }
      },
@@ -35330,21 +35330,21 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $133.00 for everyday spending from Dec 3–Dec 6, about $33.25 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $131.00 for everyday spending from Dec 3–Dec 6, about $32.75 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $102.70 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $102.63 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
        "dailyAllowanceCents": 10575
       },
       "withPurchase": {
-       "lowestCents": 253750,
+       "lowestCents": 253550,
        "lowestDate": "2026-12-04",
-       "dailyAllowanceCents": 10270
+       "dailyAllowanceCents": 10263
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -35611,10 +35611,10 @@
      },
      {
       "kind": "cheaper",
-      "title": "Cut it to $1,050",
-      "detail": "Spend at most $1,050 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
+      "title": "Cut it to $1,056",
+      "detail": "Spend at most $1,056 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
       "apply": {
-       "capCents": 105000
+       "capCents": 105600
       }
      }
     ],
@@ -35732,10 +35732,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $1,050",
-       "detail": "Spend at most $1,050 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
+       "title": "Cut it to $1,056",
+       "detail": "Spend at most $1,056 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
        "apply": {
-        "capCents": 105000
+        "capCents": 105600
        }
       }
      ],
@@ -35853,10 +35853,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $1,050",
-       "detail": "Spend at most $1,050 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
+       "title": "Cut it to $1,056",
+       "detail": "Spend at most $1,056 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
        "apply": {
-        "capCents": 105000
+        "capCents": 105600
        }
       }
      ],
@@ -35909,7 +35909,7 @@
       "start": "2026-12-07",
       "end": "2026-12-20",
       "before": 148050,
-      "after": 43050,
+      "after": 42450,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 84770
@@ -35921,7 +35921,7 @@
       },
       "after": {
        "date": "2026-12-18",
-       "cents": 265750
+       "cents": 265150
       }
      },
      "lowestUsual": {
@@ -35930,7 +35930,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 236855,
+       "cents": 236255,
        "date": "2026-12-20"
       }
      },
@@ -35945,7 +35945,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $430.50 for everyday spending from Dec 7–Dec 20, about $30.75 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $424.50 for everyday spending from Dec 7–Dec 20, about $30.32 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
@@ -35957,7 +35957,7 @@
        "dailyAllowanceCents": 10575
       },
       "withPurchase": {
-       "lowestCents": 265750,
+       "lowestCents": 265150,
        "lowestDate": "2026-12-18",
        "dailyAllowanceCents": 9416
       },
@@ -36226,10 +36226,10 @@
      },
      {
       "kind": "cheaper",
-      "title": "Cut it to $1,050",
-      "detail": "Spend at most $1,050 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
+      "title": "Cut it to $1,056",
+      "detail": "Spend at most $1,056 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
       "apply": {
-       "capCents": 105000
+       "capCents": 105600
       }
      }
     ],
@@ -36347,10 +36347,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $1,050",
-       "detail": "Spend at most $1,050 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
+       "title": "Cut it to $1,056",
+       "detail": "Spend at most $1,056 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
        "apply": {
-        "capCents": 105000
+        "capCents": 105600
        }
       }
      ],
@@ -36468,10 +36468,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $1,050",
-       "detail": "Spend at most $1,050 on it. That fits in your spending money for Jan 4–Jan 17 without moving anything.",
+       "title": "Cut it to $1,056",
+       "detail": "Spend at most $1,056 on it. That fits in your spending money for Jan 4–Jan 17 without moving anything.",
        "apply": {
-        "capCents": 105000
+        "capCents": 105600
        }
       }
      ],
@@ -36524,7 +36524,7 @@
       "start": "2026-12-21",
       "end": "2027-01-03",
       "before": 148050,
-      "after": 43050,
+      "after": 42450,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 84770
@@ -36545,7 +36545,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 269763,
+       "cents": 269163,
        "date": "2027-01-03"
       }
      },
@@ -36560,7 +36560,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $430.50 for everyday spending from Dec 21–Jan 3, about $30.75 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $424.50 for everyday spending from Dec 21–Jan 3, about $30.32 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
@@ -36828,10 +36828,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $290",
-      "detail": "Spend at most $290 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
+      "title": "Cut it to $292",
+      "detail": "Spend at most $292 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
       "apply": {
-       "capCents": 29000
+       "capCents": 29200
       }
      }
     ],
@@ -36963,10 +36963,10 @@
      "alternatives": [
       {
        "kind": "cheaper",
-       "title": "Cut it to $290",
-       "detail": "Spend at most $290 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
+       "title": "Cut it to $292",
+       "detail": "Spend at most $292 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
        "apply": {
-        "capCents": 29000
+        "capCents": 29200
        }
       }
      ],
@@ -37046,7 +37046,7 @@
       "start": "2026-12-03",
       "end": "2026-12-06",
       "before": 42300,
-      "after": 13300,
+      "after": 13100,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 26103
@@ -37058,7 +37058,7 @@
       },
       "after": {
        "date": "2026-12-04",
-       "cents": 253750
+       "cents": 253550
       }
      },
      "lowestUsual": {
@@ -37067,7 +37067,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 246947,
+       "cents": 246747,
        "date": "2026-12-06"
       }
      },
@@ -37082,21 +37082,21 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $133.00 for everyday spending from Dec 3–Dec 6, about $33.25 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $131.00 for everyday spending from Dec 3–Dec 6, about $32.75 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $102.70 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $102.63 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
        "dailyAllowanceCents": 10575
       },
       "withPurchase": {
-       "lowestCents": 253750,
+       "lowestCents": 253550,
        "lowestDate": "2026-12-04",
-       "dailyAllowanceCents": 10270
+       "dailyAllowanceCents": 10263
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -37659,10 +37659,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $1,050",
-      "detail": "Spend at most $1,050 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
+      "title": "Cut it to $1,056",
+      "detail": "Spend at most $1,056 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
       "apply": {
-       "capCents": 105000
+       "capCents": 105600
       }
      }
     ],
@@ -37794,10 +37794,10 @@
      "alternatives": [
       {
        "kind": "cheaper",
-       "title": "Cut it to $1,050",
-       "detail": "Spend at most $1,050 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
+       "title": "Cut it to $1,056",
+       "detail": "Spend at most $1,056 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
        "apply": {
-        "capCents": 105000
+        "capCents": 105600
        }
       }
      ],
@@ -37877,7 +37877,7 @@
       "start": "2026-12-07",
       "end": "2026-12-20",
       "before": 148050,
-      "after": 43050,
+      "after": 42450,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 84770
@@ -37889,7 +37889,7 @@
       },
       "after": {
        "date": "2026-12-18",
-       "cents": 265750
+       "cents": 265150
       }
      },
      "lowestUsual": {
@@ -37898,7 +37898,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 236855,
+       "cents": 236255,
        "date": "2026-12-20"
       }
      },
@@ -37913,7 +37913,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $430.50 for everyday spending from Dec 7–Dec 20, about $30.75 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $424.50 for everyday spending from Dec 7–Dec 20, about $30.32 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
@@ -37925,7 +37925,7 @@
        "dailyAllowanceCents": 10575
       },
       "withPurchase": {
-       "lowestCents": 265750,
+       "lowestCents": 265150,
        "lowestDate": "2026-12-18",
        "dailyAllowanceCents": 9416
       },
@@ -38490,10 +38490,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $1,050",
-      "detail": "Spend at most $1,050 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
+      "title": "Cut it to $1,056",
+      "detail": "Spend at most $1,056 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
       "apply": {
-       "capCents": 105000
+       "capCents": 105600
       }
      }
     ],
@@ -38625,10 +38625,10 @@
      "alternatives": [
       {
        "kind": "cheaper",
-       "title": "Cut it to $1,050",
-       "detail": "Spend at most $1,050 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
+       "title": "Cut it to $1,056",
+       "detail": "Spend at most $1,056 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
        "apply": {
-        "capCents": 105000
+        "capCents": 105600
        }
       }
      ],
@@ -38708,7 +38708,7 @@
       "start": "2026-12-21",
       "end": "2027-01-03",
       "before": 148050,
-      "after": 43050,
+      "after": 42450,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 84770
@@ -38729,7 +38729,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 269763,
+       "cents": 269163,
        "date": "2027-01-03"
       }
      },
@@ -38744,7 +38744,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $430.50 for everyday spending from Dec 21–Jan 3, about $30.75 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $424.50 for everyday spending from Dec 21–Jan 3, about $30.32 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
@@ -39002,10 +39002,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $290",
-      "detail": "Spend at most $290 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
+      "title": "Cut it to $292",
+      "detail": "Spend at most $292 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
       "apply": {
-       "capCents": 29000
+       "capCents": 29200
       }
      }
     ],
@@ -39087,7 +39087,7 @@
       "start": "2026-12-03",
       "end": "2026-12-06",
       "before": 42300,
-      "after": 13300,
+      "after": 13100,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 26103
@@ -39099,7 +39099,7 @@
       },
       "after": {
        "date": "2026-12-04",
-       "cents": 253750
+       "cents": 253550
       }
      },
      "lowestUsual": {
@@ -39108,7 +39108,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 246947,
+       "cents": 246747,
        "date": "2026-12-06"
       }
      },
@@ -39123,21 +39123,21 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $133.00 for everyday spending from Dec 3–Dec 6, about $33.25 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $131.00 for everyday spending from Dec 3–Dec 6, about $32.75 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $102.70 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $102.63 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
        "dailyAllowanceCents": 10575
       },
       "withPurchase": {
-       "lowestCents": 253750,
+       "lowestCents": 253550,
        "lowestDate": "2026-12-04",
-       "dailyAllowanceCents": 10270
+       "dailyAllowanceCents": 10263
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -39551,10 +39551,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $1,050",
-      "detail": "Spend at most $1,050 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
+      "title": "Cut it to $1,056",
+      "detail": "Spend at most $1,056 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
       "apply": {
-       "capCents": 105000
+       "capCents": 105600
       }
      }
     ],
@@ -39636,7 +39636,7 @@
       "start": "2026-12-07",
       "end": "2026-12-20",
       "before": 148050,
-      "after": 43050,
+      "after": 42450,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 84770
@@ -39648,7 +39648,7 @@
       },
       "after": {
        "date": "2026-12-18",
-       "cents": 265750
+       "cents": 265150
       }
      },
      "lowestUsual": {
@@ -39657,7 +39657,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 236855,
+       "cents": 236255,
        "date": "2026-12-20"
       }
      },
@@ -39672,7 +39672,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $430.50 for everyday spending from Dec 7–Dec 20, about $30.75 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $424.50 for everyday spending from Dec 7–Dec 20, about $30.32 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
@@ -39684,7 +39684,7 @@
        "dailyAllowanceCents": 10575
       },
       "withPurchase": {
-       "lowestCents": 265750,
+       "lowestCents": 265150,
        "lowestDate": "2026-12-18",
        "dailyAllowanceCents": 9416
       },
@@ -40100,10 +40100,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $1,050",
-      "detail": "Spend at most $1,050 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
+      "title": "Cut it to $1,056",
+      "detail": "Spend at most $1,056 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
       "apply": {
-       "capCents": 105000
+       "capCents": 105600
       }
      }
     ],
@@ -40185,7 +40185,7 @@
       "start": "2026-12-21",
       "end": "2027-01-03",
       "before": 148050,
-      "after": 43050,
+      "after": 42450,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 84770
@@ -40206,7 +40206,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 269763,
+       "cents": 269163,
        "date": "2027-01-03"
       }
      },
@@ -40221,7 +40221,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $430.50 for everyday spending from Dec 21–Jan 3, about $30.75 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $424.50 for everyday spending from Dec 21–Jan 3, about $30.32 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
@@ -40870,10 +40870,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $160",
-      "detail": "Spend at most $160 on it. That fits in your spending money for Mar 1–Mar 2 without moving anything.",
+      "title": "Cut it to $162",
+      "detail": "Spend at most $162 on it. That fits in your spending money for Mar 1–Mar 2 without moving anything.",
       "apply": {
-       "capCents": 16000
+       "capCents": 16200
       }
      }
     ],
@@ -40980,10 +40980,10 @@
      "alternatives": [
       {
        "kind": "cheaper",
-       "title": "Cut it to $160",
-       "detail": "Spend at most $160 on it. That fits in your spending money for Mar 1–Mar 2 without moving anything.",
+       "title": "Cut it to $162",
+       "detail": "Spend at most $162 on it. That fits in your spending money for Mar 1–Mar 2 without moving anything.",
        "apply": {
-        "capCents": 16000
+        "capCents": 16200
        }
       }
      ],
@@ -41038,7 +41038,7 @@
       "start": "2027-03-01",
       "end": "2027-03-02",
       "before": 21152,
-      "after": 5152,
+      "after": 4952,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 9782
@@ -41074,7 +41074,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $51.52 for everyday spending from Mar 1–Mar 2, about $25.76 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $49.52 for everyday spending from Mar 1–Mar 2, about $24.76 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
@@ -41111,11 +41111,11 @@
       ],
       "protectedAvailableCents": 960000,
       "rebuild": [],
-      "cardNote": "On Visa Rewards it's paid on a statement after this forecast window — extend the horizon to see it. If it isn't paid in full, interest is about $3.33 a month at 24.99% APR.",
+      "cardNote": "On Visa Rewards it's paid on a statement after this forecast window — extend the horizon to see it. If it isn't paid in full, interest is about $3.37 a month at 24.99% APR.",
       "cashLeavesOn": null,
       "steps": [
        "Buy on Feb 21 with Visa Rewards.",
-       "On Visa Rewards it's paid on a statement after this forecast window — extend the horizon to see it. If it isn't paid in full, interest is about $3.33 a month at 24.99% APR."
+       "On Visa Rewards it's paid on a statement after this forecast window — extend the horizon to see it. If it isn't paid in full, interest is about $3.37 a month at 24.99% APR."
       ]
      },
      "alreadyShort": null,
@@ -41597,7 +41597,7 @@
    ],
    "said": {
     "title": "With a change",
-    "why": "Needs you to skip another plan. It leaves $99 for everyday things until Dec 6, and you usually spend about $261."
+    "why": "Needs you to skip Dinner out. It leaves $99 for everyday things until Dec 6, and you usually spend about $261."
    },
    "todayLine": null
   },
@@ -43581,10 +43581,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $250",
-       "detail": "Spend at most $250 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
+       "title": "Cut it to $255",
+       "detail": "Spend at most $255 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
        "apply": {
-        "capCents": 25000
+        "capCents": 25500
        }
       }
      ],
@@ -44228,10 +44228,10 @@
      },
      {
       "kind": "cheaper",
-      "title": "Cut it to $250",
-      "detail": "Spend at most $250 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
+      "title": "Cut it to $255",
+      "detail": "Spend at most $255 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
       "apply": {
-       "capCents": 25000
+       "capCents": 25500
       }
      }
     ],
@@ -44360,10 +44360,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $250",
-       "detail": "Spend at most $250 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
+       "title": "Cut it to $255",
+       "detail": "Spend at most $255 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
        "apply": {
-        "capCents": 25000
+        "capCents": 25500
        }
       }
      ],
@@ -44491,10 +44491,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $250",
-       "detail": "Spend at most $250 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
+       "title": "Cut it to $255",
+       "detail": "Spend at most $255 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
        "apply": {
-        "capCents": 25000
+        "capCents": 25500
        }
       }
      ],
@@ -44636,7 +44636,7 @@
       "start": "2026-12-07",
       "end": "2026-12-20",
       "before": 67886,
-      "after": 42886,
+      "after": 42386,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 84770
@@ -44657,7 +44657,7 @@
        "date": "2027-01-17"
       },
       "after": {
-       "cents": 37837,
+       "cents": 37337,
        "date": "2027-01-17"
       }
      },
@@ -44672,12 +44672,12 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $428.86 for everyday spending from Dec 7–Dec 20, about $30.63 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $423.86 for everyday spending from Dec 7–Dec 20, about $30.27 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $98.59 to $95.73 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $98.59 to $95.74 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
@@ -44686,7 +44686,7 @@
       "withPurchase": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 9573
+       "dailyAllowanceCents": 9574
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -44720,7 +44720,7 @@
    ],
    "said": {
     "title": "With a change",
-    "why": "Needs you to skip another plan. Without the change, your balance would dip to $328 on Jan 17, under your $500 minimum."
+    "why": "Needs you to skip New coat. Without the change, your balance would dip to $328 on Jan 17, under your $500 minimum."
    },
    "todayLine": null
   },
@@ -46630,10 +46630,10 @@
      },
      {
       "kind": "cheaper",
-      "title": "Cut it to $250",
-      "detail": "Spend at most $250 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
+      "title": "Cut it to $255",
+      "detail": "Spend at most $255 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
       "apply": {
-       "capCents": 25000
+       "capCents": 25500
       }
      }
     ],
@@ -46772,10 +46772,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $250",
-       "detail": "Spend at most $250 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
+       "title": "Cut it to $255",
+       "detail": "Spend at most $255 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
        "apply": {
-        "capCents": 25000
+        "capCents": 25500
        }
       }
      ],
@@ -46913,10 +46913,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $250",
-       "detail": "Spend at most $250 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
+       "title": "Cut it to $255",
+       "detail": "Spend at most $255 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
        "apply": {
-        "capCents": 25000
+        "capCents": 25500
        }
       }
      ],
@@ -47029,10 +47029,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $950",
-       "detail": "Spend at most $950 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
+       "title": "Cut it to $955",
+       "detail": "Spend at most $955 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
        "apply": {
-        "capCents": 95000
+        "capCents": 95500
        }
       }
      ],
@@ -47088,7 +47088,7 @@
       "start": "2026-12-07",
       "end": "2026-12-20",
       "before": 67886,
-      "after": 42886,
+      "after": 42386,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 84770
@@ -47109,7 +47109,7 @@
        "date": "2027-01-17"
       },
       "after": {
-       "cents": 37837,
+       "cents": 37337,
        "date": "2027-01-17"
       }
      },
@@ -47124,12 +47124,12 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $428.86 for everyday spending from Dec 7–Dec 20, about $30.63 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $423.86 for everyday spending from Dec 7–Dec 20, about $30.27 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $98.59 to $95.73 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $98.59 to $95.74 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
@@ -47138,7 +47138,7 @@
       "withPurchase": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 9573
+       "dailyAllowanceCents": 9574
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -47757,10 +47757,10 @@
      },
      {
       "kind": "cheaper",
-      "title": "Cut it to $950",
-      "detail": "Spend at most $950 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
+      "title": "Cut it to $955",
+      "detail": "Spend at most $955 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
       "apply": {
-       "capCents": 95000
+       "capCents": 95500
       }
      }
     ],
@@ -47873,10 +47873,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $950",
-       "detail": "Spend at most $950 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
+       "title": "Cut it to $955",
+       "detail": "Spend at most $955 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
        "apply": {
-        "capCents": 95000
+        "capCents": 95500
        }
       }
      ],
@@ -47933,7 +47933,7 @@
       "start": "2026-12-21",
       "end": "2027-01-03",
       "before": 137886,
-      "after": 42886,
+      "after": 42386,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 84770
@@ -47954,7 +47954,7 @@
        "date": "2027-01-17"
       },
       "after": {
-       "cents": -32163,
+       "cents": -32663,
        "date": "2027-01-17"
       }
      },
@@ -47969,12 +47969,12 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $428.86 for everyday spending from Dec 21–Jan 3, about $30.63 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $423.86 for everyday spending from Dec 21–Jan 3, about $30.27 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $98.59 to $84.91 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $98.59 to $84.81 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
@@ -47983,7 +47983,7 @@
       "withPurchase": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 8491
+       "dailyAllowanceCents": 8481
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -48013,7 +48013,7 @@
      },
      "alreadyShort": null,
      "belowZero": {
-      "cents": -20461,
+      "cents": -20961,
       "date": "2027-01-15"
      }
     }
@@ -48810,10 +48810,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $250",
-      "detail": "Spend at most $250 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
+      "title": "Cut it to $255",
+      "detail": "Spend at most $255 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
       "apply": {
-       "capCents": 25000
+       "capCents": 25500
       }
      }
     ],
@@ -48945,10 +48945,10 @@
      "alternatives": [
       {
        "kind": "cheaper",
-       "title": "Cut it to $250",
-       "detail": "Spend at most $250 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
+       "title": "Cut it to $255",
+       "detail": "Spend at most $255 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
        "apply": {
-        "capCents": 25000
+        "capCents": 25500
        }
       }
      ],
@@ -49028,7 +49028,7 @@
       "start": "2026-12-07",
       "end": "2026-12-20",
       "before": 67886,
-      "after": 42886,
+      "after": 42386,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 84770
@@ -49049,7 +49049,7 @@
        "date": "2027-01-17"
       },
       "after": {
-       "cents": 37837,
+       "cents": 37337,
        "date": "2027-01-17"
       }
      },
@@ -49064,12 +49064,12 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $428.86 for everyday spending from Dec 7–Dec 20, about $30.63 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $423.86 for everyday spending from Dec 7–Dec 20, about $30.27 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $98.59 to $95.73 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $98.59 to $95.74 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
@@ -49078,7 +49078,7 @@
       "withPurchase": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 9573
+       "dailyAllowanceCents": 9574
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -49335,10 +49335,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $950",
-      "detail": "Spend at most $950 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
+      "title": "Cut it to $955",
+      "detail": "Spend at most $955 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
       "apply": {
-       "capCents": 95000
+       "capCents": 95500
       }
      }
     ],
@@ -49470,10 +49470,10 @@
      "alternatives": [
       {
        "kind": "cheaper",
-       "title": "Cut it to $950",
-       "detail": "Spend at most $950 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
+       "title": "Cut it to $955",
+       "detail": "Spend at most $955 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
        "apply": {
-        "capCents": 95000
+        "capCents": 95500
        }
       }
      ],
@@ -49553,7 +49553,7 @@
       "start": "2026-12-21",
       "end": "2027-01-03",
       "before": 137886,
-      "after": 42886,
+      "after": 42386,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 84770
@@ -49574,7 +49574,7 @@
        "date": "2027-01-17"
       },
       "after": {
-       "cents": -32163,
+       "cents": -32663,
        "date": "2027-01-17"
       }
      },
@@ -49589,12 +49589,12 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $428.86 for everyday spending from Dec 21–Jan 3, about $30.63 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $423.86 for everyday spending from Dec 21–Jan 3, about $30.27 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $98.59 to $84.91 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $98.59 to $84.81 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
@@ -49603,7 +49603,7 @@
       "withPurchase": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 8491
+       "dailyAllowanceCents": 8481
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -49633,7 +49633,7 @@
      },
      "alreadyShort": null,
      "belowZero": {
-      "cents": -20461,
+      "cents": -20961,
       "date": "2027-01-15"
      }
     }
@@ -50162,10 +50162,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $250",
-      "detail": "Spend at most $250 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
+      "title": "Cut it to $255",
+      "detail": "Spend at most $255 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
       "apply": {
-       "capCents": 25000
+       "capCents": 25500
       }
      }
     ],
@@ -50247,7 +50247,7 @@
       "start": "2026-12-07",
       "end": "2026-12-20",
       "before": 67886,
-      "after": 42886,
+      "after": 42386,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 84770
@@ -50268,7 +50268,7 @@
        "date": "2027-01-17"
       },
       "after": {
-       "cents": 37837,
+       "cents": 37337,
        "date": "2027-01-17"
       }
      },
@@ -50283,12 +50283,12 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $428.86 for everyday spending from Dec 7–Dec 20, about $30.63 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $423.86 for everyday spending from Dec 7–Dec 20, about $30.27 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $98.59 to $95.73 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $98.59 to $95.74 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
@@ -50297,7 +50297,7 @@
       "withPurchase": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 9573
+       "dailyAllowanceCents": 9574
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -50568,10 +50568,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $950",
-      "detail": "Spend at most $950 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
+      "title": "Cut it to $955",
+      "detail": "Spend at most $955 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
       "apply": {
-       "capCents": 95000
+       "capCents": 95500
       }
      }
     ],
@@ -50653,7 +50653,7 @@
       "start": "2026-12-21",
       "end": "2027-01-03",
       "before": 137886,
-      "after": 42886,
+      "after": 42386,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 84770
@@ -50674,7 +50674,7 @@
        "date": "2027-01-17"
       },
       "after": {
-       "cents": -32163,
+       "cents": -32663,
        "date": "2027-01-17"
       }
      },
@@ -50689,12 +50689,12 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $428.86 for everyday spending from Dec 21–Jan 3, about $30.63 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $423.86 for everyday spending from Dec 21–Jan 3, about $30.27 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $98.59 to $84.91 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $98.59 to $84.81 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
@@ -50703,7 +50703,7 @@
       "withPurchase": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 8491
+       "dailyAllowanceCents": 8481
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -50733,7 +50733,7 @@
      },
      "alreadyShort": null,
      "belowZero": {
-      "cents": -20461,
+      "cents": -20961,
       "date": "2027-01-15"
      }
     }
@@ -51118,10 +51118,10 @@
      },
      {
       "kind": "cheaper",
-      "title": "Cut it to $650",
-      "detail": "Spend at most $650 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
+      "title": "Cut it to $655",
+      "detail": "Spend at most $655 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
       "apply": {
-       "capCents": 65000
+       "capCents": 65500
       }
      }
     ],
@@ -51251,10 +51251,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $650",
-       "detail": "Spend at most $650 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
+       "title": "Cut it to $655",
+       "detail": "Spend at most $655 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
        "apply": {
-        "capCents": 65000
+        "capCents": 65500
        }
       }
      ],
@@ -51384,10 +51384,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $650",
-       "detail": "Spend at most $650 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
+       "title": "Cut it to $655",
+       "detail": "Spend at most $655 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
        "apply": {
-        "capCents": 65000
+        "capCents": 65500
        }
       }
      ],
@@ -51528,7 +51528,7 @@
       "start": "2026-12-07",
       "end": "2026-12-20",
       "before": 67886,
-      "after": 42886,
+      "after": 42386,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 84770
@@ -51549,7 +51549,7 @@
        "date": "2027-01-17"
       },
       "after": {
-       "cents": 37837,
+       "cents": 37337,
        "date": "2027-01-17"
       }
      },
@@ -51564,12 +51564,12 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $428.86 for everyday spending from Dec 7–Dec 20, about $30.63 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $423.86 for everyday spending from Dec 7–Dec 20, about $30.27 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $98.59 to $95.73 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $98.59 to $95.74 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
@@ -51578,7 +51578,7 @@
       "withPurchase": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 9573
+       "dailyAllowanceCents": 9574
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -61796,10 +61796,10 @@
      },
      {
       "kind": "cheaper",
-      "title": "Cut it to $130",
-      "detail": "Spend at most $130 on it. That fits in your spending money for Feb 26–Mar 1 without moving anything.",
+      "title": "Cut it to $133",
+      "detail": "Spend at most $133 on it. That fits in your spending money for Feb 26–Mar 1 without moving anything.",
       "apply": {
-       "capCents": 13000
+       "capCents": 13300
       }
      }
     ],
@@ -61930,10 +61930,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $130",
-       "detail": "Spend at most $130 on it. That fits in your spending money for Feb 26–Mar 1 without moving anything.",
+       "title": "Cut it to $133",
+       "detail": "Spend at most $133 on it. That fits in your spending money for Feb 26–Mar 1 without moving anything.",
        "apply": {
-        "capCents": 13000
+        "capCents": 13300
        }
       }
      ],
@@ -62063,10 +62063,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $130",
-       "detail": "Spend at most $130 on it. That fits in your spending money for Feb 26–Mar 1 without moving anything.",
+       "title": "Cut it to $133",
+       "detail": "Spend at most $133 on it. That fits in your spending money for Feb 26–Mar 1 without moving anything.",
        "apply": {
-        "capCents": 13000
+        "capCents": 13300
        }
       }
      ],
@@ -62195,10 +62195,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $260",
-       "detail": "Spend at most $260 on it. That fits in your spending money for Mar 2–Mar 15 without moving anything.",
+       "title": "Cut it to $268",
+       "detail": "Spend at most $268 on it. That fits in your spending money for Mar 2–Mar 15 without moving anything.",
        "apply": {
-        "capCents": 26000
+        "capCents": 26800
        }
       }
      ],
@@ -62251,7 +62251,7 @@
       "start": "2027-02-26",
       "end": "2027-03-01",
       "before": 26500,
-      "after": 13500,
+      "after": 13200,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 26202
@@ -62263,7 +62263,7 @@
       },
       "after": {
        "date": "2027-03-01",
-       "cents": 74750
+       "cents": 74450
       }
      },
      "lowestUsual": {
@@ -62272,7 +62272,7 @@
        "date": "2027-03-01"
       },
       "after": {
-       "cents": 67937,
+       "cents": 67637,
        "date": "2027-03-01"
       }
      },
@@ -62287,21 +62287,21 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $135.00 for everyday spending from Feb 26–Mar 1, about $33.75 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $132.00 for everyday spending from Feb 26–Mar 1, about $33.00 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $103.09 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $103.20 this pay period.",
       "baseline": {
        "lowestCents": 87750,
        "lowestDate": "2027-03-01",
        "dailyAllowanceCents": 10463
       },
       "withPurchase": {
-       "lowestCents": 74750,
+       "lowestCents": 74450,
        "lowestDate": "2027-03-01",
-       "dailyAllowanceCents": 10309
+       "dailyAllowanceCents": 10320
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -62579,10 +62579,10 @@
      },
      {
       "kind": "cheaper",
-      "title": "Cut it to $260",
-      "detail": "Spend at most $260 on it. That fits in your spending money for Mar 2–Mar 15 without moving anything.",
+      "title": "Cut it to $268",
+      "detail": "Spend at most $268 on it. That fits in your spending money for Mar 2–Mar 15 without moving anything.",
       "apply": {
-       "capCents": 26000
+       "capCents": 26800
       }
      }
     ],
@@ -62711,10 +62711,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $260",
-       "detail": "Spend at most $260 on it. That fits in your spending money for Mar 2–Mar 15 without moving anything.",
+       "title": "Cut it to $268",
+       "detail": "Spend at most $268 on it. That fits in your spending money for Mar 2–Mar 15 without moving anything.",
        "apply": {
-        "capCents": 26000
+        "capCents": 26800
        }
       }
      ],
@@ -62842,10 +62842,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $260",
-       "detail": "Spend at most $260 on it. That fits in your spending money for Mar 2–Mar 15 without moving anything.",
+       "title": "Cut it to $268",
+       "detail": "Spend at most $268 on it. That fits in your spending money for Mar 2–Mar 15 without moving anything.",
        "apply": {
-        "capCents": 26000
+        "capCents": 26800
        }
       }
      ],
@@ -62987,7 +62987,7 @@
       "start": "2027-03-02",
       "end": "2027-03-15",
       "before": 69355,
-      "after": 43355,
+      "after": 42555,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 84968
@@ -63023,12 +63023,12 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $433.55 for everyday spending from Mar 2–Mar 15, about $30.96 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $425.55 for everyday spending from Mar 2–Mar 15, about $30.39 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $101.76 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $101.70 this pay period.",
       "baseline": {
        "lowestCents": 87750,
        "lowestDate": "2027-03-01",
@@ -63037,7 +63037,7 @@
       "withPurchase": {
        "lowestCents": 87750,
        "lowestDate": "2027-03-01",
-       "dailyAllowanceCents": 10176
+       "dailyAllowanceCents": 10170
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -63071,7 +63071,7 @@
    ],
    "said": {
     "title": "With a change",
-    "why": "Needs you to skip another plan. It leaves $394 for everyday things until Mar 15, and you usually spend about $850."
+    "why": "Needs you to skip New coat. It leaves $394 for everyday things until Mar 15, and you usually spend about $850."
    },
    "todayLine": null
   },
@@ -63546,10 +63546,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $130",
-      "detail": "Spend at most $130 on it. That fits in your spending money for Feb 26–Mar 1 without moving anything.",
+      "title": "Cut it to $133",
+      "detail": "Spend at most $133 on it. That fits in your spending money for Feb 26–Mar 1 without moving anything.",
       "apply": {
-       "capCents": 13000
+       "capCents": 13300
       }
      }
     ],
@@ -63681,10 +63681,10 @@
      "alternatives": [
       {
        "kind": "cheaper",
-       "title": "Cut it to $130",
-       "detail": "Spend at most $130 on it. That fits in your spending money for Feb 26–Mar 1 without moving anything.",
+       "title": "Cut it to $133",
+       "detail": "Spend at most $133 on it. That fits in your spending money for Feb 26–Mar 1 without moving anything.",
        "apply": {
-        "capCents": 13000
+        "capCents": 13300
        }
       }
      ],
@@ -63764,7 +63764,7 @@
       "start": "2027-02-26",
       "end": "2027-03-01",
       "before": 26500,
-      "after": 13500,
+      "after": 13200,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 26202
@@ -63776,7 +63776,7 @@
       },
       "after": {
        "date": "2027-03-01",
-       "cents": 74750
+       "cents": 74450
       }
      },
      "lowestUsual": {
@@ -63785,7 +63785,7 @@
        "date": "2027-03-01"
       },
       "after": {
-       "cents": 67937,
+       "cents": 67637,
        "date": "2027-03-01"
       }
      },
@@ -63800,21 +63800,21 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $135.00 for everyday spending from Feb 26–Mar 1, about $33.75 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $132.00 for everyday spending from Feb 26–Mar 1, about $33.00 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $103.09 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $103.20 this pay period.",
       "baseline": {
        "lowestCents": 87750,
        "lowestDate": "2027-03-01",
        "dailyAllowanceCents": 10463
       },
       "withPurchase": {
-       "lowestCents": 74750,
+       "lowestCents": 74450,
        "lowestDate": "2027-03-01",
-       "dailyAllowanceCents": 10309
+       "dailyAllowanceCents": 10320
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -64402,10 +64402,10 @@
      },
      {
       "kind": "cheaper",
-      "title": "Cut it to $260",
-      "detail": "Spend at most $260 on it. That fits in your spending money for Mar 2–Mar 15 without moving anything.",
+      "title": "Cut it to $268",
+      "detail": "Spend at most $268 on it. That fits in your spending money for Mar 2–Mar 15 without moving anything.",
       "apply": {
-       "capCents": 26000
+       "capCents": 26800
       }
      }
     ],
@@ -64541,10 +64541,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $260",
-       "detail": "Spend at most $260 on it. That fits in your spending money for Mar 2–Mar 15 without moving anything.",
+       "title": "Cut it to $268",
+       "detail": "Spend at most $268 on it. That fits in your spending money for Mar 2–Mar 15 without moving anything.",
        "apply": {
-        "capCents": 26000
+        "capCents": 26800
        }
       }
      ],
@@ -64679,10 +64679,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $260",
-       "detail": "Spend at most $260 on it. That fits in your spending money for Mar 2–Mar 15 without moving anything.",
+       "title": "Cut it to $268",
+       "detail": "Spend at most $268 on it. That fits in your spending money for Mar 2–Mar 15 without moving anything.",
        "apply": {
-        "capCents": 26000
+        "capCents": 26800
        }
       }
      ],
@@ -64792,10 +64792,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $370",
-       "detail": "Spend at most $370 on it. That fits in your spending money for Mar 16–Mar 29 without moving anything.",
+       "title": "Cut it to $377",
+       "detail": "Spend at most $377 on it. That fits in your spending money for Mar 16–Mar 29 without moving anything.",
        "apply": {
-        "capCents": 37000
+        "capCents": 37700
        }
       }
      ],
@@ -64848,7 +64848,7 @@
       "start": "2027-03-02",
       "end": "2027-03-15",
       "before": 69355,
-      "after": 43355,
+      "after": 42555,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 84968
@@ -64884,12 +64884,12 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $433.55 for everyday spending from Mar 2–Mar 15, about $30.96 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $425.55 for everyday spending from Mar 2–Mar 15, about $30.39 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $101.76 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $101.70 this pay period.",
       "baseline": {
        "lowestCents": 87750,
        "lowestDate": "2027-03-01",
@@ -64898,7 +64898,7 @@
       "withPurchase": {
        "lowestCents": 87750,
        "lowestDate": "2027-03-01",
-       "dailyAllowanceCents": 10176
+       "dailyAllowanceCents": 10170
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -65460,10 +65460,10 @@
      },
      {
       "kind": "cheaper",
-      "title": "Cut it to $370",
-      "detail": "Spend at most $370 on it. That fits in your spending money for Mar 16–Mar 29 without moving anything.",
+      "title": "Cut it to $377",
+      "detail": "Spend at most $377 on it. That fits in your spending money for Mar 16–Mar 29 without moving anything.",
       "apply": {
-       "capCents": 37000
+       "capCents": 37700
       }
      }
     ],
@@ -65573,10 +65573,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $370",
-       "detail": "Spend at most $370 on it. That fits in your spending money for Mar 16–Mar 29 without moving anything.",
+       "title": "Cut it to $377",
+       "detail": "Spend at most $377 on it. That fits in your spending money for Mar 16–Mar 29 without moving anything.",
        "apply": {
-        "capCents": 37000
+        "capCents": 37700
        }
       }
      ],
@@ -65630,7 +65630,7 @@
       "start": "2027-03-16",
       "end": "2027-03-29",
       "before": 124355,
-      "after": 87355,
+      "after": 86655,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 84968
@@ -65666,12 +65666,12 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $873.55 for everyday spending from Mar 16–Mar 29, about $62.39 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $866.55 for everyday spending from Mar 16–Mar 29, about $61.89 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $100.49 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $100.46 this pay period.",
       "baseline": {
        "lowestCents": 87750,
        "lowestDate": "2027-03-01",
@@ -65680,7 +65680,7 @@
       "withPurchase": {
        "lowestCents": 87750,
        "lowestDate": "2027-03-01",
-       "dailyAllowanceCents": 10049
+       "dailyAllowanceCents": 10046
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -66237,10 +66237,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $130",
-      "detail": "Spend at most $130 on it. That fits in your spending money for Feb 26–Mar 1 without moving anything.",
+      "title": "Cut it to $133",
+      "detail": "Spend at most $133 on it. That fits in your spending money for Feb 26–Mar 1 without moving anything.",
       "apply": {
-       "capCents": 13000
+       "capCents": 13300
       }
      }
     ],
@@ -66372,10 +66372,10 @@
      "alternatives": [
       {
        "kind": "cheaper",
-       "title": "Cut it to $130",
-       "detail": "Spend at most $130 on it. That fits in your spending money for Feb 26–Mar 1 without moving anything.",
+       "title": "Cut it to $133",
+       "detail": "Spend at most $133 on it. That fits in your spending money for Feb 26–Mar 1 without moving anything.",
        "apply": {
-        "capCents": 13000
+        "capCents": 13300
        }
       }
      ],
@@ -66455,7 +66455,7 @@
       "start": "2027-02-26",
       "end": "2027-03-01",
       "before": 26500,
-      "after": 13500,
+      "after": 13200,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 26202
@@ -66467,7 +66467,7 @@
       },
       "after": {
        "date": "2027-03-01",
-       "cents": 74750
+       "cents": 74450
       }
      },
      "lowestUsual": {
@@ -66476,7 +66476,7 @@
        "date": "2027-03-01"
       },
       "after": {
-       "cents": 67937,
+       "cents": 67637,
        "date": "2027-03-01"
       }
      },
@@ -66491,21 +66491,21 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $135.00 for everyday spending from Feb 26–Mar 1, about $33.75 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $132.00 for everyday spending from Feb 26–Mar 1, about $33.00 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $103.09 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $103.20 this pay period.",
       "baseline": {
        "lowestCents": 87750,
        "lowestDate": "2027-03-01",
        "dailyAllowanceCents": 10463
       },
       "withPurchase": {
-       "lowestCents": 74750,
+       "lowestCents": 74450,
        "lowestDate": "2027-03-01",
-       "dailyAllowanceCents": 10309
+       "dailyAllowanceCents": 10320
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -67068,10 +67068,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $260",
-      "detail": "Spend at most $260 on it. That fits in your spending money for Mar 2–Mar 15 without moving anything.",
+      "title": "Cut it to $268",
+      "detail": "Spend at most $268 on it. That fits in your spending money for Mar 2–Mar 15 without moving anything.",
       "apply": {
-       "capCents": 26000
+       "capCents": 26800
       }
      }
     ],
@@ -67203,10 +67203,10 @@
      "alternatives": [
       {
        "kind": "cheaper",
-       "title": "Cut it to $260",
-       "detail": "Spend at most $260 on it. That fits in your spending money for Mar 2–Mar 15 without moving anything.",
+       "title": "Cut it to $268",
+       "detail": "Spend at most $268 on it. That fits in your spending money for Mar 2–Mar 15 without moving anything.",
        "apply": {
-        "capCents": 26000
+        "capCents": 26800
        }
       }
      ],
@@ -67286,7 +67286,7 @@
       "start": "2027-03-02",
       "end": "2027-03-15",
       "before": 69355,
-      "after": 43355,
+      "after": 42555,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 84968
@@ -67322,12 +67322,12 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $433.55 for everyday spending from Mar 2–Mar 15, about $30.96 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $425.55 for everyday spending from Mar 2–Mar 15, about $30.39 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $101.76 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $101.70 this pay period.",
       "baseline": {
        "lowestCents": 87750,
        "lowestDate": "2027-03-01",
@@ -67336,7 +67336,7 @@
       "withPurchase": {
        "lowestCents": 87750,
        "lowestDate": "2027-03-01",
-       "dailyAllowanceCents": 10176
+       "dailyAllowanceCents": 10170
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -67899,10 +67899,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $370",
-      "detail": "Spend at most $370 on it. That fits in your spending money for Mar 16–Mar 29 without moving anything.",
+      "title": "Cut it to $377",
+      "detail": "Spend at most $377 on it. That fits in your spending money for Mar 16–Mar 29 without moving anything.",
       "apply": {
-       "capCents": 37000
+       "capCents": 37700
       }
      }
     ],
@@ -68034,10 +68034,10 @@
      "alternatives": [
       {
        "kind": "cheaper",
-       "title": "Cut it to $370",
-       "detail": "Spend at most $370 on it. That fits in your spending money for Mar 16–Mar 29 without moving anything.",
+       "title": "Cut it to $377",
+       "detail": "Spend at most $377 on it. That fits in your spending money for Mar 16–Mar 29 without moving anything.",
        "apply": {
-        "capCents": 37000
+        "capCents": 37700
        }
       }
      ],
@@ -68117,7 +68117,7 @@
       "start": "2027-03-16",
       "end": "2027-03-29",
       "before": 124355,
-      "after": 87355,
+      "after": 86655,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 84968
@@ -68153,12 +68153,12 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $873.55 for everyday spending from Mar 16–Mar 29, about $62.39 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $866.55 for everyday spending from Mar 16–Mar 29, about $61.89 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $100.49 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $100.46 this pay period.",
       "baseline": {
        "lowestCents": 87750,
        "lowestDate": "2027-03-01",
@@ -68167,7 +68167,7 @@
       "withPurchase": {
        "lowestCents": 87750,
        "lowestDate": "2027-03-01",
-       "dailyAllowanceCents": 10049
+       "dailyAllowanceCents": 10046
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -68720,10 +68720,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $130",
-      "detail": "Spend at most $130 on it. That fits in your spending money for Feb 26–Mar 1 without moving anything.",
+      "title": "Cut it to $133",
+      "detail": "Spend at most $133 on it. That fits in your spending money for Feb 26–Mar 1 without moving anything.",
       "apply": {
-       "capCents": 13000
+       "capCents": 13300
       }
      }
     ],
@@ -68805,7 +68805,7 @@
       "start": "2027-02-26",
       "end": "2027-03-01",
       "before": 26500,
-      "after": 13500,
+      "after": 13200,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 26202
@@ -68817,7 +68817,7 @@
       },
       "after": {
        "date": "2027-03-01",
-       "cents": 74750
+       "cents": 74450
       }
      },
      "lowestUsual": {
@@ -68826,7 +68826,7 @@
        "date": "2027-03-01"
       },
       "after": {
-       "cents": 67937,
+       "cents": 67637,
        "date": "2027-03-01"
       }
      },
@@ -68841,21 +68841,21 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $135.00 for everyday spending from Feb 26–Mar 1, about $33.75 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $132.00 for everyday spending from Feb 26–Mar 1, about $33.00 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $103.09 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $103.20 this pay period.",
       "baseline": {
        "lowestCents": 87750,
        "lowestDate": "2027-03-01",
        "dailyAllowanceCents": 10463
       },
       "withPurchase": {
-       "lowestCents": 74750,
+       "lowestCents": 74450,
        "lowestDate": "2027-03-01",
-       "dailyAllowanceCents": 10309
+       "dailyAllowanceCents": 10320
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -69269,10 +69269,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $260",
-      "detail": "Spend at most $260 on it. That fits in your spending money for Mar 2–Mar 15 without moving anything.",
+      "title": "Cut it to $268",
+      "detail": "Spend at most $268 on it. That fits in your spending money for Mar 2–Mar 15 without moving anything.",
       "apply": {
-       "capCents": 26000
+       "capCents": 26800
       }
      }
     ],
@@ -69354,7 +69354,7 @@
       "start": "2027-03-02",
       "end": "2027-03-15",
       "before": 69355,
-      "after": 43355,
+      "after": 42555,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 84968
@@ -69390,12 +69390,12 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $433.55 for everyday spending from Mar 2–Mar 15, about $30.96 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $425.55 for everyday spending from Mar 2–Mar 15, about $30.39 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $101.76 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $101.70 this pay period.",
       "baseline": {
        "lowestCents": 87750,
        "lowestDate": "2027-03-01",
@@ -69404,7 +69404,7 @@
       "withPurchase": {
        "lowestCents": 87750,
        "lowestDate": "2027-03-01",
-       "dailyAllowanceCents": 10176
+       "dailyAllowanceCents": 10170
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -69818,10 +69818,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $370",
-      "detail": "Spend at most $370 on it. That fits in your spending money for Mar 16–Mar 29 without moving anything.",
+      "title": "Cut it to $377",
+      "detail": "Spend at most $377 on it. That fits in your spending money for Mar 16–Mar 29 without moving anything.",
       "apply": {
-       "capCents": 37000
+       "capCents": 37700
       }
      }
     ],
@@ -69903,7 +69903,7 @@
       "start": "2027-03-16",
       "end": "2027-03-29",
       "before": 124355,
-      "after": 87355,
+      "after": 86655,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 84968
@@ -69939,12 +69939,12 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $873.55 for everyday spending from Mar 16–Mar 29, about $62.39 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $866.55 for everyday spending from Mar 16–Mar 29, about $61.89 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $100.49 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $100.46 this pay period.",
       "baseline": {
        "lowestCents": 87750,
        "lowestDate": "2027-03-01",
@@ -69953,7 +69953,7 @@
       "withPurchase": {
        "lowestCents": 87750,
        "lowestDate": "2027-03-01",
-       "dailyAllowanceCents": 10049
+       "dailyAllowanceCents": 10046
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -70496,10 +70496,10 @@
      },
      {
       "kind": "cheaper",
-      "title": "Cut it to $660",
-      "detail": "Spend at most $660 on it. That fits in your spending money for Mar 2–Mar 15 without moving anything.",
+      "title": "Cut it to $668",
+      "detail": "Spend at most $668 on it. That fits in your spending money for Mar 2–Mar 15 without moving anything.",
       "apply": {
-       "capCents": 66000
+       "capCents": 66800
       }
      }
     ],
@@ -70617,10 +70617,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $660",
-       "detail": "Spend at most $660 on it. That fits in your spending money for Mar 2–Mar 15 without moving anything.",
+       "title": "Cut it to $668",
+       "detail": "Spend at most $668 on it. That fits in your spending money for Mar 2–Mar 15 without moving anything.",
        "apply": {
-        "capCents": 66000
+        "capCents": 66800
        }
       }
      ],
@@ -70762,7 +70762,7 @@
       "start": "2027-03-02",
       "end": "2027-03-15",
       "before": 69355,
-      "after": 43355,
+      "after": 42555,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 84968
@@ -70798,12 +70798,12 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $433.55 for everyday spending from Mar 2–Mar 15, about $30.96 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $425.55 for everyday spending from Mar 2–Mar 15, about $30.39 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $101.76 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $101.70 this pay period.",
       "baseline": {
        "lowestCents": 87750,
        "lowestDate": "2027-03-01",
@@ -70812,7 +70812,7 @@
       "withPurchase": {
        "lowestCents": 87750,
        "lowestDate": "2027-03-01",
-       "dailyAllowanceCents": 10176
+       "dailyAllowanceCents": 10170
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -70925,10 +70925,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $120",
-      "detail": "Spend at most $120 on it. That fits in your spending money for May 25–May 26 without moving anything.",
+      "title": "Cut it to $128",
+      "detail": "Spend at most $128 on it. That fits in your spending money for May 25–May 26 without moving anything.",
       "apply": {
-       "capCents": 12000
+       "capCents": 12800
       }
      }
     ],
@@ -71050,10 +71050,10 @@
      "alternatives": [
       {
        "kind": "cheaper",
-       "title": "Cut it to $120",
-       "detail": "Spend at most $120 on it. That fits in your spending money for May 25–May 26 without moving anything.",
+       "title": "Cut it to $128",
+       "detail": "Spend at most $128 on it. That fits in your spending money for May 25–May 26 without moving anything.",
        "apply": {
-        "capCents": 12000
+        "capCents": 12800
        }
       }
      ],
@@ -71114,7 +71114,7 @@
       "start": "2027-05-25",
       "end": "2027-05-26",
       "before": 17765,
-      "after": 5765,
+      "after": 4965,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 9782
@@ -71153,13 +71153,13 @@
       "onCardCents": 53498,
       "typicalCents": 372753,
       "usualCents": 426251,
-      "withCents": 438251,
+      "withCents": 439051,
       "capCents": 426251
      },
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $57.65 for everyday spending from May 25–May 26, about $28.82 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $49.65 for everyday spending from May 25–May 26, about $24.82 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
@@ -71196,17 +71196,17 @@
       ],
       "protectedAvailableCents": 960000,
       "rebuild": [],
-      "cardNote": "On Visa Rewards it lands on the statement closing May 20 and is paid in full from cash on Jun 15 (projected statement $654.98). If it isn't paid in full, interest is about $2.50 a month at 24.99% APR.",
+      "cardNote": "On Visa Rewards it lands on the statement closing May 20 and is paid in full from cash on Jun 15 (projected statement $662.98). If it isn't paid in full, interest is about $2.67 a month at 24.99% APR.",
       "cashLeavesOn": "2027-06-15",
       "cardStatement": {
        "closingDate": "2027-05-20",
        "dueDate": "2027-06-15",
-       "balanceCents": 65498,
-       "monthlyInterestCents": 250
+       "balanceCents": 66298,
+       "monthlyInterestCents": 267
       },
       "steps": [
        "Buy on May 17 with Visa Rewards.",
-       "On Visa Rewards it lands on the statement closing May 20 and is paid in full from cash on Jun 15 (projected statement $654.98). If it isn't paid in full, interest is about $2.50 a month at 24.99% APR."
+       "On Visa Rewards it lands on the statement closing May 20 and is paid in full from cash on Jun 15 (projected statement $662.98). If it isn't paid in full, interest is about $2.67 a month at 24.99% APR."
       ]
      },
      "alreadyShort": null,
@@ -72851,10 +72851,10 @@
      },
      {
       "kind": "cheaper",
-      "title": "Cut it to $310",
-      "detail": "Spend at most $310 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
+      "title": "Cut it to $314",
+      "detail": "Spend at most $314 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
       "apply": {
-       "capCents": 31000
+       "capCents": 31400
       }
      }
     ],
@@ -72972,10 +72972,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $310",
-       "detail": "Spend at most $310 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
+       "title": "Cut it to $314",
+       "detail": "Spend at most $314 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
        "apply": {
-        "capCents": 31000
+        "capCents": 31400
        }
       }
      ],
@@ -73093,10 +73093,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $1,130",
-       "detail": "Spend at most $1,130 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
+       "title": "Cut it to $1,134",
+       "detail": "Spend at most $1,134 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
        "apply": {
-        "capCents": 113000
+        "capCents": 113400
        }
       }
      ],
@@ -73149,7 +73149,7 @@
       "start": "2026-12-03",
       "end": "2026-12-06",
       "before": 44500,
-      "after": 13500,
+      "after": 13100,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 26103
@@ -73161,7 +73161,7 @@
       },
       "after": {
        "date": "2026-12-04",
-       "cents": 251750
+       "cents": 251350
       }
      },
      "lowestUsual": {
@@ -73170,7 +73170,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 244947,
+       "cents": 244547,
        "date": "2026-12-06"
       }
      },
@@ -73185,21 +73185,21 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $135.00 for everyday spending from Dec 3–Dec 6, about $33.75 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $131.00 for everyday spending from Dec 3–Dec 6, about $32.75 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $111.43 to $107.89 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $111.43 to $107.96 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
        "dailyAllowanceCents": 11143
       },
       "withPurchase": {
-       "lowestCents": 251750,
+       "lowestCents": 251350,
        "lowestDate": "2026-12-04",
-       "dailyAllowanceCents": 10789
+       "dailyAllowanceCents": 10796
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -73470,10 +73470,10 @@
      },
      {
       "kind": "cheaper",
-      "title": "Cut it to $1,130",
-      "detail": "Spend at most $1,130 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
+      "title": "Cut it to $1,134",
+      "detail": "Spend at most $1,134 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
       "apply": {
-       "capCents": 113000
+       "capCents": 113400
       }
      }
     ],
@@ -73591,10 +73591,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $1,130",
-       "detail": "Spend at most $1,130 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
+       "title": "Cut it to $1,134",
+       "detail": "Spend at most $1,134 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
        "apply": {
-        "capCents": 113000
+        "capCents": 113400
        }
       }
      ],
@@ -73712,10 +73712,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $1,130",
-       "detail": "Spend at most $1,130 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
+       "title": "Cut it to $1,134",
+       "detail": "Spend at most $1,134 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
        "apply": {
-        "capCents": 113000
+        "capCents": 113400
        }
       }
      ],
@@ -73768,7 +73768,7 @@
       "start": "2026-12-07",
       "end": "2026-12-20",
       "before": 155820,
-      "after": 42820,
+      "after": 42420,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 84770
@@ -73804,12 +73804,12 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $428.20 for everyday spending from Dec 7–Dec 20, about $30.58 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $424.20 for everyday spending from Dec 7–Dec 20, about $30.30 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $111.43 to $98.75 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $111.43 to $98.83 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
@@ -73818,7 +73818,7 @@
       "withPurchase": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 9875
+       "dailyAllowanceCents": 9883
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -74089,10 +74089,10 @@
      },
      {
       "kind": "cheaper",
-      "title": "Cut it to $1,130",
-      "detail": "Spend at most $1,130 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
+      "title": "Cut it to $1,134",
+      "detail": "Spend at most $1,134 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
       "apply": {
-       "capCents": 113000
+       "capCents": 113400
       }
      }
     ],
@@ -74210,10 +74210,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $1,130",
-       "detail": "Spend at most $1,130 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
+       "title": "Cut it to $1,134",
+       "detail": "Spend at most $1,134 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
        "apply": {
-        "capCents": 113000
+        "capCents": 113400
        }
       }
      ],
@@ -74331,10 +74331,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $1,130",
-       "detail": "Spend at most $1,130 on it. That fits in your spending money for Jan 4–Jan 17 without moving anything.",
+       "title": "Cut it to $1,134",
+       "detail": "Spend at most $1,134 on it. That fits in your spending money for Jan 4–Jan 17 without moving anything.",
        "apply": {
-        "capCents": 113000
+        "capCents": 113400
        }
       }
      ],
@@ -74387,7 +74387,7 @@
       "start": "2026-12-21",
       "end": "2027-01-03",
       "before": 155820,
-      "after": 42820,
+      "after": 42420,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 84770
@@ -74423,12 +74423,12 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $428.20 for everyday spending from Dec 21–Jan 3, about $30.58 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $424.20 for everyday spending from Dec 21–Jan 3, about $30.30 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $111.43 to $98.75 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $111.43 to $98.83 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
@@ -74437,7 +74437,7 @@
       "withPurchase": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 9875
+       "dailyAllowanceCents": 9883
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -74695,10 +74695,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $310",
-      "detail": "Spend at most $310 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
+      "title": "Cut it to $314",
+      "detail": "Spend at most $314 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
       "apply": {
-       "capCents": 31000
+       "capCents": 31400
       }
      }
     ],
@@ -74830,10 +74830,10 @@
      "alternatives": [
       {
        "kind": "cheaper",
-       "title": "Cut it to $310",
-       "detail": "Spend at most $310 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
+       "title": "Cut it to $314",
+       "detail": "Spend at most $314 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
        "apply": {
-        "capCents": 31000
+        "capCents": 31400
        }
       }
      ],
@@ -74913,7 +74913,7 @@
       "start": "2026-12-03",
       "end": "2026-12-06",
       "before": 44500,
-      "after": 13500,
+      "after": 13100,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 26103
@@ -74925,7 +74925,7 @@
       },
       "after": {
        "date": "2026-12-04",
-       "cents": 251750
+       "cents": 251350
       }
      },
      "lowestUsual": {
@@ -74934,7 +74934,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 244947,
+       "cents": 244547,
        "date": "2026-12-06"
       }
      },
@@ -74949,21 +74949,21 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $135.00 for everyday spending from Dec 3–Dec 6, about $33.75 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $131.00 for everyday spending from Dec 3–Dec 6, about $32.75 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $111.43 to $107.89 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $111.43 to $107.96 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
        "dailyAllowanceCents": 11143
       },
       "withPurchase": {
-       "lowestCents": 251750,
+       "lowestCents": 251350,
        "lowestDate": "2026-12-04",
-       "dailyAllowanceCents": 10789
+       "dailyAllowanceCents": 10796
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -75532,10 +75532,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $1,130",
-      "detail": "Spend at most $1,130 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
+      "title": "Cut it to $1,134",
+      "detail": "Spend at most $1,134 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
       "apply": {
-       "capCents": 113000
+       "capCents": 113400
       }
      }
     ],
@@ -75667,10 +75667,10 @@
      "alternatives": [
       {
        "kind": "cheaper",
-       "title": "Cut it to $1,130",
-       "detail": "Spend at most $1,130 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
+       "title": "Cut it to $1,134",
+       "detail": "Spend at most $1,134 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
        "apply": {
-        "capCents": 113000
+        "capCents": 113400
        }
       }
      ],
@@ -75750,7 +75750,7 @@
       "start": "2026-12-07",
       "end": "2026-12-20",
       "before": 155820,
-      "after": 42820,
+      "after": 42420,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 84770
@@ -75786,12 +75786,12 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $428.20 for everyday spending from Dec 7–Dec 20, about $30.58 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $424.20 for everyday spending from Dec 7–Dec 20, about $30.30 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $111.43 to $98.75 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $111.43 to $98.83 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
@@ -75800,7 +75800,7 @@
       "withPurchase": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 9875
+       "dailyAllowanceCents": 9883
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -76369,10 +76369,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $1,130",
-      "detail": "Spend at most $1,130 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
+      "title": "Cut it to $1,134",
+      "detail": "Spend at most $1,134 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
       "apply": {
-       "capCents": 113000
+       "capCents": 113400
       }
      }
     ],
@@ -76477,10 +76477,10 @@
      "alternatives": [
       {
        "kind": "cheaper",
-       "title": "Cut it to $1,130",
-       "detail": "Spend at most $1,130 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
+       "title": "Cut it to $1,134",
+       "detail": "Spend at most $1,134 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
        "apply": {
-        "capCents": 113000
+        "capCents": 113400
        }
       }
      ],
@@ -76533,7 +76533,7 @@
       "start": "2026-12-21",
       "end": "2027-01-03",
       "before": 155820,
-      "after": 42820,
+      "after": 42420,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 84770
@@ -76569,12 +76569,12 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $428.20 for everyday spending from Dec 21–Jan 3, about $30.58 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $424.20 for everyday spending from Dec 21–Jan 3, about $30.30 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $111.43 to $98.75 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $111.43 to $98.83 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
@@ -76583,7 +76583,7 @@
       "withPurchase": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 9875
+       "dailyAllowanceCents": 9883
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -76831,10 +76831,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $310",
-      "detail": "Spend at most $310 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
+      "title": "Cut it to $314",
+      "detail": "Spend at most $314 on it. That fits in your spending money for Dec 3–Dec 6 without moving anything.",
       "apply": {
-       "capCents": 31000
+       "capCents": 31400
       }
      }
     ],
@@ -76916,7 +76916,7 @@
       "start": "2026-12-03",
       "end": "2026-12-06",
       "before": 44500,
-      "after": 13500,
+      "after": 13100,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 26103
@@ -76928,7 +76928,7 @@
       },
       "after": {
        "date": "2026-12-04",
-       "cents": 251750
+       "cents": 251350
       }
      },
      "lowestUsual": {
@@ -76937,7 +76937,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 244947,
+       "cents": 244547,
        "date": "2026-12-06"
       }
      },
@@ -76952,21 +76952,21 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $135.00 for everyday spending from Dec 3–Dec 6, about $33.75 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $131.00 for everyday spending from Dec 3–Dec 6, about $32.75 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $111.43 to $107.89 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $111.43 to $107.96 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
        "dailyAllowanceCents": 11143
       },
       "withPurchase": {
-       "lowestCents": 251750,
+       "lowestCents": 251350,
        "lowestDate": "2026-12-04",
-       "dailyAllowanceCents": 10789
+       "dailyAllowanceCents": 10796
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -77388,10 +77388,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $1,130",
-      "detail": "Spend at most $1,130 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
+      "title": "Cut it to $1,134",
+      "detail": "Spend at most $1,134 on it. That fits in your spending money for Dec 7–Dec 20 without moving anything.",
       "apply": {
-       "capCents": 113000
+       "capCents": 113400
       }
      }
     ],
@@ -77473,7 +77473,7 @@
       "start": "2026-12-07",
       "end": "2026-12-20",
       "before": 155820,
-      "after": 42820,
+      "after": 42420,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 84770
@@ -77509,12 +77509,12 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $428.20 for everyday spending from Dec 7–Dec 20, about $30.58 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $424.20 for everyday spending from Dec 7–Dec 20, about $30.30 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $111.43 to $98.75 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $111.43 to $98.83 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
@@ -77523,7 +77523,7 @@
       "withPurchase": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 9875
+       "dailyAllowanceCents": 9883
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -77945,10 +77945,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $1,130",
-      "detail": "Spend at most $1,130 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
+      "title": "Cut it to $1,134",
+      "detail": "Spend at most $1,134 on it. That fits in your spending money for Dec 21–Jan 3 without moving anything.",
       "apply": {
-       "capCents": 113000
+       "capCents": 113400
       }
      }
     ],
@@ -78030,7 +78030,7 @@
       "start": "2026-12-21",
       "end": "2027-01-03",
       "before": 155820,
-      "after": 42820,
+      "after": 42420,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 84770
@@ -78066,12 +78066,12 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $428.20 for everyday spending from Dec 21–Jan 3, about $30.58 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $424.20 for everyday spending from Dec 21–Jan 3, about $30.30 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $111.43 to $98.75 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $111.43 to $98.83 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
@@ -78080,7 +78080,7 @@
       "withPurchase": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 9875
+       "dailyAllowanceCents": 9883
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -78723,10 +78723,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $170",
-      "detail": "Spend at most $170 on it. That fits in your spending money for Mar 1–Mar 2 without moving anything.",
+      "title": "Cut it to $173",
+      "detail": "Spend at most $173 on it. That fits in your spending money for Mar 1–Mar 2 without moving anything.",
       "apply": {
-       "capCents": 17000
+       "capCents": 17300
       }
      }
     ],
@@ -78833,10 +78833,10 @@
      "alternatives": [
       {
        "kind": "cheaper",
-       "title": "Cut it to $170",
-       "detail": "Spend at most $170 on it. That fits in your spending money for Mar 1–Mar 2 without moving anything.",
+       "title": "Cut it to $173",
+       "detail": "Spend at most $173 on it. That fits in your spending money for Mar 1–Mar 2 without moving anything.",
        "apply": {
-        "capCents": 17000
+        "capCents": 17300
        }
       }
      ],
@@ -78891,7 +78891,7 @@
       "start": "2027-03-01",
       "end": "2027-03-02",
       "before": 22260,
-      "after": 5260,
+      "after": 4960,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 9782
@@ -78927,7 +78927,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "After this you'll still have $52.60 for everyday spending from Mar 1–Mar 2, about $26.30 a day. Bills and savings stay covered."
+      "detail": "After this you'll still have $49.60 for everyday spending from Mar 1–Mar 2, about $24.80 a day. Bills and savings stay covered."
      },
      "alternatives": [],
      "plan": {
@@ -78964,11 +78964,11 @@
       ],
       "protectedAvailableCents": 960000,
       "rebuild": [],
-      "cardNote": "On Visa Rewards it's paid on a statement after this forecast window — extend the horizon to see it. If it isn't paid in full, interest is about $3.54 a month at 24.99% APR.",
+      "cardNote": "On Visa Rewards it's paid on a statement after this forecast window — extend the horizon to see it. If it isn't paid in full, interest is about $3.60 a month at 24.99% APR.",
       "cashLeavesOn": null,
       "steps": [
        "Buy on Feb 21 with Visa Rewards.",
-       "On Visa Rewards it's paid on a statement after this forecast window — extend the horizon to see it. If it isn't paid in full, interest is about $3.54 a month at 24.99% APR."
+       "On Visa Rewards it's paid on a statement after this forecast window — extend the horizon to see it. If it isn't paid in full, interest is about $3.60 a month at 24.99% APR."
       ]
      },
      "alreadyShort": null,

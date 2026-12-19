@@ -4,7 +4,7 @@ import { addDays, addMonths, dayOfWeek, diffDays, formatShort, maxDate, parts as
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const formatMonthYear = (d: ISODate) => `${MONTHS[dateParts(d).m - 1]} ${dateParts(d).y}`;
-import { formatCents, friendlyRoundDown, type Cents } from "../money";
+import { formatCents, type Cents } from "../money";
 import { planDailySpending, type PlannedEvent } from "./advisor";
 import { buildForecast } from "./forecast";
 import { planPurchase, purchaseItem, type PurchasePlan } from "./purchase";
@@ -422,10 +422,10 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
   // 6. Cut it down to what fits as is.
   // On a card: what fits under the max bill. In cash: this pay period's free money.
   // In cash it also leaves half your usual everyday spending until payday, so the smaller amount is a clean fit.
-  // On a card, to the dollar, so it matches the card's "room for $X more".
+  // To the dollar, so it matches where the verdict turns (on a card, the card's "room for $X more").
   const keep = room.usualAhead != null ? Math.ceil(room.usualAhead / 2) : 0;
   const fitsAsIs = card && !cash.beyondHorizon ? card.capCents - card.usualCents : reserved + Math.min(free - keep, Math.max(0, base.lowest.cents - floor));
-  const cheaper = card && !cash.beyondHorizon ? Math.floor(Math.max(0, fitsAsIs) / 100) * 100 : friendlyRoundDown(Math.max(0, fitsAsIs));
+  const cheaper = Math.floor(Math.max(0, fitsAsIs) / 100) * 100;
   if (cheaper >= 500 && cheaper < req.amountCents) {
     options.push({ kind: "cheaper", rank: 7, title: `Cut it to ${money(cheaper)}`, detail: `Spend at most ${money(cheaper)} on it. ${card && !cash.beyondHorizon ? `That keeps your ${card.name} bill under its max, so it's paid from cash` : `That fits in your spending money for ${range(pot.start, pot.end)}`} without moving anything.`, apply: { capCents: cheaper } });
   }
