@@ -65,9 +65,8 @@ export function cardRoomFor(input: EngineInput, accountId: string, f: Forecast =
     const plansBy = Math.max(0, cash.plansCumulative[di]! - plansOnCard);
     usual = Math.max(0, cash.cumulative[di]! - cash.plansCumulative[di]! - onCard);
     const beforeBill = f.startingCashCents + paydays + savingsIn - bills - usual;
-    const nextPay = f.days.findIndex((d, i) => i > di && d.items.some((it) => it.kind === "income" && it.cashEffectCents > 0));
-    const until = nextPay < 0 ? Math.min(f.days.length - 1, di + 30) : nextPay - 1;
-    const lowAfter = Math.min(...real.slice(di, Math.max(di, until) + 1));
+    // Your minimum has to hold for the rest of the forecast (as "Can I afford it?" checks), not just to the next payday.
+    const lowAfter = Math.min(...real.slice(di));
     const stillNeeded = Math.max(0, beforeBill - bill - lowAfter);
     const lines = [
       { label: "Cash now", cents: f.startingCashCents },
@@ -76,7 +75,7 @@ export function cardRoomFor(input: EngineInput, accountId: string, f: Forecast =
       { label: "Bills & card payments before then", cents: -bills },
       { label: "Plans before then", cents: -plansBy },
       { label: "Everyday until then", cents: -Math.round(usual) },
-      { label: nextPay < 0 ? "Kept for the month after" : "Kept for the days after", cents: -Math.round(stillNeeded) },
+      { label: "Kept for your lowest day ahead", cents: -Math.round(stillNeeded) },
       { label: "Your minimum", cents: -f.floorCents },
     ];
     out.push({

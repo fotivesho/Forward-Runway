@@ -3819,7 +3819,7 @@
        "cents": -17859
       },
       {
-       "label": "Kept for the days after",
+       "label": "Kept for your lowest day ahead",
        "cents": -25046
       },
       {
@@ -3903,7 +3903,7 @@
         "cents": -17859
        },
        {
-        "label": "Kept for the days after",
+        "label": "Kept for your lowest day ahead",
         "cents": -25046
        },
        {
@@ -3948,15 +3948,15 @@
         "cents": -66277
        },
        {
-        "label": "Kept for the days after",
-        "cents": -20813
+        "label": "Kept for your lowest day ahead",
+        "cents": -21405
        },
        {
         "label": "Your minimum",
         "cents": -50000
        }
       ],
-      "maxCents": 476660,
+      "maxCents": 476068,
       "parts": {
        "scheduledCents": 64500,
        "plansCents": 0,
@@ -3974,10 +3974,10 @@
      "onCardCents": 38000,
      "comingCents": 102594,
      "billCents": 140594,
-     "maxCents": 476660,
-     "gapCents": 336066,
+     "maxCents": 476068,
+     "gapCents": 335474,
      "daysLeft": 16,
-     "perDayCents": 21004,
+     "perDayCents": 20967,
      "billLines": [
       {
        "label": "On the card now",
@@ -4018,8 +4018,8 @@
        "cents": -66277
       },
       {
-       "label": "Kept for the days after",
-       "cents": -20813
+       "label": "Kept for your lowest day ahead",
+       "cents": -21405
       },
       {
        "label": "Your minimum",
@@ -7863,15 +7863,15 @@
        "cents": -41549
       },
       {
-       "label": "Kept for the days after",
-       "cents": -22496
+       "label": "Kept for your lowest day ahead",
+       "cents": -32083
       },
       {
        "label": "Your minimum",
        "cents": -50000
       }
      ],
-     "maxCents": 411705,
+     "maxCents": 402118,
      "parts": {
       "scheduledCents": 124000,
       "plansCents": 0,
@@ -7944,15 +7944,15 @@
         "cents": -41549
        },
        {
-        "label": "Kept for the days after",
-        "cents": -22496
+        "label": "Kept for your lowest day ahead",
+        "cents": -32083
        },
        {
         "label": "Your minimum",
         "cents": -50000
        }
       ],
-      "maxCents": 411705,
+      "maxCents": 402118,
       "parts": {
        "scheduledCents": 124000,
        "plansCents": 0,
@@ -7989,15 +7989,15 @@
         "cents": -98807
        },
        {
-        "label": "Kept for the days after",
-        "cents": -1231
+        "label": "Kept for your lowest day ahead",
+        "cents": -9964
        },
        {
         "label": "Your minimum",
         "cents": -50000
        }
       ],
-      "maxCents": 480712,
+      "maxCents": 471979,
       "parts": {
        "scheduledCents": 63498,
        "plansCents": 0,
@@ -8015,10 +8015,10 @@
      "onCardCents": 124000,
      "comingCents": 5811,
      "billCents": 129811,
-     "maxCents": 411705,
-     "gapCents": 281894,
+     "maxCents": 402118,
+     "gapCents": 272307,
      "daysLeft": 1,
-     "perDayCents": 281894,
+     "perDayCents": 272307,
      "billLines": [
       {
        "label": "On the card now",
@@ -8059,8 +8059,8 @@
        "cents": -41549
       },
       {
-       "label": "Kept for the days after",
-       "cents": -22496
+       "label": "Kept for your lowest day ahead",
+       "cents": -32083
       },
       {
        "label": "Your minimum",
@@ -11892,7 +11892,7 @@
        "cents": -28905
       },
       {
-       "label": "Kept for the days after",
+       "label": "Kept for your lowest day ahead",
        "cents": 0
       },
       {
@@ -11976,7 +11976,7 @@
         "cents": -28905
        },
        {
-        "label": "Kept for the days after",
+        "label": "Kept for your lowest day ahead",
         "cents": 0
        },
        {
@@ -12021,15 +12021,15 @@
         "cents": -77324
        },
        {
-        "label": "Kept for the days after",
-        "cents": -31859
+        "label": "Kept for your lowest day ahead",
+        "cents": -46319
        },
        {
         "label": "Your minimum",
         "cents": -50000
        }
       ],
-      "maxCents": 509567,
+      "maxCents": 495107,
       "parts": {
        "scheduledCents": 79699,
        "plansCents": 0,
@@ -12047,10 +12047,10 @@
      "onCardCents": 38000,
      "comingCents": 149362,
      "billCents": 187362,
-     "maxCents": 509567,
-     "gapCents": 322205,
+     "maxCents": 495107,
+     "gapCents": 307745,
      "daysLeft": 23,
-     "perDayCents": 14008,
+     "perDayCents": 13380,
      "billLines": [
       {
        "label": "On the card now",
@@ -12091,8 +12091,8 @@
        "cents": -77324
       },
       {
-       "label": "Kept for the days after",
-       "cents": -31859
+       "label": "Kept for your lowest day ahead",
+       "cents": -46319
       },
       {
        "label": "Your minimum",
@@ -15924,7 +15924,7 @@
        "cents": -17859
       },
       {
-       "label": "Kept for the days after",
+       "label": "Kept for your lowest day ahead",
        "cents": -25046
       },
       {
@@ -16008,7 +16008,7 @@
         "cents": -17859
        },
        {
-        "label": "Kept for the days after",
+        "label": "Kept for your lowest day ahead",
         "cents": -25046
        },
        {
@@ -16053,15 +16053,15 @@
         "cents": -66277
        },
        {
-        "label": "Kept for the days after",
-        "cents": -20813
+        "label": "Kept for your lowest day ahead",
+        "cents": -21405
        },
        {
         "label": "Your minimum",
         "cents": -50000
        }
       ],
-      "maxCents": 222660,
+      "maxCents": 222068,
       "parts": {
        "scheduledCents": 64500,
        "plansCents": 0,
@@ -16079,10 +16079,10 @@
      "onCardCents": 38000,
      "comingCents": 102594,
      "billCents": 140594,
-     "maxCents": 222660,
-     "gapCents": 82066,
+     "maxCents": 222068,
+     "gapCents": 81474,
      "daysLeft": 16,
-     "perDayCents": 5129,
+     "perDayCents": 5092,
      "billLines": [
       {
        "label": "On the card now",
@@ -16123,8 +16123,8 @@
        "cents": -66277
       },
       {
-       "label": "Kept for the days after",
-       "cents": -20813
+       "label": "Kept for your lowest day ahead",
+       "cents": -21405
       },
       {
        "label": "Your minimum",
@@ -19967,7 +19967,7 @@
        "cents": -17859
       },
       {
-       "label": "Kept for the days after",
+       "label": "Kept for your lowest day ahead",
        "cents": -25046
       },
       {
@@ -20061,7 +20061,7 @@
         "cents": -17859
        },
        {
-        "label": "Kept for the days after",
+        "label": "Kept for your lowest day ahead",
         "cents": -25046
        },
        {
@@ -20106,15 +20106,15 @@
         "cents": -66277
        },
        {
-        "label": "Kept for the days after",
-        "cents": -20813
+        "label": "Kept for your lowest day ahead",
+        "cents": -21405
        },
        {
         "label": "Your minimum",
         "cents": -50000
        }
       ],
-      "maxCents": 476660,
+      "maxCents": 476068,
       "parts": {
        "scheduledCents": 64500,
        "plansCents": 0,
@@ -20132,10 +20132,10 @@
      "onCardCents": 38000,
      "comingCents": 102594,
      "billCents": 140594,
-     "maxCents": 476660,
-     "gapCents": 336066,
+     "maxCents": 476068,
+     "gapCents": 335474,
      "daysLeft": 16,
-     "perDayCents": 21004,
+     "perDayCents": 20967,
      "billLines": [
       {
        "label": "On the card now",
@@ -20176,8 +20176,8 @@
        "cents": -66277
       },
       {
-       "label": "Kept for the days after",
-       "cents": -20813
+       "label": "Kept for your lowest day ahead",
+       "cents": -21405
       },
       {
        "label": "Your minimum",
@@ -24020,7 +24020,7 @@
        "cents": -22093
       },
       {
-       "label": "Kept for the days after",
+       "label": "Kept for your lowest day ahead",
        "cents": -20812
       },
       {
@@ -24114,7 +24114,7 @@
         "cents": -22093
        },
        {
-        "label": "Kept for the days after",
+        "label": "Kept for your lowest day ahead",
         "cents": -20812
        },
        {
@@ -24159,7 +24159,7 @@
         "cents": -73090
        },
        {
-        "label": "Kept for the days after",
+        "label": "Kept for your lowest day ahead",
         "cents": 0
        },
        {
@@ -24229,7 +24229,7 @@
        "cents": -73090
       },
       {
-       "label": "Kept for the days after",
+       "label": "Kept for your lowest day ahead",
        "cents": 0
       },
       {

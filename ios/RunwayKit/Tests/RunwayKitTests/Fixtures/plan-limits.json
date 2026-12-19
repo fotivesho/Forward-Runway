@@ -5977,7 +5977,7 @@
       "typicalCents": 76094,
       "usualCents": 140594,
       "withCents": 147594,
-      "capCents": 390056,
+      "capCents": 256266,
       "capLines": [
        {
         "label": "Cash now",
@@ -6000,8 +6000,8 @@
         "cents": -66277
        },
        {
-        "label": "Kept for the days after",
-        "cents": -67615
+        "label": "Kept for your lowest day ahead",
+        "cents": -201405
        },
        {
         "label": "Your minimum",
@@ -6321,7 +6321,7 @@
       "typicalCents": 76094,
       "usualCents": 140594,
       "withCents": 148594,
-      "capCents": 391056,
+      "capCents": 257266,
       "capLines": [
        {
         "label": "Cash now",
@@ -6344,8 +6344,8 @@
         "cents": -66277
        },
        {
-        "label": "Kept for the days after",
-        "cents": -67615
+        "label": "Kept for your lowest day ahead",
+        "cents": -201405
        },
        {
         "label": "Your minimum",
@@ -6648,7 +6648,7 @@
       "typicalCents": 76094,
       "usualCents": 140594,
       "withCents": 148594,
-      "capCents": 391056,
+      "capCents": 257266,
       "capLines": [
        {
         "label": "Cash now",
@@ -6671,8 +6671,8 @@
         "cents": -66277
        },
        {
-        "label": "Kept for the days after",
-        "cents": -67615
+        "label": "Kept for your lowest day ahead",
+        "cents": -201405
        },
        {
         "label": "Your minimum",
@@ -14396,7 +14396,7 @@
       "end": "2027-01-19",
       "before": 73666,
       "after": 73666,
-      "shortfall": 0,
+      "shortfall": 38779,
       "borrowed": 0
      },
      "lowest": {
@@ -14434,7 +14434,7 @@
       "typicalCents": 89944,
       "usualCents": 154444,
       "withCents": 156944,
-      "capCents": 329654,
+      "capCents": 118165,
       "capLines": [
        {
         "label": "Cash now",
@@ -14457,8 +14457,8 @@
         "cents": -66277
        },
        {
-        "label": "Kept for the days after",
-        "cents": -95566
+        "label": "Kept for your lowest day ahead",
+        "cents": -307055
        },
        {
         "label": "Your minimum",
@@ -14723,7 +14723,7 @@
       "end": "2027-01-19",
       "before": 73666,
       "after": 73666,
-      "shortfall": 0,
+      "shortfall": 38779,
       "borrowed": 0
      },
      "lowest": {
@@ -14761,7 +14761,7 @@
       "typicalCents": 89944,
       "usualCents": 154444,
       "withCents": 161444,
-      "capCents": 334154,
+      "capCents": 122665,
       "capLines": [
        {
         "label": "Cash now",
@@ -14784,8 +14784,8 @@
         "cents": -66277
        },
        {
-        "label": "Kept for the days after",
-        "cents": -95566
+        "label": "Kept for your lowest day ahead",
+        "cents": -307055
        },
        {
         "label": "Your minimum",
@@ -14879,7 +14879,7 @@
       "end": "2027-01-19",
       "before": 73666,
       "after": 73666,
-      "shortfall": 0,
+      "shortfall": 38779,
       "borrowed": 0
      },
      "lowest": {
@@ -14917,7 +14917,7 @@
       "typicalCents": 89944,
       "usualCents": 154444,
       "withCents": 166444,
-      "capCents": 339154,
+      "capCents": 127665,
       "capLines": [
        {
         "label": "Cash now",
@@ -14940,8 +14940,8 @@
         "cents": -66277
        },
        {
-        "label": "Kept for the days after",
-        "cents": -95566
+        "label": "Kept for your lowest day ahead",
+        "cents": -307055
        },
        {
         "label": "Your minimum",
@@ -15102,7 +15102,7 @@
       "end": "2027-01-19",
       "before": 73666,
       "after": 73666,
-      "shortfall": 0,
+      "shortfall": 38779,
       "borrowed": 0
      },
      "lowest": {
@@ -15140,7 +15140,7 @@
       "typicalCents": 89944,
       "usualCents": 154444,
       "withCents": 166444,
-      "capCents": 339154,
+      "capCents": 127665,
       "capLines": [
        {
         "label": "Cash now",
@@ -15163,8 +15163,8 @@
         "cents": -66277
        },
        {
-        "label": "Kept for the days after",
-        "cents": -95566
+        "label": "Kept for your lowest day ahead",
+        "cents": -307055
        },
        {
         "label": "Your minimum",
@@ -15484,7 +15484,7 @@
       "end": "2027-01-19",
       "before": 73666,
       "after": 73666,
-      "shortfall": 0,
+      "shortfall": 38779,
       "borrowed": 0
      },
      "lowest": {
@@ -15522,7 +15522,7 @@
       "typicalCents": 89944,
       "usualCents": 154444,
       "withCents": 162444,
-      "capCents": 335154,
+      "capCents": 123665,
       "capLines": [
        {
         "label": "Cash now",
@@ -15545,8 +15545,8 @@
         "cents": -66277
        },
        {
-        "label": "Kept for the days after",
-        "cents": -95566
+        "label": "Kept for your lowest day ahead",
+        "cents": -307055
        },
        {
         "label": "Your minimum",
@@ -15811,7 +15811,7 @@
       "end": "2027-01-19",
       "before": 73666,
       "after": 73666,
-      "shortfall": 0,
+      "shortfall": 38779,
       "borrowed": 0
      },
      "lowest": {
@@ -15849,7 +15849,7 @@
       "typicalCents": 89944,
       "usualCents": 154444,
       "withCents": 162444,
-      "capCents": 335154,
+      "capCents": 123665,
       "capLines": [
        {
         "label": "Cash now",
@@ -15872,8 +15872,8 @@
         "cents": -66277
        },
        {
-        "label": "Kept for the days after",
-        "cents": -95566
+        "label": "Kept for your lowest day ahead",
+        "cents": -307055
        },
        {
         "label": "Your minimum",
@@ -16131,14 +16131,14 @@
      "alreadyShort": null
     },
     "checkCredit": {
-     "verdict": "yes",
-     "headline": "Yes, it fits.",
+     "verdict": "yes_with_plan",
+     "headline": "Yes, with a plan.",
      "room": {
       "start": "2027-01-06",
       "end": "2027-01-19",
       "before": 73666,
       "after": 43666,
-      "shortfall": 0,
+      "shortfall": 68779,
       "borrowed": 0
      },
      "lowest": {
@@ -16176,7 +16176,7 @@
       "typicalCents": 89944,
       "usualCents": 154444,
       "withCents": 184444,
-      "capCents": 327154,
+      "capCents": 115665,
       "capLines": [
        {
         "label": "Cash now",
@@ -16199,8 +16199,8 @@
         "cents": -66277
        },
        {
-        "label": "Kept for the days after",
-        "cents": -95566
+        "label": "Kept for your lowest day ahead",
+        "cents": -307055
        },
        {
         "label": "Your minimum",
@@ -16209,11 +16209,38 @@
       ]
      },
      "action": {
-      "kind": "go",
-      "title": "Go ahead",
-      "detail": "Your card bill on Jan 15 can be up to about $3,272 and still be paid off in full when it's due. That already counts about $899 of your normal card spending (groceries, gas, lunch) before the statement closes Dec 20."
+      "kind": "move",
+      "title": "Move $688 from Emergency Savings by Jan 15",
+      "detail": "Move $688 from Emergency Savings into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $344/month for 2 months to refill your savings.",
+      "apply": {
+       "moves": [
+        {
+         "fromAccountId": "00000000-0000-4000-8000-000000000002",
+         "cents": 68800
+        }
+       ],
+       "date": "2027-01-15"
+      }
      },
-     "alternatives": [],
+     "alternatives": [
+      {
+       "kind": "lean",
+       "title": "Run lean until Feb 16",
+       "detail": "Spend nothing extra until Jan 19. After that, keep everyday spending about $24.56 a day lower until Feb 16. That small trim pays for it, and savings stay untouched."
+      },
+      {
+       "kind": "skip_plan",
+       "title": "Skip Weekend trip to the lake and Hotel 3 nights in Denver",
+       "detail": "Cancel or move both. The $750 set aside for them that pay period pays for this instead. Nothing else changes.",
+       "apply": {
+        "skipEventIds": [
+         "00000000-0000-4000-e000-000000000007",
+         "y6"
+        ],
+        "freesCents": 75000
+       }
+      }
+     ],
      "plan": {
       "verdict": "fits",
       "summary": "Covered by cash flow. Your daily allowance goes from $106.29 to $102.89 this pay period.",
@@ -24569,7 +24596,7 @@
       "end": "2027-01-19",
       "before": 43158,
       "after": 43158,
-      "shortfall": 81290,
+      "shortfall": 292779,
       "borrowed": 0
      },
      "lowest": {
@@ -24607,7 +24634,7 @@
       "typicalCents": 89944,
       "usualCents": 154444,
       "withCents": 156944,
-      "capCents": 75654,
+      "capCents": -135835,
       "capLines": [
        {
         "label": "Cash now",
@@ -24630,8 +24657,8 @@
         "cents": -66277
        },
        {
-        "label": "Kept for the days after",
-        "cents": -95566
+        "label": "Kept for your lowest day ahead",
+        "cents": -307055
        },
        {
         "label": "Your minimum",
@@ -24977,7 +25004,7 @@
       "end": "2027-01-19",
       "before": 43158,
       "after": 43158,
-      "shortfall": 81290,
+      "shortfall": 292779,
       "borrowed": 0
      },
      "lowest": {
@@ -25015,7 +25042,7 @@
       "typicalCents": 89944,
       "usualCents": 154444,
       "withCents": 161444,
-      "capCents": 80154,
+      "capCents": -131335,
       "capLines": [
        {
         "label": "Cash now",
@@ -25038,8 +25065,8 @@
         "cents": -66277
        },
        {
-        "label": "Kept for the days after",
-        "cents": -95566
+        "label": "Kept for your lowest day ahead",
+        "cents": -307055
        },
        {
         "label": "Your minimum",
@@ -25160,7 +25187,7 @@
       "end": "2027-01-19",
       "before": 43158,
       "after": 40658,
-      "shortfall": 83790,
+      "shortfall": 295279,
       "borrowed": 0
      },
      "lowest": {
@@ -25198,7 +25225,7 @@
       "typicalCents": 89944,
       "usualCents": 154444,
       "withCents": 166444,
-      "capCents": 82654,
+      "capCents": -128835,
       "capLines": [
        {
         "label": "Cash now",
@@ -25221,8 +25248,8 @@
         "cents": -66277
        },
        {
-        "label": "Kept for the days after",
-        "cents": -95566
+        "label": "Kept for your lowest day ahead",
+        "cents": -307055
        },
        {
         "label": "Your minimum",
@@ -25236,13 +25263,13 @@
      },
      "action": {
       "kind": "move",
-      "title": "Move $838 from Emergency Savings by Jan 15",
-      "detail": "Move $838 from Emergency Savings into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $419/month for 2 months to refill your savings.",
+      "title": "Move $2,953 from Emergency Savings by Jan 15",
+      "detail": "Move $2,953 from Emergency Savings into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $247/month for 12 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 83800
+         "cents": 295300
         }
        ],
        "date": "2027-01-15"
@@ -25251,8 +25278,8 @@
      "alternatives": [
       {
        "kind": "skip_plan",
-       "title": "Skip Hotel 3 nights in Denver and move $388",
-       "detail": "Cancel or move Hotel 3 nights in Denver: its $450 goes toward this. The other $388 comes from savings. Afterwards, rebuild it with $194/month for 2 months to refill them.",
+       "title": "Skip Hotel 3 nights in Denver and move $2,503",
+       "detail": "Cancel or move Hotel 3 nights in Denver: its $450 goes toward this. The other $2,503 comes from savings. Afterwards, rebuild it with $418/month for 6 months to refill them.",
        "apply": {
         "skipEventIds": [
          "y6"
@@ -25261,16 +25288,11 @@
         "moves": [
          {
           "fromAccountId": "00000000-0000-4000-8000-000000000002",
-          "cents": 38800
+          "cents": 250300
          }
         ],
         "date": "2027-01-15"
        }
-      },
-      {
-       "kind": "lean",
-       "title": "Run lean until Feb 16",
-       "detail": "Spend nothing extra until Jan 19. After that, keep everyday spending about $29.92 a day lower until Feb 16. That small trim pays for it, and savings stay untouched."
       }
      ],
      "plan": {
@@ -25488,7 +25510,7 @@
       "end": "2027-01-19",
       "before": 43158,
       "after": 40658,
-      "shortfall": 83790,
+      "shortfall": 295279,
       "borrowed": 0
      },
      "lowest": {
@@ -25526,7 +25548,7 @@
       "typicalCents": 89944,
       "usualCents": 154444,
       "withCents": 166444,
-      "capCents": 82654,
+      "capCents": -128835,
       "capLines": [
        {
         "label": "Cash now",
@@ -25549,8 +25571,8 @@
         "cents": -66277
        },
        {
-        "label": "Kept for the days after",
-        "cents": -95566
+        "label": "Kept for your lowest day ahead",
+        "cents": -307055
        },
        {
         "label": "Your minimum",
@@ -25564,13 +25586,13 @@
      },
      "action": {
       "kind": "move",
-      "title": "Move $838 from Emergency Savings by Jan 15",
-      "detail": "Move $838 from Emergency Savings into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $419/month for 2 months to refill your savings.",
+      "title": "Move $2,953 from Emergency Savings by Jan 15",
+      "detail": "Move $2,953 from Emergency Savings into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $247/month for 12 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 83800
+         "cents": 295300
         }
        ],
        "date": "2027-01-15"
@@ -25579,8 +25601,8 @@
      "alternatives": [
       {
        "kind": "skip_plan",
-       "title": "Skip Hotel 3 nights in Denver and move $388",
-       "detail": "Cancel or move Hotel 3 nights in Denver: its $450 goes toward this. The other $388 comes from savings. Afterwards, rebuild it with $194/month for 2 months to refill them.",
+       "title": "Skip Hotel 3 nights in Denver and move $2,503",
+       "detail": "Cancel or move Hotel 3 nights in Denver: its $450 goes toward this. The other $2,503 comes from savings. Afterwards, rebuild it with $418/month for 6 months to refill them.",
        "apply": {
         "skipEventIds": [
          "y6"
@@ -25589,16 +25611,11 @@
         "moves": [
          {
           "fromAccountId": "00000000-0000-4000-8000-000000000002",
-          "cents": 38800
+          "cents": 250300
          }
         ],
         "date": "2027-01-15"
        }
-      },
-      {
-       "kind": "lean",
-       "title": "Run lean until Feb 16",
-       "detail": "Spend nothing extra until Jan 19. After that, keep everyday spending about $29.92 a day lower until Feb 16. That small trim pays for it, and savings stay untouched."
       }
      ],
      "plan": {
@@ -25984,7 +26001,7 @@
       "end": "2027-01-19",
       "before": 43158,
       "after": 43158,
-      "shortfall": 81290,
+      "shortfall": 292779,
       "borrowed": 0
      },
      "lowest": {
@@ -26022,7 +26039,7 @@
       "typicalCents": 89944,
       "usualCents": 154444,
       "withCents": 162444,
-      "capCents": 81154,
+      "capCents": -130335,
       "capLines": [
        {
         "label": "Cash now",
@@ -26045,8 +26062,8 @@
         "cents": -66277
        },
        {
-        "label": "Kept for the days after",
-        "cents": -95566
+        "label": "Kept for your lowest day ahead",
+        "cents": -307055
        },
        {
         "label": "Your minimum",
@@ -26392,7 +26409,7 @@
       "end": "2027-01-19",
       "before": 43158,
       "after": 43158,
-      "shortfall": 81290,
+      "shortfall": 292779,
       "borrowed": 0
      },
      "lowest": {
@@ -26430,7 +26447,7 @@
       "typicalCents": 89944,
       "usualCents": 154444,
       "withCents": 162444,
-      "capCents": 81154,
+      "capCents": -130335,
       "capLines": [
        {
         "label": "Cash now",
@@ -26453,8 +26470,8 @@
         "cents": -66277
        },
        {
-        "label": "Kept for the days after",
-        "cents": -95566
+        "label": "Kept for your lowest day ahead",
+        "cents": -307055
        },
        {
         "label": "Your minimum",
@@ -26800,7 +26817,7 @@
       "end": "2027-01-19",
       "before": 43158,
       "after": 13158,
-      "shortfall": 111290,
+      "shortfall": 322779,
       "borrowed": 0
      },
      "lowest": {
@@ -26838,7 +26855,7 @@
       "typicalCents": 89944,
       "usualCents": 154444,
       "withCents": 184444,
-      "capCents": 73154,
+      "capCents": -138335,
       "capLines": [
        {
         "label": "Cash now",
@@ -26861,8 +26878,8 @@
         "cents": -66277
        },
        {
-        "label": "Kept for the days after",
-        "cents": -95566
+        "label": "Kept for your lowest day ahead",
+        "cents": -307055
        },
        {
         "label": "Your minimum",
@@ -26872,13 +26889,13 @@
      },
      "action": {
       "kind": "move",
-      "title": "Move $1,113 from Emergency Savings by Jan 15",
-      "detail": "Move $1,113 from Emergency Savings into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $371/month for 3 months to refill your savings.",
+      "title": "Move $3,228 from Emergency Savings by Jan 15",
+      "detail": "Move $3,228 from Emergency Savings into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $269/month for 12 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 111300
+         "cents": 322800
         }
        ],
        "date": "2027-01-15"
@@ -26887,8 +26904,8 @@
      "alternatives": [
       {
        "kind": "skip_plan",
-       "title": "Skip Hotel 3 nights in Denver and move $663",
-       "detail": "Cancel or move Hotel 3 nights in Denver: its $450 goes toward this. The other $663 comes from savings. Afterwards, rebuild it with $332/month for 2 months to refill them.",
+       "title": "Skip Hotel 3 nights in Denver and move $2,778",
+       "detail": "Cancel or move Hotel 3 nights in Denver: its $450 goes toward this. The other $2,778 comes from savings. Afterwards, rebuild it with $232/month for 12 months to refill them.",
        "apply": {
         "skipEventIds": [
          "y6"
@@ -26897,7 +26914,7 @@
         "moves": [
          {
           "fromAccountId": "00000000-0000-4000-8000-000000000002",
-          "cents": 66300
+          "cents": 277800
          }
         ],
         "date": "2027-01-15"
@@ -35683,7 +35700,7 @@
       "end": "2027-01-19",
       "before": 51366,
       "after": 51366,
-      "shortfall": 0,
+      "shortfall": 38779,
       "borrowed": 0
      },
      "lowest": {
@@ -35721,7 +35738,7 @@
       "typicalCents": 89944,
       "usualCents": 154444,
       "withCents": 156944,
-      "capCents": 329654,
+      "capCents": 118165,
       "capLines": [
        {
         "label": "Cash now",
@@ -35744,8 +35761,8 @@
         "cents": -66277
        },
        {
-        "label": "Kept for the days after",
-        "cents": -95566
+        "label": "Kept for your lowest day ahead",
+        "cents": -307055
        },
        {
         "label": "Your minimum",
@@ -36010,7 +36027,7 @@
       "end": "2027-01-19",
       "before": 51366,
       "after": 51366,
-      "shortfall": 0,
+      "shortfall": 38779,
       "borrowed": 0
      },
      "lowest": {
@@ -36048,7 +36065,7 @@
       "typicalCents": 89944,
       "usualCents": 154444,
       "withCents": 161444,
-      "capCents": 334154,
+      "capCents": 122665,
       "capLines": [
        {
         "label": "Cash now",
@@ -36071,8 +36088,8 @@
         "cents": -66277
        },
        {
-        "label": "Kept for the days after",
-        "cents": -95566
+        "label": "Kept for your lowest day ahead",
+        "cents": -307055
        },
        {
         "label": "Your minimum",
@@ -36166,7 +36183,7 @@
       "end": "2027-01-19",
       "before": 51366,
       "after": 51366,
-      "shortfall": 0,
+      "shortfall": 38779,
       "borrowed": 0
      },
      "lowest": {
@@ -36204,7 +36221,7 @@
       "typicalCents": 89944,
       "usualCents": 154444,
       "withCents": 166444,
-      "capCents": 339154,
+      "capCents": 127665,
       "capLines": [
        {
         "label": "Cash now",
@@ -36227,8 +36244,8 @@
         "cents": -66277
        },
        {
-        "label": "Kept for the days after",
-        "cents": -95566
+        "label": "Kept for your lowest day ahead",
+        "cents": -307055
        },
        {
         "label": "Your minimum",
@@ -36389,7 +36406,7 @@
       "end": "2027-01-19",
       "before": 51366,
       "after": 51366,
-      "shortfall": 0,
+      "shortfall": 38779,
       "borrowed": 0
      },
      "lowest": {
@@ -36427,7 +36444,7 @@
       "typicalCents": 89944,
       "usualCents": 154444,
       "withCents": 166444,
-      "capCents": 339154,
+      "capCents": 127665,
       "capLines": [
        {
         "label": "Cash now",
@@ -36450,8 +36467,8 @@
         "cents": -66277
        },
        {
-        "label": "Kept for the days after",
-        "cents": -95566
+        "label": "Kept for your lowest day ahead",
+        "cents": -307055
        },
        {
         "label": "Your minimum",
@@ -36771,7 +36788,7 @@
       "end": "2027-01-19",
       "before": 51366,
       "after": 51366,
-      "shortfall": 0,
+      "shortfall": 38779,
       "borrowed": 0
      },
      "lowest": {
@@ -36809,7 +36826,7 @@
       "typicalCents": 89944,
       "usualCents": 154444,
       "withCents": 162444,
-      "capCents": 335154,
+      "capCents": 123665,
       "capLines": [
        {
         "label": "Cash now",
@@ -36832,8 +36849,8 @@
         "cents": -66277
        },
        {
-        "label": "Kept for the days after",
-        "cents": -95566
+        "label": "Kept for your lowest day ahead",
+        "cents": -307055
        },
        {
         "label": "Your minimum",
@@ -37098,7 +37115,7 @@
       "end": "2027-01-19",
       "before": 51366,
       "after": 51366,
-      "shortfall": 0,
+      "shortfall": 38779,
       "borrowed": 0
      },
      "lowest": {
@@ -37136,7 +37153,7 @@
       "typicalCents": 89944,
       "usualCents": 154444,
       "withCents": 162444,
-      "capCents": 335154,
+      "capCents": 123665,
       "capLines": [
        {
         "label": "Cash now",
@@ -37159,8 +37176,8 @@
         "cents": -66277
        },
        {
-        "label": "Kept for the days after",
-        "cents": -95566
+        "label": "Kept for your lowest day ahead",
+        "cents": -307055
        },
        {
         "label": "Your minimum",
@@ -37418,14 +37435,14 @@
      "alreadyShort": null
     },
     "checkCredit": {
-     "verdict": "yes",
-     "headline": "Yes, it fits.",
+     "verdict": "yes_with_plan",
+     "headline": "Yes, with a plan.",
      "room": {
       "start": "2027-01-06",
       "end": "2027-01-19",
       "before": 51366,
       "after": 21366,
-      "shortfall": 0,
+      "shortfall": 68779,
       "borrowed": 0
      },
      "lowest": {
@@ -37463,7 +37480,7 @@
       "typicalCents": 89944,
       "usualCents": 154444,
       "withCents": 184444,
-      "capCents": 327154,
+      "capCents": 115665,
       "capLines": [
        {
         "label": "Cash now",
@@ -37486,8 +37503,8 @@
         "cents": -66277
        },
        {
-        "label": "Kept for the days after",
-        "cents": -95566
+        "label": "Kept for your lowest day ahead",
+        "cents": -307055
        },
        {
         "label": "Your minimum",
@@ -37496,11 +37513,38 @@
       ]
      },
      "action": {
-      "kind": "go",
-      "title": "Go ahead",
-      "detail": "Your card bill on Jan 15 can be up to about $3,272 and still be paid off in full when it's due. That already counts about $899 of your normal card spending (groceries, gas, lunch) before the statement closes Dec 20."
+      "kind": "move",
+      "title": "Move $688 from Emergency Savings by Jan 15",
+      "detail": "Move $688 from Emergency Savings into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $344/month for 2 months to refill your savings.",
+      "apply": {
+       "moves": [
+        {
+         "fromAccountId": "00000000-0000-4000-8000-000000000002",
+         "cents": 68800
+        }
+       ],
+       "date": "2027-01-15"
+      }
      },
-     "alternatives": [],
+     "alternatives": [
+      {
+       "kind": "lean",
+       "title": "Run lean until Feb 16",
+       "detail": "Spend nothing extra until Jan 19. After that, keep everyday spending about $24.57 a day lower until Feb 16. That small trim pays for it, and savings stay untouched."
+      },
+      {
+       "kind": "skip_plan",
+       "title": "Skip Weekend trip to the lake and Hotel 3 nights in Denver",
+       "detail": "Cancel or move both. The $750 set aside for them that pay period pays for this instead. Nothing else changes.",
+       "apply": {
+        "skipEventIds": [
+         "00000000-0000-4000-e000-000000000007",
+         "y6"
+        ],
+        "freesCents": 75000
+       }
+      }
+     ],
      "plan": {
       "verdict": "fits",
       "summary": "Covered by cash flow. Your daily allowance goes from $106.29 to $102.89 this pay period.",

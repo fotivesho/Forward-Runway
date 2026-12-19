@@ -181,9 +181,8 @@ public enum CardRoom {
             let plansBy = max(0, cash.plansCumulative[di] - plansOnCard)
             let usual = max(0, cash.cumulative[di] - cash.plansCumulative[di] - onCard)
             let beforeBill = f.startingCashCents + paydays + savingsIn - bills - usual
-            let nextPay = f.days.indices.first { i in i > di && f.days[i].items.contains { $0.kind == .income && $0.cashEffectCents > 0 } }
-            let until = nextPay.map { $0 - 1 } ?? min(f.days.count - 1, di + 30)
-            let lowAfter = real[di...max(di, until)].min()!
+            // Your minimum has to hold for the rest of the forecast (as "Can I afford it?" checks), not just to the next payday.
+            let lowAfter = real[di...].min()!
             let stillNeeded = max(0, beforeBill - bill - lowAfter)
             let md = String(st.dueDate.iso.dropFirst(5)).replacingOccurrences(of: "-", with: "/")
             let lines = [
@@ -193,7 +192,7 @@ public enum CardRoom {
                 CardRoomLine(label: "Bills & card payments before then", cents: -bills),
                 CardRoomLine(label: "Plans before then", cents: -plansBy),
                 CardRoomLine(label: "Everyday until then", cents: -usual),
-                CardRoomLine(label: nextPay == nil ? "Kept for the month after" : "Kept for the days after", cents: -stillNeeded),
+                CardRoomLine(label: "Kept for your lowest day ahead", cents: -stillNeeded),
                 CardRoomLine(label: "Your minimum", cents: -f.floorCents),
             ]
             out.append(CardRoomResult(due: st.dueDate, billCents: bill, projected: st.isProjected, lines: lines, maxCents: lines.reduce(0) { $0 + $1.cents },
