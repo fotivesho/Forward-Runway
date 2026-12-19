@@ -189,7 +189,7 @@ export function AccountsView({
                 {occ && <p className="mt-1">Next in: <Money cents={occ.cents} whole className="font-semibold text-ink" /> on {formatShort(occ.date)}</p>}
                 {need != null && left > 0 && (reach != null && reach >= g.targetCents
                   ? <p className="mt-1">On track for {formatShort(g.targetDate!)} at your current pace.</p>
-                  : <p className="mt-1">{reach != null && <>At your current pace you&apos;ll be <Money cents={g.targetCents - Math.round(reach)} whole className="font-semibold text-warn" /> short by {formatShort(g.targetDate!)}. </>}Save about <Money cents={need} whole className="font-semibold text-ink" /> a month to make it{atLabel && g.kind !== "wedding" ? <>, or keep your pace and aim for <span className="font-semibold text-ink">{atLabel}</span></> : ""}.</p>)}
+                  : <p className="mt-1">{reach != null && <>At your current pace{pace >= 100 ? <> (about <Money cents={Math.round(pace / 100) * 100} whole className="font-semibold text-ink" /> a month)</> : null} you&apos;ll be <Money cents={g.targetCents - Math.round(reach)} whole className="font-semibold text-warn" /> short by {formatShort(g.targetDate!)}. </>}Save about <Money cents={need} whole className="font-semibold text-ink" /> a month to make it{atLabel && g.kind !== "wedding" ? <>, or keep your pace and aim for <span className="font-semibold text-ink">{atLabel}</span></> : ""}.</p>)}
                 {fit && (
                   <p className="mt-1">
                     {fit.fits ? (

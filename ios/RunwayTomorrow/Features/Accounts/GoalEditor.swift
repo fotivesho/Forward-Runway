@@ -84,7 +84,7 @@ struct GoalEditor: View {
                     if let reach = line.reach, Cents(reach.rounded()) >= goal.targetCents {
                         Text("On track for \(Format.shortDate(by)) at your current pace.")
                     } else {
-                        Text((line.reach.map { "At your current pace you'll be \(Format.dollars(goal.targetCents - Cents($0.rounded()))) short by \(Format.shortDate(by)). " } ?? "")
+                        Text((line.reach.map { "At your current pace\(pace >= 100 ? " (about \(Format.dollars(ForecastEngine.jsRound(pace / 100) * 100)) a month)" : "") you'll be \(Format.dollars(goal.targetCents - Cents($0.rounded()))) short by \(Format.shortDate(by)). " } ?? "")
                              + "Save about \(Format.dollars(need)) a month to make it" + ((kind == .wedding ? nil : atLabel).map { ", or keep your pace and aim for \($0)." } ?? "."))
                     }
                     if let fit, fit.extraCents == extra {
