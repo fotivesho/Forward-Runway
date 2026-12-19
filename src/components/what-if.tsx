@@ -123,7 +123,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
   // On the Debit / Credit switch: a ✓ beside the one that fits, only when debit and card answer differently.
   const payDiffers = payChecks.length > 1 && payChecks.some((o) => o.c.verdict !== payChecks[0]!.c.verdict);
   const fitsMark = (id: string | null) =>
-    payDiffers && payChecks.find((o) => o.id === id)?.c.verdict === "yes" ? <span className="ml-1" aria-label="fits">✓</span> : null;
+    payDiffers && payChecks.find((o) => o.id === id)?.c.verdict === "yes" ? <span className={`ml-1 text-[10px] font-bold uppercase tracking-wide ${payWith === id ? "" : "text-brand"}`}>fits</span> : null;
   const smaller = check && check.verdict !== "yes" ? [check.action, ...check.alternatives].find((x) => x.kind === "cheaper")?.apply?.capCents ?? null : null;
   // Waiting for a card's statement to close puts the purchase on the next bill, a month later.
   // Only offered when the close is known (it's on the check) and within a week.

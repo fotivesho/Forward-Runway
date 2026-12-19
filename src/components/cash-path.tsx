@@ -51,9 +51,9 @@ export function CashPath({
       <div className="relative" style={{ height }}>
         <svg viewBox={`0 0 ${W} ${height}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full overflow-visible" role="img" aria-label={lines.map((l) => `${l.label} ends at $${Math.round(l.cents[l.cents.length - 1]! / 100)}`).join("; ")}>
           <path d={`${path(main.cents)}L${W},${height}L0,${height}Z`} fill="currentColor" className={`${main.color} opacity-[0.08]`} />
-          {floorCents != null && <line x1="0" x2={W} y1={y(floorCents)} y2={y(floorCents)} stroke="currentColor" className="text-faint opacity-50" strokeDasharray="2 5" strokeWidth="1" vectorEffect="non-scaling-stroke" />}
+          {floorCents != null && <line x1="0" x2={W} y1={y(floorCents)} y2={y(floorCents)} stroke="currentColor" className="text-muted opacity-80" strokeDasharray="3 4" strokeWidth="1" vectorEffect="non-scaling-stroke" />}
           {lines.map((l) => (
-            <path key={l.id} d={path(l.cents)} fill="none" stroke="currentColor" className={`${l.color} ${l.faint ? "opacity-35" : ""}`} strokeWidth={l.faint ? 1.25 : 1.75} strokeDasharray={l.dashed ? "5 4" : undefined} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+            <path key={l.id} d={path(l.cents)} fill="none" stroke="currentColor" className={`${l.color} ${l.faint ? "opacity-60" : ""}`} strokeWidth={l.faint ? 1.25 : 1.75} strokeDasharray={l.dashed ? "5 4" : undefined} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
           ))}
         </svg>
         {markLowest && (

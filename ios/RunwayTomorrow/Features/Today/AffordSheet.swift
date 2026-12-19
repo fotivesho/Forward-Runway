@@ -164,7 +164,7 @@ struct AffordSheet: View {
                     Button {
                         withAnimation(.snappy) { amount = Decimal(dollars) }
                     } label: {
-                        Text(Format.dollars(dollars * 100))
+                        Text(dollars >= 1_000 ? "$\(dollars / 1_000)k" : Format.dollars(dollars * 100))
                             .font(.subheadline.weight(.semibold))
                             .monospacedDigit()
                             .lineLimit(1)

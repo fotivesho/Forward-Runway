@@ -56,7 +56,7 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
             {QUICK.map((d) => (
               <button key={d} type="button" onClick={() => setAmount(String(d))} aria-pressed={amount === String(d)}
                 className={`min-h-9 rounded-full text-[13px] font-semibold tabular-nums transition ${amount === String(d) ? "bg-brand text-brand-ink" : "border border-line bg-surface-2/70 text-ink"}`}>
-                ${d.toLocaleString("en-US")}
+                {d >= 1_000 ? `$${d / 1_000}k` : `$${d}`}
               </button>
             ))}
           </div>
