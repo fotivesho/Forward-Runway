@@ -44,7 +44,7 @@ import { namesToTidy, namesTried } from "@/lib/ai/facts";
 
 /** Spend: what repeats (tiles), cash flow, then every transaction with its category. Edits open in pop-ups. */
 export type BudgetPart = "income" | "bills" | "save" | "everyday";
-const PARTS: Record<BudgetPart, string> = { income: "Income", bills: "Bills", save: "Savings & debt", everyday: "Everyday" };
+const PARTS: Record<BudgetPart, string> = { income: "Income", bills: "Fixed costs", save: "Savings & debt", everyday: "Everyday" };
 
 export async function SpendView({ snapshot, today, nowIso, demo = false, section = "overview", month: monthParam, part: partParam, cat, sort, q }: ViewProps & { section?: "overview" | "transactions" | "bills" | "flow"; month?: string; part?: string; cat?: string; sort?: string; q?: string }) {
   const part = section === "overview" && partParam && partParam in PARTS ? (partParam as BudgetPart) : null;
@@ -264,7 +264,7 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
               {budgetSmart && !budgetSmart.saved && <SmartNoteLoader kind="budget" />}
               {sheetCtx(<BudgetList
                 fixed={[
-                  ...(billsTotal > 0 || billTiles.length ? [{ key: "bills" as const, name: "Bills", href: href("bills", key), cents: billsTotal, done: billsDone, items: linesFor(bm.bills.lines) }] : []),
+                  ...(billsTotal > 0 || billTiles.length ? [{ key: "bills" as const, name: "Fixed costs", href: href("bills", key), cents: billsTotal, done: billsDone, items: linesFor(bm.bills.lines) }] : []),
                   ...((saveTiles.length > 0 || saveFlow.length > 0) ? [{ key: "save" as const, name: "Savings & debt", href: href("save", key), cents: saveTotal, done: saveDone, items: linesFor(bm.save.lines) }] : []),
                 ]}
                 rows={shown} pace={mode === "now" ? dayFrac : undefined} mode={mode} monthKey={edit.month} monthName={monthName} history={report} items={catItems} plans={planViews} income={incomeTotal} />)}

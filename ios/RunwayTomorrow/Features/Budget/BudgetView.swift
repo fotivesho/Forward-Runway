@@ -133,7 +133,7 @@ struct BudgetView: View {
             .padding(.bottom, 10)
             if offset == 0, let h = smart?.headline { SmartHelpNote(text: h) }
             if !m.bills.lines.isEmpty {
-                FoldingSection(title: "Bills", share: share(m.bills.cents, m), cents: m.bills.cents, open: $billsOpen) {
+                FoldingSection(title: "Fixed costs", share: share(m.bills.cents, m), cents: m.bills.cents, open: $billsOpen) {
                     TriBar(spent: m.bills.done, planned: max(0, m.bills.cents - m.bills.done), budget: m.bills.cents, tint: Theme.brand, solidPlanned: true)
                 } content: {
                     lines(m.bills.lines, m, .bills)
@@ -354,7 +354,7 @@ private struct BudgetHero: View {
             .accessibilityLabel("Income \(Format.dollars(income)): bills and savings \(Format.dollars(auto)), spent \(Format.dollars(spentIn)), plans ahead \(Format.dollars(aheadIn)), left to spend \(Format.dollars(leftIn)), \(free >= 0 ? "\(Format.dollars(free)) not planned" : "\(Format.dollars(-free)) over your income")")
             Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 6) {
                 GridRow {
-                    key(billsColor, "Bills & savings", auto)
+                    key(billsColor, "Fixed costs & savings", auto)
                     key(spentColor, "Spent", spentIn)
                 }
                 if aheadIn > 0 {
@@ -1011,7 +1011,7 @@ enum BudgetPart: String, Hashable, Identifiable {
     var title: String {
         switch self {
         case .income: "Income"
-        case .bills: "Bills"
+        case .bills: "Fixed costs"
         case .save: "Savings & debt"
         }
     }
@@ -1387,7 +1387,7 @@ private struct DrillStage: View {
         case (.income, .past): "Came in"
         case (.income, .now): "Still coming in"
         case (.bills, .now): "Still to pay"
-        case (.bills, _): "Bills"
+        case (.bills, _): "Fixed costs"
         case (.save, .now): "Still to move"
         case (.save, _): "Savings & debt"
         }
