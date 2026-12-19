@@ -23290,7 +23290,8 @@
    "said": {
     "title": "Fits",
     "why": "Your spare cash for Dec 3–6 goes from $269 to $244."
-   }
+   },
+   "todayLine": "Leaves $32 of today's $57 limit."
   },
   {
    "name": "demo #1",
@@ -23439,7 +23440,8 @@
    "said": {
     "title": "Fits",
     "why": "Visa bill Jan 15 becomes $1,630, payable in full."
-   }
+   },
+   "todayLine": "Leaves $32 of today's $57 limit."
   },
   {
    "name": "demo #2",
@@ -23540,7 +23542,8 @@
    "said": {
     "title": "Fits",
     "why": "Your spare cash for Dec 7–20 goes from $708 to $683."
-   }
+   },
+   "todayLine": "Leaves $32 of today's $57 limit."
   },
   {
    "name": "demo #3",
@@ -23689,7 +23692,8 @@
    "said": {
     "title": "Fits",
     "why": "Visa bill Jan 15 becomes $1,630, payable in full."
-   }
+   },
+   "todayLine": "Leaves $32 of today's $57 limit."
   },
   {
    "name": "demo #4",
@@ -23790,7 +23794,8 @@
    "said": {
     "title": "Fits",
     "why": "Your spare cash for Dec 21–Jan 3 goes from $1,258 to $1,233."
-   }
+   },
+   "todayLine": "Leaves $32 of today's $57 limit."
   },
   {
    "name": "demo #5",
@@ -23909,7 +23914,8 @@
    "said": {
     "title": "Fits",
     "why": "Visa bill Feb 15 becomes $2,709, payable in full."
-   }
+   },
+   "todayLine": "Leaves $32 of today's $57 limit."
   },
   {
    "name": "demo #6",
@@ -24010,7 +24016,8 @@
    "said": {
     "title": "Fits",
     "why": "Just: uses $31 of next pay period's money."
-   }
+   },
+   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "demo #7",
@@ -24159,7 +24166,8 @@
    "said": {
     "title": "Fits",
     "why": "Visa bill Jan 15 becomes $1,905, payable in full."
-   }
+   },
+   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "demo #8",
@@ -24260,7 +24268,8 @@
    "said": {
     "title": "Fits",
     "why": "Your spare cash for Dec 7–20 goes from $708 to $408."
-   }
+   },
+   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "demo #9",
@@ -24409,7 +24418,8 @@
    "said": {
     "title": "Fits",
     "why": "Visa bill Jan 15 becomes $1,905, payable in full."
-   }
+   },
+   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "demo #10",
@@ -24510,7 +24520,8 @@
    "said": {
     "title": "Fits",
     "why": "Your spare cash for Dec 21–Jan 3 goes from $1,258 to $958."
-   }
+   },
+   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "demo #11",
@@ -24629,7 +24640,8 @@
    "said": {
     "title": "Fits",
     "why": "Visa bill Feb 15 becomes $2,984, payable in full."
-   }
+   },
+   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "demo #12",
@@ -25111,7 +25123,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $931 from savings. That's the part past your $269 spare cash for Dec 3–6."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "demo #13",
@@ -25260,7 +25273,8 @@
    "said": {
     "title": "Fits",
     "why": "Visa bill Jan 15 becomes $2,805, payable in full."
-   }
+   },
+   "todayLine": "That's $1,143 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "demo #14",
@@ -25852,7 +25866,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $492 from savings. That's the part past your $708 spare cash for Dec 7–20."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "demo #15",
@@ -26001,7 +26016,8 @@
    "said": {
     "title": "Fits",
     "why": "Visa bill Jan 15 becomes $2,805, payable in full."
-   }
+   },
+   "todayLine": "That's $1,143 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "demo #16",
@@ -26102,7 +26118,8 @@
    "said": {
     "title": "Fits",
     "why": "Your spare cash for Dec 21–Jan 3 goes from $1,258 to $58."
-   }
+   },
+   "todayLine": "That's $1,143 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "demo #17",
@@ -26221,7 +26238,8 @@
    "said": {
     "title": "Fits",
     "why": "Visa bill Feb 15 becomes $3,884, payable in full."
-   }
+   },
+   "todayLine": "That's $1,143 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "demo #18",
@@ -26577,7 +26595,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $3,731 from savings. That's the part past your $269 spare cash for Dec 3–6."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "demo #19",
@@ -27232,7 +27251,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $1,637 from savings. If you don't move savings, your balance would dip to −$667 on Jan 17, under your $500 minimum."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "demo #20",
@@ -27588,7 +27608,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $3,292 from savings. That's the part past your $708 spare cash for Dec 7–20."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "demo #21",
@@ -28243,7 +28264,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $1,637 from savings. If you don't move savings, your balance would dip to −$667 on Jan 17, under your $500 minimum."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "demo #22",
@@ -28599,7 +28621,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $2,742 from savings. That's the part past your $1,258 spare cash for Dec 21–Jan 3."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "demo #23",
@@ -28959,7 +28982,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $2,742 from savings. If you don't move savings, your balance would dip to −$220 on Feb 28, under your $500 minimum."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "demo #24",
@@ -29179,7 +29203,8 @@
    "said": {
     "title": "Not yet",
     "why": "It's more than your spare cash for Dec 3–6 ($269), and your balance would dip to −$12,241 on Dec 6, under your $500 minimum. Savings can't cover it yet."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "demo #25",
@@ -29494,7 +29519,8 @@
    "said": {
     "title": "Not yet",
     "why": "Without a change, your balance would dip to −$11,667 on Jan 17, under your $500 minimum. Savings can't cover it yet."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "demo #26",
@@ -29714,7 +29740,8 @@
    "said": {
     "title": "Not yet",
     "why": "It's more than your spare cash for Dec 7–20 ($708), and your balance would dip to −$11,667 on Jan 17, under your $500 minimum. Savings can't cover it yet."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "demo #27",
@@ -30029,7 +30056,8 @@
    "said": {
     "title": "Not yet",
     "why": "Without a change, your balance would dip to −$11,667 on Jan 17, under your $500 minimum. Savings can't cover it yet."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "demo #28",
@@ -30249,7 +30277,8 @@
    "said": {
     "title": "Not yet",
     "why": "It's more than your spare cash for Dec 21–Jan 3 ($1,258), and your balance would dip to −$11,667 on Jan 17, under your $500 minimum. Savings can't cover it yet."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "demo #29",
@@ -30504,7 +30533,8 @@
    "said": {
     "title": "Not yet",
     "why": "Without a change, your balance would dip to −$11,220 on Feb 28, under your $500 minimum. Savings can't cover it yet."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "demo #30",
@@ -30606,7 +30636,8 @@
    "said": {
     "title": "Fits · planned",
     "why": "$250 already set aside for this."
-   }
+   },
+   "todayLine": "That's $193 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "demo #31",
@@ -30708,7 +30739,8 @@
    "said": {
     "title": "Fits",
     "why": "Your spare cash for Dec 7–20 goes from $708 to $208."
-   }
+   },
+   "todayLine": "That's $843 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "demo #32",
@@ -31023,7 +31055,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $421 from savings. That's the part past your $180 spare cash for Mar 1–2."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "demo-quiet #0",
@@ -31124,7 +31157,8 @@
    "said": {
     "title": "Fits",
     "why": "Your spare cash for Dec 3–6 goes from $423 to $398."
-   }
+   },
+   "todayLine": "Leaves $32 of today's $57 limit."
   },
   {
    "name": "demo-quiet #1",
@@ -31273,7 +31307,8 @@
    "said": {
     "title": "Fits",
     "why": "Visa bill Jan 15 becomes $1,630, payable in full."
-   }
+   },
+   "todayLine": "Leaves $32 of today's $57 limit."
   },
   {
    "name": "demo-quiet #2",
@@ -31374,7 +31409,8 @@
    "said": {
     "title": "Fits",
     "why": "Your spare cash for Dec 7–20 goes from $1,481 to $1,456."
-   }
+   },
+   "todayLine": "Leaves $32 of today's $57 limit."
   },
   {
    "name": "demo-quiet #3",
@@ -31523,7 +31559,8 @@
    "said": {
     "title": "Fits",
     "why": "Visa bill Jan 15 becomes $1,630, payable in full."
-   }
+   },
+   "todayLine": "Leaves $32 of today's $57 limit."
   },
   {
    "name": "demo-quiet #4",
@@ -31624,7 +31661,8 @@
    "said": {
     "title": "Fits",
     "why": "Your spare cash for Dec 21–Jan 3 goes from $1,481 to $1,456."
-   }
+   },
+   "todayLine": "Leaves $32 of today's $57 limit."
   },
   {
    "name": "demo-quiet #5",
@@ -31743,7 +31781,8 @@
    "said": {
     "title": "Fits",
     "why": "Visa bill Feb 15 becomes $2,709, payable in full."
-   }
+   },
+   "todayLine": "Leaves $32 of today's $57 limit."
   },
   {
    "name": "demo-quiet #6",
@@ -31844,7 +31883,8 @@
    "said": {
     "title": "Fits",
     "why": "Your spare cash for Dec 3–6 goes from $423 to $123."
-   }
+   },
+   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "demo-quiet #7",
@@ -31993,7 +32033,8 @@
    "said": {
     "title": "Fits",
     "why": "Visa bill Jan 15 becomes $1,905, payable in full."
-   }
+   },
+   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "demo-quiet #8",
@@ -32094,7 +32135,8 @@
    "said": {
     "title": "Fits",
     "why": "Your spare cash for Dec 7–20 goes from $1,481 to $1,181."
-   }
+   },
+   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "demo-quiet #9",
@@ -32243,7 +32285,8 @@
    "said": {
     "title": "Fits",
     "why": "Visa bill Jan 15 becomes $1,905, payable in full."
-   }
+   },
+   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "demo-quiet #10",
@@ -32344,7 +32387,8 @@
    "said": {
     "title": "Fits",
     "why": "Your spare cash for Dec 21–Jan 3 goes from $1,481 to $1,181."
-   }
+   },
+   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "demo-quiet #11",
@@ -32463,7 +32507,8 @@
    "said": {
     "title": "Fits",
     "why": "Visa bill Feb 15 becomes $2,984, payable in full."
-   }
+   },
+   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "demo-quiet #12",
@@ -32884,7 +32929,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $777 from savings. That's the part past your $423 spare cash for Dec 3–6."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "demo-quiet #13",
@@ -33033,7 +33079,8 @@
    "said": {
     "title": "Fits",
     "why": "Visa bill Jan 15 becomes $2,805, payable in full."
-   }
+   },
+   "todayLine": "That's $1,143 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "demo-quiet #14",
@@ -33134,7 +33181,8 @@
    "said": {
     "title": "Fits",
     "why": "Your spare cash for Dec 7–20 goes from $1,481 to $281."
-   }
+   },
+   "todayLine": "That's $1,143 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "demo-quiet #15",
@@ -33283,7 +33331,8 @@
    "said": {
     "title": "Fits",
     "why": "Visa bill Jan 15 becomes $2,805, payable in full."
-   }
+   },
+   "todayLine": "That's $1,143 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "demo-quiet #16",
@@ -33384,7 +33433,8 @@
    "said": {
     "title": "Fits",
     "why": "Your spare cash for Dec 21–Jan 3 goes from $1,481 to $281."
-   }
+   },
+   "todayLine": "That's $1,143 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "demo-quiet #17",
@@ -33503,7 +33553,8 @@
    "said": {
     "title": "Fits",
     "why": "Visa bill Feb 15 becomes $3,884, payable in full."
-   }
+   },
+   "todayLine": "That's $1,143 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "demo-quiet #18",
@@ -33859,7 +33910,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $3,577 from savings. That's the part past your $423 spare cash for Dec 3–6."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "demo-quiet #19",
@@ -34320,7 +34372,8 @@
    "said": {
     "title": "With a change",
     "why": "Fits if you spend $0 on everyday things through Jan 17, then about $25 a day less until Feb 14. Without the change, your balance would dip to −$198 on Jan 17, under your $500 minimum."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "demo-quiet #20",
@@ -34676,7 +34729,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $2,520 from savings. That's the part past your $1,481 spare cash for Dec 7–20."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "demo-quiet #21",
@@ -35137,7 +35191,8 @@
    "said": {
     "title": "With a change",
     "why": "Fits if you spend $0 on everyday things through Jan 17, then about $25 a day less until Feb 14. Without the change, your balance would dip to −$198 on Jan 17, under your $500 minimum."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "demo-quiet #22",
@@ -35493,7 +35548,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $2,520 from savings. That's the part past your $1,481 spare cash for Dec 21–Jan 3."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "demo-quiet #23",
@@ -35853,7 +35909,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $2,520 from savings. Visa bill would be $2,520 more than you can pay."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "demo-quiet #24",
@@ -36073,7 +36130,8 @@
    "said": {
     "title": "Not yet",
     "why": "It's more than your spare cash for Dec 3–6 ($423), and your balance would dip to −$12,241 on Dec 6, under your $500 minimum. Savings can't cover it yet."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "demo-quiet #25",
@@ -36388,7 +36446,8 @@
    "said": {
     "title": "Not yet",
     "why": "Without a change, your balance would dip to −$11,198 on Jan 17, under your $500 minimum. Savings can't cover it yet."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "demo-quiet #26",
@@ -36608,7 +36667,8 @@
    "said": {
     "title": "Not yet",
     "why": "It's more than your spare cash for Dec 7–20 ($1,481), and your balance would dip to −$11,581 on Dec 20, under your $500 minimum. Savings can't cover it yet."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "demo-quiet #27",
@@ -36923,7 +36983,8 @@
    "said": {
     "title": "Not yet",
     "why": "Without a change, your balance would dip to −$11,198 on Jan 17, under your $500 minimum. Savings can't cover it yet."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "demo-quiet #28",
@@ -37143,7 +37204,8 @@
    "said": {
     "title": "Not yet",
     "why": "It's more than your spare cash for Dec 21–Jan 3 ($1,481), and your balance would dip to −$11,252 on Jan 3, under your $500 minimum. Savings can't cover it yet."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "demo-quiet #29",
@@ -37398,7 +37460,8 @@
    "said": {
     "title": "Not yet",
     "why": "Without a change, your balance would dip to −$9,420 on Feb 28, under your $500 minimum. Savings can't cover it yet."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "demo-quiet #30",
@@ -37500,7 +37563,8 @@
    "said": {
     "title": "Fits · planned",
     "why": "$250 already set aside for this."
-   }
+   },
+   "todayLine": "That's $193 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "demo-quiet #31",
@@ -37602,7 +37666,8 @@
    "said": {
     "title": "Fits",
     "why": "Your spare cash for Dec 7–20 goes from $1,481 to $981."
-   }
+   },
+   "todayLine": "That's $843 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "demo-quiet #32",
@@ -37917,7 +37982,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $389 from savings. That's the part past your $212 spare cash for Mar 1–2."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "plans-debit #0",
@@ -38018,7 +38084,8 @@
    "said": {
     "title": "Fits",
     "why": "Your spare cash for Dec 3–6 goes from $124 to $99."
-   }
+   },
+   "todayLine": "Leaves $32 of today's $57 limit."
   },
   {
    "name": "plans-debit #1",
@@ -38516,7 +38583,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $1,737 from savings. Visa bill would be $1,737 more than you can pay."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "plans-debit #2",
@@ -38617,7 +38685,8 @@
    "said": {
     "title": "Fits",
     "why": "Your spare cash for Dec 7–20 goes from $679 to $654."
-   }
+   },
+   "todayLine": "Leaves $32 of today's $57 limit."
   },
   {
    "name": "plans-debit #3",
@@ -39115,7 +39184,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $1,737 from savings. Visa bill would be $1,737 more than you can pay."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "plans-debit #4",
@@ -39216,7 +39286,8 @@
    "said": {
     "title": "Fits",
     "why": "Your spare cash for Dec 21–Jan 3 goes from $1,379 to $1,354."
-   }
+   },
+   "todayLine": "Leaves $32 of today's $57 limit."
   },
   {
    "name": "plans-debit #5",
@@ -39335,7 +39406,8 @@
    "said": {
     "title": "Fits",
     "why": "Visa bill Feb 15 becomes $2,709, payable in full."
-   }
+   },
+   "todayLine": "Leaves $32 of today's $57 limit."
   },
   {
    "name": "plans-debit #6",
@@ -39436,7 +39508,8 @@
    "said": {
     "title": "Only on your limits",
     "why": "Only if you keep to your daily limits. At your usual pace your balance dips to $328 on Jan 17, $172 under your $500 minimum."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "plans-debit #7",
@@ -39934,7 +40007,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $2,012 from savings. If you don't move savings, your balance would dip to $328 on Jan 17, under your $500 minimum."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "plans-debit #8",
@@ -40035,7 +40109,8 @@
    "said": {
     "title": "Only on your limits",
     "why": "Only if you keep to your daily limits. At your usual pace your balance dips to $328 on Jan 17, $172 under your $500 minimum."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "plans-debit #9",
@@ -40533,7 +40608,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $2,012 from savings. If you don't move savings, your balance would dip to $328 on Jan 17, under your $500 minimum."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "plans-debit #10",
@@ -40634,7 +40710,8 @@
    "said": {
     "title": "Only on your limits",
     "why": "Only if you keep to your daily limits. At your usual pace your balance dips to $328 on Jan 17, $172 under your $500 minimum."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "plans-debit #11",
@@ -40753,7 +40830,8 @@
    "said": {
     "title": "Fits",
     "why": "Visa bill Feb 15 becomes $2,984, payable in full."
-   }
+   },
+   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "plans-debit #12",
@@ -41235,7 +41313,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $1,076 from savings. That's the part past your $124 spare cash for Dec 3–6."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "plans-debit #13",
@@ -41733,7 +41812,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $2,912 from savings. If you don't move savings, your balance would dip to −$572 on Jan 17, under your $500 minimum."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "plans-debit #14",
@@ -42325,7 +42405,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $522 from savings. That's the part past your $679 spare cash for Dec 7–20."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "plans-debit #15",
@@ -42823,7 +42904,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $2,912 from savings. If you don't move savings, your balance would dip to −$572 on Jan 17, under your $500 minimum."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "plans-debit #16",
@@ -42924,7 +43006,8 @@
    "said": {
     "title": "Only on your limits",
     "why": "Only if you keep to your daily limits. At your usual pace your balance dips to −$572 on Jan 17, $1,072 under your $500 minimum."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "plans-debit #17",
@@ -43043,7 +43126,8 @@
    "said": {
     "title": "Fits",
     "why": "Visa bill Feb 15 becomes $3,884, payable in full."
-   }
+   },
+   "todayLine": "That's $1,143 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "plans-debit #18",
@@ -43399,7 +43483,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $3,876 from savings. That's the part past your $124 spare cash for Dec 3–6."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "plans-debit #19",
@@ -43548,7 +43633,8 @@
    "said": {
     "title": "Not yet",
     "why": "Without a change, your balance would dip to −$3,372 on Jan 17, under your $500 minimum. Savings can't cover it yet."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "plans-debit #20",
@@ -43904,7 +43990,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $3,322 from savings. That's the part past your $679 spare cash for Dec 7–20."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "plans-debit #21",
@@ -44053,7 +44140,8 @@
    "said": {
     "title": "Not yet",
     "why": "Without a change, your balance would dip to −$3,372 on Jan 17, under your $500 minimum. Savings can't cover it yet."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "plans-debit #22",
@@ -44409,7 +44497,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $2,622 from savings. That's the part past your $1,379 spare cash for Dec 21–Jan 3."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "plans-debit #23",
@@ -44769,7 +44858,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $2,622 from savings. If you don't move savings, your balance would dip to −$2,100 on Feb 28, under your $500 minimum."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "plans-debit #24",
@@ -44989,7 +45079,8 @@
    "said": {
     "title": "Not yet",
     "why": "It's more than your spare cash for Dec 3–6 ($124), and your balance would dip to −$14,372 on Jan 17, under your $500 minimum. Savings can't cover it yet."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "plans-debit #25",
@@ -45162,7 +45253,8 @@
    "said": {
     "title": "Not yet",
     "why": "Without a change, your balance would dip to −$14,372 on Jan 17, under your $500 minimum. Savings can't cover it yet."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "plans-debit #26",
@@ -45382,7 +45474,8 @@
    "said": {
     "title": "Not yet",
     "why": "It's more than your spare cash for Dec 7–20 ($679), and your balance would dip to −$14,372 on Jan 17, under your $500 minimum. Savings can't cover it yet."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "plans-debit #27",
@@ -45555,7 +45648,8 @@
    "said": {
     "title": "Not yet",
     "why": "Without a change, your balance would dip to −$14,372 on Jan 17, under your $500 minimum. Savings can't cover it yet."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "plans-debit #28",
@@ -45775,7 +45869,8 @@
    "said": {
     "title": "Not yet",
     "why": "It's more than your spare cash for Dec 21–Jan 3 ($1,379), and your balance would dip to −$14,372 on Jan 17, under your $500 minimum. Savings can't cover it yet."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "plans-debit #29",
@@ -46030,7 +46125,8 @@
    "said": {
     "title": "Not yet",
     "why": "Without a change, your balance would dip to −$13,100 on Feb 28, under your $500 minimum. Savings can't cover it yet."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "plans-debit #30",
@@ -46132,7 +46228,8 @@
    "said": {
     "title": "Fits · planned",
     "why": "$250 already set aside for this."
-   }
+   },
+   "todayLine": "That's $193 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "plans-debit #31",
@@ -46234,7 +46331,8 @@
    "said": {
     "title": "Only on your limits",
     "why": "Only if you keep to your daily limits. At your usual pace your balance dips to $128 on Jan 17, $372 under your $500 minimum."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "plans-debit #32",
@@ -46338,7 +46436,8 @@
    "said": {
     "title": "Fits",
     "why": "Your spare cash for Mar 1–2 goes from $850 to $250."
-   }
+   },
+   "todayLine": "That's $543 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "short #0",
@@ -46596,7 +46695,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $25 from savings. That's the part past your $0 spare cash for Dec 3–6."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "short #1",
@@ -46949,7 +47049,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $1,224 from savings. Visa bill would be $1,223 more than you can pay."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "short #2",
@@ -47207,7 +47308,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $25 from savings. That's the part past your $0 spare cash for Dec 7–20."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "short #3",
@@ -47560,7 +47662,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $1,224 from savings. Visa bill would be $1,223 more than you can pay."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "short #4",
@@ -47688,7 +47791,8 @@
    "said": {
     "title": "Only on your limits",
     "why": "Only if you keep to your daily limits. At your usual pace your balance dips to −$1,081 on Dec 20, $1,581 under your $500 minimum."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "short #5",
@@ -47834,7 +47938,8 @@
    "said": {
     "title": "Only on your limits",
     "why": "Only if you keep to your daily limits. At your usual pace your balance dips to −$1,081 on Dec 20, $1,581 under your $500 minimum."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "short #6",
@@ -48092,7 +48197,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $300 from savings. That's the part past your $0 spare cash for Dec 3–6."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "short #7",
@@ -48445,7 +48551,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $1,499 from savings. Visa bill would be $1,498 more than you can pay."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "short #8",
@@ -48703,7 +48810,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $300 from savings. That's the part past your $0 spare cash for Dec 7–20."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "short #9",
@@ -49056,7 +49164,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $1,499 from savings. Visa bill would be $1,498 more than you can pay."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "short #10",
@@ -49327,7 +49436,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $300 from savings. That's the part past your $0 spare cash for Dec 21–Jan 3."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "short #11",
@@ -49768,7 +49878,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $26 from savings. Visa bill would be $26 more than you can pay."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "short #12",
@@ -50026,7 +50137,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $1,200 from savings. That's the part past your $0 spare cash for Dec 3–6."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "short #13",
@@ -50379,7 +50491,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $2,399 from savings. Visa bill would be $2,398 more than you can pay."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "short #14",
@@ -50637,7 +50750,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $1,200 from savings. That's the part past your $0 spare cash for Dec 7–20."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "short #15",
@@ -50990,7 +51104,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $2,399 from savings. Visa bill would be $2,398 more than you can pay."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "short #16",
@@ -51248,7 +51363,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $1,200 from savings. That's the part past your $0 spare cash for Dec 21–Jan 3."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "short #17",
@@ -51689,7 +51805,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $926 from savings. Visa bill would be $926 more than you can pay."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "short #18",
@@ -51947,7 +52064,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $4,000 from savings. That's the part past your $0 spare cash for Dec 3–6."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "short #19",
@@ -52123,7 +52241,8 @@
    "said": {
     "title": "Not yet",
     "why": "Visa bill would be $5,198 more than you can pay. Savings can't cover it yet."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "short #20",
@@ -52381,7 +52500,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $4,000 from savings. That's the part past your $0 spare cash for Dec 7–20."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "short #21",
@@ -52557,7 +52677,8 @@
    "said": {
     "title": "Not yet",
     "why": "Visa bill would be $5,198 more than you can pay. Savings can't cover it yet."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "short #22",
@@ -52815,7 +52936,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $4,000 from savings. That's the part past your $0 spare cash for Dec 21–Jan 3."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "short #23",
@@ -53256,7 +53378,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $3,726 from savings. Visa bill would be $3,726 more than you can pay."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "short #24",
@@ -53384,7 +53507,8 @@
    "said": {
     "title": "Not yet",
     "why": "That's $15,000 more than your spare cash for Dec 3–6 ($0). Savings can't cover it yet."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "short #25",
@@ -53560,7 +53684,8 @@
    "said": {
     "title": "Not yet",
     "why": "Visa bill would be $16,198 more than you can pay. Savings can't cover it yet."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "short #26",
@@ -53688,7 +53813,8 @@
    "said": {
     "title": "Not yet",
     "why": "That's $15,000 more than your spare cash for Dec 7–20 ($0). Savings can't cover it yet."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "short #27",
@@ -53864,7 +53990,8 @@
    "said": {
     "title": "Not yet",
     "why": "Visa bill would be $16,198 more than you can pay. Savings can't cover it yet."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "short #28",
@@ -53992,7 +54119,8 @@
    "said": {
     "title": "Not yet",
     "why": "That's $15,000 more than your spare cash for Dec 21–Jan 3 ($0). Savings can't cover it yet."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "short #29",
@@ -54277,7 +54405,8 @@
    "said": {
     "title": "Not yet",
     "why": "Visa bill would be $14,726 more than you can pay. Savings can't cover it yet."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "short #30",
@@ -54406,7 +54535,8 @@
    "said": {
     "title": "Fits · planned",
     "why": "$250 already set aside for this."
-   }
+   },
+   "todayLine": "That's $193 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "short #31",
@@ -54796,7 +54926,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $500 from savings. That's the part past your $0 spare cash for Dec 7–20."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "short #32",
@@ -55059,7 +55190,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $561 from savings. That's the part past your $39 spare cash for Mar 1–2."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "later #0",
@@ -55160,7 +55292,8 @@
    "said": {
     "title": "Fits",
     "why": "Your spare cash for Feb 26–Mar 1 goes from $265 to $240."
-   }
+   },
+   "todayLine": "Leaves $32 of today's $57 limit."
   },
   {
    "name": "later #1",
@@ -55309,7 +55442,8 @@
    "said": {
     "title": "Fits",
     "why": "Visa bill Apr 15 becomes $1,899, payable in full."
-   }
+   },
+   "todayLine": "Leaves $32 of today's $57 limit."
   },
   {
    "name": "later #2",
@@ -55410,7 +55544,8 @@
    "said": {
     "title": "Fits",
     "why": "Your spare cash for Mar 2–15 goes from $694 to $669."
-   }
+   },
+   "todayLine": "Leaves $32 of today's $57 limit."
   },
   {
    "name": "later #3",
@@ -55559,7 +55694,8 @@
    "said": {
     "title": "Fits",
     "why": "Visa bill Apr 15 becomes $1,899, payable in full."
-   }
+   },
+   "todayLine": "Leaves $32 of today's $57 limit."
   },
   {
    "name": "later #4",
@@ -55660,7 +55796,8 @@
    "said": {
     "title": "Fits",
     "why": "Your spare cash for Mar 16–29 goes from $1,244 to $1,219."
-   }
+   },
+   "todayLine": "Leaves $32 of today's $57 limit."
   },
   {
    "name": "later #5",
@@ -55779,7 +55916,8 @@
    "said": {
     "title": "Fits",
     "why": "Visa bill May 15 becomes $3,040, payable in full."
-   }
+   },
+   "todayLine": "Leaves $32 of today's $57 limit."
   },
   {
    "name": "later #6",
@@ -55880,7 +56018,8 @@
    "said": {
     "title": "Fits",
     "why": "Just: uses $35 of next pay period's money."
-   }
+   },
+   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "later #7",
@@ -56029,7 +56168,8 @@
    "said": {
     "title": "Fits",
     "why": "Visa bill Apr 15 becomes $2,174, payable in full."
-   }
+   },
+   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "later #8",
@@ -56130,7 +56270,8 @@
    "said": {
     "title": "Fits",
     "why": "Your spare cash for Mar 2–15 goes from $694 to $394."
-   }
+   },
+   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "later #9",
@@ -56279,7 +56420,8 @@
    "said": {
     "title": "Fits",
     "why": "Visa bill Apr 15 becomes $2,174, payable in full."
-   }
+   },
+   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "later #10",
@@ -56380,7 +56522,8 @@
    "said": {
     "title": "Fits",
     "why": "Your spare cash for Mar 16–29 goes from $1,244 to $944."
-   }
+   },
+   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "later #11",
@@ -56499,7 +56642,8 @@
    "said": {
     "title": "Fits",
     "why": "Visa bill May 15 becomes $3,315, payable in full."
-   }
+   },
+   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "later #12",
@@ -56855,7 +56999,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $935 from savings. That's the part past your $265 spare cash for Feb 26–Mar 1."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "later #13",
@@ -57316,7 +57461,8 @@
    "said": {
     "title": "With a change",
     "why": "Fits if you spend $0 on everyday things through Apr 26, then about $14 a day less until May 24. Visa bill would be $391 more than you can pay."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "later #14",
@@ -57908,7 +58054,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $507 from savings. That's the part past your $694 spare cash for Mar 2–15."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "later #15",
@@ -58369,7 +58516,8 @@
    "said": {
     "title": "With a change",
     "why": "Fits if you spend $0 on everyday things through Apr 26, then about $14 a day less until May 24. Visa bill would be $391 more than you can pay."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "later #16",
@@ -58470,7 +58618,8 @@
    "said": {
     "title": "Fits",
     "why": "Your spare cash for Mar 16–29 goes from $1,244 to $44."
-   }
+   },
+   "todayLine": "That's $1,143 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "later #17",
@@ -58589,7 +58738,8 @@
    "said": {
     "title": "Fits",
     "why": "Visa bill May 15 becomes $4,215, payable in full."
-   }
+   },
+   "todayLine": "That's $1,143 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "later #18",
@@ -58945,7 +59095,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $3,735 from savings. That's the part past your $265 spare cash for Feb 26–Mar 1."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "later #19",
@@ -59395,7 +59546,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $3,191 from savings. If you don't move savings, your balance would dip to −$2,223 on May 24, under your $500 minimum."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "later #20",
@@ -59751,7 +59903,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $3,307 from savings. That's the part past your $694 spare cash for Mar 2–15."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "later #21",
@@ -60201,7 +60354,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $3,191 from savings. If you don't move savings, your balance would dip to −$2,223 on May 24, under your $500 minimum."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "later #22",
@@ -60557,7 +60711,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $2,757 from savings. That's the part past your $1,244 spare cash for Mar 16–29."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "later #23",
@@ -60917,7 +61072,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $2,757 from savings. If you don't move savings, your balance would dip to −$2,223 on May 24, under your $500 minimum."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "later #24",
@@ -61137,7 +61293,8 @@
    "said": {
     "title": "Not yet",
     "why": "It's more than your spare cash for Feb 26–Mar 1 ($265), and your balance would dip to −$14,191 on Mar 1, under your $500 minimum. Savings can't cover it yet."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "later #25",
@@ -61452,7 +61609,8 @@
    "said": {
     "title": "Not yet",
     "why": "Without a change, your balance would dip to −$13,223 on May 24, under your $500 minimum. Savings can't cover it yet."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "later #26",
@@ -61672,7 +61830,8 @@
    "said": {
     "title": "Not yet",
     "why": "It's more than your spare cash for Mar 2–15 ($694), and your balance would dip to −$13,392 on Mar 15, under your $500 minimum. Savings can't cover it yet."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "later #27",
@@ -61987,7 +62146,8 @@
    "said": {
     "title": "Not yet",
     "why": "Without a change, your balance would dip to −$13,223 on May 24, under your $500 minimum. Savings can't cover it yet."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "later #28",
@@ -62207,7 +62367,8 @@
    "said": {
     "title": "Not yet",
     "why": "It's more than your spare cash for Mar 16–29 ($1,244), and your balance would dip to −$13,223 on May 24, under your $500 minimum. Savings can't cover it yet."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "later #29",
@@ -62462,7 +62623,8 @@
    "said": {
     "title": "Not yet",
     "why": "Without a change, your balance would dip to −$13,223 on May 24, under your $500 minimum. Savings can't cover it yet."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "later #30",
@@ -62564,7 +62726,8 @@
    "said": {
     "title": "Fits · planned",
     "why": "$250 already set aside for this."
-   }
+   },
+   "todayLine": "That's $193 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "later #31",
@@ -62666,7 +62829,8 @@
    "said": {
     "title": "Fits",
     "why": "Your spare cash for Mar 2–15 goes from $694 to $194."
-   }
+   },
+   "todayLine": "That's $843 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "later #32",
@@ -63026,7 +63190,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $423 from savings. That's the part past your $178 spare cash for May 25–26."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "savings-move #0",
@@ -63127,7 +63292,8 @@
    "said": {
     "title": "Fits",
     "why": "Your spare cash for Dec 3–6 goes from $445 to $420."
-   }
+   },
+   "todayLine": "Leaves $32 of today's $57 limit."
   },
   {
    "name": "savings-move #1",
@@ -63280,7 +63446,8 @@
    "said": {
     "title": "Fits",
     "why": "Visa bill Jan 15 becomes $1,630, payable in full."
-   }
+   },
+   "todayLine": "Leaves $32 of today's $57 limit."
   },
   {
    "name": "savings-move #2",
@@ -63381,7 +63548,8 @@
    "said": {
     "title": "Fits",
     "why": "Your spare cash for Dec 7–20 goes from $1,558 to $1,533."
-   }
+   },
+   "todayLine": "Leaves $32 of today's $57 limit."
   },
   {
    "name": "savings-move #3",
@@ -63534,7 +63702,8 @@
    "said": {
     "title": "Fits",
     "why": "Visa bill Jan 15 becomes $1,630, payable in full."
-   }
+   },
+   "todayLine": "Leaves $32 of today's $57 limit."
   },
   {
    "name": "savings-move #4",
@@ -63635,7 +63804,8 @@
    "said": {
     "title": "Fits",
     "why": "Your spare cash for Dec 21–Jan 3 goes from $1,558 to $1,533."
-   }
+   },
+   "todayLine": "Leaves $32 of today's $57 limit."
   },
   {
    "name": "savings-move #5",
@@ -63754,7 +63924,8 @@
    "said": {
     "title": "Fits",
     "why": "Visa bill Feb 15 becomes $2,709, payable in full."
-   }
+   },
+   "todayLine": "Leaves $32 of today's $57 limit."
   },
   {
    "name": "savings-move #6",
@@ -63855,7 +64026,8 @@
    "said": {
     "title": "Fits",
     "why": "Your spare cash for Dec 3–6 goes from $445 to $145."
-   }
+   },
+   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "savings-move #7",
@@ -64008,7 +64180,8 @@
    "said": {
     "title": "Fits",
     "why": "Visa bill Jan 15 becomes $1,905, payable in full."
-   }
+   },
+   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "savings-move #8",
@@ -64109,7 +64282,8 @@
    "said": {
     "title": "Fits",
     "why": "Your spare cash for Dec 7–20 goes from $1,558 to $1,258."
-   }
+   },
+   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "savings-move #9",
@@ -64262,7 +64436,8 @@
    "said": {
     "title": "Fits",
     "why": "Visa bill Jan 15 becomes $1,905, payable in full."
-   }
+   },
+   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "savings-move #10",
@@ -64363,7 +64538,8 @@
    "said": {
     "title": "Fits",
     "why": "Your spare cash for Dec 21–Jan 3 goes from $1,558 to $1,258."
-   }
+   },
+   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "savings-move #11",
@@ -64482,7 +64658,8 @@
    "said": {
     "title": "Fits",
     "why": "Visa bill Feb 15 becomes $2,984, payable in full."
-   }
+   },
+   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "savings-move #12",
@@ -64903,7 +65080,8 @@
    "said": {
     "title": "With a change",
     "why": "Fits if you spend $0 on everyday things through Dec 6, then about $27 a day less until Jan 3. Your spare cash for Dec 3–6 is $445, so the other $755 comes from your next pay periods."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "savings-move #13",
@@ -65056,7 +65234,8 @@
    "said": {
     "title": "Fits",
     "why": "Visa bill Jan 15 becomes $2,805, payable in full."
-   }
+   },
+   "todayLine": "That's $1,143 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "savings-move #14",
@@ -65157,7 +65336,8 @@
    "said": {
     "title": "Fits",
     "why": "Your spare cash for Dec 7–20 goes from $1,558 to $358."
-   }
+   },
+   "todayLine": "That's $1,143 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "savings-move #15",
@@ -65310,7 +65490,8 @@
    "said": {
     "title": "Fits",
     "why": "Visa bill Jan 15 becomes $2,805, payable in full."
-   }
+   },
+   "todayLine": "That's $1,143 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "savings-move #16",
@@ -65411,7 +65592,8 @@
    "said": {
     "title": "Fits",
     "why": "Your spare cash for Dec 21–Jan 3 goes from $1,558 to $358."
-   }
+   },
+   "todayLine": "That's $1,143 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "savings-move #17",
@@ -65530,7 +65712,8 @@
    "said": {
     "title": "Fits",
     "why": "Visa bill Feb 15 becomes $3,884, payable in full."
-   }
+   },
+   "todayLine": "That's $1,143 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "savings-move #18",
@@ -65886,7 +66069,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $3,555 from savings. That's the part past your $445 spare cash for Dec 3–6."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "savings-move #19",
@@ -66039,7 +66223,8 @@
    "said": {
     "title": "Only on your limits",
     "why": "Only if you keep to your daily limits. At your usual pace your balance dips to $302 on Jan 17, $198 under your $500 minimum."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "savings-move #20",
@@ -66395,7 +66580,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $2,442 from savings. That's the part past your $1,558 spare cash for Dec 7–20."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "savings-move #21",
@@ -66548,7 +66734,8 @@
    "said": {
     "title": "Only on your limits",
     "why": "Only if you keep to your daily limits. At your usual pace your balance dips to $302 on Jan 17, $198 under your $500 minimum."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "savings-move #22",
@@ -66856,7 +67043,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $2,442 from savings. That's the part past your $1,558 spare cash for Dec 21–Jan 3."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "savings-move #23",
@@ -67216,7 +67404,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $2,442 from savings. Visa bill would be $2,442 more than you can pay."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "savings-move #24",
@@ -67436,7 +67625,8 @@
    "said": {
     "title": "Not yet",
     "why": "It's more than your spare cash for Dec 3–6 ($445), and your balance would dip to −$12,241 on Dec 6, under your $500 minimum. Savings can't cover it yet."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "savings-move #25",
@@ -67759,7 +67949,8 @@
    "said": {
     "title": "Not yet",
     "why": "Without a change, your balance would dip to −$10,698 on Jan 17, under your $500 minimum. Savings can't cover it yet."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "savings-move #26",
@@ -67979,7 +68170,8 @@
    "said": {
     "title": "Not yet",
     "why": "It's more than your spare cash for Dec 7–20 ($1,558), and your balance would dip to −$11,081 on Dec 20, under your $500 minimum. Savings can't cover it yet."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "savings-move #27",
@@ -68302,7 +68494,8 @@
    "said": {
     "title": "Not yet",
     "why": "Without a change, your balance would dip to −$10,698 on Jan 17, under your $500 minimum. Savings can't cover it yet."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "savings-move #28",
@@ -68522,7 +68715,8 @@
    "said": {
     "title": "Not yet",
     "why": "It's more than your spare cash for Dec 21–Jan 3 ($1,558), and your balance would dip to −$10,752 on Jan 3, under your $500 minimum. Savings can't cover it yet."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "savings-move #29",
@@ -68777,7 +68971,8 @@
    "said": {
     "title": "Not yet",
     "why": "Without a change, your balance would dip to −$8,920 on Feb 28, under your $500 minimum. Savings can't cover it yet."
-   }
+   },
+   "todayLine": null
   },
   {
    "name": "savings-move #30",
@@ -68879,7 +69074,8 @@
    "said": {
     "title": "Fits · planned",
     "why": "$250 already set aside for this."
-   }
+   },
+   "todayLine": "That's $193 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "savings-move #31",
@@ -68981,7 +69177,8 @@
    "said": {
     "title": "Fits",
     "why": "Your spare cash for Dec 7–20 goes from $1,558 to $1,058."
-   }
+   },
+   "todayLine": "That's $843 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "savings-move #32",
@@ -69296,7 +69493,8 @@
    "said": {
     "title": "With savings",
     "why": "Needs $378 from savings. That's the part past your $223 spare cash for Mar 1–2."
-   }
+   },
+   "todayLine": null
   }
  ],
  "rooms": [

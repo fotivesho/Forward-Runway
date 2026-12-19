@@ -20,7 +20,7 @@ import { buildForecast } from "./forecast";
 import { compareScenario, type Adjustment } from "./scenario";
 import { planPurchase, type PurchaseRequest } from "./purchase";
 import { checkAffordability, previewOption, type AffordContext, type AffordRequest } from "./afford";
-import { explain } from "@/lib/view/afford-text";
+import { explain, todayLine } from "@/lib/view/afford-text";
 import { cardRoomFor } from "./card-room";
 import { everydayPaySplit } from "./everyday-cash";
 import { computeAllowance, planDailySpending, type PlannedEvent, type PlanOptions } from "./advisor";
@@ -479,7 +479,7 @@ describe("iOS golden fixtures", () => {
       return reqs.map((req, i) => {
         const check = checkAffordability(ctx, req);
         const previews = [check.action, ...check.alternatives].map((option) => previewOption(ctx, req, option));
-        return { name: `${name} #${i}`, context: name, request: req, expected: check, previews, said: explain(check, req.reservedCents ?? 0) };
+        return { name: `${name} #${i}`, context: name, request: req, expected: check, previews, said: explain(check, req.reservedCents ?? 0), todayLine: todayLine(check, req.amountCents, 5_700) };
       });
     });
     const rooms = Object.entries(inputs).flatMap(([name, { input }]) =>

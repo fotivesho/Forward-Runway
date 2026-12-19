@@ -8,7 +8,7 @@ import { checkAffordability } from "@/lib/engine";
 import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
 import type { buildDashboard } from "@/lib/view/dashboard";
 import { LOOK, dollars, explain } from "./afford-result";
-import { fitsOutright, shownVerdict } from "@/lib/view/afford-text";
+import { fitsOutright, shownVerdict, todayLine } from "@/lib/view/afford-text";
 import { Modal } from "./modal";
 
 const QUICK = [50, 100, 250, 500, 1_000];
@@ -34,6 +34,8 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
     [input, valid, hasAccounts, m, cents, date],
   );
   const said = check ? explain(check) : null;
+  // What it does to today's limit, when it's for today (the number on Today's hero).
+  const onToday = check && date === today && cents ? todayLine(check, cents, m.spendToday.cents) : null;
   // When debit needs a change but a card fits, say so here too (the same fix Plan › What if offers first).
   const cardTry = useMemo(() => {
     if (!input || !check || fitsOutright(check) || !cents) return null;
@@ -110,6 +112,7 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
                   <p className={`text-xs font-bold uppercase tracking-[0.1em] ${LOOK[shownVerdict(check)].word}`}>{LOOK[shownVerdict(check)].icon} {onCard ? `On debit · ${said.title}` : said.title}</p>
                   <p className={`mt-1 leading-snug text-ink ${onCard ? "text-sm" : "text-base font-semibold"}`}>{said.why}</p>
                 </div>
+                {onToday && <p className="px-1 text-[13px] font-semibold text-ink">{onToday}</p>}
                 {cardMiss && cardMiss.low.cents < check.floorCents && (
                   <p className="px-1 text-[13px] text-muted">On credit it doesn&apos;t fit either: your lowest balance would be {dollars(cardMiss.low.cents)} on {formatShort(cardMiss.low.date)}, under your {dollars(check.floorCents)} minimum.</p>
                 )}

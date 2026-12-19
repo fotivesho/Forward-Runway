@@ -9,6 +9,8 @@ import RunwayKit
 struct AffordSheet: View {
     /// Next payday, offered as a quick date.
     var payday: Day?
+    /// Today's limit as on Today's hero, for "Leaves $32 of today's $57 limit." (nil from elsewhere).
+    var leftToday: Cents? = nil
 
     @Environment(\.dismiss) private var dismiss
     @Query(sort: \AccountRecord.sortOrder) private var accounts: [AccountRecord]
@@ -119,6 +121,11 @@ struct AffordSheet: View {
                         }
                         VerdictHero(check: check, title: label.trimmingCharacters(in: .whitespaces))
                             .transition(.move(edge: .bottom).combined(with: .opacity))
+                        if day == today, let left = leftToday, let line = AffordText.todayLine(check, amountCents: amount.cents, leftTodayCents: left) {
+                            Text(line)
+                                .font(.footnote.weight(.semibold))
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                        }
                         if let miss = cardMiss {
                             Text("On credit it doesn't fit either: your lowest balance would be \(AffordText.dollars(miss.low)) on \(miss.lowDate.short), under your \(AffordText.dollars(check.floorCents)) minimum.")
                                 .font(.footnote)

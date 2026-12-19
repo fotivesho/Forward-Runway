@@ -51,6 +51,16 @@ export function shownVerdict(check: AffordCheck): AffordCheck["verdict"] {
   return (check.lowestUsual ?? check.lowest).after.cents < check.floorCents ? "yes_with_plan" : "yes";
 }
 
+/** What a purchase today does to today's limit, in whole dollars: "Leaves $32 of today's $57 limit." or, over it,
+ * "That's $43 over today's $57 limit, so the days ahead get a little less." Only for a clean fit (a change says its own numbers). */
+export function todayLine(check: AffordCheck, amountCents: number, leftTodayCents: number): string | null {
+  const left = Math.round(leftTodayCents / 100);
+  const amt = Math.round(amountCents / 100);
+  if (left <= 0 || amt <= 0 || shownVerdict(check) !== "yes") return null;
+  if (amt <= left) return `Leaves ${dollars((left - amt) * 100)} of today's ${dollars(left * 100)} limit.`;
+  return `That's ${dollars((amt - left) * 100)} over today's ${dollars(left * 100)} limit, so the days ahead get a little less.`;
+}
+
 /** The answer in plain words: a short headline and one sentence of why, with the real numbers. */
 export function explain(check: AffordCheck, reservedCents = 0, fixLabel?: string): { title: string; why: string } {
   const r = check.room;

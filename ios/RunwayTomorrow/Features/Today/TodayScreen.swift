@@ -324,7 +324,7 @@ struct TodayScreen: View {
             .tint(Theme.brand)
             .padding(.top, 6)
             .sheet(isPresented: $showingAfford) {
-                AffordSheet(payday: a.periods.dropFirst().first(where: \.startsWithIncome)?.start)
+                AffordSheet(payday: a.periods.dropFirst().first(where: \.startsWithIncome)?.start, leftToday: spend?.cents ?? plan.todayCap.capCents)
             }
             if let date = a.shortfallDate {
                 // A dip below your minimum is cash flow: moving money in fixes it (it only zeroes the limit when

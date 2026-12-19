@@ -4,8 +4,6 @@ import Foundation
 /// with whole-dollar numbers.
 public enum AffordText {
     /// Estimates read better in whole dollars: "$1,234", "−$12".
-    /// Fits with room to spare: yes, and even at your usual pace the balance stays at or above your minimum
-    /// (afford-text.ts fitsOutright). The bar for suggesting another way to pay (a card) as the easy answer.
     /// The verdict as shown (afford-text.ts shownVerdict): a yes that only holds on your daily limits, dipping
     /// under your minimum at your usual pace, reads as needing a change, not as a clean fit.
     public static func shownVerdict(_ check: AffordCheck) -> AffordVerdict {
@@ -13,8 +11,19 @@ public enum AffordText {
         return (check.lowestUsual ?? check.lowest).after.cents < check.floorCents ? .yesWithPlan : .yes
     }
 
+    /// Fits with room to spare: yes, and even at your usual pace the balance stays at or above your minimum
+    /// (afford-text.ts fitsOutright). The bar for suggesting another way to pay (a card) as the easy answer.
     public static func fitsOutright(_ check: AffordCheck) -> Bool {
         check.verdict == .yes && (check.lowestUsual ?? check.lowest).after.cents >= check.floorCents
+    }
+
+    /// What a purchase today does to today's limit, in whole dollars (afford-text.ts todayLine).
+    public static func todayLine(_ check: AffordCheck, amountCents: Cents, leftTodayCents: Cents) -> String? {
+        let left = Cents(ForecastEngine.jsRound(Double(leftTodayCents) / 100))
+        let amt = Cents(ForecastEngine.jsRound(Double(amountCents) / 100))
+        if left <= 0 || amt <= 0 || shownVerdict(check) != .yes { return nil }
+        if amt <= left { return "Leaves \(dollars((left - amt) * 100)) of today's \(dollars(left * 100)) limit." }
+        return "That's \(dollars((amt - left) * 100)) over today's \(dollars(left * 100)) limit, so the days ahead get a little less."
     }
 
     public static func dollars(_ c: Cents) -> String {
