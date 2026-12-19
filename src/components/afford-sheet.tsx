@@ -8,7 +8,6 @@ import { checkAffordability } from "@/lib/engine";
 import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
 import type { buildDashboard } from "@/lib/view/dashboard";
 import { LOOK, explain } from "./afford-result";
-import { verdictWord } from "@/lib/engine/afford";
 import { Modal } from "./modal";
 
 const QUICK = [50, 100, 250, 500, 1_000];
@@ -81,9 +80,8 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
           <div aria-live="polite" className="min-h-[92px]">
             {check && said ? (
               <div className={`rounded-2xl border !border-transparent p-4 ${LOOK[check.verdict].panel}`}>
-                <p className={`text-xs font-bold uppercase tracking-[0.1em] ${LOOK[check.verdict].word}`}>{LOOK[check.verdict].icon} {verdictWord(check)}</p>
-                <p className="mt-1 text-lg font-bold leading-snug text-ink">{said.title}</p>
-                <p className="mt-1 text-sm text-muted">{said.why}</p>
+                <p className={`text-xs font-bold uppercase tracking-[0.1em] ${LOOK[check.verdict].word}`}>{LOOK[check.verdict].icon} {said.title}</p>
+                <p className="mt-1 text-base font-semibold leading-snug text-ink">{said.why}</p>
               </div>
             ) : (
               <p className="pt-6 text-center text-sm text-faint">

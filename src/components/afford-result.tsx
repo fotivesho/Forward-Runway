@@ -210,22 +210,22 @@ function shortTitle(t: string): string {
     .replace(/^Skip (Weekend |The )?/, "Skip ");
 }
 
-/** A one-line "doable" headline from the main option. */
+/** The change it takes, as one short sentence from the main option. */
 function doableTitle(a: AffordCheck["action"]): string {
   const amt = a.title.match(/\$[\d,]+(?:\.\d\d)?/)?.[0];
   switch (a.kind) {
     case "move":
-      return amt ? `Only with ${amt} from savings` : "Only with savings";
+      return amt ? `Needs ${amt} from savings.` : "Needs money from savings.";
     case "skip_plan":
-      return "Only if you skip a plan";
+      return "Needs you to skip another plan.";
     case "lean":
-      return "Only if you spend less";
+      return "Needs you to spend less until payday.";
     case "wait":
-      return "Only if you wait";
+      return "Needs you to wait a little.";
     case "cheaper":
-      return amt ? `Only at ${amt}` : "Only for less";
+      return amt ? `Fits at ${amt}.` : "Fits for less.";
     default:
-      return "Only with a change";
+      return "Needs a change.";
   }
 }
 
@@ -320,27 +320,27 @@ export function explain(check: AffordCheck, reservedCents = 0): { title: string;
 
   if (check.verdict === "yes") {
     if (reservedCents > 0 && check.headline === "Yes, it's already planned.") {
-      return { title: "Already covered", why: `${dollars(reservedCents)} already set aside for this.` };
+      return { title: "Planned", why: `${dollars(reservedCents)} already set aside for this.` };
     }
     // It fits your limits, but at your usual pace the balance dips under your minimum: say so in the title.
     if (after < floor) {
       const w = explain({ ...check, lowestUsual: undefined, lowest: { ...check.lowest, after: { ...check.lowest.after, cents: Math.max(floor, check.lowest.after.cents) } } }, reservedCents);
-      return { title: "Fits if you keep to your limits", why: w.why };
+      return { title: "Fits", why: `If you keep to your daily limits. ${w.why}` };
     }
     if (card) {
-      return { title: "It fits", why: `${card.name.split(" ")[0]} bill ${formatShort(card.due)} becomes ${dollars(card.withCents)}, payable in full.` };
+      return { title: "Fits", why: `${card.name.split(" ")[0]} bill ${formatShort(card.due)} becomes ${dollars(card.withCents)}, payable in full.` };
     }
     if (r.borrowed > 0) {
-      return { title: "It fits, just", why: `Uses ${dollars(r.borrowed)} of next pay period's money.` };
+      return { title: "Fits", why: `Just: uses ${dollars(r.borrowed)} of next pay period's money.` };
     }
-    return { title: "It fits", why: `${dollars(r.after)} left for ${period} after this.` };
+    return { title: "Fits", why: `${dollars(r.after)} left for ${period} after this.` };
   }
   const gap = below
     ? `Drops you to ${dollars(after)} on ${formatShort(afterDate)}, under your ${dollars(floor)} minimum.`
     : card
       ? `${card.name.split(" ")[0]} bill would be ${dollars(card.withCents - card.capCents)} more than you can pay.`
       : `You have ${dollars(r.before)} for ${period}; this is ${dollars(r.shortfall)} more.`;
-  if (check.verdict === "yes_with_plan") return { title: doableTitle(check.action), why: check.action.kind === "move" && below ? `Without it: ${gap.charAt(0).toLowerCase()}${gap.slice(1)}` : gap };
+  if (check.verdict === "yes_with_plan") return { title: "With a change", why: `${doableTitle(check.action)} ${check.action.kind === "move" && below ? `Without it: ${gap.charAt(0).toLowerCase()}${gap.slice(1)}` : gap}` };
   return { title: "Not yet", why: `${gap} Savings can't cover it yet.` };
 }
 
