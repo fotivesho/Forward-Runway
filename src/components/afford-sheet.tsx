@@ -91,14 +91,18 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
 
           <div aria-live="polite" className="min-h-[92px]">
             {check && said ? (
-              <div className={`rounded-2xl border !border-transparent p-4 ${LOOK[check.verdict].panel}`}>
-                <p className={`text-xs font-bold uppercase tracking-[0.1em] ${LOOK[check.verdict].word}`}>{LOOK[check.verdict].icon} {said.title}</p>
-                <p className="mt-1 text-base font-semibold leading-snug text-ink">{said.why}</p>
+              <div className="space-y-2">
+                {/* When the card is the easy way, it leads; paying cash comes second, with what it takes. */}
                 {onCard && (
-                  <p className="mt-2 border-t border-line/60 pt-2 text-sm font-semibold text-brand">
-                    ✓ Or put it on your {onCard.name} and it fits{onCard.due ? `: it's paid with the ${formatShort(onCard.due)} bill` : ""}.
-                  </p>
+                  <div className={`rounded-2xl border !border-transparent p-4 ${LOOK.yes.panel}`}>
+                    <p className={`text-xs font-bold uppercase tracking-[0.1em] ${LOOK.yes.word}`}>{LOOK.yes.icon} Fits on your card</p>
+                    <p className="mt-1 text-base font-semibold leading-snug text-ink">Put it on your {onCard.name}{onCard.due ? <> and it&apos;s paid in full with the {formatShort(onCard.due)} bill</> : null}.</p>
+                  </div>
                 )}
+                <div className={`rounded-2xl border !border-transparent ${onCard ? "p-3.5" : "p-4"} ${LOOK[check.verdict].panel}`}>
+                  <p className={`text-xs font-bold uppercase tracking-[0.1em] ${LOOK[check.verdict].word}`}>{LOOK[check.verdict].icon} {onCard ? `With cash · ${said.title}` : said.title}</p>
+                  <p className={`mt-1 leading-snug text-ink ${onCard ? "text-sm" : "text-base font-semibold"}`}>{said.why}</p>
+                </div>
               </div>
             ) : (
               <p className="pt-6 text-center text-sm text-faint">

@@ -3763,7 +3763,7 @@
    ],
    "settings": {
     "cashFloorCents": 50000,
-    "defaultHorizonDays": 30,
+    "defaultHorizonDays": 90,
     "staleAfterDays": 3,
     "autoPayStatements": true,
     "unseenPlansBufferPct": 15
@@ -7734,7 +7734,7 @@
    ],
    "settings": {
     "cashFloorCents": 50000,
-    "defaultHorizonDays": 30,
+    "defaultHorizonDays": 90,
     "staleAfterDays": 3,
     "autoPayStatements": true,
     "unseenPlansBufferPct": 15
@@ -11708,7 +11708,7 @@
    ],
    "settings": {
     "cashFloorCents": 50000,
-    "defaultHorizonDays": 30,
+    "defaultHorizonDays": 90,
     "staleAfterDays": 3,
     "autoPayStatements": true,
     "unseenPlansBufferPct": 15
@@ -15643,7 +15643,7 @@
    ],
    "settings": {
     "cashFloorCents": 50000,
-    "defaultHorizonDays": 30,
+    "defaultHorizonDays": 90,
     "staleAfterDays": 3,
     "autoPayStatements": true,
     "unseenPlansBufferPct": 15
@@ -19623,7 +19623,7 @@
    ],
    "settings": {
     "cashFloorCents": 50000,
-    "defaultHorizonDays": 30,
+    "defaultHorizonDays": 90,
     "staleAfterDays": 3,
     "autoPayStatements": true,
     "unseenPlansBufferPct": 15
@@ -23579,7 +23579,7 @@
    ],
    "settings": {
     "cashFloorCents": 50000,
-    "defaultHorizonDays": 30,
+    "defaultHorizonDays": 90,
     "staleAfterDays": 3,
     "autoPayStatements": true,
     "unseenPlansBufferPct": 15
@@ -27536,7 +27536,7 @@
    ],
    "settings": {
     "cashFloorCents": 50000,
-    "defaultHorizonDays": 30,
+    "defaultHorizonDays": 90,
     "staleAfterDays": 3,
     "autoPayStatements": true,
     "unseenPlansBufferPct": 15
@@ -31568,7 +31568,7 @@
    ],
    "settings": {
     "cashFloorCents": 50000,
-    "defaultHorizonDays": 30,
+    "defaultHorizonDays": 90,
     "staleAfterDays": 3,
     "autoPayStatements": true,
     "unseenPlansBufferPct": 15
@@ -35659,7 +35659,7 @@
    ],
    "settings": {
     "cashFloorCents": 50000,
-    "defaultHorizonDays": 30,
+    "defaultHorizonDays": 90,
     "staleAfterDays": 3,
     "autoPayStatements": true,
     "unseenPlansBufferPct": 15
@@ -39748,7 +39748,7 @@
    ],
    "settings": {
     "cashFloorCents": 50000,
-    "defaultHorizonDays": 30,
+    "defaultHorizonDays": 90,
     "staleAfterDays": 3,
     "autoPayStatements": true,
     "unseenPlansBufferPct": 15
@@ -43805,7 +43805,7 @@
    ],
    "settings": {
     "cashFloorCents": 50000,
-    "defaultHorizonDays": 30,
+    "defaultHorizonDays": 90,
     "staleAfterDays": 3,
     "autoPayStatements": true,
     "unseenPlansBufferPct": 15
@@ -47825,7 +47825,7 @@
    ],
    "settings": {
     "cashFloorCents": 50000,
-    "defaultHorizonDays": 30,
+    "defaultHorizonDays": 90,
     "staleAfterDays": 3,
     "autoPayStatements": true,
     "unseenPlansBufferPct": 15
@@ -51894,7 +51894,7 @@
    ],
    "settings": {
     "cashFloorCents": 50000,
-    "defaultHorizonDays": 30,
+    "defaultHorizonDays": 90,
     "staleAfterDays": 3,
     "autoPayStatements": true,
     "unseenPlansBufferPct": 15
@@ -55954,7 +55954,7 @@
    ],
    "settings": {
     "cashFloorCents": 50000,
-    "defaultHorizonDays": 30,
+    "defaultHorizonDays": 90,
     "staleAfterDays": 3,
     "autoPayStatements": true,
     "unseenPlansBufferPct": 15
@@ -59968,7 +59968,7 @@
    ],
    "settings": {
     "cashFloorCents": 50000,
-    "defaultHorizonDays": 30,
+    "defaultHorizonDays": 90,
     "staleAfterDays": 3,
     "autoPayStatements": true,
     "unseenPlansBufferPct": 15

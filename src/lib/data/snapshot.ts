@@ -114,7 +114,7 @@ export interface Snapshot {
 
 export const DEFAULT_SETTINGS: ForecastSettings = {
   cashFloorCents: 50_000,
-  defaultHorizonDays: 30,
+  defaultHorizonDays: 90,
   staleAfterDays: 3,
   autoPayStatements: true,
   unseenPlansBufferPct: 15,

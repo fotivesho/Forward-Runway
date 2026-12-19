@@ -37,12 +37,14 @@ export function netWorth(s: Snapshot, today: ISODate, forecast: Forecast): NetWo
   const cardsOwed = sum((a) => a.kind === "credit_card");
   const loans = sum((a) => a.kind === "loan");
   let lowAhead: NetWorth["lowAhead"] = null;
-  const days = forecast.days.slice(0, 61);
+  // Over the same range Plan opens on (your setting), so its "Lowest" and this one agree.
+  const span = s.settings.defaultHorizonDays + 1;
+  const days = forecast.days.slice(0, Math.max(61, span));
   if (days.length >= 2 && active.some((a) => a.isSpendable)) {
     const model = spendModel(s, today);
     const p = model ? predict(model, today, days[days.length - 1]!.date) : null;
     const spent = p ? everydayCash(toEngineInput(s, today), forecast, (d) => p.byDay[d] ?? 0) : null;
-    const line = (spent ? days.map((d, i) => d.closingCents - spent.cumulative[i]!) : days.map((d) => d.closingCents)).slice(0, 31);
+    const line = (spent ? days.map((d, i) => d.closingCents - spent.cumulative[i]!) : days.map((d) => d.closingCents)).slice(0, span);
     const k = line.reduce((b, v, idx) => (v < line[b]! ? idx : b), 0);
     lowAhead = { cents: line[k]!, date: days[k]!.date };
   }

@@ -29,11 +29,13 @@ public struct NetWorth: Codable, Sendable, Hashable {
         let cardsOwed = sum { $0.kind == .creditCard }
         let loans = sum { $0.kind == .loan }
         var lowAhead: Low?
-        let days = Array(forecast.days.prefix(61))
+        // Over the same range Plan opens on (your setting), so its "Lowest" and this one agree.
+        let span = input.settings.defaultHorizonDays + 1
+        let days = Array(forecast.days.prefix(max(61, span)))
         if days.count >= 2 && active.contains(where: \.isSpendable) {
             let p = Patterns.spendModel(input, today: input.today).map { Patterns.predict($0, start: input.today, end: days[days.count - 1].date) }
             let spent = p.map { p in EverydayCash.compute(input, forecast) { p.byDay[$0] ?? 0 } }
-            let line = Array((spent.map { s in days.enumerated().map { $1.closingCents - s.cumulative[$0] } } ?? days.map(\.closingCents)).prefix(31))
+            let line = Array((spent.map { s in days.enumerated().map { $1.closingCents - s.cumulative[$0] } } ?? days.map(\.closingCents)).prefix(span))
             var k = 0
             for i in line.indices where line[i] < line[k] { k = i }
             lowAhead = Low(cents: line[k], date: days[k].date)

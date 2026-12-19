@@ -244,12 +244,12 @@ export function AccountsView({
           </ul>
           </div>
           {worth.lowAhead && (() => {
-            // The same "lowest ahead" Plan leads with: the next 30 days, with your usual everyday spending.
+            // The same "lowest ahead" Plan leads with: over Plan's range, with your usual everyday spending.
             const { cents: low, date: lowDate } = worth.lowAhead;
             const under = low < snapshot.settings.cashFloorCents;
             return (
               <Link href={`${demo ? "/demo" : "/app"}/plan`} className="flex items-center justify-between gap-3 border-t border-line px-4 py-3 text-sm transition hover:bg-surface-2/50 sm:px-5">
-                <span className="text-muted">Lowest in 30 days <Money cents={low} whole className={`font-semibold ${under ? "text-warn" : "text-ink"}`} /> <span className="text-faint">· {formatShort(lowDate)}</span></span>
+                <span className="text-muted">Lowest in {snapshot.settings.defaultHorizonDays} days <Money cents={low} whole className={`font-semibold ${under ? "text-warn" : "text-ink"}`} /> <span className="text-faint">· {formatShort(lowDate)}</span></span>
                 <span className="text-xs font-semibold text-brand">Plan ›</span>
               </Link>
             );

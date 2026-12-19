@@ -46,7 +46,7 @@ export const mapSettings = (r: Row | null, fallback: ForecastSettings): Forecast
   r
     ? {
         cashFloorCents: nn(r.cash_floor_cents),
-        defaultHorizonDays: ([30, 60, 90].includes(nn(r.default_horizon_days)) ? nn(r.default_horizon_days) : 30) as 30 | 60 | 90,
+        defaultHorizonDays: ([30, 60, 90].includes(nn(r.default_horizon_days)) ? nn(r.default_horizon_days) : 90) as 30 | 60 | 90,
         staleAfterDays: nn(r.stale_after_days) || 3,
         autoPayStatements: r.auto_pay_statements !== false,
         unseenPlansBufferPct: nn(r.unseen_plans_buffer_pct),

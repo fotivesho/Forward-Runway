@@ -329,7 +329,7 @@ public struct ForecastSettings: Codable, Sendable, Hashable {
     public var autoPayStatements: Bool
     public var unseenPlansBufferPct: Int
 
-    public init(cashFloorCents: Cents = 50_000, defaultHorizonDays: Int = 30, staleAfterDays: Int = 3, autoPayStatements: Bool = true, unseenPlansBufferPct: Int = 15) {
+    public init(cashFloorCents: Cents = 50_000, defaultHorizonDays: Int = 90, staleAfterDays: Int = 3, autoPayStatements: Bool = true, unseenPlansBufferPct: Int = 15) {
         self.cashFloorCents = cashFloorCents
         self.defaultHorizonDays = defaultHorizonDays
         self.staleAfterDays = staleAfterDays

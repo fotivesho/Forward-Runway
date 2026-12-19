@@ -279,7 +279,7 @@ public enum SyncTables {
     public static func settings(_ r: SyncRow?) -> ForecastSettings? {
         guard let r else { return nil }
         let horizon = n(r, "default_horizon_days") ?? 30
-        return ForecastSettings(cashFloorCents: n(r, "cash_floor_cents") ?? 50_000, defaultHorizonDays: [30, 60, 90].contains(horizon) ? horizon : 30,
+        return ForecastSettings(cashFloorCents: n(r, "cash_floor_cents") ?? 50_000, defaultHorizonDays: [30, 60, 90].contains(horizon) ? horizon : 90,
                                 staleAfterDays: n(r, "stale_after_days") ?? 3, autoPayStatements: b(r, "auto_pay_statements", true),
                                 unseenPlansBufferPct: n(r, "unseen_plans_buffer_pct") ?? 15)
     }
