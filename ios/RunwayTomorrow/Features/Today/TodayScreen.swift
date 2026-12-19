@@ -279,7 +279,7 @@ struct TodayScreen: View {
             }
             if let note = smart?.today {
                 Divider().overlay(HeroInk.line).padding(.vertical, 4)
-                SmartHelpNote(text: note, onHero: true)
+                SmartHelpNote(text: note, onHero: true, title: "Your game plan")
             }
             Button { showingAfford = true } label: {
                 Label("Can I afford it?", systemImage: "cart.badge.questionmark")

@@ -59,6 +59,7 @@ export function todayFacts(m: DashboardModel): string {
     lines.push(`This month's everyday budget: ${usd(spent)} spent of ${usd(st.budgetTotalCents)}, ${word}; ${st.daysLeft} days left in the month.`);
     if (st.aheadCents > 2_500) lines.push(`Spent ${usd(st.aheadCents)} more than an even pace would by today.`);
     if (st.leftCents < 0) lines.push(`With plans still to come, the month ends ${usd(-st.leftCents)} over budget.`);
+    else if (st.daysLeft > 0) lines.push(`To stay on budget: about ${usd(st.perDayCents)} a day on everyday things for the rest of the month (${usd(st.leftCents)} left after plans).`);
     const over = cats.filter((c) => c.spentCents > c.budgetCents + 50).sort((a, b) => (b.spentCents - b.budgetCents) - (a.spentCents - a.budgetCents)).slice(0, 3);
     if (over.length) lines.push("Categories over budget:", ...over.map((c) => `- ${c.category}: ${usd(c.spentCents)} spent of ${usd(c.budgetCents)} (${usd(c.spentCents - c.budgetCents)} over)`));
   }
@@ -67,9 +68,9 @@ export function todayFacts(m: DashboardModel): string {
     return c ? ` (${c.category}: ${usd(Math.max(0, c.budgetCents - c.spentCents))} left before plans)` : "";
   };
   const coming = m.upcoming.filter((i) => i.date <= week && i.cashEffectCents !== 0).slice(0, 8);
-  if (coming.length) lines.push("Coming up this week:", ...coming.map((i) => `- ${when(i.date, today)}: ${i.label} ${i.cashEffectCents > 0 ? "+" : "−"}${usd(i.cashEffectCents)}`));
+  if (coming.length) lines.push("Money in and out this week, in order:", ...coming.map((i) => `- ${when(i.date, today)}: ${i.label} ${i.cashEffectCents > 0 ? "+" : "−"}${usd(i.cashEffectCents)}`));
   const plans = m.events.filter((v) => !v.duplicate && v.event.date <= week && v.event.decision !== "skip").slice(0, 6);
-  if (plans.length) lines.push("Plans this week:", ...plans.map((v) => `- ${when(v.event.date, today)}: ${v.event.title.trim()}, about ${usd(v.advice?.capCents ?? v.estimate.cents)}${roomOf(planCategory(v))}`));
+  if (plans.length) lines.push("Plans this week, in order:", ...plans.map((v) => `- ${when(v.event.date, today)}: ${v.event.title.trim()}, about ${usd(v.advice?.capCents ?? v.estimate.cents)}${roomOf(planCategory(v))}`));
   else lines.push("No plans on the calendar this week.");
   return lines.filter(Boolean).join("\n");
 }

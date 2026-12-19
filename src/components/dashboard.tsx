@@ -130,7 +130,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
             {guardNote && !note && (m.lean || allowance.shortfallDate) && <PlainWords text={guardNote} className="mt-3" />}
             {note && (
               <div className="mt-4 border-t border-line/70 pt-4">
-                <span className="mb-1 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-brand"><Sparkles size={12} aria-hidden /> Smart help</span>
+                <span className="mb-1 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-brand"><Sparkles size={12} aria-hidden /> Your game plan</span>
                 <p className="text-[15px] leading-snug text-ink">{note}</p>
               </div>
             )}

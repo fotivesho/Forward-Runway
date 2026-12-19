@@ -247,10 +247,12 @@ struct VoiceSheet: View {
 struct SmartHelpNote: View {
     let text: String
     var onHero = false
+    /// What the note is (Today's is your game plan).
+    var title = "Smart help"
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Label("Smart help", systemImage: "sparkles")
+            Label(title, systemImage: "sparkles")
                 .font(.caption2.weight(.semibold))
                 .textCase(.uppercase)
                 .tracking(0.5)
