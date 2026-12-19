@@ -25,6 +25,28 @@
      "label": "Usual everyday spending",
      "cents": -5100
     }
+   ],
+   "soon": [
+    {
+     "date": "2026-12-18",
+     "key": "bills",
+     "cents": -14000
+    },
+    {
+     "date": "2026-12-18",
+     "key": "other",
+     "cents": -1200
+    },
+    {
+     "date": "2026-12-22",
+     "key": "pay",
+     "cents": 250000
+    },
+    {
+     "date": "2026-12-31",
+     "key": "savings",
+     "cents": -30000
+    }
    ]
   },
   "now": {
@@ -45,6 +67,28 @@
      "key": "everyday",
      "label": "Usual everyday spending",
      "cents": -5000
+    }
+   ],
+   "soon": [
+    {
+     "date": "2026-12-19",
+     "key": "other",
+     "cents": -1200
+    },
+    {
+     "date": "2026-12-23",
+     "key": "pay",
+     "cents": 250000
+    },
+    {
+     "date": "2026-12-31",
+     "key": "savings",
+     "cents": -30000
+    },
+    {
+     "date": "2027-01-01",
+     "key": "bills",
+     "cents": -165000
     }
    ]
   },
@@ -67,7 +111,7 @@
   ],
   "moved": {
    "cents": 14100,
-   "text": "Your lowest point is $141 higher than yesterday (now Dec 22): bills +$140, your spending +$10."
+   "text": "Your lowest point is $141 higher than yesterday (now Dec 22): you spent $162 less than usual."
   }
  },
  {
@@ -91,6 +135,28 @@
      "label": "Usual everyday spending",
      "cents": -4400
     }
+   ],
+   "soon": [
+    {
+     "date": "2026-12-22",
+     "key": "other",
+     "cents": -1200
+    },
+    {
+     "date": "2026-12-26",
+     "key": "pay",
+     "cents": 250000
+    },
+    {
+     "date": "2026-12-31",
+     "key": "savings",
+     "cents": -30000
+    },
+    {
+     "date": "2027-01-01",
+     "key": "bills",
+     "cents": -165000
+    }
    ]
   },
   "now": {
@@ -111,6 +177,28 @@
      "key": "everyday",
      "label": "Usual everyday spending",
      "cents": -5100
+    }
+   ],
+   "soon": [
+    {
+     "date": "2026-12-23",
+     "key": "other",
+     "cents": -1200
+    },
+    {
+     "date": "2026-12-27",
+     "key": "pay",
+     "cents": 250000
+    },
+    {
+     "date": "2026-12-31",
+     "key": "savings",
+     "cents": -30000
+    },
+    {
+     "date": "2027-01-01",
+     "key": "bills",
+     "cents": -165000
     }
    ]
   },
@@ -164,6 +252,28 @@
      "label": "Usual everyday spending",
      "cents": -5100
     }
+   ],
+   "soon": [
+    {
+     "date": "2027-02-26",
+     "key": "other",
+     "cents": -1200
+    },
+    {
+     "date": "2027-02-28",
+     "key": "savings",
+     "cents": -30000
+    },
+    {
+     "date": "2027-03-01",
+     "key": "bills",
+     "cents": -165000
+    },
+    {
+     "date": "2027-03-02",
+     "key": "pay",
+     "cents": 250000
+    }
    ]
   },
   "now": {
@@ -194,6 +304,33 @@
      "key": "everyday",
      "label": "Usual everyday spending",
      "cents": -5000
+    }
+   ],
+   "soon": [
+    {
+     "date": "2027-02-27",
+     "key": "other",
+     "cents": -1200
+    },
+    {
+     "date": "2027-02-28",
+     "key": "savings",
+     "cents": -30000
+    },
+    {
+     "date": "2027-03-01",
+     "key": "bills",
+     "cents": -165000
+    },
+    {
+     "date": "2027-03-03",
+     "key": "pay",
+     "cents": 250000
+    },
+    {
+     "date": "2027-03-12",
+     "key": "bills",
+     "cents": -32000
     }
    ]
   },
@@ -247,6 +384,33 @@
      "label": "Usual everyday spending",
      "cents": -5100
     }
+   ],
+   "soon": [
+    {
+     "date": "2026-12-03",
+     "key": "other",
+     "cents": -1200
+    },
+    {
+     "date": "2026-12-07",
+     "key": "pay",
+     "cents": 250000
+    },
+    {
+     "date": "2026-12-12",
+     "key": "bills",
+     "cents": -32000
+    },
+    {
+     "date": "2026-12-15",
+     "key": "cards",
+     "cents": -86000
+    },
+    {
+     "date": "2026-12-15",
+     "key": "savings",
+     "cents": -30000
+    }
    ]
   },
   "now": {
@@ -273,12 +437,44 @@
      "label": "Usual everyday spending",
      "cents": -5100
     }
+   ],
+   "soon": [
+    {
+     "date": "2026-12-10",
+     "key": "other",
+     "cents": -1200
+    },
+    {
+     "date": "2026-12-12",
+     "key": "bills",
+     "cents": -32000
+    },
+    {
+     "date": "2026-12-14",
+     "key": "pay",
+     "cents": 250000
+    },
+    {
+     "date": "2026-12-15",
+     "key": "cards",
+     "cents": -86000
+    },
+    {
+     "date": "2026-12-15",
+     "key": "savings",
+     "cents": -30000
+    },
+    {
+     "date": "2026-12-18",
+     "key": "bills",
+     "cents": -14000
+    }
    ]
   },
   "nowAtPrev": [],
   "moved": {
    "cents": -32000,
-   "text": "Your lowest point is $320 lower than your last visit (now Dec 13): your spending −$2,789."
+   "text": "Your lowest point is $320 lower than your last visit (now Dec 13): you spent $5,277 more than usual."
   }
  },
  {
@@ -301,6 +497,33 @@
      "key": "everyday",
      "label": "Usual everyday spending",
      "cents": -5100
+    }
+   ],
+   "soon": [
+    {
+     "date": "2026-12-03",
+     "key": "other",
+     "cents": -1200
+    },
+    {
+     "date": "2026-12-07",
+     "key": "pay",
+     "cents": 250000
+    },
+    {
+     "date": "2026-12-12",
+     "key": "bills",
+     "cents": -32000
+    },
+    {
+     "date": "2026-12-15",
+     "key": "cards",
+     "cents": -86000
+    },
+    {
+     "date": "2026-12-15",
+     "key": "savings",
+     "cents": -30000
     }
    ]
   },
@@ -343,6 +566,38 @@
      "label": "Usual everyday spending",
      "cents": -22300
     }
+   ],
+   "soon": [
+    {
+     "date": "2026-12-03",
+     "key": "other",
+     "cents": -1200
+    },
+    {
+     "date": "2026-12-07",
+     "key": "pay",
+     "cents": 250000
+    },
+    {
+     "date": "2026-12-10",
+     "key": "other",
+     "cents": -450000
+    },
+    {
+     "date": "2026-12-12",
+     "key": "bills",
+     "cents": -32000
+    },
+    {
+     "date": "2026-12-15",
+     "key": "cards",
+     "cents": -86000
+    },
+    {
+     "date": "2026-12-15",
+     "key": "savings",
+     "cents": -30000
+    }
    ]
   },
   "nowAtPrev": [
@@ -364,7 +619,7 @@
   ],
   "moved": {
    "cents": -379200,
-   "text": "Your lowest point is $3,792 lower than yesterday (now Dec 20)."
+   "text": "Your lowest point is $3,792 lower than yesterday (now Dec 20): other money −$12."
   }
  },
  {
@@ -388,6 +643,28 @@
      "label": "Usual everyday spending",
      "cents": -5000
     }
+   ],
+   "soon": [
+    {
+     "date": "2026-12-19",
+     "key": "other",
+     "cents": -1200
+    },
+    {
+     "date": "2026-12-23",
+     "key": "pay",
+     "cents": 250000
+    },
+    {
+     "date": "2026-12-31",
+     "key": "savings",
+     "cents": -30000
+    },
+    {
+     "date": "2027-01-01",
+     "key": "bills",
+     "cents": -165000
+    }
    ]
   },
   "now": {
@@ -408,6 +685,28 @@
      "key": "everyday",
      "label": "Usual everyday spending",
      "cents": -5000
+    }
+   ],
+   "soon": [
+    {
+     "date": "2026-12-19",
+     "key": "other",
+     "cents": -1200
+    },
+    {
+     "date": "2026-12-23",
+     "key": "pay",
+     "cents": 250000
+    },
+    {
+     "date": "2026-12-31",
+     "key": "savings",
+     "cents": -30000
+    },
+    {
+     "date": "2027-01-01",
+     "key": "bills",
+     "cents": -165000
     }
    ]
   },

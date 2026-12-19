@@ -51,13 +51,7 @@ export function lowWhy(input: EngineInput, f: Forecast, byDay: Record<ISODate, C
   const sums = { pay: 0, bills: 0, cards: 0, savings: 0, other: 0 };
   for (const d of f.days.slice(0, li + 1)) {
     for (const it of d.items) {
-      const c = it.cashEffectCents;
-      if (!c) continue;
-      if (it.kind === "income" && it.source === "rule") sums.pay += c;
-      else if (it.kind === "card_payment" || it.source === "card_statement" || it.source === "card_projected") sums.cards += c;
-      else if (it.kind === "savings_transfer" || it.kind === "goal_reserve") sums.savings += c;
-      else if (it.source === "rule" && (it.kind === "bill" || it.kind === "subscription" || it.kind === "loan_payment" || it.kind === "expense")) sums.bills += c;
-      else sums.other += c;
+      if (it.cashEffectCents) sums[rowKey(it)] += it.cashEffectCents;
     }
   }
   const cash = everydayCash(input, f, (d) => byDay[d] ?? 0);
@@ -77,12 +71,39 @@ export function lowWhy(input: EngineInput, f: Forecast, byDay: Record<ISODate, C
   return rows.filter((r) => r.key === "start" || r.cents !== 0);
 }
 
+type ItemRowKey = "pay" | "bills" | "cards" | "savings" | "other";
+/** Which row of the breakdown a forecast item counts in. */
+function rowKey(it: Forecast["days"][number]["items"][number]): ItemRowKey {
+  if (it.kind === "income" && it.source === "rule") return "pay";
+  if (it.kind === "card_payment" || it.source === "card_statement" || it.source === "card_projected") return "cards";
+  if (it.kind === "savings_transfer" || it.kind === "goal_reserve") return "savings";
+  if (it.source === "rule" && (it.kind === "bill" || it.kind === "subscription" || it.kind === "loan_payment" || it.kind === "expense")) return "bills";
+  return "other";
+}
+
+/** The scheduled money in and out over the next two weeks, by day and row (whole dollars), so the next visit can
+ * tell a bill or paycheck that cleared from what you spent. */
+export function lowSoon(f: Forecast, days = 14): Array<{ date: ISODate; key: ItemRowKey; cents: Cents }> {
+  const out: Array<{ date: ISODate; key: ItemRowKey; cents: Cents }> = [];
+  for (const d of f.days.slice(0, days)) {
+    const m = new Map<ItemRowKey, number>();
+    for (const it of d.items) if (it.cashEffectCents) m.set(rowKey(it), (m.get(rowKey(it)) ?? 0) + it.cashEffectCents);
+    for (const k of (["pay", "bills", "cards", "savings", "other"] as const)) {
+      const c = whole(m.get(k) ?? 0);
+      if (c) out.push({ date: d.date, key: k, cents: c });
+    }
+  }
+  return out;
+}
+
 /** A lowest day and its breakdown, as seen on one day (kept so the next visit can say what moved). */
 export interface LowSeen {
   /** The day it was seen. */
   day: ISODate;
   date: ISODate;
   rows: LowWhyRow[];
+  /** The next two weeks' scheduled money in and out (lowSoon). */
+  soon?: Array<{ date: ISODate; key: string; cents: Cents }>;
 }
 
 const MOVED_LABEL: Record<string, string> = {
@@ -92,7 +113,6 @@ const MOVED_LABEL: Record<string, string> = {
   savings: "savings",
   other: "other money",
   plans: "plans",
-  spending: "your spending",
 };
 
 const usd = (c: number) => "$" + Math.abs(Math.round(c / 100)).toLocaleString("en-US");
@@ -117,6 +137,13 @@ export function lowMoved(prev: LowSeen, now: LowSeen, nowAtPrev?: LowWhyRow[]): 
     return m;
   };
   const a = group(prev.rows);
+  // A bill or paycheck that cleared since then is in today's cash now, not still ahead: count it that way on both
+  // sides, so "your spending" is only what you spent against usual.
+  for (const x of prev.soon ?? []) {
+    if (x.date < prev.day || x.date >= now.day) continue;
+    a.set(x.key, (a.get(x.key) ?? 0) - x.cents);
+    a.set("spending", (a.get("spending") ?? 0) + x.cents);
+  }
   const b = group(prev.date === now.date ? now.rows : (nowAtPrev ?? now.rows));
   const keys = [...new Set([...a.keys(), ...b.keys()])].sort();
   const parts = keys
@@ -124,7 +151,7 @@ export function lowMoved(prev: LowSeen, now: LowSeen, nowAtPrev?: LowWhyRow[]): 
     .filter((x) => Math.abs(x.d) >= 500 && Math.sign(x.d) === Math.sign(diff))
     .sort((x, y) => Math.abs(y.d) - Math.abs(x.d) || (x.k < y.k ? -1 : 1))
     .slice(0, 2)
-    .map((x) => `${MOVED_LABEL[x.k] ?? x.k} ${x.d > 0 ? "+" : "−"}${usd(x.d)}`);
+    .map((x) => (x.k === "spending" ? `you spent ${usd(x.d)} ${x.d > 0 ? "less" : "more"} than usual` : `${MOVED_LABEL[x.k] ?? x.k} ${x.d > 0 ? "+" : "−"}${usd(x.d)}`));
   const when = prev.date === now.date ? "" : ` (now ${formatShort(now.date)})`;
   const since = diffDays(prev.day, now.day) === 1 ? "yesterday" : "your last visit";
   return { cents: diff, text: `Your lowest point is ${usd(diff)} ${diff > 0 ? "higher" : "lower"} than ${since}${when}${parts.length ? `: ${parts.join(", ")}` : ""}.` };

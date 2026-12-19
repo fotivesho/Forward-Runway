@@ -271,11 +271,13 @@ public enum LowWhy {
             for it in d.items {
                 let c = it.cashEffectCents
                 if c == 0 { continue }
-                if it.kind == .income && it.source == .rule { pay += c }
-                else if it.kind == .cardPayment || it.source == .cardStatement || it.source == .cardProjected { cards += c }
-                else if it.kind == .savingsTransfer || it.kind == .goalReserve { savings += c }
-                else if it.source == .rule && [.bill, .subscription, .loanPayment, .expense].contains(it.kind) { bills += c }
-                else { other += c }
+                switch rowKey(it) {
+                case "pay": pay += c
+                case "cards": cards += c
+                case "savings": savings += c
+                case "bills": bills += c
+                default: other += c
+                }
             }
         }
         let cash = EverydayCash.compute(input, f) { byDay[$0] ?? 0 }
@@ -296,12 +298,45 @@ public enum LowWhy {
     }
 }
 
+extension LowWhy {
+    /// Which row of the breakdown a forecast item counts in (real-line.ts rowKey).
+    static func rowKey(_ it: ForecastItem) -> String {
+        if it.kind == .income && it.source == .rule { return "pay" }
+        if it.kind == .cardPayment || it.source == .cardStatement || it.source == .cardProjected { return "cards" }
+        if it.kind == .savingsTransfer || it.kind == .goalReserve { return "savings" }
+        if it.source == .rule && [.bill, .subscription, .loanPayment, .expense].contains(it.kind) { return "bills" }
+        return "other"
+    }
+
+    /// real-line.ts lowSoon: the scheduled money in and out over the next two weeks, by day and row (whole dollars),
+    /// so the next visit can tell a bill or paycheck that cleared from what you spent.
+    public static func soon(_ f: Forecast, days: Int = 14) -> [LowSeen.Soon] {
+        var out: [LowSeen.Soon] = []
+        for d in f.days.prefix(days) {
+            var m: [String: Cents] = [:]
+            for it in d.items where it.cashEffectCents != 0 { m[rowKey(it), default: 0] += it.cashEffectCents }
+            for k in ["pay", "bills", "cards", "savings", "other"] {
+                let c = whole(m[k] ?? 0)
+                if c != 0 { out.append(.init(date: d.date, key: k, cents: c)) }
+            }
+        }
+        return out
+    }
+}
+
 /// A lowest day and its breakdown, as seen on one day (real-line.ts LowSeen), kept so the next visit can say what moved.
 public struct LowSeen: Codable, Sendable, Hashable {
+    public struct Soon: Codable, Sendable, Hashable {
+        public var date: Day
+        public var key: String
+        public var cents: Cents
+    }
     public var day: Day
     public var date: Day
     public var rows: [LowWhy.Row]
-    public init(day: Day, date: Day, rows: [LowWhy.Row]) { self.day = day; self.date = date; self.rows = rows }
+    /// The next two weeks' scheduled money in and out (LowWhy.soon).
+    public var soon: [Soon]?
+    public init(day: Day, date: Day, rows: [LowWhy.Row], soon: [Soon]? = nil) { self.day = day; self.date = date; self.rows = rows; self.soon = soon }
 }
 
 public struct LowMove: Codable, Sendable, Hashable {
@@ -310,7 +345,7 @@ public struct LowMove: Codable, Sendable, Hashable {
 }
 
 extension LowWhy {
-    private static let movedLabel = ["pay": "paychecks", "bills": "bills", "cards": "card bills", "savings": "savings", "other": "other money", "plans": "plans", "spending": "your spending"]
+    private static let movedLabel = ["pay": "paychecks", "bills": "bills", "cards": "card bills", "savings": "savings", "other": "other money", "plans": "plans"]
 
     /// real-line.ts lowMoved: how much your lowest point moved since you last looked, and the two biggest reasons.
     /// Today's cash and usual spending count as one ("your spending"). When the lowest day moved, the reasons come
@@ -323,7 +358,13 @@ extension LowWhy {
             for r in rows { m[r.key == "start" || r.key == "everyday" ? "spending" : r.key, default: 0] += r.cents }
             return m
         }
-        let a = group(prev.rows)
+        var a = group(prev.rows)
+        // A bill or paycheck that cleared since then is in today's cash now, not still ahead: count it that way on both
+        // sides, so "your spending" is only what you spent against usual.
+        for x in prev.soon ?? [] where x.date >= prev.day && x.date < now.day {
+            a[x.key, default: 0] -= x.cents
+            a["spending", default: 0] += x.cents
+        }
         let b = group(prev.date == now.date ? now.rows : (nowAtPrev ?? now.rows))
         let keys = Set(a.keys).union(b.keys).sorted()
         var moves: [(k: String, d: Cents)] = []
@@ -334,8 +375,11 @@ extension LowWhy {
         moves.sort { x, y in abs(x.d) != abs(y.d) ? abs(x.d) > abs(y.d) : x.k < y.k }
         var parts: [String] = []
         for m in moves.prefix(2) {
-            let label = movedLabel[m.k] ?? m.k
-            parts.append(label + " " + (m.d > 0 ? "+" : "−") + AffordText.dollars(abs(m.d)))
+            if m.k == "spending" {
+                parts.append("you spent \(AffordText.dollars(abs(m.d))) \(m.d > 0 ? "less" : "more") than usual")
+            } else {
+                parts.append((movedLabel[m.k] ?? m.k) + " " + (m.d > 0 ? "+" : "−") + AffordText.dollars(abs(m.d)))
+            }
         }
         let when = prev.date == now.date ? "" : " (now \(now.date.short))"
         let since = prev.day.days(until: now.day) == 1 ? "yesterday" : "your last visit"

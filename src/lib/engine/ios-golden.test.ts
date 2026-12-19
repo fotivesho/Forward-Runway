@@ -32,7 +32,7 @@ import { allocate, formatCents, friendlyRoundDown, friendlyRoundUp } from "../mo
 import { demoSnapshot } from "../data/demo";
 import { toEngineInput, type Snapshot } from "../data/snapshot";
 import { predict, spendModel } from "../view/patterns";
-import { lowMoved, lowWhy, realLine, type LowSeen } from "../view/real-line";
+import { lowMoved, lowSoon, lowWhy, realLine, type LowSeen } from "../view/real-line";
 import { budgetMonth, type BudgetMonth } from "../view/budget-month";
 import { paceLimit, spendToday } from "../view/spend-today";
 import { categoryHistory } from "../view/category-history";
@@ -1401,7 +1401,7 @@ describe("iOS golden fixtures", () => {
     const seen = (input: EngineInput, day = input.today): LowSeen & { input: EngineInput } => {
       const f = buildForecast(input, 90);
       const line = realLine(input as unknown as Snapshot, input.today, f, input);
-      return { day, date: line.low.date, rows: lowWhy(input, f, line.byDay, line.low.date), input };
+      return { day, date: line.low.date, rows: lowWhy(input, f, line.byDay, line.low.date), soon: lowSoon(f), input };
     };
     const at = (x: { input: EngineInput }, date: string) => {
       const f = buildForecast(x.input, 90);

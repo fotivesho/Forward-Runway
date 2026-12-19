@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { buildForecast } from "@/lib/engine";
 import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
-import { lowMoved, lowWhy, realLine, type LowSeen } from "@/lib/view/real-line";
+import { lowMoved, lowSoon, lowWhy, realLine, type LowSeen } from "@/lib/view/real-line";
 import type { ISODate } from "@/lib/dates";
 import { Glyph } from "./icon";
 
@@ -22,7 +22,7 @@ export function LowMovedLine({ snapshot, today, demo }: { snapshot: Snapshot; to
     const f = buildForecast(input, horizon);
     const life = realLine(snapshot, today, f, input);
     return {
-      seen: { day: today, date: life.low.date, rows: lowWhy(input, f, life.byDay, life.low.date) },
+      seen: { day: today, date: life.low.date, rows: lowWhy(input, f, life.byDay, life.low.date), soon: lowSoon(f) },
       at: (d) => lowWhy(input, f, life.byDay, d),
     };
   }, [snapshot, today, horizon, demo]);

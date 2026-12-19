@@ -264,7 +264,7 @@ struct TodayScreen: View {
         let (seen, move): (LowSeen, LowMove?) = await Task.detached(priority: .utility) {
             let f = ForecastEngine.build(input, horizonDays: horizon)
             let line = RealLine.compute(input, f)
-            let seen = LowSeen(day: input.today, date: line.low.date, rows: LowWhy.rows(input, f, byDay: line.byDay, lowDate: line.low.date))
+            let seen = LowSeen(day: input.today, date: line.low.date, rows: LowWhy.rows(input, f, byDay: line.byDay, lowDate: line.low.date), soon: LowWhy.soon(f))
             guard let prev, prev.day < seen.day, prev.date >= seen.day else { return (seen, nil) }
             let atPrev = prev.date == seen.date ? nil : LowWhy.rows(input, f, byDay: line.byDay, lowDate: prev.date)
             return (seen, LowWhy.moved(prev, seen, nowAtPrev: atPrev))
