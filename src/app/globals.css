@@ -215,6 +215,14 @@ select.input {
   opacity: 0.55;
   cursor: not-allowed;
 }
+/* Nothing to save yet: a calm grey button, not a washed-out green one that looks broken. */
+.btn-primary:disabled {
+  opacity: 1;
+  background: var(--color-surface-2);
+  color: var(--color-faint);
+  border-color: var(--color-line);
+  box-shadow: none;
+}
 .btn-sm {
   min-height: 36px;
   padding: 0.3rem 0.7rem;

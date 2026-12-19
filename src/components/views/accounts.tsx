@@ -59,7 +59,7 @@ export function AccountsView({
       const nextBill = a.kind === "credit_card" && next ? cardBills(snapshot, today, a.id).find((r) => r.due === next.dueDate)?.billCents ?? null : null;
       return (
         <div className="grid gap-4">
-          {a.kind === "credit_card" && <CardBills snapshot={snapshot} today={today} accountId={a.id} />}
+          {a.kind === "credit_card" && <CardBills snapshot={snapshot} today={today} accountId={a.id} inSheet />}
           <BankAccountPanel account={a} statements={statements} transactions={snapshot.transactions} projection={projection} nextBillCents={nextBill} today={today} nowMs={nowMs} />
         </div>
       );
@@ -67,7 +67,7 @@ export function AccountsView({
     const options = active.filter((b) => b.bankConnectionId && fam(b.kind) === fam(a.kind));
     return (
       <div className="grid gap-4">
-        {a.kind === "credit_card" && <CardBills snapshot={snapshot} today={today} accountId={a.id} />}
+        {a.kind === "credit_card" && <CardBills snapshot={snapshot} today={today} accountId={a.id} inSheet />}
         <p className="text-xs text-muted">
           {SOURCE[a.balanceSource]} · {a.balanceAsOf ? `as of ${formatShort(a.balanceAsOf)}` : "no date"}
           {a.kind === "credit_card" && <> · closes day {a.statementCloseDay ?? "?"} · due day {a.paymentDueDay ?? "?"}</>}

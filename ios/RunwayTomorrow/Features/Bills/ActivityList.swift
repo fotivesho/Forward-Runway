@@ -693,7 +693,7 @@ private struct UsualMonthSheet: View {
                 VStack(alignment: .leading, spacing: 16) {
                     VStack(alignment: .leading, spacing: 10) {
                         Text("About \(Format.dollars(m.usualMonthCents)) of everyday spending").font(.title3.weight(.semibold))
-                        Text("It's what you usually spend on day-to-day things like groceries, eating out and shopping, based on your last 3 months.")
+                        Text("It's what you usually spend on day-to-day things like groceries, eating out and shopping: the middle of your last 3 months, not their average.")
                         Text("\(Text("Not included:").bold().foregroundStyle(.primary)) rent, bills and subscriptions (they're about the same every month, so they live in Bills), and trips or big one-time buys (so one pricey month doesn't throw it off).")
                         Text("\(Text("Reading the chart:").bold().foregroundStyle(.primary)) the dashed line is a normal month adding up day by day. If your green line is above it, you're spending faster than usual. Below it, slower.")
                     }

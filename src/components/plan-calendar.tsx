@@ -194,7 +194,7 @@ export function PlanCalendar({
           <div className="mb-2 rounded-xl border border-brand/30 bg-brand/[0.06] px-3 py-2 text-sm">
             <p className="flex justify-between gap-2">
               <span className="font-medium text-ink">Limit</span>
-              <Money cents={dayTotal(selected)!} className="text-base font-semibold text-brand" />
+              <Money cents={dayTotal(selected)!} whole className="text-base font-semibold text-brand" />
             </p>
             {planCaps(selected) > 0 && (
               <p className="text-xs text-muted">
@@ -218,7 +218,7 @@ export function PlanCalendar({
             {marksOn(selected).map((k) => (
               <li key={k.label + k.cents} className="flex justify-between gap-2">
                 <span className="text-ink"><Glyph name={k.kind === "income" ? "income" : k.kind === "move" ? "save" : "bill"} size="xs" /> {k.label}</span>
-                <Money cents={k.cents} sign tone="auto" />
+                <Money cents={k.cents} sign tone="auto" whole />
               </li>
             ))}
           </ul>

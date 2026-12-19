@@ -143,7 +143,7 @@ export function BestMove({ move, note, month, smart }: { move: NonNullable<Money
 
 const E100: Record<Every100Key, { label: string; color: string }> = {
   home: { label: "Housing", color: GROUP_COLOR.home },
-  bills: { label: "Bills", color: GROUP_COLOR.bills },
+  bills: { label: "Utilities", color: GROUP_COLOR.bills },
   subs: { label: "Subscriptions", color: GROUP_COLOR.subs },
   save: { label: "Savings", color: GROUP_COLOR.save },
   everyday: { label: "Everyday", color: "#3f8f5a" },

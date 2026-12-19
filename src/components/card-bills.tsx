@@ -17,7 +17,7 @@ const STRIPES = (c: string) => `repeating-linear-gradient(135deg, ${c} 0 4px, co
  * A card's bills, one row each: the bill against the most you can pay from cash on its due date,
  * fits or over, and (tapped) how both numbers add up. One number per bill, the same one What if uses.
  */
-export function CardBills({ snapshot, today, accountId }: { snapshot: Snapshot; today: ISODate; accountId: string }) {
+export function CardBills({ snapshot, today, accountId, inSheet = false }: { snapshot: Snapshot; today: ISODate; accountId: string; /** In the card's own sheet: its title already names the card. */ inSheet?: boolean }) {
   const card = snapshot.accounts.find((a) => a.id === accountId);
   const data = useMemo(() => cardBills(snapshot, today, accountId), [snapshot, today, accountId]);
   // Each bill that hasn't closed, at your limits: what Day by day takes from cash on its due date.
@@ -44,8 +44,8 @@ export function CardBills({ snapshot, today, accountId }: { snapshot: Snapshot; 
       <div className="flex items-center gap-3">
         <Glyph name="card" size="md" />
         <div className="min-w-0">
-          <p className="truncate text-[15px] font-semibold text-ink">{card.name}</p>
-          <p className="text-xs text-faint">{card.payInFull === false ? "Part paid each month" : "Paid in full"} from {payFrom}</p>
+          {!inSheet && <p className="truncate text-[15px] font-semibold text-ink">{card.name}</p>}
+          <p className={inSheet ? "text-sm font-semibold text-ink" : "text-xs text-faint"}>{card.payInFull === false ? "Part paid each month" : "Paid in full"} from {payFrom}</p>
         </div>
       </div>
       <ul className="mt-1">

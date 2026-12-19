@@ -36,7 +36,7 @@ export interface Autopilot {
   count: number;
 }
 
-const NAMES: Record<AutoGroupKey, string> = { home: "Housing", bills: "Bills", subs: "Subscriptions", save: "Savings & debt" };
+const NAMES: Record<AutoGroupKey, string> = { home: "Housing", bills: "Utilities", subs: "Subscriptions", save: "Savings & debt" };
 const ORDER: AutoGroupKey[] = ["home", "bills", "subs", "save"];
 
 export function autopilot(bm: BudgetMonth, rules: RecurringRule[]): Autopilot {
