@@ -288,12 +288,12 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
                 <PlanImpact
                   compact
                   check={check}
-                  reservedCents={advice?.capCents ?? 0}
+                  reservedCents={check.reservedCents ?? 0}
                   eventId={event.id}
                   payWith={view.checkCredit ? (credit ? view.creditCardId : null) : undefined}
                   preview={planCtx ? (o) => previewOption(
                     { input: toEngineInput(planCtx.snapshot, planCtx.today), events: planCtx.events, calendarIncomplete: planCtx.calendarIncomplete, nextPayday: planCtx.nextPayday },
-                    { amountCents: view.plannedCents, date: event.date, paymentAccountId: view.checkCredit && credit ? view.creditCardId : null, reservedCents: advice?.capCents ?? 0 },
+                    { amountCents: view.plannedCents, date: event.date, paymentAccountId: view.checkCredit && credit ? view.creditCardId : null, reservedCents: check.reservedCents ?? 0, planId: event.id },
                     o,
                   ) : undefined}
                 />

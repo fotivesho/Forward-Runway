@@ -68,9 +68,10 @@ function PotTile({ check, reservedCents }: { check: AffordCheck; reservedCents: 
   const days = Math.max(1, Math.round((Date.parse(r.end) - Date.parse(r.start)) / 86_400_000) + 1);
   const when = `to ${formatShort(r.end)}`;
   let say: React.ReactNode;
-  if (r.cushion) {
-    // Of the price: the part past spare cash (what's kept for everyday things isn't part of it).
-    say = <>Uses <B>{d(take)}</B> of your {d(r.before)}, plus <B>{d(Math.max(0, r.cushion - (r.keep ?? 0)))}</B> from the extra money already in checking. Your daily limits don&apos;t change.</>;
+  // Of the price: the part past spare cash (what's kept for everyday things isn't part of it).
+  const fromExtra = r.cushion ? Math.max(0, r.cushion - (r.keep ?? 0)) : 0;
+  if (fromExtra > 0) {
+    say = <>Uses <B>{d(take)}</B> of your {d(r.before)}, plus <B>{d(fromExtra)}</B> from the extra money already in checking.</>;
   } else if (r.shortfall > 0) {
     say = r.before > 0 ? <>Takes all of your <B>{d(r.before)}</B> and needs <B className="text-warn">{d(over)} more</B>.</> : <>Nothing left to spend until {formatShort(r.end)}, so this needs <B className="text-warn">{d(over)}</B>.</>;
   } else if (r.borrowed > 0) {

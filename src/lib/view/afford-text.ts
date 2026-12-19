@@ -54,7 +54,7 @@ export function fitsOutright(check: AffordCheck): boolean {
  * period ends: it only holds if you spend a lot less. (Budgets sit a little under your usual pace by design.) */
 export function leavesTooLittle(check: AffordCheck): boolean {
   const r = check.room;
-  return check.verdict === "yes" && check.headline !== "Yes, it's already planned." && !r.cushion && r.usualAhead != null && r.after * 2 < r.usualAhead;
+  return check.verdict === "yes" && check.headline !== "Yes, it's already planned." && r.cushion == null && r.usualAhead != null && r.after * 2 < r.usualAhead;
 }
 
 /** The verdict as shown (its colour and word): a yes that only holds if you keep to your daily limits,
@@ -71,17 +71,19 @@ export function todayLine(check: AffordCheck, amountCents: number, leftTodayCent
   const left = Math.round(leftTodayCents / 100);
   const amt = Math.round(amountCents / 100);
   // (Not when it comes from the extra money already in checking: your limits don't change.)
-  if (left <= 0 || amt <= 0 || shownVerdict(check) !== "yes" || check.room.cushion) return null;
+  if (left <= 0 || amt <= 0 || shownVerdict(check) !== "yes" || check.room.cushion != null) return null;
   if (amt <= left) return `Leaves ${dollars((left - amt) * 100)} of today's ${dollars(left * 100)} limit.`;
   return `That's ${dollars((amt - left) * 100)} over today's ${dollars(left * 100)} limit, so the days ahead get a little less.`;
 }
 
-/** Why checking goes under $0 that day: ", when the $3,295 Visa Rewards bill is paid". */
+/** Why checking goes under $0 that day: ", when the $3,295 Visa Rewards bill is paid" (that day), or
+ * ", after the $3,295 Visa Rewards bill on Jan 15" (earlier that week). */
 export function zeroWhen(check: AffordCheck): string {
   const c = check.zeroCause;
   if (!c || !check.belowZero) return "";
-  if (c.kind === "card_payment") return `, when the ${dollars(c.cents)} ${c.label.replace(/ statement payment.*$/, "")} bill is paid`;
-  return `, when ${c.label} (${dollars(c.cents)}) comes out`;
+  const what = c.kind === "card_payment" ? `the ${dollars(c.cents)} ${c.label.replace(/ statement payment.*$/, "")} bill` : `${c.label} (${dollars(c.cents)})`;
+  if (c.date && c.date !== check.belowZero.date) return `, after ${what} on ${formatShort(c.date)}`;
+  return c.kind === "card_payment" ? `, when ${what} is paid` : `, when ${what} comes out`;
 }
 
 /** The answer in plain words: a short headline and one sentence of why, with the real numbers. */
@@ -105,9 +107,10 @@ export function explain(check: AffordCheck, reservedCents = 0, fixLabel?: string
       return { title: "Only on your limits", why: `Only if you keep to your daily limits. At your usual pace your balance dips to ${dollars(after)} on ${formatShort(afterDate)}, ${dollars(floor - after)} under your ${dollars(floor)} minimum.` };
     }
     // Past this pay period's spare cash, covered by the extra money already in checking.
-    if (r.cushion) {
+    if (r.cushion != null) {
       const past = r.cushion - (r.keep ?? 0);
       const stays = `Your balance stays at least ${dollars(after - floor)} above your ${dollars(floor)} minimum.`;
+      if (card) return { title: "Fits", why: `${card.name.split(" ")[0]} bill ${formatShort(card.due)} becomes ${dollars(card.withCents)}, ${dollars(Math.ceil(r.cushion / 100) * 100)} more than your max bill, and the extra money already in checking covers it. ${stays}` };
       if (past <= 0) return { title: "Fits", why: `It leaves ${dollars(r.after)} of your spare cash for ${period}; the extra money already in checking covers the rest of your usual spending. ${stays}` };
       // Spare cash and what's past it add up to the price exactly.
       const pastUp = Math.ceil(past / 100) * 100;
@@ -156,7 +159,7 @@ export function explain(check: AffordCheck, reservedCents = 0, fixLabel?: string
       ? `It leaves ${dollars(r.after)} for everyday things until ${formatShort(r.end)}, and you usually spend about ${dollars(r.usualAhead)}.`
       : null;
     // Savings tops up the extra money already in checking, just enough to keep your minimum.
-    const cushionWhy = check.action.kind === "move" && r.cushion && !card ? `${without} ${dip}${zero ? " Move it first." : ""} The extra money already in checking covers the rest.` : null;
+    const cushionWhy = check.action.kind === "move" && r.cushion != null ? `${without} ${dip}${zero ? " Move it first." : ""} The extra money already in checking covers the rest.` : null;
     const why = cushionWhy ?? keepWhy ?? lessWhy ?? (r.shortfall > 0 && !card
       ? check.action.kind === "move"
         ? `That's the part past your ${spare} spare cash for ${period}.`

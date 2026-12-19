@@ -5849,6 +5849,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 7000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -5938,6 +5939,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 7000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -6077,6 +6079,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 7000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -6201,6 +6204,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 8000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -6290,6 +6294,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 8000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -6429,6 +6434,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 8000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -6536,6 +6542,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 8000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -6625,6 +6632,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 8000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -6764,6 +6772,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 8000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -6864,7 +6873,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $943 comes from the extra money already in checking. At your usual pace your balance stays at least $2,278 above your minimum, and your daily limits don't change."
+      "detail": "It's more than this pay period's spare cash, so $943 comes from the extra money already in checking. At your usual pace your balance stays at least $2,278 above your minimum."
      },
      "alternatives": [],
      "plan": {
@@ -6955,7 +6964,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $943 comes from the extra money already in checking. At your usual pace your balance stays at least $2,278 above your minimum, and your daily limits don't change."
+      "detail": "It's more than this pay period's spare cash, so $943 comes from the extra money already in checking. At your usual pace your balance stays at least $2,278 above your minimum."
      },
      "alternatives": [],
      "plan": {
@@ -7240,6 +7249,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 30000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -7329,6 +7339,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 30000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -7468,6 +7479,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 30000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -7575,6 +7587,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 4500,
      "belowZero": null,
      "zeroCause": null
     },
@@ -7664,6 +7677,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 4500,
      "belowZero": null,
      "zeroCause": null
     },
@@ -7770,6 +7784,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 4500,
      "belowZero": null,
      "zeroCause": null
     },
@@ -7877,6 +7892,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 30000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -7966,6 +7982,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 30000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -8072,6 +8089,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 30000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -14337,6 +14355,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 2500,
      "belowZero": null,
      "zeroCause": null
     },
@@ -14426,6 +14445,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 2500,
      "belowZero": null,
      "zeroCause": null
     },
@@ -14565,6 +14585,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 2500,
      "belowZero": null,
      "zeroCause": null
     },
@@ -14672,6 +14693,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 7000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -14761,6 +14783,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 7000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -14900,6 +14923,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 7000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -15058,6 +15082,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 12000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -15147,6 +15172,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 12000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -15286,6 +15312,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 12000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -15448,6 +15475,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 8000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -15537,6 +15565,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 8000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -15676,6 +15705,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 8000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -15783,6 +15813,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 8000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -15872,6 +15903,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 8000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -16011,6 +16043,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 8000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -16211,15 +16244,16 @@
      "zeroCause": null
     },
     "checkCredit": {
-     "verdict": "yes_with_plan",
-     "headline": "Yes, with a plan.",
+     "verdict": "yes",
+     "headline": "Yes, it fits.",
      "room": {
       "start": "2027-01-06",
       "end": "2027-01-19",
       "before": 73666,
       "after": 43666,
-      "shortfall": 68779,
-      "borrowed": 0
+      "shortfall": 0,
+      "borrowed": 0,
+      "cushion": 68779
      },
      "lowest": {
       "before": {
@@ -16289,33 +16323,11 @@
       ]
      },
      "action": {
-      "kind": "move",
-      "title": "Move $688 from Emergency fund by Jan 15",
-      "detail": "Move $688 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $344/month for 2 months to refill your savings.",
-      "apply": {
-       "moves": [
-        {
-         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 68800
-        }
-       ],
-       "date": "2027-01-15"
-      }
+      "kind": "go",
+      "title": "Go ahead",
+      "detail": "It's more than your max card bill, so $688 comes from the extra money already in checking. At your usual pace your balance stays at least $797 above your minimum."
      },
-     "alternatives": [
-      {
-       "kind": "skip_plan",
-       "title": "Skip Weekend trip to the lake and Hotel 3 nights in Denver",
-       "detail": "Cancel or move both. The $750 set aside for them that pay period pays for this instead. Nothing else changes.",
-       "apply": {
-        "skipEventIds": [
-         "00000000-0000-4000-e000-000000000007",
-         "y6"
-        ],
-        "freesCents": 75000
-       }
-      }
-     ],
+     "alternatives": [],
      "plan": {
       "verdict": "fits",
       "summary": "Covered by cash flow. Your daily allowance goes from $106.29 to $102.89 this pay period.",
@@ -16505,6 +16517,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 60000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -16594,6 +16607,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 60000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -16733,6 +16747,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 60000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -16799,7 +16814,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,393 comes from the extra money already in checking. At your usual pace your balance stays at least $1,097 above your minimum, and your daily limits don't change."
+      "detail": "It's more than this pay period's spare cash, so $1,393 comes from the extra money already in checking. At your usual pace your balance stays at least $1,097 above your minimum."
      },
      "alternatives": [],
      "plan": {
@@ -16890,7 +16905,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,393 comes from the extra money already in checking. At your usual pace your balance stays at least $1,097 above your minimum, and your daily limits don't change."
+      "detail": "It's more than this pay period's spare cash, so $1,393 comes from the extra money already in checking. At your usual pace your balance stays at least $1,097 above your minimum."
      },
      "alternatives": [],
      "plan": {
@@ -16937,15 +16952,16 @@
      "zeroCause": null
     },
     "checkCredit": {
-     "verdict": "yes_with_plan",
-     "headline": "Yes, with a plan.",
+     "verdict": "yes",
+     "headline": "Yes, it fits.",
      "room": {
       "start": "2027-02-03",
       "end": "2027-02-16",
       "before": 148666,
       "after": 0,
-      "shortfall": 5827,
-      "borrowed": 0
+      "shortfall": 0,
+      "borrowed": 0,
+      "cushion": 5827
      },
      "lowest": {
       "before": {
@@ -17015,29 +17031,11 @@
       ]
      },
      "action": {
-      "kind": "move",
-      "title": "Move $59 from Emergency fund by Feb 16",
-      "detail": "Move $59 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $30/month for 2 months to refill your savings.",
-      "apply": {
-       "moves": [
-        {
-         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 5900
-        }
-       ],
-       "date": "2027-02-16"
-      }
+      "kind": "go",
+      "title": "Go ahead",
+      "detail": "It's more than your max card bill, so $59 comes from the extra money already in checking. At your usual pace your balance stays at least $1,097 above your minimum."
      },
-     "alternatives": [
-      {
-       "kind": "cheaper",
-       "title": "Cut it to $1,741",
-       "detail": "Spend at most $1,741 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
-       "apply": {
-        "capCents": 174100
-       }
-      }
-     ],
+     "alternatives": [],
      "plan": {
       "verdict": "fits",
       "summary": "Covered by cash flow. Your daily allowance goes from $106.29 to $86.29 this pay period.",
@@ -17193,6 +17191,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 45000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -17282,6 +17281,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 45000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -17421,6 +17421,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 45000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -17528,6 +17529,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 30000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -17617,6 +17619,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 30000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -17756,6 +17759,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 30000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -17863,6 +17867,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 4500,
      "belowZero": null,
      "zeroCause": null
     },
@@ -17952,6 +17957,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 4500,
      "belowZero": null,
      "zeroCause": null
     },
@@ -18058,6 +18064,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 4500,
      "belowZero": null,
      "zeroCause": null
     },
@@ -18165,6 +18172,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 30000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -18254,6 +18262,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 30000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -18360,6 +18369,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 30000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -24663,6 +24673,7 @@
       "cents": 21250,
       "date": "2026-12-05"
      },
+     "reservedCents": 2500,
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
@@ -24670,7 +24681,8 @@
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 63498
+      "cents": 63498,
+      "date": "2027-02-16"
      }
     },
     "checkDebit": {
@@ -24786,6 +24798,7 @@
       "cents": 21250,
       "date": "2026-12-05"
      },
+     "reservedCents": 2500,
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
@@ -24793,7 +24806,8 @@
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 63498
+      "cents": 63498,
+      "date": "2027-02-16"
      }
     },
     "checkCredit": {
@@ -24959,6 +24973,7 @@
       "cents": 21250,
       "date": "2026-12-05"
      },
+     "reservedCents": 2500,
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
@@ -24966,7 +24981,8 @@
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 63498
+      "cents": 63498,
+      "date": "2027-02-16"
      }
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
@@ -25100,6 +25116,7 @@
       "cents": 21250,
       "date": "2026-12-05"
      },
+     "reservedCents": 7000,
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
@@ -25107,7 +25124,8 @@
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 63498
+      "cents": 63498,
+      "date": "2027-02-16"
      }
     },
     "checkDebit": {
@@ -25223,6 +25241,7 @@
       "cents": 21250,
       "date": "2026-12-05"
      },
+     "reservedCents": 7000,
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
@@ -25230,7 +25249,8 @@
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 63498
+      "cents": 63498,
+      "date": "2027-02-16"
      }
     },
     "checkCredit": {
@@ -25396,6 +25416,7 @@
       "cents": 21250,
       "date": "2026-12-05"
      },
+     "reservedCents": 7000,
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
@@ -25403,7 +25424,8 @@
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 63498
+      "cents": 63498,
+      "date": "2027-02-16"
      }
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
@@ -25434,7 +25456,8 @@
       "before": 43158,
       "after": 40658,
       "shortfall": 283279,
-      "borrowed": 0
+      "borrowed": 0,
+      "cushion": 138979
      },
      "lowest": {
       "before": {
@@ -25509,13 +25532,13 @@
      },
      "action": {
       "kind": "move",
-      "title": "Move $2,833 from Emergency fund by Jan 15",
-      "detail": "Move $2,833 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $237/month for 12 months to refill your savings.",
+      "title": "Move $1,443 from Emergency fund by Jan 15",
+      "detail": "Move $1,443 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $241/month for 6 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 283300
+         "cents": 144300
         }
        ],
        "date": "2027-01-15"
@@ -25616,6 +25639,7 @@
       "cents": 21250,
       "date": "2026-12-05"
      },
+     "reservedCents": 9500,
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
@@ -25623,7 +25647,8 @@
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 63498
+      "cents": 63498,
+      "date": "2027-02-16"
      }
     },
     "checkDebit": {
@@ -25749,6 +25774,7 @@
       "cents": 21250,
       "date": "2026-12-05"
      },
+     "reservedCents": 9500,
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
@@ -25756,7 +25782,8 @@
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 63498
+      "cents": 63498,
+      "date": "2027-02-16"
      }
     },
     "checkCredit": {
@@ -25768,7 +25795,8 @@
       "before": 43158,
       "after": 40658,
       "shortfall": 283279,
-      "borrowed": 0
+      "borrowed": 0,
+      "cushion": 138979
      },
      "lowest": {
       "before": {
@@ -25843,13 +25871,13 @@
      },
      "action": {
       "kind": "move",
-      "title": "Move $2,833 from Emergency fund by Jan 15",
-      "detail": "Move $2,833 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $237/month for 12 months to refill your savings.",
+      "title": "Move $1,443 from Emergency fund by Jan 15",
+      "detail": "Move $1,443 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $241/month for 6 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 283300
+         "cents": 144300
         }
        ],
        "date": "2027-01-15"
@@ -25950,6 +25978,7 @@
       "cents": 21250,
       "date": "2026-12-05"
      },
+     "reservedCents": 9500,
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
@@ -25957,7 +25986,8 @@
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 63498
+      "cents": 63498,
+      "date": "2027-02-16"
      }
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
@@ -26146,6 +26176,7 @@
       "cents": 21250,
       "date": "2026-12-05"
      },
+     "reservedCents": 8000,
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
@@ -26153,7 +26184,8 @@
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 63498
+      "cents": 63498,
+      "date": "2027-02-16"
      }
     },
     "checkDebit": {
@@ -26269,6 +26301,7 @@
       "cents": 21250,
       "date": "2026-12-05"
      },
+     "reservedCents": 8000,
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
@@ -26276,7 +26309,8 @@
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 63498
+      "cents": 63498,
+      "date": "2027-02-16"
      }
     },
     "checkCredit": {
@@ -26442,6 +26476,7 @@
       "cents": 21250,
       "date": "2026-12-05"
      },
+     "reservedCents": 8000,
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
@@ -26449,7 +26484,8 @@
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 63498
+      "cents": 63498,
+      "date": "2027-02-16"
      }
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
@@ -26583,6 +26619,7 @@
       "cents": 21250,
       "date": "2026-12-05"
      },
+     "reservedCents": 8000,
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
@@ -26590,7 +26627,8 @@
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 63498
+      "cents": 63498,
+      "date": "2027-02-16"
      }
     },
     "checkDebit": {
@@ -26706,6 +26744,7 @@
       "cents": 21250,
       "date": "2026-12-05"
      },
+     "reservedCents": 8000,
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
@@ -26713,7 +26752,8 @@
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 63498
+      "cents": 63498,
+      "date": "2027-02-16"
      }
     },
     "checkCredit": {
@@ -26879,6 +26919,7 @@
       "cents": 21250,
       "date": "2026-12-05"
      },
+     "reservedCents": 8000,
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
@@ -26886,7 +26927,8 @@
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 63498
+      "cents": 63498,
+      "date": "2027-02-16"
      }
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
@@ -27027,7 +27069,8 @@
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 63498
+      "cents": 63498,
+      "date": "2027-02-16"
      }
     },
     "checkDebit": {
@@ -27150,7 +27193,8 @@
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 63498
+      "cents": 63498,
+      "date": "2027-02-16"
      }
     },
     "checkCredit": {
@@ -27162,7 +27206,8 @@
       "before": 43158,
       "after": 13158,
       "shortfall": 322779,
-      "borrowed": 0
+      "borrowed": 0,
+      "cushion": 148479
      },
      "lowest": {
       "before": {
@@ -27233,13 +27278,13 @@
      },
      "action": {
       "kind": "move",
-      "title": "Move $3,228 from Emergency fund by Jan 15",
-      "detail": "Move $3,228 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $269/month for 12 months to refill your savings.",
+      "title": "Move $1,743 from Emergency fund by Jan 15",
+      "detail": "Move $1,743 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $291/month for 6 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 322800
+         "cents": 174300
         }
        ],
        "date": "2027-01-15"
@@ -27347,7 +27392,8 @@
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 63498
+      "cents": 63498,
+      "date": "2027-02-16"
      }
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
@@ -27515,6 +27561,7 @@
       "cents": 21250,
       "date": "2026-12-05"
      },
+     "reservedCents": 60000,
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
@@ -27522,7 +27569,8 @@
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 63498
+      "cents": 63498,
+      "date": "2027-02-16"
      }
     },
     "checkDebit": {
@@ -27638,6 +27686,7 @@
       "cents": 21250,
       "date": "2026-12-05"
      },
+     "reservedCents": 60000,
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
@@ -27645,7 +27694,8 @@
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 63498
+      "cents": 63498,
+      "date": "2027-02-16"
      }
     },
     "checkCredit": {
@@ -27811,6 +27861,7 @@
       "cents": 21250,
       "date": "2026-12-05"
      },
+     "reservedCents": 60000,
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
@@ -27818,7 +27869,8 @@
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 63498
+      "cents": 63498,
+      "date": "2027-02-16"
      }
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
@@ -27989,7 +28041,8 @@
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 63498
+      "cents": 63498,
+      "date": "2027-02-16"
      }
     },
     "checkDebit": {
@@ -28142,7 +28195,8 @@
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 63498
+      "cents": 63498,
+      "date": "2027-02-16"
      }
     },
     "checkCredit": {
@@ -28154,7 +28208,8 @@
       "before": 109158,
       "after": 0,
       "shortfall": 259827,
-      "borrowed": 0
+      "borrowed": 0,
+      "cushion": 115527
      },
      "lowest": {
       "before": {
@@ -28225,13 +28280,13 @@
      },
      "action": {
       "kind": "move",
-      "title": "Move $2,599 from Emergency fund by Feb 16",
-      "detail": "Move $2,599 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $217/month for 12 months to refill your savings.",
+      "title": "Move $1,443 from Emergency fund by Feb 16",
+      "detail": "Move $1,443 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $241/month for 6 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 259900
+         "cents": 144300
         }
        ],
        "date": "2027-02-16"
@@ -28320,7 +28375,8 @@
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 63498
+      "cents": 63498,
+      "date": "2027-02-16"
      }
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
@@ -28454,6 +28510,7 @@
       "cents": 21250,
       "date": "2026-12-05"
      },
+     "reservedCents": 45000,
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
@@ -28461,7 +28518,8 @@
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 63498
+      "cents": 63498,
+      "date": "2027-02-16"
      }
     },
     "checkDebit": {
@@ -28577,6 +28635,7 @@
       "cents": 21250,
       "date": "2026-12-05"
      },
+     "reservedCents": 45000,
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
@@ -28584,7 +28643,8 @@
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 63498
+      "cents": 63498,
+      "date": "2027-02-16"
      }
     },
     "checkCredit": {
@@ -28750,6 +28810,7 @@
       "cents": 21250,
       "date": "2026-12-05"
      },
+     "reservedCents": 45000,
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
@@ -28757,7 +28818,8 @@
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 63498
+      "cents": 63498,
+      "date": "2027-02-16"
      }
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
@@ -28891,6 +28953,7 @@
       "cents": 21250,
       "date": "2026-12-05"
      },
+     "reservedCents": 21000,
      "belowZero": {
       "cents": -103289,
       "date": "2027-02-16"
@@ -28898,7 +28961,8 @@
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 63498
+      "cents": 63498,
+      "date": "2027-02-16"
      }
     },
     "checkDebit": {
@@ -29014,6 +29078,7 @@
       "cents": 21250,
       "date": "2026-12-05"
      },
+     "reservedCents": 21000,
      "belowZero": {
       "cents": -103289,
       "date": "2027-02-16"
@@ -29021,7 +29086,8 @@
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 63498
+      "cents": 63498,
+      "date": "2027-02-16"
      }
     },
     "checkCredit": {
@@ -29033,7 +29099,8 @@
       "before": 109158,
       "after": 100158,
       "shortfall": 315629,
-      "borrowed": 0
+      "borrowed": 0,
+      "cushion": 162329
      },
      "lowest": {
       "before": {
@@ -29108,13 +29175,13 @@
      },
      "action": {
       "kind": "move",
-      "title": "Move $3,157 from Emergency fund by Feb 16",
-      "detail": "Move $3,157 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $264/month for 12 months to refill your savings.",
+      "title": "Move $1,533 from Emergency fund by Feb 16",
+      "detail": "Move $1,533 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $256/month for 6 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 315700
+         "cents": 153300
         }
        ],
        "date": "2027-02-16"
@@ -29196,6 +29263,7 @@
       "cents": 21250,
       "date": "2026-12-05"
      },
+     "reservedCents": 21000,
      "belowZero": {
       "cents": -103289,
       "date": "2027-02-16"
@@ -29203,7 +29271,8 @@
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 72498
+      "cents": 72498,
+      "date": "2027-02-16"
      }
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
@@ -29337,6 +29406,7 @@
       "cents": 21250,
       "date": "2026-12-05"
      },
+     "reservedCents": 4500,
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
@@ -29344,7 +29414,8 @@
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 63498
+      "cents": 63498,
+      "date": "2027-02-16"
      }
     },
     "checkDebit": {
@@ -29460,6 +29531,7 @@
       "cents": 21250,
       "date": "2026-12-05"
      },
+     "reservedCents": 4500,
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
@@ -29467,7 +29539,8 @@
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 63498
+      "cents": 63498,
+      "date": "2027-02-16"
      }
     },
     "checkCredit": {
@@ -29600,6 +29673,7 @@
       "cents": 21250,
       "date": "2026-12-05"
      },
+     "reservedCents": 4500,
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
@@ -29607,7 +29681,8 @@
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 63498
+      "cents": 63498,
+      "date": "2027-02-16"
      }
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
@@ -29741,6 +29816,7 @@
       "cents": 21250,
       "date": "2026-12-05"
      },
+     "reservedCents": 30000,
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
@@ -29748,7 +29824,8 @@
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 63498
+      "cents": 63498,
+      "date": "2027-02-16"
      }
     },
     "checkDebit": {
@@ -29864,6 +29941,7 @@
       "cents": 21250,
       "date": "2026-12-05"
      },
+     "reservedCents": 30000,
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
@@ -29871,7 +29949,8 @@
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 63498
+      "cents": 63498,
+      "date": "2027-02-16"
      }
     },
     "checkCredit": {
@@ -30004,6 +30083,7 @@
       "cents": 21250,
       "date": "2026-12-05"
      },
+     "reservedCents": 30000,
      "belowZero": {
       "cents": -94289,
       "date": "2027-02-16"
@@ -30011,7 +30091,8 @@
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 63498
+      "cents": 63498,
+      "date": "2027-02-16"
      }
     },
     "creditCardId": "00000000-0000-4000-8000-000000000004"
@@ -36276,6 +36357,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 2500,
      "belowZero": null,
      "zeroCause": null
     },
@@ -36365,6 +36447,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 2500,
      "belowZero": null,
      "zeroCause": null
     },
@@ -36504,6 +36587,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 2500,
      "belowZero": null,
      "zeroCause": null
     },
@@ -36611,6 +36695,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 7000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -36700,6 +36785,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 7000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -36839,6 +36925,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 7000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -36997,6 +37084,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 12000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -37086,6 +37174,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 12000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -37225,6 +37314,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 12000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -37387,6 +37477,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 8000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -37476,6 +37567,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 8000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -37615,6 +37707,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 8000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -37722,6 +37815,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 8000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -37811,6 +37905,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 8000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -37950,6 +38045,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 8000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -38150,15 +38246,16 @@
      "zeroCause": null
     },
     "checkCredit": {
-     "verdict": "yes_with_plan",
-     "headline": "Yes, with a plan.",
+     "verdict": "yes",
+     "headline": "Yes, it fits.",
      "room": {
       "start": "2027-01-06",
       "end": "2027-01-19",
       "before": 51366,
       "after": 21366,
-      "shortfall": 68779,
-      "borrowed": 0
+      "shortfall": 0,
+      "borrowed": 0,
+      "cushion": 68779
      },
      "lowest": {
       "before": {
@@ -38228,33 +38325,11 @@
       ]
      },
      "action": {
-      "kind": "move",
-      "title": "Move $688 from Emergency fund by Jan 15",
-      "detail": "Move $688 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $344/month for 2 months to refill your savings.",
-      "apply": {
-       "moves": [
-        {
-         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 68800
-        }
-       ],
-       "date": "2027-01-15"
-      }
+      "kind": "go",
+      "title": "Go ahead",
+      "detail": "It's more than your max card bill, so $688 comes from the extra money already in checking. At your usual pace your balance stays at least $797 above your minimum."
      },
-     "alternatives": [
-      {
-       "kind": "skip_plan",
-       "title": "Skip Weekend trip to the lake and Hotel 3 nights in Denver",
-       "detail": "Cancel or move both. The $750 set aside for them that pay period pays for this instead. Nothing else changes.",
-       "apply": {
-        "skipEventIds": [
-         "00000000-0000-4000-e000-000000000007",
-         "y6"
-        ],
-        "freesCents": 75000
-       }
-      }
-     ],
+     "alternatives": [],
      "plan": {
       "verdict": "fits",
       "summary": "Covered by cash flow. Your daily allowance goes from $106.29 to $102.89 this pay period.",
@@ -38444,6 +38519,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 60000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -38533,6 +38609,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 60000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -38672,6 +38749,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 60000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -38738,7 +38816,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,616 comes from the extra money already in checking. At your usual pace your balance stays at least $1,097 above your minimum, and your daily limits don't change."
+      "detail": "It's more than this pay period's spare cash, so $1,616 comes from the extra money already in checking. At your usual pace your balance stays at least $1,097 above your minimum."
      },
      "alternatives": [],
      "plan": {
@@ -38829,7 +38907,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,616 comes from the extra money already in checking. At your usual pace your balance stays at least $1,097 above your minimum, and your daily limits don't change."
+      "detail": "It's more than this pay period's spare cash, so $1,616 comes from the extra money already in checking. At your usual pace your balance stays at least $1,097 above your minimum."
      },
      "alternatives": [],
      "plan": {
@@ -38876,15 +38954,16 @@
      "zeroCause": null
     },
     "checkCredit": {
-     "verdict": "yes_with_plan",
-     "headline": "Yes, with a plan.",
+     "verdict": "yes",
+     "headline": "Yes, it fits.",
      "room": {
       "start": "2027-02-03",
       "end": "2027-02-16",
       "before": 126366,
       "after": 0,
-      "shortfall": 5827,
-      "borrowed": 0
+      "shortfall": 0,
+      "borrowed": 0,
+      "cushion": 5827
      },
      "lowest": {
       "before": {
@@ -38954,29 +39033,11 @@
       ]
      },
      "action": {
-      "kind": "move",
-      "title": "Move $59 from Emergency fund by Feb 16",
-      "detail": "Move $59 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $30/month for 2 months to refill your savings.",
-      "apply": {
-       "moves": [
-        {
-         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 5900
-        }
-       ],
-       "date": "2027-02-16"
-      }
+      "kind": "go",
+      "title": "Go ahead",
+      "detail": "It's more than your max card bill, so $59 comes from the extra money already in checking. At your usual pace your balance stays at least $1,097 above your minimum."
      },
-     "alternatives": [
-      {
-       "kind": "cheaper",
-       "title": "Cut it to $1,741",
-       "detail": "Spend at most $1,741 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
-       "apply": {
-        "capCents": 174100
-       }
-      }
-     ],
+     "alternatives": [],
      "plan": {
       "verdict": "fits",
       "summary": "Covered by cash flow. Your daily allowance goes from $106.29 to $86.29 this pay period.",
@@ -39132,6 +39193,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 45000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -39221,6 +39283,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 45000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -39360,6 +39423,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 45000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -39467,6 +39531,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 30000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -39556,6 +39621,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 30000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -39695,6 +39761,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 30000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -39802,6 +39869,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 4500,
      "belowZero": null,
      "zeroCause": null
     },
@@ -39891,6 +39959,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 4500,
      "belowZero": null,
      "zeroCause": null
     },
@@ -39997,6 +40066,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 4500,
      "belowZero": null,
      "zeroCause": null
     },
@@ -40104,6 +40174,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 30000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -40193,6 +40264,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 30000,
      "belowZero": null,
      "zeroCause": null
     },
@@ -40299,6 +40371,7 @@
       ]
      },
      "alreadyShort": null,
+     "reservedCents": 30000,
      "belowZero": null,
      "zeroCause": null
     },

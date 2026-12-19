@@ -14,7 +14,7 @@ public enum AffordText {
     /// In cash, a yes that leaves less than half of what you usually spend on everyday things before the pay
     /// period ends: it only holds if you spend a lot less (afford-text.ts leavesTooLittle).
     public static func leavesTooLittle(_ check: AffordCheck) -> Bool {
-        guard check.verdict == .yes, check.headline != "Yes, it's already planned.", check.room.cushion == nil || check.room.cushion == 0, let usual = check.room.usualAhead else { return false }
+        guard check.verdict == .yes, check.headline != "Yes, it's already planned.", check.room.cushion == nil, let usual = check.room.usualAhead else { return false }
         return check.room.after * 2 < usual
     }
 
@@ -29,7 +29,7 @@ public enum AffordText {
         let left = Cents(ForecastEngine.jsRound(Double(leftTodayCents) / 100))
         let amt = Cents(ForecastEngine.jsRound(Double(amountCents) / 100))
         // (Not when it comes from the extra money already in checking: your limits don't change.)
-        if left <= 0 || amt <= 0 || shownVerdict(check) != .yes || (check.room.cushion ?? 0) != 0 { return nil }
+        if left <= 0 || amt <= 0 || shownVerdict(check) != .yes || check.room.cushion != nil { return nil }
         if amt <= left { return "Leaves \(dollars((left - amt) * 100)) of today's \(dollars(left * 100)) limit." }
         return "That's \(dollars((amt - left) * 100)) over today's \(dollars(left * 100)) limit, so the days ahead get a little less."
     }
@@ -71,12 +71,11 @@ public enum AffordText {
 
     /// Why checking goes under $0 that day: ", when the $3,295 Visa Rewards bill is paid".
     public static func zeroWhen(_ check: AffordCheck) -> String {
-        guard let c = check.zeroCause, check.belowZero != nil else { return "" }
-        if c.kind == "card_payment" {
-            let name = c.label.range(of: " statement payment").map { String(c.label[..<$0.lowerBound]) } ?? c.label
-            return ", when the \(dollars(c.cents)) \(name) bill is paid"
-        }
-        return ", when \(c.label) (\(dollars(c.cents))) comes out"
+        guard let c = check.zeroCause, let z = check.belowZero else { return "" }
+        let name = c.label.range(of: " statement payment").map { String(c.label[..<$0.lowerBound]) } ?? c.label
+        let what = c.kind == "card_payment" ? "the \(dollars(c.cents)) \(name) bill" : "\(c.label) (\(dollars(c.cents)))"
+        if let d = c.date, d != z.date { return ", after \(what) on \(d.short)" }
+        return c.kind == "card_payment" ? ", when \(what) is paid" : ", when \(what) comes out"
     }
 
     /// The change it takes, as one short sentence from the main option.
@@ -142,9 +141,12 @@ public enum AffordText {
                 return Said(title: "Only on your limits", why: "Only if you keep to your daily limits. At your usual pace your balance dips to \(dollars(after)) on \(afterDate.short), \(dollars(floor - after)) under your \(dollars(floor)) minimum.")
             }
             // Past this pay period's spare cash, covered by the extra money already in checking.
-            if let cushion = r.cushion, cushion != 0 {
+            if let cushion = r.cushion {
                 let past = cushion - (r.keep ?? 0)
                 let stays = "Your balance stays at least \(dollars(after - floor)) above your \(dollars(floor)) minimum."
+                if let card {
+                    return Said(title: "Fits", why: "\(first(card.name)) bill \(card.due.short) becomes \(dollars(card.withCents)), \(dollars(Cents((Double(cushion) / 100).rounded(.up)) * 100)) more than your max bill, and the extra money already in checking covers it. \(stays)")
+                }
                 if past <= 0 { return Said(title: "Fits", why: "It leaves \(dollars(r.after)) of your spare cash for \(period); the extra money already in checking covers the rest of your usual spending. \(stays)") }
                 // Spare cash and what's past it add up to the price exactly.
                 let pastUp = Cents((Double(past) / 100).rounded(.up)) * 100
@@ -190,7 +192,7 @@ public enum AffordText {
             let extraUp = dollars(Cents((Double(r.shortfall) / 100).rounded(.up)) * 100)
             // Half your usual everyday spending until payday is kept too: say how much of the move that is.
             let usual = r.usualAhead.map { " (you usually spend about \(dollars($0)) until \(r.end.short))" } ?? ""
-            if check.action.kind == .move, let cushion = r.cushion, cushion != 0, card == nil {
+            if check.action.kind == .move, r.cushion != nil {
                 // Savings tops up the extra money already in checking, just enough to keep your minimum.
                 why = "\(without) \(dip)\(zero != nil ? " Move it first." : "") The extra money already in checking covers the rest."
             } else if check.action.kind == .move, let keep = r.keep, keep > 0, card == nil {

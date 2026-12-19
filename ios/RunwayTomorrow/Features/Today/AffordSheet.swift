@@ -539,7 +539,7 @@ private struct SpendingMoneyMeter: View {
                 }
             }
             .frame(height: 12)
-            if let cushion = room.cushion, cushion > 0 {
+            if let cushion = room.cushion, cushion - (room.keep ?? 0) > 0 {
                 // Past spare cash, covered by the extra money already in checking (as on the website).
                 // Of the price: the part past spare cash (what's kept for everyday things isn't part of it).
                 Label("Plus \(Format.dollars(max(0, cushion - (room.keep ?? 0)))) from the extra money already in checking", systemImage: "checkmark.shield.fill")

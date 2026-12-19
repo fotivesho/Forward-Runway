@@ -313,6 +313,7 @@ public struct AffordCheck: Codable, Sendable, Hashable {
         public var label: String
         public var kind: String
         public var cents: Cents
+        public var date: Day?
     }
     /// When the money actually leaves cash.
     public var cash: Cash
@@ -320,6 +321,8 @@ public struct AffordCheck: Codable, Sendable, Hashable {
     public var action: AffordAction
     public var alternatives: [AffordAction]
     public var plan: PurchasePlan
+    /// What was already set aside for it in your daily limits (the request's reservedCents), for showing spare cash with it.
+    public var reservedCents: Cents? = nil
 }
 
 public struct AffordContext: Sendable, Hashable {
@@ -487,7 +490,8 @@ public enum Afford {
                         belowZero: belowZero,
                         // (Not on the day of the purchase itself: that's the reason.)
                         zeroCause: belowZero.flatMap { $0.date != req.date ? biggestOut(usualWith, $0.date) : nil },
-                        cash: cash, card: card, action: action, alternatives: alternatives, plan: plan)
+                        cash: cash, card: card, action: action, alternatives: alternatives, plan: plan,
+                        reservedCents: reserved > 0 ? reserved : nil)
         }
 
         // Already budgeted in full.
@@ -521,13 +525,14 @@ public enum Afford {
         // More than this pay period's spare cash, but checking already holds a cushion above your minimum that
         // covers it: at your usual pace (every bill, plan and everyday cost counted) the balance never goes under
         // your minimum. That's money already there, so it's a plain yes: no move, and your daily limits don't change.
-        if !onCard && floorShort == 0 && (shortfall > 0 || keepShort > 0) && lowestUsual.after.cents >= floor {
+        // On a card too: past its max bill, the money is still there when the bill is paid.
+        if floorShort == 0 && (shortfall > 0 || keepShort > 0) && lowestUsual.after.cents >= floor {
             room.cushion = shortfall + keepShort
             if keepShort > 0 { room.keep = keepShort }
             room.shortfall = 0
             return result(.yes, "Yes, it fits.", AffordAction(
                 kind: .go, title: "Go ahead",
-                detail: "It's more than this pay period's spare cash, so \(money(ceilDiv(Double(shortfall + keepShort) / 100) * 100)) comes from the extra money already in checking. At your usual pace your balance stays at least \(money(ForecastEngine.jsRound(Double(lowestUsual.after.cents - floor) / 100) * 100)) above your minimum, and your daily limits don't change."
+                detail: "It's more than \(onCard ? "your max card bill" : "this pay period's spare cash"), so \(money(ceilDiv(Double(shortfall + keepShort) / 100) * 100)) comes from the extra money already in checking. At your usual pace your balance stays at least \(money(ForecastEngine.jsRound(Double(lowestUsual.after.cents - floor) / 100) * 100)) above your minimum."
             ), [])
         }
 
@@ -594,9 +599,9 @@ public enum Afford {
         // In cash, the extra money already in checking covers part of it: savings only has to keep your balance at your
         // minimum at your usual pace (when that's less).
         let potGap = max(keepIt ? withKeep : shortfall, floorShort)
-        let cushionGap: Cents? = !onCard ? max(floorShort, floor - lowestUsual.after.cents) : nil
-        let usesCushion = cushionGap.map { $0 > 0 && $0 < potGap } ?? false
-        let gap = usesCushion ? cushionGap! : potGap
+        let cushionGap = max(floorShort, floor - lowestUsual.after.cents)
+        let usesCushion = cushionGap > 0 && cushionGap < potGap
+        let gap = usesCushion ? cushionGap : potGap
         let needFromSavings = min(available, round1(Double(gap)))
         let savingsCovers = gap > 0 && available >= gap
         if usesCushion && savingsCovers {
@@ -689,15 +694,12 @@ public enum Afford {
         let keep: Cents = room.usualAhead.map { Cents((Double($0) / 2).rounded(.up)) } ?? 0
         // In cash, the extra money already in checking counts too: the most that keeps your usual line at your minimum.
         let cashFits = max(min(free - keep, max(0, base.lowest.cents - floor)), min(lowestUsual.before.cents - floor, max(0, base.lowest.cents - floor)))
-        let fitsAsIs = onCard ? card!.capCents - card!.usualCents : reserved + cashFits
+        let fitsAsIs = onCard ? max(card!.capCents - card!.usualCents, min(lowestUsual.before.cents - floor, max(0, base.lowest.cents - floor))) : reserved + cashFits
         let cheaper = Advisor.floorDiv(max(0, fitsAsIs), 100) * 100
         if cheaper >= 500 && cheaper < req.amountCents {
-            let why = onCard
-                ? "That keeps your \(card!.name) bill under its max, so it's paid from cash"
-                : "That fits in your spending money for \(range(pot.start, pot.end))"
             options.append((AffordAction(
                 kind: .cheaper, title: "Cut it to \(money(cheaper))",
-                detail: "Spend at most \(money(cheaper)) on it. \(why) without moving anything.",
+                detail: "Spend at most \(money(cheaper)) on it. That keeps your balance at or above your minimum without moving anything.",
                 apply: .init(capCents: cheaper)
             ), 7))
         }
@@ -736,12 +738,12 @@ public enum Afford {
         c.lowest.after.cents += extra
         c.lowestUsual?.after.cents += extra
         // In cash, the extra money already in checking covers the rest when your balance stays at your minimum.
-        let cushion = c.card == nil && shortfall > 0 && (c.lowestUsual.map { $0.after.cents >= c.floorCents } ?? false)
+        let cushion = shortfall > 0 && (c.lowestUsual.map { $0.after.cents >= c.floorCents } ?? false)
         if cushion {
             c.room.cushion = shortfall + (c.room.keep ?? 0)
             c.room.shortfall = 0
         }
-        let fits = (shortfall == 0 || cushion) && (c.card.map { $0.withCents <= $0.capCents } ?? true) && c.lowest.after.cents >= c.floorCents
+        let fits = (shortfall == 0 || cushion) && (cushion || (c.card.map { $0.withCents <= $0.capCents } ?? true)) && c.lowest.after.cents >= c.floorCents
         if fits { c.verdict = .yes }
         return c
     }
@@ -749,12 +751,15 @@ public enum Afford {
     /// The lowest the balance gets with usual everyday spending in it.
     /// The first day the balance (with your usual everyday spending) goes under $0, and how far.
     /// The biggest single thing taking cash out on a day (at least $25), if any.
+    /// That day or in the week before it: what pushed the balance down (the latest, of the same size).
     static func biggestOut(_ f: Forecast, _ date: Day) -> AffordCheck.ZeroCause? {
-        let items = f.days.first { $0.date == date }?.items ?? []
-        var big: ForecastItem?
-        for i in items where i.cashEffectCents < (big?.cashEffectCents ?? 0) { big = i }
-        guard let big, big.cashEffectCents <= -2_500 else { return nil }
-        return .init(label: big.label, kind: big.kind.rawValue, cents: -big.cashEffectCents)
+        var big: (it: ForecastItem, date: Day)?
+        let from = date.adding(days: -6)
+        for d in f.days where d.date >= from && d.date <= date {
+            for it in d.items where it.cashEffectCents <= (big?.it.cashEffectCents ?? 0) { big = (it, d.date) }
+        }
+        guard let big, big.it.cashEffectCents <= -2_500 else { return nil }
+        return .init(label: big.it.label, kind: big.it.kind.rawValue, cents: -big.it.cashEffectCents, date: big.date)
     }
 
     static func firstBelowZero(_ input: EngineInput, _ f: Forecast, _ byDay: [Day: Cents]? = nil) -> LowPoint? {

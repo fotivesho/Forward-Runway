@@ -87,7 +87,8 @@ private struct PlanDetail: View {
 
     private var request: AffordRequest {
         AffordRequest(amountCents: view.plannedCents, date: event.date, paymentAccountId: view.checkCredit != nil && credit ? view.creditCardId : nil,
-                      reservedCents: view.advice?.capCents ?? 0, planId: event.id)
+                      // What the plan's own check set aside (the advisor's suggestion), not the amount it now counts at.
+                      reservedCents: (credit ? view.checkCredit : view.checkDebit)?.reservedCents ?? view.check?.reservedCents ?? 0, planId: event.id)
     }
 
     var body: some View {

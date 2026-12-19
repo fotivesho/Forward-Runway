@@ -64,10 +64,12 @@ export interface AffordCheck {
   floorCents: Cents;
   /** Cash already dips under your minimum without this purchase: how far, and when (not this purchase's doing). */
   alreadyShort?: { cents: Cents; date: ISODate } | null;
+  /** What was already set aside for it in your daily limits (the request's reservedCents), for showing spare cash with it. */
+  reservedCents?: Cents;
   /** With this purchase and your usual everyday spending: the first day checking goes below $0 (an overdraft), if any. */
   belowZero?: { cents: Cents; date: ISODate } | null;
   /** The biggest thing going out that day, so the overdraft date has a reason ("the Visa Rewards bill"). */
-  zeroCause?: { label: string; kind: string; cents: Cents } | null;
+  zeroCause?: { label: string; kind: string; cents: Cents; date: ISODate } | null;
   /** When the money actually leaves your cash. */
   cash: { date: ISODate; viaCard: string | null; statementCloses: ISODate | null; beyondHorizon: boolean };
   /** Paying by card: the statement it lands on, usual vs. with this purchase (incl. typical card spending). */
@@ -253,6 +255,7 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
     alternatives,
     plan,
     alreadyShort: floorShortBefore > 0 ? { cents: floorShortBefore, date: base.lowest.date } : null,
+    ...(reserved > 0 ? { reservedCents: reserved } : {}),
     belowZero,
     // (Not on the day of the purchase itself: that's the reason.)
     zeroCause: belowZero && belowZero.date !== req.date ? biggestOut(usualWith, belowZero.date) : null,
@@ -288,14 +291,15 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
   // More than this pay period's spare cash, but checking already holds a cushion above your minimum that
   // covers it: at your usual pace (every bill, plan and everyday cost counted) the balance never goes under
   // your minimum. That's money already there, so it's a plain yes: no move, and your daily limits don't change.
-  if (!(card && !cash.beyondHorizon) && floorShort === 0 && (shortfall > 0 || keepShort > 0) && lowestUsual.after.cents >= floor) {
+  // On a card too: past its max bill, the money is still there when the bill is paid.
+  if (floorShort === 0 && (shortfall > 0 || keepShort > 0) && lowestUsual.after.cents >= floor) {
     room.cushion = shortfall + keepShort;
     if (keepShort > 0) room.keep = keepShort;
     room.shortfall = 0;
     return result("yes", "Yes, it fits.", {
       kind: "go",
       title: "Go ahead",
-      detail: `It's more than this pay period's spare cash, so ${money(Math.ceil(room.cushion / 100) * 100)} comes from the extra money already in checking. At your usual pace your balance stays at least ${money(Math.round((lowestUsual.after.cents - floor) / 100) * 100)} above your minimum, and your daily limits don't change.`,
+      detail: `It's more than ${card && !cash.beyondHorizon ? "your max card bill" : "this pay period's spare cash"}, so ${money(Math.ceil(room.cushion / 100) * 100)} comes from the extra money already in checking. At your usual pace your balance stays at least ${money(Math.round((lowestUsual.after.cents - floor) / 100) * 100)} above your minimum.`,
     }, []);
   }
 
@@ -365,7 +369,7 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
   // In cash, the extra money already in checking covers part of it: savings only has to keep your balance at your
   // minimum at your usual pace (when that's less).
   const potGap = Math.max(keepIt ? withKeep : shortfall, floorShort);
-  const cushionGap = !(card && !cash.beyondHorizon) ? Math.max(floorShort, floor - lowestUsual.after.cents) : Number.POSITIVE_INFINITY;
+  const cushionGap = Math.max(floorShort, floor - lowestUsual.after.cents);
   const usesCushion = cushionGap > 0 && cushionGap < potGap;
   const gap = usesCushion ? cushionGap : potGap;
   const needFromSavings = Math.min(available, round1(gap));
@@ -458,10 +462,10 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
   const keep = room.usualAhead != null ? Math.ceil(room.usualAhead / 2) : 0;
   // In cash, the extra money already in checking counts too: the most that keeps your usual line at your minimum.
   const cashFits = Math.max(Math.min(free - keep, Math.max(0, base.lowest.cents - floor)), Math.min(lowestUsual.before.cents - floor, Math.max(0, base.lowest.cents - floor)));
-  const fitsAsIs = card && !cash.beyondHorizon ? card.capCents - card.usualCents : reserved + cashFits;
+  const fitsAsIs = card && !cash.beyondHorizon ? Math.max(card.capCents - card.usualCents, Math.min(lowestUsual.before.cents - floor, Math.max(0, base.lowest.cents - floor))) : reserved + cashFits;
   const cheaper = Math.floor(Math.max(0, fitsAsIs) / 100) * 100;
   if (cheaper >= 500 && cheaper < req.amountCents) {
-    options.push({ kind: "cheaper", rank: 7, title: `Cut it to ${money(cheaper)}`, detail: `Spend at most ${money(cheaper)} on it. ${card && !cash.beyondHorizon ? `That keeps your ${card.name} bill under its max, so it's paid from cash` : `That fits in your spending money for ${range(pot.start, pot.end)}`} without moving anything.`, apply: { capCents: cheaper } });
+    options.push({ kind: "cheaper", rank: 7, title: `Cut it to ${money(cheaper)}`, detail: `Spend at most ${money(cheaper)} on it. That keeps your balance at or above your minimum without moving anything.`, apply: { capCents: cheaper } });
   }
 
   options.sort((a, b) => a.rank - b.rank);
@@ -508,10 +512,10 @@ export function previewOption(ctx: AffordContext, req: AffordRequest, option: Af
   const lowest = { ...c.lowest, after: { ...c.lowest.after, cents: c.lowest.after.cents + extra } };
   const lowestUsual = c.lowestUsual && { ...c.lowestUsual, after: { ...c.lowestUsual.after, cents: c.lowestUsual.after.cents + extra } };
   // In cash, the extra money already in checking covers the rest when your balance stays at your minimum.
-  const cushion = !card && shortfall > 0 && !!lowestUsual && lowestUsual.after.cents >= c.floorCents;
+  const cushion = shortfall > 0 && !!lowestUsual && lowestUsual.after.cents >= c.floorCents;
   if (cushion) room.cushion = shortfall + (c.room.keep ?? 0);
   if (cushion) room.shortfall = 0;
-  const fits = (shortfall === 0 || cushion) && (!card || card.withCents <= card.capCents) && lowest.after.cents >= c.floorCents;
+  const fits = (shortfall === 0 || cushion) && (!card || card.withCents <= card.capCents || cushion) && lowest.after.cents >= c.floorCents;
   return { ...c, room, card, lowest, lowestUsual, verdict: fits ? "yes" : c.verdict };
 }
 
@@ -528,11 +532,15 @@ export function usualLow(input: EngineInput, f: Forecast, byDay?: Record<ISODate
 }
 
 /** The first day the balance (with your usual everyday spending) goes under $0, and how far. */
-/** The biggest single thing taking cash out on a day (at least $25), if any. */
-function biggestOut(f: Forecast, date: ISODate): { label: string; kind: string; cents: Cents } | null {
-  const items = f.days.find((d) => d.date === date)?.items ?? [];
-  const big = items.reduce<Forecast["days"][number]["items"][number] | null>((m, i) => (i.cashEffectCents < (m?.cashEffectCents ?? 0) ? i : m), null);
-  return big && big.cashEffectCents <= -2_500 ? { label: big.label, kind: big.kind, cents: -big.cashEffectCents } : null;
+/** The biggest single thing taking cash out that day or in the week before it (at least $25), if any: what
+ * pushed the balance down (the latest, of the same size). */
+function biggestOut(f: Forecast, date: ISODate): { label: string; kind: string; cents: Cents; date: ISODate } | null {
+  let big: { it: Forecast["days"][number]["items"][number]; date: ISODate } | null = null;
+  for (const d of f.days) {
+    if (d.date < addDays(date, -6) || d.date > date) continue;
+    for (const it of d.items) if (it.cashEffectCents <= (big?.it.cashEffectCents ?? 0)) big = { it, date: d.date };
+  }
+  return big && big.it.cashEffectCents <= -2_500 ? { label: big.it.label, kind: big.it.kind, cents: -big.it.cashEffectCents, date: big.date } : null;
 }
 
 function firstBelowZero(input: EngineInput, f: Forecast, byDay?: Record<ISODate, Cents>): { cents: Cents; date: ISODate } | null {
