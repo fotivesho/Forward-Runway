@@ -147,7 +147,12 @@ struct BudgetView: View {
                     lines(m.save.lines, m, .save)
                 }
             }
-            FoldingSection(title: "Everyday", share: share(m.everyday.cents, m), cents: m.everyday.cents, open: $everydayOpen,
+            // The budgets themselves (the hero's "of $X"); spending past a budget is said beside it, as on the website.
+            let everydayBudgets = m.everyday.categories.reduce(0) { $0 + $1.budgetCents }
+            let everydayOver = m.everyday.cents - everydayBudgets
+            let everydayShare = share(everydayBudgets, m)
+            FoldingSection(title: "Everyday", share: everydayOver > 0 ? (everydayShare.isEmpty ? "" : everydayShare + " · ") + "+" + Format.dollars(everydayOver) + " over" : everydayShare,
+                           cents: everydayBudgets, open: $everydayOpen,
                            action: everydayOpen ? AnyView(editButton) : nil) {
                 TriBar(spent: m.everyday.spent, planned: m.everyday.planned, budget: m.everyday.cents, tint: Theme.brand, pace: m.mode == .now ? m.pace : nil)
             } content: {

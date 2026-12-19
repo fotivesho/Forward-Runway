@@ -783,6 +783,8 @@ export function BudgetList({ fixed, rows, pace, mode, monthKey, monthName, histo
   const budget = rows.reduce((t, r) => t + r.budgetCents, 0);
   const spent = rows.reduce((t, r) => t + r.spentCents, 0);
   const planned = rows.reduce((t, r) => t + r.planned.reduce((u, p) => u + p.cents, 0), 0);
+  // The budgets themselves (the hero's "of $X"); spending past a budget is said beside it, not folded in.
+  const everydayOver = rows.reduce((t, r) => t + Math.max(0, r.spentCents + r.planned.reduce((u, p) => u + p.cents, 0) - r.budgetCents), 0);
   const openRow = rows.find((r) => r.category === openCat);
   return (
     <div className="space-y-3">
@@ -810,7 +812,7 @@ export function BudgetList({ fixed, rows, pace, mode, monthKey, monthName, histo
       })}
       {rows.length > 0 && (
         <div className="list-group overflow-hidden">
-          <SectionHead name="Everyday" pct={pctOf(budget, income)} cents={rows.reduce((t, r) => t + Math.max(r.budgetCents, r.spentCents + r.planned.reduce((u, p) => u + p.cents, 0)), 0)} open={!!open.everyday} onToggle={() => toggle("everyday")}
+          <SectionHead name="Everyday" pct={everydayOver > 0 ? `${pctOf(budget, income) ? pctOf(budget, income) + " · " : ""}+${"$" + Math.round(everydayOver / 100).toLocaleString("en-US")} over` : pctOf(budget, income)} cents={budget} open={!!open.everyday} onToggle={() => toggle("everyday")}
             bar={<TriBar spent={mode === "plan" ? 0 : spent} planned={planned} budget={budget} color="var(--color-brand)" pace={mode === "now" ? pace : undefined} />}
             action={open.everyday ? (
               <button type="button" onClick={() => setEditing((e) => !e)} className={`press ml-1 shrink-0 rounded-full px-3 py-1.5 text-[13px] font-semibold ${editing ? "bg-brand text-brand-ink" : "bg-surface-2 text-ink"}`}>
