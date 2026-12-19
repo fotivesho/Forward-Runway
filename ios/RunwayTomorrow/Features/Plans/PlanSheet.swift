@@ -298,7 +298,7 @@ private struct PlanDetail: View {
             PayWithSwitch(cards: cardChoice, selection: Binding(get: { credit ? (view.creditCardId ?? "") : "" }, set: { credit = !$0.isEmpty }))
             if let other, let check, Self.rank(other.verdict) < Self.rank(check.verdict) {
                 Button { credit.toggle() } label: {
-                    Label("\(other.verdict == .yes ? "You're good" : "With a change") on \(credit ? "debit" : "credit")", systemImage: "sparkles")
+                    Label("\(other.verdict == .yes ? "Fits" : "With a change") on \(credit ? "debit" : "credit")", systemImage: "sparkles")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(PlanTone.color(other.verdict))
                         .padding(.horizontal, 10)
@@ -331,7 +331,7 @@ private struct PlanDetail: View {
                 if moved > 0 { Text("• \(Format.dollars(moved)) from savings scheduled") }
                 if event.decision == .cheaper, let a = view.advice { Text("• Capped at \(Format.dollars(a.capCents))") }
                 if let c = view.check, !skipped {
-                    Text("Now: \(c.verdict == .yes ? "you're good" : c.verdict == .yesWithPlan ? "still tight" : "still short")")
+                    Text("Now: \(c.verdict == .yes ? "fits" : c.verdict == .yesWithPlan ? "fits with a change" : "not yet")")
                         .font(.caption).foregroundStyle(.secondary)
                 }
             }
@@ -439,7 +439,7 @@ private struct PlanDetail: View {
             if let a = moveAnswer, let moveTo {
                 HStack(spacing: 6) {
                     Text("On \(Format.shortDate(moveTo)):").foregroundStyle(.secondary)
-                    Text(a.verdict == .yes ? "You're good" : a.verdict == .yesWithPlan ? "With a change" : "Not yet")
+                    Text(a.verdict == .yes ? "Fits" : a.verdict == .yesWithPlan ? "With a change" : "Not yet")
                         .fontWeight(.semibold)
                         .foregroundStyle(PlanTone.color(a.verdict))
                 }

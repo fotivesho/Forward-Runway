@@ -36,7 +36,7 @@ const OWN_KINDS: Array<[string | null, string]> = [
   ["Dining", "Dining out"], ["Shopping", "Shopping"], ["Entertainment", "Event or show"], ["Travel", "Trip"], ["Gifts", "Gift"],
   ["Celebrations", "Party"], ["Personal care", "Self-care"], ["Home", "Home"], ["Car", "Car"], [null, "Something else"],
 ];
-const VERDICT_SHORT = { yes: "Good", yes_with_plan: "With a change", not_yet: "Not yet" } as const;
+const VERDICT_SHORT = { yes: "Fits", yes_with_plan: "With a change", not_yet: "Not yet" } as const;
 
 /**
  * What if: the money question, answered in one place. Your numbers up top, one question box,

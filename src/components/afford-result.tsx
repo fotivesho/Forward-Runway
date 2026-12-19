@@ -327,12 +327,12 @@ export function explain(check: AffordCheck, reservedCents = 0): { title: string;
       return { title: "Fits if you keep to your limits", why: w.why };
     }
     if (card) {
-      return { title: "You're good", why: `${card.name.split(" ")[0]} bill ${formatShort(card.due)} becomes ${dollars(card.withCents)}, payable in full.` };
+      return { title: "It fits", why: `${card.name.split(" ")[0]} bill ${formatShort(card.due)} becomes ${dollars(card.withCents)}, payable in full.` };
     }
     if (r.borrowed > 0) {
-      return { title: "You're good, just", why: `Uses ${dollars(r.borrowed)} of next pay period's money.` };
+      return { title: "It fits, just", why: `Uses ${dollars(r.borrowed)} of next pay period's money.` };
     }
-    return { title: "You're good", why: `${dollars(r.after)} left for ${period} after this.` };
+    return { title: "It fits", why: `${dollars(r.after)} left for ${period} after this.` };
   }
   const gap = below
     ? `Drops you to ${dollars(after)}, under your ${dollars(floor)} minimum.`

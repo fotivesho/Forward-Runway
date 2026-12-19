@@ -2,7 +2,7 @@ import SwiftUI
 import RunwayKit
 
 /// How a plan reads everywhere (advisor.tsx EventCard): its category glyph, the amount it counts at, and
-/// the same answer as "Can I afford it?" (You're good / With a change / Not yet), or "Needs a cost".
+/// the same answer as "Can I afford it?" (Fits / With a change / Not yet), or "Needs a cost".
 extension EventView {
     /// Costs nothing (a meeting, "not spending"): kept out of the way.
     var isFree: Bool { plannedCents == 0 && !estimate.needsInput }
@@ -13,11 +13,11 @@ extension EventView {
     /// The amount shown: what you plan to spend, or the advisor's cap without an answer.
     var shownCents: Cents { check != nil ? plannedCents : (advice?.capCents ?? estimate.cents) }
 
-    /// "Covered", "You're good", "With a change", "Not yet".
+    /// "Planned", "Fits", "With a change", "Not yet".
     var verdictLabel: String? {
         guard let c = check else { return nil }
         switch c.verdict {
-        case .yes: return c.headline == "Yes, it's already planned." ? "Planned" : "You're good"
+        case .yes: return c.headline == "Yes, it's already planned." ? "Planned" : "Fits"
         case .yesWithPlan: return "With a change"
         case .notYet: return "Not yet"
         }
