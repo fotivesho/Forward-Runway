@@ -733,7 +733,7 @@ private struct CategoriesCard: View {
                     if abs(gap) < 2_500 {
                         Text("on pace").font(.caption2).foregroundStyle(.secondary)
                     } else {
-                        Text("\(gap > 0 ? "+" : "−")\(Format.dollars(abs(gap))) vs usual")
+                        Text("\(Format.dollars(abs(gap))) \(gap > 0 ? "ahead of" : "under") pace")
                             .font(.caption2.weight(.semibold))
                             .foregroundStyle(gap > 0 ? Theme.warn : Theme.brand)
                     }

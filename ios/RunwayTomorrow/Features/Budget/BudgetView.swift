@@ -858,7 +858,7 @@ struct HistoryCard: View {
         let frac = min(1, Double(start.days(until: today) + 1) / Double(start.days(until: start.endOfMonth) + 1))
         let d = history.nowCents - Cents((Double(usualCents) * frac).rounded())
         if abs(d) < 2_500 { return ("on pace", .muted) }
-        return ("\(d > 0 ? "+" : "−")\(Format.dollars(abs(d))) vs usual", d > 0 ? .warn : .brand)
+        return ("\(Format.dollars(abs(d))) \(d > 0 ? "ahead of" : "under") pace", d > 0 ? .warn : .brand)
     }
 
     private func color(_ tone: CategoryHistory.Tone) -> Color {
@@ -875,9 +875,10 @@ struct HistoryCard: View {
                 tile(Day.today().date().formatted(.dateTime.month(.wide)), Format.dollars(history.nowCents), sub: vs?.text ?? "", subTone: vs?.tone ?? .muted,
                      valueTone: (vs?.tone ?? .muted) == .warn ? Theme.warn : Theme.display)
                 tile(usualCents != nil ? "Usually" : "Average", Format.dollars(avg), sub: "a month", subTone: .muted, valueTone: Theme.display)
-                if let text = history.trendText {
-                    tile("Trend", text, sub: history.trendLabel, subTone: .muted, valueTone: color(history.trendTone),
-                         symbol: history.trendTone == .muted ? "minus" : (history.trend ?? 0) > 0 ? "arrow.up.right" : "arrow.down.right")
+                // Last month: a plain fact, so it can't disagree with what Insights noticed (as on the website).
+                if let i = history.bars.firstIndex(where: { $0.current }), i > 0 {
+                    let prev = history.bars[i - 1]
+                    tile("Last month", Format.dollars(prev.cents), sub: prev.label, subTone: .muted, valueTone: Theme.display)
                 }
             }
             chart

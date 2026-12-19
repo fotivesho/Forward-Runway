@@ -20,7 +20,6 @@ import { Info } from "./info";
 import { Money, useHideAmounts } from "./privacy";
 import { Modal } from "./modal";
 import { AvgLine, shortMoney } from "./avg-line";
-import { TrendingDown, TrendingUp, Minus } from "lucide-react";
 import { useTxnDrill } from "./txn-drill";
 import { CategoryEditButton } from "./category-editor";
 import { MerchantDrill } from "./transaction-list";
@@ -233,8 +232,6 @@ export function CategoryReport({ cat, data, items, by = "month", periodName = mo
   const max = h.maxCents;
   const now = data[data.length - 1]!;
   const nowCents = h.nowCents;
-  const trend = h.trend;
-  const trendLabel = h.trendLabel;
   const unit = by === "month" ? "month" : "pay period";
   const picked = data.find((m) => m.month === pick) ?? null;
   const from = picked?.month ?? shown[0]!.month;
@@ -242,14 +239,14 @@ export function CategoryReport({ cat, data, items, by = "month", periodName = mo
   const list = items.filter((i) => i.date >= from && i.date <= to);
   const rows = list;
   const pace = avg ? nowCents / avg : 0;
-  const TrendIcon = trend == null || Math.abs(trend) < 10 ? Minus : trend > 0 ? TrendingUp : TrendingDown;
-  const trendTone = TONE[h.trendTone];
+  // The one before this: a plain fact, so it can't disagree with what Insights noticed.
+  const prevBar = shown[shown.findIndex((m) => m.month === now.month) - 1] ?? null;
 
   // A level deeper: one name's history, with a way back to the category.
   if (drill) return <MerchantDrill txnId={drill} onBack={() => setDrill(null)} />;
   return (
     <div className="space-y-4">
-      <ul className={`grid gap-2 text-center ${trend == null ? "grid-cols-2" : "grid-cols-3"}`}>
+      <ul className={`grid gap-2 text-center ${prevBar == null ? "grid-cols-2" : "grid-cols-3"}`}>
         <li className="rounded-xl bg-surface-2/60 px-1 py-2">
           <span className="block text-[11px] text-faint">This {unit}</span>
           <span className={`block font-num text-lg leading-tight ${pace > 1.1 ? "text-warn" : "text-display"}`}><Money cents={nowCents} whole /></span>
@@ -263,12 +260,10 @@ export function CategoryReport({ cat, data, items, by = "month", periodName = mo
           <span className="block font-num text-lg leading-tight text-display"><Money cents={avg} whole /></span>
           <span className="block text-[10px] text-faint">a {unit}</span>
         </li>
-        {trend != null && <li className="rounded-xl bg-surface-2/60 px-1 py-2">
-          <span className="block text-[11px] text-faint">Trend</span>
-          <span className={`flex items-center justify-center gap-1 font-num text-lg leading-tight ${trendTone}`}>
-            <TrendIcon size={16} strokeWidth={2.4} aria-hidden />{h.trendText ?? "—"}
-          </span>
-          <span className="block text-[10px] text-faint">{trendLabel}</span>
+        {prevBar != null && <li className="rounded-xl bg-surface-2/60 px-1 py-2">
+          <span className="block text-[11px] text-faint">Last {unit}</span>
+          <span className="block font-num text-lg leading-tight text-display"><Money cents={prevBar.categories[cat] ?? 0} whole /></span>
+          <span className="block text-[10px] text-faint">{by === "month" ? prevBar.label : formatShort(prevBar.month)}</span>
         </li>}
       </ul>
 
@@ -363,7 +358,7 @@ function VsUsual({ now, byNow, small }: { now: number; byNow: number; small?: bo
   const d = now - byNow;
   const size = small ? "text-[10px]" : "text-[13px]";
   if (Math.abs(d) < 2_500) return <span className={`block ${size} text-faint`}>on pace</span>;
-  return <span className={`block ${size} font-semibold ${d > 0 ? "text-warn" : "text-brand"}`}>{d > 0 ? "+" : "−"}<Money cents={Math.abs(d)} whole /> vs usual</span>;
+  return <span className={`block ${size} font-semibold ${d > 0 ? "text-warn" : "text-brand"}`}><Money cents={Math.abs(d)} whole /> {d > 0 ? "ahead of" : "under"} pace</span>;
 }
 
 /** How far from average: "+20%" in amber when higher, "−15%" in green when lower, "≈ avg" when close. */
