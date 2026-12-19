@@ -104,7 +104,7 @@ struct AffordSheet: View {
                                             .foregroundStyle(Theme.display)
                                             .multilineTextAlignment(.leading)
                                             .fixedSize(horizontal: false, vertical: true)
-                                        Text("Your lowest balance stays \(AffordText.dollars(card.low)) (\(card.lowDate.short)).")
+                                        Text("Your lowest balance would be \(AffordText.dollars(card.low)) (\(card.lowDate.short)), still \(AffordText.dollars(card.low - check.floorCents)) above your minimum.")
                                             .font(.footnote)
                                             .foregroundStyle(.secondary)
                                     }

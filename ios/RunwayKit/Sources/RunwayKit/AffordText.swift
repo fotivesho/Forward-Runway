@@ -122,6 +122,8 @@ public enum AffordText {
             }
             return Said(title: "Fits", why: "Your spare cash for \(period) goes from \(dollars(r.before)) to \(dollars(r.after)).")
         }
+        // Spare cash as said beside a shortfall: whatever is past it (rounded up) and it add up to the price exactly.
+        let spare = dollars(r.before + r.shortfall - Cents((Double(r.shortfall) / 100).rounded(.up)) * 100)
         let dip = "your balance would dip to \(dollars(after)) on \(afterDate.short), under your \(dollars(floor)) minimum."
         let gap: String
         if below {
@@ -130,7 +132,7 @@ public enum AffordText {
             gap = "\(first(card.name)) bill would be \(dollars(card.withCents - card.capCents)) more than you can pay."
         } else {
             let up = Cents((Double(r.shortfall) / 100).rounded(.up)) * 100
-            gap = "That's \(dollars(up)) more than your spare cash for \(period) (\(dollars(r.before)))."
+            gap = "That's \(dollars(up)) more than your spare cash for \(period) (\(spare))."
         }
         // With a change: one reason, the one the change answers (as on the website).
         if check.verdict == .yesWithPlan {
@@ -139,8 +141,8 @@ public enum AffordText {
             if r.shortfall > 0 && card == nil {
                 let extra = dollars(Cents((Double(r.shortfall) / 100).rounded(.up)) * 100)
                 why = check.action.kind == .move
-                    ? "That's the part past your \(dollars(r.before)) spare cash for \(period)."
-                    : "Your spare cash for \(period) is \(dollars(r.before)), so the other \(extra) \(check.action.kind == .lean ? "comes from your next pay periods" : "needs the change")."
+                    ? "That's the part past your \(spare) spare cash for \(period)."
+                    : "Your spare cash for \(period) is \(spare), so the other \(extra) \(check.action.kind == .lean ? "comes from your next pay periods" : "needs the change")."
             } else if below {
                 why = "\(without) \(dip)"
             } else {
@@ -150,7 +152,7 @@ public enum AffordText {
         }
         // Both reasons when both apply, so a savings amount bigger than the dip still adds up.
         let both = below && r.shortfall > 0 && card == nil
-            ? "It's more than your spare cash for \(period) (\(dollars(r.before))), and \(dip)"
+            ? "It's more than your spare cash for \(period) (\(spare)), and \(dip)"
             : gap
         return Said(title: "Not yet", why: "\(both) Savings can't cover it yet.")
     }

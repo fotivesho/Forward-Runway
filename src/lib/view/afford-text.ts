@@ -93,12 +93,14 @@ export function explain(check: AffordCheck, reservedCents = 0, fixLabel?: string
     }
     return { title: "Fits", why: `Your spare cash for ${period} goes from ${dollars(r.before)} to ${dollars(r.after)}.` };
   }
+  // Spare cash as said beside a shortfall: whatever is past it (rounded up) and it add up to the price exactly.
+  const spare = dollars(r.before + r.shortfall - Math.ceil(r.shortfall / 100) * 100);
   const dip = `your balance would dip to ${dollars(after)} on ${formatShort(afterDate)}, under your ${dollars(floor)} minimum.`;
   const gap = below
     ? `Without a change, ${dip}`
     : card
       ? `${card.name.split(" ")[0]} bill would be ${dollars(card.withCents - card.capCents)} more than you can pay.`
-      : `That's ${dollars(Math.ceil(r.shortfall / 100) * 100)} more than your spare cash for ${period} (${dollars(r.before)}).`;
+      : `That's ${dollars(Math.ceil(r.shortfall / 100) * 100)} more than your spare cash for ${period} (${spare}).`;
   // With a change: one reason, the one the change answers. Past your spare cash, say where the rest comes from,
   // so the amount in the change (from savings, or a few dollars a day less) is the gap you see.
   if (check.verdict === "yes_with_plan") {
@@ -106,12 +108,12 @@ export function explain(check: AffordCheck, reservedCents = 0, fixLabel?: string
     const extra = dollars(Math.ceil(r.shortfall / 100) * 100);
     const why = r.shortfall > 0 && !card
       ? check.action.kind === "move"
-        ? `That's the part past your ${dollars(r.before)} spare cash for ${period}.`
-        : `Your spare cash for ${period} is ${dollars(r.before)}, so the other ${extra} ${check.action.kind === "lean" ? "comes from your next pay periods" : "needs the change"}.`
+        ? `That's the part past your ${spare} spare cash for ${period}.`
+        : `Your spare cash for ${period} is ${spare}, so the other ${extra} ${check.action.kind === "lean" ? "comes from your next pay periods" : "needs the change"}.`
       : below ? `${without} ${dip}` : gap;
     return { title: verdictWord(check), why: `${fixLabel ? `${fixLabel}.` : doableTitle(check.action)} ${why}` };
   }
   // Both reasons when both apply, so a savings amount bigger than the dip still adds up.
-  const both = below && r.shortfall > 0 && !card ? `It's more than your spare cash for ${period} (${dollars(r.before)}), and ${dip}` : gap;
+  const both = below && r.shortfall > 0 && !card ? `It's more than your spare cash for ${period} (${spare}), and ${dip}` : gap;
   return { title: "Not yet", why: `${both} Savings can't cover it yet.` };
 }

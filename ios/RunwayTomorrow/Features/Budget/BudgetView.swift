@@ -418,7 +418,7 @@ private struct BudgetHero: View {
                     if !balanced && free > 0 { key(freeColor, month.mode == .past ? "Left over" : "Not planned", freeW, stripes: true) }
                 }
                 if overIn > 0 {
-                    GridRow { key(Self.over, "Over, with plans", overIn) }
+                    GridRow { key(Self.over, "Over after plans", overIn) }
                 }
             }
             .font(.caption)
@@ -729,7 +729,7 @@ private struct CategoryRow: View {
                              : "\(Format.dollars(abs(category.freeCents))) \(category.freeCents < -50 ? "over" : "left")")
                             .font(.subheadline.weight(.bold))
                             .foregroundStyle(category.freeCents < -50 ? overTint : Color.primary)
-                        Text("of \(Format.dollars(category.budgetCents))" + (planOver ? " with plans" : "")).font(.caption).foregroundStyle(.secondary)
+                        Text("of \(Format.dollars(category.budgetCents))" + (planOver ? ", after plans" : "")).font(.caption).foregroundStyle(.secondary)
                     }
                     .monospacedDigit()
                     .frame(minWidth: 80, alignment: .trailing)
@@ -1523,7 +1523,8 @@ private struct DrillStage: View {
 
     /// "December: $120 with no job yet" / "$756 over your income" / "Balanced": the whole month.
     private var monthLeft: some View {
-        let left = month.freeCents
+        // From the rounded parts, the same as the pay key ("$79 over" everywhere).
+        let left = Format.whole(month.income.cents) - Format.whole(month.bills.cents + month.save.cents) - Format.whole(month.everyday.cents)
         let balanced = abs(left) < 500
         let over = left < 0 && !balanced
         let tint = over ? Theme.danger : Theme.brand

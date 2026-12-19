@@ -336,7 +336,7 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace,
         <PayKey c={C.spent} label="Spent" cents={spentIn} />
         {aheadIn > 0 && <PayKey c={C.ahead} label="Plans ahead" cents={aheadIn} />}
         <PayKey c={C.left} label="Left to spend" cents={leftShown} />
-        {overIn > 0 && <PayKey c={HERO.over} label="Over, with plans" cents={overIn} />}
+        {overIn > 0 && <PayKey c={HERO.over} label="Over after plans" cents={overIn} />}
         {/* Past your pay is said on the total line below, not as another piece of the bar. */}
         {!balanced && free > 0 && <PayKey c={C.free} label={mode === "past" ? "Left over" : "Not planned"} cents={freeW} stripes />}
       </p>
@@ -889,7 +889,7 @@ export function BudgetList({ fixed, rows, pace, mode, monthKey, monthName, histo
                           <span className="block text-[15px] font-bold tabular" style={{ color: isOver ? tone : undefined }}>
                             {!isOver && mode !== "past" && p > 0 && free < 50 ? <><Money cents={p} whole /> planned</> : <><Money cents={Math.abs(free)} whole /> {isOver ? "over" : mode === "past" ? "unspent" : "left"}</>}
                           </span>
-                          <span className="block text-[12px] text-faint"><>of <Money cents={r.budgetCents} whole />{planOver ? " with plans" : ""}</></span>
+                          <span className="block text-[12px] text-faint"><>of <Money cents={r.budgetCents} whole />{planOver ? ", after plans" : ""}</></span>
                         </span>
                       )}
                     </button>

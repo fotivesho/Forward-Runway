@@ -15,7 +15,7 @@
     },
     {
      "id": "00000000-0000-4000-8000-000000000002",
-     "name": "Emergency Savings",
+     "name": "Emergency fund",
      "kind": "savings",
      "balanceCents": 420000,
      "balanceAsOf": "2026-12-03",
@@ -6636,7 +6636,7 @@
     },
     {
      "id": "00000000-0000-4000-8000-000000000002",
-     "name": "Emergency Savings",
+     "name": "Emergency fund",
      "kind": "savings",
      "balanceCents": 420000,
      "balanceAsOf": "2026-12-18",
@@ -13285,7 +13285,7 @@
     },
     {
      "id": "00000000-0000-4000-8000-000000000002",
-     "name": "Emergency Savings",
+     "name": "Emergency fund",
      "kind": "savings",
      "balanceCents": 420000,
      "balanceAsOf": "2027-02-24",
@@ -19866,7 +19866,7 @@
     },
     {
      "id": "00000000-0000-4000-8000-000000000002",
-     "name": "Emergency Savings",
+     "name": "Emergency fund",
      "kind": "savings",
      "balanceCents": 420000,
      "balanceAsOf": "2027-06-30",

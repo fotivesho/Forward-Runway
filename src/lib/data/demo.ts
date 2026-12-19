@@ -151,7 +151,7 @@ export function demoSnapshot(today: ISODate, nowIso: string): Snapshot {
     settings: { ...DEFAULT_SETTINGS, cashFloorCents: 50_000 },
     accounts: [
       { id: ID.checking, name: "Everyday Checking", kind: "checking", balanceCents: 284_000, balanceAsOf: today, balanceSource: "manual", balanceUpdatedAt: hoursAgo(3), isSpendable: true },
-      { id: ID.savings, name: "Emergency Savings", kind: "savings", balanceCents: 420_000, balanceAsOf: daysAgo(2), balanceSource: "manual", balanceUpdatedAt: hoursAgo(50), isSpendable: false },
+      { id: ID.savings, name: "Emergency fund", kind: "savings", balanceCents: 420_000, balanceAsOf: daysAgo(2), balanceSource: "manual", balanceUpdatedAt: hoursAgo(50), isSpendable: false },
       { id: ID.wedding, name: "Wedding Fund", kind: "savings", balanceCents: 960_000, balanceAsOf: daysAgo(2), balanceSource: "manual", balanceUpdatedAt: hoursAgo(50), isSpendable: false },
       {
         id: ID.visa, name: "Visa Rewards", kind: "credit_card", balanceCents: 124_000, balanceAsOf: today, balanceSource: "statement",

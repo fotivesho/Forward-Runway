@@ -15,7 +15,7 @@
     },
     {
      "id": "00000000-0000-4000-8000-000000000002",
-     "name": "Emergency Savings",
+     "name": "Emergency fund",
      "kind": "savings",
      "balanceCents": 420000,
      "balanceAsOf": "2026-12-01",
@@ -3797,7 +3797,7 @@
     },
     {
      "id": "00000000-0000-4000-8000-000000000002",
-     "name": "Emergency Savings",
+     "name": "Emergency fund",
      "kind": "savings",
      "balanceCents": 420000,
      "balanceAsOf": "2026-12-01",
@@ -7588,7 +7588,7 @@
     },
     {
      "id": "00000000-0000-4000-8000-000000000002",
-     "name": "Emergency Savings",
+     "name": "Emergency fund",
      "kind": "savings",
      "balanceCents": 420000,
      "balanceAsOf": "2027-06-30",
@@ -11372,7 +11372,7 @@
     "sources": [
      {
       "accountId": "00000000-0000-4000-8000-000000000002",
-      "name": "Emergency Savings",
+      "name": "Emergency fund",
       "availableCents": 420000,
       "protected": false,
       "useCents": 0
@@ -11421,7 +11421,7 @@
     "sources": [
      {
       "accountId": "00000000-0000-4000-8000-000000000002",
-      "name": "Emergency Savings",
+      "name": "Emergency fund",
       "availableCents": 420000,
       "protected": false,
       "useCents": 0
@@ -11470,7 +11470,7 @@
     "sources": [
      {
       "accountId": "00000000-0000-4000-8000-000000000002",
-      "name": "Emergency Savings",
+      "name": "Emergency fund",
       "availableCents": 420000,
       "protected": false,
       "useCents": 420000
@@ -11510,7 +11510,7 @@
     ],
     "cashLeavesOn": "2026-12-23",
     "steps": [
-     "Move $4,200.00 from Emergency Savings to checking by Dec 23.",
+     "Move $4,200.00 from Emergency fund to checking by Dec 23.",
      "Buy on Dec 23 with Everyday Checking.",
      "Rebuild with $1,400.00/month for 3 months (about $46.06 less per day of flexible spending), done by Mar 1."
     ]
@@ -11544,7 +11544,7 @@
     "sources": [
      {
       "accountId": "00000000-0000-4000-8000-000000000002",
-      "name": "Emergency Savings",
+      "name": "Emergency fund",
       "availableCents": 420000,
       "protected": false,
       "useCents": 420000
@@ -11584,7 +11584,7 @@
     ],
     "cashLeavesOn": "2026-12-23",
     "steps": [
-     "Move $4,200.00 from Emergency Savings to checking by Dec 23.",
+     "Move $4,200.00 from Emergency fund to checking by Dec 23.",
      "Move $4,042.50 from Wedding Fund to checking by Dec 23.",
      "Buy on Dec 23 with Everyday Checking.",
      "Rebuild with $2,747.50/month for 3 months (about $90.38 less per day of flexible spending), done by Mar 1."
@@ -11619,7 +11619,7 @@
     "sources": [
      {
       "accountId": "00000000-0000-4000-8000-000000000002",
-      "name": "Emergency Savings",
+      "name": "Emergency fund",
       "availableCents": 420000,
       "protected": false,
       "useCents": 420000
@@ -11659,7 +11659,7 @@
     ],
     "cashLeavesOn": "2027-01-02",
     "steps": [
-     "Move $4,200.00 from Emergency Savings to checking by Jan 2.",
+     "Move $4,200.00 from Emergency fund to checking by Jan 2.",
      "Move $9,600.00 from Wedding Fund to checking by Jan 2.",
      "Buy on Jan 2 with Everyday Checking.",
      "Rebuild with $2,300.00/month for 6 months (about $75.66 less per day of flexible spending), done by Jul 1."
@@ -11694,7 +11694,7 @@
     "sources": [
      {
       "accountId": "00000000-0000-4000-8000-000000000002",
-      "name": "Emergency Savings",
+      "name": "Emergency fund",
       "availableCents": 420000,
       "protected": false,
       "useCents": 0
@@ -11752,7 +11752,7 @@
     "sources": [
      {
       "accountId": "00000000-0000-4000-8000-000000000002",
-      "name": "Emergency Savings",
+      "name": "Emergency fund",
       "availableCents": 420000,
       "protected": false,
       "useCents": 0
@@ -11809,7 +11809,7 @@
     "sources": [
      {
       "accountId": "00000000-0000-4000-8000-000000000002",
-      "name": "Emergency Savings",
+      "name": "Emergency fund",
       "availableCents": 420000,
       "protected": false,
       "useCents": 139150
@@ -11849,7 +11849,7 @@
     ],
     "cashLeavesOn": "2026-12-05",
     "steps": [
-     "Move $1,391.50 from Emergency Savings to checking by Dec 5.",
+     "Move $1,391.50 from Emergency fund to checking by Dec 5.",
      "Buy on Dec 5 with Everyday Checking.",
      "Rebuild with $463.84/month for 3 months (about $15.26 less per day of flexible spending), done by Mar 1."
     ]
@@ -11882,7 +11882,7 @@
     "sources": [
      {
       "accountId": "00000000-0000-4000-8000-000000000002",
-      "name": "Emergency Savings",
+      "name": "Emergency fund",
       "availableCents": 420000,
       "protected": false,
       "useCents": 369250
@@ -11922,7 +11922,7 @@
     ],
     "cashLeavesOn": "2026-12-08",
     "steps": [
-     "Move $3,692.50 from Emergency Savings to checking by Dec 8.",
+     "Move $3,692.50 from Emergency fund to checking by Dec 8.",
      "Buy on Dec 8 with Everyday Checking.",
      "Rebuild with $307.71/month for 12 months (about $10.13 less per day of flexible spending), done by Dec 1."
     ]
@@ -11955,7 +11955,7 @@
     "sources": [
      {
       "accountId": "00000000-0000-4000-8000-000000000002",
-      "name": "Emergency Savings",
+      "name": "Emergency fund",
       "availableCents": 420000,
       "protected": false,
       "useCents": 420000
@@ -11995,7 +11995,7 @@
     ],
     "cashLeavesOn": "2026-12-23",
     "steps": [
-     "Move $4,200.00 from Emergency Savings to checking by Dec 15.",
+     "Move $4,200.00 from Emergency fund to checking by Dec 15.",
      "Buy on Dec 23 with Everyday Checking.",
      "Rebuild with $350.00/month for 12 months (about $11.52 less per day of flexible spending), done by Dec 1."
     ]
@@ -12029,7 +12029,7 @@
     "sources": [
      {
       "accountId": "00000000-0000-4000-8000-000000000002",
-      "name": "Emergency Savings",
+      "name": "Emergency fund",
       "availableCents": 420000,
       "protected": false,
       "useCents": 420000
@@ -12069,7 +12069,7 @@
     ],
     "cashLeavesOn": "2026-12-23",
     "steps": [
-     "Move $4,200.00 from Emergency Savings to checking by Dec 15.",
+     "Move $4,200.00 from Emergency fund to checking by Dec 15.",
      "Move $8,542.50 from Wedding Fund to checking by Dec 15.",
      "Buy on Dec 23 with Everyday Checking.",
      "Even a 12-month rebuild is larger than your current daily allowance; consider spreading the purchase out."
@@ -12104,7 +12104,7 @@
     "sources": [
      {
       "accountId": "00000000-0000-4000-8000-000000000002",
-      "name": "Emergency Savings",
+      "name": "Emergency fund",
       "availableCents": 420000,
       "protected": false,
       "useCents": 420000
@@ -12144,7 +12144,7 @@
     ],
     "cashLeavesOn": "2027-01-02",
     "steps": [
-     "Move $4,200.00 from Emergency Savings to checking by Dec 15.",
+     "Move $4,200.00 from Emergency fund to checking by Dec 15.",
      "Move $9,600.00 from Wedding Fund to checking by Dec 15.",
      "Buy on Jan 2 with Everyday Checking.",
      "Even a 12-month rebuild is larger than your current daily allowance; consider spreading the purchase out."
@@ -12179,7 +12179,7 @@
     "sources": [
      {
       "accountId": "00000000-0000-4000-8000-000000000002",
-      "name": "Emergency Savings",
+      "name": "Emergency fund",
       "availableCents": 420000,
       "protected": false,
       "useCents": 129250
@@ -12226,7 +12226,7 @@
      "monthlyInterestCents": 1562
     },
     "steps": [
-     "Move $1,292.50 from Emergency Savings to checking by Dec 4.",
+     "Move $1,292.50 from Emergency fund to checking by Dec 4.",
      "Buy on Dec 4 with Visa Rewards.",
      "Rebuild with $430.84/month for 3 months (about $14.18 less per day of flexible spending), done by Mar 1.",
      "On Visa Rewards it lands on the statement closing Dec 20 and is paid in full from cash on Jan 15 (projected statement $1,535.00). If it isn't paid in full, interest is about $15.62 a month at 24.99% APR."
@@ -12261,7 +12261,7 @@
     "sources": [
      {
       "accountId": "00000000-0000-4000-8000-000000000002",
-      "name": "Emergency Savings",
+      "name": "Emergency fund",
       "availableCents": 420000,
       "protected": false,
       "useCents": 264750
@@ -12308,7 +12308,7 @@
      "monthlyInterestCents": 6248
     },
     "steps": [
-     "Move $2,647.50 from Emergency Savings to checking by Dec 15.",
+     "Move $2,647.50 from Emergency fund to checking by Dec 15.",
      "Buy on Dec 15 with Visa Rewards.",
      "Rebuild with $441.25/month for 6 months (about $14.52 less per day of flexible spending), done by Jun 1.",
      "On Visa Rewards it lands on the statement closing Dec 20 and is paid in full from cash on Jan 15 (projected statement $3,785.00). If it isn't paid in full, interest is about $62.48 a month at 24.99% APR."
@@ -12342,7 +12342,7 @@
     "sources": [
      {
       "accountId": "00000000-0000-4000-8000-000000000002",
-      "name": "Emergency Savings",
+      "name": "Emergency fund",
       "availableCents": 420000,
       "protected": false,
       "useCents": 0
@@ -12391,7 +12391,7 @@
     "sources": [
      {
       "accountId": "00000000-0000-4000-8000-000000000002",
-      "name": "Emergency Savings",
+      "name": "Emergency fund",
       "availableCents": 420000,
       "protected": false,
       "useCents": 0
@@ -12440,7 +12440,7 @@
     "sources": [
      {
       "accountId": "00000000-0000-4000-8000-000000000002",
-      "name": "Emergency Savings",
+      "name": "Emergency fund",
       "availableCents": 420000,
       "protected": false,
       "useCents": 420000
@@ -12480,7 +12480,7 @@
     ],
     "cashLeavesOn": "2027-07-22",
     "steps": [
-     "Move $4,200.00 from Emergency Savings to checking by Jul 22.",
+     "Move $4,200.00 from Emergency fund to checking by Jul 22.",
      "Buy on Jul 22 with Everyday Checking.",
      "Rebuild with $1,400.00/month for 3 months (about $46.06 less per day of flexible spending), done by Oct 1."
     ]
@@ -12514,7 +12514,7 @@
     "sources": [
      {
       "accountId": "00000000-0000-4000-8000-000000000002",
-      "name": "Emergency Savings",
+      "name": "Emergency fund",
       "availableCents": 420000,
       "protected": false,
       "useCents": 420000
@@ -12554,7 +12554,7 @@
     ],
     "cashLeavesOn": "2027-07-22",
     "steps": [
-     "Move $4,200.00 from Emergency Savings to checking by Jul 22.",
+     "Move $4,200.00 from Emergency fund to checking by Jul 22.",
      "Move $4,042.50 from Wedding Fund to checking by Jul 22.",
      "Buy on Jul 22 with Everyday Checking.",
      "Rebuild with $2,747.50/month for 3 months (about $90.38 less per day of flexible spending), done by Oct 1."
@@ -12589,7 +12589,7 @@
     "sources": [
      {
       "accountId": "00000000-0000-4000-8000-000000000002",
-      "name": "Emergency Savings",
+      "name": "Emergency fund",
       "availableCents": 420000,
       "protected": false,
       "useCents": 420000
@@ -12629,7 +12629,7 @@
     ],
     "cashLeavesOn": "2027-08-01",
     "steps": [
-     "Move $4,200.00 from Emergency Savings to checking by Aug 1.",
+     "Move $4,200.00 from Emergency fund to checking by Aug 1.",
      "Move $9,900.00 from Wedding Fund to checking by Aug 1.",
      "Buy on Aug 1 with Everyday Checking.",
      "Rebuild with $2,350.00/month for 6 months (about $77.31 less per day of flexible spending), done by Feb 1."
@@ -12664,7 +12664,7 @@
     "sources": [
      {
       "accountId": "00000000-0000-4000-8000-000000000002",
-      "name": "Emergency Savings",
+      "name": "Emergency fund",
       "availableCents": 420000,
       "protected": false,
       "useCents": 0
@@ -12722,7 +12722,7 @@
     "sources": [
      {
       "accountId": "00000000-0000-4000-8000-000000000002",
-      "name": "Emergency Savings",
+      "name": "Emergency fund",
       "availableCents": 420000,
       "protected": false,
       "useCents": 0

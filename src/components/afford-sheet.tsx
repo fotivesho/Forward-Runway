@@ -86,8 +86,8 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
           <div className="flex flex-wrap items-center gap-1.5 text-[13px]" role="group" aria-label="When">
             <span className="mr-1 text-muted">When</span>
             {whenChips(today, m.nextPayday).map((c) => (
-              <button key={c.date} type="button" onClick={() => { setDate(c.date); setPicking(false); }} aria-pressed={date === c.date && !picking}
-                className={`min-h-8 rounded-full px-3 font-semibold transition ${date === c.date && !picking ? "bg-brand text-brand-ink" : "border border-line bg-surface-2/70 text-ink"}`}>
+              <button key={c.date} type="button" onClick={() => { setDate(c.date); setPicking(false); }} aria-pressed={date === c.date}
+                className={`min-h-8 rounded-full px-3 font-semibold transition ${date === c.date ? "bg-brand text-brand-ink" : "border border-line bg-surface-2/70 text-ink"}`}>
                 {c.label}
               </button>
             ))}
@@ -106,7 +106,7 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
                   <div className={`rounded-2xl border !border-transparent p-4 ${LOOK.yes.panel}`}>
                     <p className={`text-xs font-bold uppercase tracking-[0.1em] ${LOOK.yes.word}`}>{LOOK.yes.icon} On credit · Fits</p>
                     <p className="mt-1 text-base font-semibold leading-snug text-ink">Put it on your {onCard.name}{onCard.due ? <> and it&apos;s paid in full with the {formatShort(onCard.due)} bill{onCard.bill ? <> (~{dollars(onCard.bill)})</> : null}</> : null}.</p>
-                    <p className="mt-1 text-sm text-muted">Your lowest balance stays {dollars(onCard.low.cents)} ({formatShort(onCard.low.date)}).</p>
+                    <p className="mt-1 text-sm text-muted">Your lowest balance would be {dollars(onCard.low.cents)} ({formatShort(onCard.low.date)}), still {dollars(onCard.low.cents - check.floorCents)} above your minimum.</p>
                   </div>
                 )}
                 <div className={`rounded-2xl border !border-transparent ${onCard ? "p-3.5" : "p-4"} ${LOOK[shownVerdict(check)].panel}`}>

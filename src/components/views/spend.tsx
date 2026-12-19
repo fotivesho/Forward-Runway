@@ -255,7 +255,7 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
           // This month: today's number (cash is the ceiling, the budget sets the pace) and how it's going.
           const verdict = dash && isNow ? dash.spendToday : null;
           const drill = part ? { back: href(null, key), title: PARTS[part], month: monthTitle(selStart), nav: navFor(part) } : null;
-          return (<BudgetEditsProvider lines={lines} month={{ income: incomeTotal, planned: billsTotal + saveTotal + everydayTotal }}>
+          return (<BudgetEditsProvider lines={lines} month={{ income: Math.round(incomeTotal / 100) * 100, planned: Math.round((billsTotal + saveTotal) / 100) * 100 + Math.round(everydayTotal / 100) * 100 }}>
             {!part && (<Slide from="auto"><div key={key} className="month-fade grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] xl:items-start">
               {/* Wide screens: the month's answer stays in view on the left; what it's made of on the right. */}
               <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:sticky xl:top-6">
@@ -319,7 +319,7 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
             </>)}
 
             {part === "everyday" && (<>
-              <DrillStage {...stage} section="everyday" eyebrow={mode === "past" ? "Unspent" : "Free to spend"} big="free" caption={<>{mode !== "plan" && <><Money cents={spentTotal} whole className="font-semibold text-ink" /> spent · </>}<Money cents={plannedEveryday} whole className="font-semibold text-ink" /> planned · of <Money cents={everydayTotal} whole className="font-semibold text-ink" /></>} done={mode === "plan" ? 0 : spentTotal} total={everydayTotal} free={Math.max(0, everydayTotal - spentTotal - plannedEveryday - overInRows)} over={overInRows} doneWord="spent" stillWord="planned" dots={dotsOf(ahead)} />
+              <DrillStage {...stage} section="everyday" eyebrow={mode === "past" ? "Unspent" : "Free to spend"} big="free" caption={<>{mode !== "plan" && <><Money cents={spentTotal} whole className="font-semibold text-ink" /> spent · </>}<Money cents={plannedEveryday} whole className="font-semibold text-ink" /> planned · of <Money cents={everydayTotal - overInRows} whole className="font-semibold text-ink" /> budgeted</>} done={mode === "plan" ? 0 : spentTotal} total={everydayTotal} free={Math.max(0, everydayTotal - spentTotal - plannedEveryday - overInRows)} over={overInRows} doneWord="spent" stillWord="planned" dots={dotsOf(ahead)} />
               {sheetCtx(<EverydayRows start={cat} pace={mode === "now" ? dayFrac : undefined} rows={shown} monthKey={edit.month} monthName={monthName} mode={mode} history={report} items={catItems} plans={planViews} />)}
               {plannedTiles.length > 0 && (
                 <ListGroup label="Repeating everyday buys">
