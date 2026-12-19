@@ -105,6 +105,7 @@ export async function TrendsPage({ snapshot, today, demo = false }: ViewProps) {
   const from = [byMonth[0]?.month, byPeriod[0]?.month].filter(Boolean).sort()[0] ?? today;
   const periods = payPeriodBuckets(snapshot, today);
   const profile = profileFor(snapshot, today);
+  const pulse = activityMonth(snapshot.transactions, today, snapshot.rules);
   return (
     <>
       <PageHeader title="Money" subtitle="How this month compares, your habits, and how they're changing." />
@@ -112,7 +113,7 @@ export async function TrendsPage({ snapshot, today, demo = false }: ViewProps) {
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
         <TxnDrillProvider txns={snapshot.transactions} accounts={snapshot.accounts} today={today}>
           <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
-            <MonthPulse m={activityMonth(snapshot.transactions, today, snapshot.rules)} />
+            <MonthPulse m={pulse} />
             {profile.move && <BestMove move={profile.move} note={trends?.move} month={today.slice(0, 7)} smart={ai.on} />}
             <ProfileHero p={profile} name={trends?.profile} summary={trends?.summary} smart={ai.on} />
             {trendSource && !trendSaved && <SmartNoteLoader kind="trends" />}
@@ -127,7 +128,7 @@ export async function TrendsPage({ snapshot, today, demo = false }: ViewProps) {
             <NoticedView items={shown} base={demo ? "/demo" : "/app"} smart={ai.on} />
             {ai.on && !smartSaved && found.length > 0 && <SmartInsightsLoader />}
             <OneOffReview smart={ai.on} initial={spotted?.groups ?? null} confirmed={kept} demo={demo} />
-            <ReportsView chart={false} today={today} byMonth={byMonth} byPeriod={byPeriod} groupOf={Object.fromEntries([...names].map((c) => [c, groupOf(c, snapshot)]))} items={categoryItems(snapshot, today, from)} />
+            <ReportsView chart={false} today={today} byMonth={byMonth} byPeriod={byPeriod} groupOf={Object.fromEntries([...names].map((c) => [c, groupOf(c, snapshot)]))} items={categoryItems(snapshot, today, from)} usual={pulse.usual} />
           </div>
         </TxnDrillProvider>
         <WeekdayView txns={snapshot.transactions} today={today} base={demo ? "/demo" : "/app"} />

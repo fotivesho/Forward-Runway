@@ -301,7 +301,7 @@ private struct FixedCostsCard: View {
     @ViewBuilder private var share: some View {
         let scale = CGFloat(max(1, fixed.incomeCents, total))
         if fixed.incomeCents > 0 {
-            Text("\(Format.dollars(fixed.incomeCents)) in a month · \(Format.dollars(total)) fixed · \(Format.dollars(free)) left")
+            Text("\(Format.dollars(fixed.incomeCents)) in an average month · \(Format.dollars(total)) fixed · \(Format.dollars(free)) left")
                 .font(.caption)
                 .foregroundStyle(.secondary)
             HStack(alignment: .firstTextBaseline, spacing: 6) {

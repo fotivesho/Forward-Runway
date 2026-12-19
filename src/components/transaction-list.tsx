@@ -736,7 +736,7 @@ function Insights({ txn, h, today, accountName }: { txn: OneTimeTransaction; h: 
           ))}
         </ul>
       )}
-      <HistoryChart bars={h.bars} tone={txn.direction === "in" ? "in" : "out"} selected={sel} onSelect={setSel} />
+      <HistoryChart bars={h.bars} tone={txn.direction === "in" ? "in" : "out"} selected={sel} onSelect={setSel} usual={h.unit === "month" ? h.perMonthCents : undefined} />
       {picked?.kind === "ahead" && h.suggestedCents != null && <NextEstimate txn={txn} h={h} label={picked.title.replace(/, expected$/, "")} />}
       <p className="text-xs text-faint">
         {h.unit === "month" ? "By month. Tap a month to list it." : "Each time it showed up."}

@@ -50,7 +50,7 @@ export function BillsOverview({ incomeCents, bills, months, byMonth }: { incomeC
         <div className="mt-3">
           {incomeCents > 0 && (
             <p className="mb-2 text-[13px] text-faint">
-              <Money cents={incomeCents} whole className="font-semibold text-ink" /> in a month · <Money cents={fixed} whole className="font-semibold text-ink" /> fixed · <Money cents={free} whole className={`font-semibold ${free < 0 ? "text-danger" : "text-ink"}`} /> left
+              <Money cents={incomeCents} whole className="font-semibold text-ink" /> in an average month · <Money cents={fixed} whole className="font-semibold text-ink" /> fixed · <Money cents={free} whole className={`font-semibold ${free < 0 ? "text-danger" : "text-ink"}`} /> left
             </p>
           )}
           <p className="text-sm text-muted">

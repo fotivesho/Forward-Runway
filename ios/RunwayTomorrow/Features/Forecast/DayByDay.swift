@@ -13,6 +13,8 @@ struct DayByDayCard: View {
     let floorCents: Cents
     let today: Day
     let transactions: [OneTimeTransaction]
+    /// The chart's lowest day (usual pace), so the table marks the same day.
+    var lowDate: Day? = nil
 
     @Environment(\.modelContext) private var context
     @Query(sort: \AccountRecord.sortOrder) private var accounts: [AccountRecord]
@@ -28,6 +30,8 @@ struct DayByDayCard: View {
         let short = Set(days.short)
         return days.rows.filter { short.contains($0.date) }
     }
+
+    private func isLow(_ r: PlanDayRow) -> Bool { lowDate.map { r.date == $0 } ?? r.low }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -85,7 +89,7 @@ struct DayByDayCard: View {
         .alert("Day by day", isPresented: $showInfo) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text("Each day's limit (a reasonable most to spend that day, the same as on Today) and your checking balance at the end of the day if you keep to your limits, after bills, paychecks and plans. Card purchases count when their statement is paid. Tap a day to see how your last few of that weekday went, and where you'd end up at your usual pace. Limits after your next payday are a first look (~).")
+            Text("Each day's limit (a reasonable most to spend that day, the same as on Today) and your checking balance at the end of the day at your usual pace (the line above), after bills, paychecks and plans. Card purchases count when their statement is paid. Tap a day to see how your last few of that weekday went, and where you'd end up if you keep to your limits. Limits after your next payday are a first look (~).")
         }
     }
 
@@ -110,7 +114,7 @@ struct DayByDayCard: View {
                                 .accessibilityLabel("usual trip likely")
                         }
                         if r.lean { Text("lean").font(.caption2.weight(.medium)).foregroundStyle(Theme.warn.opacity(0.85)) }
-                        if r.low {
+                        if isLow(r) {
                             Text("LOWEST").font(.system(size: 9, weight: .heavy)).foregroundStyle(Theme.warn)
                         }
                     }
@@ -133,7 +137,7 @@ struct DayByDayCard: View {
                 }
                 .frame(width: 70, alignment: .trailing)
                 HStack(spacing: 4) {
-                    if let land = r.land {
+                    if let land = r.usualLand ?? r.land {
                         Text(Format.dollars(land))
                             .font(.caption.weight(.medium))
                             .monospacedDigit()
@@ -150,7 +154,7 @@ struct DayByDayCard: View {
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 10)
-            .background(r.low ? Theme.warn.opacity(0.1) : .clear)
+            .background(isLow(r) ? Theme.warn.opacity(0.1) : .clear)
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
@@ -274,7 +278,7 @@ struct DayByDayCard: View {
                 PastWeekdaysChart(past: past, limit: r.everydayLimit, name: Self.longWeekdays[r.date.weekday])
             }
             if let usual = r.usualLand, let land = r.land, land - usual >= 1_000 {
-                Text("At your usual pace you'd end the day at \(Text(Format.dollars(usual)).fontWeight(.semibold).foregroundStyle(usual < floorCents ? Theme.warn : Color.secondary))")
+                Text("Keep to your limits and you'd end the day at \(Text(Format.dollars(land)).fontWeight(.semibold).foregroundStyle(land < floorCents ? Theme.warn : Color.secondary))")
                     .font(.caption)
                     .foregroundStyle(.tertiary)
             }

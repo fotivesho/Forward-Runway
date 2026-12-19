@@ -281,7 +281,7 @@ private struct BudgetHero: View {
         let ahead = month.mode == .now && Double(month.everyday.spent) > Double(budgets) * month.pace + max(2500, Double(budgets) * 0.05)
         // One colour per meaning; the key lists them in the bar's order.
         // This month, the headline is how it's going; what's not planned (or over your income) moves to the small line.
-        let freeWords = free > 0 ? "\(Format.dollars(free)) not planned" : "\(Format.dollars(-free)) over your income"
+        let freeWords = free > 0 ? "\(Format.dollars(free)) not planned" : "\(Format.dollars(-free)) more than your income"
         let freeNote: Text = verdict.map({ $0.status != .none }) == true && !balanced
             ? Text(" · \(Text(freeWords).foregroundStyle(free > 0 ? AutoColor.yours : Self.over))")
             : Text("")
@@ -343,10 +343,10 @@ private struct BudgetHero: View {
             .frame(height: 26)
             .padding(.top, 16)
             .accessibilityElement()
-            .accessibilityLabel("Income \(Format.dollars(income)): bills \(Format.dollars(auto)), spent \(Format.dollars(spentIn)), left to spend \(Format.dollars(leftIn)), \(free >= 0 ? "\(Format.dollars(free)) not planned" : "\(Format.dollars(-free)) over your income")")
+            .accessibilityLabel("Income \(Format.dollars(income)): bills and savings \(Format.dollars(auto)), spent \(Format.dollars(spentIn)), left to spend \(Format.dollars(leftIn)), \(free >= 0 ? "\(Format.dollars(free)) not planned" : "\(Format.dollars(-free)) over your income")")
             Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 6) {
                 GridRow {
-                    key(billsColor, "Bills", auto)
+                    key(billsColor, "Bills & savings", auto)
                     key(spentColor, "Spent", spentIn)
                 }
                 GridRow {
@@ -375,8 +375,8 @@ private struct BudgetHero: View {
 
     private static func title(_ s: SpendToday.Status) -> String {
         switch s {
-        case .onTrack: "On track"
-        case .hot: "Running hot"
+        case .onTrack: "Spending on track"
+        case .hot: "Spending running hot"
         case .over: "Over budget"
         case .tight: "Cash is tight"
         case .none: ""

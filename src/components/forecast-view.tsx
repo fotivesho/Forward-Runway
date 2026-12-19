@@ -292,7 +292,7 @@ function PastWeekdays({ snapshot, today, date, everydayLimit }: { snapshot: Snap
   );
 }
 
-function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon }: { f: ReturnType<typeof buildForecast>; snapshot: Snapshot; today: ISODate; realOn: (d: ISODate) => number | null; usualOn: (d: ISODate) => number; horizon: number; setHorizon: (h: number) => void; lowDate?: ISODate }) {
+function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lowDate }: { f: ReturnType<typeof buildForecast>; snapshot: Snapshot; today: ISODate; realOn: (d: ISODate) => number | null; usualOn: (d: ISODate) => number; horizon: number; setHorizon: (h: number) => void; lowDate?: ISODate }) {
   const m = useMemo(() => buildDashboard(snapshot, today, 30, new Date()), [snapshot, today]);
   const [open, setOpen] = useState<ISODate | null>(null);
   const [all, setAll] = useState(false);
@@ -327,7 +327,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon }: 
       <div className="flex items-center justify-between gap-2">
       <h2 id="days-title" className="flex items-center text-base font-bold text-ink">
         Day by day
-        <Info label="Day by day">Each day&apos;s <b>limit</b> (a reasonable most to spend that day, the same as on Today) and your checking balance at the <b>end of the day</b> if you keep to your limits, after bills, paychecks and plans. Card purchases count when their statement is paid. Tap a day to see how your last few of that weekday went, and where you&apos;d end up at your usual pace. If that dips below your cushion, the day says how much to move and by when. Limits after your next payday are a first look (~).</Info>
+        <Info label="Day by day">Each day&apos;s <b>limit</b> (a reasonable most to spend that day, the same as on Today) and your checking balance at the <b>end of the day</b> at your usual pace (the line above), after bills, paychecks and plans. Card purchases count when their statement is paid. Tap a day to see how your last few of that weekday went, and where you&apos;d end up if you keep to your limits. If that dips below your cushion, the day says how much to move and by when. Limits after your next payday are a first look (~).</Info>
       </h2>
         <div role="group" aria-label="How far ahead" className="flex rounded-full border border-line p-0.5">
           {HORIZONS.map((h) => (
@@ -349,7 +349,9 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon }: 
       <ul className="mt-1 divide-y divide-line">
         {days.map((d) => {
           const r = rowOf.get(d.date)!;
-          const { limit: l, plans, land, usualLand, moveHere, label, low } = r;
+          const { limit: l, plans, land: atLimits, usualLand, moveHere, label } = r;
+          const land = usualLand ?? atLimits;
+          const low = lowDate ? d.date === lowDate : r.low;
           const on = open === d.date;
           const marks = d.items.length + plans.length;
           return (
@@ -426,8 +428,8 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon }: 
                     </ul>
                   )}
                   {l && <PastWeekdays snapshot={snapshot} today={today} date={d.date} everydayLimit={r.everydayLimit} />}
-                  {usualLand != null && land != null && land - usualLand >= 1_000 && (
-                    <p className="text-[11px] text-faint">At your usual pace you&apos;d end the day at <Money cents={usualLand} whole className={usualLand < f.floorCents ? "text-warn" : ""} /></p>
+                  {usualLand != null && atLimits != null && atLimits - usualLand >= 1_000 && (
+                    <p className="text-[11px] text-faint">Keep to your limits and you&apos;d end the day at <Money cents={atLimits} whole className={atLimits < f.floorCents ? "text-warn" : ""} /></p>
                   )}
                 </div>
               )}

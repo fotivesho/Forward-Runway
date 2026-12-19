@@ -13,7 +13,10 @@ export function HistoryChart({
   tone,
   selected,
   onSelect,
+  usual,
 }: {
+  /** "Usually" shown elsewhere on the same sheet: the line marks that instead of a plain average, so the two agree. */
+  usual?: number;
   bars: HistBar[];
   tone: "in" | "out";
   selected: string | null;
@@ -22,7 +25,7 @@ export function HistoryChart({
   const hide = useHideAmounts();
   const max = Math.max(1, ...bars.map((b) => b.cents));
   const past = bars.filter((b) => b.kind === "past");
-  const avg = past.length >= 2 ? past.reduce((t, b) => t + b.cents, 0) / past.length : 0;
+  const avg = usual && usual > 0 ? usual : past.length >= 2 ? past.reduce((t, b) => t + b.cents, 0) / past.length : 0;
   const color = tone === "in" ? "var(--color-in)" : "var(--color-out)";
   const grad = `linear-gradient(to top, color-mix(in srgb, ${color} 50%, transparent), ${color})`;
   const glow = `0 0 12px -2px color-mix(in srgb, ${color} 70%, transparent)`;
@@ -48,7 +51,7 @@ export function HistoryChart({
         )}
       </p>
       <div className="relative mt-5 flex h-28 items-end gap-1.5" role="group" aria-label="Past and expected amounts">
-        {avg > 0 && <AvgLine bottom={`${(avg / max) * 100}%`} label={`avg ${hide ? "" : shortMoney(avg)}`} />}
+        {avg > 0 && <AvgLine bottom={`${(avg / max) * 100}%`} label={`${usual ? "usually" : "avg"} ${hide ? "" : shortMoney(avg)}`} />}
         {bars.map((b, i) => {
           const h = Math.max(4, (b.cents / max) * 100);
           const on = b.key === selected;

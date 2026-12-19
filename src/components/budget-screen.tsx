@@ -266,10 +266,10 @@ function PayBar({ income, auto, budgets, spent, pace, groups, mode, note, save, 
       )}
       <p className={`${verdict && verdict.status !== "none" ? "mt-3" : "mt-1.5"} text-[12.5px]`} style={{ color: HERO.soft }}>
         {incomeHref ? <Link href={incomeHref} className="press underline decoration-[#4d7a5b] underline-offset-2">Income <Money cents={income} whole /></Link> : <>Income <Money cents={income} whole /></>} · planned <Money cents={planned} whole />
-        {verdict && verdict.status !== "none" && !balanced && <> · <span style={{ color: free > 0 ? HERO.mint : HERO.over }}><Money cents={Math.abs(free)} whole /> {free > 0 ? "not planned" : "over your income"}</span></>}
+        {verdict && verdict.status !== "none" && !balanced && <> · <span style={{ color: free > 0 ? HERO.mint : HERO.over }}><Money cents={Math.abs(free)} whole /> {free > 0 ? "not planned" : "more than your income"}</span></>}
       </p>
       <div className="relative mt-4">
-        <div role="img" aria-label={`Income ${fmt(income)}: bills ${fmt(auto)}, spent ${fmt(spentIn)}, left to spend ${fmt(leftIn)}, ${free >= 0 ? `${fmt(free)} not planned` : `${fmt(-free)} over your income`}`} className="flex h-[26px] gap-[2px] overflow-hidden rounded-[8px]">
+        <div role="img" aria-label={`Income ${fmt(income)}: bills and savings ${fmt(auto)}, spent ${fmt(spentIn)}, left to spend ${fmt(leftIn)}, ${free >= 0 ? `${fmt(free)} not planned` : `${fmt(-free)} over your income`}`} className="flex h-[26px] gap-[2px] overflow-hidden rounded-[8px]">
           {auto > 0 && <span style={{ width: w(auto), background: C.bills }} />}
           {spentIn > 0 && <span style={{ width: w(spentIn), background: C.spent }} />}
           {leftIn > 0 && <span style={{ width: w(leftIn), background: C.left }} />}
@@ -279,7 +279,7 @@ function PayBar({ income, auto, budgets, spent, pace, groups, mode, note, save, 
         {free < 0 && <span aria-hidden className="absolute -inset-y-1.5 w-[2px]" style={{ left: `calc(${incomeAt}% - 1px)`, background: HERO.cream }} />}
       </div>
       <p className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[12.5px]" style={{ color: HERO.mid }}>
-        <PayKey c={C.bills} label="Bills" cents={auto} />
+        <PayKey c={C.bills} label="Bills & savings" cents={auto} />
         <PayKey c={C.spent} label="Spent" cents={spentIn} />
         <PayKey c={C.left} label="Left to spend" cents={leftIn} />
         {!balanced && (free > 0 ? <PayKey c={C.free} label={mode === "past" ? "Left over" : "Not planned"} cents={free} stripes /> : <PayKey c={HERO.over} label="Over income" cents={-free} stripes />)}
@@ -295,8 +295,8 @@ function PayBar({ income, auto, budgets, spent, pace, groups, mode, note, save, 
 }
 /** How the month is going, in a word (the colours of the hero). */
 const VERDICT: Record<Exclude<SpendToday["status"], "none">, { title: string; color: string }> = {
-  on_track: { title: "On track", color: HERO.mint },
-  hot: { title: "Running hot", color: "#f5c94f" },
+  on_track: { title: "Spending on track", color: HERO.mint },
+  hot: { title: "Spending running hot", color: "#f5c94f" },
   over: { title: "Over budget", color: HERO.over },
   tight: { title: "Cash is tight", color: HERO.over },
 };

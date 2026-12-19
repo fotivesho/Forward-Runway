@@ -586,7 +586,7 @@ struct AutoHero: View {
                 Divider().overlay(Color(light: 0x2B4A36, dark: 0x2B4A36))
                 HStack(spacing: 8) {
                     swatch(AutoColor.yours)
-                    Text(a.yoursCents < 0 ? "Short this month" : "Yours to spend")
+                    Text(a.yoursCents < 0 ? "Short this month" : "After bills & savings")
                     Spacer()
                     Text(Format.dollars(a.yoursCents)).monospacedDigit()
                 }
@@ -1154,11 +1154,11 @@ struct FlowCanvas: View {
                         } else {
                             ctx.fill(ribbon(nx, ty + s1, x2, y2 + s1 + gap, s2, s2), with: .color(c.opacity(0.45)))
                             ctx.fill(Path(roundedRect: CGRect(x: x2, y: y2 + s1 + gap, width: 12, height: s2), cornerRadius: 2), with: .color(c))
-                            text("Left", x2 + 20, y2 + s1 + gap + s2 / 2 - 8, .caption, c)
+                            text("Not spent yet", x2 + 20, y2 + s1 + gap + s2 / 2 - 8, .caption, c)
                             text(Format.dollars(yours - spentAll), x2 + 20, y2 + s1 + gap + s2 / 2 + 9, .callout.weight(.heavy), c)
                         }
                     }
-                    text("Yours", lx, ty + h / 2 - 8, .subheadline.bold(), c)
+                    text("After bills", lx, ty + h / 2 - 8, .subheadline.bold(), c)
                     text(Format.dollars(yours), lx, ty + h / 2 + 10, .footnote.bold(), c)
                 }
                 sy += h; ty += h + gap

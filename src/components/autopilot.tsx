@@ -70,7 +70,7 @@ export function AutoHero({ a, monthName, flowHref, mode }: { a: Autopilot; month
         ))}
         <div className="flex items-center gap-2 border-t border-[#2b4a36] pt-2 text-[14px] font-bold text-[#7fd39a]">
           <Swatch c={GROUP_COLOR.yours} />
-          <span className="flex-1">{a.yoursCents < 0 ? "Short this month" : "Yours to spend"}</span>
+          <span className="flex-1">{a.yoursCents < 0 ? "Short this month" : "After bills & savings"}</span>
           <Money cents={a.yoursCents} whole />
         </div>
       </div>
@@ -215,13 +215,13 @@ export function FlowChart({ a, mode, hide }: { a: Autopilot; mode: "now" | "past
           parts.push(
             <path key="yl" d={`M${NX},${ty + s1} C200,${ty + s1} 200,${Y2 + s1 + gap} ${X2},${Y2 + s1 + gap} L${X2},${Y2 + s1 + gap + s2} C200,${Y2 + s1 + gap + s2} 200,${ty + h} ${NX},${ty + h} Z`} fill="#7fd39a" fillOpacity={0.45} />,
             <rect key="ylr" x={X2} y={Y2 + s1 + gap} width={12} height={s2} rx={2} fill="#7fd39a" />,
-            <text key="ylt" x={278} y={Y2 + s1 + gap + s2 / 2 - 2} fontSize={12} fill="#7fd39a">Left</text>,
+            <text key="ylt" x={278} y={Y2 + s1 + gap + s2 / 2 - 2} fontSize={12} fill="#7fd39a">Not spent yet</text>,
             <text key="yla" x={278} y={Y2 + s1 + gap + s2 / 2 + 15} fontWeight={800} fontSize={16} fill="#7fd39a">{usd(yours - spentAll)}</text>,
           );
         }
       }
       parts.push(
-        <text key="yn" x={156} y={mid - 2} fontWeight={700} fontSize={15} fill="#7fd39a">Yours</text>,
+        <text key="yn" x={156} y={mid - 2} fontWeight={700} fontSize={15} fill="#7fd39a">After bills</text>,
         <text key="yc" x={156} y={mid + 16} fontWeight={700} fill="#7fd39a">{usd(yours)}</text>,
       );
     }

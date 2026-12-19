@@ -34,7 +34,10 @@ export function ReportsView({
   items,
   chart = true,
   today,
+  usual,
 }: {
+  /** This month so far against your usual month (activity.ts usual): the same "usual" the top card uses. */
+  usual?: Array<{ category: string; usualCents: number; nowCents: number }>;
   /** To compare this month so far with your usual pace by now. */
   today?: string;
   /** The spending-by-group chart above the categories (off on Trends, which leads with categories). */
@@ -76,6 +79,11 @@ export function ReportsView({
     [data, focus, groupOf, picked],
   );
 
+  // This month so far: the same usual as the card at the top of Insights, so the two always agree.
+  const live = !picked && by === "month" && !!today && frac < 1 && frac >= 0.2 && !!usual?.length;
+  const dayOfMonth = today ? Number(today.slice(8, 10)) : 1;
+  const monthLen = today ? new Date(Date.UTC(Number(today.slice(0, 4)), Number(today.slice(5, 7)), 0)).getUTCDate() : 30;
+  const u = (c: string) => (live ? usual!.find((x) => x.category === c && x.usualCents > 0) : undefined);
   const title = focus === "all" ? "Spending by group" : GROUPS.find((g) => g.id === focus)!.label;
   const periodName = (m: SpendingReport[number]) => (by === "month" ? `${m.label} ${m.month.slice(0, 4)}` : m.label);
 
@@ -154,11 +162,15 @@ export function ReportsView({
                   <Glyph name={r.c} size="md" />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[16px] font-semibold text-ink">{r.c}</span>
-                    <span className="block text-[13px] text-faint">avg <Money cents={r.avg} whole /> a {by === "month" ? "month" : "pay period"}</span>
+                    {u(r.c) ? (
+                      <span className="block text-[13px] text-faint">usually <Money cents={u(r.c)!.usualCents} whole /> a month</span>
+                    ) : (
+                      <span className="block text-[13px] text-faint">avg <Money cents={r.avg} whole /> a {by === "month" ? "month" : "pay period"}</span>
+                    )}
                   </span>
                   <span className="text-right text-sm tabular">
-                    <Money cents={r.now} whole className="font-semibold text-ink" />
-                    <VsAvg now={r.now} avg={r.avg} frac={frac} />
+                    <Money cents={u(r.c)?.nowCents ?? r.now} whole className="font-semibold text-ink" />
+                    {u(r.c) ? <VsUsual now={u(r.c)!.nowCents} byNow={Math.round((u(r.c)!.usualCents * dayOfMonth) / monthLen)} /> : <VsAvg now={r.now} avg={r.avg} frac={frac} />}
                   </span>
                   <span aria-hidden className="text-faint">›</span>
                 </button>
@@ -317,6 +329,13 @@ function monthsIn(items: CategoryItem[]): string[] {
 }
 const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const monthYear = (key: string) => `${MONTH_NAMES[Number(key.slice(5, 7)) - 1]} ${key.slice(0, 4)}`;
+
+/** This month so far against your usual by this day, in dollars (the top card's numbers): "+$173", "−$40", "on pace". */
+function VsUsual({ now, byNow }: { now: number; byNow: number }) {
+  const d = now - byNow;
+  if (Math.abs(d) < 2_500) return <span className="block text-[13px] text-faint">on pace</span>;
+  return <span className={`block text-[13px] font-semibold ${d > 0 ? "text-warn" : "text-brand"}`}>{d > 0 ? "+" : "−"}<Money cents={Math.abs(d)} whole /> vs usual</span>;
+}
 
 /** How far from average: "+20%" in amber when higher, "−15%" in green when lower, "≈ avg" when close. */
 function VsAvg({ now, avg, small, frac = 1 }: { now: number; avg: number; small?: boolean; /** How far into the period (under 1 while it's still going). */ frac?: number }) {
