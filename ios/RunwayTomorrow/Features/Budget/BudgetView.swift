@@ -285,6 +285,8 @@ private struct BudgetHero: View {
         let net = budgets - spent - aheadIn - overInRows
         let leftIn = max(0, net)
         let ownBudgets = budgets - overInRows
+        // Spent past a category's budget: part of "planned", so it gets its own piece, as on the website.
+        let overIn = max(0, min(overInRows, budgets - spentIn - aheadIn - leftIn))
         let aheadColor = Color(red: 0.561, green: 0.722, blue: 0.871).opacity(0.8)
         let total = Double(max(income, planned, 1))
         let incomeAt = Double(income) / total
@@ -343,6 +345,7 @@ private struct BudgetHero: View {
                         if spentIn > 0 { Rectangle().fill(spentColor).frame(width: max(0, W * Double(spentIn) / total - 2)) }
                         if aheadIn > 0 { Rectangle().fill(aheadColor).frame(width: max(0, W * Double(aheadIn) / total - 2)) }
                         if leftIn > 0 { Rectangle().fill(leftColor).frame(width: max(0, W * Double(leftIn) / total - 2)) }
+                        if overIn > 0 { Rectangle().fill(Self.over).frame(width: max(0, W * Double(overIn) / total - 2)) }
                         if free > 0 && !balanced { Hatch(color: freeColor) }
                     }
                     .frame(width: W, alignment: .leading)
@@ -377,6 +380,9 @@ private struct BudgetHero: View {
                         if free > 0 { key(freeColor, month.mode == .past ? "Left over" : "Not planned", free, stripes: true) }
                         else { key(Self.over, "Over income", -free, stripes: true) }
                     }
+                }
+                if overIn > 0 {
+                    GridRow { key(Self.over, "Over budgets", overIn) }
                 }
             }
             .font(.caption)

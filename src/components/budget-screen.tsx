@@ -248,6 +248,8 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace,
   const net = budgets - shown - aheadIn - (mode === "plan" ? 0 : overInRows);
   const leftIn = Math.max(0, net);
   const ownBudgets = budgets - overInRows;
+  // Spent past a category's budget: part of "planned", so it gets its own piece and the key adds up to it.
+  const overIn = mode === "plan" ? 0 : Math.max(0, Math.min(overInRows, budgets - spentIn - aheadIn - leftIn));
   const incomeAt = (income / total) * 100;
   // One colour per meaning, and the key below lists them in the same order as the bar.
   const C = { bills: HERO.sage, spent: HERO.mint, ahead: "rgba(143,184,222,.8)", left: "rgba(127,211,154,.22)", free: "rgba(246,241,228,.55)" };
@@ -291,6 +293,7 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace,
           {spentIn > 0 && <span style={{ width: w(spentIn), background: C.spent }} />}
           {aheadIn > 0 && <span style={{ width: w(aheadIn), background: C.ahead }} />}
           {leftIn > 0 && <span style={{ width: w(leftIn), background: C.left }} />}
+          {overIn > 0 && <span style={{ width: w(overIn), background: HERO.over }} />}
           {free > 0 && !balanced && <span className="flex-1" style={{ background: heroStripes(C.free) }} />}
         </div>
         {free < 0 && !balanced && <span aria-hidden className="pointer-events-none absolute inset-y-0 right-0 rounded-r-[8px]" style={{ left: `${incomeAt}%`, background: `repeating-linear-gradient(135deg, ${HERO.over} 0 3px, transparent 3px 6px)` }} />}
@@ -301,6 +304,7 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace,
         <PayKey c={C.spent} label="Spent" cents={spentIn} />
         {aheadIn > 0 && <PayKey c={C.ahead} label="Plans ahead" cents={aheadIn} />}
         <PayKey c={C.left} label="Left to spend" cents={leftIn} />
+        {overIn > 0 && <PayKey c={HERO.over} label="Over budgets" cents={overIn} />}
         {!balanced && (free > 0 ? <PayKey c={C.free} label={mode === "past" ? "Left over" : "Not planned"} cents={free} stripes /> : <PayKey c={HERO.over} label="Over income" cents={-free} stripes />)}
       </p>
       {(note || save) && (
