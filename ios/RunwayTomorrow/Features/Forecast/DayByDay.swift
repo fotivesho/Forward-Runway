@@ -312,6 +312,7 @@ struct DayByDayCard: View {
 /// symbol, a few words and the amount. A lean day says so once. A likely trip (groceries, a haircut) isn't
 /// a bill: "Not today" moves it to the next day.
 struct ReasonRows: View {
+    static let weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
     let reasons: [String]
     /// The day: its likely trips get "Not today".
     var date: Day?
@@ -385,7 +386,7 @@ struct ReasonRows: View {
                     VStack(alignment: .leading, spacing: 1) {
                         Text(x.name).font(.subheadline).foregroundStyle(.primary)
                         if let note = x.note, !compact || x.name == "Small needs" || note == "usual for this day" {
-                            Text(note).font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                            Text(note == "usual for this day" && date != nil ? "usual on \(Self.weekdays[date!.weekday])s" : note).font(.caption).foregroundStyle(.secondary).lineLimit(2)
                         }
                     }
                     Spacer(minLength: 6)

@@ -37,6 +37,8 @@ const MENU_ITEM = "flex w-full items-center gap-2 px-3.5 py-2.5 text-sm text-ink
  * Why a day's limit is what it is, as rows like the day's other items: each category with its own
  * symbol and color, a few words, the amount. A lean day says so once, as a small label.
  */
+const WEEKDAY = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
 export function ReasonRows({ reasons, className = "", compact = false, date }: { reasons?: string[]; className?: string; compact?: boolean; /** The day: likely trips on it get "Not today". */ date?: string }) {
   const router = useRouter();
   const [moved, setMoved] = useState<Record<string, string>>({});
@@ -75,7 +77,7 @@ export function ReasonRows({ reasons, className = "", compact = false, date }: {
                   <span className="block text-ink">{x.name}</span>
                   {moved[x.cat] && moved[x.cat] !== "gone"
                     ? <span className="block text-xs text-brand">{moved[x.cat]}</span>
-                    : x.note && (!compact || x.name === "Small needs" || x.note === "usual for this day") && <span className="block text-xs text-faint">{x.note}</span>}
+                    : x.note && (!compact || x.name === "Small needs" || x.note === "usual for this day") && <span className="block text-xs text-faint">{x.note === "usual for this day" && date ? `usual on ${WEEKDAY[new Date(`${date}T12:00:00Z`).getUTCDay()]}s` : x.note}</span>}
                 </span>
               </span>
               <span className="relative flex shrink-0 items-center gap-2">
