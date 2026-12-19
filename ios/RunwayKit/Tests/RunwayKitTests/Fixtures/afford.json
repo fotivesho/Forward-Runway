@@ -23859,15 +23859,45 @@
      "due": "2027-02-15",
      "closes": "2027-01-20",
      "onCardCents": 53498,
-     "typicalCents": 214896,
-     "usualCents": 268394,
-     "withCents": 270894,
-     "capCents": 394236
+     "typicalCents": 270485,
+     "usualCents": 323983,
+     "withCents": 326483,
+     "capCents": 605097,
+     "capLines": [
+      {
+       "label": "Cash now",
+       "cents": 284000
+      },
+      {
+       "label": "Paychecks by 02/15",
+       "cents": 1500000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -769750
+      },
+      {
+       "label": "Plans before then",
+       "cents": -46910
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -201790
+      },
+      {
+       "label": "Kept for your lowest day ahead",
+       "cents": -110453
+      },
+      {
+       "label": "Your minimum",
+       "cents": -50000
+      }
+     ]
     },
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "Your card bill on Feb 15 can be up to about $3,942 and still be paid off in full when it's due. That already counts about $2,149 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
+     "detail": "Your card bill on Feb 15 can be up to about $6,051 and still be paid off in full when it's due. That already counts about $2,705 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
     },
     "alternatives": [],
     "plan": {
@@ -23925,7 +23955,7 @@
    ],
    "said": {
     "title": "Fits",
-    "why": "Visa bill Feb 15 becomes $2,709, payable in full."
+    "why": "Visa bill Feb 15 becomes $3,265, payable in full."
    },
    "todayLine": "Leaves $32 of today's $57 limit."
   },
@@ -25605,15 +25635,45 @@
      "due": "2027-02-15",
      "closes": "2027-01-20",
      "onCardCents": 53498,
-     "typicalCents": 214896,
-     "usualCents": 268394,
-     "withCents": 298394,
-     "capCents": 394236
+     "typicalCents": 270485,
+     "usualCents": 323983,
+     "withCents": 353983,
+     "capCents": 605097,
+     "capLines": [
+      {
+       "label": "Cash now",
+       "cents": 284000
+      },
+      {
+       "label": "Paychecks by 02/15",
+       "cents": 1500000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -769750
+      },
+      {
+       "label": "Plans before then",
+       "cents": -46910
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -201790
+      },
+      {
+       "label": "Kept for your lowest day ahead",
+       "cents": -110453
+      },
+      {
+       "label": "Your minimum",
+       "cents": -50000
+      }
+     ]
     },
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "Your card bill on Feb 15 can be up to about $3,942 and still be paid off in full when it's due. That already counts about $2,149 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
+     "detail": "Your card bill on Feb 15 can be up to about $6,051 and still be paid off in full when it's due. That already counts about $2,705 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
     },
     "alternatives": [],
     "plan": {
@@ -25671,7 +25731,7 @@
    ],
    "said": {
     "title": "Fits",
-    "why": "Visa bill Feb 15 becomes $2,984, payable in full."
+    "why": "Visa bill Feb 15 becomes $3,540, payable in full."
    },
    "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less."
   },
@@ -27480,15 +27540,45 @@
      "due": "2027-02-15",
      "closes": "2027-01-20",
      "onCardCents": 53498,
-     "typicalCents": 214896,
-     "usualCents": 268394,
-     "withCents": 388394,
-     "capCents": 394236
+     "typicalCents": 270485,
+     "usualCents": 323983,
+     "withCents": 443983,
+     "capCents": 605097,
+     "capLines": [
+      {
+       "label": "Cash now",
+       "cents": 284000
+      },
+      {
+       "label": "Paychecks by 02/15",
+       "cents": 1500000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -769750
+      },
+      {
+       "label": "Plans before then",
+       "cents": -46910
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -201790
+      },
+      {
+       "label": "Kept for your lowest day ahead",
+       "cents": -110453
+      },
+      {
+       "label": "Your minimum",
+       "cents": -50000
+      }
+     ]
     },
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "Your card bill on Feb 15 can be up to about $3,942 and still be paid off in full when it's due. That already counts about $2,149 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
+     "detail": "Your card bill on Feb 15 can be up to about $6,051 and still be paid off in full when it's due. That already counts about $2,705 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
     },
     "alternatives": [],
     "plan": {
@@ -27546,7 +27636,7 @@
    ],
    "said": {
     "title": "Fits",
-    "why": "Visa bill Feb 15 becomes $3,884, payable in full."
+    "why": "Visa bill Feb 15 becomes $4,440, payable in full."
    },
    "todayLine": "That's $1,143 over today's $57 limit, so the days ahead get a little less."
   },
@@ -30017,7 +30107,7 @@
      "end": "2027-02-28",
      "before": 125842,
      "after": 0,
-     "shortfall": 274158,
+     "shortfall": 118886,
      "borrowed": 0
     },
     "lowest": {
@@ -30052,20 +30142,50 @@
      "due": "2027-02-15",
      "closes": "2027-01-20",
      "onCardCents": 53498,
-     "typicalCents": 214896,
-     "usualCents": 268394,
-     "withCents": 668394,
-     "capCents": 394236
+     "typicalCents": 270485,
+     "usualCents": 323983,
+     "withCents": 723983,
+     "capCents": 605097,
+     "capLines": [
+      {
+       "label": "Cash now",
+       "cents": 284000
+      },
+      {
+       "label": "Paychecks by 02/15",
+       "cents": 1500000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -769750
+      },
+      {
+       "label": "Plans before then",
+       "cents": -46910
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -201790
+      },
+      {
+       "label": "Kept for your lowest day ahead",
+       "cents": -110453
+      },
+      {
+       "label": "Your minimum",
+       "cents": -50000
+      }
+     ]
     },
     "action": {
      "kind": "move",
-     "title": "Move $2,742 from Emergency fund by Feb 16",
-     "detail": "Move $2,742 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $457/month for 6 months to refill your savings.",
+     "title": "Move $1,189 from Emergency fund by Feb 16",
+     "detail": "Move $1,189 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $397/month for 3 months to refill your savings.",
      "apply": {
       "moves": [
        {
         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 274200
+        "cents": 118900
        }
       ],
       "date": "2027-02-16"
@@ -30074,10 +30194,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $1,258",
-      "detail": "Spend at most $1,258 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
+      "title": "Cut it to $2,811",
+      "detail": "Spend at most $2,811 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
       "apply": {
-       "capCents": 125800
+       "capCents": 281100
       }
      }
     ],
@@ -30142,7 +30262,7 @@
       "start": "2027-02-15",
       "end": "2027-02-28",
       "before": 125842,
-      "after": 42,
+      "after": 14,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -30153,7 +30273,7 @@
       },
       "after": {
        "date": "2026-12-03",
-       "cents": 556950
+       "cents": 401650
       }
      },
      "lowestUsual": {
@@ -30162,7 +30282,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 252224,
+       "cents": 96924,
        "date": "2027-02-28"
       }
      },
@@ -30178,20 +30298,50 @@
       "due": "2027-02-15",
       "closes": "2027-01-20",
       "onCardCents": 53498,
-      "typicalCents": 214896,
-      "usualCents": 268394,
-      "withCents": 668394,
-      "capCents": 668436
+      "typicalCents": 270485,
+      "usualCents": 323983,
+      "withCents": 723983,
+      "capCents": 723997,
+      "capLines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 02/15",
+        "cents": 1500000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -769750
+       },
+       {
+        "label": "Plans before then",
+        "cents": -46910
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -201790
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": -110453
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       }
+      ]
      },
      "action": {
       "kind": "move",
-      "title": "Move $2,742 from Emergency fund by Feb 16",
-      "detail": "Move $2,742 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $457/month for 6 months to refill your savings.",
+      "title": "Move $1,189 from Emergency fund by Feb 16",
+      "detail": "Move $1,189 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $397/month for 3 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 274200
+         "cents": 118900
         }
        ],
        "date": "2027-02-16"
@@ -30200,10 +30350,10 @@
      "alternatives": [
       {
        "kind": "cheaper",
-       "title": "Cut it to $1,258",
-       "detail": "Spend at most $1,258 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
+       "title": "Cut it to $2,811",
+       "detail": "Spend at most $2,811 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
        "apply": {
-        "capCents": 125800
+        "capCents": 281100
        }
       }
      ],
@@ -30267,7 +30417,7 @@
       "start": "2027-02-15",
       "end": "2027-02-28",
       "before": 125842,
-      "after": 42,
+      "after": 0,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -30287,7 +30437,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 252224,
+       "cents": 96924,
        "date": "2027-02-28"
       }
      },
@@ -30303,20 +30453,50 @@
       "due": "2027-02-15",
       "closes": "2027-01-20",
       "onCardCents": 53498,
-      "typicalCents": 214896,
-      "usualCents": 268394,
-      "withCents": 394194,
-      "capCents": 394236
+      "typicalCents": 270485,
+      "usualCents": 323983,
+      "withCents": 605083,
+      "capCents": 605097,
+      "capLines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 02/15",
+        "cents": 1500000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -769750
+       },
+       {
+        "label": "Plans before then",
+        "cents": -46910
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -201790
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": -110453
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       }
+      ]
      },
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "Your card bill on Feb 15 can be up to about $3,942 and still be paid off in full when it's due. That already counts about $2,149 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
+      "detail": "Your card bill on Feb 15 can be up to about $6,051 and still be paid off in full when it's due. That already counts about $2,705 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $91.82 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $74.66 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
@@ -30325,7 +30505,7 @@
       "withPurchase": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 9182
+       "dailyAllowanceCents": 7466
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -30348,17 +30528,17 @@
       ],
       "protectedAvailableCents": 960000,
       "rebuild": [],
-      "cardNote": "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $1,792.98). If it isn't paid in full, interest is about $26.20 a month at 24.99% APR.",
+      "cardNote": "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $3,345.98). If it isn't paid in full, interest is about $58.54 a month at 24.99% APR.",
       "cashLeavesOn": "2027-02-15",
       "cardStatement": {
        "closingDate": "2027-01-20",
        "dueDate": "2027-02-15",
-       "balanceCents": 179298,
-       "monthlyInterestCents": 2620
+       "balanceCents": 334598,
+       "monthlyInterestCents": 5854
       },
       "steps": [
        "Buy on Jan 2 with Visa Rewards.",
-       "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $1,792.98). If it isn't paid in full, interest is about $26.20 a month at 24.99% APR."
+       "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $3,345.98). If it isn't paid in full, interest is about $58.54 a month at 24.99% APR."
       ]
      },
      "alreadyShort": null,
@@ -30367,7 +30547,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $2,742 from Emergency fund. If you don't move savings, checking would go below $0 (to −$220) on Feb 28: you could be charged an overdraft fee."
+    "why": "Needs $1,189 from Emergency fund. If you don't move savings, checking would go below $0 (to −$220) on Feb 28: you could be charged an overdraft fee."
    },
    "todayLine": null
   },
@@ -31713,7 +31893,7 @@
      "end": "2027-02-28",
      "before": 125842,
      "after": 0,
-     "shortfall": 1374158,
+     "shortfall": 1218886,
      "borrowed": 0
     },
     "lowest": {
@@ -31748,10 +31928,40 @@
      "due": "2027-02-15",
      "closes": "2027-01-20",
      "onCardCents": 53498,
-     "typicalCents": 214896,
-     "usualCents": 268394,
-     "withCents": 1768394,
-     "capCents": 394236
+     "typicalCents": 270485,
+     "usualCents": 323983,
+     "withCents": 1823983,
+     "capCents": 605097,
+     "capLines": [
+      {
+       "label": "Cash now",
+       "cents": 284000
+      },
+      {
+       "label": "Paychecks by 02/15",
+       "cents": 1500000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -769750
+      },
+      {
+       "label": "Plans before then",
+       "cents": -46910
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -201790
+      },
+      {
+       "label": "Kept for your lowest day ahead",
+       "cents": -110453
+      },
+      {
+       "label": "Your minimum",
+       "cents": -50000
+      }
+     ]
     },
     "action": {
      "kind": "goal",
@@ -31761,10 +31971,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $1,258",
-      "detail": "Spend at most $1,258 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
+      "title": "Cut it to $2,811",
+      "detail": "Spend at most $2,811 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
       "apply": {
-       "capCents": 125800
+       "capCents": 281100
       }
      }
     ],
@@ -31854,7 +32064,7 @@
       "start": "2027-02-15",
       "end": "2027-02-28",
       "before": 125842,
-      "after": 42,
+      "after": 0,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -31874,7 +32084,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 252224,
+       "cents": 96924,
        "date": "2027-02-28"
       }
      },
@@ -31890,20 +32100,50 @@
       "due": "2027-02-15",
       "closes": "2027-01-20",
       "onCardCents": 53498,
-      "typicalCents": 214896,
-      "usualCents": 268394,
-      "withCents": 394194,
-      "capCents": 394236
+      "typicalCents": 270485,
+      "usualCents": 323983,
+      "withCents": 605083,
+      "capCents": 605097,
+      "capLines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 02/15",
+        "cents": 1500000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -769750
+       },
+       {
+        "label": "Plans before then",
+        "cents": -46910
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -201790
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": -110453
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       }
+      ]
      },
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "Your card bill on Feb 15 can be up to about $3,942 and still be paid off in full when it's due. That already counts about $2,149 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
+      "detail": "Your card bill on Feb 15 can be up to about $6,051 and still be paid off in full when it's due. That already counts about $2,705 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $91.82 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $74.66 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
@@ -31912,7 +32152,7 @@
       "withPurchase": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 9182
+       "dailyAllowanceCents": 7466
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -31935,17 +32175,17 @@
       ],
       "protectedAvailableCents": 960000,
       "rebuild": [],
-      "cardNote": "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $1,792.98). If it isn't paid in full, interest is about $26.20 a month at 24.99% APR.",
+      "cardNote": "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $3,345.98). If it isn't paid in full, interest is about $58.54 a month at 24.99% APR.",
       "cashLeavesOn": "2027-02-15",
       "cardStatement": {
        "closingDate": "2027-01-20",
        "dueDate": "2027-02-15",
-       "balanceCents": 179298,
-       "monthlyInterestCents": 2620
+       "balanceCents": 334598,
+       "monthlyInterestCents": 5854
       },
       "steps": [
        "Buy on Jan 2 with Visa Rewards.",
-       "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $1,792.98). If it isn't paid in full, interest is about $26.20 a month at 24.99% APR."
+       "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $3,345.98). If it isn't paid in full, interest is about $58.54 a month at 24.99% APR."
       ]
      },
      "alreadyShort": null,
@@ -33485,15 +33725,45 @@
      "due": "2027-02-15",
      "closes": "2027-01-20",
      "onCardCents": 53498,
-     "typicalCents": 214896,
-     "usualCents": 268394,
-     "withCents": 270894,
-     "capCents": 416444
+     "typicalCents": 137395,
+     "usualCents": 190893,
+     "withCents": 193393,
+     "capCents": 698917,
+     "capLines": [
+      {
+       "label": "Cash now",
+       "cents": 284000
+      },
+      {
+       "label": "Paychecks by 02/15",
+       "cents": 1500000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -769750
+      },
+      {
+       "label": "Plans before then",
+       "cents": 0
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -201790
+      },
+      {
+       "label": "Kept for your lowest day ahead",
+       "cents": -63543
+      },
+      {
+       "label": "Your minimum",
+       "cents": -50000
+      }
+     ]
     },
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "Your card bill on Feb 15 can be up to about $4,164 and still be paid off in full when it's due. That already counts about $2,149 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
+     "detail": "Your card bill on Feb 15 can be up to about $6,989 and still be paid off in full when it's due. That already counts about $1,374 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
     },
     "alternatives": [],
     "plan": {
@@ -33551,7 +33821,7 @@
    ],
    "said": {
     "title": "Fits",
-    "why": "Visa bill Feb 15 becomes $2,709, payable in full."
+    "why": "Visa bill Feb 15 becomes $1,934, payable in full."
    },
    "todayLine": "Leaves $32 of today's $57 limit."
   },
@@ -34548,15 +34818,45 @@
      "due": "2027-02-15",
      "closes": "2027-01-20",
      "onCardCents": 53498,
-     "typicalCents": 214896,
-     "usualCents": 268394,
-     "withCents": 298394,
-     "capCents": 416444
+     "typicalCents": 137395,
+     "usualCents": 190893,
+     "withCents": 220893,
+     "capCents": 698917,
+     "capLines": [
+      {
+       "label": "Cash now",
+       "cents": 284000
+      },
+      {
+       "label": "Paychecks by 02/15",
+       "cents": 1500000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -769750
+      },
+      {
+       "label": "Plans before then",
+       "cents": 0
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -201790
+      },
+      {
+       "label": "Kept for your lowest day ahead",
+       "cents": -63543
+      },
+      {
+       "label": "Your minimum",
+       "cents": -50000
+      }
+     ]
     },
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "Your card bill on Feb 15 can be up to about $4,164 and still be paid off in full when it's due. That already counts about $2,149 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
+     "detail": "Your card bill on Feb 15 can be up to about $6,989 and still be paid off in full when it's due. That already counts about $1,374 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
     },
     "alternatives": [],
     "plan": {
@@ -34614,7 +34914,7 @@
    ],
    "said": {
     "title": "Fits",
-    "why": "Visa bill Feb 15 becomes $2,984, payable in full."
+    "why": "Visa bill Feb 15 becomes $2,209, payable in full."
    },
    "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less."
   },
@@ -36363,15 +36663,45 @@
      "due": "2027-02-15",
      "closes": "2027-01-20",
      "onCardCents": 53498,
-     "typicalCents": 214896,
-     "usualCents": 268394,
-     "withCents": 388394,
-     "capCents": 416444
+     "typicalCents": 137395,
+     "usualCents": 190893,
+     "withCents": 310893,
+     "capCents": 698917,
+     "capLines": [
+      {
+       "label": "Cash now",
+       "cents": 284000
+      },
+      {
+       "label": "Paychecks by 02/15",
+       "cents": 1500000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -769750
+      },
+      {
+       "label": "Plans before then",
+       "cents": 0
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -201790
+      },
+      {
+       "label": "Kept for your lowest day ahead",
+       "cents": -63543
+      },
+      {
+       "label": "Your minimum",
+       "cents": -50000
+      }
+     ]
     },
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "Your card bill on Feb 15 can be up to about $4,164 and still be paid off in full when it's due. That already counts about $2,149 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
+     "detail": "Your card bill on Feb 15 can be up to about $6,989 and still be paid off in full when it's due. That already counts about $1,374 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
     },
     "alternatives": [],
     "plan": {
@@ -36429,7 +36759,7 @@
    ],
    "said": {
     "title": "Fits",
-    "why": "Visa bill Feb 15 becomes $3,884, payable in full."
+    "why": "Visa bill Feb 15 becomes $3,109, payable in full."
    },
    "todayLine": "That's $1,143 over today's $57 limit, so the days ahead get a little less."
   },
@@ -38475,14 +38805,14 @@
     "paymentAccountId": "00000000-0000-4000-8000-000000000004"
    },
    "expected": {
-    "verdict": "yes_with_plan",
-    "headline": "Yes, with a plan.",
+    "verdict": "yes",
+    "headline": "Yes, it fits.",
     "room": {
      "start": "2027-02-15",
      "end": "2027-02-28",
      "before": 148050,
      "after": 0,
-     "shortfall": 251950,
+     "shortfall": 0,
      "borrowed": 0
     },
     "lowest": {
@@ -38517,35 +38847,47 @@
      "due": "2027-02-15",
      "closes": "2027-01-20",
      "onCardCents": 53498,
-     "typicalCents": 214896,
-     "usualCents": 268394,
-     "withCents": 668394,
-     "capCents": 416444
+     "typicalCents": 137395,
+     "usualCents": 190893,
+     "withCents": 590893,
+     "capCents": 698917,
+     "capLines": [
+      {
+       "label": "Cash now",
+       "cents": 284000
+      },
+      {
+       "label": "Paychecks by 02/15",
+       "cents": 1500000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -769750
+      },
+      {
+       "label": "Plans before then",
+       "cents": 0
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -201790
+      },
+      {
+       "label": "Kept for your lowest day ahead",
+       "cents": -63543
+      },
+      {
+       "label": "Your minimum",
+       "cents": -50000
+      }
+     ]
     },
     "action": {
-     "kind": "move",
-     "title": "Move $2,520 from Emergency fund by Feb 16",
-     "detail": "Move $2,520 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $420/month for 6 months to refill your savings.",
-     "apply": {
-      "moves": [
-       {
-        "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 252000
-       }
-      ],
-      "date": "2027-02-16"
-     }
+     "kind": "go",
+     "title": "Go ahead",
+     "detail": "Your card bill on Feb 15 can be up to about $6,989 and still be paid off in full when it's due. That already counts about $1,374 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
     },
-    "alternatives": [
-     {
-      "kind": "cheaper",
-      "title": "Cut it to $1,480",
-      "detail": "Spend at most $1,480 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
-      "apply": {
-       "capCents": 148000
-      }
-     }
-    ],
+    "alternatives": [],
     "plan": {
      "verdict": "fits",
      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $61.43 this pay period.",
@@ -38597,238 +38939,13 @@
     "belowZero": null
    },
    "previews": [
-    {
-     "verdict": "yes",
-     "headline": "Yes, with a plan.",
-     "room": {
-      "start": "2027-02-15",
-      "end": "2027-02-28",
-      "before": 148050,
-      "after": 50,
-      "shortfall": 0,
-      "borrowed": 0
-     },
-     "lowest": {
-      "before": {
-       "date": "2026-12-03",
-       "cents": 282750
-      },
-      "after": {
-       "date": "2026-12-03",
-       "cents": 534750
-      }
-     },
-     "lowestUsual": {
-      "before": {
-       "cents": 275947,
-       "date": "2026-12-06"
-      },
-      "after": {
-       "cents": 410024,
-       "date": "2027-02-28"
-      }
-     },
-     "floorCents": 50000,
-     "cash": {
-      "date": "2027-02-16",
-      "viaCard": "Visa Rewards",
-      "statementCloses": "2027-01-20",
-      "beyondHorizon": false
-     },
-     "card": {
-      "name": "Visa Rewards",
-      "due": "2027-02-15",
-      "closes": "2027-01-20",
-      "onCardCents": 53498,
-      "typicalCents": 214896,
-      "usualCents": 268394,
-      "withCents": 668394,
-      "capCents": 668444
-     },
-     "action": {
-      "kind": "move",
-      "title": "Move $2,520 from Emergency fund by Feb 16",
-      "detail": "Move $2,520 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $420/month for 6 months to refill your savings.",
-      "apply": {
-       "moves": [
-        {
-         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 252000
-        }
-       ],
-       "date": "2027-02-16"
-      }
-     },
-     "alternatives": [
-      {
-       "kind": "cheaper",
-       "title": "Cut it to $1,480",
-       "detail": "Spend at most $1,480 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
-       "apply": {
-        "capCents": 148000
-       }
-      }
-     ],
-     "plan": {
-      "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $61.43 this pay period.",
-      "baseline": {
-       "lowestCents": 282750,
-       "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 10575
-      },
-      "withPurchase": {
-       "lowestCents": 282750,
-       "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 6143
-      },
-      "shortfallCents": 0,
-      "transferDate": null,
-      "sources": [
-       {
-        "accountId": "00000000-0000-4000-8000-000000000002",
-        "name": "Emergency fund",
-        "availableCents": 420000,
-        "protected": false,
-        "useCents": 0
-       },
-       {
-        "accountId": "00000000-0000-4000-8000-000000000003",
-        "name": "Wedding Fund",
-        "availableCents": 960000,
-        "protected": true,
-        "goalName": "Wedding",
-        "useCents": 0
-       }
-      ],
-      "protectedAvailableCents": 960000,
-      "rebuild": [],
-      "cardNote": "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $4,534.98). If it isn't paid in full, interest is about $83.30 a month at 24.99% APR.",
-      "cashLeavesOn": "2027-02-15",
-      "cardStatement": {
-       "closingDate": "2027-01-20",
-       "dueDate": "2027-02-15",
-       "balanceCents": 453498,
-       "monthlyInterestCents": 8330
-      },
-      "steps": [
-       "Buy on Jan 2 with Visa Rewards.",
-       "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $4,534.98). If it isn't paid in full, interest is about $83.30 a month at 24.99% APR."
-      ]
-     },
-     "alreadyShort": null,
-     "belowZero": null
-    },
-    {
-     "verdict": "yes",
-     "headline": "Yes, it fits.",
-     "room": {
-      "start": "2027-02-15",
-      "end": "2027-02-28",
-      "before": 148050,
-      "after": 50,
-      "shortfall": 0,
-      "borrowed": 0
-     },
-     "lowest": {
-      "before": {
-       "date": "2026-12-03",
-       "cents": 282750
-      },
-      "after": {
-       "date": "2026-12-03",
-       "cents": 282750
-      }
-     },
-     "lowestUsual": {
-      "before": {
-       "cents": 275947,
-       "date": "2026-12-06"
-      },
-      "after": {
-       "cents": 275947,
-       "date": "2026-12-06"
-      }
-     },
-     "floorCents": 50000,
-     "cash": {
-      "date": "2027-02-16",
-      "viaCard": "Visa Rewards",
-      "statementCloses": "2027-01-20",
-      "beyondHorizon": false
-     },
-     "card": {
-      "name": "Visa Rewards",
-      "due": "2027-02-15",
-      "closes": "2027-01-20",
-      "onCardCents": 53498,
-      "typicalCents": 214896,
-      "usualCents": 268394,
-      "withCents": 416394,
-      "capCents": 416444
-     },
-     "action": {
-      "kind": "go",
-      "title": "Go ahead",
-      "detail": "Your card bill on Feb 15 can be up to about $4,164 and still be paid off in full when it's due. That already counts about $2,149 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
-     },
-     "alternatives": [],
-     "plan": {
-      "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $89.43 this pay period.",
-      "baseline": {
-       "lowestCents": 282750,
-       "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 10575
-      },
-      "withPurchase": {
-       "lowestCents": 282750,
-       "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 8943
-      },
-      "shortfallCents": 0,
-      "transferDate": null,
-      "sources": [
-       {
-        "accountId": "00000000-0000-4000-8000-000000000002",
-        "name": "Emergency fund",
-        "availableCents": 420000,
-        "protected": false,
-        "useCents": 0
-       },
-       {
-        "accountId": "00000000-0000-4000-8000-000000000003",
-        "name": "Wedding Fund",
-        "availableCents": 960000,
-        "protected": true,
-        "goalName": "Wedding",
-        "useCents": 0
-       }
-      ],
-      "protectedAvailableCents": 960000,
-      "rebuild": [],
-      "cardNote": "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $2,014.98). If it isn't paid in full, interest is about $30.82 a month at 24.99% APR.",
-      "cashLeavesOn": "2027-02-15",
-      "cardStatement": {
-       "closingDate": "2027-01-20",
-       "dueDate": "2027-02-15",
-       "balanceCents": 201498,
-       "monthlyInterestCents": 3082
-      },
-      "steps": [
-       "Buy on Jan 2 with Visa Rewards.",
-       "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $2,014.98). If it isn't paid in full, interest is about $30.82 a month at 24.99% APR."
-      ]
-     },
-     "alreadyShort": null,
-     "belowZero": null
-    }
+    null
    ],
    "said": {
-    "title": "With savings",
-    "why": "Needs $2,520 from Emergency fund. Visa bill would be $2,520 more than you can pay."
+    "title": "Fits",
+    "why": "Visa bill Feb 15 becomes $5,909, payable in full."
    },
-   "todayLine": null
+   "todayLine": "That's $3,943 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "demo-quiet #24",
@@ -40172,7 +40289,7 @@
      "end": "2027-02-28",
      "before": 148050,
      "after": 0,
-     "shortfall": 1351950,
+     "shortfall": 991976,
      "borrowed": 0
     },
     "lowest": {
@@ -40207,10 +40324,40 @@
      "due": "2027-02-15",
      "closes": "2027-01-20",
      "onCardCents": 53498,
-     "typicalCents": 214896,
-     "usualCents": 268394,
-     "withCents": 1768394,
-     "capCents": 416444
+     "typicalCents": 137395,
+     "usualCents": 190893,
+     "withCents": 1690893,
+     "capCents": 698917,
+     "capLines": [
+      {
+       "label": "Cash now",
+       "cents": 284000
+      },
+      {
+       "label": "Paychecks by 02/15",
+       "cents": 1500000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -769750
+      },
+      {
+       "label": "Plans before then",
+       "cents": 0
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -201790
+      },
+      {
+       "label": "Kept for your lowest day ahead",
+       "cents": -63543
+      },
+      {
+       "label": "Your minimum",
+       "cents": -50000
+      }
+     ]
     },
     "action": {
      "kind": "goal",
@@ -40220,10 +40367,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $1,480",
-      "detail": "Spend at most $1,480 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
+      "title": "Cut it to $5,080",
+      "detail": "Spend at most $5,080 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
       "apply": {
-       "capCents": 148000
+       "capCents": 508000
       }
      }
     ],
@@ -40313,7 +40460,7 @@
       "start": "2027-02-15",
       "end": "2027-02-28",
       "before": 148050,
-      "after": 50,
+      "after": 0,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -40333,8 +40480,8 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 275947,
-       "date": "2026-12-06"
+       "cents": 50024,
+       "date": "2027-02-28"
       }
      },
      "floorCents": 50000,
@@ -40349,20 +40496,50 @@
       "due": "2027-02-15",
       "closes": "2027-01-20",
       "onCardCents": 53498,
-      "typicalCents": 214896,
-      "usualCents": 268394,
-      "withCents": 416394,
-      "capCents": 416444
+      "typicalCents": 137395,
+      "usualCents": 190893,
+      "withCents": 698893,
+      "capCents": 698917,
+      "capLines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 02/15",
+        "cents": 1500000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -769750
+       },
+       {
+        "label": "Plans before then",
+        "cents": 0
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -201790
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": -63543
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       }
+      ]
      },
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "Your card bill on Feb 15 can be up to about $4,164 and still be paid off in full when it's due. That already counts about $2,149 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
+      "detail": "Your card bill on Feb 15 can be up to about $6,989 and still be paid off in full when it's due. That already counts about $1,374 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $89.43 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $49.43 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
@@ -40371,7 +40548,7 @@
       "withPurchase": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 8943
+       "dailyAllowanceCents": 4943
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -40394,17 +40571,17 @@
       ],
       "protectedAvailableCents": 960000,
       "rebuild": [],
-      "cardNote": "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $2,014.98). If it isn't paid in full, interest is about $30.82 a month at 24.99% APR.",
+      "cardNote": "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $5,614.98). If it isn't paid in full, interest is about $105.79 a month at 24.99% APR.",
       "cashLeavesOn": "2027-02-15",
       "cardStatement": {
        "closingDate": "2027-01-20",
        "dueDate": "2027-02-15",
-       "balanceCents": 201498,
-       "monthlyInterestCents": 3082
+       "balanceCents": 561498,
+       "monthlyInterestCents": 10579
       },
       "steps": [
        "Buy on Jan 2 with Visa Rewards.",
-       "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $2,014.98). If it isn't paid in full, interest is about $30.82 a month at 24.99% APR."
+       "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $5,614.98). If it isn't paid in full, interest is about $105.79 a month at 24.99% APR."
       ]
      },
      "alreadyShort": null,
@@ -42645,14 +42822,14 @@
     "paymentAccountId": "00000000-0000-4000-8000-000000000004"
    },
    "expected": {
-    "verdict": "yes",
-    "headline": "Yes, it fits.",
+    "verdict": "yes_with_plan",
+    "headline": "Yes, with a plan.",
     "room": {
      "start": "2027-02-15",
      "end": "2027-02-28",
      "before": 137886,
      "after": 135386,
-     "shortfall": 0,
+     "shortfall": 54471,
      "borrowed": 0
     },
     "lowest": {
@@ -42687,15 +42864,54 @@
      "due": "2027-02-15",
      "closes": "2027-01-20",
      "onCardCents": 53498,
-     "typicalCents": 214896,
-     "usualCents": 268394,
-     "withCents": 270894,
-     "capCents": 406280
+     "typicalCents": 0,
+     "usualCents": 53498,
+     "withCents": 55998,
+     "capCents": 1527,
+     "capLines": [
+      {
+       "label": "Cash now",
+       "cents": 284000
+      },
+      {
+       "label": "Paychecks by 02/15",
+       "cents": 1500000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -769750
+      },
+      {
+       "label": "Plans before then",
+       "cents": -192000
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -459735
+      },
+      {
+       "label": "Kept for your lowest day ahead",
+       "cents": -310988
+      },
+      {
+       "label": "Your minimum",
+       "cents": -50000
+      }
+     ]
     },
     "action": {
-     "kind": "go",
-     "title": "Go ahead",
-     "detail": "Your card bill on Feb 15 can be up to about $4,063 and still be paid off in full when it's due. That already counts about $2,149 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
+     "kind": "move",
+     "title": "Move $545 from Emergency fund by Feb 16",
+     "detail": "Move $545 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $273/month for 2 months to refill your savings.",
+     "apply": {
+      "moves": [
+       {
+        "fromAccountId": "00000000-0000-4000-8000-000000000002",
+        "cents": 54500
+       }
+      ],
+      "date": "2027-02-16"
+     }
     },
     "alternatives": [],
     "plan": {
@@ -42749,13 +42965,155 @@
     "belowZero": null
    },
    "previews": [
-    null
+    {
+     "verdict": "yes",
+     "headline": "Yes, with a plan.",
+     "room": {
+      "start": "2027-02-15",
+      "end": "2027-02-28",
+      "before": 137886,
+      "after": 135415,
+      "shortfall": 0,
+      "borrowed": 0
+     },
+     "lowest": {
+      "before": {
+       "date": "2026-12-03",
+       "cents": 282750
+      },
+      "after": {
+       "date": "2026-12-03",
+       "cents": 337250
+      }
+     },
+     "lowestUsual": {
+      "before": {
+       "cents": 62837,
+       "date": "2027-01-17"
+      },
+      "after": {
+       "cents": 117337,
+       "date": "2027-01-17"
+      }
+     },
+     "floorCents": 50000,
+     "cash": {
+      "date": "2027-02-16",
+      "viaCard": "Visa Rewards",
+      "statementCloses": "2027-01-20",
+      "beyondHorizon": false
+     },
+     "card": {
+      "name": "Visa Rewards",
+      "due": "2027-02-15",
+      "closes": "2027-01-20",
+      "onCardCents": 53498,
+      "typicalCents": 0,
+      "usualCents": 53498,
+      "withCents": 55998,
+      "capCents": 56027,
+      "capLines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 02/15",
+        "cents": 1500000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -769750
+       },
+       {
+        "label": "Plans before then",
+        "cents": -192000
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -459735
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": -310988
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       }
+      ]
+     },
+     "action": {
+      "kind": "move",
+      "title": "Move $545 from Emergency fund by Feb 16",
+      "detail": "Move $545 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $273/month for 2 months to refill your savings.",
+      "apply": {
+       "moves": [
+        {
+         "fromAccountId": "00000000-0000-4000-8000-000000000002",
+         "cents": 54500
+        }
+       ],
+       "date": "2027-02-16"
+      }
+     },
+     "alternatives": [],
+     "plan": {
+      "verdict": "fits",
+      "summary": "Covered by cash flow. Your daily allowance goes from $98.59 to $98.22 this pay period.",
+      "baseline": {
+       "lowestCents": 282750,
+       "lowestDate": "2026-12-03",
+       "dailyAllowanceCents": 9859
+      },
+      "withPurchase": {
+       "lowestCents": 282750,
+       "lowestDate": "2026-12-03",
+       "dailyAllowanceCents": 9822
+      },
+      "shortfallCents": 0,
+      "transferDate": null,
+      "sources": [
+       {
+        "accountId": "00000000-0000-4000-8000-000000000002",
+        "name": "Emergency fund",
+        "availableCents": 420000,
+        "protected": false,
+        "useCents": 0
+       },
+       {
+        "accountId": "00000000-0000-4000-8000-000000000003",
+        "name": "Wedding Fund",
+        "availableCents": 960000,
+        "protected": true,
+        "goalName": "Wedding",
+        "useCents": 0
+       }
+      ],
+      "protectedAvailableCents": 960000,
+      "rebuild": [],
+      "cardNote": "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $559.98). If it isn't paid in full, interest is about $0.52 a month at 24.99% APR.",
+      "cashLeavesOn": "2027-02-15",
+      "cardStatement": {
+       "closingDate": "2027-01-20",
+       "dueDate": "2027-02-15",
+       "balanceCents": 55998,
+       "monthlyInterestCents": 52
+      },
+      "steps": [
+       "Buy on Jan 2 with Visa Rewards.",
+       "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $559.98). If it isn't paid in full, interest is about $0.52 a month at 24.99% APR."
+      ]
+     },
+     "alreadyShort": null,
+     "belowZero": null
+    }
    ],
    "said": {
-    "title": "Fits",
-    "why": "Visa bill Feb 15 becomes $2,709, payable in full."
+    "title": "With savings",
+    "why": "Needs $545 from Emergency fund. Visa bill would be $545 more than you can pay."
    },
-   "todayLine": "Leaves $32 of today's $57 limit."
+   "todayLine": null
   },
   {
    "name": "plans-debit #6",
@@ -44981,14 +45339,14 @@
     "paymentAccountId": "00000000-0000-4000-8000-000000000004"
    },
    "expected": {
-    "verdict": "yes",
-    "headline": "Yes, it fits.",
+    "verdict": "yes_with_plan",
+    "headline": "Yes, with a plan.",
     "room": {
      "start": "2027-02-15",
      "end": "2027-02-28",
      "before": 137886,
      "after": 107886,
-     "shortfall": 0,
+     "shortfall": 81971,
      "borrowed": 0
     },
     "lowest": {
@@ -45023,15 +45381,54 @@
      "due": "2027-02-15",
      "closes": "2027-01-20",
      "onCardCents": 53498,
-     "typicalCents": 214896,
-     "usualCents": 268394,
-     "withCents": 298394,
-     "capCents": 406280
+     "typicalCents": 0,
+     "usualCents": 53498,
+     "withCents": 83498,
+     "capCents": 1527,
+     "capLines": [
+      {
+       "label": "Cash now",
+       "cents": 284000
+      },
+      {
+       "label": "Paychecks by 02/15",
+       "cents": 1500000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -769750
+      },
+      {
+       "label": "Plans before then",
+       "cents": -192000
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -459735
+      },
+      {
+       "label": "Kept for your lowest day ahead",
+       "cents": -310988
+      },
+      {
+       "label": "Your minimum",
+       "cents": -50000
+      }
+     ]
     },
     "action": {
-     "kind": "go",
-     "title": "Go ahead",
-     "detail": "Your card bill on Feb 15 can be up to about $4,063 and still be paid off in full when it's due. That already counts about $2,149 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
+     "kind": "move",
+     "title": "Move $820 from Emergency fund by Feb 16",
+     "detail": "Move $820 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $410/month for 2 months to refill your savings.",
+     "apply": {
+      "moves": [
+       {
+        "fromAccountId": "00000000-0000-4000-8000-000000000002",
+        "cents": 82000
+       }
+      ],
+      "date": "2027-02-16"
+     }
     },
     "alternatives": [],
     "plan": {
@@ -45085,13 +45482,155 @@
     "belowZero": null
    },
    "previews": [
-    null
+    {
+     "verdict": "yes",
+     "headline": "Yes, with a plan.",
+     "room": {
+      "start": "2027-02-15",
+      "end": "2027-02-28",
+      "before": 137886,
+      "after": 107915,
+      "shortfall": 0,
+      "borrowed": 0
+     },
+     "lowest": {
+      "before": {
+       "date": "2026-12-03",
+       "cents": 282750
+      },
+      "after": {
+       "date": "2026-12-03",
+       "cents": 364750
+      }
+     },
+     "lowestUsual": {
+      "before": {
+       "cents": 62837,
+       "date": "2027-01-17"
+      },
+      "after": {
+       "cents": 144837,
+       "date": "2027-01-17"
+      }
+     },
+     "floorCents": 50000,
+     "cash": {
+      "date": "2027-02-16",
+      "viaCard": "Visa Rewards",
+      "statementCloses": "2027-01-20",
+      "beyondHorizon": false
+     },
+     "card": {
+      "name": "Visa Rewards",
+      "due": "2027-02-15",
+      "closes": "2027-01-20",
+      "onCardCents": 53498,
+      "typicalCents": 0,
+      "usualCents": 53498,
+      "withCents": 83498,
+      "capCents": 83527,
+      "capLines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 02/15",
+        "cents": 1500000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -769750
+       },
+       {
+        "label": "Plans before then",
+        "cents": -192000
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -459735
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": -310988
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       }
+      ]
+     },
+     "action": {
+      "kind": "move",
+      "title": "Move $820 from Emergency fund by Feb 16",
+      "detail": "Move $820 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $410/month for 2 months to refill your savings.",
+      "apply": {
+       "moves": [
+        {
+         "fromAccountId": "00000000-0000-4000-8000-000000000002",
+         "cents": 82000
+        }
+       ],
+       "date": "2027-02-16"
+      }
+     },
+     "alternatives": [],
+     "plan": {
+      "verdict": "fits",
+      "summary": "Covered by cash flow. Your daily allowance goes from $98.59 to $95.20 this pay period.",
+      "baseline": {
+       "lowestCents": 282750,
+       "lowestDate": "2026-12-03",
+       "dailyAllowanceCents": 9859
+      },
+      "withPurchase": {
+       "lowestCents": 282750,
+       "lowestDate": "2026-12-03",
+       "dailyAllowanceCents": 9520
+      },
+      "shortfallCents": 0,
+      "transferDate": null,
+      "sources": [
+       {
+        "accountId": "00000000-0000-4000-8000-000000000002",
+        "name": "Emergency fund",
+        "availableCents": 420000,
+        "protected": false,
+        "useCents": 0
+       },
+       {
+        "accountId": "00000000-0000-4000-8000-000000000003",
+        "name": "Wedding Fund",
+        "availableCents": 960000,
+        "protected": true,
+        "goalName": "Wedding",
+        "useCents": 0
+       }
+      ],
+      "protectedAvailableCents": 960000,
+      "rebuild": [],
+      "cardNote": "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $834.98). If it isn't paid in full, interest is about $6.25 a month at 24.99% APR.",
+      "cashLeavesOn": "2027-02-15",
+      "cardStatement": {
+       "closingDate": "2027-01-20",
+       "dueDate": "2027-02-15",
+       "balanceCents": 83498,
+       "monthlyInterestCents": 625
+      },
+      "steps": [
+       "Buy on Jan 2 with Visa Rewards.",
+       "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $834.98). If it isn't paid in full, interest is about $6.25 a month at 24.99% APR."
+      ]
+     },
+     "alreadyShort": null,
+     "belowZero": null
+    }
    ],
    "said": {
-    "title": "Fits",
-    "why": "Visa bill Feb 15 becomes $2,984, payable in full."
+    "title": "With savings",
+    "why": "Needs $820 from Emergency fund. Visa bill would be $820 more than you can pay."
    },
-   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less."
+   "todayLine": null
   },
   {
    "name": "plans-debit #12",
@@ -47494,14 +48033,14 @@
     "paymentAccountId": "00000000-0000-4000-8000-000000000004"
    },
    "expected": {
-    "verdict": "yes",
-    "headline": "Yes, it fits.",
+    "verdict": "yes_with_plan",
+    "headline": "Yes, with a plan.",
     "room": {
      "start": "2027-02-15",
      "end": "2027-02-28",
      "before": 137886,
      "after": 17886,
-     "shortfall": 0,
+     "shortfall": 171971,
      "borrowed": 0
     },
     "lowest": {
@@ -47536,15 +48075,54 @@
      "due": "2027-02-15",
      "closes": "2027-01-20",
      "onCardCents": 53498,
-     "typicalCents": 214896,
-     "usualCents": 268394,
-     "withCents": 388394,
-     "capCents": 406280
+     "typicalCents": 0,
+     "usualCents": 53498,
+     "withCents": 173498,
+     "capCents": 1527,
+     "capLines": [
+      {
+       "label": "Cash now",
+       "cents": 284000
+      },
+      {
+       "label": "Paychecks by 02/15",
+       "cents": 1500000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -769750
+      },
+      {
+       "label": "Plans before then",
+       "cents": -192000
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -459735
+      },
+      {
+       "label": "Kept for your lowest day ahead",
+       "cents": -310988
+      },
+      {
+       "label": "Your minimum",
+       "cents": -50000
+      }
+     ]
     },
     "action": {
-     "kind": "go",
-     "title": "Go ahead",
-     "detail": "Your card bill on Feb 15 can be up to about $4,063 and still be paid off in full when it's due. That already counts about $2,149 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
+     "kind": "move",
+     "title": "Move $1,720 from Emergency fund by Feb 16",
+     "detail": "Move $1,720 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $574/month for 3 months to refill your savings.",
+     "apply": {
+      "moves": [
+       {
+        "fromAccountId": "00000000-0000-4000-8000-000000000002",
+        "cents": 172000
+       }
+      ],
+      "date": "2027-02-16"
+     }
     },
     "alternatives": [],
     "plan": {
@@ -47598,13 +48176,155 @@
     "belowZero": null
    },
    "previews": [
-    null
+    {
+     "verdict": "yes",
+     "headline": "Yes, with a plan.",
+     "room": {
+      "start": "2027-02-15",
+      "end": "2027-02-28",
+      "before": 137886,
+      "after": 17915,
+      "shortfall": 0,
+      "borrowed": 0
+     },
+     "lowest": {
+      "before": {
+       "date": "2026-12-03",
+       "cents": 282750
+      },
+      "after": {
+       "date": "2026-12-03",
+       "cents": 454750
+      }
+     },
+     "lowestUsual": {
+      "before": {
+       "cents": 62837,
+       "date": "2027-01-17"
+      },
+      "after": {
+       "cents": 234837,
+       "date": "2027-01-17"
+      }
+     },
+     "floorCents": 50000,
+     "cash": {
+      "date": "2027-02-16",
+      "viaCard": "Visa Rewards",
+      "statementCloses": "2027-01-20",
+      "beyondHorizon": false
+     },
+     "card": {
+      "name": "Visa Rewards",
+      "due": "2027-02-15",
+      "closes": "2027-01-20",
+      "onCardCents": 53498,
+      "typicalCents": 0,
+      "usualCents": 53498,
+      "withCents": 173498,
+      "capCents": 173527,
+      "capLines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 02/15",
+        "cents": 1500000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -769750
+       },
+       {
+        "label": "Plans before then",
+        "cents": -192000
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -459735
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": -310988
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       }
+      ]
+     },
+     "action": {
+      "kind": "move",
+      "title": "Move $1,720 from Emergency fund by Feb 16",
+      "detail": "Move $1,720 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $574/month for 3 months to refill your savings.",
+      "apply": {
+       "moves": [
+        {
+         "fromAccountId": "00000000-0000-4000-8000-000000000002",
+         "cents": 172000
+        }
+       ],
+       "date": "2027-02-16"
+      }
+     },
+     "alternatives": [],
+     "plan": {
+      "verdict": "fits",
+      "summary": "Covered by cash flow. Your daily allowance goes from $98.59 to $85.03 this pay period.",
+      "baseline": {
+       "lowestCents": 282750,
+       "lowestDate": "2026-12-03",
+       "dailyAllowanceCents": 9859
+      },
+      "withPurchase": {
+       "lowestCents": 282750,
+       "lowestDate": "2026-12-03",
+       "dailyAllowanceCents": 8503
+      },
+      "shortfallCents": 0,
+      "transferDate": null,
+      "sources": [
+       {
+        "accountId": "00000000-0000-4000-8000-000000000002",
+        "name": "Emergency fund",
+        "availableCents": 420000,
+        "protected": false,
+        "useCents": 0
+       },
+       {
+        "accountId": "00000000-0000-4000-8000-000000000003",
+        "name": "Wedding Fund",
+        "availableCents": 960000,
+        "protected": true,
+        "goalName": "Wedding",
+        "useCents": 0
+       }
+      ],
+      "protectedAvailableCents": 960000,
+      "rebuild": [],
+      "cardNote": "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $1,734.98). If it isn't paid in full, interest is about $24.99 a month at 24.99% APR.",
+      "cashLeavesOn": "2027-02-15",
+      "cardStatement": {
+       "closingDate": "2027-01-20",
+       "dueDate": "2027-02-15",
+       "balanceCents": 173498,
+       "monthlyInterestCents": 2499
+      },
+      "steps": [
+       "Buy on Jan 2 with Visa Rewards.",
+       "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $1,734.98). If it isn't paid in full, interest is about $24.99 a month at 24.99% APR."
+      ]
+     },
+     "alreadyShort": null,
+     "belowZero": null
+    }
    ],
    "said": {
-    "title": "Fits",
-    "why": "Visa bill Feb 15 becomes $3,884, payable in full."
+    "title": "With savings",
+    "why": "Needs $1,720 from Emergency fund. Visa bill would be $1,720 more than you can pay."
    },
-   "todayLine": "That's $1,143 over today's $57 limit, so the days ahead get a little less."
+   "todayLine": null
   },
   {
    "name": "plans-debit #18",
@@ -48933,14 +49653,14 @@
     "paymentAccountId": "00000000-0000-4000-8000-000000000004"
    },
    "expected": {
-    "verdict": "yes_with_plan",
-    "headline": "Yes, with a plan.",
+    "verdict": "not_yet",
+    "headline": "Not yet.",
     "room": {
      "start": "2027-02-15",
      "end": "2027-02-28",
      "before": 137886,
      "after": 0,
-     "shortfall": 262114,
+     "shortfall": 451971,
      "borrowed": 0
     },
     "lowest": {
@@ -48975,35 +49695,47 @@
      "due": "2027-02-15",
      "closes": "2027-01-20",
      "onCardCents": 53498,
-     "typicalCents": 214896,
-     "usualCents": 268394,
-     "withCents": 668394,
-     "capCents": 406280
+     "typicalCents": 0,
+     "usualCents": 53498,
+     "withCents": 453498,
+     "capCents": 1527,
+     "capLines": [
+      {
+       "label": "Cash now",
+       "cents": 284000
+      },
+      {
+       "label": "Paychecks by 02/15",
+       "cents": 1500000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -769750
+      },
+      {
+       "label": "Plans before then",
+       "cents": -192000
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -459735
+      },
+      {
+       "label": "Kept for your lowest day ahead",
+       "cents": -310988
+      },
+      {
+       "label": "Your minimum",
+       "cents": -50000
+      }
+     ]
     },
     "action": {
-     "kind": "move",
-     "title": "Move $2,622 from Emergency fund by Feb 16",
-     "detail": "Move $2,622 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $437/month for 6 months to refill your savings.",
-     "apply": {
-      "moves": [
-       {
-        "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 262200
-       }
-      ],
-      "date": "2027-02-16"
-     }
+     "kind": "goal",
+     "title": "Save up: $1,020/month",
+     "detail": "Instead of buying it now, set aside $1,020 a month and you'll have it by April 2027. That's about $34.00 a day less to spend, and your savings stay untouched."
     },
-    "alternatives": [
-     {
-      "kind": "cheaper",
-      "title": "Cut it to $1,378",
-      "detail": "Spend at most $1,378 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
-      "apply": {
-       "capCents": 137800
-      }
-     }
-    ],
+    "alternatives": [],
     "plan": {
      "verdict": "fits",
      "summary": "Covered by cash flow. Your daily allowance goes from $98.59 to $53.04 this pay period.",
@@ -49058,239 +49790,11 @@
     }
    },
    "previews": [
-    {
-     "verdict": "yes",
-     "headline": "Yes, with a plan.",
-     "room": {
-      "start": "2027-02-15",
-      "end": "2027-02-28",
-      "before": 137886,
-      "after": 86,
-      "shortfall": 0,
-      "borrowed": 0
-     },
-     "lowest": {
-      "before": {
-       "date": "2026-12-03",
-       "cents": 282750
-      },
-      "after": {
-       "date": "2026-12-03",
-       "cents": 544950
-      }
-     },
-     "lowestUsual": {
-      "before": {
-       "cents": 62837,
-       "date": "2027-01-17"
-      },
-      "after": {
-       "cents": 52229,
-       "date": "2027-02-28"
-      }
-     },
-     "floorCents": 50000,
-     "cash": {
-      "date": "2027-02-16",
-      "viaCard": "Visa Rewards",
-      "statementCloses": "2027-01-20",
-      "beyondHorizon": false
-     },
-     "card": {
-      "name": "Visa Rewards",
-      "due": "2027-02-15",
-      "closes": "2027-01-20",
-      "onCardCents": 53498,
-      "typicalCents": 214896,
-      "usualCents": 268394,
-      "withCents": 668394,
-      "capCents": 668480
-     },
-     "action": {
-      "kind": "move",
-      "title": "Move $2,622 from Emergency fund by Feb 16",
-      "detail": "Move $2,622 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $437/month for 6 months to refill your savings.",
-      "apply": {
-       "moves": [
-        {
-         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 262200
-        }
-       ],
-       "date": "2027-02-16"
-      }
-     },
-     "alternatives": [
-      {
-       "kind": "cheaper",
-       "title": "Cut it to $1,378",
-       "detail": "Spend at most $1,378 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
-       "apply": {
-        "capCents": 137800
-       }
-      }
-     ],
-     "plan": {
-      "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $98.59 to $53.04 this pay period.",
-      "baseline": {
-       "lowestCents": 282750,
-       "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 9859
-      },
-      "withPurchase": {
-       "lowestCents": 282750,
-       "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 5304
-      },
-      "shortfallCents": 0,
-      "transferDate": null,
-      "sources": [
-       {
-        "accountId": "00000000-0000-4000-8000-000000000002",
-        "name": "Emergency fund",
-        "availableCents": 420000,
-        "protected": false,
-        "useCents": 0
-       },
-       {
-        "accountId": "00000000-0000-4000-8000-000000000003",
-        "name": "Wedding Fund",
-        "availableCents": 960000,
-        "protected": true,
-        "goalName": "Wedding",
-        "useCents": 0
-       }
-      ],
-      "protectedAvailableCents": 960000,
-      "rebuild": [],
-      "cardNote": "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $4,534.98). If it isn't paid in full, interest is about $83.30 a month at 24.99% APR.",
-      "cashLeavesOn": "2027-02-15",
-      "cardStatement": {
-       "closingDate": "2027-01-20",
-       "dueDate": "2027-02-15",
-       "balanceCents": 453498,
-       "monthlyInterestCents": 8330
-      },
-      "steps": [
-       "Buy on Jan 2 with Visa Rewards.",
-       "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $4,534.98). If it isn't paid in full, interest is about $83.30 a month at 24.99% APR."
-      ]
-     },
-     "alreadyShort": null,
-     "belowZero": {
-      "cents": -90983,
-      "date": "2027-02-16"
-     }
-    },
-    {
-     "verdict": "yes",
-     "headline": "Yes, it fits.",
-     "room": {
-      "start": "2027-02-15",
-      "end": "2027-02-28",
-      "before": 137886,
-      "after": 86,
-      "shortfall": 0,
-      "borrowed": 0
-     },
-     "lowest": {
-      "before": {
-       "date": "2026-12-03",
-       "cents": 282750
-      },
-      "after": {
-       "date": "2026-12-03",
-       "cents": 282750
-      }
-     },
-     "lowestUsual": {
-      "before": {
-       "cents": 62837,
-       "date": "2027-01-17"
-      },
-      "after": {
-       "cents": 52229,
-       "date": "2027-02-28"
-      }
-     },
-     "floorCents": 50000,
-     "cash": {
-      "date": "2027-02-16",
-      "viaCard": "Visa Rewards",
-      "statementCloses": "2027-01-20",
-      "beyondHorizon": false
-     },
-     "card": {
-      "name": "Visa Rewards",
-      "due": "2027-02-15",
-      "closes": "2027-01-20",
-      "onCardCents": 53498,
-      "typicalCents": 214896,
-      "usualCents": 268394,
-      "withCents": 406194,
-      "capCents": 406280
-     },
-     "action": {
-      "kind": "go",
-      "title": "Go ahead",
-      "detail": "Your card bill on Feb 15 can be up to about $4,063 and still be paid off in full when it's due. That already counts about $2,149 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
-     },
-     "alternatives": [],
-     "plan": {
-      "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $98.59 to $82.95 this pay period.",
-      "baseline": {
-       "lowestCents": 282750,
-       "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 9859
-      },
-      "withPurchase": {
-       "lowestCents": 282750,
-       "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 8295
-      },
-      "shortfallCents": 0,
-      "transferDate": null,
-      "sources": [
-       {
-        "accountId": "00000000-0000-4000-8000-000000000002",
-        "name": "Emergency fund",
-        "availableCents": 420000,
-        "protected": false,
-        "useCents": 0
-       },
-       {
-        "accountId": "00000000-0000-4000-8000-000000000003",
-        "name": "Wedding Fund",
-        "availableCents": 960000,
-        "protected": true,
-        "goalName": "Wedding",
-        "useCents": 0
-       }
-      ],
-      "protectedAvailableCents": 960000,
-      "rebuild": [],
-      "cardNote": "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $1,912.98). If it isn't paid in full, interest is about $28.70 a month at 24.99% APR.",
-      "cashLeavesOn": "2027-02-15",
-      "cardStatement": {
-       "closingDate": "2027-01-20",
-       "dueDate": "2027-02-15",
-       "balanceCents": 191298,
-       "monthlyInterestCents": 2870
-      },
-      "steps": [
-       "Buy on Jan 2 with Visa Rewards.",
-       "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $1,912.98). If it isn't paid in full, interest is about $28.70 a month at 24.99% APR."
-      ]
-     },
-     "alreadyShort": null,
-     "belowZero": null
-    }
+    null
    ],
    "said": {
-    "title": "With savings",
-    "why": "Needs $2,622 from Emergency fund. If you don't move savings, checking would go below $0 on Feb 16, down to −$2,100 on Feb 28: you could be charged an overdraft fee."
+    "title": "Not yet",
+    "why": "Without a change, checking would go below $0 on Feb 16, down to −$2,100 on Feb 28: you could be charged an overdraft fee. Savings can't cover it yet."
    },
    "todayLine": null
   },
@@ -50256,7 +50760,7 @@
      "end": "2027-02-28",
      "before": 137886,
      "after": 0,
-     "shortfall": 1362114,
+     "shortfall": 1551971,
      "borrowed": 0
     },
     "lowest": {
@@ -50291,26 +50795,47 @@
      "due": "2027-02-15",
      "closes": "2027-01-20",
      "onCardCents": 53498,
-     "typicalCents": 214896,
-     "usualCents": 268394,
-     "withCents": 1768394,
-     "capCents": 406280
+     "typicalCents": 0,
+     "usualCents": 53498,
+     "withCents": 1553498,
+     "capCents": 1527,
+     "capLines": [
+      {
+       "label": "Cash now",
+       "cents": 284000
+      },
+      {
+       "label": "Paychecks by 02/15",
+       "cents": 1500000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -769750
+      },
+      {
+       "label": "Plans before then",
+       "cents": -192000
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -459735
+      },
+      {
+       "label": "Kept for your lowest day ahead",
+       "cents": -310988
+      },
+      {
+       "label": "Your minimum",
+       "cents": -50000
+      }
+     ]
     },
     "action": {
      "kind": "goal",
      "title": "Save up: $1,020/month",
      "detail": "Instead of buying it now, set aside $1,020 a month and you'll have it by March 2028. That's about $34.00 a day less to spend, and your savings stay untouched."
     },
-    "alternatives": [
-     {
-      "kind": "cheaper",
-      "title": "Cut it to $1,378",
-      "detail": "Spend at most $1,378 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
-      "apply": {
-       "capCents": 137800
-      }
-     }
-    ],
+    "alternatives": [],
     "plan": {
      "verdict": "not_covered",
      "summary": "Unprotected savings cover $4,200.00 of the $6,332.48 needed. The rest would have to come from protected savings (Wedding).",
@@ -50389,111 +50914,7 @@
     }
    },
    "previews": [
-    null,
-    {
-     "verdict": "yes",
-     "headline": "Yes, it fits.",
-     "room": {
-      "start": "2027-02-15",
-      "end": "2027-02-28",
-      "before": 137886,
-      "after": 86,
-      "shortfall": 0,
-      "borrowed": 0
-     },
-     "lowest": {
-      "before": {
-       "date": "2026-12-03",
-       "cents": 282750
-      },
-      "after": {
-       "date": "2026-12-03",
-       "cents": 282750
-      }
-     },
-     "lowestUsual": {
-      "before": {
-       "cents": 62837,
-       "date": "2027-01-17"
-      },
-      "after": {
-       "cents": 52229,
-       "date": "2027-02-28"
-      }
-     },
-     "floorCents": 50000,
-     "cash": {
-      "date": "2027-02-16",
-      "viaCard": "Visa Rewards",
-      "statementCloses": "2027-01-20",
-      "beyondHorizon": false
-     },
-     "card": {
-      "name": "Visa Rewards",
-      "due": "2027-02-15",
-      "closes": "2027-01-20",
-      "onCardCents": 53498,
-      "typicalCents": 214896,
-      "usualCents": 268394,
-      "withCents": 406194,
-      "capCents": 406280
-     },
-     "action": {
-      "kind": "go",
-      "title": "Go ahead",
-      "detail": "Your card bill on Feb 15 can be up to about $4,063 and still be paid off in full when it's due. That already counts about $2,149 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
-     },
-     "alternatives": [],
-     "plan": {
-      "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $98.59 to $82.95 this pay period.",
-      "baseline": {
-       "lowestCents": 282750,
-       "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 9859
-      },
-      "withPurchase": {
-       "lowestCents": 282750,
-       "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 8295
-      },
-      "shortfallCents": 0,
-      "transferDate": null,
-      "sources": [
-       {
-        "accountId": "00000000-0000-4000-8000-000000000002",
-        "name": "Emergency fund",
-        "availableCents": 420000,
-        "protected": false,
-        "useCents": 0
-       },
-       {
-        "accountId": "00000000-0000-4000-8000-000000000003",
-        "name": "Wedding Fund",
-        "availableCents": 960000,
-        "protected": true,
-        "goalName": "Wedding",
-        "useCents": 0
-       }
-      ],
-      "protectedAvailableCents": 960000,
-      "rebuild": [],
-      "cardNote": "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $1,912.98). If it isn't paid in full, interest is about $28.70 a month at 24.99% APR.",
-      "cashLeavesOn": "2027-02-15",
-      "cardStatement": {
-       "closingDate": "2027-01-20",
-       "dueDate": "2027-02-15",
-       "balanceCents": 191298,
-       "monthlyInterestCents": 2870
-      },
-      "steps": [
-       "Buy on Jan 2 with Visa Rewards.",
-       "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $1,912.98). If it isn't paid in full, interest is about $28.70 a month at 24.99% APR."
-      ]
-     },
-     "alreadyShort": null,
-     "belowZero": null
-    }
+    null
    ],
    "said": {
     "title": "Not yet",
@@ -53061,15 +53482,45 @@
      "due": "2027-02-15",
      "closes": "2027-01-20",
      "onCardCents": 53498,
-     "typicalCents": 214896,
-     "usualCents": 268394,
-     "withCents": 270894,
-     "capCents": 295806
+     "typicalCents": 137395,
+     "usualCents": 190893,
+     "withCents": 193393,
+     "capCents": 248917,
+     "capLines": [
+      {
+       "label": "Cash now",
+       "cents": 284000
+      },
+      {
+       "label": "Paychecks by 02/15",
+       "cents": 1500000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -1219750
+      },
+      {
+       "label": "Plans before then",
+       "cents": 0
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -201790
+      },
+      {
+       "label": "Kept for your lowest day ahead",
+       "cents": -63543
+      },
+      {
+       "label": "Your minimum",
+       "cents": -50000
+      }
+     ]
     },
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "Your card bill on Feb 15 can be up to about $2,958 and still be paid off in full when it's due. That already counts about $2,149 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
+     "detail": "Your card bill on Feb 15 can be up to about $2,489 and still be paid off in full when it's due. That already counts about $1,374 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
     },
     "alternatives": [],
     "plan": {
@@ -54720,14 +55171,14 @@
     "paymentAccountId": "00000000-0000-4000-8000-000000000004"
    },
    "expected": {
-    "verdict": "yes_with_plan",
-    "headline": "Yes, with a plan.",
+    "verdict": "yes",
+    "headline": "Yes, it fits.",
     "room": {
      "start": "2027-02-15",
      "end": "2027-02-28",
      "before": 27412,
      "after": 0,
-     "shortfall": 2588,
+     "shortfall": 0,
      "borrowed": 0
     },
     "lowest": {
@@ -54762,35 +55213,47 @@
      "due": "2027-02-15",
      "closes": "2027-01-20",
      "onCardCents": 53498,
-     "typicalCents": 214896,
-     "usualCents": 268394,
-     "withCents": 298394,
-     "capCents": 295806
+     "typicalCents": 137395,
+     "usualCents": 190893,
+     "withCents": 220893,
+     "capCents": 248917,
+     "capLines": [
+      {
+       "label": "Cash now",
+       "cents": 284000
+      },
+      {
+       "label": "Paychecks by 02/15",
+       "cents": 1500000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -1219750
+      },
+      {
+       "label": "Plans before then",
+       "cents": 0
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -201790
+      },
+      {
+       "label": "Kept for your lowest day ahead",
+       "cents": -63543
+      },
+      {
+       "label": "Your minimum",
+       "cents": -50000
+      }
+     ]
     },
     "action": {
-     "kind": "move",
-     "title": "Move $26 from Emergency fund by Feb 16",
-     "detail": "Move $26 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $13/month for 2 months to refill your savings.",
-     "apply": {
-      "moves": [
-       {
-        "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 2600
-       }
-      ],
-      "date": "2027-02-16"
-     }
+     "kind": "go",
+     "title": "Go ahead",
+     "detail": "Your card bill on Feb 15 can be up to about $2,489 and still be paid off in full when it's due. That already counts about $1,374 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
     },
-    "alternatives": [
-     {
-      "kind": "cheaper",
-      "title": "Cut it to $274",
-      "detail": "Spend at most $274 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
-      "apply": {
-       "capCents": 27400
-      }
-     }
-    ],
+    "alternatives": [],
     "plan": {
      "verdict": "fits_with_savings",
      "summary": "Cash would dip $1,292.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
@@ -54872,296 +55335,11 @@
     }
    },
    "previews": [
-    {
-     "verdict": "yes_with_plan",
-     "headline": "Yes, with a plan.",
-     "room": {
-      "start": "2027-02-15",
-      "end": "2027-02-28",
-      "before": 27412,
-      "after": 12,
-      "shortfall": 0,
-      "borrowed": 0
-     },
-     "lowest": {
-      "before": {
-       "date": "2026-12-18",
-       "cents": -79250
-      },
-      "after": {
-       "date": "2026-12-18",
-       "cents": -76650
-      }
-     },
-     "lowestUsual": {
-      "before": {
-       "cents": -108145,
-       "date": "2026-12-20"
-      },
-      "after": {
-       "cents": -105545,
-       "date": "2026-12-20"
-      }
-     },
-     "floorCents": 50000,
-     "cash": {
-      "date": "2027-02-16",
-      "viaCard": "Visa Rewards",
-      "statementCloses": "2027-01-20",
-      "beyondHorizon": false
-     },
-     "card": {
-      "name": "Visa Rewards",
-      "due": "2027-02-15",
-      "closes": "2027-01-20",
-      "onCardCents": 53498,
-      "typicalCents": 214896,
-      "usualCents": 268394,
-      "withCents": 298394,
-      "capCents": 298406
-     },
-     "action": {
-      "kind": "move",
-      "title": "Move $26 from Emergency fund by Feb 16",
-      "detail": "Move $26 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $13/month for 2 months to refill your savings.",
-      "apply": {
-       "moves": [
-        {
-         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 2600
-        }
-       ],
-       "date": "2027-02-16"
-      }
-     },
-     "alternatives": [
-      {
-       "kind": "cheaper",
-       "title": "Cut it to $274",
-       "detail": "Spend at most $274 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
-       "apply": {
-        "capCents": 27400
-       }
-      }
-     ],
-     "plan": {
-      "verdict": "fits_with_savings",
-      "summary": "Cash would dip $1,292.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
-      "baseline": {
-       "lowestCents": -79250,
-       "lowestDate": "2026-12-18",
-       "dailyAllowanceCents": 1959
-      },
-      "withPurchase": {
-       "lowestCents": -79250,
-       "lowestDate": "2026-12-18",
-       "dailyAllowanceCents": 1959
-      },
-      "shortfallCents": 129250,
-      "transferDate": "2026-12-15",
-      "sources": [
-       {
-        "accountId": "00000000-0000-4000-8000-000000000002",
-        "name": "Emergency fund",
-        "availableCents": 420000,
-        "protected": false,
-        "useCents": 129250
-       },
-       {
-        "accountId": "00000000-0000-4000-8000-000000000003",
-        "name": "Wedding Fund",
-        "availableCents": 960000,
-        "protected": true,
-        "goalName": "Wedding",
-        "useCents": 0
-       }
-      ],
-      "protectedAvailableCents": 960000,
-      "rebuild": [
-       {
-        "months": 3,
-        "monthlyCents": 43084,
-        "dailyImpactCents": 1418,
-        "doneBy": "2027-04-01",
-        "feasible": true
-       },
-       {
-        "months": 6,
-        "monthlyCents": 21542,
-        "dailyImpactCents": 709,
-        "doneBy": "2027-07-01",
-        "feasible": true
-       },
-       {
-        "months": 12,
-        "monthlyCents": 10771,
-        "dailyImpactCents": 355,
-        "doneBy": "2028-01-01",
-        "feasible": true
-       }
-      ],
-      "cardNote": "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $834.98). If it isn't paid in full, interest is about $6.25 a month at 24.99% APR.",
-      "cashLeavesOn": "2027-02-15",
-      "cardStatement": {
-       "closingDate": "2027-01-20",
-       "dueDate": "2027-02-15",
-       "balanceCents": 83498,
-       "monthlyInterestCents": 625
-      },
-      "steps": [
-       "Move $1,292.50 from Emergency fund to checking by Dec 15.",
-       "Buy on Jan 2 with Visa Rewards.",
-       "Rebuild with $430.84/month for 3 months (about $14.18 less per day of flexible spending), done by Apr 1.",
-       "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $834.98). If it isn't paid in full, interest is about $6.25 a month at 24.99% APR."
-      ]
-     },
-     "alreadyShort": {
-      "cents": 129250,
-      "date": "2026-12-18"
-     },
-     "belowZero": {
-      "cents": -85648,
-      "date": "2026-12-15"
-     }
-    },
-    {
-     "verdict": "yes",
-     "headline": "Yes, it fits.",
-     "room": {
-      "start": "2027-02-15",
-      "end": "2027-02-28",
-      "before": 27412,
-      "after": 12,
-      "shortfall": 0,
-      "borrowed": 0
-     },
-     "lowest": {
-      "before": {
-       "date": "2026-12-18",
-       "cents": -79250
-      },
-      "after": {
-       "date": "2026-12-18",
-       "cents": -79250
-      }
-     },
-     "lowestUsual": {
-      "before": {
-       "cents": -108145,
-       "date": "2026-12-20"
-      },
-      "after": {
-       "cents": -108145,
-       "date": "2026-12-20"
-      }
-     },
-     "floorCents": 50000,
-     "cash": {
-      "date": "2027-02-16",
-      "viaCard": "Visa Rewards",
-      "statementCloses": "2027-01-20",
-      "beyondHorizon": false
-     },
-     "card": {
-      "name": "Visa Rewards",
-      "due": "2027-02-15",
-      "closes": "2027-01-20",
-      "onCardCents": 53498,
-      "typicalCents": 214896,
-      "usualCents": 268394,
-      "withCents": 295794,
-      "capCents": 295806
-     },
-     "action": {
-      "kind": "go",
-      "title": "Go ahead",
-      "detail": "Your card bill on Feb 15 can be up to about $2,958 and still be paid off in full when it's due. That already counts about $2,149 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
-     },
-     "alternatives": [],
-     "plan": {
-      "verdict": "fits_with_savings",
-      "summary": "Cash would dip $1,292.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $1,292.50 from savings to cover it.",
-      "baseline": {
-       "lowestCents": -79250,
-       "lowestDate": "2026-12-18",
-       "dailyAllowanceCents": 1959
-      },
-      "withPurchase": {
-       "lowestCents": -79250,
-       "lowestDate": "2026-12-18",
-       "dailyAllowanceCents": 1959
-      },
-      "shortfallCents": 129250,
-      "transferDate": "2026-12-15",
-      "sources": [
-       {
-        "accountId": "00000000-0000-4000-8000-000000000002",
-        "name": "Emergency fund",
-        "availableCents": 420000,
-        "protected": false,
-        "useCents": 129250
-       },
-       {
-        "accountId": "00000000-0000-4000-8000-000000000003",
-        "name": "Wedding Fund",
-        "availableCents": 960000,
-        "protected": true,
-        "goalName": "Wedding",
-        "useCents": 0
-       }
-      ],
-      "protectedAvailableCents": 960000,
-      "rebuild": [
-       {
-        "months": 3,
-        "monthlyCents": 43084,
-        "dailyImpactCents": 1418,
-        "doneBy": "2027-04-01",
-        "feasible": true
-       },
-       {
-        "months": 6,
-        "monthlyCents": 21542,
-        "dailyImpactCents": 709,
-        "doneBy": "2027-07-01",
-        "feasible": true
-       },
-       {
-        "months": 12,
-        "monthlyCents": 10771,
-        "dailyImpactCents": 355,
-        "doneBy": "2028-01-01",
-        "feasible": true
-       }
-      ],
-      "cardNote": "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $808.98). If it isn't paid in full, interest is about $5.71 a month at 24.99% APR.",
-      "cashLeavesOn": "2027-02-15",
-      "cardStatement": {
-       "closingDate": "2027-01-20",
-       "dueDate": "2027-02-15",
-       "balanceCents": 80898,
-       "monthlyInterestCents": 571
-      },
-      "steps": [
-       "Move $1,292.50 from Emergency fund to checking by Dec 15.",
-       "Buy on Jan 2 with Visa Rewards.",
-       "Rebuild with $430.84/month for 3 months (about $14.18 less per day of flexible spending), done by Apr 1.",
-       "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $808.98). If it isn't paid in full, interest is about $5.71 a month at 24.99% APR."
-      ]
-     },
-     "alreadyShort": {
-      "cents": 129250,
-      "date": "2026-12-18"
-     },
-     "belowZero": {
-      "cents": -85648,
-      "date": "2026-12-15"
-     }
-    }
+    null
    ],
    "said": {
-    "title": "With savings",
-    "why": "Needs $26 from Emergency fund. Visa bill would be $26 more than you can pay."
+    "title": "Only on your limits",
+    "why": "Only if you keep to your daily limits. At your usual pace your balance dips to −$1,081 on Dec 20, $1,581 under your $500 minimum."
    },
    "todayLine": null
   },
@@ -56718,7 +56896,7 @@
      "end": "2027-02-28",
      "before": 27412,
      "after": 0,
-     "shortfall": 92588,
+     "shortfall": 61976,
      "borrowed": 0
     },
     "lowest": {
@@ -56753,20 +56931,50 @@
      "due": "2027-02-15",
      "closes": "2027-01-20",
      "onCardCents": 53498,
-     "typicalCents": 214896,
-     "usualCents": 268394,
-     "withCents": 388394,
-     "capCents": 295806
+     "typicalCents": 137395,
+     "usualCents": 190893,
+     "withCents": 310893,
+     "capCents": 248917,
+     "capLines": [
+      {
+       "label": "Cash now",
+       "cents": 284000
+      },
+      {
+       "label": "Paychecks by 02/15",
+       "cents": 1500000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -1219750
+      },
+      {
+       "label": "Plans before then",
+       "cents": 0
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -201790
+      },
+      {
+       "label": "Kept for your lowest day ahead",
+       "cents": -63543
+      },
+      {
+       "label": "Your minimum",
+       "cents": -50000
+      }
+     ]
     },
     "action": {
      "kind": "move",
-     "title": "Move $926 from Emergency fund by Feb 16",
-     "detail": "Move $926 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $309/month for 3 months to refill your savings.",
+     "title": "Move $620 from Emergency fund by Feb 16",
+     "detail": "Move $620 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $310/month for 2 months to refill your savings.",
      "apply": {
       "moves": [
        {
         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 92600
+        "cents": 62000
        }
       ],
       "date": "2027-02-16"
@@ -56775,10 +56983,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $274",
-      "detail": "Spend at most $274 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
+      "title": "Cut it to $580",
+      "detail": "Spend at most $580 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
       "apply": {
-       "capCents": 27400
+       "capCents": 58000
       }
      }
     ],
@@ -56870,7 +57078,7 @@
       "start": "2027-02-15",
       "end": "2027-02-28",
       "before": 27412,
-      "after": 12,
+      "after": 24,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -56881,7 +57089,7 @@
       },
       "after": {
        "date": "2026-12-18",
-       "cents": 13350
+       "cents": -17250
       }
      },
      "lowestUsual": {
@@ -56890,7 +57098,7 @@
        "date": "2026-12-20"
       },
       "after": {
-       "cents": -15545,
+       "cents": -46145,
        "date": "2026-12-20"
       }
      },
@@ -56906,20 +57114,50 @@
       "due": "2027-02-15",
       "closes": "2027-01-20",
       "onCardCents": 53498,
-      "typicalCents": 214896,
-      "usualCents": 268394,
-      "withCents": 388394,
-      "capCents": 388406
+      "typicalCents": 137395,
+      "usualCents": 190893,
+      "withCents": 310893,
+      "capCents": 310917,
+      "capLines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 02/15",
+        "cents": 1500000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -1219750
+       },
+       {
+        "label": "Plans before then",
+        "cents": 0
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -201790
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": -63543
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       }
+      ]
      },
      "action": {
       "kind": "move",
-      "title": "Move $926 from Emergency fund by Feb 16",
-      "detail": "Move $926 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $309/month for 3 months to refill your savings.",
+      "title": "Move $620 from Emergency fund by Feb 16",
+      "detail": "Move $620 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $310/month for 2 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 92600
+         "cents": 62000
         }
        ],
        "date": "2027-02-16"
@@ -56928,10 +57166,10 @@
      "alternatives": [
       {
        "kind": "cheaper",
-       "title": "Cut it to $274",
-       "detail": "Spend at most $274 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
+       "title": "Cut it to $580",
+       "detail": "Spend at most $580 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
        "apply": {
-        "capCents": 27400
+        "capCents": 58000
        }
       }
      ],
@@ -57022,7 +57260,7 @@
       "start": "2027-02-15",
       "end": "2027-02-28",
       "before": 27412,
-      "after": 12,
+      "after": 0,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -57058,15 +57296,45 @@
       "due": "2027-02-15",
       "closes": "2027-01-20",
       "onCardCents": 53498,
-      "typicalCents": 214896,
-      "usualCents": 268394,
-      "withCents": 295794,
-      "capCents": 295806
+      "typicalCents": 137395,
+      "usualCents": 190893,
+      "withCents": 248893,
+      "capCents": 248917,
+      "capLines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 02/15",
+        "cents": 1500000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -1219750
+       },
+       {
+        "label": "Plans before then",
+        "cents": 0
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -201790
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": -63543
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       }
+      ]
      },
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "Your card bill on Feb 15 can be up to about $2,958 and still be paid off in full when it's due. That already counts about $2,149 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
+      "detail": "Your card bill on Feb 15 can be up to about $2,489 and still be paid off in full when it's due. That already counts about $1,374 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
      },
      "alternatives": [],
      "plan": {
@@ -57125,19 +57393,19 @@
         "feasible": true
        }
       ],
-      "cardNote": "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $808.98). If it isn't paid in full, interest is about $5.71 a month at 24.99% APR.",
+      "cardNote": "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $1,114.98). If it isn't paid in full, interest is about $12.08 a month at 24.99% APR.",
       "cashLeavesOn": "2027-02-15",
       "cardStatement": {
        "closingDate": "2027-01-20",
        "dueDate": "2027-02-15",
-       "balanceCents": 80898,
-       "monthlyInterestCents": 571
+       "balanceCents": 111498,
+       "monthlyInterestCents": 1208
       },
       "steps": [
        "Move $1,292.50 from Emergency fund to checking by Dec 15.",
        "Buy on Jan 2 with Visa Rewards.",
        "Rebuild with $430.84/month for 3 months (about $14.18 less per day of flexible spending), done by Apr 1.",
-       "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $808.98). If it isn't paid in full, interest is about $5.71 a month at 24.99% APR."
+       "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $1,114.98). If it isn't paid in full, interest is about $12.08 a month at 24.99% APR."
       ]
      },
      "alreadyShort": {
@@ -57152,7 +57420,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $926 from Emergency fund. Visa bill would be $926 more than you can pay."
+    "why": "Needs $620 from Emergency fund. Visa bill would be $620 more than you can pay."
    },
    "todayLine": null
   },
@@ -58343,7 +58611,7 @@
      "end": "2027-02-28",
      "before": 27412,
      "after": 0,
-     "shortfall": 372588,
+     "shortfall": 341976,
      "borrowed": 0
     },
     "lowest": {
@@ -58378,20 +58646,50 @@
      "due": "2027-02-15",
      "closes": "2027-01-20",
      "onCardCents": 53498,
-     "typicalCents": 214896,
-     "usualCents": 268394,
-     "withCents": 668394,
-     "capCents": 295806
+     "typicalCents": 137395,
+     "usualCents": 190893,
+     "withCents": 590893,
+     "capCents": 248917,
+     "capLines": [
+      {
+       "label": "Cash now",
+       "cents": 284000
+      },
+      {
+       "label": "Paychecks by 02/15",
+       "cents": 1500000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -1219750
+      },
+      {
+       "label": "Plans before then",
+       "cents": 0
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -201790
+      },
+      {
+       "label": "Kept for your lowest day ahead",
+       "cents": -63543
+      },
+      {
+       "label": "Your minimum",
+       "cents": -50000
+      }
+     ]
     },
     "action": {
      "kind": "move",
-     "title": "Move $3,726 from Emergency fund by Feb 16",
-     "detail": "Move $3,726 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $311/month for 12 months to refill your savings.",
+     "title": "Move $3,420 from Emergency fund by Feb 16",
+     "detail": "Move $3,420 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $285/month for 12 months to refill your savings.",
      "apply": {
       "moves": [
        {
         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 372600
+        "cents": 342000
        }
       ],
       "date": "2027-02-16"
@@ -58400,10 +58698,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $274",
-      "detail": "Spend at most $274 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
+      "title": "Cut it to $580",
+      "detail": "Spend at most $580 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
       "apply": {
-       "capCents": 27400
+       "capCents": 58000
       }
      }
     ],
@@ -58495,7 +58793,7 @@
       "start": "2027-02-15",
       "end": "2027-02-28",
       "before": 27412,
-      "after": 12,
+      "after": 24,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -58506,7 +58804,7 @@
       },
       "after": {
        "date": "2026-12-18",
-       "cents": 293350
+       "cents": 262750
       }
      },
      "lowestUsual": {
@@ -58515,7 +58813,7 @@
        "date": "2026-12-20"
       },
       "after": {
-       "cents": 80624,
+       "cents": 50024,
        "date": "2027-02-28"
       }
      },
@@ -58531,20 +58829,50 @@
       "due": "2027-02-15",
       "closes": "2027-01-20",
       "onCardCents": 53498,
-      "typicalCents": 214896,
-      "usualCents": 268394,
-      "withCents": 668394,
-      "capCents": 668406
+      "typicalCents": 137395,
+      "usualCents": 190893,
+      "withCents": 590893,
+      "capCents": 590917,
+      "capLines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 02/15",
+        "cents": 1500000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -1219750
+       },
+       {
+        "label": "Plans before then",
+        "cents": 0
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -201790
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": -63543
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       }
+      ]
      },
      "action": {
       "kind": "move",
-      "title": "Move $3,726 from Emergency fund by Feb 16",
-      "detail": "Move $3,726 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $311/month for 12 months to refill your savings.",
+      "title": "Move $3,420 from Emergency fund by Feb 16",
+      "detail": "Move $3,420 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $285/month for 12 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 372600
+         "cents": 342000
         }
        ],
        "date": "2027-02-16"
@@ -58553,10 +58881,10 @@
      "alternatives": [
       {
        "kind": "cheaper",
-       "title": "Cut it to $274",
-       "detail": "Spend at most $274 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
+       "title": "Cut it to $580",
+       "detail": "Spend at most $580 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
        "apply": {
-        "capCents": 27400
+        "capCents": 58000
        }
       }
      ],
@@ -58647,7 +58975,7 @@
       "start": "2027-02-15",
       "end": "2027-02-28",
       "before": 27412,
-      "after": 12,
+      "after": 0,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -58683,15 +59011,45 @@
       "due": "2027-02-15",
       "closes": "2027-01-20",
       "onCardCents": 53498,
-      "typicalCents": 214896,
-      "usualCents": 268394,
-      "withCents": 295794,
-      "capCents": 295806
+      "typicalCents": 137395,
+      "usualCents": 190893,
+      "withCents": 248893,
+      "capCents": 248917,
+      "capLines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 02/15",
+        "cents": 1500000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -1219750
+       },
+       {
+        "label": "Plans before then",
+        "cents": 0
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -201790
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": -63543
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       }
+      ]
      },
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "Your card bill on Feb 15 can be up to about $2,958 and still be paid off in full when it's due. That already counts about $2,149 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
+      "detail": "Your card bill on Feb 15 can be up to about $2,489 and still be paid off in full when it's due. That already counts about $1,374 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
      },
      "alternatives": [],
      "plan": {
@@ -58750,19 +59108,19 @@
         "feasible": true
        }
       ],
-      "cardNote": "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $808.98). If it isn't paid in full, interest is about $5.71 a month at 24.99% APR.",
+      "cardNote": "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $1,114.98). If it isn't paid in full, interest is about $12.08 a month at 24.99% APR.",
       "cashLeavesOn": "2027-02-15",
       "cardStatement": {
        "closingDate": "2027-01-20",
        "dueDate": "2027-02-15",
-       "balanceCents": 80898,
-       "monthlyInterestCents": 571
+       "balanceCents": 111498,
+       "monthlyInterestCents": 1208
       },
       "steps": [
        "Move $1,292.50 from Emergency fund to checking by Dec 15.",
        "Buy on Jan 2 with Visa Rewards.",
        "Rebuild with $430.84/month for 3 months (about $14.18 less per day of flexible spending), done by Apr 1.",
-       "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $808.98). If it isn't paid in full, interest is about $5.71 a month at 24.99% APR."
+       "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $1,114.98). If it isn't paid in full, interest is about $12.08 a month at 24.99% APR."
       ]
      },
      "alreadyShort": {
@@ -58777,7 +59135,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $3,726 from Emergency fund. Visa bill would be $3,726 more than you can pay."
+    "why": "Needs $3,420 from Emergency fund. Visa bill would be $3,420 more than you can pay."
    },
    "todayLine": null
   },
@@ -59561,7 +59919,7 @@
      "end": "2027-02-28",
      "before": 27412,
      "after": 0,
-     "shortfall": 1472588,
+     "shortfall": 1441976,
      "borrowed": 0
     },
     "lowest": {
@@ -59596,10 +59954,40 @@
      "due": "2027-02-15",
      "closes": "2027-01-20",
      "onCardCents": 53498,
-     "typicalCents": 214896,
-     "usualCents": 268394,
-     "withCents": 1768394,
-     "capCents": 295806
+     "typicalCents": 137395,
+     "usualCents": 190893,
+     "withCents": 1690893,
+     "capCents": 248917,
+     "capLines": [
+      {
+       "label": "Cash now",
+       "cents": 284000
+      },
+      {
+       "label": "Paychecks by 02/15",
+       "cents": 1500000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -1219750
+      },
+      {
+       "label": "Plans before then",
+       "cents": 0
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -201790
+      },
+      {
+       "label": "Kept for your lowest day ahead",
+       "cents": -63543
+      },
+      {
+       "label": "Your minimum",
+       "cents": -50000
+      }
+     ]
     },
     "action": {
      "kind": "goal",
@@ -59609,10 +59997,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $274",
-      "detail": "Spend at most $274 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
+      "title": "Cut it to $580",
+      "detail": "Spend at most $580 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
       "apply": {
-       "capCents": 27400
+       "capCents": 58000
       }
      }
     ],
@@ -59705,7 +60093,7 @@
       "start": "2027-02-15",
       "end": "2027-02-28",
       "before": 27412,
-      "after": 12,
+      "after": 0,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -59741,15 +60129,45 @@
       "due": "2027-02-15",
       "closes": "2027-01-20",
       "onCardCents": 53498,
-      "typicalCents": 214896,
-      "usualCents": 268394,
-      "withCents": 295794,
-      "capCents": 295806
+      "typicalCents": 137395,
+      "usualCents": 190893,
+      "withCents": 248893,
+      "capCents": 248917,
+      "capLines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 02/15",
+        "cents": 1500000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -1219750
+       },
+       {
+        "label": "Plans before then",
+        "cents": 0
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -201790
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": -63543
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       }
+      ]
      },
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "Your card bill on Feb 15 can be up to about $2,958 and still be paid off in full when it's due. That already counts about $2,149 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
+      "detail": "Your card bill on Feb 15 can be up to about $2,489 and still be paid off in full when it's due. That already counts about $1,374 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
      },
      "alternatives": [],
      "plan": {
@@ -59808,19 +60226,19 @@
         "feasible": true
        }
       ],
-      "cardNote": "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $808.98). If it isn't paid in full, interest is about $5.71 a month at 24.99% APR.",
+      "cardNote": "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $1,114.98). If it isn't paid in full, interest is about $12.08 a month at 24.99% APR.",
       "cashLeavesOn": "2027-02-15",
       "cardStatement": {
        "closingDate": "2027-01-20",
        "dueDate": "2027-02-15",
-       "balanceCents": 80898,
-       "monthlyInterestCents": 571
+       "balanceCents": 111498,
+       "monthlyInterestCents": 1208
       },
       "steps": [
        "Move $1,292.50 from Emergency fund to checking by Dec 15.",
        "Buy on Jan 2 with Visa Rewards.",
        "Rebuild with $430.84/month for 3 months (about $14.18 less per day of flexible spending), done by Apr 1.",
-       "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $808.98). If it isn't paid in full, interest is about $5.71 a month at 24.99% APR."
+       "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $1,114.98). If it isn't paid in full, interest is about $12.08 a month at 24.99% APR."
       ]
      },
      "alreadyShort": {
@@ -59835,7 +60253,7 @@
    ],
    "said": {
     "title": "Not yet",
-    "why": "Visa bill would be $14,726 more than you can pay. Savings can't cover it yet."
+    "why": "Visa bill would be $14,420 more than you can pay. Savings can't cover it yet."
    },
    "todayLine": null
   },
@@ -61187,15 +61605,45 @@
      "due": "2027-05-15",
      "closes": "2027-04-20",
      "onCardCents": 63498,
-     "typicalCents": 238023,
-     "usualCents": 301521,
-     "withCents": 304021,
-     "capCents": 425876
+     "typicalCents": 268975,
+     "usualCents": 332473,
+     "withCents": 334973,
+     "capCents": 413416,
+     "capLines": [
+      {
+       "label": "Cash now",
+       "cents": 284000
+      },
+      {
+       "label": "Paychecks by 05/15",
+       "cents": 1500000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -965949
+      },
+      {
+       "label": "Plans before then",
+       "cents": -46802
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -235985
+      },
+      {
+       "label": "Kept for your lowest day ahead",
+       "cents": -71848
+      },
+      {
+       "label": "Your minimum",
+       "cents": -50000
+      }
+     ]
     },
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "Your card bill on May 15 can be up to about $4,259 and still be paid off in full when it's due. That already counts about $2,380 of your normal card spending (groceries, gas, lunch) before the statement closes Apr 20."
+     "detail": "Your card bill on May 15 can be up to about $4,134 and still be paid off in full when it's due. That already counts about $2,690 of your normal card spending (groceries, gas, lunch) before the statement closes Apr 20."
     },
     "alternatives": [],
     "plan": {
@@ -61253,7 +61701,7 @@
    ],
    "said": {
     "title": "Fits",
-    "why": "Visa bill May 15 becomes $3,040, payable in full."
+    "why": "Visa bill May 15 becomes $3,350, payable in full."
    },
    "todayLine": "Leaves $32 of today's $57 limit."
   },
@@ -62933,15 +63381,45 @@
      "due": "2027-05-15",
      "closes": "2027-04-20",
      "onCardCents": 63498,
-     "typicalCents": 238023,
-     "usualCents": 301521,
-     "withCents": 331521,
-     "capCents": 425876
+     "typicalCents": 268975,
+     "usualCents": 332473,
+     "withCents": 362473,
+     "capCents": 413416,
+     "capLines": [
+      {
+       "label": "Cash now",
+       "cents": 284000
+      },
+      {
+       "label": "Paychecks by 05/15",
+       "cents": 1500000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -965949
+      },
+      {
+       "label": "Plans before then",
+       "cents": -46802
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -235985
+      },
+      {
+       "label": "Kept for your lowest day ahead",
+       "cents": -71848
+      },
+      {
+       "label": "Your minimum",
+       "cents": -50000
+      }
+     ]
     },
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "Your card bill on May 15 can be up to about $4,259 and still be paid off in full when it's due. That already counts about $2,380 of your normal card spending (groceries, gas, lunch) before the statement closes Apr 20."
+     "detail": "Your card bill on May 15 can be up to about $4,134 and still be paid off in full when it's due. That already counts about $2,690 of your normal card spending (groceries, gas, lunch) before the statement closes Apr 20."
     },
     "alternatives": [],
     "plan": {
@@ -62999,7 +63477,7 @@
    ],
    "said": {
     "title": "Fits",
-    "why": "Visa bill May 15 becomes $3,315, payable in full."
+    "why": "Visa bill May 15 becomes $3,625, payable in full."
    },
    "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less."
   },
@@ -65249,14 +65727,14 @@
     "paymentAccountId": "00000000-0000-4000-8000-000000000004"
    },
    "expected": {
-    "verdict": "yes",
-    "headline": "Yes, it fits.",
+    "verdict": "yes_with_plan",
+    "headline": "Yes, with a plan.",
     "room": {
      "start": "2027-05-11",
      "end": "2027-05-24",
      "before": 124355,
      "after": 4355,
-     "shortfall": 0,
+     "shortfall": 39057,
      "borrowed": 0
     },
     "lowest": {
@@ -65291,17 +65769,65 @@
      "due": "2027-05-15",
      "closes": "2027-04-20",
      "onCardCents": 63498,
-     "typicalCents": 238023,
-     "usualCents": 301521,
-     "withCents": 421521,
-     "capCents": 425876
+     "typicalCents": 268975,
+     "usualCents": 332473,
+     "withCents": 452473,
+     "capCents": 413416,
+     "capLines": [
+      {
+       "label": "Cash now",
+       "cents": 284000
+      },
+      {
+       "label": "Paychecks by 05/15",
+       "cents": 1500000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -965949
+      },
+      {
+       "label": "Plans before then",
+       "cents": -46802
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -235985
+      },
+      {
+       "label": "Kept for your lowest day ahead",
+       "cents": -71848
+      },
+      {
+       "label": "Your minimum",
+       "cents": -50000
+      }
+     ]
     },
     "action": {
-     "kind": "go",
-     "title": "Go ahead",
-     "detail": "Your card bill on May 15 can be up to about $4,259 and still be paid off in full when it's due. That already counts about $2,380 of your normal card spending (groceries, gas, lunch) before the statement closes Apr 20."
+     "kind": "move",
+     "title": "Move $391 from Emergency fund by May 17",
+     "detail": "Move $391 from Emergency fund into checking by May 17, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $196/month for 2 months to refill your savings.",
+     "apply": {
+      "moves": [
+       {
+        "fromAccountId": "00000000-0000-4000-8000-000000000002",
+        "cents": 39100
+       }
+      ],
+      "date": "2027-05-17"
+     }
     },
-    "alternatives": [],
+    "alternatives": [
+     {
+      "kind": "cheaper",
+      "title": "Cut it to $809",
+      "detail": "Spend at most $809 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
+      "apply": {
+       "capCents": 80900
+      }
+     }
+    ],
     "plan": {
      "verdict": "fits",
      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $90.85 this pay period.",
@@ -65353,13 +65879,298 @@
     "belowZero": null
    },
    "previews": [
-    null
+    {
+     "verdict": "yes",
+     "headline": "Yes, with a plan.",
+     "room": {
+      "start": "2027-05-11",
+      "end": "2027-05-24",
+      "before": 124355,
+      "after": 4398,
+      "shortfall": 0,
+      "borrowed": 0
+     },
+     "lowest": {
+      "before": {
+       "date": "2027-03-01",
+       "cents": 87750
+      },
+      "after": {
+       "date": "2027-03-01",
+       "cents": 126850
+      }
+     },
+     "lowestUsual": {
+      "before": {
+       "cents": 80937,
+       "date": "2027-03-01"
+      },
+      "after": {
+       "cents": 96845,
+       "date": "2027-05-24"
+      }
+     },
+     "floorCents": 50000,
+     "cash": {
+      "date": "2027-05-17",
+      "viaCard": "Visa Rewards",
+      "statementCloses": "2027-04-20",
+      "beyondHorizon": false
+     },
+     "card": {
+      "name": "Visa Rewards",
+      "due": "2027-05-15",
+      "closes": "2027-04-20",
+      "onCardCents": 63498,
+      "typicalCents": 268975,
+      "usualCents": 332473,
+      "withCents": 452473,
+      "capCents": 452516,
+      "capLines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 05/15",
+        "cents": 1500000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -965949
+       },
+       {
+        "label": "Plans before then",
+        "cents": -46802
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -235985
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": -71848
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       }
+      ]
+     },
+     "action": {
+      "kind": "move",
+      "title": "Move $391 from Emergency fund by May 17",
+      "detail": "Move $391 from Emergency fund into checking by May 17, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $196/month for 2 months to refill your savings.",
+      "apply": {
+       "moves": [
+        {
+         "fromAccountId": "00000000-0000-4000-8000-000000000002",
+         "cents": 39100
+        }
+       ],
+       "date": "2027-05-17"
+      }
+     },
+     "alternatives": [
+      {
+       "kind": "cheaper",
+       "title": "Cut it to $809",
+       "detail": "Spend at most $809 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
+       "apply": {
+        "capCents": 80900
+       }
+      }
+     ],
+     "plan": {
+      "verdict": "fits",
+      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $90.85 this pay period.",
+      "baseline": {
+       "lowestCents": 87750,
+       "lowestDate": "2027-03-01",
+       "dailyAllowanceCents": 10463
+      },
+      "withPurchase": {
+       "lowestCents": 87750,
+       "lowestDate": "2027-03-01",
+       "dailyAllowanceCents": 9085
+      },
+      "shortfallCents": 0,
+      "transferDate": null,
+      "sources": [
+       {
+        "accountId": "00000000-0000-4000-8000-000000000002",
+        "name": "Emergency fund",
+        "availableCents": 420000,
+        "protected": false,
+        "useCents": 0
+       },
+       {
+        "accountId": "00000000-0000-4000-8000-000000000003",
+        "name": "Wedding Fund",
+        "availableCents": 960000,
+        "protected": true,
+        "goalName": "Wedding",
+        "useCents": 0
+       }
+      ],
+      "protectedAvailableCents": 960000,
+      "rebuild": [],
+      "cardNote": "On Visa Rewards it lands on the statement closing Apr 20 and is paid in full from cash on May 15 (projected statement $1,834.98). If it isn't paid in full, interest is about $24.99 a month at 24.99% APR.",
+      "cashLeavesOn": "2027-05-15",
+      "cardStatement": {
+       "closingDate": "2027-04-20",
+       "dueDate": "2027-05-15",
+       "balanceCents": 183498,
+       "monthlyInterestCents": 2499
+      },
+      "steps": [
+       "Buy on Mar 28 with Visa Rewards.",
+       "On Visa Rewards it lands on the statement closing Apr 20 and is paid in full from cash on May 15 (projected statement $1,834.98). If it isn't paid in full, interest is about $24.99 a month at 24.99% APR."
+      ]
+     },
+     "alreadyShort": null,
+     "belowZero": null
+    },
+    {
+     "verdict": "yes",
+     "headline": "Yes, it fits.",
+     "room": {
+      "start": "2027-05-11",
+      "end": "2027-05-24",
+      "before": 124355,
+      "after": 43455,
+      "shortfall": 0,
+      "borrowed": 0
+     },
+     "lowest": {
+      "before": {
+       "date": "2027-03-01",
+       "cents": 87750
+      },
+      "after": {
+       "date": "2027-03-01",
+       "cents": 87750
+      }
+     },
+     "lowestUsual": {
+      "before": {
+       "cents": 80937,
+       "date": "2027-03-01"
+      },
+      "after": {
+       "cents": 80937,
+       "date": "2027-03-01"
+      }
+     },
+     "floorCents": 50000,
+     "cash": {
+      "date": "2027-05-17",
+      "viaCard": "Visa Rewards",
+      "statementCloses": "2027-04-20",
+      "beyondHorizon": false
+     },
+     "card": {
+      "name": "Visa Rewards",
+      "due": "2027-05-15",
+      "closes": "2027-04-20",
+      "onCardCents": 63498,
+      "typicalCents": 268975,
+      "usualCents": 332473,
+      "withCents": 413373,
+      "capCents": 413416,
+      "capLines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 05/15",
+        "cents": 1500000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -965949
+       },
+       {
+        "label": "Plans before then",
+        "cents": -46802
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -235985
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": -71848
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       }
+      ]
+     },
+     "action": {
+      "kind": "go",
+      "title": "Go ahead",
+      "detail": "Your card bill on May 15 can be up to about $4,134 and still be paid off in full when it's due. That already counts about $2,690 of your normal card spending (groceries, gas, lunch) before the statement closes Apr 20."
+     },
+     "alternatives": [],
+     "plan": {
+      "verdict": "fits",
+      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $95.66 this pay period.",
+      "baseline": {
+       "lowestCents": 87750,
+       "lowestDate": "2027-03-01",
+       "dailyAllowanceCents": 10463
+      },
+      "withPurchase": {
+       "lowestCents": 87750,
+       "lowestDate": "2027-03-01",
+       "dailyAllowanceCents": 9566
+      },
+      "shortfallCents": 0,
+      "transferDate": null,
+      "sources": [
+       {
+        "accountId": "00000000-0000-4000-8000-000000000002",
+        "name": "Emergency fund",
+        "availableCents": 420000,
+        "protected": false,
+        "useCents": 0
+       },
+       {
+        "accountId": "00000000-0000-4000-8000-000000000003",
+        "name": "Wedding Fund",
+        "availableCents": 960000,
+        "protected": true,
+        "goalName": "Wedding",
+        "useCents": 0
+       }
+      ],
+      "protectedAvailableCents": 960000,
+      "rebuild": [],
+      "cardNote": "On Visa Rewards it lands on the statement closing Apr 20 and is paid in full from cash on May 15 (projected statement $1,443.98). If it isn't paid in full, interest is about $16.85 a month at 24.99% APR.",
+      "cashLeavesOn": "2027-05-15",
+      "cardStatement": {
+       "closingDate": "2027-04-20",
+       "dueDate": "2027-05-15",
+       "balanceCents": 144398,
+       "monthlyInterestCents": 1685
+      },
+      "steps": [
+       "Buy on Mar 28 with Visa Rewards.",
+       "On Visa Rewards it lands on the statement closing Apr 20 and is paid in full from cash on May 15 (projected statement $1,443.98). If it isn't paid in full, interest is about $16.85 a month at 24.99% APR."
+      ]
+     },
+     "alreadyShort": null,
+     "belowZero": null
+    }
    ],
    "said": {
-    "title": "Fits",
-    "why": "Visa bill May 15 becomes $4,215, payable in full."
+    "title": "With savings",
+    "why": "Needs $391 from Emergency fund. Visa bill would be $391 more than you can pay."
    },
-   "todayLine": "That's $1,143 over today's $57 limit, so the days ahead get a little less."
+   "todayLine": null
   },
   {
    "name": "later #18",
@@ -67410,7 +68221,7 @@
      "end": "2027-05-24",
      "before": 124355,
      "after": 0,
-     "shortfall": 275645,
+     "shortfall": 319057,
      "borrowed": 0
     },
     "lowest": {
@@ -67445,20 +68256,50 @@
      "due": "2027-05-15",
      "closes": "2027-04-20",
      "onCardCents": 63498,
-     "typicalCents": 238023,
-     "usualCents": 301521,
-     "withCents": 701521,
-     "capCents": 425876
+     "typicalCents": 268975,
+     "usualCents": 332473,
+     "withCents": 732473,
+     "capCents": 413416,
+     "capLines": [
+      {
+       "label": "Cash now",
+       "cents": 284000
+      },
+      {
+       "label": "Paychecks by 05/15",
+       "cents": 1500000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -965949
+      },
+      {
+       "label": "Plans before then",
+       "cents": -46802
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -235985
+      },
+      {
+       "label": "Kept for your lowest day ahead",
+       "cents": -71848
+      },
+      {
+       "label": "Your minimum",
+       "cents": -50000
+      }
+     ]
     },
     "action": {
      "kind": "move",
-     "title": "Move $2,757 from Emergency fund by May 17",
-     "detail": "Move $2,757 from Emergency fund into checking by May 17, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $460/month for 6 months to refill your savings.",
+     "title": "Move $3,191 from Emergency fund by May 17",
+     "detail": "Move $3,191 from Emergency fund into checking by May 17, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $532/month for 6 months to refill your savings.",
      "apply": {
       "moves": [
        {
         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 275700
+        "cents": 319100
        }
       ],
       "date": "2027-05-17"
@@ -67467,10 +68308,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $1,243",
-      "detail": "Spend at most $1,243 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
+      "title": "Cut it to $809",
+      "detail": "Spend at most $809 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
       "apply": {
-       "capCents": 124300
+       "capCents": 80900
       }
      }
     ],
@@ -67535,7 +68376,7 @@
       "start": "2027-05-11",
       "end": "2027-05-24",
       "before": 124355,
-      "after": 55,
+      "after": 43,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -67546,7 +68387,7 @@
       },
       "after": {
        "date": "2027-03-01",
-       "cents": 363450
+       "cents": 406850
       }
      },
      "lowestUsual": {
@@ -67555,7 +68396,7 @@
        "date": "2027-03-01"
       },
       "after": {
-       "cents": 53445,
+       "cents": 96845,
        "date": "2027-05-24"
       }
      },
@@ -67571,20 +68412,50 @@
       "due": "2027-05-15",
       "closes": "2027-04-20",
       "onCardCents": 63498,
-      "typicalCents": 238023,
-      "usualCents": 301521,
-      "withCents": 701521,
-      "capCents": 701576
+      "typicalCents": 268975,
+      "usualCents": 332473,
+      "withCents": 732473,
+      "capCents": 732516,
+      "capLines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 05/15",
+        "cents": 1500000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -965949
+       },
+       {
+        "label": "Plans before then",
+        "cents": -46802
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -235985
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": -71848
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       }
+      ]
      },
      "action": {
       "kind": "move",
-      "title": "Move $2,757 from Emergency fund by May 17",
-      "detail": "Move $2,757 from Emergency fund into checking by May 17, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $460/month for 6 months to refill your savings.",
+      "title": "Move $3,191 from Emergency fund by May 17",
+      "detail": "Move $3,191 from Emergency fund into checking by May 17, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $532/month for 6 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 275700
+         "cents": 319100
         }
        ],
        "date": "2027-05-17"
@@ -67593,10 +68464,10 @@
      "alternatives": [
       {
        "kind": "cheaper",
-       "title": "Cut it to $1,243",
-       "detail": "Spend at most $1,243 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
+       "title": "Cut it to $809",
+       "detail": "Spend at most $809 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
        "apply": {
-        "capCents": 124300
+        "capCents": 80900
        }
       }
      ],
@@ -67660,7 +68531,7 @@
       "start": "2027-05-11",
       "end": "2027-05-24",
       "before": 124355,
-      "after": 55,
+      "after": 43455,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -67680,8 +68551,8 @@
        "date": "2027-03-01"
       },
       "after": {
-       "cents": 53445,
-       "date": "2027-05-24"
+       "cents": 80937,
+       "date": "2027-03-01"
       }
      },
      "floorCents": 50000,
@@ -67696,20 +68567,50 @@
       "due": "2027-05-15",
       "closes": "2027-04-20",
       "onCardCents": 63498,
-      "typicalCents": 238023,
-      "usualCents": 301521,
-      "withCents": 425821,
-      "capCents": 425876
+      "typicalCents": 268975,
+      "usualCents": 332473,
+      "withCents": 413373,
+      "capCents": 413416,
+      "capLines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 05/15",
+        "cents": 1500000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -965949
+       },
+       {
+        "label": "Plans before then",
+        "cents": -46802
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -235985
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": -71848
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       }
+      ]
      },
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "Your card bill on May 15 can be up to about $4,259 and still be paid off in full when it's due. That already counts about $2,380 of your normal card spending (groceries, gas, lunch) before the statement closes Apr 20."
+      "detail": "Your card bill on May 15 can be up to about $4,134 and still be paid off in full when it's due. That already counts about $2,690 of your normal card spending (groceries, gas, lunch) before the statement closes Apr 20."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $90.25 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $95.66 this pay period.",
       "baseline": {
        "lowestCents": 87750,
        "lowestDate": "2027-03-01",
@@ -67718,7 +68619,7 @@
       "withPurchase": {
        "lowestCents": 87750,
        "lowestDate": "2027-03-01",
-       "dailyAllowanceCents": 9025
+       "dailyAllowanceCents": 9566
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -67741,17 +68642,17 @@
       ],
       "protectedAvailableCents": 960000,
       "rebuild": [],
-      "cardNote": "On Visa Rewards it lands on the statement closing Apr 20 and is paid in full from cash on May 15 (projected statement $1,877.98). If it isn't paid in full, interest is about $25.89 a month at 24.99% APR.",
+      "cardNote": "On Visa Rewards it lands on the statement closing Apr 20 and is paid in full from cash on May 15 (projected statement $1,443.98). If it isn't paid in full, interest is about $16.85 a month at 24.99% APR.",
       "cashLeavesOn": "2027-05-15",
       "cardStatement": {
        "closingDate": "2027-04-20",
        "dueDate": "2027-05-15",
-       "balanceCents": 187798,
-       "monthlyInterestCents": 2589
+       "balanceCents": 144398,
+       "monthlyInterestCents": 1685
       },
       "steps": [
        "Buy on Mar 28 with Visa Rewards.",
-       "On Visa Rewards it lands on the statement closing Apr 20 and is paid in full from cash on May 15 (projected statement $1,877.98). If it isn't paid in full, interest is about $25.89 a month at 24.99% APR."
+       "On Visa Rewards it lands on the statement closing Apr 20 and is paid in full from cash on May 15 (projected statement $1,443.98). If it isn't paid in full, interest is about $16.85 a month at 24.99% APR."
       ]
      },
      "alreadyShort": null,
@@ -67760,7 +68661,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $2,757 from Emergency fund. If you don't move savings, checking would go below $0 on May 17, down to −$2,223 on May 24: you could be charged an overdraft fee."
+    "why": "Needs $3,191 from Emergency fund. If you don't move savings, checking would go below $0 on May 17, down to −$2,223 on May 24: you could be charged an overdraft fee."
    },
    "todayLine": null
   },
@@ -69106,7 +70007,7 @@
      "end": "2027-05-24",
      "before": 124355,
      "after": 0,
-     "shortfall": 1375645,
+     "shortfall": 1419057,
      "borrowed": 0
     },
     "lowest": {
@@ -69141,10 +70042,40 @@
      "due": "2027-05-15",
      "closes": "2027-04-20",
      "onCardCents": 63498,
-     "typicalCents": 238023,
-     "usualCents": 301521,
-     "withCents": 1801521,
-     "capCents": 425876
+     "typicalCents": 268975,
+     "usualCents": 332473,
+     "withCents": 1832473,
+     "capCents": 413416,
+     "capLines": [
+      {
+       "label": "Cash now",
+       "cents": 284000
+      },
+      {
+       "label": "Paychecks by 05/15",
+       "cents": 1500000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -965949
+      },
+      {
+       "label": "Plans before then",
+       "cents": -46802
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -235985
+      },
+      {
+       "label": "Kept for your lowest day ahead",
+       "cents": -71848
+      },
+      {
+       "label": "Your minimum",
+       "cents": -50000
+      }
+     ]
     },
     "action": {
      "kind": "goal",
@@ -69154,10 +70085,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $1,243",
-      "detail": "Spend at most $1,243 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
+      "title": "Cut it to $809",
+      "detail": "Spend at most $809 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
       "apply": {
-       "capCents": 124300
+       "capCents": 80900
       }
      }
     ],
@@ -69247,7 +70178,7 @@
       "start": "2027-05-11",
       "end": "2027-05-24",
       "before": 124355,
-      "after": 55,
+      "after": 43455,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -69267,8 +70198,8 @@
        "date": "2027-03-01"
       },
       "after": {
-       "cents": 53445,
-       "date": "2027-05-24"
+       "cents": 80937,
+       "date": "2027-03-01"
       }
      },
      "floorCents": 50000,
@@ -69283,20 +70214,50 @@
       "due": "2027-05-15",
       "closes": "2027-04-20",
       "onCardCents": 63498,
-      "typicalCents": 238023,
-      "usualCents": 301521,
-      "withCents": 425821,
-      "capCents": 425876
+      "typicalCents": 268975,
+      "usualCents": 332473,
+      "withCents": 413373,
+      "capCents": 413416,
+      "capLines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 05/15",
+        "cents": 1500000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -965949
+       },
+       {
+        "label": "Plans before then",
+        "cents": -46802
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -235985
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": -71848
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       }
+      ]
      },
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "Your card bill on May 15 can be up to about $4,259 and still be paid off in full when it's due. That already counts about $2,380 of your normal card spending (groceries, gas, lunch) before the statement closes Apr 20."
+      "detail": "Your card bill on May 15 can be up to about $4,134 and still be paid off in full when it's due. That already counts about $2,690 of your normal card spending (groceries, gas, lunch) before the statement closes Apr 20."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $90.25 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $95.66 this pay period.",
       "baseline": {
        "lowestCents": 87750,
        "lowestDate": "2027-03-01",
@@ -69305,7 +70266,7 @@
       "withPurchase": {
        "lowestCents": 87750,
        "lowestDate": "2027-03-01",
-       "dailyAllowanceCents": 9025
+       "dailyAllowanceCents": 9566
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -69328,17 +70289,17 @@
       ],
       "protectedAvailableCents": 960000,
       "rebuild": [],
-      "cardNote": "On Visa Rewards it lands on the statement closing Apr 20 and is paid in full from cash on May 15 (projected statement $1,877.98). If it isn't paid in full, interest is about $25.89 a month at 24.99% APR.",
+      "cardNote": "On Visa Rewards it lands on the statement closing Apr 20 and is paid in full from cash on May 15 (projected statement $1,443.98). If it isn't paid in full, interest is about $16.85 a month at 24.99% APR.",
       "cashLeavesOn": "2027-05-15",
       "cardStatement": {
        "closingDate": "2027-04-20",
        "dueDate": "2027-05-15",
-       "balanceCents": 187798,
-       "monthlyInterestCents": 2589
+       "balanceCents": 144398,
+       "monthlyInterestCents": 1685
       },
       "steps": [
        "Buy on Mar 28 with Visa Rewards.",
-       "On Visa Rewards it lands on the statement closing Apr 20 and is paid in full from cash on May 15 (projected statement $1,877.98). If it isn't paid in full, interest is about $25.89 a month at 24.99% APR."
+       "On Visa Rewards it lands on the statement closing Apr 20 and is paid in full from cash on May 15 (projected statement $1,443.98). If it isn't paid in full, interest is about $16.85 a month at 24.99% APR."
       ]
      },
      "alreadyShort": null,
@@ -70931,15 +71892,49 @@
      "due": "2027-02-15",
      "closes": "2027-01-20",
      "onCardCents": 53498,
-     "typicalCents": 214896,
-     "usualCents": 268394,
-     "withCents": 270894,
-     "capCents": 424214
+     "typicalCents": 137395,
+     "usualCents": 190893,
+     "withCents": 193393,
+     "capCents": 748917,
+     "capLines": [
+      {
+       "label": "Cash now",
+       "cents": 284000
+      },
+      {
+       "label": "Paychecks by 02/15",
+       "cents": 1500000
+      },
+      {
+       "label": "Moving in from savings",
+       "cents": 50000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -769750
+      },
+      {
+       "label": "Plans before then",
+       "cents": 0
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -201790
+      },
+      {
+       "label": "Kept for your lowest day ahead",
+       "cents": -63543
+      },
+      {
+       "label": "Your minimum",
+       "cents": -50000
+      }
+     ]
     },
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "Your card bill on Feb 15 can be up to about $4,242 and still be paid off in full when it's due. That already counts about $2,149 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
+     "detail": "Your card bill on Feb 15 can be up to about $7,489 and still be paid off in full when it's due. That already counts about $1,374 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
     },
     "alternatives": [],
     "plan": {
@@ -70997,7 +71992,7 @@
    ],
    "said": {
     "title": "Fits",
-    "why": "Visa bill Feb 15 becomes $2,709, payable in full."
+    "why": "Visa bill Feb 15 becomes $1,934, payable in full."
    },
    "todayLine": "Leaves $32 of today's $57 limit."
   },
@@ -71674,15 +72669,49 @@
      "due": "2027-02-15",
      "closes": "2027-01-20",
      "onCardCents": 53498,
-     "typicalCents": 214896,
-     "usualCents": 268394,
-     "withCents": 298394,
-     "capCents": 424214
+     "typicalCents": 137395,
+     "usualCents": 190893,
+     "withCents": 220893,
+     "capCents": 748917,
+     "capLines": [
+      {
+       "label": "Cash now",
+       "cents": 284000
+      },
+      {
+       "label": "Paychecks by 02/15",
+       "cents": 1500000
+      },
+      {
+       "label": "Moving in from savings",
+       "cents": 50000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -769750
+      },
+      {
+       "label": "Plans before then",
+       "cents": 0
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -201790
+      },
+      {
+       "label": "Kept for your lowest day ahead",
+       "cents": -63543
+      },
+      {
+       "label": "Your minimum",
+       "cents": -50000
+      }
+     ]
     },
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "Your card bill on Feb 15 can be up to about $4,242 and still be paid off in full when it's due. That already counts about $2,149 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
+     "detail": "Your card bill on Feb 15 can be up to about $7,489 and still be paid off in full when it's due. That already counts about $1,374 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
     },
     "alternatives": [],
     "plan": {
@@ -71740,7 +72769,7 @@
    ],
    "said": {
     "title": "Fits",
-    "why": "Visa bill Feb 15 becomes $2,984, payable in full."
+    "why": "Visa bill Feb 15 becomes $2,209, payable in full."
    },
    "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less."
   },
@@ -73497,15 +74526,49 @@
      "due": "2027-02-15",
      "closes": "2027-01-20",
      "onCardCents": 53498,
-     "typicalCents": 214896,
-     "usualCents": 268394,
-     "withCents": 388394,
-     "capCents": 424214
+     "typicalCents": 137395,
+     "usualCents": 190893,
+     "withCents": 310893,
+     "capCents": 748917,
+     "capLines": [
+      {
+       "label": "Cash now",
+       "cents": 284000
+      },
+      {
+       "label": "Paychecks by 02/15",
+       "cents": 1500000
+      },
+      {
+       "label": "Moving in from savings",
+       "cents": 50000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -769750
+      },
+      {
+       "label": "Plans before then",
+       "cents": 0
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -201790
+      },
+      {
+       "label": "Kept for your lowest day ahead",
+       "cents": -63543
+      },
+      {
+       "label": "Your minimum",
+       "cents": -50000
+      }
+     ]
     },
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "Your card bill on Feb 15 can be up to about $4,242 and still be paid off in full when it's due. That already counts about $2,149 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
+     "detail": "Your card bill on Feb 15 can be up to about $7,489 and still be paid off in full when it's due. That already counts about $1,374 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
     },
     "alternatives": [],
     "plan": {
@@ -73563,7 +74626,7 @@
    ],
    "said": {
     "title": "Fits",
-    "why": "Visa bill Feb 15 becomes $3,884, payable in full."
+    "why": "Visa bill Feb 15 becomes $3,109, payable in full."
    },
    "todayLine": "That's $1,143 over today's $57 limit, so the days ahead get a little less."
   },
@@ -75567,14 +76630,14 @@
     "paymentAccountId": "00000000-0000-4000-8000-000000000004"
    },
    "expected": {
-    "verdict": "yes_with_plan",
-    "headline": "Yes, with a plan.",
+    "verdict": "yes",
+    "headline": "Yes, it fits.",
     "room": {
      "start": "2027-02-15",
      "end": "2027-02-28",
      "before": 155820,
      "after": 0,
-     "shortfall": 244180,
+     "shortfall": 0,
      "borrowed": 0
     },
     "lowest": {
@@ -75609,35 +76672,51 @@
      "due": "2027-02-15",
      "closes": "2027-01-20",
      "onCardCents": 53498,
-     "typicalCents": 214896,
-     "usualCents": 268394,
-     "withCents": 668394,
-     "capCents": 424214
+     "typicalCents": 137395,
+     "usualCents": 190893,
+     "withCents": 590893,
+     "capCents": 748917,
+     "capLines": [
+      {
+       "label": "Cash now",
+       "cents": 284000
+      },
+      {
+       "label": "Paychecks by 02/15",
+       "cents": 1500000
+      },
+      {
+       "label": "Moving in from savings",
+       "cents": 50000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -769750
+      },
+      {
+       "label": "Plans before then",
+       "cents": 0
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -201790
+      },
+      {
+       "label": "Kept for your lowest day ahead",
+       "cents": -63543
+      },
+      {
+       "label": "Your minimum",
+       "cents": -50000
+      }
+     ]
     },
     "action": {
-     "kind": "move",
-     "title": "Move $2,442 from Emergency fund by Feb 16",
-     "detail": "Move $2,442 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $814/month for 3 months to refill your savings.",
-     "apply": {
-      "moves": [
-       {
-        "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 244200
-       }
-      ],
-      "date": "2027-02-16"
-     }
+     "kind": "go",
+     "title": "Go ahead",
+     "detail": "Your card bill on Feb 15 can be up to about $7,489 and still be paid off in full when it's due. That already counts about $1,374 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
     },
-    "alternatives": [
-     {
-      "kind": "cheaper",
-      "title": "Cut it to $1,558",
-      "detail": "Spend at most $1,558 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
-      "apply": {
-       "capCents": 155800
-      }
-     }
-    ],
+    "alternatives": [],
     "plan": {
      "verdict": "fits",
      "summary": "Covered by cash flow. Your daily allowance goes from $111.43 to $66.89 this pay period.",
@@ -75689,238 +76768,13 @@
     "belowZero": null
    },
    "previews": [
-    {
-     "verdict": "yes",
-     "headline": "Yes, with a plan.",
-     "room": {
-      "start": "2027-02-15",
-      "end": "2027-02-28",
-      "before": 155820,
-      "after": 20,
-      "shortfall": 0,
-      "borrowed": 0
-     },
-     "lowest": {
-      "before": {
-       "date": "2026-12-03",
-       "cents": 282750
-      },
-      "after": {
-       "date": "2026-12-03",
-       "cents": 526950
-      }
-     },
-     "lowestUsual": {
-      "before": {
-       "cents": 275947,
-       "date": "2026-12-06"
-      },
-      "after": {
-       "cents": 452224,
-       "date": "2027-02-28"
-      }
-     },
-     "floorCents": 50000,
-     "cash": {
-      "date": "2027-02-16",
-      "viaCard": "Visa Rewards",
-      "statementCloses": "2027-01-20",
-      "beyondHorizon": false
-     },
-     "card": {
-      "name": "Visa Rewards",
-      "due": "2027-02-15",
-      "closes": "2027-01-20",
-      "onCardCents": 53498,
-      "typicalCents": 214896,
-      "usualCents": 268394,
-      "withCents": 668394,
-      "capCents": 668414
-     },
-     "action": {
-      "kind": "move",
-      "title": "Move $2,442 from Emergency fund by Feb 16",
-      "detail": "Move $2,442 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $814/month for 3 months to refill your savings.",
-      "apply": {
-       "moves": [
-        {
-         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 244200
-        }
-       ],
-       "date": "2027-02-16"
-      }
-     },
-     "alternatives": [
-      {
-       "kind": "cheaper",
-       "title": "Cut it to $1,558",
-       "detail": "Spend at most $1,558 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
-       "apply": {
-        "capCents": 155800
-       }
-      }
-     ],
-     "plan": {
-      "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $111.43 to $66.89 this pay period.",
-      "baseline": {
-       "lowestCents": 282750,
-       "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 11143
-      },
-      "withPurchase": {
-       "lowestCents": 282750,
-       "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 6689
-      },
-      "shortfallCents": 0,
-      "transferDate": null,
-      "sources": [
-       {
-        "accountId": "00000000-0000-4000-8000-000000000002",
-        "name": "Emergency fund",
-        "availableCents": 370000,
-        "protected": false,
-        "useCents": 0
-       },
-       {
-        "accountId": "00000000-0000-4000-8000-000000000003",
-        "name": "Wedding Fund",
-        "availableCents": 960000,
-        "protected": true,
-        "goalName": "Wedding",
-        "useCents": 0
-       }
-      ],
-      "protectedAvailableCents": 960000,
-      "rebuild": [],
-      "cardNote": "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $4,534.98). If it isn't paid in full, interest is about $83.30 a month at 24.99% APR.",
-      "cashLeavesOn": "2027-02-15",
-      "cardStatement": {
-       "closingDate": "2027-01-20",
-       "dueDate": "2027-02-15",
-       "balanceCents": 453498,
-       "monthlyInterestCents": 8330
-      },
-      "steps": [
-       "Buy on Jan 2 with Visa Rewards.",
-       "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $4,534.98). If it isn't paid in full, interest is about $83.30 a month at 24.99% APR."
-      ]
-     },
-     "alreadyShort": null,
-     "belowZero": null
-    },
-    {
-     "verdict": "yes",
-     "headline": "Yes, it fits.",
-     "room": {
-      "start": "2027-02-15",
-      "end": "2027-02-28",
-      "before": 155820,
-      "after": 20,
-      "shortfall": 0,
-      "borrowed": 0
-     },
-     "lowest": {
-      "before": {
-       "date": "2026-12-03",
-       "cents": 282750
-      },
-      "after": {
-       "date": "2026-12-03",
-       "cents": 282750
-      }
-     },
-     "lowestUsual": {
-      "before": {
-       "cents": 275947,
-       "date": "2026-12-06"
-      },
-      "after": {
-       "cents": 275947,
-       "date": "2026-12-06"
-      }
-     },
-     "floorCents": 50000,
-     "cash": {
-      "date": "2027-02-16",
-      "viaCard": "Visa Rewards",
-      "statementCloses": "2027-01-20",
-      "beyondHorizon": false
-     },
-     "card": {
-      "name": "Visa Rewards",
-      "due": "2027-02-15",
-      "closes": "2027-01-20",
-      "onCardCents": 53498,
-      "typicalCents": 214896,
-      "usualCents": 268394,
-      "withCents": 424194,
-      "capCents": 424214
-     },
-     "action": {
-      "kind": "go",
-      "title": "Go ahead",
-      "detail": "Your card bill on Feb 15 can be up to about $4,242 and still be paid off in full when it's due. That already counts about $2,149 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
-     },
-     "alternatives": [],
-     "plan": {
-      "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $111.43 to $94.09 this pay period.",
-      "baseline": {
-       "lowestCents": 282750,
-       "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 11143
-      },
-      "withPurchase": {
-       "lowestCents": 282750,
-       "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 9409
-      },
-      "shortfallCents": 0,
-      "transferDate": null,
-      "sources": [
-       {
-        "accountId": "00000000-0000-4000-8000-000000000002",
-        "name": "Emergency fund",
-        "availableCents": 370000,
-        "protected": false,
-        "useCents": 0
-       },
-       {
-        "accountId": "00000000-0000-4000-8000-000000000003",
-        "name": "Wedding Fund",
-        "availableCents": 960000,
-        "protected": true,
-        "goalName": "Wedding",
-        "useCents": 0
-       }
-      ],
-      "protectedAvailableCents": 960000,
-      "rebuild": [],
-      "cardNote": "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $2,092.98). If it isn't paid in full, interest is about $32.45 a month at 24.99% APR.",
-      "cashLeavesOn": "2027-02-15",
-      "cardStatement": {
-       "closingDate": "2027-01-20",
-       "dueDate": "2027-02-15",
-       "balanceCents": 209298,
-       "monthlyInterestCents": 3245
-      },
-      "steps": [
-       "Buy on Jan 2 with Visa Rewards.",
-       "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $2,092.98). If it isn't paid in full, interest is about $32.45 a month at 24.99% APR."
-      ]
-     },
-     "alreadyShort": null,
-     "belowZero": null
-    }
+    null
    ],
    "said": {
-    "title": "With savings",
-    "why": "Needs $2,442 from Emergency fund. Visa bill would be $2,442 more than you can pay."
+    "title": "Fits",
+    "why": "Visa bill Feb 15 becomes $5,909, payable in full."
    },
-   "todayLine": null
+   "todayLine": "That's $3,943 over today's $57 limit, so the days ahead get a little less."
   },
   {
    "name": "savings-move #24",
@@ -77280,7 +78134,7 @@
      "end": "2027-02-28",
      "before": 155820,
      "after": 0,
-     "shortfall": 1344180,
+     "shortfall": 941976,
      "borrowed": 0
     },
     "lowest": {
@@ -77315,10 +78169,44 @@
      "due": "2027-02-15",
      "closes": "2027-01-20",
      "onCardCents": 53498,
-     "typicalCents": 214896,
-     "usualCents": 268394,
-     "withCents": 1768394,
-     "capCents": 424214
+     "typicalCents": 137395,
+     "usualCents": 190893,
+     "withCents": 1690893,
+     "capCents": 748917,
+     "capLines": [
+      {
+       "label": "Cash now",
+       "cents": 284000
+      },
+      {
+       "label": "Paychecks by 02/15",
+       "cents": 1500000
+      },
+      {
+       "label": "Moving in from savings",
+       "cents": 50000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -769750
+      },
+      {
+       "label": "Plans before then",
+       "cents": 0
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -201790
+      },
+      {
+       "label": "Kept for your lowest day ahead",
+       "cents": -63543
+      },
+      {
+       "label": "Your minimum",
+       "cents": -50000
+      }
+     ]
     },
     "action": {
      "kind": "goal",
@@ -77328,10 +78216,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $1,558",
-      "detail": "Spend at most $1,558 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
+      "title": "Cut it to $5,580",
+      "detail": "Spend at most $5,580 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
       "apply": {
-       "capCents": 155800
+       "capCents": 558000
       }
      }
     ],
@@ -77421,7 +78309,7 @@
       "start": "2027-02-15",
       "end": "2027-02-28",
       "before": 155820,
-      "after": 20,
+      "after": 0,
       "shortfall": 0,
       "borrowed": 0
      },
@@ -77441,8 +78329,8 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 275947,
-       "date": "2026-12-06"
+       "cents": 50024,
+       "date": "2027-02-28"
       }
      },
      "floorCents": 50000,
@@ -77457,20 +78345,54 @@
       "due": "2027-02-15",
       "closes": "2027-01-20",
       "onCardCents": 53498,
-      "typicalCents": 214896,
-      "usualCents": 268394,
-      "withCents": 424194,
-      "capCents": 424214
+      "typicalCents": 137395,
+      "usualCents": 190893,
+      "withCents": 748893,
+      "capCents": 748917,
+      "capLines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 02/15",
+        "cents": 1500000
+       },
+       {
+        "label": "Moving in from savings",
+        "cents": 50000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -769750
+       },
+       {
+        "label": "Plans before then",
+        "cents": 0
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -201790
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": -63543
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       }
+      ]
      },
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "Your card bill on Feb 15 can be up to about $4,242 and still be paid off in full when it's due. That already counts about $2,149 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
+      "detail": "Your card bill on Feb 15 can be up to about $7,489 and still be paid off in full when it's due. That already counts about $1,374 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $111.43 to $94.09 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $111.43 to $49.43 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
@@ -77479,7 +78401,7 @@
       "withPurchase": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 9409
+       "dailyAllowanceCents": 4943
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -77502,17 +78424,17 @@
       ],
       "protectedAvailableCents": 960000,
       "rebuild": [],
-      "cardNote": "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $2,092.98). If it isn't paid in full, interest is about $32.45 a month at 24.99% APR.",
+      "cardNote": "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $6,114.98). If it isn't paid in full, interest is about $116.20 a month at 24.99% APR.",
       "cashLeavesOn": "2027-02-15",
       "cardStatement": {
        "closingDate": "2027-01-20",
        "dueDate": "2027-02-15",
-       "balanceCents": 209298,
-       "monthlyInterestCents": 3245
+       "balanceCents": 611498,
+       "monthlyInterestCents": 11620
       },
       "steps": [
        "Buy on Jan 2 with Visa Rewards.",
-       "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $2,092.98). If it isn't paid in full, interest is about $32.45 a month at 24.99% APR."
+       "On Visa Rewards it lands on the statement closing Jan 20 and is paid in full from cash on Feb 15 (projected statement $6,114.98). If it isn't paid in full, interest is about $116.20 a month at 24.99% APR."
       ]
      },
      "alreadyShort": null,
@@ -78148,6 +79070,48 @@
       "everydayCents": 81978
      },
      "savingsInCents": 0
+    },
+    {
+     "due": "2027-02-15",
+     "billCents": 323983,
+     "projected": true,
+     "lines": [
+      {
+       "label": "Cash now",
+       "cents": 284000
+      },
+      {
+       "label": "Paychecks by 02/15",
+       "cents": 1500000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -769750
+      },
+      {
+       "label": "Plans before then",
+       "cents": -46910
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -201790
+      },
+      {
+       "label": "Kept for your lowest day ahead",
+       "cents": -110453
+      },
+      {
+       "label": "Your minimum",
+       "cents": -50000
+      }
+     ],
+     "maxCents": 605097,
+     "parts": {
+      "scheduledCents": 53498,
+      "plansCents": 133090,
+      "everydayCents": 137395
+     },
+     "savingsInCents": 0
     }
    ]
   },
@@ -78238,6 +79202,48 @@
       "everydayCents": 81978
      },
      "savingsInCents": 0
+    },
+    {
+     "due": "2027-02-15",
+     "billCents": 190893,
+     "projected": true,
+     "lines": [
+      {
+       "label": "Cash now",
+       "cents": 284000
+      },
+      {
+       "label": "Paychecks by 02/15",
+       "cents": 1500000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -769750
+      },
+      {
+       "label": "Plans before then",
+       "cents": 0
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -201790
+      },
+      {
+       "label": "Kept for your lowest day ahead",
+       "cents": -63543
+      },
+      {
+       "label": "Your minimum",
+       "cents": -50000
+      }
+     ],
+     "maxCents": 698917,
+     "parts": {
+      "scheduledCents": 53498,
+      "plansCents": 0,
+      "everydayCents": 137395
+     },
+     "savingsInCents": 0
     }
    ]
   },
@@ -78325,6 +79331,48 @@
      "parts": {
       "scheduledCents": 78500,
       "plansCents": 8000,
+      "everydayCents": 0
+     },
+     "savingsInCents": 0
+    },
+    {
+     "due": "2027-02-15",
+     "billCents": 53498,
+     "projected": true,
+     "lines": [
+      {
+       "label": "Cash now",
+       "cents": 284000
+      },
+      {
+       "label": "Paychecks by 02/15",
+       "cents": 1500000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -769750
+      },
+      {
+       "label": "Plans before then",
+       "cents": -192000
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -459735
+      },
+      {
+       "label": "Kept for your lowest day ahead",
+       "cents": -310988
+      },
+      {
+       "label": "Your minimum",
+       "cents": -50000
+      }
+     ],
+     "maxCents": 1527,
+     "parts": {
+      "scheduledCents": 53498,
+      "plansCents": 0,
       "everydayCents": 0
      },
      "savingsInCents": 0
@@ -78418,6 +79466,48 @@
       "everydayCents": 81978
      },
      "savingsInCents": 0
+    },
+    {
+     "due": "2027-02-15",
+     "billCents": 190893,
+     "projected": true,
+     "lines": [
+      {
+       "label": "Cash now",
+       "cents": 284000
+      },
+      {
+       "label": "Paychecks by 02/15",
+       "cents": 1500000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -1219750
+      },
+      {
+       "label": "Plans before then",
+       "cents": 0
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -201790
+      },
+      {
+       "label": "Kept for your lowest day ahead",
+       "cents": -63543
+      },
+      {
+       "label": "Your minimum",
+       "cents": -50000
+      }
+     ],
+     "maxCents": 248917,
+     "parts": {
+      "scheduledCents": 53498,
+      "plansCents": 0,
+      "everydayCents": 137395
+     },
+     "savingsInCents": 0
     }
    ]
   },
@@ -78506,6 +79596,48 @@
       "scheduledCents": 79699,
       "plansCents": 0,
       "everydayCents": 107663
+     },
+     "savingsInCents": 0
+    },
+    {
+     "due": "2027-05-15",
+     "billCents": 332473,
+     "projected": true,
+     "lines": [
+      {
+       "label": "Cash now",
+       "cents": 284000
+      },
+      {
+       "label": "Paychecks by 05/15",
+       "cents": 1500000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -965949
+      },
+      {
+       "label": "Plans before then",
+       "cents": -46802
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -235985
+      },
+      {
+       "label": "Kept for your lowest day ahead",
+       "cents": -71848
+      },
+      {
+       "label": "Your minimum",
+       "cents": -50000
+      }
+     ],
+     "maxCents": 413416,
+     "parts": {
+      "scheduledCents": 63498,
+      "plansCents": 133198,
+      "everydayCents": 135777
      },
      "savingsInCents": 0
     }
@@ -78604,6 +79736,52 @@
       "scheduledCents": 78500,
       "plansCents": 0,
       "everydayCents": 81978
+     },
+     "savingsInCents": 50000
+    },
+    {
+     "due": "2027-02-15",
+     "billCents": 190893,
+     "projected": true,
+     "lines": [
+      {
+       "label": "Cash now",
+       "cents": 284000
+      },
+      {
+       "label": "Paychecks by 02/15",
+       "cents": 1500000
+      },
+      {
+       "label": "Moving in from savings",
+       "cents": 50000
+      },
+      {
+       "label": "Bills & card payments before then",
+       "cents": -769750
+      },
+      {
+       "label": "Plans before then",
+       "cents": 0
+      },
+      {
+       "label": "Everyday until then",
+       "cents": -201790
+      },
+      {
+       "label": "Kept for your lowest day ahead",
+       "cents": -63543
+      },
+      {
+       "label": "Your minimum",
+       "cents": -50000
+      }
+     ],
+     "maxCents": 748917,
+     "parts": {
+      "scheduledCents": 53498,
+      "plansCents": 0,
+      "everydayCents": 137395
      },
      "savingsInCents": 50000
     }

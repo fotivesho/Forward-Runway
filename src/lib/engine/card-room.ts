@@ -34,7 +34,7 @@ export function cardRoomFor(input: EngineInput, accountId: string, f: Forecast =
   const cash = everydayCash(input, f, everydayOn);
   const real = f.days.map((d, i) => d.closingCents - cash.cumulative[i]!);
   const out: CardRoomResult[] = [];
-  for (const st of card.statements.filter((x) => x.dueDate >= input.today && (x.payDate ?? x.dueDate) <= f.endDate && x.autoPaymentCents > 0).slice(0, 2)) {
+  for (const st of card.statements.filter((x) => x.dueDate >= input.today && (x.payDate ?? x.dueDate) <= f.endDate && x.autoPaymentCents > 0).slice(0, 3)) {
     const pay = st.payDate ?? st.dueDate;
     const di = f.days.findIndex((d) => d.date === pay);
     if (di < 0) continue;

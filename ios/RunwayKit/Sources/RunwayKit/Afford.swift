@@ -155,7 +155,7 @@ public enum CardRoom {
         let cash = EverydayCash.compute(input, f, perDay: EverydayCash.perDay(input))
         let real = f.days.enumerated().map { i, d in d.closingCents - cash.cumulative[i] }
         var out: [CardRoomResult] = []
-        let statements = card.statements.filter { $0.dueDate >= input.today && $0.payDate <= f.endDate && $0.autoPaymentCents > 0 }.prefix(2)
+        let statements = card.statements.filter { $0.dueDate >= input.today && $0.payDate <= f.endDate && $0.autoPaymentCents > 0 }.prefix(3)
         for st in statements {
             let pay = st.payDate
             guard let di = f.days.firstIndex(where: { $0.date == pay }) else { continue }

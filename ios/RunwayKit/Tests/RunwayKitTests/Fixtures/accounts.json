@@ -3966,6 +3966,51 @@
       "closes": "2026-12-20",
       "from": "2026-11-21",
       "onCard": 38000
+     },
+     {
+      "due": "2027-02-15",
+      "billCents": 199407,
+      "projected": true,
+      "lines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 02/15",
+        "cents": 1250000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -755750
+       },
+       {
+        "label": "Plans before then",
+        "cents": 0
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -193369
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": 0
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       }
+      ],
+      "maxCents": 534881,
+      "parts": {
+       "scheduledCents": 63498,
+       "plansCents": 0,
+       "everydayCents": 135909
+      },
+      "savingsInCents": 0,
+      "closes": "2027-01-20",
+      "from": "2026-12-21",
+      "onCard": 0
      }
     ],
     "guard": {
@@ -8007,6 +8052,51 @@
       "closes": "2027-01-20",
       "from": "2026-12-21",
       "onCard": 0
+     },
+     {
+      "due": "2027-03-15",
+      "billCents": 193551,
+      "projected": true,
+      "lines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 03/15",
+        "cents": 1500000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -987748
+       },
+       {
+        "label": "Plans before then",
+        "cents": 0
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -278220
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": -2174
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       }
+      ],
+      "maxCents": 465858,
+      "parts": {
+       "scheduledCents": 53498,
+       "plansCents": 0,
+       "everydayCents": 140053
+      },
+      "savingsInCents": 0,
+      "closes": "2027-02-20",
+      "from": "2027-01-21",
+      "onCard": 0
      }
     ],
     "guard": {
@@ -12039,6 +12129,51 @@
       "closes": "2027-03-20",
       "from": "2027-02-21",
       "onCard": 38000
+     },
+     {
+      "due": "2027-05-15",
+      "billCents": 199275,
+      "projected": true,
+      "lines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 05/15",
+        "cents": 1500000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -965949
+       },
+       {
+        "label": "Plans before then",
+        "cents": 0
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -235985
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": -25046
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       }
+      ],
+      "maxCents": 507020,
+      "parts": {
+       "scheduledCents": 63498,
+       "plansCents": 0,
+       "everydayCents": 135777
+      },
+      "savingsInCents": 0,
+      "closes": "2027-04-20",
+      "from": "2027-03-21",
+      "onCard": 0
      }
     ],
     "guard": {
@@ -16071,6 +16206,51 @@
       "closes": "2026-12-20",
       "from": "2026-11-21",
       "onCard": 38000
+     },
+     {
+      "due": "2027-02-15",
+      "billCents": 199407,
+      "projected": true,
+      "lines": [
+       {
+        "label": "Cash now",
+        "cents": 30000
+       },
+       {
+        "label": "Paychecks by 02/15",
+        "cents": 1250000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -755750
+       },
+       {
+        "label": "Plans before then",
+        "cents": 0
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -193369
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": 0
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       }
+      ],
+      "maxCents": 280881,
+      "parts": {
+       "scheduledCents": 63498,
+       "plansCents": 0,
+       "everydayCents": 135909
+      },
+      "savingsInCents": 0,
+      "closes": "2027-01-20",
+      "from": "2026-12-21",
+      "onCard": 0
      }
     ],
     "guard": {
@@ -20124,6 +20304,51 @@
       "closes": "2026-12-20",
       "from": "2026-11-21",
       "onCard": 38000
+     },
+     {
+      "due": "2027-02-15",
+      "billCents": 199407,
+      "projected": true,
+      "lines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 02/15",
+        "cents": 1250000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -755750
+       },
+       {
+        "label": "Plans before then",
+        "cents": 0
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -193369
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": 0
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       }
+      ],
+      "maxCents": 534881,
+      "parts": {
+       "scheduledCents": 63498,
+       "plansCents": 0,
+       "everydayCents": 135909
+      },
+      "savingsInCents": 0,
+      "closes": "2027-01-20",
+      "from": "2026-12-21",
+      "onCard": 0
      }
     ],
     "guard": {
@@ -24177,6 +24402,51 @@
       "closes": "2027-07-20",
       "from": "2027-06-21",
       "onCard": 38000
+     },
+     {
+      "due": "2027-09-15",
+      "billCents": 193258,
+      "projected": true,
+      "lines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 09/15",
+        "cents": 1500000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -769750
+       },
+       {
+        "label": "Plans before then",
+        "cents": 0
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -206071
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": -33549
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       }
+      ],
+      "maxCents": 724630,
+      "parts": {
+       "scheduledCents": 53498,
+       "plansCents": 0,
+       "everydayCents": 139760
+      },
+      "savingsInCents": 0,
+      "closes": "2027-08-20",
+      "from": "2027-07-21",
+      "onCard": 0
      }
     ],
     "guard": {

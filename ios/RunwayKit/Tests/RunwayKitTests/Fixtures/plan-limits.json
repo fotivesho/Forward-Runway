@@ -7079,7 +7079,7 @@
       "end": "2027-02-16",
       "before": 148666,
       "after": 0,
-      "shortfall": 31334,
+      "shortfall": 71328,
       "borrowed": 0
      },
      "lowest": {
@@ -7114,20 +7114,50 @@
       "due": "2027-02-15",
       "closes": "2027-01-20",
       "onCardCents": 63498,
-      "typicalCents": 206586,
-      "usualCents": 270084,
-      "withCents": 450084,
-      "capCents": 418750
+      "typicalCents": 269107,
+      "usualCents": 332605,
+      "withCents": 512605,
+      "capCents": 441277,
+      "capLines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 02/15",
+        "cents": 1250000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -755750
+       },
+       {
+        "label": "Plans before then",
+        "cents": -46802
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -193369
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": -46802
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       }
+      ]
      },
      "action": {
       "kind": "move",
-      "title": "Move $314 from Emergency fund by Feb 16",
-      "detail": "Move $314 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $157/month for 2 months to refill your savings.",
+      "title": "Move $714 from Emergency fund by Feb 16",
+      "detail": "Move $714 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $357/month for 2 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 31400
+         "cents": 71400
         }
        ],
        "date": "2027-02-16"
@@ -7136,10 +7166,10 @@
      "alternatives": [
       {
        "kind": "cheaper",
-       "title": "Cut it to $1,486",
-       "detail": "Spend at most $1,486 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
+       "title": "Cut it to $1,086",
+       "detail": "Spend at most $1,086 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
        "apply": {
-        "capCents": 148600
+        "capCents": 108600
        }
       }
      ],
@@ -7430,10 +7460,44 @@
       "due": "2027-02-15",
       "closes": "2027-01-20",
       "onCardCents": 63498,
-      "typicalCents": 206586,
-      "usualCents": 270084,
-      "withCents": 300084,
-      "capCents": 448750
+      "typicalCents": 269107,
+      "usualCents": 332605,
+      "withCents": 362605,
+      "capCents": 471277,
+      "capLines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 02/15",
+        "cents": 1250000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -755750
+       },
+       {
+        "label": "Plans before then",
+        "cents": -46802
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -193369
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": -46802
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       },
+       {
+        "label": "Already set aside for this plan",
+        "cents": 30000
+       }
+      ]
      },
      "action": {
       "kind": "go",
@@ -16599,7 +16663,7 @@
       "end": "2027-02-16",
       "before": 148666,
       "after": 148666,
-      "shortfall": 0,
+      "shortfall": 52629,
       "borrowed": 0
      },
      "lowest": {
@@ -16634,10 +16698,44 @@
       "due": "2027-02-15",
       "closes": "2027-01-20",
       "onCardCents": 63498,
-      "typicalCents": 206586,
-      "usualCents": 270084,
-      "withCents": 330084,
-      "capCents": 478750
+      "typicalCents": 346806,
+      "usualCents": 410304,
+      "withCents": 470304,
+      "capCents": 417675,
+      "capLines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 02/15",
+        "cents": 1250000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -755750
+       },
+       {
+        "label": "Plans before then",
+        "cents": -88603
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -193369
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": -88603
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       },
+       {
+        "label": "Already set aside for this plan",
+        "cents": 60000
+       }
+      ]
      },
      "action": {
       "kind": "go",
@@ -16981,7 +17079,7 @@
       "end": "2027-02-16",
       "before": 148666,
       "after": 0,
-      "shortfall": 31334,
+      "shortfall": 232629,
       "borrowed": 0
      },
      "lowest": {
@@ -17016,35 +17114,56 @@
       "due": "2027-02-15",
       "closes": "2027-01-20",
       "onCardCents": 63498,
-      "typicalCents": 206586,
-      "usualCents": 270084,
-      "withCents": 450084,
-      "capCents": 418750
+      "typicalCents": 346806,
+      "usualCents": 410304,
+      "withCents": 590304,
+      "capCents": 357675,
+      "capLines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 02/15",
+        "cents": 1250000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -755750
+       },
+       {
+        "label": "Plans before then",
+        "cents": -88603
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -193369
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": -88603
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       }
+      ]
      },
      "action": {
       "kind": "move",
-      "title": "Move $314 from Emergency fund by Feb 16",
-      "detail": "Move $314 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $157/month for 2 months to refill your savings.",
+      "title": "Move $2,327 from Emergency fund by Feb 16",
+      "detail": "Move $2,327 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $388/month for 6 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 31400
+         "cents": 232700
         }
        ],
        "date": "2027-02-16"
       }
      },
-     "alternatives": [
-      {
-       "kind": "cheaper",
-       "title": "Cut it to $1,486",
-       "detail": "Spend at most $1,486 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
-       "apply": {
-        "capCents": 148600
-       }
-      }
-     ],
+     "alternatives": [],
      "plan": {
       "verdict": "fits",
       "summary": "Covered by cash flow. Your daily allowance goes from $106.29 to $86.29 this pay period.",
@@ -17297,7 +17416,7 @@
       "end": "2027-02-16",
       "before": 148666,
       "after": 148666,
-      "shortfall": 0,
+      "shortfall": 52629,
       "borrowed": 0
      },
      "lowest": {
@@ -17332,10 +17451,44 @@
       "due": "2027-02-15",
       "closes": "2027-01-20",
       "onCardCents": 63498,
-      "typicalCents": 206586,
-      "usualCents": 270084,
-      "withCents": 315084,
-      "capCents": 463750
+      "typicalCents": 346806,
+      "usualCents": 410304,
+      "withCents": 455304,
+      "capCents": 402675,
+      "capLines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 02/15",
+        "cents": 1250000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -755750
+       },
+       {
+        "label": "Plans before then",
+        "cents": -88603
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -193369
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": -88603
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       },
+       {
+        "label": "Already set aside for this plan",
+        "cents": 45000
+       }
+      ]
      },
      "action": {
       "kind": "go",
@@ -17595,7 +17748,7 @@
       "end": "2027-02-16",
       "before": 148666,
       "after": 148666,
-      "shortfall": 0,
+      "shortfall": 52629,
       "borrowed": 0
      },
      "lowest": {
@@ -17630,10 +17783,44 @@
       "due": "2027-02-15",
       "closes": "2027-01-20",
       "onCardCents": 63498,
-      "typicalCents": 206586,
-      "usualCents": 270084,
-      "withCents": 300084,
-      "capCents": 448750
+      "typicalCents": 346806,
+      "usualCents": 410304,
+      "withCents": 440304,
+      "capCents": 387675,
+      "capLines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 02/15",
+        "cents": 1250000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -755750
+       },
+       {
+        "label": "Plans before then",
+        "cents": -88603
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -193369
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": -88603
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       },
+       {
+        "label": "Already set aside for this plan",
+        "cents": 30000
+       }
+      ]
      },
      "action": {
       "kind": "go",
@@ -27482,7 +27669,7 @@
       "end": "2027-02-16",
       "before": 109158,
       "after": 109158,
-      "shortfall": 0,
+      "shortfall": 306629,
       "borrowed": 0
      },
      "lowest": {
@@ -27517,10 +27704,44 @@
       "due": "2027-02-15",
       "closes": "2027-01-20",
       "onCardCents": 63498,
-      "typicalCents": 206586,
-      "usualCents": 270084,
-      "withCents": 330084,
-      "capCents": 439242
+      "typicalCents": 346806,
+      "usualCents": 410304,
+      "withCents": 470304,
+      "capCents": 163675,
+      "capLines": [
+       {
+        "label": "Cash now",
+        "cents": 30000
+       },
+       {
+        "label": "Paychecks by 02/15",
+        "cents": 1250000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -755750
+       },
+       {
+        "label": "Plans before then",
+        "cents": -88603
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -193369
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": -88603
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       },
+       {
+        "label": "Already set aside for this plan",
+        "cents": 60000
+       }
+      ]
      },
      "action": {
       "kind": "go",
@@ -27921,14 +28142,14 @@
      }
     },
     "checkCredit": {
-     "verdict": "yes_with_plan",
-     "headline": "Yes, with a plan.",
+     "verdict": "not_yet",
+     "headline": "Not yet.",
      "room": {
       "start": "2027-02-03",
       "end": "2027-02-16",
       "before": 109158,
       "after": 0,
-      "shortfall": 70842,
+      "shortfall": 486629,
       "borrowed": 0
      },
      "lowest": {
@@ -27963,35 +28184,47 @@
       "due": "2027-02-15",
       "closes": "2027-01-20",
       "onCardCents": 63498,
-      "typicalCents": 206586,
-      "usualCents": 270084,
-      "withCents": 450084,
-      "capCents": 379242
+      "typicalCents": 346806,
+      "usualCents": 410304,
+      "withCents": 590304,
+      "capCents": 103675,
+      "capLines": [
+       {
+        "label": "Cash now",
+        "cents": 30000
+       },
+       {
+        "label": "Paychecks by 02/15",
+        "cents": 1250000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -755750
+       },
+       {
+        "label": "Plans before then",
+        "cents": -88603
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -193369
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": -88603
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       }
+      ]
      },
      "action": {
-      "kind": "move",
-      "title": "Move $709 from Emergency fund by Feb 16",
-      "detail": "Move $709 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $355/month for 2 months to refill your savings.",
-      "apply": {
-       "moves": [
-        {
-         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 70900
-        }
-       ],
-       "date": "2027-02-16"
-      }
+      "kind": "goal",
+      "title": "Save up: $680/month",
+      "detail": "Instead of buying it now, set aside $680 a month and you'll have it by March 2027. That's about $22.67 a day less to spend, and your savings stay untouched."
      },
-     "alternatives": [
-      {
-       "kind": "cheaper",
-       "title": "Cut it to $1,091",
-       "detail": "Spend at most $1,091 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
-       "apply": {
-        "capCents": 109100
-       }
-      }
-     ],
+     "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
       "summary": "Cash would dip $212.50 below your minimum ($212.50 of that gap exists even without this purchase). Move $212.50 from savings to cover it.",
@@ -28334,7 +28567,7 @@
       "end": "2027-02-16",
       "before": 109158,
       "after": 109158,
-      "shortfall": 0,
+      "shortfall": 306629,
       "borrowed": 0
      },
      "lowest": {
@@ -28369,10 +28602,44 @@
       "due": "2027-02-15",
       "closes": "2027-01-20",
       "onCardCents": 63498,
-      "typicalCents": 206586,
-      "usualCents": 270084,
-      "withCents": 315084,
-      "capCents": 424242
+      "typicalCents": 346806,
+      "usualCents": 410304,
+      "withCents": 455304,
+      "capCents": 148675,
+      "capLines": [
+       {
+        "label": "Cash now",
+        "cents": 30000
+       },
+       {
+        "label": "Paychecks by 02/15",
+        "cents": 1250000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -755750
+       },
+       {
+        "label": "Plans before then",
+        "cents": -88603
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -193369
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": -88603
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       },
+       {
+        "label": "Already set aside for this plan",
+        "cents": 45000
+       }
+      ]
      },
      "action": {
       "kind": "go",
@@ -28715,14 +28982,14 @@
      }
     },
     "checkCredit": {
-     "verdict": "yes",
-     "headline": "Yes, it fits.",
+     "verdict": "yes_with_plan",
+     "headline": "Yes, with a plan.",
      "room": {
       "start": "2027-02-03",
       "end": "2027-02-16",
       "before": 109158,
       "after": 100158,
-      "shortfall": 0,
+      "shortfall": 315629,
       "borrowed": 0
      },
      "lowest": {
@@ -28757,15 +29024,58 @@
       "due": "2027-02-15",
       "closes": "2027-01-20",
       "onCardCents": 63498,
-      "typicalCents": 206586,
-      "usualCents": 270084,
-      "withCents": 300084,
-      "capCents": 400242
+      "typicalCents": 346806,
+      "usualCents": 410304,
+      "withCents": 440304,
+      "capCents": 124675,
+      "capLines": [
+       {
+        "label": "Cash now",
+        "cents": 30000
+       },
+       {
+        "label": "Paychecks by 02/15",
+        "cents": 1250000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -755750
+       },
+       {
+        "label": "Plans before then",
+        "cents": -88603
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -193369
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": -88603
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       },
+       {
+        "label": "Already set aside for this plan",
+        "cents": 21000
+       }
+      ]
      },
      "action": {
-      "kind": "go",
-      "title": "Go ahead",
-      "detail": "Your card bill on Feb 15 can be up to about $4,002 and still be paid off in full when it's due. That already counts about $2,066 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
+      "kind": "move",
+      "title": "Move $3,157 from Emergency fund by Feb 16",
+      "detail": "Move $3,157 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $264/month for 12 months to refill your savings.",
+      "apply": {
+       "moves": [
+        {
+         "fromAccountId": "00000000-0000-4000-8000-000000000002",
+         "cents": 315700
+        }
+       ],
+       "date": "2027-02-16"
+      }
      },
      "alternatives": [],
      "plan": {
@@ -38136,7 +38446,7 @@
       "end": "2027-02-16",
       "before": 126366,
       "after": 126366,
-      "shortfall": 0,
+      "shortfall": 52629,
       "borrowed": 0
      },
      "lowest": {
@@ -38171,10 +38481,44 @@
       "due": "2027-02-15",
       "closes": "2027-01-20",
       "onCardCents": 63498,
-      "typicalCents": 206586,
-      "usualCents": 270084,
-      "withCents": 330084,
-      "capCents": 456450
+      "typicalCents": 346806,
+      "usualCents": 410304,
+      "withCents": 470304,
+      "capCents": 417675,
+      "capLines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 02/15",
+        "cents": 1250000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -755750
+       },
+       {
+        "label": "Plans before then",
+        "cents": -88603
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -193369
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": -88603
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       },
+       {
+        "label": "Already set aside for this plan",
+        "cents": 60000
+       }
+      ]
      },
      "action": {
       "kind": "go",
@@ -38518,7 +38862,7 @@
       "end": "2027-02-16",
       "before": 126366,
       "after": 0,
-      "shortfall": 53634,
+      "shortfall": 232629,
       "borrowed": 0
      },
      "lowest": {
@@ -38553,35 +38897,56 @@
       "due": "2027-02-15",
       "closes": "2027-01-20",
       "onCardCents": 63498,
-      "typicalCents": 206586,
-      "usualCents": 270084,
-      "withCents": 450084,
-      "capCents": 396450
+      "typicalCents": 346806,
+      "usualCents": 410304,
+      "withCents": 590304,
+      "capCents": 357675,
+      "capLines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 02/15",
+        "cents": 1250000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -755750
+       },
+       {
+        "label": "Plans before then",
+        "cents": -88603
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -193369
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": -88603
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       }
+      ]
      },
      "action": {
       "kind": "move",
-      "title": "Move $537 from Emergency fund by Feb 16",
-      "detail": "Move $537 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $269/month for 2 months to refill your savings.",
+      "title": "Move $2,327 from Emergency fund by Feb 16",
+      "detail": "Move $2,327 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $388/month for 6 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 53700
+         "cents": 232700
         }
        ],
        "date": "2027-02-16"
       }
      },
-     "alternatives": [
-      {
-       "kind": "cheaper",
-       "title": "Cut it to $1,263",
-       "detail": "Spend at most $1,263 on it. That keeps your Visa Rewards bill under its max, so it's paid from cash without moving anything.",
-       "apply": {
-        "capCents": 126300
-       }
-      }
-     ],
+     "alternatives": [],
      "plan": {
       "verdict": "fits",
       "summary": "Covered by cash flow. Your daily allowance goes from $106.29 to $86.29 this pay period.",
@@ -38834,7 +39199,7 @@
       "end": "2027-02-16",
       "before": 126366,
       "after": 126366,
-      "shortfall": 0,
+      "shortfall": 52629,
       "borrowed": 0
      },
      "lowest": {
@@ -38869,10 +39234,44 @@
       "due": "2027-02-15",
       "closes": "2027-01-20",
       "onCardCents": 63498,
-      "typicalCents": 206586,
-      "usualCents": 270084,
-      "withCents": 315084,
-      "capCents": 441450
+      "typicalCents": 346806,
+      "usualCents": 410304,
+      "withCents": 455304,
+      "capCents": 402675,
+      "capLines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 02/15",
+        "cents": 1250000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -755750
+       },
+       {
+        "label": "Plans before then",
+        "cents": -88603
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -193369
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": -88603
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       },
+       {
+        "label": "Already set aside for this plan",
+        "cents": 45000
+       }
+      ]
      },
      "action": {
       "kind": "go",
@@ -39132,7 +39531,7 @@
       "end": "2027-02-16",
       "before": 126366,
       "after": 126366,
-      "shortfall": 0,
+      "shortfall": 52629,
       "borrowed": 0
      },
      "lowest": {
@@ -39167,10 +39566,44 @@
       "due": "2027-02-15",
       "closes": "2027-01-20",
       "onCardCents": 63498,
-      "typicalCents": 206586,
-      "usualCents": 270084,
-      "withCents": 300084,
-      "capCents": 426450
+      "typicalCents": 346806,
+      "usualCents": 410304,
+      "withCents": 440304,
+      "capCents": 387675,
+      "capLines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by 02/15",
+        "cents": 1250000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -755750
+       },
+       {
+        "label": "Plans before then",
+        "cents": -88603
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -193369
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": -88603
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       },
+       {
+        "label": "Already set aside for this plan",
+        "cents": 30000
+       }
+      ]
      },
      "action": {
       "kind": "go",
