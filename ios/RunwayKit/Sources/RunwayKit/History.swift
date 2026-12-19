@@ -69,6 +69,7 @@ public enum History {
         public var totalCents: Cents
         public var avgCents: Cents
         public var trendPct: Int?
+        public var trendCents: Cents?
         public var findings: [String]
         public var biggest: Item?
     }
@@ -131,11 +132,15 @@ public enum History {
         let avg = count > 0 ? ForecastEngine.jsRound(Double(total) / Double(count)) : 0
         // Trend: the last three times against the ones before.
         var trend: Int?
+        var trendCents: Cents?
         if list.count >= 5 {
             let recent = list.suffix(3), before = list.dropLast(3)
             let a = Double(recent.reduce(0) { $0 + $1.cents }) / Double(recent.count)
             let b = Double(before.reduce(0) { $0 + $1.cents }) / Double(before.count)
-            if b > 0 { trend = ForecastEngine.jsRound((a - b) / b * 100) }
+            if b > 0 {
+                trend = ForecastEngine.jsRound((a - b) / b * 100)
+                trendCents = ForecastEngine.jsRound(a - b)
+            }
         }
         var findings: [String] = []
         if count >= 3 {
@@ -155,11 +160,11 @@ public enum History {
                 if Double(byDay[top]) / Double(count) >= 0.3 { findings.append("Most often on \(weekdays[top]).") }
             }
         }
-        if let t = trend, abs(t) >= 10 { findings.append("\(t > 0 ? "Up" : "Down") \(abs(t))% over the last 3 times.") }
+        if let t = trend, abs(t) >= 10 { findings.append("\(t > 0 ? "Up" : "Down") about \(JS.usd(Double(abs(trendCents ?? 0)))) a time lately.") }
         else if trend != nil { findings.append("Steady lately.") }
         var biggest: Item?
         for i in list where biggest == nil || i.cents > biggest!.cents { biggest = i }
-        return Stats(count: count, totalCents: total, avgCents: avg, trendPct: trend, findings: Array(findings.prefix(2)), biggest: biggest)
+        return Stats(count: count, totalCents: total, avgCents: avg, trendPct: trend, trendCents: trendCents, findings: Array(findings.prefix(2)), biggest: biggest)
     }
 
     /// history.ts withRule: the series plus every posted charge of the repeating item this one belongs to, by date.

@@ -734,7 +734,7 @@ function Insights({ txn, h, today, accountName }: { txn: OneTimeTransaction; h: 
           ) : h.nextDate ? (
             <Stat label="Next" value={formatShort(h.nextDate)} sub={h.often?.toLowerCase() ?? "likely"} small />
           ) : st.trendPct != null ? (
-            <Stat label="Trend" value={`${st.trendPct > 0 ? "↑" : st.trendPct < 0 ? "↓" : ""}${Math.abs(st.trendPct)}%`} sub="last 3 vs before" tone={trendTone} />
+            <Stat label="Lately" value={Math.abs(st.trendPct) < 10 ? "Steady" : <>{st.trendPct > 0 ? "↑" : "↓"}<Money cents={Math.abs(st.trendCents ?? 0)} whole /></>} sub={Math.abs(st.trendPct) < 10 ? "last 3 times" : "a time, last 3"} tone={trendTone} />
           ) : (
             <Stat label="How often" value={h.often ?? "Now & then"} small />
           )}

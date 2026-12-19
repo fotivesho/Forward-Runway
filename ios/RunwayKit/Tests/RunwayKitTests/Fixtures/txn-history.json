@@ -3935,6 +3935,7 @@
         "totalCents": 173725,
         "avgCents": 3696,
         "trendPct": 5,
+        "trendCents": 182,
         "findings": [
          "Most often on Thursdays.",
          "Steady lately."
@@ -3955,9 +3956,10 @@
         "totalCents": 67050,
         "avgCents": 3529,
         "trendPct": 12,
+        "trendCents": 401,
         "findings": [
          "Most often on Thursdays.",
-         "Up 12% over the last 3 times."
+         "Up about $4 a time lately."
         ],
         "biggest": {
          "id": "00000000-0000-4000-9100-000000000700",
@@ -3975,6 +3977,7 @@
         "totalCents": 173725,
         "avgCents": 3696,
         "trendPct": 5,
+        "trendCents": 182,
         "findings": [
          "Most often on Thursdays.",
          "Steady lately."
@@ -3995,6 +3998,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }
@@ -4431,9 +4435,10 @@
         "totalCents": 248700,
         "avgCents": 4876,
         "trendPct": 16,
+        "trendCents": 795,
         "findings": [
          "Most often on Wednesdays.",
-         "Up 16% over the last 3 times."
+         "Up about $8 a time lately."
         ],
         "biggest": {
          "id": "00000000-0000-4000-9200-000000000186",
@@ -4451,8 +4456,9 @@
         "totalCents": 143800,
         "avgCents": 4959,
         "trendPct": 15,
+        "trendCents": 743,
         "findings": [
-         "Up 15% over the last 3 times."
+         "Up about $7 a time lately."
         ],
         "biggest": {
          "id": "00000000-0000-4000-9200-000000000186",
@@ -4470,9 +4476,10 @@
         "totalCents": 248700,
         "avgCents": 4876,
         "trendPct": 16,
+        "trendCents": 795,
         "findings": [
          "Most often on Wednesdays.",
-         "Up 16% over the last 3 times."
+         "Up about $8 a time lately."
         ],
         "biggest": {
          "id": "00000000-0000-4000-9200-000000000186",
@@ -4490,6 +4497,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }
@@ -4856,6 +4864,7 @@
         "totalCents": 26575,
         "avgCents": 648,
         "trendPct": -1,
+        "trendCents": -7,
         "findings": [
          "Steady lately."
         ],
@@ -4875,6 +4884,7 @@
         "totalCents": 13025,
         "avgCents": 651,
         "trendPct": -2,
+        "trendCents": -11,
         "findings": [
          "Most often on Thursdays.",
          "Steady lately."
@@ -4895,6 +4905,7 @@
         "totalCents": 26575,
         "avgCents": 648,
         "trendPct": -1,
+        "trendCents": -7,
         "findings": [
          "Steady lately."
         ],
@@ -4914,6 +4925,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }
@@ -5266,6 +5278,7 @@
         "totalCents": 263100,
         "avgCents": 6746,
         "trendPct": 7,
+        "trendCents": 474,
         "findings": [
          "Steady lately."
         ],
@@ -5285,6 +5298,7 @@
         "totalCents": 107350,
         "avgCents": 6709,
         "trendPct": 9,
+        "trendCents": 583,
         "findings": [
          "Steady lately."
         ],
@@ -5304,6 +5318,7 @@
         "totalCents": 263100,
         "avgCents": 6746,
         "trendPct": 7,
+        "trendCents": 474,
         "findings": [
          "Steady lately."
         ],
@@ -5323,6 +5338,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }
@@ -5570,6 +5586,7 @@
         "totalCents": 59200,
         "avgCents": 2467,
         "trendPct": 0,
+        "trendCents": 10,
         "findings": [
          "Steady lately."
         ],
@@ -5589,6 +5606,7 @@
         "totalCents": 30950,
         "avgCents": 2579,
         "trendPct": -5,
+        "trendCents": -139,
         "findings": [
          "Steady lately."
         ],
@@ -5608,6 +5626,7 @@
         "totalCents": 59200,
         "avgCents": 2467,
         "trendPct": 0,
+        "trendCents": 10,
         "findings": [
          "Steady lately."
         ],
@@ -5627,6 +5646,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }
@@ -5881,6 +5901,7 @@
         "totalCents": 107225,
         "avgCents": 4289,
         "trendPct": -7,
+        "trendCents": -300,
         "findings": [
          "Most often on Saturdays.",
          "Steady lately."
@@ -5901,6 +5922,7 @@
         "totalCents": 51450,
         "avgCents": 4288,
         "trendPct": -8,
+        "trendCents": -350,
         "findings": [
          "Most often on Saturdays.",
          "Steady lately."
@@ -5921,6 +5943,7 @@
         "totalCents": 107225,
         "avgCents": 4289,
         "trendPct": -7,
+        "trendCents": -300,
         "findings": [
          "Most often on Saturdays.",
          "Steady lately."
@@ -5941,6 +5964,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }
@@ -6195,9 +6219,10 @@
         "totalCents": 93125,
         "avgCents": 3725,
         "trendPct": 63,
+        "trendCents": 2188,
         "findings": [
          "Most often on Saturdays.",
-         "Up 63% over the last 3 times."
+         "Up about $22 a time lately."
         ],
         "biggest": {
          "id": "00000000-0000-4000-9200-000000000251",
@@ -6215,9 +6240,10 @@
         "totalCents": 58350,
         "avgCents": 4863,
         "trendPct": 23,
+        "trendCents": 1050,
         "findings": [
          "Most often on Saturdays.",
-         "Up 23% over the last 3 times."
+         "Up about $11 a time lately."
         ],
         "biggest": {
          "id": "00000000-0000-4000-9200-000000000251",
@@ -6235,9 +6261,10 @@
         "totalCents": 93125,
         "avgCents": 3725,
         "trendPct": 63,
+        "trendCents": 2188,
         "findings": [
          "Most often on Saturdays.",
-         "Up 63% over the last 3 times."
+         "Up about $22 a time lately."
         ],
         "biggest": {
          "id": "00000000-0000-4000-9200-000000000251",
@@ -6255,6 +6282,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }
@@ -6393,6 +6421,7 @@
         "totalCents": 6800,
         "avgCents": 1133,
         "trendPct": 6,
+        "trendCents": 67,
         "findings": [
          "Usually around the 28th of the month.",
          "Steady lately."
@@ -6413,6 +6442,7 @@
         "totalCents": 3500,
         "avgCents": 1167,
         "trendPct": null,
+        "trendCents": null,
         "findings": [
          "Most often on Sundays."
         ],
@@ -6432,6 +6462,7 @@
         "totalCents": 6800,
         "avgCents": 1133,
         "trendPct": 6,
+        "trendCents": 67,
         "findings": [
          "Usually around the 28th of the month.",
          "Steady lately."
@@ -6452,6 +6483,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }
@@ -6727,6 +6759,7 @@
         "totalCents": 38925,
         "avgCents": 1342,
         "trendPct": 7,
+        "trendCents": 92,
         "findings": [
          "Steady lately."
         ],
@@ -6746,6 +6779,7 @@
         "totalCents": 20100,
         "avgCents": 1340,
         "trendPct": 8,
+        "trendCents": 106,
         "findings": [
          "Most often on Tuesdays.",
          "Steady lately."
@@ -6766,6 +6800,7 @@
         "totalCents": 38925,
         "avgCents": 1342,
         "trendPct": 7,
+        "trendCents": 92,
         "findings": [
          "Steady lately."
         ],
@@ -6785,6 +6820,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }
@@ -10765,6 +10801,7 @@
         "totalCents": 173725,
         "avgCents": 3696,
         "trendPct": 5,
+        "trendCents": 182,
         "findings": [
          "Most often on Fridays.",
          "Steady lately."
@@ -10785,9 +10822,10 @@
         "totalCents": 67050,
         "avgCents": 3529,
         "trendPct": 12,
+        "trendCents": 401,
         "findings": [
          "Most often on Fridays.",
-         "Up 12% over the last 3 times."
+         "Up about $4 a time lately."
         ],
         "biggest": {
          "id": "00000000-0000-4000-9100-000000000700",
@@ -10805,6 +10843,7 @@
         "totalCents": 173725,
         "avgCents": 3696,
         "trendPct": 5,
+        "trendCents": 182,
         "findings": [
          "Most often on Fridays.",
          "Steady lately."
@@ -10825,6 +10864,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }
@@ -11261,9 +11301,10 @@
         "totalCents": 248700,
         "avgCents": 4876,
         "trendPct": 16,
+        "trendCents": 795,
         "findings": [
          "Most often on Thursdays.",
-         "Up 16% over the last 3 times."
+         "Up about $8 a time lately."
         ],
         "biggest": {
          "id": "00000000-0000-4000-9200-000000000186",
@@ -11281,8 +11322,9 @@
         "totalCents": 143800,
         "avgCents": 4959,
         "trendPct": 15,
+        "trendCents": 743,
         "findings": [
-         "Up 15% over the last 3 times."
+         "Up about $7 a time lately."
         ],
         "biggest": {
          "id": "00000000-0000-4000-9200-000000000186",
@@ -11300,9 +11342,10 @@
         "totalCents": 248700,
         "avgCents": 4876,
         "trendPct": 16,
+        "trendCents": 795,
         "findings": [
          "Most often on Thursdays.",
-         "Up 16% over the last 3 times."
+         "Up about $8 a time lately."
         ],
         "biggest": {
          "id": "00000000-0000-4000-9200-000000000186",
@@ -11320,6 +11363,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }
@@ -11686,6 +11730,7 @@
         "totalCents": 26575,
         "avgCents": 648,
         "trendPct": -1,
+        "trendCents": -7,
         "findings": [
          "Steady lately."
         ],
@@ -11705,6 +11750,7 @@
         "totalCents": 13025,
         "avgCents": 651,
         "trendPct": -2,
+        "trendCents": -11,
         "findings": [
          "Most often on Fridays.",
          "Steady lately."
@@ -11725,6 +11771,7 @@
         "totalCents": 26575,
         "avgCents": 648,
         "trendPct": -1,
+        "trendCents": -7,
         "findings": [
          "Steady lately."
         ],
@@ -11744,6 +11791,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }
@@ -12096,6 +12144,7 @@
         "totalCents": 263100,
         "avgCents": 6746,
         "trendPct": 7,
+        "trendCents": 474,
         "findings": [
          "Steady lately."
         ],
@@ -12115,6 +12164,7 @@
         "totalCents": 107350,
         "avgCents": 6709,
         "trendPct": 9,
+        "trendCents": 583,
         "findings": [
          "Steady lately."
         ],
@@ -12134,6 +12184,7 @@
         "totalCents": 263100,
         "avgCents": 6746,
         "trendPct": 7,
+        "trendCents": 474,
         "findings": [
          "Steady lately."
         ],
@@ -12153,6 +12204,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }
@@ -12400,6 +12452,7 @@
         "totalCents": 59200,
         "avgCents": 2467,
         "trendPct": 0,
+        "trendCents": 10,
         "findings": [
          "Steady lately."
         ],
@@ -12419,6 +12472,7 @@
         "totalCents": 30950,
         "avgCents": 2579,
         "trendPct": -5,
+        "trendCents": -139,
         "findings": [
          "Steady lately."
         ],
@@ -12438,6 +12492,7 @@
         "totalCents": 59200,
         "avgCents": 2467,
         "trendPct": 0,
+        "trendCents": 10,
         "findings": [
          "Steady lately."
         ],
@@ -12457,6 +12512,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }
@@ -12718,6 +12774,7 @@
         "totalCents": 111775,
         "avgCents": 4299,
         "trendPct": -6,
+        "trendCents": -263,
         "findings": [
          "Most often on Saturdays.",
          "Steady lately."
@@ -12738,6 +12795,7 @@
         "totalCents": 56000,
         "avgCents": 4308,
         "trendPct": -7,
+        "trendCents": -313,
         "findings": [
          "Most often on Saturdays.",
          "Steady lately."
@@ -12758,6 +12816,7 @@
         "totalCents": 111775,
         "avgCents": 4299,
         "trendPct": -6,
+        "trendCents": -263,
         "findings": [
          "Most often on Saturdays.",
          "Steady lately."
@@ -12778,6 +12837,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }
@@ -13032,9 +13092,10 @@
         "totalCents": 93125,
         "avgCents": 3725,
         "trendPct": 63,
+        "trendCents": 2188,
         "findings": [
          "Most often on Sundays.",
-         "Up 63% over the last 3 times."
+         "Up about $22 a time lately."
         ],
         "biggest": {
          "id": "00000000-0000-4000-9200-000000000251",
@@ -13052,9 +13113,10 @@
         "totalCents": 58350,
         "avgCents": 4863,
         "trendPct": 23,
+        "trendCents": 1050,
         "findings": [
          "Most often on Sundays.",
-         "Up 23% over the last 3 times."
+         "Up about $11 a time lately."
         ],
         "biggest": {
          "id": "00000000-0000-4000-9200-000000000251",
@@ -13072,9 +13134,10 @@
         "totalCents": 93125,
         "avgCents": 3725,
         "trendPct": 63,
+        "trendCents": 2188,
         "findings": [
          "Most often on Sundays.",
-         "Up 63% over the last 3 times."
+         "Up about $22 a time lately."
         ],
         "biggest": {
          "id": "00000000-0000-4000-9200-000000000251",
@@ -13092,6 +13155,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }
@@ -13230,6 +13294,7 @@
         "totalCents": 6800,
         "avgCents": 1133,
         "trendPct": 6,
+        "trendCents": 67,
         "findings": [
          "Usually around the 12th of the month.",
          "Steady lately."
@@ -13250,6 +13315,7 @@
         "totalCents": 3500,
         "avgCents": 1167,
         "trendPct": null,
+        "trendCents": null,
         "findings": [
          "Most often on Mondays."
         ],
@@ -13269,6 +13335,7 @@
         "totalCents": 6800,
         "avgCents": 1133,
         "trendPct": 6,
+        "trendCents": 67,
         "findings": [
          "Usually around the 12th of the month.",
          "Steady lately."
@@ -13289,6 +13356,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }
@@ -13564,6 +13632,7 @@
         "totalCents": 38925,
         "avgCents": 1342,
         "trendPct": 7,
+        "trendCents": 92,
         "findings": [
          "Steady lately."
         ],
@@ -13583,6 +13652,7 @@
         "totalCents": 20100,
         "avgCents": 1340,
         "trendPct": 8,
+        "trendCents": 106,
         "findings": [
          "Most often on Wednesdays.",
          "Steady lately."
@@ -13603,6 +13673,7 @@
         "totalCents": 38925,
         "avgCents": 1342,
         "trendPct": 7,
+        "trendCents": 92,
         "findings": [
          "Steady lately."
         ],
@@ -13622,6 +13693,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }
@@ -17590,6 +17662,7 @@
         "totalCents": 173725,
         "avgCents": 3696,
         "trendPct": 5,
+        "trendCents": 182,
         "findings": [
          "Most often on Wednesdays.",
          "Steady lately."
@@ -17610,9 +17683,10 @@
         "totalCents": 67050,
         "avgCents": 3529,
         "trendPct": 12,
+        "trendCents": 401,
         "findings": [
          "Most often on Wednesdays.",
-         "Up 12% over the last 3 times."
+         "Up about $4 a time lately."
         ],
         "biggest": {
          "id": "00000000-0000-4000-9100-000000000700",
@@ -17630,9 +17704,10 @@
         "totalCents": 46775,
         "avgCents": 3341,
         "trendPct": 21,
+        "trendCents": 669,
         "findings": [
          "Most often on Wednesdays.",
-         "Up 21% over the last 3 times."
+         "Up about $7 a time lately."
         ],
         "biggest": {
          "id": "00000000-0000-4000-9100-000000000481",
@@ -17650,9 +17725,10 @@
         "totalCents": 126950,
         "avgCents": 3847,
         "trendPct": 10,
+        "trendCents": 379,
         "findings": [
          "Most often on Wednesdays.",
-         "Up 10% over the last 3 times."
+         "Up about $4 a time lately."
         ],
         "biggest": {
          "id": "00000000-0000-4000-9100-000000001690",
@@ -18095,9 +18171,10 @@
         "totalCents": 248700,
         "avgCents": 4876,
         "trendPct": 16,
+        "trendCents": 795,
         "findings": [
          "Most often on Tuesdays.",
-         "Up 16% over the last 3 times."
+         "Up about $8 a time lately."
         ],
         "biggest": {
          "id": "00000000-0000-4000-9200-000000000186",
@@ -18115,8 +18192,9 @@
         "totalCents": 143800,
         "avgCents": 4959,
         "trendPct": 15,
+        "trendCents": 743,
         "findings": [
-         "Up 15% over the last 3 times."
+         "Up about $7 a time lately."
         ],
         "biggest": {
          "id": "00000000-0000-4000-9200-000000000186",
@@ -18134,9 +18212,10 @@
         "totalCents": 105250,
         "avgCents": 4784,
         "trendPct": 21,
+        "trendCents": 974,
         "findings": [
          "Most often on Thursdays.",
-         "Up 21% over the last 3 times."
+         "Up about $10 a time lately."
         ],
         "biggest": {
          "id": "00000000-0000-4000-9000-000000000081",
@@ -18154,9 +18233,10 @@
         "totalCents": 143450,
         "avgCents": 4947,
         "trendPct": -10,
+        "trendCents": -507,
         "findings": [
          "Most often on Tuesdays.",
-         "Down 10% over the last 3 times."
+         "Down about $5 a time lately."
         ],
         "biggest": {
          "id": "00000000-0000-4000-9200-000000000186",
@@ -18529,6 +18609,7 @@
         "totalCents": 26575,
         "avgCents": 648,
         "trendPct": -1,
+        "trendCents": -7,
         "findings": [
          "Steady lately."
         ],
@@ -18548,6 +18629,7 @@
         "totalCents": 13025,
         "avgCents": 651,
         "trendPct": -2,
+        "trendCents": -11,
         "findings": [
          "Most often on Wednesdays.",
          "Steady lately."
@@ -18568,6 +18650,7 @@
         "totalCents": 9800,
         "avgCents": 653,
         "trendPct": -2,
+        "trendCents": -15,
         "findings": [
          "Most often on Wednesdays.",
          "Steady lately."
@@ -18588,6 +18671,7 @@
         "totalCents": 16775,
         "avgCents": 645,
         "trendPct": 2,
+        "trendCents": 15,
         "findings": [
          "Steady lately."
         ],
@@ -18948,6 +19032,7 @@
         "totalCents": 263100,
         "avgCents": 6746,
         "trendPct": 7,
+        "trendCents": 474,
         "findings": [
          "Steady lately."
         ],
@@ -18967,6 +19052,7 @@
         "totalCents": 107350,
         "avgCents": 6709,
         "trendPct": 9,
+        "trendCents": 583,
         "findings": [
          "Steady lately."
         ],
@@ -18986,8 +19072,9 @@
         "totalCents": 45750,
         "avgCents": 6536,
         "trendPct": 19,
+        "trendCents": 1133,
         "findings": [
-         "Up 19% over the last 3 times."
+         "Up about $11 a time lately."
         ],
         "biggest": {
          "id": "00000000-0000-4000-9000-000000000280",
@@ -19005,8 +19092,9 @@
         "totalCents": 217350,
         "avgCents": 6792,
         "trendPct": 19,
+        "trendCents": 1241,
         "findings": [
-         "Up 19% over the last 3 times."
+         "Up about $12 a time lately."
         ],
         "biggest": {
          "id": "00000000-0000-4000-9100-000000000840",
@@ -19260,6 +19348,7 @@
         "totalCents": 59200,
         "avgCents": 2467,
         "trendPct": 0,
+        "trendCents": 10,
         "findings": [
          "Steady lately."
         ],
@@ -19279,6 +19368,7 @@
         "totalCents": 30950,
         "avgCents": 2579,
         "trendPct": -5,
+        "trendCents": -139,
         "findings": [
          "Steady lately."
         ],
@@ -19298,6 +19388,7 @@
         "totalCents": 10850,
         "avgCents": 2713,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": {
          "id": "00000000-0000-4000-9100-000000000490",
@@ -19315,6 +19406,7 @@
         "totalCents": 48350,
         "avgCents": 2418,
         "trendPct": 0,
+        "trendCents": -11,
         "findings": [
          "Most often on Wednesdays.",
          "Steady lately."
@@ -19578,9 +19670,10 @@
         "totalCents": 93125,
         "avgCents": 3725,
         "trendPct": 63,
+        "trendCents": 2188,
         "findings": [
          "Most often on Fridays.",
-         "Up 63% over the last 3 times."
+         "Up about $22 a time lately."
         ],
         "biggest": {
          "id": "00000000-0000-4000-9200-000000000250",
@@ -19598,9 +19691,10 @@
         "totalCents": 58350,
         "avgCents": 4863,
         "trendPct": 23,
+        "trendCents": 1050,
         "findings": [
          "Most often on Fridays.",
-         "Up 23% over the last 3 times."
+         "Up about $11 a time lately."
         ],
         "biggest": {
          "id": "00000000-0000-4000-9200-000000000250",
@@ -19618,9 +19712,10 @@
         "totalCents": 41700,
         "avgCents": 5213,
         "trendPct": 14,
+        "trendCents": 700,
         "findings": [
          "Most often on Fridays.",
-         "Up 14% over the last 3 times."
+         "Up about $7 a time lately."
         ],
         "biggest": {
          "id": "00000000-0000-4000-9200-000000000250",
@@ -19638,9 +19733,10 @@
         "totalCents": 51425,
         "avgCents": 3025,
         "trendPct": 54,
+        "trendCents": 1488,
         "findings": [
          "Most often on Fridays.",
-         "Up 54% over the last 3 times."
+         "Up about $15 a time lately."
         ],
         "biggest": {
          "id": "00000000-0000-4000-9200-000000000234",
@@ -19901,6 +19997,7 @@
         "totalCents": 107225,
         "avgCents": 4289,
         "trendPct": -7,
+        "trendCents": -300,
         "findings": [
          "Most often on Saturdays.",
          "Steady lately."
@@ -19921,6 +20018,7 @@
         "totalCents": 51450,
         "avgCents": 4288,
         "trendPct": -8,
+        "trendCents": -350,
         "findings": [
          "Most often on Saturdays.",
          "Steady lately."
@@ -19941,6 +20039,7 @@
         "totalCents": 34250,
         "avgCents": 4281,
         "trendPct": -9,
+        "trendCents": -410,
         "findings": [
          "Most often on Saturdays.",
          "Steady lately."
@@ -19961,6 +20060,7 @@
         "totalCents": 72975,
         "avgCents": 4293,
         "trendPct": 8,
+        "trendCents": 353,
         "findings": [
          "Most often on Saturdays.",
          "Steady lately."
@@ -20108,6 +20208,7 @@
         "totalCents": 6800,
         "avgCents": 1133,
         "trendPct": 6,
+        "trendCents": 67,
         "findings": [
          "Usually around the 19th of the month.",
          "Steady lately."
@@ -20128,6 +20229,7 @@
         "totalCents": 3500,
         "avgCents": 1167,
         "trendPct": null,
+        "trendCents": null,
         "findings": [
          "Most often on Mondays."
         ],
@@ -20147,6 +20249,7 @@
         "totalCents": 2400,
         "avgCents": 1200,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": {
          "id": "00000000-0000-4000-9200-000000000255",
@@ -20164,6 +20267,7 @@
         "totalCents": 4400,
         "avgCents": 1100,
         "trendPct": null,
+        "trendCents": null,
         "findings": [
          "Usually around the 20th of the month."
         ],
@@ -20447,6 +20551,7 @@
         "totalCents": 38925,
         "avgCents": 1342,
         "trendPct": 7,
+        "trendCents": 92,
         "findings": [
          "Steady lately."
         ],
@@ -20466,6 +20571,7 @@
         "totalCents": 20100,
         "avgCents": 1340,
         "trendPct": 8,
+        "trendCents": 106,
         "findings": [
          "Most often on Mondays.",
          "Steady lately."
@@ -20486,6 +20592,7 @@
         "totalCents": 13750,
         "avgCents": 1375,
         "trendPct": 5,
+        "trendCents": 71,
         "findings": [
          "Most often on Mondays.",
          "Steady lately."
@@ -20506,6 +20613,7 @@
         "totalCents": 25175,
         "avgCents": 1325,
         "trendPct": -8,
+        "trendCents": -109,
         "findings": [
          "Most often on Tuesdays.",
          "Steady lately."
@@ -20917,6 +21025,7 @@
         "totalCents": 41495,
         "avgCents": 8299,
         "trendPct": 0,
+        "trendCents": 0,
         "findings": [
          "Usually around the 28th of the month.",
          "Steady lately."
@@ -20937,6 +21046,7 @@
         "totalCents": 24897,
         "avgCents": 8299,
         "trendPct": null,
+        "trendCents": null,
         "findings": [
          "Usually around the 28th of the month."
         ],
@@ -20956,6 +21066,7 @@
         "totalCents": 41495,
         "avgCents": 8299,
         "trendPct": 0,
+        "trendCents": 0,
         "findings": [
          "Usually around the 28th of the month.",
          "Steady lately."
@@ -20976,6 +21087,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }
@@ -21090,6 +21202,7 @@
         "totalCents": 5495,
         "avgCents": 1099,
         "trendPct": 0,
+        "trendCents": 0,
         "findings": [
          "Usually around the 3rd of the month.",
          "Steady lately."
@@ -21110,6 +21223,7 @@
         "totalCents": 2198,
         "avgCents": 1099,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": {
          "id": "yp3",
@@ -21127,6 +21241,7 @@
         "totalCents": 5495,
         "avgCents": 1099,
         "trendPct": 0,
+        "trendCents": 0,
         "findings": [
          "Usually around the 3rd of the month.",
          "Steady lately."
@@ -21147,6 +21262,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }
@@ -21261,6 +21377,7 @@
         "totalCents": 41495,
         "avgCents": 8299,
         "trendPct": 0,
+        "trendCents": 0,
         "findings": [
          "Usually around the 28th of the month.",
          "Steady lately."
@@ -21281,6 +21398,7 @@
         "totalCents": 24897,
         "avgCents": 8299,
         "trendPct": null,
+        "trendCents": null,
         "findings": [
          "Usually around the 28th of the month."
         ],
@@ -21300,6 +21418,7 @@
         "totalCents": 41495,
         "avgCents": 8299,
         "trendPct": 0,
+        "trendCents": 0,
         "findings": [
          "Usually around the 28th of the month.",
          "Steady lately."
@@ -21320,6 +21439,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }
@@ -21434,6 +21554,7 @@
         "totalCents": 5495,
         "avgCents": 1099,
         "trendPct": 0,
+        "trendCents": 0,
         "findings": [
          "Usually around the 3rd of the month.",
          "Steady lately."
@@ -21454,6 +21575,7 @@
         "totalCents": 2198,
         "avgCents": 1099,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": {
          "id": "yp3",
@@ -21471,6 +21593,7 @@
         "totalCents": 5495,
         "avgCents": 1099,
         "trendPct": 0,
+        "trendCents": 0,
         "findings": [
          "Usually around the 3rd of the month.",
          "Steady lately."
@@ -21491,6 +21614,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }
@@ -21605,6 +21729,7 @@
         "totalCents": 41495,
         "avgCents": 8299,
         "trendPct": 0,
+        "trendCents": 0,
         "findings": [
          "Usually around the 28th of the month.",
          "Steady lately."
@@ -21625,6 +21750,7 @@
         "totalCents": 24897,
         "avgCents": 8299,
         "trendPct": null,
+        "trendCents": null,
         "findings": [
          "Usually around the 28th of the month."
         ],
@@ -21644,6 +21770,7 @@
         "totalCents": 41495,
         "avgCents": 8299,
         "trendPct": 0,
+        "trendCents": 0,
         "findings": [
          "Usually around the 28th of the month.",
          "Steady lately."
@@ -21664,6 +21791,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }
@@ -21778,6 +21906,7 @@
         "totalCents": 5495,
         "avgCents": 1099,
         "trendPct": 0,
+        "trendCents": 0,
         "findings": [
          "Usually around the 3rd of the month.",
          "Steady lately."
@@ -21798,6 +21927,7 @@
         "totalCents": 2198,
         "avgCents": 1099,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": {
          "id": "yp3",
@@ -21815,6 +21945,7 @@
         "totalCents": 5495,
         "avgCents": 1099,
         "trendPct": 0,
+        "trendCents": 0,
         "findings": [
          "Usually around the 3rd of the month.",
          "Steady lately."
@@ -21835,6 +21966,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }
@@ -21949,6 +22081,7 @@
         "totalCents": 41495,
         "avgCents": 8299,
         "trendPct": 0,
+        "trendCents": 0,
         "findings": [
          "Usually around the 28th of the month.",
          "Steady lately."
@@ -21969,6 +22102,7 @@
         "totalCents": 24897,
         "avgCents": 8299,
         "trendPct": null,
+        "trendCents": null,
         "findings": [
          "Usually around the 28th of the month."
         ],
@@ -21988,6 +22122,7 @@
         "totalCents": 41495,
         "avgCents": 8299,
         "trendPct": 0,
+        "trendCents": 0,
         "findings": [
          "Usually around the 28th of the month.",
          "Steady lately."
@@ -22008,6 +22143,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }
@@ -22122,6 +22258,7 @@
         "totalCents": 5495,
         "avgCents": 1099,
         "trendPct": 0,
+        "trendCents": 0,
         "findings": [
          "Usually around the 3rd of the month.",
          "Steady lately."
@@ -22142,6 +22279,7 @@
         "totalCents": 2198,
         "avgCents": 1099,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": {
          "id": "yp3",
@@ -22159,6 +22297,7 @@
         "totalCents": 5495,
         "avgCents": 1099,
         "trendPct": 0,
+        "trendCents": 0,
         "findings": [
          "Usually around the 3rd of the month.",
          "Steady lately."
@@ -22179,6 +22318,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }
@@ -22293,6 +22433,7 @@
         "totalCents": 41495,
         "avgCents": 8299,
         "trendPct": 0,
+        "trendCents": 0,
         "findings": [
          "Usually around the 28th of the month.",
          "Steady lately."
@@ -22313,6 +22454,7 @@
         "totalCents": 24897,
         "avgCents": 8299,
         "trendPct": null,
+        "trendCents": null,
         "findings": [
          "Usually around the 28th of the month."
         ],
@@ -22332,6 +22474,7 @@
         "totalCents": 41495,
         "avgCents": 8299,
         "trendPct": 0,
+        "trendCents": 0,
         "findings": [
          "Usually around the 28th of the month.",
          "Steady lately."
@@ -22352,6 +22495,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }
@@ -22466,6 +22610,7 @@
         "totalCents": 5495,
         "avgCents": 1099,
         "trendPct": 0,
+        "trendCents": 0,
         "findings": [
          "Usually around the 3rd of the month.",
          "Steady lately."
@@ -22486,6 +22631,7 @@
         "totalCents": 2198,
         "avgCents": 1099,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": {
          "id": "yp3",
@@ -22503,6 +22649,7 @@
         "totalCents": 5495,
         "avgCents": 1099,
         "trendPct": 0,
+        "trendCents": 0,
         "findings": [
          "Usually around the 3rd of the month.",
          "Steady lately."
@@ -22523,6 +22670,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }
@@ -22637,6 +22785,7 @@
         "totalCents": 60300,
         "avgCents": 12060,
         "trendPct": 4,
+        "trendCents": 517,
         "findings": [
          "Usually around the 20th of the month.",
          "Steady lately."
@@ -22657,6 +22806,7 @@
         "totalCents": 36800,
         "avgCents": 12267,
         "trendPct": null,
+        "trendCents": null,
         "findings": [
          "Usually around the 20th of the month."
         ],
@@ -22676,6 +22826,7 @@
         "totalCents": 60300,
         "avgCents": 12060,
         "trendPct": 4,
+        "trendCents": 517,
         "findings": [
          "Usually around the 20th of the month.",
          "Steady lately."
@@ -22696,6 +22847,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }
@@ -22810,6 +22962,7 @@
         "totalCents": 60300,
         "avgCents": 12060,
         "trendPct": 4,
+        "trendCents": 517,
         "findings": [
          "Usually around the 20th of the month.",
          "Steady lately."
@@ -22830,6 +22983,7 @@
         "totalCents": 36800,
         "avgCents": 12267,
         "trendPct": null,
+        "trendCents": null,
         "findings": [
          "Usually around the 20th of the month."
         ],
@@ -22849,6 +23003,7 @@
         "totalCents": 60300,
         "avgCents": 12060,
         "trendPct": 4,
+        "trendCents": 517,
         "findings": [
          "Usually around the 20th of the month.",
          "Steady lately."
@@ -22869,6 +23024,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }
@@ -22983,6 +23139,7 @@
         "totalCents": 60300,
         "avgCents": 12060,
         "trendPct": 4,
+        "trendCents": 517,
         "findings": [
          "Usually around the 20th of the month.",
          "Steady lately."
@@ -23003,6 +23160,7 @@
         "totalCents": 36800,
         "avgCents": 12267,
         "trendPct": null,
+        "trendCents": null,
         "findings": [
          "Usually around the 20th of the month."
         ],
@@ -23022,6 +23180,7 @@
         "totalCents": 60300,
         "avgCents": 12060,
         "trendPct": 4,
+        "trendCents": 517,
         "findings": [
          "Usually around the 20th of the month.",
          "Steady lately."
@@ -23042,6 +23201,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }
@@ -23156,6 +23316,7 @@
         "totalCents": 60300,
         "avgCents": 12060,
         "trendPct": 4,
+        "trendCents": 517,
         "findings": [
          "Usually around the 20th of the month.",
          "Steady lately."
@@ -23176,6 +23337,7 @@
         "totalCents": 36800,
         "avgCents": 12267,
         "trendPct": null,
+        "trendCents": null,
         "findings": [
          "Usually around the 20th of the month."
         ],
@@ -23195,6 +23357,7 @@
         "totalCents": 60300,
         "avgCents": 12060,
         "trendPct": 4,
+        "trendCents": 517,
         "findings": [
          "Usually around the 20th of the month.",
          "Steady lately."
@@ -23215,6 +23378,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }
@@ -23329,6 +23493,7 @@
         "totalCents": 60300,
         "avgCents": 12060,
         "trendPct": 4,
+        "trendCents": 517,
         "findings": [
          "Usually around the 20th of the month.",
          "Steady lately."
@@ -23349,6 +23514,7 @@
         "totalCents": 36800,
         "avgCents": 12267,
         "trendPct": null,
+        "trendCents": null,
         "findings": [
          "Usually around the 20th of the month."
         ],
@@ -23368,6 +23534,7 @@
         "totalCents": 60300,
         "avgCents": 12060,
         "trendPct": 4,
+        "trendCents": 517,
         "findings": [
          "Usually around the 20th of the month.",
          "Steady lately."
@@ -23388,6 +23555,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }
@@ -23474,6 +23642,7 @@
         "totalCents": 48930,
         "avgCents": 16310,
         "trendPct": null,
+        "trendCents": null,
         "findings": [
          "Usually around the 29th of the month."
         ],
@@ -23493,6 +23662,7 @@
         "totalCents": 48930,
         "avgCents": 16310,
         "trendPct": null,
+        "trendCents": null,
         "findings": [
          "Usually around the 29th of the month."
         ],
@@ -23512,6 +23682,7 @@
         "totalCents": 48930,
         "avgCents": 16310,
         "trendPct": null,
+        "trendCents": null,
         "findings": [
          "Usually around the 29th of the month."
         ],
@@ -23531,6 +23702,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }
@@ -23617,6 +23789,7 @@
         "totalCents": 48930,
         "avgCents": 16310,
         "trendPct": null,
+        "trendCents": null,
         "findings": [
          "Usually around the 29th of the month."
         ],
@@ -23636,6 +23809,7 @@
         "totalCents": 48930,
         "avgCents": 16310,
         "trendPct": null,
+        "trendCents": null,
         "findings": [
          "Usually around the 29th of the month."
         ],
@@ -23655,6 +23829,7 @@
         "totalCents": 48930,
         "avgCents": 16310,
         "trendPct": null,
+        "trendCents": null,
         "findings": [
          "Usually around the 29th of the month."
         ],
@@ -23674,6 +23849,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }
@@ -23760,6 +23936,7 @@
         "totalCents": 48930,
         "avgCents": 16310,
         "trendPct": null,
+        "trendCents": null,
         "findings": [
          "Usually around the 29th of the month."
         ],
@@ -23779,6 +23956,7 @@
         "totalCents": 48930,
         "avgCents": 16310,
         "trendPct": null,
+        "trendCents": null,
         "findings": [
          "Usually around the 29th of the month."
         ],
@@ -23798,6 +23976,7 @@
         "totalCents": 48930,
         "avgCents": 16310,
         "trendPct": null,
+        "trendCents": null,
         "findings": [
          "Usually around the 29th of the month."
         ],
@@ -23817,6 +23996,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }
@@ -23923,8 +24103,9 @@
         "totalCents": 9850,
         "avgCents": 1642,
         "trendPct": 158,
+        "trendCents": 1450,
         "findings": [
-         "Up 158% over the last 3 times."
+         "Up about $15 a time lately."
         ],
         "biggest": {
          "id": "amz4",
@@ -23942,6 +24123,7 @@
         "totalCents": 9100,
         "avgCents": 2275,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": {
          "id": "amz4",
@@ -23959,8 +24141,9 @@
         "totalCents": 9850,
         "avgCents": 1642,
         "trendPct": 158,
+        "trendCents": 1450,
         "findings": [
-         "Up 158% over the last 3 times."
+         "Up about $15 a time lately."
         ],
         "biggest": {
          "id": "amz4",
@@ -23978,6 +24161,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }
@@ -24084,8 +24268,9 @@
         "totalCents": 9850,
         "avgCents": 1642,
         "trendPct": 158,
+        "trendCents": 1450,
         "findings": [
-         "Up 158% over the last 3 times."
+         "Up about $15 a time lately."
         ],
         "biggest": {
          "id": "amz4",
@@ -24103,6 +24288,7 @@
         "totalCents": 9100,
         "avgCents": 2275,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": {
          "id": "amz4",
@@ -24120,8 +24306,9 @@
         "totalCents": 9850,
         "avgCents": 1642,
         "trendPct": 158,
+        "trendCents": 1450,
         "findings": [
-         "Up 158% over the last 3 times."
+         "Up about $15 a time lately."
         ],
         "biggest": {
          "id": "amz4",
@@ -24139,6 +24326,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }
@@ -24245,8 +24433,9 @@
         "totalCents": 9850,
         "avgCents": 1642,
         "trendPct": 158,
+        "trendCents": 1450,
         "findings": [
-         "Up 158% over the last 3 times."
+         "Up about $15 a time lately."
         ],
         "biggest": {
          "id": "amz4",
@@ -24264,6 +24453,7 @@
         "totalCents": 9100,
         "avgCents": 2275,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": {
          "id": "amz4",
@@ -24281,8 +24471,9 @@
         "totalCents": 9850,
         "avgCents": 1642,
         "trendPct": 158,
+        "trendCents": 1450,
         "findings": [
-         "Up 158% over the last 3 times."
+         "Up about $15 a time lately."
         ],
         "biggest": {
          "id": "amz4",
@@ -24300,6 +24491,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }
@@ -24406,8 +24598,9 @@
         "totalCents": 9850,
         "avgCents": 1642,
         "trendPct": 158,
+        "trendCents": 1450,
         "findings": [
-         "Up 158% over the last 3 times."
+         "Up about $15 a time lately."
         ],
         "biggest": {
          "id": "amz4",
@@ -24425,6 +24618,7 @@
         "totalCents": 9100,
         "avgCents": 2275,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": {
          "id": "amz4",
@@ -24442,8 +24636,9 @@
         "totalCents": 9850,
         "avgCents": 1642,
         "trendPct": 158,
+        "trendCents": 1450,
         "findings": [
-         "Up 158% over the last 3 times."
+         "Up about $15 a time lately."
         ],
         "biggest": {
          "id": "amz4",
@@ -24461,6 +24656,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }
@@ -24567,8 +24763,9 @@
         "totalCents": 9850,
         "avgCents": 1642,
         "trendPct": 158,
+        "trendCents": 1450,
         "findings": [
-         "Up 158% over the last 3 times."
+         "Up about $15 a time lately."
         ],
         "biggest": {
          "id": "amz4",
@@ -24586,6 +24783,7 @@
         "totalCents": 9100,
         "avgCents": 2275,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": {
          "id": "amz4",
@@ -24603,8 +24801,9 @@
         "totalCents": 9850,
         "avgCents": 1642,
         "trendPct": 158,
+        "trendCents": 1450,
         "findings": [
-         "Up 158% over the last 3 times."
+         "Up about $15 a time lately."
         ],
         "biggest": {
          "id": "amz4",
@@ -24622,6 +24821,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }
@@ -24728,8 +24928,9 @@
         "totalCents": 9850,
         "avgCents": 1642,
         "trendPct": 158,
+        "trendCents": 1450,
         "findings": [
-         "Up 158% over the last 3 times."
+         "Up about $15 a time lately."
         ],
         "biggest": {
          "id": "amz4",
@@ -24747,6 +24948,7 @@
         "totalCents": 9100,
         "avgCents": 2275,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": {
          "id": "amz4",
@@ -24764,8 +24966,9 @@
         "totalCents": 9850,
         "avgCents": 1642,
         "trendPct": 158,
+        "trendCents": 1450,
         "findings": [
-         "Up 158% over the last 3 times."
+         "Up about $15 a time lately."
         ],
         "biggest": {
          "id": "amz4",
@@ -24783,6 +24986,7 @@
         "totalCents": 0,
         "avgCents": 0,
         "trendPct": null,
+        "trendCents": null,
         "findings": [],
         "biggest": null
        }

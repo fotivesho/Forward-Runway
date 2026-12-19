@@ -285,7 +285,7 @@ struct TransactionDetail: View {
                         } else if let next = h.nextDate {
                             StatTile(title: "Next", value: Format.shortDate(next), sub: h.often?.lowercased() ?? "likely")
                         } else if let t = st.trendPct {
-                            StatTile(title: "Trend", value: "\(t > 0 ? "↑" : t < 0 ? "↓" : "")\(abs(t))%", sub: "last 3 vs before",
+                            StatTile(title: "Lately", value: abs(t) < 10 ? "Steady" : "\(t > 0 ? "↑" : "↓")\(Format.dollars(abs(st.trendCents ?? 0)))", sub: abs(t) < 10 ? "last 3 times" : "a time, last 3",
                                      tone: t >= 10 ? Theme.warn : t <= -10 ? Theme.brand : Theme.display)
                         } else {
                             StatTile(title: "How often", value: h.often ?? "Now & then", sub: "")

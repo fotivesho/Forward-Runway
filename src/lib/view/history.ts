@@ -96,12 +96,16 @@ export function itemStats(items: HistItem[], period: StatPeriod, today: ISODate)
   const avgCents = count ? Math.round(totalCents / count) : 0;
   // Trend: the last three times against the ones before.
   let trendPct: number | null = null;
+  let trendCents: number | null = null;
   if (list.length >= 5) {
     const recent = list.slice(-3);
     const before = list.slice(0, -3);
     const a = recent.reduce((s, i) => s + i.cents, 0) / recent.length;
     const b = before.reduce((s, i) => s + i.cents, 0) / before.length;
-    if (b > 0) trendPct = Math.round(((a - b) / b) * 100);
+    if (b > 0) {
+      trendPct = Math.round(((a - b) / b) * 100);
+      trendCents = Math.round(a - b);
+    }
   }
   const findings: string[] = [];
   if (count >= 3) {
@@ -118,10 +122,10 @@ export function itemStats(items: HistItem[], period: StatPeriod, today: ISODate)
       if (byDay[top]! / count >= 0.3) findings.push(`Most often on ${WEEKDAYS[top]}.`);
     }
   }
-  if (trendPct != null && Math.abs(trendPct) >= 10) findings.push(`${trendPct > 0 ? "Up" : "Down"} ${Math.abs(trendPct)}% over the last 3 times.`);
+  if (trendPct != null && Math.abs(trendPct) >= 10) findings.push(`${trendPct > 0 ? "Up" : "Down"} about $${Math.round(Math.abs(trendCents!) / 100).toLocaleString("en-US")} a time lately.`);
   else if (trendPct != null) findings.push("Steady lately.");
   const biggest = list.reduce<HistItem | null>((m, i) => (!m || i.cents > m.cents ? i : m), null);
-  return { count, totalCents, avgCents, trendPct, findings: findings.slice(0, 2), biggest };
+  return { count, totalCents, avgCents, trendPct, trendCents, findings: findings.slice(0, 2), biggest };
 }
 
 /** The series plus every posted charge of the repeating item this one belongs to, by date. */
