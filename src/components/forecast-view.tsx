@@ -83,8 +83,8 @@ export function ForecastView({ snapshot, today }: { snapshot: Snapshot; today: I
                 height={150}
                 markLowest
                 lines={[
-                  ...(life.hasModel ? [{ id: "sched", label: "Scheduled", cents: f.days.map((d) => d.closingCents), color: "text-muted", faint: true }] : []),
-                  { id: "real", label: life.hasModel ? "Real life" : "Cash", cents: life.real, color: below ? "text-warn" : "text-brand" },
+                  ...(life.hasModel ? [{ id: "sched", label: "Bills & pay only", cents: f.days.map((d) => d.closingCents), color: "text-muted", faint: true }] : []),
+                  { id: "real", label: life.hasModel ? "With usual spending" : "Cash", cents: life.real, color: below ? "text-warn" : "text-brand" },
                 ]}
               />
             </div>

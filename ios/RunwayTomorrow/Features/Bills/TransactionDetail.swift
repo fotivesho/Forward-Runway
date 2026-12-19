@@ -564,7 +564,7 @@ struct HistoryBars: View {
             .sensoryFeedback(.selection, trigger: selected)
             HStack(spacing: 14) {
                 key(Capsule().fill(tint), tint == Theme.inflow ? "Came in" : "Spent")
-                if bars.contains(where: { $0.kind != .past }) { key(StripedCapsule(tint: tint), "Expected") }
+                if bars.contains(where: { $0.kind == .ahead || ($0.kind == .now && $0.cents > ($0.doneCents ?? 0)) }) { key(StripedCapsule(tint: tint), "Expected") }
             }
             .accessibilityElement(children: .combine)
         }

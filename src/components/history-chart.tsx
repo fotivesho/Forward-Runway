@@ -93,7 +93,7 @@ export function HistoryChart({
       </div>
       <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted" aria-label="Key">
         <li className="flex items-center gap-1.5"><span aria-hidden className="h-2.5 w-2.5 rounded-full" style={{ background: grad }} />{tone === "in" ? "Came in" : "Spent"}</li>
-        {bars.some((b) => b.kind !== "past") && <li className="flex items-center gap-1.5"><span aria-hidden className="h-2.5 w-2.5 rounded-full border border-dashed" style={hatch} />Expected</li>}
+        {bars.some((b) => b.kind === "ahead" || (b.kind === "now" && b.cents > (b.doneCents ?? 0))) && <li className="flex items-center gap-1.5"><span aria-hidden className="h-2.5 w-2.5 rounded-full border border-dashed" style={hatch} />Expected</li>}
       </ul>
     </div>
   );

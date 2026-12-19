@@ -264,7 +264,7 @@ function RuleBody({ tile, onEditFrom }: { tile: RuleTile; onEditFrom: (d: ISODat
           ))}
           {past.length === 0 && [...bars].filter((b) => b.kind === "past").reverse().map((b) => (
             <li key={b.key} className="flex items-center justify-between gap-2 px-3 py-2 text-sm">
-              <span><span className="font-semibold text-ink">{b.title}</span> <span className="text-xs text-faint">scheduled</span></span>
+              <span><span className="font-semibold text-ink">{b.title}</span> <span className="text-xs text-faint">paid</span></span>
             </li>
           ))}
           {past.length === 0 && (
