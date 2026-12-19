@@ -270,7 +270,7 @@ private struct PlanDetail: View {
                         }
                         Spacer()
                         Text(Format.dollars(view.plannedCents))
-                            .font(.system(size: 30, weight: .bold, design: .serif))
+                            .scaledFont(30, weight: .bold, design: .serif)
                             .monospacedDigit()
                             .foregroundStyle(Theme.display)
                         Image(systemName: "pencil").foregroundStyle(.tertiary)
@@ -395,7 +395,7 @@ private struct PlanDetail: View {
     private func actionTile(_ title: String, _ symbol: String, _ tint: Color) -> some View {
         VStack(spacing: 6) {
             Image(systemName: symbol)
-                .font(.system(size: 18, weight: .semibold))
+                .scaledFont(18, weight: .semibold)
                 .foregroundStyle(tint)
                 .frame(width: 40, height: 40)
                 .background(tint.opacity(0.14), in: .circle)

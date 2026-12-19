@@ -30,7 +30,7 @@ struct RunwayHeadline: View {
                 .foregroundStyle(.secondary)
 
             Text(Format.dollars(low.cents))
-                .font(.system(size: 64, weight: .bold, design: .serif))
+                .scaledFont(64, weight: .bold, design: .serif)
                 .monospacedDigit()
                 .contentTransition(.numericText(value: low.dollars))
                 .foregroundStyle(below ? Theme.warn : Theme.display)
@@ -58,7 +58,7 @@ struct RunwayHeadline: View {
             .foregroundStyle(.secondary)
 
         Text(Format.dollars(p.cents))
-            .font(.system(size: 64, weight: .bold, design: .serif))
+            .scaledFont(64, weight: .bold, design: .serif)
             .monospacedDigit()
             .contentTransition(.numericText(value: p.dollars))
             .foregroundStyle(p.cents < model.floorCents ? Theme.danger : Theme.display)

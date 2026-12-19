@@ -122,7 +122,7 @@ struct RuleDetail: View {
                 .foregroundStyle(Theme.display)
                 .multilineTextAlignment(.center)
             Text("\(income ? "+" : "")\(Format.dollars(record.amountCents))\(record.isEstimate ? "~" : "")")
-                .font(.system(size: 40, weight: .bold, design: .serif))
+                .scaledFont(40, weight: .bold, design: .serif)
                 .monospacedDigit()
                 .foregroundStyle(income ? Theme.brand : Theme.display)
             Text([RuleFrequencyText.describe(record), [accountName(record.accountId), accountName(record.toAccountId)].compactMap { $0 }.joined(separator: " → ")]

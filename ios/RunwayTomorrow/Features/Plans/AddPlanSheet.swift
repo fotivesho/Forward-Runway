@@ -174,7 +174,7 @@ struct PlanBuilder: View {
                     Text("Free to plan with").font(.subheadline).foregroundStyle(.secondary)
                     Spacer()
                     Text(Format.dollars(p.freeCents))
-                        .font(.system(size: 30, weight: .bold, design: .serif))
+                        .scaledFont(30, weight: .bold, design: .serif)
                         .monospacedDigit()
                         .foregroundStyle(Theme.display)
                         .contentTransition(.numericText())

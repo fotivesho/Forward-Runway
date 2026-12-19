@@ -72,7 +72,7 @@ struct ShortfallSheet: View {
                 .tracking(0.6)
                 .foregroundStyle(.secondary)
             Text(Format.dollars(cents))
-                .font(.system(size: 56, weight: .bold, design: .serif))
+                .scaledFont(56, weight: .bold, design: .serif)
                 .monospacedDigit()
                 .foregroundStyle(Theme.danger)
             Text("Any one of these, or a mix.")

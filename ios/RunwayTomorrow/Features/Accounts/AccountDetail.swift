@@ -115,7 +115,7 @@ struct AccountDetail: View {
                     .foregroundStyle(Theme.brand)
             }
             Text(account.balanceCents.map(Format.dollars) ?? "—")
-                .font(.system(size: 48, weight: .bold, design: .serif))
+                .scaledFont(48, weight: .bold, design: .serif)
                 .monospacedDigit()
                 .foregroundStyle(Theme.display)
                 .contentTransition(.numericText(value: Double(account.balanceCents ?? 0)))

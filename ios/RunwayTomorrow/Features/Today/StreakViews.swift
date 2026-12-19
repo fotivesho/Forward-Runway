@@ -61,7 +61,7 @@ struct StreakRow: View {
         let color: Color = r.under ? (r.lean ? Theme.warn : Theme.brand) : Theme.outflow
         let over = ForecastEngine.jsRound(Double(r.spentCents - r.limitCents) / 100)
         return Text(r.under ? "✓" : "+\(over)")
-            .font(.system(size: 11, weight: .bold))
+            .scaledFont(11, weight: .bold)
             .monospacedDigit()
             .foregroundStyle(color)
             .frame(maxWidth: .infinity, minHeight: 28)
@@ -91,7 +91,7 @@ struct WeekRecapCard: View {
                 VStack(spacing: 2) {
                     Text("Days under your limit").font(.caption).foregroundStyle(.secondary)
                     Text("\(week.under) of \(week.days.count)")
-                        .font(.system(size: 44, weight: .bold, design: .serif))
+                        .scaledFont(44, weight: .bold, design: .serif)
                         .monospacedDigit()
                         .foregroundStyle(Theme.display)
                 }
@@ -192,7 +192,7 @@ struct StreakSheet: View {
                 }
             }
             HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Text(Format.dollars(spent)).font(.system(size: 30, weight: .bold, design: .serif)).monospacedDigit().foregroundStyle(Theme.display)
+                Text(Format.dollars(spent)).scaledFont(30, weight: .bold, design: .serif).monospacedDigit().foregroundStyle(Theme.display)
                 Text(day != nil ? "of \(Format.dollars(limit)) limit" : "spent · no limit written down that day")
                     .font(.subheadline).foregroundStyle(.secondary)
             }
@@ -320,7 +320,7 @@ struct StreakSheet: View {
         let color: Color = r.map { $0.under ? ($0.lean ? Theme.warn : Theme.brand) : Theme.outflow } ?? .secondary
         return Button { withAnimation(.snappy) { date = d; openCategory = nil } } label: {
             Text(r?.under == true ? "✓" : "\(d.dayOfMonth)")
-                .font(.system(size: 11, weight: .bold))
+                .scaledFont(11, weight: .bold)
                 .foregroundStyle(r == nil ? Color.secondary : color)
                 .frame(maxWidth: .infinity)
                 .aspectRatio(1, contentMode: .fit)

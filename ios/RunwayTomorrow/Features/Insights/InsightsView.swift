@@ -320,7 +320,7 @@ private struct FixedCostsCard: View {
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 Text("Fixed costs take").font(.subheadline).foregroundStyle(.secondary)
                 Text("\(pct(total))%")
-                    .font(.system(size: 34, weight: .bold, design: .serif))
+                    .scaledFont(34, weight: .bold, design: .serif)
                     .monospacedDigit()
                     .foregroundStyle(pct(total) > 60 ? Theme.warn : Theme.display)
                 Text("of your income").font(.subheadline).foregroundStyle(.secondary)
@@ -879,7 +879,7 @@ private struct MonthPulseCard: View {
                         .foregroundStyle(Hero.cream)
                 }
             }
-            .font(.system(size: 30, design: .serif))
+            .scaledFont(30, design: .serif)
             Text("You’ve spent **\(Format.dollars(m.spentCents))** on everyday things. By this day you’ve usually spent \(Format.dollars(m.spentCents + gap)).")
                 .font(.subheadline).foregroundStyle(Hero.mid).fixedSize(horizontal: false, vertical: true)
             if !m.moved.isEmpty {
@@ -943,7 +943,7 @@ private struct ProfileHeroCard: View {
                 }
             }
             Text("\(Text(parts.count > 1 ? "\(parts[0]), " : title).foregroundStyle(Theme.display))\(Text(parts.count > 1 ? parts[1] : "").foregroundStyle(Theme.brand))")
-                .font(.system(size: 24, design: .serif))
+                .scaledFont(24, design: .serif)
             if !summary.isEmpty { Text(summary).font(.subheadline).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true) }
             if !p.traits.isEmpty {
                 ChipFlow(spacing: 6) {
@@ -1017,7 +1017,7 @@ private struct BestMoveCard: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text("Two fewer \(what) a month").font(.headline).foregroundStyle(Theme.display)
                         HStack(alignment: .firstTextBaseline, spacing: 8) {
-                            Text(Format.dollars(move.perYearCents)).font(.system(size: 34, design: .serif)).foregroundStyle(Theme.display)
+                            Text(Format.dollars(move.perYearCents)).scaledFont(34, design: .serif).foregroundStyle(Theme.display)
                             Text("a year, about \(Format.dollars(move.perMonthCents)) a month").font(.footnote).foregroundStyle(.secondary)
                         }
                     }
@@ -1108,8 +1108,8 @@ private struct RunwayCard: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Your runway").font(.title3.weight(.bold)).foregroundStyle(Theme.display)
                     HStack(alignment: .firstTextBaseline, spacing: 4) {
-                        Text(runway.months.formatted(.number.precision(.fractionLength(0...1)))).font(.system(size: 32, design: .serif))
-                        Text("months").font(.system(size: 18, design: .serif))
+                        Text(runway.months.formatted(.number.precision(.fractionLength(0...1)))).scaledFont(32, design: .serif)
+                        Text("months").scaledFont(18, design: .serif)
                     }
                     .foregroundStyle(Theme.display)
                     .accessibilityElement(children: .combine)

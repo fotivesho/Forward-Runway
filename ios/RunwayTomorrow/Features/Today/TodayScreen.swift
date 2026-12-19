@@ -253,7 +253,7 @@ struct TodayScreen: View {
                 StatusPill(status: a.status, run: run, budget: spend?.status)
             }
             Text(Format.dollars(spend?.cents ?? plan.todayCap.capCents))
-                .font(.system(size: 76, weight: .bold, design: .serif))
+                .scaledFont(76, weight: .bold, design: .serif)
                 .monospacedDigit()
                 .foregroundStyle(a.status == .shortfall ? HeroInk.over : HeroInk.cream)
                 .contentTransition(.numericText(value: Double(spend?.cents ?? plan.todayCap.capCents)))
@@ -736,7 +736,7 @@ struct CardGuardCard: View {
             }
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 Text("~" + Format.dollars(g.billCents))
-                    .font(.system(size: 30, weight: .bold, design: .serif))
+                    .scaledFont(30, weight: .bold, design: .serif)
                     .monospacedDigit()
                     .foregroundStyle(Theme.display)
                 Text("of \(Format.dollars(max(0, g.maxCents))) you can pay")

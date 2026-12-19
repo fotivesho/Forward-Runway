@@ -311,7 +311,7 @@ private struct MonthlyBalanceCard: View {
                         .tracking(0.6)
                         .foregroundStyle(left >= 0 ? Theme.brand : Theme.danger)
                     Text(Format.signedDollars(left))
-                        .font(.system(size: 40, weight: .bold, design: .serif))
+                        .scaledFont(40, weight: .bold, design: .serif)
                         .monospacedDigit()
                         .foregroundStyle(left >= 0 ? Theme.display : Theme.danger)
                         .contentTransition(.numericText(value: Double(left)))
@@ -558,7 +558,7 @@ struct AutoHero: View {
             }
             .font(.footnote)
             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text(Format.dollars(a.outCents)).font(.system(size: 38, design: .serif)).monospacedDigit()
+                Text(Format.dollars(a.outCents)).scaledFont(38, design: .serif).monospacedDigit()
                 Text(mode == .past ? "went out on its own" : "goes out on its own").font(.subheadline).foregroundStyle(AutoColor.soft)
             }
             .foregroundStyle(AutoColor.cream)
@@ -794,7 +794,7 @@ struct AutoGroupScreen: View {
         let share = lines.sorted { $0.cents > $1.cents }
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text(autoNames[key] ?? "").font(.system(size: 34, design: .serif)).foregroundStyle(Theme.display)
+                Text(autoNames[key] ?? "").scaledFont(34, design: .serif).foregroundStyle(Theme.display)
                 if key == "moves" {
                     Text("Card payments and transfers. They move money you already counted, so they aren't added again.").font(.subheadline).foregroundStyle(.secondary)
                 } else {
@@ -905,7 +905,7 @@ struct AutoLookScreen: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text("Needs a look").font(.system(size: 34, design: .serif)).foregroundStyle(Theme.display)
+                Text("Needs a look").scaledFont(34, design: .serif).foregroundStyle(Theme.display)
                 Text(looks.isEmpty ? "Nothing else changed." : "\(looks.count) \(looks.count == 1 ? "thing" : "things") changed. One tap each.")
                     .font(.subheadline).foregroundStyle(.secondary)
                 ForEach(looks, id: \.self) { l in card(l) }
@@ -1014,7 +1014,7 @@ struct AutoFlowScreen: View {
         let changes = Self.changes(cur.auto, prev.auto)
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text("Where \(monthsLong[sel.month - 1]) goes").font(.system(size: 28, design: .serif)).foregroundStyle(AutoColor.cream)
+                Text("Where \(monthsLong[sel.month - 1]) goes").scaledFont(28, design: .serif).foregroundStyle(AutoColor.cream)
                     .padding(.top, 8)
                 HStack(spacing: 0) {
                     ForEach(-3...1, id: \.self) { i in

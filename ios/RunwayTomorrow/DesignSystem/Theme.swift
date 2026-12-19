@@ -89,3 +89,34 @@ extension View {
             .environment(\.colorScheme, .dark)
     }
 }
+
+
+// MARK: - Text that follows the iPhone's text size
+
+/// A fixed design size that still grows (and shrinks) with Settings › Display & Brightness › Text Size.
+/// Big display numbers grow less, so a hero amount never wraps or pushes the layout apart.
+private struct ScaledFont: ViewModifier {
+    @ScaledMetric private var size: CGFloat
+    private let base: CGFloat
+    private let weight: Font.Weight
+    private let design: Font.Design
+
+    init(base: CGFloat, weight: Font.Weight, design: Font.Design) {
+        self.base = base
+        self.weight = weight
+        self.design = design
+        _size = ScaledMetric(wrappedValue: base, relativeTo: base >= 28 ? .largeTitle : base >= 17 ? .title3 : .body)
+    }
+
+    func body(content: Content) -> some View {
+        let cap: CGFloat = base >= 28 ? 1.3 : 1.6
+        content.font(.system(size: min(max(size, base * 0.85), base * cap), weight: weight, design: design))
+    }
+}
+
+extension View {
+    /// `.font(.system(size:…))` that respects the user's text size.
+    func scaledFont(_ size: CGFloat, weight: Font.Weight = .regular, design: Font.Design = .default) -> some View {
+        modifier(ScaledFont(base: size, weight: weight, design: design))
+    }
+}

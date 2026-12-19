@@ -114,7 +114,7 @@ struct TransactionDetail: View {
                     .foregroundStyle(Theme.display)
                     .multilineTextAlignment(.center)
                 Text("\(isIn ? "+" : "−")\(Format.exact(record.amountCents))")
-                    .font(.system(size: 40, weight: .bold, design: .serif))
+                    .scaledFont(40, weight: .bold, design: .serif)
                     .monospacedDigit()
                     .foregroundStyle(isIn ? Theme.brand : Theme.display)
                 HStack(spacing: 4) {

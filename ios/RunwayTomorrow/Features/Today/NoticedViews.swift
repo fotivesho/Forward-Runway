@@ -194,7 +194,7 @@ private struct LeadCard: View {
                         .foregroundStyle(Theme.display)
                         .fixedSize(horizontal: false, vertical: true)
                     Text(n.stat)
-                        .font(.system(size: 46, weight: .bold, design: .serif))
+                        .scaledFont(46, weight: .bold, design: .serif)
                         .monospacedDigit()
                         .foregroundStyle(tint)
                         .minimumScaleFactor(0.6)
@@ -264,7 +264,7 @@ struct NoticedDetail: View {
                     HStack(spacing: 12) {
                         Glyph(style: NoticedStyle.glyph(n), size: 44)
                         Text(n.stat)
-                            .font(.system(size: 44, weight: .bold, design: .serif))
+                            .scaledFont(44, weight: .bold, design: .serif)
                             .monospacedDigit()
                             .foregroundStyle(NoticedStyle.tint(n))
                             .minimumScaleFactor(0.6)

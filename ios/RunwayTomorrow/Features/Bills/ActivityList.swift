@@ -579,7 +579,7 @@ private struct ActivityHeroView: View {
                     .accessibilityLabel("What does this mean?")
                 }
             }
-            Text(Format.dollars(m.spentCents)).font(.system(size: 34, design: .serif)).foregroundStyle(Self.cream)
+            Text(Format.dollars(m.spentCents)).scaledFont(34, design: .serif).foregroundStyle(Self.cream)
             if m.usualMonthCents > 0 {
                 Group {
                     if abs(m.vsUsualCents) < 2500 {

@@ -226,7 +226,7 @@ private struct NetWorthCard: View {
                     .tracking(0.6)
                     .foregroundStyle(HeroInk.soft)
                 Text(net < 0 ? Format.signedDollars(net) : Format.dollars(net))
-                    .font(.system(size: 52, weight: .bold, design: .serif))
+                    .scaledFont(52, weight: .bold, design: .serif)
                     .monospacedDigit()
                     .foregroundStyle(net < 0 ? HeroInk.over : HeroInk.cream)
                     .contentTransition(.numericText(value: Double(net)))

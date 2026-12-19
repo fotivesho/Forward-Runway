@@ -279,7 +279,7 @@ struct VerdictHero: View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 14) {
                 Image(systemName: style.symbol)
-                    .font(.system(size: 28, weight: .semibold))
+                    .scaledFont(28, weight: .semibold)
                     .foregroundStyle(Theme.onBrand)
                     .frame(width: 56, height: 56)
                     .background(style.tint.gradient, in: .circle)
@@ -378,7 +378,7 @@ private struct CardTimeline: View {
     private func stop(_ symbol: String, _ date: Day, _ caption: String, _ tint: Color, strong: Bool = false) -> some View {
         VStack(spacing: 4) {
             Image(systemName: symbol)
-                .font(.system(size: 13, weight: .semibold))
+                .scaledFont(13, weight: .semibold)
                 .foregroundStyle(strong ? Theme.onBrand : tint)
                 .frame(width: 30, height: 30)
                 .background(strong ? AnyShapeStyle(tint.gradient) : AnyShapeStyle(tint.opacity(0.14)), in: .circle)
@@ -590,7 +590,7 @@ private struct PayTile: View {
             VStack(alignment: .leading, spacing: 10) {
                 HStack {
                     Image(systemName: ItemStyle.symbol(account: kind))
-                        .font(.system(size: 15, weight: .semibold))
+                        .scaledFont(15, weight: .semibold)
                         .foregroundStyle(isOn ? Theme.onBrand : Theme.brand)
                         .frame(width: 30, height: 30)
                         .background(isOn ? Theme.onBrand.opacity(0.2) : Theme.brand.opacity(0.12), in: .circle)

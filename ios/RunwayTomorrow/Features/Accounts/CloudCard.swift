@@ -329,7 +329,7 @@ struct SignInSheet: View {
                     VStack(alignment: .leading, spacing: 8) {
                         IconBadge(symbol: "person.crop.circle.badge.checkmark", tint: Theme.brand, size: 52)
                         Text("Sign in")
-                            .font(.system(size: 32, weight: .bold, design: .serif))
+                            .scaledFont(32, weight: .bold, design: .serif)
                             .foregroundStyle(Theme.display)
                         Text("Use the email and password you use on the website.")
                             .font(.subheadline)

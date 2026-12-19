@@ -110,7 +110,7 @@ struct BudgetView: View {
                     Text("You can spend \(Text("today").fontWeight(.semibold))").font(.subheadline).foregroundStyle(.primary)
                 }
                 Spacer()
-                Text(Format.dollars(s.cents)).font(.system(size: 18, design: .serif)).monospacedDigit().foregroundStyle(Theme.brand)
+                Text(Format.dollars(s.cents)).scaledFont(18, design: .serif).monospacedDigit().foregroundStyle(Theme.brand)
                 Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Theme.brand)
             }
             .padding(.horizontal, 16).padding(.vertical, 12)
@@ -318,7 +318,7 @@ private struct BudgetHero: View {
                     .padding(.top, 6)
             } else if balanced {
                 Text("Every dollar has a job")
-                    .font(.system(size: 28, design: .serif))
+                    .scaledFont(28, design: .serif)
                     .foregroundStyle(AutoColor.yours)
             } else {
                 Text("\(Text(Format.dollars(abs(free))).font(.system(size: 34, design: .serif))) \(Text(free > 0 ? (month.mode == .past ? "left over" : "not planned yet") : "over your income").font(.system(size: 20, design: .serif)))")
@@ -1094,7 +1094,7 @@ private struct StartWithPay: View {
         VStack(spacing: 14) {
             IconBadge(symbol: "banknote.fill", tint: Theme.brand, size: 52)
             Text("Start with your income")
-                .font(.system(size: 32, weight: .bold, design: .serif))
+                .scaledFont(32, weight: .bold, design: .serif)
                 .foregroundStyle(Theme.display)
             Text("Budget works from what comes in: add your paycheck and every dollar gets a job.")
                 .font(.subheadline)
@@ -1346,7 +1346,7 @@ private struct DrillStage: View {
                 .tracking(1.6)
                 .foregroundStyle(.secondary)
             Text(Format.dollars(now ? still : section.cents))
-                .font(.system(size: 48, weight: .bold, design: .serif))
+                .scaledFont(48, weight: .bold, design: .serif)
                 .monospacedDigit()
                 .foregroundStyle(Theme.display)
                 .contentTransition(.numericText())

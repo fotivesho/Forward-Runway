@@ -123,7 +123,7 @@ struct WhatIfView: View {
             Button { adding = true } label: {
                 HStack(spacing: 12) {
                     Image(systemName: "plus")
-                        .font(.system(size: 16, weight: .bold))
+                        .scaledFont(16, weight: .bold)
                         .foregroundStyle(Theme.brand)
                         .frame(width: 34, height: 34)
                         .background(Theme.brand.opacity(0.15), in: .rect(cornerRadius: 11, style: .continuous))
@@ -460,7 +460,7 @@ private struct AddChangeSheet: View {
         return Button { withAnimation(.snappy) { kind = k } } label: {
             VStack(spacing: 6) {
                 Image(systemName: k.symbol)
-                    .font(.system(size: 18, weight: .semibold))
+                    .scaledFont(18, weight: .semibold)
                     .foregroundStyle(on ? Theme.onBrand : Theme.brand)
                 Text(k.label)
                     .font(.caption2.weight(.semibold))

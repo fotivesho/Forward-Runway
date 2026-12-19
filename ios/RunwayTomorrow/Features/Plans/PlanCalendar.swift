@@ -501,7 +501,7 @@ struct SomedayCard: View {
                 Button { adding = true } label: {
                     HStack(spacing: 12) {
                         Image(systemName: "plus")
-                            .font(.system(size: 16, weight: .bold))
+                            .scaledFont(16, weight: .bold)
                             .foregroundStyle(Theme.brand)
                             .frame(width: 38, height: 38)
                             .background(Theme.brand.opacity(0.15), in: .rect(cornerRadius: 12, style: .continuous))
@@ -572,7 +572,7 @@ struct SomedaySheet: View {
                     .foregroundStyle(fits == nil ? AnyShapeStyle(.secondary) : AnyShapeStyle(Theme.brand))
             }
             Text(Format.dollars(item.cents))
-                .font(.system(size: 48, weight: .bold, design: .serif))
+                .scaledFont(48, weight: .bold, design: .serif)
                 .monospacedDigit()
                 .foregroundStyle(Theme.display)
             if fits == nil {

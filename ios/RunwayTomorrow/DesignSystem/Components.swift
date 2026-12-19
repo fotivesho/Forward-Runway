@@ -117,10 +117,10 @@ struct AmountField: View {
                 .foregroundStyle(.secondary)
             HStack(alignment: .firstTextBaseline, spacing: 2) {
                 Text("$")
-                    .font(.system(size: 34, weight: .semibold, design: .serif))
+                    .scaledFont(34, weight: .semibold, design: .serif)
                     .foregroundStyle(.secondary)
                 TextField("0", text: $text)
-                    .font(.system(size: 56, weight: .bold, design: .serif))
+                    .scaledFont(56, weight: .bold, design: .serif)
                     .monospacedDigit()
                     .foregroundStyle(tint)
                     .keyboardType(.decimalPad)
