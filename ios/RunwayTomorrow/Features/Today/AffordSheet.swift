@@ -260,16 +260,10 @@ struct AffordSheet: View {
 struct VerdictHero: View {
     let check: AffordCheck
     let title: String
+    var reservedCents: Cents = 0
 
     /// One of the app's few answers, the same words as the website: Fits, Planned, With a change, Not yet.
-    static func word(_ c: AffordCheck) -> String {
-        switch c.verdict {
-        case .yes: c.headline == "Yes, it's already planned." ? "Planned" : "Fits"
-        // Dipping into savings is a different kind of yes than a small trim (as on the website).
-        case .yesWithPlan: c.action.kind == .move ? "With savings" : "With a change"
-        case .notYet: "Not yet"
-        }
-    }
+    static func word(_ c: AffordCheck) -> String { AffordText.word(c) }
 
     static func style(_ verdict: AffordVerdict?) -> (symbol: String, tint: Color) {
         switch verdict {
@@ -301,15 +295,11 @@ struct VerdictHero: View {
                     }
                 }
             }
-            VStack(alignment: .leading, spacing: 4) {
-                Text(check.action.title)
-                    .font(.headline)
-                    .foregroundStyle(Theme.display)
-                Text(check.action.detail)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
+            // The website's sentence, word for word, in whole dollars (AffordText).
+            Text(AffordText.explain(check, reservedCents: reservedCents).why)
+                .font(.subheadline)
+                .foregroundStyle(Theme.display)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)

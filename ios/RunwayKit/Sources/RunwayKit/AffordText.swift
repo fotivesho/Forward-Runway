@@ -1,0 +1,129 @@
+import Foundation
+
+/// "Can I afford it?" in plain words, the same sentences as the website (src/lib/view/afford-text.ts),
+/// with whole-dollar numbers.
+public enum AffordText {
+    /// Estimates read better in whole dollars: "$1,234", "−$12".
+    public static func dollars(_ c: Cents) -> String {
+        let r = ForecastEngine.jsRound(Double(c) / 100)
+        return (c < 0 ? "\u{2212}$" : "$") + Money.grouped(UInt(abs(r)))
+    }
+
+    /// "Nov 25–28" within a month, "Nov 29–Dec 12" across months.
+    public static func span(_ a: Day, _ b: Day) -> String {
+        if a == b { return a.short }
+        if a.year == b.year && a.month == b.month { return "\(a.short)–\(b.dayOfMonth)" }
+        return "\(a.short)–\(b.short)"
+    }
+
+    /// One answer word: Fits, Planned, With savings, With a change, Not yet.
+    public static func word(_ c: AffordCheck) -> String {
+        switch c.verdict {
+        case .yes: c.headline == "Yes, it's already planned." ? "Planned" : "Fits"
+        case .yesWithPlan: c.action.kind == .move ? "With savings" : "With a change"
+        case .notYet: "Not yet"
+        }
+    }
+
+    /// "$81.40" → "$81".
+    static func wholeText(_ x: String) -> String {
+        let n = Double(x.replacingOccurrences(of: "$", with: "").replacingOccurrences(of: ",", with: "")) ?? 0
+        return "$" + Money.grouped(UInt(abs(ForecastEngine.jsRound(n))))
+    }
+
+    static func groups(_ pattern: String, _ s: String) -> [String]? {
+        guard let re = try? NSRegularExpression(pattern: pattern),
+              let m = re.firstMatch(in: s, range: NSRange(s.startIndex..., in: s)) else { return nil }
+        return (0..<m.numberOfRanges).map { i in
+            Range(m.range(at: i), in: s).map { String(s[$0]) } ?? ""
+        }
+    }
+
+    /// The change it takes, as one short sentence from the main option.
+    public static func doableTitle(_ a: AffordAction) -> String {
+        let amt = groups(#"\$[\d,]+(?:\.\d\d)?"#, a.title)?.first
+        switch a.kind {
+        case .move:
+            return amt.map { "Needs \(wholeText($0)) from savings." } ?? "Needs money from savings."
+        case .skipPlan:
+            return "Needs you to skip another plan."
+        case .lean:
+            if let m = groups(#"^Spend nothing extra until ([^.]+)\. After that, keep everyday spending to about (\$[\d,.]+) a day until ([^.]+)\."#, a.detail) {
+                return "Fits if you spend nothing extra until \(m[1]), then about \(wholeText(m[2])) a day until \(m[3])."
+            }
+            if let m = groups(#"^Run lean until (.*)$"#, a.title) { return "Needs smaller daily limits until \(m[1])." }
+            return a.title
+        case .wait:
+            return "Needs you to wait a little."
+        case .cheaper:
+            return amt.map { "Fits at \(wholeText($0))." } ?? "Fits for less."
+        default:
+            return "Needs a change."
+        }
+    }
+
+    public struct Said: Codable, Sendable, Hashable {
+        public var title: String
+        public var why: String
+    }
+
+    /// The answer in plain words: a short headline and one sentence of why, with the real numbers.
+    public static func explain(_ check: AffordCheck, reservedCents: Cents = 0, fixLabel: String? = nil) -> Said {
+        let r = check.room
+        let period = span(r.start, r.end)
+        let floor = check.floorCents
+        let lows = check.lowestUsual ?? check.lowest
+        let after = lows.after.cents
+        let afterDate = lows.after.date
+        let already = lows.before.cents < floor
+        // Under your minimum because of this plan, not because money was already short.
+        let below = after < floor && !already
+        let card = check.cash.beyondHorizon ? nil : check.card
+        let first = { (name: String) in name.split(separator: " ", omittingEmptySubsequences: false).first.map(String.init) ?? name }
+
+        if check.verdict == .yes {
+            if reservedCents > 0 && check.headline == "Yes, it's already planned." {
+                return Said(title: "Planned", why: "\(dollars(reservedCents)) already set aside for this.")
+            }
+            // It fits your limits, but at your usual pace the balance dips under your minimum.
+            if after < floor {
+                var c = check
+                c.lowestUsual = nil
+                c.lowest.after.cents = max(floor, check.lowest.after.cents)
+                let w = explain(c, reservedCents: reservedCents)
+                return Said(title: "Fits", why: "If you keep to your daily limits. \(w.why)")
+            }
+            if let card {
+                return Said(title: "Fits", why: "\(first(card.name)) bill \(card.due.short) becomes \(dollars(card.withCents)), payable in full.")
+            }
+            if r.borrowed > 0 {
+                return Said(title: "Fits", why: "Just: uses \(dollars(r.borrowed)) of next pay period's money.")
+            }
+            return Said(title: "Fits", why: "Your spare cash for \(period) goes from \(dollars(r.before)) to \(dollars(r.after)).")
+        }
+        let dip = "your balance would dip to \(dollars(after)) on \(afterDate.short), under your \(dollars(floor)) minimum."
+        let gap: String
+        if below {
+            gap = "Without a change, \(dip)"
+        } else if let card {
+            gap = "\(first(card.name)) bill would be \(dollars(card.withCents - card.capCents)) more than you can pay."
+        } else {
+            let up = Cents((Double(r.shortfall) / 100).rounded(.up)) * 100
+            gap = "That's \(dollars(up)) more than your spare cash for \(period) (\(dollars(r.before)))."
+        }
+        // Both reasons when both apply, so a savings amount bigger than the dip still adds up.
+        let without = check.action.kind == .move ? "If you don't move savings," : "Without the change,"
+        let both: String
+        if below && r.shortfall > 0 && card == nil {
+            both = "It's more than your spare cash for \(period) (\(dollars(r.before)))\(check.verdict == .yesWithPlan ? ". \(without)" : ", and") \(dip)"
+        } else if below && check.verdict == .yesWithPlan {
+            both = "\(without) \(dip)"
+        } else {
+            both = gap
+        }
+        if check.verdict == .yesWithPlan {
+            return Said(title: word(check), why: "\(fixLabel.map { "\($0)." } ?? doableTitle(check.action)) \(both)")
+        }
+        return Said(title: "Not yet", why: "\(both) Savings can't cover it yet.")
+    }
+}

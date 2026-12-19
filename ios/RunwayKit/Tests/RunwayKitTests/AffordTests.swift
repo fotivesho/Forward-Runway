@@ -17,6 +17,7 @@ struct AffordTests {
             let request: AffordRequest
             let expected: AffordCheck
             let previews: [AffordCheck?]
+            let said: AffordText.Said
         }
         struct Room: Decodable {
             let name: String
@@ -44,6 +45,7 @@ struct AffordTests {
             #expect(check == c.expected, "\(c.name)")
             let previews = ([check.action] + check.alternatives).map { Afford.preview(ctx, c.request, option: $0) }
             #expect(previews == c.previews, "\(c.name) previews")
+            #expect(AffordText.explain(check, reservedCents: c.request.reservedCents ?? 0) == c.said, "\(c.name) said")
         }
     }
 

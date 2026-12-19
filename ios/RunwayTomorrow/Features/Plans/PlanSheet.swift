@@ -111,7 +111,7 @@ private struct PlanDetail: View {
                     }
                     if let check, !decided {
                         if view.checkCredit != nil { payWith }
-                        VerdictHero(check: check, title: "")
+                        VerdictHero(check: check, title: "", reservedCents: request.reservedCents ?? 0)
                         MoneyCard(check: check, today: today, purchaseDay: event.date)
                         OptionsList(check: check, picked: picked, preview: preview) { pick($0) }
                         if let picked, picked.kind != .holdOff {

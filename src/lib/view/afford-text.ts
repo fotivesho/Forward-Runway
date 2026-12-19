@@ -1,0 +1,83 @@
+import { formatShort, type ISODate } from "@/lib/dates";
+import type { AffordCheck } from "@/lib/engine";
+import { verdictWord } from "@/lib/engine/afford";
+
+/**
+ * "Can I afford it?" in plain words, shared by the website and the app (AffordText.swift), so both
+ * say the same thing with the same whole-dollar numbers.
+ */
+
+/** Estimates read better in whole dollars. */
+export const dollars = (c: number) => (c < 0 ? "−$" : "$") + Math.abs(Math.round(c / 100)).toLocaleString("en-US");
+/** "Nov 25–28" within a month, "Nov 29–Dec 12" across months. */
+export const span = (a: ISODate, b: ISODate) =>
+  a === b ? formatShort(a) : a.slice(0, 7) === b.slice(0, 7) ? `${formatShort(a)}–${Number(b.slice(8))}` : `${formatShort(a)}–${formatShort(b)}`;
+
+/** "$81.40" → "$81". */
+const wholeText = (x: string) => "$" + Math.round(Number(x.replace(/[$,]/g, ""))).toLocaleString("en-US");
+
+/** The change it takes, as one short sentence from the main option. */
+export function doableTitle(a: AffordCheck["action"]): string {
+  const amt = a.title.match(/\$[\d,]+(?:\.\d\d)?/)?.[0];
+  switch (a.kind) {
+    case "move":
+      return amt ? `Needs ${wholeText(amt)} from savings.` : "Needs money from savings.";
+    case "skip_plan":
+      return "Needs you to skip another plan.";
+    case "lean": {
+      // Name the real trim: nothing extra until payday, then a smaller daily amount until the date.
+      const m = a.detail.match(/^Spend nothing extra until ([^.]+)\. After that, keep everyday spending to about (\$[\d,.]+) a day until ([^.]+)\./);
+      return m ? `Fits if you spend nothing extra until ${m[1]}, then about ${wholeText(m[2]!)} a day until ${m[3]}.` : a.title.replace(/^Run lean until (.*)$/, "Needs smaller daily limits until $1.");
+    }
+    case "wait":
+      return "Needs you to wait a little.";
+    case "cheaper":
+      return amt ? `Fits at ${wholeText(amt)}.` : "Fits for less.";
+    default:
+      return "Needs a change.";
+  }
+}
+
+/** The answer in plain words: a short headline and one sentence of why, with the real numbers. */
+export function explain(check: AffordCheck, reservedCents = 0, fixLabel?: string): { title: string; why: string } {
+  const r = check.room;
+  const period = span(r.start, r.end);
+  const floor = check.floorCents;
+  const after = (check.lowestUsual ?? check.lowest).after.cents;
+  const afterDate = (check.lowestUsual ?? check.lowest).after.date;
+  const already = (check.lowestUsual ?? check.lowest).before.cents < floor;
+  // Under your minimum because of this plan, not because money was already short.
+  const below = after < floor && !already;
+  const card = check.card && !check.cash.beyondHorizon ? check.card : null;
+
+  if (check.verdict === "yes") {
+    if (reservedCents > 0 && check.headline === "Yes, it's already planned.") {
+      return { title: "Planned", why: `${dollars(reservedCents)} already set aside for this.` };
+    }
+    // It fits your limits, but at your usual pace the balance dips under your minimum: say so in the title.
+    if (after < floor) {
+      const w = explain({ ...check, lowestUsual: undefined, lowest: { ...check.lowest, after: { ...check.lowest.after, cents: Math.max(floor, check.lowest.after.cents) } } }, reservedCents);
+      return { title: "Fits", why: `If you keep to your daily limits. ${w.why}` };
+    }
+    if (card) {
+      return { title: "Fits", why: `${card.name.split(" ")[0]} bill ${formatShort(card.due)} becomes ${dollars(card.withCents)}, payable in full.` };
+    }
+    if (r.borrowed > 0) {
+      return { title: "Fits", why: `Just: uses ${dollars(r.borrowed)} of next pay period's money.` };
+    }
+    return { title: "Fits", why: `Your spare cash for ${period} goes from ${dollars(r.before)} to ${dollars(r.after)}.` };
+  }
+  const dip = `your balance would dip to ${dollars(after)} on ${formatShort(afterDate)}, under your ${dollars(floor)} minimum.`;
+  const gap = below
+    ? `Without a change, ${dip}`
+    : card
+      ? `${card.name.split(" ")[0]} bill would be ${dollars(card.withCents - card.capCents)} more than you can pay.`
+      : `That's ${dollars(Math.ceil(r.shortfall / 100) * 100)} more than your spare cash for ${period} (${dollars(r.before)}).`;
+  // Both reasons when both apply, so a savings amount bigger than the dip still adds up.
+  const without = check.action.kind === "move" ? "If you don't move savings," : "Without the change,";
+  const both = below && r.shortfall > 0 && !card
+    ? `It's more than your spare cash for ${period} (${dollars(r.before)})${check.verdict === "yes_with_plan" ? `. ${without}` : ", and"} ${dip}`
+    : below && check.verdict === "yes_with_plan" ? `${without} ${dip}` : gap;
+  if (check.verdict === "yes_with_plan") return { title: verdictWord(check), why: `${fixLabel ? `${fixLabel}.` : doableTitle(check.action)} ${both}` };
+  return { title: "Not yet", why: `${both} Savings can't cover it yet.` };
+}
