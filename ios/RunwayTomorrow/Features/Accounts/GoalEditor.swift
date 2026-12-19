@@ -78,10 +78,11 @@ struct GoalEditor: View {
                         Text("On track for \(Format.shortDate(by)) at your current pace.")
                     } else {
                         Text((line.reach.map { "At your current pace you'll be \(Format.dollars(goal.targetCents - Cents($0.rounded()))) short by \(Format.shortDate(by)). " } ?? "")
-                             + "Save about \(Format.dollars(need)) a month to make it" + (atLabel.map { ", or keep your pace and aim for \($0)." } ?? "."))
+                             + "Save about \(Format.dollars(need)) a month to make it" + ((kind == .wedding ? nil : atLabel).map { ", or keep your pace and aim for \($0)." } ?? "."))
                     }
                     // One tap to act on it (as on the website): move the date to when today's pace gets there, then Save.
-                    if let at, let atLabel, line.reach.map({ Cents($0.rounded()) < goal.targetCents }) ?? false {
+                    // A wedding's date is fixed: no moving it.
+                    if kind != .wedding, let at, let atLabel, line.reach.map({ Cents($0.rounded()) < goal.targetCents }) ?? false {
                         Button("Move the date to \(atLabel)", systemImage: "calendar") {
                             withAnimation(.smooth) { hasDate = true; date = at.date() }
                         }
