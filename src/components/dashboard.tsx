@@ -10,6 +10,7 @@ import { addFoundRepeats, checkPlan, coverShortfall, logLimit, unmatchPlan } fro
 import { Modal } from "./modal";
 import { NoticedLine } from "./noticed-view";
 import { StaleBanks, UpdatedAgo } from "./freshness";
+import { LowMovedLine } from "./low-moved";
 import { MorningPrompt } from "./morning-toggle";
 import { noticed } from "@/lib/view/noticed";
 import { shortfallWays } from "@/lib/view/shortfall";
@@ -161,6 +162,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
                 <p className="text-[15px] leading-snug text-ink">{note}</p>
               </div>
             )}
+            <LowMovedLine snapshot={snapshot} today={today} demo={demo} />
             <UpdatedAgo snapshot={snapshot} className="mt-2" />
             <div className="mt-5 flex flex-wrap items-center gap-2">
               <AffordSheet snapshot={snapshot} today={today} m={m} base={base} />

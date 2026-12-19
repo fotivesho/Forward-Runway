@@ -31,7 +31,7 @@ import { allocate, formatCents, friendlyRoundDown, friendlyRoundUp } from "../mo
 import { demoSnapshot } from "../data/demo";
 import { toEngineInput, type Snapshot } from "../data/snapshot";
 import { predict, spendModel } from "../view/patterns";
-import { lowWhy, realLine } from "../view/real-line";
+import { lowMoved, lowWhy, realLine, type LowSeen } from "../view/real-line";
 import { budgetMonth, type BudgetMonth } from "../view/budget-month";
 import { paceLimit, spendToday } from "../view/spend-today";
 import { categoryHistory } from "../view/category-history";
@@ -1393,6 +1393,29 @@ describe("iOS golden fixtures", () => {
         const f = buildForecast(input, 90);
         const line = realLine(input as unknown as Snapshot, input.today, f, input);
         return { name, input, model, windows, line: { horizon: 90, real: line.real, everyday: line.everyday, low: line.low, hasModel: line.hasModel, why: lowWhy(input, f, line.byDay, line.low.date) } };
+      }),
+    );
+    // What moved the lowest point since the day before: consecutive demo days, plus a big swing.
+    const seen = (input: EngineInput, day = input.today): LowSeen & { input: EngineInput } => {
+      const f = buildForecast(input, 90);
+      const line = realLine(input as unknown as Snapshot, input.today, f, input);
+      return { day, date: line.low.date, rows: lowWhy(input, f, line.byDay, line.low.date), input };
+    };
+    const at = (x: { input: EngineInput }, date: string) => {
+      const f = buildForecast(x.input, 90);
+      return lowWhy(x.input, f, realLine(x.input as unknown as Snapshot, x.input.today, f, x.input).byDay, date);
+    };
+    const pairs = [
+      ...[["2026-12-18", "2026-12-19"], ["2026-12-22", "2026-12-23"], ["2027-02-26", "2027-02-27"], ["2026-12-03", "2026-12-10"]].map(([a, b]) => ({ name: `demo ${a} → ${b}`, prev: seen(demoInput(a!)), now: seen(demoInput(b!)) })),
+      { name: "short swing", prev: seen(demoInput("2026-12-03")), now: seen(shortInput(), "2026-12-04") },
+      { name: "same day", prev: seen(demoInput("2026-12-19")), now: seen(demoInput("2026-12-19")) },
+    ];
+    sync(
+      "low-moved.json",
+      pairs.map(({ name, prev: { input: _a, ...prev }, now: n }) => {
+        const nowAtPrev = at(n, prev.date);
+        const { input: _b, ...now } = n;
+        return { name, prev, now, nowAtPrev, moved: lowMoved(prev, now, nowAtPrev) };
       }),
     );
   });

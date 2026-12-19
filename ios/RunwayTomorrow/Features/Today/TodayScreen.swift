@@ -47,6 +47,9 @@ struct TodayScreen: View {
         var id: String { date.iso }
     }
     @State private var showLimitInfo = false
+    /// What moved your lowest point since the last visit (real-line.ts lowMoved), and the last look it compares with.
+    @State private var lowMove: LowMove?
+    @AppStorage("rt.lowSeen") private var lowSeenData = Data()
     @State private var showingAfford = false
     /// Everything noticed (up to eight, as the website's Trends); Today leads with the first few.
     @State private var noticed: [Noticed] = []
@@ -247,6 +250,29 @@ struct TodayScreen: View {
             guards = cards
         }
         if let plan { logToday(plan) }
+        await updateLowMove(input)
+    }
+
+    /// The lowest day and its breakdown are kept once a day, so the next visit can say what moved, as on the website.
+    private struct LowStore: Codable { var h: Int; var prev: LowSeen?; var last: LowSeen? }
+
+    private func updateLowMove(_ input: EngineInput) async {
+        let horizon = input.settings.defaultHorizonDays
+        var store = (try? JSONDecoder().decode(LowStore.self, from: lowSeenData)).flatMap { $0.h == horizon ? $0 : nil } ?? LowStore(h: horizon)
+        if let last = store.last, last.day < input.today { store.prev = last }
+        let prev = store.prev
+        let (seen, move): (LowSeen, LowMove?) = await Task.detached(priority: .utility) {
+            let f = ForecastEngine.build(input, horizonDays: horizon)
+            let line = RealLine.compute(input, f)
+            let seen = LowSeen(day: input.today, date: line.low.date, rows: LowWhy.rows(input, f, byDay: line.byDay, lowDate: line.low.date))
+            guard let prev, prev.day < seen.day, prev.date >= seen.day else { return (seen, nil) }
+            let atPrev = prev.date == seen.date ? nil : LowWhy.rows(input, f, byDay: line.byDay, lowDate: prev.date)
+            return (seen, LowWhy.moved(prev, seen, nowAtPrev: atPrev))
+        }.value
+        if Task.isCancelled { return }
+        store.last = seen
+        if let data = try? JSONEncoder().encode(store) { lowSeenData = data }
+        withAnimation(.smooth) { lowMove = move }
     }
 
     /// Writes down this morning's limit once a day, so tomorrow can tell whether you stayed under (as the website does).
@@ -309,6 +335,14 @@ struct TodayScreen: View {
                 .padding(12)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(HeroInk.mint.opacity(0.1), in: .rect(cornerRadius: 16, style: .continuous))
+            }
+            if let m = lowMove {
+                Label {
+                    Text(m.text).foregroundStyle(HeroInk.cream).fixedSize(horizontal: false, vertical: true)
+                } icon: {
+                    Image(systemName: m.cents > 0 ? "arrow.up.right" : "arrow.down.right").foregroundStyle(m.cents > 0 ? HeroInk.mint : HeroInk.over)
+                }
+                .font(.footnote)
             }
             if let note = smart?.today {
                 Divider().overlay(HeroInk.line).padding(.vertical, 4)

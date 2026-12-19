@@ -3,7 +3,7 @@
  * usually do, taken out of cash when it actually leaves (debit the same day, card purchases when their
  * statement is paid). The line Plan draws, and its lowest point.
  */
-import type { ISODate } from "../dates";
+import { diffDays, formatShort, type ISODate } from "../dates";
 import type { Cents } from "../money";
 import { everydayCash, type EngineInput, type Forecast } from "../engine";
 import { toEngineInput, type Snapshot } from "../data/snapshot";
@@ -75,4 +75,57 @@ export function lowWhy(input: EngineInput, f: Forecast, byDay: Record<ISODate, C
   const known = rows.reduce((t, r) => t + r.cents, 0);
   rows.push({ key: "everyday", label: "Usual everyday spending", cents: whole(low) - known });
   return rows.filter((r) => r.key === "start" || r.cents !== 0);
+}
+
+/** A lowest day and its breakdown, as seen on one day (kept so the next visit can say what moved). */
+export interface LowSeen {
+  /** The day it was seen. */
+  day: ISODate;
+  date: ISODate;
+  rows: LowWhyRow[];
+}
+
+const MOVED_LABEL: Record<string, string> = {
+  pay: "paychecks",
+  bills: "bills",
+  cards: "card bills",
+  savings: "savings",
+  other: "other money",
+  plans: "plans",
+  spending: "your spending",
+};
+
+const usd = (c: number) => "$" + Math.abs(Math.round(c / 100)).toLocaleString("en-US");
+
+/**
+ * What moved your lowest point since you last looked: how much, and the two biggest reasons, from the two
+ * breakdowns. Today's cash and usual spending move together every day you spend, so they count as one
+ * ("your spending": what you spent compared with usual). When the lowest day itself moved, the reasons
+ * come from today's breakdown up to the old day (`nowAtPrev`), so like is compared with like.
+ * Null when it moved less than $10.
+ */
+export function lowMoved(prev: LowSeen, now: LowSeen, nowAtPrev?: LowWhyRow[]): { cents: Cents; text: string } | null {
+  const sum = (rows: LowWhyRow[]) => rows.reduce((t, r) => t + r.cents, 0);
+  const diff = sum(now.rows) - sum(prev.rows);
+  if (Math.abs(diff) < 1_000 || prev.day >= now.day) return null;
+  const group = (rows: LowWhyRow[]) => {
+    const m = new Map<string, number>();
+    for (const r of rows) {
+      const k = r.key === "start" || r.key === "everyday" ? "spending" : r.key;
+      m.set(k, (m.get(k) ?? 0) + r.cents);
+    }
+    return m;
+  };
+  const a = group(prev.rows);
+  const b = group(prev.date === now.date ? now.rows : (nowAtPrev ?? now.rows));
+  const keys = [...new Set([...a.keys(), ...b.keys()])].sort();
+  const parts = keys
+    .map((k) => ({ k, d: (b.get(k) ?? 0) - (a.get(k) ?? 0) }))
+    .filter((x) => Math.abs(x.d) >= 500 && Math.sign(x.d) === Math.sign(diff))
+    .sort((x, y) => Math.abs(y.d) - Math.abs(x.d) || (x.k < y.k ? -1 : 1))
+    .slice(0, 2)
+    .map((x) => `${MOVED_LABEL[x.k] ?? x.k} ${x.d > 0 ? "+" : "−"}${usd(x.d)}`);
+  const when = prev.date === now.date ? "" : ` (now ${formatShort(now.date)})`;
+  const since = diffDays(prev.day, now.day) === 1 ? "yesterday" : "your last visit";
+  return { cents: diff, text: `Your lowest point is ${usd(diff)} ${diff > 0 ? "higher" : "lower"} than ${since}${when}${parts.length ? `: ${parts.join(", ")}` : ""}.` };
 }

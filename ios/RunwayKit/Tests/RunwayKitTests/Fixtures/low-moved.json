@@ -1,0 +1,433 @@
+[
+ {
+  "name": "demo 2026-12-18 → 2026-12-19",
+  "prev": {
+   "day": "2026-12-18",
+   "date": "2026-12-21",
+   "rows": [
+    {
+     "key": "start",
+     "label": "In checking today",
+     "cents": 284000
+    },
+    {
+     "key": "bills",
+     "label": "Bills and subscriptions",
+     "cents": -14000
+    },
+    {
+     "key": "other",
+     "label": "Other money in and out",
+     "cents": -1200
+    },
+    {
+     "key": "everyday",
+     "label": "Usual everyday spending",
+     "cents": -5100
+    }
+   ]
+  },
+  "now": {
+   "day": "2026-12-19",
+   "date": "2026-12-22",
+   "rows": [
+    {
+     "key": "start",
+     "label": "In checking today",
+     "cents": 284000
+    },
+    {
+     "key": "other",
+     "label": "Other money in and out",
+     "cents": -1200
+    },
+    {
+     "key": "everyday",
+     "label": "Usual everyday spending",
+     "cents": -5000
+    }
+   ]
+  },
+  "nowAtPrev": [
+   {
+    "key": "start",
+    "label": "In checking today",
+    "cents": 284000
+   },
+   {
+    "key": "other",
+    "label": "Other money in and out",
+    "cents": -1200
+   },
+   {
+    "key": "everyday",
+    "label": "Usual everyday spending",
+    "cents": -4100
+   }
+  ],
+  "moved": {
+   "cents": 14100,
+   "text": "Your lowest point is $141 higher than yesterday (now Dec 22): bills +$140, your spending +$10."
+  }
+ },
+ {
+  "name": "demo 2026-12-22 → 2026-12-23",
+  "prev": {
+   "day": "2026-12-22",
+   "date": "2026-12-25",
+   "rows": [
+    {
+     "key": "start",
+     "label": "In checking today",
+     "cents": 284000
+    },
+    {
+     "key": "other",
+     "label": "Other money in and out",
+     "cents": -1200
+    },
+    {
+     "key": "everyday",
+     "label": "Usual everyday spending",
+     "cents": -4400
+    }
+   ]
+  },
+  "now": {
+   "day": "2026-12-23",
+   "date": "2026-12-26",
+   "rows": [
+    {
+     "key": "start",
+     "label": "In checking today",
+     "cents": 284000
+    },
+    {
+     "key": "other",
+     "label": "Other money in and out",
+     "cents": -1200
+    },
+    {
+     "key": "everyday",
+     "label": "Usual everyday spending",
+     "cents": -5100
+    }
+   ]
+  },
+  "nowAtPrev": [
+   {
+    "key": "start",
+    "label": "In checking today",
+    "cents": 284000
+   },
+   {
+    "key": "other",
+    "label": "Other money in and out",
+    "cents": -1200
+   },
+   {
+    "key": "everyday",
+    "label": "Usual everyday spending",
+    "cents": -3500
+   }
+  ],
+  "moved": null
+ },
+ {
+  "name": "demo 2027-02-26 → 2027-02-27",
+  "prev": {
+   "day": "2027-02-26",
+   "date": "2027-03-01",
+   "rows": [
+    {
+     "key": "start",
+     "label": "In checking today",
+     "cents": 284000
+    },
+    {
+     "key": "bills",
+     "label": "Bills and subscriptions",
+     "cents": -165000
+    },
+    {
+     "key": "savings",
+     "label": "To savings",
+     "cents": -30000
+    },
+    {
+     "key": "other",
+     "label": "Other money in and out",
+     "cents": -1200
+    },
+    {
+     "key": "everyday",
+     "label": "Usual everyday spending",
+     "cents": -5100
+    }
+   ]
+  },
+  "now": {
+   "day": "2027-02-27",
+   "date": "2027-03-02",
+   "rows": [
+    {
+     "key": "start",
+     "label": "In checking today",
+     "cents": 284000
+    },
+    {
+     "key": "bills",
+     "label": "Bills and subscriptions",
+     "cents": -165000
+    },
+    {
+     "key": "savings",
+     "label": "To savings",
+     "cents": -30000
+    },
+    {
+     "key": "other",
+     "label": "Other money in and out",
+     "cents": -1200
+    },
+    {
+     "key": "everyday",
+     "label": "Usual everyday spending",
+     "cents": -5000
+    }
+   ]
+  },
+  "nowAtPrev": [
+   {
+    "key": "start",
+    "label": "In checking today",
+    "cents": 284000
+   },
+   {
+    "key": "bills",
+    "label": "Bills and subscriptions",
+    "cents": -165000
+   },
+   {
+    "key": "savings",
+    "label": "To savings",
+    "cents": -30000
+   },
+   {
+    "key": "other",
+    "label": "Other money in and out",
+    "cents": -1200
+   },
+   {
+    "key": "everyday",
+    "label": "Usual everyday spending",
+    "cents": -4100
+   }
+  ],
+  "moved": null
+ },
+ {
+  "name": "demo 2026-12-03 → 2026-12-10",
+  "prev": {
+   "day": "2026-12-03",
+   "date": "2026-12-06",
+   "rows": [
+    {
+     "key": "start",
+     "label": "In checking today",
+     "cents": 284000
+    },
+    {
+     "key": "other",
+     "label": "Other money in and out",
+     "cents": -1200
+    },
+    {
+     "key": "everyday",
+     "label": "Usual everyday spending",
+     "cents": -5100
+    }
+   ]
+  },
+  "now": {
+   "day": "2026-12-10",
+   "date": "2026-12-13",
+   "rows": [
+    {
+     "key": "start",
+     "label": "In checking today",
+     "cents": 284000
+    },
+    {
+     "key": "bills",
+     "label": "Bills and subscriptions",
+     "cents": -32000
+    },
+    {
+     "key": "other",
+     "label": "Other money in and out",
+     "cents": -1200
+    },
+    {
+     "key": "everyday",
+     "label": "Usual everyday spending",
+     "cents": -5100
+    }
+   ]
+  },
+  "nowAtPrev": [],
+  "moved": {
+   "cents": -32000,
+   "text": "Your lowest point is $320 lower than your last visit (now Dec 13): your spending −$2,789."
+  }
+ },
+ {
+  "name": "short swing",
+  "prev": {
+   "day": "2026-12-03",
+   "date": "2026-12-06",
+   "rows": [
+    {
+     "key": "start",
+     "label": "In checking today",
+     "cents": 284000
+    },
+    {
+     "key": "other",
+     "label": "Other money in and out",
+     "cents": -1200
+    },
+    {
+     "key": "everyday",
+     "label": "Usual everyday spending",
+     "cents": -5100
+    }
+   ]
+  },
+  "now": {
+   "day": "2026-12-04",
+   "date": "2026-12-20",
+   "rows": [
+    {
+     "key": "start",
+     "label": "In checking today",
+     "cents": 284000
+    },
+    {
+     "key": "pay",
+     "label": "Paychecks",
+     "cents": 250000
+    },
+    {
+     "key": "bills",
+     "label": "Bills and subscriptions",
+     "cents": -46000
+    },
+    {
+     "key": "cards",
+     "label": "Card bills",
+     "cents": -86000
+    },
+    {
+     "key": "savings",
+     "label": "To savings",
+     "cents": -30000
+    },
+    {
+     "key": "other",
+     "label": "Other money in and out",
+     "cents": -451200
+    },
+    {
+     "key": "everyday",
+     "label": "Usual everyday spending",
+     "cents": -22300
+    }
+   ]
+  },
+  "nowAtPrev": [
+   {
+    "key": "start",
+    "label": "In checking today",
+    "cents": 284000
+   },
+   {
+    "key": "other",
+    "label": "Other money in and out",
+    "cents": -1200
+   },
+   {
+    "key": "everyday",
+    "label": "Usual everyday spending",
+    "cents": -5100
+   }
+  ],
+  "moved": {
+   "cents": -379200,
+   "text": "Your lowest point is $3,792 lower than yesterday (now Dec 20)."
+  }
+ },
+ {
+  "name": "same day",
+  "prev": {
+   "day": "2026-12-19",
+   "date": "2026-12-22",
+   "rows": [
+    {
+     "key": "start",
+     "label": "In checking today",
+     "cents": 284000
+    },
+    {
+     "key": "other",
+     "label": "Other money in and out",
+     "cents": -1200
+    },
+    {
+     "key": "everyday",
+     "label": "Usual everyday spending",
+     "cents": -5000
+    }
+   ]
+  },
+  "now": {
+   "day": "2026-12-19",
+   "date": "2026-12-22",
+   "rows": [
+    {
+     "key": "start",
+     "label": "In checking today",
+     "cents": 284000
+    },
+    {
+     "key": "other",
+     "label": "Other money in and out",
+     "cents": -1200
+    },
+    {
+     "key": "everyday",
+     "label": "Usual everyday spending",
+     "cents": -5000
+    }
+   ]
+  },
+  "nowAtPrev": [
+   {
+    "key": "start",
+    "label": "In checking today",
+    "cents": 284000
+   },
+   {
+    "key": "other",
+    "label": "Other money in and out",
+    "cents": -1200
+   },
+   {
+    "key": "everyday",
+    "label": "Usual everyday spending",
+    "cents": -5000
+   }
+  ],
+  "moved": null
+ }
+]

@@ -295,3 +295,52 @@ public enum LowWhy {
         return rows.filter { $0.key == "start" || $0.cents != 0 }
     }
 }
+
+/// A lowest day and its breakdown, as seen on one day (real-line.ts LowSeen), kept so the next visit can say what moved.
+public struct LowSeen: Codable, Sendable, Hashable {
+    public var day: Day
+    public var date: Day
+    public var rows: [LowWhy.Row]
+    public init(day: Day, date: Day, rows: [LowWhy.Row]) { self.day = day; self.date = date; self.rows = rows }
+}
+
+public struct LowMove: Codable, Sendable, Hashable {
+    public var cents: Cents
+    public var text: String
+}
+
+extension LowWhy {
+    private static let movedLabel = ["pay": "paychecks", "bills": "bills", "cards": "card bills", "savings": "savings", "other": "other money", "plans": "plans", "spending": "your spending"]
+
+    /// real-line.ts lowMoved: how much your lowest point moved since you last looked, and the two biggest reasons.
+    /// Today's cash and usual spending count as one ("your spending"). When the lowest day moved, the reasons come
+    /// from today's breakdown up to the old day. Nil when it moved less than $10.
+    public static func moved(_ prev: LowSeen, _ now: LowSeen, nowAtPrev: [Row]? = nil) -> LowMove? {
+        let diff = now.rows.reduce(0) { $0 + $1.cents } - prev.rows.reduce(0) { $0 + $1.cents }
+        if abs(diff) < 1_000 || prev.day >= now.day { return nil }
+        func group(_ rows: [Row]) -> [String: Cents] {
+            var m: [String: Cents] = [:]
+            for r in rows { m[r.key == "start" || r.key == "everyday" ? "spending" : r.key, default: 0] += r.cents }
+            return m
+        }
+        let a = group(prev.rows)
+        let b = group(prev.date == now.date ? now.rows : (nowAtPrev ?? now.rows))
+        let keys = Set(a.keys).union(b.keys).sorted()
+        var moves: [(k: String, d: Cents)] = []
+        for k in keys {
+            let d: Cents = (b[k] ?? 0) - (a[k] ?? 0)
+            if abs(d) >= 500 && (d > 0) == (diff > 0) { moves.append((k, d)) }
+        }
+        moves.sort { x, y in abs(x.d) != abs(y.d) ? abs(x.d) > abs(y.d) : x.k < y.k }
+        var parts: [String] = []
+        for m in moves.prefix(2) {
+            let label = movedLabel[m.k] ?? m.k
+            parts.append(label + " " + (m.d > 0 ? "+" : "−") + AffordText.dollars(abs(m.d)))
+        }
+        let when = prev.date == now.date ? "" : " (now \(now.date.short))"
+        let since = prev.day.days(until: now.day) == 1 ? "yesterday" : "your last visit"
+        let tail = parts.isEmpty ? "" : ": " + parts.joined(separator: ", ")
+        let amount = AffordText.dollars(abs(diff))
+        return LowMove(cents: diff, text: "Your lowest point is \(amount) \(diff > 0 ? "higher" : "lower") than \(since)\(when)\(tail).")
+    }
+}
