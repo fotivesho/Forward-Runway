@@ -44,7 +44,7 @@ export function SettingsView({ snapshot, user, demo = false }: ViewProps) {
             {aiState(snapshot).on && <AiVoicePicker initial={aiVoicePref(snapshot)} />}
           </Card>
         )}
-        <Card title={<>Everyday purchases go on <Info label="Everyday purchases">Card purchases leave your cash on the statement&apos;s due date, not the day you buy. Debit purchases leave the same day. Auto reads it from your recent history. This changes when your forecast shows money leaving, not your daily limits.</Info></>}>
+        <Card title={<>Everyday purchases <Info label="Everyday purchases">Card purchases leave your cash on the statement&apos;s due date, not the day you buy. Debit purchases leave the same day. Auto reads it from your recent history. This changes when your forecast shows money leaving, not your daily limits.</Info></>}>
           {(() => {
             const input = toEngineInput(snapshot, new Date().toISOString().slice(0, 10));
             const split = everydayPaySplit({ ...input, everydayPay: "auto" });

@@ -227,7 +227,7 @@ export function HeroAfford({
                   />
                 )}
                 <Meter
-                  label="Lowest balance"
+                  label="Lowest in 90 days"
                   when={formatShort(low!.after.date)}
                   before={low!.before.cents}
                   after={low!.after.cents}

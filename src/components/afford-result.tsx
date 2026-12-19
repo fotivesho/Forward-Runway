@@ -395,7 +395,7 @@ export function PlanImpact({
           {check.cash.viaCard && !check.cash.beyondHorizon && <> On {check.cash.viaCard.split(" ")[0]}, cash leaves {formatShort(check.cash.date)}.</>}
           <span className="mt-2 block text-muted">
             <strong className="font-semibold">Spare cash</strong> is what&apos;s truly free this pay period: your paycheck minus bills, savings and other plans.
-            <span className="mt-1 block"><strong className="font-semibold">Lowest balance</strong> is the lowest your bank account will dip in the next 90 days with everything scheduled and your usual everyday spending: the same line Forecast draws.</span>
+            <span className="mt-1 block"><strong className="font-semibold">Lowest in 90 days</strong> is the lowest your bank account will dip in the next 90 days with everything scheduled and your usual everyday spending: the same line Forecast draws.</span>
             <span className="mt-1 block"><strong className="font-semibold">Minimum</strong> ({dollars(floor)}) is a safety amount you never want your account to drop below.</span>
           </span>
         </Info>

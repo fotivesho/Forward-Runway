@@ -22,7 +22,7 @@ export function CategoryManager({ categories, hidden }: { categories: Array<{ na
             <button type="button" onClick={() => setOpen(open === c.name ? null : c.name)} aria-expanded={open === c.name} className="flex w-full items-center gap-3 px-3 py-2 text-left text-sm">
               <Glyph name={c.name} size="xs" />
               <span className="min-w-0 flex-1 truncate text-ink">{c.name}</span>
-              <span className="text-xs text-faint">{c.count || ""}</span>
+              <span className="text-xs text-faint">{c.count ? `${c.count} ${c.count === 1 ? "purchase" : "purchases"}` : ""}</span>
               <span aria-hidden className={`text-faint transition ${open === c.name ? "rotate-90" : ""}`}>›</span>
             </button>
             {open === c.name && (

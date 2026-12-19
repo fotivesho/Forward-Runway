@@ -550,7 +550,7 @@ function ScenarioBuilder({ snapshot, input, today }: { snapshot: Snapshot; input
         <div className="mt-4 space-y-3" aria-live="polite">
           <dl className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-3">
             {[
-              ["Lowest cash (90 days)", cmp.base.lowest.cents, cmp.scenario.lowest.cents, cmp.lowestDeltaCents],
+              ["Lowest in 90 days", cmp.base.lowest.cents, cmp.scenario.lowest.cents, cmp.lowestDeltaCents],
               ["Cash in 90 days", cmp.base.endingCashCents, cmp.scenario.endingCashCents, cmp.endingDeltaCents],
               ["Daily allowance", cmp.baseDailyAllowanceCents, cmp.scenarioDailyAllowanceCents, cmp.dailyAllowanceDeltaCents],
             ].map(([l, b, s, d]) => (

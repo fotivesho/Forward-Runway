@@ -9,7 +9,7 @@ struct StatTiles: View {
         if let s = model.summary, let today = model.today {
             HStack(spacing: 10) {
                 tile(
-                    title: "Lowest",
+                    title: "Lowest in \(s.horizonDays) days",
                     value: Format.dollars(s.lowest.cents),
                     detail: Format.relative(s.lowest.date, from: today),
                     tint: s.lowest.cents < s.floorCents ? Theme.danger : nil

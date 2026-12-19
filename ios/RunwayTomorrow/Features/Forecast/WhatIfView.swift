@@ -151,7 +151,7 @@ struct WhatIfView: View {
         VStack(alignment: .leading, spacing: 12) {
             SectionTitle(text: "Next 90 days")
             HStack(spacing: 8) {
-                tile("Lowest cash", c.base.lowest.cents, c.scenario.lowest.cents, c.lowestDeltaCents)
+                tile("Lowest in 90 days", c.base.lowest.cents, c.scenario.lowest.cents, c.lowestDeltaCents)
                 tile("In 90 days", c.base.endingCashCents, c.scenario.endingCashCents, c.endingDeltaCents)
                 tile("Daily limit", c.baseDailyAllowanceCents, c.scenarioDailyAllowanceCents, c.dailyAllowanceDeltaCents)
             }
@@ -248,7 +248,7 @@ struct WhatIfView: View {
         .padding(14)
         .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Lowest cash with changes \(Format.dollars(c.scenario.lowest.cents)) on \(c.scenario.lowest.date.short)")
+        .accessibilityLabel("Lowest in 90 days with changes \(Format.dollars(c.scenario.lowest.cents)) on \(c.scenario.lowest.date.short)")
     }
 
     private func legend(_ color: Color, _ label: String, dashed: Bool = false) -> some View {

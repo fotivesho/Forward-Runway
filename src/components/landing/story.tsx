@@ -151,7 +151,7 @@ export function Story({ d }: { d: LandingData }) {
               <dd className="font-num text-lg text-ink"><span className="mr-1.5 text-sm text-faint line-through">{usd(d.scenario.room.before)}</span>{usd(d.scenario.room.after)}</dd>
             </div>
             <div className="flex items-baseline justify-between gap-3 py-3">
-              <dt className="text-sm text-muted">Lowest balance, {formatShort(d.scenario.lowest.date)}</dt>
+              <dt className="text-sm text-muted">Lowest in 90 days, {formatShort(d.scenario.lowest.date)}</dt>
               <dd className="font-num text-lg text-ink"><span className="mr-1.5 text-sm text-faint line-through">{usd(d.scenario.lowest.before)}</span>{usd(d.scenario.lowest.after)}</dd>
             </div>
           </dl>
