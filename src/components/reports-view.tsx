@@ -223,6 +223,8 @@ export function CategoryReport({ cat, data, items, by = "month", periodName = mo
   const hide = useHideAmounts();
   const [pick, setPick] = useState<string | null>(null);
   const [all, setAll] = useState(false);
+  // The newest month first; earlier ones wait behind a button so the sheet stays short.
+  const [earlier, setEarlier] = useState(false);
   const drillCtx = useTxnDrill();
   const [drill, setDrill] = useState<string | null>(null);
   const h = categoryHistory(data, cat, 1, by);
@@ -302,7 +304,7 @@ export function CategoryReport({ cat, data, items, by = "month", periodName = mo
           <p className="text-sm text-muted">Nothing here.</p>
         ) : (
           <div className="space-y-3">
-            {monthsIn(rows).map((key) => {
+            {monthsIn(rows).slice(0, earlier || picked ? undefined : 1).map((key) => {
               const these = rows.filter((i) => i.date.startsWith(key));
               const all = list.filter((i) => i.date.startsWith(key));
               return (
@@ -339,6 +341,11 @@ export function CategoryReport({ cat, data, items, by = "month", periodName = mo
                 </section>
               );
             })}
+            {!earlier && !picked && monthsIn(rows).length > 1 && (
+              <button type="button" onClick={() => setEarlier(true)} className="w-full rounded-full border border-line bg-surface-2/60 py-2.5 text-sm font-semibold text-ink">
+                Earlier months ({monthsIn(rows).length - 1})
+              </button>
+            )}
           </div>
         )}
       </div>
