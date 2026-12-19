@@ -87,10 +87,12 @@ struct BudgetView: View {
         }
         .sheet(isPresented: $addingPay) { RuleEditor(rule: nil, prefill: .blank(.income, accounts: accounts, today: today)) }
         .sheet(item: $opened) { c in
-            CategorySheet(category: c, month: m, history: CategoryHistory.of(CategoryHistory.report(input), category: c.category, frac: m.pace),
-                          transactions: transactions, tone: tone(c, m),
-                          usualCents: ActivityMonth.of(input.transactions, today: today, rules: input.rules).usual.first { $0.category == c.category && $0.usualCents > 0 }?.usualCents) { cents in setBudget(c.category, cents) }
-                .presentationDetents([.medium, .large])
+            if let m = computed {
+                CategorySheet(category: c, month: m, history: CategoryHistory.of(CategoryHistory.report(input), category: c.category, frac: m.pace),
+                              transactions: transactions, tone: tone(c, m),
+                              usualCents: ActivityMonth.of(input.transactions, today: today, rules: input.rules).usual.first { $0.category == c.category && $0.usualCents > 0 }?.usualCents) { cents in setBudget(c.category, cents) }
+                    .presentationDetents([.medium, .large])
+            }
         }
         .sheet(item: $changing) { c in
             BudgetAmountSheet(title: c.category, cents: c.budgetCents) { cents in setBudget(c.category, cents) }
