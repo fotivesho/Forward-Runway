@@ -345,7 +345,7 @@ private struct BudgetHero: View {
                     key(leftColor, "Left to spend", leftIn)
                     if !balanced {
                         if free > 0 { key(AutoColor.yours, month.mode == .past ? "Left over" : "Not planned", free, stripes: true) }
-                        else { key(Self.over, "Over your income", -free, stripes: true) }
+                        else { key(Self.over, "Over income", -free, stripes: true) }
                     }
                 }
             }

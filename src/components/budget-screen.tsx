@@ -283,7 +283,7 @@ function PayBar({ income, auto, budgets, spent, pace, groups, mode, note, save, 
         <PayKey c={C.bills} label="Bills" cents={auto} />
         <PayKey c={C.spent} label="Spent" cents={spentIn} />
         <PayKey c={C.left} label="Left to spend" cents={leftIn} />
-        {!balanced && (free > 0 ? <PayKey c={HERO.mint} label={mode === "past" ? "Left over" : "Not planned"} cents={free} stripes /> : <PayKey c={HERO.over} label="Over your income" cents={-free} stripes />)}
+        {!balanced && (free > 0 ? <PayKey c={HERO.mint} label={mode === "past" ? "Left over" : "Not planned"} cents={free} stripes /> : <PayKey c={HERO.over} label="Over income" cents={-free} stripes />)}
       </p>
       {(note || save) && (
         <div className="mt-3 flex items-center justify-between gap-3 border-t pt-3" style={{ borderColor: HERO.line }}>
