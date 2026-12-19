@@ -114,7 +114,7 @@ export function ReasonRows({ reasons, className = "", compact = false, date, cap
       {(() => {
         if (usualOver <= 500 || !date) return null;
         const day = WEEKDAY[new Date(`${date}T12:00:00Z`).getUTCDay()];
-        return <p className="text-xs font-semibold text-warn">Your usual spending comes to about ${Math.round(usualCents / 100).toLocaleString("en-US")} this {day}: ${Math.round(usualOver / 100).toLocaleString("en-US")} more than this limit.</p>;
+        return <p className="text-xs font-semibold text-warn">Expected this {day}, from your habits: about ${Math.round(usualCents / 100).toLocaleString("en-US")}, ${Math.round(usualOver / 100).toLocaleString("en-US")} more than this limit.</p>;
       })()}
       {loose.map((r) => (
         <p key={r} className="flex items-center gap-2 text-xs text-muted"><span className="h-1 w-1 shrink-0 rounded-full bg-faint" aria-hidden />{r}</p>
