@@ -281,8 +281,10 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace,
             {/* Left to spend counts down to zero; past it, how far over (in red). Planned past your pay leads, so the headline and the number agree. */}
             {overPay ? (
               <>
-                <span className="text-[44px] sm:text-[48px]" style={{ color: HERO.cream }}><Money cents={-freeW} whole /></span>
-                <span className="text-[16px]" style={{ color: HERO.soft }}> of budgets past your pay</span>
+                {/* Calm first: what's left to spend. How far budgets run past pay is the small line under it. */}
+                <span className="text-[44px] sm:text-[48px]" style={{ color: HERO.cream }}><Money cents={net} whole /></span>
+                <span className="text-[16px]" style={{ color: HERO.soft }}> left to spend</span>
+                <span className="mt-1.5 block font-sans text-[13px]" style={{ color: HERO.soft }}><Money cents={-freeW} whole /> of budgets past your pay</span>
               </>
             ) : (
               <>

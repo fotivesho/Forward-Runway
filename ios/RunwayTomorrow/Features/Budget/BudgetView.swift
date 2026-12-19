@@ -323,12 +323,17 @@ private struct BudgetHero: View {
                         .font(.caption.weight(.bold)).tracking(1)
                 }
                 .foregroundStyle(headColor)
-                // Planned past your pay leads, so the headline and the number agree (as on the website).
+                // Calm first: what's left to spend; how far budgets run past pay is the small line under it (as on the website).
                 let overPay = pastPay && net >= 0
-                Text("\(Text(Format.dollars(overPay ? -freeW : abs(net))).font(.system(size: heroSize, design: .serif)).foregroundStyle(net < 0 && !overPay ? Self.over : AutoColor.cream)) \(Text(overPay ? "of budgets past your pay" : net < 0 ? "over budget" : "left to spend").font(.system(size: heroSize * 16 / 44, design: .serif)).foregroundStyle(AutoColor.soft))")
+                Text("\(Text(Format.dollars(abs(net))).font(.system(size: heroSize, design: .serif)).foregroundStyle(net < 0 ? Self.over : AutoColor.cream)) \(Text(net < 0 ? "over budget" : "left to spend").font(.system(size: heroSize * 16 / 44, design: .serif)).foregroundStyle(AutoColor.soft))")
                     .monospacedDigit()
                     .contentTransition(.numericText())
                     .padding(.top, 6)
+                if overPay {
+                    Text("\(Format.dollars(-freeW)) of budgets past your pay")
+                        .font(.footnote)
+                        .foregroundStyle(AutoColor.soft)
+                }
             } else if balanced {
                 Text("Every dollar has a job")
                     .scaledFont(28, design: .serif)
