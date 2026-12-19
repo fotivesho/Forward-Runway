@@ -318,6 +318,8 @@ struct ReasonRows: View {
     var date: Day?
     var today: Day = Day.today()
     var compact = false
+    /// The day's limit: when its usual spending is more, say by how much (as on the website).
+    var capCents: Cents? = nil
     @AppStorage(TripLaterStore.key) private var laterData = Data()
 
     struct Row: Hashable {
@@ -419,7 +421,14 @@ struct ReasonRows: View {
                     }
                 }
             }
-            ForEach(loose, id: \.self) { r in
+            let usual = rows.filter { $0.note == "usual for this day" }.reduce(0) { $0 + ($1.cents ?? 0) }
+            let over = capCents.map { usual - $0 } ?? 0
+            if let date, over > 500 {
+                Text("You usually spend \(Format.dollars(usual)) on \(Self.weekdays[date.weekday])s: \(Format.dollars(over)) more than this limit.")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(Theme.warn)
+            }
+            ForEach(over > 500 ? loose.filter { !$0.hasSuffix("run high") } : loose, id: \.self) { r in
                 Label(r, systemImage: "circle.fill").labelStyle(ReasonLabelStyle())
             }
         }

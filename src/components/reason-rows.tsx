@@ -39,7 +39,7 @@ const MENU_ITEM = "flex w-full items-center gap-2 px-3.5 py-2.5 text-sm text-ink
  */
 const WEEKDAY = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
-export function ReasonRows({ reasons, className = "", compact = false, date }: { reasons?: string[]; className?: string; compact?: boolean; /** The day: likely trips on it get "Not today". */ date?: string }) {
+export function ReasonRows({ reasons, className = "", compact = false, date, capCents }: { reasons?: string[]; className?: string; compact?: boolean; /** The day: likely trips on it get "Not today". */ date?: string; /** The day's limit: when its usual spending is more, say by how much. */ capCents?: number }) {
   const router = useRouter();
   const [moved, setMoved] = useState<Record<string, string>>({});
   const [menu, setMenu] = useState<string | null>(null);
@@ -58,7 +58,10 @@ export function ReasonRows({ reasons, className = "", compact = false, date }: {
   const lean = reasons.some((r) => r.startsWith("Lean: needs only"));
   const rest = reasons.filter((r) => !r.startsWith("Lean: needs only"));
   const rows = rest.flatMap((r) => parse(r).map((x) => ({ ...x, key: `${r}:${x.name}` }))).filter((x) => !(x.trip && moved[x.cat] === "gone"));
-  const loose = rest.filter((r) => parse(r).length === 0);
+  const usualCents = rows.filter((x) => x.note === "usual for this day").reduce((t, x) => t + (x.cents ?? 0), 0);
+  const usualOver = capCents != null && date ? usualCents - capCents : 0;
+  // When the line below says the day runs over, "Saturdays run high" says it twice.
+  const loose = rest.filter((r) => parse(r).length === 0 && !(usualOver > 500 && /run high$/.test(r)));
   return (
     <div className={`space-y-1.5 ${className}`}>
       {lean && (
@@ -108,6 +111,11 @@ export function ReasonRows({ reasons, className = "", compact = false, date }: {
           ))}
         </ul>
       )}
+      {(() => {
+        if (usualOver <= 500 || !date) return null;
+        const day = WEEKDAY[new Date(`${date}T12:00:00Z`).getUTCDay()];
+        return <p className="text-xs font-semibold text-warn">You usually spend ${Math.round(usualCents / 100).toLocaleString("en-US")} on {day}s: ${Math.round(usualOver / 100).toLocaleString("en-US")} more than this limit.</p>;
+      })()}
       {loose.map((r) => (
         <p key={r} className="flex items-center gap-2 text-xs text-muted"><span className="h-1 w-1 shrink-0 rounded-full bg-faint" aria-hidden />{r}</p>
       ))}

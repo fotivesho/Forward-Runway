@@ -596,7 +596,7 @@ private struct DayCard: View {
                     .foregroundStyle(.secondary)
             }
             if let reasons = cap.reasons, !reasons.isEmpty {
-                ReasonRows(reasons: reasons, date: cap.date, today: today, compact: true)
+                ReasonRows(reasons: reasons, date: cap.date, today: today, compact: true, capCents: cap.capCents)
             }
             if !plans.isEmpty {
                 VStack(spacing: 8) {

@@ -312,7 +312,7 @@ private struct BudgetHero: View {
                 let headColor = pastPay ? Color(red: 0.961, green: 0.788, blue: 0.31) : Self.color(v.status)
                 HStack(spacing: 6) {
                     Circle().fill(headColor).frame(width: 8, height: 8)
-                    Text((pastPay ? "Planned \(Format.dollars(-free)) more than you earn" : Self.title(v.status)).uppercased())
+                    Text((pastPay ? "Your plan is \(Format.dollars(-free)) more than you earn" : Self.title(v.status)).uppercased())
                         .font(.caption.weight(.bold)).tracking(1)
                 }
                 .foregroundStyle(headColor)
@@ -382,7 +382,7 @@ private struct BudgetHero: View {
                     }
                 }
                 if overIn > 0 {
-                    GridRow { key(Self.over, "Over budgets", overIn) }
+                    GridRow { key(Self.over, "Over, with plans", overIn) }
                 }
             }
             .font(.caption)

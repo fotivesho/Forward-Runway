@@ -257,7 +257,7 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace,
   // Planned past your pay: that's the headline, not "on track" (spending pace can't fix it).
   const head = verdict && verdict.status !== "none"
     ? (free < 0 && !balanced && (verdict.status === "on_track" || verdict.status === "hot")
-      ? { title: <>Planned <Money cents={-free} whole /> more than you earn</>, color: "#f5c94f" }
+      ? { title: <>Your plan is <Money cents={-free} whole /> more than you earn</>, color: "#f5c94f" }
       : VERDICT[verdict.status])
     : null;
   return (
@@ -304,7 +304,7 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace,
         <PayKey c={C.spent} label="Spent" cents={spentIn} />
         {aheadIn > 0 && <PayKey c={C.ahead} label="Plans ahead" cents={aheadIn} />}
         <PayKey c={C.left} label="Left to spend" cents={leftIn} />
-        {overIn > 0 && <PayKey c={HERO.over} label="Over budgets" cents={overIn} />}
+        {overIn > 0 && <PayKey c={HERO.over} label="Over, with plans" cents={overIn} />}
         {!balanced && (free > 0 ? <PayKey c={C.free} label={mode === "past" ? "Left over" : "Not planned"} cents={free} stripes /> : <PayKey c={HERO.over} label="Over income" cents={-free} stripes />)}
       </p>
       {(note || save) && (
