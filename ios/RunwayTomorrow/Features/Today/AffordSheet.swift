@@ -541,7 +541,8 @@ private struct SpendingMoneyMeter: View {
             .frame(height: 12)
             if let cushion = room.cushion, cushion > 0 {
                 // Past spare cash, covered by the cushion already in checking (as on the website).
-                Label("Plus \(Format.dollars(cushion)) from the cushion in checking", systemImage: "checkmark.shield.fill")
+                // Of the price: the part past spare cash (what's kept for everyday things isn't part of it).
+                Label("Plus \(Format.dollars(max(0, cushion - (room.keep ?? 0)))) from the cushion in checking", systemImage: "checkmark.shield.fill")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             } else if room.borrowed > 0 {

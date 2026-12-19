@@ -370,7 +370,10 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
   const gap = usesCushion ? cushionGap : potGap;
   const needFromSavings = Math.min(available, round1(gap));
   const savingsCovers = gap > 0 && available >= gap;
-  if (usesCushion && savingsCovers) room.cushion = Math.max(0, withKeep - needFromSavings);
+  if (usesCushion && savingsCovers) {
+    room.cushion = Math.max(0, withKeep - needFromSavings);
+    if (keepShort > 0) room.keep = keepShort;
+  }
   else if (keepIt && savingsCovers && floorShort <= withKeep) room.keep = needFromSavings - round1(shortfall);
   if (savingsCovers) {
     options.push({
@@ -453,7 +456,9 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
   // In cash it also leaves half your usual everyday spending until payday, so the smaller amount is a clean fit.
   // To the dollar, so it matches where the verdict turns (on a card, the card's "room for $X more").
   const keep = room.usualAhead != null ? Math.ceil(room.usualAhead / 2) : 0;
-  const fitsAsIs = card && !cash.beyondHorizon ? card.capCents - card.usualCents : reserved + Math.min(free - keep, Math.max(0, base.lowest.cents - floor));
+  // In cash, the cushion already in checking counts too: the most that keeps your usual line at your minimum.
+  const cashFits = Math.max(Math.min(free - keep, Math.max(0, base.lowest.cents - floor)), Math.min(lowestUsual.before.cents - floor, Math.max(0, base.lowest.cents - floor)));
+  const fitsAsIs = card && !cash.beyondHorizon ? card.capCents - card.usualCents : reserved + cashFits;
   const cheaper = Math.floor(Math.max(0, fitsAsIs) / 100) * 100;
   if (cheaper >= 500 && cheaper < req.amountCents) {
     options.push({ kind: "cheaper", rank: 7, title: `Cut it to ${money(cheaper)}`, detail: `Spend at most ${money(cheaper)} on it. ${card && !cash.beyondHorizon ? `That keeps your ${card.name} bill under its max, so it's paid from cash` : `That fits in your spending money for ${range(pot.start, pot.end)}`} without moving anything.`, apply: { capCents: cheaper } });

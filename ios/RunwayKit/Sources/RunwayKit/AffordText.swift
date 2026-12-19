@@ -172,7 +172,8 @@ public enum AffordText {
             : "(to \(dollars(after))) on \(afterDate.short)\(when)"
         let dip = after < 0
             ? "checking would go below $0 \(zeroAt): you could be charged an overdraft fee."
-            : "your balance would dip to \(dollars(after)) on \(afterDate.short), under your \(dollars(floor)) minimum."
+            // Rounded down, so it never reads as "dip to $500, under your $500 minimum".
+            : "your balance would dip to \(dollars(Advisor.floorDiv(after, 100) * 100)) on \(afterDate.short), under your \(dollars(floor)) minimum."
         let gap: String
         if below {
             gap = "Without a change, \(dip)"
@@ -191,7 +192,7 @@ public enum AffordText {
             let usual = r.usualAhead.map { " (you usually spend about \(dollars($0)) until \(r.end.short))" } ?? ""
             if check.action.kind == .move, let cushion = r.cushion, cushion != 0, card == nil {
                 // Savings tops up the cushion already in checking, just enough to keep your minimum.
-                why = "\(without) \(dip)\(zero != nil ? " Move it first;" : "") The cushion in checking covers the rest."
+                why = "\(without) \(dip)\(zero != nil ? " Move it first." : "") The cushion in checking covers the rest."
             } else if check.action.kind == .move, let keep = r.keep, keep > 0, card == nil {
                 why = r.shortfall > 0
                     ? "That's \(extraUp) past your \(spare) spare cash for \(period), plus \(dollars(keep)) to keep for everyday things\(usual)."

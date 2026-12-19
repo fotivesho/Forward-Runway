@@ -133,7 +133,8 @@ export function explain(check: AffordCheck, reservedCents = 0, fixLabel?: string
   const zeroAt = zero && zero.date !== afterDate ? `on ${formatShort(zero.date)}${when}, down to ${dollars(after)} on ${formatShort(afterDate)}` : `(to ${dollars(after)}) on ${formatShort(afterDate)}${when}`;
   const dip = after < 0
     ? `checking would go below $0 ${zeroAt}: you could be charged an overdraft fee.`
-    : `your balance would dip to ${dollars(after)} on ${formatShort(afterDate)}, under your ${dollars(floor)} minimum.`;
+    // Rounded down, so it never reads as "dip to $500, under your $500 minimum".
+    : `your balance would dip to ${dollars(Math.floor(after / 100) * 100)} on ${formatShort(afterDate)}, under your ${dollars(floor)} minimum.`;
   const gap = below
     ? `Without a change, ${dip}`
     : card
@@ -155,7 +156,7 @@ export function explain(check: AffordCheck, reservedCents = 0, fixLabel?: string
       ? `It leaves ${dollars(r.after)} for everyday things until ${formatShort(r.end)}, and you usually spend about ${dollars(r.usualAhead)}.`
       : null;
     // Savings tops up the cushion already in checking, just enough to keep your minimum.
-    const cushionWhy = check.action.kind === "move" && r.cushion && !card ? `${without} ${dip}${zero ? " Move it first;" : ""} The cushion in checking covers the rest.` : null;
+    const cushionWhy = check.action.kind === "move" && r.cushion && !card ? `${without} ${dip}${zero ? " Move it first." : ""} The cushion in checking covers the rest.` : null;
     const why = cushionWhy ?? keepWhy ?? lessWhy ?? (r.shortfall > 0 && !card
       ? check.action.kind === "move"
         ? `That's the part past your ${spare} spare cash for ${period}.`

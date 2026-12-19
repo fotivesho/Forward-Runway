@@ -27850,7 +27850,8 @@
       "shortfall": 136842,
       "borrowed": 0,
       "usualAhead": 65868,
-      "cushion": 25476
+      "cushion": 25476,
+      "keep": 32934
      },
      "lowest": {
       "before": {
@@ -28002,7 +28003,8 @@
       "shortfall": 136842,
       "borrowed": 0,
       "usualAhead": 65868,
-      "cushion": 25476
+      "cushion": 25476,
+      "keep": 32934
      },
      "lowest": {
       "before": {

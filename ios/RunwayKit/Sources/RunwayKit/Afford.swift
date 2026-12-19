@@ -599,7 +599,10 @@ public enum Afford {
         let gap = usesCushion ? cushionGap! : potGap
         let needFromSavings = min(available, round1(Double(gap)))
         let savingsCovers = gap > 0 && available >= gap
-        if usesCushion && savingsCovers { room.cushion = max(0, withKeep - needFromSavings) }
+        if usesCushion && savingsCovers {
+            room.cushion = max(0, withKeep - needFromSavings)
+            if keepShort > 0 { room.keep = keepShort }
+        }
         else if keepIt && savingsCovers && floorShort <= withKeep { room.keep = needFromSavings - round1(Double(shortfall)) }
         if savingsCovers {
             options.append((AffordAction(
@@ -684,7 +687,9 @@ public enum Afford {
         // In cash it also leaves half your usual everyday spending until payday, so the smaller amount is a clean fit.
         // On a card, to the dollar, so it matches the card's "room for $X more".
         let keep: Cents = room.usualAhead.map { Cents((Double($0) / 2).rounded(.up)) } ?? 0
-        let fitsAsIs = onCard ? card!.capCents - card!.usualCents : reserved + min(free - keep, max(0, base.lowest.cents - floor))
+        // In cash, the cushion already in checking counts too: the most that keeps your usual line at your minimum.
+        let cashFits = max(min(free - keep, max(0, base.lowest.cents - floor)), min(lowestUsual.before.cents - floor, max(0, base.lowest.cents - floor)))
+        let fitsAsIs = onCard ? card!.capCents - card!.usualCents : reserved + cashFits
         let cheaper = Advisor.floorDiv(max(0, fitsAsIs), 100) * 100
         if cheaper >= 500 && cheaper < req.amountCents {
             let why = onCard
