@@ -226,13 +226,13 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
           <span className="min-w-0 flex-1">
             <span className="line-clamp-2 text-[16px] font-semibold leading-snug text-ink break-words">{event.title}</span>
             {(smart || event.missingFromFeed) && (
-              <span className="block text-[13px] text-faint">
+              <span className="block whitespace-nowrap text-[13px] text-faint">
                 {smart && <>likely <Money cents={smart.low} whole />–<Money cents={smart.high} whole /></>}
                 {event.missingFromFeed && `${smart ? " · " : ""}removed from calendar`}
               </span>
             )}
           </span>
-          <span className="shrink-0 text-right">
+          <span className="max-w-[38%] shrink-0 text-right">
             {!needs && cents > 0 && <Money cents={cents} whole className="block text-[16px] font-semibold tabular text-ink" />}
             {needs || (saved && !advice?.userDecided) ? <span className={`block text-[12px] font-semibold ${tone}`}>{needs ? "Add a price" : verdictLabel}</span> : badge}
           </span>
