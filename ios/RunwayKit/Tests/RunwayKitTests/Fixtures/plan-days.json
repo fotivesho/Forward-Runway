@@ -3776,7 +3776,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -8747,7 +8747,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -14939,7 +14939,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -20519,7 +20519,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -20592,13 +20592,13 @@
   "spend": {
    "cents": 8971,
    "cashCents": 8971,
-   "budgetCents": 12471,
+   "budgetCents": 12638,
    "by": "cash",
    "status": "on_track",
-   "budgetTotalCents": 193000,
-   "leftCents": 37415,
-   "aheadCents": -33629,
-   "perDayCents": 12471,
+   "budgetTotalCents": 193500,
+   "leftCents": 37915,
+   "aheadCents": -34094,
+   "perDayCents": 12638,
    "daysLeft": 3
   },
   "expected": {
@@ -25491,7 +25491,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -30465,7 +30465,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -30538,13 +30538,13 @@
   "spend": {
    "cents": 6545,
    "cashCents": 6545,
-   "budgetCents": 12471,
+   "budgetCents": 12638,
    "by": "cash",
    "status": "on_track",
-   "budgetTotalCents": 193000,
-   "leftCents": 37415,
-   "aheadCents": -33629,
-   "perDayCents": 12471,
+   "budgetTotalCents": 193500,
+   "leftCents": 37915,
+   "aheadCents": -34094,
+   "perDayCents": 12638,
    "daysLeft": 3
   },
   "expected": {

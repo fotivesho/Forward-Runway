@@ -123,7 +123,7 @@
       {
        "category": "Dining",
        "budgetCents": 74500,
-       "spentCents": 10945,
+       "spentCents": 10370,
        "planned": []
       },
       {
@@ -178,7 +178,7 @@
       {
        "category": "Coffee",
        "budgetCents": 4500,
-       "spentCents": 0,
+       "spentCents": 575,
        "planned": []
       },
       {
@@ -575,14 +575,14 @@
      ]
     },
     "everyday": {
-     "cents": 202925,
+     "cents": 203500,
      "spent": 145585,
      "planned": 10000,
      "categories": [
       {
        "category": "Dining",
        "budgetCents": 70500,
-       "spentCents": 67535,
+       "spentCents": 66960,
        "planned": []
       },
       {
@@ -618,8 +618,8 @@
       },
       {
        "category": "Coffee",
-       "budgetCents": 4000,
-       "spentCents": 5050,
+       "budgetCents": 4500,
+       "spentCents": 5625,
        "planned": []
       },
       {
@@ -636,9 +636,9 @@
       }
      ]
     },
-    "plannedCents": 487424,
+    "plannedCents": 487999,
     "goneCents": 400084,
-    "freeCents": 12576
+    "freeCents": 12001
    },
    "rules": [
     {

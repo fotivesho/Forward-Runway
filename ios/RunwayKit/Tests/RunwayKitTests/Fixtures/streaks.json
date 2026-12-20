@@ -3788,7 +3788,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -4184,7 +4184,7 @@
     "date": "2026-11-23",
     "parts": [
      {
-      "category": "Dining",
+      "category": "Coffee",
       "cents": 575,
       "items": [
        {
@@ -8083,7 +8083,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -8460,7 +8460,7 @@
     "date": "2026-11-23",
     "parts": [
      {
-      "category": "Dining",
+      "category": "Coffee",
       "cents": 575,
       "items": [
        {
@@ -12359,7 +12359,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -12794,7 +12794,7 @@
     "date": "2026-11-27",
     "parts": [
      {
-      "category": "Dining",
+      "category": "Coffee",
       "cents": 575,
       "items": [
        {
@@ -16688,7 +16688,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -17097,7 +17097,7 @@
     "date": "2026-11-27",
     "parts": [
      {
-      "category": "Dining",
+      "category": "Coffee",
       "cents": 575,
       "items": [
        {
@@ -20991,7 +20991,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -21426,7 +21426,7 @@
     "date": "2026-12-04",
     "parts": [
      {
-      "category": "Dining",
+      "category": "Coffee",
       "cents": 575,
       "items": [
        {
@@ -25320,7 +25320,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -25729,7 +25729,7 @@
     "date": "2026-12-04",
     "parts": [
      {
-      "category": "Dining",
+      "category": "Coffee",
       "cents": 575,
       "items": [
        {
@@ -29623,7 +29623,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -30058,7 +30058,7 @@
     "date": "2026-12-18",
     "parts": [
      {
-      "category": "Dining",
+      "category": "Coffee",
       "cents": 575,
       "items": [
        {
@@ -33952,7 +33952,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -34361,7 +34361,7 @@
     "date": "2026-12-18",
     "parts": [
      {
-      "category": "Dining",
+      "category": "Coffee",
       "cents": 575,
       "items": [
        {

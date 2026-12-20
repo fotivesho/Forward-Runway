@@ -3775,7 +3775,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -3856,8 +3856,8 @@
    {
     "c": "Dining",
     "avg": 73724,
-    "now": 10945,
-    "total": 379565
+    "now": 10370,
+    "total": 378990
    },
    {
     "c": "Groceries",
@@ -3870,6 +3870,12 @@
     "avg": 4000,
     "now": 4000,
     "total": 24000
+   },
+   {
+    "c": "Coffee",
+    "avg": 4545,
+    "now": 575,
+    "total": 23300
    },
    {
     "c": "Shopping",
@@ -3902,12 +3908,6 @@
     "total": 49375
    },
    {
-    "c": "Coffee",
-    "avg": 4545,
-    "now": 0,
-    "total": 22725
-   },
-   {
     "c": "Subscriptions",
     "avg": 2939,
     "now": 0,
@@ -3937,7 +3937,7 @@
     "c": "Dining",
     "avg": 73724,
     "now": 78250,
-    "total": 379565
+    "total": 378990
    },
    {
     "c": "Groceries",
@@ -3979,7 +3979,7 @@
     "c": "Coffee",
     "avg": 4545,
     "now": 3175,
-    "total": 22725
+    "total": 23300
    },
    {
     "c": "Subscriptions",
@@ -4015,14 +4015,6 @@
      "account": "Everyday Checking",
      "repeating": false,
      "txnId": "00000000-0000-4000-9000-999999999999"
-    },
-    {
-     "date": "2026-12-03",
-     "label": "Bean There",
-     "cents": 575,
-     "account": "Visa Rewards",
-     "repeating": false,
-     "txnId": "00000000-0000-4000-9400-000000000002"
     },
     {
      "date": "2026-12-01",
@@ -5460,6 +5452,14 @@
     }
    ],
    "Coffee": [
+    {
+     "date": "2026-12-03",
+     "label": "Bean There",
+     "cents": 575,
+     "account": "Visa Rewards",
+     "repeating": false,
+     "txnId": "00000000-0000-4000-9400-000000000002"
+    },
     {
      "date": "2026-11-28",
      "label": "Morning Cup",
@@ -10511,7 +10511,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -10592,8 +10592,8 @@
    {
     "c": "Dining",
     "avg": 73761,
-    "now": 57960,
-    "total": 426765
+    "now": 57385,
+    "total": 426190
    },
    {
     "c": "Shopping",
@@ -10632,16 +10632,16 @@
     "total": 3850
    },
    {
+    "c": "Coffee",
+    "avg": 4800,
+    "now": 2500,
+    "total": 26500
+   },
+   {
     "c": "Transport",
     "avg": 10765,
     "now": 2375,
     "total": 56200
-   },
-   {
-    "c": "Coffee",
-    "avg": 4800,
-    "now": 1925,
-    "total": 25925
    },
    {
     "c": "Subscriptions",
@@ -10673,7 +10673,7 @@
     "c": "Dining",
     "avg": 73761,
     "now": 79625,
-    "total": 426765
+    "total": 426190
    },
    {
     "c": "Groceries",
@@ -10709,7 +10709,7 @@
     "c": "Coffee",
     "avg": 4800,
     "now": 4825,
-    "total": 25925
+    "total": 26500
    },
    {
     "c": "Fitness",
@@ -10759,14 +10759,6 @@
      "account": "Visa Rewards",
      "repeating": false,
      "txnId": "00000000-0000-4000-9200-000000000252"
-    },
-    {
-     "date": "2026-12-18",
-     "label": "Bean There",
-     "cents": 575,
-     "account": "Visa Rewards",
-     "repeating": false,
-     "txnId": "00000000-0000-4000-9400-000000000002"
     },
     {
      "date": "2026-12-16",
@@ -12204,6 +12196,14 @@
     }
    ],
    "Coffee": [
+    {
+     "date": "2026-12-18",
+     "label": "Bean There",
+     "cents": 575,
+     "account": "Visa Rewards",
+     "repeating": false,
+     "txnId": "00000000-0000-4000-9400-000000000002"
+    },
     {
      "date": "2026-12-13",
      "label": "Morning Cup",
@@ -17251,7 +17251,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -17332,8 +17332,8 @@
    {
     "c": "Dining",
     "avg": 73246,
-    "now": 67535,
-    "total": 433765
+    "now": 66960,
+    "total": 433190
    },
    {
     "c": "Shopping",
@@ -17360,16 +17360,16 @@
     "total": 267300
    },
    {
+    "c": "Coffee",
+    "avg": 4305,
+    "now": 5625,
+    "total": 27150
+   },
+   {
     "c": "Transport",
     "avg": 10720,
     "now": 5600,
     "total": 59200
-   },
-   {
-    "c": "Coffee",
-    "avg": 4305,
-    "now": 5050,
-    "total": 26575
    },
    {
     "c": "Personal care",
@@ -17413,7 +17413,7 @@
     "c": "Dining",
     "avg": 73246,
     "now": 68700,
-    "total": 433765
+    "total": 433190
    },
    {
     "c": "Groceries",
@@ -17449,7 +17449,7 @@
     "c": "Coffee",
     "avg": 4305,
     "now": 4650,
-    "total": 26575
+    "total": 27150
    },
    {
     "c": "Fitness",
@@ -17491,14 +17491,6 @@
      "account": "Everyday Checking",
      "repeating": false,
      "txnId": "00000000-0000-4000-9000-999999999999"
-    },
-    {
-     "date": "2027-02-24",
-     "label": "Bean There",
-     "cents": 575,
-     "account": "Visa Rewards",
-     "repeating": false,
-     "txnId": "00000000-0000-4000-9400-000000000002"
     },
     {
      "date": "2027-02-22",
@@ -18920,6 +18912,14 @@
     }
    ],
    "Coffee": [
+    {
+     "date": "2027-02-24",
+     "label": "Bean There",
+     "cents": 575,
+     "account": "Visa Rewards",
+     "repeating": false,
+     "txnId": "00000000-0000-4000-9400-000000000002"
+    },
     {
      "date": "2027-02-19",
      "label": "Morning Cup",
@@ -23935,7 +23935,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -24021,9 +24021,9 @@
    },
    {
     "c": "Dining",
-    "avg": 73353,
+    "avg": 73238,
     "now": 1250,
-    "total": 368015
+    "total": 367440
    },
    {
     "c": "Shopping",
@@ -24057,9 +24057,9 @@
    },
    {
     "c": "Coffee",
-    "avg": 4175,
+    "avg": 4290,
     "now": 0,
-    "total": 20875
+    "total": 21450
    },
    {
     "c": "Fitness",
@@ -24095,9 +24095,9 @@
    },
    {
     "c": "Dining",
-    "avg": 73353,
+    "avg": 73238,
     "now": 81925,
-    "total": 368015
+    "total": 367440
    },
    {
     "c": "Groceries",
@@ -24137,9 +24137,9 @@
    },
    {
     "c": "Coffee",
-    "avg": 4175,
+    "avg": 4290,
     "now": 3825,
-    "total": 20875
+    "total": 21450
    },
    {
     "c": "Subscriptions",
@@ -24175,14 +24175,6 @@
      "account": "Everyday Checking",
      "repeating": false,
      "txnId": "00000000-0000-4000-9000-999999999999"
-    },
-    {
-     "date": "2027-06-30",
-     "label": "Bean There",
-     "cents": 575,
-     "account": "Visa Rewards",
-     "repeating": false,
-     "txnId": "00000000-0000-4000-9400-000000000002"
     },
     {
      "date": "2027-06-28",
@@ -25620,6 +25612,14 @@
     }
    ],
    "Coffee": [
+    {
+     "date": "2027-06-30",
+     "label": "Bean There",
+     "cents": 575,
+     "account": "Visa Rewards",
+     "repeating": false,
+     "txnId": "00000000-0000-4000-9400-000000000002"
+    },
     {
      "date": "2027-06-25",
      "label": "Morning Cup",

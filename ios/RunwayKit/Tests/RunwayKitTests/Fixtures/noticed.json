@@ -3787,7 +3787,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -3998,8 +3998,8 @@
       "key": "2026-12-01",
       "label": "Dec",
       "title": "December so far",
-      "cents": 1825,
-      "doneCents": 1825,
+      "cents": 1250,
+      "doneCents": 1250,
       "kind": "now"
      }
     ],
@@ -7930,7 +7930,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -8206,8 +8206,8 @@
       "key": "2026-12-01",
       "label": "Dec",
       "title": "December so far",
-      "cents": 40120,
-      "doneCents": 40120,
+      "cents": 39545,
+      "doneCents": 39545,
       "kind": "now"
      }
     ],
@@ -12126,7 +12126,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -16225,7 +16225,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -20312,7 +20312,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -24433,7 +24433,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -28560,7 +28560,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -28721,9 +28721,9 @@
     "tone": "warn",
     "category": "Dining",
     "title": "Dining keeps creeping up",
-    "stat": "+$176 since Apr",
-    "detail": "It's climbed three months running, from about $659 in April to $835 last month.",
-    "impactCents": 17610,
+    "stat": "+$170 since Apr",
+    "detail": "It's climbed three months running, from about $659 in April to $829 last month.",
+    "impactCents": 17035,
     "bars": [
      {
       "key": "2027-01-01",
@@ -28764,7 +28764,7 @@
       "key": "2027-06-01",
       "label": "Jun",
       "title": "June",
-      "cents": 83485,
+      "cents": 82910,
       "kind": "past"
      },
      {
@@ -32703,7 +32703,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -36745,7 +36745,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -40924,7 +40924,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -45103,7 +45103,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -49313,7 +49313,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -50066,9 +50066,9 @@
     "tone": "warn",
     "category": "Dining",
     "title": "Dining is heading for a big month",
-    "stat": "~$1,206",
-    "detail": "$995 already, more than you'd normally spend by the 21st (about $494). An ordinary rest of December puts it near $1,206, against a usual $716.",
-    "impactCents": 49073,
+    "stat": "~$1,200",
+    "detail": "$989 already, more than you'd normally spend by the 21st (about $494). An ordinary rest of December puts it near $1,200, against a usual $716.",
+    "impactCents": 48498,
     "bars": [
      {
       "key": "2026-06-01",
@@ -50116,8 +50116,8 @@
       "key": "2026-12-01",
       "label": "Dec",
       "title": "December, likely",
-      "cents": 120623,
-      "doneCents": 99485,
+      "cents": 120048,
+      "doneCents": 98910,
       "kind": "now"
      }
     ],
@@ -50136,7 +50136,6 @@
      "00000000-0000-4000-9200-000000000288",
      "00000000-0000-4000-9300-000000000001",
      "00000000-0000-4000-9300-000000000003",
-     "00000000-0000-4000-9400-000000000002",
      "00000000-0000-4000-9000-999999999999",
      "big-dinner"
     ],
@@ -50172,9 +50171,9 @@
     "tone": "warn",
     "category": "Coffee",
     "title": "Coffee more often",
-    "stat": "29×",
-    "detail": "29 times in the last 30 days, against about 10 usually. At about $9 each, the extra ones came to $168.",
-    "impactCents": 16800,
+    "stat": "30×",
+    "detail": "30 times in the last 30 days, against about 10 usually. At about $9 each, the extra ones came to $177.",
+    "impactCents": 17700,
     "actions": []
    },
    {
@@ -50291,7 +50290,7 @@
     "title": "Big one: Chez Fancy",
     "stat": "$400",
     "detail": "Dec 16, about 12× a typical Dining charge ($34). Work or reimbursed? Exclude it.",
-    "impactCents": 12200,
+    "impactCents": 12192,
     "txnIds": [
      "big-dinner"
     ],
@@ -50361,7 +50360,7 @@
     "tone": "info",
     "title": "40 small buys added up",
     "stat": "$392",
-    "detail": "Under $20 each, 40 of them in the last 30 days, mostly coffee (29) and dining (5). That's 13% of your everyday spending, and easy to miss one at a time.",
+    "detail": "Under $20 each, 40 of them in the last 30 days, mostly coffee (30) and books (5). That's 13% of your everyday spending, and easy to miss one at a time.",
     "impactCents": 9796,
     "txnIds": [
      "00000000-0000-4000-9000-000000000240",
@@ -54286,7 +54285,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -55039,9 +55038,9 @@
     "tone": "warn",
     "category": "Dining",
     "title": "Dining is heading for a big month",
-    "stat": "~$1,206",
-    "detail": "$995 already, more than you'd normally spend by the 21st (about $494). An ordinary rest of December puts it near $1,206, against a usual $716.",
-    "impactCents": 49073,
+    "stat": "~$1,200",
+    "detail": "$989 already, more than you'd normally spend by the 21st (about $494). An ordinary rest of December puts it near $1,200, against a usual $716.",
+    "impactCents": 48498,
     "bars": [
      {
       "key": "2026-06-01",
@@ -55089,8 +55088,8 @@
       "key": "2026-12-01",
       "label": "Dec",
       "title": "December, likely",
-      "cents": 120623,
-      "doneCents": 99485,
+      "cents": 120048,
+      "doneCents": 98910,
       "kind": "now"
      }
     ],
@@ -55109,7 +55108,6 @@
      "00000000-0000-4000-9200-000000000288",
      "00000000-0000-4000-9300-000000000001",
      "00000000-0000-4000-9300-000000000003",
-     "00000000-0000-4000-9400-000000000002",
      "00000000-0000-4000-9000-999999999999",
      "big-dinner"
     ],
@@ -55145,9 +55143,9 @@
     "tone": "warn",
     "category": "Coffee",
     "title": "Coffee more often",
-    "stat": "29×",
-    "detail": "29 times in the last 30 days, against about 10 usually. At about $9 each, the extra ones came to $168.",
-    "impactCents": 16800,
+    "stat": "30×",
+    "detail": "30 times in the last 30 days, against about 10 usually. At about $9 each, the extra ones came to $177.",
+    "impactCents": 17700,
     "actions": []
    },
    {
@@ -59045,7 +59043,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -59317,8 +59315,8 @@
       "key": "2026-12-01",
       "label": "Dec",
       "title": "December so far",
-      "cents": 1825,
-      "doneCents": 1825,
+      "cents": 1250,
+      "doneCents": 1250,
       "kind": "now"
      }
     ],

@@ -3792,7 +3792,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -3869,7 +3869,7 @@
    "byCategory": [
     {
      "category": "Dining",
-     "perDayCents": 2478.5
+     "perDayCents": 2472.1111111111113
     },
     {
      "category": "Shopping",
@@ -3881,7 +3881,7 @@
     },
     {
      "category": "Coffee",
-     "perDayCents": 144.72222222222223
+     "perDayCents": 151.11111111111111
     },
     {
      "category": "Personal care",
@@ -3969,7 +3969,7 @@
      "byCategory": [
       {
        "category": "Dining",
-       "cents": 35232
+       "cents": 35142
       },
       {
        "category": "Shopping",
@@ -3981,7 +3981,7 @@
       },
       {
        "category": "Coffee",
-       "cents": 2057
+       "cents": 2148
       },
       {
        "category": "Personal care",
@@ -4019,7 +4019,7 @@
      "byCategory": [
       {
        "category": "Dining",
-       "cents": 228022
+       "cents": 227434
       },
       {
        "category": "Shopping",
@@ -4031,7 +4031,7 @@
       },
       {
        "category": "Coffee",
-       "cents": 13314
+       "cents": 13902
       },
       {
        "category": "Personal care",
@@ -4154,7 +4154,7 @@
      "byCategory": [
       {
        "category": "Dining",
-       "cents": 3467
+       "cents": 3458
       },
       {
        "category": "Shopping",
@@ -4166,7 +4166,7 @@
       },
       {
        "category": "Coffee",
-       "cents": 202
+       "cents": 211
       }
      ],
      "byDay": {
@@ -8088,7 +8088,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -8165,7 +8165,7 @@
    "byCategory": [
     {
      "category": "Dining",
-     "perDayCents": 2494.0555555555557
+     "perDayCents": 2487.6666666666665
     },
     {
      "category": "Shopping",
@@ -8177,7 +8177,7 @@
     },
     {
      "category": "Coffee",
-     "perDayCents": 144.72222222222223
+     "perDayCents": 151.11111111111111
     },
     {
      "category": "Personal care",
@@ -8265,7 +8265,7 @@
      "byCategory": [
       {
        "category": "Dining",
-       "cents": 35515
+       "cents": 35424
       },
       {
        "category": "Shopping",
@@ -8277,7 +8277,7 @@
       },
       {
        "category": "Coffee",
-       "cents": 2061
+       "cents": 2152
       },
       {
        "category": "Personal care",
@@ -8315,7 +8315,7 @@
      "byCategory": [
       {
        "category": "Dining",
-       "cents": 230121
+       "cents": 229531
       },
       {
        "category": "Shopping",
@@ -8327,7 +8327,7 @@
       },
       {
        "category": "Coffee",
-       "cents": 13353
+       "cents": 13943
       },
       {
        "category": "Personal care",
@@ -8450,7 +8450,7 @@
      "byCategory": [
       {
        "category": "Dining",
-       "cents": 3555
+       "cents": 3546
       },
       {
        "category": "Shopping",
@@ -8462,7 +8462,7 @@
       },
       {
        "category": "Coffee",
-       "cents": 206
+       "cents": 215
       }
      ],
      "byDay": {
@@ -12372,7 +12372,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -12449,7 +12449,7 @@
    "byCategory": [
     {
      "category": "Dining",
-     "perDayCents": 2485.1666666666665
+     "perDayCents": 2478.777777777778
     },
     {
      "category": "Shopping",
@@ -12461,7 +12461,7 @@
     },
     {
      "category": "Coffee",
-     "perDayCents": 144.72222222222223
+     "perDayCents": 151.11111111111111
     },
     {
      "category": "Personal care",
@@ -12549,7 +12549,7 @@
      "byCategory": [
       {
        "category": "Dining",
-       "cents": 35326
+       "cents": 35235
       },
       {
        "category": "Shopping",
@@ -12561,7 +12561,7 @@
       },
       {
        "category": "Coffee",
-       "cents": 2057
+       "cents": 2148
       },
       {
        "category": "Personal care",
@@ -12599,7 +12599,7 @@
      "byCategory": [
       {
        "category": "Dining",
-       "cents": 228625
+       "cents": 228037
       },
       {
        "category": "Shopping",
@@ -12611,7 +12611,7 @@
       },
       {
        "category": "Coffee",
-       "cents": 13314
+       "cents": 13902
       },
       {
        "category": "Personal care",
@@ -12734,7 +12734,7 @@
      "byCategory": [
       {
        "category": "Dining",
-       "cents": 3473
+       "cents": 3464
       },
       {
        "category": "Shopping",
@@ -12746,7 +12746,7 @@
       },
       {
        "category": "Coffee",
-       "cents": 202
+       "cents": 211
       }
      ],
      "byDay": {
@@ -16678,7 +16678,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -16755,7 +16755,7 @@
    "byCategory": [
     {
      "category": "Dining",
-     "perDayCents": 2494.0555555555557
+     "perDayCents": 2487.6666666666665
     },
     {
      "category": "Shopping",
@@ -16767,7 +16767,7 @@
     },
     {
      "category": "Coffee",
-     "perDayCents": 144.72222222222223
+     "perDayCents": 151.11111111111111
     },
     {
      "category": "Personal care",
@@ -16855,7 +16855,7 @@
      "byCategory": [
       {
        "category": "Dining",
-       "cents": 35515
+       "cents": 35424
       },
       {
        "category": "Shopping",
@@ -16867,7 +16867,7 @@
       },
       {
        "category": "Coffee",
-       "cents": 2061
+       "cents": 2152
       },
       {
        "category": "Personal care",
@@ -16905,7 +16905,7 @@
      "byCategory": [
       {
        "category": "Dining",
-       "cents": 230121
+       "cents": 229531
       },
       {
        "category": "Shopping",
@@ -16917,7 +16917,7 @@
       },
       {
        "category": "Coffee",
-       "cents": 13353
+       "cents": 13943
       },
       {
        "category": "Personal care",
@@ -17040,7 +17040,7 @@
      "byCategory": [
       {
        "category": "Dining",
-       "cents": 3555
+       "cents": 3546
       },
       {
        "category": "Shopping",
@@ -17052,7 +17052,7 @@
       },
       {
        "category": "Coffee",
-       "cents": 206
+       "cents": 215
       }
      ],
      "byDay": {
@@ -20984,7 +20984,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -21173,7 +21173,7 @@
    "byCategory": [
     {
      "category": "Dining",
-     "perDayCents": 2478.5
+     "perDayCents": 2472.1111111111113
     },
     {
      "category": "Shopping",
@@ -21185,7 +21185,7 @@
     },
     {
      "category": "Coffee",
-     "perDayCents": 144.72222222222223
+     "perDayCents": 151.11111111111111
     },
     {
      "category": "Personal care",
@@ -21287,7 +21287,7 @@
      "byCategory": [
       {
        "category": "Dining",
-       "cents": 35237
+       "cents": 35146
       },
       {
        "category": "Shopping",
@@ -21299,7 +21299,7 @@
       },
       {
        "category": "Coffee",
-       "cents": 2058
+       "cents": 2148
       },
       {
        "category": "Personal care",
@@ -21341,7 +21341,7 @@
      "byCategory": [
       {
        "category": "Dining",
-       "cents": 228094
+       "cents": 227506
       },
       {
        "category": "Shopping",
@@ -21353,7 +21353,7 @@
       },
       {
        "category": "Coffee",
-       "cents": 13319
+       "cents": 13907
       },
       {
        "category": "Personal care",
@@ -21488,7 +21488,7 @@
      "byCategory": [
       {
        "category": "Dining",
-       "cents": 3460
+       "cents": 3451
       },
       {
        "category": "Shopping",
@@ -21500,7 +21500,7 @@
       },
       {
        "category": "Coffee",
-       "cents": 202
+       "cents": 211
       }
      ],
      "byDay": {
@@ -25422,7 +25422,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -25508,7 +25508,7 @@
    "byCategory": [
     {
      "category": "Dining",
-     "perDayCents": 2478.5
+     "perDayCents": 2472.1111111111113
     },
     {
      "category": "Shopping",
@@ -25520,7 +25520,7 @@
     },
     {
      "category": "Coffee",
-     "perDayCents": 144.72222222222223
+     "perDayCents": 151.11111111111111
     },
     {
      "category": "Personal care",
@@ -25608,7 +25608,7 @@
      "byCategory": [
       {
        "category": "Dining",
-       "cents": 35232
+       "cents": 35142
       },
       {
        "category": "Shopping",
@@ -25620,7 +25620,7 @@
       },
       {
        "category": "Coffee",
-       "cents": 2057
+       "cents": 2148
       },
       {
        "category": "Personal care",
@@ -25658,7 +25658,7 @@
      "byCategory": [
       {
        "category": "Dining",
-       "cents": 228022
+       "cents": 227434
       },
       {
        "category": "Shopping",
@@ -25670,7 +25670,7 @@
       },
       {
        "category": "Coffee",
-       "cents": 13314
+       "cents": 13902
       },
       {
        "category": "Personal care",
@@ -25793,7 +25793,7 @@
      "byCategory": [
       {
        "category": "Dining",
-       "cents": 3467
+       "cents": 3458
       },
       {
        "category": "Shopping",
@@ -25805,7 +25805,7 @@
       },
       {
        "category": "Coffee",
-       "cents": 202
+       "cents": 211
       }
      ],
      "byDay": {

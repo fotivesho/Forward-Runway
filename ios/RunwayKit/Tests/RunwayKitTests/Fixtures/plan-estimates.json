@@ -1768,7 +1768,7 @@
   {
    "d": "2026-12-03",
    "c": 575,
-   "cat": "Dining",
+   "cat": "Coffee",
    "desc": "Bean There"
   },
   {
@@ -1783,11 +1783,11 @@
    "cat": "Dining",
    "profile": {
     "cat": "Dining",
-    "count": 129,
-    "perWeek": 5.044692737430167,
-    "perWeekCents": 16994,
-    "avgCents": 3369,
-    "lowCents": 1925,
+    "count": 128,
+    "perWeek": 5.005586592178771,
+    "perWeekCents": 16972,
+    "avgCents": 3391,
+    "lowCents": 1950,
     "highCents": 4600,
     "treatCents": 5425,
     "months": [
@@ -1818,7 +1818,7 @@
      },
      {
       "month": "2026-12-01",
-      "cents": 9695,
+      "cents": 9120,
       "current": true
      }
     ],
@@ -1828,13 +1828,13 @@
      14705,
      40185,
      31325,
-     72100,
+     71525,
      36225,
      226375
     ],
     "busiestDow": 6,
-    "next30Cents": 72832,
-    "oneLessPerMonthCents": 14487,
+    "next30Cents": 72736,
+    "oneLessPerMonthCents": 14581,
     "top": [
      {
       "desc": "Dinner out",
@@ -2148,10 +2148,10 @@
    "cat": "Coffee",
    "profile": {
     "cat": "Coffee",
-    "count": 41,
-    "perWeek": 1.6033519553072624,
-    "perWeekCents": 1039,
-    "avgCents": 648,
+    "count": 42,
+    "perWeek": 1.6424581005586592,
+    "perWeekCents": 1062,
+    "avgCents": 646,
     "lowCents": 525,
     "highCents": 750,
     "treatCents": 875,
@@ -2183,7 +2183,7 @@
      },
      {
       "month": "2026-12-01",
-      "cents": 0,
+      "cents": 575,
       "current": true
      }
     ],
@@ -2193,18 +2193,18 @@
      3250,
      2950,
      4650,
-     5700,
+     6275,
      2325,
      3925
     ],
     "busiestDow": 4,
-    "next30Cents": 4454,
-    "oneLessPerMonthCents": 2786,
+    "next30Cents": 4550,
+    "oneLessPerMonthCents": 2778,
     "top": [
      {
       "desc": "Bean There",
-      "cents": 18425,
-      "n": 28
+      "cents": 19000,
+      "n": 29
      },
      {
       "desc": "Morning Cup",
@@ -2625,7 +2625,7 @@
     ]
    },
    "simple": {
-    "cents": 3582,
+    "cents": 3632,
     "source": "your_history",
     "category": "Dining",
     "basis": "Your average dining spend",
@@ -2734,7 +2734,7 @@
     ]
    },
    "simple": {
-    "cents": 3582,
+    "cents": 3632,
     "source": "your_history",
     "category": "Dining",
     "basis": "Your average dining spend",
@@ -2758,14 +2758,14 @@
     "cents": 1500,
     "low": 1000,
     "high": 1500,
-    "perPersonCents": 648,
+    "perPersonCents": 646,
     "people": 2,
     "confidence": "high",
     "reasons": [
-     "Your last 41 coffee purchases averaged $6",
+     "Your last 42 coffee purchases averaged $6",
      "2 people, so about $6 a person × 2"
     ],
-    "basedOn": 41,
+    "basedOn": 42,
     "fromPlace": false,
     "options": [
      {
@@ -2786,15 +2786,15 @@
     "cents": 1500,
     "low": 1500,
     "high": 1500,
-    "perPersonCents": 726,
+    "perPersonCents": 724,
     "people": 2,
     "confidence": "high",
     "reasons": [
-     "Your last 41 coffee purchases averaged $6",
+     "Your last 42 coffee purchases averaged $6",
      "Your coffee plans usually end up 12% over the estimate, so this is adjusted up",
      "2 people, so about $7 a person × 2"
     ],
-    "basedOn": 41,
+    "basedOn": 42,
     "fromPlace": false,
     "options": [
      {
@@ -2840,7 +2840,7 @@
     ]
    },
    "simple": {
-    "cents": 3582,
+    "cents": 3632,
     "source": "your_history",
     "category": "Dining",
     "basis": "Your average dining spend",
@@ -2949,7 +2949,7 @@
     ]
    },
    "simple": {
-    "cents": 3582,
+    "cents": 3632,
     "source": "your_history",
     "category": "Dining",
     "basis": "Your average dining spend",
@@ -3058,7 +3058,7 @@
     ]
    },
    "simple": {
-    "cents": 3582,
+    "cents": 3632,
     "source": "your_history",
     "category": "Dining",
     "basis": "Your average dining spend",
@@ -4409,7 +4409,7 @@
     ]
    },
    "simple": {
-    "cents": 3582,
+    "cents": 3632,
     "source": "your_history",
     "category": "Dining",
     "basis": "Your average dining spend",
@@ -5042,7 +5042,7 @@
     ]
    },
    "simple": {
-    "cents": 3582,
+    "cents": 3632,
     "source": "your_history",
     "category": "Dining",
     "basis": "Your average dining spend",
@@ -5254,7 +5254,7 @@
     ]
    },
    "simple": {
-    "cents": 3582,
+    "cents": 3632,
     "source": "your_history",
     "category": "Dining",
     "basis": "Your average dining spend",
@@ -5609,7 +5609,7 @@
   {
    "title": "Grand Vin wine bar",
    "simple": {
-    "cents": 3582,
+    "cents": 3632,
     "source": "your_history",
     "category": "Dining",
     "basis": "Your average dining spend",
@@ -5679,7 +5679,7 @@
   {
    "title": "Steak dinner at Keens",
    "simple": {
-    "cents": 3582,
+    "cents": 3632,
     "source": "your_history",
     "category": "Dining",
     "basis": "Your average dining spend",
@@ -5775,9 +5775,9 @@
   }
  ],
  "averages": {
-  "Dining": 3582,
+  "Dining": 3632,
   "Shopping": 4959,
-  "Coffee": 651,
+  "Coffee": 648,
   "Groceries": 6197,
   "Transport": 2579,
   "Subscriptions": 1167
@@ -9640,7 +9640,7 @@
       "direction": "out",
       "accountId": "00000000-0000-4000-8000-000000000004",
       "description": "Bean There",
-      "category": "Dining",
+      "category": "Coffee",
       "status": "posted",
       "cleared": true,
       "flexible": true
@@ -14338,7 +14338,7 @@
       "direction": "out",
       "accountId": "00000000-0000-4000-8000-000000000004",
       "description": "Bean There",
-      "category": "Dining",
+      "category": "Coffee",
       "status": "posted",
       "cleared": true,
       "flexible": true
@@ -15346,7 +15346,7 @@
       "cents": 1500,
       "source": "your_history",
       "category": "Coffee",
-      "basis": "Your last 41 coffee purchases averaged $6",
+      "basis": "Your last 42 coffee purchases averaged $6",
       "needsInput": false,
       "fromPlace": false
      },

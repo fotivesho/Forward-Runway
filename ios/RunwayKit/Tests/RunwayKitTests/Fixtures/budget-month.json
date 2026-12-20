@@ -3778,7 +3778,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -3969,7 +3969,7 @@
      {
       "category": "Dining",
       "budgetCents": 74500,
-      "spentCents": 10945,
+      "spentCents": 10370,
       "planned": []
      },
      {
@@ -4024,7 +4024,7 @@
      {
       "category": "Coffee",
       "budgetCents": 4500,
-      "spentCents": 0,
+      "spentCents": 575,
       "planned": []
      },
      {
@@ -7830,7 +7830,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -8021,7 +8021,7 @@
      {
       "category": "Dining",
       "budgetCents": 50000,
-      "spentCents": 10945,
+      "spentCents": 10370,
       "planned": []
      },
      {
@@ -8076,7 +8076,7 @@
      {
       "category": "Coffee",
       "budgetCents": 4500,
-      "spentCents": 0,
+      "spentCents": 575,
       "planned": []
      },
      {
@@ -11885,7 +11885,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -15901,7 +15901,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -16085,7 +16085,7 @@
     ]
    },
    "everyday": {
-    "cents": 180000,
+    "cents": 179500,
     "spent": 0,
     "planned": 40000,
     "categories": [
@@ -16122,7 +16122,7 @@
      },
      {
       "category": "Dining",
-      "budgetCents": 59500,
+      "budgetCents": 59000,
       "spentCents": 0,
       "planned": []
      },
@@ -16164,9 +16164,9 @@
      }
     ]
    },
-   "plannedCents": 464498,
+   "plannedCents": 463998,
    "goneCents": 0,
-   "freeCents": 35502
+   "freeCents": 36002
   },
   "overs": {},
   "rooms": {}
@@ -19962,7 +19962,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -20153,7 +20153,7 @@
      {
       "category": "Dining",
       "budgetCents": 76000,
-      "spentCents": 57960,
+      "spentCents": 57385,
       "planned": []
      },
      {
@@ -20196,7 +20196,7 @@
      {
       "category": "Coffee",
       "budgetCents": 4500,
-      "spentCents": 1925,
+      "spentCents": 2500,
       "planned": []
      },
      {
@@ -23999,7 +23999,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -24183,14 +24183,14 @@
     ]
    },
    "everyday": {
-    "cents": 202925,
+    "cents": 203500,
     "spent": 145585,
     "planned": 10000,
     "categories": [
      {
       "category": "Dining",
       "budgetCents": 70500,
-      "spentCents": 67535,
+      "spentCents": 66960,
       "planned": []
      },
      {
@@ -24226,8 +24226,8 @@
      },
      {
       "category": "Coffee",
-      "budgetCents": 4000,
-      "spentCents": 5050,
+      "budgetCents": 4500,
+      "spentCents": 5625,
       "planned": []
      },
      {
@@ -24244,9 +24244,9 @@
      }
     ]
    },
-   "plannedCents": 487424,
+   "plannedCents": 487999,
    "goneCents": 400084,
-   "freeCents": 12576
+   "freeCents": 12001
   },
   "overs": {},
   "rooms": {}
@@ -28037,7 +28037,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -28221,14 +28221,14 @@
     ]
    },
    "everyday": {
-    "cents": 190200,
+    "cents": 189700,
     "spent": 15145,
     "planned": 40000,
     "categories": [
      {
       "category": "Dining",
-      "budgetCents": 71000,
-      "spentCents": 10945,
+      "budgetCents": 70500,
+      "spentCents": 10370,
       "planned": []
      },
      {
@@ -28283,7 +28283,7 @@
      {
       "category": "Coffee",
       "budgetCents": 4000,
-      "spentCents": 0,
+      "spentCents": 575,
       "planned": []
      },
      {
@@ -28300,9 +28300,9 @@
      }
     ]
    },
-   "plannedCents": 474698,
+   "plannedCents": 474198,
    "goneCents": 184145,
-   "freeCents": 25302
+   "freeCents": 25802
   },
   "overs": {},
   "rooms": {}
@@ -32157,7 +32157,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -32366,7 +32366,7 @@
      {
       "category": "Dining",
       "budgetCents": 91500,
-      "spentCents": 10945,
+      "spentCents": 10370,
       "planned": [
        {
         "key": "p-pl-sam",
@@ -32473,7 +32473,7 @@
      {
       "category": "Coffee",
       "budgetCents": 4500,
-      "spentCents": 0,
+      "spentCents": 575,
       "planned": []
      },
      {
@@ -32504,7 +32504,7 @@
    "pl-sam": {
     "category": "Dining",
     "budgetCents": 91500,
-    "leftCents": 68555
+    "leftCents": 69130
    },
    "pl-show": {
     "category": "Other",
@@ -36385,7 +36385,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -36607,7 +36607,7 @@
      {
       "category": "Dining",
       "budgetCents": 50000,
-      "spentCents": 10945,
+      "spentCents": 10370,
       "planned": [
        {
         "key": "p-pl-sam",
@@ -36701,7 +36701,7 @@
      {
       "category": "Coffee",
       "budgetCents": 4500,
-      "spentCents": 0,
+      "spentCents": 575,
       "planned": []
      },
      {
@@ -36732,7 +36732,7 @@
    "pl-sam": {
     "category": "Dining",
     "budgetCents": 50000,
-    "leftCents": 27055
+    "leftCents": 27630
    },
    "pl-show": {
     "category": "Other",
@@ -40611,7 +40611,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -40795,7 +40795,7 @@
     ]
    },
    "everyday": {
-    "cents": 243500,
+    "cents": 243000,
     "spent": 0,
     "planned": 120000,
     "categories": [
@@ -40814,7 +40814,7 @@
      },
      {
       "category": "Dining",
-      "budgetCents": 59500,
+      "budgetCents": 59000,
       "spentCents": 0,
       "planned": []
      },
@@ -40887,9 +40887,9 @@
      }
     ]
    },
-   "plannedCents": 527998,
+   "plannedCents": 527498,
    "goneCents": 0,
-   "freeCents": -27998
+   "freeCents": -27498
   },
   "overs": {
    "pl-sam": null,
@@ -44782,7 +44782,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -44991,7 +44991,7 @@
      {
       "category": "Dining",
       "budgetCents": 93000,
-      "spentCents": 57960,
+      "spentCents": 57385,
       "planned": []
      },
      {
@@ -45053,7 +45053,7 @@
      {
       "category": "Coffee",
       "budgetCents": 4500,
-      "spentCents": 1925,
+      "spentCents": 2500,
       "planned": []
      },
      {
@@ -48915,7 +48915,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -49100,7 +49100,7 @@
    },
    "everyday": {
     "cents": 86700,
-    "spent": 4200,
+    "spent": 4775,
     "planned": 40000,
     "categories": [
      {
@@ -49155,7 +49155,7 @@
      {
       "category": "Coffee",
       "budgetCents": 4500,
-      "spentCents": 0,
+      "spentCents": 575,
       "planned": []
      },
      {
@@ -49173,7 +49173,7 @@
     ]
    },
    "plannedCents": 371198,
-   "goneCents": 173200,
+   "goneCents": 173775,
    "freeCents": 128802
   }
  },
@@ -53070,7 +53070,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -53273,7 +53273,7 @@
    },
    "everyday": {
     "cents": 192700,
-    "spent": 4200,
+    "spent": 4775,
     "planned": 146000,
     "categories": [
      {
@@ -53379,7 +53379,7 @@
      {
       "category": "Coffee",
       "budgetCents": 4500,
-      "spentCents": 0,
+      "spentCents": 575,
       "planned": []
      },
      {
@@ -53391,7 +53391,7 @@
     ]
    },
    "plannedCents": 537198,
-   "goneCents": 173200,
+   "goneCents": 173775,
    "freeCents": -37198
   }
  },
@@ -57216,7 +57216,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -61309,7 +61309,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true

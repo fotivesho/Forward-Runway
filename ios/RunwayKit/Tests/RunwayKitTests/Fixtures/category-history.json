@@ -3776,7 +3776,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -3942,9 +3942,10 @@
     "current": true,
     "categories": {
      "Housing": 165000,
-     "Dining": 10945,
+     "Dining": 10370,
      "Groceries": 4200,
-     "Fitness": 4000
+     "Fitness": 4000,
+     "Coffee": 575
     }
    }
   ],
@@ -4040,14 +4041,14 @@
       {
        "month": "2026-12-01",
        "label": "Dec",
-       "cents": 0,
+       "cents": 575,
        "current": true
       }
      ],
      "avgCents": 4545,
-     "nowCents": 0,
+     "nowCents": 575,
      "vs": {
-      "text": "−$18 vs pace",
+      "text": "−$12 vs pace",
       "tone": "brand"
      },
      "trend": 1,
@@ -4148,14 +4149,14 @@
       {
        "month": "2026-12-01",
        "label": "Dec",
-       "cents": 10945,
+       "cents": 10370,
        "current": true
       }
      ],
      "avgCents": 73724,
-     "nowCents": 10945,
+     "nowCents": 10370,
      "vs": {
-      "text": "−$185 vs pace",
+      "text": "−$191 vs pace",
       "tone": "brand"
      },
      "trend": 9,
@@ -8406,7 +8407,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -8571,14 +8572,14 @@
     "current": true,
     "categories": {
      "Housing": 165000,
-     "Dining": 57960,
+     "Dining": 57385,
      "Shopping": 36225,
      "Utilities": 20500,
      "Groceries": 10525,
      "Fitness": 4000,
      "Entertainment": 3850,
+     "Coffee": 2500,
      "Transport": 2375,
-     "Coffee": 1925,
      "Subscriptions": 1200,
      "Debt": 32000
     }
@@ -8676,15 +8677,15 @@
       {
        "month": "2026-12-01",
        "label": "Dec",
-       "cents": 1925,
+       "cents": 2500,
        "current": true
       }
      ],
      "avgCents": 4800,
-     "nowCents": 1925,
+     "nowCents": 2500,
      "vs": {
-      "text": "on pace",
-      "tone": "muted"
+      "text": "+$6 vs pace",
+      "tone": "warn"
      },
      "trend": -18,
      "trendText": "18%",
@@ -8784,14 +8785,14 @@
       {
        "month": "2026-12-01",
        "label": "Dec",
-       "cents": 57960,
+       "cents": 57385,
        "current": true
       }
      ],
      "avgCents": 73761,
-     "nowCents": 57960,
+     "nowCents": 57385,
      "vs": {
-      "text": "+$285 vs pace",
+      "text": "+$279 vs pace",
       "tone": "warn"
      },
      "trend": -5,
@@ -13030,7 +13031,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -13194,12 +13195,12 @@
     "current": true,
     "categories": {
      "Housing": 165000,
-     "Dining": 67535,
+     "Dining": 66960,
      "Shopping": 48525,
      "Utilities": 20500,
      "Groceries": 10525,
+     "Coffee": 5625,
      "Transport": 5600,
-     "Coffee": 5050,
      "Personal care": 4500,
      "Fitness": 4000,
      "Entertainment": 3850,
@@ -13300,14 +13301,14 @@
       {
        "month": "2027-02-01",
        "label": "Feb",
-       "cents": 5050,
+       "cents": 5625,
        "current": true
       }
      ],
      "avgCents": 4305,
-     "nowCents": 5050,
+     "nowCents": 5625,
      "vs": {
-      "text": "+$7 vs avg",
+      "text": "+$13 vs avg",
       "tone": "warn"
      },
      "trend": -28,
@@ -13408,14 +13409,14 @@
       {
        "month": "2027-02-01",
        "label": "Feb",
-       "cents": 67535,
+       "cents": 66960,
        "current": true
       }
      ],
      "avgCents": 73246,
-     "nowCents": 67535,
+     "nowCents": 66960,
      "vs": {
-      "text": "−$57 vs avg",
+      "text": "−$63 vs avg",
       "tone": "brand"
      },
      "trend": 2,

@@ -3538,7 +3538,7 @@
     "direction": "out",
     "accountId": "00000000-0000-4000-8000-000000000004",
     "description": "Bean There",
-    "category": "Dining",
+    "category": "Coffee",
     "status": "posted",
     "cleared": true,
     "flexible": true
@@ -3727,7 +3727,7 @@
     {
      "category": "Dining",
      "usualCents": 73625,
-     "nowCents": 29920
+     "nowCents": 29345
     },
     {
      "category": "Shopping",
@@ -3747,7 +3747,7 @@
     {
      "category": "Coffee",
      "usualCents": 4375,
-     "nowCents": 725
+     "nowCents": 1300
     },
     {
      "category": "Entertainment",
@@ -7322,7 +7322,7 @@
     "direction": "out",
     "accountId": "00000000-0000-4000-8000-000000000004",
     "description": "Bean There",
-    "category": "Dining",
+    "category": "Coffee",
     "status": "posted",
     "cleared": true,
     "flexible": true
@@ -7525,7 +7525,7 @@
     {
      "category": "Dining",
      "usualCents": 70200,
-     "nowCents": 67535
+     "nowCents": 66960
     },
     {
      "category": "Groceries",
@@ -7545,7 +7545,7 @@
     {
      "category": "Coffee",
      "usualCents": 3225,
-     "nowCents": 5050
+     "nowCents": 5625
     },
     {
      "category": "Personal care",
@@ -7590,7 +7590,7 @@
     "direction": "out",
     "accountId": "00000000-0000-4000-8000-000000000004",
     "description": "Bean There",
-    "category": "Dining",
+    "category": "Coffee",
     "status": "posted",
     "cleared": true,
     "flexible": true
@@ -7775,7 +7775,12 @@
     {
      "category": "Dining",
      "usualCents": 0,
-     "nowCents": 1825
+     "nowCents": 1250
+    },
+    {
+     "category": "Coffee",
+     "usualCents": 0,
+     "nowCents": 575
     }
    ],
    "moved": [],
@@ -11323,7 +11328,7 @@
     "direction": "out",
     "accountId": "00000000-0000-4000-8000-000000000004",
     "description": "Bean There",
-    "category": "Dining",
+    "category": "Coffee",
     "status": "posted",
     "cleared": true,
     "flexible": true
@@ -11539,7 +11544,7 @@
     {
      "category": "Dining",
      "usualCents": 73625,
-     "nowCents": 29920
+     "nowCents": 29345
     },
     {
      "category": "Shopping",
@@ -11559,7 +11564,7 @@
     {
      "category": "Coffee",
      "usualCents": 4375,
-     "nowCents": 725
+     "nowCents": 1300
     },
     {
      "category": "Entertainment",

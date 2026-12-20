@@ -3787,7 +3787,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -4000,7 +4000,7 @@
     "top": [
      {
       "c": "Dining",
-      "per": 2456
+      "per": 2408
      },
      {
       "c": "Groceries",
@@ -8766,7 +8766,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -9063,7 +9063,7 @@
     "top": [
      {
       "c": "Dining",
-      "per": 6725
+      "per": 6677
      },
      {
       "c": "Groceries",
@@ -13734,7 +13734,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -13968,7 +13968,7 @@
     "top": [
      {
       "c": "Dining",
-      "per": 2456
+      "per": 2408
      },
      {
       "c": "Groceries",
@@ -18712,7 +18712,7 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "Bean There",
-     "category": "Dining",
+     "category": "Coffee",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -18946,7 +18946,7 @@
     "top": [
      {
       "c": "Dining",
-      "per": 2456
+      "per": 2408
      },
      {
       "c": "Groceries",

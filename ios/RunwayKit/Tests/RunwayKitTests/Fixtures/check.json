@@ -3779,7 +3779,7 @@
     "direction": "out",
     "accountId": "00000000-0000-4000-8000-000000000004",
     "description": "Bean There",
-    "category": "Dining",
+    "category": "Coffee",
     "status": "posted",
     "cleared": true,
     "flexible": true
@@ -4118,7 +4118,7 @@
      {
       "category": "Dining",
       "budgetCents": 74500,
-      "spentCents": 10945,
+      "spentCents": 10370,
       "planned": []
      },
      {
@@ -4173,7 +4173,7 @@
      {
       "category": "Coffee",
       "budgetCents": 4500,
-      "spentCents": 0,
+      "spentCents": 575,
       "planned": []
      },
      {

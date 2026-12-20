@@ -121,8 +121,8 @@
     "categories": [
      {
       "category": "Dining",
-      "budgetCents": 78000,
-      "spentCents": 29920,
+      "budgetCents": 77500,
+      "spentCents": 29345,
       "planned": []
      },
      {
@@ -170,8 +170,8 @@
      },
      {
       "category": "Coffee",
-      "budgetCents": 4500,
-      "spentCents": 725,
+      "budgetCents": 5000,
+      "spentCents": 1300,
       "planned": []
      },
      {
@@ -3729,7 +3729,7 @@
     "direction": "out",
     "accountId": "00000000-0000-4000-8000-000000000004",
     "description": "Bean There",
-    "category": "Dining",
+    "category": "Coffee",
     "status": "posted",
     "cleared": true,
     "flexible": true
@@ -3963,7 +3963,7 @@
       685,
       1624,
       1706,
-      2350,
+      2306,
       848,
       9171,
       521
@@ -4031,11 +4031,11 @@
    ],
    "move": {
     "category": "Dining",
-    "perMonthCents": 7090,
-    "perYearCents": 85080,
+    "perMonthCents": 7186,
+    "perYearCents": 86232,
     "weekendMonthCents": 45832,
-    "weekdayMonthCents": 27675,
-    "count": 62
+    "weekdayMonthCents": 27482,
+    "count": 61
    },
    "every100": [
     {
@@ -4186,14 +4186,14 @@
     ]
    },
    "everyday": {
-    "cents": 202925,
+    "cents": 203500,
     "spent": 145585,
     "planned": 10000,
     "categories": [
      {
       "category": "Dining",
       "budgetCents": 70500,
-      "spentCents": 67535,
+      "spentCents": 66960,
       "planned": []
      },
      {
@@ -4229,8 +4229,8 @@
      },
      {
       "category": "Coffee",
-      "budgetCents": 4000,
-      "spentCents": 5050,
+      "budgetCents": 4500,
+      "spentCents": 5625,
       "planned": []
      },
      {
@@ -4247,9 +4247,9 @@
      }
     ]
    },
-   "plannedCents": 487424,
+   "plannedCents": 487999,
    "goneCents": 400084,
-   "freeCents": 12576
+   "freeCents": 12001
   },
   "transactions": [
    {
@@ -7788,7 +7788,7 @@
     "direction": "out",
     "accountId": "00000000-0000-4000-8000-000000000004",
     "description": "Bean There",
-    "category": "Dining",
+    "category": "Coffee",
     "status": "posted",
     "cleared": true,
     "flexible": true
@@ -8021,7 +8021,7 @@
      "cells": [
       1624,
       1706,
-      2350,
+      2306,
       848,
       5323,
       4875,
@@ -8086,11 +8086,11 @@
    ],
    "move": {
     "category": "Dining",
-    "perMonthCents": 7140,
-    "perYearCents": 85680,
+    "perMonthCents": 7236,
+    "perYearCents": 86832,
     "weekendMonthCents": 46845,
-    "weekdayMonthCents": 28384,
-    "count": 63
+    "weekdayMonthCents": 28191,
+    "count": 62
    },
    "every100": [
     {
@@ -8248,7 +8248,7 @@
      {
       "category": "Dining",
       "budgetCents": 73500,
-      "spentCents": 1825,
+      "spentCents": 1250,
       "planned": []
      },
      {
@@ -8303,7 +8303,7 @@
      {
       "category": "Coffee",
       "budgetCents": 4500,
-      "spentCents": 0,
+      "spentCents": 575,
       "planned": []
      },
      {
@@ -8332,7 +8332,7 @@
     "direction": "out",
     "accountId": "00000000-0000-4000-8000-000000000004",
     "description": "Bean There",
-    "category": "Dining",
+    "category": "Coffee",
     "status": "posted",
     "cleared": true,
     "flexible": true
@@ -8576,9 +8576,21 @@
      "category": "Dining",
      "cells": [
       0,
-      44,
+      0,
       0,
       96,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "category": "Coffee",
+     "cells": [
+      0,
+      44,
+      0,
+      0,
       0,
       0,
       0
