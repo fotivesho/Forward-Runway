@@ -27,7 +27,7 @@ export function lookOf(check: AffordCheck) {
 }
 
 export { dollars, span } from "@/lib/view/afford-text";
-import { dollars, span, explain, shownVerdict, answerLine, daysLine, yesEyebrow } from "@/lib/view/afford-text";
+import { dollars, span, explain, shownVerdict, answerLine, daysLine, todayLine, yesEyebrow } from "@/lib/view/afford-text";
 export { explain };
 
 /** One answer tile: label, big number with a small note beside it, a bar, and a status line. */
@@ -305,12 +305,15 @@ export function PlanImpact({
   payWith,
   preview,
   hideNote = false,
+  today,
   compact = false,
 }: {
   /** A plan's sheet: the answer and the best option; the numbers and other options a tap away. */
   compact?: boolean;
   /** The note is already shown above (What if's answer card). */
   hideNote?: boolean;
+  /** Bought today: the amount and what's left today, so the headline matches the top answer and the cost is spread the same way. */
+  today?: { amountCents: number; leftTodayCents: number; budget?: { daysLeft: number } | null };
   check: AffordCheck;
   /** Tap an option to see its effect before doing it. */
   preview?: (option: AffordCheck["action"]) => AffordCheck | null;
@@ -335,7 +338,7 @@ export function PlanImpact({
     <div className={`mt-2 rounded-xl border p-3 ${look.panel}`}>
       <p className={`flex items-center gap-1.5 whitespace-nowrap text-base font-bold leading-tight ${look.word}`}>
         <span aria-hidden>{look.icon}</span>
-        <span className="truncate">{answerLine(check)}</span>
+        <span className="truncate">{answerLine(check, today)}</span>
         <Info label="Why">
           {why}
           {check.cash.viaCard && !check.cash.beyondHorizon && <> On {check.cash.viaCard.split(" ")[0]}, cash leaves {formatShort(check.cash.date)}.</>}
@@ -347,7 +350,12 @@ export function PlanImpact({
         </Info>
       </p>
       {!hideNote && <NoteLine note={impactNote(check)} />}
-      {daysLine(check) && <p className="mt-1 text-[13px] leading-snug text-muted">{daysLine(check)}</p>}
+      {(() => {
+        // Bought today and over today's limit: the same spread as the top answer; otherwise what it does to the days ahead.
+        const t = today ? todayLine(check, today.amountCents, today.leftTodayCents, today.budget) : null;
+        const line = t?.startsWith("That's") ? t : daysLine(check);
+        return line ? <p className="mt-1 text-[13px] leading-snug text-muted">{line}</p> : null;
+      })()}
       {more && <ImpactTiles check={check} reservedCents={reservedCents} own={!!eventId || compact} />}
       {!more && base.verdict === "yes" && <button type="button" onClick={() => setMore(true)} className="mt-2 text-[13px] font-semibold text-brand">See the full picture ›</button>}
       {base.verdict !== "yes" && (() => {

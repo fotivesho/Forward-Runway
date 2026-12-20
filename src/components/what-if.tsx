@@ -7,7 +7,7 @@ import { addDays, dayOfWeek, diffDays, formatShort, formatWeekday, isISODate, ty
 import { parseDollars } from "@/lib/money";
 import { checkAffordability, compareScenario, everydayCash, previewOption, nextOccurrence, ruleOccurrences, type Adjustment } from "@/lib/engine";
 import { lookOf, NoteLine, PlanImpact, explain, impactNote } from "./afford-result";
-import { answerLine, dollars, fitsOutright, shownVerdict, yesEyebrow } from "@/lib/view/afford-text";
+import { answerLine, dollars, fitsOutright, shownVerdict, todayLine, yesEyebrow } from "@/lib/view/afford-text";
 import { Info } from "./info";
 import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
 import { ForecastChart } from "./forecast-chart";
@@ -135,7 +135,12 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
     [ctx, valid, cents, date, cards, reserved, planId],
   );
   // The earliest day it fits within spare cash; only if none does, the earliest it fits from the extra money in checking.
-  const firstGood = timeChecks.find((t) => fitsOutright(t.c) && t.c.room.cushion == null) ?? timeChecks.find((t) => fitsOutright(t.c));
+  // Best day: the first that fits from spare cash (and, today, within today's limit); else the one that draws least from the extra in checking.
+  const fits = timeChecks.filter((t) => fitsOutright(t.c));
+  const overToday = (t: (typeof timeChecks)[number]) => t.date === today && !!cents && todayLine(t.c, cents, m.spendToday.cents)?.startsWith("That's");
+  const firstGood = fits.find((t) => t.c.room.cushion == null && !overToday(t))
+    ?? fits.find((t) => t.c.room.cushion == null)
+    ?? [...fits].sort((a, b) => (a.c.room.cushion ?? 0) - (b.c.room.cushion ?? 0))[0];
   // The other way to pay, and the cheapest fix that works: another card, then another day; savings and the rest stay in the options.
   const other = payChecks.find((o) => o.id !== payWith) ?? null;
   // On the Debit / Credit switch: a ✓ beside the one that fits, only when debit and card answer differently.
@@ -415,7 +420,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
             )}
             <Line id="full" open={open} setOpen={setOpen} label="See the full picture" value={<span className="text-faint">options and chart</span>}>
               <div className="mt-1 grid gap-3">
-                        <PlanImpact hideNote check={check} reservedCents={reserved} preview={(o) => previewOption(ctx, { amountCents: cents!, date, paymentAccountId: payWith, reservedCents: reserved, planId }, o)} />
+                        <PlanImpact hideNote check={check} reservedCents={reserved} today={date === today && cents ? { amountCents: cents, leftTodayCents: m.spendToday.cents, budget: m.spendToday.by === "budget" ? { daysLeft: m.spendToday.daysLeft } : null } : undefined} preview={(o) => previewOption(ctx, { amountCents: cents!, date, paymentAccountId: payWith, reservedCents: reserved, planId }, o)} />
               {/* Savings you could draw on (the spending money and lowest balance are in the tiles above) */}
               <p className="flex items-center justify-between rounded-xl bg-surface-2/60 px-3.5 py-2.5 text-sm">
                 <span className="text-muted">Savings you could use</span>
