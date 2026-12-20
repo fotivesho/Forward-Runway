@@ -1024,7 +1024,7 @@ private struct BestMoveCard: View {
                         }
                     }
                 }
-                Text("\(move.category) runs **\(Format.dollars(move.weekendMonthCents))** a month Friday to Sunday, **\(Format.dollars(move.weekdayMonthCents))** on weekdays.\(note.map { " \($0)" } ?? "")")
+                Text("\(move.category) runs **\(Format.dollars(move.weekendMonthCents))** a month Friday to Sunday, **\(Format.dollars(move.weekdayMonthCents))** on weekdays, on average over the last 3 months.\(note.map { " \($0)" } ?? "")")
                     .font(.subheadline).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 Button {
                     withAnimation(.smooth) { dismissed = key }

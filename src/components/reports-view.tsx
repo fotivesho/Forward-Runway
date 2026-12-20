@@ -165,7 +165,7 @@ export function ReportsView({
 
       {rows.length > 0 && <section className="panel p-4 sm:p-5" aria-labelledby="cats-title">
         <div className="flex items-baseline justify-between gap-2">
-          <h2 id="cats-title" className="text-base font-bold text-ink">Categories</h2>
+          <h2 id="cats-title" className="flex items-center text-base font-bold text-ink">Categories{usual && <Info label="Usually">&ldquo;Usually&rdquo; is your middle month of the last three, so one big month doesn&apos;t skew it. It&apos;s what you tend to spend, not your budget (your budget is what you plan to spend). Noticed compares against the months before a change started, so its number can differ.</Info>}</h2>
           <span className="text-xs text-muted">{picked ? `${periodName(picked)} vs avg` : frac < 0.2 ? "Early in the month: your averages" : frac < 1 ? "So far vs your usual pace" : "vs avg"}</span>
         </div>
         <ul className="mt-2 divide-y divide-line">

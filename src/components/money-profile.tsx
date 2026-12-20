@@ -125,7 +125,7 @@ export function BestMove({ move, note, month, smart }: { move: NonNullable<Money
           </div>
         </div>
         <p className="mt-3 text-[13.5px] leading-snug text-muted">
-          {move.category} runs <b className="font-semibold text-ink"><Money cents={move.weekendMonthCents} whole /></b> a month Friday to Sunday, <b className="font-semibold text-ink"><Money cents={move.weekdayMonthCents} whole /></b> on weekdays.
+          {move.category} runs <b className="font-semibold text-ink"><Money cents={move.weekendMonthCents} whole /></b> a month Friday to Sunday, <b className="font-semibold text-ink"><Money cents={move.weekdayMonthCents} whole /></b> on weekdays, on average over the last 3 months.
           {note && <> {note}</>}
         </p>
         <div className="mt-3.5 flex flex-wrap items-center gap-2">
