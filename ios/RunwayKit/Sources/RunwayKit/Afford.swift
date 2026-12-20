@@ -611,6 +611,7 @@ public enum Afford {
         let gap = usesCushion ? min(potGap, cushionGap + 10_000) : potGap
         let needFromSavings = min(available, round1(Double(gap)))
         let savingsCovers = gap > 0 && available >= gap
+        let buffered = usesCushion && cushionGap + 10_000 < potGap && needFromSavings == round1(Double(gap))
         if usesCushion && savingsCovers {
             room.cushion = max(0, withKeep - needFromSavings)
             if keepShort > 0 { room.keep = keepShort }
@@ -619,7 +620,7 @@ public enum Afford {
         if savingsCovers {
             options.append((AffordAction(
                 kind: .move, title: "Move \(savingsTitle(needFromSavings)) \(cash.date <= input.today ? "today" : "by \(cash.date.short)")",
-                detail: "Move \(savingsTitle(needFromSavings)) into checking \(cash.date <= input.today ? "today" : "by \(cash.date.short)"), so this is paid without squeezing your everyday spending. Afterwards, \(rebuildText(needFromSavings)) to refill your savings.",
+                detail: "Move \(savingsTitle(needFromSavings)) into checking \(cash.date <= input.today ? "today" : "by \(cash.date.short)"), so this is paid without squeezing your everyday spending.\(buffered ? " That includes $100 so you don't land right on your minimum." : "") Afterwards, \(rebuildText(needFromSavings)) to refill your savings.",
                 apply: .init(moves: movesFor(needFromSavings), date: cash.date)
             ), 3))
         }

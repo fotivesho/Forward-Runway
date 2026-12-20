@@ -24,7 +24,7 @@ export function doableTitle(a: AffordCheck["action"]): string {
     {
       // Name the account when it all comes from one ("Needs $1,186 from Emergency fund.").
       const from = a.title.match(/^Move \$[\d,.]+ from (.+?) by [A-Z][a-z]{2} \d+$/)?.[1];
-      return amt ? `Needs ${wholeText(amt)} from ${from && !from.includes(" and ") ? from : "savings"}.` : "Needs money from savings.";
+      return amt ? `Needs ${wholeText(amt)} from ${from && !from.includes(" and ") ? from : "savings"}${a.detail.includes("includes $100") ? ", including a $100 buffer" : ""}.` : "Needs money from savings.";
     }
     case "skip_plan":
       // Name the plan ("Needs you to skip Ski weekend."), in whole dollars.

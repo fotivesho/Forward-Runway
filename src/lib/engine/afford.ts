@@ -379,6 +379,7 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
   const gap = usesCushion ? Math.min(potGap, cushionGap + 10_000) : potGap;
   const needFromSavings = Math.min(available, round1(gap));
   const savingsCovers = gap > 0 && available >= gap;
+  const buffered = usesCushion && cushionGap + 10_000 < potGap && needFromSavings === round1(gap);
   if (usesCushion && savingsCovers) {
     room.cushion = Math.max(0, withKeep - needFromSavings);
     if (keepShort > 0) room.keep = keepShort;
@@ -389,7 +390,7 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
       kind: "move",
       rank: 3,
       title: `Move ${savingsTitle(needFromSavings)} ${cash.date <= input.today ? "today" : `by ${formatShort(cash.date)}`}`,
-      detail: `Move ${savingsTitle(needFromSavings)} into checking ${cash.date <= input.today ? "today" : `by ${formatShort(cash.date)}`}, so this is paid without squeezing your everyday spending. Afterwards, ${rebuildText(needFromSavings)} to refill your savings.`,
+      detail: `Move ${savingsTitle(needFromSavings)} into checking ${cash.date <= input.today ? "today" : `by ${formatShort(cash.date)}`}, so this is paid without squeezing your everyday spending.${buffered ? " That includes $100 so you don't land right on your minimum." : ""} Afterwards, ${rebuildText(needFromSavings)} to refill your savings.`,
       apply: { moves: movesFor(needFromSavings), date: cash.date },
     });
   }

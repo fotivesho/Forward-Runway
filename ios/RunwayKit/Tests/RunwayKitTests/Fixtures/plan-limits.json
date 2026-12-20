@@ -5822,7 +5822,7 @@
     "x2"
    ],
    "ways": {
-    "x2": "Needs $1,095 from savings."
+    "x2": "Needs $1,095 from savings, including a $100 buffer."
    },
    "slows": {
     "demo-1": "Wedding",
@@ -14411,9 +14411,9 @@
     "x2"
    ],
    "ways": {
-    "demo-2": "Needs $990 from savings.",
-    "demo-3": "Needs $590 from savings.",
-    "x2": "Needs $2,290 from savings."
+    "demo-2": "Needs $990 from savings, including a $100 buffer.",
+    "demo-3": "Needs $590 from savings, including a $100 buffer.",
+    "x2": "Needs $2,290 from savings, including a $100 buffer."
    },
    "slows": {
     "demo-1": "Wedding",
@@ -25781,7 +25781,7 @@
      "action": {
       "kind": "move",
       "title": "Move $1,550 from Emergency fund by Jan 15",
-      "detail": "Move $1,550 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $259/month for 6 months to refill your savings.",
+      "detail": "Move $1,550 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $259/month for 6 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -26120,7 +26120,7 @@
      "action": {
       "kind": "move",
       "title": "Move $1,550 from Emergency fund by Jan 15",
-      "detail": "Move $1,550 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $259/month for 6 months to refill your savings.",
+      "detail": "Move $1,550 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $259/month for 6 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -27527,7 +27527,7 @@
      "action": {
       "kind": "move",
       "title": "Move $1,850 from Emergency fund by Jan 15",
-      "detail": "Move $1,850 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $309/month for 6 months to refill your savings.",
+      "detail": "Move $1,850 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $309/month for 6 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -28184,7 +28184,7 @@
      "action": {
       "kind": "move",
       "title": "Move $1,550 from Emergency fund by Jan 12",
-      "detail": "Move $1,550 from Emergency fund into checking by Jan 12, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $259/month for 6 months to refill your savings.",
+      "detail": "Move $1,550 from Emergency fund into checking by Jan 12, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $259/month for 6 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -28332,7 +28332,7 @@
      "action": {
       "kind": "move",
       "title": "Move $1,550 from Emergency fund by Jan 12",
-      "detail": "Move $1,550 from Emergency fund into checking by Jan 12, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $259/month for 6 months to refill your savings.",
+      "detail": "Move $1,550 from Emergency fund into checking by Jan 12, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $259/month for 6 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -28517,7 +28517,7 @@
      "action": {
       "kind": "move",
       "title": "Move $1,550 from Emergency fund by Feb 16",
-      "detail": "Move $1,550 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $259/month for 6 months to refill your savings.",
+      "detail": "Move $1,550 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $259/month for 6 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -29482,7 +29482,7 @@
      "action": {
       "kind": "move",
       "title": "Move $1,640 from Emergency fund by Feb 16",
-      "detail": "Move $1,640 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $274/month for 6 months to refill your savings.",
+      "detail": "Move $1,640 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $274/month for 6 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -36634,9 +36634,9 @@
     "x2"
    ],
    "ways": {
-    "demo-2": "Needs $990 from savings.",
-    "demo-3": "Needs $590 from savings.",
-    "x2": "Needs $2,290 from savings."
+    "demo-2": "Needs $990 from savings, including a $100 buffer.",
+    "demo-3": "Needs $590 from savings, including a $100 buffer.",
+    "x2": "Needs $2,290 from savings, including a $100 buffer."
    },
    "slows": {
     "demo-1": "Wedding",

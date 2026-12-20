@@ -159,7 +159,8 @@ public enum AffordText {
             // Name the account when it all comes from one ("Needs $1,186 from Emergency fund.").
             let from = groups(#"^Move \$[\d,.]+ from (.+?) by [A-Z][a-z]{2} \d+$"#, a.title)?[1]
             let src = from.flatMap { $0.contains(" and ") ? nil : $0 } ?? "savings"
-            return amt.map { "Needs \(wholeText($0)) from \(src)." } ?? "Needs money from savings."
+            let buf = a.detail.contains("includes $100") ? ", including a $100 buffer" : ""
+            return amt.map { "Needs \(wholeText($0)) from \(src)\(buf)." } ?? "Needs money from savings."
         case .skipPlan:
             // Name the plan ("Needs you to skip Ski weekend."), in whole dollars.
             guard a.title.hasPrefix("Skip ") else { return "Needs you to skip another plan." }

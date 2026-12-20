@@ -30120,7 +30120,7 @@
     "action": {
      "kind": "move",
      "title": "Move $1,842 from Emergency fund by Dec 4",
-     "detail": "Move $1,842 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $307/month for 6 months to refill your savings.",
+     "detail": "Move $1,842 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $307/month for 6 months to refill your savings.",
      "apply": {
       "moves": [
        {
@@ -30257,7 +30257,7 @@
      "action": {
       "kind": "move",
       "title": "Move $1,842 from Emergency fund by Dec 4",
-      "detail": "Move $1,842 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $307/month for 6 months to refill your savings.",
+      "detail": "Move $1,842 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $307/month for 6 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -30442,7 +30442,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,842 from Emergency fund. Move it first: without it, checking would go below $0 on Dec 4, down to −$1,242 on Dec 6: you could be charged an overdraft fee."
+    "why": "Needs $1,842 from Emergency fund, including a $100 buffer. Move it first: without it, checking would go below $0 on Dec 4, down to −$1,242 on Dec 6: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -30541,7 +30541,7 @@
     "action": {
      "kind": "move",
      "title": "Move $1,297 from Emergency fund by Jan 15",
-     "detail": "Move $1,297 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $433/month for 3 months to refill your savings.",
+     "detail": "Move $1,297 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $433/month for 3 months to refill your savings.",
      "apply": {
       "moves": [
        {
@@ -30722,7 +30722,7 @@
      "action": {
       "kind": "move",
       "title": "Move $1,297 from Emergency fund by Jan 15",
-      "detail": "Move $1,297 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $433/month for 3 months to refill your savings.",
+      "detail": "Move $1,297 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $433/month for 3 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -30902,7 +30902,7 @@
      "action": {
       "kind": "move",
       "title": "Move $1,297 from Emergency fund by Jan 15",
-      "detail": "Move $1,297 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $433/month for 3 months to refill your savings.",
+      "detail": "Move $1,297 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $433/month for 3 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -31138,7 +31138,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,297 from Emergency fund. Move it first: without it, checking would go below $0 on Jan 15, when the $5,610 Visa Rewards bill is paid, down to −$697 on Jan 17: you could be charged an overdraft fee."
+    "why": "Needs $1,297 from Emergency fund, including a $100 buffer. Move it first: without it, checking would go below $0 on Jan 15, when the $5,610 Visa Rewards bill is paid, down to −$697 on Jan 17: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -31199,7 +31199,7 @@
     "action": {
      "kind": "move",
      "title": "Move $1,297 from Emergency fund by Dec 15",
-     "detail": "Move $1,297 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $433/month for 3 months to refill your savings.",
+     "detail": "Move $1,297 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $433/month for 3 months to refill your savings.",
      "apply": {
       "moves": [
        {
@@ -31336,7 +31336,7 @@
      "action": {
       "kind": "move",
       "title": "Move $1,297 from Emergency fund by Dec 15",
-      "detail": "Move $1,297 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $433/month for 3 months to refill your savings.",
+      "detail": "Move $1,297 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $433/month for 3 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -31521,7 +31521,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,297 from Emergency fund. Move it first: without it, checking would go below $0 on Dec 15, down to −$697 on Jan 17: you could be charged an overdraft fee."
+    "why": "Needs $1,297 from Emergency fund, including a $100 buffer. Move it first: without it, checking would go below $0 on Dec 15, down to −$697 on Jan 17: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -31620,7 +31620,7 @@
     "action": {
      "kind": "move",
      "title": "Move $1,297 from Emergency fund by Jan 15",
-     "detail": "Move $1,297 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $433/month for 3 months to refill your savings.",
+     "detail": "Move $1,297 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $433/month for 3 months to refill your savings.",
      "apply": {
       "moves": [
        {
@@ -31801,7 +31801,7 @@
      "action": {
       "kind": "move",
       "title": "Move $1,297 from Emergency fund by Jan 15",
-      "detail": "Move $1,297 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $433/month for 3 months to refill your savings.",
+      "detail": "Move $1,297 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $433/month for 3 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -31981,7 +31981,7 @@
      "action": {
       "kind": "move",
       "title": "Move $1,297 from Emergency fund by Jan 15",
-      "detail": "Move $1,297 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $433/month for 3 months to refill your savings.",
+      "detail": "Move $1,297 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $433/month for 3 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -32217,7 +32217,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,297 from Emergency fund. Move it first: without it, checking would go below $0 on Jan 15, when the $5,610 Visa Rewards bill is paid, down to −$697 on Jan 17: you could be charged an overdraft fee."
+    "why": "Needs $1,297 from Emergency fund, including a $100 buffer. Move it first: without it, checking would go below $0 on Jan 15, when the $5,610 Visa Rewards bill is paid, down to −$697 on Jan 17: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -32278,7 +32278,7 @@
     "action": {
      "kind": "move",
      "title": "Move $1,297 from Emergency fund by Jan 2",
-     "detail": "Move $1,297 from Emergency fund into checking by Jan 2, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $433/month for 3 months to refill your savings.",
+     "detail": "Move $1,297 from Emergency fund into checking by Jan 2, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $433/month for 3 months to refill your savings.",
      "apply": {
       "moves": [
        {
@@ -32415,7 +32415,7 @@
      "action": {
       "kind": "move",
       "title": "Move $1,297 from Emergency fund by Jan 2",
-      "detail": "Move $1,297 from Emergency fund into checking by Jan 2, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $433/month for 3 months to refill your savings.",
+      "detail": "Move $1,297 from Emergency fund into checking by Jan 2, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $433/month for 3 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -32600,7 +32600,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,297 from Emergency fund. Move it first: without it, checking would go below $0 on Jan 2, down to −$697 on Jan 17: you could be charged an overdraft fee."
+    "why": "Needs $1,297 from Emergency fund, including a $100 buffer. Move it first: without it, checking would go below $0 on Jan 2, down to −$697 on Jan 17: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -32699,7 +32699,7 @@
     "action": {
      "kind": "move",
      "title": "Move $878 from Emergency fund by Feb 16",
-     "detail": "Move $878 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $439/month for 2 months to refill your savings.",
+     "detail": "Move $878 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $439/month for 2 months to refill your savings.",
      "apply": {
       "moves": [
        {
@@ -32862,7 +32862,7 @@
      "action": {
       "kind": "move",
       "title": "Move $878 from Emergency fund by Feb 16",
-      "detail": "Move $878 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $439/month for 2 months to refill your savings.",
+      "detail": "Move $878 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $439/month for 2 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -33080,7 +33080,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $878 from Emergency fund. Move it first: without it, checking would go below $0 (to −$278) on Feb 28, when Wedding savings ($300) comes out: you could be charged an overdraft fee."
+    "why": "Needs $878 from Emergency fund, including a $100 buffer. Move it first: without it, checking would go below $0 (to −$278) on Feb 28, when Wedding savings ($300) comes out: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -37603,7 +37603,7 @@
     "action": {
      "kind": "move",
      "title": "Move $1,842 from Emergency fund by Dec 4",
-     "detail": "Move $1,842 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $614/month for 3 months to refill your savings.",
+     "detail": "Move $1,842 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $614/month for 3 months to refill your savings.",
      "apply": {
       "moves": [
        {
@@ -37740,7 +37740,7 @@
      "action": {
       "kind": "move",
       "title": "Move $1,842 from Emergency fund by Dec 4",
-      "detail": "Move $1,842 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $614/month for 3 months to refill your savings.",
+      "detail": "Move $1,842 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $614/month for 3 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -37925,7 +37925,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,842 from Emergency fund. Move it first: without it, checking would go below $0 on Dec 4, down to −$1,242 on Dec 6: you could be charged an overdraft fee."
+    "why": "Needs $1,842 from Emergency fund, including a $100 buffer. Move it first: without it, checking would go below $0 on Dec 4, down to −$1,242 on Dec 6: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -38464,7 +38464,7 @@
     "action": {
      "kind": "move",
      "title": "Move $1,189 from Emergency fund by Dec 15",
-     "detail": "Move $1,189 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $595/month for 2 months to refill your savings.",
+     "detail": "Move $1,189 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $595/month for 2 months to refill your savings.",
      "apply": {
       "moves": [
        {
@@ -38601,7 +38601,7 @@
      "action": {
       "kind": "move",
       "title": "Move $1,189 from Emergency fund by Dec 15",
-      "detail": "Move $1,189 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $595/month for 2 months to refill your savings.",
+      "detail": "Move $1,189 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $595/month for 2 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -38786,7 +38786,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,189 from Emergency fund. Move it first: without it, checking would go below $0 on Dec 15, down to −$589 on Dec 20: you could be charged an overdraft fee."
+    "why": "Needs $1,189 from Emergency fund, including a $100 buffer. Move it first: without it, checking would go below $0 on Dec 15, down to −$589 on Dec 20: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -39325,7 +39325,7 @@
     "action": {
      "kind": "move",
      "title": "Move $865 from Emergency fund by Jan 2",
-     "detail": "Move $865 from Emergency fund into checking by Jan 2, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $433/month for 2 months to refill your savings.",
+     "detail": "Move $865 from Emergency fund into checking by Jan 2, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $433/month for 2 months to refill your savings.",
      "apply": {
       "moves": [
        {
@@ -39462,7 +39462,7 @@
      "action": {
       "kind": "move",
       "title": "Move $865 from Emergency fund by Jan 2",
-      "detail": "Move $865 from Emergency fund into checking by Jan 2, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $433/month for 2 months to refill your savings.",
+      "detail": "Move $865 from Emergency fund into checking by Jan 2, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $433/month for 2 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -39647,7 +39647,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $865 from Emergency fund. Move it first: without it, checking would go below $0 on Jan 2, down to −$265 on Jan 3: you could be charged an overdraft fee."
+    "why": "Needs $865 from Emergency fund, including a $100 buffer. Move it first: without it, checking would go below $0 on Jan 2, down to −$265 on Jan 3: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -42722,7 +42722,7 @@
     "action": {
      "kind": "move",
      "title": "Move $308 from Emergency fund by Dec 4",
-     "detail": "Move $308 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $154/month for 2 months to refill your savings.",
+     "detail": "Move $308 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $154/month for 2 months to refill your savings.",
      "apply": {
       "moves": [
        {
@@ -42842,7 +42842,7 @@
      "action": {
       "kind": "move",
       "title": "Move $308 from Emergency fund by Dec 4",
-      "detail": "Move $308 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $154/month for 2 months to refill your savings.",
+      "detail": "Move $308 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $154/month for 2 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -42961,7 +42961,7 @@
      "action": {
       "kind": "move",
       "title": "Move $308 from Emergency fund by Dec 4",
-      "detail": "Move $308 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $154/month for 2 months to refill your savings.",
+      "detail": "Move $308 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $154/month for 2 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -43039,7 +43039,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $308 from Emergency fund. If you don't move savings, your balance would dip to $292 on Jan 17, under your $500 minimum. The move keeps you $100 above it."
+    "why": "Needs $308 from Emergency fund, including a $100 buffer. If you don't move savings, your balance would dip to $292 on Jan 17, under your $500 minimum. The move keeps you $100 above it."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -43138,7 +43138,7 @@
     "action": {
      "kind": "move",
      "title": "Move $308 from Emergency fund by Jan 15",
-     "detail": "Move $308 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $154/month for 2 months to refill your savings.",
+     "detail": "Move $308 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $154/month for 2 months to refill your savings.",
      "apply": {
       "moves": [
        {
@@ -43293,7 +43293,7 @@
      "action": {
       "kind": "move",
       "title": "Move $308 from Emergency fund by Jan 15",
-      "detail": "Move $308 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $154/month for 2 months to refill your savings.",
+      "detail": "Move $308 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $154/month for 2 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -43504,7 +43504,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $308 from Emergency fund. If you don't move savings, your balance would dip to $292 on Jan 17, under your $500 minimum. The move keeps you $100 above it."
+    "why": "Needs $308 from Emergency fund, including a $100 buffer. If you don't move savings, your balance would dip to $292 on Jan 17, under your $500 minimum. The move keeps you $100 above it."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -43577,7 +43577,7 @@
      {
       "kind": "move",
       "title": "Move $308 from Emergency fund by Dec 15",
-      "detail": "Move $308 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $154/month for 2 months to refill your savings.",
+      "detail": "Move $308 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $154/month for 2 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -43703,7 +43703,7 @@
       {
        "kind": "move",
        "title": "Move $308 from Emergency fund by Dec 15",
-       "detail": "Move $308 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $154/month for 2 months to refill your savings.",
+       "detail": "Move $308 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $154/month for 2 months to refill your savings.",
        "apply": {
         "moves": [
          {
@@ -43828,7 +43828,7 @@
       {
        "kind": "move",
        "title": "Move $308 from Emergency fund by Dec 15",
-       "detail": "Move $308 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $154/month for 2 months to refill your savings.",
+       "detail": "Move $308 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $154/month for 2 months to refill your savings.",
        "apply": {
         "moves": [
          {
@@ -44088,7 +44088,7 @@
     "action": {
      "kind": "move",
      "title": "Move $308 from Emergency fund by Jan 15",
-     "detail": "Move $308 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $154/month for 2 months to refill your savings.",
+     "detail": "Move $308 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $154/month for 2 months to refill your savings.",
      "apply": {
       "moves": [
        {
@@ -44243,7 +44243,7 @@
      "action": {
       "kind": "move",
       "title": "Move $308 from Emergency fund by Jan 15",
-      "detail": "Move $308 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $154/month for 2 months to refill your savings.",
+      "detail": "Move $308 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $154/month for 2 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -44454,7 +44454,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $308 from Emergency fund. If you don't move savings, your balance would dip to $292 on Jan 17, under your $500 minimum. The move keeps you $100 above it."
+    "why": "Needs $308 from Emergency fund, including a $100 buffer. If you don't move savings, your balance would dip to $292 on Jan 17, under your $500 minimum. The move keeps you $100 above it."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -44783,7 +44783,7 @@
     "action": {
      "kind": "move",
      "title": "Move $1,208 from Emergency fund by Dec 4",
-     "detail": "Move $1,208 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $403/month for 3 months to refill your savings.",
+     "detail": "Move $1,208 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $403/month for 3 months to refill your savings.",
      "apply": {
       "moves": [
        {
@@ -44911,7 +44911,7 @@
      "action": {
       "kind": "move",
       "title": "Move $1,208 from Emergency fund by Dec 4",
-      "detail": "Move $1,208 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $403/month for 3 months to refill your savings.",
+      "detail": "Move $1,208 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $403/month for 3 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -45038,7 +45038,7 @@
      "action": {
       "kind": "move",
       "title": "Move $1,208 from Emergency fund by Dec 4",
-      "detail": "Move $1,208 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $403/month for 3 months to refill your savings.",
+      "detail": "Move $1,208 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $403/month for 3 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -45123,7 +45123,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,208 from Emergency fund. Move it first: without it, checking would go below $0 on Jan 15, when the $865 Visa Rewards bill is paid, down to −$608 on Jan 17: you could be charged an overdraft fee."
+    "why": "Needs $1,208 from Emergency fund, including a $100 buffer. Move it first: without it, checking would go below $0 on Jan 15, when the $865 Visa Rewards bill is paid, down to −$608 on Jan 17: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -45222,7 +45222,7 @@
     "action": {
      "kind": "move",
      "title": "Move $1,208 from Emergency fund by Jan 15",
-     "detail": "Move $1,208 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $403/month for 3 months to refill your savings.",
+     "detail": "Move $1,208 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $403/month for 3 months to refill your savings.",
      "apply": {
       "moves": [
        {
@@ -45385,7 +45385,7 @@
      "action": {
       "kind": "move",
       "title": "Move $1,208 from Emergency fund by Jan 15",
-      "detail": "Move $1,208 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $403/month for 3 months to refill your savings.",
+      "detail": "Move $1,208 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $403/month for 3 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -45604,7 +45604,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,208 from Emergency fund. Move it first: without it, checking would go below $0 on Jan 15, when the $2,065 Visa Rewards bill is paid, down to −$608 on Jan 17: you could be charged an overdraft fee."
+    "why": "Needs $1,208 from Emergency fund, including a $100 buffer. Move it first: without it, checking would go below $0 on Jan 15, when the $2,065 Visa Rewards bill is paid, down to −$608 on Jan 17: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -45677,7 +45677,7 @@
      {
       "kind": "move",
       "title": "Move $1,208 from Emergency fund by Dec 15",
-      "detail": "Move $1,208 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $403/month for 3 months to refill your savings.",
+      "detail": "Move $1,208 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $403/month for 3 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -45806,7 +45806,7 @@
       {
        "kind": "move",
        "title": "Move $1,208 from Emergency fund by Dec 15",
-       "detail": "Move $1,208 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $403/month for 3 months to refill your savings.",
+       "detail": "Move $1,208 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $403/month for 3 months to refill your savings.",
        "apply": {
         "moves": [
          {
@@ -45934,7 +45934,7 @@
       {
        "kind": "move",
        "title": "Move $1,208 from Emergency fund by Dec 15",
-       "detail": "Move $1,208 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $403/month for 3 months to refill your savings.",
+       "detail": "Move $1,208 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $403/month for 3 months to refill your savings.",
        "apply": {
         "moves": [
          {
@@ -46228,7 +46228,7 @@
     "action": {
      "kind": "move",
      "title": "Move $1,208 from Emergency fund by Jan 15",
-     "detail": "Move $1,208 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $403/month for 3 months to refill your savings.",
+     "detail": "Move $1,208 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $403/month for 3 months to refill your savings.",
      "apply": {
       "moves": [
        {
@@ -46391,7 +46391,7 @@
      "action": {
       "kind": "move",
       "title": "Move $1,208 from Emergency fund by Jan 15",
-      "detail": "Move $1,208 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $403/month for 3 months to refill your savings.",
+      "detail": "Move $1,208 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $403/month for 3 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -46610,7 +46610,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,208 from Emergency fund. Move it first: without it, checking would go below $0 on Jan 15, when the $2,065 Visa Rewards bill is paid, down to −$608 on Jan 17: you could be charged an overdraft fee."
+    "why": "Needs $1,208 from Emergency fund, including a $100 buffer. Move it first: without it, checking would go below $0 on Jan 15, when the $2,065 Visa Rewards bill is paid, down to −$608 on Jan 17: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -47189,7 +47189,7 @@
     "action": {
      "kind": "move",
      "title": "Move $4,008 from Emergency fund by Dec 4",
-     "detail": "Move $4,008 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $334/month for 12 months to refill your savings.",
+     "detail": "Move $4,008 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $334/month for 12 months to refill your savings.",
      "apply": {
       "moves": [
        {
@@ -47317,7 +47317,7 @@
      "action": {
       "kind": "move",
       "title": "Move $4,008 from Emergency fund by Dec 4",
-      "detail": "Move $4,008 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $334/month for 12 months to refill your savings.",
+      "detail": "Move $4,008 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $334/month for 12 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -47402,7 +47402,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $4,008 from Emergency fund. Move it first: without it, checking would go below $0 on Dec 4, down to −$3,408 on Jan 17: you could be charged an overdraft fee."
+    "why": "Needs $4,008 from Emergency fund, including a $100 buffer. Move it first: without it, checking would go below $0 on Dec 4, down to −$3,408 on Jan 17: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -47501,7 +47501,7 @@
     "action": {
      "kind": "move",
      "title": "Move $4,008 from Emergency fund by Jan 15",
-     "detail": "Move $4,008 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $334/month for 12 months to refill your savings.",
+     "detail": "Move $4,008 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $334/month for 12 months to refill your savings.",
      "apply": {
       "moves": [
        {
@@ -47664,7 +47664,7 @@
      "action": {
       "kind": "move",
       "title": "Move $4,008 from Emergency fund by Jan 15",
-      "detail": "Move $4,008 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $334/month for 12 months to refill your savings.",
+      "detail": "Move $4,008 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $334/month for 12 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -47883,7 +47883,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $4,008 from Emergency fund. Move it first: without it, checking would go below $0 on Jan 15, when the $4,865 Visa Rewards bill is paid, down to −$3,408 on Jan 17: you could be charged an overdraft fee."
+    "why": "Needs $4,008 from Emergency fund, including a $100 buffer. Move it first: without it, checking would go below $0 on Jan 15, when the $4,865 Visa Rewards bill is paid, down to −$3,408 on Jan 17: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -48256,7 +48256,7 @@
     "action": {
      "kind": "move",
      "title": "Move $4,008 from Emergency fund by Jan 15",
-     "detail": "Move $4,008 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $334/month for 12 months to refill your savings.",
+     "detail": "Move $4,008 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $334/month for 12 months to refill your savings.",
      "apply": {
       "moves": [
        {
@@ -48419,7 +48419,7 @@
      "action": {
       "kind": "move",
       "title": "Move $4,008 from Emergency fund by Jan 15",
-      "detail": "Move $4,008 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $334/month for 12 months to refill your savings.",
+      "detail": "Move $4,008 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $334/month for 12 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -48638,7 +48638,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $4,008 from Emergency fund. Move it first: without it, checking would go below $0 on Jan 15, when the $4,865 Visa Rewards bill is paid, down to −$3,408 on Jan 17: you could be charged an overdraft fee."
+    "why": "Needs $4,008 from Emergency fund, including a $100 buffer. Move it first: without it, checking would go below $0 on Jan 15, when the $4,865 Visa Rewards bill is paid, down to −$3,408 on Jan 17: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -49124,7 +49124,7 @@
     "action": {
      "kind": "move",
      "title": "Move $2,772 from Emergency fund by Feb 16",
-     "detail": "Move $2,772 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $462/month for 6 months to refill your savings.",
+     "detail": "Move $2,772 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $462/month for 6 months to refill your savings.",
      "apply": {
       "moves": [
        {
@@ -49287,7 +49287,7 @@
      "action": {
       "kind": "move",
       "title": "Move $2,772 from Emergency fund by Feb 16",
-      "detail": "Move $2,772 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $462/month for 6 months to refill your savings.",
+      "detail": "Move $2,772 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $462/month for 6 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -49506,7 +49506,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $2,772 from Emergency fund. Move it first: without it, checking would go below $0 on Feb 16, when the $4,535 Visa Rewards bill is paid, down to −$2,172 on Feb 28: you could be charged an overdraft fee."
+    "why": "Needs $2,772 from Emergency fund, including a $100 buffer. Move it first: without it, checking would go below $0 on Feb 16, when the $4,535 Visa Rewards bill is paid, down to −$2,172 on Feb 28: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -51211,7 +51211,7 @@
      {
       "kind": "move",
       "title": "Move $508 from Emergency fund by Dec 8",
-      "detail": "Move $508 from Emergency fund into checking by Dec 8, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $254/month for 2 months to refill your savings.",
+      "detail": "Move $508 from Emergency fund into checking by Dec 8, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $254/month for 2 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -51346,7 +51346,7 @@
       {
        "kind": "move",
        "title": "Move $508 from Emergency fund by Dec 8",
-       "detail": "Move $508 from Emergency fund into checking by Dec 8, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $254/month for 2 months to refill your savings.",
+       "detail": "Move $508 from Emergency fund into checking by Dec 8, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $254/month for 2 months to refill your savings.",
        "apply": {
         "moves": [
          {
@@ -51480,7 +51480,7 @@
       {
        "kind": "move",
        "title": "Move $508 from Emergency fund by Dec 8",
-       "detail": "Move $508 from Emergency fund into checking by Dec 8, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $254/month for 2 months to refill your savings.",
+       "detail": "Move $508 from Emergency fund into checking by Dec 8, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $254/month for 2 months to refill your savings.",
        "apply": {
         "moves": [
          {
@@ -64388,7 +64388,7 @@
     "action": {
      "kind": "move",
      "title": "Move $992 from Emergency fund by Feb 27",
-     "detail": "Move $992 from Emergency fund into checking by Feb 27, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $331/month for 3 months to refill your savings.",
+     "detail": "Move $992 from Emergency fund into checking by Feb 27, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $331/month for 3 months to refill your savings.",
      "apply": {
       "moves": [
        {
@@ -64530,7 +64530,7 @@
      "action": {
       "kind": "move",
       "title": "Move $992 from Emergency fund by Feb 27",
-      "detail": "Move $992 from Emergency fund into checking by Feb 27, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $331/month for 3 months to refill your savings.",
+      "detail": "Move $992 from Emergency fund into checking by Feb 27, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $331/month for 3 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -64720,7 +64720,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $992 from Emergency fund. Move it first: without it, checking would go below $0 (to −$392) on Mar 1, when Rent ($1,650) comes out: you could be charged an overdraft fee."
+    "why": "Needs $992 from Emergency fund, including a $100 buffer. Move it first: without it, checking would go below $0 (to −$392) on Mar 1, when Rent ($1,650) comes out: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -64951,7 +64951,7 @@
      {
       "kind": "move",
       "title": "Move $199 from Emergency fund by Mar 10",
-      "detail": "Move $199 from Emergency fund into checking by Mar 10, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $100/month for 2 months to refill your savings.",
+      "detail": "Move $199 from Emergency fund into checking by Mar 10, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $100/month for 2 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -65080,7 +65080,7 @@
       {
        "kind": "move",
        "title": "Move $199 from Emergency fund by Mar 10",
-       "detail": "Move $199 from Emergency fund into checking by Mar 10, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $100/month for 2 months to refill your savings.",
+       "detail": "Move $199 from Emergency fund into checking by Mar 10, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $100/month for 2 months to refill your savings.",
        "apply": {
         "moves": [
          {
@@ -65208,7 +65208,7 @@
       {
        "kind": "move",
        "title": "Move $199 from Emergency fund by Mar 10",
-       "detail": "Move $199 from Emergency fund into checking by Mar 10, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $100/month for 2 months to refill your savings.",
+       "detail": "Move $199 from Emergency fund into checking by Mar 10, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $100/month for 2 months to refill your savings.",
        "apply": {
         "moves": [
          {
@@ -65953,7 +65953,7 @@
     "action": {
      "kind": "move",
      "title": "Move $3,792 from Emergency fund by Feb 27",
-     "detail": "Move $3,792 from Emergency fund into checking by Feb 27, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $316/month for 12 months to refill your savings.",
+     "detail": "Move $3,792 from Emergency fund into checking by Feb 27, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $316/month for 12 months to refill your savings.",
      "apply": {
       "moves": [
        {
@@ -66090,7 +66090,7 @@
      "action": {
       "kind": "move",
       "title": "Move $3,792 from Emergency fund by Feb 27",
-      "detail": "Move $3,792 from Emergency fund into checking by Feb 27, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $316/month for 12 months to refill your savings.",
+      "detail": "Move $3,792 from Emergency fund into checking by Feb 27, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $316/month for 12 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -66275,7 +66275,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $3,792 from Emergency fund. Move it first: without it, checking would go below $0 on Feb 27, down to −$3,192 on Mar 1: you could be charged an overdraft fee."
+    "why": "Needs $3,792 from Emergency fund, including a $100 buffer. Move it first: without it, checking would go below $0 on Feb 27, down to −$3,192 on Mar 1: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -66374,7 +66374,7 @@
     "action": {
      "kind": "move",
      "title": "Move $2,882 from Emergency fund by Apr 15",
-     "detail": "Move $2,882 from Emergency fund into checking by Apr 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $241/month for 12 months to refill your savings.",
+     "detail": "Move $2,882 from Emergency fund into checking by Apr 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $241/month for 12 months to refill your savings.",
      "apply": {
       "moves": [
        {
@@ -66537,7 +66537,7 @@
      "action": {
       "kind": "move",
       "title": "Move $2,882 from Emergency fund by Apr 15",
-      "detail": "Move $2,882 from Emergency fund into checking by Apr 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $241/month for 12 months to refill your savings.",
+      "detail": "Move $2,882 from Emergency fund into checking by Apr 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $241/month for 12 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -66755,7 +66755,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $2,882 from Emergency fund. Move it first: without it, checking would go below $0 on Apr 15, when the $5,882 Visa Rewards bill is paid, down to −$2,282 on May 24: you could be charged an overdraft fee."
+    "why": "Needs $2,882 from Emergency fund, including a $100 buffer. Move it first: without it, checking would go below $0 on Apr 15, when the $5,882 Visa Rewards bill is paid, down to −$2,282 on May 24: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -66816,7 +66816,7 @@
     "action": {
      "kind": "move",
      "title": "Move $2,999 from Emergency fund by Mar 10",
-     "detail": "Move $2,999 from Emergency fund into checking by Mar 10, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $250/month for 12 months to refill your savings.",
+     "detail": "Move $2,999 from Emergency fund into checking by Mar 10, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $250/month for 12 months to refill your savings.",
      "apply": {
       "moves": [
        {
@@ -66953,7 +66953,7 @@
      "action": {
       "kind": "move",
       "title": "Move $2,999 from Emergency fund by Mar 10",
-      "detail": "Move $2,999 from Emergency fund into checking by Mar 10, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $250/month for 12 months to refill your savings.",
+      "detail": "Move $2,999 from Emergency fund into checking by Mar 10, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $250/month for 12 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -67138,7 +67138,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $2,999 from Emergency fund. Move it first: without it, checking would go below $0 on Mar 10, down to −$2,399 on Mar 15: you could be charged an overdraft fee."
+    "why": "Needs $2,999 from Emergency fund, including a $100 buffer. Move it first: without it, checking would go below $0 on Mar 10, down to −$2,399 on Mar 15: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -67237,7 +67237,7 @@
     "action": {
      "kind": "move",
      "title": "Move $2,882 from Emergency fund by Apr 15",
-     "detail": "Move $2,882 from Emergency fund into checking by Apr 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $241/month for 12 months to refill your savings.",
+     "detail": "Move $2,882 from Emergency fund into checking by Apr 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $241/month for 12 months to refill your savings.",
      "apply": {
       "moves": [
        {
@@ -67400,7 +67400,7 @@
      "action": {
       "kind": "move",
       "title": "Move $2,882 from Emergency fund by Apr 15",
-      "detail": "Move $2,882 from Emergency fund into checking by Apr 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $241/month for 12 months to refill your savings.",
+      "detail": "Move $2,882 from Emergency fund into checking by Apr 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $241/month for 12 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -67618,7 +67618,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $2,882 from Emergency fund. Move it first: without it, checking would go below $0 on Apr 15, when the $5,882 Visa Rewards bill is paid, down to −$2,282 on May 24: you could be charged an overdraft fee."
+    "why": "Needs $2,882 from Emergency fund, including a $100 buffer. Move it first: without it, checking would go below $0 on Apr 15, when the $5,882 Visa Rewards bill is paid, down to −$2,282 on May 24: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -67679,7 +67679,7 @@
     "action": {
      "kind": "move",
      "title": "Move $2,882 from Emergency fund by Mar 28",
-     "detail": "Move $2,882 from Emergency fund into checking by Mar 28, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $241/month for 12 months to refill your savings.",
+     "detail": "Move $2,882 from Emergency fund into checking by Mar 28, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $241/month for 12 months to refill your savings.",
      "apply": {
       "moves": [
        {
@@ -67816,7 +67816,7 @@
      "action": {
       "kind": "move",
       "title": "Move $2,882 from Emergency fund by Mar 28",
-      "detail": "Move $2,882 from Emergency fund into checking by Mar 28, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $241/month for 12 months to refill your savings.",
+      "detail": "Move $2,882 from Emergency fund into checking by Mar 28, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $241/month for 12 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -67999,7 +67999,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $2,882 from Emergency fund. Move it first: without it, checking would go below $0 on Mar 28, down to −$2,282 on May 24: you could be charged an overdraft fee."
+    "why": "Needs $2,882 from Emergency fund, including a $100 buffer. Move it first: without it, checking would go below $0 on Mar 28, down to −$2,282 on May 24: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -68098,7 +68098,7 @@
     "action": {
      "kind": "move",
      "title": "Move $2,882 from Emergency fund by May 17",
-     "detail": "Move $2,882 from Emergency fund into checking by May 17, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $241/month for 12 months to refill your savings.",
+     "detail": "Move $2,882 from Emergency fund into checking by May 17, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $241/month for 12 months to refill your savings.",
      "apply": {
       "moves": [
        {
@@ -68261,7 +68261,7 @@
      "action": {
       "kind": "move",
       "title": "Move $2,882 from Emergency fund by May 17",
-      "detail": "Move $2,882 from Emergency fund into checking by May 17, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $241/month for 12 months to refill your savings.",
+      "detail": "Move $2,882 from Emergency fund into checking by May 17, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $241/month for 12 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -68479,7 +68479,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $2,882 from Emergency fund. Move it first: without it, checking would go below $0 on May 17, when the $7,333 Visa Rewards bill is paid, down to −$2,282 on May 24: you could be charged an overdraft fee."
+    "why": "Needs $2,882 from Emergency fund, including a $100 buffer. Move it first: without it, checking would go below $0 on May 17, when the $7,333 Visa Rewards bill is paid, down to −$2,282 on May 24: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -73049,7 +73049,7 @@
     "action": {
      "kind": "move",
      "title": "Move $1,842 from Emergency fund by Dec 4",
-     "detail": "Move $1,842 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $614/month for 3 months to refill your savings.",
+     "detail": "Move $1,842 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $614/month for 3 months to refill your savings.",
      "apply": {
       "moves": [
        {
@@ -73186,7 +73186,7 @@
      "action": {
       "kind": "move",
       "title": "Move $1,842 from Emergency fund by Dec 4",
-      "detail": "Move $1,842 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $614/month for 3 months to refill your savings.",
+      "detail": "Move $1,842 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $614/month for 3 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -73371,7 +73371,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,842 from Emergency fund. Move it first: without it, checking would go below $0 on Dec 4, down to −$1,242 on Dec 6: you could be charged an overdraft fee."
+    "why": "Needs $1,842 from Emergency fund, including a $100 buffer. Move it first: without it, checking would go below $0 on Dec 4, down to −$1,242 on Dec 6: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -73906,7 +73906,7 @@
     "action": {
      "kind": "move",
      "title": "Move $689 from Emergency fund by Dec 15",
-     "detail": "Move $689 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $345/month for 2 months to refill your savings.",
+     "detail": "Move $689 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $345/month for 2 months to refill your savings.",
      "apply": {
       "moves": [
        {
@@ -74048,7 +74048,7 @@
      "action": {
       "kind": "move",
       "title": "Move $689 from Emergency fund by Dec 15",
-      "detail": "Move $689 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $345/month for 2 months to refill your savings.",
+      "detail": "Move $689 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $345/month for 2 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -74238,7 +74238,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $689 from Emergency fund. Move it first: without it, checking would go below $0 on Dec 18, after Purchase ($4,000) on Dec 15, down to −$89 on Dec 20: you could be charged an overdraft fee."
+    "why": "Needs $689 from Emergency fund, including a $100 buffer. Move it first: without it, checking would go below $0 on Dec 18, after Purchase ($4,000) on Dec 15, down to −$89 on Dec 20: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -74773,7 +74773,7 @@
     "action": {
      "kind": "move",
      "title": "Move $365 from Emergency fund by Jan 2",
-     "detail": "Move $365 from Emergency fund into checking by Jan 2, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $183/month for 2 months to refill your savings.",
+     "detail": "Move $365 from Emergency fund into checking by Jan 2, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $183/month for 2 months to refill your savings.",
      "apply": {
       "moves": [
        {
@@ -74883,7 +74883,7 @@
      "action": {
       "kind": "move",
       "title": "Move $365 from Emergency fund by Jan 2",
-      "detail": "Move $365 from Emergency fund into checking by Jan 2, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $183/month for 2 months to refill your savings.",
+      "detail": "Move $365 from Emergency fund into checking by Jan 2, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $183/month for 2 months to refill your savings.",
       "apply": {
        "moves": [
         {
@@ -75041,7 +75041,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $365 from Emergency fund. If you don't move savings, your balance would dip to $235 on Jan 3, under your $500 minimum. The move keeps you $100 above it."
+    "why": "Needs $365 from Emergency fund, including a $100 buffer. If you don't move savings, your balance would dip to $235 on Jan 3, under your $500 minimum. The move keeps you $100 above it."
    },
    "todayLine": null,
    "todayBudget": null,
