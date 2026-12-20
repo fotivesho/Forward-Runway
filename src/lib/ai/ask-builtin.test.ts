@@ -78,6 +78,10 @@ describe("typed afford and cash questions", () => {
     const ask = (q: string) => { const c = closestBuiltin(q); return c ? builtinAnswer(m, today, c, snap) : null; };
     expect(ask("can I afford $1,700 on payday?")).toMatch(/^\$1,700 on payday, Wed Dec 23:/);
     expect(ask("$400 tv on friday")).toMatch(/^\$400 on Fri Dec 25:/);
+    expect(ask("can I afford $200 on jan 25?")).toMatch(/^\$200 on Mon Jan 25:/);
+    expect(ask("can I afford $200 on 1/25?")).toMatch(/^\$200 on Mon Jan 25:/);
+    expect(ask("$200 in february")).toMatch(/^\$200 on Mon Feb 1:/);
+    expect(ask("$600 phone on the visa")).toMatch(/^\$600 today on Visa/);
     expect(ask("when do I get paid?")).toMatch(/^Next payday is Wed Dec 23/);
     expect(ask("how much can I spend this week?")).toMatch(/^\$\d+ today\. Until payday/);
     expect(ask("how much is left for dining?")).toMatch(/^Dining: \$\d+ left of your \$\d+ budget/);

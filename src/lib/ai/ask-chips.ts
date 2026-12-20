@@ -63,6 +63,20 @@ export function affordDate(text: string, today: string, payday: string | null): 
   if (/\b(on|at|by|after|until)?\s*pay ?day\b/.test(t) && payday) return payday;
   const add = (n: number) => { const d = new Date(`${today}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
   if (/\btomorrow\b/.test(t)) return add(1);
+  // A month and day ("jan 25", "january 25", "1/25"), or a month alone ("in february" → its 1st): the next one ahead.
+  const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+  const iso = (mo: number, d: number) => {
+    const y = Number(today.slice(0, 4));
+    const at = (yy: number) => `${yy}-${String(mo).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    return at(y) >= today ? at(y) : at(y + 1);
+  };
+  const named = t.match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?(?:\s+(\d{1,2})(?:st|nd|rd|th)?\b)?/);
+  if (named && (named[2] || /\b(in|by|during|next)\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/.test(t))) {
+    const d = named[2] ? Number(named[2]) : 1;
+    if (d >= 1 && d <= 31) return iso(MONTHS.indexOf(named[1]!) + 1, d);
+  }
+  const md = t.match(/\b(\d{1,2})\/(\d{1,2})\b/);
+  if (md && Number(md[1]) >= 1 && Number(md[1]) <= 12 && Number(md[2]) >= 1 && Number(md[2]) <= 31) return iso(Number(md[1]), Number(md[2]));
   const days = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
   const m = t.match(/\b(sun|mon|tue|wed|thu|fri|sat)[a-z]*\b/);
   if (m) {

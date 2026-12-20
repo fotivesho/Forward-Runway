@@ -118,11 +118,15 @@ export function builtinAnswer(m: DashboardModel, today: ISODate, question: strin
   if (amount != null && s) {
     // "on payday", "tomorrow", "on Saturday": checked for that day, as the sheet's day picker does.
     const date = affordDate(question, today, m.nextPayday);
-    const check = checkAffordability({ input: toEngineInput(s, today), events: m.planned, calendarIncomplete: m.coverage.incomplete, nextPayday: m.nextPayday, usualByDay: m.usualByDay }, { amountCents: amount, date });
+    // "on the visa", "on my card", "with credit": checked on that card, as the sheet's card choice does.
+    const cards = s.accounts.filter((a) => a.kind === "credit_card" && !a.archived);
+    const ql = question.toLowerCase();
+    const card = /\b(card|credit|visa|mastercard|amex)\b/.test(ql) ? cards.find((a) => a.name.toLowerCase().split(/\W+/).some((w) => w.length > 2 && ql.includes(w))) ?? cards[0] : undefined;
+    const check = checkAffordability({ input: toEngineInput(s, today), events: m.planned, calendarIncomplete: m.coverage.incomplete, nextPayday: m.nextPayday, usualByDay: m.usualByDay }, { amountCents: amount, date, paymentAccountId: card?.id ?? null });
     const why = explain(check).why;
     const first = why.match(/^.*?[.!?](?=\s+[A-Z(]|$)/)?.[0] ?? why;
     const when = date === today ? "today" : `on ${date === m.nextPayday ? "payday, " : ""}${formatWeekday(date)} ${formatShort(date)}`;
-    return `${$(amount)} ${when}: ${answerLine(check, date === today ? { amountCents: amount, leftTodayCents: m.spendToday.cents } : undefined)} ${first} To check it on a card, use Can I afford it? on Today.`;
+    return `${$(amount)} ${when}${card ? ` on ${card.name}` : ""}: ${answerLine(check, date === today && !card ? { amountCents: amount, leftTodayCents: m.spendToday.cents } : undefined)} ${first}`;
   }
   const topic = typedTopic(question);
   if (topic === "spend") {

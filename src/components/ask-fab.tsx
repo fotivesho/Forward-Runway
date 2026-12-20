@@ -39,7 +39,7 @@ export function AskFab({ demo = false, builtinOnly = false }: { demo?: boolean; 
       setTurns((t) => [...t, { q: text, a: null, followUps: [], error: "The demo can answer questions like the ones below. In your own account you can ask anything." }]);
       return;
     }
-    setTurns((t) => [...t, { q: text, a: null, followUps: [], asked: mapped !== text ? mapped : undefined }]);
+    setTurns((t) => [...t, { q: text, a: null, followUps: [], asked: mapped.trim().toLowerCase().replace(/[?.!\s]+$/, "") !== text.trim().toLowerCase().replace(/[?.!\s]+$/, "") ? mapped : undefined }]);
     start(async () => {
       const r = await (demo ? askDemo : askMoney)(mapped, { screen: screen.name, before: prior?.a ? { q: prior.q, a: prior.a } : undefined });
       setTurns((t) => t.map((x, i) => (i === t.length - 1 ? (r.ok ? { ...x, a: r.data.answer, followUps: r.data.followUps } : { ...x, error: r.message }) : x)));
