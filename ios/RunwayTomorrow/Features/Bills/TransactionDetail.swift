@@ -159,15 +159,12 @@ struct TransactionDetail: View {
             let book = PlanStore.decode(plansData)
             let all = PlanResults.of(EngineInput(today: today, transactions: txns), events: book.events, corrections: book.corrections)
             let paired = all.first { $0.actual?.txnId == txn.id }
-            let near = all
+            // Closest first; only plans still waiting for a charge, unless none are (txn-plan.tsx).
+            let close = all
                 .filter { abs($0.date.days(until: txn.date)) <= 10 && $0.eventId != paired?.eventId }
-                // Plans still waiting for a charge first, then the closest day (txn-plan.tsx).
-                .sorted { a, b in
-                    let pa = a.actual != nil, pb = b.actual != nil
-                    if pa != pb { return !pa }
-                    return abs(a.date.days(until: txn.date)) < abs(b.date.days(until: txn.date))
-                }
-                .prefix(4)
+                .sorted { abs($0.date.days(until: txn.date)) < abs($1.date.days(until: txn.date)) }
+            let waiting = close.filter { $0.actual == nil }
+            let near = (waiting.isEmpty ? close : waiting).prefix(4)
             if paired != nil || !near.isEmpty {
                 VStack(alignment: .leading, spacing: 10) {
                     if let p = paired {

@@ -30,12 +30,13 @@ export function TxnPlan({ txn }: { txn: OneTimeTransaction }) {
   // A plan's charge as it stands after what you did here: this charge is no longer its charge once unpaired.
   const chargeOf = (p: TxnPlanItem) => (p.txnId === txn.id && pairedId !== p.eventId ? null : p.txnId);
   if (txn.direction !== "out" || all.length === 0) return null;
-  // Plans within ten days of the charge, closest first; one already paired elsewhere still shows (pairing moves it).
-  const near = all
+  // Plans within ten days of the charge, closest first. Only plans still waiting for a charge, unless none
+  // are: then the ones already paired elsewhere show (pairing moves it).
+  const close = all
     .filter((p) => Math.abs(diffDays(p.date, txn.date)) <= 10 && p.eventId !== pairedId)
-    // Plans still waiting for a charge first, then the closest day.
-    .sort((a, b) => Number(!!chargeOf(a)) - Number(!!chargeOf(b)) || Math.abs(diffDays(a.date, txn.date)) - Math.abs(diffDays(b.date, txn.date)))
-    .slice(0, 4);
+    .sort((a, b) => Math.abs(diffDays(a.date, txn.date)) - Math.abs(diffDays(b.date, txn.date)));
+  const waiting = close.filter((p) => !chargeOf(p));
+  const near = (waiting.length ? waiting : close).slice(0, 4);
   if (!paired && near.length === 0) return null;
   const demo = typeof window !== "undefined" && window.location.pathname.startsWith("/demo");
 
