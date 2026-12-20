@@ -16,6 +16,8 @@ extension EventView {
     /// "Planned", "Fits", "With a change", "Not yet".
     var verdictLabel: String? {
         guard let c = check else { return nil }
+        // A yes from the cushion says so, amber, as its sheet leads (advisor.tsx verdictLabel).
+        if let eyebrow = AffordText.yesEyebrow(c) { return eyebrow }
         switch c.verdict {
         case .yes: return c.headline == "Yes, it's already planned." ? "Fits · planned" : "Fits"
         case .yesWithPlan: return c.action.kind == .move ? "With savings" : "With a change"
@@ -34,7 +36,7 @@ extension EventView {
 
     var tint: Color {
         if needsCost { return Theme.info }
-        if advice?.userDecided != true, let c = check { return PlanTone.color(c.verdict) }
+        if advice?.userDecided != true, let c = check { return AffordText.yesEyebrow(c) != nil ? Theme.warn : PlanTone.color(c.verdict) }
         switch advice?.recommendation {
         case .proceed?: return Theme.brand
         case .cheaper?: return Theme.warn
@@ -112,7 +114,7 @@ struct PlanLine: View {
                 }
                 if let status = view.status {
                     // Over its budget: "Planned", never "Fits" beside the amber note (as on the website).
-                    Text(over != nil && !view.needsCost ? "Planned" : status)
+                    Text(over != nil && !view.needsCost ? "Planned · over budget" : status)
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(over != nil && !view.needsCost ? Theme.warn : view.tint)
                 }

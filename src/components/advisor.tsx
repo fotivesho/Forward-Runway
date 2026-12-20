@@ -18,6 +18,7 @@ import { ActionForm, DemoCtx, Field, MoneyField, QuickAction, SelectField, Submi
 import { Money } from "./privacy";
 import { StatusPill, Disclosure } from "./ui";
 import { LOOK, PlanImpact } from "./afford-result";
+import { yesEyebrow } from "@/lib/view/afford-text";
 import { Info } from "./info";
 import { Check, Pencil } from "lucide-react";
 import { Modal } from "./modal";
@@ -157,6 +158,8 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
     if (!planCtx || event.paymentAccountId || !view.creditCardId) return null;
     return everydayPaySplit(toEngineInput(planCtx.snapshot, planCtx.today)).find((x) => x.accountId === view.creditCardId)?.share ?? 0;
   }, [planCtx, event.paymentAccountId, view.creditCardId]);
+  // Not picked yet and you mostly pay by card: the answer shown is the card one (the way it's counted).
+  useEffect(() => { if (!picked && cardShare != null && cardShare > 0.5) setCredit(true); }, [cardShare, picked]);
   const [open, setOpen] = useState(false);
   // Smart estimate for this plan: kind and people from its title, your history, and how your past plans went.
   const smart = useMemo(() => {
@@ -174,19 +177,21 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
   const betterOther = other && check && rank[other.verdict] < rank[check.verdict];
   const needs = !duplicate && estimate.needsInput && event.capCents == null;
   const cents = check ? view.plannedCents : (advice?.capCents ?? estimate.cents);
-  const verdictLabel = saved ? verdictWord(saved) : "";
+  // One status per plan, the same words and colour its sheet leads with: over budget, or a yes from the cushion, is amber.
+  const eyebrow = saved ? yesEyebrow(saved) : null;
+  const verdictLabel = overNote && !needs ? "Planned · over budget" : saved ? eyebrow ?? verdictWord(saved) : "";
   // The estimate gets its own box only when it disagrees with what's planned; otherwise its range sits on the planned line.
   const estimateDiffers = !!smart && Math.abs(smart.cents - view.plannedCents) >= Math.max(500, view.plannedCents * 0.1);
   const badge = needs ? (
     <StatusPill tone="info">Add a price</StatusPill>
   ) : saved && !advice?.userDecided ? (
-    <StatusPill tone={saved.verdict === "yes" ? "good" : saved.verdict === "yes_with_plan" ? "warn" : "bad"}>{verdictLabel}</StatusPill>
+    <StatusPill tone={overNote || eyebrow ? "warn" : saved.verdict === "yes" ? "good" : saved.verdict === "yes_with_plan" ? "warn" : "bad"}>{verdictLabel}</StatusPill>
   ) : advice && !duplicate ? (
     <StatusPill tone={({ good: "good", warn: "warn", bad: "bad", info: "info", neutral: "neutral" } as const)[REC_TONE[advice.recommendation] as "good"] ?? "neutral"}>{advice.userDecided ? "✓ " : ""}{REC_LABEL[advice.recommendation]}</StatusPill>
   ) : duplicate ? (
     <StatusPill tone="neutral">Duplicate?</StatusPill>
   ) : null;
-  const tone = needs ? "text-info" : saved ? { yes: "text-brand", yes_with_plan: "text-warn", not_yet: "text-danger" }[saved.verdict] : "text-faint";
+  const tone = needs ? "text-info" : overNote || eyebrow ? "text-warn" : saved ? { yes: "text-brand", yes_with_plan: "text-warn", not_yet: "text-danger" }[saved.verdict] : "text-faint";
   const Wrap = trigger ? "div" : "li";
   return (
     <Wrap className="list-none">
@@ -298,7 +303,7 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
               )}
               {check && view.checkCredit && !advice?.userDecided && !picked && cardShare != null && cardShare > 0 && !guessed && (
                 <p className="mt-1.5 text-[12px] leading-snug text-muted">
-                  Not picked yet: counted the way you usually pay, about {Math.round(cardShare * 100)}% on your card. The answer below is for debit; pick one to set it.
+                  Not picked yet: counted the way you usually pay, about {Math.round(cardShare * 100)}% on your card. The answer below is for {credit ? "your card" : "debit"}; pick one to set it.
                 </p>
               )}
               {check && !advice?.userDecided && guessed && (

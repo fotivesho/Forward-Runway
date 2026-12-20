@@ -60,7 +60,9 @@ private struct PlanDetail: View {
         self.over = over
         self.room = room
         self.close = close
-        _credit = State(initialValue: view.creditCardId != nil && view.event.paymentAccountId == view.creditCardId)
+        // Not picked yet and you mostly pay by card: the card answer is shown (the way it's counted), as on the website.
+        let usualCard = view.event.paymentAccountId == nil && view.creditCardId.map { card in (EverydayCash.paySplit(state.input).first { $0.accountId == card }?.share ?? 0) > 0.5 } == true
+        _credit = State(initialValue: view.creditCardId != nil && (view.event.paymentAccountId == view.creditCardId || usualCard))
     }
 
     private var event: CalendarEvent { view.event }
@@ -124,7 +126,7 @@ private struct PlanDetail: View {
                         let guessed = event.capCents == nil && event.estimateCents == nil
                         if view.checkCredit != nil, event.paymentAccountId == nil, !guessed, let card = view.creditCardId,
                            let share = EverydayCash.paySplit(state.input).first(where: { $0.accountId == card })?.share, share > 0 {
-                            Text("Not picked yet: counted the way you usually pay, about \(Int((share * 100).rounded()))% on your card. The answer below is for debit; pick one to set it.")
+                            Text("Not picked yet: counted the way you usually pay, about \(Int((share * 100).rounded()))% on your card. The answer below is for \(credit ? "your card" : "debit"); pick one to set it.")
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                         }
