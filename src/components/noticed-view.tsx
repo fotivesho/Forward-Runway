@@ -65,7 +65,7 @@ export function NoticedView({ items, base, smart = false }: { items: Noticed[]; 
             <Glyph name={lead!.icon} size="md" />
             <div className="min-w-0 flex-1">
               <p className="font-serif text-xl font-bold leading-snug text-ink">{lead!.title}</p>
-              <p className={`mt-1 font-num whitespace-nowrap text-4xl leading-none tracking-tight ${STAT[lead!.tone]}`}>{lead!.stat}</p>
+              <p className={`mt-1 whitespace-nowrap text-4xl font-bold leading-none tracking-tight tabular ${STAT[lead!.tone]}`}>{lead!.stat}</p>
             </div>
           </div>
           <p className="mt-3 text-sm leading-relaxed text-muted">{lead!.detail}</p>
@@ -201,7 +201,7 @@ export function NoticedLine({ items, base }: { items: Noticed[]; base: string })
         <span className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-faint"><Lightbulb size={11} aria-hidden /> Noticed{items.length > 1 ? ` · ${items.length - 1} more` : ""}</span>
         <span className="block text-sm font-semibold leading-snug text-ink">{lead.title}</span>
       </span>
-      <span className={`shrink-0 font-num text-lg ${STAT[lead.tone]}`}>{lead.stat}</span>
+      <span className={`shrink-0 text-lg font-bold tabular ${STAT[lead.tone]}`}>{lead.stat}</span>
       <span aria-hidden className="text-faint">›</span>
     </Link>
   );

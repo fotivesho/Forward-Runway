@@ -145,7 +145,7 @@ export function noticed(s: Snapshot, today: ISODate, limit = 8): Noticed[] {
         id: `hot-${c}-${starts[5]}`, kind: "hot", icon: c, tone: "warn", category: c,
         title: `${c} has run high for ${run} months`,
         stat: `+${usd(extra)}/mo`,
-        detail: `Since ${monthName(6 - run)} it's been running about ${usd(Math.round(usual) + extra)} a month, up from ${usd(usual)}. That's ${usd(extra)} more every month.`,
+        detail: `Since ${monthName(6 - run)} it's been running about ${usd(Math.round(usual) + extra)} a month, up from ${usd(usual)} in the months before. That's ${usd(extra)} more every month.`,
         impactCents: extra, bars: barsFor(arr), avgCents: Math.round(usual), actions: [], cap: capAt(c, usual, arr),
       });
       told.add(`hot-${c}`);
@@ -203,7 +203,7 @@ export function noticed(s: Snapshot, today: ISODate, limit = 8): Noticed[] {
       out.push({
         id: `win-${c}-${starts[5]}`, kind: "win", icon: c, tone: "good", category: c,
         title: `${c} down last month`,
-        stat: `−${usd(usualBefore - last)}`,
+        stat: `${usd(usualBefore - last)} kept`,
         detail: `${usd(last)} last month, against a usual ${usd(usualBefore)}. You kept ${usd(usualBefore - last)}.`,
         impactCents: usualBefore - last, bars: barsFor(arr), avgCents: Math.round(usualBefore), actions: [],
       });

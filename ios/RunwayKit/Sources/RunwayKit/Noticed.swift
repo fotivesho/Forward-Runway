@@ -170,7 +170,7 @@ public struct Noticed: Codable, Sendable, Hashable, Identifiable {
                 let extra = r(Double(months.reduce(0, +)) / Double(run) - usual)
                 out.append(Noticed(id: "hot-\(c)-\(starts[5].iso)", kind: "hot", icon: c, tone: "warn", title: "\(c) has run high for \(run) months",
                     stat: "+\(usd(Double(extra)))/mo",
-                    detail: "Since \(monthName(6 - run)) it's been running about \(usd(Double(r(usual) + extra))) a month, up from \(usd(usual)). That's \(usd(Double(extra))) more every month.",
+                    detail: "Since \(monthName(6 - run)) it's been running about \(usd(Double(r(usual) + extra))) a month, up from \(usd(usual)) in the months before. That's \(usd(Double(extra))) more every month.",
                     impactCents: Double(extra), category: c, bars: barsFor(arr), avgCents: r(usual), cap: capAt(c, usual, arr)))
                 told.insert("hot-\(c)")
                 break
@@ -218,7 +218,7 @@ public struct Noticed: Codable, Sendable, Hashable, Identifiable {
             let usualBefore = JS.median(pastFive)
             if pastFive.count >= 2 && JS.median(dbl(slice(n, first, 5))) >= 2 && last > 0 && Double(last) <= usualBefore * 0.75 && usualBefore - Double(last) >= 5_000 {
                 out.append(Noticed(id: "win-\(c)-\(starts[5].iso)", kind: "win", icon: c, tone: "good", title: "\(c) down last month",
-                    stat: "−\(usd(usualBefore - Double(last)))",
+                    stat: "\(usd(usualBefore - Double(last))) kept",
                     detail: "\(usd(Double(last))) last month, against a usual \(usd(usualBefore)). You kept \(usd(usualBefore - Double(last))).",
                     impactCents: usualBefore - Double(last), category: c, bars: barsFor(arr), avgCents: r(usualBefore)))
             }

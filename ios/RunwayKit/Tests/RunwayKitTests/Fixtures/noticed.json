@@ -3869,7 +3869,7 @@
     "category": "Shopping",
     "title": "Shopping has run high for 2 months",
     "stat": "+$195/mo",
-    "detail": "Since October it's been running about $552 a month, up from $357. That's $195 more every month.",
+    "detail": "Since October it's been running about $552 a month, up from $357 in the months before. That's $195 more every month.",
     "impactCents": 19513,
     "bars": [
      {
@@ -3949,7 +3949,7 @@
     "category": "Dining",
     "title": "Dining has run high for 2 months",
     "stat": "+$173/mo",
-    "detail": "Since October it's been running about $832 a month, up from $659. That's $173 more every month.",
+    "detail": "Since October it's been running about $832 a month, up from $659 in the months before. That's $173 more every month.",
     "impactCents": 17295,
     "bars": [
      {
@@ -4017,7 +4017,7 @@
     "tone": "good",
     "category": "Groceries",
     "title": "Groceries down last month",
-    "stat": "−$173",
+    "stat": "$173 kept",
     "detail": "$296 last month, against a usual $470. You kept $173.",
     "impactCents": 17335,
     "bars": [
@@ -8091,7 +8091,7 @@
     "tone": "good",
     "category": "Groceries",
     "title": "Groceries down last month",
-    "stat": "−$278",
+    "stat": "$278 kept",
     "detail": "$260 last month, against a usual $538. You kept $278.",
     "impactCents": 27750,
     "bars": [
@@ -8249,7 +8249,7 @@
     "tone": "good",
     "category": "Transport",
     "title": "Transport down last month",
-    "stat": "−$81",
+    "stat": "$81 kept",
     "detail": "$32 last month, against a usual $114. You kept $81.",
     "impactCents": 8125,
     "bars": [
@@ -12208,7 +12208,7 @@
     "category": "Shopping",
     "title": "Shopping has run high for 2 months",
     "stat": "+$199/mo",
-    "detail": "Since October it's been running about $508 a month, up from $309. That's $199 more every month.",
+    "detail": "Since October it's been running about $508 a month, up from $309 in the months before. That's $199 more every month.",
     "impactCents": 19888,
     "bars": [
      {
@@ -12283,7 +12283,7 @@
     "tone": "good",
     "category": "Groceries",
     "title": "Groceries down last month",
-    "stat": "−$193",
+    "stat": "$193 kept",
     "detail": "$337 last month, against a usual $530. You kept $193.",
     "impactCents": 19275,
     "bars": [
@@ -16307,7 +16307,7 @@
     "category": "Shopping",
     "title": "Shopping has run high for 2 months",
     "stat": "+$199/mo",
-    "detail": "Since November it's been running about $508 a month, up from $309. That's $199 more every month.",
+    "detail": "Since November it's been running about $508 a month, up from $309 in the months before. That's $199 more every month.",
     "impactCents": 19888,
     "bars": [
      {
@@ -16382,7 +16382,7 @@
     "tone": "good",
     "category": "Groceries",
     "title": "Groceries down last month",
-    "stat": "−$193",
+    "stat": "$193 kept",
     "detail": "$337 last month, against a usual $530. You kept $193.",
     "impactCents": 19275,
     "bars": [
@@ -20394,7 +20394,7 @@
     "category": "Shopping",
     "title": "Shopping has run high for 2 months",
     "stat": "+$197/mo",
-    "detail": "Since December it's been running about $476 a month, up from $279. That's $197 more every month.",
+    "detail": "Since December it's been running about $476 a month, up from $279 in the months before. That's $197 more every month.",
     "impactCents": 19738,
     "bars": [
      {
@@ -20469,7 +20469,7 @@
     "tone": "good",
     "category": "Groceries",
     "title": "Groceries down last month",
-    "stat": "−$172",
+    "stat": "$172 kept",
     "detail": "$394 last month, against a usual $566. You kept $172.",
     "impactCents": 17162.5,
     "bars": [
@@ -20551,7 +20551,7 @@
     "tone": "good",
     "category": "Transport",
     "title": "Transport down last month",
-    "stat": "−$59",
+    "stat": "$59 kept",
     "detail": "$53 last month, against a usual $112. You kept $59.",
     "impactCents": 5937.5,
     "bars": [
@@ -24594,7 +24594,7 @@
     "tone": "good",
     "category": "Groceries",
     "title": "Groceries down last month",
-    "stat": "−$259",
+    "stat": "$259 kept",
     "detail": "$260 last month, against a usual $519. You kept $259.",
     "impactCents": 25900,
     "bars": [
@@ -24683,7 +24683,7 @@
     "tone": "good",
     "category": "Transport",
     "title": "Transport down last month",
-    "stat": "−$65",
+    "stat": "$65 kept",
     "detail": "$32 last month, against a usual $97. You kept $65.",
     "impactCents": 6500,
     "bars": [
@@ -28790,7 +28790,7 @@
     "tone": "good",
     "category": "Groceries",
     "title": "Groceries down last month",
-    "stat": "−$147",
+    "stat": "$147 kept",
     "detail": "$296 last month, against a usual $443. You kept $147.",
     "impactCents": 14660,
     "bars": [
@@ -32853,7 +32853,7 @@
     "tone": "good",
     "category": "Groceries",
     "title": "Groceries down last month",
-    "stat": "−$224",
+    "stat": "$224 kept",
     "detail": "$327 last month, against a usual $551. You kept $224.",
     "impactCents": 22375,
     "bars": [
@@ -36996,7 +36996,7 @@
     "tone": "good",
     "category": "Groceries",
     "title": "Groceries down last month",
-    "stat": "−$193",
+    "stat": "$193 kept",
     "detail": "$337 last month, against a usual $530. You kept $193.",
     "impactCents": 19275,
     "bars": [
@@ -41175,7 +41175,7 @@
     "tone": "good",
     "category": "Groceries",
     "title": "Groceries down last month",
-    "stat": "−$193",
+    "stat": "$193 kept",
     "detail": "$337 last month, against a usual $530. You kept $193.",
     "impactCents": 19275,
     "bars": [
@@ -45342,7 +45342,7 @@
     "tone": "good",
     "category": "Groceries",
     "title": "Groceries down last month",
-    "stat": "−$193",
+    "stat": "$193 kept",
     "detail": "$337 last month, against a usual $530. You kept $193.",
     "impactCents": 19275,
     "bars": [
@@ -50183,7 +50183,7 @@
     "tone": "good",
     "category": "Groceries",
     "title": "Groceries down last month",
-    "stat": "−$193",
+    "stat": "$193 kept",
     "detail": "$337 last month, against a usual $530. You kept $193.",
     "impactCents": 19275,
     "bars": [
@@ -55155,7 +55155,7 @@
     "tone": "good",
     "category": "Groceries",
     "title": "Groceries down last month",
-    "stat": "−$193",
+    "stat": "$193 kept",
     "detail": "$337 last month, against a usual $530. You kept $193.",
     "impactCents": 19275,
     "bars": [
@@ -59132,7 +59132,7 @@
     "category": "Shopping",
     "title": "Shopping has run high for 2 months",
     "stat": "+$195/mo",
-    "detail": "Since October it's been running about $552 a month, up from $357. That's $195 more every month.",
+    "detail": "Since October it's been running about $552 a month, up from $357 in the months before. That's $195 more every month.",
     "impactCents": 19513,
     "bars": [
      {
@@ -59200,7 +59200,7 @@
     "tone": "good",
     "category": "Groceries",
     "title": "Groceries down last month",
-    "stat": "−$173",
+    "stat": "$173 kept",
     "detail": "$296 last month, against a usual $470. You kept $173.",
     "impactCents": 17335,
     "bars": [
@@ -59266,7 +59266,7 @@
     "category": "Dining",
     "title": "Dining has run high for 2 months",
     "stat": "+$173/mo",
-    "detail": "Since October it's been running about $832 a month, up from $659. That's $173 more every month.",
+    "detail": "Since October it's been running about $832 a month, up from $659 in the months before. That's $173 more every month.",
     "impactCents": 17295,
     "bars": [
      {
