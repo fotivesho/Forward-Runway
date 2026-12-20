@@ -149,7 +149,7 @@ public enum SampleHousehold {
                 Account(id: ID.savings, name: "Emergency fund", kind: .savings, balanceCents: 420_000, balanceAsOf: daysAgo(2), balanceSource: .manual, isSpendable: false),
                 Account(id: ID.wedding, name: "Wedding Fund", kind: .savings, balanceCents: 960_000, balanceAsOf: daysAgo(2), balanceSource: .manual, isSpendable: false),
                 Account(id: ID.visa, name: "Visa Rewards", kind: .creditCard, balanceCents: 124_000, balanceAsOf: today, balanceSource: .statement, isSpendable: false, creditLimitCents: 800_000, statementCloseDay: 20, paymentDueDay: 15, paymentAccountId: ID.checking, payInFull: true, aprBps: 2499),
-                Account(id: ID.carLoan, name: "Car Loan", kind: .loan, balanceCents: 1_120_000, balanceAsOf: daysAgo(5), balanceSource: .statement, isSpendable: false, aprBps: 690, minimumPaymentCents: 32_000),
+                Account(id: ID.carLoan, name: "Car Loan", kind: .loan, balanceCents: 1_087_500, balanceAsOf: daysAgo(5), balanceSource: .statement, isSpendable: false, aprBps: 690, minimumPaymentCents: 32_000),
             ],
             rules: [
                 RecurringRule(id: "00000000-0000-4000-a000-000000000001", name: "Paycheck", kind: .income, amountCents: 250_000, accountId: ID.checking, category: "Salary", schedule: Schedule(frequency: .biweekly, startDate: inDays(4 - 14 * 13))),

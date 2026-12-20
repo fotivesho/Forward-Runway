@@ -166,7 +166,7 @@ export function demoSnapshot(today: ISODate, nowIso: string): Snapshot {
         balanceUpdatedAt: hoursAgo(3), isSpendable: false, creditLimitCents: 800_000, statementCloseDay: 20, paymentDueDay: 15,
         paymentAccountId: ID.checking, payInFull: true, aprBps: 2499,
       },
-      { id: ID.carLoan, name: "Car Loan", kind: "loan", balanceCents: 1_120_000, balanceAsOf: daysAgo(5), balanceSource: "statement", balanceUpdatedAt: hoursAgo(120), isSpendable: false, aprBps: 690, minimumPaymentCents: 32_000 },
+      { id: ID.carLoan, name: "Car Loan", kind: "loan", balanceCents: 1_087_500, balanceAsOf: daysAgo(5), balanceSource: "statement", balanceUpdatedAt: hoursAgo(120), isSpendable: false, aprBps: 690, minimumPaymentCents: 32_000 },
     ],
     rules: [
       { id: "00000000-0000-4000-a000-000000000001", name: "Paycheck", kind: "income", amountCents: 250_000, accountId: ID.checking, category: "Salary", schedule: { frequency: "biweekly", startDate: inDays(4 - 14 * 13) } },
