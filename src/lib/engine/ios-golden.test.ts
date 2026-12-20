@@ -52,7 +52,7 @@ import { cashFlow, monthBuckets, payPeriodBuckets } from "../view/spend";
 import { fixedCosts, weekdayShape } from "../view/insights";
 import { confirmedOneOffs } from "../view/one-offs";
 import { pastWeekdays, planDays } from "../view/plan-days";
-import { cardBills, cardGuard } from "../view/card-room";
+import { cardBills, cardGuard, roomWithCushion } from "../view/card-room";
 import { accountLines, goalLines, netWorth } from "../view/accounts";
 import { buildEventViews, categoryAverages, eventCorrections } from "../view/dashboard";
 import { estimatePlan, planCategory, readTitle } from "../view/estimate";
@@ -768,7 +768,13 @@ describe("iOS golden fixtures", () => {
         netWorth: netWorth(snap, today, f),
         accounts: JSON.parse(JSON.stringify(accountLines(snap, today))),
         goals: goalLines(snap, today, f),
-        bills: snap.accounts.filter((a) => a.kind === "credit_card").map((a) => ({ accountId: a.id, bills: cardBills(snap, today, a.id), guard: cardGuard(cardBills(snap, today, a.id), today) })),
+        bills: snap.accounts.filter((a) => a.kind === "credit_card").map((a) => ({
+          accountId: a.id,
+          bills: cardBills(snap, today, a.id),
+          guard: cardGuard(cardBills(snap, today, a.id), today),
+          // Room counting the extra money already in checking (the same input the phone decodes, no plans).
+          withCushion: cardBills(snap, today, a.id).map((b) => roomWithCushion({ input: { ...clean, accounts: clean.accounts.map(({ balanceUpdatedAt: _, ...x }) => x) }, events: [], calendarIncomplete: false, nextPayday: null }, a.id, b)),
+        })),
       };
     });
     sync("accounts.json", cases);

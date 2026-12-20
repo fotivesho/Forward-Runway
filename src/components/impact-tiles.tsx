@@ -112,17 +112,19 @@ function CardTile({ card, cushion }: { card: NonNullable<AffordCheck["card"]>; /
     { key: "this-ok", cents: Math.max(0, cap - usual), bg: GOLD },
     { key: "this-over", cents: bill - Math.max(usual, cap), bg: GOLD_STRIPES },
   ];
+  // Where it starts without this: the bill as Accounts shows it, minus this plan when it's one of yours.
+  const from = usual > 0 ? `from ~${d(usual)} ` : "";
   const say =
     over <= 0 ? (
-      <>Bill goes to <B>{d(bill)}</B>, <B className="text-brand">all paid from cash</B>.</>
+      <>Bill goes {from}to <B>{d(bill)}</B>, <B className="text-brand">all paid from cash</B>.</>
     ) : overSaid <= 0 ? (
-      <>Bill goes to <B>{d(bill)}</B>. Cash covers {d(Math.max(0, card.capCents))}; <B className="text-brand">the other {d(Math.floor(extra / 100) * 100)} comes from the extra money already in checking</B>.</>
+      <>Bill goes {from}to <B>{d(bill)}</B>. Cash covers {d(Math.max(0, card.capCents))}; <B className="text-brand">the other {d(Math.floor(extra / 100) * 100)} comes from the extra money already in checking</B>.</>
     ) : extra >= 100 ? (
-      <>Bill goes to <B>{d(bill)}</B>. Cash and the extra money already in checking cover {d(Math.max(0, card.capCents) + Math.floor(extra / 100) * 100)}; <B className="text-warn">{d(overSaid)} comes from savings</B>.</>
+      <>Bill goes {from}to <B>{d(bill)}</B>. Cash and the extra money already in checking cover {d(Math.max(0, card.capCents) + Math.floor(extra / 100) * 100)}; <B className="text-warn">{d(overSaid)} comes from savings</B>.</>
     ) : card.capCents <= 0 ? (
-      <>Bill goes to <B>{d(bill)}</B>. Cash can&apos;t cover it, so <B className="text-warn">{d(overSaid)} comes from savings</B>.</>
+      <>Bill goes {from}to <B>{d(bill)}</B>. Cash can&apos;t cover it, so <B className="text-warn">{d(overSaid)} comes from savings</B>.</>
     ) : (
-      <>Bill goes to <B>{d(bill)}</B>. Cash covers {d(card.capCents)}; <B className="text-warn">{d(overSaid)} comes from savings</B>.</>
+      <>Bill goes {from}to <B>{d(bill)}</B>. Cash covers {d(card.capCents)}; <B className="text-warn">{d(overSaid)} comes from savings</B>.</>
     );
   return (
     <Shell label={`${short} bill`} when={`due ${formatShort(card.due)}`}>

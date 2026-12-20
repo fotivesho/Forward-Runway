@@ -21,6 +21,8 @@ struct AccountDetail: View {
 
     @State private var today = Day.today()
     @State private var bills: [CardBill] = []
+    /// A bill that fits: its room with the extra money already in checking counted (card-room.ts roomWithCushion).
+    @State private var withCushion: [Day: Cents] = [:]
     /// Each bill that hasn't closed, at your limits (due date → bill): what Day by day takes from cash then.
     @State private var atLimits: [Day: Cents] = [:]
     @State private var openBill: Day?
@@ -83,6 +85,13 @@ struct AccountDetail: View {
                 let all = CardBill.all(input, accountId: account.id)
                 // As the website's card bills: the dashboard's limits, then each open bill at those limits.
                 var limits: [Day: Cents] = [:]
+                var cushion: [Day: Cents] = [:]
+                if all.contains(where: { $0.room.maxCents >= $0.room.billCents }) {
+                    let m = PlanStore.limits(input, PlanStore.decode(plansData))
+                    let nextPayday = m.forecast90.days.first { $0.date > input.today && $0.items.contains { $0.kind == .income && $0.cashEffectCents > 0 } }?.date
+                    let ctx = AffordContext(input: input, events: m.planned, calendarIncomplete: PlanStore.calendarIncomplete, nextPayday: nextPayday, usualByDay: m.usualByDay)
+                    for b in all where b.room.maxCents >= b.room.billCents { cushion[b.room.due] = b.roomWithCushion(ctx, accountId: account.id) }
+                }
                 if all.contains(where: { $0.room.projected }) {
                     let m = PlanStore.limits(input, PlanStore.decode(plansData))
                     let stmts = m.forecast90.cards.first { $0.accountId == account.id }?.statements ?? []
@@ -95,6 +104,7 @@ struct AccountDetail: View {
                 withAnimation(.snappy) {
                     bills = all
                     atLimits = limits
+                    withCushion = cushion
                 }
             }
             .onAppear { newBalance = Decimal(cents: account.balanceCents ?? 0) }
@@ -208,7 +218,7 @@ struct AccountDetail: View {
                     .padding(.top, 14)
                 ForEach(bills) { bill in
                     Divider().overlay(Theme.hairline).padding(.top, 14)
-                    CardBillRow(bill: bill, open: openBill == bill.id, atLimits: atLimits[bill.id]) {
+                    CardBillRow(bill: bill, open: openBill == bill.id, atLimits: atLimits[bill.id], withCushion: withCushion[bill.id]) {
                         withAnimation(.snappy) { openBill = openBill == bill.id ? nil : bill.id }
                     }
                     .padding(.horizontal, 16)
@@ -363,6 +373,8 @@ private struct CardBillRow: View {
     let open: Bool
     /// The bill at your limits (what Day by day counts), when it's open and lower than your usual pace.
     var atLimits: Cents?
+    /// A bill that fits: the most a purchase on this card can be with the extra money already in checking counted.
+    var withCushion: Cents?
     let toggle: () -> Void
     /// How much cash covers it: folded away, for whoever wants the sums.
     @State private var showMath = false
@@ -392,7 +404,7 @@ private struct CardBillRow: View {
                     }
                     bar
                     // The answer on its own line; how the bill adds up under it (as on the website).
-                    Text(fits ? "✓ Fits · room for \(Format.dollars(gap)) more" : "\(Format.dollars(gap)) more than cash covers")
+                    Text(fits ? ((withCushion ?? 0) > gap ? "✓ Fits · room for \(Format.dollars(gap)) more from cash, \(Format.dollars(withCushion ?? 0)) counting the extra money in checking" : "✓ Fits · room for \(Format.dollars(gap)) more") : "\(Format.dollars(gap)) more than cash covers")
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(tone)
                     HStack {
@@ -423,6 +435,7 @@ private struct CardBillRow: View {
             let toCome = r.billCents - bill.onCard
             return "\(Format.dollars(bill.onCard)) on it so far" + (toCome > 0 ? " + ~\(Format.dollars(toCome)) still to come" : "")
         }
+        if r.projected && r.parts.plansCents >= 10_000 { return "nothing on it yet: ~\(Format.dollars(r.parts.plansCents)) of your plans and your usual card spending" }
         if r.projected { return "nothing on it yet: your usual card spending and plans" }
         return "you could pay up to \(Format.dollars(max(0, r.maxCents)))"
     }

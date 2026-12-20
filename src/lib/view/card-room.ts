@@ -1,5 +1,5 @@
 import { addDays, diffDays, type ISODate } from "../dates";
-import { buildForecast, cardRoomFor, type CardRoomResult } from "../engine";
+import { buildForecast, cardRoomFor, checkAffordability, type AffordContext, type CardRoomResult } from "../engine";
 import { toEngineInput, type Snapshot } from "../data/snapshot";
 
 export type CardRoom = CardRoomResult;
@@ -99,4 +99,21 @@ export function cardGuard(bills: CardBill[], today: ISODate): CardGuard | null {
     maxLines: b.lines.map((l) => ({ label: l.label, cents: l.cents })),
     savingsInCents: b.savingsInCents,
   };
+}
+
+/**
+ * A bill that fits: its room from cash, and the most a purchase on this card can be with the extra money
+ * already in checking counted too (the same number "Can I afford it?" uses for "Cut it to $X" on a card).
+ * Whole dollars, rounded down. Past the max bill the rest still comes out of checking on the due date, so
+ * the bill's own room is the floor.
+ */
+export function roomWithCushion(ctx: AffordContext, accountId: string, b: { from: ISODate | null; closes: ISODate | null; maxCents: number; billCents: number }): number {
+  const room = b.maxCents - b.billCents;
+  if (room < 0 || !b.closes) return Math.floor(Math.max(0, room) / 100) * 100;
+  const date = b.from && b.from > ctx.input.today ? b.from : ctx.input.today;
+  if (date > b.closes) return Math.floor(room / 100) * 100;
+  const c = checkAffordability(ctx, { amountCents: 100, date, paymentAccountId: accountId });
+  const usual = (c.lowestUsual ?? c.lowest).before.cents;
+  const cushion = Math.min(usual - c.floorCents, Math.max(0, c.lowest.before.cents - c.floorCents));
+  return Math.floor(Math.max(room, cushion) / 100) * 100;
 }

@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { addDays, formatShort, type ISODate } from "@/lib/dates";
 import type { Snapshot } from "@/lib/data/snapshot";
-import { cardBills } from "@/lib/view/card-room";
+import { cardBills, roomWithCushion } from "@/lib/view/card-room";
 import { buildDashboard } from "@/lib/view/dashboard";
 import { cardBillToCome } from "@/lib/view/plan-days";
 import { toEngineInput } from "@/lib/data/snapshot";
@@ -33,6 +33,16 @@ export function CardBills({ snapshot, today, accountId, inSheet = false }: { sna
       const more = cardBillToCome(input, dash.forecast90, dash, accountId, r.due);
       if (more > 0) out.set(r.due, st.balanceCents + more);
     }
+    return out;
+  }, [data, snapshot, today, accountId]);
+  // A bill that fits: how much more a purchase on this card can be with the extra money already in checking
+  // counted too, so this agrees with "Can I afford it?" on the card.
+  const withCushion = useMemo(() => {
+    const out = new Map<string, number>();
+    if (!data.some((r) => r.maxCents >= r.billCents)) return out;
+    const dash = buildDashboard(snapshot, today, 30);
+    const ctx = { input: toEngineInput(snapshot, today), events: dash.planned, calendarIncomplete: dash.coverage.incomplete, nextPayday: dash.nextPayday, usualByDay: dash.usualByDay };
+    for (const r of data) if (r.maxCents >= r.billCents) out.set(r.due, roomWithCushion(ctx, accountId, r));
     return out;
   }, [data, snapshot, today, accountId]);
   const [open, setOpen] = useState<string | null>(null);
@@ -78,10 +88,10 @@ export function CardBills({ snapshot, today, accountId, inSheet = false }: { sna
                   {r.maxCents > 0 && <span className="absolute -bottom-1 -top-1 border-l-2 border-ink/55" style={{ left: `${(Math.min(r.maxCents, scale) / scale) * 100}%` }} />}
                 </span>
                 {/* The answer on its own line; how the bill adds up under it, so the two numbers never crowd. */}
-                <span className={`mt-2 block text-[13px] font-semibold ${fits ? "text-brand" : "text-warn"}`}>{fits ? <>✓ Fits · room for <Money cents={gap} whole /> more</> : <><Money cents={gap} whole /> more than cash covers</>}</span>
+                <span className={`mt-2 block text-[13px] font-semibold ${fits ? "text-brand" : "text-warn"}`}>{fits ? ((withCushion.get(r.due) ?? 0) > gap ? <>✓ Fits · room for <Money cents={gap} whole /> more from cash, <Money cents={withCushion.get(r.due)!} whole /> counting the extra money in checking</> : <>✓ Fits · room for <Money cents={gap} whole /> more</>) : <><Money cents={gap} whole /> more than cash covers</>}</span>
                 <span className="mt-0.5 flex items-center justify-between gap-2 text-[12.5px] text-faint">
                   <span className="min-w-0">
-                    {r.projected && r.onCard > 0 ? <><Money cents={r.onCard} whole /> on it so far{r.billCents > r.onCard ? <> + ~<Money cents={r.billCents - r.onCard} whole /> still to come</> : null}</> : r.projected ? <>nothing on it yet: your usual card spending and plans</> : <>you could pay up to <Money cents={Math.max(0, r.maxCents)} whole /></>}
+                    {r.projected && r.onCard > 0 ? <><Money cents={r.onCard} whole /> on it so far{r.billCents > r.onCard ? <> + ~<Money cents={r.billCents - r.onCard} whole /> still to come</> : null}</> : r.projected ? (r.parts.plansCents >= 10_000 ? <>nothing on it yet: ~<Money cents={r.parts.plansCents} whole /> of your plans and your usual card spending</> : <>nothing on it yet: your usual card spending and plans</>) : <>you could pay up to <Money cents={Math.max(0, r.maxCents)} whole /></>}
                   </span>
                   <ChevronDown size={13} className={`shrink-0 transition ${on ? "rotate-180" : ""}`} aria-hidden />
                 </span>
@@ -91,7 +101,10 @@ export function CardBills({ snapshot, today, accountId, inSheet = false }: { sna
                   {r.projected ? (
                     <>
                       <Line label={r.onCard > 0 ? "On the card now" : "On it so far"} cents={r.onCard} />
-                      <Line label={`Usual spending and bills until it closes${r.closes ? ` ${formatShort(r.closes)}` : ""}`} cents={r.billCents - r.onCard} sign />
+                      {/* What's still to come, in its parts: a big plan on the card is named as a plan, not hidden in "usual". */}
+                      {r.parts.scheduledCents - r.onCard > 0 && <Line label="Card bills & subscriptions still to post" cents={r.parts.scheduledCents - r.onCard} sign />}
+                      {r.parts.plansCents > 0 && <Line label="Your plans on it" cents={r.parts.plansCents} sign />}
+                      <Line label={`Everyday spending at your usual pace${r.closes ? `, to ${formatShort(r.closes)}` : ""}`} cents={r.billCents - Math.max(r.onCard, r.parts.scheduledCents) - r.parts.plansCents} sign />
                       <Line label="Expected bill" cents={r.billCents} total />
                       {atLimits.has(r.due) && atLimits.get(r.due)! < r.billCents - 1_000 && (
                         <p className="pt-1.5 text-xs text-muted">

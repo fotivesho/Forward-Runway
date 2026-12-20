@@ -173,6 +173,20 @@ public struct CardBill: Codable, Sendable, Hashable, Identifiable {
             return CardBill(room: r, closes: closes, from: from, onCard: isOpen ? min(onCardNow, r.billCents) : 0)
         }
     }
+
+    /// card-room.ts roomWithCushion: a bill that fits, its room from cash, and the most a purchase on this card
+    /// can be with the extra money already in checking counted too (what "Cut it to $X" uses on a card).
+    /// Whole dollars, rounded down; the bill's own room is the floor.
+    public func roomWithCushion(_ ctx: AffordContext, accountId: String) -> Cents {
+        let room = self.room.maxCents - self.room.billCents
+        guard room >= 0, let closes else { return max(0, room) / 100 * 100 }
+        let date = from.map { $0 > ctx.input.today ? $0 : ctx.input.today } ?? ctx.input.today
+        if date > closes { return room / 100 * 100 }
+        let c = Afford.check(ctx, AffordRequest(amountCents: 100, date: date, paymentAccountId: accountId))
+        let usual = (c.lowestUsual ?? c.lowest).before.cents
+        let cushion = min(usual - c.floorCents, max(0, c.lowest.before.cents - c.floorCents))
+        return max(room, cushion) / 100 * 100
+    }
 }
 
 /// The spending guardrail for a card (card-room.ts cardGuard): the bill that's still open (what you buy now

@@ -17,6 +17,7 @@ struct AccountsTests {
         let accountId: String
         let bills: [Bill]
         let `guard`: CardGuard?
+        let withCushion: [Cents]
     }
 
     /// The web's bill is the room plus three fields, flat.
@@ -59,6 +60,8 @@ struct AccountsTests {
                     #expect(a.room == b.room && a.closes == b.closes && a.from == b.from && a.onCard == b.onCard, "\(c.name) bill \(b.room.due.iso)")
                 }
                 #expect(CardGuard.of(mine, today: c.input.today) == card.`guard`, "\(c.name) guard")
+                let ctx = AffordContext(input: c.input, calendarIncomplete: false)
+                #expect(mine.map { $0.roomWithCushion(ctx, accountId: card.accountId) } == card.withCushion, "\(c.name) room with cushion")
             }
         }
     }
