@@ -34,7 +34,7 @@ import { demoSnapshot } from "../data/demo";
 import { toEngineInput, type Snapshot } from "../data/snapshot";
 import { predict, spendModel } from "../view/patterns";
 import { lowMoved, lowSoon, lowWhy, realLine, type LowSeen } from "../view/real-line";
-import { budgetMonth, type BudgetMonth } from "../view/budget-month";
+import { budgetMonth, planPutsOver, type BudgetMonth } from "../view/budget-month";
 import { paceLimit, spendToday } from "../view/spend-today";
 import { categoryHistory } from "../view/category-history";
 import { itemStats, txnHistory, howOften, ruleHistory, type StatPeriod } from "../view/history";
@@ -562,6 +562,7 @@ describe("iOS golden fixtures", () => {
       { id: "pl-gift", title: "Gifts for the family", date: "2026-12-19", cents: 15_000, category: "Gifts" },
       { id: "pl-trip", title: "Ski weekend", date: "2027-01-10", cents: 80_000, category: "Travel" },
       { id: "pl-zero", title: "Team sync", date: "2026-12-09", cents: 0, category: null },
+      { id: "pl-tix", title: "Theatre tickets", date: "2026-12-27", cents: 60_000, category: "Entertainment" },
     ];
     // With what you set up on the website: groups, month-by-month budgets, a category not counted, one with only a symbol.
     type Prefs = { groups: Record<string, "needs" | "wants" | "savings">; named: string[]; excluded: string[]; monthly: Array<{ kind: "for" | "from"; month: string; category: string; cents: number }> };
@@ -612,7 +613,7 @@ describe("iOS golden fixtures", () => {
         };
         const input = JSON.parse(JSON.stringify({ ...toEngineInput(snap, today), plans: undefined, everydayPay: undefined })) as EngineInput;
         const plans = withPlans ? monthPlans : [];
-        return { today, month, ownBudgets: own, plans, input: { ...input, accounts: input.accounts.map(({ balanceUpdatedAt: _, ...a }) => a) }, expected: budgetMonth(snap, today, month, plans) };
+        return { today, month, ownBudgets: own, plans, input: { ...input, accounts: input.accounts.map(({ balanceUpdatedAt: _, ...a }) => a) }, expected: budgetMonth(snap, today, month, plans), overs: Object.fromEntries(plans.map((pl) => [pl.id, planPutsOver(budgetMonth(snap, today, month, plans), pl.id)])) };
       }), ...prefCases],
     );
   });

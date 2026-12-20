@@ -4044,7 +4044,8 @@
    "plannedCents": 479698,
    "goneCents": 184145,
    "freeCents": 20302
-  }
+  },
+  "overs": {}
  },
  {
   "today": "2026-12-05",
@@ -8100,7 +8101,8 @@
    "plannedCents": 457698,
    "goneCents": 184145,
    "freeCents": 42302
-  }
+  },
+  "overs": {}
  },
  {
   "today": "2026-12-05",
@@ -12112,7 +12114,8 @@
    "plannedCents": 354719,
    "goneCents": 319619,
    "freeCents": 145281
-  }
+  },
+  "overs": {}
  },
  {
   "today": "2026-12-05",
@@ -16161,7 +16164,8 @@
    "plannedCents": 464498,
    "goneCents": 0,
    "freeCents": 35502
-  }
+  },
+  "overs": {}
  },
  {
   "today": "2026-12-20",
@@ -20208,7 +20212,8 @@
    "plannedCents": 485849,
    "goneCents": 365560,
    "freeCents": 78151
-  }
+  },
+  "overs": {}
  },
  {
   "today": "2027-02-26",
@@ -24237,7 +24242,8 @@
    "plannedCents": 487424,
    "goneCents": 400084,
    "freeCents": 12576
-  }
+  },
+  "overs": {}
  },
  {
   "today": "2026-12-05",
@@ -28291,7 +28297,8 @@
    "plannedCents": 474698,
    "goneCents": 184145,
    "freeCents": 25302
-  }
+  },
+  "overs": {}
  },
  {
   "today": "2026-12-05",
@@ -28360,6 +28367,13 @@
     "date": "2026-12-09",
     "cents": 0,
     "category": null
+   },
+   {
+    "id": "pl-tix",
+    "title": "Theatre tickets",
+    "date": "2026-12-27",
+    "cents": 60000,
+    "category": "Entertainment"
    }
   ],
   "input": {
@@ -32338,9 +32352,9 @@
     ]
    },
    "everyday": {
-    "cents": 246200,
+    "cents": 306200,
     "spent": 15145,
-    "planned": 86000,
+    "planned": 146000,
     "categories": [
      {
       "category": "Dining",
@@ -32352,6 +32366,19 @@
         "label": "Dinner with Sam",
         "cents": 12000,
         "date": "2026-12-12"
+       }
+      ]
+     },
+     {
+      "category": "Entertainment",
+      "budgetCents": 61500,
+      "spentCents": 0,
+      "planned": [
+       {
+        "key": "p-pl-tix",
+        "label": "Theatre tickets",
+        "cents": 60000,
+        "date": "2026-12-27"
        }
       ]
      },
@@ -32447,18 +32474,24 @@
       "budgetCents": 1500,
       "spentCents": 0,
       "planned": []
-     },
-     {
-      "category": "Entertainment",
-      "budgetCents": 1500,
-      "spentCents": 0,
-      "planned": []
      }
     ]
    },
-   "plannedCents": 590698,
+   "plannedCents": 650698,
    "goneCents": 184145,
-   "freeCents": -90698
+   "freeCents": -150698
+  },
+  "overs": {
+   "pl-sam": null,
+   "pl-show": null,
+   "pl-ins": null,
+   "pl-save": null,
+   "pl-past": null,
+   "pl-move": null,
+   "pl-gift": null,
+   "pl-trip": null,
+   "pl-zero": null,
+   "pl-tix": null
   }
  },
  {
@@ -32530,6 +32563,13 @@
     "date": "2026-12-09",
     "cents": 0,
     "category": null
+   },
+   {
+    "id": "pl-tix",
+    "title": "Theatre tickets",
+    "date": "2026-12-27",
+    "cents": 60000,
+    "category": "Entertainment"
    }
   ],
   "input": {
@@ -36508,10 +36548,23 @@
     ]
    },
    "everyday": {
-    "cents": 204700,
+    "cents": 264700,
     "spent": 15145,
-    "planned": 86000,
+    "planned": 146000,
     "categories": [
+     {
+      "category": "Entertainment",
+      "budgetCents": 61500,
+      "spentCents": 0,
+      "planned": [
+       {
+        "key": "p-pl-tix",
+        "label": "Theatre tickets",
+        "cents": 60000,
+        "date": "2026-12-27"
+       }
+      ]
+     },
      {
       "category": "Dining",
       "budgetCents": 50000,
@@ -36617,18 +36670,24 @@
       "budgetCents": 1500,
       "spentCents": 0,
       "planned": []
-     },
-     {
-      "category": "Entertainment",
-      "budgetCents": 1500,
-      "spentCents": 0,
-      "planned": []
      }
     ]
    },
-   "plannedCents": 549198,
+   "plannedCents": 609198,
    "goneCents": 184145,
-   "freeCents": -49198
+   "freeCents": -109198
+  },
+  "overs": {
+   "pl-sam": null,
+   "pl-show": null,
+   "pl-ins": null,
+   "pl-save": null,
+   "pl-past": null,
+   "pl-move": null,
+   "pl-gift": null,
+   "pl-trip": null,
+   "pl-zero": null,
+   "pl-tix": null
   }
  },
  {
@@ -36698,6 +36757,13 @@
     "date": "2026-12-09",
     "cents": 0,
     "category": null
+   },
+   {
+    "id": "pl-tix",
+    "title": "Theatre tickets",
+    "date": "2026-12-27",
+    "cents": 60000,
+    "category": "Entertainment"
    }
   ],
   "input": {
@@ -40753,6 +40819,18 @@
    "plannedCents": 527998,
    "goneCents": 0,
    "freeCents": -27998
+  },
+  "overs": {
+   "pl-sam": null,
+   "pl-show": null,
+   "pl-ins": null,
+   "pl-save": null,
+   "pl-past": null,
+   "pl-move": null,
+   "pl-gift": null,
+   "pl-trip": null,
+   "pl-zero": null,
+   "pl-tix": null
   }
  },
  {
@@ -40822,6 +40900,13 @@
     "date": "2026-12-09",
     "cents": 0,
     "category": null
+   },
+   {
+    "id": "pl-tix",
+    "title": "Theatre tickets",
+    "date": "2026-12-27",
+    "cents": 60000,
+    "category": "Entertainment"
    }
   ],
   "input": {
@@ -44812,15 +44897,28 @@
     ]
    },
    "everyday": {
-    "cents": 233350,
+    "cents": 293350,
     "spent": 112860,
-    "planned": 20000,
+    "planned": 80000,
     "categories": [
      {
       "category": "Dining",
       "budgetCents": 93000,
       "spentCents": 57960,
       "planned": []
+     },
+     {
+      "category": "Entertainment",
+      "budgetCents": 61500,
+      "spentCents": 3850,
+      "planned": [
+       {
+        "key": "p-pl-tix",
+        "label": "Theatre tickets",
+        "cents": 60000,
+        "date": "2026-12-27"
+       }
+      ]
      },
      {
       "category": "Shopping",
@@ -44872,12 +44970,6 @@
       "planned": []
      },
      {
-      "category": "Entertainment",
-      "budgetCents": 1500,
-      "spentCents": 3850,
-      "planned": []
-     },
-     {
       "category": "Personal care",
       "budgetCents": 1500,
       "spentCents": 0,
@@ -44885,9 +44977,24 @@
      }
     ]
    },
-   "plannedCents": 577849,
+   "plannedCents": 637849,
    "goneCents": 365560,
-   "freeCents": -13849
+   "freeCents": -73849
+  },
+  "overs": {
+   "pl-sam": null,
+   "pl-show": null,
+   "pl-ins": null,
+   "pl-save": null,
+   "pl-past": null,
+   "pl-move": null,
+   "pl-gift": null,
+   "pl-trip": null,
+   "pl-zero": null,
+   "pl-tix": {
+    "category": "Entertainment",
+    "cents": 2350
+   }
   }
  },
  {
@@ -49041,6 +49148,13 @@
     "date": "2026-12-09",
     "cents": 0,
     "category": null
+   },
+   {
+    "id": "pl-tix",
+    "title": "Theatre tickets",
+    "date": "2026-12-27",
+    "cents": 60000,
+    "category": "Entertainment"
    }
   ],
   "prefs": {
@@ -53059,10 +53173,23 @@
     ]
    },
    "everyday": {
-    "cents": 132700,
+    "cents": 192700,
     "spent": 4200,
-    "planned": 86000,
+    "planned": 146000,
     "categories": [
+     {
+      "category": "Entertainment",
+      "budgetCents": 61500,
+      "spentCents": 0,
+      "planned": [
+       {
+        "key": "p-pl-tix",
+        "label": "Theatre tickets",
+        "cents": 60000,
+        "date": "2026-12-27"
+       }
+      ]
+     },
      {
       "category": "Groceries",
       "budgetCents": 41000,
@@ -53161,18 +53288,12 @@
       "budgetCents": 1500,
       "spentCents": 0,
       "planned": []
-     },
-     {
-      "category": "Entertainment",
-      "budgetCents": 1500,
-      "spentCents": 0,
-      "planned": []
      }
     ]
    },
-   "plannedCents": 477198,
+   "plannedCents": 537198,
    "goneCents": 173200,
-   "freeCents": 22802
+   "freeCents": -37198
   }
  },
  {

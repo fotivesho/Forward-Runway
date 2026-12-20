@@ -70,6 +70,8 @@ struct PlanLine: View {
     let today: Day
     var showDate = true
     var size: CGFloat = 38
+    /// The plan tips its budget this month: "puts Entertainment $24 over" (advisor.tsx overNote).
+    var over: Budget.Over? = nil
 
     var body: some View {
         HStack(spacing: 12) {
@@ -93,6 +95,11 @@ struct PlanLine: View {
                     Text(Format.relative(view.event.date, from: today))
                         .font(.caption)
                         .foregroundStyle(.secondary)
+                }
+                if let over, !view.needsCost {
+                    Text("Puts \(over.category) \(Format.dollars(over.cents)) over")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(Theme.warn)
                 }
             }
             Spacer(minLength: 8)
@@ -122,6 +129,7 @@ struct PlanLine: View {
 struct UpcomingPlansCard: View {
     let plans: [EventView]
     let today: Day
+    var overs: [String: Budget.Over] = [:]
     let open: (EventView) -> Void
     let add: () -> Void
 
@@ -155,7 +163,7 @@ struct UpcomingPlansCard: View {
                 SurfaceCard {
                     ForEach(Array(plans.prefix(4).enumerated()), id: \.element.id) { i, v in
                         if i > 0 { RowDivider() }
-                        Button { open(v) } label: { PlanLine(view: v, today: today).padding(14) }
+                        Button { open(v) } label: { PlanLine(view: v, today: today, over: overs[v.event.id]).padding(14) }
                             .buttonStyle(.plain)
                     }
                 }

@@ -541,3 +541,15 @@ public enum Budget {
         }
     }
 }
+
+extension Budget {
+    /// A plan that tips its everyday category over budget this month: which category, and by how much (Today's plan rows).
+    /// Port of src/lib/view/budget-month.ts planPutsOver.
+    public struct Over: Codable, Sendable, Hashable { public var category: String; public var cents: Cents }
+    public static func planPutsOver(_ bm: BudgetMonth, planId: String) -> Over? {
+        let key = "p-\(planId)"
+        guard let row = bm.everyday.categories.first(where: { $0.planned.contains { $0.key == key } }), row.budgetCents > 0 else { return nil }
+        let over = row.spentCents + row.plannedCents - row.budgetCents
+        return over > 50 ? Over(category: row.category, cents: over) : nil
+    }
+}

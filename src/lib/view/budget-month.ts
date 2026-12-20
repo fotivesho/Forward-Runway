@@ -149,3 +149,12 @@ export function budgetMonth(
     freeCents: income.cents - plannedCents,
   };
 }
+
+/** A plan that tips its everyday category over budget this month: which category, and by how much (Today's plan rows). */
+export function planPutsOver(bm: BudgetMonth, planId: string): { category: string; cents: Cents } | null {
+  const key = `p-${planId}`;
+  const row = bm.everyday.categories.find((c) => c.planned.some((p) => p.key === key));
+  if (!row || row.budgetCents <= 0) return null;
+  const over = row.spentCents + row.planned.reduce((t, p) => t + p.cents, 0) - row.budgetCents;
+  return over > 50 ? { category: row.category, cents: over } : null;
+}

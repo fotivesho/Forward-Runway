@@ -18,6 +18,8 @@ struct TodayScreen: View {
     @Query(sort: \CategoryBudgetRecord.name) private var budgets: [CategoryBudgetRecord]
     /// Today's number with your budget in it (cash is the ceiling, the budget sets the pace).
     @State private var spend: SpendToday?
+    /// Plans that tip their budget this month (planPutsOver): "puts Entertainment $24 over" on their rows.
+    @State private var overs: [String: Budget.Over] = [:]
     @AppStorage(PlanStore.key) private var plansData = Data()
 
     @State private var today = Day.today()
@@ -113,7 +115,7 @@ struct TodayScreen: View {
                             WeekRecapCard(week: week, today: today, win: recapWin)
                         }
                         UpcomingPlansCard(plans: plans.filter { $0.event.date >= today && $0.event.date <= today.adding(days: 30) && !$0.isFree },
-                                          today: today, open: { openPlan = $0 }, add: { addingPlan = true })
+                                          today: today, overs: overs, open: { openPlan = $0 }, add: { addingPlan = true })
                         DayCapsStrip(days: capDays.isEmpty ? plan.days.map { DayLimits.CapDay(cap: $0, estimate: false) } : capDays, today: today,
                                      selected: Binding(get: { pickedDay ?? today }, set: { pickedDay = $0 }),
                                      payday: plan.allowance.periods.dropFirst().first(where: \.startsWithIncome)?.start,
@@ -222,13 +224,15 @@ struct TodayScreen: View {
         let book = PlanStore.decode(plansData)
         let own = Dictionary(budgets.map { ($0.name, $0.monthlyCents) }, uniquingKeysWith: { _, last in last })
         let prefs = CloudSync.budgetPrefs()
-        let (limits, days, spendNow, cards) = await Task.detached(priority: .userInitiated) {
+        let (limits, days, spendNow, cards, over) = await Task.detached(priority: .userInitiated) {
             let limits = PlanStore.limits(input, book)
             let cards = input.accounts.filter { $0.kind == .creditCard && $0.archived != true }.compactMap { a in
                 CardGuard.of(CardBill.all(input, accountId: a.id), today: input.today)
                     .flatMap { $0.billCents > 0 ? CardGuardCard.Item(id: a.id, name: a.name, guard: $0) : nil }
             }.prefix(2).map { $0 }
             let spend = PlanStore.spendToday(input, limits, own: own, prefs: prefs)
+            let bm = Budget.month(input, month: input.today, own: own, plans: PlanStore.budgetPlans(limits), prefs: prefs)
+            let over = Dictionary(uniqueKeysWithValues: limits.events.compactMap { v in Budget.planPutsOver(bm, planId: v.event.id).map { (v.event.id, $0) } })
             // The same number for each day as everywhere else: cash is the ceiling, the budget sets the pace.
             let days = limits.capDays().map { d -> DayLimits.CapDay in
                 var d = d
@@ -237,7 +241,7 @@ struct TodayScreen: View {
                 d.cap.remainingCents = v
                 return d
             }
-            return (limits, days, spend, cards)
+            return (limits, days, spend, cards, over)
         }.value
         if Task.isCancelled { return }
         withAnimation(.smooth) {
@@ -248,6 +252,7 @@ struct TodayScreen: View {
             lean = limits.lean
             spend = spendNow
             guards = cards
+            overs = over
         }
         if let plan { logToday(plan) }
         await updateLowMove(input)

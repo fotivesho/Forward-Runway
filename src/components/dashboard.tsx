@@ -21,6 +21,8 @@ import { useRouter } from "next/navigation";
 import { DemoCtx } from "./form";
 import { addDays, dayOfWeek, diffDays, formatShort, formatWeekday, type ISODate } from "@/lib/dates";
 import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
+import { dollars } from "@/lib/view/afford-text";
+import { planPutsOver } from "@/lib/view/budget-month";
 import { predict, spendModel } from "@/lib/view/patterns";
 import { everydayCash } from "@/lib/engine";
 import { buildDashboard, capDays } from "@/lib/view/dashboard";
@@ -546,7 +548,9 @@ function ComingUpList({ m, today, plans = [], accounts = [], base }: { m: Return
   );
   // Plans and bills together, in date order: the week ahead, then the rest folded under Later.
   type Entry = { date: ISODate; key: string; node: React.ReactNode };
-  const planRow = (v: (typeof plans)[number]): Entry => ({ date: v.event.date, key: `p-${v.event.id}`, node: <EventCard key={`p-${v.event.id}`} view={v} accounts={accounts} compact dateLabel={when(v.event.date)} /> });
+  // A plan that tips its budget says so beside its answer (Budget shows the same over).
+  const overNoteOf = (id: string) => { const o = planPutsOver(m.budgetMonth, id); return o ? `puts ${o.category} ${dollars(o.cents)} over` : undefined; };
+  const planRow = (v: (typeof plans)[number]): Entry => ({ date: v.event.date, key: `p-${v.event.id}`, node: <EventCard key={`p-${v.event.id}`} view={v} accounts={accounts} compact dateLabel={when(v.event.date)} overNote={overNoteOf(v.event.id)} /> });
   const billRow = (it: (typeof m.upcoming)[number]): Entry => ({ date: it.date, key: it.id, node: row(it) });
   const byDate = (a: Entry, b: Entry) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
   const week = [...plans.filter((v) => v.event.date <= end).map(planRow), ...scheduled.map(billRow)].sort(byDate);
