@@ -153,8 +153,9 @@ struct BudgetView: View {
             let everydayBudgets = m.everyday.categories.reduce(0) { $0 + $1.budgetCents }
             let everydayOver = m.everyday.cents - everydayBudgets
             let everydayShare = share(everydayBudgets, m)
-            FoldingSection(title: "Everyday", share: everydayOver > 0 ? (everydayShare.isEmpty ? "" : everydayShare + " · ") + "+" + Format.dollars(everydayOver) + " over" : everydayShare,
-                           cents: everydayBudgets, open: $everydayOpen,
+            // As the website: the section's amount includes what's over, so Bills + Savings + Everyday add up to "planned".
+            FoldingSection(title: "Everyday", share: everydayOver > 0 ? "\(Format.dollars(everydayBudgets)) budget + \(Format.dollars(everydayOver)) over" : everydayShare,
+                           cents: everydayBudgets + max(0, everydayOver), open: $everydayOpen,
                            action: everydayOpen ? AnyView(editButton) : nil) {
                 TriBar(spent: m.everyday.spent, planned: m.everyday.planned, budget: m.everyday.cents, tint: Theme.brand, pace: m.mode == .now ? m.pace : nil)
             } content: {
@@ -731,7 +732,7 @@ private struct CategoryRow: View {
                     VStack(alignment: .trailing, spacing: 1) {
                         Text(category.plannedCents > 0 && category.freeCents >= -50 && category.freeCents < 50
                              ? "\(Format.dollars(category.plannedCents)) planned"
-                             : "\(Format.dollars(abs(category.freeCents))) \(category.freeCents < -50 ? "over" : "left")")
+                             : "\(Format.dollars(abs(category.freeCents))) \(category.freeCents < -50 ? (category.spentCents <= category.budgetCents && category.plannedCents > 0 ? "over with plans" : "over") : "left")")
                             .font(.subheadline.weight(.bold))
                             .foregroundStyle(category.freeCents < -50 ? overTint : Color.primary)
                         // Left counts what's planned in it too: say so (as on the website).

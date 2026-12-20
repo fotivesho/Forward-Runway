@@ -557,7 +557,7 @@ export function EverydayRows({
               </button>
               <span className="flex shrink-0 flex-col items-end">
                 <span className="text-[16px] font-semibold tabular" style={{ color: tone }}>
-                  <Money cents={Math.abs(free)} whole /> <span className="text-[12.5px] font-medium">{isOver ? "over" : mode === "past" ? "unspent" : "free"}</span>
+                  <Money cents={Math.abs(free)} whole /> <span className="text-[12.5px] font-medium">{isOver ? (r.spentCents <= r.budgetCents && planned > 0 ? "over with plans" : "over") : mode === "past" ? "unspent" : "free"}</span>
                 </span>
                 <AmountBox
                   of
@@ -863,7 +863,7 @@ export function BudgetList({ fixed, rows, pace, mode, monthKey, monthName, histo
       })}
       {rows.length > 0 && (
         <div className="list-group overflow-hidden">
-          <SectionHead name="Everyday" pct={everydayOver > 0 ? `${pctOf(budget, income) ? pctOf(budget, income) + " · " : ""}+${"$" + Math.round(everydayOver / 100).toLocaleString("en-US")} over` : pctOf(budget, income)} cents={budget} open={!!open.everyday} onToggle={() => toggle("everyday")}
+          <SectionHead name="Everyday" pct={everydayOver > 0 ? `$${Math.round(budget / 100).toLocaleString("en-US")} budget + $${Math.round(everydayOver / 100).toLocaleString("en-US")} over` : pctOf(budget, income)} cents={budget + everydayOver} open={!!open.everyday} onToggle={() => toggle("everyday")}
             bar={<TriBar spent={mode === "plan" ? 0 : spent} planned={planned} budget={budget} color="var(--color-brand)" pace={mode === "now" ? pace : undefined} />}
             action={open.everyday ? (
               <button type="button" onClick={() => setEditing((e) => !e)} className={`press ml-1 shrink-0 rounded-full px-3 py-1.5 text-[13px] font-semibold ${editing ? "bg-brand text-brand-ink" : "bg-surface-2 text-ink"}`}>
