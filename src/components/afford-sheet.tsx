@@ -67,6 +67,14 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
   );
   // Checked the card and it doesn't fit either: say so, so it's clear it was considered.
   const cardMiss = cardTry?.miss ?? null;
+  // "Why?" opens the rest of the answer; a new amount or day starts short again.
+  const [whyOpen, setWhyOpen] = useState(false);
+  const [whyKey, setWhyKey] = useState("");
+  if (whyKey !== `${cents}|${date}`) { setWhyKey(`${cents}|${date}`); setWhyOpen(false); }
+  const hasMore = !onCard && !!check && (
+    (shownVerdict(check) !== "yes" && m.goals.some((g) => g.goal.protected && g.balanceCents > 0)) ||
+    (!!slows && ((cents ?? 0) >= 25_000 && slows.beforeCents - slows.afterCents >= 5_000 || check.room.cushion != null)) ||
+    !!cardMiss);
 
   return (
     <>
@@ -107,7 +115,7 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
               </button>
             ))}
             {!(picking || !whenChips(today, m.nextPayday).some((c) => c.date === date)) && (
-              <button type="button" onClick={() => setPicking(true)} className="min-h-8 shrink-0 whitespace-nowrap rounded-full border border-line bg-surface-2/70 px-2.5 font-semibold text-ink">Other day ›</button>
+              <button type="button" onClick={() => setPicking(true)} className="min-h-8 shrink-0 whitespace-nowrap rounded-full border border-line bg-surface-2/70 px-2.5 font-semibold text-ink">Other ›</button>
             )}
           </div>
           {(picking || !whenChips(today, m.nextPayday).some((c) => c.date === date)) && <DayStrip today={today} value={date} onChange={setDate} />}
@@ -127,13 +135,20 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
                   <p className={`text-xs font-bold uppercase tracking-[0.1em] ${lookOf(check).word}`}>{lookOf(check).icon} {(() => { const t = yesEyebrow(check) ?? said.title; return onCard ? `On debit · ${t}` : t; })()}</p>
                   {/* The answer in one plain line first; the why underneath. */}
                   {!onCard && <p className="mt-1 text-[20px] font-bold leading-tight text-ink">{answerLine(check, date === today && cents ? { amountCents: cents, leftTodayCents: m.spendToday.cents } : undefined)}</p>}
-                  <p className={`mt-1 leading-snug ${onCard ? "text-sm text-ink" : "text-[14px] text-muted"}`}>{said.why}</p>
+                  {/* One line first; the rest of the why (and the side notes below) behind "Why?". */}
+                  <p className={`mt-1 leading-snug ${onCard ? "text-sm text-ink" : "text-[14px] text-muted"}`}>
+                    {whyOpen ? said.why : firstSentence(said.why)}
+                    {(said.why.length > firstSentence(said.why).length || hasMore) && (
+                      <button type="button" onClick={() => setWhyOpen(!whyOpen)} aria-expanded={whyOpen} className="ml-1.5 whitespace-nowrap text-[13px] font-semibold text-brand">{whyOpen ? "Less" : "Why?"}</button>
+                    )}
+                  </p>
                 </div>
                 {/* "Only with savings.": the move as one tap, so the answer is something you can do. */}
                 {!onCard && shownVerdict(check) === "yes_with_plan" && check.action.kind === "move" && (check.action.apply?.moves?.length ?? 0) > 0 && (
                   <MoveNow key={`${cents}-${date}`} action={check.action} by={check.action.apply?.date ?? date} today={today} names={snapshot.accounts} />
                 )}
                 {onToday && <p className="px-1 text-[13px] font-semibold text-ink">{onToday}</p>}
+                {whyOpen && <>
                 {/* Needs savings or doesn't fit: say which savings are protected and never used, so "can't cover it" isn't a mystery. */}
                 {!onCard && shownVerdict(check) !== "yes" && (() => {
                   const locked = m.goals.filter((g) => g.goal.protected && g.balanceCents > 0);
@@ -148,6 +163,7 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
                 ) : cardMiss && cardMiss.low.cents < check.floorCents && (
                   <p className="px-1 text-[13px] text-muted">On credit it doesn&apos;t fit either: your lowest balance would be {dollars(cardMiss.low.cents)} on {formatShort(cardMiss.low.date)}, under your {dollars(check.floorCents)} minimum.</p>
                 )}
+                </>}
               </div>
             ) : (
               <p className="pt-6 text-center text-sm text-faint">
@@ -194,6 +210,12 @@ function MoveNow({ action, by, today, names }: { action: AffordCheck["action"]; 
       {busy ? "…" : label}
     </button>
   );
+}
+
+/** The first sentence of a why ("… minimum. At your usual pace …" → "… minimum."). */
+function firstSentence(t: string): string {
+  const m = t.match(/^.*?[.!?](?=\s+[A-Z(]|$)/);
+  return m ? m[0] : t;
 }
 
 /** "2000" → "2,000" while typing (the decimals are left as typed). */
