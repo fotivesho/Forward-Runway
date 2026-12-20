@@ -517,7 +517,7 @@ private struct CardBillRow: View {
                     ForEach(Array(r.lines.enumerated()), id: \.offset) { _, l in
                         SumLine(label: l.label + (l.note.map { " · \($0)" } ?? ""), cents: l.cents, sign: true, faint: true)
                     }
-                    SumLine(label: "Most cash can pay", cents: r.maxCents, total: true)
+                    SumLine(label: "Most checking can cover", cents: r.maxCents, total: true)
                 }
                 .transition(.opacity)
             }

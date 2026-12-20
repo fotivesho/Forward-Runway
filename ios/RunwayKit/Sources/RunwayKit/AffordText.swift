@@ -75,7 +75,7 @@ public enum AffordText {
             // Within spare cash, but it leaves less than your usual spending until payday (the extra money in checking covers that).
             if let cushion = check.room.cushion, !(check.card != nil && !check.cash.beyondHorizon), cushion - (check.room.keep ?? 0) <= 0 { return "Yes, but it leaves less than you usually spend before payday." }
             // Past this pay period's spare cash (or the max card bill): a yes, but never the same yes as a coffee.
-            if check.room.cushion != nil { return check.cash.viaCard != nil && !check.cash.beyondHorizon ? "Yes, but it's more than cash can pay on the bill." : "Yes, but it's over your spare cash." }
+            if check.room.cushion != nil { return check.cash.viaCard != nil && !check.cash.beyondHorizon ? "Yes, but it's more than checking can cover on the bill." : "Yes, but it's over your spare cash." }
             // Bought today and more than today's limit (within spare cash): the days ahead get a little less, so say so.
             if let amountCents, let leftTodayCents, todayLine(check, amountCents: amountCents, leftTodayCents: leftTodayCents)?.hasPrefix("That's") == true {
                 return "Yes, but it's over today's limit."
@@ -216,7 +216,7 @@ public enum AffordText {
                 let xtra = "the \(dollars(Advisor.floorDiv((check.lowestUsual ?? check.lowest).before.cents - floor, 100) * 100)) extra already in checking"
                 let stays = "Your balance stays at least \(dollars(after - floor)) above your \(dollars(floor)) minimum."
                 if let card {
-                    return Said(title: "Fits", why: "\(card.name) bill \(card.due.short) becomes \(dollars(card.withCents)), \(dollars(Cents((Double(cushion) / 100).rounded(.up)) * 100)) more than cash can pay on it, and \(xtra) covers it. \(stays)")
+                    return Said(title: "Fits", why: "\(card.name) bill \(card.due.short) becomes \(dollars(card.withCents)), \(dollars(Cents((Double(cushion) / 100).rounded(.up)) * 100)) more than checking can cover by then, and \(xtra) covers it. \(stays)")
                 }
                 if past <= 0 { return Said(title: "Fits", why: "It leaves \(dollars(r.after)) of your spare cash for \(period); \(xtra) covers the rest of your usual spending. \(stays)") }
                 // Spare cash and what's past it add up to the price exactly, and spare cash is said the way the

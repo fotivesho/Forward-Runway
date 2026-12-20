@@ -299,7 +299,7 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
     return result("yes", "Yes, it fits.", {
       kind: "go",
       title: "Go ahead",
-      detail: `It's more than ${card && !cash.beyondHorizon ? "what cash can pay on that card bill" : "this pay period's spare cash"}, so ${money(Math.ceil(room.cushion / 100) * 100)} comes from the extra money already in checking. At your usual pace your balance stays at least ${money(Math.floor((lowestUsual.after.cents - floor) / 100) * 100)} above your minimum.`,
+      detail: `It's more than ${card && !cash.beyondHorizon ? "what checking can cover on that card bill" : "this pay period's spare cash"}, so ${money(Math.ceil(room.cushion / 100) * 100)} comes from the extra money already in checking. At your usual pace your balance stays at least ${money(Math.floor((lowestUsual.after.cents - floor) / 100) * 100)} above your minimum.`,
     }, []);
   }
 

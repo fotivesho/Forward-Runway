@@ -106,7 +106,14 @@ export function CardBills({ snapshot, today, accountId, inSheet = false }: { sna
                       {r.parts.plansCents > 0 && (() => {
                         const names = plansOnBill(snapshot, today, accountId, r);
                         const said = names.length > 2 ? `${names.slice(0, 2).join(", ")} + ${names.length - 2} more` : names.join(", ");
-                        return <Line label={`Your plans on it${said ? ` (${said})` : ""}`} cents={r.parts.plansCents} sign />;
+                        // A plan with no card picked counts only the share you usually put on this card.
+                        const split = snapshot.calendarEvents.some((e) => names.includes(e.title) && !e.paymentAccountId && !e.cancelled);
+                        return (
+                          <>
+                            <Line label={`Your plans on it${said ? ` (${said})` : ""}`} cents={r.parts.plansCents} sign />
+                            {split && <p className="text-[11px] leading-snug text-faint">A plan with no card picked counts only the part you usually put on this card. Pick a card on the plan to count all of it.</p>}
+                          </>
+                        );
                       })()}
                       <Line label={`Everyday spending at your usual pace${r.closes ? `, to ${formatShort(r.closes)}` : ""}`} cents={r.billCents - Math.max(r.onCard, r.parts.scheduledCents) - r.parts.plansCents} sign />
                       <Line label="Expected bill" cents={r.billCents} total />
@@ -127,7 +134,7 @@ export function CardBills({ snapshot, today, accountId, inSheet = false }: { sna
                     <div className="fade-up space-y-1">
                       <p className="pt-1 text-xs font-semibold text-ink">Most you can pay {formatShort(r.due)} from cash</p>
                       {r.lines.map((l) => <Line key={l.label} label={l.label + (l.note ? ` · ${l.note}` : "")} cents={l.cents} sign faint />)}
-                      <Line label="Most cash can pay" cents={r.maxCents} total />
+                      <Line label="Most checking can cover" cents={r.maxCents} total />
                     </div>
                   )}
                   {!fits && <p className="pt-1 text-xs text-warn">The other <Money cents={gap} whole /> would come from savings by {formatShort(addDays(r.due, -2))}.</p>}

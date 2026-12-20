@@ -97,7 +97,7 @@ export function answerLine(check: AffordCheck, today?: { amountCents: number; le
   // Within spare cash, but it leaves less than your usual spending until payday (the extra money in checking covers that).
   if (v === "yes" && check.room.cushion != null && !(check.card && !check.cash.beyondHorizon) && check.room.cushion - (check.room.keep ?? 0) <= 0) return "Yes, but it leaves less than you usually spend before payday.";
   // Past this pay period's spare cash (or the max card bill): a yes, but never the same yes as a coffee.
-  if (v === "yes" && check.room.cushion != null) return check.cash.viaCard && !check.cash.beyondHorizon ? "Yes, but it's more than cash can pay on the bill." : "Yes, but it's over your spare cash.";
+  if (v === "yes" && check.room.cushion != null) return check.cash.viaCard && !check.cash.beyondHorizon ? "Yes, but it's more than checking can cover on the bill." : "Yes, but it's over your spare cash.";
   // Bought today and more than today's limit (within spare cash): the days ahead get a little less, so say so.
   if (v === "yes" && today && todayLine(check, today.amountCents, today.leftTodayCents)?.startsWith("That's")) return "Yes, but it's over today's limit.";
   if (v === "yes") return "Yes, you can.";
@@ -175,7 +175,7 @@ export function explain(check: AffordCheck, reservedCents = 0, fixLabel?: string
       const xtra = `the ${dollars(Math.floor(((check.lowestUsual ?? check.lowest).before.cents - floor) / 100) * 100)} extra already in checking`;
       const past = r.cushion - (r.keep ?? 0);
       const stays = `Your balance stays at least ${dollars(after - floor)} above your ${dollars(floor)} minimum.`;
-      if (card) return { title: "Fits", why: `${card.name} bill ${formatShort(card.due)} becomes ${dollars(card.withCents)}, ${dollars(Math.ceil(r.cushion / 100) * 100)} more than cash can pay on it, and ${xtra} covers it. ${stays}` };
+      if (card) return { title: "Fits", why: `${card.name} bill ${formatShort(card.due)} becomes ${dollars(card.withCents)}, ${dollars(Math.ceil(r.cushion / 100) * 100)} more than checking can cover by then, and ${xtra} covers it. ${stays}` };
       if (past <= 0) return { title: "Fits", why: `It leaves ${dollars(r.after)} of your spare cash for ${period}; ${xtra} covers the rest of your usual spending. ${stays}` };
       // Spare cash and what's past it add up to the price exactly, and spare cash is said the way the
       // spare cash tile says it (to the nearest dollar).
