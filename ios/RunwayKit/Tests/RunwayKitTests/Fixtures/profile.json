@@ -4067,9 +4067,9 @@
     }
    ],
    "runway": {
-    "months": 2.2,
+    "months": 1.6,
     "savingsCents": 420000,
-    "monthlyCents": 192499
+    "monthlyCents": 267999
    }
   }
  },
@@ -8125,9 +8125,9 @@
     }
    ],
    "runway": {
-    "months": 2.2,
+    "months": 1.5,
     "savingsCents": 420000,
-    "monthlyCents": 192499
+    "monthlyCents": 275499
    }
   }
  },
@@ -8653,9 +8653,9 @@
     }
    ],
    "runway": {
-    "months": 2.2,
+    "months": 1.6,
     "savingsCents": 420000,
-    "monthlyCents": 192498
+    "monthlyCents": 267998
    }
   }
  }

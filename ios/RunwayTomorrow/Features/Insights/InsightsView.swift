@@ -107,6 +107,7 @@ struct InsightsView: View {
             let own = own
             let prefs = CloudSync.budgetPrefs()
             let memory = NoticedStore.decode(noticedData)
+            let book = PlanStore.decode(plansData)
             // Months of history: read off the main thread.
             let built = await Task.detached(priority: .userInitiated) {
                 let today = input.today
@@ -122,7 +123,8 @@ struct InsightsView: View {
                     items: report.first.map { Budget.categoryItems(input, from: $0.month) } ?? [:],
                     kept: OneOffs.confirmed(input.transactions),
                     profile: {
-                        let bm = Budget.month(input, month: today, own: own, prefs: prefs)
+                        // With your plans, as Budget counts the month: Every $100 matches it.
+                        let bm = Budget.month(input, month: today, own: own, plans: PlanStore.budgetPlans(input, book), prefs: prefs)
                         return MoneyProfile.of(txns: input.transactions, rules: input.rules, accounts: input.accounts, today: today, month: bm, auto: Autopilot.of(bm, rules: input.rules), protectedIds: MoneyProfile.protectedGoalAccounts(input.goals))
                     }(),
                     month: ActivityMonth.of(input.transactions, today: today, rules: input.rules)
@@ -303,7 +305,7 @@ private struct FixedCostsCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            CardTitle(title: "Where fixed money goes", info: "Everything that repeats (rent, loans, utilities, subscriptions, savings moves) as a monthly amount, whichever account pays it. Card statements aren't counted: they pay for things already here. What's left is what you have for everyday life. Over time shows what fixed costs came to each month, with the next ones ahead. Tap a month to see what made it up.")
+            CardTitle(title: "Bills & savings, by share", info: "Everything that repeats (rent, loans, utilities, subscriptions, savings moves) as a monthly amount, whichever account pays it. Card statements aren't counted: they pay for things already here. What's left is what you have for everyday life. Over time shows what fixed costs came to each month, with the next ones ahead. Tap a month to see what made it up.")
             PillSwitch(options: [PillOption(value: View2.share, label: "% of income"), PillOption(value: .time, label: "Over time")], selection: $view.animation(.smooth))
             if view == .share { share } else { overTime }
         }
@@ -314,16 +316,16 @@ private struct FixedCostsCard: View {
     @ViewBuilder private var share: some View {
         let scale = CGFloat(max(1, fixed.incomeCents, total))
         if fixed.incomeCents > 0 {
-            Text("\(Format.dollars(fixed.incomeCents)) in an average month · \(Format.dollars(total)) fixed · \(Format.dollars(free)) left")
+            Text("\(Format.dollars(fixed.incomeCents)) in an average month · \(Format.dollars(total)) bills & savings · \(Format.dollars(free)) left")
                 .font(.caption)
                 .foregroundStyle(.secondary)
             HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Text("Fixed costs take").font(.subheadline).foregroundStyle(.secondary)
+                Text("Bills, loans and savings take").font(.subheadline).foregroundStyle(.secondary)
                 Text("\(pct(total))%")
                     .scaledFont(34, weight: .bold, design: .serif)
                     .monospacedDigit()
                     .foregroundStyle(pct(total) > 60 ? Theme.warn : Theme.display)
-                Text("of your income").font(.subheadline).foregroundStyle(.secondary)
+                Text("of a typical month's income").font(.subheadline).foregroundStyle(.secondary)
             }
         } else {
             Text("Add your paycheck as repeating to see this as a share of income.")
@@ -1117,7 +1119,7 @@ private struct RunwayCard: View {
                 Spacer()
                 Image(systemName: "checkmark.shield").font(.title3).foregroundStyle(Theme.brand)
             }
-            Text("If pay stopped today, your savings (\(Format.dollars(runway.savingsCents)), not counting protected goals) would cover housing, bills and subscriptions (\(Format.dollars(runway.monthlyCents)) a month) this long.")
+            Text("If pay stopped today, your savings (\(Format.dollars(runway.savingsCents)), not counting protected goals) would cover rent, bills, loan payments and groceries (\(Format.dollars(runway.monthlyCents)) a month) this long.")
                 .font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             GeometryReader { geo in
                 ZStack(alignment: .leading) {

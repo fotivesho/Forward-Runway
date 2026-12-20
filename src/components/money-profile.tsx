@@ -194,7 +194,7 @@ export function RunwayCard({ runway }: { runway: NonNullable<MoneyProfile["runwa
         <ShieldCheck size={22} className="mt-1 text-brand" aria-hidden />
       </div>
       <p className="mt-2 text-[13px] leading-snug text-muted">
-        If pay stopped today, your savings (<Money cents={runway.savingsCents} whole />, not counting protected goals) would cover housing, bills and subscriptions (<Money cents={runway.monthlyCents} whole /> a month) this long.
+        If pay stopped today, your savings (<Money cents={runway.savingsCents} whole />, not counting protected goals) would cover rent, bills, loan payments and groceries (<Money cents={runway.monthlyCents} whole /> a month) this long.
       </p>
       <div className="mt-3">
         <div className="relative h-2.5 rounded-full bg-line/80">

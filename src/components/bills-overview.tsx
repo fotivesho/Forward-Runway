@@ -35,7 +35,7 @@ export function BillsOverview({ incomeCents, bills, months, byMonth }: { incomeC
     <section className="panel p-4 sm:p-5" aria-labelledby="fixed-title">
       <div className="flex flex-col gap-2">
         <h2 id="fixed-title" className="flex items-center text-base font-bold text-ink">
-          Where fixed money goes
+          Bills &amp; savings, by share
           <Info label="Fixed costs">
             Everything that repeats (rent, loans, utilities, subscriptions, savings moves) as a monthly amount, whichever account pays it. Paychecks that come twice a month are added up to a month. Card statements aren&apos;t counted: they pay for things already here (bills on the card) or everyday purchases. What&apos;s left is what you have for everyday life. <b>Share of income</b> shows how much of a typical month&apos;s income each one takes, and what&apos;s left for everyday life. <b>Over time</b> shows what fixed costs actually came to each month, with the next ones ahead dashed. Tap a month to see what made it up.
           </Info>
@@ -50,12 +50,12 @@ export function BillsOverview({ incomeCents, bills, months, byMonth }: { incomeC
         <div className="mt-3">
           {incomeCents > 0 && (
             <p className="mb-2 text-[13px] text-faint">
-              <Money cents={incomeCents} whole className="font-semibold text-ink" /> in an average month · <Money cents={fixed} whole className="font-semibold text-ink" /> fixed · <Money cents={free} whole className={`font-semibold ${free < 0 ? "text-danger" : "text-ink"}`} /> left
+              <Money cents={incomeCents} whole className="font-semibold text-ink" /> in an average month · <Money cents={fixed} whole className="font-semibold text-ink" /> bills &amp; savings · <Money cents={free} whole className={`font-semibold ${free < 0 ? "text-danger" : "text-ink"}`} /> left
             </p>
           )}
           <p className="text-sm text-muted">
             {incomeCents > 0 ? (
-              <>Fixed costs take <span className={`font-num text-2xl ${pct(fixed) > 60 ? "text-warn" : "text-display"}`}>{pct(fixed)}%</span> of your income</>
+              <>Bills, loans and savings take <span className={`font-num text-2xl ${pct(fixed) > 60 ? "text-warn" : "text-display"}`}>{pct(fixed)}%</span> of a typical month&apos;s income</>
             ) : (
               <>Add your paycheck as repeating to see this as a share of income.</>
             )}

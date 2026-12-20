@@ -127,7 +127,11 @@ export function moneyProfile(txns: OneTimeTransaction[], rules: RecurringRule[],
   }
 
   // Runway: savings over what has to be paid each month.
-  const monthly = auto.groups.filter((x) => x.key !== "save").reduce((t, x) => t + x.cents, 0);
+  // Rent, bills and subscriptions, plus loan payments (they don't stop) and your groceries budget (you still eat).
+  const loans = new Set(rules.filter((r) => r.kind === "loan_payment").map((r) => r.id));
+  const loanCents = (auto.groups.find((x) => x.key === "save")?.items ?? []).filter((l) => l.ruleId && loans.has(l.ruleId)).reduce((t, l) => t + l.cents, 0);
+  const groceries = bm.everyday.categories.find((c) => c.category === "Groceries")?.budgetCents ?? 0;
+  const monthly = auto.groups.filter((x) => x.key !== "save").reduce((t, x) => t + x.cents, 0) + loanCents + groceries;
   const savingsAccts = accounts.filter((a) => a.kind === "savings" && !a.archived && a.balanceCents != null && !protectedIds.has(a.id));
   const savingsCents = savingsAccts.reduce((t, a) => t + (a.balanceCents ?? 0), 0);
   const runway = monthly > 0 && savingsAccts.length > 0 ? { months: Math.round((savingsCents * 10) / monthly) / 10, savingsCents, monthlyCents: monthly } : null;
@@ -138,8 +142,9 @@ export function moneyProfile(txns: OneTimeTransaction[], rules: RecurringRule[],
 }
 
 /** The profile from a snapshot, with this month's budget and Autopilot as Budget builds them (no plans). */
-export function profileFor(s: Snapshot, today: ISODate): MoneyProfile {
-  const bm = budgetMonth(s, today, today, []);
+export function profileFor(s: Snapshot, today: ISODate, month?: BudgetMonth): MoneyProfile {
+  // Pass the dashboard's month (with your plans) so Every $100 matches Budget.
+  const bm = month ?? budgetMonth(s, today, today, []);
   return moneyProfile(s.transactions, s.rules, s.accounts, today, bm, autopilot(bm, s.rules), protectedGoalAccounts(s.goals));
 }
 

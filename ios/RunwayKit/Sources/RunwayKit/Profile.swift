@@ -162,7 +162,11 @@ public struct MoneyProfile: Codable, Sendable, Hashable {
             every100 = parts.enumerated().map { Share(key: $0.element.0, share: sh[$0.offset]) }
         }
 
-        let monthly = auto.groups.filter { $0.key != .save }.reduce(0) { $0 + $1.cents }
+        // Rent, bills and subscriptions, plus loan payments (they don't stop) and your groceries budget (you still eat).
+        let loans = Set(rules.filter { $0.kind == .loanPayment }.map(\.id))
+        let loanCents = (auto.groups.first { $0.key == .save }?.items ?? []).filter { $0.ruleId.map(loans.contains) ?? false }.reduce(0) { $0 + $1.cents }
+        let groceries = bm.everyday.categories.first { $0.category == "Groceries" }?.budgetCents ?? 0
+        let monthly = auto.groups.filter { $0.key != .save }.reduce(0) { $0 + $1.cents } + loanCents + groceries
         let savingsAccts = accounts.filter { $0.kind == .savings && $0.archived != true && $0.balanceCents != nil && !protectedIds.contains($0.id) }
         let savingsCents = savingsAccts.reduce(0) { $0 + ($1.balanceCents ?? 0) }
         let runway = monthly > 0 && !savingsAccts.isEmpty

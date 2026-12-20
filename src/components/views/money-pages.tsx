@@ -87,7 +87,7 @@ export function ReportsPage({ snapshot, today, demo = false }: ViewProps) {
 }
 
 /** Trends: how your spending is changing (by month or pay period), your habits, and money in versus out. */
-export async function TrendsPage({ snapshot, today, demo = false }: ViewProps) {
+export async function TrendsPage({ snapshot, today, nowIso, demo = false }: ViewProps) {
   const ai = aiState(snapshot, demo);
   const story = ai.on ? await savedMonthStory(today) : null;
   const spotted = ai.on ? await oneOffSuggestions() : null;
@@ -104,7 +104,7 @@ export async function TrendsPage({ snapshot, today, demo = false }: ViewProps) {
   const names = new Set([...byMonth, ...byPeriod].flatMap((x) => Object.keys(x.categories)));
   const from = [byMonth[0]?.month, byPeriod[0]?.month].filter(Boolean).sort()[0] ?? today;
   const periods = payPeriodBuckets(snapshot, today);
-  const profile = profileFor(snapshot, today);
+  const profile = profileFor(snapshot, today, buildDashboard(snapshot, today, 30, new Date(nowIso)).budgetMonth);
   const pulse = activityMonth(snapshot.transactions, today, snapshot.rules);
   return (
     <>
