@@ -633,7 +633,7 @@ public enum Afford {
             if shortfall == 0 && keepShort > 0 {
                 // It fits, but leaves less than half your usual everyday spending: spending less is the change.
                 options.append((AffordAction(
-                    kind: .lean, title: "Spend less until \(pot.end.short)",
+                    kind: .lean, title: "Keep to about \(AffordText.dollars(Cents(ForecastEngine.jsRound(Double(max(0, free - amt)) / Double(max(1, zeroDays)) / 100)) * 100)) a day until \(pot.end.short)",
                     detail: "It leaves \(Money.format(max(0, free - amt))) for everyday things until \(pot.end.short), and you usually spend about \(Money.format(room.usualAhead ?? 0)). Spend less until then and nothing else changes.",
                     apply: nil
                 ), 1))

@@ -169,7 +169,7 @@ public enum AffordText {
             }
             return "Needs you to skip \(rest)."
         case .lean:
-            if a.title.hasPrefix("Spend less until ") { return "Fits if you spend less until \(a.title.dropFirst(17))." }
+            if a.title.hasPrefix("Keep to about ") { return "Fits if you keep to about \(a.title.dropFirst(14))." }
             if let m = groups(#"^Spend nothing extra until ([^.]+)\. After that, keep everyday spending about (\$[\d,.]+) a day lower until ([^.]+)\."#, a.detail) {
                 return "Fits if you spend $0 on everyday things through \(m[1]), then about \(wholeText(m[2])) a day less until \(m[3])."
             }

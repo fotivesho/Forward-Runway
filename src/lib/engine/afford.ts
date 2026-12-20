@@ -406,7 +406,8 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
       options.push({
         kind: "lean",
         rank: 1,
-        title: `Spend less until ${formatShort(pot.end)}`,
+        // As a daily number: what's left for everyday things, shared over the days until then.
+        title: `Keep to about $${Math.round(Math.max(0, free - amt) / Math.max(1, zeroDays) / 100).toLocaleString("en-US")} a day until ${formatShort(pot.end)}`,
         detail: `It leaves ${formatCents(Math.max(0, free - amt))} for everyday things until ${formatShort(pot.end)}, and you usually spend about ${formatCents(room.usualAhead ?? 0)}. Spend less until then and nothing else changes.`,
       });
     } else if (!(card && !cash.beyondHorizon) && next.length && nextDays > 0 && shortfall <= nextFree * 0.6) {

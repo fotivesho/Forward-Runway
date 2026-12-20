@@ -46417,7 +46417,7 @@
      "card": null,
      "action": {
       "kind": "lean",
-      "title": "Spend less until Jan 3",
+      "title": "Keep to about $13 a day until Jan 3",
       "detail": "It leaves $178.86 for everyday things until Jan 3, and you usually spend about $859.64. Spend less until then and nothing else changes."
      },
      "alternatives": [
@@ -47129,7 +47129,7 @@
     "card": null,
     "action": {
      "kind": "lean",
-     "title": "Spend less until Jan 3",
+     "title": "Keep to about $13 a day until Jan 3",
      "detail": "It leaves $178.86 for everyday things until Jan 3, and you usually spend about $859.64. Spend less until then and nothing else changes."
     },
     "alternatives": [
@@ -47252,7 +47252,7 @@
      "card": null,
      "action": {
       "kind": "lean",
-      "title": "Spend less until Jan 3",
+      "title": "Keep to about $13 a day until Jan 3",
       "detail": "It leaves $178.86 for everyday things until Jan 3, and you usually spend about $859.64. Spend less until then and nothing else changes."
      },
      "alternatives": [
@@ -47430,7 +47430,7 @@
    ],
    "said": {
     "title": "With a change",
-    "why": "Fits if you spend less until Jan 3. Without the change, checking would go below $0 on Jan 15, when the $865 Visa Rewards bill is paid, down to −$608 on Jan 17: you could be charged an overdraft fee."
+    "why": "Fits if you keep to about $13 a day until Jan 3. Without the change, checking would go below $0 on Jan 15, when the $865 Visa Rewards bill is paid, down to −$608 on Jan 17: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -81988,7 +81988,7 @@
      "card": null,
      "action": {
       "kind": "lean",
-      "title": "Spend less until Jan 3",
+      "title": "Keep to about $4 a day until Jan 3",
       "detail": "It leaves $58.42 for everyday things until Jan 3, and you usually spend about $859.64. Spend less until then and nothing else changes."
      },
      "alternatives": [
@@ -82269,7 +82269,7 @@
     "card": null,
     "action": {
      "kind": "lean",
-     "title": "Spend less until Jan 3",
+     "title": "Keep to about $4 a day until Jan 3",
      "detail": "It leaves $58.42 for everyday things until Jan 3, and you usually spend about $859.64. Spend less until then and nothing else changes."
     },
     "alternatives": [
@@ -82376,7 +82376,7 @@
      "card": null,
      "action": {
       "kind": "lean",
-      "title": "Spend less until Jan 3",
+      "title": "Keep to about $4 a day until Jan 3",
       "detail": "It leaves $58.42 for everyday things until Jan 3, and you usually spend about $859.64. Spend less until then and nothing else changes."
      },
      "alternatives": [
@@ -82441,7 +82441,7 @@
    ],
    "said": {
     "title": "With a change",
-    "why": "Fits if you spend less until Jan 3. It leaves $58 for everyday things until Jan 3, and you usually spend about $860."
+    "why": "Fits if you keep to about $4 a day until Jan 3. It leaves $58 for everyday things until Jan 3, and you usually spend about $860."
    },
    "todayLine": null,
    "todayBudget": null,

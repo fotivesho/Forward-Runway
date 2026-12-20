@@ -30,7 +30,7 @@ export function doableTitle(a: AffordCheck["action"]): string {
       // Name the plan ("Needs you to skip Ski weekend."), in whole dollars.
       return a.title.startsWith("Skip ") ? `Needs you to skip ${a.title.slice(5).replace(/\$[\d,]+(?:\.\d\d)?/g, wholeText)}.` : "Needs you to skip another plan.";
     case "lean": {
-      if (a.title.startsWith("Spend less until ")) return `Fits if you spend less until ${a.title.slice(17)}.`;
+      if (a.title.startsWith("Keep to about ")) return `Fits if you keep to about ${a.title.slice(14)}.`;
       // Name the real trim: nothing extra until payday, then a smaller daily amount until the date.
       const m = a.detail.match(/^Spend nothing extra until ([^.]+)\. After that, keep everyday spending about (\$[\d,.]+) a day lower until ([^.]+)\./);
       return m ? `Fits if you spend $0 on everyday things through ${m[1]}, then about ${wholeText(m[2]!)} a day less until ${m[3]}.` : a.title.replace(/^Run lean until (.*)$/, "Needs smaller daily limits until $1.");
