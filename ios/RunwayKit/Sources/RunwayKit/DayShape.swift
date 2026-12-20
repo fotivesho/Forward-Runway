@@ -419,9 +419,26 @@ public struct DayLimits: Sendable {
             }
             spread[k] += cap - given
         }
+        // Then one steady level across the pay periods ahead, by days; the cut-short last stretch stays out (dashboard.ts).
+        let shortLast = fut.count > 1 && fut[fut.count - 1].days < fut[fut.count - 2].days
+        let evenN = shortLast ? fut.count - 1 : fut.count
+        func poolOf(_ j: Int) -> Cents { max(0, fut[j].budgetCents - ForecastEngine.jsRound(Double(fut[j].budgetCents * pct) / 100) - spread[j]) }
+        var evenPool = 0
+        var evenDays = 0
+        for j in 0..<evenN { evenPool += poolOf(j); evenDays += fut[j].days }
+        let evened = fut.indices.map { j in j < evenN ? Advisor.floorDiv(evenPool * fut[j].days, max(1, evenDays)) : poolOf(j) }
+        // Only when cash allows it: at each pay period's end, checking stays at or above your minimum (dashboard.ts).
+        func closeOn(_ d: Day) -> Cents { forecast90.days.last(where: { $0.date <= d })?.closingCents ?? forecast90.startingCashCents }
+        var spentSoFar = plan.days.reduce(0) { $0 + $1.baseCents + $1.eventCents }
+        var fits = true
+        for j in 0..<evenN {
+            spentSoFar += evened[j]
+            if closeOn(fut[j].end) - spentSoFar < forecast90.floorCents { fits = false; break }
+        }
+        let evenFree = fits ? evened : fut.indices.map { poolOf($0) }
         for (i, p) in plan.allowance.periods.enumerated() where i > 0 {
-            let pool = p.budgetCents - ForecastEngine.jsRound(Double(p.budgetCents * pct) / 100)
-            let reserved = spread[i - 1]
+            let pool = evenFree[i - 1]
+            let reserved = 0
             // The forecast's last stretch (cut short by the horizon) gets no more a day than the pay period before it.
             var free = max(0, pool - reserved)
             if i == plan.allowance.periods.count - 1, let prev = payPeriods.last, p.days < prev.start.days(until: prev.end) + 1 {

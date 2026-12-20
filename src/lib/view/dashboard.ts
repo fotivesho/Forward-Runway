@@ -409,10 +409,30 @@ export function buildDashboard(s: Snapshot, today: ISODate, horizon: number, now
     }
     spread[k]! += cap - given;
   }
+  // Then one steady level across the pay periods ahead (by days), so a payday never cuts the daily limit
+  // while a later paycheck runs loose. The horizon's cut-short last stretch stays out of it (it's capped below).
+  const shortLast = fut.length > 1 && fut[fut.length - 1]!.days < fut[fut.length - 2]!.days;
+  const evenN = shortLast ? fut.length - 1 : fut.length;
+  const poolOf = (j: number) => Math.max(0, fut[j]!.budgetCents - Math.round((fut[j]!.budgetCents * pct) / 100) - spread[j]!);
+  let evenPool = 0;
+  let evenDays = 0;
+  for (let j = 0; j < evenN; j++) { evenPool += poolOf(j); evenDays += fut[j]!.days; }
+  const evened = fut.map((p, j) => (j < evenN ? Math.floor((evenPool * p.days) / Math.max(1, evenDays)) : poolOf(j)));
+  // Only when cash allows it: at the end of each pay period, checking (after bills, this pay period's limits
+  // and everyday money so far) stays at or above your minimum. Otherwise each pay period keeps its own.
+  const closeOn = (d: ISODate) => [...forecast90.days].reverse().find((x) => x.date <= d)?.closingCents ?? forecast90.startingCashCents;
+  const nowLeft = plan.days.reduce((t, d) => t + d.baseCents + d.eventCents, 0);
+  let spentSoFar = nowLeft;
+  let fits = true;
+  for (let j = 0; j < evenN; j++) {
+    spentSoFar += evened[j]!;
+    if (closeOn(fut[j]!.end) - spentSoFar < forecast90.floorCents) { fits = false; break; }
+  }
+  const evenFree = fits ? evened : fut.map((_, j) => poolOf(j));
   plan.allowance.periods.forEach((p, i) => {
     if (i === 0) return;
-    const pool = p.budgetCents - Math.round((p.budgetCents * pct) / 100);
-    const reserved = spread[i - 1]!;
+    const pool = evenFree[i - 1]!;
+    const reserved = 0;
     // The forecast's last stretch (cut short by the horizon) gets no more a day than the pay period
     // before it, so the last days shown don't read $399.
     const prev = payPeriods[payPeriods.length - 1];
