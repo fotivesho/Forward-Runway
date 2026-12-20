@@ -145,7 +145,6 @@ public enum AffordText {
         // Under your minimum because of this plan, not because money was already short.
         let below = after < floor && !already
         let card = check.cash.beyondHorizon ? nil : check.card
-        let first = { (name: String) in name.split(separator: " ", omittingEmptySubsequences: false).first.map(String.init) ?? name }
 
         if check.verdict == .yes {
             if reservedCents > 0 && check.headline == "Yes, it's already planned." {
@@ -160,7 +159,7 @@ public enum AffordText {
                 let past = cushion - (r.keep ?? 0)
                 let stays = "Your balance stays at least \(dollars(after - floor)) above your \(dollars(floor)) minimum."
                 if let card {
-                    return Said(title: "Fits", why: "\(first(card.name)) bill \(card.due.short) becomes \(dollars(card.withCents)), \(dollars(Cents((Double(cushion) / 100).rounded(.up)) * 100)) more than your max bill, and the extra money already in checking covers it. \(stays)")
+                    return Said(title: "Fits", why: "\(card.name) bill \(card.due.short) becomes \(dollars(card.withCents)), \(dollars(Cents((Double(cushion) / 100).rounded(.up)) * 100)) more than your max bill, and the extra money already in checking covers it. \(stays)")
                 }
                 if past <= 0 { return Said(title: "Fits", why: "It leaves \(dollars(r.after)) of your spare cash for \(period); the extra money already in checking covers the rest of your usual spending. \(stays)") }
                 // Spare cash and what's past it add up to the price exactly.
@@ -171,7 +170,7 @@ public enum AffordText {
                 return Said(title: "With a change", why: "Fits if you spend less until \(r.end.short): it leaves \(dollars(r.after)) for everyday things, and you usually spend about \(dollars(r.usualAhead ?? 0)).")
             }
             if let card {
-                return Said(title: "Fits", why: "\(first(card.name)) bill \(card.due.short) becomes \(dollars(card.withCents)), payable in full.")
+                return Said(title: "Fits", why: "\(card.name) bill \(card.due.short) becomes \(dollars(card.withCents)), payable in full.")
             }
             if r.borrowed > 0 {
                 return Said(title: "Fits", why: "Just: uses \(dollars(r.borrowed)) of next pay period's money.")
@@ -195,7 +194,7 @@ public enum AffordText {
         if below {
             gap = "Without a change, \(dip)"
         } else if let card {
-            gap = "\(first(card.name)) bill would be \(dollars(Cents((Double(card.withCents - card.capCents) / 100).rounded(.up)) * 100)) more than you can pay."
+            gap = "\(card.name) bill would be \(dollars(Cents((Double(card.withCents - card.capCents) / 100).rounded(.up)) * 100)) more than you can pay."
         } else {
             let up = Cents((Double(r.shortfall) / 100).rounded(.up)) * 100
             gap = "That's \(dollars(up)) more than your spare cash for \(period) (\(spare))."

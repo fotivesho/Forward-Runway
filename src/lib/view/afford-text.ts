@@ -124,7 +124,7 @@ export function explain(check: AffordCheck, reservedCents = 0, fixLabel?: string
     if (r.cushion != null) {
       const past = r.cushion - (r.keep ?? 0);
       const stays = `Your balance stays at least ${dollars(after - floor)} above your ${dollars(floor)} minimum.`;
-      if (card) return { title: "Fits", why: `${card.name.split(" ")[0]} bill ${formatShort(card.due)} becomes ${dollars(card.withCents)}, ${dollars(Math.ceil(r.cushion / 100) * 100)} more than your max bill, and the extra money already in checking covers it. ${stays}` };
+      if (card) return { title: "Fits", why: `${card.name} bill ${formatShort(card.due)} becomes ${dollars(card.withCents)}, ${dollars(Math.ceil(r.cushion / 100) * 100)} more than your max bill, and the extra money already in checking covers it. ${stays}` };
       if (past <= 0) return { title: "Fits", why: `It leaves ${dollars(r.after)} of your spare cash for ${period}; the extra money already in checking covers the rest of your usual spending. ${stays}` };
       // Spare cash and what's past it add up to the price exactly.
       const pastUp = Math.ceil(past / 100) * 100;
@@ -134,7 +134,7 @@ export function explain(check: AffordCheck, reservedCents = 0, fixLabel?: string
       return { title: "With a change", why: `Fits if you spend less until ${formatShort(r.end)}: it leaves ${dollars(r.after)} for everyday things, and you usually spend about ${dollars(r.usualAhead!)}.` };
     }
     if (card) {
-      return { title: "Fits", why: `${card.name.split(" ")[0]} bill ${formatShort(card.due)} becomes ${dollars(card.withCents)}, payable in full.` };
+      return { title: "Fits", why: `${card.name} bill ${formatShort(card.due)} becomes ${dollars(card.withCents)}, payable in full.` };
     }
     if (r.borrowed > 0) {
       return { title: "Fits", why: `Just: uses ${dollars(r.borrowed)} of next pay period's money.` };
@@ -155,7 +155,7 @@ export function explain(check: AffordCheck, reservedCents = 0, fixLabel?: string
   const gap = below
     ? `Without a change, ${dip}`
     : card
-      ? `${card.name.split(" ")[0]} bill would be ${dollars(Math.ceil((card.withCents - card.capCents) / 100) * 100)} more than you can pay.`
+      ? `${card.name} bill would be ${dollars(Math.ceil((card.withCents - card.capCents) / 100) * 100)} more than you can pay.`
       : `That's ${dollars(Math.ceil(r.shortfall / 100) * 100)} more than your spare cash for ${period} (${spare}).`;
   // With a change: one reason, the one the change answers. Past your spare cash, say where the rest comes from,
   // so the amount in the change (from savings, or a few dollars a day less) is the gap you see.
