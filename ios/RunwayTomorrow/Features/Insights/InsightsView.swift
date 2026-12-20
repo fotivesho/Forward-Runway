@@ -260,7 +260,7 @@ private struct WeekCard: View {
         let name = Self.names[p.wd]
         return VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline) {
-                Text("Typical \(name)").font(.subheadline.weight(.semibold))
+                Text("Typical \(name) \(Text("· middle of your last \(p.of)").font(.subheadline).foregroundStyle(.secondary))").font(.subheadline.weight(.semibold))
                 Spacer()
                 Text(Format.dollars(p.typical))
                     .font(.system(.title3, design: .serif).weight(.bold))

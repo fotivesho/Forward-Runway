@@ -61,7 +61,7 @@ export function WeekdayView({ txns, today, base }: { txns: OneTimeTransaction[];
       {pick ? (
         <div className="fade-up mt-3 rounded-2xl bg-surface-2/60 p-3.5">
           <p className="flex items-baseline justify-between gap-2 text-sm">
-            <span className="font-semibold text-ink">Typical {NAMES[pick.wd]}</span>
+            <span className="font-semibold text-ink">Typical {NAMES[pick.wd]} <span className="font-normal text-faint">· middle of your last {pick.of}</span></span>
             <Money cents={pick.typical} whole className="font-num text-lg text-display" />
           </p>
           <p className="text-xs text-faint">You spent something on {pick.active} of your last {pick.of} {NAMES[pick.wd]}s.</p>

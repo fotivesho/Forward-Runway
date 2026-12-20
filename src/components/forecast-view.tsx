@@ -305,7 +305,7 @@ function PastWeekdays({ snapshot, today, date, everydayLimit }: { snapshot: Snap
         </ol>
       </div>
       <p className="mt-2 flex flex-wrap items-baseline justify-between gap-x-2 text-xs">
-        <span className="text-muted">Typical {name} <Money cents={data.typical} whole className="font-semibold text-ink" /></span>
+        <span className="text-muted">Middle of these 6 <Money cents={data.typical} whole className="font-semibold text-ink" /></span>
         <span className="text-faint">within the limit {data.within} of 6</span>
       </p>
     </div>

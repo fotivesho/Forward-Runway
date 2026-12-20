@@ -645,7 +645,7 @@ private struct PastWeekdaysChart: View {
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(past.days.map { "\(Format.shortDate($0.date)): \(Format.dollars($0.total))" }.joined(separator: ", "))
             HStack {
-                Text("Typical \(name) \(Text(Format.dollars(past.typical)).fontWeight(.semibold).foregroundStyle(Color.primary))")
+                Text("Middle of these 6 \(Text(Format.dollars(past.typical)).fontWeight(.semibold).foregroundStyle(Color.primary))")
                     .foregroundStyle(.secondary)
                 Spacer()
                 Text("within the limit \(past.within) of 6").foregroundStyle(.tertiary)
