@@ -13,6 +13,7 @@ struct BudgetTests {
         let input: EngineInput
         let expected: BudgetMonth
         let overs: [String: Budget.Over?]?
+        let rooms: [String: Budget.Room?]?
     }
 
     @Test("One month of Budget matches the website")
@@ -20,6 +21,7 @@ struct BudgetTests {
         let cases = try Fixtures.load([Case].self, "budget-month")
         #expect(cases.count >= 11)
         #expect(cases.contains { ($0.overs ?? [:]).values.contains { $0 != nil } })
+        #expect(cases.contains { ($0.rooms ?? [:]).values.contains { $0 != nil } })
         #expect(cases.contains { !($0.plans ?? []).isEmpty })
         #expect(cases.contains { !($0.prefs?.monthly ?? []).isEmpty })
         for c in cases {
@@ -27,6 +29,7 @@ struct BudgetTests {
             let web = c.expected
             let at = "\(c.today.iso) \(c.month.iso) \(c.ownBudgets) plans:\(c.plans?.count ?? 0) prefs:\(c.prefs != nil)"
             for (id, want) in c.overs ?? [:] { #expect(Budget.planPutsOver(web, planId: id) == want, "\(at) over \(id)") }
+            for (id, want) in c.rooms ?? [:] { #expect(Budget.planBudgetRoom(web, planId: id) == want, "\(at) room \(id)") }
             #expect(mine.mode == web.mode, "\(at) mode")
             #expect(mine.income == web.income, "\(at) income")
             #expect(mine.bills.cents == web.bills.cents && mine.bills.done == web.bills.done, "\(at) bills total")

@@ -142,7 +142,7 @@ export function QuickLog({ accounts, today }: { accounts: Account[]; today: ISOD
  * One plan, collapsed to a single line: what, when, how much, and the verdict.
  * Tap to see the full answer and change it.
  */
-export function EventCard({ view, compact = false, dateLabel, trigger, flat = false, overNote }: { /** A row in a list, without its own card. */ flat?: boolean; /** "puts Entertainment $24 over": the plan tips its budget (compact rows). */ overNote?: string; view: EventView; accounts?: Account[]; compact?: boolean; dateLabel?: string; /** Your own row that opens this plan's sheet (Budget, Activity). */ trigger?: (open: () => void) => React.ReactNode }) {
+export function EventCard({ view, compact = false, dateLabel, trigger, flat = false, overNote, roomNote }: { /** A row in a list, without its own card. */ flat?: boolean; /** "Dining: $120 of your $300 budget left this month, with this counted." (the sheet only). */ roomNote?: string; /** "puts Entertainment $24 over": the plan tips its budget (compact rows). */ overNote?: string; view: EventView; accounts?: Account[]; compact?: boolean; dateLabel?: string; /** Your own row that opens this plan's sheet (Budget, Activity). */ trigger?: (open: () => void) => React.ReactNode }) {
   const { event, estimate, advice, duplicate } = view;
   const savedCredit = !!view.creditCardId && event.paymentAccountId === view.creditCardId;
   const planCtx = useContext(PlanCtx);
@@ -307,6 +307,7 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
               )}
               {/* The same note as its row on Today: this plan tips its budget this month. */}
               {overNote && !needs && <p className="mt-1.5 rounded-xl bg-warn/10 px-3 py-2 text-[12.5px] font-semibold text-warn">It {overNote}. Budget shows it the same way; raise that budget or trim another to make room.</p>}
+              {!overNote && roomNote && !needs && <p className="mt-1.5 text-[12.5px] text-muted">{roomNote}</p>}
               {check && !advice?.userDecided ? (
                 <PlanImpact
                   compact

@@ -22,7 +22,7 @@ import { DemoCtx } from "./form";
 import { addDays, dayOfWeek, diffDays, formatShort, formatWeekday, type ISODate } from "@/lib/dates";
 import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
 import { dollars } from "@/lib/view/afford-text";
-import { planPutsOver } from "@/lib/view/budget-month";
+import { planBudgetRoom, planPutsOver } from "@/lib/view/budget-month";
 import { predict, spendModel } from "@/lib/view/patterns";
 import { everydayCash } from "@/lib/engine";
 import { buildDashboard, capDays } from "@/lib/view/dashboard";
@@ -552,7 +552,8 @@ function ComingUpList({ m, today, plans = [], accounts = [], base }: { m: Return
   type Entry = { date: ISODate; key: string; node: React.ReactNode };
   // A plan that tips its budget says so beside its answer (Budget shows the same over).
   const overNoteOf = (id: string) => { const o = planPutsOver(m.budgetMonth, id); return o ? `puts ${o.category} ${dollars(o.cents)} over` : undefined; };
-  const planRow = (v: (typeof plans)[number]): Entry => ({ date: v.event.date, key: `p-${v.event.id}`, node: <EventCard key={`p-${v.event.id}`} view={v} accounts={accounts} compact dateLabel={when(v.event.date)} overNote={overNoteOf(v.event.id)} /> });
+  const roomNoteOf = (id: string) => { const r = planBudgetRoom(m.budgetMonth, id); return r ? `${r.category}: ${dollars(r.leftCents)} of your ${dollars(r.budgetCents)} budget left this month, with this counted.` : undefined; };
+  const planRow = (v: (typeof plans)[number]): Entry => ({ date: v.event.date, key: `p-${v.event.id}`, node: <EventCard key={`p-${v.event.id}`} view={v} accounts={accounts} compact dateLabel={when(v.event.date)} overNote={overNoteOf(v.event.id)} roomNote={roomNoteOf(v.event.id)} /> });
   const billRow = (it: (typeof m.upcoming)[number]): Entry => ({ date: it.date, key: it.id, node: row(it) });
   const byDate = (a: Entry, b: Entry) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
   const week = [...plans.filter((v) => v.event.date <= end).map(planRow), ...scheduled.map(billRow)].sort(byDate);

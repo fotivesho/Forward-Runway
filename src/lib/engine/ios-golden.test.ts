@@ -34,7 +34,7 @@ import { demoSnapshot } from "../data/demo";
 import { toEngineInput, type Snapshot } from "../data/snapshot";
 import { predict, spendModel } from "../view/patterns";
 import { lowMoved, lowSoon, lowWhy, realLine, type LowSeen } from "../view/real-line";
-import { budgetMonth, planPutsOver, type BudgetMonth } from "../view/budget-month";
+import { budgetMonth, planBudgetRoom, planPutsOver, type BudgetMonth } from "../view/budget-month";
 import { paceLimit, spendToday } from "../view/spend-today";
 import { categoryHistory } from "../view/category-history";
 import { itemStats, txnHistory, howOften, ruleHistory, type StatPeriod } from "../view/history";
@@ -613,7 +613,7 @@ describe("iOS golden fixtures", () => {
         };
         const input = JSON.parse(JSON.stringify({ ...toEngineInput(snap, today), plans: undefined, everydayPay: undefined })) as EngineInput;
         const plans = withPlans ? monthPlans : [];
-        return { today, month, ownBudgets: own, plans, input: { ...input, accounts: input.accounts.map(({ balanceUpdatedAt: _, ...a }) => a) }, expected: budgetMonth(snap, today, month, plans), overs: Object.fromEntries(plans.map((pl) => [pl.id, planPutsOver(budgetMonth(snap, today, month, plans), pl.id)])) };
+        return { today, month, ownBudgets: own, plans, input: { ...input, accounts: input.accounts.map(({ balanceUpdatedAt: _, ...a }) => a) }, expected: budgetMonth(snap, today, month, plans), overs: Object.fromEntries(plans.map((pl) => [pl.id, planPutsOver(budgetMonth(snap, today, month, plans), pl.id)])), rooms: Object.fromEntries(plans.map((pl) => [pl.id, planBudgetRoom(budgetMonth(snap, today, month, plans), pl.id)])) };
       }), ...prefCases],
     );
   });

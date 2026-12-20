@@ -20,6 +20,8 @@ struct TodayScreen: View {
     @State private var spend: SpendToday?
     /// Plans that tip their budget this month (planPutsOver): "puts Entertainment $24 over" on their rows.
     @State private var overs: [String: Budget.Over] = [:]
+    /// What's left of each plan's budget when it fits (planBudgetRoom), for its sheet.
+    @State private var rooms: [String: Budget.Room] = [:]
     @AppStorage(PlanStore.key) private var plansData = Data()
 
     @State private var today = Day.today()
@@ -165,7 +167,7 @@ struct TodayScreen: View {
             }
             .onChange(of: tab) { showingNoticed = false }
             .sheet(item: $openPlan) { v in
-                PlanSheet(viewId: v.id, over: overs[v.event.id])
+                PlanSheet(viewId: v.id, over: overs[v.event.id], room: rooms[v.event.id])
             }
             .sheet(item: $streakDay) { s in
                 StreakSheet(input: input, logs: logs, run: run?.run ?? 0, date: s.day)
@@ -224,7 +226,7 @@ struct TodayScreen: View {
         let book = PlanStore.decode(plansData)
         let own = Dictionary(budgets.map { ($0.name, $0.monthlyCents) }, uniquingKeysWith: { _, last in last })
         let prefs = CloudSync.budgetPrefs()
-        let (limits, days, spendNow, cards, over) = await Task.detached(priority: .userInitiated) {
+        let (limits, days, spendNow, cards, over, room) = await Task.detached(priority: .userInitiated) {
             let limits = PlanStore.limits(input, book)
             let cards = input.accounts.filter { $0.kind == .creditCard && $0.archived != true }.compactMap { a in
                 CardGuard.of(CardBill.all(input, accountId: a.id), today: input.today)
@@ -233,6 +235,7 @@ struct TodayScreen: View {
             let spend = PlanStore.spendToday(input, limits, own: own, prefs: prefs)
             let bm = Budget.month(input, month: input.today, own: own, plans: PlanStore.budgetPlans(limits), prefs: prefs)
             let over = Dictionary(uniqueKeysWithValues: limits.events.compactMap { v in Budget.planPutsOver(bm, planId: v.event.id).map { (v.event.id, $0) } })
+            let room = Dictionary(uniqueKeysWithValues: limits.events.compactMap { v in Budget.planBudgetRoom(bm, planId: v.event.id).map { (v.event.id, $0) } })
             // The same number for each day as everywhere else: cash is the ceiling, the budget sets the pace.
             let days = limits.capDays().map { d -> DayLimits.CapDay in
                 var d = d
@@ -241,7 +244,7 @@ struct TodayScreen: View {
                 d.cap.remainingCents = v
                 return d
             }
-            return (limits, days, spend, cards, over)
+            return (limits, days, spend, cards, over, room)
         }.value
         if Task.isCancelled { return }
         withAnimation(.smooth) {
@@ -253,6 +256,7 @@ struct TodayScreen: View {
             spend = spendNow
             guards = cards
             overs = over
+            rooms = room
         }
         if let plan { logToday(plan) }
         await updateLowMove(input)

@@ -4045,7 +4045,8 @@
    "goneCents": 184145,
    "freeCents": 20302
   },
-  "overs": {}
+  "overs": {},
+  "rooms": {}
  },
  {
   "today": "2026-12-05",
@@ -8102,7 +8103,8 @@
    "goneCents": 184145,
    "freeCents": 42302
   },
-  "overs": {}
+  "overs": {},
+  "rooms": {}
  },
  {
   "today": "2026-12-05",
@@ -12115,7 +12117,8 @@
    "goneCents": 319619,
    "freeCents": 145281
   },
-  "overs": {}
+  "overs": {},
+  "rooms": {}
  },
  {
   "today": "2026-12-05",
@@ -16165,7 +16168,8 @@
    "goneCents": 0,
    "freeCents": 35502
   },
-  "overs": {}
+  "overs": {},
+  "rooms": {}
  },
  {
   "today": "2026-12-20",
@@ -20213,7 +20217,8 @@
    "goneCents": 365560,
    "freeCents": 78151
   },
-  "overs": {}
+  "overs": {},
+  "rooms": {}
  },
  {
   "today": "2027-02-26",
@@ -24243,7 +24248,8 @@
    "goneCents": 400084,
    "freeCents": 12576
   },
-  "overs": {}
+  "overs": {},
+  "rooms": {}
  },
  {
   "today": "2026-12-05",
@@ -28298,7 +28304,8 @@
    "goneCents": 184145,
    "freeCents": 25302
   },
-  "overs": {}
+  "overs": {},
+  "rooms": {}
  },
  {
   "today": "2026-12-05",
@@ -32492,6 +32499,38 @@
    "pl-trip": null,
    "pl-zero": null,
    "pl-tix": null
+  },
+  "rooms": {
+   "pl-sam": {
+    "category": "Dining",
+    "budgetCents": 91500,
+    "leftCents": 68555
+   },
+   "pl-show": {
+    "category": "Other",
+    "budgetCents": 19000,
+    "leftCents": 0
+   },
+   "pl-ins": null,
+   "pl-save": null,
+   "pl-past": null,
+   "pl-move": {
+    "category": "Other",
+    "budgetCents": 19000,
+    "leftCents": 0
+   },
+   "pl-gift": {
+    "category": "Gifts",
+    "budgetCents": 15000,
+    "leftCents": 0
+   },
+   "pl-trip": null,
+   "pl-zero": null,
+   "pl-tix": {
+    "category": "Entertainment",
+    "budgetCents": 61500,
+    "leftCents": 1500
+   }
   }
  },
  {
@@ -36688,6 +36727,38 @@
    "pl-trip": null,
    "pl-zero": null,
    "pl-tix": null
+  },
+  "rooms": {
+   "pl-sam": {
+    "category": "Dining",
+    "budgetCents": 50000,
+    "leftCents": 27055
+   },
+   "pl-show": {
+    "category": "Other",
+    "budgetCents": 19000,
+    "leftCents": 0
+   },
+   "pl-ins": null,
+   "pl-save": null,
+   "pl-past": null,
+   "pl-move": {
+    "category": "Other",
+    "budgetCents": 19000,
+    "leftCents": 0
+   },
+   "pl-gift": {
+    "category": "Gifts",
+    "budgetCents": 15000,
+    "leftCents": 0
+   },
+   "pl-trip": null,
+   "pl-zero": null,
+   "pl-tix": {
+    "category": "Entertainment",
+    "budgetCents": 61500,
+    "leftCents": 1500
+   }
   }
  },
  {
@@ -40829,6 +40900,22 @@
    "pl-move": null,
    "pl-gift": null,
    "pl-trip": null,
+   "pl-zero": null,
+   "pl-tix": null
+  },
+  "rooms": {
+   "pl-sam": null,
+   "pl-show": null,
+   "pl-ins": null,
+   "pl-save": null,
+   "pl-past": null,
+   "pl-move": null,
+   "pl-gift": null,
+   "pl-trip": {
+    "category": "Travel",
+    "budgetCents": 80000,
+    "leftCents": 0
+   },
    "pl-zero": null,
    "pl-tix": null
   }
@@ -44995,6 +45082,18 @@
     "category": "Entertainment",
     "cents": 2350
    }
+  },
+  "rooms": {
+   "pl-sam": null,
+   "pl-show": null,
+   "pl-ins": null,
+   "pl-save": null,
+   "pl-past": null,
+   "pl-move": null,
+   "pl-gift": null,
+   "pl-trip": null,
+   "pl-zero": null,
+   "pl-tix": null
   }
  },
  {

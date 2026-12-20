@@ -158,3 +158,12 @@ export function planPutsOver(bm: BudgetMonth, planId: string): { category: strin
   const over = row.spentCents + row.planned.reduce((t, p) => t + p.cents, 0) - row.budgetCents;
   return over > 50 ? { category: row.category, cents: over } : null;
 }
+
+/** A plan's everyday budget this month, when it still fits: what's left of it with the plan counted (the plan's sheet). */
+export function planBudgetRoom(bm: BudgetMonth, planId: string): { category: string; budgetCents: Cents; leftCents: Cents } | null {
+  const key = `p-${planId}`;
+  const row = bm.everyday.categories.find((c) => c.planned.some((p) => p.key === key));
+  if (!row || row.budgetCents <= 0) return null;
+  const left = row.budgetCents - row.spentCents - row.planned.reduce((t, p) => t + p.cents, 0);
+  return left >= -50 ? { category: row.category, budgetCents: row.budgetCents, leftCents: Math.max(0, left) } : null;
+}

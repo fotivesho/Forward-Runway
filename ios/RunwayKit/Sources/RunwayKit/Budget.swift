@@ -552,4 +552,14 @@ extension Budget {
         let over = row.spentCents + row.plannedCents - row.budgetCents
         return over > 50 ? Over(category: row.category, cents: over) : nil
     }
+
+    /// A plan's everyday budget this month, when it still fits: what's left of it with the plan counted (the plan's sheet).
+    /// Port of src/lib/view/budget-month.ts planBudgetRoom.
+    public struct Room: Codable, Sendable, Hashable { public var category: String; public var budgetCents: Cents; public var leftCents: Cents }
+    public static func planBudgetRoom(_ bm: BudgetMonth, planId: String) -> Room? {
+        let key = "p-\(planId)"
+        guard let row = bm.everyday.categories.first(where: { $0.planned.contains { $0.key == key } }), row.budgetCents > 0 else { return nil }
+        let left = row.budgetCents - row.spentCents - row.plannedCents
+        return left >= -50 ? Room(category: row.category, budgetCents: row.budgetCents, leftCents: max(0, left)) : nil
+    }
 }

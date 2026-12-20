@@ -8,13 +8,15 @@ struct PlanSheet: View {
     let viewId: String
     /// This plan tips its budget this month (Today's row says the same).
     var over: Budget.Over? = nil
+    /// What's left of its budget with it counted, when it fits (the website's plan sheet says the same).
+    var room: Budget.Room? = nil
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
             PlanStateReader { state in
                 if let v = state.limits.events.first(where: { $0.id == viewId }) {
-                    PlanDetail(view: v, state: state, over: over) { dismiss() }
+                    PlanDetail(view: v, state: state, over: over, room: room) { dismiss() }
                 } else {
                     ContentUnavailableView("This plan is gone", systemImage: "calendar.badge.minus", description: Text("It was deleted or has passed."))
                 }
@@ -37,6 +39,7 @@ private struct PlanDetail: View {
     let view: EventView
     let state: PlanState
     let over: Budget.Over?
+    let room: Budget.Room?
     let close: () -> Void
 
     @State private var credit: Bool
@@ -51,10 +54,11 @@ private struct PlanDetail: View {
     @State private var confirmingOption = false
     @Environment(\.modelContext) private var context
 
-    init(view: EventView, state: PlanState, over: Budget.Over? = nil, close: @escaping () -> Void) {
+    init(view: EventView, state: PlanState, over: Budget.Over? = nil, room: Budget.Room? = nil, close: @escaping () -> Void) {
         self.view = view
         self.state = state
         self.over = over
+        self.room = room
         self.close = close
         _credit = State(initialValue: view.creditCardId != nil && view.event.paymentAccountId == view.creditCardId)
     }
@@ -136,6 +140,10 @@ private struct PlanDetail: View {
                                 .padding(10)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .background(Theme.warn.opacity(0.1), in: .rect(cornerRadius: 12, style: .continuous))
+                        } else if let room, !view.needsCost {
+                            Text("\(room.category): \(Format.dollars(room.leftCents)) of your \(Format.dollars(room.budgetCents)) budget left this month, with this counted.")
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
                         }
                         VerdictHero(check: check, title: "", reservedCents: request.reservedCents ?? 0)
                         if let line = AffordText.daysLine(check) {
