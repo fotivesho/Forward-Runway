@@ -471,9 +471,11 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
   // In cash, the extra money already in checking counts too: the most that keeps your usual line at your minimum.
   const cashFits = Math.max(Math.min(free - keep, Math.max(0, base.lowest.cents - floor)), Math.min(lowestUsual.before.cents - floor, Math.max(0, base.lowest.cents - floor)));
   const fitsAsIs = card && !cash.beyondHorizon ? Math.max(card.capCents - card.usualCents, Math.min(lowestUsual.before.cents - floor, Math.max(0, base.lowest.cents - floor))) : reserved + cashFits;
-  const cheaper = Math.floor(Math.max(0, fitsAsIs) / 100) * 100;
+  // In cash, from the cushion: keep the same $100 above your minimum a savings move would, so the two options agree.
+  const fromCushion = !(card && !cash.beyondHorizon) && cashFits > free - keep;
+  const cheaper = Math.floor(Math.max(0, fitsAsIs - (fromCushion ? 10_000 : 0)) / 100) * 100;
   if (cheaper >= 500 && cheaper < req.amountCents) {
-    options.push({ kind: "cheaper", rank: 7, title: `Cut it to ${money(cheaper)}`, detail: `Spend at most ${money(cheaper)} on it. That keeps your balance at or above your minimum without moving anything.`, apply: { capCents: cheaper } });
+    options.push({ kind: "cheaper", rank: 7, title: `Cut it to ${money(cheaper)}`, detail: `Spend at most ${money(cheaper)} on it. That keeps your balance ${fromCushion ? "at least $100 above" : "at or above"} your minimum without moving anything.`, apply: { capCents: cheaper } });
   }
 
   options.sort((a, b) => a.rank - b.rank);

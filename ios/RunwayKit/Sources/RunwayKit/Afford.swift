@@ -702,11 +702,13 @@ public enum Afford {
         // In cash, the extra money already in checking counts too: the most that keeps your usual line at your minimum.
         let cashFits = max(min(free - keep, max(0, base.lowest.cents - floor)), min(lowestUsual.before.cents - floor, max(0, base.lowest.cents - floor)))
         let fitsAsIs = onCard ? max(card!.capCents - card!.usualCents, min(lowestUsual.before.cents - floor, max(0, base.lowest.cents - floor))) : reserved + cashFits
-        let cheaper = Advisor.floorDiv(max(0, fitsAsIs), 100) * 100
+        // In cash, from the cushion: keep the same $100 above your minimum a savings move would, so the two options agree.
+        let fromCushion = !onCard && cashFits > free - keep
+        let cheaper = Advisor.floorDiv(max(0, fitsAsIs - (fromCushion ? 10_000 : 0)), 100) * 100
         if cheaper >= 500 && cheaper < req.amountCents {
             options.append((AffordAction(
                 kind: .cheaper, title: "Cut it to \(money(cheaper))",
-                detail: "Spend at most \(money(cheaper)) on it. That keeps your balance at or above your minimum without moving anything.",
+                detail: "Spend at most \(money(cheaper)) on it. That keeps your balance \(fromCushion ? "at least $100 above" : "at or above") your minimum without moving anything.",
                 apply: .init(capCents: cheaper)
             ), 7))
         }

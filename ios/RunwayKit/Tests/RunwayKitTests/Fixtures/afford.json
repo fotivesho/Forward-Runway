@@ -30134,10 +30134,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $2,258",
-      "detail": "Spend at most $2,258 on it. That keeps your balance at or above your minimum without moving anything.",
+      "title": "Cut it to $2,158",
+      "detail": "Spend at most $2,158 on it. That keeps your balance at least $100 above your minimum without moving anything.",
       "apply": {
-       "capCents": 225800
+       "capCents": 215800
       }
      }
     ],
@@ -30271,10 +30271,10 @@
      "alternatives": [
       {
        "kind": "cheaper",
-       "title": "Cut it to $2,258",
-       "detail": "Spend at most $2,258 on it. That keeps your balance at or above your minimum without moving anything.",
+       "title": "Cut it to $2,158",
+       "detail": "Spend at most $2,158 on it. That keeps your balance at least $100 above your minimum without moving anything.",
        "apply": {
-        "capCents": 225800
+        "capCents": 215800
        }
       }
      ],
@@ -30359,7 +30359,7 @@
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 26103,
-      "cushion": 236952,
+      "cushion": 226952,
       "keep": 13052
      },
      "lowest": {
@@ -30369,7 +30369,7 @@
       },
       "after": {
        "date": "2026-12-04",
-       "cents": 56950
+       "cents": 66950
       }
      },
      "lowestUsual": {
@@ -30378,7 +30378,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 50063,
+       "cents": 60063,
        "date": "2026-12-06"
       }
      },
@@ -30393,21 +30393,21 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $2,370 comes from your cushion above your minimum. At your usual pace your balance stays at least $0 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $2,270 comes from your cushion above your minimum. At your usual pace your balance stays at least $100 above your minimum."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $80.69 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $81.82 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
        "dailyAllowanceCents": 10575
       },
       "withPurchase": {
-       "lowestCents": 56950,
+       "lowestCents": 66950,
        "lowestDate": "2026-12-04",
-       "dailyAllowanceCents": 8069
+       "dailyAllowanceCents": 8182
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -31213,10 +31213,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $2,258",
-      "detail": "Spend at most $2,258 on it. That keeps your balance at or above your minimum without moving anything.",
+      "title": "Cut it to $2,158",
+      "detail": "Spend at most $2,158 on it. That keeps your balance at least $100 above your minimum without moving anything.",
       "apply": {
-       "capCents": 225800
+       "capCents": 215800
       }
      }
     ],
@@ -31350,10 +31350,10 @@
      "alternatives": [
       {
        "kind": "cheaper",
-       "title": "Cut it to $2,258",
-       "detail": "Spend at most $2,258 on it. That keeps your balance at or above your minimum without moving anything.",
+       "title": "Cut it to $2,158",
+       "detail": "Spend at most $2,158 on it. That keeps your balance at least $100 above your minimum without moving anything.",
        "apply": {
-        "capCents": 225800
+        "capCents": 215800
        }
       }
      ],
@@ -31438,7 +31438,7 @@
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 85964,
-      "cushion": 268782,
+      "cushion": 258782,
       "keep": 42982
      },
      "lowest": {
@@ -31448,7 +31448,7 @@
       },
       "after": {
        "date": "2026-12-18",
-       "cents": 144950
+       "cents": 154950
       }
      },
      "lowestUsual": {
@@ -31457,7 +31457,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 104529,
+       "cents": 114529,
        "date": "2027-01-17"
       }
      },
@@ -31472,21 +31472,21 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $2,688 comes from your cushion above your minimum. At your usual pace your balance stays at least $545 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $2,588 comes from your cushion above your minimum. At your usual pace your balance stays at least $645 above your minimum."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $80.69 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $81.82 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
        "dailyAllowanceCents": 10575
       },
       "withPurchase": {
-       "lowestCents": 144950,
+       "lowestCents": 154950,
        "lowestDate": "2026-12-18",
-       "dailyAllowanceCents": 8069
+       "dailyAllowanceCents": 8182
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -32292,10 +32292,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $2,258",
-      "detail": "Spend at most $2,258 on it. That keeps your balance at or above your minimum without moving anything.",
+      "title": "Cut it to $2,158",
+      "detail": "Spend at most $2,158 on it. That keeps your balance at least $100 above your minimum without moving anything.",
       "apply": {
-       "capCents": 225800
+       "capCents": 215800
       }
      }
     ],
@@ -32429,10 +32429,10 @@
      "alternatives": [
       {
        "kind": "cheaper",
-       "title": "Cut it to $2,258",
-       "detail": "Spend at most $2,258 on it. That keeps your balance at or above your minimum without moving anything.",
+       "title": "Cut it to $2,158",
+       "detail": "Spend at most $2,158 on it. That keeps your balance at least $100 above your minimum without moving anything.",
        "apply": {
-        "capCents": 225800
+        "capCents": 215800
        }
       }
      ],
@@ -32517,7 +32517,7 @@
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 85964,
-      "cushion": 142940,
+      "cushion": 132940,
       "keep": 42982
      },
      "lowest": {
@@ -32527,7 +32527,7 @@
       },
       "after": {
        "date": "2027-01-02",
-       "cents": 199950
+       "cents": 209950
       }
      },
      "lowestUsual": {
@@ -32536,7 +32536,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 104529,
+       "cents": 114529,
        "date": "2027-01-17"
       }
      },
@@ -32551,21 +32551,21 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,430 comes from your cushion above your minimum. At your usual pace your balance stays at least $545 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $1,330 comes from your cushion above your minimum. At your usual pace your balance stays at least $645 above your minimum."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $80.69 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $81.82 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
        "dailyAllowanceCents": 10575
       },
       "withPurchase": {
-       "lowestCents": 199950,
+       "lowestCents": 209950,
        "lowestDate": "2027-01-02",
-       "dailyAllowanceCents": 8069
+       "dailyAllowanceCents": 8182
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -33144,10 +33144,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $2,258",
-      "detail": "Spend at most $2,258 on it. That keeps your balance at or above your minimum without moving anything.",
+      "title": "Cut it to $2,158",
+      "detail": "Spend at most $2,158 on it. That keeps your balance at least $100 above your minimum without moving anything.",
       "apply": {
-       "capCents": 225800
+       "capCents": 215800
       }
      }
     ],
@@ -33234,7 +33234,7 @@
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 26103,
-      "cushion": 236952,
+      "cushion": 226952,
       "keep": 13052
      },
      "lowest": {
@@ -33244,7 +33244,7 @@
       },
       "after": {
        "date": "2026-12-04",
-       "cents": 56950
+       "cents": 66950
       }
      },
      "lowestUsual": {
@@ -33253,7 +33253,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 50063,
+       "cents": 60063,
        "date": "2026-12-06"
       }
      },
@@ -33268,21 +33268,21 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $2,370 comes from your cushion above your minimum. At your usual pace your balance stays at least $0 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $2,270 comes from your cushion above your minimum. At your usual pace your balance stays at least $100 above your minimum."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $80.69 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $81.82 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
        "dailyAllowanceCents": 10575
       },
       "withPurchase": {
-       "lowestCents": 56950,
+       "lowestCents": 66950,
        "lowestDate": "2026-12-04",
-       "dailyAllowanceCents": 8069
+       "dailyAllowanceCents": 8182
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -33714,10 +33714,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $2,258",
-      "detail": "Spend at most $2,258 on it. That keeps your balance at or above your minimum without moving anything.",
+      "title": "Cut it to $2,158",
+      "detail": "Spend at most $2,158 on it. That keeps your balance at least $100 above your minimum without moving anything.",
       "apply": {
-       "capCents": 225800
+       "capCents": 215800
       }
      }
     ],
@@ -33804,7 +33804,7 @@
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 85964,
-      "cushion": 268782,
+      "cushion": 258782,
       "keep": 42982
      },
      "lowest": {
@@ -33814,7 +33814,7 @@
       },
       "after": {
        "date": "2026-12-18",
-       "cents": 144950
+       "cents": 154950
       }
      },
      "lowestUsual": {
@@ -33823,7 +33823,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 104529,
+       "cents": 114529,
        "date": "2027-01-17"
       }
      },
@@ -33838,21 +33838,21 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $2,688 comes from your cushion above your minimum. At your usual pace your balance stays at least $545 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $2,588 comes from your cushion above your minimum. At your usual pace your balance stays at least $645 above your minimum."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $80.69 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $81.82 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
        "dailyAllowanceCents": 10575
       },
       "withPurchase": {
-       "lowestCents": 144950,
+       "lowestCents": 154950,
        "lowestDate": "2026-12-18",
-       "dailyAllowanceCents": 8069
+       "dailyAllowanceCents": 8182
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -34284,10 +34284,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $2,258",
-      "detail": "Spend at most $2,258 on it. That keeps your balance at or above your minimum without moving anything.",
+      "title": "Cut it to $2,158",
+      "detail": "Spend at most $2,158 on it. That keeps your balance at least $100 above your minimum without moving anything.",
       "apply": {
-       "capCents": 225800
+       "capCents": 215800
       }
      }
     ],
@@ -34374,7 +34374,7 @@
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 85964,
-      "cushion": 142940,
+      "cushion": 132940,
       "keep": 42982
      },
      "lowest": {
@@ -34384,7 +34384,7 @@
       },
       "after": {
        "date": "2027-01-02",
-       "cents": 199950
+       "cents": 209950
       }
      },
      "lowestUsual": {
@@ -34393,7 +34393,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 104529,
+       "cents": 114529,
        "date": "2027-01-17"
       }
      },
@@ -34408,21 +34408,21 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,430 comes from your cushion above your minimum. At your usual pace your balance stays at least $545 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $1,330 comes from your cushion above your minimum. At your usual pace your balance stays at least $645 above your minimum."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $80.69 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $81.82 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
        "dailyAllowanceCents": 10575
       },
       "withPurchase": {
-       "lowestCents": 199950,
+       "lowestCents": 209950,
        "lowestDate": "2027-01-02",
-       "dailyAllowanceCents": 8069
+       "dailyAllowanceCents": 8182
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -37617,10 +37617,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $2,258",
-      "detail": "Spend at most $2,258 on it. That keeps your balance at or above your minimum without moving anything.",
+      "title": "Cut it to $2,158",
+      "detail": "Spend at most $2,158 on it. That keeps your balance at least $100 above your minimum without moving anything.",
       "apply": {
-       "capCents": 225800
+       "capCents": 215800
       }
      }
     ],
@@ -37754,10 +37754,10 @@
      "alternatives": [
       {
        "kind": "cheaper",
-       "title": "Cut it to $2,258",
-       "detail": "Spend at most $2,258 on it. That keeps your balance at or above your minimum without moving anything.",
+       "title": "Cut it to $2,158",
+       "detail": "Spend at most $2,158 on it. That keeps your balance at least $100 above your minimum without moving anything.",
        "apply": {
-        "capCents": 225800
+        "capCents": 215800
        }
       }
      ],
@@ -37842,7 +37842,7 @@
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 26103,
-      "cushion": 196552,
+      "cushion": 186552,
       "keep": 13052
      },
      "lowest": {
@@ -37852,7 +37852,7 @@
       },
       "after": {
        "date": "2026-12-04",
-       "cents": 56950
+       "cents": 66950
       }
      },
      "lowestUsual": {
@@ -37861,7 +37861,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 50063,
+       "cents": 60063,
        "date": "2026-12-06"
       }
      },
@@ -37876,21 +37876,21 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,966 comes from your cushion above your minimum. At your usual pace your balance stays at least $0 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $1,866 comes from your cushion above your minimum. At your usual pace your balance stays at least $100 above your minimum."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $80.69 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $81.82 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
        "dailyAllowanceCents": 10575
       },
       "withPurchase": {
-       "lowestCents": 56950,
+       "lowestCents": 66950,
        "lowestDate": "2026-12-04",
-       "dailyAllowanceCents": 8069
+       "dailyAllowanceCents": 8182
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -38478,10 +38478,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $2,258",
-      "detail": "Spend at most $2,258 on it. That keeps your balance at or above your minimum without moving anything.",
+      "title": "Cut it to $2,158",
+      "detail": "Spend at most $2,158 on it. That keeps your balance at least $100 above your minimum without moving anything.",
       "apply": {
-       "capCents": 225800
+       "capCents": 215800
       }
      }
     ],
@@ -38615,10 +38615,10 @@
      "alternatives": [
       {
        "kind": "cheaper",
-       "title": "Cut it to $2,258",
-       "detail": "Spend at most $2,258 on it. That keeps your balance at or above your minimum without moving anything.",
+       "title": "Cut it to $2,158",
+       "detail": "Spend at most $2,158 on it. That keeps your balance at least $100 above your minimum without moving anything.",
        "apply": {
-        "capCents": 225800
+        "capCents": 215800
        }
       }
      ],
@@ -38703,7 +38703,7 @@
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 85964,
-      "cushion": 120732,
+      "cushion": 110732,
       "keep": 42982
      },
      "lowest": {
@@ -38713,7 +38713,7 @@
       },
       "after": {
        "date": "2026-12-18",
-       "cents": 144950
+       "cents": 154950
       }
      },
      "lowestUsual": {
@@ -38722,7 +38722,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 115382,
+       "cents": 125382,
        "date": "2026-12-20"
       }
      },
@@ -38737,21 +38737,21 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,208 comes from your cushion above your minimum. At your usual pace your balance stays at least $653 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $1,108 comes from your cushion above your minimum. At your usual pace your balance stays at least $753 above your minimum."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $80.69 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $81.82 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
        "dailyAllowanceCents": 10575
       },
       "withPurchase": {
-       "lowestCents": 144950,
+       "lowestCents": 154950,
        "lowestDate": "2026-12-18",
-       "dailyAllowanceCents": 8069
+       "dailyAllowanceCents": 8182
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -39339,10 +39339,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $2,258",
-      "detail": "Spend at most $2,258 on it. That keeps your balance at or above your minimum without moving anything.",
+      "title": "Cut it to $2,158",
+      "detail": "Spend at most $2,158 on it. That keeps your balance at least $100 above your minimum without moving anything.",
       "apply": {
-       "capCents": 225800
+       "capCents": 215800
       }
      }
     ],
@@ -39476,10 +39476,10 @@
      "alternatives": [
       {
        "kind": "cheaper",
-       "title": "Cut it to $2,258",
-       "detail": "Spend at most $2,258 on it. That keeps your balance at or above your minimum without moving anything.",
+       "title": "Cut it to $2,158",
+       "detail": "Spend at most $2,158 on it. That keeps your balance at least $100 above your minimum without moving anything.",
        "apply": {
-        "capCents": 225800
+        "capCents": 215800
        }
       }
      ],
@@ -39564,7 +39564,7 @@
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 85964,
-      "cushion": 120732,
+      "cushion": 110732,
       "keep": 42982
      },
      "lowest": {
@@ -39574,7 +39574,7 @@
       },
       "after": {
        "date": "2027-01-02",
-       "cents": 199950
+       "cents": 209950
       }
      },
      "lowestUsual": {
@@ -39583,7 +39583,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 147701,
+       "cents": 157701,
        "date": "2027-01-03"
       }
      },
@@ -39598,21 +39598,21 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,208 comes from your cushion above your minimum. At your usual pace your balance stays at least $977 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $1,108 comes from your cushion above your minimum. At your usual pace your balance stays at least $1,077 above your minimum."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $80.69 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $81.82 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
        "dailyAllowanceCents": 10575
       },
       "withPurchase": {
-       "lowestCents": 199950,
+       "lowestCents": 209950,
        "lowestDate": "2027-01-02",
-       "dailyAllowanceCents": 8069
+       "dailyAllowanceCents": 8182
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -39868,10 +39868,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $2,258",
-      "detail": "Spend at most $2,258 on it. That keeps your balance at or above your minimum without moving anything.",
+      "title": "Cut it to $2,158",
+      "detail": "Spend at most $2,158 on it. That keeps your balance at least $100 above your minimum without moving anything.",
       "apply": {
-       "capCents": 225800
+       "capCents": 215800
       }
      }
     ],
@@ -39958,7 +39958,7 @@
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 26103,
-      "cushion": 196552,
+      "cushion": 186552,
       "keep": 13052
      },
      "lowest": {
@@ -39968,7 +39968,7 @@
       },
       "after": {
        "date": "2026-12-04",
-       "cents": 56950
+       "cents": 66950
       }
      },
      "lowestUsual": {
@@ -39977,7 +39977,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 50063,
+       "cents": 60063,
        "date": "2026-12-06"
       }
      },
@@ -39992,21 +39992,21 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,966 comes from your cushion above your minimum. At your usual pace your balance stays at least $0 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $1,866 comes from your cushion above your minimum. At your usual pace your balance stays at least $100 above your minimum."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $80.69 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $81.82 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
        "dailyAllowanceCents": 10575
       },
       "withPurchase": {
-       "lowestCents": 56950,
+       "lowestCents": 66950,
        "lowestDate": "2026-12-04",
-       "dailyAllowanceCents": 8069
+       "dailyAllowanceCents": 8182
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -40438,10 +40438,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $2,258",
-      "detail": "Spend at most $2,258 on it. That keeps your balance at or above your minimum without moving anything.",
+      "title": "Cut it to $2,158",
+      "detail": "Spend at most $2,158 on it. That keeps your balance at least $100 above your minimum without moving anything.",
       "apply": {
-       "capCents": 225800
+       "capCents": 215800
       }
      }
     ],
@@ -40528,7 +40528,7 @@
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 85964,
-      "cushion": 120732,
+      "cushion": 110732,
       "keep": 42982
      },
      "lowest": {
@@ -40538,7 +40538,7 @@
       },
       "after": {
        "date": "2026-12-18",
-       "cents": 144950
+       "cents": 154950
       }
      },
      "lowestUsual": {
@@ -40547,7 +40547,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 115382,
+       "cents": 125382,
        "date": "2026-12-20"
       }
      },
@@ -40562,21 +40562,21 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,208 comes from your cushion above your minimum. At your usual pace your balance stays at least $653 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $1,108 comes from your cushion above your minimum. At your usual pace your balance stays at least $753 above your minimum."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $80.69 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $81.82 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
        "dailyAllowanceCents": 10575
       },
       "withPurchase": {
-       "lowestCents": 144950,
+       "lowestCents": 154950,
        "lowestDate": "2026-12-18",
-       "dailyAllowanceCents": 8069
+       "dailyAllowanceCents": 8182
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -41008,10 +41008,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $2,258",
-      "detail": "Spend at most $2,258 on it. That keeps your balance at or above your minimum without moving anything.",
+      "title": "Cut it to $2,158",
+      "detail": "Spend at most $2,158 on it. That keeps your balance at least $100 above your minimum without moving anything.",
       "apply": {
-       "capCents": 225800
+       "capCents": 215800
       }
      }
     ],
@@ -41098,7 +41098,7 @@
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 85964,
-      "cushion": 120732,
+      "cushion": 110732,
       "keep": 42982
      },
      "lowest": {
@@ -41108,7 +41108,7 @@
       },
       "after": {
        "date": "2027-01-02",
-       "cents": 199950
+       "cents": 209950
       }
      },
      "lowestUsual": {
@@ -41117,7 +41117,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 147701,
+       "cents": 157701,
        "date": "2027-01-03"
       }
      },
@@ -41132,21 +41132,21 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,208 comes from your cushion above your minimum. At your usual pace your balance stays at least $977 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $1,108 comes from your cushion above your minimum. At your usual pace your balance stays at least $1,077 above your minimum."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $80.69 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $81.82 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
        "dailyAllowanceCents": 10575
       },
       "withPurchase": {
-       "lowestCents": 199950,
+       "lowestCents": 209950,
        "lowestDate": "2027-01-02",
-       "dailyAllowanceCents": 8069
+       "dailyAllowanceCents": 8182
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -42751,14 +42751,6 @@
       "kind": "lean",
       "title": "Run lean until Jan 3",
       "detail": "Spend nothing extra until Dec 6. After that, keep everyday spending about $8.79 a day lower until Jan 3. That small trim pays for it, and savings stay untouched."
-     },
-     {
-      "kind": "cheaper",
-      "title": "Cut it to $92",
-      "detail": "Spend at most $92 on it. That keeps your balance at or above your minimum without moving anything.",
-      "apply": {
-       "capCents": 9200
-      }
      }
     ],
     "plan": {
@@ -42879,14 +42871,6 @@
        "kind": "lean",
        "title": "Run lean until Jan 3",
        "detail": "Spend nothing extra until Dec 6. After that, keep everyday spending about $8.79 a day lower until Jan 3. That small trim pays for it, and savings stay untouched."
-      },
-      {
-       "kind": "cheaper",
-       "title": "Cut it to $92",
-       "detail": "Spend at most $92 on it. That keeps your balance at or above your minimum without moving anything.",
-       "apply": {
-        "capCents": 9200
-       }
       }
      ],
      "plan": {
@@ -43006,14 +42990,6 @@
        "kind": "lean",
        "title": "Run lean until Jan 3",
        "detail": "Spend nothing extra until Dec 6. After that, keep everyday spending about $8.79 a day lower until Jan 3. That small trim pays for it, and savings stay untouched."
-      },
-      {
-       "kind": "cheaper",
-       "title": "Cut it to $92",
-       "detail": "Spend at most $92 on it. That keeps your balance at or above your minimum without moving anything.",
-       "apply": {
-        "capCents": 9200
-       }
       }
      ],
      "plan": {
@@ -43059,98 +43035,7 @@
      "belowZero": null,
      "zeroCause": null
     },
-    null,
-    {
-     "verdict": "yes",
-     "headline": "Yes, it fits.",
-     "room": {
-      "start": "2026-12-03",
-      "end": "2026-12-06",
-      "before": 5400,
-      "after": 0,
-      "shortfall": 0,
-      "borrowed": 0,
-      "usualAhead": 26103,
-      "cushion": 16852,
-      "keep": 13052
-     },
-     "lowest": {
-      "before": {
-       "date": "2026-12-03",
-       "cents": 282750
-      },
-      "after": {
-       "date": "2026-12-04",
-       "cents": 273550
-      }
-     },
-     "lowestUsual": {
-      "before": {
-       "cents": 59255,
-       "date": "2027-01-17"
-      },
-      "after": {
-       "cents": 50055,
-       "date": "2027-01-17"
-      }
-     },
-     "floorCents": 50000,
-     "cash": {
-      "date": "2026-12-04",
-      "viaCard": null,
-      "statementCloses": null,
-      "beyondHorizon": false
-     },
-     "card": null,
-     "action": {
-      "kind": "go",
-      "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $169 comes from your cushion above your minimum. At your usual pace your balance stays at least $0 above your minimum."
-     },
-     "alternatives": [],
-     "plan": {
-      "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $98.59 to $97.64 this pay period.",
-      "baseline": {
-       "lowestCents": 282750,
-       "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 9859
-      },
-      "withPurchase": {
-       "lowestCents": 273550,
-       "lowestDate": "2026-12-04",
-       "dailyAllowanceCents": 9764
-      },
-      "shortfallCents": 0,
-      "transferDate": null,
-      "sources": [
-       {
-        "accountId": "00000000-0000-4000-8000-000000000002",
-        "name": "Emergency fund",
-        "availableCents": 420000,
-        "protected": false,
-        "useCents": 0
-       },
-       {
-        "accountId": "00000000-0000-4000-8000-000000000003",
-        "name": "Wedding Fund",
-        "availableCents": 960000,
-        "protected": true,
-        "goalName": "Wedding",
-        "useCents": 0
-       }
-      ],
-      "protectedAvailableCents": 960000,
-      "rebuild": [],
-      "cashLeavesOn": "2026-12-04",
-      "steps": [
-       "Buy on Dec 4 with Everyday Checking."
-      ]
-     },
-     "alreadyShort": null,
-     "belowZero": null,
-     "zeroCause": null
-    }
+    null
    ],
    "said": {
     "title": "With savings",
@@ -43715,14 +43600,6 @@
       "apply": {
        "newDate": "2026-12-21"
       }
-     },
-     {
-      "kind": "cheaper",
-      "title": "Cut it to $92",
-      "detail": "Spend at most $92 on it. That keeps your balance at or above your minimum without moving anything.",
-      "apply": {
-       "capCents": 9200
-      }
      }
     ],
     "plan": {
@@ -43849,14 +43726,6 @@
        "apply": {
         "newDate": "2026-12-21"
        }
-      },
-      {
-       "kind": "cheaper",
-       "title": "Cut it to $92",
-       "detail": "Spend at most $92 on it. That keeps your balance at or above your minimum without moving anything.",
-       "apply": {
-        "capCents": 9200
-       }
       }
      ],
      "plan": {
@@ -43981,14 +43850,6 @@
        "detail": "Buy it on or after Dec 21, when your next paycheck lands. That pay period's spending money covers it, with nothing else changing.",
        "apply": {
         "newDate": "2026-12-21"
-       }
-      },
-      {
-       "kind": "cheaper",
-       "title": "Cut it to $92",
-       "detail": "Spend at most $92 on it. That keeps your balance at or above your minimum without moving anything.",
-       "apply": {
-        "capCents": 9200
        }
       }
      ],
@@ -44119,97 +43980,6 @@
       "cashLeavesOn": "2026-12-21",
       "steps": [
        "Buy on Dec 21 with Everyday Checking."
-      ]
-     },
-     "alreadyShort": null,
-     "belowZero": null,
-     "zeroCause": null
-    },
-    {
-     "verdict": "yes",
-     "headline": "Yes, it fits.",
-     "room": {
-      "start": "2026-12-07",
-      "end": "2026-12-20",
-      "before": 0,
-      "after": 0,
-      "shortfall": 0,
-      "borrowed": 0,
-      "usualAhead": 85964,
-      "cushion": 52182,
-      "keep": 42982
-     },
-     "lowest": {
-      "before": {
-       "date": "2026-12-03",
-       "cents": 282750
-      },
-      "after": {
-       "date": "2026-12-03",
-       "cents": 282750
-      }
-     },
-     "lowestUsual": {
-      "before": {
-       "cents": 59255,
-       "date": "2027-01-17"
-      },
-      "after": {
-       "cents": 50055,
-       "date": "2027-01-17"
-      }
-     },
-     "floorCents": 50000,
-     "cash": {
-      "date": "2026-12-15",
-      "viaCard": null,
-      "statementCloses": null,
-      "beyondHorizon": false
-     },
-     "card": null,
-     "action": {
-      "kind": "go",
-      "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $522 comes from your cushion above your minimum. At your usual pace your balance stays at least $0 above your minimum."
-     },
-     "alternatives": [],
-     "plan": {
-      "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $98.59 to $97.64 this pay period.",
-      "baseline": {
-       "lowestCents": 282750,
-       "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 9859
-      },
-      "withPurchase": {
-       "lowestCents": 282750,
-       "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 9764
-      },
-      "shortfallCents": 0,
-      "transferDate": null,
-      "sources": [
-       {
-        "accountId": "00000000-0000-4000-8000-000000000002",
-        "name": "Emergency fund",
-        "availableCents": 420000,
-        "protected": false,
-        "useCents": 0
-       },
-       {
-        "accountId": "00000000-0000-4000-8000-000000000003",
-        "name": "Wedding Fund",
-        "availableCents": 960000,
-        "protected": true,
-        "goalName": "Wedding",
-        "useCents": 0
-       }
-      ],
-      "protectedAvailableCents": 960000,
-      "rebuild": [],
-      "cashLeavesOn": "2026-12-15",
-      "steps": [
-       "Buy on Dec 15 with Everyday Checking."
       ]
      },
      "alreadyShort": null,
@@ -45042,14 +44812,6 @@
        ],
        "date": "2026-12-04"
       }
-     },
-     {
-      "kind": "cheaper",
-      "title": "Cut it to $92",
-      "detail": "Spend at most $92 on it. That keeps your balance at or above your minimum without moving anything.",
-      "apply": {
-       "capCents": 9200
-      }
      }
     ],
     "plan": {
@@ -45178,14 +44940,6 @@
         ],
         "date": "2026-12-04"
        }
-      },
-      {
-       "kind": "cheaper",
-       "title": "Cut it to $92",
-       "detail": "Spend at most $92 on it. That keeps your balance at or above your minimum without moving anything.",
-       "apply": {
-        "capCents": 9200
-       }
       }
      ],
      "plan": {
@@ -45313,14 +45067,6 @@
         ],
         "date": "2026-12-04"
        }
-      },
-      {
-       "kind": "cheaper",
-       "title": "Cut it to $92",
-       "detail": "Spend at most $92 on it. That keeps your balance at or above your minimum without moving anything.",
-       "apply": {
-        "capCents": 9200
-       }
       }
      ],
      "plan": {
@@ -45373,97 +45119,6 @@
       "cents": 86500,
       "date": "2027-01-15"
      }
-    },
-    {
-     "verdict": "yes",
-     "headline": "Yes, it fits.",
-     "room": {
-      "start": "2026-12-03",
-      "end": "2026-12-06",
-      "before": 5400,
-      "after": 0,
-      "shortfall": 0,
-      "borrowed": 0,
-      "usualAhead": 26103,
-      "cushion": 16852,
-      "keep": 13052
-     },
-     "lowest": {
-      "before": {
-       "date": "2026-12-03",
-       "cents": 282750
-      },
-      "after": {
-       "date": "2026-12-04",
-       "cents": 273550
-      }
-     },
-     "lowestUsual": {
-      "before": {
-       "cents": 59255,
-       "date": "2027-01-17"
-      },
-      "after": {
-       "cents": 50055,
-       "date": "2027-01-17"
-      }
-     },
-     "floorCents": 50000,
-     "cash": {
-      "date": "2026-12-04",
-      "viaCard": null,
-      "statementCloses": null,
-      "beyondHorizon": false
-     },
-     "card": null,
-     "action": {
-      "kind": "go",
-      "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $169 comes from your cushion above your minimum. At your usual pace your balance stays at least $0 above your minimum."
-     },
-     "alternatives": [],
-     "plan": {
-      "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $98.59 to $97.64 this pay period.",
-      "baseline": {
-       "lowestCents": 282750,
-       "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 9859
-      },
-      "withPurchase": {
-       "lowestCents": 273550,
-       "lowestDate": "2026-12-04",
-       "dailyAllowanceCents": 9764
-      },
-      "shortfallCents": 0,
-      "transferDate": null,
-      "sources": [
-       {
-        "accountId": "00000000-0000-4000-8000-000000000002",
-        "name": "Emergency fund",
-        "availableCents": 420000,
-        "protected": false,
-        "useCents": 0
-       },
-       {
-        "accountId": "00000000-0000-4000-8000-000000000003",
-        "name": "Wedding Fund",
-        "availableCents": 960000,
-        "protected": true,
-        "goalName": "Wedding",
-        "useCents": 0
-       }
-      ],
-      "protectedAvailableCents": 960000,
-      "rebuild": [],
-      "cashLeavesOn": "2026-12-04",
-      "steps": [
-       "Buy on Dec 4 with Everyday Checking."
-      ]
-     },
-     "alreadyShort": null,
-     "belowZero": null,
-     "zeroCause": null
     }
    ],
    "said": {
@@ -46040,14 +45695,6 @@
       "apply": {
        "newDate": "2026-12-21"
       }
-     },
-     {
-      "kind": "cheaper",
-      "title": "Cut it to $92",
-      "detail": "Spend at most $92 on it. That keeps your balance at or above your minimum without moving anything.",
-      "apply": {
-       "capCents": 9200
-      }
      }
     ],
     "plan": {
@@ -46177,14 +45824,6 @@
        "apply": {
         "newDate": "2026-12-21"
        }
-      },
-      {
-       "kind": "cheaper",
-       "title": "Cut it to $92",
-       "detail": "Spend at most $92 on it. That keeps your balance at or above your minimum without moving anything.",
-       "apply": {
-        "capCents": 9200
-       }
       }
      ],
      "plan": {
@@ -46312,14 +45951,6 @@
        "detail": "Buy it on or after Dec 21, when your next paycheck lands. That pay period's spending money covers it, with nothing else changing.",
        "apply": {
         "newDate": "2026-12-21"
-       }
-      },
-      {
-       "kind": "cheaper",
-       "title": "Cut it to $92",
-       "detail": "Spend at most $92 on it. That keeps your balance at or above your minimum without moving anything.",
-       "apply": {
-        "capCents": 9200
        }
       }
      ],
@@ -46494,97 +46125,6 @@
       "cents": 86500,
       "date": "2027-01-15"
      }
-    },
-    {
-     "verdict": "yes",
-     "headline": "Yes, it fits.",
-     "room": {
-      "start": "2026-12-07",
-      "end": "2026-12-20",
-      "before": 0,
-      "after": 0,
-      "shortfall": 0,
-      "borrowed": 0,
-      "usualAhead": 85964,
-      "cushion": 52182,
-      "keep": 42982
-     },
-     "lowest": {
-      "before": {
-       "date": "2026-12-03",
-       "cents": 282750
-      },
-      "after": {
-       "date": "2026-12-03",
-       "cents": 282750
-      }
-     },
-     "lowestUsual": {
-      "before": {
-       "cents": 59255,
-       "date": "2027-01-17"
-      },
-      "after": {
-       "cents": 50055,
-       "date": "2027-01-17"
-      }
-     },
-     "floorCents": 50000,
-     "cash": {
-      "date": "2026-12-15",
-      "viaCard": null,
-      "statementCloses": null,
-      "beyondHorizon": false
-     },
-     "card": null,
-     "action": {
-      "kind": "go",
-      "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $522 comes from your cushion above your minimum. At your usual pace your balance stays at least $0 above your minimum."
-     },
-     "alternatives": [],
-     "plan": {
-      "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $98.59 to $97.64 this pay period.",
-      "baseline": {
-       "lowestCents": 282750,
-       "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 9859
-      },
-      "withPurchase": {
-       "lowestCents": 282750,
-       "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 9764
-      },
-      "shortfallCents": 0,
-      "transferDate": null,
-      "sources": [
-       {
-        "accountId": "00000000-0000-4000-8000-000000000002",
-        "name": "Emergency fund",
-        "availableCents": 420000,
-        "protected": false,
-        "useCents": 0
-       },
-       {
-        "accountId": "00000000-0000-4000-8000-000000000003",
-        "name": "Wedding Fund",
-        "availableCents": 960000,
-        "protected": true,
-        "goalName": "Wedding",
-        "useCents": 0
-       }
-      ],
-      "protectedAvailableCents": 960000,
-      "rebuild": [],
-      "cashLeavesOn": "2026-12-15",
-      "steps": [
-       "Buy on Dec 15 with Everyday Checking."
-      ]
-     },
-     "alreadyShort": null,
-     "belowZero": null,
-     "zeroCause": null
     }
    ],
    "said": {
@@ -47660,16 +47200,7 @@
       "date": "2026-12-04"
      }
     },
-    "alternatives": [
-     {
-      "kind": "cheaper",
-      "title": "Cut it to $92",
-      "detail": "Spend at most $92 on it. That keeps your balance at or above your minimum without moving anything.",
-      "apply": {
-       "capCents": 9200
-      }
-     }
-    ],
+    "alternatives": [],
     "plan": {
      "verdict": "fits_with_savings",
      "summary": "Cash would dip $1,672.50 below your minimum. Move $1,672.50 from savings to cover it.",
@@ -47797,16 +47328,7 @@
        "date": "2026-12-04"
       }
      },
-     "alternatives": [
-      {
-       "kind": "cheaper",
-       "title": "Cut it to $92",
-       "detail": "Spend at most $92 on it. That keeps your balance at or above your minimum without moving anything.",
-       "apply": {
-        "capCents": 9200
-       }
-      }
-     ],
+     "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
       "summary": "Cash would dip $1,672.50 below your minimum. Move $1,672.50 from savings to cover it.",
@@ -47875,97 +47397,6 @@
       "cents": -131651,
       "date": "2026-12-04"
      },
-     "zeroCause": null
-    },
-    {
-     "verdict": "yes",
-     "headline": "Yes, it fits.",
-     "room": {
-      "start": "2026-12-03",
-      "end": "2026-12-06",
-      "before": 5400,
-      "after": 0,
-      "shortfall": 0,
-      "borrowed": 0,
-      "usualAhead": 26103,
-      "cushion": 16852,
-      "keep": 13052
-     },
-     "lowest": {
-      "before": {
-       "date": "2026-12-03",
-       "cents": 282750
-      },
-      "after": {
-       "date": "2026-12-04",
-       "cents": 273550
-      }
-     },
-     "lowestUsual": {
-      "before": {
-       "cents": 59255,
-       "date": "2027-01-17"
-      },
-      "after": {
-       "cents": 50055,
-       "date": "2027-01-17"
-      }
-     },
-     "floorCents": 50000,
-     "cash": {
-      "date": "2026-12-04",
-      "viaCard": null,
-      "statementCloses": null,
-      "beyondHorizon": false
-     },
-     "card": null,
-     "action": {
-      "kind": "go",
-      "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $169 comes from your cushion above your minimum. At your usual pace your balance stays at least $0 above your minimum."
-     },
-     "alternatives": [],
-     "plan": {
-      "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $98.59 to $97.64 this pay period.",
-      "baseline": {
-       "lowestCents": 282750,
-       "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 9859
-      },
-      "withPurchase": {
-       "lowestCents": 273550,
-       "lowestDate": "2026-12-04",
-       "dailyAllowanceCents": 9764
-      },
-      "shortfallCents": 0,
-      "transferDate": null,
-      "sources": [
-       {
-        "accountId": "00000000-0000-4000-8000-000000000002",
-        "name": "Emergency fund",
-        "availableCents": 420000,
-        "protected": false,
-        "useCents": 0
-       },
-       {
-        "accountId": "00000000-0000-4000-8000-000000000003",
-        "name": "Wedding Fund",
-        "availableCents": 960000,
-        "protected": true,
-        "goalName": "Wedding",
-        "useCents": 0
-       }
-      ],
-      "protectedAvailableCents": 960000,
-      "rebuild": [],
-      "cashLeavesOn": "2026-12-04",
-      "steps": [
-       "Buy on Dec 4 with Everyday Checking."
-      ]
-     },
-     "alreadyShort": null,
-     "belowZero": null,
      "zeroCause": null
     }
    ],
@@ -48524,16 +47955,7 @@
       "date": "2026-12-15"
      }
     },
-    "alternatives": [
-     {
-      "kind": "cheaper",
-      "title": "Cut it to $92",
-      "detail": "Spend at most $92 on it. That keeps your balance at or above your minimum without moving anything.",
-      "apply": {
-       "capCents": 9200
-      }
-     }
-    ],
+    "alternatives": [],
     "plan": {
      "verdict": "fits_with_savings",
      "summary": "Cash would dip $792.50 below your minimum. Move $792.50 from savings to cover it.",
@@ -48661,16 +48083,7 @@
        "date": "2026-12-15"
       }
      },
-     "alternatives": [
-      {
-       "kind": "cheaper",
-       "title": "Cut it to $92",
-       "detail": "Spend at most $92 on it. That keeps your balance at or above your minimum without moving anything.",
-       "apply": {
-        "capCents": 9200
-       }
-      }
-     ],
+     "alternatives": [],
      "plan": {
       "verdict": "fits_with_savings",
       "summary": "Cash would dip $792.50 below your minimum. Move $792.50 from savings to cover it.",
@@ -48739,97 +48152,6 @@
       "cents": -98481,
       "date": "2026-12-15"
      },
-     "zeroCause": null
-    },
-    {
-     "verdict": "yes",
-     "headline": "Yes, it fits.",
-     "room": {
-      "start": "2026-12-07",
-      "end": "2026-12-20",
-      "before": 0,
-      "after": 0,
-      "shortfall": 0,
-      "borrowed": 0,
-      "usualAhead": 85964,
-      "cushion": 52182,
-      "keep": 42982
-     },
-     "lowest": {
-      "before": {
-       "date": "2026-12-03",
-       "cents": 282750
-      },
-      "after": {
-       "date": "2026-12-03",
-       "cents": 282750
-      }
-     },
-     "lowestUsual": {
-      "before": {
-       "cents": 59255,
-       "date": "2027-01-17"
-      },
-      "after": {
-       "cents": 50055,
-       "date": "2027-01-17"
-      }
-     },
-     "floorCents": 50000,
-     "cash": {
-      "date": "2026-12-15",
-      "viaCard": null,
-      "statementCloses": null,
-      "beyondHorizon": false
-     },
-     "card": null,
-     "action": {
-      "kind": "go",
-      "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $522 comes from your cushion above your minimum. At your usual pace your balance stays at least $0 above your minimum."
-     },
-     "alternatives": [],
-     "plan": {
-      "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $98.59 to $97.64 this pay period.",
-      "baseline": {
-       "lowestCents": 282750,
-       "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 9859
-      },
-      "withPurchase": {
-       "lowestCents": 282750,
-       "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 9764
-      },
-      "shortfallCents": 0,
-      "transferDate": null,
-      "sources": [
-       {
-        "accountId": "00000000-0000-4000-8000-000000000002",
-        "name": "Emergency fund",
-        "availableCents": 420000,
-        "protected": false,
-        "useCents": 0
-       },
-       {
-        "accountId": "00000000-0000-4000-8000-000000000003",
-        "name": "Wedding Fund",
-        "availableCents": 960000,
-        "protected": true,
-        "goalName": "Wedding",
-        "useCents": 0
-       }
-      ],
-      "protectedAvailableCents": 960000,
-      "rebuild": [],
-      "cashLeavesOn": "2026-12-15",
-      "steps": [
-       "Buy on Dec 15 with Everyday Checking."
-      ]
-     },
-     "alreadyShort": null,
-     "belowZero": null,
      "zeroCause": null
     }
    ],
@@ -50245,16 +49567,7 @@
      "title": "Save up: $880/month",
      "detail": "Instead of buying it now, set aside $880 a month and you'll have it by June 2028. That's about $29.34 a day less to spend, and your savings stay untouched."
     },
-    "alternatives": [
-     {
-      "kind": "cheaper",
-      "title": "Cut it to $92",
-      "detail": "Spend at most $92 on it. That keeps your balance at or above your minimum without moving anything.",
-      "apply": {
-       "capCents": 9200
-      }
-     }
-    ],
+    "alternatives": [],
     "plan": {
      "verdict": "not_covered",
      "summary": "Unprotected savings cover $4,200.00 of the $12,672.50 needed. The rest would have to come from protected savings (Wedding).",
@@ -50326,98 +49639,7 @@
     "zeroCause": null
    },
    "previews": [
-    null,
-    {
-     "verdict": "yes",
-     "headline": "Yes, it fits.",
-     "room": {
-      "start": "2026-12-03",
-      "end": "2026-12-06",
-      "before": 5400,
-      "after": 0,
-      "shortfall": 0,
-      "borrowed": 0,
-      "usualAhead": 26103,
-      "cushion": 16852,
-      "keep": 13052
-     },
-     "lowest": {
-      "before": {
-       "date": "2026-12-03",
-       "cents": 282750
-      },
-      "after": {
-       "date": "2026-12-04",
-       "cents": 273550
-      }
-     },
-     "lowestUsual": {
-      "before": {
-       "cents": 59255,
-       "date": "2027-01-17"
-      },
-      "after": {
-       "cents": 50055,
-       "date": "2027-01-17"
-      }
-     },
-     "floorCents": 50000,
-     "cash": {
-      "date": "2026-12-04",
-      "viaCard": null,
-      "statementCloses": null,
-      "beyondHorizon": false
-     },
-     "card": null,
-     "action": {
-      "kind": "go",
-      "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $169 comes from your cushion above your minimum. At your usual pace your balance stays at least $0 above your minimum."
-     },
-     "alternatives": [],
-     "plan": {
-      "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $98.59 to $97.64 this pay period.",
-      "baseline": {
-       "lowestCents": 282750,
-       "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 9859
-      },
-      "withPurchase": {
-       "lowestCents": 273550,
-       "lowestDate": "2026-12-04",
-       "dailyAllowanceCents": 9764
-      },
-      "shortfallCents": 0,
-      "transferDate": null,
-      "sources": [
-       {
-        "accountId": "00000000-0000-4000-8000-000000000002",
-        "name": "Emergency fund",
-        "availableCents": 420000,
-        "protected": false,
-        "useCents": 0
-       },
-       {
-        "accountId": "00000000-0000-4000-8000-000000000003",
-        "name": "Wedding Fund",
-        "availableCents": 960000,
-        "protected": true,
-        "goalName": "Wedding",
-        "useCents": 0
-       }
-      ],
-      "protectedAvailableCents": 960000,
-      "rebuild": [],
-      "cashLeavesOn": "2026-12-04",
-      "steps": [
-       "Buy on Dec 4 with Everyday Checking."
-      ]
-     },
-     "alreadyShort": null,
-     "belowZero": null,
-     "zeroCause": null
-    }
+    null
    ],
    "said": {
     "title": "Not yet",
@@ -50816,16 +50038,7 @@
      "title": "Save up: $880/month",
      "detail": "Instead of buying it now, set aside $880 a month and you'll have it by June 2028. That's about $29.34 a day less to spend, and your savings stay untouched."
     },
-    "alternatives": [
-     {
-      "kind": "cheaper",
-      "title": "Cut it to $92",
-      "detail": "Spend at most $92 on it. That keeps your balance at or above your minimum without moving anything.",
-      "apply": {
-       "capCents": 9200
-      }
-     }
-    ],
+    "alternatives": [],
     "plan": {
      "verdict": "not_covered",
      "summary": "Unprotected savings cover $4,200.00 of the $11,792.50 needed. The rest would have to come from protected savings (Wedding).",
@@ -50897,98 +50110,7 @@
     "zeroCause": null
    },
    "previews": [
-    null,
-    {
-     "verdict": "yes",
-     "headline": "Yes, it fits.",
-     "room": {
-      "start": "2026-12-07",
-      "end": "2026-12-20",
-      "before": 0,
-      "after": 0,
-      "shortfall": 0,
-      "borrowed": 0,
-      "usualAhead": 85964,
-      "cushion": 52182,
-      "keep": 42982
-     },
-     "lowest": {
-      "before": {
-       "date": "2026-12-03",
-       "cents": 282750
-      },
-      "after": {
-       "date": "2026-12-03",
-       "cents": 282750
-      }
-     },
-     "lowestUsual": {
-      "before": {
-       "cents": 59255,
-       "date": "2027-01-17"
-      },
-      "after": {
-       "cents": 50055,
-       "date": "2027-01-17"
-      }
-     },
-     "floorCents": 50000,
-     "cash": {
-      "date": "2026-12-15",
-      "viaCard": null,
-      "statementCloses": null,
-      "beyondHorizon": false
-     },
-     "card": null,
-     "action": {
-      "kind": "go",
-      "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $522 comes from your cushion above your minimum. At your usual pace your balance stays at least $0 above your minimum."
-     },
-     "alternatives": [],
-     "plan": {
-      "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $98.59 to $97.64 this pay period.",
-      "baseline": {
-       "lowestCents": 282750,
-       "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 9859
-      },
-      "withPurchase": {
-       "lowestCents": 282750,
-       "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 9764
-      },
-      "shortfallCents": 0,
-      "transferDate": null,
-      "sources": [
-       {
-        "accountId": "00000000-0000-4000-8000-000000000002",
-        "name": "Emergency fund",
-        "availableCents": 420000,
-        "protected": false,
-        "useCents": 0
-       },
-       {
-        "accountId": "00000000-0000-4000-8000-000000000003",
-        "name": "Wedding Fund",
-        "availableCents": 960000,
-        "protected": true,
-        "goalName": "Wedding",
-        "useCents": 0
-       }
-      ],
-      "protectedAvailableCents": 960000,
-      "rebuild": [],
-      "cashLeavesOn": "2026-12-15",
-      "steps": [
-       "Buy on Dec 15 with Everyday Checking."
-      ]
-     },
-     "alreadyShort": null,
-     "belowZero": null,
-     "zeroCause": null
-    }
+    null
    ],
    "said": {
     "title": "Not yet",
@@ -52115,10 +51237,10 @@
      },
      {
       "kind": "cheaper",
-      "title": "Cut it to $492",
-      "detail": "Spend at most $492 on it. That keeps your balance at or above your minimum without moving anything.",
+      "title": "Cut it to $392",
+      "detail": "Spend at most $392 on it. That keeps your balance at least $100 above your minimum without moving anything.",
       "apply": {
-       "capCents": 49200
+       "capCents": 39200
       }
      }
     ],
@@ -52250,10 +51372,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $492",
-       "detail": "Spend at most $492 on it. That keeps your balance at or above your minimum without moving anything.",
+       "title": "Cut it to $392",
+       "detail": "Spend at most $392 on it. That keeps your balance at least $100 above your minimum without moving anything.",
        "apply": {
-        "capCents": 49200
+        "capCents": 39200
        }
       }
      ],
@@ -52384,10 +51506,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $492",
-       "detail": "Spend at most $492 on it. That keeps your balance at or above your minimum without moving anything.",
+       "title": "Cut it to $392",
+       "detail": "Spend at most $392 on it. That keeps your balance at least $100 above your minimum without moving anything.",
        "apply": {
-        "capCents": 49200
+        "capCents": 39200
        }
       }
      ],
@@ -52528,7 +51650,7 @@
     },
     {
      "verdict": "yes",
-     "headline": "Yes, it fits.",
+     "headline": "Yes, it's already planned.",
      "room": {
       "start": "2026-12-07",
       "end": "2026-12-20",
@@ -52536,9 +51658,7 @@
       "after": 0,
       "shortfall": 0,
       "borrowed": 0,
-      "usualAhead": 85964,
-      "cushion": 52182,
-      "keep": 42982
+      "usualAhead": 85964
      },
      "lowest": {
       "before": {
@@ -52556,7 +51676,7 @@
        "date": "2027-01-17"
       },
       "after": {
-       "cents": 50055,
+       "cents": 59255,
        "date": "2027-01-17"
       }
      },
@@ -52571,12 +51691,12 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $522 comes from your cushion above your minimum. At your usual pace your balance stays at least $0 above your minimum."
+      "detail": "The $400.00 for this is already set aside in your daily spending limits, so nothing else changes."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $98.59 to $97.64 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $98.59 to $98.58 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
@@ -52585,7 +51705,7 @@
       "withPurchase": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 9764
+       "dailyAllowanceCents": 9858
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -65282,10 +64402,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $308",
-      "detail": "Spend at most $308 on it. That keeps your balance at or above your minimum without moving anything.",
+      "title": "Cut it to $208",
+      "detail": "Spend at most $208 on it. That keeps your balance at least $100 above your minimum without moving anything.",
       "apply": {
-       "capCents": 30800
+       "capCents": 20800
       }
      }
     ],
@@ -65424,10 +64544,10 @@
      "alternatives": [
       {
        "kind": "cheaper",
-       "title": "Cut it to $308",
-       "detail": "Spend at most $308 on it. That keeps your balance at or above your minimum without moving anything.",
+       "title": "Cut it to $208",
+       "detail": "Spend at most $208 on it. That keeps your balance at least $100 above your minimum without moving anything.",
        "apply": {
-        "capCents": 30800
+        "capCents": 20800
        }
       }
      ],
@@ -65517,7 +64637,7 @@
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 26202,
-      "cushion": 42401,
+      "cushion": 32401,
       "keep": 13101
      },
      "lowest": {
@@ -65527,7 +64647,7 @@
       },
       "after": {
        "date": "2027-03-01",
-       "cents": 56950
+       "cents": 66950
       }
      },
      "lowestUsual": {
@@ -65536,7 +64656,7 @@
        "date": "2027-03-01"
       },
       "after": {
-       "cents": 50052,
+       "cents": 60052,
        "date": "2027-03-01"
       }
      },
@@ -65551,21 +64671,21 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $425 comes from your cushion above your minimum. At your usual pace your balance stays at least $0 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $325 comes from your cushion above your minimum. At your usual pace your balance stays at least $100 above your minimum."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $101.16 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $102.29 this pay period.",
       "baseline": {
        "lowestCents": 87750,
        "lowestDate": "2027-03-01",
        "dailyAllowanceCents": 10463
       },
       "withPurchase": {
-       "lowestCents": 56950,
+       "lowestCents": 66950,
        "lowestDate": "2027-03-01",
-       "dailyAllowanceCents": 10116
+       "dailyAllowanceCents": 10229
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -65852,10 +64972,10 @@
      },
      {
       "kind": "cheaper",
-      "title": "Cut it to $308",
-      "detail": "Spend at most $308 on it. That keeps your balance at or above your minimum without moving anything.",
+      "title": "Cut it to $208",
+      "detail": "Spend at most $208 on it. That keeps your balance at least $100 above your minimum without moving anything.",
       "apply": {
-       "capCents": 30800
+       "capCents": 20800
       }
      }
     ],
@@ -65981,10 +65101,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $308",
-       "detail": "Spend at most $308 on it. That keeps your balance at or above your minimum without moving anything.",
+       "title": "Cut it to $208",
+       "detail": "Spend at most $208 on it. That keeps your balance at least $100 above your minimum without moving anything.",
        "apply": {
-        "capCents": 30800
+        "capCents": 20800
        }
       }
      ],
@@ -66109,10 +65229,10 @@
       },
       {
        "kind": "cheaper",
-       "title": "Cut it to $308",
-       "detail": "Spend at most $308 on it. That keeps your balance at or above your minimum without moving anything.",
+       "title": "Cut it to $208",
+       "detail": "Spend at most $208 on it. That keeps your balance at least $100 above your minimum without moving anything.",
        "apply": {
-        "capCents": 30800
+        "capCents": 20800
        }
       }
      ],
@@ -66261,7 +65381,7 @@
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 86162,
-      "cushion": 73881,
+      "cushion": 63881,
       "keep": 43081
      },
      "lowest": {
@@ -66295,12 +65415,12 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $739 comes from your cushion above your minimum. At your usual pace your balance stays at least $308 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $639 comes from your cushion above your minimum. At your usual pace your balance stays at least $308 above your minimum."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $101.16 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $102.29 this pay period.",
       "baseline": {
        "lowestCents": 87750,
        "lowestDate": "2027-03-01",
@@ -66309,7 +65429,7 @@
       "withPurchase": {
        "lowestCents": 87750,
        "lowestDate": "2027-03-01",
-       "dailyAllowanceCents": 10116
+       "dailyAllowanceCents": 10229
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -66847,10 +65967,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $308",
-      "detail": "Spend at most $308 on it. That keeps your balance at or above your minimum without moving anything.",
+      "title": "Cut it to $208",
+      "detail": "Spend at most $208 on it. That keeps your balance at least $100 above your minimum without moving anything.",
       "apply": {
-       "capCents": 30800
+       "capCents": 20800
       }
      }
     ],
@@ -66984,10 +66104,10 @@
      "alternatives": [
       {
        "kind": "cheaper",
-       "title": "Cut it to $308",
-       "detail": "Spend at most $308 on it. That keeps your balance at or above your minimum without moving anything.",
+       "title": "Cut it to $208",
+       "detail": "Spend at most $208 on it. That keeps your balance at least $100 above your minimum without moving anything.",
        "apply": {
-        "capCents": 30800
+        "capCents": 20800
        }
       }
      ],
@@ -67072,7 +66192,7 @@
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 26202,
-      "cushion": 42401,
+      "cushion": 32401,
       "keep": 13101
      },
      "lowest": {
@@ -67082,7 +66202,7 @@
       },
       "after": {
        "date": "2027-03-01",
-       "cents": 56950
+       "cents": 66950
       }
      },
      "lowestUsual": {
@@ -67091,7 +66211,7 @@
        "date": "2027-03-01"
       },
       "after": {
-       "cents": 50052,
+       "cents": 60052,
        "date": "2027-03-01"
       }
      },
@@ -67106,21 +66226,21 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $425 comes from your cushion above your minimum. At your usual pace your balance stays at least $0 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $325 comes from your cushion above your minimum. At your usual pace your balance stays at least $100 above your minimum."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $101.16 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $102.29 this pay period.",
       "baseline": {
        "lowestCents": 87750,
        "lowestDate": "2027-03-01",
        "dailyAllowanceCents": 10463
       },
       "withPurchase": {
-       "lowestCents": 56950,
+       "lowestCents": 66950,
        "lowestDate": "2027-03-01",
-       "dailyAllowanceCents": 10116
+       "dailyAllowanceCents": 10229
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -67710,10 +66830,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $308",
-      "detail": "Spend at most $308 on it. That keeps your balance at or above your minimum without moving anything.",
+      "title": "Cut it to $208",
+      "detail": "Spend at most $208 on it. That keeps your balance at least $100 above your minimum without moving anything.",
       "apply": {
-       "capCents": 30800
+       "capCents": 20800
       }
      }
     ],
@@ -67847,10 +66967,10 @@
      "alternatives": [
       {
        "kind": "cheaper",
-       "title": "Cut it to $308",
-       "detail": "Spend at most $308 on it. That keeps your balance at or above your minimum without moving anything.",
+       "title": "Cut it to $208",
+       "detail": "Spend at most $208 on it. That keeps your balance at least $100 above your minimum without moving anything.",
        "apply": {
-        "capCents": 30800
+        "capCents": 20800
        }
       }
      ],
@@ -67935,7 +67055,7 @@
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 86162,
-      "cushion": 73881,
+      "cushion": 63881,
       "keep": 43081
      },
      "lowest": {
@@ -67969,12 +67089,12 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $739 comes from your cushion above your minimum. At your usual pace your balance stays at least $308 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $639 comes from your cushion above your minimum. At your usual pace your balance stays at least $308 above your minimum."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $101.16 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $102.29 this pay period.",
       "baseline": {
        "lowestCents": 87750,
        "lowestDate": "2027-03-01",
@@ -67983,7 +67103,7 @@
       "withPurchase": {
        "lowestCents": 87750,
        "lowestDate": "2027-03-01",
-       "dailyAllowanceCents": 10116
+       "dailyAllowanceCents": 10229
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -69423,10 +68543,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $308",
-      "detail": "Spend at most $308 on it. That keeps your balance at or above your minimum without moving anything.",
+      "title": "Cut it to $208",
+      "detail": "Spend at most $208 on it. That keeps your balance at least $100 above your minimum without moving anything.",
       "apply": {
-       "capCents": 30800
+       "capCents": 20800
       }
      }
     ],
@@ -69513,7 +68633,7 @@
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 26202,
-      "cushion": 42401,
+      "cushion": 32401,
       "keep": 13101
      },
      "lowest": {
@@ -69523,7 +68643,7 @@
       },
       "after": {
        "date": "2027-03-01",
-       "cents": 56950
+       "cents": 66950
       }
      },
      "lowestUsual": {
@@ -69532,7 +68652,7 @@
        "date": "2027-03-01"
       },
       "after": {
-       "cents": 50052,
+       "cents": 60052,
        "date": "2027-03-01"
       }
      },
@@ -69547,21 +68667,21 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $425 comes from your cushion above your minimum. At your usual pace your balance stays at least $0 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $325 comes from your cushion above your minimum. At your usual pace your balance stays at least $100 above your minimum."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $101.16 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $102.29 this pay period.",
       "baseline": {
        "lowestCents": 87750,
        "lowestDate": "2027-03-01",
        "dailyAllowanceCents": 10463
       },
       "withPurchase": {
-       "lowestCents": 56950,
+       "lowestCents": 66950,
        "lowestDate": "2027-03-01",
-       "dailyAllowanceCents": 10116
+       "dailyAllowanceCents": 10229
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -69993,10 +69113,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $308",
-      "detail": "Spend at most $308 on it. That keeps your balance at or above your minimum without moving anything.",
+      "title": "Cut it to $208",
+      "detail": "Spend at most $208 on it. That keeps your balance at least $100 above your minimum without moving anything.",
       "apply": {
-       "capCents": 30800
+       "capCents": 20800
       }
      }
     ],
@@ -70083,7 +69203,7 @@
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 86162,
-      "cushion": 73881,
+      "cushion": 63881,
       "keep": 43081
      },
      "lowest": {
@@ -70117,12 +69237,12 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $739 comes from your cushion above your minimum. At your usual pace your balance stays at least $308 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $639 comes from your cushion above your minimum. At your usual pace your balance stays at least $308 above your minimum."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $101.16 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $104.63 to $102.29 this pay period.",
       "baseline": {
        "lowestCents": 87750,
        "lowestDate": "2027-03-01",
@@ -70131,7 +69251,7 @@
       "withPurchase": {
        "lowestCents": 87750,
        "lowestDate": "2027-03-01",
-       "dailyAllowanceCents": 10116
+       "dailyAllowanceCents": 10229
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -73943,10 +73063,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $2,258",
-      "detail": "Spend at most $2,258 on it. That keeps your balance at or above your minimum without moving anything.",
+      "title": "Cut it to $2,158",
+      "detail": "Spend at most $2,158 on it. That keeps your balance at least $100 above your minimum without moving anything.",
       "apply": {
-       "capCents": 225800
+       "capCents": 215800
       }
      }
     ],
@@ -74080,10 +73200,10 @@
      "alternatives": [
       {
        "kind": "cheaper",
-       "title": "Cut it to $2,258",
-       "detail": "Spend at most $2,258 on it. That keeps your balance at or above your minimum without moving anything.",
+       "title": "Cut it to $2,158",
+       "detail": "Spend at most $2,158 on it. That keeps your balance at least $100 above your minimum without moving anything.",
        "apply": {
-        "capCents": 225800
+        "capCents": 215800
        }
       }
      ],
@@ -74168,7 +73288,7 @@
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 26103,
-      "cushion": 194352,
+      "cushion": 184352,
       "keep": 13052
      },
      "lowest": {
@@ -74178,7 +73298,7 @@
       },
       "after": {
        "date": "2026-12-04",
-       "cents": 56950
+       "cents": 66950
       }
      },
      "lowestUsual": {
@@ -74187,7 +73307,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 50063,
+       "cents": 60063,
        "date": "2026-12-06"
       }
      },
@@ -74202,21 +73322,21 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,944 comes from your cushion above your minimum. At your usual pace your balance stays at least $0 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $1,844 comes from your cushion above your minimum. At your usual pace your balance stays at least $100 above your minimum."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $111.43 to $86.36 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $111.43 to $87.50 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
        "dailyAllowanceCents": 11143
       },
       "withPurchase": {
-       "lowestCents": 56950,
+       "lowestCents": 66950,
        "lowestDate": "2026-12-04",
-       "dailyAllowanceCents": 8636
+       "dailyAllowanceCents": 8750
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -74800,10 +73920,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $2,258",
-      "detail": "Spend at most $2,258 on it. That keeps your balance at or above your minimum without moving anything.",
+      "title": "Cut it to $2,158",
+      "detail": "Spend at most $2,158 on it. That keeps your balance at least $100 above your minimum without moving anything.",
       "apply": {
-       "capCents": 225800
+       "capCents": 215800
       }
      }
     ],
@@ -74942,10 +74062,10 @@
      "alternatives": [
       {
        "kind": "cheaper",
-       "title": "Cut it to $2,258",
-       "detail": "Spend at most $2,258 on it. That keeps your balance at or above your minimum without moving anything.",
+       "title": "Cut it to $2,158",
+       "detail": "Spend at most $2,158 on it. That keeps your balance at least $100 above your minimum without moving anything.",
        "apply": {
-        "capCents": 225800
+        "capCents": 215800
        }
       }
      ],
@@ -75035,7 +74155,7 @@
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 85964,
-      "cushion": 112962,
+      "cushion": 102962,
       "keep": 42982
      },
      "lowest": {
@@ -75045,7 +74165,7 @@
       },
       "after": {
        "date": "2026-12-18",
-       "cents": 194950
+       "cents": 204950
       }
      },
      "lowestUsual": {
@@ -75054,7 +74174,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 165382,
+       "cents": 175382,
        "date": "2026-12-20"
       }
      },
@@ -75069,21 +74189,21 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,130 comes from your cushion above your minimum. At your usual pace your balance stays at least $1,153 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $1,030 comes from your cushion above your minimum. At your usual pace your balance stays at least $1,253 above your minimum."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $111.43 to $86.36 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $111.43 to $87.50 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
        "dailyAllowanceCents": 11143
       },
       "withPurchase": {
-       "lowestCents": 194950,
+       "lowestCents": 204950,
        "lowestDate": "2026-12-18",
-       "dailyAllowanceCents": 8636
+       "dailyAllowanceCents": 8750
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -75667,10 +74787,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $2,258",
-      "detail": "Spend at most $2,258 on it. That keeps your balance at or above your minimum without moving anything.",
+      "title": "Cut it to $2,158",
+      "detail": "Spend at most $2,158 on it. That keeps your balance at least $100 above your minimum without moving anything.",
       "apply": {
-       "capCents": 225800
+       "capCents": 215800
       }
      }
     ],
@@ -75777,10 +74897,10 @@
      "alternatives": [
       {
        "kind": "cheaper",
-       "title": "Cut it to $2,258",
-       "detail": "Spend at most $2,258 on it. That keeps your balance at or above your minimum without moving anything.",
+       "title": "Cut it to $2,158",
+       "detail": "Spend at most $2,158 on it. That keeps your balance at least $100 above your minimum without moving anything.",
        "apply": {
-        "capCents": 225800
+        "capCents": 215800
        }
       }
      ],
@@ -75838,7 +74958,7 @@
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 85964,
-      "cushion": 112962,
+      "cushion": 102962,
       "keep": 42982
      },
      "lowest": {
@@ -75848,7 +74968,7 @@
       },
       "after": {
        "date": "2027-01-02",
-       "cents": 249950
+       "cents": 259950
       }
      },
      "lowestUsual": {
@@ -75857,7 +74977,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 197701,
+       "cents": 207701,
        "date": "2027-01-03"
       }
      },
@@ -75872,21 +74992,21 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,130 comes from your cushion above your minimum. At your usual pace your balance stays at least $1,477 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $1,030 comes from your cushion above your minimum. At your usual pace your balance stays at least $1,577 above your minimum."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $111.43 to $86.36 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $111.43 to $87.50 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
        "dailyAllowanceCents": 11143
       },
       "withPurchase": {
-       "lowestCents": 249950,
+       "lowestCents": 259950,
        "lowestDate": "2027-01-02",
-       "dailyAllowanceCents": 8636
+       "dailyAllowanceCents": 8750
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -76146,10 +75266,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $2,258",
-      "detail": "Spend at most $2,258 on it. That keeps your balance at or above your minimum without moving anything.",
+      "title": "Cut it to $2,158",
+      "detail": "Spend at most $2,158 on it. That keeps your balance at least $100 above your minimum without moving anything.",
       "apply": {
-       "capCents": 225800
+       "capCents": 215800
       }
      }
     ],
@@ -76236,7 +75356,7 @@
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 26103,
-      "cushion": 194352,
+      "cushion": 184352,
       "keep": 13052
      },
      "lowest": {
@@ -76246,7 +75366,7 @@
       },
       "after": {
        "date": "2026-12-04",
-       "cents": 56950
+       "cents": 66950
       }
      },
      "lowestUsual": {
@@ -76255,7 +75375,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 50063,
+       "cents": 60063,
        "date": "2026-12-06"
       }
      },
@@ -76270,21 +75390,21 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,944 comes from your cushion above your minimum. At your usual pace your balance stays at least $0 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $1,844 comes from your cushion above your minimum. At your usual pace your balance stays at least $100 above your minimum."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $111.43 to $86.36 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $111.43 to $87.50 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
        "dailyAllowanceCents": 11143
       },
       "withPurchase": {
-       "lowestCents": 56950,
+       "lowestCents": 66950,
        "lowestDate": "2026-12-04",
-       "dailyAllowanceCents": 8636
+       "dailyAllowanceCents": 8750
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -76724,10 +75844,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $2,258",
-      "detail": "Spend at most $2,258 on it. That keeps your balance at or above your minimum without moving anything.",
+      "title": "Cut it to $2,158",
+      "detail": "Spend at most $2,158 on it. That keeps your balance at least $100 above your minimum without moving anything.",
       "apply": {
-       "capCents": 225800
+       "capCents": 215800
       }
      }
     ],
@@ -76814,7 +75934,7 @@
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 85964,
-      "cushion": 112962,
+      "cushion": 102962,
       "keep": 42982
      },
      "lowest": {
@@ -76824,7 +75944,7 @@
       },
       "after": {
        "date": "2026-12-18",
-       "cents": 194950
+       "cents": 204950
       }
      },
      "lowestUsual": {
@@ -76833,7 +75953,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 165382,
+       "cents": 175382,
        "date": "2026-12-20"
       }
      },
@@ -76848,21 +75968,21 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,130 comes from your cushion above your minimum. At your usual pace your balance stays at least $1,153 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $1,030 comes from your cushion above your minimum. At your usual pace your balance stays at least $1,253 above your minimum."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $111.43 to $86.36 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $111.43 to $87.50 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
        "dailyAllowanceCents": 11143
       },
       "withPurchase": {
-       "lowestCents": 194950,
+       "lowestCents": 204950,
        "lowestDate": "2026-12-18",
-       "dailyAllowanceCents": 8636
+       "dailyAllowanceCents": 8750
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -77302,10 +76422,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $2,258",
-      "detail": "Spend at most $2,258 on it. That keeps your balance at or above your minimum without moving anything.",
+      "title": "Cut it to $2,158",
+      "detail": "Spend at most $2,158 on it. That keeps your balance at least $100 above your minimum without moving anything.",
       "apply": {
-       "capCents": 225800
+       "capCents": 215800
       }
      }
     ],
@@ -77392,7 +76512,7 @@
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 85964,
-      "cushion": 112962,
+      "cushion": 102962,
       "keep": 42982
      },
      "lowest": {
@@ -77402,7 +76522,7 @@
       },
       "after": {
        "date": "2027-01-02",
-       "cents": 249950
+       "cents": 259950
       }
      },
      "lowestUsual": {
@@ -77411,7 +76531,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 197701,
+       "cents": 207701,
        "date": "2027-01-03"
       }
      },
@@ -77426,21 +76546,21 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,130 comes from your cushion above your minimum. At your usual pace your balance stays at least $1,477 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $1,030 comes from your cushion above your minimum. At your usual pace your balance stays at least $1,577 above your minimum."
      },
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $111.43 to $86.36 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $111.43 to $87.50 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
        "dailyAllowanceCents": 11143
       },
       "withPurchase": {
-       "lowestCents": 249950,
+       "lowestCents": 259950,
        "lowestDate": "2027-01-02",
-       "dailyAllowanceCents": 8636
+       "dailyAllowanceCents": 8750
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -82672,10 +81792,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $2,258",
-      "detail": "Spend at most $2,258 on it. That keeps your balance at or above your minimum without moving anything.",
+      "title": "Cut it to $2,158",
+      "detail": "Spend at most $2,158 on it. That keeps your balance at least $100 above your minimum without moving anything.",
       "apply": {
-       "capCents": 225800
+       "capCents": 215800
       }
      }
     ],
@@ -82808,10 +81928,10 @@
      "alternatives": [
       {
        "kind": "cheaper",
-       "title": "Cut it to $2,258",
-       "detail": "Spend at most $2,258 on it. That keeps your balance at or above your minimum without moving anything.",
+       "title": "Cut it to $2,158",
+       "detail": "Spend at most $2,158 on it. That keeps your balance at least $100 above your minimum without moving anything.",
        "apply": {
-        "capCents": 225800
+        "capCents": 215800
        }
       }
      ],
@@ -82893,7 +82013,7 @@
       "end": "2026-12-06",
       "before": 1900,
       "after": 0,
-      "shortfall": 223900,
+      "shortfall": 213900,
       "borrowed": 0,
       "usualAhead": 26103,
       "keep": 13100
@@ -82905,7 +82025,7 @@
       },
       "after": {
        "date": "2026-12-04",
-       "cents": 56950
+       "cents": 66950
       }
      },
      "lowestUsual": {
@@ -82914,7 +82034,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 50063,
+       "cents": 60063,
        "date": "2026-12-06"
       }
      },
@@ -82928,13 +82048,13 @@
      "card": null,
      "action": {
       "kind": "move",
-      "title": "Move $2,370 from Emergency fund by Dec 4",
-      "detail": "Move $2,370 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $395/month for 6 months to refill your savings.",
+      "title": "Move $2,270 from Emergency fund by Dec 4",
+      "detail": "Move $2,270 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $379/month for 6 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 237000
+         "cents": 227000
         }
        ],
        "date": "2026-12-04"
@@ -82943,8 +82063,8 @@
      "alternatives": [
       {
        "kind": "skip_plan",
-       "title": "Skip Concert and move $1,989",
-       "detail": "Cancel or move Concert: its $250 goes toward this. The other $1,989 comes from savings. Afterwards, rebuild it with $332/month for 6 months to refill them.",
+       "title": "Skip Concert and move $1,889",
+       "detail": "Cancel or move Concert: its $250 goes toward this. The other $1,889 comes from savings. Afterwards, rebuild it with $315/month for 6 months to refill them.",
        "apply": {
         "skipEventIds": [
          "ev-concert"
@@ -82953,7 +82073,7 @@
         "moves": [
          {
           "fromAccountId": "00000000-0000-4000-8000-000000000002",
-          "cents": 198900
+          "cents": 188900
          }
         ],
         "date": "2026-12-04"
@@ -82962,16 +82082,16 @@
      ],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $80.69 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $81.82 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
        "dailyAllowanceCents": 10575
       },
       "withPurchase": {
-       "lowestCents": 56950,
+       "lowestCents": 66950,
        "lowestDate": "2026-12-04",
-       "dailyAllowanceCents": 8069
+       "dailyAllowanceCents": 8182
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -83772,10 +82892,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $2,258",
-      "detail": "Spend at most $2,258 on it. That keeps your balance at or above your minimum without moving anything.",
+      "title": "Cut it to $2,158",
+      "detail": "Spend at most $2,158 on it. That keeps your balance at least $100 above your minimum without moving anything.",
       "apply": {
-       "capCents": 225800
+       "capCents": 215800
       }
      }
     ],
@@ -83907,10 +83027,10 @@
      "alternatives": [
       {
        "kind": "cheaper",
-       "title": "Cut it to $2,258",
-       "detail": "Spend at most $2,258 on it. That keeps your balance at or above your minimum without moving anything.",
+       "title": "Cut it to $2,158",
+       "detail": "Spend at most $2,158 on it. That keeps your balance at least $100 above your minimum without moving anything.",
        "apply": {
-        "capCents": 225800
+        "capCents": 215800
        }
       }
      ],
@@ -83992,7 +83112,7 @@
       "end": "2026-12-20",
       "before": 0,
       "after": 0,
-      "shortfall": 225800,
+      "shortfall": 215800,
       "borrowed": 0,
       "usualAhead": 85964,
       "keep": 43000
@@ -84004,7 +83124,7 @@
       },
       "after": {
        "date": "2026-12-18",
-       "cents": 144950
+       "cents": 154950
       }
      },
      "lowestUsual": {
@@ -84013,7 +83133,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 104529,
+       "cents": 114529,
        "date": "2027-01-17"
       }
      },
@@ -84039,13 +83159,13 @@
      "alternatives": [
       {
        "kind": "move",
-       "title": "Move $2,688 from Emergency fund by Dec 15",
-       "detail": "Move $2,688 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $224/month for 12 months to refill your savings.",
+       "title": "Move $2,588 from Emergency fund by Dec 15",
+       "detail": "Move $2,588 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $432/month for 6 months to refill your savings.",
        "apply": {
         "moves": [
          {
           "fromAccountId": "00000000-0000-4000-8000-000000000002",
-          "cents": 268800
+          "cents": 258800
          }
         ],
         "date": "2026-12-15"
@@ -84054,16 +83174,16 @@
      ],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $80.69 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $81.82 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
        "dailyAllowanceCents": 10575
       },
       "withPurchase": {
-       "lowestCents": 144950,
+       "lowestCents": 154950,
        "lowestDate": "2026-12-18",
-       "dailyAllowanceCents": 8069
+       "dailyAllowanceCents": 8182
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -84865,10 +83985,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $2,258",
-      "detail": "Spend at most $2,258 on it. That keeps your balance at or above your minimum without moving anything.",
+      "title": "Cut it to $2,158",
+      "detail": "Spend at most $2,158 on it. That keeps your balance at least $100 above your minimum without moving anything.",
       "apply": {
-       "capCents": 225800
+       "capCents": 215800
       }
      }
     ],
@@ -85001,10 +84121,10 @@
      "alternatives": [
       {
        "kind": "cheaper",
-       "title": "Cut it to $2,258",
-       "detail": "Spend at most $2,258 on it. That keeps your balance at or above your minimum without moving anything.",
+       "title": "Cut it to $2,158",
+       "detail": "Spend at most $2,158 on it. That keeps your balance at least $100 above your minimum without moving anything.",
        "apply": {
-        "capCents": 225800
+        "capCents": 215800
        }
       }
      ],
@@ -85086,7 +84206,7 @@
       "end": "2027-01-03",
       "before": 125842,
       "after": 0,
-      "shortfall": 99958,
+      "shortfall": 89958,
       "borrowed": 0,
       "usualAhead": 85964,
       "keep": 43000
@@ -85098,7 +84218,7 @@
       },
       "after": {
        "date": "2027-01-02",
-       "cents": 199950
+       "cents": 209950
       }
      },
      "lowestUsual": {
@@ -85107,7 +84227,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 104529,
+       "cents": 114529,
        "date": "2027-01-17"
       }
      },
@@ -85121,13 +84241,13 @@
      "card": null,
      "action": {
       "kind": "move",
-      "title": "Move $1,430 from Emergency fund by Jan 2",
-      "detail": "Move $1,430 from Emergency fund into checking by Jan 2, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $239/month for 6 months to refill your savings.",
+      "title": "Move $1,330 from Emergency fund by Jan 2",
+      "detail": "Move $1,330 from Emergency fund into checking by Jan 2, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $222/month for 6 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 143000
+         "cents": 133000
         }
        ],
        "date": "2027-01-02"
@@ -85136,16 +84256,16 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $80.69 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $81.82 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
        "dailyAllowanceCents": 10575
       },
       "withPurchase": {
-       "lowestCents": 199950,
+       "lowestCents": 209950,
        "lowestDate": "2027-01-02",
-       "dailyAllowanceCents": 8069
+       "dailyAllowanceCents": 8182
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -85722,10 +84842,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $2,258",
-      "detail": "Spend at most $2,258 on it. That keeps your balance at or above your minimum without moving anything.",
+      "title": "Cut it to $2,158",
+      "detail": "Spend at most $2,158 on it. That keeps your balance at least $100 above your minimum without moving anything.",
       "apply": {
-       "capCents": 225800
+       "capCents": 215800
       }
      }
     ],
@@ -85809,7 +84929,7 @@
       "end": "2026-12-06",
       "before": 1900,
       "after": 0,
-      "shortfall": 223900,
+      "shortfall": 213900,
       "borrowed": 0,
       "usualAhead": 26103,
       "keep": 13100
@@ -85821,7 +84941,7 @@
       },
       "after": {
        "date": "2026-12-04",
-       "cents": 56950
+       "cents": 66950
       }
      },
      "lowestUsual": {
@@ -85830,7 +84950,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 50063,
+       "cents": 60063,
        "date": "2026-12-06"
       }
      },
@@ -85844,13 +84964,13 @@
      "card": null,
      "action": {
       "kind": "move",
-      "title": "Move $2,370 from Emergency fund by Dec 4",
-      "detail": "Move $2,370 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $395/month for 6 months to refill your savings.",
+      "title": "Move $2,270 from Emergency fund by Dec 4",
+      "detail": "Move $2,270 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $379/month for 6 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 237000
+         "cents": 227000
         }
        ],
        "date": "2026-12-04"
@@ -85859,8 +84979,8 @@
      "alternatives": [
       {
        "kind": "skip_plan",
-       "title": "Skip Concert and move $1,989",
-       "detail": "Cancel or move Concert: its $250 goes toward this. The other $1,989 comes from savings. Afterwards, rebuild it with $332/month for 6 months to refill them.",
+       "title": "Skip Concert and move $1,889",
+       "detail": "Cancel or move Concert: its $250 goes toward this. The other $1,889 comes from savings. Afterwards, rebuild it with $315/month for 6 months to refill them.",
        "apply": {
         "skipEventIds": [
          "ev-concert"
@@ -85869,7 +84989,7 @@
         "moves": [
          {
           "fromAccountId": "00000000-0000-4000-8000-000000000002",
-          "cents": 198900
+          "cents": 188900
          }
         ],
         "date": "2026-12-04"
@@ -85878,16 +84998,16 @@
      ],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $80.69 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $81.82 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
        "dailyAllowanceCents": 10575
       },
       "withPurchase": {
-       "lowestCents": 56950,
+       "lowestCents": 66950,
        "lowestDate": "2026-12-04",
-       "dailyAllowanceCents": 8069
+       "dailyAllowanceCents": 8182
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -86319,10 +85439,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $2,258",
-      "detail": "Spend at most $2,258 on it. That keeps your balance at or above your minimum without moving anything.",
+      "title": "Cut it to $2,158",
+      "detail": "Spend at most $2,158 on it. That keeps your balance at least $100 above your minimum without moving anything.",
       "apply": {
-       "capCents": 225800
+       "capCents": 215800
       }
      }
     ],
@@ -86406,7 +85526,7 @@
       "end": "2026-12-20",
       "before": 0,
       "after": 0,
-      "shortfall": 225800,
+      "shortfall": 215800,
       "borrowed": 0,
       "usualAhead": 85964,
       "keep": 43000
@@ -86418,7 +85538,7 @@
       },
       "after": {
        "date": "2026-12-18",
-       "cents": 144950
+       "cents": 154950
       }
      },
      "lowestUsual": {
@@ -86427,7 +85547,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 104529,
+       "cents": 114529,
        "date": "2027-01-17"
       }
      },
@@ -86453,13 +85573,13 @@
      "alternatives": [
       {
        "kind": "move",
-       "title": "Move $2,688 from Emergency fund by Dec 15",
-       "detail": "Move $2,688 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $224/month for 12 months to refill your savings.",
+       "title": "Move $2,588 from Emergency fund by Dec 15",
+       "detail": "Move $2,588 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $432/month for 6 months to refill your savings.",
        "apply": {
         "moves": [
          {
           "fromAccountId": "00000000-0000-4000-8000-000000000002",
-          "cents": 268800
+          "cents": 258800
          }
         ],
         "date": "2026-12-15"
@@ -86468,16 +85588,16 @@
      ],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $80.69 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $81.82 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
        "dailyAllowanceCents": 10575
       },
       "withPurchase": {
-       "lowestCents": 144950,
+       "lowestCents": 154950,
        "lowestDate": "2026-12-18",
-       "dailyAllowanceCents": 8069
+       "dailyAllowanceCents": 8182
       },
       "shortfallCents": 0,
       "transferDate": null,
@@ -86909,10 +86029,10 @@
     "alternatives": [
      {
       "kind": "cheaper",
-      "title": "Cut it to $2,258",
-      "detail": "Spend at most $2,258 on it. That keeps your balance at or above your minimum without moving anything.",
+      "title": "Cut it to $2,158",
+      "detail": "Spend at most $2,158 on it. That keeps your balance at least $100 above your minimum without moving anything.",
       "apply": {
-       "capCents": 225800
+       "capCents": 215800
       }
      }
     ],
@@ -86996,7 +86116,7 @@
       "end": "2027-01-03",
       "before": 125842,
       "after": 0,
-      "shortfall": 99958,
+      "shortfall": 89958,
       "borrowed": 0,
       "usualAhead": 85964,
       "keep": 43000
@@ -87008,7 +86128,7 @@
       },
       "after": {
        "date": "2027-01-02",
-       "cents": 199950
+       "cents": 209950
       }
      },
      "lowestUsual": {
@@ -87017,7 +86137,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 104529,
+       "cents": 114529,
        "date": "2027-01-17"
       }
      },
@@ -87031,13 +86151,13 @@
      "card": null,
      "action": {
       "kind": "move",
-      "title": "Move $1,430 from Emergency fund by Jan 2",
-      "detail": "Move $1,430 from Emergency fund into checking by Jan 2, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $239/month for 6 months to refill your savings.",
+      "title": "Move $1,330 from Emergency fund by Jan 2",
+      "detail": "Move $1,330 from Emergency fund into checking by Jan 2, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $222/month for 6 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 143000
+         "cents": 133000
         }
        ],
        "date": "2027-01-02"
@@ -87046,16 +86166,16 @@
      "alternatives": [],
      "plan": {
       "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $80.69 this pay period.",
+      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $81.82 this pay period.",
       "baseline": {
        "lowestCents": 282750,
        "lowestDate": "2026-12-03",
        "dailyAllowanceCents": 10575
       },
       "withPurchase": {
-       "lowestCents": 199950,
+       "lowestCents": 209950,
        "lowestDate": "2027-01-02",
-       "dailyAllowanceCents": 8069
+       "dailyAllowanceCents": 8182
       },
       "shortfallCents": 0,
       "transferDate": null,
