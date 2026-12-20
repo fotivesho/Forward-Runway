@@ -265,7 +265,7 @@ public enum AffordText {
             let extraUp = dollars(Cents((Double(r.shortfall) / 100).rounded(.up)) * 100)
             // Half your usual everyday spending until payday is kept too: say how much of the move that is.
             let usual = r.usualAhead.map { " (you usually spend about \(dollars($0)) until \(r.end.short))" } ?? ""
-            if check.action.kind == .move, r.cushion != nil {
+            if check.action.kind == .move, r.cushion != nil, below || zero != nil {
                 // Savings tops up the extra money already in checking, just enough to keep your minimum.
                 // An overdraft leads with its date; the move is just what keeps your minimum.
                 why = zero != nil ? "Move it first: without it, \(dip)" : "\(without) \(dip)"
