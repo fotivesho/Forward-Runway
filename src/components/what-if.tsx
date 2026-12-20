@@ -57,6 +57,8 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
   const [date, setDate] = useState(today);
   const [payWith, setPayWith] = useState<string | null>(null);
   const [reserved, setReserved] = useState(0);
+  // A plan you already have, picked from its chip: its card charge is already on the bill, so it's counted once.
+  const [planId, setPlanId] = useState<string | undefined>(undefined);
   const [added, setAdded] = useState<string | null>(null);
   const [addedId, setAddedId] = useState<string | null>(null);
   // Came from "Can I afford it?": start from the amount and day typed there.
@@ -98,8 +100,8 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
   const valid = !!cents && cents > 0 && cents <= 5_000_000 && isISODate(date) && date >= today;
 
   const check = useMemo(
-    () => (valid && hasAccounts ? checkAffordability(ctx, { amountCents: cents!, date, paymentAccountId: payWith, reservedCents: reserved }) : null),
-    [ctx, valid, cents, date, payWith, reserved, hasAccounts],
+    () => (valid && hasAccounts ? checkAffordability(ctx, { amountCents: cents!, date, paymentAccountId: payWith, reservedCents: reserved, planId }) : null),
+    [ctx, valid, cents, date, payWith, reserved, planId, hasAccounts],
   );
 
   // Best time to buy: the same amount on a few dates that matter.
@@ -127,10 +129,10 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
       valid && cards.length
         ? [{ id: null as string | null, name: "Debit" }, ...cards.map((c) => ({ id: c.id as string | null, name: cardName(c.name) }))].map((o) => ({
             ...o,
-            c: checkAffordability(ctx, { amountCents: cents!, date, paymentAccountId: o.id, reservedCents: reserved }),
+            c: checkAffordability(ctx, { amountCents: cents!, date, paymentAccountId: o.id, reservedCents: reserved, planId }),
           }))
         : [],
-    [ctx, valid, cents, date, cards, reserved],
+    [ctx, valid, cents, date, cards, reserved, planId],
   );
   // The earliest day it fits within spare cash; only if none does, the earliest it fits from the extra money in checking.
   const firstGood = timeChecks.find((t) => fitsOutright(t.c) && t.c.room.cushion == null) ?? timeChecks.find((t) => fitsOutright(t.c));
@@ -148,14 +150,14 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
   const afterClose = useMemo(() => {
     if (!valid || !hasAccounts) return [];
     return cards.flatMap((c) => {
-      const now = c.id === payWith && check ? check : checkAffordability(ctx, { amountCents: cents!, date, paymentAccountId: c.id, reservedCents: reserved });
+      const now = c.id === payWith && check ? check : checkAffordability(ctx, { amountCents: cents!, date, paymentAccountId: c.id, reservedCents: reserved, planId });
       const closes = now.card?.closes;
       if (now.verdict === "yes" || !closes || closes < date || diffDays(date, closes) > 7) return [];
       const d2 = addDays(closes, 1);
-      const later = checkAffordability(ctx, { amountCents: cents!, date: d2, paymentAccountId: c.id, reservedCents: reserved });
+      const later = checkAffordability(ctx, { amountCents: cents!, date: d2, paymentAccountId: c.id, reservedCents: reserved, planId });
       return later.verdict === "yes" ? [{ id: c.id, name: cardName(c.name), date: d2, due: later.card?.due ?? null }] : [];
     });
-  }, [valid, hasAccounts, cards, payWith, check, ctx, cents, date, reserved]);
+  }, [valid, hasAccounts, cards, payWith, check, ctx, cents, date, reserved, planId]);
   // Already under your minimum (or the card bill already over what cash covers): the fix is one move
   // from savings that covers the whole gap, by two days before the low point. Never a protected fund.
   const low = check ? (check.lowestUsual ?? check.lowest) : null;
@@ -225,8 +227,9 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
   }, [check, valid, m, model, today, cents, reserved]);
 
   const plans = m.allEvents.filter((v) => v.plannedCents > 0 && v.event.decision !== "skip").slice(0, 4);
-  const pick = (label: string, c: number, d?: ISODate, r = 0) => {
+  const pick = (label: string, c: number, d?: ISODate, r = 0, id?: string) => {
     setOwnCat(null);
+    setPlanId(id);
     setWhat(label);
     setAmount(String(c / 100));
     if (d) setDate(d);
@@ -263,7 +266,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
             aria-label="On what"
             className="mt-1 w-full border-b border-line bg-transparent pb-1 text-base text-ink outline-none placeholder:text-faint focus:border-brand"
             value={what}
-            onChange={(e) => { setWhat(e.target.value); setReserved(0); }}
+            onChange={(e) => { setWhat(e.target.value); setReserved(0); setPlanId(undefined); }}
             placeholder="on what?"
             maxLength={80}
           />
@@ -280,7 +283,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
           )}
           <div className="mt-3 flex gap-1.5 overflow-x-auto pb-1">
             {plans.map((v) => (
-              <button key={v.event.id} type="button" className={chip(what === v.event.title)} onClick={() => pick(v.event.title, v.plannedCents, v.event.date, v.advice?.capCents ?? 0)}>
+              <button key={v.event.id} type="button" className={chip(what === v.event.title)} onClick={() => pick(v.event.title, v.plannedCents, v.event.date, v.advice?.capCents ?? 0, v.event.id)}>
                 <Glyph name="📅" size="xs" /> {v.event.title} · <Money cents={v.plannedCents} whole />
               </button>
             ))}
@@ -412,7 +415,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
             )}
             <Line id="full" open={open} setOpen={setOpen} label="See the full picture" value={<span className="text-faint">options and chart</span>}>
               <div className="mt-1 grid gap-3">
-                        <PlanImpact hideNote check={check} reservedCents={reserved} preview={(o) => previewOption(ctx, { amountCents: cents!, date, paymentAccountId: payWith, reservedCents: reserved }, o)} />
+                        <PlanImpact hideNote check={check} reservedCents={reserved} preview={(o) => previewOption(ctx, { amountCents: cents!, date, paymentAccountId: payWith, reservedCents: reserved, planId }, o)} />
               {/* Savings you could draw on (the spending money and lowest balance are in the tiles above) */}
               <p className="flex items-center justify-between rounded-xl bg-surface-2/60 px-3.5 py-2.5 text-sm">
                 <span className="text-muted">Savings you could use</span>

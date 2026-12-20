@@ -4,10 +4,12 @@ import Link from "next/link";
 import { useContext, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { addManualEvent } from "@/app/app/actions";
 import { dayOfWeek, eachDay, formatShort, isISODate, type ISODate } from "@/lib/dates";
+import { dollars } from "@/lib/view/afford-text";
 import { parseDollars } from "@/lib/money";
 import { checkAffordability, previewOption, type PlannedEvent } from "@/lib/engine";
 import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
-import { buildDashboard } from "@/lib/view/dashboard";
+import { buildDashboard, capDays } from "@/lib/view/dashboard";
+import { paceLimit } from "@/lib/view/spend-today";
 import { DOW_SHORT, exploreData, profileCategory } from "@/lib/view/explore";
 import { estimatePlan, planCategory, readTitle } from "@/lib/view/estimate";
 import { biasByCategory } from "@/lib/view/actuals";
@@ -43,6 +45,7 @@ export function PlanBuilder({ snapshot, today, nextPayday, events, calendarIncom
   onDone?: () => void;
 }) {
   const demo = useContext(DemoCtx);
+  const [demoAdded, setDemoAdded] = useState<string | null>(null);
   const m = useMemo(() => buildDashboard(snapshot, today, 30, new Date(`${today}T12:00:00Z`)), [snapshot, today]);
   const x = useMemo(() => exploreData(snapshot, today), [snapshot, today]);
   const periods = m.payPeriods.slice(0, 4);
@@ -117,7 +120,10 @@ export function PlanBuilder({ snapshot, today, nextPayday, events, calendarIncom
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [days, readDate]);
 
-  const ctx = useMemo(() => ({ input: toEngineInput(snapshot, today), events, calendarIncomplete, nextPayday }), [snapshot, today, events, calendarIncomplete, nextPayday]);
+  // The same context as What if and Plan (usual everyday spending included), so the lowest point and the answer match.
+  const ctx = useMemo(() => ({ input: toEngineInput(snapshot, today), events, calendarIncomplete, nextPayday, usualByDay: m.usualByDay }), [snapshot, today, events, calendarIncomplete, nextPayday, m.usualByDay]);
+  // Each day's limit as Today and Plan's days show it (budgets' pace and plans that day included).
+  const limitOf = useMemo(() => new Map(capDays(m, today).map((d) => [d.date, paceLimit(m.spendToday, today, d.date, d.baseCents, d.eventCents)])), [m, today]);
   const cents = parseDollars(useDeferredValue(amount));
   const req = cents && cents > 0 && date && isISODate(date) ? { amountCents: cents, date, paymentAccountId: payWith || null } : null;
   const check = useMemo(() => (req && req.amountCents <= 5_000_000 ? checkAffordability(ctx, req) : null), [ctx, req?.amountCents, req?.date, req?.paymentAccountId]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -234,7 +240,7 @@ export function PlanBuilder({ snapshot, today, nextPayday, events, calendarIncom
           <div className="-mx-1 mt-2 flex gap-1.5 overflow-x-auto px-1 pb-1">
             {days.map((d) => {
               const on = date === d;
-              const safe = m.baselineByDay[d];
+              const safe = limitOf.get(d);
               return (
                 <button key={d} type="button" onClick={() => setDate(d)} aria-pressed={on}
                   className={`flex w-14 shrink-0 flex-col items-center rounded-2xl py-1.5 transition ${on ? "bg-brand text-brand-ink shadow" : "bg-surface-2/70 text-ink"}`}>
@@ -281,8 +287,14 @@ export function PlanBuilder({ snapshot, today, nextPayday, events, calendarIncom
 
       {cat && (
         <div className="flex flex-wrap items-center gap-3">
-          <Submit>{`Add${name ? ` “${name.length > 24 ? name.slice(0, 24) + "…" : name}”` : " plan"}`}</Submit>
-          {demo && <span className="text-xs text-muted">Demo: try it freely. <Link href="/login?mode=signup" className="font-semibold text-brand underline">Create your own</Link> to save plans.</span>}
+          {demo ? (
+            <button type="button" className="btn btn-primary" disabled={!req} onClick={() => req && setDemoAdded(`Demo: “${name}” would be added on ${formatShort(req.date)} for ${dollars(req.amountCents)}, and every screen would count it.`)}>
+              {demoAdded ? "✓ Added" : `Add${name ? ` “${name.length > 24 ? name.slice(0, 24) + "…" : name}”` : " plan"}`}
+            </button>
+          ) : (
+            <Submit>{`Add${name ? ` “${name.length > 24 ? name.slice(0, 24) + "…" : name}”` : " plan"}`}</Submit>
+          )}
+          {demo && <span className="text-xs text-muted">{demoAdded ?? "Demo: try it freely."} <Link href="/login?mode=signup" className="font-semibold text-brand underline">Create your own</Link> to save plans.</span>}
         </div>
       )}
     </ActionForm>

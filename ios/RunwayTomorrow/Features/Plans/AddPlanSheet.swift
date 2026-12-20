@@ -342,6 +342,8 @@ struct PlanBuilder: View {
         .transition(.opacity.combined(with: .move(edge: .bottom)))
     }
 
+    private var dayCaps: [Day: DayCap] { Dictionary(state.limits.capDays().map { ($0.cap.date, $0.cap) }, uniquingKeysWith: { a, _ in a }) }
+
     private func dayTile(_ d: Day) -> some View {
         let on = date == d
         return Button { withAnimation(.snappy) { date = d } } label: {
@@ -352,8 +354,9 @@ struct PlanBuilder: View {
                 Text("\(d.dayOfMonth)")
                     .font(.headline)
                     .foregroundStyle(on ? Theme.onBrand : Theme.display)
-                if let base = state.limits.baselineByDay[d.iso] {
-                    Text(Format.dollars(SpendToday.paceLimit(state.spend, today: state.today, date: d, base: base, event: 0)))
+                // Each day's limit as Today and Plan's days show it (budgets' pace and that day's plans included).
+                if let c = dayCaps[d] {
+                    Text(Format.dollars(SpendToday.paceLimit(state.spend, today: state.today, date: d, base: c.baseCents, event: c.eventCents)))
                         .scaledFont(10, weight: .semibold)
                         .monospacedDigit()
                         .foregroundStyle(on ? Theme.onBrand.opacity(0.85) : .secondary)

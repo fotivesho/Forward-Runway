@@ -64,14 +64,14 @@ export function builtinAnswer(m: DashboardModel, today: ISODate, question: strin
     return `${$(total)} across ${ahead.length} plan${ahead.length === 1 ? "" : "s"} in the next 90 days. The biggest: ${top.join(", ")}. It's already taken out of your spare cash on each plan's day.`;
   }
   if (question === "Which budget am I furthest over?") {
-    const rows = m.budgetMonth.everyday.categories.filter((c) => c.budgetCents > 0).map((c) => ({ c: c.category, over: c.spentCents - c.budgetCents }));
+    const rows = m.budgetMonth.everyday.categories.filter((c) => c.budgetCents > 0).map((c) => ({ c: c.category, over: c.spentCents + c.planned.reduce((t, p) => t + p.cents, 0) - c.budgetCents }));
     if (!rows.length) return "You haven't set budgets yet. Set them in Money to see this.";
     const worst = rows.filter((x) => x.over > 50).sort((a, b) => b.over - a.over)[0];
     if (!worst) {
       const close = [...rows].sort((a, b) => b.over - a.over)[0]!;
-      return `None so far this month. The closest is ${close.c}, with ${$(-close.over)} left.`;
+      return `None this month, counting what's planned. The closest is ${close.c}, with ${$(-close.over)} left.`;
     }
-    return `${worst.c}: ${$(worst.over)} over its budget this month, not counting plans still to come.`;
+    return `${worst.c}: ${$(worst.over)} over its budget this month, counting what's planned, as the Budget bars show it.`;
   }
   if (question === "How long would my savings last?") {
     if (!s) return null;

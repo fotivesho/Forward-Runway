@@ -161,6 +161,15 @@ struct AskSheet: View {
     @State private var text = ""
     @State private var busy = false
     @FocusState private var typing: Bool
+    /// Smart help is off (the website said so): offer only the questions answered from the app's own numbers.
+    @AppStorage("askBuiltinOnly") private var builtinOnly = false
+
+    /// The questions the website answers without smart help (ask-chips.ts BUILTIN_QUESTIONS).
+    static let builtin: Set<String> = [
+        "Why is today's limit this number?", "What's coming up this week?", "Am I on track this month?",
+        "What's my biggest cost coming up?", "How much have I set aside for plans?", "Which budget am I furthest over?",
+        "How long would my savings last?", "When is my lowest balance?", "What's coming out before payday?",
+    ]
 
     struct Turn: Identifiable {
         let id = UUID()
@@ -188,6 +197,14 @@ struct AskSheet: View {
 
     private var chips: [String] {
         if let last = turns.last { return last.followUps }
+        let all = Self.chips(screen)
+        guard builtinOnly else { return all }
+        // As the website's builtinChips: the screen's answerable ones, or Today's when it has none.
+        let own = all.filter { Self.builtin.contains($0) }
+        return own.isEmpty ? Self.chips("Today") : own
+    }
+
+    static func chips(_ screen: String) -> [String] {
         switch screen {
         case "Bills": return ["What are all my subscriptions?", "Which bills went up lately?", "How much goes out on autopilot each month?"]
         case "Activity": return ["What did I spend most on this week?", "Any charges that look unusual?", "How much do I spend on coffee?"]
@@ -291,8 +308,11 @@ struct AskSheet: View {
                 if r.ok, let a = r.answer {
                     turns[i].a = a
                     turns[i].followUps = r.followUps ?? []
+                    // A smart answer comes with follow-ups; a built-in one doesn't.
+                    if !(r.followUps ?? []).isEmpty { builtinOnly = false }
                 } else {
                     turns[i].error = r.message ?? "Smart help couldn't answer just now."
+                    if r.message?.contains("smart help on the website") == true || r.message?.contains("used this month's smart help") == true { builtinOnly = true }
                 }
             }
             busy = false
