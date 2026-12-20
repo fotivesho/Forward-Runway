@@ -72,7 +72,7 @@ export function NoticedView({ items, base, smart = false }: { items: Noticed[]; 
         </button>
         {lead!.bars && lead!.bars.length > 1 && (
           <div className="px-5 pb-1">
-            <HistoryChart bars={lead!.bars} usual={leadUsual} tone={lead!.tone === "good" ? "in" : "out"} selected={null} onSelect={() => setOpen(lead!)} />
+            <HistoryChart bars={lead!.bars} usual={lead!.kind === "hot" && lead!.avgCents ? lead!.avgCents : leadUsual} usualLabel={lead!.kind === "hot" && lead!.avgCents ? "before" : undefined} tone={lead!.tone === "good" ? "in" : "out"} selected={null} onSelect={() => setOpen(lead!)} />
           </div>
         )}
         <div className="flex flex-wrap items-center gap-2 px-5 pb-4 pt-2">
@@ -145,7 +145,7 @@ function NoticedModal({ n, base, onClose }: { n: Noticed; base: string; onClose:
       ) : (
         <div className="space-y-4">
           <p className="text-sm leading-relaxed text-ink">{n.detail}</p>
-          {n.bars && n.bars.length > 1 && <HistoryChart bars={n.bars} usual={usualMonth} tone={n.tone === "good" ? "in" : "out"} selected={sel} onSelect={(k) => setSel(sel === k ? null : k)} />}
+          {n.bars && n.bars.length > 1 && <HistoryChart bars={n.bars} usual={n.kind === "hot" && n.avgCents ? n.avgCents : usualMonth} usualLabel={n.kind === "hot" && n.avgCents ? "before" : undefined} tone={n.tone === "good" ? "in" : "out"} selected={sel} onSelect={(k) => setSel(sel === k ? null : k)} />}
           {evidence.length > 0 && (
             <div>
               <p className="mb-1 text-xs font-bold text-ink">{n.txnIds?.length ? "The charges" : sel ? "That month" : "This month"}</p>

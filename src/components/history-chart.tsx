@@ -14,7 +14,10 @@ export function HistoryChart({
   selected,
   onSelect,
   usual,
+  usualLabel,
 }: {
+  /** The line's word when it isn't the usual month ("before" on a Noticed card comparing with earlier months). */
+  usualLabel?: string;
   /** "Usually" shown elsewhere on the same sheet: the line marks that instead of a plain average, so the two agree. */
   usual?: number;
   bars: HistBar[];
@@ -51,7 +54,7 @@ export function HistoryChart({
         )}
       </p>
       <div className="relative mt-5 flex h-28 items-end gap-1.5" role="group" aria-label="Past and expected amounts">
-        {avg > 0 && <AvgLine bottom={`${(avg / max) * 100}%`} label={`${usual ? "usually" : "avg"} ${hide ? "" : shortMoney(avg)}`} />}
+        {avg > 0 && <AvgLine bottom={`${(avg / max) * 100}%`} label={`${usualLabel ?? (usual ? "usually" : "avg")} ${hide ? "" : shortMoney(avg)}`} />}
         {bars.map((b, i) => {
           const h = Math.max(4, (b.cents / max) * 100);
           const on = b.key === selected;
