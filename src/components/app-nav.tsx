@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarDays, Landmark, Settings, Sunrise, Wallet, type LucideIcon } from "lucide-react";
+import { CalendarDays, Landmark, Settings, Sparkles, Sunrise, Wallet, type LucideIcon } from "lucide-react";
+import { useSmart } from "./smart-ctx";
 
 const LINKS: Array<{ href: string; label: string; Icon: LucideIcon }> = [
   { href: "/app", label: "Today", Icon: Sunrise },
@@ -18,6 +19,8 @@ export function AppNav({ base = "/app" }: { base?: "/app" | "/demo" }) {
   const path = usePathname();
   const to = (href: string) => base + href.slice(4);
   const active = (href: string) => (href === "/app" ? path === base : path.startsWith(to(href)));
+  // Ask sits in the tab bar on phones (it never floats over a number); the floating button is for wide screens.
+  const ask = useSmart() || base === "/demo";
   return (
     <>
       <nav aria-label="Main" className="hidden lg:block">
@@ -39,7 +42,7 @@ export function AppNav({ base = "/app" }: { base?: "/app" | "/demo" }) {
 
       {/* Phones: the four tabs, docked to the bottom edge. A tab's views sit under its page title. */}
       <nav aria-label="Main" className="dock fixed inset-x-0 bottom-0 z-40 border-t border-line pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_-12px_rgba(0,0,0,0.35)] lg:hidden">
-        <ul className="mx-auto grid max-w-md grid-cols-4 px-1 pb-1.5 pt-1.5">
+        <ul className={`mx-auto grid max-w-md ${ask ? "grid-cols-5" : "grid-cols-4"} px-1 pb-1.5 pt-1.5`}>
           {LINKS.filter((l) => MOBILE.includes(l.href)).map(({ href, label, Icon }) => {
             const on = active(href);
             return (
@@ -53,6 +56,16 @@ export function AppNav({ base = "/app" }: { base?: "/app" | "/demo" }) {
               </li>
             );
           })}
+          {ask && (
+            <li>
+              <button type="button" onClick={() => window.dispatchEvent(new CustomEvent("runway:ask-open"))} className="group flex w-full flex-col items-center gap-0.5 py-0.5" aria-label="Ask about your money">
+                <span className="flex h-8 w-12 items-center justify-center rounded-full bg-brand text-brand-ink shadow-sm">
+                  <Sparkles aria-hidden size={18} strokeWidth={2.1} />
+                </span>
+                <span className="text-[10.5px] leading-tight text-faint">Ask</span>
+              </button>
+            </li>
+          )}
         </ul>
       </nav>
     </>
