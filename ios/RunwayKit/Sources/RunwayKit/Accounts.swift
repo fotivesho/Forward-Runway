@@ -199,7 +199,8 @@ public struct CardBill: Codable, Sendable, Hashable, Identifiable {
         let c = Afford.check(ctx, AffordRequest(amountCents: 100, date: date, paymentAccountId: accountId))
         let usual = (c.lowestUsual ?? c.lowest).before.cents
         let cushion = min(usual - c.floorCents, max(0, c.lowest.before.cents - c.floorCents))
-        return max(room, cushion) / 100 * 100
+        // Rounded like the "extra already in checking" everywhere else (card-room.ts).
+        return (max(room, cushion) + 50) / 100 * 100
     }
 }
 

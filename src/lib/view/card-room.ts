@@ -129,5 +129,6 @@ export function roomWithCushion(ctx: AffordContext, accountId: string, b: { from
   const c = checkAffordability(ctx, { amountCents: 100, date, paymentAccountId: accountId });
   const usual = (c.lowestUsual ?? c.lowest).before.cents;
   const cushion = Math.min(usual - c.floorCents, Math.max(0, c.lowest.before.cents - c.floorCents));
-  return Math.floor(Math.max(room, cushion) / 100) * 100;
+  // Rounded like the "extra already in checking" everywhere else, so the two agree to the dollar.
+  return Math.round(Math.max(room, cushion) / 100) * 100;
 }
