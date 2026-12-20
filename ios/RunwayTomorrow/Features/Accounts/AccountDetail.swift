@@ -23,6 +23,7 @@ struct AccountDetail: View {
     @State private var bills: [CardBill] = []
     /// A bill that fits: its room with the extra money already in checking counted (card-room.ts roomWithCushion).
     @State private var withCushion: [Day: Cents] = [:]
+    @State private var planNames: [Day: [String]] = [:]
     /// Each bill that hasn't closed, at your limits (due date → bill): what Day by day takes from cash then.
     @State private var atLimits: [Day: Cents] = [:]
     @State private var openBill: Day?
@@ -101,7 +102,11 @@ struct AccountDetail: View {
                         if more > 0 { limits[b.room.due] = st.balanceCents + more }
                     }
                 }
+                let events = PlanStore.decode(plansData).events
+                var names: [Day: [String]] = [:]
+                for b in all where b.room.projected { names[b.room.due] = b.plansOnBill(events, today: input.today, accountId: account.id) }
                 withAnimation(.snappy) {
+                    planNames = names
                     bills = all
                     atLimits = limits
                     withCushion = cushion
@@ -218,7 +223,7 @@ struct AccountDetail: View {
                     .padding(.top, 14)
                 ForEach(bills) { bill in
                     Divider().overlay(Theme.hairline).padding(.top, 14)
-                    CardBillRow(bill: bill, open: openBill == bill.id, atLimits: atLimits[bill.id], withCushion: withCushion[bill.id]) {
+                    CardBillRow(bill: bill, open: openBill == bill.id, atLimits: atLimits[bill.id], withCushion: withCushion[bill.id], planNames: planNames[bill.id] ?? []) {
                         withAnimation(.snappy) { openBill = openBill == bill.id ? nil : bill.id }
                     }
                     .padding(.horizontal, 16)
@@ -375,6 +380,8 @@ private struct CardBillRow: View {
     var atLimits: Cents?
     /// A bill that fits: the most a purchase on this card can be with the extra money already in checking counted.
     var withCushion: Cents?
+    /// The plans on this bill, biggest first (the website's plansOnBill).
+    var planNames: [String] = []
     let toggle: () -> Void
     /// How much cash covers it: folded away, for whoever wants the sums.
     @State private var showMath = false
@@ -435,7 +442,10 @@ private struct CardBillRow: View {
             let toCome = r.billCents - bill.onCard
             return "\(Format.dollars(bill.onCard)) on it so far" + (toCome > 0 ? " + ~\(Format.dollars(toCome)) still to come" : "")
         }
-        if r.projected && r.parts.plansCents >= 10_000 { return "nothing on it yet: ~\(Format.dollars(r.parts.plansCents)) of your plans and your usual card spending" }
+        if r.projected && r.parts.plansCents >= 10_000 {
+            let named = planNames.first.map { " (\($0)\(planNames.count > 1 ? " and more" : ""))" } ?? ""
+            return "nothing on it yet: ~\(Format.dollars(r.parts.plansCents)) of your plans\(named) and your usual card spending"
+        }
         if r.projected { return "nothing on it yet: your usual card spending and plans" }
         return "you could pay up to \(Format.dollars(max(0, r.maxCents)))"
     }
