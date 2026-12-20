@@ -127,7 +127,7 @@ public enum SampleHousehold {
         // The last few days always have a little everyday spending, so recent days never look empty.
         let lastDays: [(Int, Int, Int, String, String, String)] = [
             (1, 3, 2_340, "Corner Market", "Groceries", ID.checking),
-            (2, 2, 575, "Bean There", "Dining", ID.visa),
+            (2, 2, 575, "Bean There", "Coffee", ID.visa),
             (3, 1, 1_860, "Corner Market", "Groceries", ID.visa),
         ]
         for (n, ago, cents, description, category, account) in lastDays {
