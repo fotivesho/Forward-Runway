@@ -533,6 +533,7 @@ function NeedCost({ view, likely }: { view: EventView; likely: number | null }) 
         </label>
         <Submit className="!h-14 !w-14 shrink-0 !rounded-full !p-0" aria-label="Save cost"><Check size={22} strokeWidth={2.6} aria-hidden /></Submit>
       </ActionForm>
+      {likely == null && <p className="mt-2 text-center text-[13px] text-muted">What you expect to spend, all in. Until it has a price, this plan isn&apos;t in your limits or forecast.</p>}
       {likely != null && (
         <ActionForm action={correctEvent} demoPreview demoNote={false} className="mt-3 flex justify-center" aria-label="Use the likely cost">
           <input type="hidden" name="eventId" value={id} />

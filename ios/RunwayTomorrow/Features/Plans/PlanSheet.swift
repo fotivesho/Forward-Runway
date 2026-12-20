@@ -249,6 +249,12 @@ private struct PlanDetail: View {
     private var needCost: some View {
         VStack(spacing: 14) {
             AmountField(caption: "What will it cost?", amount: $amount, autofocus: true)
+            if smart == nil {
+                Text("What you expect to spend, all in. Until it has a price, this plan isn't in your limits or forecast.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+            }
             HStack(spacing: 10) {
                 if let smart {
                     Button { PlanStore.setCost(event, cents: smart.cents) } label: {
