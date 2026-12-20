@@ -171,6 +171,9 @@ private struct PlanDetail: View {
                             }
                         }
                         if check.verdict == .yes && view.checkCredit != nil && credit != savedCredit {
+                            Text(credit ? "On the card, it's paid with that card's bill, not from checking on the day." : "On debit, it leaves checking on the day.")
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
                             Button { PlanStore.go(event.id, paymentAccountId: credit ? view.creditCardId : nil) } label: {
                                 Label("Save: pay with \(credit ? "credit" : "debit")", systemImage: credit ? "creditcard.fill" : "banknote.fill")
                                     .font(.headline)

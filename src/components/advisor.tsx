@@ -333,18 +333,24 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
               ) : (
                 !advice?.userDecided && advice && !needs && <p className="mt-2 text-sm text-muted">{advice.reason}</p>
               )}
-              {check && check.verdict === "yes" && view.checkCredit && (credit !== savedCredit || (picked && !event.paymentAccountId)) && (
-                <div className="mt-2 flex justify-end">
-                  <QuickAction action={applyPlanOption} fields={{ eventId: event.id, kind: "go", apply: JSON.stringify({ paymentAccountId: credit ? view.creditCardId : (planCtx?.snapshot.accounts.find((x) => x.kind === "checking" && !x.archived)?.id ?? null) }) }} variant="primary">
-                    Save: pay with {credit ? "credit" : "debit"}
-                  </QuickAction>
-                </div>
-              )}
-              {!needs && (
-                <div className="mt-2 flex justify-end">
-                  <EditPlanButton view={view} />
-                </div>
-              )}
+              {(() => {
+                // One row of actions: saving the way you'll pay leads (with what it means); editing sits beside it.
+                const showSave = !!check && check.verdict === "yes" && !!view.checkCredit && (credit !== savedCredit || (picked && !event.paymentAccountId));
+                if (!showSave && needs) return null;
+                return (
+                  <>
+                    {showSave && <p className="mt-3 text-[12.5px] text-muted">{credit ? "On the card, it's paid with that card's bill, not from checking on the day." : "On debit, it leaves checking on the day."}</p>}
+                    <div className="mt-2 flex flex-wrap items-center justify-end gap-2">
+                      {!needs && <EditPlanButton view={view} />}
+                      {showSave && (
+                        <QuickAction action={applyPlanOption} fields={{ eventId: event.id, kind: "go", apply: JSON.stringify({ paymentAccountId: credit ? view.creditCardId : (planCtx?.snapshot.accounts.find((x) => x.kind === "checking" && !x.archived)?.id ?? null) }) }} variant="primary">
+                          Save: pay with {credit ? "credit" : "debit"}
+                        </QuickAction>
+                      )}
+                    </div>
+                  </>
+                );
+              })()}
             </>
           )}
         </div>
