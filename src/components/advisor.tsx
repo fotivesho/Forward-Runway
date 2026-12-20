@@ -386,7 +386,7 @@ function PlanAmount({ view, needs = false, usual = null }: { view: EventView; /*
   if (!edit)
     return (
       <button type="button" onClick={() => setEdit(true)} className="mb-3 flex w-full items-center justify-between gap-2 rounded-xl border border-line px-3 py-2 text-left transition hover:bg-surface-2" aria-label="Change the planned amount">
-        <span className="text-xs text-muted">Amount{e.estimateConfirmed ? " · set by you" : ""}{usual && <> · usually <Money cents={usual.low} whole />–<Money cents={usual.high} whole /></>}</span>
+        <span className="text-xs text-muted">Amount{e.estimateConfirmed ? " · set by you" : ""}{usual && <> · likely <Money cents={usual.low} whole />–<Money cents={usual.high} whole /></>}</span>
         <span className="flex items-center gap-1.5 font-num text-xl text-ink"><Money cents={view.plannedCents} whole /><Pencil size={13} strokeWidth={2.4} className="text-faint" aria-hidden /></span>
       </button>
     );
