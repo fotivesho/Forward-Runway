@@ -632,7 +632,7 @@ private struct DayCapsStrip: View {
         let isToday = d.date == today
         let isSelected = d.date == selected
         return VStack(spacing: 6) {
-            Text(isToday ? "Today" : d.date.date().formatted(.dateTime.weekday(.abbreviated)))
+            Text(isToday ? (plan.todayCap.spentCents > 0 ? "Left" : "Today") : d.date.date().formatted(.dateTime.weekday(.abbreviated)))
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(isToday ? Theme.onBrand.opacity(0.85) : .secondary)
             Text((day.estimate ? "~" : "") + Format.dollars(max(0, d.capCents - d.eventCents)))

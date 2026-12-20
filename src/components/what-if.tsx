@@ -173,7 +173,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
   const moveNeed = check && low ? Math.ceil(Math.max(check.floorCents - low.after.cents, check.card && !check.cash.beyondHorizon ? check.card.withCents - check.card.capCents : 0) / 1_000) * 1_000 : 0;
   const moveBy = low ? (addDays(low.after.date, -2) > today ? addDays(low.after.date, -2) : today) : today;
   const [moved, setMoved] = useState<string | null>(null);
-  const move =
+  const moveShort =
     check && alreadyShort && moveNeed > 0 && moveFrom && (moveFrom.balanceCents ?? 0) >= moveNeed
       ? {
           label: `Plan a ${formatCentsWhole(moveNeed)} move from savings ${moveBy <= today ? "today" : `by ${formatShort(moveBy)}`}`,
@@ -206,6 +206,27 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
   const note = check ? impactNote(check, today) : null;
   // A dip within a month: the move covers both, so it leads. Further out: the cheaper fix leads, and the
   // move only shows when nothing cheaper works and this purchase needs one.
+  // The starred answer is a move from savings (this purchase causes the dip): that move is the one tap, so
+  // "Add to my plans" never outranks the change it needs.
+  const starMoves = check && check.verdict !== "yes" && check.action.kind === "move" ? check.action.apply?.moves ?? [] : [];
+  const starBy = check?.action.apply?.date ?? today;
+  const starTotal = starMoves.reduce((t, x) => t + x.cents, 0);
+  const starFrom = starMoves.map((x) => snapshot.accounts.find((a) => a.id === x.fromAccountId)?.name ?? "savings").join(" and ");
+  const starMove = starMoves.length && starTotal > 0
+    ? {
+        label: `Plan a ${formatCentsWhole(starTotal)} move from ${starFrom} ${starBy <= today ? "today" : `by ${formatShort(starBy)}`}`,
+        sub: check!.action.detail.includes("includes $100") ? "That includes $100 so you don't land right on your minimum." : undefined,
+        go: async () => {
+          if (demo) return setMoved(`Demo: a ${formatCentsWhole(starTotal)} move from ${starFrom} would be planned for ${formatShort(starBy)}.`);
+          for (const x of starMoves) {
+            const r = await coverShortfall(x.fromAccountId, x.cents, starBy);
+            if (!r.ok) return setMoved(r.error ?? "Couldn't plan it.");
+          }
+          setMoved(`✓ Planned: ${formatCentsWhole(starTotal)} from ${starFrom} ${starBy <= today ? "today" : `by ${formatShort(starBy)}`}.`);
+        },
+      }
+    : null;
+  const move = moveShort ?? starMove;
   const fix: { label: string; sub?: string; go: () => void } | null =
     (note?.tone === "loud" ? move ?? cheaper : cheaper ?? (check && check.verdict !== "yes" ? move : null)) ?? null;
   // The headline names the starred option, the same answer the afford sheet and landing give.
