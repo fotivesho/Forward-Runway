@@ -210,6 +210,11 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
     (note?.tone === "loud" ? move ?? cheaper : cheaper ?? (check && check.verdict !== "yes" ? move : null)) ?? null;
   // The headline names the starred option, the same answer the afford sheet and landing give.
   const said = check ? explain(check, reserved) : { title: "", why: "" };
+  // The answer leads with one sentence; "Why?" opens the rest (as Can I afford it? does).
+  const [whyOpen, setWhyOpen] = useState(false);
+  useEffect(() => setWhyOpen(false), [cents, date, payWith]);
+  const whyFirst = said.why.match(/^.*?[.!?](?=\s+[A-Z(]|$)/)?.[0] ?? said.why;
+  const whyMore = whyFirst.length < said.why.trim().length;
   const [open, setOpen] = useState<string | null>(null);
   const [otherDay, setOtherDay] = useState(false);
 
@@ -336,8 +341,15 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
       {check && (
         <section className="panel p-4 sm:p-5" aria-live="polite" aria-labelledby="wi-a">
           <div className={`rounded-2xl p-4 ${lookOf(check).panel} !border-transparent border`}>
-            <h2 id="wi-a" className={`text-lg font-bold leading-snug ${lookOf(check).word}`}>{lookOf(check).icon} {answerLine(check, date === today && cents ? { amountCents: cents, leftTodayCents: m.spendToday.cents } : undefined)}</h2>
-            {!note && <p className={`mt-1 text-sm ${lookOf(check).word}`}>{said.why}</p>}
+            {/* What this answer is about: the amount, the day, how you'd pay. */}
+            <p className="text-xs font-bold uppercase tracking-wide text-faint">{dollars(cents ?? 0)} {date === today ? "today" : `on ${formatShort(date)}`}{payWith ? ` · on ${cardName(cards.find((c) => c.id === payWith)?.name ?? "card")}` : ""}</p>
+            <h2 id="wi-a" className={`mt-0.5 text-lg font-bold leading-snug ${lookOf(check).word}`}>{lookOf(check).icon} {answerLine(check, date === today && cents ? { amountCents: cents, leftTodayCents: m.spendToday.cents } : undefined)}</h2>
+            {!note && (
+              <p className={`mt-1 text-sm ${lookOf(check).word}`}>
+                {whyOpen ? said.why : whyFirst}
+                {whyMore && <button type="button" onClick={() => setWhyOpen(!whyOpen)} aria-expanded={whyOpen} className="ml-1.5 font-semibold underline underline-offset-2">{whyOpen ? "Less" : "Why?"}</button>}
+              </p>
+            )}
             <NoteLine note={note} />
             {fix && (
               <button type="button" className="btn btn-primary mt-3 w-full" onClick={fix.go}>
