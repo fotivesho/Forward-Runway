@@ -307,7 +307,10 @@ export function PlanImpact({
   hideNote = false,
   today,
   compact = false,
+  overBudget = false,
 }: {
+  /** The plan tips its budget this month: the yes is amber and says so (never a green ✓ beside "over"). */
+  overBudget?: boolean;
   /** A plan's sheet: the answer and the best option; the numbers and other options a tap away. */
   compact?: boolean;
   /** The note is already shown above (What if's answer card). */
@@ -327,7 +330,8 @@ export function PlanImpact({
   const tried = trying ? [base.action, ...base.alternatives].find((x) => x.title === trying) : undefined;
   const previewed = tried && preview ? preview(tried) : null;
   const check = previewed ?? base;
-  const look = lookOf(check);
+  const over = overBudget && shownVerdict(check) === "yes";
+  const look = over ? LOOK.yes_extra : lookOf(check);
   const floor = check.floorCents;
   const { why } = explain(check, reservedCents);
   const [chosen, setChosen] = useState<{ option: AffordCheck["action"]; payWith?: string | null; decline?: boolean } | null>(null);
@@ -338,7 +342,7 @@ export function PlanImpact({
     <div className={`mt-2 rounded-xl border p-3 ${look.panel}`}>
       <p className={`flex items-center gap-1.5 whitespace-nowrap text-base font-bold leading-tight ${look.word}`}>
         <span aria-hidden>{look.icon}</span>
-        <span className="truncate">{answerLine(check, today)}</span>
+        <span className="truncate">{over ? `${answerLine(check, today).replace(/\.$/, "")}, but over budget.` : answerLine(check, today)}</span>
         <Info label="Why">
           {why}
           {check.cash.viaCard && !check.cash.beyondHorizon && <> On {check.cash.viaCard.split(" ")[0]}, cash leaves {formatShort(check.cash.date)}.</>}

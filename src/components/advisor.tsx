@@ -311,6 +311,7 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
               {check && !advice?.userDecided ? (
                 <PlanImpact
                   compact
+                  overBudget={!!overNote}
                   check={check}
                   reservedCents={check.reservedCents ?? 0}
                   eventId={event.id}

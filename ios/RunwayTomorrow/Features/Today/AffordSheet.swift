@@ -422,6 +422,8 @@ struct VerdictHero: View {
     /// Bought today: the amount and today's limit, so a buy past today's limit says so (answerLine).
     var amountCents: Cents? = nil
     var leftTodayCents: Cents? = nil
+    /// The plan tips its budget this month: the yes is amber and says so (afford-result.tsx PlanImpact overBudget).
+    var overBudget = false
     /// "Why?" opens the rest of the sentence (afford-sheet.tsx); a new answer starts short again.
     @State private var whyOpen = false
 
@@ -453,7 +455,9 @@ struct VerdictHero: View {
     var body: some View {
         // A yes from the extra money in checking is amber, never the same yes as a coffee (afford-result.tsx lookOf).
         let eyebrow = AffordText.yesEyebrow(check)
-        let style = eyebrow == nil ? Self.style(AffordText.shownVerdict(check)) : (symbol: "checkmark.circle.fill", tint: Theme.warn)
+        let over = overBudget && AffordText.shownVerdict(check) == .yes
+        let style = eyebrow == nil && !over ? Self.style(AffordText.shownVerdict(check)) : (symbol: "checkmark.circle.fill", tint: Theme.warn)
+        let answer = AffordText.answerLine(check, amountCents: amountCents, leftTodayCents: leftTodayCents)
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 14) {
                 Image(systemName: style.symbol)
@@ -466,7 +470,7 @@ struct VerdictHero: View {
                     .symbolEffect(.bounce, value: check.verdict)
                 VStack(alignment: .leading, spacing: 2) {
                     // The answer in one plain line (as on the website); the why underneath.
-                    Text(AffordText.answerLine(check, amountCents: amountCents, leftTodayCents: leftTodayCents))
+                    Text(over ? "\(answer.hasSuffix(".") ? String(answer.dropLast()) : answer), but over budget." : answer)
                         .font(.title3.weight(.bold))
                         .foregroundStyle(Theme.display)
                     if !title.isEmpty {

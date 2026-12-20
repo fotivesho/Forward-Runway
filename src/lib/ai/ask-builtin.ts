@@ -151,7 +151,7 @@ export function builtinAnswer(m: DashboardModel, today: ISODate, question: strin
     const head = `${goal.name}: ${$(l.balance)} saved of ${$(goal.targetCents)}, ${$(left)} to go${goal.targetDate ? ` by ${formatShort(goal.targetDate)}` : ""}.`;
     if (!gp || l.reach == null) return `${head} Open it in Accounts to set a date and see the pace.`;
     if (l.reach >= goal.targetCents) return `${head} You're on track at your current pace.`;
-    return `${head} At your current pace (about ${$(gp.paceCents)} a month) you'd be ${$(goal.targetCents - l.reach)} short. Save about ${$(gp.needCents)} a month to make it; the goal in Accounts shows whether that fits and does it in one tap.`;
+    return `${head} At your current pace (about ${$(gp.paceCents)} a month) you'd be ${$(goal.targetCents - l.reach)} short. Save about ${$(gp.needCents)} a month to make it; the goal in Accounts shows how much of that fits right now, and can raise your monthly move to it.`;
   }
   if (question === "How much cash do I have?") {
     if (!s) return null;

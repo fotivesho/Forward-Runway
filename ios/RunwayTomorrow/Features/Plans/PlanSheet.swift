@@ -145,7 +145,7 @@ private struct PlanDetail: View {
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                         }
-                        VerdictHero(check: check, title: "", reservedCents: request.reservedCents ?? 0)
+                        VerdictHero(check: check, title: "", reservedCents: request.reservedCents ?? 0, overBudget: over != nil && !view.needsCost)
                         if let line = AffordText.daysLine(check) {
                             Text(line).font(.footnote).foregroundStyle(.secondary)
                         }
