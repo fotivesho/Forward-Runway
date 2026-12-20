@@ -618,7 +618,7 @@ struct AutoHero: View {
                         if b > a.yoursCents {
                             Text("· \(Format.dollars((Cents((Double(b) / 100).rounded()) - Cents((Double(a.yoursCents) / 100).rounded())) * 100)) more than this").fontWeight(.semibold).foregroundStyle(Color(light: 0xF5C94F, dark: 0xF5C94F))
                         } else {
-                            Text("· \(Format.dollars((Cents((Double(a.yoursCents) / 100).rounded()) - Cents((Double(b) / 100).rounded())) * 100)) not budgeted")
+                            Text("· \(Format.dollars((Cents((Double(a.yoursCents) / 100).rounded()) - Cents((Double(b) / 100).rounded())) * 100)) not planned")
                         }
                     }
                     .font(.caption)

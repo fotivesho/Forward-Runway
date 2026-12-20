@@ -84,7 +84,7 @@ export function AutoHero({ a, monthName, flowHref, mode, budgetsCents, budgetHre
               Everyday with plans <Money cents={budgetsCents} whole className="font-bold text-[#f6f1e4]" />
               {budgetsCents > a.yoursCents
                 ? <> · <span className="font-semibold text-[#f5c94f]"><Money cents={(Math.round(budgetsCents / 100) - Math.round(a.yoursCents / 100)) * 100} whole /> more than this</span></>
-                : <> · <Money cents={(Math.round(a.yoursCents / 100) - Math.round(budgetsCents / 100)) * 100} whole /> not budgeted</>}
+                : <> · <Money cents={(Math.round(a.yoursCents / 100) - Math.round(budgetsCents / 100)) * 100} whole /> not planned</>}
             </span>
             {budgetHref && <Link href={budgetHref} className="press inline-flex items-center font-bold text-[#7fd39a]">Budget <ChevronRight size={14} aria-hidden /></Link>}
           </p>
