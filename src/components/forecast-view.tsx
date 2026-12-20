@@ -470,7 +470,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
                             </span>
                             {card
                               ? <span className="shrink-0 font-semibold text-out">~<Money cents={-(card.onCard + card.toCome)} sign whole /></span>
-                              : <Money cents={it.cashEffectCents} sign tone="auto" className="shrink-0 font-semibold" />}
+                              : <Money cents={it.cashEffectCents} sign tone="auto" whole className="shrink-0 font-semibold" />}
                           </li>
                         );
                       })}

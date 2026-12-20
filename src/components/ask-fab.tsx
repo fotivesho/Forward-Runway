@@ -26,6 +26,21 @@ export function AskFab({ demo = false, builtinOnly = false }: { demo?: boolean; 
   const [q, setQ] = useState("");
   const [busy, start] = useTransition();
   const end = useRef<HTMLDivElement>(null);
+  // Out of the way while you scroll down (so it never sits on a number you're reading); back when you scroll up or stop.
+  const [tucked, setTucked] = useState(false);
+  useEffect(() => {
+    let last = window.scrollY;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) > 6) setTucked(y > last && y > 80);
+      last = y;
+      clearTimeout(timer);
+      timer = setTimeout(() => setTucked(false), 900);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { window.removeEventListener("scroll", onScroll); clearTimeout(timer); };
+  }, []);
 
   const ask = (question: string) => {
     const text = question.trim();
@@ -68,7 +83,7 @@ export function AskFab({ demo = false, builtinOnly = false }: { demo?: boolean; 
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="fixed right-3 z-40 flex h-11 w-11 items-center justify-center gap-1.5 rounded-full bg-brand text-sm sm:right-4 sm:h-auto sm:w-auto sm:px-4 sm:py-2.5 font-semibold text-[var(--color-brand-ink)] shadow-[0_10px_30px_-10px_rgba(0,0,0,0.55)] transition hover:brightness-110 active:scale-95 bottom-[calc(env(safe-area-inset-bottom)+5.5rem)] lg:bottom-6 lg:right-auto lg:left-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))]"
+        className={`fixed right-3 z-40 flex h-11 w-11 items-center justify-center gap-1.5 rounded-full bg-brand text-sm sm:right-4 sm:h-auto sm:w-auto sm:px-4 sm:py-2.5 font-semibold text-[var(--color-brand-ink)] shadow-[0_10px_30px_-10px_rgba(0,0,0,0.55)] transition hover:brightness-110 active:scale-95 ${tucked ? "pointer-events-none translate-y-4 opacity-0" : ""} bottom-[calc(env(safe-area-inset-bottom)+5.5rem)] lg:bottom-6 lg:right-auto lg:left-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))]`}
         aria-label={`Ask about your money (${screen.name})`}
       >
         <Sparkles size={18} aria-hidden /><span className="hidden sm:inline">Ask</span>
