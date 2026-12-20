@@ -170,7 +170,7 @@ struct PlanCalendarView: View {
                 }
                 HStack(spacing: 2) {
                     ForEach(plans.prefix(3)) { v in
-                        Circle().fill(v.check.map { PlanTone.color($0.verdict) } ?? Theme.info).frame(width: 5, height: 5)
+                        Circle().fill(v.check.map { PlanTone.color($0.verdict) } ?? Color.secondary.opacity(0.6)).frame(width: 5, height: 5)
                     }
                 }
                 .frame(height: 5)
@@ -207,7 +207,7 @@ struct PlanCalendarView: View {
             dot(Theme.brand, "Fits")
             dot(Theme.warn, "With a change")
             dot(Theme.danger, "Not yet")
-            dot(Theme.info, "Add a price")
+            dot(Color.secondary.opacity(0.6), "Add a price")
         }
         .font(.caption2)
         .foregroundStyle(.secondary)

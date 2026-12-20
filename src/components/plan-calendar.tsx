@@ -160,7 +160,7 @@ export function PlanCalendar({
                   {plans.length > 0 && (
                     <span className="mt-0.5 flex items-center gap-0.5">
                       {plans.slice(0, 3).map((v) => (
-                        <span key={v.event.id} className={`h-1.5 w-1.5 rounded-full ${v.check ? (planNotes(budget, v.event.id).overNote || yesEyebrow(v.check) ? "bg-warn" : DOT[v.check.verdict]) : "bg-info"}`} />
+                        <span key={v.event.id} className={`h-1.5 w-1.5 rounded-full ${v.check ? (planNotes(budget, v.event.id).overNote || yesEyebrow(v.check) ? "bg-warn" : DOT[v.check.verdict]) : "bg-faint/60"}`} />
                       ))}
                     </span>
                   )}
@@ -178,7 +178,7 @@ export function PlanCalendar({
           <li className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-brand" />Fits</li>
           <li className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-warn" />With a change, extra cash or over budget</li>
           <li className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-danger" />Not yet</li>
-          <li className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-info" />Add a price</li>
+          <li className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-faint/60" />Add a price</li>
           <li className="flex items-center">
             <Info label="Calendar key">
               <span className="block">The small amount under each date is how much you can spend that day on everyday things and still cover every bill, savings transfer and plan.</span>
