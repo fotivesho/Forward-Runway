@@ -473,7 +473,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
                                 <span className="block text-ink [overflow-wrap:anywhere]">{tidy(it.label)}</span>
                                 {card && (
                                   <span className="block text-[11px] text-faint">
-                                    {sheet ? <>Due {formatShort(sheet.due)}{sheet.due !== d.date ? ", paid the next business day" : ""} ({sheet.onCard > 0 ? <><Money cents={sheet.onCard} whole /> on it so far + ~<Money cents={Math.max(0, sheet.cents - sheet.onCard)} whole /> still to come</> : "nothing on it yet"}).</> : <><Money cents={card.onCard} whole /> on it now + ~<Money cents={card.toCome} whole /> at your limits until it closes</>}
+                                    {sheet ? <>Due {formatShort(sheet.due)}{sheet.due !== d.date ? ", paid the next business day" : ""} ({sheet.onCard > 0 ? <><Money cents={sheet.onCard} whole /> on it so far + ~<Money cents={Math.max(0, sheet.cents - sheet.onCard)} whole /> still to come</> : "nothing on it yet"}). The balance already counts your usual card spending day by day, so it drops by less on this day.</> : <><Money cents={card.onCard} whole /> on it now + ~<Money cents={card.toCome} whole /> at your limits until it closes</>}
                                   </span>
                                 )}
                               </span>
