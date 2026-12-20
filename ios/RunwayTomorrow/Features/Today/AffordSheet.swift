@@ -422,6 +422,21 @@ struct VerdictHero: View {
     /// Bought today: the amount and today's limit, so a buy past today's limit says so (answerLine).
     var amountCents: Cents? = nil
     var leftTodayCents: Cents? = nil
+    /// "Why?" opens the rest of the sentence (afford-sheet.tsx); a new answer starts short again.
+    @State private var whyOpen = false
+
+    /// The first sentence of a why ("… minimum. At your usual pace …" → "… minimum.").
+    static func firstSentence(_ t: String) -> String {
+        let c = Array(t)
+        for i in c.indices where ".!?".contains(c[i]) {
+            var j = i + 1
+            if j == c.count { return t }
+            guard c[j].isWhitespace else { continue }
+            while j < c.count, c[j].isWhitespace { j += 1 }
+            if j < c.count, c[j].isUppercase || c[j] == "(" { return String(c[...i]) }
+        }
+        return t
+    }
 
     /// One of the app's few answers, the same words as the website: Fits, Planned, With a change, Not yet.
     static func word(_ c: AffordCheck) -> String { AffordText.word(c) }
@@ -459,11 +474,22 @@ struct VerdictHero: View {
                     }
                 }
             }
-            // The website's sentence, word for word, in whole dollars (AffordText).
-            Text(AffordText.explain(check, reservedCents: reservedCents).why)
-                .font(.subheadline)
-                .foregroundStyle(Theme.display)
-                .fixedSize(horizontal: false, vertical: true)
+            // The website's sentence, word for word, in whole dollars (AffordText): one line, the rest behind Why?.
+            let why = AffordText.explain(check, reservedCents: reservedCents).why
+            let first = Self.firstSentence(why)
+            VStack(alignment: .leading, spacing: 6) {
+                Text(whyOpen ? why : first)
+                    .font(.subheadline)
+                    .foregroundStyle(Theme.display)
+                    .fixedSize(horizontal: false, vertical: true)
+                if first.count < why.count {
+                    Button(whyOpen ? "Less" : "Why?") { withAnimation(.snappy) { whyOpen.toggle() } }
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(Theme.brand)
+                        .buttonStyle(.plain)
+                }
+            }
+            .onChange(of: why) { whyOpen = false }
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
