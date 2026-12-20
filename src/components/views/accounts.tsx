@@ -11,7 +11,7 @@ import { Info } from "@/components/info";
 import type { ViewProps } from "./types";
 import { BankConnections, type BankConnectionView } from "@/components/bank-connect";
 import { addDays, diffDays, formatShort } from "@/lib/dates";
-import { archiveAccount, deleteAccount, deleteGoal, deleteStatement, markStatementPaid, setGoalDate } from "@/app/app/actions";
+import { archiveAccount, deleteAccount, deleteGoal, deleteStatement, markStatementPaid, raiseGoalSaving, setGoalDate } from "@/app/app/actions";
 import { ReplaceWithBankForm } from "@/components/replace-with-bank";
 import { BankAccountPanel } from "@/components/bank-account-panel";
 import { buildForecast, goalFit, goalPace } from "@/lib/engine";
@@ -198,6 +198,10 @@ export function AccountsView({
                       <><span className="font-semibold text-warn">That doesn&apos;t fit yet.</span> Saving <Money cents={fit.extraCents} whole /> more a month would take your balance to <Money cents={fit.low.cents} whole /> on {formatShort(fit.low.date)}, under your <Money cents={fit.floorCents} whole /> minimum.{fit.mostCents ? <> The most that fits right now is <Money cents={fit.mostCents} whole className="font-semibold text-ink" /> more a month.</> : null}</>
                     )}
                   </p>
+                )}
+                {/* The next step, one tap: save what fits (all of it, or the most that fits right now). */}
+                {fit && (fit.fits ? fit.extraCents : fit.mostCents ?? 0) > 0 && (
+                  <div className="mt-2"><QuickAction action={raiseGoalSaving} fields={{ id: g.id, cents: String(fit.fits ? fit.extraCents : fit.mostCents) }}>Save <Money cents={fit.fits ? fit.extraCents : fit.mostCents!} whole /> more a month</QuickAction></div>
                 )}
                 {/* A wedding's date is fixed: no moving it. */}
                 {g.kind !== "wedding" && need != null && left > 0 && at && atLabel && !(reach != null && reach >= g.targetCents) && (

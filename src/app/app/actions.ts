@@ -911,6 +911,31 @@ export async function setGoalDate(form: FormData) {
   revalidatePath("/app", "layout");
 }
 
+/**
+ * Save more a month toward a goal (one tap from the goal's "That fits"): raises the repeating savings move into
+ * its account by that much a month (scaled to the move's own schedule), or, with no move, the goal's monthly amount.
+ */
+export async function raiseGoalSaving(form: FormData) {
+  const { supabase } = await session();
+  const id = idFrom(form);
+  const extra = Number(form.get("cents"));
+  if (!id || !Number.isInteger(extra) || extra <= 0 || extra > 10_000_000) return;
+  const { data: goal } = await supabase.from("savings_goals").select("*").eq("id", id).maybeSingle();
+  if (!goal) return;
+  const { mapRule } = await import("@/lib/data/mappers");
+  const { monthlyEquivalent } = await import("@/lib/view/dashboard");
+  const { data: rows } = goal.account_id ? await supabase.from("recurring_rules").select("*").eq("kind", "savings_transfer").eq("to_account_id", goal.account_id) : { data: [] };
+  const move = (rows ?? []).map(mapRule).find((r) => r.active !== false);
+  if (move) {
+    const perMonth = monthlyEquivalent(move);
+    if (perMonth <= 0) return;
+    await supabase.from("recurring_rules").update({ amount_cents: move.amountCents + Math.round((extra * move.amountCents) / perMonth) }).eq("id", move.id);
+  } else {
+    await supabase.from("savings_goals").update({ monthly_contribution_cents: (goal.monthly_contribution_cents ?? 0) + extra }).eq("id", id);
+  }
+  revalidatePath("/app", "layout");
+}
+
 export async function deleteGoal(form: FormData) {
   const { supabase } = await session();
   const id = idFrom(form);

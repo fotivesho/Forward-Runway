@@ -9,6 +9,7 @@ struct GoalEditor: View {
     @Environment(\.dismiss) private var dismiss
     @Query(filter: #Predicate<AccountRecord> { !$0.archived }, sort: \AccountRecord.sortOrder)
     private var accounts: [AccountRecord]
+    @Query private var rules: [RuleRecord]
 
     let goal: GoalRecord?
     /// Its progress (Accounts' goal line), shown above the form, as on the website.
@@ -94,6 +95,14 @@ struct GoalEditor: View {
                         } else {
                             Text("\(Text("That doesn't fit yet.").foregroundStyle(Theme.warn).fontWeight(.semibold)) Saving \(Format.dollars(fit.extraCents)) more a month would take your balance to \(Format.dollars(fit.low.cents)) on \(Format.shortDate(fit.low.date)), under your \(Format.dollars(floor)) minimum." + ((fit.mostCents ?? 0) > 0 ? " The most that fits right now is \(Format.dollars(fit.mostCents ?? 0)) more a month." : ""))
                         }
+                    }
+                    // The next step, one tap (as on the website): save what fits, all of it or the most that fits now.
+                    if let fit, fit.extraCents == extra, (fit.fits ? fit.extraCents : fit.mostCents ?? 0) > 0 {
+                        let more = fit.fits ? fit.extraCents : fit.mostCents ?? 0
+                        Button("Save \(Format.dollars(more)) more a month", systemImage: "plus.circle.fill") { raiseSaving(goal, by: more) }
+                            .font(.footnote.weight(.semibold))
+                            .tint(Theme.brand)
+                            .padding(.top, 2)
                     }
                     // One tap to act on it (as on the website): move the date to when today's pace gets there, then Save.
                     // A wedding's date is fixed: no moving it.
@@ -223,6 +232,21 @@ struct GoalEditor: View {
             .sheet(item: $openedAccount) { AccountDetail(account: $0) }
         }
         .presentationDragIndicator(.visible)
+    }
+
+    /// Save more a month (as the website's raiseGoalSaving): raises the repeating savings move into the goal's
+    /// account by that much a month, scaled to its own schedule, or, with no move, the goal's monthly amount.
+    private func raiseSaving(_ goal: GoalRecord, by extra: Cents) {
+        let move = goal.accountId.flatMap { id in rules.first { $0.active && $0.kindRaw == RuleKind.savingsTransfer.rawValue && $0.toAccountId == id } }
+        if let move {
+            guard move.monthlyCents > 0 else { return }
+            move.amountCents += Cents((Double(extra) * Double(move.amountCents) / Double(move.monthlyCents)).rounded())
+        } else {
+            goal.monthlyContributionCents = (goal.monthlyContributionCents ?? 0) + extra
+            monthly = Decimal(cents: goal.monthlyContributionCents ?? 0)
+        }
+        try? context.save()
+        dismiss()
     }
 
     private func save() {
