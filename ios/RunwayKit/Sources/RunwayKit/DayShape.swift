@@ -404,9 +404,24 @@ public struct DayLimits: Sendable {
         var capOf: [String: Cents] = [:]
         var payPeriods: [PayPeriodFree] = []
         for a in plan.advice { capOf[a.eventId] = a.capCents }
+        // A plan in a later pay period is saved up for across the pay periods up to it, by their days (dashboard.ts).
+        let fut = Array(plan.allowance.periods.dropFirst())
+        var spread = Array(repeating: 0, count: fut.count)
+        for e in planned where (e.duplicateOf ?? "").isEmpty {
+            let cap = capOf[e.id] ?? 0
+            guard cap > 0, let k = fut.firstIndex(where: { e.date >= $0.start && e.date <= $0.end }) else { continue }
+            let total = fut[0...k].reduce(0) { $0 + $1.days }
+            var given = 0
+            for j in 0..<k {
+                let part = Advisor.floorDiv(cap * fut[j].days, max(1, total))
+                spread[j] += part
+                given += part
+            }
+            spread[k] += cap - given
+        }
         for (i, p) in plan.allowance.periods.enumerated() where i > 0 {
             let pool = p.budgetCents - ForecastEngine.jsRound(Double(p.budgetCents * pct) / 100)
-            let reserved = planned.filter { ($0.duplicateOf ?? "").isEmpty && $0.date >= p.start && $0.date <= p.end }.reduce(0) { $0 + (capOf[$1.id] ?? 0) }
+            let reserved = spread[i - 1]
             // The forecast's last stretch (cut short by the horizon) gets no more a day than the pay period before it.
             var free = max(0, pool - reserved)
             if i == plan.allowance.periods.count - 1, let prev = payPeriods.last, p.days < prev.start.days(until: prev.end) + 1 {
@@ -422,7 +437,7 @@ public struct DayLimits: Sendable {
             }
             let lean = free < 100 * ds.count
             // Half shaped by your weekday rhythm, half even: busier days get more, without $175 / $42 swings.
-            let w = ds.map { 0.5 + 0.5 * max(0.1, shape?.weights[$0.iso] ?? 1) }
+            let w = ds.map { 0.75 + 0.25 * max(0.1, shape?.weights[$0.iso] ?? 1) }
             var tw = w.reduce(0, +)
             if tw == 0 { tw = 1 }
             // Lean: your usual needs for the stretch, spread evenly, so no day reads $0 beside a $69 one.

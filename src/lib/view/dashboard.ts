@@ -391,10 +391,28 @@ export function buildDashboard(s: Snapshot, today: ISODate, horizon: number, now
   const payPeriods: DashboardModel["payPeriods"] = [];
   const pct = coverage.incomplete ? Math.min(50, Math.max(0, s.settings.unseenPlansBufferPct)) : 0;
   const capOf = new Map(plan.advice.map((a) => [a.eventId, a.capCents]));
+  // A plan in a later pay period is saved up for across the pay periods up to it (by their days), so one
+  // big plan doesn't leave its own pay period at needs only while the ones before it run loose.
+  const fut = plan.allowance.periods.slice(1);
+  const spread = fut.map(() => 0);
+  for (const e of planned) {
+    if (e.duplicateOf) continue;
+    const k = fut.findIndex((p) => e.date >= p.start && e.date <= p.end);
+    const cap = capOf.get(e.id) ?? 0;
+    if (k < 0 || cap <= 0) continue;
+    const total = fut.slice(0, k + 1).reduce((t, p) => t + p.days, 0);
+    let given = 0;
+    for (let j = 0; j < k; j++) {
+      const part = Math.floor((cap * fut[j]!.days) / Math.max(1, total));
+      spread[j]! += part;
+      given += part;
+    }
+    spread[k]! += cap - given;
+  }
   plan.allowance.periods.forEach((p, i) => {
     if (i === 0) return;
     const pool = p.budgetCents - Math.round((p.budgetCents * pct) / 100);
-    const reserved = planned.filter((e) => !e.duplicateOf && e.date >= p.start && e.date <= p.end).reduce((t, e) => t + (capOf.get(e.id) ?? 0), 0);
+    const reserved = spread[i - 1]!;
     // The forecast's last stretch (cut short by the horizon) gets no more a day than the pay period
     // before it, so the last days shown don't read $399.
     const prev = payPeriods[payPeriods.length - 1];
@@ -406,8 +424,8 @@ export function buildDashboard(s: Snapshot, today: ISODate, horizon: number, now
     const ds: ISODate[] = [];
     for (let d = p.start; d <= p.end && d <= forecast90.endDate; d = addDays(d, 1)) ds.push(d);
     const lean = free < 100 * ds.length;
-    // Half shaped by your weekday rhythm, half even: busier days get more, without $175 / $42 swings.
-    const w = ds.map((d) => 0.5 + 0.5 * Math.max(0.1, shape?.weights[d] ?? 1));
+    // A quarter shaped by your weekday rhythm, the rest even: busier days get a little more, without big day-to-day swings.
+    const w = ds.map((d) => 0.75 + 0.25 * Math.max(0.1, shape?.weights[d] ?? 1));
     const tw = w.reduce((a, b) => a + b, 0) || 1;
     // Lean: your usual needs for the stretch, spread evenly, so no day reads $0 beside a $69 one.
     const leanEach = Math.floor(ds.reduce((t, d) => t + (leanMap[d]?.cents ?? 0), 0) / Math.max(1, ds.length));
