@@ -27756,7 +27756,8 @@
    },
    "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, you can."
+   "answerToday": "Yes, you can.",
+   "daysLine": "Takes $25 of your spare cash for Dec 3–6, about $7 a day less those days."
   },
   {
    "name": "demo #1",
@@ -27910,7 +27911,8 @@
    },
    "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, you can."
+   "answerToday": "Yes, you can.",
+   "daysLine": null
   },
   {
    "name": "demo #2",
@@ -28017,7 +28019,8 @@
    },
    "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, you can."
+   "answerToday": "Yes, you can.",
+   "daysLine": "Takes $25 of your spare cash for Dec 7–20, about $2 a day less those days."
   },
   {
    "name": "demo #3",
@@ -28171,7 +28174,8 @@
    },
    "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, you can."
+   "answerToday": "Yes, you can.",
+   "daysLine": null
   },
   {
    "name": "demo #4",
@@ -28278,7 +28282,8 @@
    },
    "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, you can."
+   "answerToday": "Yes, you can.",
+   "daysLine": "Takes $25 of your spare cash for Dec 21–Jan 3, about $2 a day less those days."
   },
   {
    "name": "demo #5",
@@ -28432,7 +28437,8 @@
    },
    "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, you can."
+   "answerToday": "Yes, you can.",
+   "daysLine": null
   },
   {
    "name": "demo #6",
@@ -28541,7 +28547,8 @@
    },
    "todayLine": null,
    "answer": "Yes, but it's over your spare cash.",
-   "answerToday": "Yes, but it's over your spare cash."
+   "answerToday": "Yes, but it's over your spare cash.",
+   "daysLine": "Takes $269 of your spare cash for Dec 3–6, about $68 a day less those days."
   },
   {
    "name": "demo #7",
@@ -28695,7 +28702,8 @@
    },
    "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit."
+   "answerToday": "Yes, but it's over today's limit.",
+   "daysLine": null
   },
   {
    "name": "demo #8",
@@ -28804,7 +28812,8 @@
    },
    "todayLine": null,
    "answer": "Yes, but it leaves less than you usually spend before payday.",
-   "answerToday": "Yes, but it leaves less than you usually spend before payday."
+   "answerToday": "Yes, but it leaves less than you usually spend before payday.",
+   "daysLine": "Takes $300 of your spare cash for Dec 7–20, about $22 a day less those days."
   },
   {
    "name": "demo #9",
@@ -28958,7 +28967,8 @@
    },
    "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit."
+   "answerToday": "Yes, but it's over today's limit.",
+   "daysLine": null
   },
   {
    "name": "demo #10",
@@ -29065,7 +29075,8 @@
    },
    "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit."
+   "answerToday": "Yes, but it's over today's limit.",
+   "daysLine": "Takes $300 of your spare cash for Dec 21–Jan 3, about $22 a day less those days."
   },
   {
    "name": "demo #11",
@@ -29219,7 +29230,8 @@
    },
    "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit."
+   "answerToday": "Yes, but it's over today's limit.",
+   "daysLine": null
   },
   {
    "name": "demo #12",
@@ -29328,7 +29340,8 @@
    },
    "todayLine": null,
    "answer": "Yes, but it's over your spare cash.",
-   "answerToday": "Yes, but it's over your spare cash."
+   "answerToday": "Yes, but it's over your spare cash.",
+   "daysLine": "Takes $269 of your spare cash for Dec 3–6, about $68 a day less those days."
   },
   {
    "name": "demo #13",
@@ -29482,7 +29495,8 @@
    },
    "todayLine": "That's $1,143 more than the $57 left today, so the next 13 days get about $88 a day less.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit."
+   "answerToday": "Yes, but it's over today's limit.",
+   "daysLine": null
   },
   {
    "name": "demo #14",
@@ -29591,7 +29605,8 @@
    },
    "todayLine": null,
    "answer": "Yes, but it's over your spare cash.",
-   "answerToday": "Yes, but it's over your spare cash."
+   "answerToday": "Yes, but it's over your spare cash.",
+   "daysLine": "Takes $708 of your spare cash for Dec 7–20, about $51 a day less those days."
   },
   {
    "name": "demo #15",
@@ -29745,7 +29760,8 @@
    },
    "todayLine": "That's $1,143 more than the $57 left today, so the next 13 days get about $88 a day less.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit."
+   "answerToday": "Yes, but it's over today's limit.",
+   "daysLine": null
   },
   {
    "name": "demo #16",
@@ -29854,7 +29870,8 @@
    },
    "todayLine": null,
    "answer": "Yes, but it leaves less than you usually spend before payday.",
-   "answerToday": "Yes, but it leaves less than you usually spend before payday."
+   "answerToday": "Yes, but it leaves less than you usually spend before payday.",
+   "daysLine": "Takes $1,200 of your spare cash for Dec 21–Jan 3, about $86 a day less those days."
   },
   {
    "name": "demo #17",
@@ -30008,7 +30025,8 @@
    },
    "todayLine": "That's $1,143 more than the $57 left today, so the next 13 days get about $88 a day less.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit."
+   "answerToday": "Yes, but it's over today's limit.",
+   "daysLine": null
   },
   {
    "name": "demo #18",
@@ -30388,7 +30406,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "demo #19",
@@ -31081,7 +31100,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "demo #20",
@@ -31461,7 +31481,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "demo #21",
@@ -32154,7 +32175,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "demo #22",
@@ -32534,7 +32556,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "demo #23",
@@ -33011,7 +33034,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "demo #24",
@@ -33245,7 +33269,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "demo #25",
@@ -33575,7 +33600,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "demo #26",
@@ -33809,7 +33835,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "demo #27",
@@ -34139,7 +34166,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "demo #28",
@@ -34373,7 +34401,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "demo #29",
@@ -34703,7 +34732,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "demo #30",
@@ -34812,7 +34842,8 @@
    },
    "todayLine": "That's $193 more than the $57 left today, so the next 3 days get about $65 a day less.",
    "answer": "Yes, it's already planned.",
-   "answerToday": "Yes, it's already planned."
+   "answerToday": "Yes, it's already planned.",
+   "daysLine": null
   },
   {
    "name": "demo #31",
@@ -34923,7 +34954,8 @@
    },
    "todayLine": null,
    "answer": "Yes, but it leaves less than you usually spend before payday.",
-   "answerToday": "Yes, but it leaves less than you usually spend before payday."
+   "answerToday": "Yes, but it leaves less than you usually spend before payday.",
+   "daysLine": "Takes $500 of your spare cash for Dec 7–20, about $36 a day less those days."
   },
   {
    "name": "demo #32",
@@ -35035,7 +35067,8 @@
    },
    "todayLine": null,
    "answer": "Yes, but it's over your spare cash.",
-   "answerToday": "Yes, but it's over your spare cash."
+   "answerToday": "Yes, but it's over your spare cash.",
+   "daysLine": "Takes $180 of your spare cash for Mar 1–2, about $90 a day less those days."
   },
   {
    "name": "demo-quiet #0",
@@ -35142,7 +35175,8 @@
    },
    "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, you can."
+   "answerToday": "Yes, you can.",
+   "daysLine": "Takes $25 of your spare cash for Dec 3–6, about $7 a day less those days."
   },
   {
    "name": "demo-quiet #1",
@@ -35296,7 +35330,8 @@
    },
    "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, you can."
+   "answerToday": "Yes, you can.",
+   "daysLine": null
   },
   {
    "name": "demo-quiet #2",
@@ -35403,7 +35438,8 @@
    },
    "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, you can."
+   "answerToday": "Yes, you can.",
+   "daysLine": "Takes $25 of your spare cash for Dec 7–20, about $2 a day less those days."
   },
   {
    "name": "demo-quiet #3",
@@ -35557,7 +35593,8 @@
    },
    "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, you can."
+   "answerToday": "Yes, you can.",
+   "daysLine": null
   },
   {
    "name": "demo-quiet #4",
@@ -35664,7 +35701,8 @@
    },
    "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, you can."
+   "answerToday": "Yes, you can.",
+   "daysLine": "Takes $25 of your spare cash for Dec 21–Jan 3, about $2 a day less those days."
   },
   {
    "name": "demo-quiet #5",
@@ -35818,7 +35856,8 @@
    },
    "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, you can."
+   "answerToday": "Yes, you can.",
+   "daysLine": null
   },
   {
    "name": "demo-quiet #6",
@@ -35927,7 +35966,8 @@
    },
    "todayLine": null,
    "answer": "Yes, but it leaves less than you usually spend before payday.",
-   "answerToday": "Yes, but it leaves less than you usually spend before payday."
+   "answerToday": "Yes, but it leaves less than you usually spend before payday.",
+   "daysLine": "Takes $300 of your spare cash for Dec 3–6, about $75 a day less those days."
   },
   {
    "name": "demo-quiet #7",
@@ -36081,7 +36121,8 @@
    },
    "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit."
+   "answerToday": "Yes, but it's over today's limit.",
+   "daysLine": null
   },
   {
    "name": "demo-quiet #8",
@@ -36188,7 +36229,8 @@
    },
    "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit."
+   "answerToday": "Yes, but it's over today's limit.",
+   "daysLine": "Takes $300 of your spare cash for Dec 7–20, about $22 a day less those days."
   },
   {
    "name": "demo-quiet #9",
@@ -36342,7 +36384,8 @@
    },
    "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit."
+   "answerToday": "Yes, but it's over today's limit.",
+   "daysLine": null
   },
   {
    "name": "demo-quiet #10",
@@ -36449,7 +36492,8 @@
    },
    "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit."
+   "answerToday": "Yes, but it's over today's limit.",
+   "daysLine": "Takes $300 of your spare cash for Dec 21–Jan 3, about $22 a day less those days."
   },
   {
    "name": "demo-quiet #11",
@@ -36603,7 +36647,8 @@
    },
    "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit."
+   "answerToday": "Yes, but it's over today's limit.",
+   "daysLine": null
   },
   {
    "name": "demo-quiet #12",
@@ -36712,7 +36757,8 @@
    },
    "todayLine": null,
    "answer": "Yes, but it's over your spare cash.",
-   "answerToday": "Yes, but it's over your spare cash."
+   "answerToday": "Yes, but it's over your spare cash.",
+   "daysLine": "Takes $423 of your spare cash for Dec 3–6, about $106 a day less those days."
   },
   {
    "name": "demo-quiet #13",
@@ -36866,7 +36912,8 @@
    },
    "todayLine": "That's $1,143 more than the $57 left today, so the next 13 days get about $88 a day less.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit."
+   "answerToday": "Yes, but it's over today's limit.",
+   "daysLine": null
   },
   {
    "name": "demo-quiet #14",
@@ -36975,7 +37022,8 @@
    },
    "todayLine": null,
    "answer": "Yes, but it leaves less than you usually spend before payday.",
-   "answerToday": "Yes, but it leaves less than you usually spend before payday."
+   "answerToday": "Yes, but it leaves less than you usually spend before payday.",
+   "daysLine": "Takes $1,200 of your spare cash for Dec 7–20, about $86 a day less those days."
   },
   {
    "name": "demo-quiet #15",
@@ -37129,7 +37177,8 @@
    },
    "todayLine": "That's $1,143 more than the $57 left today, so the next 13 days get about $88 a day less.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit."
+   "answerToday": "Yes, but it's over today's limit.",
+   "daysLine": null
   },
   {
    "name": "demo-quiet #16",
@@ -37238,7 +37287,8 @@
    },
    "todayLine": null,
    "answer": "Yes, but it leaves less than you usually spend before payday.",
-   "answerToday": "Yes, but it leaves less than you usually spend before payday."
+   "answerToday": "Yes, but it leaves less than you usually spend before payday.",
+   "daysLine": "Takes $1,200 of your spare cash for Dec 21–Jan 3, about $86 a day less those days."
   },
   {
    "name": "demo-quiet #17",
@@ -37392,7 +37442,8 @@
    },
    "todayLine": "That's $1,143 more than the $57 left today, so the next 13 days get about $88 a day less.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit."
+   "answerToday": "Yes, but it's over today's limit.",
+   "daysLine": null
   },
   {
    "name": "demo-quiet #18",
@@ -37772,7 +37823,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "demo-quiet #19",
@@ -38247,7 +38299,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "demo-quiet #20",
@@ -38627,7 +38680,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "demo-quiet #21",
@@ -39102,7 +39156,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "demo-quiet #22",
@@ -39482,7 +39537,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "demo-quiet #23",
@@ -39636,7 +39692,8 @@
    },
    "todayLine": "That's $3,943 more than the $57 left today, so the next 13 days get about $304 a day less.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit."
+   "answerToday": "Yes, but it's over today's limit.",
+   "daysLine": null
   },
   {
    "name": "demo-quiet #24",
@@ -39870,7 +39927,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "demo-quiet #25",
@@ -40200,7 +40258,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "demo-quiet #26",
@@ -40434,7 +40493,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "demo-quiet #27",
@@ -40764,7 +40824,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "demo-quiet #28",
@@ -40998,7 +41059,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "demo-quiet #29",
@@ -41328,7 +41390,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "demo-quiet #30",
@@ -41437,7 +41500,8 @@
    },
    "todayLine": "That's $193 more than the $57 left today, so the next 3 days get about $65 a day less.",
    "answer": "Yes, it's already planned.",
-   "answerToday": "Yes, it's already planned."
+   "answerToday": "Yes, it's already planned.",
+   "daysLine": null
   },
   {
    "name": "demo-quiet #31",
@@ -41546,7 +41610,8 @@
    },
    "todayLine": "That's $843 more than the $57 left today, so the next 13 days get about $65 a day less.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit."
+   "answerToday": "Yes, but it's over today's limit.",
+   "daysLine": "Takes $500 of your spare cash for Dec 7–20, about $36 a day less those days."
   },
   {
    "name": "demo-quiet #32",
@@ -41658,7 +41723,8 @@
    },
    "todayLine": null,
    "answer": "Yes, but it's over your spare cash.",
-   "answerToday": "Yes, but it's over your spare cash."
+   "answerToday": "Yes, but it's over your spare cash.",
+   "daysLine": "Takes $212 of your spare cash for Mar 1–2, about $106 a day less those days."
   },
   {
    "name": "plans-debit #0",
@@ -41767,7 +41833,8 @@
    },
    "todayLine": null,
    "answer": "Yes, but it's tight.",
-   "answerToday": "Yes, but it's tight."
+   "answerToday": "Yes, but it's tight.",
+   "daysLine": "Takes $25 of your spare cash for Dec 3–6, about $7 a day less those days."
   },
   {
    "name": "plans-debit #1",
@@ -41922,7 +41989,8 @@
    },
    "todayLine": null,
    "answer": "Yes, but it's tight.",
-   "answerToday": "Yes, but it's tight."
+   "answerToday": "Yes, but it's tight.",
+   "daysLine": null
   },
   {
    "name": "plans-debit #2",
@@ -42029,7 +42097,8 @@
    },
    "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, you can."
+   "answerToday": "Yes, you can.",
+   "daysLine": "Takes $25 of your spare cash for Dec 7–20, about $2 a day less those days."
   },
   {
    "name": "plans-debit #3",
@@ -42184,7 +42253,8 @@
    },
    "todayLine": null,
    "answer": "Yes, but it's tight.",
-   "answerToday": "Yes, but it's tight."
+   "answerToday": "Yes, but it's tight.",
+   "daysLine": null
   },
   {
    "name": "plans-debit #4",
@@ -42291,7 +42361,8 @@
    },
    "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, you can."
+   "answerToday": "Yes, you can.",
+   "daysLine": "Takes $25 of your spare cash for Dec 21–Jan 3, about $2 a day less those days."
   },
   {
    "name": "plans-debit #5",
@@ -42446,7 +42517,8 @@
    },
    "todayLine": null,
    "answer": "Yes, but it's tight.",
-   "answerToday": "Yes, but it's tight."
+   "answerToday": "Yes, but it's tight.",
+   "daysLine": null
   },
   {
    "name": "plans-debit #6",
@@ -43092,7 +43164,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "plans-debit #7",
@@ -43554,7 +43627,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "plans-debit #8",
@@ -44146,7 +44220,8 @@
    },
    "todayLine": null,
    "answer": "Only with a change.",
-   "answerToday": "Only with a change."
+   "answerToday": "Only with a change.",
+   "daysLine": null
   },
   {
    "name": "plans-debit #9",
@@ -44608,7 +44683,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "plans-debit #10",
@@ -44715,7 +44791,8 @@
    },
    "todayLine": null,
    "answer": "Only with a change.",
-   "answerToday": "Only with a change."
+   "answerToday": "Only with a change.",
+   "daysLine": null
   },
   {
    "name": "plans-debit #11",
@@ -44870,7 +44947,8 @@
    },
    "todayLine": null,
    "answer": "Yes, but it's tight.",
-   "answerToday": "Yes, but it's tight."
+   "answerToday": "Yes, but it's tight.",
+   "daysLine": null
   },
   {
    "name": "plans-debit #12",
@@ -45399,7 +45477,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "plans-debit #13",
@@ -45877,7 +45956,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "plans-debit #14",
@@ -46546,7 +46626,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "plans-debit #15",
@@ -47024,7 +47105,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "plans-debit #16",
@@ -47381,7 +47463,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "plans-debit #17",
@@ -47536,7 +47619,8 @@
    },
    "todayLine": null,
    "answer": "Yes, but it's tight.",
-   "answerToday": "Yes, but it's tight."
+   "answerToday": "Yes, but it's tight.",
+   "daysLine": null
   },
   {
    "name": "plans-debit #18",
@@ -47916,7 +48000,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "plans-debit #19",
@@ -48394,7 +48479,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "plans-debit #20",
@@ -48770,7 +48856,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "plans-debit #21",
@@ -49248,7 +49335,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "plans-debit #22",
@@ -49632,7 +49720,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "plans-debit #23",
@@ -50110,7 +50199,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "plans-debit #24",
@@ -50344,7 +50434,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "plans-debit #25",
@@ -50675,7 +50766,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "plans-debit #26",
@@ -50907,7 +50999,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "plans-debit #27",
@@ -51238,7 +51331,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "plans-debit #28",
@@ -51478,7 +51572,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "plans-debit #29",
@@ -51809,7 +51904,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "plans-debit #30",
@@ -51918,7 +52014,8 @@
    },
    "todayLine": "That's $193 more than the $57 left today, so the next 3 days get about $65 a day less.",
    "answer": "Yes, it's already planned.",
-   "answerToday": "Yes, it's already planned."
+   "answerToday": "Yes, it's already planned.",
+   "daysLine": null
   },
   {
    "name": "plans-debit #31",
@@ -52519,7 +52616,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "plans-debit #32",
@@ -52629,7 +52727,8 @@
    },
    "todayLine": "That's $543 more than the $57 left today, so the next day gets about $543 less.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit."
+   "answerToday": "Yes, but it's over today's limit.",
+   "daysLine": "Takes $600 of your spare cash for Mar 1–2, about $300 a day less those days."
   },
   {
    "name": "short #0",
@@ -52914,7 +53013,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "short #1",
@@ -53290,7 +53390,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "short #2",
@@ -53565,7 +53666,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "short #3",
@@ -53931,7 +54033,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "short #4",
@@ -54393,7 +54496,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "short #5",
@@ -54582,7 +54686,8 @@
    },
    "todayLine": null,
    "answer": "Only with a change.",
-   "answerToday": "Only with a change."
+   "answerToday": "Only with a change.",
+   "daysLine": null
   },
   {
    "name": "short #6",
@@ -54867,7 +54972,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "short #7",
@@ -55243,7 +55349,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "short #8",
@@ -55518,7 +55625,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "short #9",
@@ -55884,7 +55992,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "short #10",
@@ -56182,7 +56291,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "short #11",
@@ -56371,7 +56481,8 @@
    },
    "todayLine": null,
    "answer": "Only with a change.",
-   "answerToday": "Only with a change."
+   "answerToday": "Only with a change.",
+   "daysLine": null
   },
   {
    "name": "short #12",
@@ -56656,7 +56767,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "short #13",
@@ -57032,7 +57144,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "short #14",
@@ -57307,7 +57420,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "short #15",
@@ -57673,7 +57787,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "short #16",
@@ -57958,7 +58073,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "short #17",
@@ -58522,7 +58638,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "short #18",
@@ -58797,7 +58914,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "short #19",
@@ -58986,7 +59104,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "short #20",
@@ -59259,7 +59378,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "short #21",
@@ -59443,7 +59563,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "short #22",
@@ -59726,7 +59847,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "short #23",
@@ -60290,7 +60412,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "short #24",
@@ -60427,7 +60550,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "short #25",
@@ -60616,7 +60740,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "short #26",
@@ -60753,7 +60878,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "short #27",
@@ -60937,7 +61063,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "short #28",
@@ -61079,7 +61206,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "short #29",
@@ -61447,7 +61575,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "short #30",
@@ -61591,7 +61720,8 @@
    },
    "todayLine": "That's $193 more than the $57 left today, so the next 3 days get about $65 a day less.",
    "answer": "Yes, it's already planned.",
-   "answerToday": "Yes, it's already planned."
+   "answerToday": "Yes, it's already planned.",
+   "daysLine": null
   },
   {
    "name": "short #31",
@@ -61879,7 +62009,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "short #32",
@@ -62169,7 +62300,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "later #0",
@@ -62276,7 +62408,8 @@
    },
    "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, you can."
+   "answerToday": "Yes, you can.",
+   "daysLine": "Takes $25 of your spare cash for Feb 26–Mar 1, about $7 a day less those days."
   },
   {
    "name": "later #1",
@@ -62430,7 +62563,8 @@
    },
    "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, you can."
+   "answerToday": "Yes, you can.",
+   "daysLine": null
   },
   {
    "name": "later #2",
@@ -62537,7 +62671,8 @@
    },
    "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, you can."
+   "answerToday": "Yes, you can.",
+   "daysLine": "Takes $25 of your spare cash for Mar 2–15, about $2 a day less those days."
   },
   {
    "name": "later #3",
@@ -62691,7 +62826,8 @@
    },
    "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, you can."
+   "answerToday": "Yes, you can.",
+   "daysLine": null
   },
   {
    "name": "later #4",
@@ -62798,7 +62934,8 @@
    },
    "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, you can."
+   "answerToday": "Yes, you can.",
+   "daysLine": "Takes $25 of your spare cash for Mar 16–29, about $2 a day less those days."
   },
   {
    "name": "later #5",
@@ -62952,7 +63089,8 @@
    },
    "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, you can."
+   "answerToday": "Yes, you can.",
+   "daysLine": null
   },
   {
    "name": "later #6",
@@ -63061,7 +63199,8 @@
    },
    "todayLine": null,
    "answer": "Yes, but it's tight.",
-   "answerToday": "Yes, but it's tight."
+   "answerToday": "Yes, but it's tight.",
+   "daysLine": "Takes $265 of your spare cash for Feb 26–Mar 1, about $67 a day less those days."
   },
   {
    "name": "later #7",
@@ -63215,7 +63354,8 @@
    },
    "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit."
+   "answerToday": "Yes, but it's over today's limit.",
+   "daysLine": null
   },
   {
    "name": "later #8",
@@ -63324,7 +63464,8 @@
    },
    "todayLine": null,
    "answer": "Yes, but it leaves less than you usually spend before payday.",
-   "answerToday": "Yes, but it leaves less than you usually spend before payday."
+   "answerToday": "Yes, but it leaves less than you usually spend before payday.",
+   "daysLine": "Takes $300 of your spare cash for Mar 2–15, about $22 a day less those days."
   },
   {
    "name": "later #9",
@@ -63478,7 +63619,8 @@
    },
    "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit."
+   "answerToday": "Yes, but it's over today's limit.",
+   "daysLine": null
   },
   {
    "name": "later #10",
@@ -63585,7 +63727,8 @@
    },
    "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit."
+   "answerToday": "Yes, but it's over today's limit.",
+   "daysLine": "Takes $300 of your spare cash for Mar 16–29, about $22 a day less those days."
   },
   {
    "name": "later #11",
@@ -63739,7 +63882,8 @@
    },
    "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit."
+   "answerToday": "Yes, but it's over today's limit.",
+   "daysLine": null
   },
   {
    "name": "later #12",
@@ -64129,7 +64273,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "later #13",
@@ -64284,7 +64429,8 @@
    },
    "todayLine": null,
    "answer": "Yes, but it's tight.",
-   "answerToday": "Yes, but it's tight."
+   "answerToday": "Yes, but it's tight.",
+   "daysLine": null
   },
   {
    "name": "later #14",
@@ -64728,7 +64874,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "later #15",
@@ -64883,7 +65030,8 @@
    },
    "todayLine": null,
    "answer": "Yes, but it's tight.",
-   "answerToday": "Yes, but it's tight."
+   "answerToday": "Yes, but it's tight.",
+   "daysLine": null
   },
   {
    "name": "later #16",
@@ -64992,7 +65140,8 @@
    },
    "todayLine": null,
    "answer": "Yes, but it's tight.",
-   "answerToday": "Yes, but it's tight."
+   "answerToday": "Yes, but it's tight.",
+   "daysLine": "Takes $1,200 of your spare cash for Mar 16–29, about $86 a day less those days."
   },
   {
    "name": "later #17",
@@ -65147,7 +65296,8 @@
    },
    "todayLine": null,
    "answer": "Yes, but it's tight.",
-   "answerToday": "Yes, but it's tight."
+   "answerToday": "Yes, but it's tight.",
+   "daysLine": null
   },
   {
    "name": "later #18",
@@ -65527,7 +65677,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "later #19",
@@ -66004,7 +66155,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "later #20",
@@ -66384,7 +66536,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "later #21",
@@ -66861,7 +67014,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "later #22",
@@ -67239,7 +67393,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "later #23",
@@ -67716,7 +67871,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "later #24",
@@ -67950,7 +68106,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "later #25",
@@ -68280,7 +68437,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "later #26",
@@ -68514,7 +68672,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "later #27",
@@ -68844,7 +69003,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "later #28",
@@ -69076,7 +69236,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "later #29",
@@ -69406,7 +69567,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "later #30",
@@ -69515,7 +69677,8 @@
    },
    "todayLine": "That's $193 more than the $57 left today, so the next 3 days get about $65 a day less.",
    "answer": "Yes, it's already planned.",
-   "answerToday": "Yes, it's already planned."
+   "answerToday": "Yes, it's already planned.",
+   "daysLine": null
   },
   {
    "name": "later #31",
@@ -69626,7 +69789,8 @@
    },
    "todayLine": null,
    "answer": "Yes, but it leaves less than you usually spend before payday.",
-   "answerToday": "Yes, but it leaves less than you usually spend before payday."
+   "answerToday": "Yes, but it leaves less than you usually spend before payday.",
+   "daysLine": "Takes $500 of your spare cash for Mar 2–15, about $36 a day less those days."
   },
   {
    "name": "later #32",
@@ -69753,7 +69917,8 @@
    },
    "todayLine": null,
    "answer": "Yes, but it's over your spare cash.",
-   "answerToday": "Yes, but it's over your spare cash."
+   "answerToday": "Yes, but it's over your spare cash.",
+   "daysLine": "Takes $178 of your spare cash for May 25–26, about $89 a day less those days."
   },
   {
    "name": "savings-move #0",
@@ -69860,7 +70025,8 @@
    },
    "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, you can."
+   "answerToday": "Yes, you can.",
+   "daysLine": "Takes $25 of your spare cash for Dec 3–6, about $7 a day less those days."
   },
   {
    "name": "savings-move #1",
@@ -70018,7 +70184,8 @@
    },
    "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, you can."
+   "answerToday": "Yes, you can.",
+   "daysLine": null
   },
   {
    "name": "savings-move #2",
@@ -70125,7 +70292,8 @@
    },
    "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, you can."
+   "answerToday": "Yes, you can.",
+   "daysLine": "Takes $25 of your spare cash for Dec 7–20, about $2 a day less those days."
   },
   {
    "name": "savings-move #3",
@@ -70283,7 +70451,8 @@
    },
    "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, you can."
+   "answerToday": "Yes, you can.",
+   "daysLine": null
   },
   {
    "name": "savings-move #4",
@@ -70390,7 +70559,8 @@
    },
    "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, you can."
+   "answerToday": "Yes, you can.",
+   "daysLine": "Takes $25 of your spare cash for Dec 21–Jan 3, about $2 a day less those days."
   },
   {
    "name": "savings-move #5",
@@ -70548,7 +70718,8 @@
    },
    "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, you can."
+   "answerToday": "Yes, you can.",
+   "daysLine": null
   },
   {
    "name": "savings-move #6",
@@ -70655,7 +70826,8 @@
    },
    "todayLine": "That's $243 more than the $57 left today, so the next 3 days get about $81 a day less.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit."
+   "answerToday": "Yes, but it's over today's limit.",
+   "daysLine": "Takes $300 of your spare cash for Dec 3–6, about $75 a day less those days."
   },
   {
    "name": "savings-move #7",
@@ -70813,7 +70985,8 @@
    },
    "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit."
+   "answerToday": "Yes, but it's over today's limit.",
+   "daysLine": null
   },
   {
    "name": "savings-move #8",
@@ -70920,7 +71093,8 @@
    },
    "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit."
+   "answerToday": "Yes, but it's over today's limit.",
+   "daysLine": "Takes $300 of your spare cash for Dec 7–20, about $22 a day less those days."
   },
   {
    "name": "savings-move #9",
@@ -71078,7 +71252,8 @@
    },
    "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit."
+   "answerToday": "Yes, but it's over today's limit.",
+   "daysLine": null
   },
   {
    "name": "savings-move #10",
@@ -71185,7 +71360,8 @@
    },
    "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit."
+   "answerToday": "Yes, but it's over today's limit.",
+   "daysLine": "Takes $300 of your spare cash for Dec 21–Jan 3, about $22 a day less those days."
   },
   {
    "name": "savings-move #11",
@@ -71343,7 +71519,8 @@
    },
    "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit."
+   "answerToday": "Yes, but it's over today's limit.",
+   "daysLine": null
   },
   {
    "name": "savings-move #12",
@@ -71452,7 +71629,8 @@
    },
    "todayLine": null,
    "answer": "Yes, but it's over your spare cash.",
-   "answerToday": "Yes, but it's over your spare cash."
+   "answerToday": "Yes, but it's over your spare cash.",
+   "daysLine": "Takes $445 of your spare cash for Dec 3–6, about $112 a day less those days."
   },
   {
    "name": "savings-move #13",
@@ -71610,7 +71788,8 @@
    },
    "todayLine": "That's $1,143 more than the $57 left today, so the next 13 days get about $88 a day less.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit."
+   "answerToday": "Yes, but it's over today's limit.",
+   "daysLine": null
   },
   {
    "name": "savings-move #14",
@@ -71719,7 +71898,8 @@
    },
    "todayLine": null,
    "answer": "Yes, but it leaves less than you usually spend before payday.",
-   "answerToday": "Yes, but it leaves less than you usually spend before payday."
+   "answerToday": "Yes, but it leaves less than you usually spend before payday.",
+   "daysLine": "Takes $1,200 of your spare cash for Dec 7–20, about $86 a day less those days."
   },
   {
    "name": "savings-move #15",
@@ -71877,7 +72057,8 @@
    },
    "todayLine": "That's $1,143 more than the $57 left today, so the next 13 days get about $88 a day less.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit."
+   "answerToday": "Yes, but it's over today's limit.",
+   "daysLine": null
   },
   {
    "name": "savings-move #16",
@@ -71986,7 +72167,8 @@
    },
    "todayLine": null,
    "answer": "Yes, but it leaves less than you usually spend before payday.",
-   "answerToday": "Yes, but it leaves less than you usually spend before payday."
+   "answerToday": "Yes, but it leaves less than you usually spend before payday.",
+   "daysLine": "Takes $1,200 of your spare cash for Dec 21–Jan 3, about $86 a day less those days."
   },
   {
    "name": "savings-move #17",
@@ -72144,7 +72326,8 @@
    },
    "todayLine": "That's $1,143 more than the $57 left today, so the next 13 days get about $88 a day less.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit."
+   "answerToday": "Yes, but it's over today's limit.",
+   "daysLine": null
   },
   {
    "name": "savings-move #18",
@@ -72524,7 +72707,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "savings-move #19",
@@ -72995,7 +73179,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "savings-move #20",
@@ -73385,7 +73570,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "savings-move #21",
@@ -73856,7 +74042,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "savings-move #22",
@@ -74182,7 +74369,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "savings-move #23",
@@ -74340,7 +74528,8 @@
    },
    "todayLine": "That's $3,943 more than the $57 left today, so the next 13 days get about $304 a day less.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit."
+   "answerToday": "Yes, but it's over today's limit.",
+   "daysLine": null
   },
   {
    "name": "savings-move #24",
@@ -74574,7 +74763,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "savings-move #25",
@@ -74912,7 +75102,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "savings-move #26",
@@ -75146,7 +75337,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "savings-move #27",
@@ -75484,7 +75676,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "savings-move #28",
@@ -75718,7 +75911,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "savings-move #29",
@@ -76056,7 +76250,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "savings-move #30",
@@ -76165,7 +76360,8 @@
    },
    "todayLine": "That's $193 more than the $57 left today, so the next 3 days get about $65 a day less.",
    "answer": "Yes, it's already planned.",
-   "answerToday": "Yes, it's already planned."
+   "answerToday": "Yes, it's already planned.",
+   "daysLine": null
   },
   {
    "name": "savings-move #31",
@@ -76274,7 +76470,8 @@
    },
    "todayLine": "That's $843 more than the $57 left today, so the next 13 days get about $65 a day less.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit."
+   "answerToday": "Yes, but it's over today's limit.",
+   "daysLine": "Takes $500 of your spare cash for Dec 7–20, about $36 a day less those days."
   },
   {
    "name": "savings-move #32",
@@ -76386,7 +76583,8 @@
    },
    "todayLine": null,
    "answer": "Yes, but it's over your spare cash.",
-   "answerToday": "Yes, but it's over your spare cash."
+   "answerToday": "Yes, but it's over your spare cash.",
+   "daysLine": "Takes $223 of your spare cash for Mar 1–2, about $112 a day less those days."
   },
   {
    "name": "strict #0",
@@ -76493,7 +76691,8 @@
    },
    "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, you can."
+   "answerToday": "Yes, you can.",
+   "daysLine": "Takes $25 of your spare cash for Dec 3–6, about $7 a day less those days."
   },
   {
    "name": "strict #1",
@@ -76647,7 +76846,8 @@
    },
    "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, you can."
+   "answerToday": "Yes, you can.",
+   "daysLine": null
   },
   {
    "name": "strict #2",
@@ -76754,7 +76954,8 @@
    },
    "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, you can."
+   "answerToday": "Yes, you can.",
+   "daysLine": "Takes $25 of your spare cash for Dec 7–20, about $2 a day less those days."
   },
   {
    "name": "strict #3",
@@ -76908,7 +77109,8 @@
    },
    "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, you can."
+   "answerToday": "Yes, you can.",
+   "daysLine": null
   },
   {
    "name": "strict #4",
@@ -77015,7 +77217,8 @@
    },
    "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, you can."
+   "answerToday": "Yes, you can.",
+   "daysLine": "Takes $25 of your spare cash for Dec 21–Jan 3, about $2 a day less those days."
   },
   {
    "name": "strict #5",
@@ -77169,7 +77372,8 @@
    },
    "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, you can."
+   "answerToday": "Yes, you can.",
+   "daysLine": null
   },
   {
    "name": "strict #6",
@@ -77689,7 +77893,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "strict #7",
@@ -77843,7 +78048,8 @@
    },
    "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit."
+   "answerToday": "Yes, but it's over today's limit.",
+   "daysLine": null
   },
   {
    "name": "strict #8",
@@ -78322,7 +78528,8 @@
    },
    "todayLine": null,
    "answer": "Only with a change.",
-   "answerToday": "Only with a change."
+   "answerToday": "Only with a change.",
+   "daysLine": null
   },
   {
    "name": "strict #9",
@@ -78476,7 +78683,8 @@
    },
    "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit."
+   "answerToday": "Yes, but it's over today's limit.",
+   "daysLine": null
   },
   {
    "name": "strict #10",
@@ -78583,7 +78791,8 @@
    },
    "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit."
+   "answerToday": "Yes, but it's over today's limit.",
+   "daysLine": "Takes $300 of your spare cash for Dec 21–Jan 3, about $22 a day less those days."
   },
   {
    "name": "strict #11",
@@ -78737,7 +78946,8 @@
    },
    "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit."
+   "answerToday": "Yes, but it's over today's limit.",
+   "daysLine": null
   },
   {
    "name": "strict #12",
@@ -79124,7 +79334,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "strict #13",
@@ -79278,7 +79489,8 @@
    },
    "todayLine": "That's $1,143 more than the $57 left today, so the next 13 days get about $88 a day less.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit."
+   "answerToday": "Yes, but it's over today's limit.",
+   "daysLine": null
   },
   {
    "name": "strict #14",
@@ -79794,7 +80006,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "strict #15",
@@ -79948,7 +80161,8 @@
    },
    "todayLine": "That's $1,143 more than the $57 left today, so the next 13 days get about $88 a day less.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit."
+   "answerToday": "Yes, but it's over today's limit.",
+   "daysLine": null
   },
   {
    "name": "strict #16",
@@ -80176,7 +80390,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "strict #17",
@@ -80330,7 +80545,8 @@
    },
    "todayLine": "That's $1,143 more than the $57 left today, so the next 13 days get about $88 a day less.",
    "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit."
+   "answerToday": "Yes, but it's over today's limit.",
+   "daysLine": null
   },
   {
    "name": "strict #18",
@@ -80735,7 +80951,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "strict #19",
@@ -81425,7 +81642,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "strict #20",
@@ -81830,7 +82048,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "strict #21",
@@ -82520,7 +82739,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "strict #22",
@@ -82912,7 +83132,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "strict #23",
@@ -83387,7 +83608,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "strict #24",
@@ -83648,7 +83870,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "strict #25",
@@ -83978,7 +84201,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "strict #26",
@@ -84239,7 +84463,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "strict #27",
@@ -84569,7 +84794,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "strict #28",
@@ -84817,7 +85043,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "strict #29",
@@ -85147,7 +85374,8 @@
    },
    "todayLine": null,
    "answer": "Not yet.",
-   "answerToday": "Not yet."
+   "answerToday": "Not yet.",
+   "daysLine": null
   },
   {
    "name": "strict #30",
@@ -85256,7 +85484,8 @@
    },
    "todayLine": "That's $193 more than the $57 left today, so the next 3 days get about $65 a day less.",
    "answer": "Yes, it's already planned.",
-   "answerToday": "Yes, it's already planned."
+   "answerToday": "Yes, it's already planned.",
+   "daysLine": null
   },
   {
    "name": "strict #31",
@@ -85593,7 +85822,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   },
   {
    "name": "strict #32",
@@ -85813,7 +86043,8 @@
    },
    "todayLine": null,
    "answer": "Only with savings.",
-   "answerToday": "Only with savings."
+   "answerToday": "Only with savings.",
+   "daysLine": null
   }
  ],
  "rooms": [

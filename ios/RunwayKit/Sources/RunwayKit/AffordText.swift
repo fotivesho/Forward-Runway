@@ -62,6 +62,16 @@ public enum AffordText {
     }
 
     /// A purchase and a goal that's behind (afford-text.ts goalSlowText).
+    /// What a plan does to the days around it, in cash (afford-text.ts daysLine).
+    public static func daysLine(_ check: AffordCheck) -> String? {
+        let r = check.room
+        if (check.card != nil && !check.cash.beyondHorizon) || shownVerdict(check) != .yes || r.before <= 0 { return nil }
+        let take = r.before - max(0, r.after)
+        let days = max(1, r.start.days(until: r.end) + 1)
+        if take < 100 || days < 2 { return nil }
+        return "Takes \(dollars(take)) of your spare cash for \(span(r.start, r.end)), about \(dollars(Cents((Double(take) / Double(days) / 100).rounded(.up)) * 100)) a day less those days."
+    }
+
     public static func goalSlowText(_ g: GoalFit.Slowdown) -> String {
         let after = g.afterCents > 0 ? "\(dollars(g.afterCents)) after this" : "nothing after this"
         return "Slows your \(g.name) goal: you could add up to \(dollars(g.beforeCents)) more a month to it now, \(after)."

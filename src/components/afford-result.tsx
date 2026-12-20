@@ -27,7 +27,7 @@ export function lookOf(check: AffordCheck) {
 }
 
 export { dollars, span } from "@/lib/view/afford-text";
-import { dollars, span, explain, shownVerdict, answerLine } from "@/lib/view/afford-text";
+import { dollars, span, explain, shownVerdict, answerLine, daysLine } from "@/lib/view/afford-text";
 export { explain };
 
 /** One answer tile: label, big number with a small note beside it, a bar, and a status line. */
@@ -347,6 +347,7 @@ export function PlanImpact({
         </Info>
       </p>
       {!hideNote && <NoteLine note={impactNote(check)} />}
+      {daysLine(check) && <p className="mt-1 text-[13px] leading-snug text-muted">{daysLine(check)}</p>}
       {more && <ImpactTiles check={check} reservedCents={reservedCents} own={!!eventId || compact} />}
       {!more && base.verdict === "yes" && <button type="button" onClick={() => setMore(true)} className="mt-2 text-[13px] font-semibold text-brand">See the full picture ›</button>}
       {base.verdict !== "yes" && (() => {

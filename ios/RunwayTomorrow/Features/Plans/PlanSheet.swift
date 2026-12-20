@@ -125,6 +125,9 @@ private struct PlanDetail: View {
                                 .foregroundStyle(.secondary)
                         }
                         VerdictHero(check: check, title: "", reservedCents: request.reservedCents ?? 0)
+                        if let line = AffordText.daysLine(check) {
+                            Text(line).font(.footnote).foregroundStyle(.secondary)
+                        }
                         MoneyCard(check: check, today: today, purchaseDay: event.date)
                         OptionsList(check: check, picked: picked, preview: preview) { pick($0) }
                         if let picked, picked.kind != .holdOff {

@@ -97,6 +97,17 @@ export function answerLine(check: AffordCheck, today?: { amountCents: number; le
   return "Not yet.";
 }
 
+/** What a plan does to the days around it, in cash: "Takes $1,081 of your spare cash for Jan 20 – Feb 2, about $78 a day less those days."
+ * Null on a card, when nothing is taken, or when it needs a change (the change says its own numbers). */
+export function daysLine(check: AffordCheck): string | null {
+  const r = check.room;
+  if ((check.card && !check.cash.beyondHorizon) || shownVerdict(check) !== "yes" || r.before <= 0) return null;
+  const take = r.before - Math.max(0, r.after);
+  const days = Math.max(1, diffDays(r.start, r.end) + 1);
+  if (take < 100 || days < 2) return null;
+  return `Takes ${dollars(take)} of your spare cash for ${span(r.start, r.end)}, about ${dollars(Math.ceil(take / days / 100) * 100)} a day less those days.`;
+}
+
 /** A purchase and a goal that's behind: "Slows your Wedding goal: you could add up to $580 more a month to it now, $380 after this." */
 export function goalSlowText(g: { name: string; beforeCents: number; afterCents: number }): string {
   const after = g.afterCents > 0 ? `${dollars(g.afterCents)} after this` : "nothing after this";

@@ -14,7 +14,7 @@ export function builtinAnswer(m: DashboardModel, today: ISODate, question: strin
   if (question === "Why is today's limit this number?") {
     const st = m.spendToday;
     if (st.by === "budget") {
-      return `Today's limit is ${$(st.cents)}. Your budgets have ${$(st.leftCents)} left for the ${st.daysLeft} days left this month (planned spending already counted), which is about ${$(st.perDayCents)} a day. Cash alone would allow ${$(st.cashCents)} today, so your budgets are the tighter of the two.`;
+      return `Today's limit is ${$(st.cents)}. Your budgets have ${$(st.leftCents)} left for the ${st.daysLeft} days left this month (planned spending already counted), which is about ${$(st.perDayCents)} a day. Your cash would allow ${$(st.cashCents)} today (today's share of your spare cash until payday), so your budgets are the tighter of the two.`;
     }
     if (!period) return null;
     const days = m.plan.days.filter((d) => d.date >= today && d.date <= period.end);
@@ -42,8 +42,8 @@ export function builtinAnswer(m: DashboardModel, today: ISODate, question: strin
     if (st.status === "none") return `You've spent ${$(m.spending.monthTotal)} on everyday things this month. Set a budget in Money to see how that compares.`;
     if (st.status === "tight") return `Cash is tight until payday, so today's limit follows your cash, not your budgets. Keeping to ${$(st.cents)} today keeps you above your minimum.`;
     if (st.status === "over") return `You're ${$(-st.leftCents)} over your budgets this month, counting what's planned. About ${$(st.perDayCents)} a day from here brings it back.`;
-    if (st.aheadCents > 0) return `A little ahead of pace: ${$(st.aheadCents)} more than an even pace by today. About ${$(st.perDayCents)} a day for the ${st.daysLeft} days left keeps you on budget.`;
-    return `Yes. You're ${$(-st.aheadCents)} under an even pace by today, with ${$(st.leftCents)} of your budgets left for the ${st.daysLeft} days left.`;
+    if (st.aheadCents > 0) return `Against your budgets, a little ahead of pace: ${$(st.aheadCents)} more than an even pace through the month by today. About ${$(st.perDayCents)} a day for the ${st.daysLeft} days left keeps you on budget.`;
+    return `Yes, against your budgets: you're ${$(-st.aheadCents)} under an even pace through the month by today, with ${$(st.leftCents)} of your budgets left for the ${st.daysLeft} days left.`;
   }
   if (question === "What's my biggest cost coming up?") {
     const big = m.events.filter((v) => !v.duplicate && v.plannedCents > 0 && v.event.date >= today).sort((a, b) => b.plannedCents - a.plannedCents)[0];

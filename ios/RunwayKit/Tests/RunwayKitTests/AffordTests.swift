@@ -21,6 +21,7 @@ struct AffordTests {
             let todayLine: String?
             let answer: String
             let answerToday: String
+            let daysLine: String?
         }
         struct Room: Decodable {
             let name: String
@@ -52,6 +53,7 @@ struct AffordTests {
             #expect(AffordText.todayLine(check, amountCents: c.request.amountCents, leftTodayCents: 5_700) == c.todayLine, "\(c.name) today line")
             #expect(AffordText.answerLine(check) == c.answer, "\(c.name) answer")
             #expect(AffordText.answerLine(check, amountCents: c.request.amountCents, leftTodayCents: 5_700) == c.answerToday, "\(c.name) answer today")
+            #expect(AffordText.daysLine(check) == c.daysLine, "\(c.name) days line")
         }
     }
 
