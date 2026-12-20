@@ -61,13 +61,13 @@ export function lowWhy(input: EngineInput, f: Forecast, byDay: Record<ISODate, C
     { key: "start", label: "In checking today", cents: whole(f.days[0]!.openingCents) },
     { key: "pay", label: "Paychecks", cents: whole(sums.pay) },
     { key: "bills", label: "Bills and subscriptions", cents: whole(sums.bills) },
-    { key: "cards", label: "Card bills", cents: whole(sums.cards) },
+    { key: "cards", label: "Card bills: charges already on them", cents: whole(sums.cards) },
     { key: "savings", label: "To savings", cents: whole(sums.savings) },
     { key: "other", label: "Other money in and out", cents: whole(sums.other) },
     { key: "plans", label: "Plans", cents: -whole(plans) },
   ];
   const known = rows.reduce((t, r) => t + r.cents, 0);
-  rows.push({ key: "everyday", label: "Usual everyday spending", cents: whole(low) - known });
+  rows.push({ key: "everyday", label: "Usual everyday spending (cash and card)", cents: whole(low) - known });
   return rows.filter((r) => r.key === "start" || r.cents !== 0);
 }
 
