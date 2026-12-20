@@ -112,6 +112,18 @@ private struct PlanDetail: View {
                     }
                     if let check, !decided {
                         if view.checkCredit != nil { payWith }
+                        // As the website: a plan with nothing picked is counted the way you usually pay.
+                        if view.checkCredit != nil, event.paymentAccountId == nil, let card = view.creditCardId,
+                           let share = EverydayCash.paySplit(state.input).first(where: { $0.accountId == card })?.share, share > 0 {
+                            Text("Not picked yet, so card bills and your lowest balance count it the way you usually pay: about \(Int((share * 100).rounded()))% on your card. Pick one to set it.")
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                        }
+                        if event.capCents == nil, event.estimateCents == nil {
+                            Text("The amount is a guess, so it's set aside from your spare cash but not yet counted in card bills. Set the amount to count it everywhere.")
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                        }
                         VerdictHero(check: check, title: "", reservedCents: request.reservedCents ?? 0)
                         MoneyCard(check: check, today: today, purchaseDay: event.date)
                         OptionsList(check: check, picked: picked, preview: preview) { pick($0) }

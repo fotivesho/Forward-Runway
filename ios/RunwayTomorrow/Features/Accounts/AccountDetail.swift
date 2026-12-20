@@ -446,7 +446,7 @@ private struct CardBillRow: View {
             let named = planNames.first.map { " (\($0)\(planNames.count > 1 ? " and more" : ""))" } ?? ""
             return "nothing on it yet: ~\(Format.dollars(r.parts.plansCents)) of your plans\(named) and your usual card spending"
         }
-        if r.projected { return "nothing on it yet: your usual card spending and plans" }
+        if r.projected { return "nothing on it yet: your usual card spending" }
         return "you could pay up to \(Format.dollars(max(0, r.maxCents)))"
     }
 

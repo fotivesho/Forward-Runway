@@ -11,6 +11,7 @@ import { applyPlanOption, bulkPlans, correctEvent, deleteEvent, saveRule, saveTr
 import { addDays, formatShort, type ISODate } from "@/lib/dates";
 import { centsToInput } from "@/lib/money";
 import { checkAffordability, previewOption, type Account } from "@/lib/engine";
+import { everydayPaySplit } from "@/lib/engine/everyday-cash";
 import { toEngineInput } from "@/lib/data/snapshot";
 import type { EventView, Question } from "@/lib/view/dashboard";
 import { ActionForm, DemoCtx, Field, MoneyField, QuickAction, SelectField, Submit } from "./form";
@@ -144,9 +145,14 @@ export function QuickLog({ accounts, today }: { accounts: Account[]; today: ISOD
 export function EventCard({ view, compact = false, dateLabel, trigger, flat = false }: { /** A row in a list, without its own card. */ flat?: boolean; view: EventView; accounts?: Account[]; compact?: boolean; dateLabel?: string; /** Your own row that opens this plan's sheet (Budget, Activity). */ trigger?: (open: () => void) => React.ReactNode }) {
   const { event, estimate, advice, duplicate } = view;
   const savedCredit = !!view.creditCardId && event.paymentAccountId === view.creditCardId;
-  const [credit, setCredit] = useState(savedCredit);
-  const [open, setOpen] = useState(false);
   const planCtx = useContext(PlanCtx);
+  const [credit, setCredit] = useState(savedCredit);
+  // A plan with no card or account picked is counted the way you usually pay (split by your everyday card share).
+  const cardShare = useMemo(() => {
+    if (!planCtx || event.paymentAccountId || !view.creditCardId) return null;
+    return everydayPaySplit(toEngineInput(planCtx.snapshot, planCtx.today)).find((x) => x.accountId === view.creditCardId)?.share ?? 0;
+  }, [planCtx, event.paymentAccountId, view.creditCardId]);
+  const [open, setOpen] = useState(false);
   // Smart estimate for this plan: kind and people from its title, your history, and how your past plans went.
   const smart = useMemo(() => {
     // Your own amount (or one carried over from a similar plan you set): no second guess beside it.
@@ -283,6 +289,16 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
                     </button>
                   )}
                 </div>
+              )}
+              {check && view.checkCredit && !advice?.userDecided && !event.paymentAccountId && cardShare != null && cardShare > 0 && (
+                <p className="mt-1.5 text-[12px] leading-snug text-muted">
+                  Not picked yet, so card bills and your lowest balance count it the way you usually pay: about {Math.round(cardShare * 100)}% on your card. Pick one to set it.
+                </p>
+              )}
+              {check && !advice?.userDecided && event.capCents == null && event.estimateCents == null && (
+                <p className="mt-1.5 text-[12px] leading-snug text-muted">
+                  The amount is a guess, so it&apos;s set aside from your spare cash but not yet counted in card bills. Set the amount to count it everywhere.
+                </p>
               )}
               {check && !advice?.userDecided ? (
                 <PlanImpact
