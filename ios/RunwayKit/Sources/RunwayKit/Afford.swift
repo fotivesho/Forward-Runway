@@ -184,7 +184,7 @@ public enum CardRoom {
             // Your minimum has to hold for the rest of the forecast (as "Can I afford it?" checks), not just to the next payday.
             let lowAfter = real[di...].min()!
             let stillNeeded = max(0, beforeBill - bill - lowAfter)
-            let md = String(st.dueDate.iso.dropFirst(5)).replacingOccurrences(of: "-", with: "/")
+            let md = st.dueDate.short
             let lines = [
                 CardRoomLine(label: "Cash now", cents: f.startingCashCents),
                 CardRoomLine(label: "Paychecks by \(md)", cents: paydays),

@@ -227,7 +227,7 @@ export function PlanBuilder({ snapshot, today, nextPayday, events, calendarIncom
             )}
             {sameKind.length > 0 && (
               <p className="mt-1.5 text-xs text-muted">
-                Already planned this pay period: {sameKind.map((v) => `${v.event.title} ($${Math.round(v.plannedCents / 100)})`).join(", ")}
+                Already planned this pay period: {sameKind.map((v) => `${v.event.title} ($${Math.round(v.plannedCents / 100).toLocaleString("en-US")})`).join(", ")}
               </p>
             )}
           </div>

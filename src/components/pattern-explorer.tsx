@@ -218,7 +218,7 @@ export function PatternExplorer({ data, compact = false }: { data: ExploreData; 
               })}
             </ul>
             {mp.bigDays.length > 0 && (
-              <p className="mt-3 text-xs text-muted">Biggest days: {mp.bigDays.map((b) => `${formatShort(b.d)} ($${Math.round(b.cents / 100)}, ${b.what.toLowerCase()})`).join(" · ")}</p>
+              <p className="mt-3 text-xs text-muted">Biggest days: {mp.bigDays.map((b) => `${formatShort(b.d)} ($${Math.round(b.cents / 100).toLocaleString("en-US")}, ${b.what.toLowerCase()})`).join(" · ")}</p>
             )}
             <Ahead>
               A usual month runs about <Money cents={mp.typicalCents} whole className="font-bold" /> on everyday things. Your budget for next month starts from that, plus your plans.

@@ -1,4 +1,4 @@
-import { dayOfWeek, type ISODate } from "../dates";
+import { dayOfWeek, formatShort, type ISODate } from "../dates";
 import type { Cents } from "../money";
 import { buildForecast } from "./forecast";
 import { spendingBaseline } from "./spending";
@@ -70,7 +70,7 @@ export function cardRoomFor(input: EngineInput, accountId: string, f: Forecast =
     const stillNeeded = Math.max(0, beforeBill - bill - lowAfter);
     const lines = [
       { label: "Cash now", cents: f.startingCashCents },
-      { label: `Paychecks by ${st.dueDate.slice(5).replace("-", "/")}`, cents: paydays },
+      { label: `Paychecks by ${formatShort(st.dueDate)}`, cents: paydays },
       ...(savingsIn > 0 ? [{ label: "Moving in from savings", cents: savingsIn }] : []),
       { label: "Bills & card payments before then", cents: -bills },
       { label: "Plans before then", cents: -plansBy },

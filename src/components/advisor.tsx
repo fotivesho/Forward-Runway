@@ -263,7 +263,7 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
                       <ActionForm action={correctEvent} demoPreview demoNote={false} aria-label="Use the estimate">
                         <input type="hidden" name="eventId" value={event.id} />
                         <input type="hidden" name="estimate" value={String(smart.cents / 100)} />
-                        <Submit variant="secondary" className="btn-sm">Use ~${Math.round(smart.cents / 100)}</Submit>
+                        <Submit variant="secondary" className="btn-sm">Use ~${Math.round(smart.cents / 100).toLocaleString("en-US")}</Submit>
                       </ActionForm>
                     </div>
                   )}
@@ -528,7 +528,7 @@ function NeedCost({ view, likely }: { view: EventView; likely: number | null }) 
         <ActionForm action={correctEvent} demoPreview demoNote={false} className="mt-3 flex justify-center" aria-label="Use the likely cost">
           <input type="hidden" name="eventId" value={id} />
           <input type="hidden" name="estimate" value={String(Math.round(likely / 100))} />
-          <button type="submit" className="press rounded-full bg-brand/15 px-4 py-2 text-sm font-semibold text-brand">Likely ~${Math.round(likely / 100)}</button>
+          <button type="submit" className="press rounded-full bg-brand/15 px-4 py-2 text-sm font-semibold text-brand">Likely ~${Math.round(likely / 100).toLocaleString("en-US")}</button>
         </ActionForm>
       )}
     </div>
