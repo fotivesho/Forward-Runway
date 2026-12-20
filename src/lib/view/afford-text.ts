@@ -98,7 +98,7 @@ export function answerLine(check: AffordCheck, today?: { amountCents: number; le
   // Within spare cash, but it leaves less than your usual spending until payday (the extra money in checking covers that).
   if (v === "yes" && check.room.cushion != null && !(check.card && !check.cash.beyondHorizon) && check.room.cushion - (check.room.keep ?? 0) <= 0) return "Yes, but it leaves less than you usually spend before payday.";
   // Past this pay period's spare cash (or the max card bill): a yes, but never the same yes as a coffee.
-  if (v === "yes" && check.room.cushion != null) return check.cash.viaCard && !check.cash.beyondHorizon ? "Yes, but it's more than checking can cover on the bill." : "Yes, but it's over your spare cash.";
+  if (v === "yes" && check.room.cushion != null) return check.cash.viaCard && !check.cash.beyondHorizon ? "Yes, but the bill goes past your spare cash." : "Yes, but it's over your spare cash.";
   // Bought today and more than today's limit (within spare cash): the days ahead get a little less, so say so.
   if (v === "yes" && today && todayLine(check, today.amountCents, today.leftTodayCents)?.startsWith("That's")) return "Yes, but it's over today's limit.";
   if (v === "yes") return "Yes, you can.";

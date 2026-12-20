@@ -76,7 +76,7 @@ public enum AffordText {
             // Within spare cash, but it leaves less than your usual spending until payday (the extra money in checking covers that).
             if let cushion = check.room.cushion, !(check.card != nil && !check.cash.beyondHorizon), cushion - (check.room.keep ?? 0) <= 0 { return "Yes, but it leaves less than you usually spend before payday." }
             // Past this pay period's spare cash (or the max card bill): a yes, but never the same yes as a coffee.
-            if check.room.cushion != nil { return check.cash.viaCard != nil && !check.cash.beyondHorizon ? "Yes, but it's more than checking can cover on the bill." : "Yes, but it's over your spare cash." }
+            if check.room.cushion != nil { return check.cash.viaCard != nil && !check.cash.beyondHorizon ? "Yes, but the bill goes past your spare cash." : "Yes, but it's over your spare cash." }
             // Bought today and more than today's limit (within spare cash): the days ahead get a little less, so say so.
             if let amountCents, let leftTodayCents, todayLine(check, amountCents: amountCents, leftTodayCents: leftTodayCents)?.hasPrefix("That's") == true {
                 return "Yes, but it's over today's limit."
