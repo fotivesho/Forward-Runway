@@ -377,6 +377,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
         <span className="flex items-center gap-1"><span aria-hidden className="h-1.5 w-1.5 rounded-full bg-out" />Bill</span>
         <span className="flex items-center gap-1"><span aria-hidden className="h-1.5 w-1.5 rounded-full bg-info" />Plan</span>
         <span className="flex items-center gap-1"><span aria-hidden className="font-semibold text-faint">~</span>First look</span>
+        {pd.rows.some((x) => x.lean) && <span className="flex items-center gap-1"><span aria-hidden className="font-medium text-warn/80">needs only</span>bills, savings and plans use up that pay period&apos;s spare cash</span>}
       </p>
       {/* Why a big limit can barely move the balance: card spending leaves checking on the bill's day. */}
       <p className="mt-1 px-1 text-[11px] text-faint">In checking: your balance at each day's end. Card spending leaves it when the bill is paid.</p>
@@ -405,7 +406,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
                   {r.hasIn && <span className="h-1.5 w-1.5 rounded-full bg-in" aria-label="money in" />}
                   {r.hasOut && <span className="h-1.5 w-1.5 rounded-full bg-out" aria-label="bill" />}
                   {r.tripLikely && <Lightbulb size={11} className="text-warn" aria-label="usual trip likely" />}
-                  {r.lean && <span className="text-[11px] font-medium text-warn/80">lean</span>}
+                  {r.lean && <span className="text-[11px] font-medium text-warn/80">needs only</span>}
                   {low && <span className="shrink-0 text-[10px] font-bold uppercase text-warn">Lowest</span>}
                 </span>
                 {label && <span className="line-clamp-2 text-[11px] text-muted break-words">{label}</span>}

@@ -66,6 +66,12 @@ struct DayByDayCard: View {
             .foregroundStyle(.secondary)
             .padding(.horizontal, 4)
             .accessibilityElement(children: .combine)
+            if days.rows.contains(where: { $0.lean }) {
+                (Text("needs only ").fontWeight(.medium).foregroundStyle(Theme.warn.opacity(0.85)) + Text("bills, savings and plans use up that pay period's spare cash"))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, 4)
+            }
             // Why a big limit can barely move the balance: card spending leaves checking on the bill's day.
             Text("In checking: your balance at each day's end. Card spending leaves it when the bill is paid.")
                 .font(.caption2)
@@ -134,7 +140,7 @@ struct DayByDayCard: View {
                             Image(systemName: "lightbulb.fill").scaledFont(10).foregroundStyle(Theme.warn)
                                 .accessibilityLabel("usual trip likely")
                         }
-                        if r.lean { Text("lean").font(.caption2.weight(.medium)).foregroundStyle(Theme.warn.opacity(0.85)) }
+                        if r.lean { Text("needs only").font(.caption2.weight(.medium)).foregroundStyle(Theme.warn.opacity(0.85)) }
                         if isLow(r) {
                             Text("LOWEST").scaledFont(9, weight: .heavy).foregroundStyle(Theme.warn)
                         }
