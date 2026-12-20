@@ -480,7 +480,7 @@ private struct CardBillRow: View {
                 SumLine(label: "Usual spending and bills until it closes" + (bill.closes.map { " \(Format.shortDate($0))" } ?? ""), cents: r.billCents - bill.onCard, sign: true)
                 SumLine(label: "Expected bill", cents: r.billCents, total: true)
                 if let at = atLimits, at < r.billCents - 1_000 {
-                    Text("Keep to your daily limits and it's about \(Text("~" + Format.dollars(at)).fontWeight(.semibold).foregroundStyle(Theme.brand)).")
+                    Text("Keep to your daily limits and it's about \(Text(Format.dollars(at)).fontWeight(.semibold).foregroundStyle(Theme.brand)).")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .padding(.top, 2)

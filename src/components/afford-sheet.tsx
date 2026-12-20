@@ -125,7 +125,7 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
                 <div className={`rounded-2xl border !border-transparent ${onCard ? "p-3.5" : "p-4"} ${LOOK[shownVerdict(check)].panel}`}>
                   <p className={`text-xs font-bold uppercase tracking-[0.1em] ${LOOK[shownVerdict(check)].word}`}>{LOOK[shownVerdict(check)].icon} {onCard ? `On debit · ${said.title}` : said.title}</p>
                   {/* The answer in one plain line first; the why underneath. */}
-                  {!onCard && <p className="mt-1 text-[20px] font-bold leading-tight text-ink">{answerLine(check)}</p>}
+                  {!onCard && <p className="mt-1 text-[20px] font-bold leading-tight text-ink">{answerLine(check, date === today && cents ? { amountCents: cents, leftTodayCents: m.spendToday.cents } : undefined)}</p>}
                   <p className={`mt-1 leading-snug ${onCard ? "text-sm text-ink" : "text-[14px] text-muted"}`}>{said.why}</p>
                 </div>
                 {/* "Only with savings.": the move as one tap, so the answer is something you can do. */}

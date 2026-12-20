@@ -174,6 +174,20 @@ public struct CardBill: Codable, Sendable, Hashable, Identifiable {
         }
     }
 
+    /// card-room.ts plansOnBill: your plans that land on this bill, by name, biggest first: the ones on this card
+    /// and the ones with no card picked yet (the same plans withPlans counts).
+    public func plansOnBill(_ events: [CalendarEvent], today: Day, accountId: String) -> [String] {
+        guard let closes else { return [] }
+        let cost = { (e: CalendarEvent) in e.capCents ?? e.estimateCents ?? 0 }
+        return events
+            .filter { !$0.cancelled && ($0.duplicateOf ?? "").isEmpty && $0.date >= today && $0.decision != .skip && $0.decision != .postpone && $0.estimateSource != "not_spending" }
+            .filter { cost($0) > 0 && ($0.paymentAccountId == accountId || ($0.paymentAccountId ?? "").isEmpty) }
+            .filter { (from == nil || $0.date >= from!) && $0.date <= closes }
+            .enumerated()
+            .sorted { cost($0.element) != cost($1.element) ? cost($0.element) > cost($1.element) : $0.offset < $1.offset }
+            .map(\.element.title)
+    }
+
     /// card-room.ts roomWithCushion: a bill that fits, its room from cash, and the most a purchase on this card
     /// can be with the extra money already in checking counted too (what "Cut it to $X" uses on a card).
     /// Whole dollars, rounded down; the bill's own room is the floor.

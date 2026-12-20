@@ -7,7 +7,7 @@ import { addDays, dayOfWeek, diffDays, formatShort, formatWeekday, isISODate, ty
 import { parseDollars } from "@/lib/money";
 import { checkAffordability, compareScenario, everydayCash, previewOption, nextOccurrence, ruleOccurrences, type Adjustment } from "@/lib/engine";
 import { LOOK, NoteLine, PlanImpact, explain, impactNote } from "./afford-result";
-import { dollars, fitsOutright, shownVerdict } from "@/lib/view/afford-text";
+import { answerLine, dollars, fitsOutright, shownVerdict } from "@/lib/view/afford-text";
 import { Info } from "./info";
 import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
 import { ForecastChart } from "./forecast-chart";
@@ -320,7 +320,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
       {check && (
         <section className="panel p-4 sm:p-5" aria-live="polite" aria-labelledby="wi-a">
           <div className={`rounded-2xl p-4 ${LOOK[shownVerdict(check)].panel} !border-transparent border`}>
-            <h2 id="wi-a" className={`text-lg font-bold leading-snug ${LOOK[shownVerdict(check)].word}`}>{LOOK[shownVerdict(check)].icon} {said.title}</h2>
+            <h2 id="wi-a" className={`text-lg font-bold leading-snug ${LOOK[shownVerdict(check)].word}`}>{LOOK[shownVerdict(check)].icon} {answerLine(check)}</h2>
             {!note && <p className={`mt-1 text-sm ${LOOK[shownVerdict(check)].word}`}>{said.why}</p>}
             <NoteLine note={note} />
             {fix && (

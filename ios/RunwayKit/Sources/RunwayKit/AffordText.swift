@@ -35,14 +35,20 @@ public enum AffordText {
     }
 
     /// The answer in one plain line, before any detail (afford-text.ts answerLine).
-    public static func answerLine(_ check: AffordCheck) -> String {
+    public static func answerLine(_ check: AffordCheck, amountCents: Cents? = nil, leftTodayCents: Cents? = nil) -> String {
         switch shownVerdict(check) {
         case .yes:
             if check.headline == "Yes, it's already planned." { return "Yes, it's already planned." }
             // From the extra money already in checking, with little left above your minimum: still a yes, said plainly.
             if check.room.cushion != nil && (check.lowestUsual ?? check.lowest).after.cents - check.floorCents < 25_000 { return "Yes, but it's tight." }
+            // Within spare cash, but it leaves less than your usual spending until payday (the extra money in checking covers that).
+            if let cushion = check.room.cushion, !(check.card != nil && !check.cash.beyondHorizon), cushion - (check.room.keep ?? 0) <= 0 { return "Yes, but it uses nearly all your spare cash." }
             // Past this pay period's spare cash (or the max card bill): a yes, but never the same yes as a coffee.
             if check.room.cushion != nil { return check.cash.viaCard != nil && !check.cash.beyondHorizon ? "Yes, but it's more than cash can pay on the bill." : "Yes, but it's over your spare cash." }
+            // Bought today and more than today's limit (within spare cash): the days ahead get a little less, so say so.
+            if let amountCents, let leftTodayCents, todayLine(check, amountCents: amountCents, leftTodayCents: leftTodayCents)?.hasPrefix("That's") == true {
+                return "Yes, but it's over today's limit."
+            }
             return "Yes, you can."
         case .yesWithPlan: return check.action.kind == .move ? "Only with savings." : "Only with a change."
         case .notYet: return "Not yet."

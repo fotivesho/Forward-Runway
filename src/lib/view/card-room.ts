@@ -102,6 +102,20 @@ export function cardGuard(bills: CardBill[], today: ISODate): CardGuard | null {
 }
 
 /**
+ * Your plans that land on this bill, by name: the ones on this card, and the ones with no card picked yet
+ * (part of those goes on the card, the way your everyday spending does). The same plans toEngineInput counts.
+ */
+export function plansOnBill(s: Snapshot, today: ISODate, accountId: string, b: { from: ISODate | null; closes: ISODate | null }): string[] {
+  if (!b.closes) return [];
+  return s.calendarEvents
+    .filter((e) => !e.cancelled && !e.duplicateOf && e.date >= today && e.decision !== "skip" && e.decision !== "postpone" && e.estimateSource !== "not_spending")
+    .filter((e) => (e.capCents ?? e.estimateCents ?? 0) > 0 && (e.paymentAccountId === accountId || !e.paymentAccountId))
+    .filter((e) => (!b.from || e.date >= b.from) && e.date <= b.closes!)
+    .sort((x, y) => (y.capCents ?? y.estimateCents ?? 0) - (x.capCents ?? x.estimateCents ?? 0))
+    .map((e) => e.title);
+}
+
+/**
  * A bill that fits: its room from cash, and the most a purchase on this card can be with the extra money
  * already in checking counted too (the same number "Can I afford it?" uses for "Cut it to $X" on a card).
  * Whole dollars, rounded down. Past the max bill the rest still comes out of checking on the due date, so

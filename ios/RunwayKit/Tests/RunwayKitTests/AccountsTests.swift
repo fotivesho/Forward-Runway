@@ -7,6 +7,7 @@ struct AccountsTests {
     struct Case: Decodable {
         let name: String
         let input: EngineInput
+        let events: [CalendarEvent]
         let netWorth: NetWorth
         let accounts: [AccountLine]
         let goals: [GoalLine]
@@ -18,6 +19,7 @@ struct AccountsTests {
         let bills: [Bill]
         let `guard`: CardGuard?
         let withCushion: [Cents]
+        let planNames: [[String]]
     }
 
     /// The web's bill is the room plus three fields, flat.
@@ -62,6 +64,7 @@ struct AccountsTests {
                 #expect(CardGuard.of(mine, today: c.input.today) == card.`guard`, "\(c.name) guard")
                 let ctx = AffordContext(input: c.input, calendarIncomplete: false)
                 #expect(mine.map { $0.roomWithCushion(ctx, accountId: card.accountId) } == card.withCushion, "\(c.name) room with cushion")
+                #expect(mine.map { $0.plansOnBill(c.events, today: c.input.today, accountId: card.accountId) } == card.planNames, "\(c.name) plan names")
             }
         }
     }

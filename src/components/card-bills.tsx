@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { addDays, formatShort, type ISODate } from "@/lib/dates";
 import type { Snapshot } from "@/lib/data/snapshot";
-import { cardBills, roomWithCushion } from "@/lib/view/card-room";
+import { cardBills, plansOnBill, roomWithCushion } from "@/lib/view/card-room";
 import { buildDashboard } from "@/lib/view/dashboard";
 import { cardBillToCome } from "@/lib/view/plan-days";
 import { toEngineInput } from "@/lib/data/snapshot";
@@ -91,7 +91,7 @@ export function CardBills({ snapshot, today, accountId, inSheet = false }: { sna
                 <span className={`mt-2 block text-[13px] font-semibold ${fits ? "text-brand" : "text-warn"}`}>{fits ? ((withCushion.get(r.due) ?? 0) > gap ? <>✓ Fits · room for <Money cents={gap} whole /> more from cash, <Money cents={withCushion.get(r.due)!} whole /> counting the extra money in checking</> : <>✓ Fits · room for <Money cents={gap} whole /> more</>) : <><Money cents={gap} whole /> more than cash covers</>}</span>
                 <span className="mt-0.5 flex items-center justify-between gap-2 text-[12.5px] text-faint">
                   <span className="min-w-0">
-                    {r.projected && r.onCard > 0 ? <><Money cents={r.onCard} whole /> on it so far{r.billCents > r.onCard ? <> + ~<Money cents={r.billCents - r.onCard} whole /> still to come</> : null}</> : r.projected ? (r.parts.plansCents >= 10_000 ? <>nothing on it yet: ~<Money cents={r.parts.plansCents} whole /> of your plans and your usual card spending</> : <>nothing on it yet: your usual card spending and plans</>) : <>you could pay up to <Money cents={Math.max(0, r.maxCents)} whole /></>}
+                    {r.projected && r.onCard > 0 ? <><Money cents={r.onCard} whole /> on it so far{r.billCents > r.onCard ? <> + ~<Money cents={r.billCents - r.onCard} whole /> still to come</> : null}</> : r.projected ? (r.parts.plansCents >= 10_000 ? <>nothing on it yet: ~<Money cents={r.parts.plansCents} whole /> of your plans{plansOnBill(snapshot, today, accountId, r)[0] ? <> ({plansOnBill(snapshot, today, accountId, r)[0]}{plansOnBill(snapshot, today, accountId, r).length > 1 ? " and more" : ""})</> : null} and your usual card spending</> : <>nothing on it yet: your usual card spending and plans</>) : <>you could pay up to <Money cents={Math.max(0, r.maxCents)} whole /></>}
                   </span>
                   <ChevronDown size={13} className={`shrink-0 transition ${on ? "rotate-180" : ""}`} aria-hidden />
                 </span>
@@ -103,12 +103,16 @@ export function CardBills({ snapshot, today, accountId, inSheet = false }: { sna
                       <Line label={r.onCard > 0 ? "On the card now" : "On it so far"} cents={r.onCard} />
                       {/* What's still to come, in its parts: a big plan on the card is named as a plan, not hidden in "usual". */}
                       {r.parts.scheduledCents - r.onCard > 0 && <Line label="Card bills & subscriptions still to post" cents={r.parts.scheduledCents - r.onCard} sign />}
-                      {r.parts.plansCents > 0 && <Line label="Your plans on it" cents={r.parts.plansCents} sign />}
+                      {r.parts.plansCents > 0 && (() => {
+                        const names = plansOnBill(snapshot, today, accountId, r);
+                        const said = names.length > 2 ? `${names.slice(0, 2).join(", ")} + ${names.length - 2} more` : names.join(", ");
+                        return <Line label={`Your plans on it${said ? ` (${said})` : ""}`} cents={r.parts.plansCents} sign />;
+                      })()}
                       <Line label={`Everyday spending at your usual pace${r.closes ? `, to ${formatShort(r.closes)}` : ""}`} cents={r.billCents - Math.max(r.onCard, r.parts.scheduledCents) - r.parts.plansCents} sign />
                       <Line label="Expected bill" cents={r.billCents} total />
                       {atLimits.has(r.due) && atLimits.get(r.due)! < r.billCents - 1_000 && (
                         <p className="pt-1.5 text-xs text-muted">
-                          Keep to your daily limits and it&apos;s about <b className="font-semibold tabular text-brand">~<Money cents={atLimits.get(r.due)!} whole /></b>.
+                          Keep to your daily limits and it&apos;s about <b className="font-semibold tabular text-brand"><Money cents={atLimits.get(r.due)!} whole /></b>.
                         </p>
                       )}
                     </>

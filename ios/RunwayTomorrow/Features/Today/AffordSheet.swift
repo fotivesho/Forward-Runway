@@ -124,7 +124,8 @@ struct AffordSheet: View {
                             Text("ON DEBIT").font(.caption.weight(.bold)).tracking(1).foregroundStyle(.secondary)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                         }
-                        VerdictHero(check: check, title: label.trimmingCharacters(in: .whitespaces))
+                        VerdictHero(check: check, title: label.trimmingCharacters(in: .whitespaces),
+                                    amountCents: day == today ? amount.cents : nil, leftTodayCents: day == today ? leftToday : nil)
                             .transition(.move(edge: .bottom).combined(with: .opacity))
                         // "Only with savings.": the move as one tap, so the answer is something you can do.
                         if cardFits == nil, AffordText.shownVerdict(check) == .yesWithPlan, check.action.kind == .move,
@@ -395,6 +396,9 @@ struct VerdictHero: View {
     let check: AffordCheck
     let title: String
     var reservedCents: Cents = 0
+    /// Bought today: the amount and today's limit, so a buy past today's limit says so (answerLine).
+    var amountCents: Cents? = nil
+    var leftTodayCents: Cents? = nil
 
     /// One of the app's few answers, the same words as the website: Fits, Planned, With a change, Not yet.
     static func word(_ c: AffordCheck) -> String { AffordText.word(c) }
@@ -422,7 +426,7 @@ struct VerdictHero: View {
                     .symbolEffect(.bounce, value: check.verdict)
                 VStack(alignment: .leading, spacing: 2) {
                     // The answer in one plain line (as on the website); the why underneath.
-                    Text(AffordText.answerLine(check))
+                    Text(AffordText.answerLine(check, amountCents: amountCents, leftTodayCents: leftTodayCents))
                         .font(.title3.weight(.bold))
                         .foregroundStyle(Theme.display)
                     if !title.isEmpty {

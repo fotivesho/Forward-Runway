@@ -52,7 +52,7 @@ import { cashFlow, monthBuckets, payPeriodBuckets } from "../view/spend";
 import { fixedCosts, weekdayShape } from "../view/insights";
 import { confirmedOneOffs } from "../view/one-offs";
 import { pastWeekdays, planDays } from "../view/plan-days";
-import { cardBills, cardGuard, roomWithCushion } from "../view/card-room";
+import { cardBills, cardGuard, plansOnBill, roomWithCushion } from "../view/card-room";
 import { accountLines, goalLines, netWorth } from "../view/accounts";
 import { buildEventViews, categoryAverages, eventCorrections } from "../view/dashboard";
 import { estimatePlan, planCategory, readTitle } from "../view/estimate";
@@ -483,7 +483,7 @@ describe("iOS golden fixtures", () => {
       return reqs.map((req, i) => {
         const check = checkAffordability(ctx, req);
         const previews = [check.action, ...check.alternatives].map((option) => previewOption(ctx, req, option));
-        return { name: `${name} #${i}`, context: name, request: req, expected: check, previews, said: explain(check, req.reservedCents ?? 0), todayLine: todayLine(check, req.amountCents, 5_700), answer: answerLine(check) };
+        return { name: `${name} #${i}`, context: name, request: req, expected: check, previews, said: explain(check, req.reservedCents ?? 0), todayLine: todayLine(check, req.amountCents, 5_700), answer: answerLine(check), answerToday: answerLine(check, { amountCents: req.amountCents, leftTodayCents: 5_700 }) };
       });
     });
     const rooms = Object.entries(inputs).flatMap(([name, { input }]) =>
@@ -765,6 +765,7 @@ describe("iOS golden fixtures", () => {
       return {
         name: `${today} ${kind}`,
         input: { ...clean, accounts: clean.accounts.map(({ balanceUpdatedAt: _, ...a }) => a) },
+        events: demo.calendarEvents,
         netWorth: netWorth(snap, today, f),
         accounts: JSON.parse(JSON.stringify(accountLines(snap, today))),
         goals: goalLines(snap, today, f),
@@ -773,6 +774,8 @@ describe("iOS golden fixtures", () => {
           bills: cardBills(snap, today, a.id),
           guard: cardGuard(cardBills(snap, today, a.id), today),
           // Room counting the extra money already in checking (the same input the phone decodes, no plans).
+          // The demo's plans that land on each bill, by name.
+          planNames: cardBills(snap, today, a.id).map((b) => plansOnBill({ ...snap, calendarEvents: demo.calendarEvents }, today, a.id, b)),
           withCushion: cardBills(snap, today, a.id).map((b) => roomWithCushion({ input: { ...clean, accounts: clean.accounts.map(({ balanceUpdatedAt: _, ...x }) => x) } as EngineInput, events: [], calendarIncomplete: false, nextPayday: null }, a.id, b)),
         })),
       };
