@@ -138,9 +138,10 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
   // Best day: the first that fits from spare cash (and, today, within today's limit); else the one that draws least from the extra in checking.
   const fits = timeChecks.filter((t) => fitsOutright(t.c));
   const overToday = (t: (typeof timeChecks)[number]) => t.date === today && !!cents && todayLine(t.c, cents, m.spendToday.cents)?.startsWith("That's");
-  const firstGood = fits.find((t) => t.c.room.cushion == null && !overToday(t))
-    ?? fits.find((t) => t.c.room.cushion == null)
-    ?? [...fits].sort((a, b) => (a.c.room.cushion ?? 0) - (b.c.room.cushion ?? 0))[0];
+  const notOver = fits.filter((t) => !overToday(t));
+  const firstGood = notOver.find((t) => t.c.room.cushion == null)
+    ?? [...notOver].sort((a, b) => (a.c.room.cushion ?? 0) - (b.c.room.cushion ?? 0))[0]
+    ?? fits[0];
   // The other way to pay, and the cheapest fix that works: another card, then another day; savings and the rest stay in the options.
   const other = payChecks.find((o) => o.id !== payWith) ?? null;
   // On the Debit / Credit switch: a ✓ beside the one that fits, only when debit and card answer differently.

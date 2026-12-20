@@ -126,6 +126,8 @@ export function daysLine(check: AffordCheck): string | null {
   const take = r.before - Math.max(0, r.after);
   const days = Math.max(1, diffDays(r.start, r.end) + 1);
   if (take < 100 || days < 2) return null;
+  // All of it: never a "$81 a day less" bigger than the days' own limits.
+  if (r.after <= 0) return `Takes all ${dollars(take)} of your spare cash for ${span(r.start, r.end)}, so those days have nothing left for everyday things.`;
   return `Takes ${dollars(take)} of your spare cash for ${span(r.start, r.end)}, about ${dollars(Math.ceil(take / days / 100) * 100)} a day less those days.`;
 }
 

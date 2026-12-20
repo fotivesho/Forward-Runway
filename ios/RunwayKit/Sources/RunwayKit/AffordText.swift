@@ -94,6 +94,8 @@ public enum AffordText {
         let take = r.before - max(0, r.after)
         let days = max(1, r.start.days(until: r.end) + 1)
         if take < 100 || days < 2 { return nil }
+        // All of it: never a per-day cut bigger than the days' own limits.
+        if r.after <= 0 { return "Takes all \(dollars(take)) of your spare cash for \(span(r.start, r.end)), so those days have nothing left for everyday things." }
         return "Takes \(dollars(take)) of your spare cash for \(span(r.start, r.end)), about \(dollars(Cents((Double(take) / Double(days) / 100).rounded(.up)) * 100)) a day less those days."
     }
 
