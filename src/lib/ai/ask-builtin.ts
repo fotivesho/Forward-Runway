@@ -77,7 +77,12 @@ export function builtinAnswer(m: DashboardModel, today: ISODate, question: strin
     if (!s) return null;
     const r = profileFor(s, today).runway;
     if (!r) return "There isn't a savings account to measure yet. Add one in Accounts to see this.";
-    return `About ${r.months} months. Your savings of ${$(r.savingsCents)} would cover home, bills and subscriptions (${$(r.monthlyCents)} a month) if no pay came in.`;
+    // Protected goals (a wedding fund) are never touched, so they're left out of what would last.
+    const locked = m.goals.filter((g) => g.goal.protected).reduce((t, g) => t + Math.max(0, g.balanceCents), 0);
+    const usable = Math.max(0, r.savingsCents - locked);
+    const months = Math.round((usable * 10) / r.monthlyCents) / 10;
+    const lockedNote = locked > 0 ? ` That leaves out ${$(locked)} in protected goals, which is never used; with it, about ${r.months} months.` : "";
+    return `About ${months} months. ${$(usable)} of savings you could use would cover home, bills and subscriptions (${$(r.monthlyCents)} a month) if no pay came in.${lockedNote}`;
   }
   if (question === "When is my lowest balance?") {
     if (!s) return null;

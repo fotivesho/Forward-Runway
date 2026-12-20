@@ -131,9 +131,14 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
                 </div>
                 {/* "Only with savings.": the move as one tap, so the answer is something you can do. */}
                 {!onCard && shownVerdict(check) === "yes_with_plan" && check.action.kind === "move" && (check.action.apply?.moves?.length ?? 0) > 0 && (
-                  <MoveNow key={`${cents}-${date}`} action={check.action} by={check.action.apply?.date ?? date} names={snapshot.accounts} />
+                  <MoveNow key={`${cents}-${date}`} action={check.action} by={check.action.apply?.date ?? date} today={today} names={snapshot.accounts} />
                 )}
                 {onToday && <p className="px-1 text-[13px] font-semibold text-ink">{onToday}</p>}
+                {/* Needs savings or doesn't fit: say which savings are protected and never used, so "can't cover it" isn't a mystery. */}
+                {!onCard && shownVerdict(check) !== "yes" && (() => {
+                  const locked = m.goals.filter((g) => g.goal.protected && g.balanceCents > 0);
+                  return locked.length ? <p className="px-1 text-[13px] text-muted">🔒 {locked.map((g) => `${g.goal.name} (${dollars(g.balanceCents)})`).join(" and ")} {locked.length === 1 ? "is" : "are"} protected, so {locked.length === 1 ? "it's" : "they're"} never used for this. You can change that on the goal.</p> : null;
+                })()}
                 {/* Only when it matters: $50 a month or more off the goal, or past your spare cash. */}
                 {slows && check && ((cents ?? 0) >= 25_000 && slows.beforeCents - slows.afterCents >= 5_000 || check.room.cushion != null) && <p className="px-1 text-[13px] text-muted">{goalSlowText(slows)}</p>}
                 {cardMiss?.fix ? (
@@ -161,14 +166,14 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
 }
 
 /** The savings move as a button: planned as a transfer into checking (never a protected fund: the engine only suggests others). */
-function MoveNow({ action, by, names }: { action: AffordCheck["action"]; by: ISODate; names: Array<{ id: string; name: string }> }) {
+function MoveNow({ action, by, today, names }: { action: AffordCheck["action"]; by: ISODate; today: ISODate; names: Array<{ id: string; name: string }> }) {
   const demo = useContext(DemoCtx);
   const [busy, start] = useTransition();
   const [done, setDone] = useState<string | null>(null);
   const moves = action.apply?.moves ?? [];
   const total = moves.reduce((t, m) => t + m.cents, 0);
   const from = moves.map((m) => names.find((a) => a.id === m.fromAccountId)?.name ?? "savings").join(" and ");
-  const label = `Move ${dollars(total)} from ${from} by ${formatShort(by)}`;
+  const label = `Move ${dollars(total)} from ${from} ${by <= today ? "today" : `by ${formatShort(by)}`}`;
   if (done) return <p className="px-1 text-center text-[13px] font-semibold text-brand">{done}</p>;
   return (
     <button

@@ -53,6 +53,18 @@ struct AffordSheet: View {
 
     private var today: Day { .today() }
 
+    /// "🔒 Wedding ($9,600) is protected, so it's never used for this." Nil when nothing is protected.
+    private var lockedLine: String? {
+        let inp = input
+        let locked = inp.goals.filter { $0.protected == true }.compactMap { g -> (String, Cents)? in
+            guard let id = g.accountId, let bal = inp.accounts.first(where: { $0.id == id })?.balanceCents, bal > 0 else { return nil }
+            return (g.name, bal)
+        }
+        if locked.isEmpty { return nil }
+        let names = locked.map { "\($0.0) (\(AffordText.dollars($0.1)))" }.joined(separator: " and ")
+        return "🔒 \(names) \(locked.count == 1 ? "is" : "are") protected, so \(locked.count == 1 ? "it's" : "they're") never used for this. You can change that on the goal."
+    }
+
     private var input: EngineInput {
         EngineMapping.input(today: today, accounts: accounts, rules: rules, transactions: transactions,
                             statements: statements, goals: goals, overrides: overrides, transfers: transfers, settings: settingsRows.first, plans: PlanStore.decode(plansData).events)
@@ -137,7 +149,7 @@ struct AffordSheet: View {
                                     .frame(maxWidth: .infinity, alignment: .center)
                             } else {
                                 Button { planMoves(moves, by: check.action.apply?.date ?? day) } label: {
-                                    Text("Move \(AffordText.dollars(moves.reduce(0) { $0 + $1.cents })) from \(moveNames(moves)) by \((check.action.apply?.date ?? day).short)")
+                                    Text("Move \(AffordText.dollars(moves.reduce(0) { $0 + $1.cents })) from \(moveNames(moves)) \((check.action.apply?.date ?? day) <= today ? "today" : "by \((check.action.apply?.date ?? day).short)")")
                                         .font(.subheadline.weight(.semibold))
                                         .frame(maxWidth: .infinity)
                                 }
@@ -148,6 +160,13 @@ struct AffordSheet: View {
                         if day == today, let left = leftToday, let line = AffordText.todayLine(check, amountCents: amount.cents, leftTodayCents: left, budgetDaysLeft: budgetDaysLeft) {
                             Text(line)
                                 .font(.footnote.weight(.semibold))
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                        }
+                        // Needs savings or doesn't fit: say which savings are protected and never used (as on the website).
+                        if cardFits == nil, AffordText.shownVerdict(check) != .yes, let line = lockedLine {
+                            Text(line)
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                         }
                         // Only when it matters: a buy of $250+ that takes $50 a month or more off the goal, or past your spare cash.

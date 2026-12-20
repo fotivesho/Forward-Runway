@@ -202,7 +202,7 @@ public enum Purchase {
         }
         if need > 0 {
             for s in sources where s.useCents > 0 {
-                steps.append("Move \(Money.format(s.useCents)) from \(s.name) to checking by \(transferDate!.short).")
+                steps.append("Move \(Money.format(s.useCents)) from \(s.name) to checking \(transferDate! <= input.today ? "today" : "by \(transferDate!.short)").")
             }
             steps.append("Buy on \(req.date.short)\(withName).")
             if let pick = rebuild.first(where: \.feasible) {

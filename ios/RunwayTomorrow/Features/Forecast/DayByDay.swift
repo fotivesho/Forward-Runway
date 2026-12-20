@@ -15,6 +15,8 @@ struct DayByDayCard: View {
     let transactions: [OneTimeTransaction]
     /// The chart's lowest day (usual pace), so the table marks the same day.
     var lowDate: Day? = nil
+    /// Pay periods and plans, to say where a small limit's pay period went (as on the website).
+    var limits: DayLimits? = nil
 
     @Environment(\.modelContext) private var context
     @Query(sort: \AccountRecord.sortOrder) private var accounts: [AccountRecord]
@@ -234,6 +236,21 @@ struct DayByDayCard: View {
 
     // MARK: Detail
 
+    /// A small limit on a quiet day: where that pay period's spare cash went (forecast-view.tsx).
+    private func smallWhy(_ r: PlanDayRow) -> String? {
+        guard let limits, let l = r.limit,
+              let per = limits.payPeriods.first(where: { $0.start <= r.date && r.date <= $0.end }),
+              per.perDayCents < 1_500, l.cents < 1_500 || r.lean else { return nil }
+        let big = limits.events.filter { $0.duplicate == nil && $0.plannedCents > 0 && $0.event.date >= per.start && $0.event.date <= per.end }
+            .sorted { $0.plannedCents > $1.plannedCents }.prefix(3)
+        let span = "\(per.start.short) – \(per.end.short)"
+        let each = per.perDayCents < 500 ? "these days have almost nothing left for everyday things" : "these days get about \(Format.dollars(per.perDayCents)) each"
+        let head = big.isEmpty
+            ? "The paycheck that covers \(span) has little left after bills and savings, so \(each)."
+            : "The paycheck that covers \(span) is mostly set aside for your plans (\(big.map { "\($0.event.title) \(Format.dollars($0.plannedCents))" }.joined(separator: ", "))), so \(each)."
+        return head + " Checking still holds extra money above your minimum; these limits just keep that paycheck from running short."
+    }
+
     private func detail(_ r: PlanDayRow) -> some View {
         let items = forecastDays.first { $0.day == r.date }?.items ?? []
         return VStack(alignment: .leading, spacing: 12) {
@@ -252,7 +269,9 @@ struct DayByDayCard: View {
                 let reasons = l.reasons.filter { !$0.hasPrefix("Usually") }
                 if !reasons.isEmpty { ReasonRows(reasons: reasons, date: r.date, today: today) }
             }
-            if items.isEmpty && r.plans.isEmpty {
+            if let why = smallWhy(r) {
+                Text(why).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            } else if items.isEmpty && r.plans.isEmpty {
                 Text("Nothing scheduled. Just everyday life.").font(.caption).foregroundStyle(.secondary)
             }
             if !r.plans.isEmpty {

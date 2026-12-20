@@ -6,6 +6,7 @@ import { coverShortfall } from "@/app/app/actions";
 import { avgDailyCardSpend, buildForecast, HORIZONS } from "@/lib/engine";
 import { addDays, dayOfWeek, diffDays, eachDay, formatShort, formatWeekday, type ISODate } from "@/lib/dates";
 import { tidyLabel } from "@/lib/labels";
+import { dollars } from "@/lib/view/afford-text";
 import { ReasonRows } from "@/components/reason-rows";
 import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
 import { lowWhy, realLine } from "@/lib/view/real-line";
@@ -418,7 +419,20 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
                     </p>
                   )}
                   {l && <ReasonRows reasons={l.reasons.filter((r) => !/^Usually/.test(r))} date={d.date} />}
-                  {marks === 0 && <p className="text-xs text-muted">Nothing scheduled. Just everyday life.</p>}
+                  {(() => {
+                    // A small limit on a quiet day: say where that pay period's spare cash went (usually big plans).
+                    const per = m.payPeriods.find((p) => p.start <= d.date && d.date <= p.end);
+                    const small = l && per && per.perDayCents < 1_500 && (l.cents < 1_500 || r.lean);
+                    if (!small || !per) return marks === 0 ? <p className="text-xs text-muted">Nothing scheduled. Just everyday life.</p> : null;
+                    const big = m.allEvents.filter((v) => !v.duplicate && v.plannedCents > 0 && v.event.date >= per.start && v.event.date <= per.end).sort((a, b) => b.plannedCents - a.plannedCents).slice(0, 3);
+                    const names = big.map((v) => `${v.event.title} ${dollars(v.plannedCents)}`).join(", ");
+                    return (
+                      <p className="text-xs text-muted">
+                        {big.length ? <>The paycheck that covers {formatShort(per.start)} – {formatShort(per.end)} is mostly set aside for your plans ({names}), so {per.perDayCents < 500 ? "these days have almost nothing left for everyday things" : <>these days get about {dollars(per.perDayCents)} each</>}.</> : <>The paycheck that covers {formatShort(per.start)} – {formatShort(per.end)} has little left after bills and savings, so these days get about {dollars(per.perDayCents)} each.</>}
+                        {" "}Checking still holds extra money above your minimum; these limits just keep that paycheck from running short.
+                      </p>
+                    );
+                  })()}
                   {plans.length > 0 && (
                     <ul className="space-y-1">
                       {plans.map((v) => (

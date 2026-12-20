@@ -182,7 +182,7 @@ export function planPurchase(input: EngineInput, req: PurchaseRequest, horizonDa
   }
   if (need > 0) {
     for (const s of sources.filter((x) => x.useCents > 0)) {
-      steps.push(`Move ${formatCents(s.useCents)} from ${s.name} to checking by ${formatShort(transferDate!)}.`);
+      steps.push(`Move ${formatCents(s.useCents)} from ${s.name} to checking ${transferDate! <= input.today ? "today" : `by ${formatShort(transferDate!)}`}.`);
     }
     steps.push(`Buy on ${formatShort(req.date)}${payAcct ? ` with ${payAcct.name}` : ""}.`);
     const pick = rebuild.find((r) => r.feasible);

@@ -175,11 +175,11 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
   const move =
     check && alreadyShort && moveNeed > 0 && moveFrom && (moveFrom.balanceCents ?? 0) >= moveNeed
       ? {
-          label: `Plan a ${formatCentsWhole(moveNeed)} move from savings by ${formatShort(moveBy)}`,
+          label: `Plan a ${formatCentsWhole(moveNeed)} move from savings ${moveBy <= today ? "today" : `by ${formatShort(moveBy)}`}`,
           go: async () => {
             if (demo) return setMoved(`Demo: a ${formatCentsWhole(moveNeed)} move from ${moveFrom.name} would be planned for ${formatShort(moveBy)}.`);
             const r = await coverShortfall(moveFrom.id, moveNeed, moveBy);
-            setMoved(r.ok ? `✓ Planned: ${formatCentsWhole(moveNeed)} from ${moveFrom.name} by ${formatShort(moveBy)}.` : (r.error ?? "Couldn't plan it."));
+            setMoved(r.ok ? `✓ Planned: ${formatCentsWhole(moveNeed)} from ${moveFrom.name} ${moveBy <= today ? "today" : `by ${formatShort(moveBy)}`}.` : (r.error ?? "Couldn't plan it."));
           },
         }
       : null;
