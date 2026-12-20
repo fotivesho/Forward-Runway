@@ -130,7 +130,9 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
               <CountUpMoney cents={st.cents} whole />
             </p>
             {/* What you've spent today is already taken out, so "$55" never reads as before the lunch you bought. */}
-            {plan.todayCap.spentCents > 0 && <p className="mt-1.5 text-[13px] text-muted">left of today&apos;s <Money cents={st.cents + plan.todayCap.spentCents} whole /> · <Money cents={plan.todayCap.spentCents} /> spent so far</p>}
+            {plan.todayCap.spentCents > 0 && <p className="mt-1.5 text-[13px] text-muted">{st.by === "budget"
+              ? <><Money cents={plan.todayCap.spentCents} /> spent today. What&apos;s left of {new Date(`${today}T12:00:00`).toLocaleString("en-US", { month: "long" })}&apos;s budget comes to about this much a day, today included.</>
+              : <>left of today&apos;s <Money cents={st.cents + plan.todayCap.spentCents} whole /> · <Money cents={plan.todayCap.spentCents} /> spent so far</>}</p>}
             <p className="mt-3 text-sm text-faint">
               {m.lean ? (
                 <>today · running lean until {formatShort(m.lean.until)}<Info label="Lean mode">We recommend lean mode until <b>{formatShort(m.lean.until)}</b>.{m.lean.shortCents > 0 ? <> This pay period is short by <b><Money cents={m.lean.shortCents} whole /></b>.</> : null} Each day&apos;s limit is just what that day usually needs, from your history: groceries when they&apos;re due, transit on workdays, nothing for dining out or shopping. Even if savings covers the gap, staying lean refills it sooner.</Info></>
