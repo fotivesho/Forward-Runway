@@ -95,15 +95,15 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
           {/* When: a few likely days as chips; any other day behind the last one. */}
           {/* One row that scrolls sideways on a narrow phone, never wrapping; the day strip opens under it. */}
           <div className="-mx-1 flex items-center gap-1.5 overflow-x-auto px-1 text-[13px] [scrollbar-width:none]" role="group" aria-label="When">
-            <span className="mr-1 shrink-0 text-muted">When</span>
+            <span className="mr-1 shrink-0 text-muted max-[400px]:sr-only">When</span>
             {whenChips(today, m.nextPayday).map((c) => (
               <button key={c.date} type="button" onClick={() => { setDate(c.date); setPicking(false); }} aria-pressed={date === c.date}
-                className={`min-h-8 shrink-0 whitespace-nowrap rounded-full px-3 font-semibold transition ${date === c.date ? "bg-brand text-brand-ink" : "border border-line bg-surface-2/70 text-ink"}`}>
+                className={`min-h-8 shrink-0 whitespace-nowrap rounded-full px-2.5 font-semibold transition ${date === c.date ? "bg-brand text-brand-ink" : "border border-line bg-surface-2/70 text-ink"}`}>
                 {c.label}
               </button>
             ))}
             {!(picking || !whenChips(today, m.nextPayday).some((c) => c.date === date)) && (
-              <button type="button" onClick={() => setPicking(true)} className="min-h-8 shrink-0 whitespace-nowrap rounded-full border border-line bg-surface-2/70 px-3 font-semibold text-ink">Other day ›</button>
+              <button type="button" onClick={() => setPicking(true)} className="min-h-8 shrink-0 whitespace-nowrap rounded-full border border-line bg-surface-2/70 px-2.5 font-semibold text-ink">Other day ›</button>
             )}
           </div>
           {(picking || !whenChips(today, m.nextPayday).some((c) => c.date === date)) && <DayStrip today={today} value={date} onChange={setDate} />}

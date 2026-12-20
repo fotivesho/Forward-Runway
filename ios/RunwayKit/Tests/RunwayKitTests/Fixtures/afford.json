@@ -25912,7 +25912,7 @@
     "why": "Needs $1,741 from Emergency fund. If you don't move savings, checking would go below $0 on Dec 4, down to −$1,241 on Dec 6: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $1,741 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "demo #19",
@@ -26604,7 +26604,7 @@
     "why": "Needs $1,168 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 15, when the $5,605 Visa Rewards bill is paid, down to −$667 on Jan 17: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $1,168 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "demo #20",
@@ -26983,7 +26983,7 @@
     "why": "Needs $1,168 from Emergency fund. If you don't move savings, checking would go below $0 on Dec 15, down to −$667 on Jan 17: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $1,168 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "demo #21",
@@ -27675,7 +27675,7 @@
     "why": "Needs $1,168 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 15, when the $5,605 Visa Rewards bill is paid, down to −$667 on Jan 17: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $1,168 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "demo #22",
@@ -28054,7 +28054,7 @@
     "why": "Needs $1,168 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 2, down to −$667 on Jan 17: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $1,168 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "demo #23",
@@ -28530,7 +28530,7 @@
     "why": "Needs $720 from Emergency fund. If you don't move savings, checking would go below $0 (to −$220) on Feb 28, when Wedding savings ($300) comes out: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $720 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "demo #24",
@@ -33263,7 +33263,7 @@
     "why": "Needs $1,741 from Emergency fund. If you don't move savings, checking would go below $0 on Dec 4, down to −$1,241 on Dec 6: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $1,741 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "demo-quiet #19",
@@ -33737,7 +33737,7 @@
     "why": "Needs $699 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 15, when the $5,605 Visa Rewards bill is paid, down to −$198 on Jan 17: you could be charged an overdraft fee."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $699 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "demo-quiet #20",
@@ -34116,7 +34116,7 @@
     "why": "Needs $1,082 from Emergency fund. If you don't move savings, checking would go below $0 on Dec 15, down to −$581 on Dec 20: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $1,082 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "demo-quiet #21",
@@ -34590,7 +34590,7 @@
     "why": "Needs $699 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 15, when the $5,605 Visa Rewards bill is paid, down to −$198 on Jan 17: you could be charged an overdraft fee."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $699 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "demo-quiet #22",
@@ -34969,7 +34969,7 @@
     "why": "Needs $753 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 2, down to −$252 on Jan 3: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $753 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "demo-quiet #23",
@@ -38562,7 +38562,7 @@
     "why": "Needs $172 from Emergency fund. If you don't move savings, your balance would dip to $328 on Jan 17, under your $500 minimum. The extra money already in checking covers the rest."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $172 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "plans-debit #7",
@@ -39231,7 +39231,7 @@
     "why": "Needs $172 from Emergency fund. If you don't move savings, your balance would dip to $328 on Jan 17, under your $500 minimum. The extra money already in checking covers the rest."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $172 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "plans-debit #8",
@@ -39822,7 +39822,7 @@
     "why": "Needs you to skip New coat. Without the change, your balance would dip to $328 on Jan 17, under your $500 minimum."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs you to skip New coat."
+   "answer": "Only with a change."
   },
   {
    "name": "plans-debit #9",
@@ -40491,7 +40491,7 @@
     "why": "Needs $172 from Emergency fund. If you don't move savings, your balance would dip to $328 on Jan 17, under your $500 minimum. The extra money already in checking covers the rest."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $172 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "plans-debit #10",
@@ -40597,7 +40597,7 @@
     "why": "Only if you keep to your daily limits. At your usual pace your balance dips to $328 on Jan 17, $172 under your $500 minimum."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs a change."
+   "answer": "Only with a change."
   },
   {
    "name": "plans-debit #11",
@@ -41279,7 +41279,7 @@
     "why": "Needs $1,072 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 15, when the $865 Visa Rewards bill is paid, down to −$572 on Jan 17: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $1,072 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "plans-debit #13",
@@ -41972,7 +41972,7 @@
     "why": "Needs $1,072 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 15, when the $2,065 Visa Rewards bill is paid, down to −$572 on Jan 17: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $1,072 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "plans-debit #14",
@@ -42640,7 +42640,7 @@
     "why": "Needs $945 from Emergency fund. That's $522 past your $678 spare cash for Dec 7–20, plus $423 to keep for everyday things (you usually spend about $848 until Dec 20). Move it first: without it, checking goes below $0 on Jan 15, when the $865 Visa Rewards bill is paid (to −$455) and you could be charged an overdraft fee."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $945 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "plans-debit #15",
@@ -43333,7 +43333,7 @@
     "why": "Needs $1,072 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 15, when the $2,065 Visa Rewards bill is paid, down to −$572 on Jan 17: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $1,072 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "plans-debit #16",
@@ -43689,7 +43689,7 @@
     "why": "Needs $245 from Emergency fund. It would leave $179 for everyday things; this keeps $424 (you usually spend about $848 until Jan 3). Move it first: without it, checking goes below $0 on Jan 15, when the $865 Visa Rewards bill is paid (to −$455) and you could be charged an overdraft fee."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $245 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "plans-debit #17",
@@ -44222,7 +44222,7 @@
     "why": "Needs $3,872 from Emergency fund. If you don't move savings, checking would go below $0 on Dec 4, down to −$3,372 on Jan 17: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $3,872 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "plans-debit #19",
@@ -44915,7 +44915,7 @@
     "why": "Needs $3,872 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 15, when the $4,865 Visa Rewards bill is paid, down to −$3,372 on Jan 17: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $3,872 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "plans-debit #20",
@@ -45290,7 +45290,7 @@
     "why": "Needs $3,745 from Emergency fund. That's $3,322 past your $678 spare cash for Dec 7–20, plus $423 to keep for everyday things (you usually spend about $848 until Dec 20). Move it first: without it, checking goes below $0 on Dec 15 (to −$975) and you could be charged an overdraft fee."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $3,745 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "plans-debit #21",
@@ -45983,7 +45983,7 @@
     "why": "Needs $3,872 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 15, when the $4,865 Visa Rewards bill is paid, down to −$3,372 on Jan 17: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $3,872 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "plans-debit #22",
@@ -46366,7 +46366,7 @@
     "why": "Needs $3,045 from Emergency fund. That's $2,622 past your $1,378 spare cash for Dec 21–Jan 3, plus $423 to keep for everyday things (you usually spend about $848 until Jan 3). Move it first: without it, checking goes below $0 on Jan 2 (to −$1,698) and you could be charged an overdraft fee."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $3,045 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "plans-debit #23",
@@ -46843,7 +46843,7 @@
     "why": "Needs $2,600 from Emergency fund. If you don't move savings, checking would go below $0 on Feb 16, when the $4,535 Visa Rewards bill is paid, down to −$2,100 on Feb 28: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $2,600 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "plans-debit #24",
@@ -49244,7 +49244,7 @@
     "why": "Needs $245 from Emergency fund. It would leave $179 for everyday things; this keeps $424 (you usually spend about $848 until Dec 20)."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $245 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "plans-debit #32",
@@ -49637,7 +49637,7 @@
     "why": "Needs $156 from Emergency fund. That's $25 past your $0 spare cash for Dec 3–6, plus $131 to keep for everyday things (you usually spend about $261 until Dec 6). Move it first: without it, checking goes below $0 on Dec 15, after New laptop and phone ($4,500) on Dec 10 (to −$881) and you could be charged an overdraft fee."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $156 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "short #1",
@@ -50012,7 +50012,7 @@
     "why": "Needs $1,224 from Emergency fund. Visa bill would be $1,224 more than you can pay."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $1,224 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "short #2",
@@ -50286,7 +50286,7 @@
     "why": "Needs $449 from Emergency fund. That's $25 past your $0 spare cash for Dec 7–20, plus $424 to keep for everyday things (you usually spend about $848 until Dec 20). Move it first: without it, checking goes below $0 on Dec 15 (to −$881) and you could be charged an overdraft fee."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $449 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "short #3",
@@ -50651,7 +50651,7 @@
     "why": "Needs $1,224 from Emergency fund. Visa bill would be $1,224 more than you can pay."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $1,224 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "short #4",
@@ -51112,7 +51112,7 @@
     "why": "Needs $449 from Emergency fund. That's $25 past your $0 spare cash for Dec 21–Jan 3, plus $424 to keep for everyday things (you usually spend about $848 until Jan 3). Move it first: without it, checking goes below $0 on Dec 15, after New laptop and phone ($4,500) on Dec 10 (to −$856) and you could be charged an overdraft fee."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $449 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "short #5",
@@ -51300,7 +51300,7 @@
     "why": "Only if you keep to your daily limits. At your usual pace your balance dips to −$1,081 on Dec 20, $1,581 under your $500 minimum."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs a change."
+   "answer": "Only with a change."
   },
   {
    "name": "short #6",
@@ -51584,7 +51584,7 @@
     "why": "Needs $431 from Emergency fund. That's $300 past your $0 spare cash for Dec 3–6, plus $131 to keep for everyday things (you usually spend about $261 until Dec 6). Move it first: without it, checking goes below $0 on Dec 15, after New laptop and phone ($4,500) on Dec 10 (to −$1,156) and you could be charged an overdraft fee."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $431 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "short #7",
@@ -51959,7 +51959,7 @@
     "why": "Needs $1,499 from Emergency fund. Visa bill would be $1,499 more than you can pay."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $1,499 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "short #8",
@@ -52233,7 +52233,7 @@
     "why": "Needs $724 from Emergency fund. That's $300 past your $0 spare cash for Dec 7–20, plus $424 to keep for everyday things (you usually spend about $848 until Dec 20). Move it first: without it, checking goes below $0 on Dec 15 (to −$1,156) and you could be charged an overdraft fee."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $724 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "short #9",
@@ -52598,7 +52598,7 @@
     "why": "Needs $1,499 from Emergency fund. Visa bill would be $1,499 more than you can pay."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $1,499 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "short #10",
@@ -52895,7 +52895,7 @@
     "why": "Needs $724 from Emergency fund. That's $300 past your $0 spare cash for Dec 21–Jan 3, plus $424 to keep for everyday things (you usually spend about $848 until Jan 3). Move it first: without it, checking goes below $0 on Dec 15, after New laptop and phone ($4,500) on Dec 10 (to −$856) and you could be charged an overdraft fee."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $724 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "short #11",
@@ -53083,7 +53083,7 @@
     "why": "Only if you keep to your daily limits. At your usual pace your balance dips to −$1,081 on Dec 20, $1,581 under your $500 minimum."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs a change."
+   "answer": "Only with a change."
   },
   {
    "name": "short #12",
@@ -53367,7 +53367,7 @@
     "why": "Needs $1,331 from Emergency fund. That's $1,200 past your $0 spare cash for Dec 3–6, plus $131 to keep for everyday things (you usually spend about $261 until Dec 6). Move it first: without it, checking goes below $0 on Dec 10, when New laptop and phone ($4,500) comes out (to −$504) and you could be charged an overdraft fee."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $1,331 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "short #13",
@@ -53742,7 +53742,7 @@
     "why": "Needs $2,399 from Emergency fund. Visa bill would be $2,399 more than you can pay."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $2,399 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "short #14",
@@ -54016,7 +54016,7 @@
     "why": "Needs $1,624 from Emergency fund. That's $1,200 past your $0 spare cash for Dec 7–20, plus $424 to keep for everyday things (you usually spend about $848 until Dec 20). Move it first: without it, checking goes below $0 on Dec 15 (to −$2,056) and you could be charged an overdraft fee."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $1,624 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "short #15",
@@ -54381,7 +54381,7 @@
     "why": "Needs $2,399 from Emergency fund. Visa bill would be $2,399 more than you can pay."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $2,399 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "short #16",
@@ -54665,7 +54665,7 @@
     "why": "Needs $1,624 from Emergency fund. That's $1,200 past your $0 spare cash for Dec 21–Jan 3, plus $424 to keep for everyday things (you usually spend about $848 until Jan 3). Move it first: without it, checking goes below $0 on Dec 15, after New laptop and phone ($4,500) on Dec 10 (to −$856) and you could be charged an overdraft fee."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $1,624 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "short #17",
@@ -55228,7 +55228,7 @@
     "why": "Needs $620 from Emergency fund. Visa bill would be $620 more than you can pay."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $620 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "short #18",
@@ -55502,7 +55502,7 @@
     "why": "Needs $4,131 from Emergency fund. That's $4,000 past your $0 spare cash for Dec 3–6, plus $131 to keep for everyday things (you usually spend about $261 until Dec 6). Move it first: without it, checking goes below $0 on Dec 4 (to −$1,210) and you could be charged an overdraft fee."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $4,131 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "short #19",
@@ -55962,7 +55962,7 @@
     "why": "Needs $4,000 from Emergency fund. That's the part past your $0 spare cash for Dec 7–20. Move it first: without it, checking goes below $0 on Dec 15 (to −$4,856) and you could be charged an overdraft fee."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $4,000 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "short #21",
@@ -56427,7 +56427,7 @@
     "why": "Needs $4,000 from Emergency fund. That's the part past your $0 spare cash for Dec 21–Jan 3. Move it first: without it, checking goes below $0 on Dec 15, after New laptop and phone ($4,500) on Dec 10 (to −$856) and you could be charged an overdraft fee."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $4,000 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "short #23",
@@ -56990,7 +56990,7 @@
     "why": "Needs $3,420 from Emergency fund. Visa bill would be $3,420 more than you can pay."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $3,420 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "short #24",
@@ -58571,7 +58571,7 @@
     "why": "Needs $924 from Emergency fund. That's $500 past your $0 spare cash for Dec 7–20, plus $424 to keep for everyday things (you usually spend about $848 until Dec 20). Move it first: without it, checking goes below $0 on Dec 12, after New laptop and phone ($4,500) on Dec 10 (to −$160) and you could be charged an overdraft fee."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $924 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "short #32",
@@ -58860,7 +58860,7 @@
     "why": "Needs $610 from Emergency fund. That's $561 past your $39 spare cash for Mar 1–2, plus $49 to keep for everyday things (you usually spend about $98 until Mar 2). Move it first: without it, checking goes below $0 on Dec 15, after New laptop and phone ($4,500) on Dec 10 (to −$856) and you could be charged an overdraft fee."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $610 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "later #0",
@@ -60807,7 +60807,7 @@
     "why": "Needs $891 from Emergency fund. If you don't move savings, checking would go below $0 (to −$391) on Mar 1, when Rent ($1,650) comes out: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $891 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "later #13",
@@ -61580,7 +61580,7 @@
     "why": "Needs $92 from Emergency fund. If you don't move savings, your balance would dip to $408 on Mar 15, under your $500 minimum. The extra money already in checking covers the rest."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $92 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "later #15",
@@ -62375,7 +62375,7 @@
     "why": "Needs $3,691 from Emergency fund. If you don't move savings, checking would go below $0 on Feb 27, down to −$3,191 on Mar 1: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $3,691 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "later #19",
@@ -62851,7 +62851,7 @@
     "why": "Needs $2,723 from Emergency fund. If you don't move savings, checking would go below $0 on Apr 15, when the $5,874 Visa Rewards bill is paid, down to −$2,223 on May 24: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $2,723 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "later #20",
@@ -63230,7 +63230,7 @@
     "why": "Needs $2,892 from Emergency fund. If you don't move savings, checking would go below $0 on Mar 10, down to −$2,392 on Mar 15: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $2,892 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "later #21",
@@ -63706,7 +63706,7 @@
     "why": "Needs $2,723 from Emergency fund. If you don't move savings, checking would go below $0 on Apr 15, when the $5,874 Visa Rewards bill is paid, down to −$2,223 on May 24: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $2,723 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "later #22",
@@ -64083,7 +64083,7 @@
     "why": "Needs $2,723 from Emergency fund. If you don't move savings, checking would go below $0 on Mar 28, down to −$2,223 on May 24: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $2,723 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "later #23",
@@ -64559,7 +64559,7 @@
     "why": "Needs $2,723 from Emergency fund. If you don't move savings, checking would go below $0 on May 17, when the $7,325 Visa Rewards bill is paid, down to −$2,223 on May 24: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $2,723 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "later #24",
@@ -69339,7 +69339,7 @@
     "why": "Needs $1,741 from Emergency fund. If you don't move savings, checking would go below $0 on Dec 4, down to −$1,241 on Dec 6: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $1,741 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "savings-move #19",
@@ -69809,7 +69809,7 @@
     "why": "Needs $199 from Emergency fund. If you don't move savings, your balance would dip to $301 on Jan 17, under your $500 minimum."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $199 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "savings-move #20",
@@ -70198,7 +70198,7 @@
     "why": "Needs $582 from Emergency fund. If you don't move savings, checking would go below $0 on Dec 18, after Purchase ($4,000) on Dec 15, down to −$81 on Dec 20: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $582 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "savings-move #21",
@@ -70668,7 +70668,7 @@
     "why": "Needs $199 from Emergency fund. If you don't move savings, your balance would dip to $301 on Jan 17, under your $500 minimum."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $199 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "savings-move #22",
@@ -70993,7 +70993,7 @@
     "why": "Needs $253 from Emergency fund. If you don't move savings, your balance would dip to $247 on Jan 3, under your $500 minimum. The extra money already in checking covers the rest."
    },
    "todayLine": null,
-   "answer": "Not as it is. Needs $253 from Emergency fund."
+   "answer": "Only with savings."
   },
   {
    "name": "savings-move #23",

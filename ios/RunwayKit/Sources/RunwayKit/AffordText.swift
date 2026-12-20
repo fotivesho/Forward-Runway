@@ -38,7 +38,7 @@ public enum AffordText {
     public static func answerLine(_ check: AffordCheck) -> String {
         switch shownVerdict(check) {
         case .yes: return check.headline == "Yes, it's already planned." ? "Yes, it's already planned." : "Yes, you can."
-        case .yesWithPlan: return "Not as it is. \(doableTitle(check.action))"
+        case .yesWithPlan: return check.action.kind == .move ? "Only with savings." : "Only with a change."
         case .notYet: return "Not yet."
         }
     }

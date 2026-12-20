@@ -3,6 +3,7 @@
 import { X } from "lucide-react";
 import { Glyph } from "@/components/icon";
 import { useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 /**
  * A pop-up: a bottom sheet on phones, a centred card on larger screens.
@@ -35,6 +36,8 @@ export function Modal({
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const panel = useRef<HTMLDivElement>(null);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   // While a pop-up is open, the page behind it stays still: only the pop-up scrolls.
   useEffect(() => {
     if (!open) return;
@@ -62,7 +65,7 @@ export function Modal({
       panel.current?.focus({ preventScroll: true });
     }
     if (!open && d.open) d.close();
-  }, [open]);
+  }, [open, mounted]);
 
   // Pull the sheet down to close it (phones): from the header anytime, or from the content once
   // it's scrolled to the top. It follows your finger; let go past a short distance and it closes.
@@ -129,9 +132,11 @@ export function Modal({
       p.removeEventListener("touchend", end);
       p.removeEventListener("touchcancel", end);
     };
-  }, [open]);
+  }, [open, mounted]);
   const head = { neutral: "from-surface-3/70", in: "from-brand/15", out: "from-warn/12" }[tone];
-  return (
+  // Into <body>, so it never takes on the colours of what it sits in (like Today's dark hero).
+  if (!mounted) return null;
+  return createPortal(
     <dialog
       ref={ref}
       aria-labelledby={titleId}
@@ -165,7 +170,8 @@ export function Modal({
           <div ref={body} className="min-h-0 flex-1 overflow-y-auto overscroll-contain [-webkit-overflow-scrolling:touch] px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-2">{children}</div>
         </div>
       )}
-    </dialog>
+    </dialog>,
+    document.body,
   );
 }
 

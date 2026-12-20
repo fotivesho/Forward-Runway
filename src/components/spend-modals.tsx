@@ -286,7 +286,7 @@ function RuleBody({ tile, onEditFrom, floor: shown }: { tile: RuleTile; onEditFr
                 <AmountBox
                   label={rule.name}
                   month={formatShort(nextDate(picked))}
-                  cents={picked.occurrence.amountCents}
+                  cents={picked.cents}
                   onSave={(c, scope) => {
                     const o = picked.occurrence!;
                     if (scope === "on") return setRuleAmount(rule.id, o.date.slice(0, 7), c, "on");
