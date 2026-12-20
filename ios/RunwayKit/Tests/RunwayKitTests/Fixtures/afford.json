@@ -28551,8 +28551,8 @@
     "why": "It leaves $408 of your spare cash for Dec 7–20; the extra money already in checking covers the rest of your usual spending. Your balance stays at least $2,259 above your $500 minimum."
    },
    "todayLine": null,
-   "answer": "Yes, but it uses nearly all your spare cash.",
-   "answerToday": "Yes, but it uses nearly all your spare cash."
+   "answer": "Yes, but it dips into your everyday money until payday.",
+   "answerToday": "Yes, but it dips into your everyday money until payday."
   },
   {
    "name": "demo #9",
@@ -29284,7 +29284,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "It's more than this pay period's spare cash, so $916 comes from the extra money already in checking. At your usual pace your balance stays at least $1,633 above your minimum."
+     "detail": "It's more than this pay period's spare cash, so $916 comes from the extra money already in checking. At your usual pace your balance stays at least $1,632 above your minimum."
     },
     "alternatives": [],
     "plan": {
@@ -29547,7 +29547,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "It's more than this pay period's spare cash, so $366 comes from the extra money already in checking. At your usual pace your balance stays at least $1,633 above your minimum."
+     "detail": "It's more than this pay period's spare cash, so $366 comes from the extra money already in checking. At your usual pace your balance stays at least $1,632 above your minimum."
     },
     "alternatives": [],
     "plan": {
@@ -29601,8 +29601,8 @@
     "why": "It leaves $58 of your spare cash for Dec 21–Jan 3; the extra money already in checking covers the rest of your usual spending. Your balance stays at least $1,633 above your $500 minimum."
    },
    "todayLine": null,
-   "answer": "Yes, but it uses nearly all your spare cash.",
-   "answerToday": "Yes, but it uses nearly all your spare cash."
+   "answer": "Yes, but it dips into your everyday money until payday.",
+   "answerToday": "Yes, but it dips into your everyday money until payday."
   },
   {
    "name": "demo #17",
@@ -30825,7 +30825,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,168 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 15, when the $5,605 Visa Rewards bill is paid, down to −$667 on Jan 17: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
+    "why": "Needs $1,168 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 15, when the $5,605 Visa Rewards bill is paid, down to −$668 on Jan 17: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null,
    "answer": "Only with savings.",
@@ -31156,7 +31156,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,975 comes from the extra money already in checking. At your usual pace your balance stays at least $574 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $1,975 comes from the extra money already in checking. At your usual pace your balance stays at least $573 above your minimum."
      },
      "alternatives": [],
      "plan": {
@@ -31205,7 +31205,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,168 from Emergency fund. If you don't move savings, checking would go below $0 on Dec 15, down to −$667 on Jan 17: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
+    "why": "Needs $1,168 from Emergency fund. If you don't move savings, checking would go below $0 on Dec 15, down to −$668 on Jan 17: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null,
    "answer": "Only with savings.",
@@ -31898,7 +31898,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,168 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 15, when the $5,605 Visa Rewards bill is paid, down to −$667 on Jan 17: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
+    "why": "Needs $1,168 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 15, when the $5,605 Visa Rewards bill is paid, down to −$668 on Jan 17: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null,
    "answer": "Only with savings.",
@@ -32229,7 +32229,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,425 comes from the extra money already in checking. At your usual pace your balance stays at least $574 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $1,425 comes from the extra money already in checking. At your usual pace your balance stays at least $573 above your minimum."
      },
      "alternatives": [],
      "plan": {
@@ -32278,7 +32278,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,168 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 2, down to −$667 on Jan 17: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
+    "why": "Needs $1,168 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 2, down to −$668 on Jan 17: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null,
    "answer": "Only with savings.",
@@ -33319,7 +33319,7 @@
    ],
    "said": {
     "title": "Not yet",
-    "why": "Without a change, checking would go below $0 on Jan 15, when the $16,605 Visa Rewards bill is paid, down to −$11,667 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
+    "why": "Without a change, checking would go below $0 on Jan 15, when the $16,605 Visa Rewards bill is paid, down to −$11,668 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
    },
    "todayLine": null,
    "answer": "Not yet.",
@@ -33504,7 +33504,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,975 comes from the extra money already in checking. At your usual pace your balance stays at least $574 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $1,975 comes from the extra money already in checking. At your usual pace your balance stays at least $573 above your minimum."
      },
      "alternatives": [],
      "plan": {
@@ -33553,7 +33553,7 @@
    ],
    "said": {
     "title": "Not yet",
-    "why": "It's more than your spare cash for Dec 7–20 ($708), and checking would go below $0 on Dec 15, down to −$11,667 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
+    "why": "It's more than your spare cash for Dec 7–20 ($708), and checking would go below $0 on Dec 15, down to −$11,668 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
    },
    "todayLine": null,
    "answer": "Not yet.",
@@ -33883,7 +33883,7 @@
    ],
    "said": {
     "title": "Not yet",
-    "why": "Without a change, checking would go below $0 on Jan 15, when the $16,605 Visa Rewards bill is paid, down to −$11,667 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
+    "why": "Without a change, checking would go below $0 on Jan 15, when the $16,605 Visa Rewards bill is paid, down to −$11,668 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
    },
    "todayLine": null,
    "answer": "Not yet.",
@@ -34068,7 +34068,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,425 comes from the extra money already in checking. At your usual pace your balance stays at least $574 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $1,425 comes from the extra money already in checking. At your usual pace your balance stays at least $573 above your minimum."
      },
      "alternatives": [],
      "plan": {
@@ -34117,7 +34117,7 @@
    ],
    "said": {
     "title": "Not yet",
-    "why": "It's more than your spare cash for Dec 21–Jan 3 ($1,258), and checking would go below $0 on Jan 2, down to −$11,667 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
+    "why": "It's more than your spare cash for Dec 21–Jan 3 ($1,258), and checking would go below $0 on Jan 2, down to −$11,668 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
    },
    "todayLine": null,
    "answer": "Not yet.",
@@ -34670,8 +34670,8 @@
     "why": "It leaves $208 of your spare cash for Dec 7–20; the extra money already in checking covers the rest of your usual spending. Your balance stays at least $2,259 above your $500 minimum."
    },
    "todayLine": null,
-   "answer": "Yes, but it uses nearly all your spare cash.",
-   "answerToday": "Yes, but it uses nearly all your spare cash."
+   "answer": "Yes, but it dips into your everyday money until payday.",
+   "answerToday": "Yes, but it dips into your everyday money until payday."
   },
   {
    "name": "demo #32",
@@ -35674,8 +35674,8 @@
     "why": "It leaves $123 of your spare cash for Dec 3–6; the extra money already in checking covers the rest of your usual spending. Your balance stays at least $1,959 above your $500 minimum."
    },
    "todayLine": null,
-   "answer": "Yes, but it uses nearly all your spare cash.",
-   "answerToday": "Yes, but it uses nearly all your spare cash."
+   "answer": "Yes, but it dips into your everyday money until payday.",
+   "answerToday": "Yes, but it dips into your everyday money until payday."
   },
   {
    "name": "demo-quiet #7",
@@ -36668,7 +36668,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "It's more than this pay period's spare cash, so $144 comes from the extra money already in checking. At your usual pace your balance stays at least $1,719 above your minimum."
+     "detail": "It's more than this pay period's spare cash, so $144 comes from the extra money already in checking. At your usual pace your balance stays at least $1,718 above your minimum."
     },
     "alternatives": [],
     "plan": {
@@ -36722,8 +36722,8 @@
     "why": "It leaves $281 of your spare cash for Dec 7–20; the extra money already in checking covers the rest of your usual spending. Your balance stays at least $1,719 above your $500 minimum."
    },
    "todayLine": null,
-   "answer": "Yes, but it uses nearly all your spare cash.",
-   "answerToday": "Yes, but it uses nearly all your spare cash."
+   "answer": "Yes, but it dips into your everyday money until payday.",
+   "answerToday": "Yes, but it dips into your everyday money until payday."
   },
   {
    "name": "demo-quiet #15",
@@ -36931,7 +36931,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "It's more than this pay period's spare cash, so $144 comes from the extra money already in checking. At your usual pace your balance stays at least $2,048 above your minimum."
+     "detail": "It's more than this pay period's spare cash, so $144 comes from the extra money already in checking. At your usual pace your balance stays at least $2,047 above your minimum."
     },
     "alternatives": [],
     "plan": {
@@ -36985,8 +36985,8 @@
     "why": "It leaves $281 of your spare cash for Dec 21–Jan 3; the extra money already in checking covers the rest of your usual spending. Your balance stays at least $2,048 above your $500 minimum."
    },
    "todayLine": null,
-   "answer": "Yes, but it uses nearly all your spare cash.",
-   "answerToday": "Yes, but it uses nearly all your spare cash."
+   "answer": "Yes, but it dips into your everyday money until payday.",
+   "answerToday": "Yes, but it dips into your everyday money until payday."
   },
   {
    "name": "demo-quiet #17",
@@ -37991,7 +37991,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $699 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 15, when the $5,605 Visa Rewards bill is paid, down to −$198 on Jan 17: you could be charged an overdraft fee."
+    "why": "Needs $699 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 15, when the $5,605 Visa Rewards bill is paid, down to −$199 on Jan 17: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "answer": "Only with savings.",
@@ -38322,7 +38322,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,203 comes from the extra money already in checking. At your usual pace your balance stays at least $660 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $1,203 comes from the extra money already in checking. At your usual pace your balance stays at least $659 above your minimum."
      },
      "alternatives": [],
      "plan": {
@@ -38371,7 +38371,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,082 from Emergency fund. If you don't move savings, checking would go below $0 on Dec 15, down to −$581 on Dec 20: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
+    "why": "Needs $1,082 from Emergency fund. If you don't move savings, checking would go below $0 on Dec 15, down to −$582 on Dec 20: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null,
    "answer": "Only with savings.",
@@ -38846,7 +38846,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $699 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 15, when the $5,605 Visa Rewards bill is paid, down to −$198 on Jan 17: you could be charged an overdraft fee."
+    "why": "Needs $699 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 15, when the $5,605 Visa Rewards bill is paid, down to −$199 on Jan 17: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "answer": "Only with savings.",
@@ -39177,7 +39177,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,203 comes from the extra money already in checking. At your usual pace your balance stays at least $989 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $1,203 comes from the extra money already in checking. At your usual pace your balance stays at least $988 above your minimum."
      },
      "alternatives": [],
      "plan": {
@@ -39226,7 +39226,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $753 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 2, down to −$252 on Jan 3: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
+    "why": "Needs $753 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 2, down to −$253 on Jan 3: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null,
    "answer": "Only with savings.",
@@ -39944,7 +39944,7 @@
    ],
    "said": {
     "title": "Not yet",
-    "why": "Without a change, checking would go below $0 on Jan 15, when the $16,605 Visa Rewards bill is paid, down to −$11,198 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
+    "why": "Without a change, checking would go below $0 on Jan 15, when the $16,605 Visa Rewards bill is paid, down to −$11,199 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
    },
    "todayLine": null,
    "answer": "Not yet.",
@@ -40129,7 +40129,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,203 comes from the extra money already in checking. At your usual pace your balance stays at least $660 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $1,203 comes from the extra money already in checking. At your usual pace your balance stays at least $659 above your minimum."
      },
      "alternatives": [],
      "plan": {
@@ -40178,7 +40178,7 @@
    ],
    "said": {
     "title": "Not yet",
-    "why": "It's more than your spare cash for Dec 7–20 ($1,480), and checking would go below $0 on Dec 15, down to −$11,581 on Dec 20: you could be charged an overdraft fee. Savings can't cover it yet."
+    "why": "It's more than your spare cash for Dec 7–20 ($1,480), and checking would go below $0 on Dec 15, down to −$11,582 on Dec 20: you could be charged an overdraft fee. Savings can't cover it yet."
    },
    "todayLine": null,
    "answer": "Not yet.",
@@ -40508,7 +40508,7 @@
    ],
    "said": {
     "title": "Not yet",
-    "why": "Without a change, checking would go below $0 on Jan 15, when the $16,605 Visa Rewards bill is paid, down to −$11,198 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
+    "why": "Without a change, checking would go below $0 on Jan 15, when the $16,605 Visa Rewards bill is paid, down to −$11,199 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
    },
    "todayLine": null,
    "answer": "Not yet.",
@@ -40693,7 +40693,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,203 comes from the extra money already in checking. At your usual pace your balance stays at least $989 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $1,203 comes from the extra money already in checking. At your usual pace your balance stays at least $988 above your minimum."
      },
      "alternatives": [],
      "plan": {
@@ -40742,7 +40742,7 @@
    ],
    "said": {
     "title": "Not yet",
-    "why": "It's more than your spare cash for Dec 21–Jan 3 ($1,480), and checking would go below $0 on Jan 2, down to −$11,252 on Jan 3: you could be charged an overdraft fee. Savings can't cover it yet."
+    "why": "It's more than your spare cash for Dec 21–Jan 3 ($1,480), and checking would go below $0 on Jan 2, down to −$11,253 on Jan 3: you could be charged an overdraft fee. Savings can't cover it yet."
    },
    "todayLine": null,
    "answer": "Not yet.",
@@ -63071,8 +63071,8 @@
     "why": "It leaves $394 of your spare cash for Mar 2–15; the extra money already in checking covers the rest of your usual spending. Your balance stays at least $309 above your $500 minimum."
    },
    "todayLine": null,
-   "answer": "Yes, but it uses nearly all your spare cash.",
-   "answerToday": "Yes, but it uses nearly all your spare cash."
+   "answer": "Yes, but it dips into your everyday money until payday.",
+   "answerToday": "Yes, but it dips into your everyday money until payday."
   },
   {
    "name": "later #9",
@@ -69373,8 +69373,8 @@
     "why": "It leaves $194 of your spare cash for Mar 2–15; the extra money already in checking covers the rest of your usual spending. Your balance stays at least $309 above your $500 minimum."
    },
    "todayLine": null,
-   "answer": "Yes, but it uses nearly all your spare cash.",
-   "answerToday": "Yes, but it uses nearly all your spare cash."
+   "answer": "Yes, but it dips into your everyday money until payday.",
+   "answerToday": "Yes, but it dips into your everyday money until payday."
   },
   {
    "name": "later #32",
@@ -71412,7 +71412,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "It's more than this pay period's spare cash, so $66 comes from the extra money already in checking. At your usual pace your balance stays at least $2,219 above your minimum."
+     "detail": "It's more than this pay period's spare cash, so $66 comes from the extra money already in checking. At your usual pace your balance stays at least $2,218 above your minimum."
     },
     "alternatives": [],
     "plan": {
@@ -71466,8 +71466,8 @@
     "why": "It leaves $358 of your spare cash for Dec 7–20; the extra money already in checking covers the rest of your usual spending. Your balance stays at least $2,219 above your $500 minimum."
    },
    "todayLine": null,
-   "answer": "Yes, but it uses nearly all your spare cash.",
-   "answerToday": "Yes, but it uses nearly all your spare cash."
+   "answer": "Yes, but it dips into your everyday money until payday.",
+   "answerToday": "Yes, but it dips into your everyday money until payday."
   },
   {
    "name": "savings-move #15",
@@ -71733,8 +71733,8 @@
     "why": "It leaves $358 of your spare cash for Dec 21–Jan 3; the extra money already in checking covers the rest of your usual spending. Your balance stays at least $2,259 above your $500 minimum."
    },
    "todayLine": null,
-   "answer": "Yes, but it uses nearly all your spare cash.",
-   "answerToday": "Yes, but it uses nearly all your spare cash."
+   "answer": "Yes, but it dips into your everyday money until payday.",
+   "answerToday": "Yes, but it dips into your everyday money until payday."
   },
   {
    "name": "savings-move #17",
@@ -73080,7 +73080,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,125 comes from the extra money already in checking. At your usual pace your balance stays at least $1,160 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $1,125 comes from the extra money already in checking. At your usual pace your balance stays at least $1,159 above your minimum."
      },
      "alternatives": [],
      "plan": {
@@ -73129,7 +73129,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $582 from Emergency fund. If you don't move savings, checking would go below $0 on Dec 18, after Purchase ($4,000) on Dec 15, down to −$81 on Dec 20: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
+    "why": "Needs $582 from Emergency fund. If you don't move savings, checking would go below $0 on Dec 18, after Purchase ($4,000) on Dec 15, down to −$82 on Dec 20: you could be charged an overdraft fee. Move it first. The extra money already in checking covers the rest."
    },
    "todayLine": null,
    "answer": "Only with savings.",
@@ -73877,7 +73877,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,125 comes from the extra money already in checking. At your usual pace your balance stays at least $1,489 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $1,125 comes from the extra money already in checking. At your usual pace your balance stays at least $1,488 above your minimum."
      },
      "alternatives": [],
      "plan": {
@@ -74656,7 +74656,7 @@
    ],
    "said": {
     "title": "Not yet",
-    "why": "Without a change, checking would go below $0 on Jan 15, when the $16,605 Visa Rewards bill is paid, down to −$10,698 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
+    "why": "Without a change, checking would go below $0 on Jan 15, when the $16,605 Visa Rewards bill is paid, down to −$10,699 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
    },
    "todayLine": null,
    "answer": "Not yet.",
@@ -74841,7 +74841,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,125 comes from the extra money already in checking. At your usual pace your balance stays at least $1,160 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $1,125 comes from the extra money already in checking. At your usual pace your balance stays at least $1,159 above your minimum."
      },
      "alternatives": [],
      "plan": {
@@ -74890,7 +74890,7 @@
    ],
    "said": {
     "title": "Not yet",
-    "why": "It's more than your spare cash for Dec 7–20 ($1,558), and checking would go below $0 on Dec 15, down to −$11,081 on Dec 20: you could be charged an overdraft fee. Savings can't cover it yet."
+    "why": "It's more than your spare cash for Dec 7–20 ($1,558), and checking would go below $0 on Dec 15, down to −$11,082 on Dec 20: you could be charged an overdraft fee. Savings can't cover it yet."
    },
    "todayLine": null,
    "answer": "Not yet.",
@@ -75228,7 +75228,7 @@
    ],
    "said": {
     "title": "Not yet",
-    "why": "Without a change, checking would go below $0 on Jan 15, when the $16,605 Visa Rewards bill is paid, down to −$10,698 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
+    "why": "Without a change, checking would go below $0 on Jan 15, when the $16,605 Visa Rewards bill is paid, down to −$10,699 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
    },
    "todayLine": null,
    "answer": "Not yet.",
@@ -75413,7 +75413,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $1,125 comes from the extra money already in checking. At your usual pace your balance stays at least $1,489 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $1,125 comes from the extra money already in checking. At your usual pace your balance stays at least $1,488 above your minimum."
      },
      "alternatives": [],
      "plan": {
@@ -75462,7 +75462,7 @@
    ],
    "said": {
     "title": "Not yet",
-    "why": "It's more than your spare cash for Dec 21–Jan 3 ($1,558), and checking would go below $0 on Jan 2, down to −$10,752 on Jan 3: you could be charged an overdraft fee. Savings can't cover it yet."
+    "why": "It's more than your spare cash for Dec 21–Jan 3 ($1,558), and checking would go below $0 on Jan 2, down to −$10,753 on Jan 3: you could be charged an overdraft fee. Savings can't cover it yet."
    },
    "todayLine": null,
    "answer": "Not yet.",
@@ -81169,7 +81169,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,637 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 15, when the $5,605 Visa Rewards bill is paid, down to −$667 on Jan 17: you could be charged an overdraft fee."
+    "why": "Needs $1,637 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 15, when the $5,605 Visa Rewards bill is paid, down to −$668 on Jan 17: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "answer": "Only with savings.",
@@ -82264,7 +82264,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,637 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 15, when the $5,605 Visa Rewards bill is paid, down to −$667 on Jan 17: you could be charged an overdraft fee."
+    "why": "Needs $1,637 from Emergency fund. If you don't move savings, checking would go below $0 on Jan 15, when the $5,605 Visa Rewards bill is paid, down to −$668 on Jan 17: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "answer": "Only with savings.",
@@ -83722,7 +83722,7 @@
    ],
    "said": {
     "title": "Not yet",
-    "why": "Without a change, checking would go below $0 on Jan 15, when the $16,605 Visa Rewards bill is paid, down to −$11,667 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
+    "why": "Without a change, checking would go below $0 on Jan 15, when the $16,605 Visa Rewards bill is paid, down to −$11,668 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
    },
    "todayLine": null,
    "answer": "Not yet.",
@@ -83983,7 +83983,7 @@
    ],
    "said": {
     "title": "Not yet",
-    "why": "It's more than your spare cash for Dec 7–20 ($708), and checking would go below $0 on Dec 15, down to −$11,667 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
+    "why": "It's more than your spare cash for Dec 7–20 ($708), and checking would go below $0 on Dec 15, down to −$11,668 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
    },
    "todayLine": null,
    "answer": "Not yet.",
@@ -84313,7 +84313,7 @@
    ],
    "said": {
     "title": "Not yet",
-    "why": "Without a change, checking would go below $0 on Jan 15, when the $16,605 Visa Rewards bill is paid, down to −$11,667 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
+    "why": "Without a change, checking would go below $0 on Jan 15, when the $16,605 Visa Rewards bill is paid, down to −$11,668 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
    },
    "todayLine": null,
    "answer": "Not yet.",
@@ -84561,7 +84561,7 @@
    ],
    "said": {
     "title": "Not yet",
-    "why": "It's more than your spare cash for Dec 21–Jan 3 ($1,258), and checking would go below $0 on Jan 2, down to −$11,667 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
+    "why": "It's more than your spare cash for Dec 21–Jan 3 ($1,258), and checking would go below $0 on Jan 2, down to −$11,668 on Jan 17: you could be charged an overdraft fee. Savings can't cover it yet."
    },
    "todayLine": null,
    "answer": "Not yet.",

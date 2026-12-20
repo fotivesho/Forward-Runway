@@ -1,12 +1,19 @@
+import { cookies } from "next/headers";
 import { todayInZone } from "../dates";
 import { demoSnapshot } from "./demo";
 
+/** The demo's own switches, kept in a cookie for the visit only (never saved anywhere). */
+export const DEMO_STRICT_COOKIE = "demo_strict";
+
 /** Fictional session for the public demo. Never touches the database. */
-export function getDemoSession() {
+export async function getDemoSession() {
   const now = new Date();
   const today = todayInZone("America/New_York", now);
+  const strict = (await cookies()).get(DEMO_STRICT_COOKIE)?.value === "1";
+  const s = variant(demoSnapshot(today, now.toISOString()), today);
+  if (strict) s.corrections = [...s.corrections, { id: "00000000-0000-4000-d200-000000000001", kind: "preference", matchKey: "afford_strict", value: { on: true }, updatedAt: now.toISOString() } as (typeof s.corrections)[number]];
   return {
-    snapshot: variant(demoSnapshot(today, now.toISOString()), today),
+    snapshot: s,
     today,
     nowIso: now.toISOString(),
     user: { id: "demo", email: null },

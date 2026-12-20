@@ -4,6 +4,6 @@ import { getDemoSession } from "@/lib/data/demo-session";
 
 export const metadata: Metadata = { title: "Trends" };
 
-export default function Page() {
-  return <TrendsPage {...getDemoSession()} />;
+export default async function Page() {
+  return <TrendsPage {...(await getDemoSession())} />;
 }

@@ -407,7 +407,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
                 <button type="button" className="text-right" onClick={() => setAmount(String(smaller / 100))}><Money cents={smaller} whole className="font-semibold text-ink" /> <span className="text-muted">fits</span> <span className="text-faint">›</span></button>
               </li>
             )}
-            <Line id="full" open={open} setOpen={setOpen} label="See the full picture" value={<span className="text-faint">options, 60-day chart</span>}>
+            <Line id="full" open={open} setOpen={setOpen} label="See the full picture" value={<span className="text-faint">options and chart</span>}>
               <div className="mt-1 grid gap-3">
                         <PlanImpact hideNote check={check} reservedCents={reserved} preview={(o) => previewOption(ctx, { amountCents: cents!, date, paymentAccountId: payWith, reservedCents: reserved }, o)} />
               {/* Savings you could draw on (the spending money and lowest balance are in the tiles above) */}

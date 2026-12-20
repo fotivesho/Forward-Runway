@@ -382,7 +382,7 @@ private struct AccountRow: View {
     /// "Update balance" when it's old, or when it was updated.
     @ViewBuilder private var sub: some View {
         if kind == .creditCard, let room = line.room {
-            Text("Bill \(Format.dollars(room.billCents)) · \(Format.shortDate(room.due))")
+            Text("Bill ~\(Format.dollars(room.billCents)) · \(Format.shortDate(room.due))")
                 .foregroundStyle(.secondary)
         } else if let unpaid = line.unpaid {
             Text("Bill \(Format.dollars(unpaid.cents)) · \(Format.shortDate(unpaid.due))")

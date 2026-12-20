@@ -148,8 +148,8 @@ struct AffordSheet: View {
                                 .font(.footnote.weight(.semibold))
                                 .frame(maxWidth: .infinity, alignment: .leading)
                         }
-                        // Only when it matters: $50 a month or more off the goal, or past your spare cash.
-                        if let slows, slows.beforeCents - slows.afterCents >= 5_000 || check.room.cushion != nil {
+                        // Only when it matters: a buy of $250+ that takes $50 a month or more off the goal, or past your spare cash.
+                        if let slows, (amount.cents >= 25_000 && slows.beforeCents - slows.afterCents >= 5_000) || check.room.cushion != nil {
                             Text(AffordText.goalSlowText(slows))
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
@@ -562,13 +562,20 @@ private struct StatementMeter: View {
             }
             .frame(height: 12)
             HStack(spacing: 12) {
-                legend(Theme.display.opacity(0.25), "Usual \(Format.dollars(card.usualCents))")
+                legend(Theme.display.opacity(0.25), "Without it ~\(Format.dollars(card.usualCents))")
                 legend(over ? Theme.danger : Theme.brand, "This")
                 Spacer()
-                legend(Theme.display, "Max \(Format.dollars(card.capCents))", bar: true)
+                legend(Theme.display, "Cash pays \(Format.dollars(max(0, card.capCents)))", bar: true)
             }
             .font(.caption.weight(.medium))
             .foregroundStyle(.secondary)
+            // The same sentence as the website's card tile.
+            Text(over
+                 ? "Bill goes from ~\(Format.dollars(card.usualCents)) to \(Format.dollars(card.withCents)). Cash covers \(Format.dollars(max(0, card.capCents))); the rest needs the extra money in checking or savings."
+                 : "Bill goes from ~\(Format.dollars(card.usualCents)) to \(Format.dollars(card.withCents)), all paid from cash.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .animation(.snappy, value: card)
     }

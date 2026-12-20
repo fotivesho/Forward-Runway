@@ -42,7 +42,7 @@ public enum AffordText {
             // From the extra money already in checking, with little left above your minimum: still a yes, said plainly.
             if check.room.cushion != nil && (check.lowestUsual ?? check.lowest).after.cents - check.floorCents < 25_000 { return "Yes, but it's tight." }
             // Within spare cash, but it leaves less than your usual spending until payday (the extra money in checking covers that).
-            if let cushion = check.room.cushion, !(check.card != nil && !check.cash.beyondHorizon), cushion - (check.room.keep ?? 0) <= 0 { return "Yes, but it uses nearly all your spare cash." }
+            if let cushion = check.room.cushion, !(check.card != nil && !check.cash.beyondHorizon), cushion - (check.room.keep ?? 0) <= 0 { return "Yes, but it dips into your everyday money until payday." }
             // Past this pay period's spare cash (or the max card bill): a yes, but never the same yes as a coffee.
             if check.room.cushion != nil { return check.cash.viaCard != nil && !check.cash.beyondHorizon ? "Yes, but it's more than cash can pay on the bill." : "Yes, but it's over your spare cash." }
             // Bought today and more than today's limit (within spare cash): the days ahead get a little less, so say so.
@@ -198,8 +198,8 @@ public enum AffordText {
         let zero = check.belowZero
         let when = zeroWhen(check)
         let zeroAt = zero.map { $0.date != afterDate } == true
-            ? "on \(zero!.date.short)\(when), down to \(dollars(after)) on \(afterDate.short)"
-            : "(to \(dollars(after))) on \(afterDate.short)\(when)"
+            ? "on \(zero!.date.short)\(when), down to \(dollars(Advisor.floorDiv(after, 100) * 100)) on \(afterDate.short)"
+            : "(to \(dollars(Advisor.floorDiv(after, 100) * 100))) on \(afterDate.short)\(when)"
         let dip = after < 0
             ? "checking would go below $0 \(zeroAt): you could be charged an overdraft fee."
             // Rounded down, so it never reads as "dip to $500, under your $500 minimum".

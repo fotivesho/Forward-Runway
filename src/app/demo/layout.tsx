@@ -21,7 +21,7 @@ export default function DemoLayout({ children }: { children: React.ReactNode }) 
     <PrivacyProvider hide={false}>
      <CategoryStylesProvider styles={{}}>
       <DemoProvider demo>
-        <div className="mx-auto min-h-dvh max-w-7xl px-4 pb-32 pt-4 sm:px-6 lg:pb-10">
+        <div className="mx-auto min-h-dvh max-w-7xl px-4 pb-44 pt-4 sm:px-6 lg:pb-28">
           <div role="note" className="mb-3 flex items-center justify-between gap-3 rounded-full bg-info/10 py-1.5 pl-4 pr-1.5 text-[13px]">
             <p className="min-w-0 truncate">
               <strong className="font-semibold text-ink">Demo</strong>

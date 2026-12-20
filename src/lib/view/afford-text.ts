@@ -83,7 +83,7 @@ export function answerLine(check: AffordCheck, today?: { amountCents: number; le
   // From the extra money already in checking, with little left above your minimum: still a yes, said plainly.
   if (v === "yes" && check.room.cushion != null && (check.lowestUsual ?? check.lowest).after.cents - check.floorCents < 25_000) return "Yes, but it's tight.";
   // Within spare cash, but it leaves less than your usual spending until payday (the extra money in checking covers that).
-  if (v === "yes" && check.room.cushion != null && !(check.card && !check.cash.beyondHorizon) && check.room.cushion - (check.room.keep ?? 0) <= 0) return "Yes, but it uses nearly all your spare cash.";
+  if (v === "yes" && check.room.cushion != null && !(check.card && !check.cash.beyondHorizon) && check.room.cushion - (check.room.keep ?? 0) <= 0) return "Yes, but it dips into your everyday money until payday.";
   // Past this pay period's spare cash (or the max card bill): a yes, but never the same yes as a coffee.
   if (v === "yes" && check.room.cushion != null) return check.cash.viaCard && !check.cash.beyondHorizon ? "Yes, but it's more than cash can pay on the bill." : "Yes, but it's over your spare cash.";
   // Bought today and more than today's limit (within spare cash): the days ahead get a little less, so say so.
@@ -158,7 +158,7 @@ export function explain(check: AffordCheck, reservedCents = 0, fixLabel?: string
   // Under $0: name the first day it happens (and how low it gets, when that's later).
   const zero = check.belowZero ?? null;
   const when = zeroWhen(check);
-  const zeroAt = zero && zero.date !== afterDate ? `on ${formatShort(zero.date)}${when}, down to ${dollars(after)} on ${formatShort(afterDate)}` : `(to ${dollars(after)}) on ${formatShort(afterDate)}${when}`;
+  const zeroAt = zero && zero.date !== afterDate ? `on ${formatShort(zero.date)}${when}, down to ${dollars(Math.floor(after / 100) * 100)} on ${formatShort(afterDate)}` : `(to ${dollars(Math.floor(after / 100) * 100)}) on ${formatShort(afterDate)}${when}`;
   const dip = after < 0
     ? `checking would go below $0 ${zeroAt}: you could be charged an overdraft fee.`
     // Rounded down, so it never reads as "dip to $500, under your $500 minimum".

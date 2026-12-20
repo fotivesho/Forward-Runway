@@ -33,7 +33,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
      <AliasProvider aliases={Object.fromEntries(aliasesFrom(snapshot.corrections))}>
      <CategoryStylesProvider hidden={snapshot.hiddenCategories ?? []} styles={Object.fromEntries((snapshot.categorySettings ?? []).filter((c) => c.icon || c.color).map((c) => [c.name, { icon: c.icon, color: c.color }]))}>
       {plaidMode() !== "off" && <BankAutoSync />}
-      <div className="mx-auto min-h-dvh max-w-7xl px-4 pb-32 pt-4 sm:px-6 lg:pb-10">
+      <div className="mx-auto min-h-dvh max-w-7xl px-4 pb-44 pt-4 sm:px-6 lg:pb-28">
         <header className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <Link href="/app" className="flex items-center">
             <Logo />

@@ -5,8 +5,8 @@ import { WhatIf } from "@/components/what-if";
 import { getDemoSession } from "@/lib/data/demo-session";
 
 export const metadata: Metadata = { title: "What if" };
-export default function Page() {
-  const s = getDemoSession();
+export default async function Page() {
+  const s = await getDemoSession();
   return (
     <>
       <PageHeader title="Plan" subtitle="Thinking about buying something? Enter it here before you buy. You'll see if it fits, what it does to your money, the best day to buy it, and whether debit or credit works better." />

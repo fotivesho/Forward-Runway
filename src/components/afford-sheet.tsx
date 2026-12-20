@@ -134,7 +134,7 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
                 )}
                 {onToday && <p className="px-1 text-[13px] font-semibold text-ink">{onToday}</p>}
                 {/* Only when it matters: $50 a month or more off the goal, or past your spare cash. */}
-                {slows && check && (slows.beforeCents - slows.afterCents >= 5_000 || check.room.cushion != null) && <p className="px-1 text-[13px] text-muted">{goalSlowText(slows)}</p>}
+                {slows && check && ((cents ?? 0) >= 25_000 && slows.beforeCents - slows.afterCents >= 5_000 || check.room.cushion != null) && <p className="px-1 text-[13px] text-muted">{goalSlowText(slows)}</p>}
                 {cardMiss?.fix ? (
                   <p className="px-1 text-[13px] text-muted">On your {cardMiss.name}: {cardMiss.fix.charAt(0).toLowerCase() + cardMiss.fix.slice(1)}</p>
                 ) : cardMiss?.room ? (

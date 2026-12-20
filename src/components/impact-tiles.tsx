@@ -49,13 +49,13 @@ function Shell({ label, when, children }: { label: string; when: string; childre
  * Spending money (or the card bill, paying by card) as a bar of parts; the lowest balance as a dot
  * moving along a line with your minimum marked on it.
  */
-export function ImpactTiles({ check, reservedCents = 0 }: { check: AffordCheck; reservedCents?: number }) {
+export function ImpactTiles({ check, reservedCents = 0, own = false }: { check: AffordCheck; reservedCents?: number; /** One of your saved plans: "before" is without it. */ own?: boolean }) {
   const card = check.card && !check.cash.beyondHorizon ? check.card : null;
   const low = check.lowestUsual ?? check.lowest;
   return (
     <div className="mt-3 grid gap-2">
-      {card ? <CardTile card={card} cushion={check.room.cushion ?? 0} /> : <PotTile check={check} reservedCents={reservedCents} />}
-      <LowTile before={low.before.cents} after={low.after.cents} date={low.after.date} floor={check.floorCents} />
+      {card ? <CardTile card={card} cushion={check.room.cushion ?? 0} own={own} /> : <PotTile check={check} reservedCents={reservedCents} />}
+      <LowTile before={low.before.cents} after={low.after.cents} date={low.after.date} floor={check.floorCents} own={own} />
     </div>
   );
 }
@@ -94,7 +94,7 @@ function PotTile({ check, reservedCents }: { check: AffordCheck; reservedCents: 
   );
 }
 
-function CardTile({ card, cushion }: { card: NonNullable<AffordCheck["card"]>; /** What the extra money already in checking covers (the check's own number). */ cushion: number }) {
+function CardTile({ card, cushion, own }: { own: boolean; card: NonNullable<AffordCheck["card"]>; /** What the extra money already in checking covers (the check's own number). */ cushion: number }) {
   const bill = card.withCents;
   const usual = Math.max(0, Math.min(bill, card.usualCents));
   const cap = Math.max(0, Math.min(bill, card.capCents));
@@ -113,14 +113,14 @@ function CardTile({ card, cushion }: { card: NonNullable<AffordCheck["card"]>; /
     { key: "this-over", cents: bill - Math.max(usual, cap), bg: GOLD_STRIPES },
   ];
   // Where it starts without this: the bill as Accounts shows it, minus this plan when it's one of yours.
-  const from = usual > 0 ? `from ~${d(usual)} ` : "";
+  const from = usual > 0 ? `from ~${d(usual)}${own ? " without this plan" : ""} ` : "";
   const say =
     over <= 0 ? (
       <>Bill goes {from}to <B>{d(bill)}</B>, <B className="text-brand">all paid from cash</B>.</>
     ) : overSaid <= 0 ? (
       <>Bill goes {from}to <B>{d(bill)}</B>. Cash covers {d(Math.max(0, card.capCents))}; <B className="text-brand">the other {d(Math.ceil(extra / 100) * 100)} comes from the extra money already in checking</B>.</>
     ) : extra >= 100 ? (
-      <>Bill goes {from}to <B>{d(bill)}</B>. Cash and the extra money already in checking cover {d(Math.max(0, card.capCents) + Math.ceil(extra / 100) * 100)}; <B className="text-warn">{d(overSaid)} comes from savings</B>.</>
+      <>Bill goes {from}to <B>{d(bill)}</B>. Cash and the extra money already in checking cover {d(Math.max(0, Math.round(bill / 100) * 100 - overSaid))}; <B className="text-warn">{d(overSaid)} comes from savings</B>.</>
     ) : card.capCents <= 0 ? (
       <>Bill goes {from}to <B>{d(bill)}</B>. Cash can&apos;t cover it, so <B className="text-warn">{d(overSaid)} comes from savings</B>.</>
     ) : (
@@ -135,7 +135,7 @@ function CardTile({ card, cushion }: { card: NonNullable<AffordCheck["card"]>; /
   );
 }
 
-function LowTile({ before, after, date, floor }: { before: number; after: number; date: string; floor: number }) {
+function LowTile({ before, after, date, floor, own }: { before: number; after: number; date: string; floor: number; own: boolean }) {
   const lo = Math.min(before, after, floor);
   const hi = Math.max(before, after, floor);
   const pad = Math.max((hi - lo) * 0.12, 5_000);
@@ -148,10 +148,10 @@ function LowTile({ before, after, date, floor }: { before: number; after: number
   const low = after < floor ? Math.floor(after / 100) * 100 : after;
   let say: React.ReactNode;
   if (drop <= 0) say = <>Doesn&apos;t change it: <B>{d(after)}</B>.</>;
-  else if (after >= floor) say = <>From <B>{d(before)}</B> to <B>{d(after)}</B>, <B className="text-brand">still {d(after - floor)} above your minimum</B>.</>;
-  else if (before >= floor) say = <>From <B>{d(before)}</B> to <B>{d(low)}</B>, <B className="text-danger">{d(floor - low)} under your minimum</B>.</>;
+  else if (after >= floor) say = <>From <B>{d(before)}</B>{own ? " without this plan" : ""} to <B>{d(after)}</B>, <B className="text-brand">still {d(after - floor)} above your minimum</B>.</>;
+  else if (before >= floor) say = <>From <B>{d(before)}</B>{own ? " without this plan" : ""} to <B>{d(low)}</B>, <B className="text-danger">{d(floor - low)} under your minimum</B>.</>;
   else if (tiny) say = <>Barely moves it: <B>{d(low)}</B>, <B className="text-danger">{d(floor - low)} under your minimum</B> either way.</>;
-  else say = <>From <B>{d(before)}</B> to <B>{d(low)}</B>, <B className="text-danger">{d(floor - low)} under your minimum</B>.</>;
+  else say = <>From <B>{d(before)}</B>{own ? " without this plan" : ""} to <B>{d(low)}</B>, <B className="text-danger">{d(floor - low)} under your minimum</B>.</>;
   const c = x(floor);
   return (
     <Shell label="Lowest in 90 days" when={formatShort(date)}>

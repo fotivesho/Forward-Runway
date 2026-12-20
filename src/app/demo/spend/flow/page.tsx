@@ -5,5 +5,5 @@ import { getDemoSession } from "@/lib/data/demo-session";
 export const metadata: Metadata = { title: "Where your pay goes" };
 export default async function Page({ searchParams }: { searchParams: Promise<{ month?: string }> }) {
   const { month } = await searchParams;
-  return <SpendView {...getDemoSession()} section="flow" month={month} />;
+  return <SpendView {...(await getDemoSession())} section="flow" month={month} />;
 }

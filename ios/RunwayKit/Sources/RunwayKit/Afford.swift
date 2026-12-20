@@ -532,7 +532,7 @@ public enum Afford {
             room.shortfall = 0
             return result(.yes, "Yes, it fits.", AffordAction(
                 kind: .go, title: "Go ahead",
-                detail: "It's more than \(onCard ? "what cash can pay on that card bill" : "this pay period's spare cash"), so \(money(ceilDiv(Double(shortfall + keepShort) / 100) * 100)) comes from the extra money already in checking. At your usual pace your balance stays at least \(money(ForecastEngine.jsRound(Double(lowestUsual.after.cents - floor) / 100) * 100)) above your minimum."
+                detail: "It's more than \(onCard ? "what cash can pay on that card bill" : "this pay period's spare cash"), so \(money(ceilDiv(Double(shortfall + keepShort) / 100) * 100)) comes from the extra money already in checking. At your usual pace your balance stays at least \(money(Advisor.floorDiv(lowestUsual.after.cents - floor, 100) * 100)) above your minimum."
             ), [])
         }
 

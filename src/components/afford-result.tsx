@@ -19,7 +19,7 @@ export const LOOK = {
 } as const;
 
 export { dollars, span } from "@/lib/view/afford-text";
-import { dollars, span, explain, shownVerdict } from "@/lib/view/afford-text";
+import { dollars, span, explain, shownVerdict, answerLine } from "@/lib/view/afford-text";
 export { explain };
 
 /** One answer tile: label, big number with a small note beside it, a bar, and a status line. */
@@ -318,7 +318,7 @@ export function PlanImpact({
   const check = previewed ?? base;
   const look = LOOK[shownVerdict(check)];
   const floor = check.floorCents;
-  const { title, why } = explain(check, reservedCents);
+  const { why } = explain(check, reservedCents);
   const [chosen, setChosen] = useState<{ option: AffordCheck["action"]; payWith?: string | null; decline?: boolean } | null>(null);
   const [more, setMore] = useState(!compact);
   const demo = useContext(DemoCtx);
@@ -327,7 +327,7 @@ export function PlanImpact({
     <div className={`mt-2 rounded-xl border p-3 ${look.panel}`}>
       <p className={`flex items-center gap-1.5 whitespace-nowrap text-base font-bold leading-tight ${look.word}`}>
         <span aria-hidden>{look.icon}</span>
-        <span className="truncate">{title}</span>
+        <span className="truncate">{answerLine(check)}</span>
         <Info label="Why">
           {why}
           {check.cash.viaCard && !check.cash.beyondHorizon && <> On {check.cash.viaCard.split(" ")[0]}, cash leaves {formatShort(check.cash.date)}.</>}
@@ -339,7 +339,7 @@ export function PlanImpact({
         </Info>
       </p>
       {!hideNote && <NoteLine note={impactNote(check)} />}
-      {more && <ImpactTiles check={check} reservedCents={reservedCents} />}
+      {more && <ImpactTiles check={check} reservedCents={reservedCents} own={!!eventId || compact} />}
       {!more && base.verdict === "yes" && <button type="button" onClick={() => setMore(true)} className="mt-2 text-[13px] font-semibold text-brand">See the full picture ›</button>}
       {base.verdict !== "yes" && (() => {
         const all = [base.action, ...base.alternatives].filter((x) => x.kind !== "none");
