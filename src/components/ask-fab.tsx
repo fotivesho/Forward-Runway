@@ -6,7 +6,7 @@ import { ArrowUp, Sparkles } from "lucide-react";
 import { askMoney } from "@/app/app/ai-actions";
 import { useSmart } from "./smart-ctx";
 import { Modal } from "./modal";
-import { screenFor } from "@/lib/ai/ask-chips";
+import { builtinChips, screenFor } from "@/lib/ai/ask-chips";
 import { askDemo } from "@/app/demo/ask-action";
 
 type Turn = { q: string; a: string | null; error?: string; followUps: string[] };
@@ -16,7 +16,7 @@ type Turn = { q: string; a: string | null; error?: string; followUps: string[] }
  * your own money, with questions that fit the screen you're on. Other cards can ask here too: dispatch
  * "runway:ask" with the question. Answers come from your numbers; nothing changes unless you change it.
  */
-export function AskFab({ demo = false }: { demo?: boolean }) {
+export function AskFab({ demo = false, builtinOnly = false }: { demo?: boolean; builtinOnly?: boolean }) {
   const smart = useSmart();
   const on = demo || smart;
   const path = usePathname();
@@ -54,8 +54,9 @@ export function AskFab({ demo = false }: { demo?: boolean }) {
 
   if (!on) return null;
   const last = turns.at(-1);
-  // The demo answers only its starter questions (it's public), so it offers the ones not asked yet.
-  const chips = demo ? screen.chips.filter((c) => !turns.some((t) => t.q === c)) : last?.followUps.length ? last.followUps : turns.length ? [] : screen.chips;
+  // The demo answers only its starter questions (it's public), so it offers the ones not asked yet;
+  // without smart help, only the ones the app answers from its own numbers.
+  const chips = demo ? (builtinOnly ? builtinChips(path) : screen.chips).filter((c) => !turns.some((t) => t.q === c)) : last?.followUps.length ? last.followUps : turns.length ? [] : screen.chips;
   return (
     <>
       <button

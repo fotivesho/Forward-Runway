@@ -127,7 +127,7 @@ export async function askMoney(question: string, context?: AskContext): Promise<
     const { user } = await getUser();
     if (!user) return r;
     const { snapshot, today } = await getAppSession();
-    const built = builtinAnswer(buildDashboard(snapshot, today, 90), today, String(question).trim());
+    const built = builtinAnswer(buildDashboard(snapshot, today, 90), today, String(question).trim(), snapshot);
     return built ? { ok: true, data: { answer: built, followUps: [] } } : r;
   }
   const a = askRequest(r.snapshot, r.today, question, context);

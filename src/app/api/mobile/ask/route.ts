@@ -4,6 +4,8 @@ import { aiConfigured, askFor } from "@/lib/ai/claude";
 import { aiOnPref } from "@/lib/ai/state";
 import { askRequest } from "@/lib/ai/ask";
 import * as S from "@/lib/ai/schemas";
+import { builtinAnswer } from "@/lib/ai/ask-builtin";
+import { buildDashboard } from "@/lib/view/dashboard";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -15,13 +17,19 @@ export const maxDuration = 60;
 export async function POST(req: Request) {
   const m = await mobileSession(req);
   if (m instanceof NextResponse) return m;
-  if (!aiConfigured() || !aiOnPref(m.snapshot)) return NextResponse.json({ ok: false, message: "Turn on smart help on the website to ask." });
   const body = (await req.json().catch(() => null)) as { question?: unknown; screen?: unknown; before?: { q?: unknown; a?: unknown } } | null;
   const question = typeof body?.question === "string" ? body.question : "";
   if (question.trim().length < 3) return NextResponse.json({ ok: false, message: "Ask a question about your money." });
+  // Smart help off or used up: the questions the app can answer from its own numbers still get one.
+  const builtin = (message: string) => {
+    const a = builtinAnswer(buildDashboard(m.snapshot, m.today, 90), m.today, question.trim(), m.snapshot);
+    return NextResponse.json(a ? { ok: true, answer: a, followUps: [] } : { ok: false, message });
+  };
+  if (!aiConfigured() || !aiOnPref(m.snapshot)) return builtin("Turn on smart help on the website to ask.");
   const before = typeof body?.before?.q === "string" && typeof body.before.a === "string" ? { q: body.before.q, a: body.before.a } : undefined;
   const { data: ok, error } = await m.db.rpc("ai_take", { p_feature: "ask" });
-  if (error || ok !== true) return NextResponse.json({ ok: false, message: error ? "Smart help couldn't answer just now." : "You've used this month's smart help for this. It resets on the 1st." });
+  if (error) return NextResponse.json({ ok: false, message: "Smart help couldn't answer just now." });
+  if (ok !== true) return builtin("You've used this month's smart help for this. It resets on the 1st.");
   const a = askRequest(m.snapshot, m.today, question, { screen: typeof body?.screen === "string" ? body.screen : undefined, before });
   const out = await askFor(S.answer, { system: a.system, prompt: a.prompt, maxTokens: 4_000, effort: "medium" });
   if (!out) return NextResponse.json({ ok: false, message: "Smart help couldn't answer just now." });

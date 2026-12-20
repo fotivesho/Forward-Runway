@@ -1,12 +1,30 @@
 import { describe, expect, it } from "vitest";
 import { demoSnapshot } from "../data/demo";
 import { buildDashboard } from "../view/dashboard";
-import { builtinAnswer } from "./ask-builtin";
-import { screenFor } from "./ask-chips";
+import { BUILTIN_QUESTIONS, builtinAnswer } from "./ask-builtin";
+import { builtinChips, screenFor } from "./ask-chips";
 
 describe("built-in answers", () => {
   const today = "2026-12-19";
-  const m = buildDashboard(demoSnapshot(today, "2026-12-19T15:00:00Z"), today, 90);
+  const snap = demoSnapshot(today, "2026-12-19T15:00:00Z");
+  const m = buildDashboard(snap, today, 90);
+  it("answers every question it offers", () => {
+    for (const q of BUILTIN_QUESTIONS) {
+      const a = builtinAnswer(m, today, q, snap);
+      if (process.env.SHOW_ASK) console.log(q, "\n  ", a);
+      expect(a, q).toBeTruthy();
+    }
+  });
+  it("offers only answerable questions on every screen when smart help is off", () => {
+    for (const p of ["/", "/spend", "/spend/bills", "/spend/trends", "/spend/transactions", "/plan", "/accounts", "/forecast", "/settings"]) {
+      const chips = builtinChips(p);
+      expect(chips.length, p).toBeGreaterThan(0);
+      for (const q of chips) expect(builtinAnswer(m, today, q, snap), `${p}: ${q}`).toBeTruthy();
+    }
+  });
+  it("names the biggest cost across the whole forecast", () => {
+    expect(builtinAnswer(m, today, "What's my biggest cost coming up?")).toContain("Flights");
+  });
   it("says today's limit with the same number Today shows", () => {
     const a = builtinAnswer(m, today, "Why is today's limit this number?")!;
     expect(a).toContain(`$${Math.round(m.spendToday.cents / 100)}`);

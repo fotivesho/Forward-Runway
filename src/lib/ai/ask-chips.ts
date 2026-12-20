@@ -14,3 +14,21 @@ export function screenFor(path: string): { name: string; chips: string[] } {
   return { name: "Today", chips: ["Why is today's limit this number?", "What's coming up this week?", "Am I on track this month?"] };
 }
 
+/** The questions ask-builtin.ts answers from the app's own numbers, so Ask offers only these when smart help is off. */
+export const BUILTIN_QUESTIONS = new Set([
+  "Why is today's limit this number?",
+  "What's coming up this week?",
+  "Am I on track this month?",
+  "What's my biggest cost coming up?",
+  "How much have I set aside for plans?",
+  "Which budget am I furthest over?",
+  "How long would my savings last?",
+  "When is my lowest balance?",
+  "What's coming out before payday?",
+]);
+
+/** The screen's questions that can be answered without smart help (Today's when none of its own can). */
+export function builtinChips(path: string): string[] {
+  const own = screenFor(path).chips.filter((c) => BUILTIN_QUESTIONS.has(c));
+  return own.length ? own : screenFor("/").chips;
+}

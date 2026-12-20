@@ -26,7 +26,7 @@ export async function askDemo(question: string, context?: { screen?: string }): 
   if (!aiConfigured()) {
     // Without smart help, the questions the app can answer from its own numbers still get an answer.
     const { snapshot, today } = await getDemoSession();
-    const built = builtinAnswer(buildDashboard(snapshot, today, 90), today, q);
+    const built = builtinAnswer(buildDashboard(snapshot, today, 90), today, q, snapshot);
     if (built) return { ok: true, data: { answer: built, followUps: [] } };
     return { ok: false, reason: "setup", message: "That one needs smart help, which is switched off on this server right now. Try another question." };
   }

@@ -1,5 +1,11 @@
 import { addDays, formatShort, formatWeekday, type ISODate } from "../dates";
 import type { DashboardModel } from "../view/dashboard";
+import { toEngineInput, type Snapshot } from "../data/snapshot";
+import { buildForecast } from "../engine";
+import { realLine } from "../view/real-line";
+import { profileFor } from "../view/profile";
+export { BUILTIN_QUESTIONS } from "./ask-chips";
+
 
 const $ = (cents: number) => `$${Math.round(Math.abs(cents) / 100).toLocaleString("en-US")}`;
 
@@ -8,7 +14,7 @@ const $ = (cents: number) => `$${Math.round(Math.abs(cents) / 100).toLocaleStrin
  * available (the public demo without a key). The same numbers Today shows, said in a sentence or two.
  * Returns null for a question it doesn't cover.
  */
-export function builtinAnswer(m: DashboardModel, today: ISODate, question: string): string | null {
+export function builtinAnswer(m: DashboardModel, today: ISODate, question: string, s?: Snapshot): string | null {
   const pay = m.nextPayday;
   const period = m.payPeriods[0];
   if (question === "Why is today's limit this number?") {
@@ -46,9 +52,48 @@ export function builtinAnswer(m: DashboardModel, today: ISODate, question: strin
     return `Yes, against your budgets: you're ${$(-st.aheadCents)} under an even pace through the month by today, with ${$(st.leftCents)} of your budgets left for the ${st.daysLeft} days left.`;
   }
   if (question === "What's my biggest cost coming up?") {
-    const big = m.events.filter((v) => !v.duplicate && v.plannedCents > 0 && v.event.date >= today).sort((a, b) => b.plannedCents - a.plannedCents)[0];
+    const big = m.allEvents.filter((v) => !v.duplicate && v.plannedCents > 0 && v.event.date >= today).sort((a, b) => b.plannedCents - a.plannedCents)[0];
     if (!big) return "No plans with a cost coming up.";
     return `${big.event.title} on ${formatShort(big.event.date)}, about ${$(big.plannedCents)}. Open it in Plan to see what it does to your spare cash and lowest balance.`;
+  }
+  if (question === "How much have I set aside for plans?") {
+    const ahead = m.allEvents.filter((v) => !v.duplicate && v.plannedCents > 0 && v.event.date >= today);
+    if (!ahead.length) return "Nothing set aside for plans right now.";
+    const total = ahead.reduce((t, v) => t + v.plannedCents, 0);
+    const top = [...ahead].sort((a, b) => b.plannedCents - a.plannedCents).slice(0, 3).map((v) => `${v.event.title} ${$(v.plannedCents)}`);
+    return `${$(total)} across ${ahead.length} plan${ahead.length === 1 ? "" : "s"} in the next 90 days. The biggest: ${top.join(", ")}. It's already taken out of your spare cash on each plan's day.`;
+  }
+  if (question === "Which budget am I furthest over?") {
+    const rows = m.budgetMonth.everyday.categories.filter((c) => c.budgetCents > 0).map((c) => ({ c: c.category, over: c.spentCents - c.budgetCents }));
+    if (!rows.length) return "You haven't set budgets yet. Set them in Money to see this.";
+    const worst = rows.filter((x) => x.over > 50).sort((a, b) => b.over - a.over)[0];
+    if (!worst) {
+      const close = [...rows].sort((a, b) => b.over - a.over)[0]!;
+      return `None so far this month. The closest is ${close.c}, with ${$(-close.over)} left.`;
+    }
+    return `${worst.c}: ${$(worst.over)} over its budget this month, not counting plans still to come.`;
+  }
+  if (question === "How long would my savings last?") {
+    if (!s) return null;
+    const r = profileFor(s, today).runway;
+    if (!r) return "There isn't a savings account to measure yet. Add one in Accounts to see this.";
+    return `About ${r.months} months. Your savings of ${$(r.savingsCents)} would cover home, bills and subscriptions (${$(r.monthlyCents)} a month) if no pay came in.`;
+  }
+  if (question === "When is my lowest balance?") {
+    if (!s) return null;
+    const f = buildForecast(toEngineInput(s, today), s.settings.defaultHorizonDays);
+    const low = realLine(s, today, f).low;
+    const gap = low.cents - f.floorCents;
+    return `${formatWeekday(low.date)} ${formatShort(low.date)}: checking gets to about ${$(low.cents)}, counting bills, card payments, plans and your usual everyday spending. That's ${gap >= 0 ? `${$(gap)} above` : `${$(gap)} below`} your minimum of ${$(f.floorCents)}.`;
+  }
+  if (question === "What's coming out before payday?") {
+    if (!pay) return null;
+    const rows = m.upcoming.filter((it) => it.date >= today && it.date < pay && it.cashEffectCents < 0);
+    const plans = m.allEvents.filter((v) => !v.duplicate && v.plannedCents > 0 && v.event.date >= today && v.event.date < pay);
+    const total = rows.reduce((t, it) => t - it.cashEffectCents, 0) + plans.reduce((t, v) => t + v.plannedCents, 0);
+    if (!rows.length && !plans.length) return `Nothing scheduled before payday (${formatShort(pay)}) besides your usual everyday spending.`;
+    const list = [...rows.map((it) => `${it.label} ${$(it.cashEffectCents)}`), ...plans.map((v) => `${v.event.title} ${$(v.plannedCents)}`)].slice(0, 6);
+    return `${$(total)} comes out of checking before payday (${formatWeekday(pay)} ${formatShort(pay)}): ${list.join(", ")}. Plus your usual everyday spending, which today's limit already allows for.`;
   }
   return null;
 }
