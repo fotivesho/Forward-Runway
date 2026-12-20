@@ -131,7 +131,7 @@ private struct PlanDetail: View {
                                 .foregroundStyle(.secondary)
                         }
                         if guessed {
-                            Text("The amount is a guess, so for now it's set aside from your spare cash only, not in card bills. Set the amount\(view.checkCredit != nil && event.paymentAccountId == nil ? " and how you'll pay" : "") to count it everywhere.")
+                            Text("This amount is our estimate, so for now it's set aside from your spare cash only, not in card bills. Confirm the amount\(view.checkCredit != nil && event.paymentAccountId == nil ? " and how you'll pay" : "") to count it everywhere.")
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                         }
@@ -172,7 +172,7 @@ private struct PlanDetail: View {
                         }
                         if check.verdict == .yes && view.checkCredit != nil && credit != savedCredit {
                             Button { PlanStore.go(event.id, paymentAccountId: credit ? view.creditCardId : nil) } label: {
-                                Label("Pay with \(credit ? "credit" : "debit")", systemImage: credit ? "creditcard.fill" : "banknote.fill")
+                                Label("Save: pay with \(credit ? "credit" : "debit")", systemImage: credit ? "creditcard.fill" : "banknote.fill")
                                     .font(.headline)
                                     .frame(maxWidth: .infinity)
                             }

@@ -310,7 +310,7 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
               )}
               {check && !advice?.userDecided && guessed && (
                 <p className="mt-1.5 text-[12px] leading-snug text-muted">
-                  The amount is a guess, so for now it&apos;s set aside from your spare cash only, not in card bills. Set the amount{view.checkCredit && !picked ? " and how you'll pay" : ""} to count it everywhere.
+                  This amount is our estimate, so for now it&apos;s set aside from your spare cash only, not in card bills. Confirm the amount{view.checkCredit && !picked ? " and how you'll pay" : ""} to count it everywhere.
                 </p>
               )}
               {/* The same note as its row on Today: this plan tips its budget this month. */}
@@ -336,7 +336,7 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
               {check && check.verdict === "yes" && view.checkCredit && (credit !== savedCredit || (picked && !event.paymentAccountId)) && (
                 <div className="mt-2 flex justify-end">
                   <QuickAction action={applyPlanOption} fields={{ eventId: event.id, kind: "go", apply: JSON.stringify({ paymentAccountId: credit ? view.creditCardId : (planCtx?.snapshot.accounts.find((x) => x.kind === "checking" && !x.archived)?.id ?? null) }) }} variant="primary">
-                    Pay with {credit ? "credit" : "debit"}
+                    Save: pay with {credit ? "credit" : "debit"}
                   </QuickAction>
                 </div>
               )}
