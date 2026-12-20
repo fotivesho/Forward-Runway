@@ -272,7 +272,9 @@ export function noticed(s: Snapshot, today: ISODate, limit = 8): Noticed[] {
     if (nowMix.g > 0 && wasMix.g > 0 && nowMix.total >= 20_000 && wasMix.total >= 40_000) {
       const shift = nowMix.pct - wasMix.pct;
       const monthly = nowMix.total / 2;
-      if (Math.abs(shift) >= 0.1) {
+      // Eating out more says the same as an eating-out category already running high: that one card is enough.
+      const said = shift > 0 && out.some((x) => (x.kind === "creep" || x.kind === "hot") && !!x.category && eatOut.test(x.category));
+      if (Math.abs(shift) >= 0.1 && !said) {
         const more = shift > 0;
         out.push({
           id: `mix-${today.slice(0, 7)}`, kind: "mix", icon: more ? "Dining" : "Groceries", tone: more ? "warn" : "good",

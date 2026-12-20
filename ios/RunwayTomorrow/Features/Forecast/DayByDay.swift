@@ -280,7 +280,7 @@ struct DayByDayCard: View {
                 HStack(spacing: 6) {
                     Text("Limit \(Format.dollars(everyday(r) + l.spent))")
                     Text("·").foregroundStyle(.tertiary)
-                    Text("spent \(Format.dollars(l.spent))")
+                    Text("spent \(Format.exact(l.spent))")
                     Text("·").foregroundStyle(.tertiary)
                     Text("\(Format.dollars(everyday(r))) left").foregroundStyle(Theme.brand).fontWeight(.semibold)
                 }

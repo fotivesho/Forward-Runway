@@ -3931,17 +3931,6 @@
     }
    },
    {
-    "id": "mix-2026-12",
-    "kind": "mix",
-    "icon": "Dining",
-    "tone": "warn",
-    "title": "Eating out more, cooking less",
-    "stat": "+$180/mo",
-    "detail": "74% of your food money went to eating out in the last two months, up from 58% before. That's about $180 a month more on restaurants than your old mix.",
-    "impactCents": 17975,
-    "actions": []
-   },
-   {
     "id": "hot-Dining-2026-11-01",
     "kind": "hot",
     "icon": "Dining",
@@ -4139,6 +4128,35 @@
     "impactCents": 500,
     "actions": [],
     "quick": []
+   },
+   {
+    "id": "price-music app",
+    "kind": "price",
+    "icon": "Subscriptions",
+    "tone": "warn",
+    "title": "Music app went up",
+    "stat": "+$1.00",
+    "detail": "This charge used to be $11.00 and is now $12.00 a month. Subscription prices often rise without notice. If you don't use it much anymore, cancelling saves that every month.",
+    "impactCents": 100,
+    "actions": [],
+    "quick": [
+     {
+      "kind": "link",
+      "label": "Review subscription",
+      "path": "/spend#bills",
+      "primary": true
+     },
+     {
+      "kind": "snooze",
+      "label": "Hide",
+      "days": 3650
+     }
+    ],
+    "price": {
+     "name": "Music app",
+     "cents": 1200,
+     "oldCents": 1100
+    }
    }
   ]
  },
@@ -8074,17 +8092,6 @@
     }
    },
    {
-    "id": "mix-2026-12",
-    "kind": "mix",
-    "icon": "Dining",
-    "tone": "warn",
-    "title": "Eating out more, cooking less",
-    "stat": "+$192/mo",
-    "detail": "75% of your food money went to eating out in the last two months, up from 58% before. That's about $192 a month more on restaurants than your old mix.",
-    "impactCents": 19173,
-    "actions": []
-   },
-   {
     "id": "win-Groceries-2026-11-01",
     "kind": "win",
     "icon": "Groceries",
@@ -8334,6 +8341,18 @@
       "path": "/spend#bills"
      }
     ],
+    "quick": []
+   },
+   {
+    "id": "weekday",
+    "kind": "weekday",
+    "icon": "plan",
+    "tone": "info",
+    "title": "Saturdays are your big day",
+    "stat": "~$108",
+    "detail": "A typical Saturday comes to about $108, 1.8× your average day. That's fine: your budget and calendar already expect it, so it won't catch you off guard.",
+    "impactCents": 500,
+    "actions": [],
     "quick": []
    }
   ]
@@ -28704,17 +28723,6 @@
     }
    },
    {
-    "id": "mix-2027-07",
-    "kind": "mix",
-    "icon": "Dining",
-    "tone": "warn",
-    "title": "Eating out more, cooking less",
-    "stat": "+$182/mo",
-    "detail": "74% of your food money went to eating out in the last two months, up from 58% before. That's about $182 a month more on restaurants than your old mix.",
-    "impactCents": 18226,
-    "actions": []
-   },
-   {
     "id": "creep-Dining-2027-06-01",
     "kind": "creep",
     "icon": "Dining",
@@ -28912,6 +28920,35 @@
     "impactCents": 500,
     "actions": [],
     "quick": []
+   },
+   {
+    "id": "price-music app",
+    "kind": "price",
+    "icon": "Subscriptions",
+    "tone": "warn",
+    "title": "Music app went up",
+    "stat": "+$1.00",
+    "detail": "This charge used to be $11.00 and is now $12.00 a month. Subscription prices often rise without notice. If you don't use it much anymore, cancelling saves that every month.",
+    "impactCents": 100,
+    "actions": [],
+    "quick": [
+     {
+      "kind": "link",
+      "label": "Review subscription",
+      "path": "/spend#bills",
+      "primary": true
+     },
+     {
+      "kind": "snooze",
+      "label": "Hide",
+      "days": 3650
+     }
+    ],
+    "price": {
+     "name": "Music app",
+     "cents": 1200,
+     "oldCents": 1100
+    }
    }
   ]
  },

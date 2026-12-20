@@ -428,7 +428,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
                   {l && l.spent > 0 && (
                     <p className="flex flex-wrap items-baseline gap-x-1.5 text-[13px] text-muted">
                       <span>Limit <Money cents={l.cents + l.spent} whole className="font-semibold text-ink" /></span><span className="text-faint">·</span>
-                      <span>spent <Money cents={l.spent} whole className="font-semibold text-ink" /></span><span className="text-faint">·</span>
+                      <span>spent <Money cents={l.spent} className="font-semibold text-ink" /></span><span className="text-faint">·</span>
                       <span><Money cents={l.cents} whole className="font-semibold text-brand" /> left</span>
                     </p>
                   )}

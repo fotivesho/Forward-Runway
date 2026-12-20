@@ -274,7 +274,9 @@ public struct Noticed: Codable, Sendable, Hashable, Identifiable {
             if nowMix.g > 0 && wasMix.g > 0 && nowMix.total >= 20_000 && wasMix.total >= 40_000 {
                 let shift = nowMix.pct - wasMix.pct
                 let monthly = nowMix.total / 2
-                if abs(shift) >= 0.1 {
+                // Eating out more says the same as an eating-out category already running high (noticed.ts).
+                let said = shift > 0 && out.contains { ($0.kind == "creep" || $0.kind == "hot") && JS.test(eatOut, $0.category ?? "") && $0.category != nil }
+                if abs(shift) >= 0.1 && !said {
                     let more = shift > 0
                     out.append(Noticed(id: "mix-\(ym)", kind: "mix", icon: more ? "Dining" : "Groceries", tone: more ? "warn" : "good",
                         title: more ? "Eating out more, cooking less" : "Cooking more, eating out less",
