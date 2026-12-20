@@ -10634,7 +10634,7 @@
     {
      "date": "2027-03-04",
      "limit": {
-      "cents": 11642,
+      "cents": 11640,
       "firm": false,
       "reasons": [],
       "spent": 0
@@ -10649,7 +10649,7 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 11642
+     "everydayLimit": 11640
     }
    ],
    "limitsLow": {
@@ -32353,12 +32353,12 @@
     {
      "date": "2027-05-26",
      "limit": {
-      "cents": 8362,
+      "cents": 8360,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 322682,
+     "land": 322683,
      "usualLand": 432364,
      "label": null,
      "plans": [],
@@ -32368,7 +32368,7 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8362
+     "everydayLimit": 8360
     }
    ],
    "limitsLow": {

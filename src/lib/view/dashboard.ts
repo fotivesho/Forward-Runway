@@ -395,7 +395,11 @@ export function buildDashboard(s: Snapshot, today: ISODate, horizon: number, now
     if (i === 0) return;
     const pool = p.budgetCents - Math.round((p.budgetCents * pct) / 100);
     const reserved = planned.filter((e) => !e.duplicateOf && e.date >= p.start && e.date <= p.end).reduce((t, e) => t + (capOf.get(e.id) ?? 0), 0);
-    const free = Math.max(0, pool - reserved);
+    // The forecast's last stretch (cut short by the horizon) gets no more a day than the pay period
+    // before it, so the last days shown don't read $399.
+    const prev = payPeriods[payPeriods.length - 1];
+    const cutShort = i === plan.allowance.periods.length - 1 && prev && p.days < diffDays(prev.start, prev.end) + 1;
+    const free = Math.min(Math.max(0, pool - reserved), cutShort ? prev.perDayCents * p.days : Infinity);
     const perDay = Math.floor(free / Math.max(1, p.days));
     payPeriods.push({ start: p.start, end: p.end, freeCents: free, perDayCents: perDay });
     // Shaped by your weekday rhythm too (weekends where you really spend), and lean when nothing's free.
@@ -404,18 +408,21 @@ export function buildDashboard(s: Snapshot, today: ISODate, horizon: number, now
     const lean = free < 100 * ds.length;
     const w = ds.map((d) => Math.max(0.1, shape?.weights[d] ?? 1));
     const tw = w.reduce((a, b) => a + b, 0) || 1;
+    // Lean: your usual needs for the stretch, spread evenly, so no day reads $0 beside a $69 one.
+    const leanEach = Math.floor(ds.reduce((t, d) => t + (leanMap[d]?.cents ?? 0), 0) / Math.max(1, ds.length));
     ds.forEach((d, k) => {
-      baselineByDay[d] = lean ? (leanMap[d]?.cents ?? 0) : Math.floor((free * w[k]!) / tw);
+      baselineByDay[d] = lean ? leanEach : Math.floor((free * w[k]!) / tw);
       if (lean) leanDates.add(d);
     });
   });
   // This pay period with nothing free (under $1 a day): lean days, needs only, instead of $0.
   const curFree = plan.days.reduce((t, d) => t + d.baseCents, 0);
   if (plan.days.length && curFree < 100 * plan.days.length) {
+    const leanEach = Math.floor(plan.days.reduce((t, d) => t + (leanMap[d.date]?.cents ?? 0), 0) / plan.days.length);
     for (const d of plan.days) {
       const l = leanMap[d.date];
       const spent = d.date === today ? d.spentCents : 0;
-      d.baseCents = Math.max(0, (l?.cents ?? 0) - spent);
+      d.baseCents = Math.max(0, leanEach - spent);
       d.capCents = d.baseCents + d.eventCents;
       d.remainingCents = d.capCents;
       d.reasons = l?.reasons;

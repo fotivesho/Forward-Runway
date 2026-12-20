@@ -4433,20 +4433,20 @@
    "2027-01-03": 15260,
    "2027-01-04": 5375,
    "2027-01-05": 6810,
-   "2027-01-06": 6900,
-   "2027-01-07": 500,
-   "2027-01-08": 0,
-   "2027-01-09": 6900,
-   "2027-01-10": 500,
-   "2027-01-11": 600,
-   "2027-01-12": 6500,
-   "2027-01-13": 500,
-   "2027-01-14": 500,
-   "2027-01-15": 6500,
-   "2027-01-16": 400,
-   "2027-01-17": 500,
-   "2027-01-18": 7100,
-   "2027-01-19": 0,
+   "2027-01-06": 2671,
+   "2027-01-07": 2671,
+   "2027-01-08": 2671,
+   "2027-01-09": 2671,
+   "2027-01-10": 2671,
+   "2027-01-11": 2671,
+   "2027-01-12": 2671,
+   "2027-01-13": 2671,
+   "2027-01-14": 2671,
+   "2027-01-15": 2671,
+   "2027-01-16": 2671,
+   "2027-01-17": 2671,
+   "2027-01-18": 2671,
+   "2027-01-19": 2671,
    "2027-01-20": 7378,
    "2027-01-21": 13398,
    "2027-01-22": 7378,
@@ -4489,8 +4489,8 @@
    "2027-02-28": 6618,
    "2027-03-01": 12929,
    "2027-03-02": 6451,
-   "2027-03-03": 7543,
-   "2027-03-04": 13696,
+   "2027-03-03": 7542,
+   "2027-03-04": 13695,
    "2026-12-05": 12106,
    "2026-12-06": 5955,
    "2026-12-07": 11634,
@@ -4558,8 +4558,8 @@
    {
     "start": "2027-03-03",
     "end": "2027-03-04",
-    "freeCents": 21240,
-    "perDayCents": 10620
+    "freeCents": 21238,
+    "perDayCents": 10619
    }
   ],
   "capDays": [
@@ -4929,11 +4929,11 @@
    },
    {
     "date": "2027-01-06",
-    "baseCents": 6900,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 6900,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 6900,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only",
@@ -4945,11 +4945,11 @@
    },
    {
     "date": "2027-01-07",
-    "baseCents": 500,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 500,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 500,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only",
@@ -4960,11 +4960,11 @@
    },
    {
     "date": "2027-01-08",
-    "baseCents": 0,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 0,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 0,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only. Nothing routine today"
@@ -4974,11 +4974,11 @@
    },
    {
     "date": "2027-01-09",
-    "baseCents": 6900,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 6900,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 6900,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only",
@@ -4990,11 +4990,11 @@
    },
    {
     "date": "2027-01-10",
-    "baseCents": 500,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 500,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 500,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only",
@@ -5005,11 +5005,11 @@
    },
    {
     "date": "2027-01-11",
-    "baseCents": 600,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 600,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 600,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only",
@@ -5020,11 +5020,11 @@
    },
    {
     "date": "2027-01-12",
-    "baseCents": 6500,
+    "baseCents": 2671,
     "eventCents": 180000,
-    "capCents": 186500,
+    "capCents": 182671,
     "spentCents": 0,
-    "remainingCents": 186500,
+    "remainingCents": 182671,
     "eventIds": [
      "00000000-0000-4000-e000-000000000011"
     ],
@@ -5037,11 +5037,11 @@
    },
    {
     "date": "2027-01-13",
-    "baseCents": 500,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 500,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 500,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only",
@@ -5052,11 +5052,11 @@
    },
    {
     "date": "2027-01-14",
-    "baseCents": 500,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 500,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 500,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only",
@@ -5067,11 +5067,11 @@
    },
    {
     "date": "2027-01-15",
-    "baseCents": 6500,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 6500,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 6500,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only",
@@ -5082,11 +5082,11 @@
    },
    {
     "date": "2027-01-16",
-    "baseCents": 400,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 400,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 400,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only",
@@ -5097,11 +5097,11 @@
    },
    {
     "date": "2027-01-17",
-    "baseCents": 500,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 500,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 500,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only",
@@ -5112,11 +5112,11 @@
    },
    {
     "date": "2027-01-18",
-    "baseCents": 7100,
+    "baseCents": 2671,
     "eventCents": 30000,
-    "capCents": 37100,
+    "capCents": 32671,
     "spentCents": 0,
-    "remainingCents": 37100,
+    "remainingCents": 32671,
     "eventIds": [
      "00000000-0000-4000-e000-000000000007"
     ],
@@ -5130,11 +5130,11 @@
    },
    {
     "date": "2027-01-19",
-    "baseCents": 0,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 0,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 0,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only. Nothing routine today"
@@ -5610,22 +5610,22 @@
    },
    {
     "date": "2027-03-03",
-    "baseCents": 7543,
+    "baseCents": 7542,
     "eventCents": 0,
-    "capCents": 7543,
+    "capCents": 7542,
     "spentCents": 0,
-    "remainingCents": 7543,
+    "remainingCents": 7542,
     "eventIds": [],
     "lean": false,
     "estimate": true
    },
    {
     "date": "2027-03-04",
-    "baseCents": 13696,
+    "baseCents": 13695,
     "eventCents": 0,
-    "capCents": 13696,
+    "capCents": 13695,
     "spentCents": 0,
-    "remainingCents": 13696,
+    "remainingCents": 13695,
     "eventIds": [],
     "lean": false,
     "estimate": true
@@ -12910,20 +12910,20 @@
    "2027-01-03": 9101,
    "2027-01-04": 3205,
    "2027-01-05": 4062,
-   "2027-01-06": 6900,
-   "2027-01-07": 500,
-   "2027-01-08": 0,
-   "2027-01-09": 6900,
-   "2027-01-10": 500,
-   "2027-01-11": 600,
-   "2027-01-12": 6500,
-   "2027-01-13": 500,
-   "2027-01-14": 500,
-   "2027-01-15": 6500,
-   "2027-01-16": 400,
-   "2027-01-17": 500,
-   "2027-01-18": 7100,
-   "2027-01-19": 0,
+   "2027-01-06": 2671,
+   "2027-01-07": 2671,
+   "2027-01-08": 2671,
+   "2027-01-09": 2671,
+   "2027-01-10": 2671,
+   "2027-01-11": 2671,
+   "2027-01-12": 2671,
+   "2027-01-13": 2671,
+   "2027-01-14": 2671,
+   "2027-01-15": 2671,
+   "2027-01-16": 2671,
+   "2027-01-17": 2671,
+   "2027-01-18": 2671,
+   "2027-01-19": 2671,
    "2027-01-20": 7378,
    "2027-01-21": 13398,
    "2027-01-22": 7378,
@@ -12966,8 +12966,8 @@
    "2027-02-28": 6618,
    "2027-03-01": 12929,
    "2027-03-02": 6451,
-   "2027-03-03": 7543,
-   "2027-03-04": 13696,
+   "2027-03-03": 7542,
+   "2027-03-04": 13695,
    "2026-12-05": 7161,
    "2026-12-06": 3523,
    "2026-12-07": 6882,
@@ -13035,8 +13035,8 @@
    {
     "start": "2027-03-03",
     "end": "2027-03-04",
-    "freeCents": 21240,
-    "perDayCents": 10620
+    "freeCents": 21238,
+    "perDayCents": 10619
    }
   ],
   "capDays": [
@@ -13412,11 +13412,11 @@
    },
    {
     "date": "2027-01-06",
-    "baseCents": 6900,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 6900,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 6900,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only",
@@ -13428,11 +13428,11 @@
    },
    {
     "date": "2027-01-07",
-    "baseCents": 500,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 500,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 500,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only",
@@ -13443,11 +13443,11 @@
    },
    {
     "date": "2027-01-08",
-    "baseCents": 0,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 0,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 0,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only. Nothing routine today"
@@ -13457,11 +13457,11 @@
    },
    {
     "date": "2027-01-09",
-    "baseCents": 6900,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 6900,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 6900,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only",
@@ -13473,11 +13473,11 @@
    },
    {
     "date": "2027-01-10",
-    "baseCents": 500,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 500,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 500,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only",
@@ -13488,11 +13488,11 @@
    },
    {
     "date": "2027-01-11",
-    "baseCents": 600,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 600,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 600,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only",
@@ -13503,11 +13503,11 @@
    },
    {
     "date": "2027-01-12",
-    "baseCents": 6500,
+    "baseCents": 2671,
     "eventCents": 180000,
-    "capCents": 186500,
+    "capCents": 182671,
     "spentCents": 0,
-    "remainingCents": 186500,
+    "remainingCents": 182671,
     "eventIds": [
      "00000000-0000-4000-e000-000000000011"
     ],
@@ -13520,11 +13520,11 @@
    },
    {
     "date": "2027-01-13",
-    "baseCents": 500,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 500,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 500,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only",
@@ -13535,11 +13535,11 @@
    },
    {
     "date": "2027-01-14",
-    "baseCents": 500,
+    "baseCents": 2671,
     "eventCents": 45000,
-    "capCents": 45500,
+    "capCents": 47671,
     "spentCents": 0,
-    "remainingCents": 45500,
+    "remainingCents": 47671,
     "eventIds": [
      "y6"
     ],
@@ -13552,11 +13552,11 @@
    },
    {
     "date": "2027-01-15",
-    "baseCents": 6500,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 6500,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 6500,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only",
@@ -13567,11 +13567,11 @@
    },
    {
     "date": "2027-01-16",
-    "baseCents": 400,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 400,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 400,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only",
@@ -13582,11 +13582,11 @@
    },
    {
     "date": "2027-01-17",
-    "baseCents": 500,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 500,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 500,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only",
@@ -13597,11 +13597,11 @@
    },
    {
     "date": "2027-01-18",
-    "baseCents": 7100,
+    "baseCents": 2671,
     "eventCents": 30000,
-    "capCents": 37100,
+    "capCents": 32671,
     "spentCents": 0,
-    "remainingCents": 37100,
+    "remainingCents": 32671,
     "eventIds": [
      "00000000-0000-4000-e000-000000000007"
     ],
@@ -13615,11 +13615,11 @@
    },
    {
     "date": "2027-01-19",
-    "baseCents": 0,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 0,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 0,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only. Nothing routine today"
@@ -14095,22 +14095,22 @@
    },
    {
     "date": "2027-03-03",
-    "baseCents": 7543,
+    "baseCents": 7542,
     "eventCents": 0,
-    "capCents": 7543,
+    "capCents": 7542,
     "spentCents": 0,
-    "remainingCents": 7543,
+    "remainingCents": 7542,
     "eventIds": [],
     "lean": false,
     "estimate": true
    },
    {
     "date": "2027-03-04",
-    "baseCents": 13696,
+    "baseCents": 13695,
     "eventCents": 0,
-    "capCents": 13696,
+    "capCents": 13695,
     "spentCents": 0,
-    "remainingCents": 13696,
+    "remainingCents": 13695,
     "eventIds": [],
     "lean": false,
     "estimate": true
@@ -23282,20 +23282,20 @@
    "2027-01-03": 5046,
    "2027-01-04": 1777,
    "2027-01-05": 2252,
-   "2027-01-06": 6900,
-   "2027-01-07": 500,
-   "2027-01-08": 0,
-   "2027-01-09": 6900,
-   "2027-01-10": 500,
-   "2027-01-11": 600,
-   "2027-01-12": 6500,
-   "2027-01-13": 500,
-   "2027-01-14": 500,
-   "2027-01-15": 6500,
-   "2027-01-16": 400,
-   "2027-01-17": 500,
-   "2027-01-18": 7100,
-   "2027-01-19": 0,
+   "2027-01-06": 2671,
+   "2027-01-07": 2671,
+   "2027-01-08": 2671,
+   "2027-01-09": 2671,
+   "2027-01-10": 2671,
+   "2027-01-11": 2671,
+   "2027-01-12": 2671,
+   "2027-01-13": 2671,
+   "2027-01-14": 2671,
+   "2027-01-15": 2671,
+   "2027-01-16": 2671,
+   "2027-01-17": 2671,
+   "2027-01-18": 2671,
+   "2027-01-19": 2671,
    "2027-01-20": 4825,
    "2027-01-21": 8761,
    "2027-01-22": 4825,
@@ -23339,7 +23339,7 @@
    "2027-03-01": 9493,
    "2027-03-02": 4737,
    "2027-03-03": 5538,
-   "2027-03-04": 10057,
+   "2027-03-04": 10055,
    "2026-12-05": 3308,
    "2026-12-06": 1627,
    "2026-12-07": 3179,
@@ -23407,8 +23407,8 @@
    {
     "start": "2027-03-03",
     "end": "2027-03-04",
-    "freeCents": 15596,
-    "perDayCents": 7798
+    "freeCents": 15594,
+    "perDayCents": 7797
    }
   ],
   "capDays": [
@@ -23784,11 +23784,11 @@
    },
    {
     "date": "2027-01-06",
-    "baseCents": 6900,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 6900,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 6900,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only",
@@ -23800,11 +23800,11 @@
    },
    {
     "date": "2027-01-07",
-    "baseCents": 500,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 500,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 500,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only",
@@ -23815,11 +23815,11 @@
    },
    {
     "date": "2027-01-08",
-    "baseCents": 0,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 0,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 0,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only. Nothing routine today"
@@ -23829,11 +23829,11 @@
    },
    {
     "date": "2027-01-09",
-    "baseCents": 6900,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 6900,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 6900,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only",
@@ -23845,11 +23845,11 @@
    },
    {
     "date": "2027-01-10",
-    "baseCents": 500,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 500,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 500,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only",
@@ -23860,11 +23860,11 @@
    },
    {
     "date": "2027-01-11",
-    "baseCents": 600,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 600,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 600,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only",
@@ -23875,11 +23875,11 @@
    },
    {
     "date": "2027-01-12",
-    "baseCents": 6500,
+    "baseCents": 2671,
     "eventCents": 180000,
-    "capCents": 186500,
+    "capCents": 182671,
     "spentCents": 0,
-    "remainingCents": 186500,
+    "remainingCents": 182671,
     "eventIds": [
      "00000000-0000-4000-e000-000000000011"
     ],
@@ -23892,11 +23892,11 @@
    },
    {
     "date": "2027-01-13",
-    "baseCents": 500,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 500,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 500,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only",
@@ -23907,11 +23907,11 @@
    },
    {
     "date": "2027-01-14",
-    "baseCents": 500,
+    "baseCents": 2671,
     "eventCents": 45000,
-    "capCents": 45500,
+    "capCents": 47671,
     "spentCents": 0,
-    "remainingCents": 45500,
+    "remainingCents": 47671,
     "eventIds": [
      "y6"
     ],
@@ -23924,11 +23924,11 @@
    },
    {
     "date": "2027-01-15",
-    "baseCents": 6500,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 6500,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 6500,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only",
@@ -23939,11 +23939,11 @@
    },
    {
     "date": "2027-01-16",
-    "baseCents": 400,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 400,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 400,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only",
@@ -23954,11 +23954,11 @@
    },
    {
     "date": "2027-01-17",
-    "baseCents": 500,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 500,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 500,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only",
@@ -23969,11 +23969,11 @@
    },
    {
     "date": "2027-01-18",
-    "baseCents": 7100,
+    "baseCents": 2671,
     "eventCents": 30000,
-    "capCents": 37100,
+    "capCents": 32671,
     "spentCents": 0,
-    "remainingCents": 37100,
+    "remainingCents": 32671,
     "eventIds": [
      "00000000-0000-4000-e000-000000000007"
     ],
@@ -23987,11 +23987,11 @@
    },
    {
     "date": "2027-01-19",
-    "baseCents": 0,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 0,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 0,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only. Nothing routine today"
@@ -24478,11 +24478,11 @@
    },
    {
     "date": "2027-03-04",
-    "baseCents": 10057,
+    "baseCents": 10055,
     "eventCents": 0,
-    "capCents": 10057,
+    "capCents": 10055,
     "spentCents": 0,
-    "remainingCents": 10057,
+    "remainingCents": 10055,
     "eventIds": [],
     "lean": false,
     "estimate": true
@@ -35133,20 +35133,20 @@
    "2027-01-03": 6812,
    "2027-01-04": 2399,
    "2027-01-05": 3040,
-   "2027-01-06": 6900,
-   "2027-01-07": 500,
-   "2027-01-08": 0,
-   "2027-01-09": 6900,
-   "2027-01-10": 500,
-   "2027-01-11": 600,
-   "2027-01-12": 6500,
-   "2027-01-13": 500,
-   "2027-01-14": 500,
-   "2027-01-15": 6500,
-   "2027-01-16": 400,
-   "2027-01-17": 500,
-   "2027-01-18": 7100,
-   "2027-01-19": 0,
+   "2027-01-06": 2671,
+   "2027-01-07": 2671,
+   "2027-01-08": 2671,
+   "2027-01-09": 2671,
+   "2027-01-10": 2671,
+   "2027-01-11": 2671,
+   "2027-01-12": 2671,
+   "2027-01-13": 2671,
+   "2027-01-14": 2671,
+   "2027-01-15": 2671,
+   "2027-01-16": 2671,
+   "2027-01-17": 2671,
+   "2027-01-18": 2671,
+   "2027-01-19": 2671,
    "2027-01-20": 5937,
    "2027-01-21": 10781,
    "2027-01-22": 5937,
@@ -35190,7 +35190,7 @@
    "2027-03-01": 10990,
    "2027-03-02": 5483,
    "2027-03-03": 6411,
-   "2027-03-04": 11642,
+   "2027-03-04": 11640,
    "2026-12-05": 4979,
    "2026-12-06": 2449,
    "2026-12-07": 4785,
@@ -35258,8 +35258,8 @@
    {
     "start": "2027-03-03",
     "end": "2027-03-04",
-    "freeCents": 18054,
-    "perDayCents": 9027
+    "freeCents": 18052,
+    "perDayCents": 9026
    }
   ],
   "capDays": [
@@ -35635,11 +35635,11 @@
    },
    {
     "date": "2027-01-06",
-    "baseCents": 6900,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 6900,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 6900,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only",
@@ -35651,11 +35651,11 @@
    },
    {
     "date": "2027-01-07",
-    "baseCents": 500,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 500,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 500,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only",
@@ -35666,11 +35666,11 @@
    },
    {
     "date": "2027-01-08",
-    "baseCents": 0,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 0,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 0,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only. Nothing routine today"
@@ -35680,11 +35680,11 @@
    },
    {
     "date": "2027-01-09",
-    "baseCents": 6900,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 6900,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 6900,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only",
@@ -35696,11 +35696,11 @@
    },
    {
     "date": "2027-01-10",
-    "baseCents": 500,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 500,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 500,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only",
@@ -35711,11 +35711,11 @@
    },
    {
     "date": "2027-01-11",
-    "baseCents": 600,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 600,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 600,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only",
@@ -35726,11 +35726,11 @@
    },
    {
     "date": "2027-01-12",
-    "baseCents": 6500,
+    "baseCents": 2671,
     "eventCents": 180000,
-    "capCents": 186500,
+    "capCents": 182671,
     "spentCents": 0,
-    "remainingCents": 186500,
+    "remainingCents": 182671,
     "eventIds": [
      "00000000-0000-4000-e000-000000000011"
     ],
@@ -35743,11 +35743,11 @@
    },
    {
     "date": "2027-01-13",
-    "baseCents": 500,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 500,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 500,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only",
@@ -35758,11 +35758,11 @@
    },
    {
     "date": "2027-01-14",
-    "baseCents": 500,
+    "baseCents": 2671,
     "eventCents": 45000,
-    "capCents": 45500,
+    "capCents": 47671,
     "spentCents": 0,
-    "remainingCents": 45500,
+    "remainingCents": 47671,
     "eventIds": [
      "y6"
     ],
@@ -35775,11 +35775,11 @@
    },
    {
     "date": "2027-01-15",
-    "baseCents": 6500,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 6500,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 6500,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only",
@@ -35790,11 +35790,11 @@
    },
    {
     "date": "2027-01-16",
-    "baseCents": 400,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 400,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 400,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only",
@@ -35805,11 +35805,11 @@
    },
    {
     "date": "2027-01-17",
-    "baseCents": 500,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 500,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 500,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only",
@@ -35820,11 +35820,11 @@
    },
    {
     "date": "2027-01-18",
-    "baseCents": 7100,
+    "baseCents": 2671,
     "eventCents": 30000,
-    "capCents": 37100,
+    "capCents": 32671,
     "spentCents": 0,
-    "remainingCents": 37100,
+    "remainingCents": 32671,
     "eventIds": [
      "00000000-0000-4000-e000-000000000007"
     ],
@@ -35838,11 +35838,11 @@
    },
    {
     "date": "2027-01-19",
-    "baseCents": 0,
+    "baseCents": 2671,
     "eventCents": 0,
-    "capCents": 0,
+    "capCents": 2671,
     "spentCents": 0,
-    "remainingCents": 0,
+    "remainingCents": 2671,
     "eventIds": [],
     "reasons": [
      "Lean: needs only. Nothing routine today"
@@ -36329,11 +36329,11 @@
    },
    {
     "date": "2027-03-04",
-    "baseCents": 11642,
+    "baseCents": 11640,
     "eventCents": 0,
-    "capCents": 11642,
+    "capCents": 11640,
     "spentCents": 0,
-    "remainingCents": 11642,
+    "remainingCents": 11640,
     "eventIds": [],
     "lean": false,
     "estimate": true

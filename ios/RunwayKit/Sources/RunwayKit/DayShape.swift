@@ -407,7 +407,11 @@ public struct DayLimits: Sendable {
         for (i, p) in plan.allowance.periods.enumerated() where i > 0 {
             let pool = p.budgetCents - ForecastEngine.jsRound(Double(p.budgetCents * pct) / 100)
             let reserved = planned.filter { ($0.duplicateOf ?? "").isEmpty && $0.date >= p.start && $0.date <= p.end }.reduce(0) { $0 + (capOf[$1.id] ?? 0) }
-            let free = max(0, pool - reserved)
+            // The forecast's last stretch (cut short by the horizon) gets no more a day than the pay period before it.
+            var free = max(0, pool - reserved)
+            if i == plan.allowance.periods.count - 1, let prev = payPeriods.last, p.days < prev.start.days(until: prev.end) + 1 {
+                free = min(free, prev.perDayCents * p.days)
+            }
             payPeriods.append(PayPeriodFree(start: p.start, end: p.end, freeCents: free, perDayCents: Int((Double(free) / Double(max(1, p.days))).rounded(.down))))
             // Shaped by your weekday rhythm too (weekends where you really spend), and lean when nothing's free.
             var ds: [Day] = []
@@ -420,19 +424,22 @@ public struct DayLimits: Sendable {
             let w = ds.map { max(0.1, shape?.weights[$0.iso] ?? 1) }
             var tw = w.reduce(0, +)
             if tw == 0 { tw = 1 }
+            // Lean: your usual needs for the stretch, spread evenly, so no day reads $0 beside a $69 one.
+            let leanEach = Advisor.floorDiv(ds.reduce(0) { $0 + (leanMap[$1.iso]?.cents ?? 0) }, max(1, ds.count))
             for (k, d) in ds.enumerated() {
-                baselineByDay[d.iso] = lean ? (leanMap[d.iso]?.cents ?? 0) : Int((Double(free) * w[k] / tw).rounded(.down))
+                baselineByDay[d.iso] = lean ? leanEach : Int((Double(free) * w[k] / tw).rounded(.down))
                 if lean { leanDates.insert(d) }
             }
         }
         // This pay period with nothing free (under $1 a day): lean days, needs only, instead of $0.
         let curFree = plan.days.reduce(0) { $0 + $1.baseCents }
         if !plan.days.isEmpty && curFree < 100 * plan.days.count {
+            let leanEach = Advisor.floorDiv(plan.days.reduce(0) { $0 + (leanMap[$1.date.iso]?.cents ?? 0) }, plan.days.count)
             for i in plan.days.indices {
                 let d = plan.days[i]
                 let l = leanMap[d.date.iso]
                 let spent = d.date == today ? d.spentCents : 0
-                plan.days[i].baseCents = max(0, (l?.cents ?? 0) - spent)
+                plan.days[i].baseCents = max(0, leanEach - spent)
                 plan.days[i].capCents = plan.days[i].baseCents + plan.days[i].eventCents
                 plan.days[i].remainingCents = plan.days[i].capCents
                 plan.days[i].reasons = l?.reasons
