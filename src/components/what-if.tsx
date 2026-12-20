@@ -270,6 +270,9 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
   const pick = (label: string, c: number, d?: ISODate, r = 0, id?: string) => {
     setOwnCat(null);
     setPlanId(id);
+    // A plan's own card (or debit) comes with it, so this switch and Day by day say the same thing.
+    const pay = id ? m.allEvents.find((v) => v.event.id === id)?.event.paymentAccountId ?? null : null;
+    setPayWith(pay && cards.some((c) => c.id === pay) ? pay : null);
     setWhat(label);
     setAmount(String(c / 100));
     // A plan brings its own day; a generic idea (Laptop, Weekend away) starts from today, not the last plan's day.
@@ -469,7 +472,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
             )}
             <Line id="full" open={open} setOpen={setOpen} label="See the full picture" value={<span className="text-faint">options and chart</span>}>
               <div className="mt-1 grid grid-cols-[minmax(0,1fr)] gap-3">
-                        <PlanImpact hideNote hideAnswer check={check} reservedCents={reserved} today={date === today && cents ? { amountCents: cents, leftTodayCents: m.spendToday.cents, budget: m.spendToday.by === "budget" ? { daysLeft: m.spendToday.daysLeft } : null } : undefined} preview={(o) => previewOption(ctx, { amountCents: cents!, date, paymentAccountId: payWith, reservedCents: reserved, planId }, o)} />
+                        <PlanImpact hideNote hideAnswer overBudget={!!overB} check={check} reservedCents={reserved} today={date === today && cents ? { amountCents: cents, leftTodayCents: m.spendToday.cents, budget: m.spendToday.by === "budget" ? { daysLeft: m.spendToday.daysLeft } : null } : undefined} preview={(o) => previewOption(ctx, { amountCents: cents!, date, paymentAccountId: payWith, reservedCents: reserved, planId }, o)} />
               {/* Savings you could draw on (the spending money and lowest balance are in the tiles above) */}
               <p className="flex items-center justify-between rounded-xl bg-surface-2/60 px-3.5 py-2.5 text-sm">
                 <span className="text-muted">Savings you could use</span>

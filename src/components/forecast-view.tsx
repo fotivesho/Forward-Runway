@@ -359,7 +359,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
   const shortSet = new Set(pd.short);
   const days = all ? f.days : f.days.filter((d) => shortSet.has(d.date));
   return (
-    <section className="panel p-4 lg:mx-auto lg:w-full lg:max-w-3xl" aria-labelledby="days-title">
+    <section className="panel p-4 lg:p-5" aria-labelledby="days-title">
       <div>
       <div className="flex items-center justify-between gap-2">
       <h2 id="days-title" className="flex items-center text-base font-bold text-ink">
@@ -452,7 +452,12 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
                       <Money cents={f.startingCashCents} whole className="font-semibold text-ink" /> in checking now. <Money cents={land} whole className="font-semibold text-ink" /> is where today ends, after {l && l.spent > 0 ? "what you've spent today and " : ""}your usual spending for the rest of it.
                     </p>
                   )}
-                  {l && <ReasonRows reasons={l.reasons.filter((r) => !/^Usually/.test(r) && !scheduledTrip(r, [...d.items, ...cardItems]))} date={d.date} />}
+                  {l && (() => {
+                    // "Tuesdays run quiet" only when most of the last six Tuesdays agree (4 of 6), the same days the chart below shows.
+                    const pw = pastWeekdays(snapshot, today, d.date, r.everydayLimit);
+                    const agrees = (x: string) => !pw || (/run quiet$/.test(x) ? pw.within >= 4 : /run high$/.test(x) ? pw.within <= 2 : true);
+                    return <ReasonRows reasons={l.reasons.filter((x) => !/^Usually/.test(x) && !scheduledTrip(x, [...d.items, ...cardItems]) && agrees(x))} date={d.date} />;
+                  })()}
                   {(() => {
                     // A small limit on a quiet day: say where that pay period's spare cash went (usually big plans).
                     const per = m.payPeriods.find((p) => p.start <= d.date && d.date <= p.end);

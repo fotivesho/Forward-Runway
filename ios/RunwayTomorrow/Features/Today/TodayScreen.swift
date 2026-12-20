@@ -311,7 +311,8 @@ struct TodayScreen: View {
                 Spacer()
                 StatusPill(status: a.status, run: run, budget: spend?.status)
             }
-            Text(Format.dollars(spend?.cents ?? plan.todayCap.capCents))
+            // Cents show when today's spending had cents, so "left" plus "spent" adds up to today's limit.
+            Text((spend?.cents ?? plan.todayCap.capCents) % 100 == 0 ? Format.dollars(spend?.cents ?? plan.todayCap.capCents) : Format.exact(spend?.cents ?? plan.todayCap.capCents))
                 .scaledFont(76, weight: .bold, design: .serif)
                 .monospacedDigit()
                 .foregroundStyle(a.status == .shortfall ? HeroInk.over : HeroInk.cream)
@@ -320,7 +321,7 @@ struct TodayScreen: View {
                 .lineLimit(1)
             // Today's spending is already taken out, so the big number never reads as "before lunch".
             if plan.todayCap.spentCents > 0 {
-                Text("left of today's \(Format.dollars((spend?.cents ?? plan.todayCap.capCents) + plan.todayCap.spentCents)) · \(Format.exact(plan.todayCap.spentCents)) spent so far")
+                Text("left of today's \(((spend?.cents ?? plan.todayCap.capCents) + plan.todayCap.spentCents) % 100 == 0 ? Format.dollars((spend?.cents ?? plan.todayCap.capCents) + plan.todayCap.spentCents) : Format.exact((spend?.cents ?? plan.todayCap.capCents) + plan.todayCap.spentCents)) · \(Format.exact(plan.todayCap.spentCents)) spent so far")
                     .font(.footnote)
                     .foregroundStyle(HeroInk.soft)
             }
@@ -426,10 +427,10 @@ struct TodayScreen: View {
         }
         if let lean { return "today · running lean until \(lean.until.short)" }
         if let spend, spend.by == .budget {
-            let planned = spend.cents > spend.perDayCents ? " · includes \(Format.dollars(spend.cents - spend.perDayCents)) planned" : ""
+            let planned = spend.cents > spend.perDayCents ? "includes \(Format.dollars(spend.cents - spend.perDayCents)) planned · " : ""
             // The same pool "Can I afford it?" uses: this pay period's spending money, less plans already in it.
             let free = max(0, plan.poolCents - plan.days.reduce(0) { $0 + $1.eventCents })
-            return "set by your budgets\(planned) · \(Format.dollars(free)) spare cash until payday"
+            return "\(planned)\(Format.dollars(free)) spare cash until payday"
         }
         var text = "\(Format.dollars(plan.poolCents)) left to \(a.current.end.short)"
         if let next = a.periods.dropFirst().first(where: \.startsWithIncome) {

@@ -3869,7 +3869,7 @@
     "category": "Shopping",
     "title": "Shopping has run high for 2 months",
     "stat": "+$195/mo",
-    "detail": "October $505 and November $600, against about $357 a month before that. That's about $195 more a month.",
+    "detail": "October $505 and November $600, against about $357 a month from June to September. That's about $195 more a month.",
     "impactCents": 19513,
     "bars": [
      {
@@ -3938,7 +3938,7 @@
     "category": "Dining",
     "title": "Dining has run high for 2 months",
     "stat": "+$173/mo",
-    "detail": "October $835 and November $830, against about $659 a month before that. That's about $173 more a month.",
+    "detail": "October $835 and November $830, against about $659 a month from June to September. That's about $173 more a month.",
     "impactCents": 17295,
     "bars": [
      {
@@ -12227,7 +12227,7 @@
     "category": "Shopping",
     "title": "Shopping has run high for 2 months",
     "stat": "+$199/mo",
-    "detail": "October $398 and November $617, against about $309 a month before that. That's about $199 more a month.",
+    "detail": "October $398 and November $617, against about $309 a month from June to September. That's about $199 more a month.",
     "impactCents": 19888,
     "bars": [
      {
@@ -16326,7 +16326,7 @@
     "category": "Shopping",
     "title": "Shopping has run high for 2 months",
     "stat": "+$199/mo",
-    "detail": "November $398 and December $617, against about $309 a month before that. That's about $199 more a month.",
+    "detail": "November $398 and December $617, against about $309 a month from July to October. That's about $199 more a month.",
     "impactCents": 19888,
     "bars": [
      {
@@ -20413,7 +20413,7 @@
     "category": "Shopping",
     "title": "Shopping has run high for 2 months",
     "stat": "+$197/mo",
-    "detail": "December $386 and January $567, against about $279 a month before that. That's about $197 more a month.",
+    "detail": "December $386 and January $567, against about $279 a month from August to November. That's about $197 more a month.",
     "impactCents": 19738,
     "bars": [
      {
@@ -59169,7 +59169,7 @@
     "category": "Shopping",
     "title": "Shopping has run high for 2 months",
     "stat": "+$195/mo",
-    "detail": "October $505 and November $600, against about $357 a month before that. That's about $195 more a month.",
+    "detail": "October $505 and November $600, against about $357 a month from June to September. That's about $195 more a month.",
     "impactCents": 19513,
     "bars": [
      {
@@ -59303,7 +59303,7 @@
     "category": "Dining",
     "title": "Dining has run high for 2 months",
     "stat": "+$173/mo",
-    "detail": "October $835 and November $830, against about $659 a month before that. That's about $173 more a month.",
+    "detail": "October $835 and November $830, against about $659 a month from June to September. That's about $173 more a month.",
     "impactCents": 17295,
     "bars": [
      {

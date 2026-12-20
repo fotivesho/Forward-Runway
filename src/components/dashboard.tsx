@@ -127,10 +127,10 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
               )}
             </div>
             <p className={`font-num mt-3 text-7xl leading-none tracking-tight ${m.lean ? "text-warn" : "text-display"}`}>
-              <CountUpMoney cents={st.cents} whole />
+              <CountUpMoney cents={st.cents} whole={st.cents % 100 === 0} />
             </p>
             {/* What you've spent today is already taken out, so "$55" never reads as before the lunch you bought. */}
-            {plan.todayCap.spentCents > 0 && <p className="mt-1.5 text-[13px] text-muted">left of today&apos;s <Money cents={st.cents + plan.todayCap.spentCents} whole /> · <Money cents={plan.todayCap.spentCents} /> spent so far</p>}
+            {plan.todayCap.spentCents > 0 && <p className="mt-1.5 text-[13px] text-muted">left of today&apos;s <Money cents={st.cents + plan.todayCap.spentCents} whole={(st.cents + plan.todayCap.spentCents) % 100 === 0} /> · <Money cents={plan.todayCap.spentCents} /> spent so far</p>}
             <p className="mt-3 text-sm text-faint">
               {m.lean ? (
                 <>today · running lean until {formatShort(m.lean.until)}<Info label="Lean mode">We recommend lean mode until <b>{formatShort(m.lean.until)}</b>.{m.lean.shortCents > 0 ? <> This pay period is short by <b><Money cents={m.lean.shortCents} whole /></b>.</> : null} Each day&apos;s limit is just what that day usually needs, from your history: groceries when they&apos;re due, transit on workdays, nothing for dining out or shopping. Even if savings covers the gap, staying lean refills it sooner.</Info></>
@@ -138,7 +138,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
                 <><Money cents={allowance.shortfallCents} whole /> short on {formatShort(allowance.shortfallDate!)}</>
               ) : (
                 st.by === "budget" ? (
-                  <>set by your budgets{st.cents > st.perDayCents ? <> · includes <Money cents={st.cents - st.perDayCents} whole className="text-muted" /> planned</> : null} · <Money cents={Math.max(0, plan.poolCents - plan.days.reduce((t, d) => t + d.eventCents, 0))} whole className="text-muted" /> spare cash until payday</>
+                  <>{st.cents > st.perDayCents ? <>includes <Money cents={st.cents - st.perDayCents} whole className="text-muted" /> planned · </> : null}<Money cents={Math.max(0, plan.poolCents - plan.days.reduce((t, d) => t + d.eventCents, 0))} whole className="text-muted" /> spare cash until payday</>
                 ) : (
                   <>
                     <Money cents={plan.poolCents} whole className="text-muted" /> left to {formatShort(allowance.current.end)}

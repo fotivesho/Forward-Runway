@@ -306,8 +306,12 @@ struct DayByDayCard: View {
             }
             if let l = r.limit {
                 // "Groceries likely" says nothing new on a day that already has a groceries bill scheduled.
+                // "Tuesdays run quiet" only when most of the last six Tuesdays agree (4 of 6), the same days the chart below shows.
+                let past = PastWeekdays.of(transactions, today: today, date: r.date, everydayLimit: r.everydayLimit)
                 let reasons = l.reasons.filter { reason in
                     guard !reason.hasPrefix("Usually") else { return false }
+                    if let past, reason.hasSuffix("run quiet"), past.within < 4 { return false }
+                    if let past, reason.hasSuffix("run high"), past.within > 2 { return false }
                     guard let r = reason.range(of: " likely") else { return true }
                     let what = reason[..<r.lowerBound].lowercased()
                     return !(items + cardItems).contains { ($0.category ?? "").lowercased() == what || $0.label.lowercased().contains(what) }

@@ -50,11 +50,15 @@ export function HistoryChart({
             </span>
           </>
         ) : (
-          <span className="text-faint">Tap a bar</span>
+          <>
+            <span className="text-faint">Tap a bar</span>
+            {/* The line's name sits up here, so it never covers a bar. */}
+            {avg > 0 && <span className="flex items-center gap-1.5 text-xs text-muted"><span aria-hidden className="w-4 border-t border-dotted border-muted" />{usualLabel ?? (usual ? "usually" : "avg")} {!hide && <span className="tabular">{shortMoney(avg)}</span>}</span>}
+          </>
         )}
       </p>
       <div className="relative mt-5 flex h-28 items-end gap-1.5" role="group" aria-label="Past and expected amounts">
-        {avg > 0 && <AvgLine bottom={`${(avg / max) * 100}%`} label={`${usualLabel ?? (usual ? "usually" : "avg")} ${hide ? "" : shortMoney(avg)}`} />}
+        {avg > 0 && <AvgLine bottom={`${(avg / max) * 100}%`} label={null} />}
         {bars.map((b, i) => {
           const h = Math.max(4, (b.cents / max) * 100);
           const on = b.key === selected;
