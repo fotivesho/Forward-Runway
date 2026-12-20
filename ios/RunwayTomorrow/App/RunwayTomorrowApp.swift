@@ -210,7 +210,7 @@ struct AskSheet: View {
         case "Activity": return ["What did I spend most on this week?", "Any charges that look unusual?", "How much do I spend on coffee?"]
         case "Insights": return ["What kind of spender am I?", "Why do my weekends cost more?", "What's one easy thing I could change?"]
         case "Budget": return ["Which budget am I furthest over?", "How does this month compare to usual?", "Where is most of my money going?"]
-        case "Plan": return ["What's my biggest cost coming up?", "When is my tightest week?", "How much have I set aside for plans?"]
+        case "Plan": return ["What's my biggest cost coming up?", "When is my lowest balance?", "How much have I set aside for plans?"]
         case "Accounts": return ["How is my net worth changing?", "Which card should I pay down first?", "How long would my savings last?"]
         default: return ["Why is today's limit this number?", "What's coming up this week?", "Am I on track this month?"]
         }

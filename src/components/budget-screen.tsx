@@ -789,7 +789,11 @@ function SectionHead({ name, pct, cents, open, onToggle, bar, action }: { name: 
         <ChevronRight size={16} className={`shrink-0 text-faint transition-transform duration-200 ${open ? "rotate-90" : ""}`} aria-hidden />
         <span className="min-w-0 flex-1">
           <span className="flex items-baseline justify-between gap-3">
-            <span className="truncate text-[16px] font-semibold text-ink">{name}{pct && <span className="ml-2 text-[13px] font-medium text-faint tabular">{pct}</span>}</span>
+            {/* The note under the name gets its own room ("$2,210 budget + $24 over" never cut off on a phone). */}
+            <span className="min-w-0 flex flex-wrap items-baseline gap-x-2">
+              <span className="truncate text-[16px] font-semibold text-ink">{name}</span>
+              {pct && <span className="text-[13px] font-medium text-faint tabular">{pct}</span>}
+            </span>
             <Money cents={cents} whole className="shrink-0 text-[16px] font-semibold tabular text-ink" />
           </span>
           {bar}
