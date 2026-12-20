@@ -212,7 +212,7 @@ export function BudgetHero({
     <section aria-label="This month" className="pt-1">
       <MonthBar label={month} nav={nav} />
       <PayBar bridge={bridge} income={income} auto={b + sv} budgets={ev} spent={spent} ahead={plannedAhead} overInRows={overInRows} pace={pace} groups={groups} mode={mode} note={verdict && verdict.status !== "none" ? null : note} verdict={verdict}
-        save={left > 0 && !balanced && mode !== "past" && monthStart ? <SaveTheRest cents={left} month={monthStart} accounts={savings} /> : null}
+        save={left > 0 && !balanced && mode !== "past" && monthStart ? <SaveTheRest cents={(Math.round(income / 100) - Math.round((b + sv) / 100) - Math.round(ev / 100)) * 100} month={monthStart} accounts={savings} /> : null}
         incomeHref={incomeRow?.href} />
       {today && (
         <Link href={today.href} className="press mt-3 flex items-center justify-between rounded-2xl bg-brand/10 px-4 py-3">
