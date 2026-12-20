@@ -100,9 +100,13 @@ export function builtinAnswer(m: DashboardModel, today: ISODate, question: strin
     const rows = m.upcoming.filter((it) => it.date >= today && it.date < pay && it.cashEffectCents < 0 && !(it.source === "one_time" && it.date <= today));
     const plans = m.allEvents.filter((v) => !v.duplicate && v.plannedCents > 0 && v.event.date >= today && v.event.date < pay);
     const total = rows.reduce((t, it) => t - it.cashEffectCents, 0) + plans.reduce((t, v) => t + v.plannedCents, 0);
-    if (!rows.length && !plans.length) return `Nothing scheduled before payday (${formatShort(pay)}) besides your usual everyday spending.`;
+    // Repeating charges on a card land on its bill later, not in checking now: named, but not in the total.
+    const onCard = m.upcoming.filter((it) => it.date >= today && it.date < pay && it.cashEffectCents === 0 && it.source === "rule" && it.kind === "card_purchase")
+      .map((it) => ({ label: it.label, cents: it.postings.reduce((t, p) => t + Math.abs(p.deltaCents), 0) })).filter((x) => x.cents > 0);
     const list = [...rows.map((it) => `${it.label} ${$(it.cashEffectCents)}`), ...plans.map((v) => `${v.event.title} ${$(v.plannedCents)}`)].slice(0, 6);
-    return `${$(total)} comes out of checking before payday (${formatWeekday(pay)} ${formatShort(pay)}): ${list.join(", ")}. Plus your usual everyday spending, which today's limit already allows for.`;
+    const cardNote = onCard.length ? ` On your card (paid with its bill): ${onCard.slice(0, 4).map((x) => `${x.label} ${$(x.cents)}`).join(", ")}.` : "";
+    if (!list.length) return `Nothing comes out of checking before payday (${formatWeekday(pay)} ${formatShort(pay)}) besides your usual everyday spending.${cardNote}`;
+    return `${$(total)} comes out of checking before payday (${formatWeekday(pay)} ${formatShort(pay)}): ${list.join(", ")}.${cardNote} Plus your usual everyday spending, which today's limit already allows for.`;
   }
   if (question === "What are all my subscriptions?") {
     if (!s) return null;

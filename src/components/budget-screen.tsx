@@ -316,7 +316,7 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace,
           </span>
         ) : (
           <>
-            {incomeHref ? <Link href={incomeHref} className="press underline decoration-[#4d7a5b] underline-offset-2">Income <Money cents={income} whole /></Link> : <>Income <Money cents={income} whole /></>} · planned <Money cents={planned} whole />
+            {incomeHref ? <Link href={incomeHref} className="press underline decoration-[#4d7a5b] underline-offset-2">Income <Money cents={income} whole /></Link> : <>Income <Money cents={income} whole /></>} · planned <Money cents={whole(auto) + whole(budgets)} whole />
             {verdict && verdict.status !== "none" && !balanced && free > 0 && <> · <span style={{ color: HERO.mint }}><Money cents={freeW} whole /> not planned</span></>}
           </>
         )}

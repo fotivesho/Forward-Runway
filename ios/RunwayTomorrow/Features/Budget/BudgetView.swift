@@ -372,7 +372,7 @@ private struct BudgetHero: View {
                         .foregroundStyle(AutoColor.soft)
                         .multilineTextAlignment(.leading)
                 } else {
-                    Text("\(Text("Income \(Format.dollars(income))").underline(color: AutoColor.soft.opacity(0.5))) · planned \(Format.dollars(planned))\(freeNote)")
+                    Text("\(Text("Income \(Format.dollars(income))").underline(color: AutoColor.soft.opacity(0.5))) · planned \(Format.dollars(wholeC(auto) + wholeC(budgets)))\(freeNote)")
                         .font(.caption)
                         .foregroundStyle(AutoColor.soft)
                 }
