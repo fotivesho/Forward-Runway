@@ -529,7 +529,8 @@ struct MoneyCard: View {
             }
             Divider().overlay(Theme.hairline)
             let lows = check.lowestUsual ?? check.lowest
-            LowPointBars(before: lows.before.cents, after: lows.after.cents, afterDate: lows.after.date, floorCents: check.floorCents)
+            LowPointBars(before: lows.before.cents, after: lows.after.cents, afterDate: lows.after.date, floorCents: check.floorCents,
+                         moved: check.verdict != .yes && check.action.kind == .move ? (check.action.apply?.moves ?? []).reduce(0) { $0 + $1.cents } : 0)
             if let short = check.alreadyShort {
                 Label("Already \(Format.dollars(short.cents)) under your minimum on \(short.date.short) without this", systemImage: "exclamationmark.triangle.fill")
                     .font(.caption)
@@ -837,9 +838,12 @@ private struct LowPointBars: View {
     let after: Cents
     let afterDate: Day
     let floorCents: Cents
+    /// The suggested move from savings: where the low point ends up with it (only when it's needed).
+    var moved: Cents = 0
 
     var body: some View {
-        let top = Double(max(before, after, floorCents, 1))
+        let fixed: Cents? = moved > 0 && after < floorCents ? after + moved : nil
+        let top = Double(max(before, after, floorCents, fixed ?? 0, 1))
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline) {
                 Text("Lowest in 90 days")
@@ -852,6 +856,13 @@ private struct LowPointBars: View {
             }
             bar("Now", cents: before, top: top, color: Theme.brand.opacity(0.35))
             bar("After", cents: after, top: top, color: after < 0 ? Theme.danger : after < floorCents ? Theme.warn : Theme.brand)
+            if let fixed {
+                bar("Moved", cents: fixed, top: top, color: Theme.brand)
+                Text("With the \(Format.dollars(moved)) move from savings, it stays at \(Format.dollars(fixed))\(fixed >= floorCents ? ", \(Format.dollars(fixed - floorCents)) above your minimum" : "").")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             if floorCents > 0 {
                 HStack(spacing: 6) {
                     Capsule().fill(Theme.warn).frame(width: 2, height: 10)

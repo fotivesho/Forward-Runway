@@ -55,7 +55,8 @@ export function ImpactTiles({ check, reservedCents = 0, own = false }: { check: 
   return (
     <div className="mt-3 grid gap-2">
       {card ? <CardTile card={card} cushion={check.room.cushion ?? 0} own={own} /> : <PotTile check={check} reservedCents={reservedCents} />}
-      <LowTile before={low.before.cents} after={low.after.cents} date={low.after.date} floor={check.floorCents} own={own} />
+      <LowTile before={low.before.cents} after={low.after.cents} date={low.after.date} floor={check.floorCents} own={own}
+        moved={check.verdict !== "yes" && check.action.kind === "move" ? (check.action.apply?.moves ?? []).reduce((t, x) => t + x.cents, 0) : 0} />
     </div>
   );
 }
@@ -160,9 +161,11 @@ function CardTile({ card, cushion, own }: { own: boolean; card: NonNullable<Affo
   );
 }
 
-function LowTile({ before, after, date, floor, own }: { before: number; after: number; date: string; floor: number; own: boolean }) {
+function LowTile({ before, after, date, floor, own, moved = 0 }: { before: number; after: number; date: string; floor: number; own: boolean; /** The suggested move from savings. */ moved?: number }) {
+  // With the suggested move from savings, where the low point ends up (only when it's needed to stay above the minimum).
+  const fixed = moved > 0 && after < floor ? after + moved : null;
   const lo = Math.min(before, after, floor);
-  const hi = Math.max(before, after, floor);
+  const hi = Math.max(before, after, floor, fixed ?? floor);
   const pad = Math.max((hi - lo) * 0.12, 5_000);
   const min = lo - pad;
   const span = hi + pad - min;
@@ -187,8 +190,15 @@ function LowTile({ before, after, date, floor, own }: { before: number; after: n
         {drop > 0 && <div className="absolute top-[15px] h-0.5 bg-ink" style={{ left: `${x(after)}%`, width: `${x(before) - x(after)}%` }} />}
         <span className="absolute top-[8px] h-4 w-4 -translate-x-1/2 rounded-full border-2 border-faint bg-surface" style={{ left: `${x(before)}%` }} title={`Before: ${d(before)}`} />
         <span className="absolute top-[8px] h-4 w-4 -translate-x-1/2 rounded-full bg-ink" style={{ left: `${x(after)}%` }} title={`After: ${d(after)}`} />
+        {fixed != null && <span className="absolute top-[8px] h-4 w-4 -translate-x-1/2 rounded-full bg-brand ring-2 ring-surface" style={{ left: `${x(fixed)}%` }} title={`With the move: ${d(fixed)}`} />}
       </div>
       <p className="mt-2 text-[13.5px] leading-snug text-muted">{say}</p>
+      {fixed != null && (
+        <p className="mt-1 flex items-start gap-1.5 text-[13.5px] leading-snug text-muted">
+          <i className="mt-[5px] inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-brand" aria-hidden />
+          <span>With the {d(moved)} move from savings, it stays at <B>{d(fixed)}</B>{fixed >= floor ? <>, <B className="text-brand">{d(fixed - floor)} above your minimum</B></> : null}.</span>
+        </p>
+      )}
     </Shell>
   );
 }
