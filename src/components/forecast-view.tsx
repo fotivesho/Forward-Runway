@@ -395,7 +395,9 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
           const land = usualLand ?? atLimits;
           const low = lowDate ? d.date === lowDate : r.low;
           const on = open === d.date;
-          const marks = d.items.length + plans.length;
+          // Card purchases that day (Streaming on a card): they leave checking later, with the bill.
+          const cardItems = d.nonCashItems.filter((it) => it.kind === "card_purchase");
+          const marks = d.items.length + cardItems.length + plans.length;
           return (
             <li key={d.date} className={low ? "rounded-xl bg-warn/10" : undefined}>
               <button type="button" onClick={() => setOpen(on ? null : d.date)} aria-expanded={on} className="grid w-full grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-3 px-1 py-2 text-left">
@@ -442,7 +444,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
                       <Money cents={f.startingCashCents} whole className="font-semibold text-ink" /> in checking now. <Money cents={land} whole className="font-semibold text-ink" /> is where today ends, after {l && l.spent > 0 ? "what you've spent today and " : ""}your usual spending for the rest of it.
                     </p>
                   )}
-                  {l && <ReasonRows reasons={l.reasons.filter((r) => !/^Usually/.test(r))} date={d.date} />}
+                  {l && <ReasonRows reasons={l.reasons.filter((r) => !/^Usually/.test(r) && !scheduledTrip(r, [...d.items, ...cardItems]))} date={d.date} />}
                   {(() => {
                     // A small limit on a quiet day: say where that pay period's spare cash went (usually big plans).
                     const per = m.payPeriods.find((p) => p.start <= d.date && d.date <= p.end);
@@ -466,6 +468,18 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
                         </li>
                       ))}
                       {snapshot.accounts.some((a) => a.kind === "credit_card" && !a.archived) && <li className="text-[11px] text-faint">What goes on a card leaves checking when that card&apos;s bill is paid, so the balance here drops by less.</li>}
+                    </ul>
+                  )}
+                  {cardItems.length > 0 && (
+                    <ul className="space-y-1">
+                      {cardItems.map((it) => (
+                        <li key={it.id} className="flex items-center justify-between gap-2">
+                          <span className="flex min-w-0 items-start gap-2"><Glyph name={it.category ?? "bill"} size="xs" />
+                            <span className="min-w-0"><span className="block text-ink [overflow-wrap:anywhere]">{tidy(it.label)}</span><span className="block text-[11px] text-faint">On a card: leaves checking with that card&apos;s bill</span></span>
+                          </span>
+                          <Money cents={it.postings.reduce((t, p) => t + Math.min(0, p.deltaCents), 0)} sign tone="auto" whole className="shrink-0 font-semibold" />
+                        </li>
+                      ))}
                     </ul>
                   )}
                   {d.items.length > 0 && (
@@ -510,4 +524,12 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
       </div>
     </section>
   );
+}
+
+/** "Groceries likely" says nothing new on a day that already has a groceries bill scheduled. */
+function scheduledTrip(reason: string, items: { category?: string | null; label: string }[]): boolean {
+  const m = reason.match(/^(.+?) likely/);
+  if (!m) return false;
+  const what = m[1]!.toLowerCase();
+  return items.some((it) => (it.category ?? "").toLowerCase() === what || it.label.toLowerCase().includes(what));
 }

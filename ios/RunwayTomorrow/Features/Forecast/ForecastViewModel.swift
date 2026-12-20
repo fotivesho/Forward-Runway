@@ -20,6 +20,8 @@ struct BalancePoint: Identifiable, Hashable {
     let scheduledCents: Cents
     /// What moves cash that day (everyday spending left out: it's the same every day).
     let items: [ForecastItem]
+    /// Card purchases that day: they leave checking later, with the card's bill.
+    var cardItems: [ForecastItem] = []
 
     var id: Day { day }
     var dollars: Double { Double(cents) / 100 }
@@ -155,7 +157,8 @@ final class ForecastViewModel {
                 date: d.date.date(),
                 cents: line.real[i],
                 scheduledCents: d.closingCents,
-                items: d.items
+                items: d.items,
+                cardItems: d.nonCashItems.filter { $0.kind == .cardPurchase }
             )
         }
         // Cash movements plus card purchases (they move cash later, with the statement).

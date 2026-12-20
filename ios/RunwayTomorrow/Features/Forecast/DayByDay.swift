@@ -270,6 +270,7 @@ struct DayByDayCard: View {
 
     private func detail(_ r: PlanDayRow) -> some View {
         let items = forecastDays.first { $0.day == r.date }?.items ?? []
+        let cardItems = forecastDays.first { $0.day == r.date }?.cardItems ?? []
         return VStack(alignment: .leading, spacing: 12) {
             if r.date == today, let now = startingCash, let land = r.usualLand ?? r.land {
                 Text("\(Text(Format.dollars(now)).fontWeight(.semibold).foregroundStyle(.primary)) in checking now. \(Text(Format.dollars(land)).fontWeight(.semibold).foregroundStyle(.primary)) is where today ends, after \((r.limit?.spent ?? 0) > 0 ? "what you've spent today and " : "")your usual spending for the rest of it.")
@@ -293,12 +294,18 @@ struct DayByDayCard: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
             if let l = r.limit {
-                let reasons = l.reasons.filter { !$0.hasPrefix("Usually") }
+                // "Groceries likely" says nothing new on a day that already has a groceries bill scheduled.
+                let reasons = l.reasons.filter { reason in
+                    guard !reason.hasPrefix("Usually") else { return false }
+                    guard let r = reason.range(of: " likely") else { return true }
+                    let what = reason[..<r.lowerBound].lowercased()
+                    return !(items + cardItems).contains { ($0.category ?? "").lowercased() == what || $0.label.lowercased().contains(what) }
+                }
                 if !reasons.isEmpty { ReasonRows(reasons: reasons, date: r.date, today: today) }
             }
             if let why = smallWhy(r) {
                 Text(why).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-            } else if items.isEmpty && r.plans.isEmpty {
+            } else if items.isEmpty && cardItems.isEmpty && r.plans.isEmpty {
                 Text("Nothing scheduled. Just everyday life.").font(.caption).foregroundStyle(.secondary)
             }
             if !r.plans.isEmpty {
@@ -318,6 +325,23 @@ struct DayByDayCard: View {
                             .font(.caption2)
                             .foregroundStyle(.tertiary)
                             .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                }
+            }
+            if !cardItems.isEmpty {
+                VStack(spacing: 6) {
+                    ForEach(cardItems) { it in
+                        HStack(spacing: 10) {
+                            Glyph(style: it.glyph, size: 26)
+                            VStack(alignment: .leading, spacing: 1) {
+                                Text(it.label).font(.subheadline).lineLimit(2)
+                                Text("On a card: leaves checking with that card's bill").font(.caption2).foregroundStyle(.secondary)
+                            }
+                            Spacer(minLength: 6)
+                            Text(Format.signedDollars(it.postings.reduce(0) { $0 + min(0, $1.deltaCents) }))
+                                .font(.subheadline.weight(.semibold))
+                                .monospacedDigit()
+                        }
                     }
                 }
             }
