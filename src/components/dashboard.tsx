@@ -698,7 +698,7 @@ function WeekRecap({ snapshot, today, m, win, smart }: { snapshot: Snapshot; tod
         <span className="text-xs text-faint">{formatShort(w.from)} – {formatShort(today)}</span>
       </div>
       <p className="mt-2 text-center text-xs text-muted">Days under your limit</p>
-      <p className="text-center font-num text-5xl text-display">{w.under} of {w.days.length}</p>
+      <p className="text-center font-num text-5xl text-display">{w.under} of {w.days.length}{w.days.length < 7 && <span className="ml-1.5 font-sans text-base text-muted">so far</span>}</p>
       <ol className="mx-auto mt-3 flex max-w-xs gap-1.5">
         {order.map((label, i) => {
           const r = w.days.find((d) => (dayOfWeek(d.date) + 6) % 7 === i);
@@ -706,11 +706,6 @@ function WeekRecap({ snapshot, today, m, win, smart }: { snapshot: Snapshot; tod
         })}
       </ol>
       {w.limitCents > 0 && <p className="mt-2 text-center text-xs text-muted">Spent <Money cents={w.spentCents} whole /> of <Money cents={w.limitCents} whole />{kept > 0 && <> · <span className="text-brand"><Money cents={kept} whole /> kept</span></>}</p>}
-      {win && (
-        <ul className="mt-3 divide-y divide-line border-t border-line text-sm">
-          <li className="flex justify-between gap-2 py-2"><span className="text-ink">{win.title}</span><span className="font-semibold tabular text-brand">{win.stat}</span></li>
-        </ul>
-      )}
       {smart && (
         <div className="mt-4 rounded-2xl bg-brand/[0.06] px-4 py-3">
           <span className="mb-1 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-brand"><Sparkles size={12} aria-hidden /> Your check-in</span>
