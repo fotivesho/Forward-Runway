@@ -60,6 +60,9 @@ export function ImpactTiles({ check, reservedCents = 0, own = false }: { check: 
   );
 }
 
+/** The extra money already in checking above your minimum. */
+const CUSHION = "color-mix(in srgb, var(--color-brand) 45%, transparent)";
+
 function PotTile({ check, reservedCents }: { check: AffordCheck; reservedCents: number }) {
   const r = { ...check.room, before: check.room.before + reservedCents };
   const left = Math.max(0, r.after);
@@ -85,15 +88,32 @@ function PotTile({ check, reservedCents }: { check: AffordCheck; reservedCents: 
   }
   return (
     <Shell label="Spare cash" when={when}>
-      <Parts
-        label={`Spare cash: ${d(left)} left, ${d(take)} this${over > 0 ? `, ${d(over)} short` : ""}`}
-        segs={[
-          { key: "left", cents: left, bg: "var(--color-brand)" },
-          { key: "this", cents: take, bg: GOLD },
-          { key: "over", cents: over, bg: STRIPES },
-        ]}
-      />
-      <Key items={[...(left > 0 ? [["var(--color-brand)", "left"] as [string, string]] : []), [GOLD, "this"], ...(over > 0 ? [["var(--color-danger)", r.borrowed > 0 && !r.shortfall ? "next pay" : "short"] as [string, string]] : [])]} />
+      {fromExtra > 0 ? (
+        <>
+          {/* Covered: spare cash, then the cushion, then savings, so the bar is the sentence below it. */}
+          <Parts
+            label={`${d(take)} spare cash, ${d(fromExtra)} cushion${moved > 0 ? `, ${d(moved)} from savings` : ""}`}
+            segs={[
+              { key: "this", cents: take, bg: GOLD },
+              { key: "cushion", cents: fromExtra, bg: CUSHION },
+              { key: "moved", cents: moved, bg: "var(--color-warn)" },
+            ]}
+          />
+          <Key items={[[GOLD, "spare cash"], [CUSHION, "cushion"], ...(moved > 0 ? [["var(--color-warn)", "from savings"] as [string, string]] : [])]} />
+        </>
+      ) : (
+        <>
+          <Parts
+            label={`Spare cash: ${d(left)} left, ${d(take)} this${over > 0 ? `, ${d(over)} short` : ""}`}
+            segs={[
+              { key: "left", cents: left, bg: "var(--color-brand)" },
+              { key: "this", cents: take, bg: GOLD },
+              { key: "over", cents: over, bg: STRIPES },
+            ]}
+          />
+          <Key items={[...(left > 0 ? [["var(--color-brand)", "left"] as [string, string]] : []), [GOLD, "this"], ...(over > 0 ? [["var(--color-danger)", r.borrowed > 0 && !r.shortfall ? "next pay" : "short"] as [string, string]] : [])]} />
+        </>
+      )}
       <p className="mt-2 text-[13.5px] leading-snug text-muted">{say}</p>
     </Shell>
   );
