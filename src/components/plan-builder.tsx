@@ -177,10 +177,10 @@ export function PlanBuilder({ snapshot, today, nextPayday, events, calendarIncom
                   </div>
                   <ul className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] text-muted">
                     {committed.pay > 0 && <li>Paycheck <Money cents={committed.pay} whole className="font-semibold text-ink" /></li>}
-                    {seg.filter((sg) => sg.k !== "Free").map((sg) => (
+                    {/* Free last: the same spare cash Budget shows (no per-day average that could differ from a day's limit). */}
+                    {seg.map((sg) => (
                       <li key={sg.k} className="flex items-center gap-1"><span className={`h-1.5 w-1.5 rounded-full ${sg.cls}`} />{sg.k} <Money cents={sg.c} whole className="font-semibold text-ink" /></li>
                     ))}
-                    <li>~<Money cents={period.perDayCents} whole className="font-semibold text-ink" />/day</li>
                   </ul>
                 </>
               );
@@ -206,13 +206,17 @@ export function PlanBuilder({ snapshot, today, nextPayday, events, calendarIncom
             {profile && profile.count >= 3 ? (
               <>
                 <p className="text-sm text-ink">
+                  {/* The likely cost below already gives the amount; here it's how often and when, so there's one number for it. */}
+                  {estimate ? <>You spend on {cat.toLowerCase()} {profile.perWeek >= 0.9 ? <>about {profile.perWeek.toFixed(1).replace(/\.0$/, "")}× a week</> : <>now and then</>}.</> : <>
                   You usually spend <Money cents={profile.avgCents} whole className="font-bold" /> each time on {cat.toLowerCase()}
-                  {profile.perWeek >= 0.9 ? <>, about {profile.perWeek.toFixed(1).replace(/\.0$/, "")}× a week</> : null}.
+                  {profile.perWeek >= 0.9 ? <>, about {profile.perWeek.toFixed(1).replace(/\.0$/, "")}× a week</> : null}.</>}
                 </p>
                 <p className="mt-1 text-xs text-muted">
-                  Usually <Money cents={profile.lowCents} whole />–<Money cents={profile.highCents} whole />
-                  {profile.busiestDow != null && <> · most on {DOW_SHORT[profile.busiestDow]}s</>}
-                  {profile.trendPct != null && Math.abs(profile.trendPct) > 0.1 && <> · {profile.trendPct > 0 ? "up" : "down"} {Math.abs(Math.round(profile.trendPct * 100))}% lately</>}
+                  {[
+                    !estimate && <span key="r">Usually <Money cents={profile.lowCents} whole />–<Money cents={profile.highCents} whole /></span>,
+                    profile.busiestDow != null && <span key="d">Most on {DOW_SHORT[profile.busiestDow]}s</span>,
+                    profile.trendPct != null && Math.abs(profile.trendPct) > 0.1 && <span key="t">{profile.trendPct > 0 ? "Up" : "Down"} {Math.abs(Math.round(profile.trendPct * 100))}% lately</span>,
+                  ].filter(Boolean).flatMap((n, i) => (i ? [<span key={`s${i}`}> · </span>, n] : [n]))}
                 </p>
               </>
             ) : (

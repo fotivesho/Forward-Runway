@@ -202,8 +202,8 @@ struct PlanBuilder: View {
 
     @ViewBuilder private func legends(_ p: DayLimits.PayPeriodFree, _ c: (pay: Cents, bills: Cents, savings: Cents, plans: [EventView], plansCents: Cents), _ segs: [(String, Cents, Color)]) -> some View {
         if c.pay > 0 { legend("Paycheck", c.pay, nil) }
-        ForEach(segs.filter { $0.0 != "Free" }, id: \.0) { s in legend(s.0, s.1, s.2) }
-        Text("~\(Format.dollars(p.perDayCents))/day").font(.caption).foregroundStyle(.secondary)
+        // Free last, the same spare cash Budget shows (no per-day average that could differ from a day's limit).
+        ForEach(segs, id: \.0) { s in legend(s.0, s.1, s.2) }
     }
 
     private func legend(_ label: String, _ cents: Cents, _ color: Color?) -> some View {
@@ -270,13 +270,23 @@ struct PlanBuilder: View {
         let same = committed?.plans.filter { $0.category == kind && $0.plannedCents > 0 } ?? []
         return VStack(alignment: .leading, spacing: 6) {
             if let p, p.count >= 3 {
+                // The likely cost below already gives the amount; here it's how often and when (plan-builder.tsx).
                 let often = p.perWeek >= 0.9 ? ", about \(Self.times(p.perWeek))× a week." : "."
-                Text("You usually spend \(Text(Format.dollars(p.avgCents)).bold()) each time on \(kind.lowercased())\(often)")
-                    .font(.subheadline)
-                    .foregroundStyle(Theme.display)
-                Text(Self.usually(p))
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                Group {
+                    if estimate != nil {
+                        Text("You spend on \(kind.lowercased()) \(p.perWeek >= 0.9 ? "about \(Self.times(p.perWeek))× a week" : "now and then").")
+                    } else {
+                        Text("You usually spend \(Text(Format.dollars(p.avgCents)).bold()) each time on \(kind.lowercased())\(often)")
+                    }
+                }
+                .font(.subheadline)
+                .foregroundStyle(Theme.display)
+                let more = Self.usually(p, range: estimate == nil)
+                if !more.isEmpty {
+                    Text(more)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
             } else {
                 Text("No \(kind.lowercased()) history yet, so here are typical amounts to start from.")
                     .font(.subheadline)
@@ -296,11 +306,12 @@ struct PlanBuilder: View {
     }
 
     /// "Usually $25–$60 · most on Fris · up 18% lately"
-    private static func usually(_ p: CategoryProfile) -> String {
-        var s = "Usually \(Format.dollars(p.lowCents))–\(Format.dollars(p.highCents))"
-        if let d = p.busiestDow { s += " · most on \(dowShort[d])s" }
-        if let t = p.trendPct, abs(t) > 0.1 { s += " · \(t > 0 ? "up" : "down") \(abs(ForecastEngine.jsRound(t * 100)))% lately" }
-        return s
+    private static func usually(_ p: CategoryProfile, range: Bool) -> String {
+        var parts: [String] = []
+        if range { parts.append("Usually \(Format.dollars(p.lowCents))–\(Format.dollars(p.highCents))") }
+        if let d = p.busiestDow { parts.append("Most on \(dowShort[d])s") }
+        if let t = p.trendPct, abs(t) > 0.1 { parts.append("\(t > 0 ? "Up" : "Down") \(abs(ForecastEngine.jsRound(t * 100)))% lately") }
+        return parts.joined(separator: " · ")
     }
 
     /// 1.0 → "1", 2.34 → "2.3" (toFixed(1) without a trailing .0).
