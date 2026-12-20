@@ -200,6 +200,8 @@ struct AffordSheet: View {
             .background(Theme.background.ignoresSafeArea())
             .navigationTitle("Can I afford it?")
             .navigationBarTitleDisplayMode(.inline)
+            // Strict mode on (Settings): said up top, as on the website.
+            .navigationSubtitle(CloudSync.strictYes() == true ? "Strict · yes only from spare cash" : "")
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done", systemImage: "checkmark") { dismiss() }
