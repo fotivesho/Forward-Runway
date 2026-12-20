@@ -459,7 +459,7 @@ struct VerdictHero: View {
         let answer = AffordText.answerLine(check, amountCents: amountCents, leftTodayCents: leftTodayCents)
         // Over today's limit is still a yes, but amber (as on the website).
         let overToday = answer == "Yes, but it's over today's limit."
-        let style = eyebrow == nil && !over && !overToday ? Self.style(AffordText.shownVerdict(check)) : (symbol: "checkmark.circle.fill", tint: Theme.warn)
+        let style = eyebrow == nil && !over && !overToday ? Self.style(AffordText.shownVerdict(check)) : (symbol: "exclamationmark.circle.fill", tint: Theme.warn)
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 14) {
                 Image(systemName: style.symbol)

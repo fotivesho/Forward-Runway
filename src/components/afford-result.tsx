@@ -17,12 +17,14 @@ export const LOOK = {
   yes_with_plan: { panel: "border-warn/50 bg-warn/[0.07]", word: "text-warn", icon: "↺", badge: "border-warn/50 text-warn" },
   not_yet: { panel: "border-danger/40 bg-danger/[0.06]", word: "text-danger", icon: "✕", badge: "border-danger/50 text-danger" },
   /** A yes from the extra money already in checking (past spare cash): still a yes, never the same green as a coffee. */
-  yes_extra: { panel: "border-warn/40 bg-warn/[0.05]", word: "text-warn", icon: "✓", badge: "border-warn/50 text-warn" },
+  yes_extra: { panel: "border-warn/40 bg-warn/[0.05]", word: "text-warn", icon: "!", badge: "border-warn/50 text-warn" },
 } as const;
 
 /** The look for an answer: amber when the yes comes from the extra money in checking. */
-export function lookOf(check: AffordCheck) {
+export function lookOf(check: AffordCheck, today?: { amountCents: number; leftTodayCents: number }) {
   const v = shownVerdict(check);
+  // Over today's limit is still a yes, but amber (the afford sheet says "Over today's limit").
+  if (today && answerLine(check, today) === "Yes, but it's over today's limit.") return LOOK.yes_extra;
   return yesEyebrow(check) ? LOOK.yes_extra : LOOK[v];
 }
 

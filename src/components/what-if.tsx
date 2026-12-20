@@ -340,12 +340,12 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
       {/* The answer: the verdict, why in one line, the cheapest fix as one tap, then short lines that open the detail */}
       {check && (
         <section className="panel p-4 sm:p-5" aria-live="polite" aria-labelledby="wi-a">
-          <div className={`rounded-2xl p-4 ${lookOf(check).panel} !border-transparent border`}>
+          <div className={`rounded-2xl p-4 ${lookOf(check, date === today && cents ? { amountCents: cents, leftTodayCents: m.spendToday.cents } : undefined).panel} !border-transparent border`}>
             {/* What this answer is about: the amount, the day, how you'd pay. */}
             <p className="text-xs font-bold uppercase tracking-wide text-faint">{dollars(cents ?? 0)} {date === today ? "today" : `on ${formatShort(date)}`}{payWith ? ` · on ${cardName(cards.find((c) => c.id === payWith)?.name ?? "card")}` : ""}</p>
-            <h2 id="wi-a" className={`mt-0.5 text-lg font-bold leading-snug ${lookOf(check).word}`}>{lookOf(check).icon} {answerLine(check, date === today && cents ? { amountCents: cents, leftTodayCents: m.spendToday.cents } : undefined)}</h2>
+            <h2 id="wi-a" className={`mt-0.5 text-lg font-bold leading-snug ${lookOf(check, date === today && cents ? { amountCents: cents, leftTodayCents: m.spendToday.cents } : undefined).word}`}>{lookOf(check, date === today && cents ? { amountCents: cents, leftTodayCents: m.spendToday.cents } : undefined).icon} {answerLine(check, date === today && cents ? { amountCents: cents, leftTodayCents: m.spendToday.cents } : undefined)}</h2>
             {!note && (
-              <p className={`mt-1 text-sm ${lookOf(check).word}`}>
+              <p className={`mt-1 text-sm ${lookOf(check, date === today && cents ? { amountCents: cents, leftTodayCents: m.spendToday.cents } : undefined).word}`}>
                 {whyOpen ? said.why : whyFirst}
                 {whyMore && <button type="button" onClick={() => setWhyOpen(!whyOpen)} aria-expanded={whyOpen} className="ml-1.5 font-semibold underline underline-offset-2">{whyOpen ? "Less" : "Why?"}</button>}
               </p>
