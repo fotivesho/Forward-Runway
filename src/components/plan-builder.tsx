@@ -170,6 +170,8 @@ export function PlanBuilder({ snapshot, today, nextPayday, events, calendarIncom
                 { k: "Savings", c: committed.savings, cls: "bg-warn" },
                 { k: "Plans", c: committed.plansCents, cls: "bg-info" },
                 { k: "Free", c: period.freeCents, cls: "bg-brand" },
+                // Nothing free: everyday needs still get a small amount a day (lean days), from the cushion in checking.
+                { k: "Needs (lean days)", c: period.freeCents > 0 ? 0 : eachDay(period.start, period.end).reduce((t, d) => t + (m.baselineByDay[d] ?? 0), 0), cls: "bg-warn/60" },
               ].filter((sg) => sg.c > 0);
               return (
                 <>

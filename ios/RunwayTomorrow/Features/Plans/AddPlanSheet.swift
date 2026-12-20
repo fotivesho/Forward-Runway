@@ -180,7 +180,9 @@ struct PlanBuilder: View {
                         .foregroundStyle(Theme.display)
                         .contentTransition(.numericText())
                 }
-                let segs: [(String, Cents, Color)] = [("Bills", c.bills, Theme.outflow), ("Savings", c.savings, Theme.warn), ("Plans", c.plansCents, Theme.info), ("Free", p.freeCents, Theme.brand)].filter { $0.1 > 0 }
+                let segs: [(String, Cents, Color)] = [("Bills", c.bills, Theme.outflow), ("Savings", c.savings, Theme.warn), ("Plans", c.plansCents, Theme.info), ("Free", p.freeCents, Theme.brand),
+                    // Nothing free: everyday needs still get a small amount a day (lean days), from the cushion (as on the website).
+                    ("Needs (lean days)", p.freeCents > 0 ? 0 : Day.range(p.start, through: p.end).reduce(0) { $0 + (state.limits.baselineByDay[$1.iso] ?? 0) }, Theme.warn.opacity(0.6))].filter { $0.1 > 0 }
                 let total = max(1, segs.reduce(0) { $0 + $1.1 })
                 GeometryReader { g in
                     HStack(spacing: 2) {
