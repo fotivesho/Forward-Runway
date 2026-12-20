@@ -9,6 +9,8 @@ import { answerLine, explain } from "../view/afford-text";
 import { affordAmount, affordDate, typedTopic } from "./ask-chips";
 import { goalLines } from "../view/accounts";
 import { goalPace } from "../engine/goal-fit";
+import { spendingByCategory } from "../engine/spending";
+import { cardBills } from "../view/card-room";
 export { BUILTIN_QUESTIONS } from "./ask-chips";
 
 
@@ -134,6 +136,27 @@ export function builtinAnswer(m: DashboardModel, today: ISODate, question: strin
     const until = pay ? `payday (${formatWeekday(pay)} ${formatShort(pay)})` : period ? formatShort(period.end) : "payday";
     const days = period ? m.plan.days.filter((d) => d.date >= today && d.date <= period.end).length : 0;
     return `${$(st.cents)} today. Until ${until} you have ${period ? $(period.freeCents) : "no"} spare cash after bills, savings and plans${days > 1 && period ? `, about ${$(period.freeCents / days)} a day over the ${days} days` : ""}. Today's limit is the tighter of that and your budgets.`;
+  }
+  if (topic === "cardbill" && s) {
+    // The same bill the card's sheet shows (its next one not yet due).
+    const cards = s.accounts.filter((a) => a.kind === "credit_card" && !a.archived);
+    const ql = question.toLowerCase();
+    const card = cards.find((a) => a.name.toLowerCase().split(/\W+/).some((w) => w.length > 2 && ql.includes(w))) ?? cards[0];
+    if (!card) return "You don't have a credit card added. Add one in Accounts.";
+    const bill = cardBills(s, today, card.id).find((r) => r.due >= today);
+    if (!bill) return `${card.name}: no bill coming up in the next 90 days.`;
+    const fits = bill.maxCents >= bill.billCents;
+    return `${card.name}: next bill ${bill.projected ? "about " : ""}${$(bill.billCents)}, due ${formatWeekday(bill.due)} ${formatShort(bill.due)}${bill.projected && bill.closes ? ` (the statement closes ${formatShort(bill.closes)}, so it can still change)` : ""}. ${fits ? "Checking covers it in full that day." : `That's ${$(bill.billCents - bill.maxCents)} more than checking can cover that day; the card's sheet in Accounts shows how.`}`;
+  }
+  if (topic === "spent" && s) {
+    const t = question.toLowerCase();
+    const from = `${today.slice(0, 8)}01`;
+    const rows = spendingByCategory(toEngineInput(s, today), from, today).filter((r) => r.cents > 0);
+    const row = rows.find((r) => t.includes(r.category.toLowerCase())) ?? rows.find((r) => r.category.toLowerCase().split(/\W+/).some((w) => w.length > 3 && t.includes(w.replace(/s$/, ""))));
+    const total = rows.reduce((x, r) => x + r.cents, 0);
+    if (!row) return `${$(total)} spent this month so far${rows.length ? `; the most on ${[...rows].sort((a, b) => b.cents - a.cents).slice(0, 3).map((r) => `${r.category} ${$(r.cents)}`).join(", ")}` : ""}.`;
+    const budget = m.budgetMonth.everyday.categories.find((c) => c.category === row.category);
+    return `${row.category}: ${$(row.cents)} spent this month so far (${row.count} ${row.count === 1 ? "purchase" : "purchases"}).${budget && budget.budgetCents > 0 ? ` Your budget is ${$(budget.budgetCents)}.` : ""}`;
   }
   if (topic === "payday") {
     if (!pay) return "There's no paycheck coming up in your repeating money. Add your pay in Bills to see it.";

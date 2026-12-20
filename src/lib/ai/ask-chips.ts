@@ -88,12 +88,14 @@ export function affordDate(text: string, today: string, payday: string | null): 
 }
 
 /** A typed question about a topic answered from your own numbers: payday, a budget's room, or a goal. */
-export function typedTopic(text: string): "payday" | "budget" | "goal" | "spend" | null {
+export function typedTopic(text: string): "payday" | "budget" | "goal" | "spend" | "spent" | "cardbill" | null {
   const t = text.toLowerCase().replace(/[’']/g, "'");
+  if (/\b(visa|card|credit|mastercard|amex)\b/.test(t) && /\b(bill|due|payment|owe|statement)\b/.test(t)) return "cardbill";
+  if (/\b(how much|what) (have|did|do) (i|we) (spent|spend)\b|\bspent (on|for)\b|\bspending on\b/.test(t)) return "spent";
   if (/\bhow much (can|could|should) (i|we) (spend|use)\b|\bwhat can (i|we) spend\b|\bsafe to spend\b/.test(t)) return "spend";
   if (/\b(when|next)\b.*\b(paid|pay ?day|paycheck|pay check)\b|\bpay ?day\b.*\bwhen\b/.test(t)) return "payday";
   if (/\b(left|remaining|room)\b.*\b(for|on|in)\b\s+\w+/.test(t)) return "budget";
-  if (/\b(goal|wedding|saving for|save for)\b/.test(t) && /\b(track|short|close|progress|behind|reach|make it|how much|enough)\b/.test(t)) return "goal";
+  if (/\b(goal|wedding|saving for|save for|savings goal)\b/.test(t)) return "goal";
   return null;
 }
 

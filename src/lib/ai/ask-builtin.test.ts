@@ -82,6 +82,9 @@ describe("typed afford and cash questions", () => {
     expect(ask("can I afford $200 on 1/25?")).toMatch(/^\$200 on Mon Jan 25:/);
     expect(ask("$200 in february")).toMatch(/^\$200 on Mon Feb 1:/);
     expect(ask("$600 phone on the visa")).toMatch(/^\$600 today on Visa/);
+    expect(ask("how much have I spent on groceries this month")).toMatch(/^Groceries: \$[\d,]+ spent this month/);
+    expect(ask("when is my next visa bill")).toMatch(/^Visa[^:]*: next bill/);
+    expect(ask("how is my wedding goal doing")).toMatch(/Wedding/);
     expect(ask("when do I get paid?")).toMatch(/^Next payday is Wed Dec 23/);
     expect(ask("how much can I spend this week?")).toMatch(/^\$\d+ today\. Until payday/);
     expect(ask("how much is left for dining?")).toMatch(/^Dining: \$\d+ left of your \$\d+ budget/);
