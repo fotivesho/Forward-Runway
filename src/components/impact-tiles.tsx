@@ -69,10 +69,13 @@ function PotTile({ check, reservedCents }: { check: AffordCheck; reservedCents: 
   let say: React.ReactNode;
   // Of the price: the part past spare cash (what's kept for everyday things isn't part of it).
   const fromExtra = r.cushion ? Math.max(0, r.cushion - (r.keep ?? 0)) : 0;
+  // The savings move the answer needs, so the parts add up to the price.
+  const moved = check.verdict !== "yes" && check.action.kind === "move" ? (check.action.apply?.moves ?? []).reduce((t, m) => t + m.cents, 0) : 0;
+  const andMoved = moved > 0 ? <>, and <B className="text-warn">{d(moved)}</B> moved in from savings</> : null;
   if (fromExtra > 0) {
     say = r.before > 0
-      ? <>Uses <B>{d(take)}</B> of your {d(r.before)}, plus <B>{d(fromExtra)}</B> from your cushion above your minimum.</>
-      : <>Your plans already use the spare cash {when}, so <B>{d(fromExtra)}</B> comes from your cushion above your minimum.</>;
+      ? <>Uses <B>{d(take)}</B> of your {d(r.before)}, plus <B>{d(fromExtra)}</B> from your cushion above your minimum{andMoved}.</>
+      : <>Your plans already use the spare cash {when}, so <B>{d(fromExtra)}</B> comes from your cushion above your minimum{andMoved}.</>;
   } else if (r.shortfall > 0) {
     say = r.before > 0 ? <>Takes all of your <B>{d(r.before)}</B> and needs <B className="text-warn">{d(over)} more</B>.</> : <>Nothing left to spend until {formatShort(r.end)}, so this needs <B className="text-warn">{d(over)}</B>.</>;
   } else if (r.borrowed > 0) {

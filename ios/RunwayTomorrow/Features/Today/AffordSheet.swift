@@ -525,7 +525,7 @@ struct MoneyCard: View {
                         .foregroundStyle(Theme.display)
                     Spacer()
                 }
-                SpendingMoneyMeter(room: check.room)
+                SpendingMoneyMeter(room: check.room, moved: check.verdict != .yes && check.action.kind == .move ? (check.action.apply?.moves ?? []).reduce(0) { $0 + $1.cents } : 0)
             }
             Divider().overlay(Theme.hairline)
             let lows = check.lowestUsual ?? check.lowest
@@ -648,6 +648,8 @@ private struct StatementMeter: View {
 /// Spending money in the pay period when the cash leaves: before → after, and any borrowed from the next.
 private struct SpendingMoneyMeter: View {
     let room: AffordCheck.Room
+    /// The savings move the answer needs, so the parts add up to the price (impact-tiles.tsx).
+    var moved: Cents = 0
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -670,7 +672,7 @@ private struct SpendingMoneyMeter: View {
             if let cushion = room.cushion, cushion - (room.keep ?? 0) > 0 {
                 // Past spare cash, covered by the extra money already in checking (as on the website).
                 // Of the price: the part past spare cash (what's kept for everyday things isn't part of it).
-                Label("Plus \(Format.dollars(max(0, cushion - (room.keep ?? 0)))) from your cushion above your minimum", systemImage: "checkmark.shield.fill")
+                Label("Plus \(Format.dollars(max(0, cushion - (room.keep ?? 0)))) from your cushion above your minimum" + (moved > 0 ? ", and \(Format.dollars(moved)) moved in from savings" : ""), systemImage: "checkmark.shield.fill")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             } else if room.borrowed > 0 {
