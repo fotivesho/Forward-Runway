@@ -270,7 +270,9 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace,
   const pastPay = free < 0 && !balanced;
   // Calm, as on Today: bills and plans are covered; the number is how far budgets run past your pay.
   const overPay = verdict?.status === "on_track" && pastPay && net >= 0;
-  const head = verdict && verdict.status !== "none" ? (verdict.status === "on_track" && pastPay ? { title: "Bills and plans covered", color: HERO.mint } : VERDICT[verdict.status]) : null;
+  // On track overall with a category already past its budget: the word says both.
+  const someOver = mode !== "plan" && (overInRows ?? 0) >= 100;
+  const head = verdict && verdict.status !== "none" ? (verdict.status === "on_track" && pastPay ? { title: "Bills and plans covered", color: HERO.mint } : verdict.status === "on_track" && someOver ? { title: "On track overall · a category is over", color: HERO.mint } : VERDICT[verdict.status]) : null;
   return (
     <div className="mt-4 rounded-[24px] p-4 sm:p-5" style={{ background: HERO.bg, color: HERO.cream }}>
       {/* The one answer. This month: how it's going. Another month: does your pay cover it? */}

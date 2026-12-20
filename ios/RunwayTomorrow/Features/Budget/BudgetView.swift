@@ -331,7 +331,7 @@ private struct BudgetHero: View {
                 let headColor = pastPay ? AutoColor.yours : Self.color(v.status)
                 HStack(spacing: 6) {
                     Circle().fill(headColor).frame(width: 8, height: 8)
-                    Text((pastPay ? "Bills and plans covered" : Self.title(v.status)).uppercased())
+                    Text((pastPay ? "Bills and plans covered" : v.status == .onTrack && overInRows >= 100 ? "On track overall · a category is over" : Self.title(v.status)).uppercased())
                         .font(.caption.weight(.bold)).tracking(1)
                 }
                 .foregroundStyle(headColor)
