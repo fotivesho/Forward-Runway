@@ -178,20 +178,22 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
   const needs = !duplicate && estimate.needsInput && event.capCents == null;
   const cents = check ? view.plannedCents : (advice?.capCents ?? estimate.cents);
   // One status per plan, the same words and colour its sheet leads with: over budget, or a yes from the cushion, is amber.
-  const eyebrow = saved ? yesEyebrow(saved) : null;
-  const verdictLabel = overNote && !needs ? "Planned · over budget" : saved ? eyebrow ?? verdictWord(saved) : "";
+  // The answer the sheet shows (debit or card), so the row and the sheet never disagree.
+  const shown = check ?? saved;
+  const eyebrow = shown ? yesEyebrow(shown) : null;
+  const verdictLabel = overNote && !needs ? "Planned · over budget" : shown ? eyebrow ?? verdictWord(shown) : "";
   // The estimate gets its own box only when it disagrees with what's planned; otherwise its range sits on the planned line.
   const estimateDiffers = !!smart && Math.abs(smart.cents - view.plannedCents) >= Math.max(500, view.plannedCents * 0.1);
   const badge = needs ? (
     <StatusPill tone="info">Add a price</StatusPill>
   ) : saved && !advice?.userDecided ? (
-    <StatusPill tone={overNote || eyebrow ? "warn" : saved.verdict === "yes" ? "good" : saved.verdict === "yes_with_plan" ? "warn" : "bad"}>{verdictLabel}</StatusPill>
+    <StatusPill tone={overNote || eyebrow ? "warn" : shown!.verdict === "yes" ? "good" : shown!.verdict === "yes_with_plan" ? "warn" : "bad"}>{verdictLabel}</StatusPill>
   ) : advice && !duplicate ? (
     <StatusPill tone={({ good: "good", warn: "warn", bad: "bad", info: "info", neutral: "neutral" } as const)[REC_TONE[advice.recommendation] as "good"] ?? "neutral"}>{advice.userDecided ? "✓ " : ""}{REC_LABEL[advice.recommendation]}</StatusPill>
   ) : duplicate ? (
     <StatusPill tone="neutral">Duplicate?</StatusPill>
   ) : null;
-  const tone = needs ? "text-info" : overNote || eyebrow ? "text-warn" : saved ? { yes: "text-brand", yes_with_plan: "text-warn", not_yet: "text-danger" }[saved.verdict] : "text-faint";
+  const tone = needs ? "text-info" : overNote || eyebrow ? "text-warn" : shown ? { yes: "text-brand", yes_with_plan: "text-warn", not_yet: "text-danger" }[shown.verdict] : "text-faint";
   const Wrap = trigger ? "div" : "li";
   return (
     <Wrap className="list-none">

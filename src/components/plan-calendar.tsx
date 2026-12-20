@@ -2,6 +2,7 @@
 
 import { paceLimit, type SpendToday } from "@/lib/view/spend-today";
 import { planNotes, type BudgetMonth } from "@/lib/view/budget-month";
+import { yesEyebrow } from "@/lib/view/afford-text";
 import { useContext, useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Check } from "lucide-react";
@@ -159,7 +160,7 @@ export function PlanCalendar({
                   {plans.length > 0 && (
                     <span className="mt-0.5 flex items-center gap-0.5">
                       {plans.slice(0, 3).map((v) => (
-                        <span key={v.event.id} className={`h-1.5 w-1.5 rounded-full ${v.check ? DOT[v.check.verdict] : "bg-info"}`} />
+                        <span key={v.event.id} className={`h-1.5 w-1.5 rounded-full ${v.check ? (planNotes(budget, v.event.id).overNote || yesEyebrow(v.check) ? "bg-warn" : DOT[v.check.verdict]) : "bg-info"}`} />
                       ))}
                     </span>
                   )}
@@ -175,7 +176,7 @@ export function PlanCalendar({
         </ol>
         <ul className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted" aria-label="Calendar key">
           <li className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-brand" />Fits</li>
-          <li className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-warn" />With a change</li>
+          <li className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-warn" />With a change, extra cash or over budget</li>
           <li className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-danger" />Not yet</li>
           <li className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-info" />Add a price</li>
           <li className="flex items-center">

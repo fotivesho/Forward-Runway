@@ -356,9 +356,9 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
       {/* How the limits connect to the hero's spare cash, in plain sight (not only behind the ⓘ). */}
       {toPay.length > 1 && (
         <p className="-mt-1 mb-3 text-[12.5px] leading-snug text-muted">
-          Until payday these add up to <Money cents={limitsSum + plansSum} whole className="font-semibold text-ink" />
-          {plansSum > 0 ? <>: <Money cents={plansSum} whole className="font-semibold text-ink" /> for plans and <Money cents={limitsSum} whole className="font-semibold text-ink" /> of</> : <> of</>}
-          {" "}your <Money cents={spare} whole className="font-semibold text-ink" /> spare cash{spare > limitsSum + 500 ? <>; the other <Money cents={spare - limitsSum} whole className="font-semibold text-ink" /> stays free as a buffer.</> : "."}
+          {/* The chips are everyday limits (plans are the blue dot), so they add up against spare cash alone. */}
+          Until payday these add up to <Money cents={limitsSum} whole className="font-semibold text-ink" /> of
+          {" "}your <Money cents={spare} whole className="font-semibold text-ink" /> spare cash{spare > limitsSum + 500 ? <>; the other <Money cents={spare - limitsSum} whole className="font-semibold text-ink" /> stays free as a buffer.</> : "."}{plansSum > 0 && <> Plans (<Money cents={plansSum} whole className="font-semibold text-ink" />) are set aside on top.</>}
         </p>
       )}
       <ol className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }} aria-label="Daily limits">
