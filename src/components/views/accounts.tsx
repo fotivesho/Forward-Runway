@@ -201,7 +201,7 @@ export function AccountsView({
                 )}
                 {/* The next step, one tap: save what fits (all of it, or the most that fits right now). */}
                 {fit && (fit.fits ? fit.extraCents : fit.mostCents ?? 0) > 0 && (
-                  <div className="mt-2"><QuickAction action={raiseGoalSaving} fields={{ id: g.id, cents: String(fit.fits ? fit.extraCents : fit.mostCents) }}>Save <Money cents={fit.fits ? fit.extraCents : fit.mostCents!} whole /> more a month</QuickAction></div>
+                  <div className="mt-2"><QuickAction action={raiseGoalSaving} fields={{ id: g.id, cents: String(fit.fits ? fit.extraCents : fit.mostCents) }}>{`Save $${Math.round((fit.fits ? fit.extraCents : fit.mostCents!) / 100).toLocaleString("en-US")} more a month`}</QuickAction></div>
                 )}
                 {/* A wedding's date is fixed: no moving it. */}
                 {g.kind !== "wedding" && need != null && left > 0 && at && atLabel && !(reach != null && reach >= g.targetCents) && (
