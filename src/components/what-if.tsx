@@ -7,6 +7,7 @@ import { addDays, dayOfWeek, diffDays, formatShort, formatWeekday, isISODate, ty
 import { parseDollars } from "@/lib/money";
 import { checkAffordability, compareScenario, everydayCash, previewOption, nextOccurrence, ruleOccurrences, type Adjustment } from "@/lib/engine";
 import { lookOf, NoteLine, PlanImpact, explain, impactNote } from "./afford-result";
+import { planPutsOver } from "@/lib/view/budget-month";
 import { answerLine, dollars, fitsOutright, shownVerdict, todayLine, yesEyebrow } from "@/lib/view/afford-text";
 import { Info } from "./info";
 import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
@@ -264,6 +265,8 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
 
   const withMove = ripple && starMove && starTotal > 0 ? ripple.with.map((c, i) => c + (ripple.dates[i]! >= starBy ? starTotal : 0)) : null;
   const plans = m.allEvents.filter((v) => v.plannedCents > 0 && v.event.decision !== "skip").slice(0, 4);
+  // One of your plans at its planned amount that tips its budget: the same answer its sheet gives.
+  const overB = check && planId && reserved > 0 && cents === reserved && shownVerdict(check) === "yes" ? planPutsOver(m.budgetMonth, planId) : null;
   const pick = (label: string, c: number, d?: ISODate, r = 0, id?: string) => {
     setOwnCat(null);
     setPlanId(id);
@@ -366,7 +369,8 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
           <div className={`rounded-2xl p-4 ${lookOf(check, date === today && cents ? { amountCents: cents, leftTodayCents: m.spendToday.cents } : undefined).panel} !border-transparent border`}>
             {/* What this answer is about: the amount, the day, how you'd pay. */}
             <p className="text-xs font-bold uppercase tracking-wide text-faint">{dollars(cents ?? 0)} {date === today ? "today" : `on ${formatShort(date)}`}{payWith ? ` · on ${cardName(cards.find((c) => c.id === payWith)?.name ?? "card")}` : ""}</p>
-            <h2 id="wi-a" className={`mt-0.5 text-lg font-bold leading-snug ${lookOf(check, date === today && cents ? { amountCents: cents, leftTodayCents: m.spendToday.cents } : undefined).word}`}>{lookOf(check, date === today && cents ? { amountCents: cents, leftTodayCents: m.spendToday.cents } : undefined).icon} {answerLine(check, date === today && cents ? { amountCents: cents, leftTodayCents: m.spendToday.cents } : undefined)}</h2>
+            <h2 id="wi-a" className={`mt-0.5 text-lg font-bold leading-snug ${overB ? "text-warn" : lookOf(check, date === today && cents ? { amountCents: cents, leftTodayCents: m.spendToday.cents } : undefined).word}`}>{overB ? "!" : lookOf(check, date === today && cents ? { amountCents: cents, leftTodayCents: m.spendToday.cents } : undefined).icon} {overB ? "Planned, but over budget." : answerLine(check, date === today && cents ? { amountCents: cents, leftTodayCents: m.spendToday.cents } : undefined)}</h2>
+            {overB && <p className="mt-1 text-sm font-semibold text-warn">It puts {overB.category} {dollars(overB.cents)} over this month. Raise that budget or trim another to make room.</p>}
             {!note && (
               <p className={`mt-1 text-sm ${lookOf(check, date === today && cents ? { amountCents: cents, leftTodayCents: m.spendToday.cents } : undefined).word}`}>
                 {whyOpen ? said.why : whyFirst}
