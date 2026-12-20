@@ -290,20 +290,26 @@ export function QuickAction({
   label?: string;
 }) {
   const demo = useContext(DemoCtx);
-  disabled = disabled || demo;
+  // In the demo the button looks and presses like the real one; it just says what it would do.
+  const [demoNote, setDemoNote] = useState(false);
   return (
     <form
       action={action}
       onSubmit={(e) => {
+        if (demo) { e.preventDefault(); setDemoNote(true); return; }
         if (confirm && !window.confirm(confirm)) e.preventDefault();
       }}
     >
       {Object.entries(fields).map(([k, v]) => (
         <input key={k} type="hidden" name={k} value={v} />
       ))}
-      <QuickButton variant={variant} disabled={disabled} label={label}>
-        {children}
-      </QuickButton>
+      {demoNote ? (
+        <span className="inline-block py-1 text-[12px] font-semibold text-brand">Demo: this would be saved</span>
+      ) : (
+        <QuickButton variant={variant} disabled={disabled} label={label}>
+          {children}
+        </QuickButton>
+      )}
     </form>
   );
 }
