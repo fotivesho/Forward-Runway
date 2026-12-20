@@ -115,7 +115,7 @@ private struct PlanDetail: View {
                         // As the website: a plan with nothing picked is counted the way you usually pay.
                         if view.checkCredit != nil, event.paymentAccountId == nil, let card = view.creditCardId,
                            let share = EverydayCash.paySplit(state.input).first(where: { $0.accountId == card })?.share, share > 0 {
-                            Text("Not picked yet, so card bills and your lowest balance count it the way you usually pay: about \(Int((share * 100).rounded()))% on your card. Pick one to set it.")
+                            Text("Not picked yet: counted the way you usually pay, about \(Int((share * 100).rounded()))% on your card. The answer below is for debit; pick one to set it.")
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                         }

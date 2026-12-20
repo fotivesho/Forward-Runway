@@ -135,15 +135,17 @@ export function explain(check: AffordCheck, reservedCents = 0, fixLabel?: string
     }
     // Past this pay period's spare cash, covered by the extra money already in checking.
     if (r.cushion != null) {
+      // Named in dollars: how far above your minimum checking already sits at its lowest point.
+      const xtra = `the ${dollars(Math.floor(((check.lowestUsual ?? check.lowest).before.cents - floor) / 100) * 100)} extra already in checking`;
       const past = r.cushion - (r.keep ?? 0);
       const stays = `Your balance stays at least ${dollars(after - floor)} above your ${dollars(floor)} minimum.`;
-      if (card) return { title: "Fits", why: `${card.name} bill ${formatShort(card.due)} becomes ${dollars(card.withCents)}, ${dollars(Math.ceil(r.cushion / 100) * 100)} more than cash can pay on it, and the extra money already in checking covers it. ${stays}` };
-      if (past <= 0) return { title: "Fits", why: `It leaves ${dollars(r.after)} of your spare cash for ${period}; the extra money already in checking covers the rest of your usual spending. ${stays}` };
+      if (card) return { title: "Fits", why: `${card.name} bill ${formatShort(card.due)} becomes ${dollars(card.withCents)}, ${dollars(Math.ceil(r.cushion / 100) * 100)} more than cash can pay on it, and ${xtra} covers it. ${stays}` };
+      if (past <= 0) return { title: "Fits", why: `It leaves ${dollars(r.after)} of your spare cash for ${period}; ${xtra} covers the rest of your usual spending. ${stays}` };
       // Spare cash and what's past it add up to the price exactly, and spare cash is said the way the
       // spare cash tile says it (to the nearest dollar).
       const beforeD = Math.round(r.before / 100) * 100;
       const pastD = Math.round((r.before + past) / 100) * 100 - beforeD;
-      return { title: "Fits", why: `It's ${dollars(pastD)} more than your ${dollars(beforeD)} spare cash for ${period}, so that comes from the extra money already in checking. ${stays}` };
+      return { title: "Fits", why: `It's ${dollars(pastD)} more than your ${dollars(beforeD)} spare cash for ${period}, so that comes from ${xtra}. ${stays}` };
     }
     if (leavesTooLittle(check)) {
       return { title: "With a change", why: `Fits if you spend less until ${formatShort(r.end)}: it leaves ${dollars(r.after)} for everyday things, and you usually spend about ${dollars(r.usualAhead!)}.` };

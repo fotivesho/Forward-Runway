@@ -175,16 +175,18 @@ public enum AffordText {
             // Past this pay period's spare cash, covered by the extra money already in checking.
             if let cushion = r.cushion {
                 let past = cushion - (r.keep ?? 0)
+                // Named in dollars: how far above your minimum checking already sits at its lowest point.
+                let xtra = "the \(dollars(Advisor.floorDiv((check.lowestUsual ?? check.lowest).before.cents - floor, 100) * 100)) extra already in checking"
                 let stays = "Your balance stays at least \(dollars(after - floor)) above your \(dollars(floor)) minimum."
                 if let card {
-                    return Said(title: "Fits", why: "\(card.name) bill \(card.due.short) becomes \(dollars(card.withCents)), \(dollars(Cents((Double(cushion) / 100).rounded(.up)) * 100)) more than cash can pay on it, and the extra money already in checking covers it. \(stays)")
+                    return Said(title: "Fits", why: "\(card.name) bill \(card.due.short) becomes \(dollars(card.withCents)), \(dollars(Cents((Double(cushion) / 100).rounded(.up)) * 100)) more than cash can pay on it, and \(xtra) covers it. \(stays)")
                 }
-                if past <= 0 { return Said(title: "Fits", why: "It leaves \(dollars(r.after)) of your spare cash for \(period); the extra money already in checking covers the rest of your usual spending. \(stays)") }
+                if past <= 0 { return Said(title: "Fits", why: "It leaves \(dollars(r.after)) of your spare cash for \(period); \(xtra) covers the rest of your usual spending. \(stays)") }
                 // Spare cash and what's past it add up to the price exactly, and spare cash is said the way the
                 // spare cash tile says it (to the nearest dollar).
                 let beforeD = Cents((Double(r.before) / 100).rounded()) * 100
                 let pastD = Cents((Double(r.before + past) / 100).rounded()) * 100 - beforeD
-                return Said(title: "Fits", why: "It's \(dollars(pastD)) more than your \(dollars(beforeD)) spare cash for \(period), so that comes from the extra money already in checking. \(stays)")
+                return Said(title: "Fits", why: "It's \(dollars(pastD)) more than your \(dollars(beforeD)) spare cash for \(period), so that comes from \(xtra). \(stays)")
             }
             if leavesTooLittle(check) {
                 return Said(title: "With a change", why: "Fits if you spend less until \(r.end.short): it leaves \(dollars(r.after)) for everyday things, and you usually spend about \(dollars(r.usualAhead ?? 0)).")

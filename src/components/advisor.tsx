@@ -147,6 +147,9 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
   const savedCredit = !!view.creditCardId && event.paymentAccountId === view.creditCardId;
   const planCtx = useContext(PlanCtx);
   const [credit, setCredit] = useState(savedCredit);
+  // Nothing picked yet: neither side is lit until you pick (it's counted the way you usually pay).
+  const [picked, setPicked] = useState(!!event.paymentAccountId);
+  const shownPick: boolean | null = picked ? credit : null;
   // A plan with no card or account picked is counted the way you usually pay (split by your everyday card share).
   const cardShare = useMemo(() => {
     if (!planCtx || event.paymentAccountId || !view.creditCardId) return null;
@@ -277,8 +280,8 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
                   <span className="text-xs font-medium text-muted">Pay with</span>
                   <div className="flex rounded-lg border border-line p-0.5" role="group" aria-label="Pay with">
                     {[false, true].map((c) => (
-                      <button key={String(c)} type="button" onClick={() => setCredit(c)} aria-pressed={credit === c}
-                        className={`min-h-8 rounded-md px-3 text-xs font-semibold ${credit === c ? "bg-brand text-brand-ink" : "text-muted"}`}>
+                      <button key={String(c)} type="button" onClick={() => { setCredit(c); setPicked(true); }} aria-pressed={shownPick === c}
+                        className={`min-h-8 rounded-md px-3 text-xs font-semibold ${shownPick === c ? "bg-brand text-brand-ink" : "text-muted"}`}>
                         {c ? "Credit" : "Debit"}
                       </button>
                     ))}
@@ -290,9 +293,9 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
                   )}
                 </div>
               )}
-              {check && view.checkCredit && !advice?.userDecided && !event.paymentAccountId && cardShare != null && cardShare > 0 && (
+              {check && view.checkCredit && !advice?.userDecided && !picked && cardShare != null && cardShare > 0 && (
                 <p className="mt-1.5 text-[12px] leading-snug text-muted">
-                  Not picked yet, so card bills and your lowest balance count it the way you usually pay: about {Math.round(cardShare * 100)}% on your card. Pick one to set it.
+                  Not picked yet: counted the way you usually pay, about {Math.round(cardShare * 100)}% on your card. The answer below is for debit; pick one to set it.
                 </p>
               )}
               {check && !advice?.userDecided && event.capCents == null && event.estimateCents == null && (
@@ -316,9 +319,9 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
               ) : (
                 !advice?.userDecided && advice && !needs && <p className="mt-2 text-sm text-muted">{advice.reason}</p>
               )}
-              {check && check.verdict === "yes" && view.checkCredit && credit !== savedCredit && (
+              {check && check.verdict === "yes" && view.checkCredit && (credit !== savedCredit || (picked && !event.paymentAccountId)) && (
                 <div className="mt-2 flex justify-end">
-                  <QuickAction action={applyPlanOption} fields={{ eventId: event.id, kind: "go", apply: JSON.stringify({ paymentAccountId: credit ? view.creditCardId : null }) }} variant="primary">
+                  <QuickAction action={applyPlanOption} fields={{ eventId: event.id, kind: "go", apply: JSON.stringify({ paymentAccountId: credit ? view.creditCardId : (planCtx?.snapshot.accounts.find((x) => x.kind === "checking" && !x.archived)?.id ?? null) }) }} variant="primary">
                     Pay with {credit ? "credit" : "debit"}
                   </QuickAction>
                 </div>
