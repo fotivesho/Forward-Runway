@@ -147,7 +147,7 @@ struct ForecastScreen: View {
             StatTiles(model: model)
 
             if let days = model.planDays, let today = model.today {
-                DayByDayCard(days: days, forecastDays: model.points, floorCents: model.floorCents, today: today, transactions: model.transactions, lowDate: model.lowestPoint?.day, limits: model.limits, sheetBills: model.sheetBills)
+                DayByDayCard(days: days, forecastDays: model.points, floorCents: model.floorCents, today: today, transactions: model.transactions, lowDate: model.lowestPoint?.day, limits: model.limits, sheetBills: model.sheetBills, startingCash: model.startingCash)
             }
 
             ComingUpList(items: model.comingUp, today: today)

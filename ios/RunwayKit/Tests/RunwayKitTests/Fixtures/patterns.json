@@ -4289,7 +4289,7 @@
     },
     {
      "key": "everyday",
-     "label": "Usual everyday spending (cash and card)",
+     "label": "Usual everyday spending, plus plans on cards",
      "cents": -5100
     }
    ]
@@ -8585,7 +8585,7 @@
     },
     {
      "key": "everyday",
-     "label": "Usual everyday spending (cash and card)",
+     "label": "Usual everyday spending, plus plans on cards",
      "cents": -4500
     }
    ]
@@ -12879,7 +12879,7 @@
     },
     {
      "key": "everyday",
-     "label": "Usual everyday spending (cash and card)",
+     "label": "Usual everyday spending, plus plans on cards",
      "cents": -5100
     }
    ]
@@ -17185,7 +17185,7 @@
     },
     {
      "key": "everyday",
-     "label": "Usual everyday spending (cash and card)",
+     "label": "Usual everyday spending, plus plans on cards",
      "cents": -4500
     }
    ]
@@ -21623,7 +21623,7 @@
     },
     {
      "key": "everyday",
-     "label": "Usual everyday spending (cash and card)",
+     "label": "Usual everyday spending, plus plans on cards",
      "cents": -9300
     }
    ]
@@ -25933,7 +25933,7 @@
     },
     {
      "key": "cards",
-     "label": "Card bills: charges already on them",
+     "label": "Card bills: what's on your cards now, plus bills charged to them",
      "cents": -86000
     },
     {
@@ -25948,7 +25948,7 @@
     },
     {
      "key": "everyday",
-     "label": "Usual everyday spending (cash and card)",
+     "label": "Usual everyday spending, plus plans on cards",
      "cents": -22600
     }
    ]
@@ -26492,7 +26492,7 @@
     },
     {
      "key": "cards",
-     "label": "Card bills: charges already on them",
+     "label": "Card bills: what's on your cards now, plus bills charged to them",
      "cents": -35000
     },
     {

@@ -119,7 +119,7 @@ export function dayShape(s: Snapshot, today: ISODate, until: ISODate): DayShape 
   return { weights, reasons };
 }
 
-/** Needs you keep buying even on a lean day. Dining out, coffee, shopping and fun are left out. */
+/** Needs you keep buying even on a needs-only day. Dining out, coffee, shopping and fun are left out. */
 const LEAN_NEEDS = new Set(["Groceries", "Transport", "Car", "Health", "Home", "Personal care", "Fitness", "Services"]);
 /** The same, for categories named your own way ("Gas", "Auto", "Transportation", "Supermarket"). */
 const NEED_NAME = /grocer|supermarket|food market|transport|transit|commut|\bgas\b|gasoline|fuel|parking|\btolls?\b|\bcar\b|\bauto|pharm|health|medical|doctor|dental|utilit|child ?care|daycare/i;

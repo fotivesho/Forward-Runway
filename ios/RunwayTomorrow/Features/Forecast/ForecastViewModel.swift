@@ -58,6 +58,8 @@ final class ForecastViewModel {
     private(set) var points: [BalancePoint] = []
     private(set) var comingUp: [ForecastItem] = []
     private(set) var floorCents: Cents = 0
+    /// Cash in checking now (forecast-view.tsx's Today row note).
+    private(set) var startingCash: Cents = 0
     /// Usual everyday spending over the chart's range, learned from your history (0 without enough of it).
     private(set) var everydayCents: Cents = 0
     /// True once there's three weeks of history to learn everyday spending from.
@@ -142,6 +144,7 @@ final class ForecastViewModel {
         let full = ForecastEngine.build(input, horizonDays: days)
         // Same as the website's Plan: the forecast less your usual everyday spending, leaving cash when it really does.
         let line = RealLine.compute(input, full)
+        startingCash = full.startingCashCents
         everydayCents = line.everyday
         hasEverydayModel = line.hasModel
         lowWhy = LowWhy.rows(input, full, byDay: line.byDay, lowDate: line.low.date)

@@ -56,7 +56,7 @@ struct StreakRow: View {
                 HStack(spacing: 10) {
                     Text("✓ under").foregroundStyle(Theme.brand)
                     if past.contains(where: { $0.under && $0.lean }) {
-                        Text("✓ under, on a lean day").foregroundStyle(Theme.warn)
+                        Text("✓ under, on a needs-only day").foregroundStyle(Theme.warn)
                     }
                     if past.contains(where: { !$0.under }) {
                         Text("+$ over").foregroundStyle(Theme.outflow)
@@ -198,7 +198,7 @@ struct StreakSheet: View {
                 Text("\(date.date().formatted(.dateTime.weekday(.abbreviated))) \(date.short)").font(.subheadline.weight(.bold))
                 Spacer()
                 if let day {
-                    Text(day.under ? "✓ \(Format.dollars(max(0, day.limitCents - day.spentCents))) under\(day.lean ? " · on a small limit" : "")" : "\(Format.dollars(day.spentCents - day.limitCents)) over")
+                    Text(day.under ? "✓ \(Format.dollars(max(0, day.limitCents - day.spentCents))) under\(day.lean ? " · needs-only day" : "")" : "\(Format.dollars(day.spentCents - day.limitCents)) over")
                         .font(.caption.weight(.bold))
                         .foregroundStyle(day.under ? (day.lean ? Theme.warn : Theme.brand) : Theme.outflow)
                 }

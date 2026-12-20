@@ -19,6 +19,8 @@ struct DayByDayCard: View {
     var limits: DayLimits? = nil
     /// Card bills as the card's sheet says them (forecast-view.tsx sheetBills).
     var sheetBills: [SheetBill] = []
+    /// Cash in checking now, for the Today row's note.
+    var startingCash: Cents? = nil
 
     @Environment(\.modelContext) private var context
     @Query(sort: \AccountRecord.sortOrder) private var accounts: [AccountRecord]
@@ -165,12 +167,15 @@ struct DayByDayCard: View {
                 .frame(width: 70, alignment: .trailing)
                 HStack(spacing: 4) {
                     if let land = r.usualLand ?? r.land {
-                        Text(Format.dollars(land))
-                            .font(.caption.weight(.medium))
-                            .monospacedDigit()
-                            .foregroundStyle(land < floorCents ? Theme.warn : Color.secondary)
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.8)
+                        VStack(alignment: .trailing, spacing: 0) {
+                            Text(Format.dollars(land))
+                                .font(.caption.weight(.medium))
+                                .monospacedDigit()
+                                .foregroundStyle(land < floorCents ? Theme.warn : Color.secondary)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.8)
+                            if r.date == today { Text("tonight").font(.caption2).foregroundStyle(.tertiary) }
+                        }
                     }
                     Image(systemName: "chevron.down")
                         .font(.caption2.weight(.semibold))
@@ -266,6 +271,11 @@ struct DayByDayCard: View {
     private func detail(_ r: PlanDayRow) -> some View {
         let items = forecastDays.first { $0.day == r.date }?.items ?? []
         return VStack(alignment: .leading, spacing: 12) {
+            if r.date == today, let now = startingCash, let land = r.usualLand ?? r.land {
+                Text("\(Text(Format.dollars(now)).fontWeight(.semibold).foregroundStyle(.primary)) in checking now. \(Text(Format.dollars(land)).fontWeight(.semibold).foregroundStyle(.primary)) is where today ends, after \((r.limit?.spent ?? 0) > 0 ? "what you've spent today and " : "")your usual spending for the rest of it.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
             if let l = r.limit, l.spent > 0 {
                 HStack(spacing: 6) {
                     Text("Limit \(Format.dollars(everyday(r) + l.spent))")

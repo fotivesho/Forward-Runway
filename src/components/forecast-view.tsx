@@ -417,7 +417,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
                   {l && l.spent > 0 && <span className="block font-sans text-[10px] font-normal text-faint">left</span>}
                 </span>
                 <span className="flex w-20 items-center justify-end gap-1 text-right text-xs tabular text-muted">
-                  {land != null && <Money cents={land} whole className={land < f.floorCents ? "text-warn" : ""} />}
+                  {land != null && <span className="leading-tight"><Money cents={land} whole className={land < f.floorCents ? "text-warn" : ""} />{d.date === today && <span className="block text-[10px] text-faint">tonight</span>}</span>}
                   <ChevronDown size={12} className={`text-faint transition ${on ? "rotate-180" : ""}`} aria-hidden />
                 </span>
               </button>
@@ -434,6 +434,11 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
                   {l && planTake > 0 && (
                     <p className="text-[13px] text-muted">
                       <Money cents={l.cents} whole className="font-semibold text-ink" /> everyday, plus <Money cents={planTake} whole className="font-semibold text-ink" /> set aside for {plans.filter((p) => p.capCents > 0).map((p) => p.title).join(" and ")}.
+                    </p>
+                  )}
+                  {d.date === today && land != null && (
+                    <p className="text-[13px] text-muted">
+                      <Money cents={f.startingCashCents} whole className="font-semibold text-ink" /> in checking now. <Money cents={land} whole className="font-semibold text-ink" /> is where today ends, after {l && l.spent > 0 ? "what you've spent today and " : ""}your usual spending for the rest of it.
                     </p>
                   )}
                   {l && <ReasonRows reasons={l.reasons.filter((r) => !/^Usually/.test(r))} date={d.date} />}

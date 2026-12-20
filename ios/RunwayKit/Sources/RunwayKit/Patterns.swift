@@ -287,13 +287,13 @@ public enum LowWhy {
             Row(key: "start", label: "In checking today", cents: whole(f.days[0].openingCents)),
             Row(key: "pay", label: "Paychecks", cents: whole(pay)),
             Row(key: "bills", label: "Bills and subscriptions", cents: whole(bills)),
-            Row(key: "cards", label: "Card bills: charges already on them", cents: whole(cards)),
+            Row(key: "cards", label: "Card bills: what's on your cards now, plus bills charged to them", cents: whole(cards)),
             Row(key: "savings", label: "To savings", cents: whole(savings)),
             Row(key: "other", label: "Other money in and out", cents: whole(other)),
-            Row(key: "plans", label: "Plans", cents: -whole(plans)),
+            Row(key: "plans", label: "Plans paid from checking", cents: -whole(plans)),
         ]
         let known = rows.reduce(0) { $0 + $1.cents }
-        rows.append(Row(key: "everyday", label: "Usual everyday spending (cash and card)", cents: whole(low) - known))
+        rows.append(Row(key: "everyday", label: "Usual everyday spending, plus plans on cards", cents: whole(low) - known))
         return rows.filter { $0.key == "start" || $0.cents != 0 }
     }
 }
