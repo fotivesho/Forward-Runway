@@ -110,6 +110,7 @@ export function Someday({ items: initial, paydays }: { items: SomedayItem[]; pay
       {open && (
         <Modal open onClose={() => setOpen(null)} icon={open.category ?? "plan"} title={open.title} subtitle={when(fits[open.id], open.id)}>
           <p className="text-center font-display text-[44px] leading-none text-display"><Money cents={open.cents} whole /></p>
+          {slows[open.id] && <p className="mt-2 text-center text-[13px] text-warn">It fits, but it slows your {slows[open.id]} savings.</p>}
           <div className="mt-5 grid gap-2">
             {fits[open.id] && (
               <button type="button" onClick={() => plan(open, fits[open.id]!)} className="press rounded-full bg-brand py-3 text-[15px] font-semibold text-brand-ink">

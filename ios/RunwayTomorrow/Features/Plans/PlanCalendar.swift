@@ -587,7 +587,7 @@ struct SomedayCard: View {
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, 4)
         }
-        .sheet(item: $open) { it in SomedaySheet(item: it, fits: state.somedayFits[it.id], way: state.somedayWays[it.id], today: state.today) }
+        .sheet(item: $open) { it in SomedaySheet(item: it, fits: state.somedayFits[it.id], way: state.somedayWays[it.id], slows: state.somedaySlows[it.id], today: state.today) }
         .sheet(isPresented: $adding) { AddSomedaySheet() }
     }
 
@@ -628,6 +628,7 @@ struct SomedaySheet: View {
     let item: SomedayItem
     let fits: Day?
     var way: String? = nil
+    var slows: String? = nil
     let today: Day
     @Environment(\.dismiss) private var dismiss
 
@@ -648,6 +649,12 @@ struct SomedaySheet: View {
                 .scaledFont(48, weight: .bold, design: .serif)
                 .monospacedDigit()
                 .foregroundStyle(Theme.display)
+            if fits != nil, let slows {
+                Text("It fits, but it slows your \(slows) savings.")
+                    .font(.footnote)
+                    .foregroundStyle(Theme.warn)
+                    .multilineTextAlignment(.center)
+            }
             if fits == nil {
                 Text(way.map { "It doesn't fit as is in the next 3 months. \($0) Plan it today and move the money first." } ?? "It doesn't fit in the next 3 months without going under your minimum. We'll keep checking.")
                     .font(.footnote)
