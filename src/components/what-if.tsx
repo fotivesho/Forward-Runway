@@ -430,9 +430,9 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
                       {ripple && (
                         <div className="rounded-xl bg-surface-2/60 p-3">
                           <p className="flex items-center justify-between text-sm font-bold text-ink">
-                            <span>Next {ripple.dates.length - 1} days</span>
+                            <span>Your balance, {ripple.dates.length} days</span>
                             <Info label="The ripple">
-                              Your checking balance over the next {ripple.dates.length - 1} days (past the lowest day when that's further out), with and without this purchase. Both lines include paychecks, bills and your usual everyday spending. The gap between them is the purchase. The dashed line is your minimum: if the colored line dips below it, money gets tight that day.
+                              Your checking balance over {ripple.dates.length} days from today (past the lowest day when that's further out), with and without this purchase. Both lines include paychecks, bills and your usual everyday spending. The gap between them is the purchase. The dashed line is your minimum: if the colored line dips below it, money gets tight that day.
                             </Info>
                           </p>
                           <div className="mt-2">
