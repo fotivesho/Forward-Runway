@@ -222,7 +222,8 @@ export function explain(check: AffordCheck, reservedCents = 0, fixLabel?: string
       ? `It leaves ${dollars(r.after)} for everyday things until ${formatShort(r.end)}, and you usually spend about ${dollars(r.usualAhead)}.`
       : null;
     // Savings tops up the extra money already in checking, just enough to keep your minimum.
-    const cushionWhy = check.action.kind === "move" && r.cushion != null ? `${without} ${dip}${zero ? " Move it first." : ""} The extra money already in checking covers the rest.` : null;
+    // An overdraft leads with its date; the move is just what keeps your minimum.
+    const cushionWhy = check.action.kind === "move" && r.cushion != null ? (zero ? `Move it first: without it, ${dip}` : `${without} ${dip}`) : null;
     const why = cushionWhy ?? keepWhy ?? lessWhy ?? (r.shortfall > 0 && !card
       ? check.action.kind === "move"
         ? `That's the part past your ${spare} spare cash for ${period}.`
