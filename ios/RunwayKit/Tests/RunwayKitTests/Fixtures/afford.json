@@ -28831,7 +28831,7 @@
    "answer": "Yes, but it leaves less than you usually spend before payday.",
    "answerToday": "Yes, but it leaves less than you usually spend before payday.",
    "daysLine": "Takes $300 of your spare cash for Dec 7–20, about $22 a day less those days.",
-   "eyebrow": "Fits, but tight before payday"
+   "eyebrow": "Fits, but leaves little spare until payday"
   },
   {
    "name": "demo #9",
@@ -29905,7 +29905,7 @@
    "answer": "Yes, but it leaves less than you usually spend before payday.",
    "answerToday": "Yes, but it leaves less than you usually spend before payday.",
    "daysLine": "Takes $1,200 of your spare cash for Dec 21–Jan 3, about $86 a day less those days.",
-   "eyebrow": "Fits, but tight before payday"
+   "eyebrow": "Fits, but leaves little spare until payday"
   },
   {
    "name": "demo #17",
@@ -35019,7 +35019,7 @@
    "answer": "Yes, but it leaves less than you usually spend before payday.",
    "answerToday": "Yes, but it leaves less than you usually spend before payday.",
    "daysLine": "Takes $500 of your spare cash for Dec 7–20, about $36 a day less those days.",
-   "eyebrow": "Fits, but tight before payday"
+   "eyebrow": "Fits, but leaves little spare until payday"
   },
   {
    "name": "demo #32",
@@ -36047,7 +36047,7 @@
    "answer": "Yes, but it leaves less than you usually spend before payday.",
    "answerToday": "Yes, but it leaves less than you usually spend before payday.",
    "daysLine": "Takes $300 of your spare cash for Dec 3–6, about $75 a day less those days.",
-   "eyebrow": "Fits, but tight before payday"
+   "eyebrow": "Fits, but leaves little spare until payday"
   },
   {
    "name": "demo-quiet #7",
@@ -37119,7 +37119,7 @@
    "answer": "Yes, but it leaves less than you usually spend before payday.",
    "answerToday": "Yes, but it leaves less than you usually spend before payday.",
    "daysLine": "Takes $1,200 of your spare cash for Dec 7–20, about $86 a day less those days.",
-   "eyebrow": "Fits, but tight before payday"
+   "eyebrow": "Fits, but leaves little spare until payday"
   },
   {
    "name": "demo-quiet #15",
@@ -37388,7 +37388,7 @@
    "answer": "Yes, but it leaves less than you usually spend before payday.",
    "answerToday": "Yes, but it leaves less than you usually spend before payday.",
    "daysLine": "Takes $1,200 of your spare cash for Dec 21–Jan 3, about $86 a day less those days.",
-   "eyebrow": "Fits, but tight before payday"
+   "eyebrow": "Fits, but leaves little spare until payday"
   },
   {
    "name": "demo-quiet #17",
@@ -72259,7 +72259,7 @@
    "answer": "Yes, but it leaves less than you usually spend before payday.",
    "answerToday": "Yes, but it leaves less than you usually spend before payday.",
    "daysLine": "Takes $1,200 of your spare cash for Dec 7–20, about $86 a day less those days.",
-   "eyebrow": "Fits, but tight before payday"
+   "eyebrow": "Fits, but leaves little spare until payday"
   },
   {
    "name": "savings-move #15",
@@ -72532,7 +72532,7 @@
    "answer": "Yes, but it leaves less than you usually spend before payday.",
    "answerToday": "Yes, but it leaves less than you usually spend before payday.",
    "daysLine": "Takes $1,200 of your spare cash for Dec 21–Jan 3, about $86 a day less those days.",
-   "eyebrow": "Fits, but tight before payday"
+   "eyebrow": "Fits, but leaves little spare until payday"
   },
   {
    "name": "savings-move #17",

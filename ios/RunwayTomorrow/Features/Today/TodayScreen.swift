@@ -165,7 +165,7 @@ struct TodayScreen: View {
             }
             .onChange(of: tab) { showingNoticed = false }
             .sheet(item: $openPlan) { v in
-                PlanSheet(viewId: v.id)
+                PlanSheet(viewId: v.id, over: overs[v.event.id])
             }
             .sheet(item: $streakDay) { s in
                 StreakSheet(input: input, logs: logs, run: run?.run ?? 0, date: s.day)

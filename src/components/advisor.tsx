@@ -305,6 +305,8 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
                   The amount is a guess, so for now it&apos;s set aside from your spare cash only, not in card bills. Set the amount{view.checkCredit && !picked ? " and how you'll pay" : ""} to count it everywhere.
                 </p>
               )}
+              {/* The same note as its row on Today: this plan tips its budget this month. */}
+              {overNote && !needs && <p className="mt-1.5 rounded-xl bg-warn/10 px-3 py-2 text-[12.5px] font-semibold text-warn">It {overNote}. Budget shows it the same way; raise that budget or trim another to make room.</p>}
               {check && !advice?.userDecided ? (
                 <PlanImpact
                   compact

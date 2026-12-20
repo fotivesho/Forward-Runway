@@ -6,13 +6,15 @@ import SwiftData
 /// paid by debit or card, the other ways to make it work, and moving, skipping, changing or deleting it.
 struct PlanSheet: View {
     let viewId: String
+    /// This plan tips its budget this month (Today's row says the same).
+    var over: Budget.Over? = nil
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
             PlanStateReader { state in
                 if let v = state.limits.events.first(where: { $0.id == viewId }) {
-                    PlanDetail(view: v, state: state) { dismiss() }
+                    PlanDetail(view: v, state: state, over: over) { dismiss() }
                 } else {
                     ContentUnavailableView("This plan is gone", systemImage: "calendar.badge.minus", description: Text("It was deleted or has passed."))
                 }
@@ -34,6 +36,7 @@ struct PlanSheet: View {
 private struct PlanDetail: View {
     let view: EventView
     let state: PlanState
+    let over: Budget.Over?
     let close: () -> Void
 
     @State private var credit: Bool
@@ -48,9 +51,10 @@ private struct PlanDetail: View {
     @State private var confirmingOption = false
     @Environment(\.modelContext) private var context
 
-    init(view: EventView, state: PlanState, close: @escaping () -> Void) {
+    init(view: EventView, state: PlanState, over: Budget.Over? = nil, close: @escaping () -> Void) {
         self.view = view
         self.state = state
+        self.over = over
         self.close = close
         _credit = State(initialValue: view.creditCardId != nil && view.event.paymentAccountId == view.creditCardId)
     }
@@ -124,6 +128,14 @@ private struct PlanDetail: View {
                             Text("The amount is a guess, so for now it's set aside from your spare cash only, not in card bills. Set the amount\(view.checkCredit != nil && event.paymentAccountId == nil ? " and how you'll pay" : "") to count it everywhere.")
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
+                        }
+                        if let over, !view.needsCost {
+                            Text("It puts \(over.category) \(Format.dollars(over.cents)) over. Budget shows it the same way; raise that budget or trim another to make room.")
+                                .font(.footnote.weight(.semibold))
+                                .foregroundStyle(Theme.warn)
+                                .padding(10)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .background(Theme.warn.opacity(0.1), in: .rect(cornerRadius: 12, style: .continuous))
                         }
                         VerdictHero(check: check, title: "", reservedCents: request.reservedCents ?? 0)
                         if let line = AffordText.daysLine(check) {

@@ -117,7 +117,7 @@ export function yesEyebrow(check: AffordCheck): string | null {
   if (nearFloor(check)) return "Fits, but close to your minimum";
   if (check.room.cushion == null) return null;
   const keepOnly = !(check.card && !check.cash.beyondHorizon) && check.room.cushion - (check.room.keep ?? 0) <= 0;
-  return keepOnly ? "Fits, but tight before payday" : "Fits from extra cash";
+  return keepOnly ? "Fits, but leaves little spare until payday" : "Fits from extra cash";
 }
 
 /** What a plan does to the days around it, in cash: "Takes $1,081 of your spare cash for Jan 20 – Feb 2, about $78 a day less those days."
