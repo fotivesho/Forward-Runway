@@ -41,7 +41,9 @@ export function TxnPlan({ txn }: { txn: OneTimeTransaction }) {
     .sort((a, b) => sameCat(a) - sameCat(b) || Math.abs(diffDays(a.date, txn.date)) - Math.abs(diffDays(b.date, txn.date)));
   const waiting = close.filter((p) => !chargeOf(p));
   // With none waiting, a plan that already has a charge is offered only when it's the same kind of spending.
-  const near = (waiting.length ? waiting : close.filter((p) => sameCat(p) === 0)).slice(0, 4);
+  // and close in amount (a $12 lunch isn't offered a $91 dinner that already has its charge).
+  const closeAmount = (p: TxnPlanItem) => p.plannedCents > 0 && txn.amountCents >= p.plannedCents / 2 && txn.amountCents <= p.plannedCents * 2;
+  const near = (waiting.length ? waiting : close.filter((p) => sameCat(p) === 0 && closeAmount(p))).slice(0, 4);
   if (!paired && near.length === 0) return null;
   const demo = typeof window !== "undefined" && window.location.pathname.startsWith("/demo");
 

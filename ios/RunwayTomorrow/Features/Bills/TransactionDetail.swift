@@ -172,7 +172,9 @@ struct TransactionDetail: View {
                 }
             let waiting = close.filter { $0.actual == nil }
             // With none waiting, a plan that already has a charge is offered only when it's the same kind of spending.
-            let near = (waiting.isEmpty ? close.filter { txn.category != nil && $0.category == txn.category } : waiting).prefix(4)
+            // and close in amount (a $12 lunch isn't offered a $91 dinner that already has its charge).
+            let closeAmount = { (p: PlanResult) in p.plannedCents > 0 && txn.amountCents * 2 >= p.plannedCents && txn.amountCents <= p.plannedCents * 2 }
+            let near = (waiting.isEmpty ? close.filter { txn.category != nil && $0.category == txn.category && closeAmount($0) } : waiting).prefix(4)
             if paired != nil || !near.isEmpty {
                 VStack(alignment: .leading, spacing: 10) {
                     if let p = paired {
