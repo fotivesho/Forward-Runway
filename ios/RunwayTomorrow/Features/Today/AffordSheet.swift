@@ -13,6 +13,9 @@ struct AffordSheet: View {
     var leftToday: Cents? = nil
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var modelContext
+    /// The savings move from "Only with savings.", once planned (or what the demo would plan).
+    @State private var moved: String?
     @Query(sort: \AccountRecord.sortOrder) private var accounts: [AccountRecord]
     @Query private var rules: [RuleRecord]
     @Query private var transactions: [TransactionRecord]
@@ -123,6 +126,22 @@ struct AffordSheet: View {
                         }
                         VerdictHero(check: check, title: label.trimmingCharacters(in: .whitespaces))
                             .transition(.move(edge: .bottom).combined(with: .opacity))
+                        // "Only with savings.": the move as one tap, so the answer is something you can do.
+                        if cardFits == nil, AffordText.shownVerdict(check) == .yesWithPlan, check.action.kind == .move,
+                           let moves = check.action.apply?.moves, !moves.isEmpty {
+                            if let moved {
+                                Text(moved).font(.footnote.weight(.semibold)).foregroundStyle(Theme.brand)
+                                    .frame(maxWidth: .infinity, alignment: .center)
+                            } else {
+                                Button { planMoves(moves, by: check.action.apply?.date ?? day) } label: {
+                                    Text("Move \(AffordText.dollars(moves.reduce(0) { $0 + $1.cents })) from \(moveNames(moves)) by \((check.action.apply?.date ?? day).short)")
+                                        .font(.subheadline.weight(.semibold))
+                                        .frame(maxWidth: .infinity)
+                                }
+                                .buttonStyle(.borderedProminent)
+                                .tint(Theme.brand)
+                            }
+                        }
                         if day == today, let left = leftToday, let line = AffordText.todayLine(check, amountCents: amount.cents, leftTodayCents: left) {
                             Text(line)
                                 .font(.footnote.weight(.semibold))
@@ -169,7 +188,7 @@ struct AffordSheet: View {
         .tint(Theme.brand)
         .task(id: CheckKey(input: input, request: request)) {
             guard let request else {
-                withAnimation(.smooth) { check = nil; cardFits = nil; cardMiss = nil; slows = nil }
+                withAnimation(.smooth) { check = nil; cardFits = nil; cardMiss = nil; slows = nil; moved = nil }
                 return
             }
             // A short pause so typing "1200" checks once, not four times.
@@ -227,6 +246,25 @@ struct AffordSheet: View {
         }
         .presentationDragIndicator(.visible)
         .presentationBackground(Theme.background)
+    }
+
+    private func moveNames(_ moves: [AffordAction.Move]) -> String {
+        moves.map { m in LoadSteps.niceName(accounts.first { $0.id == m.fromAccountId }?.name ?? "savings") }.joined(separator: " and ")
+    }
+
+    /// As the website's coverShortfall: each move planned from that savings account into checking, in your forecast.
+    private func planMoves(_ moves: [AffordAction.Move], by date: Day) {
+        let live = accounts.filter { !$0.archived }
+        guard let to = live.first(where: { $0.isSpendable && $0.kindRaw == "checking" }) ?? live.first(where: { $0.isSpendable && $0.kindRaw != "savings" }) else {
+            moved = "Couldn't find checking"
+            return
+        }
+        let on = date >= today ? date : today
+        for m in moves {
+            modelContext.insert(TransferRecord(dateISO: on.iso, fromAccountId: m.fromAccountId, toAccountId: to.id, amountCents: m.cents, note: "Cover the shortfall"))
+        }
+        try? modelContext.save()
+        withAnimation(.smooth) { moved = "✓ Planned: \(AffordText.dollars(moves.reduce(0) { $0 + $1.cents })) from \(moveNames(moves)) by \(on.short). It's in your forecast now." }
     }
 
     private func pick(_ option: AffordAction) {

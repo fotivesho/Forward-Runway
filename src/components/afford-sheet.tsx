@@ -1,7 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useDeferredValue, useMemo, useState } from "react";
+import { useContext, useDeferredValue, useMemo, useState, useTransition } from "react";
+import { coverShortfall } from "@/app/app/actions";
+import { DemoCtx } from "./form";
+import type { AffordCheck } from "@/lib/engine";
 import { addDays, formatShort, formatWeekday, isISODate, type ISODate } from "@/lib/dates";
 import { parseDollars } from "@/lib/money";
 import { checkAffordability, goalSlowdown } from "@/lib/engine";
@@ -125,6 +128,10 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
                   {!onCard && <p className="mt-1 text-[20px] font-bold leading-tight text-ink">{answerLine(check)}</p>}
                   <p className={`mt-1 leading-snug ${onCard ? "text-sm text-ink" : "text-[14px] text-muted"}`}>{said.why}</p>
                 </div>
+                {/* "Only with savings.": the move as one tap, so the answer is something you can do. */}
+                {!onCard && shownVerdict(check) === "yes_with_plan" && check.action.kind === "move" && (check.action.apply?.moves?.length ?? 0) > 0 && (
+                  <MoveNow key={`${cents}-${date}`} action={check.action} by={check.action.apply?.date ?? date} names={snapshot.accounts} />
+                )}
                 {onToday && <p className="px-1 text-[13px] font-semibold text-ink">{onToday}</p>}
                 {/* Only when it matters: $50 a month or more off the goal, or past your spare cash. */}
                 {slows && check && (slows.beforeCents - slows.afterCents >= 5_000 || check.room.cushion != null) && <p className="px-1 text-[13px] text-muted">{goalSlowText(slows)}</p>}
@@ -149,6 +156,37 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
         </div>
       </Modal>
     </>
+  );
+}
+
+/** The savings move as a button: planned as a transfer into checking (never a protected fund: the engine only suggests others). */
+function MoveNow({ action, by, names }: { action: AffordCheck["action"]; by: ISODate; names: Array<{ id: string; name: string }> }) {
+  const demo = useContext(DemoCtx);
+  const [busy, start] = useTransition();
+  const [done, setDone] = useState<string | null>(null);
+  const moves = action.apply?.moves ?? [];
+  const total = moves.reduce((t, m) => t + m.cents, 0);
+  const from = moves.map((m) => names.find((a) => a.id === m.fromAccountId)?.name ?? "savings").join(" and ");
+  const label = `Move ${dollars(total)} from ${from} by ${formatShort(by)}`;
+  if (done) return <p className="px-1 text-center text-[13px] font-semibold text-brand">{done}</p>;
+  return (
+    <button
+      type="button"
+      disabled={busy}
+      className="btn btn-primary w-full"
+      onClick={() =>
+        start(async () => {
+          if (demo) return setDone(`Demo: ${dollars(total)} from ${from} would be planned for ${formatShort(by)}.`);
+          for (const m of moves) {
+            const r = await coverShortfall(m.fromAccountId, m.cents, by);
+            if (!r.ok) return setDone(r.error ?? "Couldn't plan it.");
+          }
+          setDone(`✓ Planned: ${dollars(total)} from ${from} by ${formatShort(by)}. It's in your forecast now.`);
+        })
+      }
+    >
+      {busy ? "…" : label}
+    </button>
   );
 }
 
