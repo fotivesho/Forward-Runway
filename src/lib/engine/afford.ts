@@ -398,9 +398,10 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
     const zeroDays = Math.max(0, diffDays(maxDate(pot.start, input.today), pot.end) + 1);
     if (shortfall === 0 && keepShort > 0) {
       // It fits, but leaves less than half your usual everyday spending: spending less is the change.
+      // It already fits your spare cash, so spending a little less leads (never cancelling a plan with friends).
       options.push({
         kind: "lean",
-        rank: 4,
+        rank: 1,
         title: `Spend less until ${formatShort(pot.end)}`,
         detail: `It leaves ${formatCents(Math.max(0, free - amt))} for everyday things until ${formatShort(pot.end)}, and you usually spend about ${formatCents(room.usualAhead ?? 0)}. Spend less until then and nothing else changes.`,
       });
@@ -419,7 +420,7 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
     const single = cuttable.find((x) => x.a.capCents >= need);
     const pair = !single && cuttable.length >= 2 ? cuttable.slice(-2) : null;
     if (single) {
-      options.push({ kind: "skip_plan", rank: 2, title: `Skip ${single.e.title}`, detail: `Cancel or move ${single.e.title} (${formatShort(single.e.date)}). The ${money(single.a.capCents)} set aside for it pays for this instead. Nothing else changes.`, apply: { skipEventIds: [single.e.id], freesCents: single.a.capCents } });
+      options.push({ kind: "skip_plan", rank: shortfall === 0 ? 5 : 2, title: `Skip ${single.e.title}`, detail: `Cancel or move ${single.e.title} (${formatShort(single.e.date)}). The ${money(single.a.capCents)} set aside for it pays for this instead. Nothing else changes.`, apply: { skipEventIds: [single.e.id], freesCents: single.a.capCents } });
     } else if (pair && pair[0]!.a.capCents + pair[1]!.a.capCents >= need) {
       const freed = pair[0]!.a.capCents + pair[1]!.a.capCents;
       options.push({ kind: "skip_plan", rank: 5, title: `Skip ${pair[0]!.e.title} and ${pair[1]!.e.title}`, detail: `Cancel or move both. The ${money(freed)} set aside for them that pay period pays for this instead. Nothing else changes.`, apply: { skipEventIds: [pair[0]!.e.id, pair[1]!.e.id], freesCents: freed } });

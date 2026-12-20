@@ -43120,15 +43120,9 @@
      },
      "card": null,
      "action": {
-      "kind": "skip_plan",
-      "title": "Skip New coat",
-      "detail": "Cancel or move New coat (Dec 9). The $150 set aside for it pays for this instead. Nothing else changes.",
-      "apply": {
-       "skipEventIds": [
-        "ev-cheaper"
-       ],
-       "freesCents": 15000
-      }
+      "kind": "lean",
+      "title": "Spend less until Dec 20",
+      "detail": "It leaves $378.86 for everyday things until Dec 20, and you usually spend about $859.64. Spend less until then and nothing else changes."
      },
      "alternatives": [
       {
@@ -43146,9 +43140,15 @@
        }
       },
       {
-       "kind": "lean",
-       "title": "Spend less until Dec 20",
-       "detail": "It leaves $378.86 for everyday things until Dec 20, and you usually spend about $859.64. Spend less until then and nothing else changes."
+       "kind": "skip_plan",
+       "title": "Skip New coat",
+       "detail": "Cancel or move New coat (Dec 9). The $150 set aside for it pays for this instead. Nothing else changes.",
+       "apply": {
+        "skipEventIds": [
+         "ev-cheaper"
+        ],
+        "freesCents": 15000
+       }
       },
       {
        "kind": "wait",
@@ -43827,15 +43827,9 @@
     },
     "card": null,
     "action": {
-     "kind": "skip_plan",
-     "title": "Skip New coat",
-     "detail": "Cancel or move New coat (Dec 9). The $150 set aside for it pays for this instead. Nothing else changes.",
-     "apply": {
-      "skipEventIds": [
-       "ev-cheaper"
-      ],
-      "freesCents": 15000
-     }
+     "kind": "lean",
+     "title": "Spend less until Dec 20",
+     "detail": "It leaves $378.86 for everyday things until Dec 20, and you usually spend about $859.64. Spend less until then and nothing else changes."
     },
     "alternatives": [
      {
@@ -43853,9 +43847,15 @@
       }
      },
      {
-      "kind": "lean",
-      "title": "Spend less until Dec 20",
-      "detail": "It leaves $378.86 for everyday things until Dec 20, and you usually spend about $859.64. Spend less until then and nothing else changes."
+      "kind": "skip_plan",
+      "title": "Skip New coat",
+      "detail": "Cancel or move New coat (Dec 9). The $150 set aside for it pays for this instead. Nothing else changes.",
+      "apply": {
+       "skipEventIds": [
+        "ev-cheaper"
+       ],
+       "freesCents": 15000
+      }
      },
      {
       "kind": "wait",
@@ -43918,138 +43918,7 @@
     "zeroCause": null
    },
    "previews": [
-    {
-     "verdict": "yes",
-     "headline": "Yes, with a plan.",
-     "room": {
-      "start": "2026-12-07",
-      "end": "2026-12-20",
-      "before": 67886,
-      "after": 52886,
-      "shortfall": 0,
-      "borrowed": 0,
-      "usualAhead": 85964,
-      "keep": 5100
-     },
-     "lowest": {
-      "before": {
-       "date": "2026-12-03",
-       "cents": 282750
-      },
-      "after": {
-       "date": "2026-12-03",
-       "cents": 297750
-      }
-     },
-     "lowestUsual": {
-      "before": {
-       "cents": 59255,
-       "date": "2027-01-17"
-      },
-      "after": {
-       "cents": 44255,
-       "date": "2027-01-17"
-      }
-     },
-     "floorCents": 50000,
-     "cash": {
-      "date": "2026-12-15",
-      "viaCard": null,
-      "statementCloses": null,
-      "beyondHorizon": false
-     },
-     "card": null,
-     "action": {
-      "kind": "skip_plan",
-      "title": "Skip New coat",
-      "detail": "Cancel or move New coat (Dec 9). The $150 set aside for it pays for this instead. Nothing else changes.",
-      "apply": {
-       "skipEventIds": [
-        "ev-cheaper"
-       ],
-       "freesCents": 15000
-      }
-     },
-     "alternatives": [
-      {
-       "kind": "move",
-       "title": "Move $51 from Emergency fund by Dec 15",
-       "detail": "Move $51 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $26/month for 2 months to refill your savings.",
-       "apply": {
-        "moves": [
-         {
-          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-          "cents": 5100
-         }
-        ],
-        "date": "2026-12-15"
-       }
-      },
-      {
-       "kind": "lean",
-       "title": "Spend less until Dec 20",
-       "detail": "It leaves $378.86 for everyday things until Dec 20, and you usually spend about $859.64. Spend less until then and nothing else changes."
-      },
-      {
-       "kind": "wait",
-       "title": "Wait until Dec 21",
-       "detail": "Buy it on or after Dec 21, when your next paycheck lands. That pay period's spending money covers it, with nothing else changing.",
-       "apply": {
-        "newDate": "2026-12-21"
-       }
-      },
-      {
-       "kind": "cheaper",
-       "title": "Cut it to $249",
-       "detail": "Spend at most $249 on it. That keeps your balance at or above your minimum without moving anything.",
-       "apply": {
-        "capCents": 24900
-       }
-      }
-     ],
-     "plan": {
-      "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $98.59 to $95.20 this pay period.",
-      "baseline": {
-       "lowestCents": 282750,
-       "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 9859
-      },
-      "withPurchase": {
-       "lowestCents": 282750,
-       "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 9520
-      },
-      "shortfallCents": 0,
-      "transferDate": null,
-      "sources": [
-       {
-        "accountId": "00000000-0000-4000-8000-000000000002",
-        "name": "Emergency fund",
-        "availableCents": 420000,
-        "protected": false,
-        "useCents": 0
-       },
-       {
-        "accountId": "00000000-0000-4000-8000-000000000003",
-        "name": "Wedding Fund",
-        "availableCents": 960000,
-        "protected": true,
-        "goalName": "Wedding",
-        "useCents": 0
-       }
-      ],
-      "protectedAvailableCents": 960000,
-      "rebuild": [],
-      "cashLeavesOn": "2026-12-15",
-      "steps": [
-       "Buy on Dec 15 with Everyday Checking."
-      ]
-     },
-     "alreadyShort": null,
-     "belowZero": null,
-     "zeroCause": null
-    },
+    null,
     {
      "verdict": "yes",
      "headline": "Yes, with a plan.",
@@ -44092,15 +43961,9 @@
      },
      "card": null,
      "action": {
-      "kind": "skip_plan",
-      "title": "Skip New coat",
-      "detail": "Cancel or move New coat (Dec 9). The $150 set aside for it pays for this instead. Nothing else changes.",
-      "apply": {
-       "skipEventIds": [
-        "ev-cheaper"
-       ],
-       "freesCents": 15000
-      }
+      "kind": "lean",
+      "title": "Spend less until Dec 20",
+      "detail": "It leaves $378.86 for everyday things until Dec 20, and you usually spend about $859.64. Spend less until then and nothing else changes."
      },
      "alternatives": [
       {
@@ -44118,9 +43981,15 @@
        }
       },
       {
-       "kind": "lean",
-       "title": "Spend less until Dec 20",
-       "detail": "It leaves $378.86 for everyday things until Dec 20, and you usually spend about $859.64. Spend less until then and nothing else changes."
+       "kind": "skip_plan",
+       "title": "Skip New coat",
+       "detail": "Cancel or move New coat (Dec 9). The $150 set aside for it pays for this instead. Nothing else changes.",
+       "apply": {
+        "skipEventIds": [
+         "ev-cheaper"
+        ],
+        "freesCents": 15000
+       }
       },
       {
        "kind": "wait",
@@ -44182,7 +44051,138 @@
      "belowZero": null,
      "zeroCause": null
     },
-    null,
+    {
+     "verdict": "yes",
+     "headline": "Yes, with a plan.",
+     "room": {
+      "start": "2026-12-07",
+      "end": "2026-12-20",
+      "before": 67886,
+      "after": 52886,
+      "shortfall": 0,
+      "borrowed": 0,
+      "usualAhead": 85964,
+      "keep": 5100
+     },
+     "lowest": {
+      "before": {
+       "date": "2026-12-03",
+       "cents": 282750
+      },
+      "after": {
+       "date": "2026-12-03",
+       "cents": 297750
+      }
+     },
+     "lowestUsual": {
+      "before": {
+       "cents": 59255,
+       "date": "2027-01-17"
+      },
+      "after": {
+       "cents": 44255,
+       "date": "2027-01-17"
+      }
+     },
+     "floorCents": 50000,
+     "cash": {
+      "date": "2026-12-15",
+      "viaCard": null,
+      "statementCloses": null,
+      "beyondHorizon": false
+     },
+     "card": null,
+     "action": {
+      "kind": "lean",
+      "title": "Spend less until Dec 20",
+      "detail": "It leaves $378.86 for everyday things until Dec 20, and you usually spend about $859.64. Spend less until then and nothing else changes."
+     },
+     "alternatives": [
+      {
+       "kind": "move",
+       "title": "Move $51 from Emergency fund by Dec 15",
+       "detail": "Move $51 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $26/month for 2 months to refill your savings.",
+       "apply": {
+        "moves": [
+         {
+          "fromAccountId": "00000000-0000-4000-8000-000000000002",
+          "cents": 5100
+         }
+        ],
+        "date": "2026-12-15"
+       }
+      },
+      {
+       "kind": "skip_plan",
+       "title": "Skip New coat",
+       "detail": "Cancel or move New coat (Dec 9). The $150 set aside for it pays for this instead. Nothing else changes.",
+       "apply": {
+        "skipEventIds": [
+         "ev-cheaper"
+        ],
+        "freesCents": 15000
+       }
+      },
+      {
+       "kind": "wait",
+       "title": "Wait until Dec 21",
+       "detail": "Buy it on or after Dec 21, when your next paycheck lands. That pay period's spending money covers it, with nothing else changing.",
+       "apply": {
+        "newDate": "2026-12-21"
+       }
+      },
+      {
+       "kind": "cheaper",
+       "title": "Cut it to $249",
+       "detail": "Spend at most $249 on it. That keeps your balance at or above your minimum without moving anything.",
+       "apply": {
+        "capCents": 24900
+       }
+      }
+     ],
+     "plan": {
+      "verdict": "fits",
+      "summary": "Covered by cash flow. Your daily allowance goes from $98.59 to $95.20 this pay period.",
+      "baseline": {
+       "lowestCents": 282750,
+       "lowestDate": "2026-12-03",
+       "dailyAllowanceCents": 9859
+      },
+      "withPurchase": {
+       "lowestCents": 282750,
+       "lowestDate": "2026-12-03",
+       "dailyAllowanceCents": 9520
+      },
+      "shortfallCents": 0,
+      "transferDate": null,
+      "sources": [
+       {
+        "accountId": "00000000-0000-4000-8000-000000000002",
+        "name": "Emergency fund",
+        "availableCents": 420000,
+        "protected": false,
+        "useCents": 0
+       },
+       {
+        "accountId": "00000000-0000-4000-8000-000000000003",
+        "name": "Wedding Fund",
+        "availableCents": 960000,
+        "protected": true,
+        "goalName": "Wedding",
+        "useCents": 0
+       }
+      ],
+      "protectedAvailableCents": 960000,
+      "rebuild": [],
+      "cashLeavesOn": "2026-12-15",
+      "steps": [
+       "Buy on Dec 15 with Everyday Checking."
+      ]
+     },
+     "alreadyShort": null,
+     "belowZero": null,
+     "zeroCause": null
+    },
     {
      "verdict": "yes",
      "headline": "Yes, it fits.",
@@ -44364,7 +44364,7 @@
    ],
    "said": {
     "title": "With a change",
-    "why": "Needs you to skip New coat. Without the change, your balance would dip to $292 on Jan 17, under your $500 minimum."
+    "why": "Fits if you spend less until Dec 20. Without the change, your balance would dip to $292 on Jan 17, under your $500 minimum."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -46611,24 +46611,24 @@
      },
      "card": null,
      "action": {
-      "kind": "move",
-      "title": "Move $251 from Emergency fund by Dec 21",
-      "detail": "Move $251 from Emergency fund into checking by Dec 21, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $126/month for 2 months to refill your savings.",
-      "apply": {
-       "moves": [
-        {
-         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 25100
-        }
-       ],
-       "date": "2026-12-21"
-      }
+      "kind": "lean",
+      "title": "Spend less until Jan 3",
+      "detail": "It leaves $178.86 for everyday things until Jan 3, and you usually spend about $859.64. Spend less until then and nothing else changes."
      },
      "alternatives": [
       {
-       "kind": "lean",
-       "title": "Spend less until Jan 3",
-       "detail": "It leaves $178.86 for everyday things until Jan 3, and you usually spend about $859.64. Spend less until then and nothing else changes."
+       "kind": "move",
+       "title": "Move $251 from Emergency fund by Dec 21",
+       "detail": "Move $251 from Emergency fund into checking by Dec 21, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $126/month for 2 months to refill your savings.",
+       "apply": {
+        "moves": [
+         {
+          "fromAccountId": "00000000-0000-4000-8000-000000000002",
+          "cents": 25100
+         }
+        ],
+        "date": "2026-12-21"
+       }
       },
       {
        "kind": "cheaper",
@@ -47321,24 +47321,24 @@
     },
     "card": null,
     "action": {
-     "kind": "move",
-     "title": "Move $251 from Emergency fund by Jan 2",
-     "detail": "Move $251 from Emergency fund into checking by Jan 2, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $126/month for 2 months to refill your savings.",
-     "apply": {
-      "moves": [
-       {
-        "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 25100
-       }
-      ],
-      "date": "2027-01-02"
-     }
+     "kind": "lean",
+     "title": "Spend less until Jan 3",
+     "detail": "It leaves $178.86 for everyday things until Jan 3, and you usually spend about $859.64. Spend less until then and nothing else changes."
     },
     "alternatives": [
      {
-      "kind": "lean",
-      "title": "Spend less until Jan 3",
-      "detail": "It leaves $178.86 for everyday things until Jan 3, and you usually spend about $859.64. Spend less until then and nothing else changes."
+      "kind": "move",
+      "title": "Move $251 from Emergency fund by Jan 2",
+      "detail": "Move $251 from Emergency fund into checking by Jan 2, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $126/month for 2 months to refill your savings.",
+      "apply": {
+       "moves": [
+        {
+         "fromAccountId": "00000000-0000-4000-8000-000000000002",
+         "cents": 25100
+        }
+       ],
+       "date": "2027-01-02"
+      }
      },
      {
       "kind": "cheaper",
@@ -47401,6 +47401,7 @@
     }
    },
    "previews": [
+    null,
     {
      "verdict": "yes",
      "headline": "Yes, with a plan.",
@@ -47443,24 +47444,24 @@
      },
      "card": null,
      "action": {
-      "kind": "move",
-      "title": "Move $251 from Emergency fund by Jan 2",
-      "detail": "Move $251 from Emergency fund into checking by Jan 2, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $126/month for 2 months to refill your savings.",
-      "apply": {
-       "moves": [
-        {
-         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 25100
-        }
-       ],
-       "date": "2027-01-02"
-      }
+      "kind": "lean",
+      "title": "Spend less until Jan 3",
+      "detail": "It leaves $178.86 for everyday things until Jan 3, and you usually spend about $859.64. Spend less until then and nothing else changes."
      },
      "alternatives": [
       {
-       "kind": "lean",
-       "title": "Spend less until Jan 3",
-       "detail": "It leaves $178.86 for everyday things until Jan 3, and you usually spend about $859.64. Spend less until then and nothing else changes."
+       "kind": "move",
+       "title": "Move $251 from Emergency fund by Jan 2",
+       "detail": "Move $251 from Emergency fund into checking by Jan 2, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $126/month for 2 months to refill your savings.",
+       "apply": {
+        "moves": [
+         {
+          "fromAccountId": "00000000-0000-4000-8000-000000000002",
+          "cents": 25100
+         }
+        ],
+        "date": "2027-01-02"
+       }
       },
       {
        "kind": "cheaper",
@@ -47522,7 +47523,6 @@
       "date": "2027-01-15"
      }
     },
-    null,
     {
      "verdict": "yes",
      "headline": "Yes, it fits.",
@@ -47622,13 +47622,13 @@
     }
    ],
    "said": {
-    "title": "With savings",
-    "why": "Needs $251 from Emergency fund. It would leave $179 for everyday things; moving this much keeps $430 for them (you usually spend about $860 until Jan 3). Move it first: without it, checking goes below $0 on Jan 15, when the $865 Visa Rewards bill is paid (to −$490) and you could be charged an overdraft fee."
+    "title": "With a change",
+    "why": "Fits if you spend less until Jan 3. Without the change, checking would go below $0 on Jan 15, when the $865 Visa Rewards bill is paid, down to −$608 on Jan 17: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
-   "answer": "Only with savings.",
-   "answerToday": "Only with savings.",
+   "answer": "Only with a change.",
+   "answerToday": "Only with a change.",
    "daysLine": null,
    "eyebrow": null
   },
@@ -52261,24 +52261,24 @@
     },
     "card": null,
     "action": {
-     "kind": "move",
-     "title": "Move $251 from Emergency fund by Dec 8",
-     "detail": "Move $251 from Emergency fund into checking by Dec 8, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $126/month for 2 months to refill your savings.",
-     "apply": {
-      "moves": [
-       {
-        "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 25100
-       }
-      ],
-      "date": "2026-12-08"
-     }
+     "kind": "lean",
+     "title": "Spend less until Dec 20",
+     "detail": "It leaves $178.86 for everyday things until Dec 20, and you usually spend about $859.64. Spend less until then and nothing else changes."
     },
     "alternatives": [
      {
-      "kind": "lean",
-      "title": "Spend less until Dec 20",
-      "detail": "It leaves $178.86 for everyday things until Dec 20, and you usually spend about $859.64. Spend less until then and nothing else changes."
+      "kind": "move",
+      "title": "Move $251 from Emergency fund by Dec 8",
+      "detail": "Move $251 from Emergency fund into checking by Dec 8, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $126/month for 2 months to refill your savings.",
+      "apply": {
+       "moves": [
+        {
+         "fromAccountId": "00000000-0000-4000-8000-000000000002",
+         "cents": 25100
+        }
+       ],
+       "date": "2026-12-08"
+      }
      },
      {
       "kind": "skip_plan",
@@ -52354,6 +52354,7 @@
     "zeroCause": null
    },
    "previews": [
+    null,
     {
      "verdict": "yes",
      "headline": "Yes, with a plan.",
@@ -52396,24 +52397,24 @@
      },
      "card": null,
      "action": {
-      "kind": "move",
-      "title": "Move $251 from Emergency fund by Dec 8",
-      "detail": "Move $251 from Emergency fund into checking by Dec 8, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $126/month for 2 months to refill your savings.",
-      "apply": {
-       "moves": [
-        {
-         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 25100
-        }
-       ],
-       "date": "2026-12-08"
-      }
+      "kind": "lean",
+      "title": "Spend less until Dec 20",
+      "detail": "It leaves $178.86 for everyday things until Dec 20, and you usually spend about $859.64. Spend less until then and nothing else changes."
      },
      "alternatives": [
       {
-       "kind": "lean",
-       "title": "Spend less until Dec 20",
-       "detail": "It leaves $178.86 for everyday things until Dec 20, and you usually spend about $859.64. Spend less until then and nothing else changes."
+       "kind": "move",
+       "title": "Move $251 from Emergency fund by Dec 8",
+       "detail": "Move $251 from Emergency fund into checking by Dec 8, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $126/month for 2 months to refill your savings.",
+       "apply": {
+        "moves": [
+         {
+          "fromAccountId": "00000000-0000-4000-8000-000000000002",
+          "cents": 25100
+         }
+        ],
+        "date": "2026-12-08"
+       }
       },
       {
        "kind": "skip_plan",
@@ -52488,7 +52489,6 @@
      "belowZero": null,
      "zeroCause": null
     },
-    null,
     {
      "verdict": "yes",
      "headline": "Yes, with a plan.",
@@ -52531,24 +52531,24 @@
      },
      "card": null,
      "action": {
-      "kind": "move",
-      "title": "Move $251 from Emergency fund by Dec 8",
-      "detail": "Move $251 from Emergency fund into checking by Dec 8, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $126/month for 2 months to refill your savings.",
-      "apply": {
-       "moves": [
-        {
-         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 25100
-        }
-       ],
-       "date": "2026-12-08"
-      }
+      "kind": "lean",
+      "title": "Spend less until Dec 20",
+      "detail": "It leaves $178.86 for everyday things until Dec 20, and you usually spend about $859.64. Spend less until then and nothing else changes."
      },
      "alternatives": [
       {
-       "kind": "lean",
-       "title": "Spend less until Dec 20",
-       "detail": "It leaves $178.86 for everyday things until Dec 20, and you usually spend about $859.64. Spend less until then and nothing else changes."
+       "kind": "move",
+       "title": "Move $251 from Emergency fund by Dec 8",
+       "detail": "Move $251 from Emergency fund into checking by Dec 8, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $126/month for 2 months to refill your savings.",
+       "apply": {
+        "moves": [
+         {
+          "fromAccountId": "00000000-0000-4000-8000-000000000002",
+          "cents": 25100
+         }
+        ],
+        "date": "2026-12-08"
+       }
       },
       {
        "kind": "skip_plan",
@@ -52805,13 +52805,13 @@
     }
    ],
    "said": {
-    "title": "With savings",
-    "why": "Needs $251 from Emergency fund. It would leave $179 for everyday things; moving this much keeps $430 for them (you usually spend about $860 until Dec 20)."
+    "title": "With a change",
+    "why": "Fits if you spend less until Dec 20. Without the change, your balance would dip to $92 on Jan 17, under your $500 minimum."
    },
    "todayLine": null,
    "todayBudget": null,
-   "answer": "Only with savings.",
-   "answerToday": "Only with savings.",
+   "answer": "Only with a change.",
+   "answerToday": "Only with a change.",
    "daysLine": null,
    "eyebrow": null
   },
@@ -78212,15 +78212,9 @@
      },
      "card": null,
      "action": {
-      "kind": "skip_plan",
-      "title": "Skip New coat",
-      "detail": "Cancel or move New coat (Dec 9). The $150 set aside for it pays for this instead. Nothing else changes.",
-      "apply": {
-       "skipEventIds": [
-        "ev-cheaper"
-       ],
-       "freesCents": 15000
-      }
+      "kind": "lean",
+      "title": "Spend less until Dec 20",
+      "detail": "It leaves $408.42 for everyday things until Dec 20, and you usually spend about $859.64. Spend less until then and nothing else changes."
      },
      "alternatives": [
       {
@@ -78238,9 +78232,15 @@
        }
       },
       {
-       "kind": "lean",
-       "title": "Spend less until Dec 20",
-       "detail": "It leaves $408.42 for everyday things until Dec 20, and you usually spend about $859.64. Spend less until then and nothing else changes."
+       "kind": "skip_plan",
+       "title": "Skip New coat",
+       "detail": "Cancel or move New coat (Dec 9). The $150 set aside for it pays for this instead. Nothing else changes.",
+       "apply": {
+        "skipEventIds": [
+         "ev-cheaper"
+        ],
+        "freesCents": 15000
+       }
       },
       {
        "kind": "wait",
@@ -78512,15 +78512,9 @@
     },
     "card": null,
     "action": {
-     "kind": "skip_plan",
-     "title": "Skip New coat",
-     "detail": "Cancel or move New coat (Dec 9). The $150 set aside for it pays for this instead. Nothing else changes.",
-     "apply": {
-      "skipEventIds": [
-       "ev-cheaper"
-      ],
-      "freesCents": 15000
-     }
+     "kind": "lean",
+     "title": "Spend less until Dec 20",
+     "detail": "It leaves $408.42 for everyday things until Dec 20, and you usually spend about $859.64. Spend less until then and nothing else changes."
     },
     "alternatives": [
      {
@@ -78538,9 +78532,15 @@
       }
      },
      {
-      "kind": "lean",
-      "title": "Spend less until Dec 20",
-      "detail": "It leaves $408.42 for everyday things until Dec 20, and you usually spend about $859.64. Spend less until then and nothing else changes."
+      "kind": "skip_plan",
+      "title": "Skip New coat",
+      "detail": "Cancel or move New coat (Dec 9). The $150 set aside for it pays for this instead. Nothing else changes.",
+      "apply": {
+       "skipEventIds": [
+        "ev-cheaper"
+       ],
+       "freesCents": 15000
+      }
      },
      {
       "kind": "wait",
@@ -78595,130 +78595,7 @@
     "zeroCause": null
    },
    "previews": [
-    {
-     "verdict": "yes",
-     "headline": "Yes, with a plan.",
-     "room": {
-      "start": "2026-12-07",
-      "end": "2026-12-20",
-      "before": 70842,
-      "after": 55842,
-      "shortfall": 0,
-      "borrowed": 0,
-      "usualAhead": 85964,
-      "keep": 2200
-     },
-     "lowest": {
-      "before": {
-       "date": "2026-12-03",
-       "cents": 282750
-      },
-      "after": {
-       "date": "2026-12-03",
-       "cents": 297750
-      }
-     },
-     "lowestUsual": {
-      "before": {
-       "cents": 275863,
-       "date": "2026-12-06"
-      },
-      "after": {
-       "cents": 290863,
-       "date": "2026-12-06"
-      }
-     },
-     "floorCents": 50000,
-     "cash": {
-      "date": "2026-12-15",
-      "viaCard": null,
-      "statementCloses": null,
-      "beyondHorizon": false
-     },
-     "card": null,
-     "action": {
-      "kind": "skip_plan",
-      "title": "Skip New coat",
-      "detail": "Cancel or move New coat (Dec 9). The $150 set aside for it pays for this instead. Nothing else changes.",
-      "apply": {
-       "skipEventIds": [
-        "ev-cheaper"
-       ],
-       "freesCents": 15000
-      }
-     },
-     "alternatives": [
-      {
-       "kind": "move",
-       "title": "Move $22 from Emergency fund by Dec 15",
-       "detail": "Move $22 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $11/month for 2 months to refill your savings.",
-       "apply": {
-        "moves": [
-         {
-          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-          "cents": 2200
-         }
-        ],
-        "date": "2026-12-15"
-       }
-      },
-      {
-       "kind": "lean",
-       "title": "Spend less until Dec 20",
-       "detail": "It leaves $408.42 for everyday things until Dec 20, and you usually spend about $859.64. Spend less until then and nothing else changes."
-      },
-      {
-       "kind": "wait",
-       "title": "Wait until Dec 21",
-       "detail": "Buy it on or after Dec 21, when your next paycheck lands. That pay period's spending money covers it, with nothing else changing.",
-       "apply": {
-        "newDate": "2026-12-21"
-       }
-      }
-     ],
-     "plan": {
-      "verdict": "fits",
-      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $102.56 this pay period.",
-      "baseline": {
-       "lowestCents": 282750,
-       "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 10575
-      },
-      "withPurchase": {
-       "lowestCents": 282750,
-       "lowestDate": "2026-12-03",
-       "dailyAllowanceCents": 10256
-      },
-      "shortfallCents": 0,
-      "transferDate": null,
-      "sources": [
-       {
-        "accountId": "00000000-0000-4000-8000-000000000002",
-        "name": "Emergency fund",
-        "availableCents": 420000,
-        "protected": false,
-        "useCents": 0
-       },
-       {
-        "accountId": "00000000-0000-4000-8000-000000000003",
-        "name": "Wedding Fund",
-        "availableCents": 960000,
-        "protected": true,
-        "goalName": "Wedding",
-        "useCents": 0
-       }
-      ],
-      "protectedAvailableCents": 960000,
-      "rebuild": [],
-      "cashLeavesOn": "2026-12-15",
-      "steps": [
-       "Buy on Dec 15 with Everyday Checking."
-      ]
-     },
-     "alreadyShort": null,
-     "belowZero": null,
-     "zeroCause": null
-    },
+    null,
     {
      "verdict": "yes",
      "headline": "Yes, with a plan.",
@@ -78761,15 +78638,9 @@
      },
      "card": null,
      "action": {
-      "kind": "skip_plan",
-      "title": "Skip New coat",
-      "detail": "Cancel or move New coat (Dec 9). The $150 set aside for it pays for this instead. Nothing else changes.",
-      "apply": {
-       "skipEventIds": [
-        "ev-cheaper"
-       ],
-       "freesCents": 15000
-      }
+      "kind": "lean",
+      "title": "Spend less until Dec 20",
+      "detail": "It leaves $408.42 for everyday things until Dec 20, and you usually spend about $859.64. Spend less until then and nothing else changes."
      },
      "alternatives": [
       {
@@ -78787,9 +78658,15 @@
        }
       },
       {
-       "kind": "lean",
-       "title": "Spend less until Dec 20",
-       "detail": "It leaves $408.42 for everyday things until Dec 20, and you usually spend about $859.64. Spend less until then and nothing else changes."
+       "kind": "skip_plan",
+       "title": "Skip New coat",
+       "detail": "Cancel or move New coat (Dec 9). The $150 set aside for it pays for this instead. Nothing else changes.",
+       "apply": {
+        "skipEventIds": [
+         "ev-cheaper"
+        ],
+        "freesCents": 15000
+       }
       },
       {
        "kind": "wait",
@@ -78843,7 +78720,130 @@
      "belowZero": null,
      "zeroCause": null
     },
-    null,
+    {
+     "verdict": "yes",
+     "headline": "Yes, with a plan.",
+     "room": {
+      "start": "2026-12-07",
+      "end": "2026-12-20",
+      "before": 70842,
+      "after": 55842,
+      "shortfall": 0,
+      "borrowed": 0,
+      "usualAhead": 85964,
+      "keep": 2200
+     },
+     "lowest": {
+      "before": {
+       "date": "2026-12-03",
+       "cents": 282750
+      },
+      "after": {
+       "date": "2026-12-03",
+       "cents": 297750
+      }
+     },
+     "lowestUsual": {
+      "before": {
+       "cents": 275863,
+       "date": "2026-12-06"
+      },
+      "after": {
+       "cents": 290863,
+       "date": "2026-12-06"
+      }
+     },
+     "floorCents": 50000,
+     "cash": {
+      "date": "2026-12-15",
+      "viaCard": null,
+      "statementCloses": null,
+      "beyondHorizon": false
+     },
+     "card": null,
+     "action": {
+      "kind": "lean",
+      "title": "Spend less until Dec 20",
+      "detail": "It leaves $408.42 for everyday things until Dec 20, and you usually spend about $859.64. Spend less until then and nothing else changes."
+     },
+     "alternatives": [
+      {
+       "kind": "move",
+       "title": "Move $22 from Emergency fund by Dec 15",
+       "detail": "Move $22 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $11/month for 2 months to refill your savings.",
+       "apply": {
+        "moves": [
+         {
+          "fromAccountId": "00000000-0000-4000-8000-000000000002",
+          "cents": 2200
+         }
+        ],
+        "date": "2026-12-15"
+       }
+      },
+      {
+       "kind": "skip_plan",
+       "title": "Skip New coat",
+       "detail": "Cancel or move New coat (Dec 9). The $150 set aside for it pays for this instead. Nothing else changes.",
+       "apply": {
+        "skipEventIds": [
+         "ev-cheaper"
+        ],
+        "freesCents": 15000
+       }
+      },
+      {
+       "kind": "wait",
+       "title": "Wait until Dec 21",
+       "detail": "Buy it on or after Dec 21, when your next paycheck lands. That pay period's spending money covers it, with nothing else changing.",
+       "apply": {
+        "newDate": "2026-12-21"
+       }
+      }
+     ],
+     "plan": {
+      "verdict": "fits",
+      "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $102.56 this pay period.",
+      "baseline": {
+       "lowestCents": 282750,
+       "lowestDate": "2026-12-03",
+       "dailyAllowanceCents": 10575
+      },
+      "withPurchase": {
+       "lowestCents": 282750,
+       "lowestDate": "2026-12-03",
+       "dailyAllowanceCents": 10256
+      },
+      "shortfallCents": 0,
+      "transferDate": null,
+      "sources": [
+       {
+        "accountId": "00000000-0000-4000-8000-000000000002",
+        "name": "Emergency fund",
+        "availableCents": 420000,
+        "protected": false,
+        "useCents": 0
+       },
+       {
+        "accountId": "00000000-0000-4000-8000-000000000003",
+        "name": "Wedding Fund",
+        "availableCents": 960000,
+        "protected": true,
+        "goalName": "Wedding",
+        "useCents": 0
+       }
+      ],
+      "protectedAvailableCents": 960000,
+      "rebuild": [],
+      "cashLeavesOn": "2026-12-15",
+      "steps": [
+       "Buy on Dec 15 with Everyday Checking."
+      ]
+     },
+     "alreadyShort": null,
+     "belowZero": null,
+     "zeroCause": null
+    },
     {
      "verdict": "yes",
      "headline": "Yes, it fits.",
@@ -78936,7 +78936,7 @@
    ],
    "said": {
     "title": "With a change",
-    "why": "Needs you to skip New coat. It leaves $408 for everyday things until Dec 20, and you usually spend about $860."
+    "why": "Fits if you spend less until Dec 20. It leaves $408 for everyday things until Dec 20, and you usually spend about $860."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -80360,24 +80360,24 @@
      },
      "card": null,
      "action": {
-      "kind": "move",
-      "title": "Move $372 from Emergency fund by Dec 21",
-      "detail": "Move $372 from Emergency fund into checking by Dec 21, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $186/month for 2 months to refill your savings.",
-      "apply": {
-       "moves": [
-        {
-         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 37200
-        }
-       ],
-       "date": "2026-12-21"
-      }
+      "kind": "lean",
+      "title": "Spend less until Jan 3",
+      "detail": "It leaves $58.42 for everyday things until Jan 3, and you usually spend about $859.64. Spend less until then and nothing else changes."
      },
      "alternatives": [
       {
-       "kind": "lean",
-       "title": "Spend less until Jan 3",
-       "detail": "It leaves $58.42 for everyday things until Jan 3, and you usually spend about $859.64. Spend less until then and nothing else changes."
+       "kind": "move",
+       "title": "Move $372 from Emergency fund by Dec 21",
+       "detail": "Move $372 from Emergency fund into checking by Dec 21, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $186/month for 2 months to refill your savings.",
+       "apply": {
+        "moves": [
+         {
+          "fromAccountId": "00000000-0000-4000-8000-000000000002",
+          "cents": 37200
+         }
+        ],
+        "date": "2026-12-21"
+       }
       }
      ],
      "plan": {
@@ -80641,24 +80641,24 @@
     },
     "card": null,
     "action": {
-     "kind": "move",
-     "title": "Move $372 from Emergency fund by Jan 2",
-     "detail": "Move $372 from Emergency fund into checking by Jan 2, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $186/month for 2 months to refill your savings.",
-     "apply": {
-      "moves": [
-       {
-        "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 37200
-       }
-      ],
-      "date": "2027-01-02"
-     }
+     "kind": "lean",
+     "title": "Spend less until Jan 3",
+     "detail": "It leaves $58.42 for everyday things until Jan 3, and you usually spend about $859.64. Spend less until then and nothing else changes."
     },
     "alternatives": [
      {
-      "kind": "lean",
-      "title": "Spend less until Jan 3",
-      "detail": "It leaves $58.42 for everyday things until Jan 3, and you usually spend about $859.64. Spend less until then and nothing else changes."
+      "kind": "move",
+      "title": "Move $372 from Emergency fund by Jan 2",
+      "detail": "Move $372 from Emergency fund into checking by Jan 2, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $186/month for 2 months to refill your savings.",
+      "apply": {
+       "moves": [
+        {
+         "fromAccountId": "00000000-0000-4000-8000-000000000002",
+         "cents": 37200
+        }
+       ],
+       "date": "2027-01-02"
+      }
      }
     ],
     "plan": {
@@ -80705,6 +80705,7 @@
     "zeroCause": null
    },
    "previews": [
+    null,
     {
      "verdict": "yes",
      "headline": "Yes, with a plan.",
@@ -80747,24 +80748,24 @@
      },
      "card": null,
      "action": {
-      "kind": "move",
-      "title": "Move $372 from Emergency fund by Jan 2",
-      "detail": "Move $372 from Emergency fund into checking by Jan 2, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $186/month for 2 months to refill your savings.",
-      "apply": {
-       "moves": [
-        {
-         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 37200
-        }
-       ],
-       "date": "2027-01-02"
-      }
+      "kind": "lean",
+      "title": "Spend less until Jan 3",
+      "detail": "It leaves $58.42 for everyday things until Jan 3, and you usually spend about $859.64. Spend less until then and nothing else changes."
      },
      "alternatives": [
       {
-       "kind": "lean",
-       "title": "Spend less until Jan 3",
-       "detail": "It leaves $58.42 for everyday things until Jan 3, and you usually spend about $859.64. Spend less until then and nothing else changes."
+       "kind": "move",
+       "title": "Move $372 from Emergency fund by Jan 2",
+       "detail": "Move $372 from Emergency fund into checking by Jan 2, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $186/month for 2 months to refill your savings.",
+       "apply": {
+        "moves": [
+         {
+          "fromAccountId": "00000000-0000-4000-8000-000000000002",
+          "cents": 37200
+         }
+        ],
+        "date": "2027-01-02"
+       }
       }
      ],
      "plan": {
@@ -80809,17 +80810,16 @@
      "alreadyShort": null,
      "belowZero": null,
      "zeroCause": null
-    },
-    null
+    }
    ],
    "said": {
-    "title": "With savings",
-    "why": "Needs $372 from Emergency fund. It would leave $58 for everyday things; moving this much keeps $430 for them (you usually spend about $860 until Jan 3)."
+    "title": "With a change",
+    "why": "Fits if you spend less until Jan 3. It leaves $58 for everyday things until Jan 3, and you usually spend about $860."
    },
    "todayLine": null,
    "todayBudget": null,
-   "answer": "Only with savings.",
-   "answerToday": "Only with savings.",
+   "answer": "Only with a change.",
+   "answerToday": "Only with a change.",
    "daysLine": null,
    "eyebrow": null
   },
@@ -85995,24 +85995,24 @@
     },
     "card": null,
     "action": {
-     "kind": "move",
-     "title": "Move $222 from Emergency fund by Dec 8",
-     "detail": "Move $222 from Emergency fund into checking by Dec 8, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $111/month for 2 months to refill your savings.",
-     "apply": {
-      "moves": [
-       {
-        "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 22200
-       }
-      ],
-      "date": "2026-12-08"
-     }
+     "kind": "lean",
+     "title": "Spend less until Dec 20",
+     "detail": "It leaves $208.42 for everyday things until Dec 20, and you usually spend about $859.64. Spend less until then and nothing else changes."
     },
     "alternatives": [
      {
-      "kind": "lean",
-      "title": "Spend less until Dec 20",
-      "detail": "It leaves $208.42 for everyday things until Dec 20, and you usually spend about $859.64. Spend less until then and nothing else changes."
+      "kind": "move",
+      "title": "Move $222 from Emergency fund by Dec 8",
+      "detail": "Move $222 from Emergency fund into checking by Dec 8, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $111/month for 2 months to refill your savings.",
+      "apply": {
+       "moves": [
+        {
+         "fromAccountId": "00000000-0000-4000-8000-000000000002",
+         "cents": 22200
+        }
+       ],
+       "date": "2026-12-08"
+      }
      },
      {
       "kind": "wait",
@@ -86068,6 +86068,7 @@
     "zeroCause": null
    },
    "previews": [
+    null,
     {
      "verdict": "yes",
      "headline": "Yes, with a plan.",
@@ -86110,24 +86111,24 @@
      },
      "card": null,
      "action": {
-      "kind": "move",
-      "title": "Move $222 from Emergency fund by Dec 8",
-      "detail": "Move $222 from Emergency fund into checking by Dec 8, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $111/month for 2 months to refill your savings.",
-      "apply": {
-       "moves": [
-        {
-         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 22200
-        }
-       ],
-       "date": "2026-12-08"
-      }
+      "kind": "lean",
+      "title": "Spend less until Dec 20",
+      "detail": "It leaves $208.42 for everyday things until Dec 20, and you usually spend about $859.64. Spend less until then and nothing else changes."
      },
      "alternatives": [
       {
-       "kind": "lean",
-       "title": "Spend less until Dec 20",
-       "detail": "It leaves $208.42 for everyday things until Dec 20, and you usually spend about $859.64. Spend less until then and nothing else changes."
+       "kind": "move",
+       "title": "Move $222 from Emergency fund by Dec 8",
+       "detail": "Move $222 from Emergency fund into checking by Dec 8, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $111/month for 2 months to refill your savings.",
+       "apply": {
+        "moves": [
+         {
+          "fromAccountId": "00000000-0000-4000-8000-000000000002",
+          "cents": 22200
+         }
+        ],
+        "date": "2026-12-08"
+       }
       },
       {
        "kind": "wait",
@@ -86182,7 +86183,6 @@
      "belowZero": null,
      "zeroCause": null
     },
-    null,
     {
      "verdict": "yes",
      "headline": "Yes, it fits.",
@@ -86275,13 +86275,13 @@
     }
    ],
    "said": {
-    "title": "With savings",
-    "why": "Needs $222 from Emergency fund. It would leave $208 for everyday things; moving this much keeps $430 for them (you usually spend about $860 until Dec 20)."
+    "title": "With a change",
+    "why": "Fits if you spend less until Dec 20. It leaves $208 for everyday things until Dec 20, and you usually spend about $860."
    },
    "todayLine": null,
    "todayBudget": null,
-   "answer": "Only with savings.",
-   "answerToday": "Only with savings.",
+   "answer": "Only with a change.",
+   "answerToday": "Only with a change.",
    "daysLine": null,
    "eyebrow": null
   },

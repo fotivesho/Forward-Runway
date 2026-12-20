@@ -630,7 +630,7 @@ public enum Afford {
                     kind: .lean, title: "Spend less until \(pot.end.short)",
                     detail: "It leaves \(Money.format(max(0, free - amt))) for everyday things until \(pot.end.short), and you usually spend about \(Money.format(room.usualAhead ?? 0)). Spend less until then and nothing else changes.",
                     apply: nil
-                ), 4))
+                ), 1))
             } else if !onCard, let lastNext = next.last, nextDays > 0, Double(shortfall) <= Double(nextFree) * 0.6 {
                 options.append((AffordAction(
                     kind: .lean, title: "Run lean until \(lastNext.end.short)",
@@ -649,7 +649,7 @@ public enum Afford {
                     kind: .skipPlan, title: "Skip \(single.event.title)",
                     detail: "Cancel or move \(single.event.title) (\(single.event.date.short)). The \(money(single.advice.capCents)) set aside for it pays for this instead. Nothing else changes.",
                     apply: .init(skipEventIds: [single.event.id], freesCents: single.advice.capCents)
-                ), 2))
+                ), shortfall == 0 ? 5 : 2))
             } else if let pair, pair[0].advice.capCents + pair[1].advice.capCents >= need {
                 let freed = pair[0].advice.capCents + pair[1].advice.capCents
                 options.append((AffordAction(
