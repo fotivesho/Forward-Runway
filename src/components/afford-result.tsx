@@ -23,11 +23,11 @@ export const LOOK = {
 /** The look for an answer: amber when the yes comes from the extra money in checking. */
 export function lookOf(check: AffordCheck) {
   const v = shownVerdict(check);
-  return v === "yes" && check.room.cushion != null ? LOOK.yes_extra : LOOK[v];
+  return yesEyebrow(check) ? LOOK.yes_extra : LOOK[v];
 }
 
 export { dollars, span } from "@/lib/view/afford-text";
-import { dollars, span, explain, shownVerdict, answerLine, daysLine } from "@/lib/view/afford-text";
+import { dollars, span, explain, shownVerdict, answerLine, daysLine, yesEyebrow } from "@/lib/view/afford-text";
 export { explain };
 
 /** One answer tile: label, big number with a small note beside it, a bar, and a status line. */

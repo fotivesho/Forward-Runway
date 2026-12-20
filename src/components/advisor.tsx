@@ -149,6 +149,8 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
   const [credit, setCredit] = useState(savedCredit);
   // Nothing picked yet: neither side is lit until you pick (it's counted the way you usually pay).
   const [picked, setPicked] = useState(!!event.paymentAccountId);
+  // No amount yet (no cap, no estimate): reserved from spare cash only, not counted in card bills.
+  const guessed = event.capCents == null && event.estimateCents == null;
   const shownPick: boolean | null = picked ? credit : null;
   // A plan with no card or account picked is counted the way you usually pay (split by your everyday card share).
   const cardShare = useMemo(() => {
@@ -293,14 +295,14 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
                   )}
                 </div>
               )}
-              {check && view.checkCredit && !advice?.userDecided && !picked && cardShare != null && cardShare > 0 && (
+              {check && view.checkCredit && !advice?.userDecided && !picked && cardShare != null && cardShare > 0 && !guessed && (
                 <p className="mt-1.5 text-[12px] leading-snug text-muted">
                   Not picked yet: counted the way you usually pay, about {Math.round(cardShare * 100)}% on your card. The answer below is for debit; pick one to set it.
                 </p>
               )}
-              {check && !advice?.userDecided && event.capCents == null && event.estimateCents == null && (
+              {check && !advice?.userDecided && guessed && (
                 <p className="mt-1.5 text-[12px] leading-snug text-muted">
-                  The amount is a guess, so it&apos;s set aside from your spare cash but not yet counted in card bills. Set the amount to count it everywhere.
+                  The amount is a guess, so for now it&apos;s set aside from your spare cash only, not in card bills. Set the amount{view.checkCredit && !picked ? " and how you'll pay" : ""} to count it everywhere.
                 </p>
               )}
               {check && !advice?.userDecided ? (

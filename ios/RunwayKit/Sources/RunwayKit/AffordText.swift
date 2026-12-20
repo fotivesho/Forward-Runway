@@ -48,9 +48,17 @@ public enum AffordText {
         return "That's \(dollars(over * 100)) more than the \(dollars(left * 100)) left today\(ahead)."
     }
 
+    /// Under $500 above your minimum at the lowest point after this.
+    static func nearFloor(_ check: AffordCheck) -> Bool {
+        (check.lowestUsual ?? check.lowest).after.cents - check.floorCents < 50_000
+    }
+
     /// The small label over an amber yes (afford-text.ts yesEyebrow): tight before payday, or past spare cash.
     public static func yesEyebrow(_ check: AffordCheck) -> String? {
-        guard shownVerdict(check) == .yes, let cushion = check.room.cushion else { return nil }
+        guard shownVerdict(check) == .yes else { return nil }
+        guard let cushion = check.room.cushion else {
+            return check.headline != "Yes, it's already planned." && nearFloor(check) ? "Fits, but close to your minimum" : nil
+        }
         let keepOnly = !(check.card != nil && !check.cash.beyondHorizon) && cushion - (check.room.keep ?? 0) <= 0
         return keepOnly ? "Fits, but tight before payday" : "Fits from extra cash"
     }
@@ -62,6 +70,8 @@ public enum AffordText {
             if check.headline == "Yes, it's already planned." { return "Yes, it's already planned." }
             // From the extra money already in checking, with little left above your minimum: still a yes, said plainly.
             if check.room.cushion != nil && (check.lowestUsual ?? check.lowest).after.cents - check.floorCents < 25_000 { return "Yes, but it's tight." }
+            // Any yes that leaves under $500 above your minimum at the lowest point is tight too.
+            if check.room.cushion == nil && nearFloor(check) { return "Yes, but it's tight." }
             // Within spare cash, but it leaves less than your usual spending until payday (the extra money in checking covers that).
             if let cushion = check.room.cushion, !(check.card != nil && !check.cash.beyondHorizon), cushion - (check.room.keep ?? 0) <= 0 { return "Yes, but it leaves less than you usually spend before payday." }
             // Past this pay period's spare cash (or the max card bill): a yes, but never the same yes as a coffee.

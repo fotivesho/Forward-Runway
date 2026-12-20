@@ -92,6 +92,8 @@ export function answerLine(check: AffordCheck, today?: { amountCents: number; le
   if (v === "yes" && check.headline === "Yes, it's already planned.") return "Yes, it's already planned.";
   // From the extra money already in checking, with little left above your minimum: still a yes, said plainly.
   if (v === "yes" && check.room.cushion != null && (check.lowestUsual ?? check.lowest).after.cents - check.floorCents < 25_000) return "Yes, but it's tight.";
+  // Any yes that leaves under $500 above your minimum at the lowest point is tight too.
+  if (v === "yes" && check.room.cushion == null && nearFloor(check)) return "Yes, but it's tight.";
   // Within spare cash, but it leaves less than your usual spending until payday (the extra money in checking covers that).
   if (v === "yes" && check.room.cushion != null && !(check.card && !check.cash.beyondHorizon) && check.room.cushion - (check.room.keep ?? 0) <= 0) return "Yes, but it leaves less than you usually spend before payday.";
   // Past this pay period's spare cash (or the max card bill): a yes, but never the same yes as a coffee.
@@ -103,9 +105,15 @@ export function answerLine(check: AffordCheck, today?: { amountCents: number; le
   return "Not yet.";
 }
 
+/** Under $500 above your minimum at the lowest point after this. */
+function nearFloor(check: AffordCheck): boolean {
+  return (check.lowestUsual ?? check.lowest).after.cents - check.floorCents < 50_000;
+}
+
 /** The small label over an amber yes: tight before payday (within spare cash) or past spare cash. Null otherwise. */
 export function yesEyebrow(check: AffordCheck): string | null {
-  if (shownVerdict(check) !== "yes" || check.room.cushion == null) return null;
+  if (shownVerdict(check) !== "yes") return null;
+  if (check.room.cushion == null) return check.headline !== "Yes, it's already planned." && nearFloor(check) ? "Fits, but close to your minimum" : null;
   const keepOnly = !(check.card && !check.cash.beyondHorizon) && check.room.cushion - (check.room.keep ?? 0) <= 0;
   return keepOnly ? "Fits, but tight before payday" : "Fits from extra cash";
 }

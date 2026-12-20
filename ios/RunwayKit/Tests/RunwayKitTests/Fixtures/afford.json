@@ -42233,10 +42233,10 @@
    },
    "todayLine": "Leaves $32 of the $57 left today.",
    "todayBudget": "Leaves $32 of the $57 left today.",
-   "answer": "Yes, you can.",
-   "answerToday": "Yes, you can.",
+   "answer": "Yes, but it's tight.",
+   "answerToday": "Yes, but it's tight.",
    "daysLine": "Takes $25 of your spare cash for Dec 7–20, about $2 a day less those days.",
-   "eyebrow": null
+   "eyebrow": "Fits, but close to your minimum"
   },
   {
    "name": "plans-debit #3",
@@ -42501,10 +42501,10 @@
    },
    "todayLine": "Leaves $32 of the $57 left today.",
    "todayBudget": "Leaves $32 of the $57 left today.",
-   "answer": "Yes, you can.",
-   "answerToday": "Yes, you can.",
+   "answer": "Yes, but it's tight.",
+   "answerToday": "Yes, but it's tight.",
    "daysLine": "Takes $25 of your spare cash for Dec 21–Jan 3, about $2 a day less those days.",
-   "eyebrow": null
+   "eyebrow": "Fits, but close to your minimum"
   },
   {
    "name": "plans-debit #5",
@@ -52923,10 +52923,10 @@
    },
    "todayLine": "That's $543 more than the $57 left today, so the next day gets about $543 less.",
    "todayBudget": "That's $543 more than the $57 left today, so the rest of the month gets about $45 a day less.",
-   "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit.",
+   "answer": "Yes, but it's tight.",
+   "answerToday": "Yes, but it's tight.",
    "daysLine": "Takes $600 of your spare cash for Mar 1–2, about $300 a day less those days.",
-   "eyebrow": null
+   "eyebrow": "Fits, but close to your minimum"
   },
   {
    "name": "short #0",
@@ -62672,10 +62672,10 @@
    },
    "todayLine": "Leaves $32 of the $57 left today.",
    "todayBudget": "Leaves $32 of the $57 left today.",
-   "answer": "Yes, you can.",
-   "answerToday": "Yes, you can.",
+   "answer": "Yes, but it's tight.",
+   "answerToday": "Yes, but it's tight.",
    "daysLine": "Takes $25 of your spare cash for Feb 26–Mar 1, about $7 a day less those days.",
-   "eyebrow": null
+   "eyebrow": "Fits, but close to your minimum"
   },
   {
    "name": "later #1",
@@ -62829,10 +62829,10 @@
    },
    "todayLine": "Leaves $32 of the $57 left today.",
    "todayBudget": "Leaves $32 of the $57 left today.",
-   "answer": "Yes, you can.",
-   "answerToday": "Yes, you can.",
+   "answer": "Yes, but it's tight.",
+   "answerToday": "Yes, but it's tight.",
    "daysLine": null,
-   "eyebrow": null
+   "eyebrow": "Fits, but close to your minimum"
   },
   {
    "name": "later #2",
@@ -62939,10 +62939,10 @@
    },
    "todayLine": "Leaves $32 of the $57 left today.",
    "todayBudget": "Leaves $32 of the $57 left today.",
-   "answer": "Yes, you can.",
-   "answerToday": "Yes, you can.",
+   "answer": "Yes, but it's tight.",
+   "answerToday": "Yes, but it's tight.",
    "daysLine": "Takes $25 of your spare cash for Mar 2–15, about $2 a day less those days.",
-   "eyebrow": null
+   "eyebrow": "Fits, but close to your minimum"
   },
   {
    "name": "later #3",
@@ -63096,10 +63096,10 @@
    },
    "todayLine": "Leaves $32 of the $57 left today.",
    "todayBudget": "Leaves $32 of the $57 left today.",
-   "answer": "Yes, you can.",
-   "answerToday": "Yes, you can.",
+   "answer": "Yes, but it's tight.",
+   "answerToday": "Yes, but it's tight.",
    "daysLine": null,
-   "eyebrow": null
+   "eyebrow": "Fits, but close to your minimum"
   },
   {
    "name": "later #4",
@@ -63206,10 +63206,10 @@
    },
    "todayLine": "Leaves $32 of the $57 left today.",
    "todayBudget": "Leaves $32 of the $57 left today.",
-   "answer": "Yes, you can.",
-   "answerToday": "Yes, you can.",
+   "answer": "Yes, but it's tight.",
+   "answerToday": "Yes, but it's tight.",
    "daysLine": "Takes $25 of your spare cash for Mar 16–29, about $2 a day less those days.",
-   "eyebrow": null
+   "eyebrow": "Fits, but close to your minimum"
   },
   {
    "name": "later #5",
@@ -63363,10 +63363,10 @@
    },
    "todayLine": "Leaves $32 of the $57 left today.",
    "todayBudget": "Leaves $32 of the $57 left today.",
-   "answer": "Yes, you can.",
-   "answerToday": "Yes, you can.",
+   "answer": "Yes, but it's tight.",
+   "answerToday": "Yes, but it's tight.",
    "daysLine": null,
-   "eyebrow": null
+   "eyebrow": "Fits, but close to your minimum"
   },
   {
    "name": "later #6",
@@ -63632,10 +63632,10 @@
    },
    "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "todayBudget": "That's $243 more than the $57 left today, so the rest of the month gets about $20 a day less.",
-   "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit.",
+   "answer": "Yes, but it's tight.",
+   "answerToday": "Yes, but it's tight.",
    "daysLine": null,
-   "eyebrow": null
+   "eyebrow": "Fits, but close to your minimum"
   },
   {
    "name": "later #8",
@@ -63901,10 +63901,10 @@
    },
    "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "todayBudget": "That's $243 more than the $57 left today, so the rest of the month gets about $20 a day less.",
-   "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit.",
+   "answer": "Yes, but it's tight.",
+   "answerToday": "Yes, but it's tight.",
    "daysLine": null,
-   "eyebrow": null
+   "eyebrow": "Fits, but close to your minimum"
   },
   {
    "name": "later #10",
@@ -64011,10 +64011,10 @@
    },
    "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "todayBudget": "That's $243 more than the $57 left today, so the rest of the month gets about $20 a day less.",
-   "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit.",
+   "answer": "Yes, but it's tight.",
+   "answerToday": "Yes, but it's tight.",
    "daysLine": "Takes $300 of your spare cash for Mar 16–29, about $22 a day less those days.",
-   "eyebrow": null
+   "eyebrow": "Fits, but close to your minimum"
   },
   {
    "name": "later #11",
@@ -64168,10 +64168,10 @@
    },
    "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "todayBudget": "That's $243 more than the $57 left today, so the rest of the month gets about $20 a day less.",
-   "answer": "Yes, you can.",
-   "answerToday": "Yes, but it's over today's limit.",
+   "answer": "Yes, but it's tight.",
+   "answerToday": "Yes, but it's tight.",
    "daysLine": null,
-   "eyebrow": null
+   "eyebrow": "Fits, but close to your minimum"
   },
   {
    "name": "later #12",
