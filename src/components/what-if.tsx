@@ -247,7 +247,8 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
     setPlanId(id);
     setWhat(label);
     setAmount(String(c / 100));
-    if (d) setDate(d);
+    // A plan brings its own day; a generic idea (Laptop, Weekend away) starts from today, not the last plan's day.
+    setDate(d ?? today);
     setReserved(r);
     setAdded(null);
   };
