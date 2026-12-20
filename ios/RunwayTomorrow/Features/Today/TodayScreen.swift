@@ -566,7 +566,7 @@ private struct DayCapsStrip: View {
         var text = "Until payday these add up to \(Format.dollars(limits + plans))"
         text += plans > 0 ? ": \(Format.dollars(plans)) for plans and \(Format.dollars(limits)) of" : " of"
         text += " your \(Format.dollars(spareCents)) spare cash"
-        text += spareCents > limits + 500 ? "; the other \(Format.dollars(spareCents - limits)) isn't given to a day yet, so it's there if you need it." : "."
+        text += spareCents > limits + 500 ? "; the other \(Format.dollars(spareCents - limits)) stays free as a buffer." : "."
         return text
     }
 
@@ -635,7 +635,7 @@ private struct DayCapsStrip: View {
             Text(isToday ? "Today" : d.date.date().formatted(.dateTime.weekday(.abbreviated)))
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(isToday ? Theme.onBrand.opacity(0.85) : .secondary)
-            Text((day.estimate ? "~" : "") + Format.dollars(d.capCents))
+            Text((day.estimate ? "~" : "") + Format.dollars(max(0, d.capCents - d.eventCents)))
                 .font(.system(.headline, design: .serif).weight(.bold))
                 .monospacedDigit()
                 .foregroundStyle(isToday ? Theme.onBrand : Theme.display)
@@ -658,7 +658,7 @@ private struct DayCapsStrip: View {
         }
         .opacity(day.estimate && !isSelected ? 0.55 : 1)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(Text("\(d.date.short), \(Format.dollars(d.capCents))\(day.estimate ? ", estimate" : "")\(d.eventCents > 0 ? ", has plans" : "")\(d.lean == true ? ", needs only" : "")"))
+        .accessibilityLabel(Text("\(d.date.short), \(Format.dollars(max(0, d.capCents - d.eventCents)))\(day.estimate ? ", estimate" : "")\(d.eventCents > 0 ? ", plus \(Format.dollars(d.eventCents)) for plans" : "")\(d.lean == true ? ", needs only" : "")"))
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }
@@ -693,7 +693,7 @@ private struct DayCard: View {
             // A day with a plan: how its number splits, in the same whole dollars, so it adds up (as on the website).
             if cap.eventCents > 0 && cap.capCents > cap.eventCents {
                 let name = cap.eventIds.count == 1 ? (plans.first { $0.event.id == cap.eventIds[0] }?.event.title ?? "a plan") : "plans"
-                Text("\(Format.dollars(Format.whole(cap.capCents) - Format.whole(cap.eventCents))) everyday + \(Format.dollars(Format.whole(cap.eventCents))) for \(name)")
+                Text("\(Format.dollars(max(0, cap.capCents - cap.eventCents))) everyday + \(Format.dollars(Format.whole(cap.eventCents))) for \(name)")
                     .font(.caption)
                     .monospacedDigit()
                     .foregroundStyle(.secondary)

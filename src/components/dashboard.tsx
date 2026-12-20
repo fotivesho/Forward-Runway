@@ -341,7 +341,7 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
   return (
     <section className="panel p-4 sm:p-5" aria-labelledby="caps-title">
       <div className="mb-3 flex items-center justify-between gap-2">
-        <h2 id="caps-title" className="text-base font-bold text-ink">Daily limits<Info label="Daily limits">A reasonable most to spend each day until payday. It starts from what you have left after bills and savings, adds room on days with a plan (blue dot), and follows your habits: busier weekdays and payday get more, quiet days less, and a trip that&apos;s due (like groceries, when it&apos;s been a while) gets room on the day it&apos;s likely (small spark). Spend less one day and the rest rolls into the days ahead. Under each day, a blue dot is a plan and a gold dot a tight day (a smaller limit). Faded days come after payday and settle closer to the day.</Info></h2>
+        <h2 id="caps-title" className="text-base font-bold text-ink">Daily limits<Info label="Daily limits">A reasonable most to spend each day until payday, not counting plans (a blue dot means that day also has money set aside for a plan). It starts from what you have left after bills and savings, adds room on days with a plan (blue dot), and follows your habits: busier weekdays and payday get more, quiet days less, and a trip that&apos;s due (like groceries, when it&apos;s been a while) gets room on the day it&apos;s likely (small spark). Spend less one day and the rest rolls into the days ahead. Under each day, a blue dot is a plan and a gold dot a tight day (a smaller limit). Faded days come after payday and settle closer to the day.</Info></h2>
         {days.length > 7 && (
           <div role="group" aria-label="How far ahead" className="flex rounded-full border border-line p-0.5">
             {([7, 30, 90] as const).map((n) => (
@@ -358,7 +358,7 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
         <p className="-mt-1 mb-3 text-[12.5px] leading-snug text-muted">
           Until payday these add up to <Money cents={limitsSum + plansSum} whole className="font-semibold text-ink" />
           {plansSum > 0 ? <>: <Money cents={plansSum} whole className="font-semibold text-ink" /> for plans and <Money cents={limitsSum} whole className="font-semibold text-ink" /> of</> : <> of</>}
-          {" "}your <Money cents={spare} whole className="font-semibold text-ink" /> spare cash{spare > limitsSum + 500 ? <>; the other <Money cents={spare - limitsSum} whole className="font-semibold text-ink" /> isn&apos;t given to a day yet, so it&apos;s there if you need it.</> : "."}
+          {" "}your <Money cents={spare} whole className="font-semibold text-ink" /> spare cash{spare > limitsSum + 500 ? <>; the other <Money cents={spare - limitsSum} whole className="font-semibold text-ink" /> stays free as a buffer.</> : "."}
         </p>
       )}
       <ol className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }} aria-label="Daily limits">
@@ -374,13 +374,14 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
               >
                 <span className={`block text-[11px] font-medium ${on ? "opacity-80" : "text-faint"}`}>{d.date === today ? (span > 7 ? "Now" : "Today") : span > 7 ? (d.date.endsWith("-01") || d === visible[0] ? formatShort(d.date).split(" ")[0] : Number(d.date.slice(8))) : formatWeekday(d.date)}</span>
                 {/* Estimates (after payday) are faded instead of "~", so the number always fits its chip. */}
-                <span className={`font-num block whitespace-nowrap tracking-tight ${d.capCents >= 100_000 ? (span > 7 ? "text-[11px] leading-[1.35rem]" : "text-[13px] leading-[1.9rem]") : d.capCents >= 10_000 ? (span > 7 ? "text-[13px] leading-[1.35rem]" : "text-[16px] leading-[1.9rem]") : span > 7 ? "text-[15px] leading-tight" : "text-[19px] leading-snug"} ${d.estimate && !on ? "opacity-55" : ""}`}>{d.estimate ? "~" : ""}<Money cents={d.capCents} whole /></span>
+                {/* The everyday limit; a plan's money shows as the blue dot (and in the day's card), so a $1,800 plan doesn't read as a $1,865 day. */}
+                <span className={`font-num block whitespace-nowrap tracking-tight ${Math.max(0, d.capCents - d.eventCents) >= 100_000 ? (span > 7 ? "text-[11px] leading-[1.35rem]" : "text-[13px] leading-[1.9rem]") : Math.max(0, d.capCents - d.eventCents) >= 10_000 ? (span > 7 ? "text-[13px] leading-[1.35rem]" : "text-[16px] leading-[1.9rem]") : span > 7 ? "text-[15px] leading-tight" : "text-[19px] leading-snug"} ${d.estimate && !on ? "opacity-55" : ""}`}>{d.estimate ? "~" : ""}<Money cents={Math.max(0, d.capCents - d.eventCents)} whole /></span>
                 {/* One row of small dots under the number: a plan (blue), a lean day (gold). */}
                 <span aria-hidden className="mt-0.5 flex h-1.5 justify-center gap-1">
                   {d.eventIds.length > 0 && <span className={`h-1.5 w-1.5 rounded-full ${on ? "bg-brand-ink/80" : "bg-info"}`} />}
                   {d.lean && <span className={`h-1.5 w-1.5 rounded-full ${on ? "bg-brand-ink/80" : "bg-warn"}`} />}
                 </span>
-                {d.eventIds.length > 0 && <span className="sr-only">plan that day</span>}
+                {d.eventIds.length > 0 && <span className="sr-only">everyday, plus {Math.round(d.eventCents / 100)} dollars for a plan that day</span>}
                 {d.lean && <span className="sr-only">tight day</span>}
               </button>
             </li>
@@ -492,7 +493,7 @@ function DayCard({
       {/* A day with a plan: how its number splits, in the same whole dollars, so it adds up on screen. */}
       {sel.eventCents > 0 && sel.capCents > sel.eventCents && (
         <p className="mt-0.5 text-right text-[12px] text-faint tabular">
-          <Money cents={Math.round(sel.capCents / 100) * 100 - Math.round(sel.eventCents / 100) * 100} whole /> everyday + <Money cents={Math.round(sel.eventCents / 100) * 100} whole /> for {sel.eventIds.length === 1 ? tidyLabel(planById.get(sel.eventIds[0]!)?.event.title ?? "a plan") : "plans"}
+          <Money cents={Math.max(0, sel.capCents - sel.eventCents)} whole /> everyday + <Money cents={Math.round(sel.eventCents / 100) * 100} whole /> for {sel.eventIds.length === 1 ? tidyLabel(planById.get(sel.eventIds[0]!)?.event.title ?? "a plan") : "plans"}
         </p>
       )}
       <ReasonRows reasons={sel.reasons} className="mt-2" compact date={sel.date} capCents={sel.capCents} />
