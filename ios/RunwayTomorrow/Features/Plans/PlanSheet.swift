@@ -131,7 +131,7 @@ private struct PlanDetail: View {
                                 .foregroundStyle(.secondary)
                         }
                         if guessed {
-                            Text("This amount is our estimate, so for now it's set aside from your spare cash only, not in card bills. Confirm the amount\(view.checkCredit != nil && event.paymentAccountId == nil ? " and how you'll pay" : "") to count it everywhere.")
+                            Text("This amount is our estimate. Confirm it\(view.checkCredit != nil && event.paymentAccountId == nil ? " and how you'll pay" : "") so every screen counts the real price.")
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                         }
@@ -310,7 +310,7 @@ private struct PlanDetail: View {
                 } label: {
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Amount" + (event.estimateConfirmed ? " · set by you" : "") + (smart.map { " · likely \(Format.dollars($0.low))–\(Format.dollars($0.high))" } ?? ""))
+                            Text("Amount" + (event.estimateConfirmed ? " · set by you" : "") + (smart.flatMap { $0.confidence == .starter ? nil : " · likely \(Format.dollars($0.low))–\(Format.dollars($0.high))" } ?? ""))
                                 .font(.footnote.weight(.semibold))
                                 .foregroundStyle(.secondary)
                             Text(view.estimate.basis)

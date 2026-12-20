@@ -227,10 +227,10 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
           </span>
           <span className="min-w-0 flex-1">
             <span className="line-clamp-2 text-[16px] font-semibold leading-snug text-ink break-words">{event.title}</span>
-            {(smart || event.missingFromFeed) && (
+            {((smart && smart.confidence !== "starter") || event.missingFromFeed) && (
               <span className="block whitespace-nowrap text-[13px] text-faint">
-                {smart && <>likely <Money cents={smart.low} whole />–<Money cents={smart.high} whole /></>}
-                {event.missingFromFeed && `${smart ? " · " : ""}removed from calendar`}
+                {smart && smart.confidence !== "starter" && <>likely <Money cents={smart.low} whole />–<Money cents={smart.high} whole /></>}
+                {event.missingFromFeed && `${smart && smart.confidence !== "starter" ? " · " : ""}removed from calendar`}
               </span>
             )}
           </span>
@@ -312,7 +312,7 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
               )}
               {check && !advice?.userDecided && guessed && (
                 <p className="mt-1.5 text-[12px] leading-snug text-muted">
-                  This amount is our estimate, so for now it&apos;s set aside from your spare cash only, not in card bills. Confirm the amount{view.checkCredit && !picked ? " and how you'll pay" : ""} to count it everywhere.
+                  This amount is our estimate. Confirm it{view.checkCredit && !picked ? " and how you'll pay" : ""} so every screen counts the real price.
                 </p>
               )}
               {/* The same note as its row on Today: this plan tips its budget this month. */}
@@ -394,7 +394,7 @@ function PlanAmount({ view, needs = false, usual = null }: { view: EventView; /*
   if (!edit)
     return (
       <button type="button" onClick={() => setEdit(true)} className="mb-3 flex w-full items-center justify-between gap-2 rounded-xl border border-line px-3 py-2 text-left transition hover:bg-surface-2" aria-label="Change the planned amount">
-        <span className="text-xs text-muted">Amount{e.estimateConfirmed ? " · set by you" : ""}{usual && <> · likely <Money cents={usual.low} whole />–<Money cents={usual.high} whole /></>}</span>
+        <span className="text-xs text-muted">Amount{e.estimateConfirmed ? " · set by you" : ""}{/* A range only from your own history: a starter range is the same for every plan of its kind. */}{usual && usual.confidence !== "starter" && <> · likely <Money cents={usual.low} whole />–<Money cents={usual.high} whole /></>}</span>
         <span className="flex items-center gap-1.5 font-num text-xl text-ink"><Money cents={view.plannedCents} whole /><Pencil size={13} strokeWidth={2.4} className="text-faint" aria-hidden /></span>
       </button>
     );
