@@ -13,7 +13,8 @@ struct StreakRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 10) {
-                Text(past.count >= 3 ? "Last \(past.count)" : "Streak")
+                // The days the strip covers, so its ticks never read as days still to come.
+                Text(past.count >= 3 ? "\(past[0].date.short)–\(past[0].date.month == past[past.count - 1].date.month ? "\(past[past.count - 1].date.dayOfMonth)" : past[past.count - 1].date.short)" : "Streak")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.secondary)
                 HStack(spacing: 5) {

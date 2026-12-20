@@ -392,7 +392,7 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
       </ol>
       {(
         <div className="mt-3 flex items-center gap-2" aria-label="Your last days">
-          <span className="text-[11px] text-faint">{past.length >= 3 ? `Last ${past.length}` : "Streak"}</span>
+          <span className="text-[11px] text-faint">{/* The days the strip covers, so its ticks never read as days still to come. */}{past.length >= 3 ? `${formatShort(past[0]!.date)}–${past[0]!.date.slice(5, 7) === past[past.length - 1]!.date.slice(5, 7) ? Number(past[past.length - 1]!.date.slice(8)) : formatShort(past[past.length - 1]!.date)}` : "Streak"}</span>
           <ol className="flex flex-1 gap-1">
             {past.map((r) => (
               <li key={r.date} className="flex flex-1">
