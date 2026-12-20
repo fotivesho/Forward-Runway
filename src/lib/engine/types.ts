@@ -201,6 +201,9 @@ export interface EngineInput {
   everydayPay?: string;
   /** Calendar plans ahead with their cost, and the card they're going on (if any). */
   plans?: Array<{ id?: string; date: ISODate; cents: Cents; paymentAccountId: string | null }>;
+  /** "Only say yes from spare cash": a purchase past this pay period's spare cash (or the max card bill) is
+   * never a plain yes from the extra money already in checking; it needs savings or a change. */
+  strictYes?: boolean;
 }
 
 export type ItemSource =

@@ -8,6 +8,7 @@ import { Disclosure, EmptyState, PageHeader } from "@/components/ui";
 import { ThemeToggle } from "@/components/theme";
 import { MorningToggle, NotifyChoices } from "@/components/morning-toggle";
 import { PayWith } from "@/components/pay-with";
+import { StrictYes } from "@/components/strict-yes";
 import { everydayPaySplit } from "@/lib/engine";
 import { toEngineInput } from "@/lib/data/snapshot";
 import type { ViewProps } from "./types";
@@ -53,6 +54,9 @@ export function SettingsView({ snapshot, user, demo = false }: ViewProps) {
             const auto = split.length ? split.map((x) => `${Math.round(x.share * 100)}% ${cards.find((c) => c.id === x.accountId)?.name ?? "card"}`).join(", ") + (split.reduce((t, x) => t + x.share, 0) < 0.98 ? ", rest debit" : "") : "mostly debit";
             return <PayWith value={input.everydayPay ?? "auto"} cards={cards.map((c) => ({ id: c.id, name: c.name }))} auto={auto} />;
           })()}
+        </Fold>
+        <Fold id="afford" title={<>Can I afford it? <Info label="Can I afford it?">How cautious the answer is. Your forecast and daily limits don&apos;t change either way.</Info></>}>
+          <StrictYes demo={demo} on={toEngineInput(snapshot, new Date().toISOString().slice(0, 10)).strictYes === true} />
         </Fold>
         <Fold id="calendars" title={<>Calendars <Info label="Calendars">Plans come from the calendars you connect here. We read them on a schedule and price each plan; only calendars you add are read.</Info></>}><CalendarSettings snapshot={snapshot} /></Fold>
         <Fold title="Forecast & advice" open><SettingsForm snapshot={snapshot} /></Fold>

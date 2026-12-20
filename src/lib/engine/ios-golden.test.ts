@@ -460,6 +460,8 @@ describe("iOS golden fixtures", () => {
       { name: "short", input: shortInput(), withEvents: true, calendarIncomplete: false },
       { name: "later", input: full("2027-02-26"), withEvents: true, calendarIncomplete: true },
       { name: "savings-move", input: savingsMoveInput(), withEvents: false, calendarIncomplete: false },
+      // "Only say yes from spare cash": no plain yes from the extra money already in checking.
+      { name: "strict", input: { ...full("2026-12-03"), strictYes: true }, withEvents: true, calendarIncomplete: true },
     ];
     const inputs: Record<string, { input: EngineInput; events: PlannedEvent[]; calendarIncomplete: boolean }> = {};
     const cases = contexts.flatMap(({ name, input: raw, withEvents, calendarIncomplete }) => {

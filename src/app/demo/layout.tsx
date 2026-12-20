@@ -7,6 +7,7 @@ import { PrivacyProvider } from "@/components/privacy";
 import { CategoryStylesProvider } from "@/components/custom-glyph";
 import { ThemeToggle } from "@/components/theme";
 import { DemoNudge } from "@/components/demo-nudge";
+import { AskFab } from "@/components/ask-fab";
 import { formatLong, todayInZone } from "@/lib/dates";
 import { APP_NAME } from "@/lib/brand";
 import { Logo } from "@/components/logo";
@@ -42,6 +43,7 @@ export default function DemoLayout({ children }: { children: React.ReactNode }) 
             <ScrollTitle />
             <main id="main"><ScreenFade>{children}</ScreenFade></main>
           </div>
+          <AskFab demo />
           <DemoNudge />
         </div>
       </DemoProvider>

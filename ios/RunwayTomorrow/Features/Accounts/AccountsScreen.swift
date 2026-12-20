@@ -534,6 +534,7 @@ struct AppSettingsSheet: View {
     @Query private var transfers: [TransferRecord]
     @AppStorage(PlanStore.key) private var plansData = Data()
     @AppStorage("rt.appearance") private var appearance = "auto"
+    @AppStorage(CloudSync.strictYesKey) private var strictYes = false
     @State private var cloud = CloudSync.shared
     @State private var minimum: Decimal = 500
     @State private var horizon = 30
@@ -562,6 +563,15 @@ struct AppSettingsSheet: View {
                     Text("How far ahead Plan looks")
                 }
                 .listRowBackground(Color.clear)
+
+                Section {
+                    Toggle("Only say yes from spare cash", isOn: $strictYes)
+                } header: {
+                    Text("Can I afford it?")
+                } footer: {
+                    Text("Off: past your spare cash, a purchase can still be a yes when the extra money already in checking keeps you above your minimum. On: it needs savings or a change.")
+                }
+                .listRowBackground(Theme.surface)
 
                 Section {
                     ChoiceChips(choices: [

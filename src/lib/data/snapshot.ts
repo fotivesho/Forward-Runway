@@ -148,6 +148,7 @@ export function toEngineInput(s: Snapshot, today: ISODate): EngineInput {
       .filter((e) => !e.cancelled && !e.duplicateOf && e.date >= today && e.decision !== "skip" && e.decision !== "postpone" && e.estimateSource !== "not_spending")
       .map((e) => ({ id: e.id, date: e.date, cents: Math.max(0, e.capCents ?? e.estimateCents ?? 0), paymentAccountId: e.paymentAccountId }))
       .filter((p) => p.cents > 0),
+    strictYes: (s.corrections.find((c) => c.kind === "preference" && c.matchKey === "afford_strict")?.value as { on?: boolean } | undefined)?.on === true || undefined,
     everydayPay: String((s.corrections.find((c) => c.kind === "preference" && c.matchKey === "pay_everyday_with")?.value as { with?: string } | undefined)?.with ?? "auto"),
   };
 }

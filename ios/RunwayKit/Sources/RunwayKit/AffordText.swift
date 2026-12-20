@@ -41,6 +41,8 @@ public enum AffordText {
             if check.headline == "Yes, it's already planned." { return "Yes, it's already planned." }
             // From the extra money already in checking, with little left above your minimum: still a yes, said plainly.
             if check.room.cushion != nil && (check.lowestUsual ?? check.lowest).after.cents - check.floorCents < 25_000 { return "Yes, but it's tight." }
+            // Past this pay period's spare cash (or the max card bill): a yes, but never the same yes as a coffee.
+            if check.room.cushion != nil { return check.cash.viaCard != nil && !check.cash.beyondHorizon ? "Yes, but it's over your max card bill." : "Yes, but it's over your spare cash." }
             return "Yes, you can."
         case .yesWithPlan: return check.action.kind == .move ? "Only with savings." : "Only with a change."
         case .notYet: return "Not yet."

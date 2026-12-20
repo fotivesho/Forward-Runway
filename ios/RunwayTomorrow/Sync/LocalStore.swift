@@ -299,6 +299,11 @@ enum LocalStore {
         } else {
             UserDefaults.standard.removeObject(forKey: CloudSync.everydayPayKey)
         }
+        // "Only say yes from spare cash", as set on the website (the phone's own switch is kept when the website has none).
+        let strict = rows(SyncTables.corrections).values.first { $0["kind"]?.string == "preference" && $0["match_key"]?.string == "afford_strict" }
+        if let on = strict?["value"]?.object?["on"]?.bool {
+            UserDefaults.standard.set(on, forKey: CloudSync.strictYesKey)
+        }
     }
 
     /// Empties the phone's money data (your account, or the sample, is loaded again after).

@@ -292,7 +292,7 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
   // covers it: at your usual pace (every bill, plan and everyday cost counted) the balance never goes under
   // your minimum. That's money already there, so it's a plain yes: no move, and your daily limits don't change.
   // On a card too: past its max bill, the money is still there when the bill is paid.
-  if (floorShort === 0 && (shortfall > 0 || keepShort > 0) && lowestUsual.after.cents >= floor) {
+  if (!input.strictYes && floorShort === 0 && (shortfall > 0 || keepShort > 0) && lowestUsual.after.cents >= floor) {
     room.cushion = shortfall + keepShort;
     if (keepShort > 0) room.keep = keepShort;
     room.shortfall = 0;
@@ -370,7 +370,7 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
   // minimum at your usual pace (when that's less).
   const potGap = Math.max(keepIt ? withKeep : shortfall, floorShort);
   const cushionGap = Math.max(floorShort, floor - lowestUsual.after.cents);
-  const usesCushion = cushionGap > 0 && cushionGap < potGap;
+  const usesCushion = !input.strictYes && cushionGap > 0 && cushionGap < potGap;
   const gap = usesCushion ? cushionGap : potGap;
   const needFromSavings = Math.min(available, round1(gap));
   const savingsCovers = gap > 0 && available >= gap;
@@ -512,7 +512,7 @@ export function previewOption(ctx: AffordContext, req: AffordRequest, option: Af
   const lowest = { ...c.lowest, after: { ...c.lowest.after, cents: c.lowest.after.cents + extra } };
   const lowestUsual = c.lowestUsual && { ...c.lowestUsual, after: { ...c.lowestUsual.after, cents: c.lowestUsual.after.cents + extra } };
   // In cash, the extra money already in checking covers the rest when your balance stays at your minimum.
-  const cushion = shortfall > 0 && !!lowestUsual && lowestUsual.after.cents >= c.floorCents;
+  const cushion = !ctx.input.strictYes && shortfall > 0 && !!lowestUsual && lowestUsual.after.cents >= c.floorCents;
   if (cushion) room.cushion = shortfall + (c.room.keep ?? 0);
   if (cushion) room.shortfall = 0;
   const fits = (shortfall === 0 || cushion) && (!card || card.withCents <= card.capCents || cushion) && lowest.after.cents >= c.floorCents;

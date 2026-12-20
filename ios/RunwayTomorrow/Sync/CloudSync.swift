@@ -44,6 +44,8 @@ final class CloudSync {
     nonisolated static let lookDoneKey = "cloud.lookDone"
     nonisolated static let aliasesKey = "cloud.merchantAliases"
     nonisolated static let everydayPayKey = "cloud.everydayPay"
+    /// "Only say yes from spare cash" (the website's afford_strict preference).
+    nonisolated static let strictYesKey = "cloud.strictYes"
 
     var signedIn: Bool { session != nil }
     var site: String { UserDefaults.standard.string(forKey: Self.siteKey) ?? CloudAPI.defaultSite }
@@ -107,7 +109,7 @@ final class CloudSync {
         email = nil
         status = .signedOut
         LocalStore.wipe(context)
-        for key in [SampleSeeder.removedKey, PlanStore.sampleKey, PlanStore.sampleSomedayKey, Self.sourcesKey, Self.excludedKey, Self.bufferKey, Self.everydayPayKey, Self.categoriesKey, Self.monthBudgetsKey, Self.rulesApartKey, Self.aliasesKey, "cloud.lastSync"] {
+        for key in [SampleSeeder.removedKey, PlanStore.sampleKey, PlanStore.sampleSomedayKey, Self.sourcesKey, Self.excludedKey, Self.bufferKey, Self.everydayPayKey, Self.strictYesKey, Self.categoriesKey, Self.monthBudgetsKey, Self.rulesApartKey, Self.aliasesKey, "cloud.lastSync"] {
             UserDefaults.standard.removeObject(forKey: key)
         }
         SampleSeeder.seedIfEmpty(context)
@@ -404,6 +406,11 @@ final class CloudSync {
     /// What pays for everyday spending, as chosen on the website ("auto" until then).
     nonisolated static func everydayPay() -> String {
         UserDefaults.standard.string(forKey: everydayPayKey) ?? "auto"
+    }
+
+    /// "Only say yes from spare cash": nil when off, so the engine input matches the website's.
+    nonisolated static func strictYes() -> Bool? {
+        UserDefaults.standard.bool(forKey: strictYesKey) ? true : nil
     }
 }
 

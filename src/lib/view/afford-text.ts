@@ -82,6 +82,8 @@ export function answerLine(check: AffordCheck): string {
   if (v === "yes" && check.headline === "Yes, it's already planned.") return "Yes, it's already planned.";
   // From the extra money already in checking, with little left above your minimum: still a yes, said plainly.
   if (v === "yes" && check.room.cushion != null && (check.lowestUsual ?? check.lowest).after.cents - check.floorCents < 25_000) return "Yes, but it's tight.";
+  // Past this pay period's spare cash (or the max card bill): a yes, but never the same yes as a coffee.
+  if (v === "yes" && check.room.cushion != null) return check.cash.viaCard && !check.cash.beyondHorizon ? "Yes, but it's over your max card bill." : "Yes, but it's over your spare cash.";
   if (v === "yes") return "Yes, you can.";
   if (v === "yes_with_plan") return check.action.kind === "move" ? "Only with savings." : "Only with a change.";
   return "Not yet.";

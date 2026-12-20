@@ -355,6 +355,9 @@ public struct EngineInput: Codable, Sendable, Hashable {
     /// "Not today" on a likely trip: category → the day it starts again (the web keeps these as
     /// corrections "trip_later:<category>"; the phone keeps them with its own settings).
     public var tripLater: [String: Day]?
+    /// "Only say yes from spare cash": a purchase past this pay period's spare cash (or the max card bill) is
+    /// never a plain yes from the extra money already in checking; it needs savings or a change.
+    public var strictYes: Bool?
 
     public struct PlanCost: Codable, Sendable, Hashable {
         /// The calendar plan it comes from, so checking that plan can leave it out (never counted twice).

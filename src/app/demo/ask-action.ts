@@ -1,0 +1,36 @@
+"use server";
+
+import { getDemoSession } from "@/lib/data/demo-session";
+import { askFor, aiConfigured } from "@/lib/ai/claude";
+import { askRequest } from "@/lib/ai/ask";
+import { screenFor } from "@/lib/ai/ask-chips";
+import * as S from "@/lib/ai/schemas";
+
+type Result = { ok: true; data: { answer: string; followUps: string[] } } | { ok: false; reason: "setup" | "failed"; message: string };
+
+const SCREENS = ["/", "/spend", "/spend/bills", "/spend/trends", "/spend/transactions", "/plan", "/accounts", "/forecast", "/settings"];
+const STARTERS = new Set(SCREENS.flatMap((p) => screenFor(p).chips));
+
+/** Answers for the public demo, saved for the day: the same fictional numbers give the same answer. */
+const saved = new Map<string, string>();
+
+/**
+ * Ask, in the public demo: only the starter questions, about the demo's fictional money. Nobody's real
+ * data is read, and each question is answered at most once a day per server.
+ */
+export async function askDemo(question: string, context?: { screen?: string }): Promise<Result> {
+  const q = String(question).trim();
+  if (!STARTERS.has(q)) return { ok: false, reason: "failed", message: "The demo answers the suggested questions. In your own account you can ask anything." };
+  if (!aiConfigured()) return { ok: false, reason: "setup", message: "Smart help isn't set up yet." };
+  const { snapshot, today } = getDemoSession();
+  const screen = String(context?.screen ?? "").replace(/[^A-Za-z ]/g, "").slice(0, 20);
+  const key = `${today}|${screen}|${q}`;
+  const hit = saved.get(key);
+  if (hit) return { ok: true, data: { answer: hit, followUps: [] } };
+  const a = askRequest(snapshot, today, q, { screen });
+  const out = await askFor(S.answer, { system: a.system, prompt: a.prompt, maxTokens: 4_000, effort: "medium" });
+  if (!out) return { ok: false, reason: "failed", message: "Smart help couldn't answer just now. Try again in a moment." };
+  if (saved.size > 200) saved.clear();
+  saved.set(key, out.answer);
+  return { ok: true, data: { answer: out.answer, followUps: [] } };
+}

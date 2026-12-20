@@ -526,7 +526,7 @@ public enum Afford {
         // covers it: at your usual pace (every bill, plan and everyday cost counted) the balance never goes under
         // your minimum. That's money already there, so it's a plain yes: no move, and your daily limits don't change.
         // On a card too: past its max bill, the money is still there when the bill is paid.
-        if floorShort == 0 && (shortfall > 0 || keepShort > 0) && lowestUsual.after.cents >= floor {
+        if input.strictYes != true && floorShort == 0 && (shortfall > 0 || keepShort > 0) && lowestUsual.after.cents >= floor {
             room.cushion = shortfall + keepShort
             if keepShort > 0 { room.keep = keepShort }
             room.shortfall = 0
@@ -600,7 +600,7 @@ public enum Afford {
         // minimum at your usual pace (when that's less).
         let potGap = max(keepIt ? withKeep : shortfall, floorShort)
         let cushionGap = max(floorShort, floor - lowestUsual.after.cents)
-        let usesCushion = cushionGap > 0 && cushionGap < potGap
+        let usesCushion = input.strictYes != true && cushionGap > 0 && cushionGap < potGap
         let gap = usesCushion ? cushionGap : potGap
         let needFromSavings = min(available, round1(Double(gap)))
         let savingsCovers = gap > 0 && available >= gap
@@ -738,7 +738,7 @@ public enum Afford {
         c.lowest.after.cents += extra
         c.lowestUsual?.after.cents += extra
         // In cash, the extra money already in checking covers the rest when your balance stays at your minimum.
-        let cushion = shortfall > 0 && (c.lowestUsual.map { $0.after.cents >= c.floorCents } ?? false)
+        let cushion = ctx.input.strictYes != true && shortfall > 0 && (c.lowestUsual.map { $0.after.cents >= c.floorCents } ?? false)
         if cushion {
             c.room.cushion = shortfall + (c.room.keep ?? 0)
             c.room.shortfall = 0

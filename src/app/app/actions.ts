@@ -409,6 +409,14 @@ export async function saveEverydayPay(value: string): Promise<{ ok: boolean }> {
   return { ok: !error };
 }
 
+/** "Only say yes from spare cash" (Can I afford it?). */
+export async function saveAffordStrict(on: boolean): Promise<{ ok: boolean }> {
+  const { supabase } = await session();
+  const { error } = await supabase.from("corrections").upsert({ kind: "preference", match_key: "afford_strict", value: { on: on === true } }, { onConflict: "user_id,kind,match_key" });
+  revalidatePath("/app", "layout");
+  return { ok: !error };
+}
+
 /** "My pay varies": plan this paycheck at `cents` (your lowest likely pay), or back at its usual amount (null). */
 export async function setPayFloor(ruleId: string, cents: number | null): Promise<{ ok: boolean }> {
   const { supabase } = await session();

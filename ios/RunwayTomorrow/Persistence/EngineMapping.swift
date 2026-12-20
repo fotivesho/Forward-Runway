@@ -33,6 +33,7 @@ enum EngineMapping {
             ),
             everydayPay: CloudSync.everydayPay()
         )
+        input.strictYes = CloudSync.strictYes()
         // Bank names in capitals read "Total Checking ••5468", as the website shows them (load.ts niceName).
         // Only here, for what you see: your records keep the bank's name.
         input.accounts = input.accounts.map { a in
