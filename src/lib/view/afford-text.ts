@@ -183,7 +183,7 @@ export function explain(check: AffordCheck, reservedCents = 0, fixLabel?: string
       // spare cash tile says it (to the nearest dollar).
       const beforeD = Math.round(r.before / 100) * 100;
       const pastD = Math.round((r.before + past) / 100) * 100 - beforeD;
-      return { title: "Fits", why: `It's ${dollars(pastD)} more than your ${dollars(beforeD)} spare cash for ${period}, so that comes from ${xtra}. ${stays}` };
+      return { title: "Fits", why: beforeD > 0 ? `It's ${dollars(pastD)} more than your ${dollars(beforeD)} spare cash for ${period}, so that comes from ${xtra}. ${stays}` : `Your plans already use the spare cash for ${period}, so this comes from ${xtra}. ${stays}` };
     }
     if (leavesTooLittle(check)) {
       return { title: "With a change", why: `Fits if you spend less until ${formatShort(r.end)}: it leaves ${dollars(r.after)} for everyday things, and you usually spend about ${dollars(r.usualAhead!)}.` };

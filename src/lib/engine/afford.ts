@@ -151,7 +151,11 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
   const eventsById = new Map(ctx.events.map((e) => [e.id, e]));
   const planned = dp.advice
     .map((a) => ({ a, e: eventsById.get(a.eventId)! }))
-    .filter((x) => x.e && x.a.capCents > 0);
+    .filter((x) => x.e)
+    // Each plan counts at what you plan to spend (as Today, Plan and Add a plan count it), not at a lower
+    // suggestion: a plan the advisor would skip still takes its money until you skip it.
+    .map((x) => ({ e: x.e, a: { ...x.a, capCents: x.e.decision === "skip" || x.e.decision === "postpone" ? 0 : Math.max(x.a.capCents, x.e.userCapCents ?? x.e.estimateCents) } }))
+    .filter((x) => x.a.capCents > 0);
   const pots = periods.map((p, i) => {
     const pool = i === 0 ? dp.poolCents : p.budgetCents - Math.round((p.budgetCents * pct) / 100);
     const plans = planned.filter((x) => x.e.date >= p.start && x.e.date <= p.end);

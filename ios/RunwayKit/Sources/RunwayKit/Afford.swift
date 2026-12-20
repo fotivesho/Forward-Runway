@@ -400,7 +400,13 @@ public enum Afford {
         let periods = dp.allowance.periods
         let pct = ctx.calendarIncomplete ? min(50, max(0, input.settings.unseenPlansBufferPct)) : 0
         let eventsById = Dictionary(ctx.events.map { ($0.id, $0) }, uniquingKeysWith: { _, b in b })
-        let planned = dp.advice.compactMap { a in eventsById[a.eventId].map { (advice: a, event: $0) } }.filter { $0.advice.capCents > 0 }
+        // Each plan counts at what you plan to spend (as Today, Plan and Add a plan count it), not at a lower
+        // suggestion: a plan the advisor would skip still takes its money until you skip it.
+        let planned = dp.advice.compactMap { a in eventsById[a.eventId].map { e -> (advice: EventAdvice, event: PlannedEvent) in
+            var a = a
+            a.capCents = e.decision == .skip || e.decision == .postpone ? 0 : max(a.capCents, e.userCapCents ?? e.estimateCents)
+            return (advice: a, event: e)
+        } }.filter { $0.advice.capCents > 0 }
         let pots: [Pot] = periods.enumerated().map { i, p in
             let pool = i == 0 ? dp.poolCents : p.budgetCents - ForecastEngine.jsRound(Double(p.budgetCents * pct) / 100)
             let plans = planned.filter { $0.event.date >= p.start && $0.event.date <= p.end }
