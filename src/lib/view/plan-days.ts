@@ -150,7 +150,11 @@ export function planDays(
       hasIn: d.items.some((i) => i.cashEffectCents > 0),
       // A bill or payment, not everyday spending already done (a lunch isn't a bill).
       hasOut: d.items.some((i) => i.cashEffectCents < 0 && !(i.source === "one_time" && i.kind === "expense")),
-      tripLikely: !!l?.reasons.some((r) => / likely/.test(r)),
+      // A likely shop, unless that day already has it scheduled (groceries bill on the day): the open day shows the same.
+      tripLikely: !!l?.reasons.some((r) => {
+        const what = r.match(/^(.+?) likely/)?.[1]?.toLowerCase();
+        return !!what && ![...d.items, ...d.nonCashItems].some((it) => (it.category ?? "").toLowerCase() === what || it.label.toLowerCase().includes(what));
+      }),
       lean: leanSet.has(d.date),
       low: d.date === limitsLow[0],
       moveHere: need > 0 && firstUnder === d.date,

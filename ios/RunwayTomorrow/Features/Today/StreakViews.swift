@@ -108,18 +108,7 @@ struct WeekRecapCard: View {
                         .monospacedDigit()
                         .foregroundStyle(Theme.display)
                 }
-                HStack(spacing: 6) {
-                    ForEach(0..<7, id: \.self) { i in
-                        let r = week.days.first { ($0.date.weekday + 6) % 7 == i }
-                        let color: Color? = r.map { $0.under ? ($0.lean ? Theme.warn : Theme.brand) : Theme.outflow }
-                        Text(letters[i])
-                            .font(.caption2.weight(.bold))
-                            .foregroundStyle(color ?? Color.secondary.opacity(0.6))
-                            .frame(maxWidth: .infinity, minHeight: 30)
-                            .background((color ?? Theme.hairline).opacity(color == nil ? 0.5 : 0.16), in: .rect(cornerRadius: 9, style: .continuous))
-                    }
-                }
-                .frame(maxWidth: 300)
+                // The day-by-day ticks live once, in Daily limits (tap a day there); this card keeps the week's count.
                 if week.limitCents > 0 {
                     HStack(spacing: 4) {
                         Text("Spent \(Format.dollars(week.spentCents)) of \(Format.dollars(week.limitCents))")

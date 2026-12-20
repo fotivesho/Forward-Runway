@@ -205,7 +205,7 @@ struct PlanCalendarView: View {
     private var legend: some View {
         HStack(spacing: 10) {
             dot(Theme.brand, "Fits")
-            dot(Theme.warn, "With a change")
+            dot(Theme.warn, "Heads-up")
             dot(Theme.danger, "Not yet")
             dot(Color.secondary.opacity(0.6), "Add a price")
         }

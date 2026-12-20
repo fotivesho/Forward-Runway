@@ -63,7 +63,7 @@ struct DayByDayCard: View {
                 keyItem(Theme.inflow, "Money in")
                 keyItem(Theme.outflow, "Bill")
                 keyItem(Theme.info, "Plan")
-                HStack(spacing: 4) { Image(systemName: "lightbulb.fill").scaledFont(10).foregroundStyle(Theme.warn); Text("Likely trip") }
+                HStack(spacing: 4) { Image(systemName: "lightbulb.fill").scaledFont(10).foregroundStyle(Theme.warn); Text("Likely shop") }
                 HStack(spacing: 4) { Text("~").fontWeight(.semibold).foregroundStyle(.tertiary); Text("First look") }
             }
             .font(.caption)
@@ -162,7 +162,7 @@ struct DayByDayCard: View {
                 Spacer(minLength: 4)
                 VStack(alignment: .trailing, spacing: 0) {
                     if let l = r.limit {
-                        Text("\(l.firm ? "" : "~")\(Format.dollars(everyday(r)))")
+                        Text("\(l.firm ? "" : "~")\(everyday(r) % 100 == 0 ? Format.dollars(everyday(r)) : Format.exact(everyday(r)))")
                             .font(.system(.body, design: .serif).weight(.semibold))
                             .monospacedDigit()
                             .foregroundStyle(Theme.display)
@@ -320,6 +320,12 @@ struct DayByDayCard: View {
                     return !(items + cardItems).contains { ($0.category ?? "").lowercased() == what || $0.label.lowercased().contains(what) }
                 }
                 if !reasons.isEmpty { ReasonRows(reasons: reasons, date: r.date, today: today) }
+            }
+            // The 1st of a month where the limit steps: say why, as Today does.
+            if let l = r.limit, r.date.dayOfMonth == 1, r.date != today,
+               let prev = days.rows.first(where: { $0.date == r.date.adding(days: -1) })?.limit, abs(l.cents - prev.cents) >= 500 {
+                Text("New month: from today, limits follow \(r.date.date().formatted(.dateTime.month(.wide)))'s budgets.")
+                    .font(.footnote).foregroundStyle(.secondary)
             }
             if let why = smallWhy(r) {
                 Text(why).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)

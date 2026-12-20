@@ -171,7 +171,12 @@ public struct PlanDays: Codable, Sendable, Hashable {
                 hasIn: d.items.contains { $0.cashEffectCents > 0 },
                 // A bill or payment, not everyday spending already done (a lunch isn't a bill).
                 hasOut: d.items.contains { $0.cashEffectCents < 0 && !($0.source == .oneTime && $0.kind == .expense) },
-                tripLikely: l?.reasons.contains { $0.contains(" likely") } ?? false,
+                // A likely shop, unless that day already has it scheduled: the open day shows the same.
+                tripLikely: l?.reasons.contains { reason in
+                    guard let at = reason.range(of: " likely") else { return false }
+                    let what = reason[..<at.lowerBound].lowercased()
+                    return !(d.items + d.nonCashItems).contains { ($0.category ?? "").lowercased() == what || $0.label.lowercased().contains(what) }
+                } ?? false,
                 lean: m.leanDates.contains(d.date),
                 low: d.date == low.0,
                 moveHere: need > 0 && firstUnder == d.date,

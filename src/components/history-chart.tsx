@@ -37,7 +37,8 @@ export function HistoryChart({
   const sel = bars.find((b) => b.key === selected) ?? null;
 
   return (
-    <div>
+    // Kept to a readable width on desktop, so bars stay close enough to compare.
+    <div className="mx-auto w-full max-w-xl">
       <p className="flex min-h-5 items-baseline justify-between gap-2 text-sm" aria-live="polite">
         {sel ? (
           <>
@@ -57,7 +58,7 @@ export function HistoryChart({
           </>
         )}
       </p>
-      <div className="relative mt-5 flex h-28 items-end gap-1.5" role="group" aria-label="Past and expected amounts">
+      <div className="relative mt-5 flex h-28 items-end gap-1.5 sm:h-36" role="group" aria-label="Past and expected amounts">
         {avg > 0 && <AvgLine bottom={`${(avg / max) * 100}%`} label={null} />}
         {bars.map((b, i) => {
           const h = Math.max(4, (b.cents / max) * 100);

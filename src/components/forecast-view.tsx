@@ -385,7 +385,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
         <span className="flex items-center gap-1"><span aria-hidden className="h-1.5 w-1.5 rounded-full bg-in" />Money in</span>
         <span className="flex items-center gap-1"><span aria-hidden className="h-1.5 w-1.5 rounded-full bg-out" />Bill</span>
         <span className="flex items-center gap-1"><span aria-hidden className="h-1.5 w-1.5 rounded-full bg-info" />Plan</span>
-        <span className="flex items-center gap-1"><Lightbulb size={11} className="text-warn" aria-hidden />Likely trip</span>
+        <span className="flex items-center gap-1"><Lightbulb size={11} className="text-warn" aria-hidden />Likely shop</span>
         <span className="flex items-center gap-1"><span aria-hidden className="font-semibold text-faint">~</span>First look</span>
         {pd.rows.some((x) => x.lean) && <span className="flex items-center gap-1"><span aria-hidden className="font-medium text-warn/80">needs only</span>bills, savings and plans use up that pay period&apos;s spare cash</span>}
       </p>
@@ -425,7 +425,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
 
                 </span>
                 <span className="w-16 text-right text-base font-semibold leading-tight tabular text-display">
-                  {l ? <>{l.firm ? "" : "~"}<Money cents={l.cents} whole /></> : "—"}
+                  {l ? <>{l.firm ? "" : "~"}<Money cents={l.cents} whole={l.cents % 100 === 0} /></> : "—"}
                   {l && l.spent > 0 && <span className="block font-sans text-[10px] font-normal text-faint">left</span>}
                 </span>
                 <span className="flex w-20 items-center justify-end gap-1 text-right text-xs tabular text-muted">
@@ -453,6 +453,12 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
                       <Money cents={f.startingCashCents} whole className="font-semibold text-ink" /> in checking now. <Money cents={land} whole className="font-semibold text-ink" /> is where today ends, after {l && l.spent > 0 ? "what you've spent today and " : ""}your usual spending for the rest of it.
                     </p>
                   )}
+                  {(() => {
+                    // The 1st of a month where the limit steps: say why, as Today does.
+                    const prev = rowOf.get(addDays(d.date, -1))?.limit;
+                    if (!l || !prev || !d.date.endsWith("-01") || d.date === today || Math.abs(l.cents - prev.cents) < 500) return null;
+                    return <p className="text-[13px] text-muted">New month: from today, limits follow {new Date(`${d.date}T12:00:00`).toLocaleString("en-US", { month: "long" })}&apos;s budgets.</p>;
+                  })()}
                   {l && (() => {
                     // "Tuesdays run quiet" only when most of the last six Tuesdays agree (4 of 6), the same days the chart below shows.
                     const pw = pastWeekdays(snapshot, today, d.date, r.everydayLimit);
