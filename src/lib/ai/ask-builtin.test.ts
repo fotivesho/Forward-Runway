@@ -79,6 +79,7 @@ describe("typed afford and cash questions", () => {
     expect(ask("can I afford $1,700 on payday?")).toMatch(/^\$1,700 on payday, Wed Dec 23:/);
     expect(ask("$400 tv on friday")).toMatch(/^\$400 on Fri Dec 25:/);
     expect(ask("when do I get paid?")).toMatch(/^Next payday is Wed Dec 23/);
+    expect(ask("how much can I spend this week?")).toMatch(/^\$\d+ today\. Until payday/);
     expect(ask("how much is left for dining?")).toMatch(/^Dining: \$\d+ left of your \$\d+ budget/);
     expect(ask("are we on track for the wedding?")).toMatch(/^Wedding: \$[\d,]+ saved of/);
     expect(ask("How much cash do I have?")).not.toContain("..");

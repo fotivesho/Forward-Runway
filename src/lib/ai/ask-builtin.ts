@@ -125,6 +125,12 @@ export function builtinAnswer(m: DashboardModel, today: ISODate, question: strin
     return `${$(amount)} ${when}: ${answerLine(check, date === today ? { amountCents: amount, leftTodayCents: m.spendToday.cents } : undefined)} ${first} To check it on a card, use Can I afford it? on Today.`;
   }
   const topic = typedTopic(question);
+  if (topic === "spend") {
+    const st = m.spendToday;
+    const until = pay ? `payday (${formatWeekday(pay)} ${formatShort(pay)})` : period ? formatShort(period.end) : "payday";
+    const days = period ? m.plan.days.filter((d) => d.date >= today && d.date <= period.end).length : 0;
+    return `${$(st.cents)} today. Until ${until} you have ${period ? $(period.freeCents) : "no"} spare cash after bills, savings and plans${days > 1 && period ? `, about ${$(period.freeCents / days)} a day over the ${days} days` : ""}. Today's limit is the tighter of that and your budgets.`;
+  }
   if (topic === "payday") {
     if (!pay) return "There's no paycheck coming up in your repeating money. Add your pay in Bills to see it.";
     const inc = m.upcoming.find((it) => it.date === pay && it.cashEffectCents > 0);

@@ -74,8 +74,9 @@ export function affordDate(text: string, today: string, payday: string | null): 
 }
 
 /** A typed question about a topic answered from your own numbers: payday, a budget's room, or a goal. */
-export function typedTopic(text: string): "payday" | "budget" | "goal" | null {
+export function typedTopic(text: string): "payday" | "budget" | "goal" | "spend" | null {
   const t = text.toLowerCase().replace(/[’']/g, "'");
+  if (/\bhow much (can|could|should) (i|we) (spend|use)\b|\bwhat can (i|we) spend\b|\bsafe to spend\b/.test(t)) return "spend";
   if (/\b(when|next)\b.*\b(paid|pay ?day|paycheck|pay check)\b|\bpay ?day\b.*\bwhen\b/.test(t)) return "payday";
   if (/\b(left|remaining|room)\b.*\b(for|on|in)\b\s+\w+/.test(t)) return "budget";
   if (/\b(goal|wedding|saving for|save for)\b/.test(t) && /\b(track|short|close|progress|behind|reach|make it|how much|enough)\b/.test(t)) return "goal";
