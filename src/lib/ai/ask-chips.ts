@@ -32,3 +32,24 @@ export function builtinChips(path: string): string[] {
   const own = screenFor(path).chips.filter((c) => BUILTIN_QUESTIONS.has(c));
   return own.length ? own : screenFor("/").chips;
 }
+
+/** Words that point at each built-in question, most specific first (the demo's own typed questions). */
+const CLOSEST: Array<[RegExp, string]> = [
+  [/\b(last|runway|months?|emergency|lose|lost|job)\b/, "How long would my savings last?"],
+  [/\b(lowest|low point|dip|tight(est)?|minimum|overdraft|run out|short)\b/, "When is my lowest balance?"],
+  [/\b(before payday|until payday|bills?|subscriptions?|coming out|due)\b/, "What's coming out before payday?"],
+  [/\b(over budget|furthest over|overspen\w*|over)\b/, "Which budget am I furthest over?"],
+  [/\b(set aside|plans?|saved for|trip|wedding|flights?)\b/, "How much have I set aside for plans?"],
+  [/\b(biggest|largest|expensive|most)\b/, "What's my biggest cost coming up?"],
+  [/\b(on track|this month|budget|doing)\b/, "Am I on track this month?"],
+  [/\b(this week|coming up|next few days|week)\b/, "What's coming up this week?"],
+  [/\b(today|limit|spend|afford|why)\b/, "Why is today's limit this number?"],
+];
+
+/** The built-in question closest to what you typed, or null when nothing fits. */
+export function closestBuiltin(text: string): string | null {
+  const t = text.toLowerCase().replace(/[’']/g, "'");
+  const exact = [...BUILTIN_QUESTIONS].find((b) => b.toLowerCase() === t.trim());
+  if (exact) return exact;
+  return CLOSEST.find(([re]) => re.test(t))?.[1] ?? null;
+}

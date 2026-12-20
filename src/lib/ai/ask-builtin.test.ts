@@ -41,3 +41,16 @@ describe("built-in answers", () => {
     expect(builtinAnswer(m, today, "Why do my weekends cost more?")).toBeNull();
   });
 });
+
+describe("the demo's typed questions", () => {
+  it("go to the closest built-in question, and each one is a demo starter", async () => {
+    const { closestBuiltin, screenFor, BUILTIN_QUESTIONS } = await import("./ask-chips");
+    expect(closestBuiltin("how long could I survive if I lost my job?")).toBe("How long would my savings last?");
+    expect(closestBuiltin("when am I tightest")).toBe("When is my lowest balance?");
+    expect(closestBuiltin("what bills are due soon")).toBe("What's coming out before payday?");
+    expect(closestBuiltin("can I afford dinner today?")).toBe("Why is today's limit this number?");
+    expect(closestBuiltin("hello there")).toBeNull();
+    const starters = new Set(["/", "/spend", "/plan", "/forecast", "/insights", "/accounts", "/spend/bills", "/spend/budget"].flatMap((p) => screenFor(p).chips));
+    for (const q of BUILTIN_QUESTIONS) expect(starters.has(q), q).toBe(true);
+  });
+});

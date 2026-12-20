@@ -6,10 +6,10 @@ import { ArrowUp, Sparkles } from "lucide-react";
 import { askMoney } from "@/app/app/ai-actions";
 import { useSmart } from "./smart-ctx";
 import { Modal } from "./modal";
-import { builtinChips, screenFor } from "@/lib/ai/ask-chips";
+import { builtinChips, closestBuiltin, screenFor } from "@/lib/ai/ask-chips";
 import { askDemo } from "@/app/demo/ask-action";
 
-type Turn = { q: string; a: string | null; error?: string; followUps: string[] };
+type Turn = { q: string; a: string | null; error?: string; followUps: string[]; /** The demo's closest question to what you typed. */ asked?: string };
 
 /**
  * Ask, from anywhere: a floating button on every screen (when smart help is on) that opens a chat about
@@ -33,9 +33,15 @@ export function AskFab({ demo = false, builtinOnly = false }: { demo?: boolean; 
     setOpen(true);
     setQ("");
     const prior = turns.at(-1);
-    setTurns((t) => [...t, { q: text, a: null, followUps: [] }]);
+    // The demo answers its own questions: a typed one goes to the closest of them, and says which.
+    const mapped = demo ? closestBuiltin(text) : text;
+    if (!mapped) {
+      setTurns((t) => [...t, { q: text, a: null, followUps: [], error: "The demo can answer questions like the ones below. In your own account you can ask anything." }]);
+      return;
+    }
+    setTurns((t) => [...t, { q: text, a: null, followUps: [], asked: mapped !== text ? mapped : undefined }]);
     start(async () => {
-      const r = await (demo ? askDemo : askMoney)(text, { screen: screen.name, before: prior?.a ? { q: prior.q, a: prior.a } : undefined });
+      const r = await (demo ? askDemo : askMoney)(mapped, { screen: screen.name, before: prior?.a ? { q: prior.q, a: prior.a } : undefined });
       setTurns((t) => t.map((x, i) => (i === t.length - 1 ? (r.ok ? { ...x, a: r.data.answer, followUps: r.data.followUps } : { ...x, error: r.message }) : x)));
     });
   };
@@ -73,6 +79,7 @@ export function AskFab({ demo = false, builtinOnly = false }: { demo?: boolean; 
           {turns.map((t, i) => (
             <div key={i} className="space-y-2">
               <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-brand px-3 py-2 text-sm text-[var(--color-brand-ink)]">{t.q}</p>
+              {t.asked && <p className="text-[11px] text-faint">Answering: {t.asked}</p>}
               {t.a && <p className="w-fit max-w-[92%] whitespace-pre-line rounded-2xl rounded-bl-md bg-surface-2 px-3 py-2 text-sm leading-relaxed text-ink">{t.a}</p>}
               {!t.a && !t.error && busy && i === turns.length - 1 && <div className="h-10 w-2/3 animate-pulse rounded-2xl bg-line/70" aria-label="Thinking" />}
               {t.error && <p className="text-sm text-muted">{t.error}</p>}
@@ -87,12 +94,13 @@ export function AskFab({ demo = false, builtinOnly = false }: { demo?: boolean; 
           )}
           <div ref={end} />
         </div>
-        {demo ? <p className="mt-4 text-sm text-muted">In your own account you can ask anything.</p> : <form onSubmit={(e) => { e.preventDefault(); ask(q); }} className="mt-4 flex items-center gap-2">
-          <input value={q} onChange={(e) => setQ(e.target.value)} maxLength={300} placeholder="Ask anything about your money" aria-label="Your question" className="input flex-1 rounded-full" />
+        <form onSubmit={(e) => { e.preventDefault(); ask(q); }} className="mt-4 flex items-center gap-2">
+          <input value={q} onChange={(e) => setQ(e.target.value)} maxLength={300} placeholder={demo ? "Ask about the demo's money" : "Ask anything about your money"} aria-label="Your question" className="input flex-1 rounded-full" />
           <button type="submit" disabled={busy || q.trim().length < 3} className="btn btn-primary grid h-10 w-10 place-items-center rounded-full p-0" aria-label="Ask">
             <ArrowUp size={18} aria-hidden />
           </button>
-        </form>}
+        </form>
+        {demo && <p className="mt-2 text-[11px] text-faint">The demo answers from its own numbers. In your own account you can ask anything.</p>}
         <p className="mt-2 text-[11px] text-faint">Just answers and ideas. Nothing in your budget changes unless you change it.</p>
       </Modal>
     </>
