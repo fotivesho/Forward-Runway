@@ -76,7 +76,8 @@ struct PlanBuilder: View {
             for it in d.items {
                 if it.kind == .income && it.cashEffectCents > 0 { pay += it.cashEffectCents }
                 else if it.kind == .savingsTransfer { savings -= it.cashEffectCents }
-                else if Self.billKinds.contains(it.kind) && it.cashEffectCents < 0 { bills -= it.cashEffectCents }
+                // A purchase you already made (still pending) is everyday spending, not a bill (plan-builder.tsx).
+                else if Self.billKinds.contains(it.kind) && it.cashEffectCents < 0 && !(it.source == .oneTime && it.date <= today) { bills -= it.cashEffectCents }
             }
         }
         let plans = state.views.filter { $0.event.date >= p.start && $0.event.date <= p.end && $0.event.decision != .skip && ($0.advice?.capCents ?? 0) > 0 }

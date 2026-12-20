@@ -168,7 +168,7 @@ struct AskSheet: View {
     static let builtin: Set<String> = [
         "Why is today's limit this number?", "What's coming up this week?", "Am I on track this month?",
         "What's my biggest cost coming up?", "How much have I set aside for plans?", "Which budget am I furthest over?",
-        "How long would my savings last?", "When is my lowest balance?", "What's coming out before payday?",
+        "How long would my savings last?", "When is my lowest balance?", "What's coming out before payday?", "What are all my subscriptions?",
     ]
 
     struct Turn: Identifiable {

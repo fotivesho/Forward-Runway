@@ -25,6 +25,7 @@ export const BUILTIN_QUESTIONS = new Set([
   "How long would my savings last?",
   "When is my lowest balance?",
   "What's coming out before payday?",
+  "What are all my subscriptions?",
 ]);
 
 /** The screen's questions that can be answered without smart help (Today's when none of its own can). */

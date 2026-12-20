@@ -99,7 +99,8 @@ export function PlanBuilder({ snapshot, today, nextPayday, events, calendarIncom
       for (const it of d.items) {
         if (it.kind === "income" && it.cashEffectCents > 0) pay += it.cashEffectCents;
         else if (it.kind === "savings_transfer") savings -= it.cashEffectCents;
-        else if (BILL_KINDS.has(it.kind) && it.cashEffectCents < 0) bills -= it.cashEffectCents;
+        // A purchase you already made (still pending) is everyday spending, not a bill.
+        else if (BILL_KINDS.has(it.kind) && it.cashEffectCents < 0 && !(it.source === "one_time" && it.date <= today)) bills -= it.cashEffectCents;
       }
     }
     const plans = m.allEvents.filter((v) => v.event.date >= period.start && v.event.date <= period.end && v.event.decision !== "skip" && (v.advice?.capCents ?? 0) > 0);

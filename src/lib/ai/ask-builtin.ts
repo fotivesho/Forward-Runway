@@ -1,5 +1,5 @@
 import { addDays, formatShort, formatWeekday, type ISODate } from "../dates";
-import type { DashboardModel } from "../view/dashboard";
+import { monthlyEquivalent, type DashboardModel } from "../view/dashboard";
 import { toEngineInput, type Snapshot } from "../data/snapshot";
 import { buildForecast } from "../engine";
 import { realLine } from "../view/real-line";
@@ -96,12 +96,20 @@ export function builtinAnswer(m: DashboardModel, today: ISODate, question: strin
   }
   if (question === "What's coming out before payday?") {
     if (!pay) return null;
-    const rows = m.upcoming.filter((it) => it.date >= today && it.date < pay && it.cashEffectCents < 0);
+    // Not a purchase you already made today (still pending): that is spent, not coming out.
+    const rows = m.upcoming.filter((it) => it.date >= today && it.date < pay && it.cashEffectCents < 0 && !(it.source === "one_time" && it.date <= today));
     const plans = m.allEvents.filter((v) => !v.duplicate && v.plannedCents > 0 && v.event.date >= today && v.event.date < pay);
     const total = rows.reduce((t, it) => t - it.cashEffectCents, 0) + plans.reduce((t, v) => t + v.plannedCents, 0);
     if (!rows.length && !plans.length) return `Nothing scheduled before payday (${formatShort(pay)}) besides your usual everyday spending.`;
     const list = [...rows.map((it) => `${it.label} ${$(it.cashEffectCents)}`), ...plans.map((v) => `${v.event.title} ${$(v.plannedCents)}`)].slice(0, 6);
     return `${$(total)} comes out of checking before payday (${formatWeekday(pay)} ${formatShort(pay)}): ${list.join(", ")}. Plus your usual everyday spending, which today's limit already allows for.`;
+  }
+  if (question === "What are all my subscriptions?") {
+    if (!s) return null;
+    const subs = s.rules.filter((r) => r.kind === "subscription" && r.active !== false).map((r) => ({ name: r.name, cents: monthlyEquivalent(r) })).sort((a, b) => b.cents - a.cents);
+    if (!subs.length) return "No subscriptions found among your repeating payments.";
+    const total = subs.reduce((t, x) => t + x.cents, 0);
+    return `${subs.length} subscription${subs.length === 1 ? "" : "s"}, about ${$(total)} a month: ${subs.map((x) => `${x.name} ${$(x.cents)}`).join(", ")}. You can pause or cancel any of them under Bills.`;
   }
   return null;
 }

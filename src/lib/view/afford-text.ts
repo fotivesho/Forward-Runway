@@ -172,7 +172,8 @@ export function explain(check: AffordCheck, reservedCents = 0, fixLabel?: string
     // Past this pay period's spare cash, covered by the extra money already in checking.
     if (r.cushion != null) {
       // Named in dollars: how far above your minimum checking already sits at its lowest point.
-      const xtra = `the ${dollars(Math.floor(((check.lowestUsual ?? check.lowest).before.cents - floor) / 100) * 100)} extra already in checking`;
+      // Rounded like every other dollar on screen, so it matches Forecast's "$X above your minimum".
+      const xtra = `the ${dollars((check.lowestUsual ?? check.lowest).before.cents - floor)} extra already in checking`;
       const past = r.cushion - (r.keep ?? 0);
       const stays = `Your balance stays at least ${dollars(after - floor)} above your ${dollars(floor)} minimum.`;
       if (card) return { title: "Fits", why: `${card.name} bill ${formatShort(card.due)} becomes ${dollars(card.withCents)}, ${dollars(Math.ceil(r.cushion / 100) * 100)} more than checking can cover by then, and ${xtra} covers it. ${stays}` };
