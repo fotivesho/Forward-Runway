@@ -551,7 +551,7 @@ private struct DayCapsStrip: View {
         var text = "Until payday these add up to \(Format.dollars(limits + plans))"
         text += plans > 0 ? ": \(Format.dollars(plans)) for plans and \(Format.dollars(limits)) of" : " of"
         text += " your \(Format.dollars(spareCents)) spare cash"
-        text += spareCents > limits + 500 ? ", so \(Format.dollars(spareCents - limits)) stays free." : "."
+        text += spareCents > limits + 500 ? "; the other \(Format.dollars(spareCents - limits)) isn't given to a day yet, so it's there if you need it." : "."
         return text
     }
 
@@ -570,7 +570,7 @@ private struct DayCapsStrip: View {
                 .alert("Daily limits", isPresented: $showInfo) {
                     Button("OK", role: .cancel) {}
                 } message: {
-                    Text("A reasonable most to spend each day until payday. Days with a plan get room for it, and spending less one day rolls into the days ahead." + (untilPayday.map { "\n\n" + $0 } ?? ""))
+                    Text("A reasonable most to spend each day until payday. Days with a plan get room for it, and spending less one day rolls into the days ahead.")
                 }
                 Spacer(minLength: 0)
                 if days.count > 7 {
@@ -578,6 +578,13 @@ private struct DayCapsStrip: View {
                                selection: $span)
                         .frame(width: 176)
                 }
+            }
+            // How the limits connect to the hero's spare cash, in plain sight (as on the website).
+            if let untilPayday {
+                Text(untilPayday)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             ScrollView(.horizontal) {
                 LazyHStack(spacing: 10) {

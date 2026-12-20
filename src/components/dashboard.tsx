@@ -337,13 +337,7 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
   return (
     <section className="panel p-4 sm:p-5" aria-labelledby="caps-title">
       <div className="mb-3 flex items-center justify-between gap-2">
-        <h2 id="caps-title" className="text-base font-bold text-ink">Daily limits<Info label="Daily limits">A reasonable most to spend each day until payday. It starts from what you have left after bills and savings, adds room on days with a plan (blue dot), and follows your habits: busier weekdays and payday get more, quiet days less, and a trip that&apos;s due (like groceries, when it&apos;s been a while) gets room on the day it&apos;s likely (small spark). Spend less one day and the rest rolls into the days ahead. Under each day, a blue dot is a plan and a gold dot a tight day (a smaller limit). Faded days come after payday and settle closer to the day.{toPay.length > 1 && (
-          <span className="mt-1.5 block">
-            Until payday these add up to <Money cents={limitsSum + plansSum} whole className="font-semibold" />
-            {plansSum > 0 ? <>: <Money cents={plansSum} whole className="font-semibold" /> for plans and <Money cents={limitsSum} whole className="font-semibold" /> of</> : <> of</>}
-            {" "}your <Money cents={spare} whole className="font-semibold" /> spare cash{spare > limitsSum + 500 ? <>, so <Money cents={spare - limitsSum} whole className="font-semibold" /> stays free.</> : "."}
-          </span>
-        )}</Info></h2>
+        <h2 id="caps-title" className="text-base font-bold text-ink">Daily limits<Info label="Daily limits">A reasonable most to spend each day until payday. It starts from what you have left after bills and savings, adds room on days with a plan (blue dot), and follows your habits: busier weekdays and payday get more, quiet days less, and a trip that&apos;s due (like groceries, when it&apos;s been a while) gets room on the day it&apos;s likely (small spark). Spend less one day and the rest rolls into the days ahead. Under each day, a blue dot is a plan and a gold dot a tight day (a smaller limit). Faded days come after payday and settle closer to the day.</Info></h2>
         {days.length > 7 && (
           <div role="group" aria-label="How far ahead" className="flex rounded-full border border-line p-0.5">
             {([7, 30, 90] as const).map((n) => (
@@ -355,6 +349,14 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
           </div>
         )}
       </div>
+      {/* How the limits connect to the hero's spare cash, in plain sight (not only behind the ⓘ). */}
+      {toPay.length > 1 && (
+        <p className="-mt-1 mb-3 text-[12.5px] leading-snug text-muted">
+          Until payday these add up to <Money cents={limitsSum + plansSum} whole className="font-semibold text-ink" />
+          {plansSum > 0 ? <>: <Money cents={plansSum} whole className="font-semibold text-ink" /> for plans and <Money cents={limitsSum} whole className="font-semibold text-ink" /> of</> : <> of</>}
+          {" "}your <Money cents={spare} whole className="font-semibold text-ink" /> spare cash{spare > limitsSum + 500 ? <>; the other <Money cents={spare - limitsSum} whole className="font-semibold text-ink" /> isn&apos;t given to a day yet, so it&apos;s there if you need it.</> : "."}
+        </p>
+      )}
       <ol className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }} aria-label="Daily limits">
         {visible.map((d) => {
           const on = selected === d.date;
