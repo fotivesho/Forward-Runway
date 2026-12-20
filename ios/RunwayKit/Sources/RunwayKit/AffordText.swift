@@ -43,7 +43,7 @@ public enum AffordText {
         }
         let days = max(0, check.room.start.days(until: check.room.end))
         let ahead = days > 0
-            ? ", so the next \(days == 1 ? "day gets" : "\(days) days get") about \(dollars(max(1, Cents(ForecastEngine.jsRound(Double(over) / Double(days)))) * 100))\(days == 1 ? "" : " a day") less"
+            ? ", so \(days == 1 ? "tomorrow gets" : "the next \(days) days, through \(check.room.end.short), get") about \(dollars(max(1, Cents(ForecastEngine.jsRound(Double(over) / Double(days)))) * 100))\(days == 1 ? "" : " a day") less"
             : ", so it comes from your spare cash"
         return "That's \(dollars(over * 100)) more than the \(dollars(left * 100)) left today\(ahead)."
     }

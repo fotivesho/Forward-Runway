@@ -82,7 +82,7 @@ export function todayLine(check: AffordCheck, amountCents: number, leftTodayCent
     return `That's ${dollars(over * 100)} more than the ${dollars(left * 100)} left today${ahead}.`;
   }
   const days = Math.max(0, diffDays(check.room.start, check.room.end));
-  const ahead = days > 0 ? `, so the next ${days === 1 ? "day gets" : `${days} days get`} about ${dollars(Math.max(1, Math.round(over / days)) * 100)}${days === 1 ? "" : " a day"} less` : ", so it comes from your spare cash";
+  const ahead = days > 0 ? `, so ${days === 1 ? "tomorrow gets" : `the next ${days} days, through ${formatShort(check.room.end)}, get`} about ${dollars(Math.max(1, Math.round(over / days)) * 100)}${days === 1 ? "" : " a day"} less` : ", so it comes from your spare cash";
   return `That's ${dollars(over * 100)} more than the ${dollars(left * 100)} left today${ahead}.`;
 }
 
