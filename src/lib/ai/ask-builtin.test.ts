@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { demoSnapshot } from "../data/demo";
 import { buildDashboard } from "../view/dashboard";
 import { BUILTIN_QUESTIONS, builtinAnswer } from "./ask-builtin";
-import { builtinChips, screenFor } from "./ask-chips";
+import { builtinChips, closestBuiltin, screenFor } from "./ask-chips";
 
 describe("built-in answers", () => {
   const today = "2026-12-19";
@@ -69,5 +69,18 @@ describe("typed afford and cash questions", () => {
     const a = builtinAnswer(m, today, "Can I afford a $300 jacket?", snap)!;
     expect(a).toMatch(/^\$300 today: /);
     expect(builtinAnswer(m, today, "How much cash do I have?", snap)).toMatch(/in checking right now/);
+  });
+
+  it("typed questions about a day, payday, a budget or a goal get their own answers", () => {
+    const today = "2026-12-19";
+    const snap = demoSnapshot(today, "2026-12-19T15:00:00Z");
+    const m = buildDashboard(snap, today, 90);
+    const ask = (q: string) => { const c = closestBuiltin(q); return c ? builtinAnswer(m, today, c, snap) : null; };
+    expect(ask("can I afford $1,700 on payday?")).toMatch(/^\$1,700 on payday, Wed Dec 23:/);
+    expect(ask("$400 tv on friday")).toMatch(/^\$400 on Fri Dec 25:/);
+    expect(ask("when do I get paid?")).toMatch(/^Next payday is Wed Dec 23/);
+    expect(ask("how much is left for dining?")).toMatch(/^Dining: \$\d+ left of your \$\d+ budget/);
+    expect(ask("are we on track for the wedding?")).toMatch(/^Wedding: \$[\d,]+ saved of/);
+    expect(ask("How much cash do I have?")).not.toContain("..");
   });
 });

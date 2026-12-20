@@ -6,7 +6,9 @@ import { realLine } from "../view/real-line";
 import { profileFor } from "../view/profile";
 import { checkAffordability } from "../engine";
 import { answerLine, explain } from "../view/afford-text";
-import { affordAmount } from "./ask-chips";
+import { affordAmount, affordDate, typedTopic } from "./ask-chips";
+import { goalLines } from "../view/accounts";
+import { goalPace } from "../engine/goal-fit";
 export { BUILTIN_QUESTIONS } from "./ask-chips";
 
 
@@ -114,16 +116,53 @@ export function builtinAnswer(m: DashboardModel, today: ISODate, question: strin
   // A typed "Can I afford $X?": the same check as the Can I afford it? sheet, said in two lines.
   const amount = affordAmount(question);
   if (amount != null && s) {
-    const check = checkAffordability({ input: toEngineInput(s, today), events: m.planned, calendarIncomplete: m.coverage.incomplete, nextPayday: m.nextPayday, usualByDay: m.usualByDay }, { amountCents: amount, date: today });
+    // "on payday", "tomorrow", "on Saturday": checked for that day, as the sheet's day picker does.
+    const date = affordDate(question, today, m.nextPayday);
+    const check = checkAffordability({ input: toEngineInput(s, today), events: m.planned, calendarIncomplete: m.coverage.incomplete, nextPayday: m.nextPayday, usualByDay: m.usualByDay }, { amountCents: amount, date });
     const why = explain(check).why;
     const first = why.match(/^.*?[.!?](?=\s+[A-Z(]|$)/)?.[0] ?? why;
-    return `${$(amount)} today: ${answerLine(check, { amountCents: amount, leftTodayCents: m.spendToday.cents })} ${first} For a different day or on a card, use Can I afford it? on Today.`;
+    const when = date === today ? "today" : `on ${date === m.nextPayday ? "payday, " : ""}${formatWeekday(date)} ${formatShort(date)}`;
+    return `${$(amount)} ${when}: ${answerLine(check, date === today ? { amountCents: amount, leftTodayCents: m.spendToday.cents } : undefined)} ${first} To check it on a card, use Can I afford it? on Today.`;
+  }
+  const topic = typedTopic(question);
+  if (topic === "payday") {
+    if (!pay) return "There's no paycheck coming up in your repeating money. Add your pay in Bills to see it.";
+    const inc = m.upcoming.find((it) => it.date === pay && it.cashEffectCents > 0);
+    return `Next payday is ${formatWeekday(pay)} ${formatShort(pay)}${inc ? `: ${inc.label} +${$(inc.cashEffectCents)}` : ""}.${period ? ` Until then you have ${$(period.freeCents)} of spare cash after bills, savings and plans.` : ""}`;
+  }
+  if (topic === "budget") {
+    const t = question.toLowerCase();
+    const rows = m.budgetMonth.everyday.categories.filter((c) => c.budgetCents > 0);
+    const row = rows.find((c) => t.includes(c.category.toLowerCase())) ?? rows.find((c) => c.category.toLowerCase().split(/\W+/).some((w) => w.length > 3 && t.includes(w.replace(/s$/, ""))));
+    if (!row) return rows.length ? `I couldn't tell which budget. You have budgets for ${rows.map((c) => c.category).join(", ")}.` : "You haven't set budgets yet. Set them in Budget to see this.";
+    const planned = row.planned.reduce((x, p) => x + p.cents, 0);
+    const left = row.budgetCents - row.spentCents - planned;
+    return `${row.category}: ${left >= 0 ? `${$(left)} left` : `${$(-left)} over`} of your ${$(row.budgetCents)} budget this month. ${$(row.spentCents)} spent${planned > 0 ? `, ${$(planned)} planned (${[...new Set(row.planned.map((p) => p.label))].slice(0, 3).join(", ")})` : ""}.`;
+  }
+  if (topic === "goal" && s) {
+    const t = question.toLowerCase();
+    const lines = new Map(goalLines(s, today, m.forecast).map((l) => [l.id, l]));
+    const goal = s.goals.find((g) => t.includes(g.name.toLowerCase()) || (g.kind && t.includes(g.kind))) ?? s.goals[0];
+    if (!goal) return "You don't have a savings goal yet. Add one in Accounts.";
+    const l = lines.get(goal.id)!;
+    const left = Math.max(0, goal.targetCents - l.balance);
+    if (left === 0) return `${goal.name}: done. ${$(l.balance)} saved of ${$(goal.targetCents)}.`;
+    const gp = goalPace(goal, l.balance, l.reach, today);
+    const head = `${goal.name}: ${$(l.balance)} saved of ${$(goal.targetCents)}, ${$(left)} to go${goal.targetDate ? ` by ${formatShort(goal.targetDate)}` : ""}.`;
+    if (!gp || l.reach == null) return `${head} Open it in Accounts to set a date and see the pace.`;
+    if (l.reach >= goal.targetCents) return `${head} You're on track at your current pace.`;
+    return `${head} At your current pace (about ${$(gp.paceCents)} a month) you'd be ${$(goal.targetCents - l.reach)} short. Save about ${$(gp.needCents)} a month to make it; the goal in Accounts shows whether that fits and does it in one tap.`;
   }
   if (question === "How much cash do I have?") {
     if (!s) return null;
     const cash = s.accounts.filter((a) => !a.archived && a.isSpendable).reduce((t, a) => t + (a.balanceCents ?? 0), 0);
     const floor = m.forecast.floorCents;
-    return `${$(cash)} in checking right now, ${cash >= floor ? `${$(cash - floor)} above your ${$(floor)} minimum` : `${$(floor - cash)} under your ${$(floor)} minimum`}..` + (builtinAnswer(m, today, "When is my lowest balance?", s) ? ` ${builtinAnswer(m, today, "When is my lowest balance?", s)}` : "");
+    return `${$(cash)} in checking right now, ${cash >= floor ? `${$(cash - floor)} above your ${$(floor)} minimum` : `${$(floor - cash)} under your ${$(floor)} minimum`}.` + lowestAhead();
+    function lowestAhead() {
+      const f = buildForecast(toEngineInput(s!, today), s!.settings.defaultHorizonDays);
+      const low = realLine(s!, today, f).low;
+      return ` Lowest ahead: about ${$(low.cents)} on ${formatWeekday(low.date)} ${formatShort(low.date)}, counting bills, plans and your usual spending.`;
+    }
   }
   if (question === "What are all my subscriptions?") {
     if (!s) return null;

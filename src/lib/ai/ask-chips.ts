@@ -57,11 +57,38 @@ export function affordAmount(text: string): number | null {
   return cents >= 100 && cents <= 100_000_000 ? cents : null;
 }
 
+/** The day a typed afford question is about: "on payday", "tomorrow", "on Saturday"; today when none. */
+export function affordDate(text: string, today: string, payday: string | null): string {
+  const t = text.toLowerCase();
+  if (/\b(on|at|by|after|until)?\s*pay ?day\b/.test(t) && payday) return payday;
+  const add = (n: number) => { const d = new Date(`${today}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+  if (/\btomorrow\b/.test(t)) return add(1);
+  const days = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+  const m = t.match(/\b(sun|mon|tue|wed|thu|fri|sat)[a-z]*\b/);
+  if (m) {
+    const now = new Date(`${today}T12:00:00Z`).getUTCDay();
+    const want = days.indexOf(m[1]!);
+    return add(((want - now + 7) % 7) || 7);
+  }
+  return today;
+}
+
+/** A typed question about a topic answered from your own numbers: payday, a budget's room, or a goal. */
+export function typedTopic(text: string): "payday" | "budget" | "goal" | null {
+  const t = text.toLowerCase().replace(/[’']/g, "'");
+  if (/\b(when|next)\b.*\b(paid|pay ?day|paycheck|pay check)\b|\bpay ?day\b.*\bwhen\b/.test(t)) return "payday";
+  if (/\b(left|remaining|room)\b.*\b(for|on|in)\b\s+\w+/.test(t)) return "budget";
+  if (/\b(goal|wedding|saving for|save for)\b/.test(t) && /\b(track|short|close|progress|behind|reach|make it|how much|enough)\b/.test(t)) return "goal";
+  return null;
+}
+
 /** The built-in question closest to what you typed, or null when nothing fits. */
 export function closestBuiltin(text: string): string | null {
   const t = text.toLowerCase().replace(/[’']/g, "'");
   // An amount to check: answered as itself ("Can I afford it?" with that amount).
   if (affordAmount(text) != null) return text.trim();
+  // Payday, a budget's room, a goal: answered as themselves, from your own numbers.
+  if (typedTopic(text)) return text.trim();
   if (/\b(cash|balance|checking|how much (money )?do i have)\b/.test(t)) return "How much cash do I have?";
   const exact = [...BUILTIN_QUESTIONS].find((b) => b.toLowerCase() === t.trim());
   if (exact) return exact;
