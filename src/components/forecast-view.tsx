@@ -17,8 +17,6 @@ import { EmptyState, PageHeader } from "./ui";
 import { PlanTabs } from "./plan-tabs";
 import { buildDashboard } from "@/lib/view/dashboard";
 import { pastWeekdays, planDays } from "@/lib/view/plan-days";
-import { CardRoomView } from "./card-room";
-import { cardRoom } from "@/lib/view/card-room";
 import { ChevronDown, Lightbulb } from "lucide-react";
 
 /** "CREDIT CARD ••8224 statement payment (in full)" reads better as "Card ••8224: statement payment (in full)". */

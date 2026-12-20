@@ -483,7 +483,7 @@ describe("iOS golden fixtures", () => {
       return reqs.map((req, i) => {
         const check = checkAffordability(ctx, req);
         const previews = [check.action, ...check.alternatives].map((option) => previewOption(ctx, req, option));
-        return { name: `${name} #${i}`, context: name, request: req, expected: check, previews, said: explain(check, req.reservedCents ?? 0), todayLine: todayLine(check, req.amountCents, 5_700), answer: answerLine(check), answerToday: answerLine(check, { amountCents: req.amountCents, leftTodayCents: 5_700 }), daysLine: daysLine(check) };
+        return { name: `${name} #${i}`, context: name, request: req, expected: check, previews, said: explain(check, req.reservedCents ?? 0), todayLine: todayLine(check, req.amountCents, 5_700), todayBudget: todayLine(check, req.amountCents, 5_700, { daysLeft: 13 }), answer: answerLine(check), answerToday: answerLine(check, { amountCents: req.amountCents, leftTodayCents: 5_700 }), daysLine: daysLine(check) };
       });
     });
     const rooms = Object.entries(inputs).flatMap(([name, { input }]) =>

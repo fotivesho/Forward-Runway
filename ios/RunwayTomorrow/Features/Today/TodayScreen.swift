@@ -358,7 +358,7 @@ struct TodayScreen: View {
             .tint(Theme.brand)
             .padding(.top, 6)
             .sheet(isPresented: $showingAfford) {
-                AffordSheet(payday: a.periods.dropFirst().first(where: \.startsWithIncome)?.start, leftToday: spend?.cents ?? plan.todayCap.capCents)
+                AffordSheet(payday: a.periods.dropFirst().first(where: \.startsWithIncome)?.start, leftToday: spend?.cents ?? plan.todayCap.capCents, budgetDaysLeft: spend?.by == .budget ? spend?.daysLeft : nil)
             }
             if let date = a.shortfallDate {
                 // A dip below your minimum is cash flow: moving money in fixes it (it only zeroes the limit when
@@ -414,7 +414,7 @@ struct TodayScreen: View {
             let planned = spend.cents > spend.perDayCents ? " · includes \(Format.dollars(spend.cents - spend.perDayCents)) planned" : ""
             // The same pool "Can I afford it?" uses: this pay period's spending money, less plans already in it.
             let free = max(0, plan.poolCents - plan.days.reduce(0) { $0 + $1.eventCents })
-            return "keeps bills and plans covered\(planned) · \(Format.dollars(free)) spare cash until payday"
+            return "set by your budgets\(planned) · \(Format.dollars(free)) spare cash until payday"
         }
         var text = "\(Format.dollars(plan.poolCents)) left to \(a.current.end.short)"
         if let next = a.periods.dropFirst().first(where: \.startsWithIncome) {

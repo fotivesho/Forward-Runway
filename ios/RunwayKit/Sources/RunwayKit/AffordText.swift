@@ -25,7 +25,7 @@ public enum AffordText {
     }
 
     /// What a purchase today does to today's limit, in whole dollars (afford-text.ts todayLine).
-    public static func todayLine(_ check: AffordCheck, amountCents: Cents, leftTodayCents: Cents) -> String? {
+    public static func todayLine(_ check: AffordCheck, amountCents: Cents, leftTodayCents: Cents, budgetDaysLeft: Int? = nil) -> String? {
         let left = Cents(ForecastEngine.jsRound(Double(leftTodayCents) / 100))
         let amt = Cents(ForecastEngine.jsRound(Double(amountCents) / 100))
         // (Not when it comes from the extra money already in checking: your limits don't change.)
@@ -33,9 +33,17 @@ public enum AffordText {
         if amt <= left { return "Leaves \(dollars((left - amt) * 100)) of the \(dollars(left * 100)) left today." }
         // Over it: the rest comes off the days until payday, said as a number.
         let over = amt - left
+        // When your budgets set today's limit, the rest of the month's days share it; otherwise the days until payday.
+        if let daysLeft = budgetDaysLeft {
+            let rest = max(0, daysLeft - 1)
+            let ahead = rest > 0
+                ? ", so the rest of the month gets about \(dollars(max(1, Cents(ForecastEngine.jsRound(Double(over) / Double(rest)))) * 100)) a day less"
+                : ", so it comes out of this month's budgets"
+            return "That's \(dollars(over * 100)) more than the \(dollars(left * 100)) left today\(ahead)."
+        }
         let days = max(0, check.room.start.days(until: check.room.end))
         let ahead = days > 0
-            ? ", so the next \(days == 1 ? "day gets" : "\(days) days get") about \(dollars(Cents((Double(over) / Double(days)).rounded(.up)) * 100))\(days == 1 ? "" : " a day") less"
+            ? ", so the next \(days == 1 ? "day gets" : "\(days) days get") about \(dollars(max(1, Cents(ForecastEngine.jsRound(Double(over) / Double(days)))) * 100))\(days == 1 ? "" : " a day") less"
             : ", so it comes from your spare cash"
         return "That's \(dollars(over * 100)) more than the \(dollars(left * 100)) left today\(ahead)."
     }

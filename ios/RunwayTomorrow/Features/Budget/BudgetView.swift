@@ -52,6 +52,8 @@ struct BudgetView: View {
     @State private var monthPlans: [Budget.MonthPlan] = []
     /// This month: today's number and how it's going (cash is the ceiling, the budget sets the pace).
     @State private var spend: SpendToday?
+    /// Spare cash until payday and the payday (Money's bridge line, as on the website).
+    @State private var spare: (cents: Cents, payday: Day)?
     @AppStorage("rt.tab") private var tab = "today"
 
     var body: some View {
@@ -73,8 +75,14 @@ struct BudgetView: View {
         .task(id: monthKey) { computed = await monthKey.month() }
         .task(id: monthKey) {
             let book = PlanStore.decode(plansData)
-            let s = await Task.detached(priority: .userInitiated) { PlanStore.spendToday(input, PlanStore.limits(input, book), own: own, prefs: prefs) }.value
-            withAnimation(.smooth) { spend = s }
+            let (s, sp) = await Task.detached(priority: .userInitiated) { () -> (SpendToday, (cents: Cents, payday: Day)?) in
+                let limits = PlanStore.limits(input, book)
+                let today = input.today
+                let payday = limits.forecast90.days.first { $0.date > today && $0.items.contains { $0.kind == .income && $0.cashEffectCents > 0 } }?.date
+                let sp: (cents: Cents, payday: Day)? = if let first = limits.payPeriods.first, let payday { (first.freeCents, payday) } else { nil }
+                return (PlanStore.spendToday(input, limits, own: own, prefs: prefs), sp)
+            }.value
+            withAnimation(.smooth) { spend = s; spare = sp }
         }
         .task {
             let n = await CloudSync.shared.smartNotes(write: ["budget"])?.budget
@@ -128,7 +136,8 @@ struct BudgetView: View {
                     StartWithPay { addingPay = true }
                 } else {
                     VStack(spacing: 10) {
-                        BudgetHero(month: m, groups: Autopilot.of(m, rules: rules.compactMap(EngineMapping.rule)).groups, verdict: m.mode == .now ? spend : nil) { drill = .income }
+                        BudgetHero(month: m, groups: Autopilot.of(m, rules: rules.compactMap(EngineMapping.rule)).groups, verdict: m.mode == .now ? spend : nil,
+                                   bridge: m.mode == .now ? spare.map { "Your budgets for the rest of \(m.start.date().formatted(.dateTime.month(.wide))). Separately, you have \(Format.dollars($0.cents)) of spare cash until payday (\(Format.shortDate($0.payday))); Today's limit uses whichever is tighter." } : nil) { drill = .income }
                         if m.mode == .now, let spend { todayRow(spend) }
                     }
                 }
@@ -264,6 +273,8 @@ private struct BudgetHero: View {
     var groups: [Autopilot.Group] = []
     /// This month: how it's going and today's number (spend-today.ts).
     var verdict: SpendToday? = nil
+    /// How budgets and spare cash relate (the website's Money bridge line).
+    var bridge: String? = nil
     /// Opens Income.
     var openIncome: () -> Void = {}
     /// The pay bar and its key, one tap away (as on the website): the card leads with one number and one line.
@@ -334,6 +345,13 @@ private struct BudgetHero: View {
                     Text("\(Format.dollars(-freeW)) of budgets past your pay")
                         .font(.footnote)
                         .foregroundStyle(AutoColor.soft)
+                }
+                if let bridge {
+                    Text(bridge)
+                        .font(.footnote)
+                        .foregroundStyle(AutoColor.soft)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.top, 2)
                 }
             } else if balanced {
                 Text("Every dollar has a job")

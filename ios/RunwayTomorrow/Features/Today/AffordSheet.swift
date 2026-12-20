@@ -11,6 +11,8 @@ struct AffordSheet: View {
     var payday: Day?
     /// Today's limit as on Today's hero, for "Leaves $32 of today's $57 limit." (nil from elsewhere).
     var leftToday: Cents? = nil
+    /// When your budgets set today's limit: the days left this month (so going over is spread over them, as on the website).
+    var budgetDaysLeft: Int? = nil
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
@@ -143,7 +145,7 @@ struct AffordSheet: View {
                                 .tint(Theme.brand)
                             }
                         }
-                        if day == today, let left = leftToday, let line = AffordText.todayLine(check, amountCents: amount.cents, leftTodayCents: left) {
+                        if day == today, let left = leftToday, let line = AffordText.todayLine(check, amountCents: amount.cents, leftTodayCents: left, budgetDaysLeft: budgetDaysLeft) {
                             Text(line)
                                 .font(.footnote.weight(.semibold))
                                 .frame(maxWidth: .infinity, alignment: .leading)

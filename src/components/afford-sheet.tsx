@@ -40,7 +40,7 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
   );
   const said = check ? explain(check) : null;
   // What it does to today's limit, when it's for today (the number on Today's hero).
-  const onToday = check && date === today && cents ? todayLine(check, cents, m.spendToday.cents) : null;
+  const onToday = check && date === today && cents ? todayLine(check, cents, m.spendToday.cents, m.spendToday.by === "budget" ? { daysLeft: m.spendToday.daysLeft } : null) : null;
   // When debit needs a change but a card fits, say so here too (the same fix Plan › What if offers first).
   const cardTry = useMemo(() => {
     // Strict ("only say yes from spare cash"): the card isn't offered as a way around it.

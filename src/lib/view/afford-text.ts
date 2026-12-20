@@ -67,7 +67,7 @@ export function shownVerdict(check: AffordCheck): AffordCheck["verdict"] {
 
 /** What a purchase today does to today's limit, in whole dollars: "Leaves $32 of today's $57 limit." or, over it,
  * "That's $43 over today's $57 limit, so the days ahead get a little less." Only for a clean fit (a change says its own numbers). */
-export function todayLine(check: AffordCheck, amountCents: number, leftTodayCents: number): string | null {
+export function todayLine(check: AffordCheck, amountCents: number, leftTodayCents: number, budget?: { daysLeft: number } | null): string | null {
   const left = Math.round(leftTodayCents / 100);
   const amt = Math.round(amountCents / 100);
   // (Not when it comes from the extra money already in checking: your limits don't change.)
@@ -75,8 +75,14 @@ export function todayLine(check: AffordCheck, amountCents: number, leftTodayCent
   if (amt <= left) return `Leaves ${dollars((left - amt) * 100)} of the ${dollars(left * 100)} left today.`;
   // Over it: the rest comes off the days until payday, said as a number.
   const over = amt - left;
+  // When your budgets set today's limit, the rest of the month's days share it; otherwise the days until payday.
+  if (budget) {
+    const rest = Math.max(0, budget.daysLeft - 1);
+    const ahead = rest > 0 ? `, so the rest of the month gets about ${dollars(Math.max(1, Math.round(over / rest)) * 100)} a day less` : ", so it comes out of this month's budgets";
+    return `That's ${dollars(over * 100)} more than the ${dollars(left * 100)} left today${ahead}.`;
+  }
   const days = Math.max(0, diffDays(check.room.start, check.room.end));
-  const ahead = days > 0 ? `, so the next ${days === 1 ? "day gets" : `${days} days get`} about ${dollars(Math.ceil(over / days) * 100)}${days === 1 ? "" : " a day"} less` : ", so it comes from your spare cash";
+  const ahead = days > 0 ? `, so the next ${days === 1 ? "day gets" : `${days} days get`} about ${dollars(Math.max(1, Math.round(over / days)) * 100)}${days === 1 ? "" : " a day"} less` : ", so it comes from your spare cash";
   return `That's ${dollars(over * 100)} more than the ${dollars(left * 100)} left today${ahead}.`;
 }
 
