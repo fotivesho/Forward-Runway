@@ -1284,7 +1284,8 @@ describe("iOS golden fixtures", () => {
     };
     // Money that changed: paychecks that land (the last one smaller, larger or missing), and a new monthly charge.
     const changes = (last: "less" | "more" | "missing"): EngineInput => {
-      const input = demoInput("2026-12-21");
+      // Paychecks as set up (no per-date amounts), so the bank's paychecks are compared with $2,500.
+      const input = { ...demoInput("2026-12-21"), overrides: [] };
       const t0 = input.today;
       const acct = input.accounts.find((a) => a.kind === "checking")!.id;
       const pay = input.rules.find((r) => r.kind === "income")!;

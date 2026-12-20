@@ -78,6 +78,11 @@ enum SampleSeeder {
             r.active = rule.active ?? true
             context.insert(r)
         }
+        // The sample's varied past paychecks (the web demo's overrides).
+        for o in input.overrides {
+            context.insert(OverrideRecord(ruleId: o.ruleId, originalDateISO: o.originalDate.iso, actionRaw: o.action.rawValue,
+                                          newDateISO: o.newDate?.iso, amountCents: o.amountCents))
+        }
         for t in input.transactions {
             let r = TransactionRecord(id: t.id, dateISO: t.date.iso, amountCents: t.amountCents, directionRaw: t.direction.rawValue, accountId: t.accountId, title: t.description, statusRaw: t.status.rawValue)
             r.category = t.category

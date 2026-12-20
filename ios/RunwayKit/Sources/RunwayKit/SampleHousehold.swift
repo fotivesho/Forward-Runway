@@ -151,6 +151,12 @@ public enum SampleHousehold {
                 RecurringRule(id: "00000000-0000-4000-a000-000000000008", name: "Wedding savings", kind: .savingsTransfer, amountCents: 30_000, accountId: ID.checking, toAccountId: ID.wedding, category: "Savings", schedule: Schedule(frequency: .semimonthly, startDate: daysAgo(200), dayOfMonth: 15, secondDayOfMonth: -1)),
                 RecurringRule(id: "00000000-0000-4000-a000-000000000009", name: "Weekly groceries", kind: .expense, amountCents: 10_000, accountId: ID.visa, category: "Groceries", schedule: Schedule(frequency: .weekly, startDate: inDays(2)), isEstimate: true),
             ],
+            // Past paychecks vary (commission and overtime), so "My pay varies" has a real range to show. Only past
+            // dates: the forecast plans the usual $2,500 until you say your pay varies.
+            overrides: [314_000, 186_000, 241_000, 268_000, 222_000, 259_000].enumerated().map { k, cents in
+                OccurrenceOverride(id: "00000000-0000-4000-f000-" + String(repeating: "0", count: 12 - String(k + 1).count) + String(k + 1),
+                                   ruleId: "00000000-0000-4000-a000-000000000001", originalDate: inDays(4 - 14 * (k + 1)), action: .modify, amountCents: cents)
+            },
             transactions: transactions,
             statements: [
                 CardStatement(id: "00000000-0000-4000-b000-000000000001", accountId: ID.visa, closingDate: lastClose, statementBalanceCents: 86_000, minimumDueCents: 3_500, dueDate: lastDue, paidCents: lastPaid ? 86_000 : 0, status: lastPaid ? .paid : .unpaid),

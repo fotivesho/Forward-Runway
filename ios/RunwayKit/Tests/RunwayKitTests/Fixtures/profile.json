@@ -7,16 +7,16 @@
    "mode": "now",
    "pace": 0.3870967741935484,
    "income": {
-    "cents": 750000,
-    "done": 250000,
+    "cents": 814000,
+    "done": 314000,
     "lines": [
      {
       "key": "00000000-0000-4000-a000-000000000001",
       "ruleId": "00000000-0000-4000-a000-000000000001",
       "label": "Paycheck",
       "category": "Salary",
-      "cents": 750000,
-      "doneCents": 250000,
+      "cents": 814000,
+      "doneCents": 314000,
       "date": "2026-12-16",
       "done": false
      }
@@ -190,7 +190,7 @@
    },
    "plannedCents": 487349,
    "goneCents": 243345,
-   "freeCents": 262651
+   "freeCents": 326651
   },
   "transactions": [
    {
@@ -3977,7 +3977,7 @@
     },
     {
      "kind": "saves",
-     "pct": 12
+     "pct": 11
     },
     {
      "kind": "autopilot",
@@ -4004,7 +4004,7 @@
    "every100": [
     {
      "key": "home",
-     "share": 22
+     "share": 20
     },
     {
      "key": "bills",
@@ -4016,15 +4016,15 @@
     },
     {
      "key": "save",
-     "share": 12
+     "share": 11
     },
     {
      "key": "everyday",
-     "share": 27
+     "share": 25
     },
     {
      "key": "left",
-     "share": 35
+     "share": 40
     }
    ],
    "runway": {

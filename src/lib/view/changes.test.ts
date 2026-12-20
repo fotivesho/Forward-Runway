@@ -7,7 +7,8 @@ import { addDays } from "../dates";
 import { moneyChanges } from "./changes";
 
 const today = "2026-12-21";
-const base = demoSnapshot(today, `${today}T15:00:00Z`);
+// Paychecks as set up (no per-date amounts), so the bank's paychecks here are compared with $2,500.
+const base = { ...demoSnapshot(today, `${today}T15:00:00Z`), overrides: [] };
 const acct = base.accounts.find((a) => a.kind === "checking")!.id;
 const pay = base.rules.find((r) => r.kind === "income")!;
 const dates = rawOccurrences(pay.schedule, addDays(today, -100), addDays(today, -4));

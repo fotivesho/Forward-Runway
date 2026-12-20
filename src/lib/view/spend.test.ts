@@ -4,7 +4,8 @@ import { addDays } from "../dates";
 import { cashFlow, categoryHistory, flowItems, monthBuckets, payPeriodBuckets, weekBuckets } from "./spend";
 
 const today = "2026-11-25";
-const s = demoSnapshot(today, `${today}T15:00:00Z`);
+// Paychecks as set up (no per-date amounts), so a month's income is two or three $2,500 paychecks.
+const s = { ...demoSnapshot(today, `${today}T15:00:00Z`), overrides: [] };
 
 describe("spend insights", () => {
   it("builds six months ending with the current one", () => {
