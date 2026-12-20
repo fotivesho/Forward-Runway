@@ -253,7 +253,7 @@ export function PlanBuilder({ snapshot, today, nextPayday, events, calendarIncom
                   className={`flex w-14 shrink-0 flex-col items-center rounded-2xl py-1.5 transition ${on ? "bg-brand text-brand-ink shadow" : "bg-surface-2/70 text-ink"}`}>
                   <span className={`text-[10px] ${on ? "opacity-80" : "text-faint"}`}>{DOW_SHORT[dayOfWeek(d)]}</span>
                   <span className="text-sm font-bold">{Number(d.slice(8))}</span>
-                  {safe != null && <span className={`text-[9px] ${on ? "opacity-80" : "text-faint"}`}>${Math.round(safe / 100)}</span>}
+                  {safe != null && <span className={`text-[9px] ${on ? "opacity-80" : "text-faint"}`}>${Math.round(safe / 100).toLocaleString("en-US")}</span>}
                 </button>
               );
             })}
