@@ -203,7 +203,7 @@ public enum AffordText {
 
         if check.verdict == .yes {
             if reservedCents > 0 && check.headline == "Yes, it's already planned." {
-                return Said(title: "Fits · planned", why: "\(dollars(reservedCents)) already set aside for this.")
+                return Said(title: "Fits · planned", why: "\(dollars(reservedCents)) already set aside for this. \(r.after > 0 ? "With it, \(dollars(r.after)) of spare cash is left for \(period)." : "It uses the rest of your spare cash for \(period).")")
             }
             // It fits your limits, but at your usual pace the balance dips under your minimum.
             if after < floor {
