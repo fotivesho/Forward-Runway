@@ -28,8 +28,9 @@ public enum AffordText {
     public static func todayLine(_ check: AffordCheck, amountCents: Cents, leftTodayCents: Cents, budgetDaysLeft: Int? = nil) -> String? {
         let left = Cents(ForecastEngine.jsRound(Double(leftTodayCents) / 100))
         let amt = Cents(ForecastEngine.jsRound(Double(amountCents) / 100))
-        // (Not when it comes from the extra money already in checking: your limits don't change.)
-        if left <= 0 || amt <= 0 || shownVerdict(check) != .yes || check.room.cushion != nil { return nil }
+        if left <= 0 || amt <= 0 || shownVerdict(check) != .yes { return nil }
+        // Past spare cash, into the extra already in checking: just say how far over today it is (the answer says the rest).
+        if check.room.cushion != nil { return amt > left ? "That's \(dollars((amt - left) * 100)) more than the \(dollars(left * 100)) left today." : nil }
         if amt <= left { return "Leaves \(dollars((left - amt) * 100)) of the \(dollars(left * 100)) left today." }
         // Over it: the rest comes off the days until payday, said as a number.
         let over = amt - left

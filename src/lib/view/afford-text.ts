@@ -70,8 +70,9 @@ export function shownVerdict(check: AffordCheck): AffordCheck["verdict"] {
 export function todayLine(check: AffordCheck, amountCents: number, leftTodayCents: number, budget?: { daysLeft: number } | null): string | null {
   const left = Math.round(leftTodayCents / 100);
   const amt = Math.round(amountCents / 100);
-  // (Not when it comes from the extra money already in checking: your limits don't change.)
-  if (left <= 0 || amt <= 0 || shownVerdict(check) !== "yes" || check.room.cushion != null) return null;
+  if (left <= 0 || amt <= 0 || shownVerdict(check) !== "yes") return null;
+  // Past spare cash, into the extra already in checking: just say how far over today it is (the answer says the rest).
+  if (check.room.cushion != null) return amt > left ? `That's ${dollars((amt - left) * 100)} more than the ${dollars(left * 100)} left today.` : null;
   if (amt <= left) return `Leaves ${dollars((left - amt) * 100)} of the ${dollars(left * 100)} left today.`;
   // Over it: the rest comes off the days until payday, said as a number.
   const over = amt - left;
