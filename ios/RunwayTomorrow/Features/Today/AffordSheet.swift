@@ -163,7 +163,7 @@ struct AffordSheet: View {
                                 .frame(maxWidth: .infinity, alignment: .leading)
                         }
                         // Needs savings or doesn't fit: say which savings are protected and never used (as on the website).
-                        if cardFits == nil, AffordText.shownVerdict(check) != .yes, let line = lockedLine {
+                        if cardFits == nil, AffordText.shownVerdict(check) != .yes, check.action.kind == .move || check.verdict == .notYet, let line = lockedLine {
                             Text(line)
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)

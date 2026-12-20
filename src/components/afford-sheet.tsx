@@ -150,7 +150,7 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
                 {onToday && <p className="px-1 text-[13px] font-semibold text-ink">{onToday}</p>}
                 {whyOpen && <>
                 {/* Needs savings or doesn't fit: say which savings are protected and never used, so "can't cover it" isn't a mystery. */}
-                {!onCard && shownVerdict(check) !== "yes" && (() => {
+                {!onCard && shownVerdict(check) !== "yes" && (check.action.kind === "move" || check.verdict === "not_yet") && (() => {
                   const locked = m.goals.filter((g) => g.goal.protected && g.balanceCents > 0);
                   return locked.length ? <p className="px-1 text-[13px] text-muted">🔒 {locked.map((g) => `${g.goal.name} (${dollars(g.balanceCents)})`).join(" and ")} {locked.length === 1 ? "is" : "are"} protected, so {locked.length === 1 ? "it's" : "they're"} never used for this. You can change that on the goal.</p> : null;
                 })()}
