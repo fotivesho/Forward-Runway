@@ -169,7 +169,8 @@ public struct PlanDays: Codable, Sendable, Hashable {
                 label: ps.first { $0.plannedCents > 0 }?.title ?? bigLabel,
                 plans: ps.filter { $0.plannedCents > 0 || $0.capCents > 0 },  // a work meeting is not a money item
                 hasIn: d.items.contains { $0.cashEffectCents > 0 },
-                hasOut: d.items.contains { $0.cashEffectCents < 0 },
+                // A bill or payment, not everyday spending already done (a lunch isn't a bill).
+                hasOut: d.items.contains { $0.cashEffectCents < 0 && !($0.source == .oneTime && $0.kind == .expense) },
                 tripLikely: l?.reasons.contains { $0.contains(" likely") } ?? false,
                 lean: m.leanDates.contains(d.date),
                 low: d.date == low.0,

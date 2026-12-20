@@ -150,6 +150,9 @@ struct DayByDayCard: View {
                     .lineLimit(1)
                     if let label = r.label {
                         Text(label).font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                    } else if let cards = forecastDays.first(where: { $0.day == r.date })?.cardItems, !cards.isEmpty {
+                        // Card purchases that day: named in the row, so it never reads as an empty day.
+                        Text(cards.map(\.label).joined(separator: ", ") + " · on card").font(.caption).foregroundStyle(.secondary).lineLimit(2)
                     }
                 }
                 Spacer(minLength: 4)
@@ -364,7 +367,7 @@ struct DayByDayCard: View {
                                 }
                             }
                             Spacer(minLength: 6)
-                            Text(card.map { "~" + Format.signedDollars(-(sheet?.cents ?? ($0.onCard + $0.toCome))) } ?? Format.signedDollars(it.cashEffectCents))
+                            Text(card.map { "~" + Format.signedDollars(-(sheet?.cents ?? ($0.onCard + $0.toCome))) } ?? (it.cashEffectCents % 100 == 0 ? Format.signedDollars(it.cashEffectCents) : (it.cashEffectCents < 0 ? "\u{2212}" : "+") + Format.exact(abs(it.cashEffectCents))))
                                 .font(.subheadline.weight(.semibold))
                                 .monospacedDigit()
                                 .foregroundStyle(it.cashEffectCents > 0 ? Theme.inflow : card != nil ? Theme.outflow : .primary)

@@ -148,7 +148,8 @@ export function planDays(
       // Only plans that cost something: a work meeting is not a money item.
       plans: ps.filter((p) => p.plannedCents > 0 || p.capCents > 0),
       hasIn: d.items.some((i) => i.cashEffectCents > 0),
-      hasOut: d.items.some((i) => i.cashEffectCents < 0),
+      // A bill or payment, not everyday spending already done (a lunch isn't a bill).
+      hasOut: d.items.some((i) => i.cashEffectCents < 0 && !(i.source === "one_time" && i.kind === "expense")),
       tripLikely: !!l?.reasons.some((r) => / likely/.test(r)),
       lean: leanSet.has(d.date),
       low: d.date === limitsLow[0],
