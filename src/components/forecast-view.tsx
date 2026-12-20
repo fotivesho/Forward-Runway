@@ -326,8 +326,8 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
   );
   // Each card bill as the card's own sheet says it (your usual pace), so the two screens show one number.
   const sheetBills = useMemo(() => {
-    const out: Array<{ accountId: string; due: ISODate; cents: number }> = [];
-    for (const a of snapshot.accounts.filter((x) => x.kind === "credit_card" && !x.archived)) for (const b of cardBills(snapshot, today, a.id)) out.push({ accountId: a.id, due: b.due, cents: b.billCents });
+    const out: Array<{ accountId: string; due: ISODate; cents: number; onCard: number }> = [];
+    for (const a of snapshot.accounts.filter((x) => x.kind === "credit_card" && !x.archived)) for (const b of cardBills(snapshot, today, a.id)) out.push({ accountId: a.id, due: b.due, cents: b.billCents, onCard: b.onCard });
     return out;
   }, [snapshot, today]);
   // Paid on the next business day when the due date falls on a weekend: the bill due up to 3 days before.
@@ -473,7 +473,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
                                 <span className="block text-ink [overflow-wrap:anywhere]">{tidy(it.label)}</span>
                                 {card && (
                                   <span className="block text-[11px] text-faint">
-                                    {sheet ? <>Due {formatShort(sheet.due)}{sheet.due !== d.date ? ", paid the next business day" : ""}. <Money cents={card.onCard} whole /> on it now; ~<Money cents={card.onCard + card.toCome} whole /> if you keep to your limits until it closes.</> : <><Money cents={card.onCard} whole /> on it now + ~<Money cents={card.toCome} whole /> at your limits until it closes</>}
+                                    {sheet ? <>Due {formatShort(sheet.due)}{sheet.due !== d.date ? ", paid the next business day" : ""} ({sheet.onCard > 0 ? <><Money cents={sheet.onCard} whole /> on it so far + ~<Money cents={Math.max(0, sheet.cents - sheet.onCard)} whole /> still to come</> : "nothing on it yet"}).</> : <><Money cents={card.onCard} whole /> on it now + ~<Money cents={card.toCome} whole /> at your limits until it closes</>}
                                   </span>
                                 )}
                               </span>

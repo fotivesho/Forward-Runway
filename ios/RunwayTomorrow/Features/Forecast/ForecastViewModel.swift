@@ -8,6 +8,7 @@ struct SheetBill: Hashable {
     let accountId: String
     let due: Day
     let cents: Cents
+    let onCard: Cents
 }
 
 struct BalancePoint: Identifiable, Hashable {
@@ -107,7 +108,7 @@ final class ForecastViewModel {
         horizon = Horizon(rawValue: horizonDays) ?? .threeMonths
         limits = PlanStore.limits(input, book)
         sheetBills = input.accounts.filter { $0.kind == .creditCard && $0.archived != true }.flatMap { a in
-            CardBill.all(input, accountId: a.id).map { SheetBill(accountId: a.id, due: $0.room.due, cents: $0.room.billCents) }
+            CardBill.all(input, accountId: a.id).map { SheetBill(accountId: a.id, due: $0.room.due, cents: $0.room.billCents, onCard: $0.onCard) }
         }
         spend = limits.map { PlanStore.spendToday(input, $0, own: own, prefs: CloudSync.budgetPrefs()) }
         let long = ForecastEngine.build(input, horizonDays: Self.runwayHorizonDays)

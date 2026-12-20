@@ -311,7 +311,7 @@ struct DayByDayCard: View {
                             VStack(alignment: .leading, spacing: 1) {
                                 Text(it.label).font(.subheadline).lineLimit(2)
                                 if let card {
-                                    Text(sheet.map { "Due \($0.due.short)\($0.due != r.date ? ", paid the next business day" : ""). \(Format.dollars(card.onCard)) on it now; ~\(Format.dollars(card.onCard + card.toCome)) if you keep to your limits until it closes." } ?? "\(Format.dollars(card.onCard)) on it now + ~\(Format.dollars(card.toCome)) at your limits until it closes")
+                                    Text(sheet.map { "Due \($0.due.short)\($0.due != r.date ? ", paid the next business day" : "") (\($0.onCard > 0 ? "\(Format.dollars($0.onCard)) on it so far + ~\(Format.dollars(max(0, $0.cents - $0.onCard))) still to come" : "nothing on it yet"))." } ?? "\(Format.dollars(card.onCard)) on it now + ~\(Format.dollars(card.toCome)) at your limits until it closes")
                                         .font(.caption2)
                                         .foregroundStyle(.secondary)
                                         .fixedSize(horizontal: false, vertical: true)
