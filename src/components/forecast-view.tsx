@@ -463,7 +463,11 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
                     // "Tuesdays run quiet" only when most of the last six Tuesdays agree (4 of 6), the same days the chart below shows.
                     const pw = pastWeekdays(snapshot, today, d.date, r.everydayLimit);
                     const agrees = (x: string) => !pw || (/run quiet$/.test(x) ? pw.within >= 4 : /run high$/.test(x) ? pw.within <= 2 : true);
-                    return <ReasonRows reasons={l.reasons.filter((x) => !/^Usually/.test(x) && !scheduledTrip(x, [...d.items, ...cardItems]) && agrees(x))} date={d.date} />;
+                    const shown = l.reasons.filter((x) => !/^Usually/.test(x) && !scheduledTrip(x, [...d.items, ...cardItems]) && agrees(x));
+                    // Most of the last six of this weekday went over this day's limit: say so on the day, with the chart's own number.
+                    if (pw && pw.within <= 1 && pw.typical > r.everydayLimit + 500 && !shown.some((x) => /run high$/.test(x)))
+                      shown.push(`${["Sundays", "Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays"][dayOfWeek(d.date)]} usually run about $${Math.round(pw.typical / 100)}, over this day's limit`);
+                    return <ReasonRows reasons={shown} date={d.date} />;
                   })()}
                   {(() => {
                     // A small limit on a quiet day: say where that pay period's spare cash went (usually big plans).

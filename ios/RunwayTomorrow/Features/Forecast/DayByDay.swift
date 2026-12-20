@@ -313,7 +313,7 @@ struct DayByDayCard: View {
                 // "Groceries likely" says nothing new on a day that already has a groceries bill scheduled.
                 // "Tuesdays run quiet" only when most of the last six Tuesdays agree (4 of 6), the same days the chart below shows.
                 let past = PastWeekdays.of(transactions, today: today, date: r.date, everydayLimit: r.everydayLimit)
-                let reasons = l.reasons.filter { reason in
+                let kept = l.reasons.filter { reason in
                     guard !reason.hasPrefix("Usually") else { return false }
                     if let past, reason.hasSuffix("run quiet"), past.within < 4 { return false }
                     if let past, reason.hasSuffix("run high"), past.within > 2 { return false }
@@ -321,6 +321,9 @@ struct DayByDayCard: View {
                     let what = reason[..<r.lowerBound].lowercased()
                     return !(items + cardItems).contains { ($0.category ?? "").lowercased() == what || $0.label.lowercased().contains(what) }
                 }
+                // Most of the last six of this weekday went over this day's limit: say so on the day, with the chart's own number.
+                let overUsual = past.map { $0.within <= 1 && $0.typical > r.everydayLimit + 500 } ?? false
+                let reasons = kept + (overUsual && !kept.contains { $0.hasSuffix("run high") } ? ["\(Self.longWeekdays[r.date.weekday])s usually run about \(Format.dollars(past!.typical)), over this day's limit"] : [])
                 if !reasons.isEmpty { ReasonRows(reasons: reasons, date: r.date, today: today) }
             }
             // The 1st of a month where the limit steps: say why, as Today does.
