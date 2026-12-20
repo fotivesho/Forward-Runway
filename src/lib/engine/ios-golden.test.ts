@@ -57,7 +57,7 @@ import { accountLines, goalLines, netWorth } from "../view/accounts";
 import { buildEventViews, categoryAverages, eventCorrections } from "../view/dashboard";
 import { estimatePlan, planCategory, readTitle } from "../view/estimate";
 import { categoryList, exploreData, profileCategory } from "../view/explore";
-import { biasByCategory, pairOptions, planResults } from "../view/actuals";
+import { biasByCategory, likeLastTime, pairOptions, planResults } from "../view/actuals";
 import { estimateEventCost, normalizeTitle, similarity } from "../calendar/estimate";
 import { findDuplicates } from "../calendar/duplicates";
 import { autoPosted } from "../data/match";
@@ -849,6 +849,12 @@ describe("iOS golden fixtures", () => {
       expected: buildEventViews(s, today, addDays(today, -60), addDays(today, 90)).map((v) => ({ id: v.event.id, category: v.event.category, estimate: v.estimate, plannedCents: v.plannedCents, duplicate: v.duplicate, sourceName: v.sourceName })),
       results: planResults(s, today),
       pairs: planResults(s, today).map((r) => pairOptions(s, r.date, r.plannedCents)),
+      // "Like last time": each finished plan against the others, planned 30% low, and with every plan seen twice.
+      like: (() => {
+        const rs = planResults(s, today);
+        const twice = [...rs, ...rs.map((r) => ({ ...r, eventId: `${r.eventId}-again` }))];
+        return rs.flatMap((r) => [likeLastTime(rs, r.title, null, Math.round(r.plannedCents * 0.7), r.eventId), likeLastTime(twice, r.title, null, Math.round(r.plannedCents * 0.7), r.eventId)]);
+      })(),
       bias: biasByCategory(s, today),
     });
     const busy: Snapshot = {

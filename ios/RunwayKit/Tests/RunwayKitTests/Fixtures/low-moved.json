@@ -106,12 +106,12 @@
    {
     "key": "everyday",
     "label": "Usual everyday spending, plus plans on cards",
-    "cents": -4100
+    "cents": -4000
    }
   ],
   "moved": {
    "cents": 14000,
-   "text": "Your lowest point is $140 higher than yesterday (now Dec 22): you spent $162 less than usual."
+   "text": "Your lowest point is $140 higher than yesterday (now Dec 22): you spent $163 less than usual."
   }
  },
  {
@@ -358,7 +358,7 @@
    {
     "key": "everyday",
     "label": "Usual everyday spending, plus plans on cards",
-    "cents": -4100
+    "cents": -4000
    }
   ],
   "moved": null
@@ -382,7 +382,7 @@
     {
      "key": "everyday",
      "label": "Usual everyday spending, plus plans on cards",
-     "cents": -5100
+     "cents": -5200
     }
    ],
    "soon": [
@@ -435,7 +435,7 @@
     {
      "key": "everyday",
      "label": "Usual everyday spending, plus plans on cards",
-     "cents": -5100
+     "cents": -5200
     }
    ],
    "soon": [
@@ -474,7 +474,7 @@
   "nowAtPrev": [],
   "moved": {
    "cents": -32000,
-   "text": "Your lowest point is $320 lower than your last visit (now Dec 13): you spent $5,277 more than usual."
+   "text": "Your lowest point is $320 lower than your last visit (now Dec 13): you spent $5,276 more than usual."
   }
  },
  {
@@ -496,7 +496,7 @@
     {
      "key": "everyday",
      "label": "Usual everyday spending, plus plans on cards",
-     "cents": -5100
+     "cents": -5200
     }
    ],
    "soon": [
@@ -564,7 +564,7 @@
     {
      "key": "everyday",
      "label": "Usual everyday spending, plus plans on cards",
-     "cents": -22600
+     "cents": -22500
     }
    ],
    "soon": [
@@ -614,12 +614,12 @@
    {
     "key": "everyday",
     "label": "Usual everyday spending, plus plans on cards",
-    "cents": -5100
+    "cents": -5200
    }
   ],
   "moved": {
-   "cents": -379500,
-   "text": "Your lowest point is $3,795 lower than yesterday (now Dec 20): other money −$12."
+   "cents": -379300,
+   "text": "Your lowest point is $3,793 lower than yesterday (now Dec 20): other money −$12."
   }
  },
  {

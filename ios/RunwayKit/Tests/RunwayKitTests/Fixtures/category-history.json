@@ -3758,6 +3758,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-10-20",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2026-12-02",
      "amountCents": 2340,
@@ -3905,7 +3917,7 @@
     "current": false,
     "categories": {
      "Housing": 165000,
-     "Dining": 78225,
+     "Dining": 89425,
      "Groceries": 52425,
      "Shopping": 41425,
      "Car": 31000,
@@ -4137,7 +4149,7 @@
       {
        "month": "2026-10-01",
        "label": "Oct",
-       "cents": 78225,
+       "cents": 89425,
        "current": false
       },
       {
@@ -4153,17 +4165,17 @@
        "current": true
       }
      ],
-     "avgCents": 73724,
+     "avgCents": 75964,
      "nowCents": 10370,
      "vs": {
-      "text": "−$191 vs pace",
+      "text": "−$200 vs pace",
       "tone": "brand"
      },
-     "trend": 9,
-     "trendText": "Steady",
-     "trendTone": "muted",
+     "trend": 14,
+     "trendText": "14%",
+     "trendTone": "warn",
      "trendLabel": "Sep–Nov vs Jul–Aug",
-     "maxCents": 82445
+     "maxCents": 89425
     }
    },
    {
@@ -8389,6 +8401,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-11-04",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2026-12-17",
      "amountCents": 2340,
@@ -8554,7 +8578,7 @@
     "current": false,
     "categories": {
      "Housing": 165000,
-     "Dining": 81530,
+     "Dining": 92730,
      "Shopping": 61725,
      "Groceries": 33700,
      "Utilities": 20500,
@@ -8779,7 +8803,7 @@
       {
        "month": "2026-11-01",
        "label": "Nov",
-       "cents": 81530,
+       "cents": 92730,
        "current": false
       },
       {
@@ -8789,17 +8813,17 @@
        "current": true
       }
      ],
-     "avgCents": 73761,
+     "avgCents": 76001,
      "nowCents": 57385,
      "vs": {
-      "text": "+$279 vs pace",
+      "text": "+$270 vs pace",
       "tone": "warn"
      },
-     "trend": -5,
+     "trend": 0,
      "trendText": "Steady",
      "trendTone": "muted",
      "trendLabel": "Sep–Nov vs Jul–Aug",
-     "maxCents": 81530
+     "maxCents": 92730
     }
    },
    {
@@ -13013,6 +13037,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2027-01-11",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2027-02-23",
      "amountCents": 2340,
@@ -13178,7 +13214,7 @@
     "current": false,
     "categories": {
      "Housing": 165000,
-     "Dining": 91755,
+     "Dining": 102955,
      "Shopping": 56725,
      "Groceries": 39425,
      "Utilities": 20500,
@@ -13403,7 +13439,7 @@
       {
        "month": "2027-01-01",
        "label": "Jan",
-       "cents": 91755,
+       "cents": 102955,
        "current": false
       },
       {
@@ -13413,17 +13449,17 @@
        "current": true
       }
      ],
-     "avgCents": 73246,
+     "avgCents": 75486,
      "nowCents": 66960,
      "vs": {
-      "text": "−$63 vs avg",
-      "tone": "brand"
+      "text": "+$368 vs pace",
+      "tone": "warn"
      },
-     "trend": 2,
+     "trend": 7,
      "trendText": "Steady",
      "trendTone": "muted",
      "trendLabel": "Nov–Jan vs Sep–Oct",
-     "maxCents": 91755
+     "maxCents": 102955
     }
    },
    {

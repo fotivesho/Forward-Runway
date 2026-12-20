@@ -3773,6 +3773,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-10-18",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2026-11-30",
      "amountCents": 2340,
@@ -7628,6 +7640,18 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "The Tap Room",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-10-18",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
      "category": "Dining",
      "status": "posted",
      "cleared": true,
@@ -11492,6 +11516,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2027-05-17",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2027-06-29",
      "amountCents": 2340,
@@ -12612,7 +12648,7 @@
    "horizon": 90,
    "expected": {
     "verdict": "fits",
-    "summary": "Covered by cash flow. Your daily allowance goes from $127.56 to $93.98 this pay period.",
+    "summary": "Covered by cash flow. Your daily allowance goes from $127.56 to $94.75 this pay period.",
     "baseline": {
      "lowestCents": 282750,
      "lowestDate": "2027-07-02",
@@ -12621,7 +12657,7 @@
     "withPurchase": {
      "lowestCents": 130750,
      "lowestDate": "2027-07-18",
-     "dailyAllowanceCents": 9398
+     "dailyAllowanceCents": 9475
     },
     "shortfallCents": 0,
     "transferDate": null,

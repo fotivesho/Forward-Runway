@@ -116,6 +116,7 @@ public enum SampleHousehold {
             (3, 18, 5_640, "Brunch Club", "Dining"),
             (4, 25, 4_500, "Salon Verde", "Personal care"),
             (5, 33, 7_480, "The Tap Room", "Dining"),
+            (6, 46, 11_200, "Harbor Lounge", "Dining"),
         ]
         for (n, ago, cents, description, category) in finished {
             transactions.append(OneTimeTransaction(
@@ -219,6 +220,8 @@ public extension SampleHousehold {
             (22, 18, "Brunch with Sam", 6_000, "Dining"),
             (23, 25, "Haircut", 4_500, "Personal care"),
             (24, 33, "Birthday drinks for Lee", 7_000, "Dining"),
+            // A second plan with Sam that ran over, so the next one shows "Like last time".
+            (25, 46, "Drinks with Sam", 6_000, "Dining"),
         ]
         for (k, ago, title, cents, category) in done {
             var e = ev(k, Calendar.personal, -ago, title)

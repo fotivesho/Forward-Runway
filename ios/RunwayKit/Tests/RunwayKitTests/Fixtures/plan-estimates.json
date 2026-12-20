@@ -1310,6 +1310,12 @@
    "desc": "Nova Home"
   },
   {
+   "d": "2026-10-20",
+   "c": 11200,
+   "cat": "Dining",
+   "desc": "Harbor Lounge"
+  },
+  {
    "d": "2026-10-22",
    "c": 875,
    "cat": "Coffee",
@@ -1783,13 +1789,13 @@
    "cat": "Dining",
    "profile": {
     "cat": "Dining",
-    "count": 128,
-    "perWeek": 5.005586592178771,
-    "perWeekCents": 16972,
-    "avgCents": 3391,
+    "count": 129,
+    "perWeek": 5.044692737430167,
+    "perWeekCents": 17410,
+    "avgCents": 3451,
     "lowCents": 1950,
-    "highCents": 4600,
-    "treatCents": 5425,
+    "highCents": 4625,
+    "treatCents": 5450,
     "months": [
      {
       "month": "2026-07-01",
@@ -1808,7 +1814,7 @@
      },
      {
       "month": "2026-10-01",
-      "cents": 78225,
+      "cents": 89425,
       "current": false
      },
      {
@@ -1826,15 +1832,15 @@
     "weekday": [
      13650,
      14705,
-     40185,
+     51385,
      31325,
      71525,
      36225,
      226375
     ],
     "busiestDow": 6,
-    "next30Cents": 72736,
-    "oneLessPerMonthCents": 14581,
+    "next30Cents": 74613,
+    "oneLessPerMonthCents": 14839,
     "top": [
      {
       "desc": "Dinner out",
@@ -2430,16 +2436,16 @@
    "estimate": {
     "cents": 8500,
     "low": 7000,
-    "high": 10000,
-    "perPersonCents": 4254,
+    "high": 10500,
+    "perPersonCents": 4333,
     "people": 2,
     "confidence": "high",
     "reasons": [
-     "Your last 87 dining purchases averaged $43",
+     "Your last 88 dining purchases averaged $43",
      "Tax and tip are already in your past totals",
      "2 people, so about $43 a person × 2"
     ],
-    "basedOn": 87,
+    "basedOn": 88,
     "fromPlace": false,
     "options": [
      {
@@ -2460,16 +2466,16 @@
     "cents": 9500,
     "low": 8000,
     "high": 11500,
-    "perPersonCents": 4764,
+    "perPersonCents": 4853,
     "people": 2,
     "confidence": "high",
     "reasons": [
-     "Your last 87 dining purchases averaged $43",
+     "Your last 88 dining purchases averaged $43",
      "Tax and tip are already in your past totals",
      "Your dining plans usually end up 12% over the estimate, so this is adjusted up",
-     "2 people, so about $48 a person × 2"
+     "2 people, so about $49 a person × 2"
     ],
-    "basedOn": 87,
+    "basedOn": 88,
     "fromPlace": false,
     "options": [
      {
@@ -2540,15 +2546,15 @@
     "cents": 13000,
     "low": 10500,
     "high": 15500,
-    "perPersonCents": 4254,
+    "perPersonCents": 4333,
     "people": 3,
     "confidence": "high",
     "reasons": [
-     "Your last 87 dining purchases averaged $43",
+     "Your last 88 dining purchases averaged $43",
      "Tax and tip are already in your past totals",
      "3 people, so about $43 a person × 3"
     ],
-    "basedOn": 87,
+    "basedOn": 88,
     "fromPlace": false,
     "options": [
      {
@@ -2568,17 +2574,17 @@
    "biased": {
     "cents": 14500,
     "low": 12000,
-    "high": 17000,
-    "perPersonCents": 4764,
+    "high": 17500,
+    "perPersonCents": 4853,
     "people": 3,
     "confidence": "high",
     "reasons": [
-     "Your last 87 dining purchases averaged $43",
+     "Your last 88 dining purchases averaged $43",
      "Tax and tip are already in your past totals",
      "Your dining plans usually end up 12% over the estimate, so this is adjusted up",
-     "3 people, so about $48 a person × 3"
+     "3 people, so about $49 a person × 3"
     ],
-    "basedOn": 87,
+    "basedOn": 88,
     "fromPlace": false,
     "options": [
      {
@@ -2625,7 +2631,7 @@
     ]
    },
    "simple": {
-    "cents": 3632,
+    "cents": 3756,
     "source": "your_history",
     "category": "Dining",
     "basis": "Your average dining spend",
@@ -2734,7 +2740,7 @@
     ]
    },
    "simple": {
-    "cents": 3632,
+    "cents": 3756,
     "source": "your_history",
     "category": "Dining",
     "basis": "Your average dining spend",
@@ -2840,7 +2846,7 @@
     ]
    },
    "simple": {
-    "cents": 3632,
+    "cents": 3756,
     "source": "your_history",
     "category": "Dining",
     "basis": "Your average dining spend",
@@ -2861,61 +2867,61 @@
     "known": true
    },
    "estimate": {
-    "cents": 15000,
+    "cents": 15500,
     "low": 12500,
     "high": 19500,
-    "perPersonCents": 3805,
+    "perPersonCents": 3873,
     "people": 4,
     "confidence": "high",
     "reasons": [
-     "Your last 107 dining purchases averaged $38",
+     "Your last 108 dining purchases averaged $39",
      "Tax and tip are already in your past totals",
-     "4 people, so about $38 a person × 4"
+     "4 people, so about $39 a person × 4"
     ],
-    "basedOn": 107,
+    "basedOn": 108,
     "fromPlace": false,
     "options": [
      {
       "label": "Usual",
-      "cents": 15000
+      "cents": 15500
      },
      {
       "label": "Nicer",
-      "cents": 21000
+      "cents": 21500
      },
      {
       "label": "Treat",
-      "cents": 30000
+      "cents": 31000
      }
     ]
    },
    "biased": {
-    "cents": 17000,
+    "cents": 17500,
     "low": 14000,
     "high": 21500,
-    "perPersonCents": 4262,
+    "perPersonCents": 4338,
     "people": 4,
     "confidence": "high",
     "reasons": [
-     "Your last 107 dining purchases averaged $38",
+     "Your last 108 dining purchases averaged $39",
      "Tax and tip are already in your past totals",
      "Your dining plans usually end up 12% over the estimate, so this is adjusted up",
      "4 people, so about $43 a person × 4"
     ],
-    "basedOn": 107,
+    "basedOn": 108,
     "fromPlace": false,
     "options": [
      {
       "label": "Usual",
-      "cents": 17000
+      "cents": 17500
      },
      {
       "label": "Nicer",
-      "cents": 24000
+      "cents": 24500
      },
      {
       "label": "Treat",
-      "cents": 34000
+      "cents": 35000
      }
     ]
    },
@@ -2949,7 +2955,7 @@
     ]
    },
    "simple": {
-    "cents": 3632,
+    "cents": 3756,
     "source": "your_history",
     "category": "Dining",
     "basis": "Your average dining spend",
@@ -2972,16 +2978,16 @@
    "estimate": {
     "cents": 10500,
     "low": 7500,
-    "high": 14000,
-    "perPersonCents": 3502,
+    "high": 14500,
+    "perPersonCents": 3564,
     "people": 3,
     "confidence": "high",
     "reasons": [
-     "Your last 122 dining purchases averaged $35",
+     "Your last 123 dining purchases averaged $36",
      "Tax and tip are already in your past totals",
-     "3 people, so about $35 a person × 3"
+     "3 people, so about $36 a person × 3"
     ],
-    "basedOn": 122,
+    "basedOn": 123,
     "fromPlace": false,
     "options": [
      {
@@ -2994,24 +3000,24 @@
      },
      {
       "label": "Treat",
-      "cents": 21000
+      "cents": 22000
      }
     ]
    },
    "biased": {
     "cents": 12000,
     "low": 8500,
-    "high": 15500,
-    "perPersonCents": 3922,
+    "high": 16000,
+    "perPersonCents": 3992,
     "people": 3,
     "confidence": "high",
     "reasons": [
-     "Your last 122 dining purchases averaged $35",
+     "Your last 123 dining purchases averaged $36",
      "Tax and tip are already in your past totals",
      "Your dining plans usually end up 12% over the estimate, so this is adjusted up",
-     "3 people, so about $39 a person × 3"
+     "3 people, so about $40 a person × 3"
     ],
-    "basedOn": 122,
+    "basedOn": 123,
     "fromPlace": false,
     "options": [
      {
@@ -3058,7 +3064,7 @@
     ]
    },
    "simple": {
-    "cents": 3632,
+    "cents": 3756,
     "source": "your_history",
     "category": "Dining",
     "basis": "Your average dining spend",
@@ -4321,61 +4327,61 @@
     "known": true
    },
    "estimate": {
-    "cents": 17000,
+    "cents": 17500,
     "low": 14000,
-    "high": 20500,
-    "perPersonCents": 4254,
+    "high": 21000,
+    "perPersonCents": 4333,
     "people": 4,
     "confidence": "high",
     "reasons": [
-     "Your last 87 dining purchases averaged $43",
+     "Your last 88 dining purchases averaged $43",
      "Tax and tip are already in your past totals",
      "4 people, so about $43 a person × 4"
     ],
-    "basedOn": 87,
+    "basedOn": 88,
     "fromPlace": false,
     "options": [
      {
       "label": "Usual",
-      "cents": 17000
+      "cents": 17500
      },
      {
       "label": "Nicer",
-      "cents": 24000
+      "cents": 24500
      },
      {
       "label": "Treat",
-      "cents": 34000
+      "cents": 35000
      }
     ]
    },
    "biased": {
-    "cents": 19000,
+    "cents": 19500,
     "low": 16000,
-    "high": 23000,
-    "perPersonCents": 4764,
+    "high": 23500,
+    "perPersonCents": 4853,
     "people": 4,
     "confidence": "high",
     "reasons": [
-     "Your last 87 dining purchases averaged $43",
+     "Your last 88 dining purchases averaged $43",
      "Tax and tip are already in your past totals",
      "Your dining plans usually end up 12% over the estimate, so this is adjusted up",
-     "4 people, so about $48 a person × 4"
+     "4 people, so about $49 a person × 4"
     ],
-    "basedOn": 87,
+    "basedOn": 88,
     "fromPlace": false,
     "options": [
      {
       "label": "Usual",
-      "cents": 19000
+      "cents": 19500
      },
      {
       "label": "Nicer",
-      "cents": 26500
+      "cents": 27500
      },
      {
       "label": "Treat",
-      "cents": 38000
+      "cents": 39000
      }
     ]
    },
@@ -4409,7 +4415,7 @@
     ]
    },
    "simple": {
-    "cents": 3632,
+    "cents": 3756,
     "source": "your_history",
     "category": "Dining",
     "basis": "Your average dining spend",
@@ -4433,14 +4439,14 @@
     "cents": 4500,
     "low": 3500,
     "high": 5000,
-    "perPersonCents": 4254,
+    "perPersonCents": 4333,
     "people": 1,
     "confidence": "high",
     "reasons": [
-     "Your last 87 dining purchases averaged $43",
+     "Your last 88 dining purchases averaged $43",
      "Tax and tip are already in your past totals"
     ],
-    "basedOn": 87,
+    "basedOn": 88,
     "fromPlace": false,
     "options": [
      {
@@ -4460,16 +4466,16 @@
    "biased": {
     "cents": 5000,
     "low": 4000,
-    "high": 5500,
-    "perPersonCents": 4764,
+    "high": 6000,
+    "perPersonCents": 4853,
     "people": 1,
     "confidence": "high",
     "reasons": [
-     "Your last 87 dining purchases averaged $43",
+     "Your last 88 dining purchases averaged $43",
      "Tax and tip are already in your past totals",
      "Your dining plans usually end up 12% over the estimate, so this is adjusted up"
     ],
-    "basedOn": 87,
+    "basedOn": 88,
     "fromPlace": false,
     "options": [
      {
@@ -4536,61 +4542,61 @@
     "known": true
    },
    "estimate": {
-    "cents": 25500,
+    "cents": 26000,
     "low": 21500,
-    "high": 30500,
-    "perPersonCents": 4254,
+    "high": 31000,
+    "perPersonCents": 4333,
     "people": 6,
     "confidence": "high",
     "reasons": [
-     "Your last 87 dining purchases averaged $43",
+     "Your last 88 dining purchases averaged $43",
      "Tax and tip are already in your past totals",
      "6 people, so about $43 a person × 6"
     ],
-    "basedOn": 87,
+    "basedOn": 88,
     "fromPlace": false,
     "options": [
      {
       "label": "Usual",
-      "cents": 25500
+      "cents": 26000
      },
      {
       "label": "Nicer",
-      "cents": 35500
+      "cents": 36500
      },
      {
       "label": "Treat",
-      "cents": 51000
+      "cents": 52000
      }
     ]
    },
    "biased": {
-    "cents": 28500,
+    "cents": 29000,
     "low": 24000,
-    "high": 34500,
-    "perPersonCents": 4764,
+    "high": 35000,
+    "perPersonCents": 4853,
     "people": 6,
     "confidence": "high",
     "reasons": [
-     "Your last 87 dining purchases averaged $43",
+     "Your last 88 dining purchases averaged $43",
      "Tax and tip are already in your past totals",
      "Your dining plans usually end up 12% over the estimate, so this is adjusted up",
-     "6 people, so about $48 a person × 6"
+     "6 people, so about $49 a person × 6"
     ],
-    "basedOn": 87,
+    "basedOn": 88,
     "fromPlace": false,
     "options": [
      {
       "label": "Usual",
-      "cents": 28500
+      "cents": 29000
      },
      {
       "label": "Nicer",
-      "cents": 40000
+      "cents": 40500
      },
      {
       "label": "Treat",
-      "cents": 57000
+      "cents": 58000
      }
     ]
    },
@@ -4954,61 +4960,61 @@
     "known": true
    },
    "estimate": {
-    "cents": 14000,
+    "cents": 14500,
     "low": 10000,
-    "high": 18500,
-    "perPersonCents": 3502,
+    "high": 19000,
+    "perPersonCents": 3564,
     "people": 4,
     "confidence": "high",
     "reasons": [
-     "Your last 122 dining purchases averaged $35",
+     "Your last 123 dining purchases averaged $36",
      "Tax and tip are already in your past totals",
-     "4 people, so about $35 a person × 4"
+     "4 people, so about $36 a person × 4"
     ],
-    "basedOn": 122,
+    "basedOn": 123,
     "fromPlace": false,
     "options": [
      {
       "label": "Usual",
-      "cents": 14000
+      "cents": 14500
      },
      {
       "label": "Nicer",
-      "cents": 19500
+      "cents": 20500
      },
      {
       "label": "Treat",
-      "cents": 28000
+      "cents": 29000
      }
     ]
    },
    "biased": {
-    "cents": 15500,
+    "cents": 16000,
     "low": 11500,
-    "high": 21000,
-    "perPersonCents": 3922,
+    "high": 21500,
+    "perPersonCents": 3992,
     "people": 4,
     "confidence": "high",
     "reasons": [
-     "Your last 122 dining purchases averaged $35",
+     "Your last 123 dining purchases averaged $36",
      "Tax and tip are already in your past totals",
      "Your dining plans usually end up 12% over the estimate, so this is adjusted up",
-     "4 people, so about $39 a person × 4"
+     "4 people, so about $40 a person × 4"
     ],
-    "basedOn": 122,
+    "basedOn": 123,
     "fromPlace": false,
     "options": [
      {
       "label": "Usual",
-      "cents": 15500
+      "cents": 16000
      },
      {
       "label": "Nicer",
-      "cents": 21500
+      "cents": 22500
      },
      {
       "label": "Treat",
-      "cents": 31500
+      "cents": 32500
      }
     ]
    },
@@ -5042,7 +5048,7 @@
     ]
    },
    "simple": {
-    "cents": 3632,
+    "cents": 3756,
     "source": "your_history",
     "category": "Dining",
     "basis": "Your average dining spend",
@@ -5172,14 +5178,14 @@
     "cents": 4500,
     "low": 3500,
     "high": 5000,
-    "perPersonCents": 4254,
+    "perPersonCents": 4333,
     "people": 1,
     "confidence": "high",
     "reasons": [
-     "Your last 87 dining purchases averaged $43",
+     "Your last 88 dining purchases averaged $43",
      "Tax and tip are already in your past totals"
     ],
-    "basedOn": 87,
+    "basedOn": 88,
     "fromPlace": false,
     "options": [
      {
@@ -5199,16 +5205,16 @@
    "biased": {
     "cents": 5000,
     "low": 4000,
-    "high": 5500,
-    "perPersonCents": 4764,
+    "high": 6000,
+    "perPersonCents": 4853,
     "people": 1,
     "confidence": "high",
     "reasons": [
-     "Your last 87 dining purchases averaged $43",
+     "Your last 88 dining purchases averaged $43",
      "Tax and tip are already in your past totals",
      "Your dining plans usually end up 12% over the estimate, so this is adjusted up"
     ],
-    "basedOn": 87,
+    "basedOn": 88,
     "fromPlace": false,
     "options": [
      {
@@ -5254,7 +5260,7 @@
     ]
    },
    "simple": {
-    "cents": 3632,
+    "cents": 3756,
     "source": "your_history",
     "category": "Dining",
     "basis": "Your average dining spend",
@@ -5609,7 +5615,7 @@
   {
    "title": "Grand Vin wine bar",
    "simple": {
-    "cents": 3632,
+    "cents": 3756,
     "source": "your_history",
     "category": "Dining",
     "basis": "Your average dining spend",
@@ -5679,7 +5685,7 @@
   {
    "title": "Steak dinner at Keens",
    "simple": {
-    "cents": 3632,
+    "cents": 3756,
     "source": "your_history",
     "category": "Dining",
     "basis": "Your average dining spend",
@@ -5775,7 +5781,7 @@
   }
  ],
  "averages": {
-  "Dining": 3632,
+  "Dining": 3756,
   "Shopping": 4959,
   "Coffee": 648,
   "Groceries": 6197,
@@ -9622,6 +9628,18 @@
       "flexible": true
      },
      {
+      "id": "00000000-0000-4000-9300-000000000006",
+      "date": "2026-10-20",
+      "amountCents": 11200,
+      "direction": "out",
+      "accountId": "00000000-0000-4000-8000-000000000004",
+      "description": "Harbor Lounge",
+      "category": "Dining",
+      "status": "posted",
+      "cleared": true,
+      "flexible": true
+     },
+     {
       "id": "00000000-0000-4000-9400-000000000001",
       "date": "2026-12-02",
       "amountCents": 2340,
@@ -10040,6 +10058,28 @@
      "notDuplicateOf": [],
      "missingFromFeed": false,
      "userCorrected": false
+    },
+    {
+     "id": "00000000-0000-4000-e000-000000000025",
+     "sourceId": "00000000-0000-4000-8000-0000000000c1",
+     "externalUid": "e25",
+     "date": "2026-10-20",
+     "title": "Drinks with Sam",
+     "location": null,
+     "cancelled": false,
+     "estimateCents": 6000,
+     "estimateSource": "user",
+     "estimateConfirmed": true,
+     "category": "Dining",
+     "capCents": null,
+     "decision": null,
+     "essential": false,
+     "paymentAccountId": null,
+     "duplicateOf": null,
+     "duplicateConfirmed": false,
+     "notDuplicateOf": [],
+     "missingFromFeed": false,
+     "userCorrected": false
     }
    ],
    "corrections": [
@@ -10074,6 +10114,20 @@
     }
    ],
    "expected": [
+    {
+     "id": "00000000-0000-4000-e000-000000000025",
+     "category": "Dining",
+     "estimate": {
+      "cents": 6000,
+      "source": "your_correction",
+      "category": "Dining",
+      "basis": "You set this amount",
+      "needsInput": false
+     },
+     "plannedCents": 6000,
+     "duplicate": null,
+     "sourceName": "Personal"
+    },
     {
      "id": "00000000-0000-4000-e000-000000000024",
      "category": "Dining",
@@ -10266,7 +10320,7 @@
       "cents": 4500,
       "source": "your_history",
       "category": "Dining",
-      "basis": "Your last 87 dining purchases averaged $43",
+      "basis": "Your last 88 dining purchases averaged $43",
       "needsInput": false,
       "fromPlace": false
      },
@@ -10365,6 +10419,21 @@
      },
      "confirmed": false,
      "diffCents": 480
+    },
+    {
+     "eventId": "00000000-0000-4000-e000-000000000025",
+     "title": "Drinks with Sam",
+     "date": "2026-10-20",
+     "category": "Dining",
+     "plannedCents": 6000,
+     "actual": {
+      "cents": 11200,
+      "description": "Harbor Lounge",
+      "date": "2026-10-20",
+      "txnId": "00000000-0000-4000-9300-000000000006"
+     },
+     "confirmed": false,
+     "diffCents": 5200
     }
    ],
    "pairs": [
@@ -10557,10 +10626,80 @@
       "date": "2026-11-04",
       "cents": 5400
      }
+    ],
+    [
+     {
+      "id": "00000000-0000-4000-9100-000000000460",
+      "description": "Nova Home",
+      "date": "2026-10-20",
+      "cents": 6825
+     },
+     {
+      "id": "00000000-0000-4000-9300-000000000006",
+      "description": "Harbor Lounge",
+      "date": "2026-10-20",
+      "cents": 11200
+     },
+     {
+      "id": "00000000-0000-4000-9100-000000000470",
+      "description": "City Rideshare",
+      "date": "2026-10-19",
+      "cents": 1825
+     },
+     {
+      "id": "00000000-0000-4000-9100-000000000481",
+      "description": "Luna Tacos",
+      "date": "2026-10-18",
+      "cents": 4850
+     },
+     {
+      "id": "00000000-0000-4000-9100-000000000480",
+      "description": "Green Basket",
+      "date": "2026-10-18",
+      "cents": 7700
+     },
+     {
+      "id": "00000000-0000-4000-9100-000000000440",
+      "description": "Bean There",
+      "date": "2026-10-22",
+      "cents": 875
+     }
     ]
    ],
+   "like": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    {
+     "word": "sam",
+     "count": 3,
+     "avgActualCents": 9347,
+     "avgPlannedCents": 6000,
+     "suggestCents": 9500
+    },
+    null,
+    null,
+    null,
+    {
+     "word": "drinks",
+     "count": 3,
+     "avgActualCents": 9960,
+     "avgPlannedCents": 6333,
+     "suggestCents": 10000
+    },
+    null,
+    {
+     "word": "drinks",
+     "count": 3,
+     "avgActualCents": 8720,
+     "avgPlannedCents": 6667,
+     "suggestCents": 8500
+    }
+   ],
    "bias": {
-    "Dining": 1.0685714285714285
+    "Dining": 1.0729411764705883
    }
   },
   {
@@ -14320,6 +14459,18 @@
       "flexible": true
      },
      {
+      "id": "00000000-0000-4000-9300-000000000006",
+      "date": "2026-10-20",
+      "amountCents": 11200,
+      "direction": "out",
+      "accountId": "00000000-0000-4000-8000-000000000004",
+      "description": "Harbor Lounge",
+      "category": "Dining",
+      "status": "posted",
+      "cleared": true,
+      "flexible": true
+     },
+     {
       "id": "00000000-0000-4000-9400-000000000001",
       "date": "2026-12-02",
       "amountCents": 2340,
@@ -14800,6 +14951,28 @@
      "userCorrected": false
     },
     {
+     "id": "00000000-0000-4000-e000-000000000025",
+     "sourceId": "00000000-0000-4000-8000-0000000000c1",
+     "externalUid": "e25",
+     "date": "2026-10-20",
+     "title": "Drinks with Sam",
+     "location": null,
+     "cancelled": false,
+     "estimateCents": 6000,
+     "estimateSource": "user",
+     "estimateConfirmed": true,
+     "category": "Dining",
+     "capCents": null,
+     "decision": null,
+     "essential": false,
+     "paymentAccountId": null,
+     "duplicateOf": null,
+     "duplicateConfirmed": false,
+     "notDuplicateOf": [],
+     "missingFromFeed": false,
+     "userCorrected": false
+    },
+    {
      "id": "x1",
      "sourceId": "00000000-0000-4000-8000-0000000000c2",
      "externalUid": "e1",
@@ -15094,6 +15267,20 @@
     }
    ],
    "expected": [
+    {
+     "id": "00000000-0000-4000-e000-000000000025",
+     "category": "Dining",
+     "estimate": {
+      "cents": 6000,
+      "source": "your_correction",
+      "category": "Dining",
+      "basis": "You set this amount",
+      "needsInput": false
+     },
+     "plannedCents": 6000,
+     "duplicate": null,
+     "sourceName": "Personal"
+    },
     {
      "id": "00000000-0000-4000-e000-000000000024",
      "category": "Dining",
@@ -15418,7 +15605,7 @@
       "cents": 5000,
       "source": "your_history",
       "category": "Dining",
-      "basis": "Your last 92 dining purchases averaged $45",
+      "basis": "Your last 93 dining purchases averaged $45",
       "needsInput": false,
       "fromPlace": false
      },
@@ -15577,6 +15764,21 @@
      },
      "confirmed": false,
      "diffCents": 480
+    },
+    {
+     "eventId": "00000000-0000-4000-e000-000000000025",
+     "title": "Drinks with Sam",
+     "date": "2026-10-20",
+     "category": "Dining",
+     "plannedCents": 6000,
+     "actual": {
+      "cents": 11200,
+      "description": "Harbor Lounge",
+      "date": "2026-10-20",
+      "txnId": "00000000-0000-4000-9300-000000000006"
+     },
+     "confirmed": false,
+     "diffCents": 5200
     }
    ],
    "pairs": [
@@ -15921,7 +16123,97 @@
       "date": "2026-11-04",
       "cents": 5400
      }
+    ],
+    [
+     {
+      "id": "00000000-0000-4000-9100-000000000460",
+      "description": "Nova Home",
+      "date": "2026-10-20",
+      "cents": 6825
+     },
+     {
+      "id": "00000000-0000-4000-9300-000000000006",
+      "description": "Harbor Lounge",
+      "date": "2026-10-20",
+      "cents": 11200
+     },
+     {
+      "id": "00000000-0000-4000-9100-000000000470",
+      "description": "City Rideshare",
+      "date": "2026-10-19",
+      "cents": 1825
+     },
+     {
+      "id": "00000000-0000-4000-9100-000000000481",
+      "description": "Luna Tacos",
+      "date": "2026-10-18",
+      "cents": 4850
+     },
+     {
+      "id": "00000000-0000-4000-9100-000000000480",
+      "description": "Green Basket",
+      "date": "2026-10-18",
+      "cents": 7700
+     },
+     {
+      "id": "00000000-0000-4000-9100-000000000440",
+      "description": "Bean There",
+      "date": "2026-10-22",
+      "cents": 875
+     }
     ]
+   ],
+   "like": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    {
+     "word": "birthday",
+     "count": 3,
+     "avgActualCents": 6020,
+     "avgPlannedCents": 6333,
+     "suggestCents": 6000
+    },
+    null,
+    {
+     "word": "bistro",
+     "count": 3,
+     "avgActualCents": 7567,
+     "avgPlannedCents": 6000,
+     "suggestCents": 7500
+    },
+    null,
+    null,
+    null,
+    {
+     "word": "bistro",
+     "count": 3,
+     "avgActualCents": 7733,
+     "avgPlannedCents": 6000,
+     "suggestCents": 7500
+    },
+    null,
+    {
+     "word": "sam",
+     "count": 3,
+     "avgActualCents": 9347,
+     "avgPlannedCents": 6000,
+     "suggestCents": 9500
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    {
+     "word": "drinks",
+     "count": 3,
+     "avgActualCents": 8720,
+     "avgPlannedCents": 6667,
+     "suggestCents": 8500
+    }
    ],
    "bias": {
     "Dining": 1.1375

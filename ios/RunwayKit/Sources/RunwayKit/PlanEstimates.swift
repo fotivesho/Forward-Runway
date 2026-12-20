@@ -660,6 +660,17 @@ public struct PairOption: Codable, Sendable, Hashable {
     public var cents: Cents
 }
 
+/// Past plans like this one (same person or place) and what they really cost (actuals.ts LikeLastTime).
+public struct LikeLastTime: Codable, Sendable, Hashable {
+    /// The shared word that ties them ("sam", "osteria").
+    public var word: String
+    public var count: Int
+    public var avgActualCents: Cents
+    public var avgPlannedCents: Cents
+    /// A rounder number to plan this one at (nearest $5).
+    public var suggestCents: Cents
+}
+
 public struct PlanAccuracy: Codable, Sendable, Hashable {
     public var category: String
     public var plans: Int
@@ -744,6 +755,27 @@ public enum PlanResults {
                                 withinPct: rs.reduce(0.0) { $0 + Double(abs($1.diffCents!)) / Double($1.plannedCents) } / Double(rs.count),
                                 bias: ratios[ratios.count / 2])
         }.stableSorted { $0.plans > $1.plans }
+    }
+
+    /// "Dinners with Sam came to $91 on average; you planned $70." Finished plans sharing a name or place word
+    /// with this one, matched to real charges (2+ needed); only when this plan is off by 10% and $5 or more.
+    /// A suggestion only: the plan keeps its amount until you change it.
+    public static func likeLastTime(_ results: [PlanResult], title: String, location: String?, plannedCents: Cents, eventId: String? = nil) -> LikeLastTime? {
+        let words = SmartEstimate.norm("\(title) \(location ?? "")").split(separator: " ").map(String.init).filter { $0.count > 2 && !stop.contains($0) }
+        var best: LikeLastTime?
+        for word in words {
+            let rs = results.filter { $0.actual != nil && $0.eventId != eventId && SmartEstimate.norm($0.title).split(separator: " ").map(String.init).contains(word) }
+            guard rs.count >= 2 else { continue }
+            let avgActual = ForecastEngine.jsRound(Double(rs.reduce(0) { $0 + $1.actual!.cents }) / Double(rs.count))
+            let avgPlanned = ForecastEngine.jsRound(Double(rs.reduce(0) { $0 + $1.plannedCents }) / Double(rs.count))
+            if best == nil || rs.count > best!.count {
+                best = LikeLastTime(word: word, count: rs.count, avgActualCents: avgActual, avgPlannedCents: avgPlanned,
+                                    suggestCents: max(500, ForecastEngine.jsRound(Double(avgActual) / 500) * 500))
+            }
+        }
+        guard let best, plannedCents > 0 else { return nil }
+        let off = best.avgActualCents - plannedCents
+        return abs(off) >= 500 && Double(abs(off)) / Double(plannedCents) >= 0.1 ? best : nil
     }
 
     /// How much to adjust new estimates per kind of plan (only once there are 2+ finished plans).

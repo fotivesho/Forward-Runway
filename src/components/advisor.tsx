@@ -25,7 +25,7 @@ import { Modal } from "./modal";
 import { EstimateLine } from "./estimate-ui";
 import { estimatePlan, readTitle, type Estimate } from "@/lib/view/estimate";
 import { exploreData } from "@/lib/view/explore";
-import { biasByCategory } from "@/lib/view/actuals";
+import { biasByCategory, likeLastTime, planResults } from "@/lib/view/actuals";
 import { EditPlanButton, PlanCtx } from "./calendar-forms";
 
 export const SPEND_CATEGORIES = ["Dining", "Groceries", "Coffee", "Shopping", "Transport", "Entertainment", "Gifts", "Personal care", "Health", "Travel", "Celebrations", "Home", "Other"];
@@ -170,6 +170,11 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
     const x = exploreData(planCtx.snapshot, planCtx.today);
     return estimatePlan(f, x, biasByCategory(planCtx.snapshot, planCtx.today)[f.category] ?? 1);
   }, [planCtx, event.title, event.category, event.capCents, duplicate, estimate.source]);
+  // "Like last time": past plans with the same person or place, and what they really came to.
+  const like = useMemo(() => {
+    if (!planCtx || duplicate || view.plannedCents <= 0 || event.date < planCtx.today) return null;
+    return likeLastTime(planResults(planCtx.snapshot, planCtx.today, 180), event.title, event.location, view.plannedCents, event.id);
+  }, [planCtx, duplicate, view.plannedCents, event.date, event.title, event.location, event.id]);
   const check = view.checkCredit && credit ? view.checkCredit : (view.checkDebit ?? view.check);
   const saved = view.check;
   const other = credit ? view.checkDebit : view.checkCredit;
@@ -275,6 +280,18 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
                         <Submit variant="secondary" className="btn-sm">Use ~${Math.round(smart.cents / 100).toLocaleString("en-US")}</Submit>
                       </ActionForm>
                     </div>
+                  )}
+                </div>
+              )}
+              {like && !needs && (
+                <div className="mb-3 rounded-xl bg-info/10 px-3 py-2 text-[12.5px] leading-snug text-ink">
+                  <span className="font-semibold">Like last time:</span> your last {like.count} plans with &ldquo;{like.word[0]!.toUpperCase() + like.word.slice(1)}&rdquo; came to about <Money cents={like.avgActualCents} whole className="font-semibold" /> each{like.avgPlannedCents !== like.avgActualCents ? <> (planned <Money cents={like.avgPlannedCents} whole />)</> : null}.
+                  {like.suggestCents !== view.plannedCents && (
+                    <ActionForm action={correctEvent} demoPreview demoNote={false} className="mt-1.5" aria-label="Plan it like last time">
+                      <input type="hidden" name="eventId" value={event.id} />
+                      <input type="hidden" name="estimate" value={String(like.suggestCents / 100)} />
+                      <Submit variant="secondary" className="btn-sm">Plan ${Math.round(like.suggestCents / 100).toLocaleString("en-US")} instead of ${Math.round(view.plannedCents / 100).toLocaleString("en-US")}</Submit>
+                    </ActionForm>
                   )}
                 </div>
               )}

@@ -3769,6 +3769,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-10-18",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2026-11-30",
      "amountCents": 2340,
@@ -3862,6 +3874,75 @@
   "limit": 8,
   "expected": [
    {
+    "id": "hot-Dining-2026-11-01",
+    "kind": "hot",
+    "icon": "Dining",
+    "tone": "warn",
+    "category": "Dining",
+    "title": "Dining has run high for 2 months",
+    "stat": "+$229/mo",
+    "detail": "October $947 and November $830, against about $659 a month from June to September. That's about $229 more a month.",
+    "impactCents": 22895,
+    "bars": [
+     {
+      "key": "2026-06-01",
+      "label": "Jun",
+      "title": "June",
+      "cents": 61550,
+      "kind": "past"
+     },
+     {
+      "key": "2026-07-01",
+      "label": "Jul",
+      "title": "July",
+      "cents": 62300,
+      "kind": "past"
+     },
+     {
+      "key": "2026-08-01",
+      "label": "Aug",
+      "title": "August",
+      "cents": 78700,
+      "kind": "past"
+     },
+     {
+      "key": "2026-09-01",
+      "label": "Sep",
+      "title": "September",
+      "cents": 69550,
+      "kind": "past"
+     },
+     {
+      "key": "2026-10-01",
+      "label": "Oct",
+      "title": "October",
+      "cents": 94655,
+      "kind": "past"
+     },
+     {
+      "key": "2026-11-01",
+      "label": "Nov",
+      "title": "November",
+      "cents": 82985,
+      "kind": "past"
+     },
+     {
+      "key": "2026-12-01",
+      "label": "Dec",
+      "title": "December so far",
+      "cents": 1250,
+      "doneCents": 1250,
+      "kind": "now"
+     }
+    ],
+    "avgCents": 65925,
+    "actions": [],
+    "cap": {
+     "category": "Dining",
+     "cents": 66000
+    }
+   },
+   {
     "id": "hot-Shopping-2026-11-01",
     "kind": "hot",
     "icon": "Shopping",
@@ -3928,75 +4009,6 @@
     "cap": {
      "category": "Shopping",
      "cents": 36000
-    }
-   },
-   {
-    "id": "hot-Dining-2026-11-01",
-    "kind": "hot",
-    "icon": "Dining",
-    "tone": "warn",
-    "category": "Dining",
-    "title": "Dining has run high for 2 months",
-    "stat": "+$173/mo",
-    "detail": "October $835 and November $830, against about $659 a month from June to September. That's about $173 more a month.",
-    "impactCents": 17295,
-    "bars": [
-     {
-      "key": "2026-06-01",
-      "label": "Jun",
-      "title": "June",
-      "cents": 61550,
-      "kind": "past"
-     },
-     {
-      "key": "2026-07-01",
-      "label": "Jul",
-      "title": "July",
-      "cents": 62300,
-      "kind": "past"
-     },
-     {
-      "key": "2026-08-01",
-      "label": "Aug",
-      "title": "August",
-      "cents": 78700,
-      "kind": "past"
-     },
-     {
-      "key": "2026-09-01",
-      "label": "Sep",
-      "title": "September",
-      "cents": 69550,
-      "kind": "past"
-     },
-     {
-      "key": "2026-10-01",
-      "label": "Oct",
-      "title": "October",
-      "cents": 83455,
-      "kind": "past"
-     },
-     {
-      "key": "2026-11-01",
-      "label": "Nov",
-      "title": "November",
-      "cents": 82985,
-      "kind": "past"
-     },
-     {
-      "key": "2026-12-01",
-      "label": "Dec",
-      "title": "December so far",
-      "cents": 1250,
-      "doneCents": 1250,
-      "kind": "now"
-     }
-    ],
-    "avgCents": 65925,
-    "actions": [],
-    "cap": {
-     "category": "Dining",
-     "cents": 66000
     }
    },
    {
@@ -4094,8 +4106,8 @@
     "icon": "income",
     "tone": "warn",
     "title": "Payday splurge",
-    "stat": "+$59",
-    "detail": "In the 3 days after you get paid, you usually spend about $185, compared with $126 over 3 normal days. It's very common. Planning one payday treat ahead of time keeps the rest of the pay period comfortable.",
+    "stat": "+$56",
+    "detail": "In the 3 days after you get paid, you usually spend about $186, compared with $130 over 3 normal days. It's very common. Planning one payday treat ahead of time keeps the rest of the pay period comfortable.",
     "impactCents": 3000,
     "actions": [],
     "quick": []
@@ -7930,6 +7942,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-10-30",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2026-12-12",
      "amountCents": 2340,
@@ -8199,7 +8223,7 @@
       "key": "2026-10-01",
       "label": "Oct",
       "title": "October",
-      "cents": 71775,
+      "cents": 82975,
       "kind": "past"
      },
      {
@@ -8218,7 +8242,7 @@
       "kind": "now"
      }
     ],
-    "avgCents": 70938,
+    "avgCents": 71075,
     "actions": [],
     "cap": {
      "category": "Dining",
@@ -8320,8 +8344,8 @@
     "icon": "income",
     "tone": "warn",
     "title": "Payday splurge",
-    "stat": "+$97",
-    "detail": "In the 3 days after you get paid, you usually spend about $218, compared with $120 over 3 normal days. It's very common. Planning one payday treat ahead of time keeps the rest of the pay period comfortable.",
+    "stat": "+$93",
+    "detail": "In the 3 days after you get paid, you usually spend about $218, compared with $125 over 3 normal days. It's very common. Planning one payday treat ahead of time keeps the rest of the pay period comfortable.",
     "impactCents": 3000,
     "actions": [],
     "quick": []
@@ -12144,6 +12168,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-11-05",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2026-12-18",
      "amountCents": 2340,
@@ -12237,6 +12273,75 @@
   "limit": 8,
   "expected": [
    {
+    "id": "creep-Dining-2026-11-01",
+    "kind": "creep",
+    "icon": "Dining",
+    "tone": "warn",
+    "category": "Dining",
+    "title": "Dining keeps creeping up",
+    "stat": "+$202 since Sep",
+    "detail": "It's climbed three months running, from about $710 in September to $912 last month.",
+    "impactCents": 20230,
+    "bars": [
+     {
+      "key": "2026-06-01",
+      "label": "Jun",
+      "title": "June",
+      "cents": 13600,
+      "kind": "past"
+     },
+     {
+      "key": "2026-07-01",
+      "label": "Jul",
+      "title": "July",
+      "cents": 72125,
+      "kind": "past"
+     },
+     {
+      "key": "2026-08-01",
+      "label": "Aug",
+      "title": "August",
+      "cents": 74950,
+      "kind": "past"
+     },
+     {
+      "key": "2026-09-01",
+      "label": "Sep",
+      "title": "September",
+      "cents": 70975,
+      "kind": "past"
+     },
+     {
+      "key": "2026-10-01",
+      "label": "Oct",
+      "title": "October",
+      "cents": 69225,
+      "kind": "past"
+     },
+     {
+      "key": "2026-11-01",
+      "label": "Nov",
+      "title": "November",
+      "cents": 91205,
+      "kind": "past"
+     },
+     {
+      "key": "2026-12-01",
+      "label": "Dec",
+      "title": "December so far",
+      "cents": 58910,
+      "doneCents": 58910,
+      "kind": "now"
+     }
+    ],
+    "avgCents": 71550,
+    "actions": [],
+    "cap": {
+     "category": "Dining",
+     "cents": 72000
+    }
+   },
+   {
     "id": "hot-Shopping-2026-11-01",
     "kind": "hot",
     "icon": "Shopping",
@@ -12299,17 +12404,6 @@
      }
     ],
     "avgCents": 30863,
-    "actions": []
-   },
-   {
-    "id": "mix-2026-12",
-    "kind": "mix",
-    "icon": "Dining",
-    "tone": "warn",
-    "title": "Eating out more, cooking less",
-    "stat": "+$192/mo",
-    "detail": "75% of your food money went to eating out in the last two months, up from 58% before. That's about $192 a month more on restaurants than your old mix.",
-    "impactCents": 19173,
     "actions": []
    },
    {
@@ -12407,8 +12501,8 @@
     "icon": "income",
     "tone": "warn",
     "title": "Payday splurge",
-    "stat": "+$97",
-    "detail": "In the 3 days after you get paid, you usually spend about $218, compared with $120 over 3 normal days. It's very common. Planning one payday treat ahead of time keeps the rest of the pay period comfortable.",
+    "stat": "+$93",
+    "detail": "In the 3 days after you get paid, you usually spend about $218, compared with $125 over 3 normal days. It's very common. Planning one payday treat ahead of time keeps the rest of the pay period comfortable.",
     "impactCents": 3000,
     "actions": [],
     "quick": []
@@ -16243,6 +16337,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-12-05",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2027-01-17",
      "amountCents": 2340,
@@ -16406,9 +16512,9 @@
     "icon": "Dining",
     "tone": "warn",
     "title": "Eating out more, cooking less",
-    "stat": "+$176/mo",
-    "detail": "74% of your food money went to eating out in the last two months, up from 59% before. That's about $176 a month more on restaurants than your old mix.",
-    "impactCents": 17561,
+    "stat": "+$199/mo",
+    "detail": "75% of your food money went to eating out in the last two months, up from 59% before. That's about $199 a month more on restaurants than your old mix.",
+    "impactCents": 19867,
     "actions": []
    },
    {
@@ -16501,13 +16607,29 @@
     ]
    },
    {
+    "id": "net-2026-12-01",
+    "kind": "net",
+    "icon": "cash",
+    "tone": "warn",
+    "title": "December spent more than it earned",
+    "stat": "−$50",
+    "detail": "$4,270 came in and $4,320 went out, not counting savings.",
+    "impactCents": 4979,
+    "actions": [
+     {
+      "label": "See the month",
+      "path": "/spend"
+     }
+    ]
+   },
+   {
     "id": "payday",
     "kind": "payday",
     "icon": "income",
     "tone": "warn",
     "title": "Payday splurge",
-    "stat": "+$54",
-    "detail": "In the 3 days after you get paid, you usually spend about $181, compared with $127 over 3 normal days. It's very common. Planning one payday treat ahead of time keeps the rest of the pay period comfortable.",
+    "stat": "+$51",
+    "detail": "In the 3 days after you get paid, you usually spend about $182, compared with $131 over 3 normal days. It's very common. Planning one payday treat ahead of time keeps the rest of the pay period comfortable.",
     "impactCents": 3000,
     "actions": [],
     "quick": []
@@ -16556,18 +16678,6 @@
       "path": "/spend#bills"
      }
     ],
-    "quick": []
-   },
-   {
-    "id": "weekday",
-    "kind": "weekday",
-    "icon": "plan",
-    "tone": "info",
-    "title": "Wednesdays are your big day",
-    "stat": "~$85",
-    "detail": "A typical Wednesday comes to about $85, 1.4× your average day. That's fine: your budget and calendar already expect it, so it won't catch you off guard.",
-    "impactCents": 500,
-    "actions": [],
     "quick": []
    }
   ]
@@ -20330,6 +20440,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2027-01-11",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2027-02-23",
      "amountCents": 2340,
@@ -20423,6 +20545,17 @@
   "limit": 8,
   "expected": [
    {
+    "id": "mix-2027-02",
+    "kind": "mix",
+    "icon": "Dining",
+    "tone": "warn",
+    "title": "Eating out more, cooking less",
+    "stat": "+$206/mo",
+    "detail": "76% of your food money went to eating out in the last two months, up from 58% before. That's about $206 a month more on restaurants than your old mix.",
+    "impactCents": 20557,
+    "actions": []
+   },
+   {
     "id": "hot-Shopping-2027-01-01",
     "kind": "hot",
     "icon": "Shopping",
@@ -20485,17 +20618,6 @@
      }
     ],
     "avgCents": 27900,
-    "actions": []
-   },
-   {
-    "id": "mix-2027-02",
-    "kind": "mix",
-    "icon": "Dining",
-    "tone": "warn",
-    "title": "Eating out more, cooking less",
-    "stat": "+$182/mo",
-    "detail": "74% of your food money went to eating out in the last two months, up from 58% before. That's about $182 a month more on restaurants than your old mix.",
-    "impactCents": 18226,
     "actions": []
    },
    {
@@ -20644,8 +20766,8 @@
     "icon": "income",
     "tone": "warn",
     "title": "Payday splurge",
-    "stat": "+$59",
-    "detail": "In the 3 days after you get paid, you usually spend about $185, compared with $126 over 3 normal days. It's very common. Planning one payday treat ahead of time keeps the rest of the pay period comfortable.",
+    "stat": "+$55",
+    "detail": "In the 3 days after you get paid, you usually spend about $186, compared with $131 over 3 normal days. It's very common. Planning one payday treat ahead of time keeps the rest of the pay period comfortable.",
     "impactCents": 3000,
     "actions": [],
     "quick": []
@@ -24468,6 +24590,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2027-02-25",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2027-04-09",
      "amountCents": 2340,
@@ -24630,15 +24764,73 @@
     }
    },
    {
-    "id": "mix-2027-04",
-    "kind": "mix",
+    "id": "creep-Dining-2027-03-01",
+    "kind": "creep",
     "icon": "Dining",
     "tone": "warn",
-    "title": "Eating out more, cooking less",
-    "stat": "+$192/mo",
-    "detail": "75% of your food money went to eating out in the last two months, up from 58% before. That's about $192 a month more on restaurants than your old mix.",
-    "impactCents": 19173,
-    "actions": []
+    "category": "Dining",
+    "title": "Dining keeps creeping up",
+    "stat": "+$197 since Jan",
+    "detail": "It's climbed three months running, from about $708 in January to $905 last month.",
+    "impactCents": 19720,
+    "bars": [
+     {
+      "key": "2026-10-01",
+      "label": "Oct",
+      "title": "October",
+      "cents": 40325,
+      "kind": "past"
+     },
+     {
+      "key": "2026-11-01",
+      "label": "Nov",
+      "title": "November",
+      "cents": 76275,
+      "kind": "past"
+     },
+     {
+      "key": "2026-12-01",
+      "label": "Dec",
+      "title": "December",
+      "cents": 66125,
+      "kind": "past"
+     },
+     {
+      "key": "2027-01-01",
+      "label": "Jan",
+      "title": "January",
+      "cents": 70750,
+      "kind": "past"
+     },
+     {
+      "key": "2027-02-01",
+      "label": "Feb",
+      "title": "February",
+      "cents": 73150,
+      "kind": "past"
+     },
+     {
+      "key": "2027-03-01",
+      "label": "Mar",
+      "title": "March",
+      "cents": 90470,
+      "kind": "past"
+     },
+     {
+      "key": "2027-04-01",
+      "label": "Apr",
+      "title": "April so far",
+      "cents": 33895,
+      "doneCents": 33895,
+      "kind": "now"
+     }
+    ],
+    "avgCents": 71950,
+    "actions": [],
+    "cap": {
+     "category": "Dining",
+     "cents": 72000
+    }
    },
    {
     "id": "win-Groceries-2027-03-01",
@@ -24800,8 +24992,8 @@
     "icon": "income",
     "tone": "warn",
     "title": "Payday splurge",
-    "stat": "+$97",
-    "detail": "In the 3 days after you get paid, you usually spend about $218, compared with $120 over 3 normal days. It's very common. Planning one payday treat ahead of time keeps the rest of the pay period comfortable.",
+    "stat": "+$93",
+    "detail": "In the 3 days after you get paid, you usually spend about $218, compared with $125 over 3 normal days. It's very common. Planning one payday treat ahead of time keeps the rest of the pay period comfortable.",
     "impactCents": 3000,
     "actions": [],
     "quick": []
@@ -28612,6 +28804,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2027-05-17",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2027-06-29",
      "amountCents": 2340,
@@ -28774,73 +28978,15 @@
     }
    },
    {
-    "id": "creep-Dining-2027-06-01",
-    "kind": "creep",
+    "id": "mix-2027-07",
+    "kind": "mix",
     "icon": "Dining",
     "tone": "warn",
-    "category": "Dining",
-    "title": "Dining keeps creeping up",
-    "stat": "+$170 since Apr",
-    "detail": "It's climbed three months running, from about $659 in April to $829 last month.",
-    "impactCents": 17035,
-    "bars": [
-     {
-      "key": "2027-01-01",
-      "label": "Jan",
-      "title": "January",
-      "cents": 67800,
-      "kind": "past"
-     },
-     {
-      "key": "2027-02-01",
-      "label": "Feb",
-      "title": "February",
-      "cents": 56050,
-      "kind": "past"
-     },
-     {
-      "key": "2027-03-01",
-      "label": "Mar",
-      "title": "March",
-      "cents": 81925,
-      "kind": "past"
-     },
-     {
-      "key": "2027-04-01",
-      "label": "Apr",
-      "title": "April",
-      "cents": 65875,
-      "kind": "past"
-     },
-     {
-      "key": "2027-05-01",
-      "label": "May",
-      "title": "May",
-      "cents": 79430,
-      "kind": "past"
-     },
-     {
-      "key": "2027-06-01",
-      "label": "Jun",
-      "title": "June",
-      "cents": 82910,
-      "kind": "past"
-     },
-     {
-      "key": "2027-07-01",
-      "label": "Jul",
-      "title": "July so far",
-      "cents": 1250,
-      "doneCents": 1250,
-      "kind": "now"
-     }
-    ],
-    "avgCents": 73615,
-    "actions": [],
-    "cap": {
-     "category": "Dining",
-     "cents": 74000
-    }
+    "title": "Eating out more, cooking less",
+    "stat": "+$206/mo",
+    "detail": "76% of your food money went to eating out in the last two months, up from 58% before. That's about $206 a month more on restaurants than your old mix.",
+    "impactCents": 20557,
+    "actions": []
    },
    {
     "id": "win-Groceries-2027-06-01",
@@ -28937,8 +29083,8 @@
     "icon": "income",
     "tone": "warn",
     "title": "Payday splurge",
-    "stat": "+$59",
-    "detail": "In the 3 days after you get paid, you usually spend about $185, compared with $126 over 3 normal days. It's very common. Planning one payday treat ahead of time keeps the rest of the pay period comfortable.",
+    "stat": "+$55",
+    "detail": "In the 3 days after you get paid, you usually spend about $186, compared with $131 over 3 normal days. It's very common. Planning one payday treat ahead of time keeps the rest of the pay period comfortable.",
     "impactCents": 3000,
     "actions": [],
     "quick": []
@@ -32773,6 +32919,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2028-01-14",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2028-02-26",
      "amountCents": 2340,
@@ -32929,9 +33087,9 @@
     "icon": "Dining",
     "tone": "warn",
     "title": "Eating out more, cooking less",
-    "stat": "+$192/mo",
-    "detail": "75% of your food money went to eating out in the last two months, up from 58% before. That's about $192 a month more on restaurants than your old mix.",
-    "impactCents": 19173,
+    "stat": "+$215/mo",
+    "detail": "76% of your food money went to eating out in the last two months, up from 58% before. That's about $215 a month more on restaurants than your old mix.",
+    "impactCents": 21504,
     "actions": []
    },
    {
@@ -33022,8 +33180,8 @@
     "icon": "income",
     "tone": "warn",
     "title": "Payday splurge",
-    "stat": "+$97",
-    "detail": "In the 3 days after you get paid, you usually spend about $218, compared with $120 over 3 normal days. It's very common. Planning one payday treat ahead of time keeps the rest of the pay period comfortable.",
+    "stat": "+$93",
+    "detail": "In the 3 days after you get paid, you usually spend about $218, compared with $125 over 3 normal days. It's very common. Planning one payday treat ahead of time keeps the rest of the pay period comfortable.",
     "impactCents": 3000,
     "actions": [],
     "quick": []
@@ -36815,6 +36973,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-11-05",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2026-12-18",
      "amountCents": 2340,
@@ -37067,15 +37237,73 @@
     "actions": []
    },
    {
-    "id": "mix-2026-12",
-    "kind": "mix",
+    "id": "creep-Dining-2026-11-01",
+    "kind": "creep",
     "icon": "Dining",
     "tone": "warn",
-    "title": "Eating out more, cooking less",
-    "stat": "+$192/mo",
-    "detail": "75% of your food money went to eating out in the last two months, up from 58% before. That's about $192 a month more on restaurants than your old mix.",
-    "impactCents": 19173,
-    "actions": []
+    "category": "Dining",
+    "title": "Dining keeps creeping up",
+    "stat": "+$202 since Sep",
+    "detail": "It's climbed three months running, from about $710 in September to $912 last month.",
+    "impactCents": 20230,
+    "bars": [
+     {
+      "key": "2026-06-01",
+      "label": "Jun",
+      "title": "June",
+      "cents": 13600,
+      "kind": "past"
+     },
+     {
+      "key": "2026-07-01",
+      "label": "Jul",
+      "title": "July",
+      "cents": 72125,
+      "kind": "past"
+     },
+     {
+      "key": "2026-08-01",
+      "label": "Aug",
+      "title": "August",
+      "cents": 74950,
+      "kind": "past"
+     },
+     {
+      "key": "2026-09-01",
+      "label": "Sep",
+      "title": "September",
+      "cents": 70975,
+      "kind": "past"
+     },
+     {
+      "key": "2026-10-01",
+      "label": "Oct",
+      "title": "October",
+      "cents": 69225,
+      "kind": "past"
+     },
+     {
+      "key": "2026-11-01",
+      "label": "Nov",
+      "title": "November",
+      "cents": 91205,
+      "kind": "past"
+     },
+     {
+      "key": "2026-12-01",
+      "label": "Dec",
+      "title": "December so far",
+      "cents": 58910,
+      "doneCents": 58910,
+      "kind": "now"
+     }
+    ],
+    "avgCents": 71550,
+    "actions": [],
+    "cap": {
+     "category": "Dining",
+     "cents": 72000
+    }
    },
    {
     "id": "win-Groceries-2026-11-01",
@@ -37172,8 +37400,8 @@
     "icon": "income",
     "tone": "warn",
     "title": "Payday splurge",
-    "stat": "+$95",
-    "detail": "In the 3 days after you get paid, you usually spend about $219, compared with $124 over 3 normal days. It's very common. Planning one payday treat ahead of time keeps the rest of the pay period comfortable.",
+    "stat": "+$91",
+    "detail": "In the 3 days after you get paid, you usually spend about $219, compared with $128 over 3 normal days. It's very common. Planning one payday treat ahead of time keeps the rest of the pay period comfortable.",
     "impactCents": 3000,
     "actions": [],
     "quick": []
@@ -40994,6 +41222,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-11-05",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2026-12-18",
      "amountCents": 2340,
@@ -41246,15 +41486,73 @@
     ]
    },
    {
-    "id": "mix-2026-12",
-    "kind": "mix",
+    "id": "creep-Dining-2026-11-01",
+    "kind": "creep",
     "icon": "Dining",
     "tone": "warn",
-    "title": "Eating out more, cooking less",
-    "stat": "+$192/mo",
-    "detail": "75% of your food money went to eating out in the last two months, up from 58% before. That's about $192 a month more on restaurants than your old mix.",
-    "impactCents": 19173,
-    "actions": []
+    "category": "Dining",
+    "title": "Dining keeps creeping up",
+    "stat": "+$202 since Sep",
+    "detail": "It's climbed three months running, from about $710 in September to $912 last month.",
+    "impactCents": 20230,
+    "bars": [
+     {
+      "key": "2026-06-01",
+      "label": "Jun",
+      "title": "June",
+      "cents": 13600,
+      "kind": "past"
+     },
+     {
+      "key": "2026-07-01",
+      "label": "Jul",
+      "title": "July",
+      "cents": 72125,
+      "kind": "past"
+     },
+     {
+      "key": "2026-08-01",
+      "label": "Aug",
+      "title": "August",
+      "cents": 74950,
+      "kind": "past"
+     },
+     {
+      "key": "2026-09-01",
+      "label": "Sep",
+      "title": "September",
+      "cents": 70975,
+      "kind": "past"
+     },
+     {
+      "key": "2026-10-01",
+      "label": "Oct",
+      "title": "October",
+      "cents": 69225,
+      "kind": "past"
+     },
+     {
+      "key": "2026-11-01",
+      "label": "Nov",
+      "title": "November",
+      "cents": 91205,
+      "kind": "past"
+     },
+     {
+      "key": "2026-12-01",
+      "label": "Dec",
+      "title": "December so far",
+      "cents": 58910,
+      "doneCents": 58910,
+      "kind": "now"
+     }
+    ],
+    "avgCents": 71550,
+    "actions": [],
+    "cap": {
+     "category": "Dining",
+     "cents": 72000
+    }
    },
    {
     "id": "win-Groceries-2026-11-01",
@@ -41351,8 +41649,8 @@
     "icon": "income",
     "tone": "warn",
     "title": "Payday splurge",
-    "stat": "+$95",
-    "detail": "In the 3 days after you get paid, you usually spend about $219, compared with $124 over 3 normal days. It's very common. Planning one payday treat ahead of time keeps the rest of the pay period comfortable.",
+    "stat": "+$91",
+    "detail": "In the 3 days after you get paid, you usually spend about $219, compared with $128 over 3 normal days. It's very common. Planning one payday treat ahead of time keeps the rest of the pay period comfortable.",
     "impactCents": 3000,
     "actions": [],
     "quick": []
@@ -45173,6 +45471,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-11-05",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2026-12-18",
      "amountCents": 2340,
@@ -45413,15 +45723,73 @@
     "actions": []
    },
    {
-    "id": "mix-2026-12",
-    "kind": "mix",
+    "id": "creep-Dining-2026-11-01",
+    "kind": "creep",
     "icon": "Dining",
     "tone": "warn",
-    "title": "Eating out more, cooking less",
-    "stat": "+$192/mo",
-    "detail": "75% of your food money went to eating out in the last two months, up from 58% before. That's about $192 a month more on restaurants than your old mix.",
-    "impactCents": 19173,
-    "actions": []
+    "category": "Dining",
+    "title": "Dining keeps creeping up",
+    "stat": "+$202 since Sep",
+    "detail": "It's climbed three months running, from about $710 in September to $912 last month.",
+    "impactCents": 20230,
+    "bars": [
+     {
+      "key": "2026-06-01",
+      "label": "Jun",
+      "title": "June",
+      "cents": 13600,
+      "kind": "past"
+     },
+     {
+      "key": "2026-07-01",
+      "label": "Jul",
+      "title": "July",
+      "cents": 72125,
+      "kind": "past"
+     },
+     {
+      "key": "2026-08-01",
+      "label": "Aug",
+      "title": "August",
+      "cents": 74950,
+      "kind": "past"
+     },
+     {
+      "key": "2026-09-01",
+      "label": "Sep",
+      "title": "September",
+      "cents": 70975,
+      "kind": "past"
+     },
+     {
+      "key": "2026-10-01",
+      "label": "Oct",
+      "title": "October",
+      "cents": 69225,
+      "kind": "past"
+     },
+     {
+      "key": "2026-11-01",
+      "label": "Nov",
+      "title": "November",
+      "cents": 91205,
+      "kind": "past"
+     },
+     {
+      "key": "2026-12-01",
+      "label": "Dec",
+      "title": "December so far",
+      "cents": 58910,
+      "doneCents": 58910,
+      "kind": "now"
+     }
+    ],
+    "avgCents": 71550,
+    "actions": [],
+    "cap": {
+     "category": "Dining",
+     "cents": 72000
+    }
    },
    {
     "id": "win-Groceries-2026-11-01",
@@ -45518,8 +45886,8 @@
     "icon": "income",
     "tone": "warn",
     "title": "Payday splurge",
-    "stat": "+$95",
-    "detail": "In the 3 days after you get paid, you usually spend about $219, compared with $124 over 3 normal days. It's very common. Planning one payday treat ahead of time keeps the rest of the pay period comfortable.",
+    "stat": "+$91",
+    "detail": "In the 3 days after you get paid, you usually spend about $219, compared with $128 over 3 normal days. It's very common. Planning one payday treat ahead of time keeps the rest of the pay period comfortable.",
     "impactCents": 3000,
     "actions": [],
     "quick": []
@@ -49383,6 +49751,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-11-05",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2026-12-18",
      "amountCents": 2340,
@@ -50137,9 +50517,9 @@
     "icon": "cash",
     "tone": "warn",
     "title": "November spent more than it earned",
-    "stat": "−$7,432",
-    "detail": "$4,270 came in and $11,702 went out, not counting savings.",
-    "impactCents": 743229,
+    "stat": "−$7,544",
+    "detail": "$4,270 came in and $11,814 went out, not counting savings.",
+    "impactCents": 754429,
     "actions": [
      {
       "label": "See the month",
@@ -50197,7 +50577,7 @@
       "key": "2026-11-01",
       "label": "Nov",
       "title": "November",
-      "cents": 80005,
+      "cents": 91205,
       "kind": "past"
      },
      {
@@ -50239,17 +50619,6 @@
     "stat": "13×",
     "detail": "13 times in the last 30 days, against about 7 usually. At about $57 each, the extra ones came to $323.",
     "impactCents": 32300,
-    "actions": []
-   },
-   {
-    "id": "mix-2026-12",
-    "kind": "mix",
-    "icon": "Dining",
-    "tone": "warn",
-    "title": "Eating out more, cooking less",
-    "stat": "+$313/mo",
-    "detail": "80% of your food money went to eating out in the last two months, up from 59% before. That's about $313 a month more on restaurants than your old mix.",
-    "impactCents": 31326,
     "actions": []
    },
    {
@@ -50377,8 +50746,8 @@
     "category": "Dining",
     "title": "Big one: Chez Fancy",
     "stat": "$400",
-    "detail": "Dec 16, about 12× a typical Dining charge ($34). Work or reimbursed? Exclude it.",
-    "impactCents": 12192,
+    "detail": "Dec 16, about 12× a typical Dining charge ($35). Work or reimbursed? Exclude it.",
+    "impactCents": 12183,
     "txnIds": [
      "big-dinner"
     ],
@@ -50500,8 +50869,8 @@
     "icon": "income",
     "tone": "warn",
     "title": "Payday splurge",
-    "stat": "+$82",
-    "detail": "In the 3 days after you get paid, you usually spend about $250, compared with $167 over 3 normal days. It's very common. Planning one payday treat ahead of time keeps the rest of the pay period comfortable.",
+    "stat": "+$78",
+    "detail": "In the 3 days after you get paid, you usually spend about $250, compared with $172 over 3 normal days. It's very common. Planning one payday treat ahead of time keeps the rest of the pay period comfortable.",
     "impactCents": 3000,
     "actions": [],
     "quick": []
@@ -54355,6 +54724,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-11-05",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2026-12-18",
      "amountCents": 2340,
@@ -55109,9 +55490,9 @@
     "icon": "cash",
     "tone": "warn",
     "title": "November spent more than it earned",
-    "stat": "−$7,432",
-    "detail": "$4,270 came in and $11,702 went out, not counting savings.",
-    "impactCents": 743229,
+    "stat": "−$7,544",
+    "detail": "$4,270 came in and $11,814 went out, not counting savings.",
+    "impactCents": 754429,
     "actions": [
      {
       "label": "See the month",
@@ -55169,7 +55550,7 @@
       "key": "2026-11-01",
       "label": "Nov",
       "title": "November",
-      "cents": 80005,
+      "cents": 91205,
       "kind": "past"
      },
      {
@@ -55211,17 +55592,6 @@
     "stat": "13×",
     "detail": "13 times in the last 30 days, against about 7 usually. At about $57 each, the extra ones came to $323.",
     "impactCents": 32300,
-    "actions": []
-   },
-   {
-    "id": "mix-2026-12",
-    "kind": "mix",
-    "icon": "Dining",
-    "tone": "warn",
-    "title": "Eating out more, cooking less",
-    "stat": "+$313/mo",
-    "detail": "80% of your food money went to eating out in the last two months, up from 59% before. That's about $313 a month more on restaurants than your old mix.",
-    "impactCents": 31326,
     "actions": []
    },
    {
@@ -55340,6 +55710,34 @@
     "detail": "A typical one is $52 lately, up from $30. 4 in the last 30 days, against about 2 before.",
     "impactCents": 8600,
     "actions": []
+   },
+   {
+    "id": "unusual-big-dinner",
+    "kind": "unusual",
+    "icon": "Dining",
+    "tone": "info",
+    "category": "Dining",
+    "title": "Big one: Chez Fancy",
+    "stat": "$400",
+    "detail": "Dec 16, about 12× a typical Dining charge ($35). Work or reimbursed? Exclude it.",
+    "impactCents": 12183,
+    "txnIds": [
+     "big-dinner"
+    ],
+    "actions": [],
+    "quick": [
+     {
+      "kind": "exclude",
+      "label": "Exclude",
+      "txnId": "big-dinner",
+      "primary": true
+     },
+     {
+      "kind": "snooze",
+      "label": "Looks right",
+      "days": 3650
+     }
+    ]
    }
   ]
  },
@@ -59113,6 +59511,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-10-18",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2026-11-30",
      "amountCents": 2340,
@@ -59212,6 +59622,75 @@
   },
   "limit": 30,
   "expected": [
+   {
+    "id": "hot-Dining-2026-11-01",
+    "kind": "hot",
+    "icon": "Dining",
+    "tone": "warn",
+    "category": "Dining",
+    "title": "Dining has run high for 2 months",
+    "stat": "+$229/mo",
+    "detail": "October $947 and November $830, against about $659 a month from June to September. That's about $229 more a month.",
+    "impactCents": 22895,
+    "bars": [
+     {
+      "key": "2026-06-01",
+      "label": "Jun",
+      "title": "June",
+      "cents": 61550,
+      "kind": "past"
+     },
+     {
+      "key": "2026-07-01",
+      "label": "Jul",
+      "title": "July",
+      "cents": 62300,
+      "kind": "past"
+     },
+     {
+      "key": "2026-08-01",
+      "label": "Aug",
+      "title": "August",
+      "cents": 78700,
+      "kind": "past"
+     },
+     {
+      "key": "2026-09-01",
+      "label": "Sep",
+      "title": "September",
+      "cents": 69550,
+      "kind": "past"
+     },
+     {
+      "key": "2026-10-01",
+      "label": "Oct",
+      "title": "October",
+      "cents": 94655,
+      "kind": "past"
+     },
+     {
+      "key": "2026-11-01",
+      "label": "Nov",
+      "title": "November",
+      "cents": 82985,
+      "kind": "past"
+     },
+     {
+      "key": "2026-12-01",
+      "label": "Dec",
+      "title": "December so far",
+      "cents": 1250,
+      "doneCents": 1250,
+      "kind": "now"
+     }
+    ],
+    "avgCents": 65925,
+    "actions": [],
+    "cap": {
+     "category": "Dining",
+     "cents": 66000
+    }
+   },
    {
     "id": "hot-Shopping-2026-11-01",
     "kind": "hot",
@@ -59347,82 +59826,13 @@
     "actions": []
    },
    {
-    "id": "hot-Dining-2026-11-01",
-    "kind": "hot",
-    "icon": "Dining",
-    "tone": "warn",
-    "category": "Dining",
-    "title": "Dining has run high for 2 months",
-    "stat": "+$173/mo",
-    "detail": "October $835 and November $830, against about $659 a month from June to September. That's about $173 more a month.",
-    "impactCents": 17295,
-    "bars": [
-     {
-      "key": "2026-06-01",
-      "label": "Jun",
-      "title": "June",
-      "cents": 61550,
-      "kind": "past"
-     },
-     {
-      "key": "2026-07-01",
-      "label": "Jul",
-      "title": "July",
-      "cents": 62300,
-      "kind": "past"
-     },
-     {
-      "key": "2026-08-01",
-      "label": "Aug",
-      "title": "August",
-      "cents": 78700,
-      "kind": "past"
-     },
-     {
-      "key": "2026-09-01",
-      "label": "Sep",
-      "title": "September",
-      "cents": 69550,
-      "kind": "past"
-     },
-     {
-      "key": "2026-10-01",
-      "label": "Oct",
-      "title": "October",
-      "cents": 83455,
-      "kind": "past"
-     },
-     {
-      "key": "2026-11-01",
-      "label": "Nov",
-      "title": "November",
-      "cents": 82985,
-      "kind": "past"
-     },
-     {
-      "key": "2026-12-01",
-      "label": "Dec",
-      "title": "December so far",
-      "cents": 1250,
-      "doneCents": 1250,
-      "kind": "now"
-     }
-    ],
-    "avgCents": 65925,
-    "actions": [],
-    "cap": {
-     "category": "Dining",
-     "cents": 66000
-    }
-   },
-   {
     "id": "payday",
     "kind": "payday",
     "icon": "income",
     "tone": "warn",
     "title": "Payday splurge",
-    "stat": "+$59",
-    "detail": "In the 3 days after you get paid, you usually spend about $185, compared with $126 over 3 normal days. It's very common. Planning one payday treat ahead of time keeps the rest of the pay period comfortable.",
+    "stat": "+$56",
+    "detail": "In the 3 days after you get paid, you usually spend about $186, compared with $130 over 3 normal days. It's very common. Planning one payday treat ahead of time keeps the rest of the pay period comfortable.",
     "impactCents": 3000,
     "actions": [],
     "quick": []

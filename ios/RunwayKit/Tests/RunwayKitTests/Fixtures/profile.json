@@ -115,13 +115,13 @@
     ]
    },
    "everyday": {
-    "cents": 203350,
+    "cents": 207850,
     "spent": 71420,
     "planned": 30000,
     "categories": [
      {
       "category": "Dining",
-      "budgetCents": 77500,
+      "budgetCents": 82000,
       "spentCents": 29345,
       "planned": []
      },
@@ -188,9 +188,9 @@
      }
     ]
    },
-   "plannedCents": 487849,
+   "plannedCents": 492349,
    "goneCents": 248120,
-   "freeCents": 326151
+   "freeCents": 321651
   },
   "transactions": [
    {
@@ -3711,6 +3711,18 @@
     "flexible": true
    },
    {
+    "id": "00000000-0000-4000-9300-000000000006",
+    "date": "2026-10-27",
+    "amountCents": 11200,
+    "direction": "out",
+    "accountId": "00000000-0000-4000-8000-000000000004",
+    "description": "Harbor Lounge",
+    "category": "Dining",
+    "status": "posted",
+    "cleared": true,
+    "flexible": true
+   },
+   {
     "id": "00000000-0000-4000-9400-000000000001",
     "date": "2026-12-09",
     "amountCents": 2340,
@@ -3964,7 +3976,7 @@
      "category": "Dining",
      "cells": [
       685,
-      1624,
+      2485,
       1706,
       2306,
       848,
@@ -4029,16 +4041,16 @@
     },
     {
      "kind": "weekend",
-     "pct": 58
+     "pct": 57
     }
    ],
    "move": {
     "category": "Dining",
-    "perMonthCents": 7186,
-    "perYearCents": 86232,
+    "perMonthCents": 7432,
+    "perYearCents": 89184,
     "weekendMonthCents": 45832,
-    "weekdayMonthCents": 27482,
-    "count": 61
+    "weekdayMonthCents": 31229,
+    "count": 62
    },
    "every100": [
     {
@@ -4059,11 +4071,11 @@
     },
     {
      "key": "everyday",
-     "share": 25
+     "share": 26
     },
     {
      "key": "left",
-     "share": 40
+     "share": 39
     }
    ],
    "runway": {
@@ -4189,13 +4201,13 @@
     ]
    },
    "everyday": {
-    "cents": 203500,
+    "cents": 207000,
     "spent": 145585,
     "planned": 10000,
     "categories": [
      {
       "category": "Dining",
-      "budgetCents": 70500,
+      "budgetCents": 74000,
       "spentCents": 66960,
       "planned": []
      },
@@ -4250,9 +4262,9 @@
      }
     ]
    },
-   "plannedCents": 487999,
+   "plannedCents": 491499,
    "goneCents": 400084,
-   "freeCents": 12001
+   "freeCents": 8501
   },
   "transactions": [
    {
@@ -7773,6 +7785,18 @@
     "flexible": true
    },
    {
+    "id": "00000000-0000-4000-9300-000000000006",
+    "date": "2027-01-11",
+    "amountCents": 11200,
+    "direction": "out",
+    "accountId": "00000000-0000-4000-8000-000000000004",
+    "description": "Harbor Lounge",
+    "category": "Dining",
+    "status": "posted",
+    "cleared": true,
+    "flexible": true
+   },
+   {
     "id": "00000000-0000-4000-9400-000000000001",
     "date": "2027-02-23",
     "amountCents": 2340,
@@ -8025,7 +8049,7 @@
     {
      "category": "Dining",
      "cells": [
-      1624,
+      2485,
       1706,
       2306,
       848,
@@ -8092,11 +8116,11 @@
    ],
    "move": {
     "category": "Dining",
-    "perMonthCents": 7236,
-    "perYearCents": 86832,
+    "perMonthCents": 7478,
+    "perYearCents": 89736,
     "weekendMonthCents": 46845,
-    "weekdayMonthCents": 28191,
-    "count": 62
+    "weekdayMonthCents": 31938,
+    "count": 63
    },
    "every100": [
     {
@@ -8113,7 +8137,7 @@
     },
     {
      "key": "save",
-     "share": 18
+     "share": 19
     },
     {
      "key": "everyday",
@@ -8121,7 +8145,7 @@
     },
     {
      "key": "left",
-     "share": 3
+     "share": 2
     }
    ],
    "runway": {
@@ -8247,13 +8271,13 @@
     ]
    },
    "everyday": {
-    "cents": 191500,
+    "cents": 195000,
     "spent": 3685,
     "planned": 40000,
     "categories": [
      {
       "category": "Dining",
-      "budgetCents": 73500,
+      "budgetCents": 77000,
       "spentCents": 1250,
       "planned": []
      },
@@ -8326,9 +8350,9 @@
      }
     ]
    },
-   "plannedCents": 475998,
+   "plannedCents": 479498,
    "goneCents": 168685,
-   "freeCents": 24002
+   "freeCents": 20502
   },
   "transactions": [
    {
@@ -8645,11 +8669,11 @@
     },
     {
      "key": "everyday",
-     "share": 38
+     "share": 39
     },
     {
      "key": "left",
-     "share": 5
+     "share": 4
     }
    ],
    "runway": {

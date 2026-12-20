@@ -131,6 +131,7 @@ export function demoSnapshot(today: ISODate, nowIso: string): Snapshot {
     [3, 18, 5_640, "Brunch Club", "Dining"],
     [4, 25, 4_500, "Salon Verde", "Personal care"],
     [5, 33, 7_480, "The Tap Room", "Dining"],
+    [6, 46, 11_200, "Harbor Lounge", "Dining"],
   ] as const) {
     transactions.push({ id: `00000000-0000-4000-9300-${String(n).padStart(12, "0")}`, date: daysAgo(ago), amountCents: cents, direction: "out", accountId: ID.visa, description, category, status: "posted", cleared: true, flexible: true, ...(n === 1 ? { note: "Jordan's birthday dinner, split the wine" } : {}) });
   }
@@ -222,6 +223,8 @@ export function demoSnapshot(today: ISODate, nowIso: string): Snapshot {
         ["e22", 18, "Brunch with Sam", 6_000, "Dining"],
         ["e23", 25, "Haircut", 4_500, "Personal care"],
         ["e24", 33, "Birthday drinks for Lee", 7_000, "Dining"],
+        // A second plan with Sam that ran over, so the next one shows "Like last time".
+        ["e25", 46, "Drinks with Sam", 6_000, "Dining"],
       ] as const).map(([k, ago, title, cents, category]) => ({
         ...demoEvent(k, ID.calPersonal, daysAgo(ago), title), estimateCents: cents, estimateConfirmed: true, estimateSource: "user" as const, category,
       })),

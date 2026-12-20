@@ -3654,6 +3654,18 @@
    "flexible": true
   },
   {
+   "id": "00000000-0000-4000-9300-000000000006",
+   "date": "2026-11-03",
+   "amountCents": 11200,
+   "direction": "out",
+   "accountId": "00000000-0000-4000-8000-000000000004",
+   "description": "Harbor Lounge",
+   "category": "Dining",
+   "status": "posted",
+   "cleared": true,
+   "flexible": true
+  },
+  {
    "id": "00000000-0000-4000-9400-000000000001",
    "date": "2026-12-16",
    "amountCents": 2340,

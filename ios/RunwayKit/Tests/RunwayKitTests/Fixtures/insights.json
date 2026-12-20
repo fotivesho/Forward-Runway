@@ -3769,6 +3769,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-10-18",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2026-11-30",
      "amountCents": 2340,
@@ -3891,7 +3903,7 @@
     "end": "2026-10-31",
     "current": false,
     "inCents": 509000,
-    "outCents": 673554,
+    "outCents": 684754,
     "savingsCents": 60000
    },
    {
@@ -3938,7 +3950,7 @@
     "end": "2026-10-25",
     "current": false,
     "inCents": 268000,
-    "outCents": 158849,
+    "outCents": 170049,
     "savingsCents": 30000
    },
    {
@@ -4099,17 +4111,17 @@
    {
     "wd": 0,
     "typical": 4175,
-    "needShare": 0.3961957560695852,
+    "needShare": 0.32632656274602423,
     "active": 8,
     "of": 12,
     "top": [
      {
-      "c": "Groceries",
-      "per": 1352
+      "c": "Dining",
+      "per": 2163
      },
      {
-      "c": "Dining",
-      "per": 1230
+      "c": "Groceries",
+      "per": 1352
      },
      {
       "c": "Shopping",
@@ -8748,6 +8760,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-11-05",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2026-12-18",
      "amountCents": 2340,
@@ -8879,7 +8903,7 @@
     "end": "2026-11-30",
     "current": false,
     "inCents": 427000,
-    "outCents": 313429,
+    "outCents": 324629,
     "savingsCents": 60000
    },
    {
@@ -8917,7 +8941,7 @@
     "end": "2026-11-12",
     "current": false,
     "inCents": 268000,
-    "outCents": 319225,
+    "outCents": 330425,
     "savingsCents": 30000
    },
    {
@@ -9015,13 +9039,13 @@
    {
     "wd": 4,
     "typical": 4925,
-    "needShare": 0.360842691738487,
+    "needShare": 0.3019596415822831,
     "active": 10,
     "of": 12,
     "top": [
      {
       "c": "Dining",
-      "per": 1657
+      "per": 2590
      },
      {
       "c": "Groceries",
@@ -13716,6 +13740,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2027-01-11",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2027-02-23",
      "amountCents": 2340,
@@ -13847,7 +13883,7 @@
     "end": "2027-01-31",
     "current": false,
     "inCents": 509000,
-    "outCents": 482404,
+    "outCents": 493604,
     "savingsCents": 60000
    },
    {
@@ -13885,7 +13921,7 @@
     "end": "2027-01-18",
     "current": false,
     "inCents": 268000,
-    "outCents": 164225,
+    "outCents": 175425,
     "savingsCents": 30000
    },
    {
@@ -13920,13 +13956,13 @@
    {
     "wd": 1,
     "typical": 4925,
-    "needShare": 0.360842691738487,
+    "needShare": 0.3019596415822831,
     "active": 10,
     "of": 12,
     "top": [
      {
       "c": "Dining",
-      "per": 1657
+      "per": 2590
      },
      {
       "c": "Groceries",
@@ -18694,6 +18730,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2027-05-17",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2027-06-29",
      "amountCents": 2340,
@@ -18816,7 +18864,7 @@
     "end": "2027-05-31",
     "current": false,
     "inCents": 509000,
-    "outCents": 298554,
+    "outCents": 309754,
     "savingsCents": 60000
    },
    {
@@ -18863,7 +18911,7 @@
     "end": "2027-05-24",
     "current": false,
     "inCents": 268000,
-    "outCents": 159524,
+    "outCents": 170724,
     "savingsCents": 30000
    },
    {
@@ -18898,13 +18946,13 @@
    {
     "wd": 1,
     "typical": 4925,
-    "needShare": 0.360842691738487,
+    "needShare": 0.3019596415822831,
     "active": 10,
     "of": 12,
     "top": [
      {
       "c": "Dining",
-      "per": 1657
+      "per": 2590
      },
      {
       "c": "Groceries",

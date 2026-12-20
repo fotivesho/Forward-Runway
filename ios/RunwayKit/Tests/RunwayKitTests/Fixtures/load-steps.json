@@ -3699,6 +3699,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-10-20",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2026-12-02",
      "amountCents": 2340,
@@ -7443,6 +7455,18 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "The Tap Room",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-10-20",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
      "category": "Dining",
      "status": "posted",
      "cleared": true,
@@ -11304,6 +11328,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-11-04",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2026-12-17",
      "amountCents": 2340,
@@ -15060,6 +15096,18 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "The Tap Room",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-11-04",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
      "category": "Dining",
      "status": "posted",
      "cleared": true,
@@ -18909,6 +18957,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2027-01-11",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2027-02-23",
      "amountCents": 2340,
@@ -22653,6 +22713,18 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "The Tap Room",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2027-01-11",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
      "category": "Dining",
      "status": "posted",
      "cleared": true,

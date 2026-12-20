@@ -95,6 +95,13 @@ private struct PlanDetail: View {
         return SmartEstimate.estimate(f, SmartEstimate.spending(state.input), bias: bias)
     }
 
+    /// "Like last time": past plans with the same person or place, and what they really came to (as the website).
+    private var like: LikeLastTime? {
+        guard view.duplicate == nil, view.plannedCents > 0, event.date >= state.input.today else { return nil }
+        let results = PlanResults.of(state.input, events: state.book.events, corrections: state.book.corrections, days: 180)
+        return PlanResults.likeLastTime(results, title: event.title, location: event.location, plannedCents: view.plannedCents, eventId: event.id)
+    }
+
     private var request: AffordRequest {
         AffordRequest(amountCents: view.plannedCents, date: event.date, paymentAccountId: view.checkCredit != nil && credit ? view.creditCardId : nil,
                       // What the plan's own check set aside (the advisor's suggestion), not the amount it now counts at.
@@ -116,6 +123,23 @@ private struct PlanDetail: View {
                                 .font(.subheadline.weight(.semibold))
                         }
                         .buttonStyle(.glass)
+                    }
+                    if let like, !view.needsCost {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text("\(Text("Like last time:").fontWeight(.semibold)) your last \(like.count) plans with \u{201C}\(like.word.prefix(1).uppercased() + like.word.dropFirst())\u{201D} came to about \(Text(Format.dollars(like.avgActualCents)).fontWeight(.semibold)) each\(like.avgPlannedCents != like.avgActualCents ? " (planned \(Format.dollars(like.avgPlannedCents)))" : "").")
+                                .font(.footnote)
+                                .fixedSize(horizontal: false, vertical: true)
+                            if like.suggestCents != view.plannedCents {
+                                Button { PlanStore.setCost(event, cents: like.suggestCents) } label: {
+                                    Label("Plan \(Format.dollars(like.suggestCents)) instead of \(Format.dollars(view.plannedCents))", systemImage: "clock.arrow.circlepath")
+                                        .font(.subheadline.weight(.semibold))
+                                }
+                                .buttonStyle(.glass)
+                            }
+                        }
+                        .padding(12)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(Theme.info.opacity(0.12), in: .rect(cornerRadius: 14, style: .continuous))
                     }
                     if decided, event.decision == .proceed || event.decision == .cheaper || event.decision == .skip {
                         setSummary

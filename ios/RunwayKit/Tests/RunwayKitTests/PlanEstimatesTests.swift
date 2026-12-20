@@ -51,6 +51,7 @@ struct PlanEstimatesTests {
         let expected: [Expected]
         let results: [PlanResult]
         let pairs: [[PairOption]]
+        let like: [LikeLastTime?]
         let bias: [String: Double]
     }
 
@@ -110,11 +111,19 @@ struct PlanEstimatesTests {
     func views() throws {
         let f = try Fixtures.load(File.self, "plan-estimates")
         #expect(f.views.count == 2)
+        #expect(f.views.contains { $0.like.contains { $0 != nil } }, "like last time has cases")
         for (n, v) in f.views.enumerated() {
             #expect(SmartEstimate.spending(v.input).count == (n == 0 ? f.explore.count : f.explore.count + 6), "spending \(n)")
             #expect(EventViews.categoryAverages(v.input) == (n == 0 ? f.averages : EventViews.categoryAverages(v.input)), "averages")
             #expect(PlanResults.of(v.input, events: v.events, corrections: v.corrections) == v.results, "results \(n)")
             #expect(v.results.map { PlanResults.pairOptions(v.input, date: $0.date, plannedCents: $0.plannedCents) } == v.pairs, "pairs \(n)")
+            let twice = v.results + v.results.map { var r = $0; r.eventId += "-again"; return r }
+            let like = v.results.flatMap { r -> [LikeLastTime?] in
+                let low = ForecastEngine.jsRound(Double(r.plannedCents) * 0.7)
+                return [PlanResults.likeLastTime(v.results, title: r.title, location: nil, plannedCents: low, eventId: r.eventId),
+                        PlanResults.likeLastTime(twice, title: r.title, location: nil, plannedCents: low, eventId: r.eventId)]
+            }
+            #expect(like == v.like, "like last time \(n)")
             let bias = PlanResults.bias(v.input, events: v.events, corrections: v.corrections)
             #expect(bias.keys.sorted() == v.bias.keys.sorted(), "bias keys \(n)")
             for (k, b) in v.bias { #expect(abs((bias[k] ?? 0) - b) < 1e-12, "bias \(k)") }

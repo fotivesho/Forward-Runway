@@ -3757,6 +3757,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-10-20",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2026-12-02",
      "amountCents": 2340,
@@ -4175,6 +4187,28 @@
     "notDuplicateOf": [],
     "missingFromFeed": false,
     "userCorrected": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000025",
+    "sourceId": "00000000-0000-4000-8000-0000000000c1",
+    "externalUid": "e25",
+    "date": "2026-10-20",
+    "title": "Drinks with Sam",
+    "location": null,
+    "cancelled": false,
+    "estimateCents": 6000,
+    "estimateSource": "user",
+    "estimateConfirmed": true,
+    "category": "Dining",
+    "capCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "duplicateConfirmed": false,
+    "notDuplicateOf": [],
+    "missingFromFeed": false,
+    "userCorrected": false
    }
   ],
   "netWorth": {
@@ -4185,7 +4219,7 @@
    "assets": 1664000,
    "owed": 1211500,
    "lowAhead": {
-    "cents": 277717,
+    "cents": 277687,
     "date": "2026-12-08"
    }
   },
@@ -4227,7 +4261,7 @@
       },
       {
        "label": "Everyday until then",
-       "cents": -18238
+       "cents": -18378
       },
       {
        "label": "Kept for your lowest day ahead",
@@ -4238,7 +4272,7 @@
        "cents": -50000
       }
      ],
-     "maxCents": 377171,
+     "maxCents": 377031,
      "parts": {
       "scheduledCents": 86000,
       "plansCents": 0,
@@ -4311,7 +4345,7 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -18238
+        "cents": -18378
        },
        {
         "label": "Kept for your lowest day ahead",
@@ -4322,7 +4356,7 @@
         "cents": -50000
        }
       ],
-      "maxCents": 377171,
+      "maxCents": 377031,
       "parts": {
        "scheduledCents": 86000,
        "plansCents": 0,
@@ -4335,7 +4369,7 @@
      },
      {
       "due": "2027-01-15",
-      "billCents": 141141,
+      "billCents": 144089,
       "projected": true,
       "lines": [
        {
@@ -4360,18 +4394,18 @@
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -24048
+        "cents": -30947
        },
        {
         "label": "Your minimum",
         "cents": -50000
        }
       ],
-      "maxCents": 471657,
+      "maxCents": 464758,
       "parts": {
        "scheduledCents": 64500,
        "plansCents": 0,
-       "everydayCents": 76641
+       "everydayCents": 79589
       },
       "savingsInCents": 0,
       "closes": "2026-12-20",
@@ -4380,7 +4414,7 @@
      },
      {
       "due": "2027-02-15",
-      "billCents": 200787,
+      "billCents": 207547,
       "projected": true,
       "lines": [
        {
@@ -4401,7 +4435,7 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -196947
+        "cents": -200034
        },
        {
         "label": "Kept for your lowest day ahead",
@@ -4412,11 +4446,11 @@
         "cents": -50000
        }
       ],
-      "maxCents": 531303,
+      "maxCents": 528216,
       "parts": {
        "scheduledCents": 63498,
        "plansCents": 0,
-       "everydayCents": 137289
+       "everydayCents": 144049
       },
       "savingsInCents": 0,
       "closes": "2027-01-20",
@@ -4428,12 +4462,12 @@
      "due": "2027-01-15",
      "closes": "2026-12-20",
      "onCardCents": 38000,
-     "comingCents": 103141,
-     "billCents": 141141,
-     "maxCents": 471657,
-     "gapCents": 330516,
+     "comingCents": 106089,
+     "billCents": 144089,
+     "maxCents": 464758,
+     "gapCents": 320669,
      "daysLeft": 16,
-     "perDayCents": 20657,
+     "perDayCents": 20041,
      "billLines": [
       {
        "label": "On the card now",
@@ -4449,7 +4483,7 @@
       },
       {
        "label": "Everyday spending at your usual pace, to 12/20",
-       "cents": 76641
+       "cents": 79589
       }
      ],
      "maxLines": [
@@ -4475,7 +4509,7 @@
       },
       {
        "label": "Kept for your lowest day ahead",
-       "cents": -24048
+       "cents": -30947
       },
       {
        "label": "Your minimum",
@@ -4492,9 +4526,9 @@
      ]
     ],
     "withCushion": [
-     291100,
-     330500,
-     330500
+     291000,
+     320700,
+     320700
     ]
    }
   ]
@@ -8269,6 +8303,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-11-04",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2026-12-17",
      "amountCents": 2340,
@@ -8687,6 +8733,28 @@
     "notDuplicateOf": [],
     "missingFromFeed": false,
     "userCorrected": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000025",
+    "sourceId": "00000000-0000-4000-8000-0000000000c1",
+    "externalUid": "e25",
+    "date": "2026-11-04",
+    "title": "Drinks with Sam",
+    "location": null,
+    "cancelled": false,
+    "estimateCents": 6000,
+    "estimateSource": "user",
+    "estimateConfirmed": true,
+    "category": "Dining",
+    "capCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "duplicateConfirmed": false,
+    "notDuplicateOf": [],
+    "missingFromFeed": false,
+    "userCorrected": false
    }
   ],
   "netWorth": {
@@ -8697,7 +8765,7 @@
    "assets": 1664000,
    "owed": 1211500,
    "lowAhead": {
-    "cents": 278354,
+    "cents": 278300,
     "date": "2026-12-23"
    }
   },
@@ -8718,7 +8786,7 @@
     "usedPct": 15.5,
     "room": {
      "due": "2027-01-15",
-     "billCents": 129785,
+     "billCents": 129851,
      "projected": true,
      "lines": [
       {
@@ -8739,22 +8807,22 @@
       },
       {
        "label": "Everyday until then",
-       "cents": -42633
+       "cents": -42719
       },
       {
        "label": "Kept for your lowest day ahead",
-       "cents": -37354
+       "cents": -49972
       },
       {
        "label": "Your minimum",
        "cents": -50000
       }
      ],
-     "maxCents": 395763,
+     "maxCents": 383059,
      "parts": {
       "scheduledCents": 124000,
       "plansCents": 0,
-      "everydayCents": 5785
+      "everydayCents": 5851
      },
      "savingsInCents": 0
     },
@@ -8799,7 +8867,7 @@
     "bills": [
      {
       "due": "2027-01-15",
-      "billCents": 129785,
+      "billCents": 129851,
       "projected": true,
       "lines": [
        {
@@ -8820,22 +8888,22 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -42633
+        "cents": -42719
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -37354
+        "cents": -49972
        },
        {
         "label": "Your minimum",
         "cents": -50000
        }
       ],
-      "maxCents": 395763,
+      "maxCents": 383059,
       "parts": {
        "scheduledCents": 124000,
        "plansCents": 0,
-       "everydayCents": 5785
+       "everydayCents": 5851
       },
       "savingsInCents": 0,
       "closes": "2026-12-20",
@@ -8844,7 +8912,7 @@
      },
      {
       "due": "2027-02-15",
-      "billCents": 200835,
+      "billCents": 207599,
       "projected": true,
       "lines": [
        {
@@ -8865,22 +8933,22 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -101195
+        "cents": -101112
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -12742
+        "cents": -18831
        },
        {
         "label": "Your minimum",
         "cents": -50000
        }
       ],
-      "maxCents": 466813,
+      "maxCents": 460807,
       "parts": {
        "scheduledCents": 63498,
        "plansCents": 0,
-       "everydayCents": 137337
+       "everydayCents": 144101
       },
       "savingsInCents": 0,
       "closes": "2027-01-20",
@@ -8889,7 +8957,7 @@
      },
      {
       "due": "2027-03-15",
-      "billCents": 195136,
+      "billCents": 200906,
       "projected": true,
       "lines": [
        {
@@ -8910,22 +8978,22 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -282938
+        "cents": -289650
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -2200
+        "cents": -2488
        },
        {
         "label": "Your minimum",
         "cents": -50000
        }
       ],
-      "maxCents": 461114,
+      "maxCents": 454114,
       "parts": {
        "scheduledCents": 53498,
        "plansCents": 0,
-       "everydayCents": 141638
+       "everydayCents": 147408
       },
       "savingsInCents": 0,
       "closes": "2027-02-20",
@@ -8937,12 +9005,12 @@
      "due": "2027-01-15",
      "closes": "2026-12-20",
      "onCardCents": 124000,
-     "comingCents": 5785,
-     "billCents": 129785,
-     "maxCents": 395763,
-     "gapCents": 265978,
+     "comingCents": 5851,
+     "billCents": 129851,
+     "maxCents": 383059,
+     "gapCents": 253208,
      "daysLeft": 1,
-     "perDayCents": 265978,
+     "perDayCents": 253208,
      "billLines": [
       {
        "label": "On the card now",
@@ -8958,7 +9026,7 @@
       },
       {
        "label": "Everyday spending at your usual pace, to 12/20",
-       "cents": 5785
+       "cents": 5851
       }
      ],
      "maxLines": [
@@ -8980,11 +9048,11 @@
       },
       {
        "label": "Everyday until then",
-       "cents": -42633
+       "cents": -42719
       },
       {
        "label": "Kept for your lowest day ahead",
-       "cents": -37354
+       "cents": -49972
       },
       {
        "label": "Your minimum",
@@ -9001,9 +9069,9 @@
      ]
     ],
     "withCushion": [
-     266000,
-     266000,
-     266000
+     253200,
+     253200,
+     253200
     ]
    }
   ]
@@ -12766,6 +12834,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2027-01-11",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2027-02-23",
      "amountCents": 2340,
@@ -13184,6 +13264,28 @@
     "notDuplicateOf": [],
     "missingFromFeed": false,
     "userCorrected": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000025",
+    "sourceId": "00000000-0000-4000-8000-0000000000c1",
+    "externalUid": "e25",
+    "date": "2027-01-11",
+    "title": "Drinks with Sam",
+    "location": null,
+    "cancelled": false,
+    "estimateCents": 6000,
+    "estimateSource": "user",
+    "estimateConfirmed": true,
+    "category": "Dining",
+    "capCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "duplicateConfirmed": false,
+    "notDuplicateOf": [],
+    "missingFromFeed": false,
+    "userCorrected": false
    }
   ],
   "netWorth": {
@@ -13194,7 +13296,7 @@
    "assets": 1664000,
    "owed": 1211500,
    "lowAhead": {
-    "cents": 82678,
+    "cents": 82650,
     "date": "2027-03-01"
    }
   },
@@ -13236,7 +13338,7 @@
       },
       {
        "label": "Everyday until then",
-       "cents": -29579
+       "cents": -29719
       },
       {
        "label": "Kept for your lowest day ahead",
@@ -13247,7 +13349,7 @@
        "cents": -50000
       }
      ],
-     "maxCents": 196171,
+     "maxCents": 196031,
      "parts": {
       "scheduledCents": 86000,
       "plansCents": 0,
@@ -13320,7 +13422,7 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -29579
+        "cents": -29719
        },
        {
         "label": "Kept for your lowest day ahead",
@@ -13331,7 +13433,7 @@
         "cents": -50000
        }
       ],
-      "maxCents": 196171,
+      "maxCents": 196031,
       "parts": {
        "scheduledCents": 86000,
        "plansCents": 0,
@@ -13344,7 +13446,7 @@
      },
      {
       "due": "2027-04-15",
-      "billCents": 188211,
+      "billCents": 192561,
       "projected": true,
       "lines": [
        {
@@ -13365,22 +13467,22 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -79386
+        "cents": -79385
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -49258
+        "cents": -56156
        },
        {
         "label": "Your minimum",
         "cents": -50000
        }
       ],
-      "maxCents": 490106,
+      "maxCents": 483209,
       "parts": {
        "scheduledCents": 79699,
        "plansCents": 0,
-       "everydayCents": 108512
+       "everydayCents": 112862
       },
       "savingsInCents": 0,
       "closes": "2027-03-20",
@@ -13389,7 +13491,7 @@
      },
      {
       "due": "2027-05-15",
-      "billCents": 200656,
+      "billCents": 207414,
       "projected": true,
       "lines": [
        {
@@ -13410,7 +13512,7 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -240159
+        "cents": -244648
        },
        {
         "label": "Kept for your lowest day ahead",
@@ -13421,11 +13523,11 @@
         "cents": -50000
        }
       ],
-      "maxCents": 502551,
+      "maxCents": 498062,
       "parts": {
        "scheduledCents": 63498,
        "plansCents": 0,
-       "everydayCents": 137158
+       "everydayCents": 143916
       },
       "savingsInCents": 0,
       "closes": "2027-04-20",
@@ -13437,12 +13539,12 @@
      "due": "2027-04-15",
      "closes": "2027-03-20",
      "onCardCents": 38000,
-     "comingCents": 150211,
-     "billCents": 188211,
-     "maxCents": 490106,
-     "gapCents": 301895,
+     "comingCents": 154561,
+     "billCents": 192561,
+     "maxCents": 483209,
+     "gapCents": 290648,
      "daysLeft": 23,
-     "perDayCents": 13125,
+     "perDayCents": 12636,
      "billLines": [
       {
        "label": "On the card now",
@@ -13458,7 +13560,7 @@
       },
       {
        "label": "Everyday spending at your usual pace, to 03/20",
-       "cents": 108512
+       "cents": 112862
       }
      ],
      "maxLines": [
@@ -13480,11 +13582,11 @@
       },
       {
        "label": "Everyday until then",
-       "cents": -79386
+       "cents": -79385
       },
       {
        "label": "Kept for your lowest day ahead",
-       "cents": -49258
+       "cents": -56156
       },
       {
        "label": "Your minimum",
@@ -13501,9 +13603,9 @@
      ]
     ],
     "withCushion": [
-     110100,
-     301900,
-     301900
+     110000,
+     290600,
+     290600
     ]
    }
   ]
@@ -17266,6 +17368,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-10-20",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2026-12-02",
      "amountCents": 2340,
@@ -17684,6 +17798,28 @@
     "notDuplicateOf": [],
     "missingFromFeed": false,
     "userCorrected": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000025",
+    "sourceId": "00000000-0000-4000-8000-0000000000c1",
+    "externalUid": "e25",
+    "date": "2026-10-20",
+    "title": "Drinks with Sam",
+    "location": null,
+    "cancelled": false,
+    "estimateCents": 6000,
+    "estimateSource": "user",
+    "estimateConfirmed": true,
+    "category": "Dining",
+    "capCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "duplicateConfirmed": false,
+    "notDuplicateOf": [],
+    "missingFromFeed": false,
+    "userCorrected": false
    }
   ],
   "netWorth": {
@@ -17694,7 +17830,7 @@
    "assets": 1410000,
    "owed": 1211500,
    "lowAhead": {
-    "cents": 23717,
+    "cents": 23687,
     "date": "2026-12-08"
    }
   },
@@ -17736,7 +17872,7 @@
       },
       {
        "label": "Everyday until then",
-       "cents": -18238
+       "cents": -18378
       },
       {
        "label": "Kept for your lowest day ahead",
@@ -17747,7 +17883,7 @@
        "cents": -50000
       }
      ],
-     "maxCents": 123171,
+     "maxCents": 123031,
      "parts": {
       "scheduledCents": 86000,
       "plansCents": 0,
@@ -17820,7 +17956,7 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -18238
+        "cents": -18378
        },
        {
         "label": "Kept for your lowest day ahead",
@@ -17831,7 +17967,7 @@
         "cents": -50000
        }
       ],
-      "maxCents": 123171,
+      "maxCents": 123031,
       "parts": {
        "scheduledCents": 86000,
        "plansCents": 0,
@@ -17844,7 +17980,7 @@
      },
      {
       "due": "2027-01-15",
-      "billCents": 141141,
+      "billCents": 144089,
       "projected": true,
       "lines": [
        {
@@ -17869,18 +18005,18 @@
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -24048
+        "cents": -30947
        },
        {
         "label": "Your minimum",
         "cents": -50000
        }
       ],
-      "maxCents": 217657,
+      "maxCents": 210758,
       "parts": {
        "scheduledCents": 64500,
        "plansCents": 0,
-       "everydayCents": 76641
+       "everydayCents": 79589
       },
       "savingsInCents": 0,
       "closes": "2026-12-20",
@@ -17889,7 +18025,7 @@
      },
      {
       "due": "2027-02-15",
-      "billCents": 200787,
+      "billCents": 207547,
       "projected": true,
       "lines": [
        {
@@ -17910,7 +18046,7 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -196947
+        "cents": -200034
        },
        {
         "label": "Kept for your lowest day ahead",
@@ -17921,11 +18057,11 @@
         "cents": -50000
        }
       ],
-      "maxCents": 277303,
+      "maxCents": 274216,
       "parts": {
        "scheduledCents": 63498,
        "plansCents": 0,
-       "everydayCents": 137289
+       "everydayCents": 144049
       },
       "savingsInCents": 0,
       "closes": "2027-01-20",
@@ -17937,12 +18073,12 @@
      "due": "2027-01-15",
      "closes": "2026-12-20",
      "onCardCents": 38000,
-     "comingCents": 103141,
-     "billCents": 141141,
-     "maxCents": 217657,
-     "gapCents": 76516,
+     "comingCents": 106089,
+     "billCents": 144089,
+     "maxCents": 210758,
+     "gapCents": 66669,
      "daysLeft": 16,
-     "perDayCents": 4782,
+     "perDayCents": 4166,
      "billLines": [
       {
        "label": "On the card now",
@@ -17958,7 +18094,7 @@
       },
       {
        "label": "Everyday spending at your usual pace, to 12/20",
-       "cents": 76641
+       "cents": 79589
       }
      ],
      "maxLines": [
@@ -17984,7 +18120,7 @@
       },
       {
        "label": "Kept for your lowest day ahead",
-       "cents": -24048
+       "cents": -30947
       },
       {
        "label": "Your minimum",
@@ -18001,9 +18137,9 @@
      ]
     ],
     "withCushion": [
-     37100,
-     76500,
-     76500
+     37000,
+     66700,
+     66700
     ]
    }
   ]
@@ -21766,6 +21902,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-10-20",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2026-12-02",
      "amountCents": 2340,
@@ -22195,6 +22343,28 @@
     "notDuplicateOf": [],
     "missingFromFeed": false,
     "userCorrected": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000025",
+    "sourceId": "00000000-0000-4000-8000-0000000000c1",
+    "externalUid": "e25",
+    "date": "2026-10-20",
+    "title": "Drinks with Sam",
+    "location": null,
+    "cancelled": false,
+    "estimateCents": 6000,
+    "estimateSource": "user",
+    "estimateConfirmed": true,
+    "category": "Dining",
+    "capCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "duplicateConfirmed": false,
+    "notDuplicateOf": [],
+    "missingFromFeed": false,
+    "userCorrected": false
    }
   ],
   "netWorth": {
@@ -22205,7 +22375,7 @@
    "assets": 1664000,
    "owed": 1211500,
    "lowAhead": {
-    "cents": 277717,
+    "cents": 277687,
     "date": "2026-12-08"
    }
   },
@@ -22247,7 +22417,7 @@
       },
       {
        "label": "Everyday until then",
-       "cents": -18238
+       "cents": -18378
       },
       {
        "label": "Kept for your lowest day ahead",
@@ -22258,7 +22428,7 @@
        "cents": -50000
       }
      ],
-     "maxCents": 377171,
+     "maxCents": 377031,
      "parts": {
       "scheduledCents": 86000,
       "plansCents": 0,
@@ -22341,7 +22511,7 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -18238
+        "cents": -18378
        },
        {
         "label": "Kept for your lowest day ahead",
@@ -22352,7 +22522,7 @@
         "cents": -50000
        }
       ],
-      "maxCents": 377171,
+      "maxCents": 377031,
       "parts": {
        "scheduledCents": 86000,
        "plansCents": 0,
@@ -22365,7 +22535,7 @@
      },
      {
       "due": "2027-01-15",
-      "billCents": 141141,
+      "billCents": 144089,
       "projected": true,
       "lines": [
        {
@@ -22390,18 +22560,18 @@
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -24048
+        "cents": -30947
        },
        {
         "label": "Your minimum",
         "cents": -50000
        }
       ],
-      "maxCents": 471657,
+      "maxCents": 464758,
       "parts": {
        "scheduledCents": 64500,
        "plansCents": 0,
-       "everydayCents": 76641
+       "everydayCents": 79589
       },
       "savingsInCents": 0,
       "closes": "2026-12-20",
@@ -22410,7 +22580,7 @@
      },
      {
       "due": "2027-02-15",
-      "billCents": 200787,
+      "billCents": 207547,
       "projected": true,
       "lines": [
        {
@@ -22431,7 +22601,7 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -196947
+        "cents": -200034
        },
        {
         "label": "Kept for your lowest day ahead",
@@ -22442,11 +22612,11 @@
         "cents": -50000
        }
       ],
-      "maxCents": 531303,
+      "maxCents": 528216,
       "parts": {
        "scheduledCents": 63498,
        "plansCents": 0,
-       "everydayCents": 137289
+       "everydayCents": 144049
       },
       "savingsInCents": 0,
       "closes": "2027-01-20",
@@ -22458,12 +22628,12 @@
      "due": "2027-01-15",
      "closes": "2026-12-20",
      "onCardCents": 38000,
-     "comingCents": 103141,
-     "billCents": 141141,
-     "maxCents": 471657,
-     "gapCents": 330516,
+     "comingCents": 106089,
+     "billCents": 144089,
+     "maxCents": 464758,
+     "gapCents": 320669,
      "daysLeft": 16,
-     "perDayCents": 20657,
+     "perDayCents": 20041,
      "billLines": [
       {
        "label": "On the card now",
@@ -22479,7 +22649,7 @@
       },
       {
        "label": "Everyday spending at your usual pace, to 12/20",
-       "cents": 76641
+       "cents": 79589
       }
      ],
      "maxLines": [
@@ -22505,7 +22675,7 @@
       },
       {
        "label": "Kept for your lowest day ahead",
-       "cents": -24048
+       "cents": -30947
       },
       {
        "label": "Your minimum",
@@ -22522,9 +22692,9 @@
      ]
     ],
     "withCushion": [
-     291100,
-     330500,
-     330500
+     291000,
+     320700,
+     320700
     ]
    }
   ]
@@ -26287,6 +26457,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2027-05-17",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2027-06-29",
      "amountCents": 2340,
@@ -26716,6 +26898,28 @@
     "notDuplicateOf": [],
     "missingFromFeed": false,
     "userCorrected": false
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000025",
+    "sourceId": "00000000-0000-4000-8000-0000000000c1",
+    "externalUid": "e25",
+    "date": "2027-05-17",
+    "title": "Drinks with Sam",
+    "location": null,
+    "cancelled": false,
+    "estimateCents": 6000,
+    "estimateSource": "user",
+    "estimateConfirmed": true,
+    "category": "Dining",
+    "capCents": null,
+    "decision": null,
+    "essential": false,
+    "paymentAccountId": null,
+    "duplicateOf": null,
+    "duplicateConfirmed": false,
+    "notDuplicateOf": [],
+    "missingFromFeed": false,
+    "userCorrected": false
    }
   ],
   "netWorth": {
@@ -26726,7 +26930,7 @@
    "assets": 1664000,
    "owed": 1211500,
    "lowAhead": {
-    "cents": 277678,
+    "cents": 277650,
     "date": "2027-07-05"
    }
   },
@@ -26772,14 +26976,14 @@
       },
       {
        "label": "Kept for your lowest day ahead",
-       "cents": -20897
+       "cents": -21037
       },
       {
        "label": "Your minimum",
        "cents": -50000
       }
      ],
-     "maxCents": 377171,
+     "maxCents": 377031,
      "parts": {
       "scheduledCents": 86000,
       "plansCents": 0,
@@ -26866,14 +27070,14 @@
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -20897
+        "cents": -21037
        },
        {
         "label": "Your minimum",
         "cents": -50000
        }
       ],
-      "maxCents": 377171,
+      "maxCents": 377031,
       "parts": {
        "scheduledCents": 86000,
        "plansCents": 0,
@@ -26886,7 +27090,7 @@
      },
      {
       "due": "2027-08-15",
-      "billCents": 165470,
+      "billCents": 169577,
       "projected": true,
       "lines": [
        {
@@ -26907,7 +27111,7 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -74942
+        "cents": -75082
        },
        {
         "label": "Kept for your lowest day ahead",
@@ -26918,11 +27122,11 @@
         "cents": -50000
        }
       ],
-      "maxCents": 488808,
+      "maxCents": 488668,
       "parts": {
        "scheduledCents": 78500,
        "plansCents": 0,
-       "everydayCents": 86970
+       "everydayCents": 91077
       },
       "savingsInCents": 0,
       "closes": "2027-07-20",
@@ -26931,7 +27135,7 @@
      },
      {
       "due": "2027-09-15",
-      "billCents": 194632,
+      "billCents": 200391,
       "projected": true,
       "lines": [
        {
@@ -26952,22 +27156,22 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -209946
+        "cents": -214109
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -34011
+        "cents": -34095
        },
        {
         "label": "Your minimum",
         "cents": -50000
        }
       ],
-      "maxCents": 720293,
+      "maxCents": 716046,
       "parts": {
        "scheduledCents": 53498,
        "plansCents": 0,
-       "everydayCents": 141134
+       "everydayCents": 146893
       },
       "savingsInCents": 0,
       "closes": "2027-08-20",
@@ -26979,12 +27183,12 @@
      "due": "2027-08-15",
      "closes": "2027-07-20",
      "onCardCents": 38000,
-     "comingCents": 127470,
-     "billCents": 165470,
-     "maxCents": 488808,
-     "gapCents": 323338,
+     "comingCents": 131577,
+     "billCents": 169577,
+     "maxCents": 488668,
+     "gapCents": 319091,
      "daysLeft": 19,
-     "perDayCents": 17017,
+     "perDayCents": 16794,
      "billLines": [
       {
        "label": "On the card now",
@@ -27000,7 +27204,7 @@
       },
       {
        "label": "Everyday spending at your usual pace, to 07/20",
-       "cents": 86970
+       "cents": 91077
       }
      ],
      "maxLines": [
@@ -27022,7 +27226,7 @@
       },
       {
        "label": "Everyday until then",
-       "cents": -74942
+       "cents": -75082
       },
       {
        "label": "Kept for your lowest day ahead",
@@ -27043,9 +27247,9 @@
      ]
     ],
     "withCushion": [
-     291100,
-     323300,
-     525700
+     291000,
+     319100,
+     515700
     ]
    }
   ]

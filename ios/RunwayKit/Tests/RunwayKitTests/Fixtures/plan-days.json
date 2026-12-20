@@ -3758,6 +3758,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-10-20",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2026-12-02",
      "amountCents": 2340,
@@ -3847,15 +3859,15 @@
    }
   },
   "spend": {
-   "cents": 3957,
-   "cashCents": 12310,
-   "budgetCents": 3957,
+   "cents": 4124,
+   "cashCents": 12050,
+   "budgetCents": 4124,
    "by": "budget",
    "status": "on_track",
-   "budgetTotalCents": 194500,
-   "leftCents": 139355,
-   "aheadCents": -16226,
-   "perDayCents": 5207,
+   "budgetTotalCents": 199000,
+   "leftCents": 143855,
+   "aheadCents": -16952,
+   "perDayCents": 5374,
    "daysLeft": 27
   },
   "expected": {
@@ -3864,7 +3876,7 @@
     {
      "date": "2026-12-05",
      "limit": {
-      "cents": 3957,
+      "cents": 4124,
       "firm": true,
       "reasons": [
        "Saturdays run high",
@@ -3872,8 +3884,8 @@
       ],
       "spent": 1250
      },
-     "land": 281708,
-     "usualLand": 280289,
+     "land": 281699,
+     "usualLand": 280361,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -3882,20 +3894,20 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-06",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": true,
       "reasons": [
        "Usually: Shopping $30"
       ],
       "spent": 0
      },
-     "land": 280338,
-     "usualLand": 279310,
+     "land": 280328,
+     "usualLand": 279402,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -3904,12 +3916,12 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-07",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": true,
       "reasons": [
        "Mondays run quiet",
@@ -3917,8 +3929,8 @@
       ],
       "spent": 0
      },
-     "land": 278967,
-     "usualLand": 278661,
+     "land": 278958,
+     "usualLand": 278763,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -3927,20 +3939,20 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-08",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": true,
       "reasons": [
-       "Usually: Dining $8"
+       "Usually: Dining $9"
       ],
       "spent": 0
      },
-     "land": 277596,
-     "usualLand": 277717,
+     "land": 277588,
+     "usualLand": 277687,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -3949,18 +3961,18 @@
      "lean": false,
      "low": true,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-09",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 526226,
-     "usualLand": 526089,
+     "land": 526218,
+     "usualLand": 526106,
      "label": "Paycheck",
      "plans": [],
      "hasIn": true,
@@ -3969,18 +3981,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-10",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 524855,
-     "usualLand": 524462,
+     "land": 524848,
+     "usualLand": 524524,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -3989,18 +4001,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-11",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 523484,
-     "usualLand": 522834,
+     "land": 523478,
+     "usualLand": 522943,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -4009,18 +4021,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-12",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 490113,
-     "usualLand": 488373,
+     "land": 490108,
+     "usualLand": 488554,
      "label": "Car loan payment",
      "plans": [],
      "hasIn": false,
@@ -4029,18 +4041,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-13",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 488743,
-     "usualLand": 487394,
+     "land": 488737,
+     "usualLand": 487595,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -4049,18 +4061,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-14",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 487372,
-     "usualLand": 486744,
+     "land": 487367,
+     "usualLand": 486956,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -4069,18 +4081,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-15",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 370001,
-     "usualLand": 369801,
+     "land": 369997,
+     "usualLand": 369880,
      "label": "Visa Rewards statement payment (in full)",
      "plans": [],
      "hasIn": false,
@@ -4089,18 +4101,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-16",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 368631,
-     "usualLand": 368885,
+     "land": 368627,
+     "usualLand": 368977,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -4109,18 +4121,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-17",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 367260,
-     "usualLand": 368176,
+     "land": 367257,
+     "usualLand": 368274,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -4129,18 +4141,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-18",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 351889,
-     "usualLand": 353389,
+     "land": 351887,
+     "usualLand": 353496,
      "label": "Electric & gas",
      "plans": [],
      "hasIn": false,
@@ -4149,18 +4161,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-19",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 350518,
-     "usualLand": 350929,
+     "land": 350517,
+     "usualLand": 351107,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -4169,18 +4181,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-20",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 349148,
-     "usualLand": 349949,
+     "land": 349146,
+     "usualLand": 350148,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -4189,18 +4201,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-21",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 347777,
-     "usualLand": 349300,
+     "land": 347776,
+     "usualLand": 349509,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -4209,18 +4221,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-22",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
      "land": 346406,
-     "usualLand": 348356,
+     "usualLand": 348433,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -4229,18 +4241,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-23",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
      "land": 595036,
-     "usualLand": 596728,
+     "usualLand": 596852,
      "label": "Paycheck",
      "plans": [],
      "hasIn": true,
@@ -4249,18 +4261,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-24",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 593665,
-     "usualLand": 595101,
+     "land": 593666,
+     "usualLand": 595270,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -4269,18 +4281,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-25",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 592294,
-     "usualLand": 593473,
+     "land": 592296,
+     "usualLand": 593689,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -4289,18 +4301,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-26",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 590923,
-     "usualLand": 591012,
+     "land": 590926,
+     "usualLand": 591300,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -4309,18 +4321,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-27",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 589553,
-     "usualLand": 590033,
+     "land": 589555,
+     "usualLand": 590341,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -4329,18 +4341,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-28",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 588182,
-     "usualLand": 589383,
+     "land": 588185,
+     "usualLand": 589702,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -4349,18 +4361,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-29",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 586811,
-     "usualLand": 588440,
+     "land": 586815,
+     "usualLand": 588626,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -4369,18 +4381,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-30",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 585441,
-     "usualLand": 587524,
+     "land": 585445,
+     "usualLand": 587723,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -4389,18 +4401,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-31",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 554070,
-     "usualLand": 556815,
+     "land": 554075,
+     "usualLand": 557020,
      "label": "Wedding savings",
      "plans": [],
      "hasIn": false,
@@ -4409,7 +4421,7 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2027-01-01",
@@ -4419,8 +4431,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 386694,
-     "usualLand": 391028,
+     "land": 386774,
+     "usualLand": 391242,
      "label": "Rent",
      "plans": [],
      "hasIn": false,
@@ -4439,8 +4451,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 384318,
-     "usualLand": 388568,
+     "land": 384472,
+     "usualLand": 388853,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -4459,8 +4471,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 381942,
-     "usualLand": 387588,
+     "land": 382171,
+     "usualLand": 387894,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -4474,7 +4486,7 @@
    ],
    "limitsLow": {
     "date": "2026-12-08",
-    "cents": 277596
+    "cents": 277588
    },
    "need": 0,
    "firstUnder": null,
@@ -4500,7 +4512,7 @@
   "weekdays": [
    {
     "date": "2026-12-05",
-    "everydayLimit": 5207,
+    "everydayLimit": 5374,
     "expected": {
      "days": [
       {
@@ -4547,7 +4559,7 @@
    },
    {
     "date": "2026-12-06",
-    "everydayLimit": 5207,
+    "everydayLimit": 5374,
     "expected": {
      "days": [
       {
@@ -4588,13 +4600,13 @@
       }
      ],
      "typical": 5675,
-     "within": 2,
+     "within": 3,
      "scale": 6950
     }
    },
    {
     "date": "2026-12-07",
-    "everydayLimit": 5207,
+    "everydayLimit": 5374,
     "expected": {
      "days": [
       {
@@ -4641,7 +4653,7 @@
    },
    {
     "date": "2026-12-08",
-    "everydayLimit": 5207,
+    "everydayLimit": 5374,
     "expected": {
      "days": [
       {
@@ -4682,13 +4694,13 @@
       }
      ],
      "typical": 4925,
-     "within": 3,
+     "within": 4,
      "scale": 9120
     }
    },
    {
     "date": "2026-12-09",
-    "everydayLimit": 5207,
+    "everydayLimit": 5374,
     "expected": {
      "days": [
       {
@@ -4735,7 +4747,7 @@
    },
    {
     "date": "2026-12-10",
-    "everydayLimit": 5207,
+    "everydayLimit": 5374,
     "expected": {
      "days": [
       {
@@ -4782,7 +4794,7 @@
    },
    {
     "date": "2026-12-11",
-    "everydayLimit": 5207,
+    "everydayLimit": 5374,
     "expected": {
      "days": [
       {
@@ -4829,7 +4841,7 @@
    },
    {
     "date": "2026-12-12",
-    "everydayLimit": 5207,
+    "everydayLimit": 5374,
     "expected": {
      "days": [
       {
@@ -4876,7 +4888,7 @@
    },
    {
     "date": "2026-12-13",
-    "everydayLimit": 5207,
+    "everydayLimit": 5374,
     "expected": {
      "days": [
       {
@@ -4917,13 +4929,13 @@
       }
      ],
      "typical": 5675,
-     "within": 2,
+     "within": 3,
      "scale": 6950
     }
    },
    {
     "date": "2026-12-14",
-    "everydayLimit": 5207,
+    "everydayLimit": 5374,
     "expected": {
      "days": [
       {
@@ -8729,6 +8741,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-10-20",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2026-12-02",
      "amountCents": 2340,
@@ -8818,33 +8842,33 @@
    }
   },
   "spend": {
-   "cents": 3957,
-   "cashCents": 12310,
-   "budgetCents": 3957,
+   "cents": 4124,
+   "cashCents": 12050,
+   "budgetCents": 4124,
    "by": "budget",
    "status": "on_track",
-   "budgetTotalCents": 194500,
-   "leftCents": 139355,
-   "aheadCents": -16226,
-   "perDayCents": 5207,
+   "budgetTotalCents": 199000,
+   "leftCents": 143855,
+   "aheadCents": -16952,
+   "perDayCents": 5374,
    "daysLeft": 27
   },
   "expected": {
    "cardAtLimits": {
     "card:00000000-0000-4000-8000-000000000004:2026-12-20": {
      "onCard": 64500,
-     "toCome": 60460
+     "toCome": 63130
     },
     "card:00000000-0000-4000-8000-000000000004:2027-01-20": {
      "onCard": 63498,
-     "toCome": 175199
+     "toCome": 178538
     }
    },
    "rows": [
     {
      "date": "2026-12-05",
      "limit": {
-      "cents": 3957,
+      "cents": 4124,
       "firm": true,
       "reasons": [
        "Saturdays run high",
@@ -8852,8 +8876,8 @@
       ],
       "spent": 1250
      },
-     "land": 281708,
-     "usualLand": 280289,
+     "land": 281699,
+     "usualLand": 280361,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -8862,20 +8886,20 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-06",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": true,
       "reasons": [
        "Usually: Shopping $30"
       ],
       "spent": 0
      },
-     "land": 280338,
-     "usualLand": 279310,
+     "land": 280328,
+     "usualLand": 279402,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -8884,12 +8908,12 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-07",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": true,
       "reasons": [
        "Mondays run quiet",
@@ -8897,8 +8921,8 @@
       ],
       "spent": 0
      },
-     "land": 278967,
-     "usualLand": 278661,
+     "land": 278958,
+     "usualLand": 278763,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -8907,20 +8931,20 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-08",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": true,
       "reasons": [
-       "Usually: Dining $8"
+       "Usually: Dining $9"
       ],
       "spent": 0
      },
-     "land": 277596,
-     "usualLand": 277717,
+     "land": 277588,
+     "usualLand": 277687,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -8929,18 +8953,18 @@
      "lean": false,
      "low": true,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-09",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 526226,
-     "usualLand": 526089,
+     "land": 526218,
+     "usualLand": 526106,
      "label": "Paycheck",
      "plans": [],
      "hasIn": true,
@@ -8949,18 +8973,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-10",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 524855,
-     "usualLand": 524462,
+     "land": 524848,
+     "usualLand": 524524,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -8969,18 +8993,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-11",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 523484,
-     "usualLand": 522834,
+     "land": 523478,
+     "usualLand": 522943,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -8989,18 +9013,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-12",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 490113,
-     "usualLand": 488373,
+     "land": 490108,
+     "usualLand": 488554,
      "label": "Car loan payment",
      "plans": [],
      "hasIn": false,
@@ -9009,18 +9033,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-13",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 488743,
-     "usualLand": 487394,
+     "land": 488737,
+     "usualLand": 487595,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -9029,18 +9053,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-14",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 487372,
-     "usualLand": 486744,
+     "land": 487367,
+     "usualLand": 486956,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -9049,18 +9073,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-15",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 370001,
-     "usualLand": 369801,
+     "land": 369997,
+     "usualLand": 369880,
      "label": "Visa Rewards statement payment (in full)",
      "plans": [],
      "hasIn": false,
@@ -9069,18 +9093,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-16",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 368631,
-     "usualLand": 368885,
+     "land": 368627,
+     "usualLand": 368977,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -9089,18 +9113,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-17",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 367260,
-     "usualLand": 368176,
+     "land": 367257,
+     "usualLand": 368274,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -9109,18 +9133,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-18",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 351889,
-     "usualLand": 353389,
+     "land": 351887,
+     "usualLand": 353496,
      "label": "Electric & gas",
      "plans": [],
      "hasIn": false,
@@ -9129,18 +9153,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-19",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 350518,
-     "usualLand": 350929,
+     "land": 350517,
+     "usualLand": 351107,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -9149,18 +9173,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-20",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 349148,
-     "usualLand": 349949,
+     "land": 349146,
+     "usualLand": 350148,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -9169,18 +9193,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-21",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 347777,
-     "usualLand": 349300,
+     "land": 347776,
+     "usualLand": 349509,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -9189,18 +9213,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-22",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
      "land": 346406,
-     "usualLand": 348356,
+     "usualLand": 348433,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -9209,18 +9233,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-23",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
      "land": 595036,
-     "usualLand": 596728,
+     "usualLand": 596852,
      "label": "Paycheck",
      "plans": [],
      "hasIn": true,
@@ -9229,18 +9253,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-24",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 593665,
-     "usualLand": 595101,
+     "land": 593666,
+     "usualLand": 595270,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -9249,18 +9273,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-25",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 592294,
-     "usualLand": 593473,
+     "land": 592296,
+     "usualLand": 593689,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -9269,18 +9293,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-26",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 590923,
-     "usualLand": 591012,
+     "land": 590926,
+     "usualLand": 591300,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -9289,18 +9313,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-27",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 589553,
-     "usualLand": 590033,
+     "land": 589555,
+     "usualLand": 590341,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -9309,18 +9333,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-28",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 588182,
-     "usualLand": 589383,
+     "land": 588185,
+     "usualLand": 589702,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -9329,18 +9353,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-29",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 586811,
-     "usualLand": 588440,
+     "land": 586815,
+     "usualLand": 588626,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -9349,18 +9373,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-30",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 585441,
-     "usualLand": 587524,
+     "land": 585445,
+     "usualLand": 587723,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -9369,18 +9393,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-31",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 554070,
-     "usualLand": 556815,
+     "land": 554075,
+     "usualLand": 557020,
      "label": "Wedding savings",
      "plans": [],
      "hasIn": false,
@@ -9389,7 +9413,7 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2027-01-01",
@@ -9399,8 +9423,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 386694,
-     "usualLand": 391028,
+     "land": 386774,
+     "usualLand": 391242,
      "label": "Rent",
      "plans": [],
      "hasIn": false,
@@ -9419,8 +9443,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 384318,
-     "usualLand": 388568,
+     "land": 384472,
+     "usualLand": 388853,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -9439,8 +9463,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 381942,
-     "usualLand": 387588,
+     "land": 382171,
+     "usualLand": 387894,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -9459,8 +9483,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 379566,
-     "usualLand": 386939,
+     "land": 379870,
+     "usualLand": 387255,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -9479,8 +9503,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 377190,
-     "usualLand": 385995,
+     "land": 377569,
+     "usualLand": 386179,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -9499,8 +9523,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 624814,
-     "usualLand": 634367,
+     "land": 625267,
+     "usualLand": 634598,
      "label": "Paycheck",
      "plans": [],
      "hasIn": true,
@@ -9519,8 +9543,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 622438,
-     "usualLand": 632740,
+     "land": 622966,
+     "usualLand": 633016,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -9539,8 +9563,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 620062,
-     "usualLand": 631112,
+     "land": 620665,
+     "usualLand": 631435,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -9559,8 +9583,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 617686,
-     "usualLand": 628652,
+     "land": 618364,
+     "usualLand": 629046,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -9579,8 +9603,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 615310,
-     "usualLand": 627672,
+     "land": 616062,
+     "usualLand": 628087,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -9599,8 +9623,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 612934,
-     "usualLand": 627023,
+     "land": 613761,
+     "usualLand": 627448,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -9619,8 +9643,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 578558,
-     "usualLand": 594079,
+     "land": 579460,
+     "usualLand": 594372,
      "label": "Car loan payment",
      "plans": [],
      "hasIn": false,
@@ -9639,8 +9663,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 576181,
-     "usualLand": 593163,
+     "land": 577159,
+     "usualLand": 593469,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -9659,8 +9683,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 573805,
-     "usualLand": 592454,
+     "land": 574857,
+     "usualLand": 592766,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -9679,8 +9703,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 416470,
-     "usualLand": 438950,
+     "land": 414926,
+     "usualLand": 437286,
      "label": "Visa Rewards statement payment (in full)",
      "plans": [],
      "hasIn": false,
@@ -9699,8 +9723,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 414094,
-     "usualLand": 436489,
+     "land": 412624,
+     "usualLand": 434897,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -9719,8 +9743,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 411718,
-     "usualLand": 435509,
+     "land": 410323,
+     "usualLand": 433938,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -9739,8 +9763,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 395342,
-     "usualLand": 420860,
+     "land": 394022,
+     "usualLand": 419299,
      "label": "Electric & gas",
      "plans": [],
      "hasIn": false,
@@ -9759,8 +9783,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 392966,
-     "usualLand": 419916,
+     "land": 391721,
+     "usualLand": 418223,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -9779,8 +9803,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 640590,
-     "usualLand": 668289,
+     "land": 639420,
+     "usualLand": 666641,
      "label": "Paycheck",
      "plans": [],
      "hasIn": true,
@@ -9799,8 +9823,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 638213,
-     "usualLand": 666661,
+     "land": 637118,
+     "usualLand": 665060,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -9819,8 +9843,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 635837,
-     "usualLand": 665033,
+     "land": 634817,
+     "usualLand": 663478,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -9839,8 +9863,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 633461,
-     "usualLand": 662573,
+     "land": 632516,
+     "usualLand": 661089,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -9859,8 +9883,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 631085,
-     "usualLand": 661593,
+     "land": 630215,
+     "usualLand": 660131,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -9879,8 +9903,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 628709,
-     "usualLand": 660944,
+     "land": 627913,
+     "usualLand": 659491,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -9899,8 +9923,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 626333,
-     "usualLand": 660000,
+     "land": 625612,
+     "usualLand": 658415,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -9919,8 +9943,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 623957,
-     "usualLand": 659084,
+     "land": 623311,
+     "usualLand": 657512,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -9939,8 +9963,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 621581,
-     "usualLand": 658375,
+     "land": 621010,
+     "usualLand": 656809,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -9959,8 +9983,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 619205,
-     "usualLand": 657589,
+     "land": 618708,
+     "usualLand": 656032,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -9979,8 +10003,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 616829,
-     "usualLand": 655128,
+     "land": 616407,
+     "usualLand": 653643,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -9999,8 +10023,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 584453,
-     "usualLand": 624148,
+     "land": 584106,
+     "usualLand": 622684,
      "label": "Wedding savings",
      "plans": [],
      "hasIn": false,
@@ -10019,8 +10043,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 417077,
-     "usualLand": 458499,
+     "land": 416805,
+     "usualLand": 457045,
      "label": "Rent",
      "plans": [],
      "hasIn": false,
@@ -10039,8 +10063,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 414701,
-     "usualLand": 457555,
+     "land": 414503,
+     "usualLand": 455969,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -10059,8 +10083,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 662325,
-     "usualLand": 705928,
+     "land": 662202,
+     "usualLand": 704387,
      "label": "Paycheck",
      "plans": [],
      "hasIn": true,
@@ -10079,8 +10103,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 659949,
-     "usualLand": 704300,
+     "land": 659901,
+     "usualLand": 702806,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -10099,8 +10123,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 657573,
-     "usualLand": 702673,
+     "land": 657600,
+     "usualLand": 701224,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -10119,8 +10143,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 655197,
-     "usualLand": 700212,
+     "land": 655298,
+     "usualLand": 698835,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -10139,8 +10163,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 652821,
-     "usualLand": 699232,
+     "land": 652997,
+     "usualLand": 697877,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -10159,8 +10183,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 650445,
-     "usualLand": 698583,
+     "land": 650696,
+     "usualLand": 697237,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -10179,8 +10203,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 648069,
-     "usualLand": 697639,
+     "land": 648395,
+     "usualLand": 696161,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -10199,8 +10223,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 645693,
-     "usualLand": 696723,
+     "land": 646093,
+     "usualLand": 695258,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -10219,8 +10243,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 643317,
-     "usualLand": 696014,
+     "land": 643792,
+     "usualLand": 694555,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -10239,8 +10263,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 608941,
-     "usualLand": 663228,
+     "land": 609491,
+     "usualLand": 661778,
      "label": "Car loan payment",
      "plans": [],
      "hasIn": false,
@@ -10259,8 +10283,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 606565,
-     "usualLand": 660767,
+     "land": 607190,
+     "usualLand": 659389,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -10279,8 +10303,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 604189,
-     "usualLand": 659787,
+     "land": 604888,
+     "usualLand": 658430,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -10299,8 +10323,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 571813,
-     "usualLand": 629138,
+     "land": 572587,
+     "usualLand": 627791,
      "label": "Wedding savings",
      "plans": [],
      "hasIn": false,
@@ -10319,8 +10343,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 330740,
-     "usualLand": 458505,
+     "land": 328250,
+     "usualLand": 452743,
      "label": "Visa Rewards statement payment (in full)",
      "plans": [],
      "hasIn": false,
@@ -10339,8 +10363,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 578364,
-     "usualLand": 706877,
+     "land": 575949,
+     "usualLand": 701161,
      "label": "Paycheck",
      "plans": [],
      "hasIn": true,
@@ -10359,8 +10383,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 561988,
-     "usualLand": 691250,
+     "land": 559648,
+     "usualLand": 685580,
      "label": "Electric & gas",
      "plans": [],
      "hasIn": false,
@@ -10379,8 +10403,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 559612,
-     "usualLand": 689622,
+     "land": 557347,
+     "usualLand": 683998,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -10399,8 +10423,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 557236,
-     "usualLand": 687161,
+     "land": 555045,
+     "usualLand": 681609,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -10419,8 +10443,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 554860,
-     "usualLand": 686182,
+     "land": 552744,
+     "usualLand": 680650,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -10439,8 +10463,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 552484,
-     "usualLand": 685532,
+     "land": 550443,
+     "usualLand": 680011,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -10459,8 +10483,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 550108,
-     "usualLand": 684589,
+     "land": 548142,
+     "usualLand": 678935,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -10479,8 +10503,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 547732,
-     "usualLand": 683673,
+     "land": 545840,
+     "usualLand": 678032,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -10499,8 +10523,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 545356,
-     "usualLand": 682964,
+     "land": 543539,
+     "usualLand": 677329,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -10519,8 +10543,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 542980,
-     "usualLand": 682177,
+     "land": 541238,
+     "usualLand": 676551,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -10539,8 +10563,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 540604,
-     "usualLand": 679717,
+     "land": 538937,
+     "usualLand": 674163,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -10559,8 +10583,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 508228,
-     "usualLand": 648737,
+     "land": 506635,
+     "usualLand": 643204,
      "label": "Wedding savings",
      "plans": [],
      "hasIn": false,
@@ -10579,8 +10603,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 340852,
-     "usualLand": 483088,
+     "land": 339334,
+     "usualLand": 477565,
      "label": "Rent",
      "plans": [],
      "hasIn": false,
@@ -10599,8 +10623,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 338476,
-     "usualLand": 482144,
+     "land": 337033,
+     "usualLand": 476489,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -10619,8 +10643,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 586100,
-     "usualLand": 730516,
+     "land": 584732,
+     "usualLand": 724907,
      "label": "Paycheck",
      "plans": [],
      "hasIn": true,
@@ -10639,8 +10663,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 583723,
-     "usualLand": 728889,
+     "land": 582430,
+     "usualLand": 723326,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -10654,7 +10678,7 @@
    ],
    "limitsLow": {
     "date": "2026-12-08",
-    "cents": 277596
+    "cents": 277588
    },
    "need": 0,
    "firstUnder": null,
@@ -10680,7 +10704,7 @@
   "weekdays": [
    {
     "date": "2026-12-05",
-    "everydayLimit": 5207,
+    "everydayLimit": 5374,
     "expected": {
      "days": [
       {
@@ -10727,7 +10751,7 @@
    },
    {
     "date": "2026-12-06",
-    "everydayLimit": 5207,
+    "everydayLimit": 5374,
     "expected": {
      "days": [
       {
@@ -10768,13 +10792,13 @@
       }
      ],
      "typical": 5675,
-     "within": 2,
+     "within": 3,
      "scale": 6950
     }
    },
    {
     "date": "2026-12-07",
-    "everydayLimit": 5207,
+    "everydayLimit": 5374,
     "expected": {
      "days": [
       {
@@ -10821,7 +10845,7 @@
    },
    {
     "date": "2026-12-08",
-    "everydayLimit": 5207,
+    "everydayLimit": 5374,
     "expected": {
      "days": [
       {
@@ -10862,13 +10886,13 @@
       }
      ],
      "typical": 4925,
-     "within": 3,
+     "within": 4,
      "scale": 9120
     }
    },
    {
     "date": "2026-12-09",
-    "everydayLimit": 5207,
+    "everydayLimit": 5374,
     "expected": {
      "days": [
       {
@@ -10915,7 +10939,7 @@
    },
    {
     "date": "2026-12-10",
-    "everydayLimit": 5207,
+    "everydayLimit": 5374,
     "expected": {
      "days": [
       {
@@ -10962,7 +10986,7 @@
    },
    {
     "date": "2026-12-11",
-    "everydayLimit": 5207,
+    "everydayLimit": 5374,
     "expected": {
      "days": [
       {
@@ -11009,7 +11033,7 @@
    },
    {
     "date": "2026-12-12",
-    "everydayLimit": 5207,
+    "everydayLimit": 5374,
     "expected": {
      "days": [
       {
@@ -11056,7 +11080,7 @@
    },
    {
     "date": "2026-12-13",
-    "everydayLimit": 5207,
+    "everydayLimit": 5374,
     "expected": {
      "days": [
       {
@@ -11097,13 +11121,13 @@
       }
      ],
      "typical": 5675,
-     "within": 2,
+     "within": 3,
      "scale": 6950
     }
    },
    {
     "date": "2026-12-14",
-    "everydayLimit": 5207,
+    "everydayLimit": 5374,
     "expected": {
      "days": [
       {
@@ -14921,6 +14945,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-11-04",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2026-12-17",
      "amountCents": 2340,
@@ -15010,33 +15046,33 @@
    }
   },
   "spend": {
-   "cents": 4365,
-   "cashCents": 9292,
-   "budgetCents": 4365,
+   "cents": 4740,
+   "cashCents": 9119,
+   "budgetCents": 4740,
    "by": "budget",
    "status": "on_track",
-   "budgetTotalCents": 199000,
-   "leftCents": 66140,
-   "aheadCents": -15527,
-   "perDayCents": 5615,
+   "budgetTotalCents": 203500,
+   "leftCents": 70640,
+   "aheadCents": -18430,
+   "perDayCents": 5990,
    "daysLeft": 12
   },
   "expected": {
    "cardAtLimits": {
     "card:00000000-0000-4000-8000-000000000004:2026-12-20": {
      "onCard": 124000,
-     "toCome": 3213
+     "toCome": 3529
     },
     "card:00000000-0000-4000-8000-000000000004:2027-01-20": {
      "onCard": 63498,
-     "toCome": 170026
+     "toCome": 175392
     }
    },
    "rows": [
     {
      "date": "2026-12-20",
      "limit": {
-      "cents": 4365,
+      "cents": 4740,
       "firm": true,
       "reasons": [
        "Sundays run high",
@@ -15044,8 +15080,8 @@
       ],
       "spent": 1250
      },
-     "land": 281598,
-     "usualLand": 281028,
+     "land": 281539,
+     "usualLand": 281075,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -15054,20 +15090,20 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5615
+     "everydayLimit": 5990
     },
     {
      "date": "2026-12-21",
      "limit": {
-      "cents": 5615,
+      "cents": 5990,
       "firm": true,
       "reasons": [
        "Usually: Shopping $30"
       ],
       "spent": 0
      },
-     "land": 280117,
-     "usualLand": 279953,
+     "land": 280008,
+     "usualLand": 280025,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -15076,12 +15112,12 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5615
+     "everydayLimit": 5990
     },
     {
      "date": "2026-12-22",
      "limit": {
-      "cents": 5615,
+      "cents": 5990,
       "firm": true,
       "reasons": [
        "Tuesdays run quiet",
@@ -15089,8 +15125,8 @@
       ],
       "spent": 0
      },
-     "land": 278635,
-     "usualLand": 279305,
+     "land": 278478,
+     "usualLand": 279387,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -15099,20 +15135,20 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5615
+     "everydayLimit": 5990
     },
     {
      "date": "2026-12-23",
      "limit": {
-      "cents": 5615,
+      "cents": 5990,
       "firm": true,
       "reasons": [
-       "Usually: Dining $8"
+       "Usually: Dining $9"
       ],
       "spent": 0
      },
-     "land": 277154,
-     "usualLand": 278354,
+     "land": 276947,
+     "usualLand": 278300,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -15121,18 +15157,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5615
+     "everydayLimit": 5990
     },
     {
      "date": "2026-12-24",
      "limit": {
-      "cents": 5615,
+      "cents": 5990,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 525672,
-     "usualLand": 526437,
+     "land": 525417,
+     "usualLand": 526440,
      "label": "Paycheck",
      "plans": [],
      "hasIn": true,
@@ -15141,18 +15177,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5615
+     "everydayLimit": 5990
     },
     {
      "date": "2026-12-25",
      "limit": {
-      "cents": 5615,
+      "cents": 5990,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 524191,
-     "usualLand": 524520,
+     "land": 523886,
+     "usualLand": 524580,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -15161,18 +15197,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5615
+     "everydayLimit": 5990
     },
     {
      "date": "2026-12-26",
      "limit": {
-      "cents": 5615,
+      "cents": 5990,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 522709,
-     "usualLand": 522602,
+     "land": 522355,
+     "usualLand": 522720,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -15181,18 +15217,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5615
+     "everydayLimit": 5990
     },
     {
      "date": "2026-12-27",
      "limit": {
-      "cents": 5615,
+      "cents": 5990,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 521228,
-     "usualLand": 520880,
+     "land": 520825,
+     "usualLand": 521046,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -15201,18 +15237,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5615
+     "everydayLimit": 5990
     },
     {
      "date": "2026-12-28",
      "limit": {
-      "cents": 5615,
+      "cents": 5990,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 519746,
-     "usualLand": 519805,
+     "land": 519294,
+     "usualLand": 519995,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -15221,18 +15257,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5615
+     "everydayLimit": 5990
     },
     {
      "date": "2026-12-29",
      "limit": {
-      "cents": 5615,
+      "cents": 5990,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 518265,
-     "usualLand": 519157,
+     "land": 517764,
+     "usualLand": 519357,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -15241,18 +15277,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5615
+     "everydayLimit": 5990
     },
     {
      "date": "2026-12-30",
      "limit": {
-      "cents": 5615,
+      "cents": 5990,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 516784,
-     "usualLand": 518207,
+     "land": 516233,
+     "usualLand": 518270,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -15261,18 +15297,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5615
+     "everydayLimit": 5990
     },
     {
      "date": "2026-12-31",
      "limit": {
-      "cents": 5615,
+      "cents": 5990,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 485302,
-     "usualLand": 487294,
+     "land": 484703,
+     "usualLand": 487371,
      "label": "Wedding savings",
      "plans": [],
      "hasIn": false,
@@ -15281,18 +15317,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5615
+     "everydayLimit": 5990
     },
     {
      "date": "2027-01-01",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 318070,
-     "usualLand": 321594,
+     "land": 317534,
+     "usualLand": 321676,
      "label": "Rent",
      "plans": [],
      "hasIn": false,
@@ -15301,18 +15337,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-01-02",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 315838,
-     "usualLand": 320202,
+     "land": 315366,
+     "usualLand": 320315,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -15321,18 +15357,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-01-03",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 313606,
-     "usualLand": 318480,
+     "land": 313198,
+     "usualLand": 318640,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -15341,18 +15377,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-01-04",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 311374,
-     "usualLand": 317405,
+     "land": 311030,
+     "usualLand": 317590,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -15361,18 +15397,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-01-05",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 309141,
-     "usualLand": 316757,
+     "land": 308862,
+     "usualLand": 316952,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -15381,18 +15417,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-01-06",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 306909,
-     "usualLand": 315807,
+     "land": 306694,
+     "usualLand": 315865,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -15401,18 +15437,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-01-07",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 554677,
-     "usualLand": 563889,
+     "land": 554526,
+     "usualLand": 564005,
      "label": "Paycheck",
      "plans": [],
      "hasIn": true,
@@ -15421,18 +15457,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-01-08",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 552445,
-     "usualLand": 561972,
+     "land": 552358,
+     "usualLand": 562145,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -15441,18 +15477,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-01-09",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 550213,
-     "usualLand": 560055,
+     "land": 550190,
+     "usualLand": 560285,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -15461,18 +15497,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-01-10",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 547981,
-     "usualLand": 558333,
+     "land": 548022,
+     "usualLand": 558610,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -15481,18 +15517,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-01-11",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 545749,
-     "usualLand": 557257,
+     "land": 545854,
+     "usualLand": 557560,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -15501,18 +15537,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-01-12",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 511517,
-     "usualLand": 524610,
+     "land": 511685,
+     "usualLand": 524922,
      "label": "Car loan payment",
      "plans": [],
      "hasIn": false,
@@ -15521,18 +15557,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-01-13",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 509284,
-     "usualLand": 523659,
+     "land": 509517,
+     "usualLand": 523835,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -15541,18 +15577,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-01-14",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 507052,
-     "usualLand": 522746,
+     "land": 507349,
+     "usualLand": 522936,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -15561,18 +15597,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-01-15",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 347607,
-     "usualLand": 363242,
+     "land": 347652,
+     "usualLand": 363362,
      "label": "Visa Rewards statement payment (in full)",
      "plans": [],
      "hasIn": false,
@@ -15581,18 +15617,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-01-16",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 345375,
-     "usualLand": 361850,
+     "land": 345484,
+     "usualLand": 362000,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -15601,18 +15637,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-01-17",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 343143,
-     "usualLand": 360129,
+     "land": 343316,
+     "usualLand": 360326,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -15621,18 +15657,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-01-18",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 326911,
-     "usualLand": 345053,
+     "land": 327148,
+     "usualLand": 345275,
      "label": "Electric & gas",
      "plans": [],
      "hasIn": false,
@@ -15641,18 +15677,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-01-19",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 324678,
-     "usualLand": 344405,
+     "land": 324980,
+     "usualLand": 344637,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -15661,18 +15697,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-01-20",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 322446,
-     "usualLand": 343455,
+     "land": 322812,
+     "usualLand": 343550,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -15681,18 +15717,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-01-21",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 570214,
-     "usualLand": 591537,
+     "land": 570644,
+     "usualLand": 591690,
      "label": "Paycheck",
      "plans": [],
      "hasIn": true,
@@ -15701,18 +15737,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-01-22",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 567982,
-     "usualLand": 589620,
+     "land": 568476,
+     "usualLand": 589831,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -15721,18 +15757,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-01-23",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 565750,
-     "usualLand": 587703,
+     "land": 566308,
+     "usualLand": 587971,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -15741,18 +15777,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-01-24",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 563518,
-     "usualLand": 585981,
+     "land": 564140,
+     "usualLand": 586296,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -15761,18 +15797,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-01-25",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 561286,
-     "usualLand": 584905,
+     "land": 561971,
+     "usualLand": 585245,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -15781,18 +15817,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-01-26",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 559054,
-     "usualLand": 584258,
+     "land": 559803,
+     "usualLand": 584608,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -15801,18 +15837,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-01-27",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 556822,
-     "usualLand": 583307,
+     "land": 557635,
+     "usualLand": 583521,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -15821,18 +15857,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-01-28",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 554589,
-     "usualLand": 582394,
+     "land": 555467,
+     "usualLand": 582621,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -15841,18 +15877,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-01-29",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 552357,
-     "usualLand": 581694,
+     "land": 553299,
+     "usualLand": 581927,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -15861,18 +15897,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-01-30",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 550125,
-     "usualLand": 580303,
+     "land": 551131,
+     "usualLand": 580565,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -15881,18 +15917,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-01-31",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 517893,
-     "usualLand": 548581,
+     "land": 518963,
+     "usualLand": 548890,
      "label": "Wedding savings",
      "plans": [],
      "hasIn": false,
@@ -15901,18 +15937,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-02-01",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 350661,
-     "usualLand": 382505,
+     "land": 351795,
+     "usualLand": 382840,
      "label": "Rent",
      "plans": [],
      "hasIn": false,
@@ -15921,18 +15957,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-02-02",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 348429,
-     "usualLand": 381858,
+     "land": 349627,
+     "usualLand": 382202,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -15941,18 +15977,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-02-03",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 346197,
-     "usualLand": 380907,
+     "land": 347459,
+     "usualLand": 381115,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -15961,18 +15997,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-02-04",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 593965,
-     "usualLand": 628990,
+     "land": 595291,
+     "usualLand": 629255,
      "label": "Paycheck",
      "plans": [],
      "hasIn": true,
@@ -15981,18 +16017,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-02-05",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 591732,
-     "usualLand": 627072,
+     "land": 593122,
+     "usualLand": 627395,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -16001,18 +16037,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-02-06",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 589500,
-     "usualLand": 625155,
+     "land": 590954,
+     "usualLand": 625535,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -16021,18 +16057,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-02-07",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 587268,
-     "usualLand": 623433,
+     "land": 588786,
+     "usualLand": 623861,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -16041,18 +16077,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-02-08",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 585036,
-     "usualLand": 622358,
+     "land": 586618,
+     "usualLand": 622810,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -16061,18 +16097,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-02-09",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 582804,
-     "usualLand": 621710,
+     "land": 584450,
+     "usualLand": 622173,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -16081,18 +16117,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-02-10",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 580572,
-     "usualLand": 620759,
+     "land": 582282,
+     "usualLand": 621086,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -16101,18 +16137,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-02-11",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 578340,
-     "usualLand": 619846,
+     "land": 580114,
+     "usualLand": 620186,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -16121,18 +16157,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-02-12",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 544108,
-     "usualLand": 587147,
+     "land": 545946,
+     "usualLand": 587492,
      "label": "Car loan payment",
      "plans": [],
      "hasIn": false,
@@ -16141,18 +16177,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-02-13",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 541876,
-     "usualLand": 585755,
+     "land": 543778,
+     "usualLand": 586130,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -16161,18 +16197,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-02-14",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 539643,
-     "usualLand": 584033,
+     "land": 541610,
+     "usualLand": 584455,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -16181,18 +16217,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-02-15",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 507411,
-     "usualLand": 552958,
+     "land": 509442,
+     "usualLand": 553405,
      "label": "Wedding savings",
      "plans": [],
      "hasIn": false,
@@ -16201,18 +16237,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-02-16",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 271655,
-     "usualLand": 383431,
+     "land": 268384,
+     "usualLand": 379586,
      "label": "Visa Rewards statement payment (in full)",
      "plans": [],
      "hasIn": false,
@@ -16221,18 +16257,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     },
     {
      "date": "2027-02-17",
      "limit": {
-      "cents": 8460,
+      "cents": 8485,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 269423,
-     "usualLand": 382481,
+     "land": 266215,
+     "usualLand": 378499,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -16241,12 +16277,12 @@
      "lean": false,
      "low": true,
      "moveHere": false,
-     "everydayLimit": 8460
+     "everydayLimit": 8485
     }
    ],
    "limitsLow": {
     "date": "2027-02-17",
-    "cents": 269423
+    "cents": 266215
    },
    "need": 0,
    "firstUnder": null,
@@ -16272,7 +16308,7 @@
   "weekdays": [
    {
     "date": "2026-12-20",
-    "everydayLimit": 5615,
+    "everydayLimit": 5990,
     "expected": {
      "days": [
       {
@@ -16319,7 +16355,7 @@
    },
    {
     "date": "2026-12-21",
-    "everydayLimit": 5615,
+    "everydayLimit": 5990,
     "expected": {
      "days": [
       {
@@ -16360,13 +16396,13 @@
       }
      ],
      "typical": 5675,
-     "within": 3,
+     "within": 4,
      "scale": 8500
     }
    },
    {
     "date": "2026-12-22",
-    "everydayLimit": 5615,
+    "everydayLimit": 5990,
     "expected": {
      "days": [
       {
@@ -16413,7 +16449,7 @@
    },
    {
     "date": "2026-12-23",
-    "everydayLimit": 5615,
+    "everydayLimit": 5990,
     "expected": {
      "days": [
       {
@@ -16460,7 +16496,7 @@
    },
    {
     "date": "2026-12-24",
-    "everydayLimit": 5615,
+    "everydayLimit": 5990,
     "expected": {
      "days": [
       {
@@ -16507,7 +16543,7 @@
    },
    {
     "date": "2026-12-25",
-    "everydayLimit": 5615,
+    "everydayLimit": 5990,
     "expected": {
      "days": [
       {
@@ -16549,12 +16585,12 @@
      ],
      "typical": 4288,
      "within": 5,
-     "scale": 7018.75
+     "scale": 7487.5
     }
    },
    {
     "date": "2026-12-26",
-    "everydayLimit": 5615,
+    "everydayLimit": 5990,
     "expected": {
      "days": [
       {
@@ -16601,7 +16637,7 @@
    },
    {
     "date": "2026-12-27",
-    "everydayLimit": 5615,
+    "everydayLimit": 5990,
     "expected": {
      "days": [
       {
@@ -16648,7 +16684,7 @@
    },
    {
     "date": "2026-12-28",
-    "everydayLimit": 5615,
+    "everydayLimit": 5990,
     "expected": {
      "days": [
       {
@@ -16689,13 +16725,13 @@
       }
      ],
      "typical": 5675,
-     "within": 3,
+     "within": 4,
      "scale": 8500
     }
    },
    {
     "date": "2026-12-29",
-    "everydayLimit": 5615,
+    "everydayLimit": 5990,
     "expected": {
      "days": [
       {
@@ -20501,6 +20537,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2027-01-11",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2027-02-23",
      "amountCents": 2340,
@@ -20590,15 +20638,15 @@
    }
   },
   "spend": {
-   "cents": 8971,
-   "cashCents": 8971,
-   "budgetCents": 11805,
+   "cents": 8806,
+   "cashCents": 8806,
+   "budgetCents": 12971,
    "by": "cash",
    "status": "on_track",
-   "budgetTotalCents": 193500,
-   "leftCents": 37915,
-   "aheadCents": -34094,
-   "perDayCents": 13055,
+   "budgetTotalCents": 197000,
+   "leftCents": 41415,
+   "aheadCents": -37344,
+   "perDayCents": 14222,
    "daysLeft": 3
   },
   "expected": {
@@ -20607,7 +20655,7 @@
     {
      "date": "2027-02-26",
      "limit": {
-      "cents": 8971,
+      "cents": 8806,
       "firm": true,
       "reasons": [
        "Fridays run high",
@@ -20615,8 +20663,8 @@
       ],
       "spent": 1250
      },
-     "land": 280388,
-     "usualLand": 281034,
+     "land": 280505,
+     "usualLand": 281080,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -20625,12 +20673,12 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 10221
+     "everydayLimit": 10056
     },
     {
      "date": "2027-02-27",
      "limit": {
-      "cents": 9227,
+      "cents": 9053,
       "firm": true,
       "reasons": [
        "Saturdays run high",
@@ -20638,8 +20686,8 @@
       ],
       "spent": 0
      },
-     "land": 277959,
-     "usualLand": 279257,
+     "land": 278197,
+     "usualLand": 279351,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -20648,12 +20696,12 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 9227
+     "everydayLimit": 9053
     },
     {
      "date": "2027-02-28",
      "limit": {
-      "cents": 11511,
+      "cents": 11293,
       "firm": true,
       "reasons": [
        "Sundays run quiet",
@@ -20661,8 +20709,8 @@
       ],
       "spent": 0
      },
-     "land": 244929,
-     "usualLand": 248624,
+     "land": 245317,
+     "usualLand": 248728,
      "label": "Wedding savings",
      "plans": [],
      "hasIn": false,
@@ -20671,20 +20719,20 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 11511
+     "everydayLimit": 11293
     },
     {
      "date": "2027-03-01",
      "limit": {
-      "cents": 5791,
+      "cents": 6348,
       "firm": true,
       "reasons": [
-       "Usually: Dining $8"
+       "Usually: Dining $9"
       ],
       "spent": 0
      },
-     "land": 78405,
-     "usualLand": 82678,
+     "land": 78699,
+     "usualLand": 82650,
      "label": "Rent",
      "plans": [],
      "hasIn": false,
@@ -20693,7 +20741,7 @@
      "lean": false,
      "low": true,
      "moveHere": false,
-     "everydayLimit": 5791
+     "everydayLimit": 6348
     },
     {
      "date": "2027-03-02",
@@ -20703,8 +20751,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 326067,
-     "usualLand": 331052,
+     "land": 326434,
+     "usualLand": 331069,
      "label": "Paycheck",
      "plans": [],
      "hasIn": true,
@@ -20723,8 +20771,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 323729,
-     "usualLand": 329425,
+     "land": 324170,
+     "usualLand": 329489,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -20743,8 +20791,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 321390,
-     "usualLand": 327799,
+     "land": 321905,
+     "usualLand": 327909,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -20763,8 +20811,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 319052,
-     "usualLand": 326084,
+     "land": 319641,
+     "usualLand": 326239,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -20783,8 +20831,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 316714,
-     "usualLand": 324306,
+     "land": 317376,
+     "usualLand": 324510,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -20803,8 +20851,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 314376,
-     "usualLand": 323673,
+     "land": 315112,
+     "usualLand": 323887,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -20823,8 +20871,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 312038,
-     "usualLand": 322727,
+     "land": 312847,
+     "usualLand": 322808,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -20843,8 +20891,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 309700,
-     "usualLand": 321806,
+     "land": 310583,
+     "usualLand": 321900,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -20863,8 +20911,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 307362,
-     "usualLand": 321091,
+     "land": 308318,
+     "usualLand": 321192,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -20883,8 +20931,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 305024,
-     "usualLand": 320298,
+     "land": 306054,
+     "usualLand": 320408,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -20903,8 +20951,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 270685,
-     "usualLand": 286583,
+     "land": 271789,
+     "usualLand": 286738,
      "label": "Car loan payment",
      "plans": [],
      "hasIn": false,
@@ -20923,8 +20971,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 268347,
-     "usualLand": 284805,
+     "land": 269525,
+     "usualLand": 285009,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -20943,8 +20991,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 266009,
-     "usualLand": 284172,
+     "land": 267260,
+     "usualLand": 284386,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -20963,8 +21011,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 147671,
-     "usualLand": 167226,
+     "land": 148996,
+     "usualLand": 167307,
      "label": "Visa Rewards statement payment (in full)",
      "plans": [],
      "hasIn": false,
@@ -20983,8 +21031,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 395333,
-     "usualLand": 415600,
+     "land": 396731,
+     "usualLand": 415727,
      "label": "Paycheck",
      "plans": [],
      "hasIn": true,
@@ -21003,8 +21051,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 392995,
-     "usualLand": 413974,
+     "land": 394466,
+     "usualLand": 414147,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -21023,8 +21071,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 376657,
-     "usualLand": 398347,
+     "land": 378202,
+     "usualLand": 398567,
      "label": "Electric & gas",
      "plans": [],
      "hasIn": false,
@@ -21043,8 +21091,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 374319,
-     "usualLand": 396632,
+     "land": 375937,
+     "usualLand": 396897,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -21063,8 +21111,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 371980,
-     "usualLand": 394854,
+     "land": 373673,
+     "usualLand": 395168,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -21083,8 +21131,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 369642,
-     "usualLand": 394222,
+     "land": 371408,
+     "usualLand": 394544,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -21103,8 +21151,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 367304,
-     "usualLand": 393276,
+     "land": 369144,
+     "usualLand": 393466,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -21123,8 +21171,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 364966,
-     "usualLand": 392354,
+     "land": 366879,
+     "usualLand": 392558,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -21143,8 +21191,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 362628,
-     "usualLand": 391639,
+     "land": 364615,
+     "usualLand": 391849,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -21163,8 +21211,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 360290,
-     "usualLand": 390847,
+     "land": 362350,
+     "usualLand": 391066,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -21183,8 +21231,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 357952,
-     "usualLand": 389131,
+     "land": 360086,
+     "usualLand": 389396,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -21203,8 +21251,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 355614,
-     "usualLand": 387353,
+     "land": 357821,
+     "usualLand": 387667,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -21218,7 +21266,7 @@
    ],
    "limitsLow": {
     "date": "2027-03-01",
-    "cents": 78405
+    "cents": 78699
    },
    "need": 0,
    "firstUnder": null,
@@ -21244,7 +21292,7 @@
   "weekdays": [
    {
     "date": "2027-02-26",
-    "everydayLimit": 10221,
+    "everydayLimit": 10056,
     "expected": {
      "days": [
       {
@@ -21291,7 +21339,7 @@
    },
    {
     "date": "2027-02-27",
-    "everydayLimit": 9227,
+    "everydayLimit": 9053,
     "expected": {
      "days": [
       {
@@ -21333,12 +21381,12 @@
      ],
      "typical": 9900,
      "within": 2,
-     "scale": 11533.75
+     "scale": 11316.25
     }
    },
    {
     "date": "2027-02-28",
-    "everydayLimit": 11511,
+    "everydayLimit": 11293,
     "expected": {
      "days": [
       {
@@ -21380,12 +21428,12 @@
      ],
      "typical": 3538,
      "within": 5,
-     "scale": 14388.75
+     "scale": 14116.25
     }
    },
    {
     "date": "2027-03-01",
-    "everydayLimit": 5791,
+    "everydayLimit": 6348,
     "expected": {
      "days": [
       {
@@ -25473,6 +25521,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-10-20",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2026-12-02",
      "amountCents": 2340,
@@ -25562,15 +25622,15 @@
    }
   },
   "spend": {
-   "cents": 3957,
-   "cashCents": 9037,
-   "budgetCents": 3957,
+   "cents": 4124,
+   "cashCents": 8846,
+   "budgetCents": 4124,
    "by": "budget",
    "status": "on_track",
-   "budgetTotalCents": 194500,
-   "leftCents": 139355,
-   "aheadCents": -16226,
-   "perDayCents": 5207,
+   "budgetTotalCents": 199000,
+   "leftCents": 143855,
+   "aheadCents": -16952,
+   "perDayCents": 5374,
    "daysLeft": 27
   },
   "expected": {
@@ -25579,7 +25639,7 @@
     {
      "date": "2026-12-05",
      "limit": {
-      "cents": 3957,
+      "cents": 4124,
       "firm": true,
       "reasons": [
        "Saturdays run high",
@@ -25587,8 +25647,8 @@
       ],
       "spent": 1250
      },
-     "land": 27708,
-     "usualLand": 26289,
+     "land": 27699,
+     "usualLand": 26361,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -25597,20 +25657,20 @@
      "lean": false,
      "low": false,
      "moveHere": true,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-06",
      "limit": {
-      "cents": 4445,
+      "cents": 4385,
       "firm": true,
       "reasons": [
        "Usually: Shopping $30"
       ],
       "spent": 0
      },
-     "land": 26538,
-     "usualLand": 25310,
+     "land": 26581,
+     "usualLand": 25402,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -25619,12 +25679,12 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 4445
+     "everydayLimit": 4385
     },
     {
      "date": "2026-12-07",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": true,
       "reasons": [
        "Mondays run quiet",
@@ -25632,8 +25692,8 @@
       ],
       "spent": 0
      },
-     "land": 25168,
-     "usualLand": 24661,
+     "land": 25210,
+     "usualLand": 24763,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -25642,20 +25702,20 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-08",
      "limit": {
-      "cents": 4333,
+      "cents": 4752,
       "firm": true,
       "reasons": [
-       "Usually: Dining $8"
+       "Usually: Dining $9"
       ],
       "spent": 0
      },
-     "land": 24027,
-     "usualLand": 23717,
+     "land": 23999,
+     "usualLand": 23687,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -25664,18 +25724,18 @@
      "lean": false,
      "low": true,
      "moveHere": false,
-     "everydayLimit": 4333
+     "everydayLimit": 4752
     },
     {
      "date": "2026-12-09",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 272656,
-     "usualLand": 272089,
+     "land": 272629,
+     "usualLand": 272106,
      "label": "Paycheck",
      "plans": [],
      "hasIn": true,
@@ -25684,18 +25744,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-10",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 271285,
-     "usualLand": 270462,
+     "land": 271259,
+     "usualLand": 270524,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -25704,18 +25764,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-11",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 269915,
-     "usualLand": 268834,
+     "land": 269888,
+     "usualLand": 268943,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -25724,18 +25784,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-12",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 236544,
-     "usualLand": 234373,
+     "land": 236518,
+     "usualLand": 234554,
      "label": "Car loan payment",
      "plans": [],
      "hasIn": false,
@@ -25744,18 +25804,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-13",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 235173,
-     "usualLand": 233394,
+     "land": 235148,
+     "usualLand": 233595,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -25764,18 +25824,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-14",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 233803,
-     "usualLand": 232744,
+     "land": 233778,
+     "usualLand": 232956,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -25784,18 +25844,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-15",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 116432,
-     "usualLand": 115801,
+     "land": 116408,
+     "usualLand": 115880,
      "label": "Visa Rewards statement payment (in full)",
      "plans": [],
      "hasIn": false,
@@ -25804,18 +25864,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-16",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 115061,
-     "usualLand": 114885,
+     "land": 115038,
+     "usualLand": 114977,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -25824,18 +25884,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-17",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 113691,
-     "usualLand": 114176,
+     "land": 113668,
+     "usualLand": 114274,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -25844,18 +25904,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-18",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 98320,
-     "usualLand": 99389,
+     "land": 98297,
+     "usualLand": 99496,
      "label": "Electric & gas",
      "plans": [],
      "hasIn": false,
@@ -25864,18 +25924,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-19",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 96949,
-     "usualLand": 96929,
+     "land": 96927,
+     "usualLand": 97107,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -25884,18 +25944,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-20",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 95578,
-     "usualLand": 95949,
+     "land": 95557,
+     "usualLand": 96148,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -25904,18 +25964,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-21",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 94208,
-     "usualLand": 95300,
+     "land": 94187,
+     "usualLand": 95509,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -25924,18 +25984,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-22",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 92837,
-     "usualLand": 94356,
+     "land": 92817,
+     "usualLand": 94433,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -25944,18 +26004,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-23",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 341466,
-     "usualLand": 342728,
+     "land": 341447,
+     "usualLand": 342852,
      "label": "Paycheck",
      "plans": [],
      "hasIn": true,
@@ -25964,18 +26024,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-24",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 340096,
-     "usualLand": 341101,
+     "land": 340077,
+     "usualLand": 341270,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -25984,18 +26044,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-25",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 338725,
-     "usualLand": 339473,
+     "land": 338706,
+     "usualLand": 339689,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -26004,18 +26064,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-26",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 337354,
-     "usualLand": 337012,
+     "land": 337336,
+     "usualLand": 337300,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -26024,18 +26084,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-27",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 335983,
-     "usualLand": 336033,
+     "land": 335966,
+     "usualLand": 336341,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -26044,18 +26104,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-28",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 334613,
-     "usualLand": 335383,
+     "land": 334596,
+     "usualLand": 335702,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -26064,18 +26124,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-29",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 333242,
-     "usualLand": 334440,
+     "land": 333226,
+     "usualLand": 334626,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -26084,18 +26144,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-30",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 331871,
-     "usualLand": 333524,
+     "land": 331856,
+     "usualLand": 333723,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -26104,18 +26164,18 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2026-12-31",
      "limit": {
-      "cents": 5207,
+      "cents": 5374,
       "firm": false,
       "reasons": [],
       "spent": 0
      },
-     "land": 300501,
-     "usualLand": 302815,
+     "land": 300486,
+     "usualLand": 303020,
      "label": "Wedding savings",
      "plans": [],
      "hasIn": false,
@@ -26124,7 +26184,7 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5207
+     "everydayLimit": 5374
     },
     {
      "date": "2027-01-01",
@@ -26134,8 +26194,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 133756,
-     "usualLand": 137028,
+     "land": 133796,
+     "usualLand": 137242,
      "label": "Rent",
      "plans": [],
      "hasIn": false,
@@ -26154,8 +26214,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 132012,
-     "usualLand": 134568,
+     "land": 132106,
+     "usualLand": 134853,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -26174,8 +26234,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 130267,
-     "usualLand": 133588,
+     "land": 130417,
+     "usualLand": 133894,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -26189,7 +26249,7 @@
    ],
    "limitsLow": {
     "date": "2026-12-08",
-    "cents": 24027
+    "cents": 23999
    },
    "need": 30000,
    "firstUnder": "2026-12-05",
@@ -26218,7 +26278,7 @@
   "weekdays": [
    {
     "date": "2026-12-05",
-    "everydayLimit": 5207,
+    "everydayLimit": 5374,
     "expected": {
      "days": [
       {
@@ -26265,7 +26325,7 @@
    },
    {
     "date": "2026-12-06",
-    "everydayLimit": 4445,
+    "everydayLimit": 4385,
     "expected": {
      "days": [
       {
@@ -26312,7 +26372,7 @@
    },
    {
     "date": "2026-12-07",
-    "everydayLimit": 5207,
+    "everydayLimit": 5374,
     "expected": {
      "days": [
       {
@@ -26359,7 +26419,7 @@
    },
    {
     "date": "2026-12-08",
-    "everydayLimit": 4333,
+    "everydayLimit": 4752,
     "expected": {
      "days": [
       {
@@ -26400,13 +26460,13 @@
       }
      ],
      "typical": 4925,
-     "within": 2,
+     "within": 3,
      "scale": 9120
     }
    },
    {
     "date": "2026-12-09",
-    "everydayLimit": 5207,
+    "everydayLimit": 5374,
     "expected": {
      "days": [
       {
@@ -26453,7 +26513,7 @@
    },
    {
     "date": "2026-12-10",
-    "everydayLimit": 5207,
+    "everydayLimit": 5374,
     "expected": {
      "days": [
       {
@@ -26500,7 +26560,7 @@
    },
    {
     "date": "2026-12-11",
-    "everydayLimit": 5207,
+    "everydayLimit": 5374,
     "expected": {
      "days": [
       {
@@ -26547,7 +26607,7 @@
    },
    {
     "date": "2026-12-12",
-    "everydayLimit": 5207,
+    "everydayLimit": 5374,
     "expected": {
      "days": [
       {
@@ -26594,7 +26654,7 @@
    },
    {
     "date": "2026-12-13",
-    "everydayLimit": 5207,
+    "everydayLimit": 5374,
     "expected": {
      "days": [
       {
@@ -26635,13 +26695,13 @@
       }
      ],
      "typical": 5675,
-     "within": 2,
+     "within": 3,
      "scale": 6950
     }
    },
    {
     "date": "2026-12-14",
-    "everydayLimit": 5207,
+    "everydayLimit": 5374,
     "expected": {
      "days": [
       {
@@ -30447,6 +30507,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2027-01-11",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2027-02-23",
      "amountCents": 2340,
@@ -30536,33 +30608,33 @@
    }
   },
   "spend": {
-   "cents": 6545,
-   "cashCents": 6545,
-   "budgetCents": 11805,
+   "cents": 6425,
+   "cashCents": 6425,
+   "budgetCents": 12971,
    "by": "cash",
    "status": "on_track",
-   "budgetTotalCents": 193500,
-   "leftCents": 37915,
-   "aheadCents": -34094,
-   "perDayCents": 13055,
+   "budgetTotalCents": 197000,
+   "leftCents": 41415,
+   "aheadCents": -37344,
+   "perDayCents": 14222,
    "daysLeft": 3
   },
   "expected": {
    "cardAtLimits": {
     "card:00000000-0000-4000-8000-000000000004:2027-03-20": {
      "onCard": 79699,
-     "toCome": 109833
+     "toCome": 111069
     },
     "card:00000000-0000-4000-8000-000000000004:2027-04-20": {
      "onCard": 63498,
-     "toCome": 148068
+     "toCome": 149733
     }
    },
    "rows": [
     {
      "date": "2027-02-26",
      "limit": {
-      "cents": 6545,
+      "cents": 6425,
       "firm": true,
       "reasons": [
        "Fridays run high",
@@ -30570,8 +30642,8 @@
       ],
       "spent": 1250
      },
-     "land": 27027,
-     "usualLand": 27034,
+     "land": 27112,
+     "usualLand": 27080,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -30580,12 +30652,12 @@
      "lean": false,
      "low": false,
      "moveHere": true,
-     "everydayLimit": 7795
+     "everydayLimit": 7675
     },
     {
      "date": "2027-02-27",
      "limit": {
-      "cents": 6732,
+      "cents": 6605,
       "firm": true,
       "reasons": [
        "Saturdays run high",
@@ -30593,8 +30665,8 @@
       ],
       "spent": 0
      },
-     "land": 25255,
-     "usualLand": 25257,
+     "land": 25428,
+     "usualLand": 25351,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -30603,12 +30675,12 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 6732
+     "everydayLimit": 6605
     },
     {
      "date": "2027-02-28",
      "limit": {
-      "cents": 8398,
+      "cents": 8239,
       "firm": true,
       "reasons": [
        "Sundays run quiet",
@@ -30616,8 +30688,8 @@
       ],
       "spent": 0
      },
-     "land": -6956,
-     "usualLand": -5376,
+     "land": -6673,
+     "usualLand": -5272,
      "label": "Wedding savings",
      "plans": [],
      "hasIn": false,
@@ -30626,20 +30698,20 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8398
+     "everydayLimit": 8239
     },
     {
      "date": "2027-03-01",
      "limit": {
-      "cents": 4225,
+      "cents": 4631,
       "firm": true,
       "reasons": [
-       "Usually: Dining $8"
+       "Usually: Dining $9"
       ],
       "spent": 0
      },
-     "land": -173068,
-     "usualLand": -171322,
+     "land": -172853,
+     "usualLand": -171350,
      "label": "Rent",
      "plans": [],
      "hasIn": false,
@@ -30648,7 +30720,7 @@
      "lean": false,
      "low": true,
      "moveHere": false,
-     "everydayLimit": 4225
+     "everydayLimit": 4631
     },
     {
      "date": "2027-03-02",
@@ -30658,8 +30730,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 75225,
-     "usualLand": 77052,
+     "land": 75494,
+     "usualLand": 77069,
      "label": "Paycheck",
      "plans": [],
      "hasIn": true,
@@ -30678,8 +30750,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 73519,
-     "usualLand": 75425,
+     "land": 73841,
+     "usualLand": 75489,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -30698,8 +30770,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 71812,
-     "usualLand": 73799,
+     "land": 72188,
+     "usualLand": 73909,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -30718,8 +30790,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 70106,
-     "usualLand": 72084,
+     "land": 70535,
+     "usualLand": 72239,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -30738,8 +30810,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 68399,
-     "usualLand": 70306,
+     "land": 68882,
+     "usualLand": 70510,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -30758,8 +30830,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 66692,
-     "usualLand": 69673,
+     "land": 67229,
+     "usualLand": 69887,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -30778,8 +30850,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 64986,
-     "usualLand": 68727,
+     "land": 65576,
+     "usualLand": 68808,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -30798,8 +30870,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 63279,
-     "usualLand": 67806,
+     "land": 63923,
+     "usualLand": 67900,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -30818,8 +30890,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 61573,
-     "usualLand": 67091,
+     "land": 62271,
+     "usualLand": 67192,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -30838,8 +30910,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 59866,
-     "usualLand": 66298,
+     "land": 60618,
+     "usualLand": 66408,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -30858,8 +30930,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 26159,
-     "usualLand": 32583,
+     "land": 26965,
+     "usualLand": 32738,
      "label": "Car loan payment",
      "plans": [],
      "hasIn": false,
@@ -30878,8 +30950,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 24453,
-     "usualLand": 30805,
+     "land": 25312,
+     "usualLand": 31009,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -30898,8 +30970,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 22746,
-     "usualLand": 30172,
+     "land": 23659,
+     "usualLand": 30386,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -30918,8 +30990,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": -94961,
-     "usualLand": -86774,
+     "land": -93994,
+     "usualLand": -86693,
      "label": "Visa Rewards statement payment (in full)",
      "plans": [],
      "hasIn": false,
@@ -30938,8 +31010,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 153333,
-     "usualLand": 161600,
+     "land": 154353,
+     "usualLand": 161727,
      "label": "Paycheck",
      "plans": [],
      "hasIn": true,
@@ -30958,8 +31030,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 151626,
-     "usualLand": 159974,
+     "land": 152700,
+     "usualLand": 160147,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -30978,8 +31050,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 135920,
-     "usualLand": 144347,
+     "land": 137047,
+     "usualLand": 144567,
      "label": "Electric & gas",
      "plans": [],
      "hasIn": false,
@@ -30998,8 +31070,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 134213,
-     "usualLand": 142632,
+     "land": 135395,
+     "usualLand": 142897,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -31018,8 +31090,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 132506,
-     "usualLand": 140854,
+     "land": 133742,
+     "usualLand": 141168,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -31038,8 +31110,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 130800,
-     "usualLand": 140222,
+     "land": 132089,
+     "usualLand": 140544,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -31058,8 +31130,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 129093,
-     "usualLand": 139276,
+     "land": 130436,
+     "usualLand": 139466,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -31078,8 +31150,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 127387,
-     "usualLand": 138354,
+     "land": 128783,
+     "usualLand": 138558,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -31098,8 +31170,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 125680,
-     "usualLand": 137639,
+     "land": 127130,
+     "usualLand": 137849,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -31118,8 +31190,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 123973,
-     "usualLand": 136847,
+     "land": 125477,
+     "usualLand": 137066,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -31138,8 +31210,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 122267,
-     "usualLand": 135131,
+     "land": 123824,
+     "usualLand": 135396,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -31158,8 +31230,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 120560,
-     "usualLand": 133353,
+     "land": 122171,
+     "usualLand": 133667,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -31178,8 +31250,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 118854,
-     "usualLand": 132721,
+     "land": 120519,
+     "usualLand": 133043,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -31198,8 +31270,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 117147,
-     "usualLand": 131775,
+     "land": 118866,
+     "usualLand": 131965,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -31218,8 +31290,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 365440,
-     "usualLand": 380148,
+     "land": 367213,
+     "usualLand": 380385,
      "label": "Paycheck",
      "plans": [],
      "hasIn": true,
@@ -31238,8 +31310,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 333734,
-     "usualLand": 348522,
+     "land": 335560,
+     "usualLand": 348805,
      "label": "Wedding savings",
      "plans": [],
      "hasIn": false,
@@ -31258,8 +31330,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 167027,
-     "usualLand": 181896,
+     "land": 168907,
+     "usualLand": 182224,
      "label": "Rent",
      "plans": [],
      "hasIn": false,
@@ -31278,8 +31350,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 165321,
-     "usualLand": 180180,
+     "land": 167254,
+     "usualLand": 180555,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -31298,8 +31370,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 163614,
-     "usualLand": 178402,
+     "land": 165601,
+     "usualLand": 178826,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -31318,8 +31390,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 161907,
-     "usualLand": 177770,
+     "land": 163948,
+     "usualLand": 178202,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -31338,8 +31410,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 160201,
-     "usualLand": 176824,
+     "land": 162295,
+     "usualLand": 177124,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -31358,8 +31430,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 158494,
-     "usualLand": 175902,
+     "land": 160643,
+     "usualLand": 176216,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -31378,8 +31450,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 156788,
-     "usualLand": 175187,
+     "land": 158990,
+     "usualLand": 175507,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -31398,8 +31470,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 155081,
-     "usualLand": 174395,
+     "land": 157337,
+     "usualLand": 174723,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -31418,8 +31490,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 153374,
-     "usualLand": 172679,
+     "land": 155684,
+     "usualLand": 173054,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -31438,8 +31510,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 151668,
-     "usualLand": 170902,
+     "land": 154031,
+     "usualLand": 171325,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -31458,8 +31530,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 149961,
-     "usualLand": 170269,
+     "land": 152378,
+     "usualLand": 170701,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -31478,8 +31550,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 116254,
-     "usualLand": 137323,
+     "land": 118725,
+     "usualLand": 137623,
      "label": "Car loan payment",
      "plans": [],
      "hasIn": false,
@@ -31498,8 +31570,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 364548,
-     "usualLand": 385697,
+     "land": 367072,
+     "usualLand": 386043,
      "label": "Paycheck",
      "plans": [],
      "hasIn": true,
@@ -31518,8 +31590,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 362841,
-     "usualLand": 384070,
+     "land": 365419,
+     "usualLand": 384462,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -31538,8 +31610,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 141602,
-     "usualLand": 186275,
+     "land": 142999,
+     "usualLand": 183815,
      "label": "Visa Rewards statement payment (in full)",
      "plans": [],
      "hasIn": false,
@@ -31558,8 +31630,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 139896,
-     "usualLand": 184559,
+     "land": 141346,
+     "usualLand": 182146,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -31578,8 +31650,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 138189,
-     "usualLand": 182782,
+     "land": 139693,
+     "usualLand": 180417,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -31598,8 +31670,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 122482,
-     "usualLand": 168149,
+     "land": 124040,
+     "usualLand": 165793,
      "label": "Electric & gas",
      "plans": [],
      "hasIn": false,
@@ -31618,8 +31690,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 120776,
-     "usualLand": 167203,
+     "land": 122387,
+     "usualLand": 164715,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -31638,8 +31710,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 119069,
-     "usualLand": 166282,
+     "land": 120734,
+     "usualLand": 163807,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -31658,8 +31730,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 117363,
-     "usualLand": 165567,
+     "land": 119082,
+     "usualLand": 163098,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -31678,8 +31750,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 115656,
-     "usualLand": 164774,
+     "land": 117429,
+     "usualLand": 162314,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -31698,8 +31770,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 113949,
-     "usualLand": 163058,
+     "land": 115776,
+     "usualLand": 160645,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -31718,8 +31790,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 112243,
-     "usualLand": 161281,
+     "land": 114123,
+     "usualLand": 158915,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -31738,8 +31810,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 110536,
-     "usualLand": 160648,
+     "land": 112470,
+     "usualLand": 158292,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -31758,8 +31830,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 108830,
-     "usualLand": 159702,
+     "land": 110817,
+     "usualLand": 157214,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -31778,8 +31850,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 357123,
-     "usualLand": 408076,
+     "land": 359164,
+     "usualLand": 405634,
      "label": "Paycheck",
      "plans": [],
      "hasIn": true,
@@ -31798,8 +31870,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 355416,
-     "usualLand": 406449,
+     "land": 357511,
+     "usualLand": 404053,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -31818,8 +31890,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 353710,
-     "usualLand": 404823,
+     "land": 355858,
+     "usualLand": 402473,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -31838,8 +31910,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 157003,
-     "usualLand": 208108,
+     "land": 159206,
+     "usualLand": 205803,
      "label": "Rent",
      "plans": [],
      "hasIn": false,
@@ -31858,8 +31930,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 155297,
-     "usualLand": 206330,
+     "land": 157553,
+     "usualLand": 204074,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -31878,8 +31950,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 153590,
-     "usualLand": 205697,
+     "land": 155900,
+     "usualLand": 203451,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -31898,8 +31970,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 151883,
-     "usualLand": 204751,
+     "land": 154247,
+     "usualLand": 202373,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -31918,8 +31990,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 150177,
-     "usualLand": 203830,
+     "land": 152594,
+     "usualLand": 201465,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -31938,8 +32010,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 148470,
-     "usualLand": 203115,
+     "land": 150941,
+     "usualLand": 200756,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -31958,8 +32030,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 146763,
-     "usualLand": 202322,
+     "land": 149288,
+     "usualLand": 199972,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -31978,8 +32050,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 145057,
-     "usualLand": 200607,
+     "land": 147635,
+     "usualLand": 198302,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -31998,8 +32070,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 143350,
-     "usualLand": 198829,
+     "land": 145982,
+     "usualLand": 196573,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -32018,8 +32090,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 141644,
-     "usualLand": 198196,
+     "land": 144330,
+     "usualLand": 195950,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -32038,8 +32110,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 139937,
-     "usualLand": 197250,
+     "land": 142677,
+     "usualLand": 194872,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -32058,8 +32130,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 388230,
-     "usualLand": 445624,
+     "land": 391024,
+     "usualLand": 443291,
      "label": "Paycheck",
      "plans": [],
      "hasIn": true,
@@ -32078,8 +32150,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 354524,
-     "usualLand": 411998,
+     "land": 357371,
+     "usualLand": 409711,
      "label": "Car loan payment",
      "plans": [],
      "hasIn": false,
@@ -32098,8 +32170,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 352817,
-     "usualLand": 410371,
+     "land": 355718,
+     "usualLand": 408131,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -32118,8 +32190,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 351111,
-     "usualLand": 408656,
+     "land": 354065,
+     "usualLand": 406461,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -32138,8 +32210,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 319404,
-     "usualLand": 376878,
+     "land": 322412,
+     "usualLand": 374732,
      "label": "Wedding savings",
      "plans": [],
      "hasIn": false,
@@ -32158,8 +32230,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 317697,
-     "usualLand": 376246,
+     "land": 320759,
+     "usualLand": 374109,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -32178,8 +32250,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 104425,
-     "usualLand": 207118,
+     "land": 105875,
+     "usualLand": 200551,
      "label": "Visa Rewards statement payment (in full)",
      "plans": [],
      "hasIn": false,
@@ -32198,8 +32270,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 88718,
-     "usualLand": 192197,
+     "land": 90222,
+     "usualLand": 185643,
      "label": "Electric & gas",
      "plans": [],
      "hasIn": false,
@@ -32218,8 +32290,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 87011,
-     "usualLand": 191482,
+     "land": 88569,
+     "usualLand": 184934,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -32238,8 +32310,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 85305,
-     "usualLand": 190689,
+     "land": 86916,
+     "usualLand": 184150,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -32258,8 +32330,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 83598,
-     "usualLand": 188973,
+     "land": 85263,
+     "usualLand": 182480,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -32278,8 +32350,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 81892,
-     "usualLand": 187196,
+     "land": 83611,
+     "usualLand": 180751,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -32298,8 +32370,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 80185,
-     "usualLand": 186563,
+     "land": 81958,
+     "usualLand": 180128,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -32318,8 +32390,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 78478,
-     "usualLand": 185617,
+     "land": 80305,
+     "usualLand": 179050,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -32338,8 +32410,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 326772,
-     "usualLand": 433991,
+     "land": 328652,
+     "usualLand": 427469,
      "label": "Paycheck",
      "plans": [],
      "hasIn": true,
@@ -32358,8 +32430,8 @@
       "reasons": [],
       "spent": 0
      },
-     "land": 325065,
-     "usualLand": 432364,
+     "land": 326999,
+     "usualLand": 425889,
      "label": null,
      "plans": [],
      "hasIn": false,
@@ -32373,7 +32445,7 @@
    ],
    "limitsLow": {
     "date": "2027-03-01",
-    "cents": -173068
+    "cents": -172853
    },
    "need": 225000,
    "firstUnder": "2027-02-26",
@@ -32402,7 +32474,7 @@
   "weekdays": [
    {
     "date": "2027-02-26",
-    "everydayLimit": 7795,
+    "everydayLimit": 7675,
     "expected": {
      "days": [
       {
@@ -32449,7 +32521,7 @@
    },
    {
     "date": "2027-02-27",
-    "everydayLimit": 6732,
+    "everydayLimit": 6605,
     "expected": {
      "days": [
       {
@@ -32496,7 +32568,7 @@
    },
    {
     "date": "2027-02-28",
-    "everydayLimit": 8398,
+    "everydayLimit": 8239,
     "expected": {
      "days": [
       {
@@ -32543,7 +32615,7 @@
    },
    {
     "date": "2027-03-01",
-    "everydayLimit": 4225,
+    "everydayLimit": 4631,
     "expected": {
      "days": [
       {
@@ -32584,7 +32656,7 @@
       }
      ],
      "typical": 4925,
-     "within": 2,
+     "within": 3,
      "scale": 9120
     }
    },

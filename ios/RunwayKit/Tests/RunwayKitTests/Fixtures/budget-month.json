@@ -3760,6 +3760,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-10-20",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2026-12-02",
      "amountCents": 2340,
@@ -3962,19 +3974,19 @@
     ]
    },
    "everyday": {
-    "cents": 195200,
+    "cents": 199700,
     "spent": 15145,
     "planned": 40000,
     "categories": [
      {
       "category": "Dining",
-      "budgetCents": 74500,
+      "budgetCents": 78500,
       "spentCents": 10370,
       "planned": []
      },
      {
       "category": "Shopping",
-      "budgetCents": 49000,
+      "budgetCents": 49500,
       "spentCents": 0,
       "planned": []
      },
@@ -4041,9 +4053,9 @@
      }
     ]
    },
-   "plannedCents": 479698,
+   "plannedCents": 484198,
    "goneCents": 184145,
-   "freeCents": 20302
+   "freeCents": 15802
   },
   "overs": {},
   "rooms": {}
@@ -7812,6 +7824,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-10-20",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2026-12-02",
      "amountCents": 2340,
@@ -8014,7 +8038,7 @@
     ]
    },
    "everyday": {
-    "cents": 173200,
+    "cents": 173700,
     "spent": 15145,
     "planned": 40000,
     "categories": [
@@ -8026,7 +8050,7 @@
      },
      {
       "category": "Shopping",
-      "budgetCents": 49000,
+      "budgetCents": 49500,
       "spentCents": 0,
       "planned": []
      },
@@ -8099,9 +8123,9 @@
      }
     ]
    },
-   "plannedCents": 457698,
+   "plannedCents": 458198,
    "goneCents": 184145,
-   "freeCents": 42302
+   "freeCents": 41802
   },
   "overs": {},
   "rooms": {}
@@ -11867,6 +11891,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-10-20",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2026-12-02",
      "amountCents": 2340,
@@ -12065,7 +12101,7 @@
     "categories": [
      {
       "category": "Dining",
-      "budgetCents": 73500,
+      "budgetCents": 77000,
       "spentCents": 82445,
       "planned": []
      },
@@ -15883,6 +15919,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-10-20",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2026-12-02",
      "amountCents": 2340,
@@ -16085,10 +16133,16 @@
     ]
    },
    "everyday": {
-    "cents": 179500,
+    "cents": 183000,
     "spent": 0,
     "planned": 40000,
     "categories": [
+     {
+      "category": "Dining",
+      "budgetCents": 63000,
+      "spentCents": 0,
+      "planned": []
+     },
      {
       "category": "Groceries",
       "budgetCents": 60000,
@@ -16121,12 +16175,6 @@
       ]
      },
      {
-      "category": "Dining",
-      "budgetCents": 59000,
-      "spentCents": 0,
-      "planned": []
-     },
-     {
       "category": "Shopping",
       "budgetCents": 39000,
       "spentCents": 0,
@@ -16140,7 +16188,7 @@
      },
      {
       "category": "Transport",
-      "budgetCents": 5000,
+      "budgetCents": 4500,
       "spentCents": 0,
       "planned": []
      },
@@ -16164,9 +16212,9 @@
      }
     ]
    },
-   "plannedCents": 463998,
+   "plannedCents": 467498,
    "goneCents": 0,
-   "freeCents": 36002
+   "freeCents": 32502
   },
   "overs": {},
   "rooms": {}
@@ -19944,6 +19992,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-11-04",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2026-12-17",
      "amountCents": 2340,
@@ -20146,19 +20206,19 @@
     ]
    },
    "everyday": {
-    "cents": 201350,
+    "cents": 205850,
     "spent": 112860,
     "planned": 20000,
     "categories": [
      {
       "category": "Dining",
-      "budgetCents": 76000,
+      "budgetCents": 80000,
       "spentCents": 57385,
       "planned": []
      },
      {
       "category": "Shopping",
-      "budgetCents": 48500,
+      "budgetCents": 49000,
       "spentCents": 36225,
       "planned": []
      },
@@ -20213,9 +20273,9 @@
      }
     ]
    },
-   "plannedCents": 485849,
+   "plannedCents": 490349,
    "goneCents": 365560,
-   "freeCents": 78151
+   "freeCents": 73651
   },
   "overs": {},
   "rooms": {}
@@ -23981,6 +24041,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2027-01-11",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2027-02-23",
      "amountCents": 2340,
@@ -24183,13 +24255,13 @@
     ]
    },
    "everyday": {
-    "cents": 203500,
+    "cents": 207000,
     "spent": 145585,
     "planned": 10000,
     "categories": [
      {
       "category": "Dining",
-      "budgetCents": 70500,
+      "budgetCents": 74000,
       "spentCents": 66960,
       "planned": []
      },
@@ -24244,9 +24316,9 @@
      }
     ]
    },
-   "plannedCents": 487999,
+   "plannedCents": 491499,
    "goneCents": 400084,
-   "freeCents": 12001
+   "freeCents": 8501
   },
   "overs": {},
   "rooms": {}
@@ -28019,6 +28091,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-10-20",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2026-12-02",
      "amountCents": 2340,
@@ -28221,13 +28305,13 @@
     ]
    },
    "everyday": {
-    "cents": 189700,
+    "cents": 193700,
     "spent": 15145,
     "planned": 40000,
     "categories": [
      {
       "category": "Dining",
-      "budgetCents": 70500,
+      "budgetCents": 74500,
       "spentCents": 10370,
       "planned": []
      },
@@ -28300,9 +28384,9 @@
      }
     ]
    },
-   "plannedCents": 474198,
+   "plannedCents": 478198,
    "goneCents": 184145,
-   "freeCents": 25802
+   "freeCents": 21802
   },
   "overs": {},
   "rooms": {}
@@ -32139,6 +32223,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-10-20",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2026-12-02",
      "amountCents": 2340,
@@ -32359,13 +32455,13 @@
     ]
    },
    "everyday": {
-    "cents": 306200,
+    "cents": 310700,
     "spent": 15145,
     "planned": 146000,
     "categories": [
      {
       "category": "Dining",
-      "budgetCents": 91500,
+      "budgetCents": 95500,
       "spentCents": 10370,
       "planned": [
        {
@@ -32391,7 +32487,7 @@
      },
      {
       "category": "Shopping",
-      "budgetCents": 49000,
+      "budgetCents": 49500,
       "spentCents": 0,
       "planned": []
      },
@@ -32484,9 +32580,9 @@
      }
     ]
    },
-   "plannedCents": 650698,
+   "plannedCents": 655198,
    "goneCents": 184145,
-   "freeCents": -150698
+   "freeCents": -155198
   },
   "overs": {
    "pl-sam": null,
@@ -32503,8 +32599,8 @@
   "rooms": {
    "pl-sam": {
     "category": "Dining",
-    "budgetCents": 91500,
-    "leftCents": 69130
+    "budgetCents": 95500,
+    "leftCents": 73130
    },
    "pl-show": {
     "category": "Other",
@@ -36367,6 +36463,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-10-20",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2026-12-02",
      "amountCents": 2340,
@@ -36587,7 +36695,7 @@
     ]
    },
    "everyday": {
-    "cents": 264700,
+    "cents": 265200,
     "spent": 15145,
     "planned": 146000,
     "categories": [
@@ -36619,7 +36727,7 @@
      },
      {
       "category": "Shopping",
-      "budgetCents": 49000,
+      "budgetCents": 49500,
       "spentCents": 0,
       "planned": []
      },
@@ -36712,9 +36820,9 @@
      }
     ]
    },
-   "plannedCents": 609198,
+   "plannedCents": 609698,
    "goneCents": 184145,
-   "freeCents": -109198
+   "freeCents": -109698
   },
   "overs": {
    "pl-sam": null,
@@ -40593,6 +40701,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-10-20",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2026-12-02",
      "amountCents": 2340,
@@ -40795,7 +40915,7 @@
     ]
    },
    "everyday": {
-    "cents": 243000,
+    "cents": 246500,
     "spent": 0,
     "planned": 120000,
     "categories": [
@@ -40814,7 +40934,7 @@
      },
      {
       "category": "Dining",
-      "budgetCents": 59000,
+      "budgetCents": 63000,
       "spentCents": 0,
       "planned": []
      },
@@ -40863,7 +40983,7 @@
      },
      {
       "category": "Transport",
-      "budgetCents": 5000,
+      "budgetCents": 4500,
       "spentCents": 0,
       "planned": []
      },
@@ -40887,9 +41007,9 @@
      }
     ]
    },
-   "plannedCents": 527498,
+   "plannedCents": 530998,
    "goneCents": 0,
-   "freeCents": -27498
+   "freeCents": -30998
   },
   "overs": {
    "pl-sam": null,
@@ -44764,6 +44884,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-11-04",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2026-12-17",
      "amountCents": 2340,
@@ -44984,13 +45116,13 @@
     ]
    },
    "everyday": {
-    "cents": 293350,
+    "cents": 297850,
     "spent": 112860,
     "planned": 80000,
     "categories": [
      {
       "category": "Dining",
-      "budgetCents": 93000,
+      "budgetCents": 97000,
       "spentCents": 57385,
       "planned": []
      },
@@ -45009,7 +45141,7 @@
      },
      {
       "category": "Shopping",
-      "budgetCents": 48500,
+      "budgetCents": 49000,
       "spentCents": 36225,
       "planned": []
      },
@@ -45064,9 +45196,9 @@
      }
     ]
    },
-   "plannedCents": 637849,
+   "plannedCents": 642349,
    "goneCents": 365560,
-   "freeCents": -73849
+   "freeCents": -78349
   },
   "overs": {
    "pl-sam": null,
@@ -48891,6 +49023,18 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "The Tap Room",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-10-20",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
      "category": "Dining",
      "status": "posted",
      "cleared": true,
@@ -53052,6 +53196,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-10-20",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2026-12-02",
      "amountCents": 2340,
@@ -57198,6 +57354,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-10-20",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2026-12-02",
      "amountCents": 2340,
@@ -57400,7 +57568,7 @@
     ]
    },
    "everyday": {
-    "cents": 80500,
+    "cents": 80000,
     "spent": 0,
     "planned": 40000,
     "categories": [
@@ -57449,7 +57617,7 @@
      },
      {
       "category": "Transport",
-      "budgetCents": 5000,
+      "budgetCents": 4500,
       "spentCents": 0,
       "planned": []
      },
@@ -57473,9 +57641,9 @@
      }
     ]
    },
-   "plannedCents": 364998,
+   "plannedCents": 364498,
    "goneCents": 0,
-   "freeCents": 135002
+   "freeCents": 135502
   }
  },
  {
@@ -61285,6 +61453,18 @@
      "direction": "out",
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "The Tap Room",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-11-04",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
      "category": "Dining",
      "status": "posted",
      "cleared": true,

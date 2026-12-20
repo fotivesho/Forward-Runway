@@ -106,6 +106,39 @@ export function accuracy(results: PlanResult[]): Accuracy[] {
     .sort((a, b) => b.plans - a.plans);
 }
 
+/** Past plans like this one (same person or place) and what they really cost. */
+export interface LikeLastTime {
+  /** The shared word that ties them ("sam", "osteria"). */
+  word: string;
+  count: number;
+  /** Average real charge of those plans. */
+  avgActualCents: Cents;
+  /** What they were planned at, on average. */
+  avgPlannedCents: Cents;
+  /** A rounder number to plan this one at (nearest $5). */
+  suggestCents: Cents;
+}
+
+/**
+ * "Dinners with Sam came to $91 on average; you planned $70." Finished plans that share a name or place
+ * word with this one, matched to their real charges (2+ needed). Only when this plan's amount is off by
+ * 10% and $5 or more. A suggestion only: the plan keeps its amount until you change it.
+ */
+export function likeLastTime(results: PlanResult[], title: string, location: string | null | undefined, plannedCents: Cents, eventId?: string): LikeLastTime | null {
+  const words = norm(`${title} ${location ?? ""}`).split(" ").filter((w) => w.length > 2 && !STOP.has(w));
+  let best: LikeLastTime | null = null;
+  for (const word of words) {
+    const rs = results.filter((r) => r.actual && r.eventId !== eventId && norm(r.title).split(" ").includes(word));
+    if (rs.length < 2) continue;
+    const avgActualCents = Math.round(rs.reduce((t, r) => t + r.actual!.cents, 0) / rs.length);
+    const avgPlannedCents = Math.round(rs.reduce((t, r) => t + r.plannedCents, 0) / rs.length);
+    if (!best || rs.length > best.count) best = { word, count: rs.length, avgActualCents, avgPlannedCents, suggestCents: Math.max(500, Math.round(avgActualCents / 500) * 500) };
+  }
+  if (!best || plannedCents <= 0) return null;
+  const off = best.avgActualCents - plannedCents;
+  return Math.abs(off) >= 500 && Math.abs(off) / plannedCents >= 0.1 ? best : null;
+}
+
 /** How much to adjust new estimates per kind of plan (only once there are 2+ finished plans). */
 export function biasByCategory(s: Snapshot, today: ISODate): Record<string, number> {
   const out: Record<string, number> = {};

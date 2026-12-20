@@ -3520,6 +3520,18 @@
     "flexible": true
    },
    {
+    "id": "00000000-0000-4000-9300-000000000006",
+    "date": "2026-10-27",
+    "amountCents": 11200,
+    "direction": "out",
+    "accountId": "00000000-0000-4000-8000-000000000004",
+    "description": "Harbor Lounge",
+    "category": "Dining",
+    "status": "posted",
+    "cleared": true,
+    "flexible": true
+   },
+   {
     "id": "00000000-0000-4000-9400-000000000001",
     "date": "2026-12-09",
     "amountCents": 2340,
@@ -3720,13 +3732,13 @@
     1860,
     1250
    ],
-   "usualMonthCents": 160500,
-   "usualDayCents": 5177,
-   "vsUsualCents": -9300,
+   "usualMonthCents": 170845,
+   "usualDayCents": 5511,
+   "vsUsualCents": -5300,
    "usual": [
     {
      "category": "Dining",
-     "usualCents": 73625,
+     "usualCents": 83970,
      "nowCents": 29345
     },
     {
@@ -3775,6 +3787,11 @@
      "category": "Entertainment",
      "nowCents": 3850,
      "byNowCents": 0
+    },
+    {
+     "category": "Dining",
+     "nowCents": 29345,
+     "byNowCents": 32505
     }
    ],
    "lumpyCents": 0,
@@ -7298,6 +7315,18 @@
     "direction": "out",
     "accountId": "00000000-0000-4000-8000-000000000004",
     "description": "The Tap Room",
+    "category": "Dining",
+    "status": "posted",
+    "cleared": true,
+    "flexible": true
+   },
+   {
+    "id": "00000000-0000-4000-9300-000000000006",
+    "date": "2027-01-11",
+    "amountCents": 11200,
+    "direction": "out",
+    "accountId": "00000000-0000-4000-8000-000000000004",
+    "description": "Harbor Lounge",
     "category": "Dining",
     "status": "posted",
     "cleared": true,
@@ -11310,6 +11339,18 @@
     "flexible": true
    },
    {
+    "id": "00000000-0000-4000-9300-000000000006",
+    "date": "2026-10-27",
+    "amountCents": 11200,
+    "direction": "out",
+    "accountId": "00000000-0000-4000-8000-000000000004",
+    "description": "Harbor Lounge",
+    "category": "Dining",
+    "status": "posted",
+    "cleared": true,
+    "flexible": true
+   },
+   {
     "id": "00000000-0000-4000-9400-000000000001",
     "date": "2026-12-09",
     "amountCents": 2340,
@@ -11537,13 +11578,13 @@
     1860,
     1250
    ],
-   "usualMonthCents": 160500,
-   "usualDayCents": 5177,
-   "vsUsualCents": -9300,
+   "usualMonthCents": 170845,
+   "usualDayCents": 5511,
+   "vsUsualCents": -5300,
    "usual": [
     {
      "category": "Dining",
-     "usualCents": 73625,
+     "usualCents": 83970,
      "nowCents": 29345
     },
     {
@@ -11592,6 +11633,11 @@
      "category": "Entertainment",
      "nowCents": 3850,
      "byNowCents": 0
+    },
+    {
+     "category": "Dining",
+     "nowCents": 29345,
+     "byNowCents": 32505
     }
    ],
    "lumpyCents": 105125,

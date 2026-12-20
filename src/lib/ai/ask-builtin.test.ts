@@ -27,7 +27,8 @@ describe("built-in answers", () => {
   });
   it("says today's limit with the same number Today shows", () => {
     const a = builtinAnswer(m, today, "Why is today's limit this number?")!;
-    expect(a).toContain(`$${Math.round(m.spendToday.cents / 100)}`);
+    // Today's amount as the hero says it: cents when there are any.
+    expect(a).toContain(m.spendToday.cents % 100 === 0 ? `$${m.spendToday.cents / 100}` : `$${(m.spendToday.cents / 100).toFixed(2)}`);
   });
   it("answers every Today starter question", () => {
     for (const q of screenFor("/").chips) expect(builtinAnswer(m, today, q)).toBeTruthy();

@@ -3757,6 +3757,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-10-20",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2026-12-02",
      "amountCents": 2340,
@@ -3855,9 +3867,9 @@
    },
    {
     "c": "Dining",
-    "avg": 73724,
+    "avg": 75964,
     "now": 10370,
-    "total": 378990
+    "total": 390190
    },
    {
     "c": "Groceries",
@@ -3935,9 +3947,9 @@
    },
    {
     "c": "Dining",
-    "avg": 73724,
+    "avg": 75964,
     "now": 78250,
-    "total": 378990
+    "total": 390190
    },
    {
     "c": "Groceries",
@@ -4271,6 +4283,14 @@
      "account": "Everyday Checking",
      "repeating": false,
      "txnId": "00000000-0000-4000-9200-000000000281"
+    },
+    {
+     "date": "2026-10-20",
+     "label": "Harbor Lounge",
+     "cents": 11200,
+     "account": "Visa Rewards",
+     "repeating": false,
+     "txnId": "00000000-0000-4000-9300-000000000006"
     },
     {
      "date": "2026-10-18",
@@ -10493,6 +10513,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2026-11-04",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2026-12-17",
      "amountCents": 2340,
@@ -10591,9 +10623,9 @@
    },
    {
     "c": "Dining",
-    "avg": 73761,
+    "avg": 76001,
     "now": 57385,
-    "total": 426190
+    "total": 437390
    },
    {
     "c": "Shopping",
@@ -10671,9 +10703,9 @@
    },
    {
     "c": "Dining",
-    "avg": 73761,
+    "avg": 76001,
     "now": 79625,
-    "total": 426190
+    "total": 437390
    },
    {
     "c": "Groceries",
@@ -11015,6 +11047,14 @@
      "account": "Visa Rewards",
      "repeating": false,
      "txnId": "00000000-0000-4000-9200-000000000240"
+    },
+    {
+     "date": "2026-11-04",
+     "label": "Harbor Lounge",
+     "cents": 11200,
+     "account": "Visa Rewards",
+     "repeating": false,
+     "txnId": "00000000-0000-4000-9300-000000000006"
     },
     {
      "date": "2026-11-02",
@@ -17233,6 +17273,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2027-01-11",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2027-02-23",
      "amountCents": 2340,
@@ -17331,9 +17383,9 @@
    },
    {
     "c": "Dining",
-    "avg": 73246,
+    "avg": 75486,
     "now": 66960,
-    "total": 433190
+    "total": 444390
    },
    {
     "c": "Shopping",
@@ -17411,9 +17463,9 @@
    },
    {
     "c": "Dining",
-    "avg": 73246,
+    "avg": 75486,
     "now": 68700,
-    "total": 433190
+    "total": 444390
    },
    {
     "c": "Groceries",
@@ -17747,6 +17799,14 @@
      "account": "Everyday Checking",
      "repeating": false,
      "txnId": "00000000-0000-4000-9200-000000000281"
+    },
+    {
+     "date": "2027-01-11",
+     "label": "Harbor Lounge",
+     "cents": 11200,
+     "account": "Visa Rewards",
+     "repeating": false,
+     "txnId": "00000000-0000-4000-9300-000000000006"
     },
     {
      "date": "2027-01-09",
@@ -23917,6 +23977,18 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9300-000000000006",
+     "date": "2027-05-17",
+     "amountCents": 11200,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Harbor Lounge",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9400-000000000001",
      "date": "2027-06-29",
      "amountCents": 2340,
@@ -24021,9 +24093,9 @@
    },
    {
     "c": "Dining",
-    "avg": 73238,
+    "avg": 75478,
     "now": 1250,
-    "total": 367440
+    "total": 378640
    },
    {
     "c": "Shopping",
@@ -24095,9 +24167,9 @@
    },
    {
     "c": "Dining",
-    "avg": 73238,
+    "avg": 75478,
     "now": 81925,
-    "total": 367440
+    "total": 378640
    },
    {
     "c": "Groceries",
@@ -24431,6 +24503,14 @@
      "account": "Everyday Checking",
      "repeating": false,
      "txnId": "00000000-0000-4000-9200-000000000281"
+    },
+    {
+     "date": "2027-05-17",
+     "label": "Harbor Lounge",
+     "cents": 11200,
+     "account": "Visa Rewards",
+     "repeating": false,
+     "txnId": "00000000-0000-4000-9300-000000000006"
     },
     {
      "date": "2027-05-15",
