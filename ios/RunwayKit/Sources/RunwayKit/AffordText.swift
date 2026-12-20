@@ -214,7 +214,7 @@ public enum AffordText {
             if let cushion = r.cushion {
                 let past = cushion - (r.keep ?? 0)
                 // Named in dollars: how far above your minimum checking already sits at its lowest point.
-                let xtra = "the \(dollars((check.lowestUsual ?? check.lowest).before.cents - floor)) extra already in checking"
+                let xtra = "your \(dollars((check.lowestUsual ?? check.lowest).before.cents - floor)) cushion above your minimum"
                 let stays = "Your balance stays at least \(dollars(after - floor)) above your \(dollars(floor)) minimum."
                 if let card {
                     return Said(title: "Fits", why: "\(card.name) bill \(card.due.short) becomes \(dollars(card.withCents)), \(dollars(Cents((Double(cushion) / 100).rounded(.up)) * 100)) more than checking can cover by then, and \(xtra) covers it. \(stays)")

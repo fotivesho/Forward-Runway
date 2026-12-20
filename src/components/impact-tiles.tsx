@@ -70,7 +70,7 @@ function PotTile({ check, reservedCents }: { check: AffordCheck; reservedCents: 
   // Of the price: the part past spare cash (what's kept for everyday things isn't part of it).
   const fromExtra = r.cushion ? Math.max(0, r.cushion - (r.keep ?? 0)) : 0;
   if (fromExtra > 0) {
-    say = <>Uses <B>{d(take)}</B> of your {d(r.before)}, plus <B>{d(fromExtra)}</B> from the extra money already in checking.</>;
+    say = <>Uses <B>{d(take)}</B> of your {d(r.before)}, plus <B>{d(fromExtra)}</B> from your cushion above your minimum.</>;
   } else if (r.shortfall > 0) {
     say = r.before > 0 ? <>Takes all of your <B>{d(r.before)}</B> and needs <B className="text-warn">{d(over)} more</B>.</> : <>Nothing left to spend until {formatShort(r.end)}, so this needs <B className="text-warn">{d(over)}</B>.</>;
   } else if (r.borrowed > 0) {
@@ -118,9 +118,9 @@ function CardTile({ card, cushion, own }: { own: boolean; card: NonNullable<Affo
     over <= 0 ? (
       <>Bill goes {from}to <B>{d(bill)}</B>, <B className="text-brand">all paid from cash</B>.</>
     ) : overSaid <= 0 ? (
-      <>Bill goes {from}to <B>{d(bill)}</B>. Cash covers {d(Math.max(0, card.capCents))}; <B className="text-brand">the other {d(Math.ceil(extra / 100) * 100)} comes from the extra money already in checking</B>.</>
+      <>Bill goes {from}to <B>{d(bill)}</B>. Cash covers {d(Math.max(0, card.capCents))}; <B className="text-brand">the other {d(Math.ceil(extra / 100) * 100)} comes from your cushion above your minimum</B>.</>
     ) : extra >= 100 ? (
-      <>Bill goes {from}to <B>{d(bill)}</B>. Cash and the extra money already in checking cover {d(Math.max(0, Math.round(bill / 100) * 100 - overSaid))}; <B className="text-warn">{d(overSaid)} comes from savings</B>.</>
+      <>Bill goes {from}to <B>{d(bill)}</B>. Cash and your cushion above your minimum cover {d(Math.max(0, Math.round(bill / 100) * 100 - overSaid))}; <B className="text-warn">{d(overSaid)} comes from savings</B>.</>
     ) : card.capCents <= 0 ? (
       <>Bill goes {from}to <B>{d(bill)}</B>. Cash can&apos;t cover it, so <B className="text-warn">{d(overSaid)} comes from savings</B>.</>
     ) : (

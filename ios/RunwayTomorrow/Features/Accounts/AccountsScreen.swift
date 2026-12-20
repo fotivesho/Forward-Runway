@@ -569,7 +569,7 @@ struct AppSettingsSheet: View {
                 } header: {
                     Text("Can I afford it?")
                 } footer: {
-                    Text("Off: past your spare cash, a purchase can still be a yes when the extra money already in checking keeps you above your minimum. On: it needs savings or a change.")
+                    Text("Off: past your spare cash, a purchase can still be a yes when your cushion above your minimum covers it. On: it needs savings or a change.")
                 }
                 .listRowBackground(Theme.surface)
 

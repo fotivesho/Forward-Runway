@@ -411,7 +411,7 @@ private struct CardBillRow: View {
                     }
                     bar
                     // The answer on its own line; how the bill adds up under it (as on the website).
-                    Text(fits ? ((withCushion ?? 0) > gap ? "✓ Fits · room for \(Format.dollars(gap)) more from cash, \(Format.dollars(withCushion ?? 0)) counting the extra money in checking" : "✓ Fits · room for \(Format.dollars(gap)) more") : "\(Format.dollars(gap)) more than cash covers")
+                    Text(fits ? ((withCushion ?? 0) > gap ? "✓ Fits · room for \(Format.dollars(gap)) more from cash, \(Format.dollars(withCushion ?? 0)) counting your cushion above your minimum" : "✓ Fits · room for \(Format.dollars(gap)) more") : "\(Format.dollars(gap)) more than cash covers")
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(tone)
                     HStack {

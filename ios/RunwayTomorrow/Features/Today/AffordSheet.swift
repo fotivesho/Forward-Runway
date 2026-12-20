@@ -622,7 +622,7 @@ private struct StatementMeter: View {
             .foregroundStyle(.secondary)
             // The same sentence as the website's card tile.
             Text(over
-                 ? "Bill goes from ~\(Format.dollars(card.usualCents)) to \(Format.dollars(card.withCents)). Cash covers \(Format.dollars(max(0, card.capCents))); the rest needs the extra money in checking or savings."
+                 ? "Bill goes from ~\(Format.dollars(card.usualCents)) to \(Format.dollars(card.withCents)). Cash covers \(Format.dollars(max(0, card.capCents))); the rest needs your cushion above your minimum or savings."
                  : "Bill goes from ~\(Format.dollars(card.usualCents)) to \(Format.dollars(card.withCents)), all paid from cash.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
@@ -664,7 +664,7 @@ private struct SpendingMoneyMeter: View {
             if let cushion = room.cushion, cushion - (room.keep ?? 0) > 0 {
                 // Past spare cash, covered by the extra money already in checking (as on the website).
                 // Of the price: the part past spare cash (what's kept for everyday things isn't part of it).
-                Label("Plus \(Format.dollars(max(0, cushion - (room.keep ?? 0)))) from the extra money already in checking", systemImage: "checkmark.shield.fill")
+                Label("Plus \(Format.dollars(max(0, cushion - (room.keep ?? 0)))) from your cushion above your minimum", systemImage: "checkmark.shield.fill")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             } else if room.borrowed > 0 {
