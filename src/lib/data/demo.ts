@@ -134,6 +134,14 @@ export function demoSnapshot(today: ISODate, nowIso: string): Snapshot {
   ] as const) {
     transactions.push({ id: `00000000-0000-4000-9300-${String(n).padStart(12, "0")}`, date: daysAgo(ago), amountCents: cents, direction: "out", accountId: ID.visa, description, category, status: "posted", cleared: true, flexible: true, ...(n === 1 ? { note: "Jordan's birthday dinner, split the wine" } : {}) });
   }
+  // The last few days always have a little everyday spending, so recent days never look empty.
+  for (const [n, ago, cents, description, category, acct] of [
+    [1, 3, 2_340, "Corner Market", "Groceries", ID.checking],
+    [2, 2, 575, "Bean There", "Dining", ID.visa],
+    [3, 1, 1_860, "Corner Market", "Groceries", ID.visa],
+  ] as const) {
+    transactions.push({ id: `00000000-0000-4000-9400-${String(n).padStart(12, "0")}`, date: daysAgo(ago), amountCents: cents, direction: "out", accountId: acct, description, category, status: "posted", cleared: true, flexible: true });
+  }
   transactions.push({
     id: "00000000-0000-4000-9000-999999999999",
     date: today,

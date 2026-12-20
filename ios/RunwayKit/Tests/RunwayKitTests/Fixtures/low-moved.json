@@ -66,7 +66,7 @@
     {
      "key": "everyday",
      "label": "Usual everyday spending",
-     "cents": -5000
+     "cents": -5100
     }
    ],
    "soon": [
@@ -110,8 +110,8 @@
    }
   ],
   "moved": {
-   "cents": 14100,
-   "text": "Your lowest point is $141 higher than yesterday (now Dec 22): you spent $162 less than usual."
+   "cents": 14000,
+   "text": "Your lowest point is $140 higher than yesterday (now Dec 22): you spent $162 less than usual."
   }
  },
  {
@@ -133,7 +133,7 @@
     {
      "key": "everyday",
      "label": "Usual everyday spending",
-     "cents": -4400
+     "cents": -4500
     }
    ],
    "soon": [
@@ -176,7 +176,7 @@
     {
      "key": "everyday",
      "label": "Usual everyday spending",
-     "cents": -5100
+     "cents": -5200
     }
    ],
    "soon": [
@@ -303,7 +303,7 @@
     {
      "key": "everyday",
      "label": "Usual everyday spending",
-     "cents": -5000
+     "cents": -5100
     }
    ],
    "soon": [
@@ -564,7 +564,7 @@
     {
      "key": "everyday",
      "label": "Usual everyday spending",
-     "cents": -22300
+     "cents": -22600
     }
    ],
    "soon": [
@@ -618,8 +618,8 @@
    }
   ],
   "moved": {
-   "cents": -379200,
-   "text": "Your lowest point is $3,792 lower than yesterday (now Dec 20): other money −$12."
+   "cents": -379500,
+   "text": "Your lowest point is $3,795 lower than yesterday (now Dec 20): other money −$12."
   }
  },
  {
@@ -641,7 +641,7 @@
     {
      "key": "everyday",
      "label": "Usual everyday spending",
-     "cents": -5000
+     "cents": -5100
     }
    ],
    "soon": [
@@ -684,7 +684,7 @@
     {
      "key": "everyday",
      "label": "Usual everyday spending",
-     "cents": -5000
+     "cents": -5100
     }
    ],
    "soon": [
@@ -724,7 +724,7 @@
    {
     "key": "everyday",
     "label": "Usual everyday spending",
-    "cents": -5000
+    "cents": -5100
    }
   ],
   "moved": null

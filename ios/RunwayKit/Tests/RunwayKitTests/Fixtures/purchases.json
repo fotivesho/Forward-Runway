@@ -3773,6 +3773,42 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9400-000000000001",
+     "date": "2026-11-30",
+     "amountCents": 2340,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000002",
+     "date": "2026-12-01",
+     "amountCents": 575,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Bean There",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000003",
+     "date": "2026-12-02",
+     "amountCents": 1860,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9000-999999999999",
      "date": "2026-12-03",
      "amountCents": 1250,
@@ -7593,6 +7629,42 @@
      "accountId": "00000000-0000-4000-8000-000000000004",
      "description": "The Tap Room",
      "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000001",
+     "date": "2026-11-30",
+     "amountCents": 2340,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000002",
+     "date": "2026-12-01",
+     "amountCents": 575,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Bean There",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000003",
+     "date": "2026-12-02",
+     "amountCents": 1860,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Corner Market",
+     "category": "Groceries",
      "status": "posted",
      "cleared": true,
      "flexible": true
@@ -11420,6 +11492,42 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9400-000000000001",
+     "date": "2027-06-29",
+     "amountCents": 2340,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000002",
+     "date": "2027-06-30",
+     "amountCents": 575,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Bean There",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000003",
+     "date": "2027-07-01",
+     "amountCents": 1860,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9000-999999999999",
      "date": "2027-07-02",
      "amountCents": 1250,
@@ -12504,7 +12612,7 @@
    "horizon": 90,
    "expected": {
     "verdict": "fits",
-    "summary": "Covered by cash flow. Your daily allowance goes from $127.56 to $94.27 this pay period.",
+    "summary": "Covered by cash flow. Your daily allowance goes from $127.56 to $93.98 this pay period.",
     "baseline": {
      "lowestCents": 282750,
      "lowestDate": "2027-07-02",
@@ -12513,7 +12621,7 @@
     "withPurchase": {
      "lowestCents": 130750,
      "lowestDate": "2027-07-18",
-     "dailyAllowanceCents": 9427
+     "dailyAllowanceCents": 9398
     },
     "shortfallCents": 0,
     "transferDate": null,

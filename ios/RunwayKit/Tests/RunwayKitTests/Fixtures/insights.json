@@ -3769,6 +3769,42 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9400-000000000001",
+     "date": "2026-11-30",
+     "amountCents": 2340,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000002",
+     "date": "2026-12-01",
+     "amountCents": 575,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Bean There",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000003",
+     "date": "2026-12-02",
+     "amountCents": 1860,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9000-999999999999",
      "date": "2026-12-03",
      "amountCents": 1250,
@@ -3864,7 +3900,7 @@
     "end": "2026-11-30",
     "current": false,
     "inCents": 500000,
-    "outCents": 310509,
+    "outCents": 312849,
     "savingsCents": 60000
    },
    {
@@ -3873,7 +3909,7 @@
     "end": "2026-12-31",
     "current": true,
     "inCents": 500000,
-    "outCents": 325748,
+    "outCents": 328183,
     "savingsCents": 60000
    }
   ],
@@ -3929,7 +3965,7 @@
     "end": "2026-12-06",
     "current": true,
     "inCents": 314000,
-    "outCents": 272420,
+    "outCents": 277195,
     "savingsCents": 30000
    }
   ],
@@ -3937,8 +3973,8 @@
    {
     "wd": 1,
     "typical": 6638,
-    "needShare": 0.09132594573939626,
-    "active": 9,
+    "needShare": 0.12270346048845274,
+    "active": 10,
     "of": 12,
     "top": [
      {
@@ -3958,13 +3994,13 @@
    {
     "wd": 2,
     "typical": 4613,
-    "needShare": 0.34711964549483015,
-    "active": 11,
+    "needShare": 0.3432327166504382,
+    "active": 12,
     "of": 12,
     "top": [
      {
       "c": "Dining",
-      "per": 2408
+      "per": 2456
      },
      {
       "c": "Groceries",
@@ -3979,8 +4015,8 @@
    {
     "wd": 3,
     "typical": 6350,
-    "needShare": 0.27424400417101147,
-    "active": 10,
+    "needShare": 0.29253913397031917,
+    "active": 11,
     "of": 12,
     "top": [
      {
@@ -3989,7 +4025,7 @@
      },
      {
       "c": "Groceries",
-      "per": 1644
+      "per": 1799
      },
      {
       "c": "Dining",
@@ -8712,6 +8748,42 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9400-000000000001",
+     "date": "2026-12-18",
+     "amountCents": 2340,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000002",
+     "date": "2026-12-19",
+     "amountCents": 575,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Bean There",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000003",
+     "date": "2026-12-20",
+     "amountCents": 1860,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9000-999999999999",
      "date": "2026-12-21",
      "amountCents": 1250,
@@ -8816,7 +8888,7 @@
     "end": "2026-12-31",
     "current": true,
     "inCents": 564000,
-    "outCents": 414934,
+    "outCents": 419709,
     "savingsCents": 60000
    }
   ],
@@ -8872,7 +8944,7 @@
     "end": "2026-12-24",
     "current": true,
     "inCents": 314000,
-    "outCents": 154844,
+    "outCents": 159619,
     "savingsCents": 30000
    }
   ],
@@ -8964,8 +9036,8 @@
    {
     "wd": 5,
     "typical": 6638,
-    "needShare": 0.09132594573939626,
-    "active": 9,
+    "needShare": 0.12270346048845274,
+    "active": 10,
     "of": 12,
     "top": [
      {
@@ -8985,13 +9057,13 @@
    {
     "wd": 6,
     "typical": 8700,
-    "needShare": 0.17279411764705882,
+    "needShare": 0.17182549354131124,
     "active": 12,
     "of": 12,
     "top": [
      {
       "c": "Dining",
-      "per": 6677
+      "per": 6725
      },
      {
       "c": "Groceries",
@@ -9006,8 +9078,8 @@
    {
     "wd": 0,
     "typical": 6350,
-    "needShare": 0.29309063893016346,
-    "active": 9,
+    "needShare": 0.31210237131289764,
+    "active": 10,
     "of": 12,
     "top": [
      {
@@ -9016,7 +9088,7 @@
      },
      {
       "c": "Groceries",
-      "per": 1644
+      "per": 1799
      },
      {
       "c": "Dining",
@@ -13644,6 +13716,42 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9400-000000000001",
+     "date": "2027-02-23",
+     "amountCents": 2340,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000002",
+     "date": "2027-02-24",
+     "amountCents": 575,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Bean There",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000003",
+     "date": "2027-02-25",
+     "amountCents": 1860,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9000-999999999999",
      "date": "2027-02-26",
      "amountCents": 1250,
@@ -13748,7 +13856,7 @@
     "end": "2027-02-28",
     "current": true,
     "inCents": 500000,
-    "outCents": 435309,
+    "outCents": 440084,
     "savingsCents": 60000
    }
   ],
@@ -13804,7 +13912,7 @@
     "end": "2027-03-01",
     "current": true,
     "inCents": 314000,
-    "outCents": 283294,
+    "outCents": 288069,
     "savingsCents": 30000
    }
   ],
@@ -13833,8 +13941,8 @@
    {
     "wd": 2,
     "typical": 6638,
-    "needShare": 0.09132594573939626,
-    "active": 9,
+    "needShare": 0.12270346048845274,
+    "active": 10,
     "of": 12,
     "top": [
      {
@@ -13854,13 +13962,13 @@
    {
     "wd": 3,
     "typical": 4613,
-    "needShare": 0.34711964549483015,
-    "active": 11,
+    "needShare": 0.3432327166504382,
+    "active": 12,
     "of": 12,
     "top": [
      {
       "c": "Dining",
-      "per": 2408
+      "per": 2456
      },
      {
       "c": "Groceries",
@@ -13875,8 +13983,8 @@
    {
     "wd": 4,
     "typical": 6350,
-    "needShare": 0.27424400417101147,
-    "active": 10,
+    "needShare": 0.29253913397031917,
+    "active": 11,
     "of": 12,
     "top": [
      {
@@ -13885,7 +13993,7 @@
      },
      {
       "c": "Groceries",
-      "per": 1644
+      "per": 1799
      },
      {
       "c": "Dining",
@@ -18586,6 +18694,42 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9400-000000000001",
+     "date": "2027-06-29",
+     "amountCents": 2340,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000002",
+     "date": "2027-06-30",
+     "amountCents": 575,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Bean There",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000003",
+     "date": "2027-07-01",
+     "amountCents": 1860,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9000-999999999999",
      "date": "2027-07-02",
      "amountCents": 1250,
@@ -18681,7 +18825,7 @@
     "end": "2027-06-30",
     "current": false,
     "inCents": 500000,
-    "outCents": 475434,
+    "outCents": 478349,
     "savingsCents": 60000
    },
    {
@@ -18690,7 +18834,7 @@
     "end": "2027-07-31",
     "current": true,
     "inCents": 500000,
-    "outCents": 490748,
+    "outCents": 492608,
     "savingsCents": 60000
    }
   ],
@@ -18746,7 +18890,7 @@
     "end": "2027-07-05",
     "current": true,
     "inCents": 314000,
-    "outCents": 273294,
+    "outCents": 278069,
     "savingsCents": 30000
    }
   ],
@@ -18775,8 +18919,8 @@
    {
     "wd": 2,
     "typical": 6638,
-    "needShare": 0.09132594573939626,
-    "active": 9,
+    "needShare": 0.12270346048845274,
+    "active": 10,
     "of": 12,
     "top": [
      {
@@ -18796,13 +18940,13 @@
    {
     "wd": 3,
     "typical": 4613,
-    "needShare": 0.34711964549483015,
-    "active": 11,
+    "needShare": 0.3432327166504382,
+    "active": 12,
     "of": 12,
     "top": [
      {
       "c": "Dining",
-      "per": 2408
+      "per": 2456
      },
      {
       "c": "Groceries",
@@ -18817,8 +18961,8 @@
    {
     "wd": 4,
     "typical": 6350,
-    "needShare": 0.27424400417101147,
-    "active": 10,
+    "needShare": 0.29253913397031917,
+    "active": 11,
     "of": 12,
     "top": [
      {
@@ -18827,7 +18971,7 @@
      },
      {
       "c": "Groceries",
-      "per": 1644
+      "per": 1799
      },
      {
       "c": "Dining",

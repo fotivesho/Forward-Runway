@@ -115,14 +115,14 @@
     ]
    },
    "everyday": {
-    "cents": 202850,
-    "spent": 66645,
+    "cents": 203350,
+    "spent": 71420,
     "planned": 30000,
     "categories": [
      {
       "category": "Dining",
-      "budgetCents": 77500,
-      "spentCents": 29345,
+      "budgetCents": 78000,
+      "spentCents": 29920,
       "planned": []
      },
      {
@@ -134,7 +134,7 @@
      {
       "category": "Groceries",
       "budgetCents": 43500,
-      "spentCents": 6325,
+      "spentCents": 10525,
       "planned": [
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2026-12-28",
@@ -188,9 +188,9 @@
      }
     ]
    },
-   "plannedCents": 487349,
-   "goneCents": 243345,
-   "freeCents": 326651
+   "plannedCents": 487849,
+   "goneCents": 248120,
+   "freeCents": 326151
   },
   "transactions": [
    {
@@ -3711,6 +3711,42 @@
     "flexible": true
    },
    {
+    "id": "00000000-0000-4000-9400-000000000001",
+    "date": "2026-12-09",
+    "amountCents": 2340,
+    "direction": "out",
+    "accountId": "00000000-0000-4000-8000-000000000001",
+    "description": "Corner Market",
+    "category": "Groceries",
+    "status": "posted",
+    "cleared": true,
+    "flexible": true
+   },
+   {
+    "id": "00000000-0000-4000-9400-000000000002",
+    "date": "2026-12-10",
+    "amountCents": 575,
+    "direction": "out",
+    "accountId": "00000000-0000-4000-8000-000000000004",
+    "description": "Bean There",
+    "category": "Dining",
+    "status": "posted",
+    "cleared": true,
+    "flexible": true
+   },
+   {
+    "id": "00000000-0000-4000-9400-000000000003",
+    "date": "2026-12-11",
+    "amountCents": 1860,
+    "direction": "out",
+    "accountId": "00000000-0000-4000-8000-000000000004",
+    "description": "Corner Market",
+    "category": "Groceries",
+    "status": "posted",
+    "cleared": true,
+    "flexible": true
+   },
+   {
     "id": "00000000-0000-4000-9000-999999999999",
     "date": "2026-12-12",
     "amountCents": 1250,
@@ -3927,7 +3963,7 @@
       685,
       1624,
       1706,
-      2306,
+      2350,
       848,
       9171,
       521
@@ -3950,9 +3986,9 @@
      "cells": [
       1538,
       1248,
-      413,
+      593,
       856,
-      1517,
+      1660,
       1706,
       979
      ]
@@ -3990,16 +4026,16 @@
     },
     {
      "kind": "weekend",
-     "pct": 59
+     "pct": 58
     }
    ],
    "move": {
     "category": "Dining",
-    "perMonthCents": 7186,
-    "perYearCents": 86232,
+    "perMonthCents": 7090,
+    "perYearCents": 85080,
     "weekendMonthCents": 45832,
-    "weekdayMonthCents": 27482,
-    "count": 61
+    "weekdayMonthCents": 27675,
+    "count": 62
    },
    "every100": [
     {
@@ -4151,19 +4187,19 @@
    },
    "everyday": {
     "cents": 202925,
-    "spent": 140810,
+    "spent": 145585,
     "planned": 10000,
     "categories": [
      {
       "category": "Dining",
       "budgetCents": 70500,
-      "spentCents": 66960,
+      "spentCents": 67535,
       "planned": []
      },
      {
       "category": "Groceries",
       "budgetCents": 51000,
-      "spentCents": 6325,
+      "spentCents": 10525,
       "planned": [
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2027-02-28",
@@ -4212,7 +4248,7 @@
     ]
    },
    "plannedCents": 487424,
-   "goneCents": 395309,
+   "goneCents": 400084,
    "freeCents": 12576
   },
   "transactions": [
@@ -7734,6 +7770,42 @@
     "flexible": true
    },
    {
+    "id": "00000000-0000-4000-9400-000000000001",
+    "date": "2027-02-23",
+    "amountCents": 2340,
+    "direction": "out",
+    "accountId": "00000000-0000-4000-8000-000000000001",
+    "description": "Corner Market",
+    "category": "Groceries",
+    "status": "posted",
+    "cleared": true,
+    "flexible": true
+   },
+   {
+    "id": "00000000-0000-4000-9400-000000000002",
+    "date": "2027-02-24",
+    "amountCents": 575,
+    "direction": "out",
+    "accountId": "00000000-0000-4000-8000-000000000004",
+    "description": "Bean There",
+    "category": "Dining",
+    "status": "posted",
+    "cleared": true,
+    "flexible": true
+   },
+   {
+    "id": "00000000-0000-4000-9400-000000000003",
+    "date": "2027-02-25",
+    "amountCents": 1860,
+    "direction": "out",
+    "accountId": "00000000-0000-4000-8000-000000000004",
+    "description": "Corner Market",
+    "category": "Groceries",
+    "status": "posted",
+    "cleared": true,
+    "flexible": true
+   },
+   {
     "id": "00000000-0000-4000-9000-999999999999",
     "date": "2027-02-26",
     "amountCents": 1250,
@@ -7949,7 +8021,7 @@
      "cells": [
       1624,
       1706,
-      2306,
+      2350,
       848,
       5323,
       4875,
@@ -7972,9 +8044,9 @@
      "category": "Groceries",
      "cells": [
       1248,
-      413,
+      593,
       856,
-      1517,
+      1660,
       1706,
       979,
       1538
@@ -8014,11 +8086,11 @@
    ],
    "move": {
     "category": "Dining",
-    "perMonthCents": 7236,
-    "perYearCents": 86832,
+    "perMonthCents": 7140,
+    "perYearCents": 85680,
     "weekendMonthCents": 46845,
-    "weekdayMonthCents": 28191,
-    "count": 62
+    "weekdayMonthCents": 28384,
+    "count": 63
    },
    "every100": [
     {
@@ -8170,13 +8242,13 @@
    },
    "everyday": {
     "cents": 191500,
-    "spent": 1250,
+    "spent": 3685,
     "planned": 40000,
     "categories": [
      {
       "category": "Dining",
       "budgetCents": 73500,
-      "spentCents": 1250,
+      "spentCents": 1825,
       "planned": []
      },
      {
@@ -8188,7 +8260,7 @@
      {
       "category": "Groceries",
       "budgetCents": 43500,
-      "spentCents": 0,
+      "spentCents": 1860,
       "planned": [
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2026-09-26",
@@ -8249,10 +8321,34 @@
     ]
    },
    "plannedCents": 475998,
-   "goneCents": 166250,
+   "goneCents": 168685,
    "freeCents": 24002
   },
   "transactions": [
+   {
+    "id": "00000000-0000-4000-9400-000000000002",
+    "date": "2026-09-01",
+    "amountCents": 575,
+    "direction": "out",
+    "accountId": "00000000-0000-4000-8000-000000000004",
+    "description": "Bean There",
+    "category": "Dining",
+    "status": "posted",
+    "cleared": true,
+    "flexible": true
+   },
+   {
+    "id": "00000000-0000-4000-9400-000000000003",
+    "date": "2026-09-02",
+    "amountCents": 1860,
+    "direction": "out",
+    "accountId": "00000000-0000-4000-8000-000000000004",
+    "description": "Corner Market",
+    "category": "Groceries",
+    "status": "posted",
+    "cleared": true,
+    "flexible": true
+   },
    {
     "id": "00000000-0000-4000-9000-999999999999",
     "date": "2026-09-03",
@@ -8465,10 +8561,22 @@
    "title": "Steady saver, bills on autopilot",
    "week": [
     {
-     "category": "Dining",
+     "category": "Groceries",
      "cells": [
       0,
       0,
+      143,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "category": "Dining",
+     "cells": [
+      0,
+      44,
       0,
       96,
       0,
@@ -8489,6 +8597,11 @@
     {
      "kind": "autopilot",
      "count": 8
+    },
+    {
+     "kind": "card",
+     "pct": 66,
+     "account": "Visa Rewards"
     }
    ],
    "move": null,

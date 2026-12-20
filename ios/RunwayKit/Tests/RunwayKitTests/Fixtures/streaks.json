@@ -3770,6 +3770,42 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9400-000000000001",
+     "date": "2026-11-22",
+     "amountCents": 2340,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000002",
+     "date": "2026-11-23",
+     "amountCents": 575,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Bean There",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000003",
+     "date": "2026-11-24",
+     "amountCents": 1860,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9000-999999999999",
      "date": "2026-11-25",
      "amountCents": 1250,
@@ -3980,21 +4016,21 @@
     {
      "date": "2026-11-22",
      "limitCents": 6000,
-     "spentCents": 0,
+     "spentCents": 2340,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-23",
      "limitCents": 6000,
-     "spentCents": 0,
+     "spentCents": 575,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-24",
      "limitCents": 6000,
-     "spentCents": 0,
+     "spentCents": 1860,
      "under": true,
      "lean": false
     }
@@ -4006,20 +4042,20 @@
     {
      "date": "2026-11-23",
      "limitCents": 6000,
-     "spentCents": 0,
+     "spentCents": 575,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-24",
      "limitCents": 6000,
-     "spentCents": 0,
+     "spentCents": 1860,
      "under": true,
      "lean": false
     }
    ],
    "under": 2,
-   "spentCents": 1250,
+   "spentCents": 3685,
    "limitCents": 12000
   },
   "history": {
@@ -4104,21 +4140,21 @@
     {
      "date": "2026-11-22",
      "limitCents": 6000,
-     "spentCents": 0,
+     "spentCents": 2340,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-23",
      "limitCents": 6000,
-     "spentCents": 0,
+     "spentCents": 575,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-24",
      "limitCents": 6000,
-     "spentCents": 0,
+     "spentCents": 1860,
      "under": true,
      "lean": false
     }
@@ -4130,15 +4166,51 @@
   "spend": [
    {
     "date": "2026-11-24",
-    "parts": []
+    "parts": [
+     {
+      "category": "Groceries",
+      "cents": 1860,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9400-000000000003",
+        "description": "Corner Market",
+        "cents": 1860
+       }
+      ]
+     }
+    ]
    },
    {
     "date": "2026-11-23",
-    "parts": []
+    "parts": [
+     {
+      "category": "Dining",
+      "cents": 575,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9400-000000000002",
+        "description": "Bean There",
+        "cents": 575
+       }
+      ]
+     }
+    ]
    },
    {
     "date": "2026-11-22",
-    "parts": []
+    "parts": [
+     {
+      "category": "Groceries",
+      "cents": 2340,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9400-000000000001",
+        "description": "Corner Market",
+        "cents": 2340
+       }
+      ]
+     }
+    ]
    },
    {
     "date": "2026-11-21",
@@ -7993,6 +8065,42 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9400-000000000001",
+     "date": "2026-11-22",
+     "amountCents": 2340,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000002",
+     "date": "2026-11-23",
+     "amountCents": 575,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Bean There",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000003",
+     "date": "2026-11-24",
+     "amountCents": 1860,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9000-999999999999",
      "date": "2026-11-25",
      "amountCents": 1250,
@@ -8198,14 +8306,14 @@
     {
      "date": "2026-11-23",
      "limitCents": 6000,
-     "spentCents": 0,
+     "spentCents": 575,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-24",
      "limitCents": 6000,
-     "spentCents": 0,
+     "spentCents": 1860,
      "under": true,
      "lean": false
     }
@@ -8217,20 +8325,20 @@
     {
      "date": "2026-11-23",
      "limitCents": 6000,
-     "spentCents": 0,
+     "spentCents": 575,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-24",
      "limitCents": 6000,
-     "spentCents": 0,
+     "spentCents": 1860,
      "under": true,
      "lean": false
     }
    ],
    "under": 2,
-   "spentCents": 1250,
+   "spentCents": 3685,
    "limitCents": 12000
   },
   "history": {
@@ -8315,14 +8423,14 @@
     {
      "date": "2026-11-23",
      "limitCents": 6000,
-     "spentCents": 0,
+     "spentCents": 575,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-24",
      "limitCents": 6000,
-     "spentCents": 0,
+     "spentCents": 1860,
      "under": true,
      "lean": false
     }
@@ -8334,15 +8442,51 @@
   "spend": [
    {
     "date": "2026-11-24",
-    "parts": []
+    "parts": [
+     {
+      "category": "Groceries",
+      "cents": 1860,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9400-000000000003",
+        "description": "Corner Market",
+        "cents": 1860
+       }
+      ]
+     }
+    ]
    },
    {
     "date": "2026-11-23",
-    "parts": []
+    "parts": [
+     {
+      "category": "Dining",
+      "cents": 575,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9400-000000000002",
+        "description": "Bean There",
+        "cents": 575
+       }
+      ]
+     }
+    ]
    },
    {
     "date": "2026-11-22",
-    "parts": []
+    "parts": [
+     {
+      "category": "Groceries",
+      "cents": 2340,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9400-000000000001",
+        "description": "Corner Market",
+        "cents": 2340
+       }
+      ]
+     }
+    ]
    },
    {
     "date": "2026-11-21",
@@ -12197,6 +12341,42 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9400-000000000001",
+     "date": "2026-11-26",
+     "amountCents": 2340,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000002",
+     "date": "2026-11-27",
+     "amountCents": 575,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Bean There",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000003",
+     "date": "2026-11-28",
+     "amountCents": 1860,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9000-999999999999",
      "date": "2026-11-29",
      "amountCents": 1250,
@@ -12317,7 +12497,7 @@
    },
    {
     "date": "2026-11-28",
-    "cents": 6850,
+    "cents": 8710,
     "lean": false
    }
   ],
@@ -12407,21 +12587,21 @@
     {
      "date": "2026-11-26",
      "limitCents": 6000,
-     "spentCents": 0,
+     "spentCents": 2340,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-27",
      "limitCents": 6000,
-     "spentCents": 0,
+     "spentCents": 575,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-28",
-     "limitCents": 6850,
-     "spentCents": 4550,
+     "limitCents": 8710,
+     "spentCents": 6410,
      "under": true,
      "lean": false
     }
@@ -12454,28 +12634,28 @@
     {
      "date": "2026-11-26",
      "limitCents": 6000,
-     "spentCents": 0,
+     "spentCents": 2340,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-27",
      "limitCents": 6000,
-     "spentCents": 0,
+     "spentCents": 575,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-28",
-     "limitCents": 6850,
-     "spentCents": 4550,
+     "limitCents": 8710,
+     "spentCents": 6410,
      "under": true,
      "lean": false
     }
    ],
    "under": 6,
-   "spentCents": 25495,
-   "limitCents": 45545
+   "spentCents": 30270,
+   "limitCents": 47405
   },
   "history": {
    "results": [
@@ -12559,21 +12739,21 @@
     {
      "date": "2026-11-26",
      "limitCents": 6000,
-     "spentCents": 0,
+     "spentCents": 2340,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-27",
      "limitCents": 6000,
-     "spentCents": 0,
+     "spentCents": 575,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-28",
-     "limitCents": 6850,
-     "spentCents": 4550,
+     "limitCents": 8710,
+     "spentCents": 6410,
      "under": true,
      "lean": false
     }
@@ -12596,16 +12776,51 @@
         "cents": 4550
        }
       ]
+     },
+     {
+      "category": "Groceries",
+      "cents": 1860,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9400-000000000003",
+        "description": "Corner Market",
+        "cents": 1860
+       }
+      ]
      }
     ]
    },
    {
     "date": "2026-11-27",
-    "parts": []
+    "parts": [
+     {
+      "category": "Dining",
+      "cents": 575,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9400-000000000002",
+        "description": "Bean There",
+        "cents": 575
+       }
+      ]
+     }
+    ]
    },
    {
     "date": "2026-11-26",
-    "parts": []
+    "parts": [
+     {
+      "category": "Groceries",
+      "cents": 2340,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9400-000000000001",
+        "description": "Corner Market",
+        "cents": 2340
+       }
+      ]
+     }
+    ]
    },
    {
     "date": "2026-11-25",
@@ -16455,6 +16670,42 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9400-000000000001",
+     "date": "2026-11-26",
+     "amountCents": 2340,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000002",
+     "date": "2026-11-27",
+     "amountCents": 575,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Bean There",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000003",
+     "date": "2026-11-28",
+     "amountCents": 1860,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9000-999999999999",
      "date": "2026-11-29",
      "amountCents": 1250,
@@ -16570,7 +16821,7 @@
    },
    {
     "date": "2026-11-28",
-    "cents": 6850,
+    "cents": 8710,
     "lean": false
    }
   ],
@@ -16660,14 +16911,14 @@
     {
      "date": "2026-11-27",
      "limitCents": 6000,
-     "spentCents": 0,
+     "spentCents": 575,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-28",
-     "limitCents": 6850,
-     "spentCents": 4550,
+     "limitCents": 8710,
+     "spentCents": 6410,
      "under": true,
      "lean": false
     }
@@ -16700,21 +16951,21 @@
     {
      "date": "2026-11-27",
      "limitCents": 6000,
-     "spentCents": 0,
+     "spentCents": 575,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-28",
-     "limitCents": 6850,
-     "spentCents": 4550,
+     "limitCents": 8710,
+     "spentCents": 6410,
      "under": true,
      "lean": false
     }
    ],
    "under": 5,
-   "spentCents": 25495,
-   "limitCents": 39545
+   "spentCents": 27930,
+   "limitCents": 41405
   },
   "history": {
    "results": [
@@ -16798,14 +17049,14 @@
     {
      "date": "2026-11-27",
      "limitCents": 6000,
-     "spentCents": 0,
+     "spentCents": 575,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-11-28",
-     "limitCents": 6850,
-     "spentCents": 4550,
+     "limitCents": 8710,
+     "spentCents": 6410,
      "under": true,
      "lean": false
     }
@@ -16828,16 +17079,51 @@
         "cents": 4550
        }
       ]
+     },
+     {
+      "category": "Groceries",
+      "cents": 1860,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9400-000000000003",
+        "description": "Corner Market",
+        "cents": 1860
+       }
+      ]
      }
     ]
    },
    {
     "date": "2026-11-27",
-    "parts": []
+    "parts": [
+     {
+      "category": "Dining",
+      "cents": 575,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9400-000000000002",
+        "description": "Bean There",
+        "cents": 575
+       }
+      ]
+     }
+    ]
    },
    {
     "date": "2026-11-26",
-    "parts": []
+    "parts": [
+     {
+      "category": "Groceries",
+      "cents": 2340,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9400-000000000001",
+        "description": "Corner Market",
+        "cents": 2340
+       }
+      ]
+     }
+    ]
    },
    {
     "date": "2026-11-25",
@@ -20687,6 +20973,42 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9400-000000000001",
+     "date": "2026-12-03",
+     "amountCents": 2340,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000002",
+     "date": "2026-12-04",
+     "amountCents": 575,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Bean There",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000003",
+     "date": "2026-12-05",
+     "amountCents": 1860,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9000-999999999999",
      "date": "2026-12-06",
      "amountCents": 1250,
@@ -20807,7 +21129,7 @@
    },
    {
     "date": "2026-12-05",
-    "cents": 6850,
+    "cents": 8710,
     "lean": false
    }
   ],
@@ -20897,21 +21219,21 @@
     {
      "date": "2026-12-03",
      "limitCents": 6000,
-     "spentCents": 0,
+     "spentCents": 2340,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-04",
      "limitCents": 6000,
-     "spentCents": 0,
+     "spentCents": 575,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-05",
-     "limitCents": 6850,
-     "spentCents": 4550,
+     "limitCents": 8710,
+     "spentCents": 6410,
      "under": true,
      "lean": false
     }
@@ -20944,28 +21266,28 @@
     {
      "date": "2026-12-03",
      "limitCents": 6000,
-     "spentCents": 0,
+     "spentCents": 2340,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-04",
      "limitCents": 6000,
-     "spentCents": 0,
+     "spentCents": 575,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-05",
-     "limitCents": 6850,
-     "spentCents": 4550,
+     "limitCents": 8710,
+     "spentCents": 6410,
      "under": true,
      "lean": false
     }
    ],
    "under": 6,
-   "spentCents": 25495,
-   "limitCents": 45545
+   "spentCents": 30270,
+   "limitCents": 47405
   },
   "history": {
    "results": [
@@ -21049,21 +21371,21 @@
     {
      "date": "2026-12-03",
      "limitCents": 6000,
-     "spentCents": 0,
+     "spentCents": 2340,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-04",
      "limitCents": 6000,
-     "spentCents": 0,
+     "spentCents": 575,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-05",
-     "limitCents": 6850,
-     "spentCents": 4550,
+     "limitCents": 8710,
+     "spentCents": 6410,
      "under": true,
      "lean": false
     }
@@ -21086,16 +21408,51 @@
         "cents": 4550
        }
       ]
+     },
+     {
+      "category": "Groceries",
+      "cents": 1860,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9400-000000000003",
+        "description": "Corner Market",
+        "cents": 1860
+       }
+      ]
      }
     ]
    },
    {
     "date": "2026-12-04",
-    "parts": []
+    "parts": [
+     {
+      "category": "Dining",
+      "cents": 575,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9400-000000000002",
+        "description": "Bean There",
+        "cents": 575
+       }
+      ]
+     }
+    ]
    },
    {
     "date": "2026-12-03",
-    "parts": []
+    "parts": [
+     {
+      "category": "Groceries",
+      "cents": 2340,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9400-000000000001",
+        "description": "Corner Market",
+        "cents": 2340
+       }
+      ]
+     }
+    ]
    },
    {
     "date": "2026-12-02",
@@ -24945,6 +25302,42 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9400-000000000001",
+     "date": "2026-12-03",
+     "amountCents": 2340,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000002",
+     "date": "2026-12-04",
+     "amountCents": 575,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Bean There",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000003",
+     "date": "2026-12-05",
+     "amountCents": 1860,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9000-999999999999",
      "date": "2026-12-06",
      "amountCents": 1250,
@@ -25060,7 +25453,7 @@
    },
    {
     "date": "2026-12-05",
-    "cents": 6850,
+    "cents": 8710,
     "lean": false
    }
   ],
@@ -25150,14 +25543,14 @@
     {
      "date": "2026-12-04",
      "limitCents": 6000,
-     "spentCents": 0,
+     "spentCents": 575,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-05",
-     "limitCents": 6850,
-     "spentCents": 4550,
+     "limitCents": 8710,
+     "spentCents": 6410,
      "under": true,
      "lean": false
     }
@@ -25190,21 +25583,21 @@
     {
      "date": "2026-12-04",
      "limitCents": 6000,
-     "spentCents": 0,
+     "spentCents": 575,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-05",
-     "limitCents": 6850,
-     "spentCents": 4550,
+     "limitCents": 8710,
+     "spentCents": 6410,
      "under": true,
      "lean": false
     }
    ],
    "under": 5,
-   "spentCents": 25495,
-   "limitCents": 39545
+   "spentCents": 27930,
+   "limitCents": 41405
   },
   "history": {
    "results": [
@@ -25288,14 +25681,14 @@
     {
      "date": "2026-12-04",
      "limitCents": 6000,
-     "spentCents": 0,
+     "spentCents": 575,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-05",
-     "limitCents": 6850,
-     "spentCents": 4550,
+     "limitCents": 8710,
+     "spentCents": 6410,
      "under": true,
      "lean": false
     }
@@ -25318,16 +25711,51 @@
         "cents": 4550
        }
       ]
+     },
+     {
+      "category": "Groceries",
+      "cents": 1860,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9400-000000000003",
+        "description": "Corner Market",
+        "cents": 1860
+       }
+      ]
      }
     ]
    },
    {
     "date": "2026-12-04",
-    "parts": []
+    "parts": [
+     {
+      "category": "Dining",
+      "cents": 575,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9400-000000000002",
+        "description": "Bean There",
+        "cents": 575
+       }
+      ]
+     }
+    ]
    },
    {
     "date": "2026-12-03",
-    "parts": []
+    "parts": [
+     {
+      "category": "Groceries",
+      "cents": 2340,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9400-000000000001",
+        "description": "Corner Market",
+        "cents": 2340
+       }
+      ]
+     }
+    ]
    },
    {
     "date": "2026-12-02",
@@ -29177,6 +29605,42 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9400-000000000001",
+     "date": "2026-12-17",
+     "amountCents": 2340,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000002",
+     "date": "2026-12-18",
+     "amountCents": 575,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Bean There",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000003",
+     "date": "2026-12-19",
+     "amountCents": 1860,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9000-999999999999",
      "date": "2026-12-20",
      "amountCents": 1250,
@@ -29297,7 +29761,7 @@
    },
    {
     "date": "2026-12-19",
-    "cents": 6850,
+    "cents": 8710,
     "lean": false
    }
   ],
@@ -29387,21 +29851,21 @@
     {
      "date": "2026-12-17",
      "limitCents": 6000,
-     "spentCents": 0,
+     "spentCents": 2340,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-18",
      "limitCents": 6000,
-     "spentCents": 0,
+     "spentCents": 575,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-19",
-     "limitCents": 6850,
-     "spentCents": 4550,
+     "limitCents": 8710,
+     "spentCents": 6410,
      "under": true,
      "lean": false
     }
@@ -29434,28 +29898,28 @@
     {
      "date": "2026-12-17",
      "limitCents": 6000,
-     "spentCents": 0,
+     "spentCents": 2340,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-18",
      "limitCents": 6000,
-     "spentCents": 0,
+     "spentCents": 575,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-19",
-     "limitCents": 6850,
-     "spentCents": 4550,
+     "limitCents": 8710,
+     "spentCents": 6410,
      "under": true,
      "lean": false
     }
    ],
    "under": 6,
-   "spentCents": 25495,
-   "limitCents": 45545
+   "spentCents": 30270,
+   "limitCents": 47405
   },
   "history": {
    "results": [
@@ -29539,21 +30003,21 @@
     {
      "date": "2026-12-17",
      "limitCents": 6000,
-     "spentCents": 0,
+     "spentCents": 2340,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-18",
      "limitCents": 6000,
-     "spentCents": 0,
+     "spentCents": 575,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-19",
-     "limitCents": 6850,
-     "spentCents": 4550,
+     "limitCents": 8710,
+     "spentCents": 6410,
      "under": true,
      "lean": false
     }
@@ -29576,16 +30040,51 @@
         "cents": 4550
        }
       ]
+     },
+     {
+      "category": "Groceries",
+      "cents": 1860,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9400-000000000003",
+        "description": "Corner Market",
+        "cents": 1860
+       }
+      ]
      }
     ]
    },
    {
     "date": "2026-12-18",
-    "parts": []
+    "parts": [
+     {
+      "category": "Dining",
+      "cents": 575,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9400-000000000002",
+        "description": "Bean There",
+        "cents": 575
+       }
+      ]
+     }
+    ]
    },
    {
     "date": "2026-12-17",
-    "parts": []
+    "parts": [
+     {
+      "category": "Groceries",
+      "cents": 2340,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9400-000000000001",
+        "description": "Corner Market",
+        "cents": 2340
+       }
+      ]
+     }
+    ]
    },
    {
     "date": "2026-12-16",
@@ -33435,6 +33934,42 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9400-000000000001",
+     "date": "2026-12-17",
+     "amountCents": 2340,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000002",
+     "date": "2026-12-18",
+     "amountCents": 575,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Bean There",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000003",
+     "date": "2026-12-19",
+     "amountCents": 1860,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9000-999999999999",
      "date": "2026-12-20",
      "amountCents": 1250,
@@ -33550,7 +34085,7 @@
    },
    {
     "date": "2026-12-19",
-    "cents": 6850,
+    "cents": 8710,
     "lean": false
    }
   ],
@@ -33640,14 +34175,14 @@
     {
      "date": "2026-12-18",
      "limitCents": 6000,
-     "spentCents": 0,
+     "spentCents": 575,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-19",
-     "limitCents": 6850,
-     "spentCents": 4550,
+     "limitCents": 8710,
+     "spentCents": 6410,
      "under": true,
      "lean": false
     }
@@ -33680,21 +34215,21 @@
     {
      "date": "2026-12-18",
      "limitCents": 6000,
-     "spentCents": 0,
+     "spentCents": 575,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-19",
-     "limitCents": 6850,
-     "spentCents": 4550,
+     "limitCents": 8710,
+     "spentCents": 6410,
      "under": true,
      "lean": false
     }
    ],
    "under": 5,
-   "spentCents": 25495,
-   "limitCents": 39545
+   "spentCents": 27930,
+   "limitCents": 41405
   },
   "history": {
    "results": [
@@ -33778,14 +34313,14 @@
     {
      "date": "2026-12-18",
      "limitCents": 6000,
-     "spentCents": 0,
+     "spentCents": 575,
      "under": true,
      "lean": false
     },
     {
      "date": "2026-12-19",
-     "limitCents": 6850,
-     "spentCents": 4550,
+     "limitCents": 8710,
+     "spentCents": 6410,
      "under": true,
      "lean": false
     }
@@ -33808,16 +34343,51 @@
         "cents": 4550
        }
       ]
+     },
+     {
+      "category": "Groceries",
+      "cents": 1860,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9400-000000000003",
+        "description": "Corner Market",
+        "cents": 1860
+       }
+      ]
      }
     ]
    },
    {
     "date": "2026-12-18",
-    "parts": []
+    "parts": [
+     {
+      "category": "Dining",
+      "cents": 575,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9400-000000000002",
+        "description": "Bean There",
+        "cents": 575
+       }
+      ]
+     }
+    ]
    },
    {
     "date": "2026-12-17",
-    "parts": []
+    "parts": [
+     {
+      "category": "Groceries",
+      "cents": 2340,
+      "items": [
+       {
+        "id": "00000000-0000-4000-9400-000000000001",
+        "description": "Corner Market",
+        "cents": 2340
+       }
+      ]
+     }
+    ]
    },
    {
     "date": "2026-12-16",

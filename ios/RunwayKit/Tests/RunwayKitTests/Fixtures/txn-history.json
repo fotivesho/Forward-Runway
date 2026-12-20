@@ -3521,6 +3521,42 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9400-000000000001",
+     "date": "2026-12-02",
+     "amountCents": 2340,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000002",
+     "date": "2026-12-03",
+     "amountCents": 575,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Bean There",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000003",
+     "date": "2026-12-04",
+     "amountCents": 1860,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9000-999999999999",
      "date": "2026-12-05",
      "amountCents": 1250,
@@ -4845,6 +4881,13 @@
         "cents": 750,
         "accountId": "00000000-0000-4000-8000-000000000004",
         "description": "Bean There"
+       },
+       {
+        "id": "00000000-0000-4000-9400-000000000002",
+        "date": "2026-12-03",
+        "cents": 575,
+        "accountId": "00000000-0000-4000-8000-000000000004",
+        "description": "Bean There"
        }
       ],
       "bars": [
@@ -4887,37 +4930,37 @@
         "key": "2026-12-01",
         "label": "Dec",
         "title": "December",
-        "cents": 2528,
-        "doneCents": 0,
+        "cents": 3269,
+        "doneCents": 575,
         "kind": "now"
        },
        {
         "key": "2027-01-01",
         "label": "Jan",
         "title": "January",
-        "cents": 2917,
+        "cents": 3108,
         "kind": "ahead"
        }
       ],
       "unit": "month",
-      "count": 13,
-      "usualCents": 638,
-      "perMonthCents": 2917,
-      "suggestedCents": 2917,
+      "count": 14,
+      "usualCents": 625,
+      "perMonthCents": 3108,
+      "suggestedCents": 3108,
       "often": "Weekly",
-      "totalCents": 18425
+      "totalCents": 19000
      },
      "stats": [
       {
        "period": "all",
        "expected": {
-        "count": 28,
-        "totalCents": 18425,
-        "avgCents": 658,
-        "trendPct": 4,
-        "trendCents": 28,
+        "count": 29,
+        "totalCents": 19000,
+        "avgCents": 655,
+        "trendPct": 11,
+        "trendCents": 69,
         "findings": [
-         "Steady lately."
+         "Up about $1 a time lately."
         ],
         "biggest": {
          "id": "00000000-0000-4000-9100-000000001051",
@@ -4931,14 +4974,14 @@
       {
        "period": "90d",
        "expected": {
-        "count": 13,
-        "totalCents": 8750,
-        "avgCents": 673,
-        "trendPct": 2,
-        "trendCents": 13,
+        "count": 14,
+        "totalCents": 9325,
+        "avgCents": 666,
+        "trendPct": 10,
+        "trendCents": 64,
         "findings": [
          "Most often on Thursdays.",
-         "Steady lately."
+         "Up about $1 a time lately."
         ],
         "biggest": {
          "id": "00000000-0000-4000-9100-000000000440",
@@ -4952,13 +4995,13 @@
       {
        "period": "year",
        "expected": {
-        "count": 28,
-        "totalCents": 18425,
-        "avgCents": 658,
-        "trendPct": 4,
-        "trendCents": 28,
+        "count": 29,
+        "totalCents": 19000,
+        "avgCents": 655,
+        "trendPct": 11,
+        "trendCents": 69,
         "findings": [
-         "Steady lately."
+         "Up about $1 a time lately."
         ],
         "biggest": {
          "id": "00000000-0000-4000-9100-000000001051",
@@ -7948,6 +7991,118 @@
      "txnId": "00000000-0000-4000-9300-000000000005",
      "expected": null,
      "stats": []
+    },
+    {
+     "txnId": "00000000-0000-4000-9400-000000000001",
+     "expected": {
+      "items": [
+       {
+        "id": "00000000-0000-4000-9400-000000000001",
+        "date": "2026-12-02",
+        "cents": 2340,
+        "accountId": "00000000-0000-4000-8000-000000000001",
+        "description": "Corner Market"
+       },
+       {
+        "id": "00000000-0000-4000-9400-000000000003",
+        "date": "2026-12-04",
+        "cents": 1860,
+        "accountId": "00000000-0000-4000-8000-000000000004",
+        "description": "Corner Market"
+       }
+      ],
+      "bars": [
+       {
+        "key": "2026-12-01",
+        "label": "Dec",
+        "title": "December",
+        "cents": 7840,
+        "doneCents": 4200,
+        "kind": "now"
+       },
+       {
+        "key": "2027-01-01",
+        "label": "Jan",
+        "title": "January",
+        "cents": 4200,
+        "kind": "ahead"
+       }
+      ],
+      "unit": "month",
+      "count": 2,
+      "usualCents": 2100,
+      "perMonthCents": 4200,
+      "suggestedCents": 4200,
+      "totalCents": 4200
+     },
+     "stats": [
+      {
+       "period": "all",
+       "expected": {
+        "count": 2,
+        "totalCents": 4200,
+        "avgCents": 2100,
+        "trendPct": null,
+        "trendCents": null,
+        "findings": [],
+        "biggest": {
+         "id": "00000000-0000-4000-9400-000000000001",
+         "date": "2026-12-02",
+         "cents": 2340,
+         "accountId": "00000000-0000-4000-8000-000000000001",
+         "description": "Corner Market"
+        }
+       }
+      },
+      {
+       "period": "90d",
+       "expected": {
+        "count": 2,
+        "totalCents": 4200,
+        "avgCents": 2100,
+        "trendPct": null,
+        "trendCents": null,
+        "findings": [],
+        "biggest": {
+         "id": "00000000-0000-4000-9400-000000000001",
+         "date": "2026-12-02",
+         "cents": 2340,
+         "accountId": "00000000-0000-4000-8000-000000000001",
+         "description": "Corner Market"
+        }
+       }
+      },
+      {
+       "period": "year",
+       "expected": {
+        "count": 2,
+        "totalCents": 4200,
+        "avgCents": 2100,
+        "trendPct": null,
+        "trendCents": null,
+        "findings": [],
+        "biggest": {
+         "id": "00000000-0000-4000-9400-000000000001",
+         "date": "2026-12-02",
+         "cents": 2340,
+         "accountId": "00000000-0000-4000-8000-000000000001",
+         "description": "Corner Market"
+        }
+       }
+      },
+      {
+       "period": "lastYear",
+       "expected": {
+        "count": 0,
+        "totalCents": 0,
+        "avgCents": 0,
+        "trendPct": null,
+        "trendCents": null,
+        "findings": [],
+        "biggest": null
+       }
+      }
+     ]
     }
    ]
   },
@@ -11484,6 +11639,42 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9400-000000000001",
+     "date": "2026-12-17",
+     "amountCents": 2340,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000002",
+     "date": "2026-12-18",
+     "amountCents": 575,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Bean There",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000003",
+     "date": "2026-12-19",
+     "amountCents": 1860,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9000-999999999999",
      "date": "2026-12-20",
      "amountCents": 1250,
@@ -12801,6 +12992,13 @@
         "cents": 750,
         "accountId": "00000000-0000-4000-8000-000000000004",
         "description": "Bean There"
+       },
+       {
+        "id": "00000000-0000-4000-9400-000000000002",
+        "date": "2026-12-18",
+        "cents": 575,
+        "accountId": "00000000-0000-4000-8000-000000000004",
+        "description": "Bean There"
        }
       ],
       "bars": [
@@ -12843,37 +13041,37 @@
         "key": "2026-12-01",
         "label": "Dec",
         "title": "December",
-        "cents": 1819,
-        "doneCents": 750,
+        "cents": 2465,
+        "doneCents": 1325,
         "kind": "now"
        },
        {
         "key": "2027-01-01",
         "label": "Jan",
         "title": "January",
-        "cents": 2917,
+        "cents": 3108,
         "kind": "ahead"
        }
       ],
       "unit": "month",
-      "count": 13,
-      "usualCents": 638,
-      "perMonthCents": 2917,
-      "suggestedCents": 2917,
+      "count": 14,
+      "usualCents": 625,
+      "perMonthCents": 3108,
+      "suggestedCents": 3108,
       "often": "Weekly",
-      "totalCents": 18425
+      "totalCents": 19000
      },
      "stats": [
       {
        "period": "all",
        "expected": {
-        "count": 28,
-        "totalCents": 18425,
-        "avgCents": 658,
-        "trendPct": 4,
-        "trendCents": 28,
+        "count": 29,
+        "totalCents": 19000,
+        "avgCents": 655,
+        "trendPct": 11,
+        "trendCents": 69,
         "findings": [
-         "Steady lately."
+         "Up about $1 a time lately."
         ],
         "biggest": {
          "id": "00000000-0000-4000-9100-000000001051",
@@ -12887,14 +13085,14 @@
       {
        "period": "90d",
        "expected": {
-        "count": 13,
-        "totalCents": 8750,
-        "avgCents": 673,
-        "trendPct": 2,
-        "trendCents": 13,
+        "count": 14,
+        "totalCents": 9325,
+        "avgCents": 666,
+        "trendPct": 10,
+        "trendCents": 64,
         "findings": [
          "Most often on Fridays.",
-         "Steady lately."
+         "Up about $1 a time lately."
         ],
         "biggest": {
          "id": "00000000-0000-4000-9100-000000000440",
@@ -12908,13 +13106,13 @@
       {
        "period": "year",
        "expected": {
-        "count": 28,
-        "totalCents": 18425,
-        "avgCents": 658,
-        "trendPct": 4,
-        "trendCents": 28,
+        "count": 29,
+        "totalCents": 19000,
+        "avgCents": 655,
+        "trendPct": 11,
+        "trendCents": 69,
         "findings": [
-         "Steady lately."
+         "Up about $1 a time lately."
         ],
         "biggest": {
          "id": "00000000-0000-4000-9100-000000001051",
@@ -15868,6 +16066,118 @@
      "txnId": "00000000-0000-4000-9300-000000000005",
      "expected": null,
      "stats": []
+    },
+    {
+     "txnId": "00000000-0000-4000-9400-000000000001",
+     "expected": {
+      "items": [
+       {
+        "id": "00000000-0000-4000-9400-000000000001",
+        "date": "2026-12-17",
+        "cents": 2340,
+        "accountId": "00000000-0000-4000-8000-000000000001",
+        "description": "Corner Market"
+       },
+       {
+        "id": "00000000-0000-4000-9400-000000000003",
+        "date": "2026-12-19",
+        "cents": 1860,
+        "accountId": "00000000-0000-4000-8000-000000000004",
+        "description": "Corner Market"
+       }
+      ],
+      "bars": [
+       {
+        "key": "2026-12-01",
+        "label": "Dec",
+        "title": "December",
+        "cents": 5740,
+        "doneCents": 4200,
+        "kind": "now"
+       },
+       {
+        "key": "2027-01-01",
+        "label": "Jan",
+        "title": "January",
+        "cents": 4200,
+        "kind": "ahead"
+       }
+      ],
+      "unit": "month",
+      "count": 2,
+      "usualCents": 2100,
+      "perMonthCents": 4200,
+      "suggestedCents": 4200,
+      "totalCents": 4200
+     },
+     "stats": [
+      {
+       "period": "all",
+       "expected": {
+        "count": 2,
+        "totalCents": 4200,
+        "avgCents": 2100,
+        "trendPct": null,
+        "trendCents": null,
+        "findings": [],
+        "biggest": {
+         "id": "00000000-0000-4000-9400-000000000001",
+         "date": "2026-12-17",
+         "cents": 2340,
+         "accountId": "00000000-0000-4000-8000-000000000001",
+         "description": "Corner Market"
+        }
+       }
+      },
+      {
+       "period": "90d",
+       "expected": {
+        "count": 2,
+        "totalCents": 4200,
+        "avgCents": 2100,
+        "trendPct": null,
+        "trendCents": null,
+        "findings": [],
+        "biggest": {
+         "id": "00000000-0000-4000-9400-000000000001",
+         "date": "2026-12-17",
+         "cents": 2340,
+         "accountId": "00000000-0000-4000-8000-000000000001",
+         "description": "Corner Market"
+        }
+       }
+      },
+      {
+       "period": "year",
+       "expected": {
+        "count": 2,
+        "totalCents": 4200,
+        "avgCents": 2100,
+        "trendPct": null,
+        "trendCents": null,
+        "findings": [],
+        "biggest": {
+         "id": "00000000-0000-4000-9400-000000000001",
+         "date": "2026-12-17",
+         "cents": 2340,
+         "accountId": "00000000-0000-4000-8000-000000000001",
+         "description": "Corner Market"
+        }
+       }
+      },
+      {
+       "period": "lastYear",
+       "expected": {
+        "count": 0,
+        "totalCents": 0,
+        "avgCents": 0,
+        "trendPct": null,
+        "trendCents": null,
+        "findings": [],
+        "biggest": null
+       }
+      }
+     ]
     }
    ]
   },
@@ -19392,6 +19702,42 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9400-000000000001",
+     "date": "2027-02-23",
+     "amountCents": 2340,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000002",
+     "date": "2027-02-24",
+     "amountCents": 575,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Bean There",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000003",
+     "date": "2027-02-25",
+     "amountCents": 1860,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9000-999999999999",
      "date": "2027-02-26",
      "amountCents": 1250,
@@ -20745,6 +21091,13 @@
         "cents": 750,
         "accountId": "00000000-0000-4000-8000-000000000004",
         "description": "Bean There"
+       },
+       {
+        "id": "00000000-0000-4000-9400-000000000002",
+        "date": "2027-02-24",
+        "cents": 575,
+        "accountId": "00000000-0000-4000-8000-000000000004",
+        "description": "Bean There"
        }
       ],
       "bars": [
@@ -20787,37 +21140,37 @@
         "key": "2027-02-01",
         "label": "Feb",
         "title": "February",
-        "cents": 3544,
-        "doneCents": 3350,
+        "cents": 4132,
+        "doneCents": 3925,
         "kind": "now"
        },
        {
         "key": "2027-03-01",
         "label": "Mar",
         "title": "March",
-        "cents": 2917,
+        "cents": 3108,
         "kind": "ahead"
        }
       ],
       "unit": "month",
-      "count": 13,
-      "usualCents": 638,
-      "perMonthCents": 2917,
-      "suggestedCents": 2917,
+      "count": 14,
+      "usualCents": 625,
+      "perMonthCents": 3108,
+      "suggestedCents": 3108,
       "often": "Weekly",
-      "totalCents": 18425
+      "totalCents": 19000
      },
      "stats": [
       {
        "period": "all",
        "expected": {
-        "count": 28,
-        "totalCents": 18425,
-        "avgCents": 658,
-        "trendPct": 4,
-        "trendCents": 28,
+        "count": 29,
+        "totalCents": 19000,
+        "avgCents": 655,
+        "trendPct": 11,
+        "trendCents": 69,
         "findings": [
-         "Steady lately."
+         "Up about $1 a time lately."
         ],
         "biggest": {
          "id": "00000000-0000-4000-9100-000000001051",
@@ -20831,14 +21184,14 @@
       {
        "period": "90d",
        "expected": {
-        "count": 13,
-        "totalCents": 8750,
-        "avgCents": 673,
-        "trendPct": 2,
-        "trendCents": 13,
+        "count": 14,
+        "totalCents": 9325,
+        "avgCents": 666,
+        "trendPct": 10,
+        "trendCents": 64,
         "findings": [
          "Most often on Wednesdays.",
-         "Steady lately."
+         "Up about $1 a time lately."
         ],
         "biggest": {
          "id": "00000000-0000-4000-9100-000000000440",
@@ -20852,14 +21205,14 @@
       {
        "period": "year",
        "expected": {
-        "count": 9,
-        "totalCents": 6150,
-        "avgCents": 683,
-        "trendPct": 0,
-        "trendCents": 0,
+        "count": 10,
+        "totalCents": 6725,
+        "avgCents": 673,
+        "trendPct": 10,
+        "trendCents": 63,
         "findings": [
          "Most often on Wednesdays.",
-         "Steady lately."
+         "Up about $1 a time lately."
         ],
         "biggest": {
          "id": "00000000-0000-4000-9100-000000000440",
@@ -23903,6 +24256,118 @@
      "txnId": "00000000-0000-4000-9300-000000000005",
      "expected": null,
      "stats": []
+    },
+    {
+     "txnId": "00000000-0000-4000-9400-000000000001",
+     "expected": {
+      "items": [
+       {
+        "id": "00000000-0000-4000-9400-000000000001",
+        "date": "2027-02-23",
+        "cents": 2340,
+        "accountId": "00000000-0000-4000-8000-000000000001",
+        "description": "Corner Market"
+       },
+       {
+        "id": "00000000-0000-4000-9400-000000000003",
+        "date": "2027-02-25",
+        "cents": 1860,
+        "accountId": "00000000-0000-4000-8000-000000000004",
+        "description": "Corner Market"
+       }
+      ],
+      "bars": [
+       {
+        "key": "2027-02-01",
+        "label": "Feb",
+        "title": "February",
+        "cents": 4480,
+        "doneCents": 4200,
+        "kind": "now"
+       },
+       {
+        "key": "2027-03-01",
+        "label": "Mar",
+        "title": "March",
+        "cents": 4200,
+        "kind": "ahead"
+       }
+      ],
+      "unit": "month",
+      "count": 2,
+      "usualCents": 2100,
+      "perMonthCents": 4200,
+      "suggestedCents": 4200,
+      "totalCents": 4200
+     },
+     "stats": [
+      {
+       "period": "all",
+       "expected": {
+        "count": 2,
+        "totalCents": 4200,
+        "avgCents": 2100,
+        "trendPct": null,
+        "trendCents": null,
+        "findings": [],
+        "biggest": {
+         "id": "00000000-0000-4000-9400-000000000001",
+         "date": "2027-02-23",
+         "cents": 2340,
+         "accountId": "00000000-0000-4000-8000-000000000001",
+         "description": "Corner Market"
+        }
+       }
+      },
+      {
+       "period": "90d",
+       "expected": {
+        "count": 2,
+        "totalCents": 4200,
+        "avgCents": 2100,
+        "trendPct": null,
+        "trendCents": null,
+        "findings": [],
+        "biggest": {
+         "id": "00000000-0000-4000-9400-000000000001",
+         "date": "2027-02-23",
+         "cents": 2340,
+         "accountId": "00000000-0000-4000-8000-000000000001",
+         "description": "Corner Market"
+        }
+       }
+      },
+      {
+       "period": "year",
+       "expected": {
+        "count": 2,
+        "totalCents": 4200,
+        "avgCents": 2100,
+        "trendPct": null,
+        "trendCents": null,
+        "findings": [],
+        "biggest": {
+         "id": "00000000-0000-4000-9400-000000000001",
+         "date": "2027-02-23",
+         "cents": 2340,
+         "accountId": "00000000-0000-4000-8000-000000000001",
+         "description": "Corner Market"
+        }
+       }
+      },
+      {
+       "period": "lastYear",
+       "expected": {
+        "count": 0,
+        "totalCents": 0,
+        "avgCents": 0,
+        "trendPct": null,
+        "trendCents": null,
+        "findings": [],
+        "biggest": null
+       }
+      }
+     ]
     }
    ]
   },

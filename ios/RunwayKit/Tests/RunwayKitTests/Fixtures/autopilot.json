@@ -116,14 +116,14 @@
      ]
     },
     "everyday": {
-     "cents": 194500,
-     "spent": 10370,
+     "cents": 195200,
+     "spent": 15145,
      "planned": 40000,
      "categories": [
       {
        "category": "Dining",
        "budgetCents": 74500,
-       "spentCents": 10370,
+       "spentCents": 10945,
        "planned": []
       },
       {
@@ -135,7 +135,7 @@
       {
        "category": "Groceries",
        "budgetCents": 43500,
-       "spentCents": 0,
+       "spentCents": 4200,
        "planned": [
         {
          "key": "r-00000000-0000-4000-a000-000000000009-2026-12-28",
@@ -195,9 +195,9 @@
       }
      ]
     },
-    "plannedCents": 478998,
-    "goneCents": 179370,
-    "freeCents": 21002
+    "plannedCents": 479698,
+    "goneCents": 184145,
+    "freeCents": 20302
    },
    "rules": [
     {
@@ -340,8 +340,8 @@
     "outCents": 284498,
     "doneCents": 169000,
     "yoursCents": 215502,
-    "spentCents": 10370,
-    "leftCents": 205132,
+    "spentCents": 15145,
+    "leftCents": 200357,
     "groups": [
      {
       "key": "home",
@@ -576,19 +576,19 @@
     },
     "everyday": {
      "cents": 202925,
-     "spent": 140810,
+     "spent": 145585,
      "planned": 10000,
      "categories": [
       {
        "category": "Dining",
        "budgetCents": 70500,
-       "spentCents": 66960,
+       "spentCents": 67535,
        "planned": []
       },
       {
        "category": "Groceries",
        "budgetCents": 51000,
-       "spentCents": 6325,
+       "spentCents": 10525,
        "planned": [
         {
          "key": "r-00000000-0000-4000-a000-000000000009-2027-02-28",
@@ -637,7 +637,7 @@
      ]
     },
     "plannedCents": 487424,
-    "goneCents": 395309,
+    "goneCents": 400084,
     "freeCents": 12576
    },
    "rules": [
@@ -781,8 +781,8 @@
     "outCents": 284499,
     "doneCents": 254499,
     "yoursCents": 215501,
-    "spentCents": 140810,
-    "leftCents": 74691,
+    "spentCents": 145585,
+    "leftCents": 69916,
     "groups": [
      {
       "key": "home",

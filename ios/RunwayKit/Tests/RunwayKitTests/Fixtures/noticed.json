@@ -3769,6 +3769,42 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9400-000000000001",
+     "date": "2026-11-30",
+     "amountCents": 2340,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000002",
+     "date": "2026-12-01",
+     "amountCents": 575,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Bean There",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000003",
+     "date": "2026-12-02",
+     "amountCents": 1860,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9000-999999999999",
      "date": "2026-12-03",
      "amountCents": 1250,
@@ -3900,9 +3936,9 @@
     "icon": "Dining",
     "tone": "warn",
     "title": "Eating out more, cooking less",
-    "stat": "+$191/mo",
-    "detail": "76% of your food money went to eating out in the last two months, up from 58% before. That's about $191 a month more on restaurants than your old mix.",
-    "impactCents": 19083,
+    "stat": "+$180/mo",
+    "detail": "74% of your food money went to eating out in the last two months, up from 58% before. That's about $180 a month more on restaurants than your old mix.",
+    "impactCents": 17975,
     "actions": []
    },
    {
@@ -3962,8 +3998,8 @@
       "key": "2026-12-01",
       "label": "Dec",
       "title": "December so far",
-      "cents": 1250,
-      "doneCents": 1250,
+      "cents": 1825,
+      "doneCents": 1825,
       "kind": "now"
      }
     ],
@@ -3981,9 +4017,9 @@
     "tone": "good",
     "category": "Groceries",
     "title": "Groceries down last month",
-    "stat": "−$197",
-    "detail": "$273 last month, against a usual $470. You kept $197.",
-    "impactCents": 19675,
+    "stat": "−$173",
+    "detail": "$296 last month, against a usual $470. You kept $173.",
+    "impactCents": 17335,
     "bars": [
      {
       "key": "2026-06-01",
@@ -4024,15 +4060,15 @@
       "key": "2026-11-01",
       "label": "Nov",
       "title": "November",
-      "cents": 27300,
+      "cents": 29640,
       "kind": "past"
      },
      {
       "key": "2026-12-01",
       "label": "Dec",
       "title": "December so far",
-      "cents": 0,
-      "doneCents": 0,
+      "cents": 1860,
+      "doneCents": 1860,
       "kind": "now"
      }
     ],
@@ -4069,7 +4105,7 @@
     "icon": "income",
     "tone": "warn",
     "title": "Payday splurge",
-    "stat": "+$60",
+    "stat": "+$59",
     "detail": "In the 3 days after you get paid, you usually spend about $185, compared with $126 over 3 normal days. It's very common. Planning one payday treat ahead of time keeps the rest of the pay period comfortable.",
     "impactCents": 3000,
     "actions": [],
@@ -7876,6 +7912,42 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9400-000000000001",
+     "date": "2026-12-12",
+     "amountCents": 2340,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000002",
+     "date": "2026-12-13",
+     "amountCents": 575,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Bean There",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000003",
+     "date": "2026-12-14",
+     "amountCents": 1860,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9000-999999999999",
      "date": "2026-12-15",
      "amountCents": 1250,
@@ -8007,9 +8079,9 @@
     "icon": "Dining",
     "tone": "warn",
     "title": "Eating out more, cooking less",
-    "stat": "+$203/mo",
-    "detail": "76% of your food money went to eating out in the last two months, up from 58% before. That's about $203 a month more on restaurants than your old mix.",
-    "impactCents": 20279,
+    "stat": "+$192/mo",
+    "detail": "75% of your food money went to eating out in the last two months, up from 58% before. That's about $192 a month more on restaurants than your old mix.",
+    "impactCents": 19173,
     "actions": []
    },
    {
@@ -8069,8 +8141,8 @@
       "key": "2026-12-01",
       "label": "Dec",
       "title": "December so far",
-      "cents": 6325,
-      "doneCents": 6325,
+      "cents": 10525,
+      "doneCents": 10525,
       "kind": "now"
      }
     ],
@@ -8134,8 +8206,8 @@
       "key": "2026-12-01",
       "label": "Dec",
       "title": "December so far",
-      "cents": 39545,
-      "doneCents": 39545,
+      "cents": 40120,
+      "doneCents": 40120,
       "kind": "now"
      }
     ],
@@ -8241,7 +8313,7 @@
     "icon": "income",
     "tone": "warn",
     "title": "Payday splurge",
-    "stat": "+$98",
+    "stat": "+$97",
     "detail": "In the 3 days after you get paid, you usually spend about $218, compared with $120 over 3 normal days. It's very common. Planning one payday treat ahead of time keeps the rest of the pay period comfortable.",
     "impactCents": 3000,
     "actions": [],
@@ -12036,6 +12108,42 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9400-000000000001",
+     "date": "2026-12-18",
+     "amountCents": 2340,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000002",
+     "date": "2026-12-19",
+     "amountCents": 575,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Bean There",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000003",
+     "date": "2026-12-20",
+     "amountCents": 1860,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9000-999999999999",
      "date": "2026-12-21",
      "amountCents": 1250,
@@ -12092,17 +12200,6 @@
   "rating": {},
   "limit": 8,
   "expected": [
-   {
-    "id": "mix-2026-12",
-    "kind": "mix",
-    "icon": "Dining",
-    "tone": "warn",
-    "title": "Eating out more, cooking less",
-    "stat": "+$203/mo",
-    "detail": "76% of your food money went to eating out in the last two months, up from 58% before. That's about $203 a month more on restaurants than your old mix.",
-    "impactCents": 20279,
-    "actions": []
-   },
    {
     "id": "hot-Shopping-2026-11-01",
     "kind": "hot",
@@ -12169,6 +12266,17 @@
     "actions": []
    },
    {
+    "id": "mix-2026-12",
+    "kind": "mix",
+    "icon": "Dining",
+    "tone": "warn",
+    "title": "Eating out more, cooking less",
+    "stat": "+$192/mo",
+    "detail": "75% of your food money went to eating out in the last two months, up from 58% before. That's about $192 a month more on restaurants than your old mix.",
+    "impactCents": 19173,
+    "actions": []
+   },
+   {
     "id": "win-Groceries-2026-11-01",
     "kind": "win",
     "icon": "Groceries",
@@ -12225,8 +12333,8 @@
       "key": "2026-12-01",
       "label": "Dec",
       "title": "December so far",
-      "cents": 6325,
-      "doneCents": 6325,
+      "cents": 10525,
+      "doneCents": 10525,
       "kind": "now"
      }
     ],
@@ -12263,7 +12371,7 @@
     "icon": "income",
     "tone": "warn",
     "title": "Payday splurge",
-    "stat": "+$98",
+    "stat": "+$97",
     "detail": "In the 3 days after you get paid, you usually spend about $218, compared with $120 over 3 normal days. It's very common. Planning one payday treat ahead of time keeps the rest of the pay period comfortable.",
     "impactCents": 3000,
     "actions": [],
@@ -16099,6 +16207,42 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9400-000000000001",
+     "date": "2027-01-17",
+     "amountCents": 2340,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000002",
+     "date": "2027-01-18",
+     "amountCents": 575,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Bean There",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000003",
+     "date": "2027-01-19",
+     "amountCents": 1860,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9000-999999999999",
      "date": "2027-01-20",
      "amountCents": 1250,
@@ -16226,9 +16370,9 @@
     "icon": "Dining",
     "tone": "warn",
     "title": "Eating out more, cooking less",
-    "stat": "+$187/mo",
-    "detail": "76% of your food money went to eating out in the last two months, up from 59% before. That's about $187 a month more on restaurants than your old mix.",
-    "impactCents": 18677,
+    "stat": "+$176/mo",
+    "detail": "74% of your food money went to eating out in the last two months, up from 59% before. That's about $176 a month more on restaurants than your old mix.",
+    "impactCents": 17561,
     "actions": []
    },
    {
@@ -16288,8 +16432,8 @@
       "key": "2027-01-01",
       "label": "Jan",
       "title": "January so far",
-      "cents": 6325,
-      "doneCents": 6325,
+      "cents": 10525,
+      "doneCents": 10525,
       "kind": "now"
      }
     ],
@@ -16326,7 +16470,7 @@
     "icon": "income",
     "tone": "warn",
     "title": "Payday splurge",
-    "stat": "+$55",
+    "stat": "+$54",
     "detail": "In the 3 days after you get paid, you usually spend about $181, compared with $127 over 3 normal days. It's very common. Planning one payday treat ahead of time keeps the rest of the pay period comfortable.",
     "impactCents": 3000,
     "actions": [],
@@ -20150,6 +20294,42 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9400-000000000001",
+     "date": "2027-02-23",
+     "amountCents": 2340,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000002",
+     "date": "2027-02-24",
+     "amountCents": 575,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Bean There",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000003",
+     "date": "2027-02-25",
+     "amountCents": 1860,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9000-999999999999",
      "date": "2027-02-26",
      "amountCents": 1250,
@@ -20277,9 +20457,9 @@
     "icon": "Dining",
     "tone": "warn",
     "title": "Eating out more, cooking less",
-    "stat": "+$193/mo",
-    "detail": "76% of your food money went to eating out in the last two months, up from 58% before. That's about $193 a month more on restaurants than your old mix.",
-    "impactCents": 19332,
+    "stat": "+$182/mo",
+    "detail": "74% of your food money went to eating out in the last two months, up from 58% before. That's about $182 a month more on restaurants than your old mix.",
+    "impactCents": 18226,
     "actions": []
    },
    {
@@ -20332,8 +20512,8 @@
       "key": "2027-02-01",
       "label": "Feb",
       "title": "February so far",
-      "cents": 6325,
-      "doneCents": 6325,
+      "cents": 10525,
+      "doneCents": 10525,
       "kind": "now"
      }
     ],
@@ -24235,6 +24415,42 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9400-000000000001",
+     "date": "2027-04-09",
+     "amountCents": 2340,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000002",
+     "date": "2027-04-10",
+     "amountCents": 575,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Bean There",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000003",
+     "date": "2027-04-11",
+     "amountCents": 1860,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9000-999999999999",
      "date": "2027-04-12",
      "amountCents": 1250,
@@ -24366,9 +24582,9 @@
     "icon": "Dining",
     "tone": "warn",
     "title": "Eating out more, cooking less",
-    "stat": "+$203/mo",
-    "detail": "76% of your food money went to eating out in the last two months, up from 58% before. That's about $203 a month more on restaurants than your old mix.",
-    "impactCents": 20279,
+    "stat": "+$192/mo",
+    "detail": "75% of your food money went to eating out in the last two months, up from 58% before. That's about $192 a month more on restaurants than your old mix.",
+    "impactCents": 19173,
     "actions": []
    },
    {
@@ -24428,8 +24644,8 @@
       "key": "2027-04-01",
       "label": "Apr",
       "title": "April so far",
-      "cents": 6325,
-      "doneCents": 6325,
+      "cents": 10525,
+      "doneCents": 10525,
       "kind": "now"
      }
     ],
@@ -24531,7 +24747,7 @@
     "icon": "income",
     "tone": "warn",
     "title": "Payday splurge",
-    "stat": "+$98",
+    "stat": "+$97",
     "detail": "In the 3 days after you get paid, you usually spend about $218, compared with $120 over 3 normal days. It's very common. Planning one payday treat ahead of time keeps the rest of the pay period comfortable.",
     "impactCents": 3000,
     "actions": [],
@@ -28326,6 +28542,42 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9400-000000000001",
+     "date": "2027-06-29",
+     "amountCents": 2340,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000002",
+     "date": "2027-06-30",
+     "amountCents": 575,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Bean There",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000003",
+     "date": "2027-07-01",
+     "amountCents": 1860,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9000-999999999999",
      "date": "2027-07-02",
      "amountCents": 1250,
@@ -28457,9 +28709,9 @@
     "icon": "Dining",
     "tone": "warn",
     "title": "Eating out more, cooking less",
-    "stat": "+$193/mo",
-    "detail": "76% of your food money went to eating out in the last two months, up from 58% before. That's about $193 a month more on restaurants than your old mix.",
-    "impactCents": 19332,
+    "stat": "+$182/mo",
+    "detail": "74% of your food money went to eating out in the last two months, up from 58% before. That's about $182 a month more on restaurants than your old mix.",
+    "impactCents": 18226,
     "actions": []
    },
    {
@@ -28469,9 +28721,9 @@
     "tone": "warn",
     "category": "Dining",
     "title": "Dining keeps creeping up",
-    "stat": "+$170 since Apr",
-    "detail": "It's climbed three months running, from about $659 in April to $829 last month.",
-    "impactCents": 17035,
+    "stat": "+$176 since Apr",
+    "detail": "It's climbed three months running, from about $659 in April to $835 last month.",
+    "impactCents": 17610,
     "bars": [
      {
       "key": "2027-01-01",
@@ -28512,7 +28764,7 @@
       "key": "2027-06-01",
       "label": "Jun",
       "title": "June",
-      "cents": 82910,
+      "cents": 83485,
       "kind": "past"
      },
      {
@@ -28538,9 +28790,9 @@
     "tone": "good",
     "category": "Groceries",
     "title": "Groceries down last month",
-    "stat": "−$170",
-    "detail": "$273 last month, against a usual $443. You kept $170.",
-    "impactCents": 17000,
+    "stat": "−$147",
+    "detail": "$296 last month, against a usual $443. You kept $147.",
+    "impactCents": 14660,
     "bars": [
      {
       "key": "2027-01-01",
@@ -28581,15 +28833,15 @@
       "key": "2027-06-01",
       "label": "Jun",
       "title": "June",
-      "cents": 27300,
+      "cents": 29640,
       "kind": "past"
      },
      {
       "key": "2027-07-01",
       "label": "Jul",
       "title": "July so far",
-      "cents": 0,
-      "doneCents": 0,
+      "cents": 1860,
+      "doneCents": 1860,
       "kind": "now"
      }
     ],
@@ -32433,6 +32685,42 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9400-000000000001",
+     "date": "2028-02-26",
+     "amountCents": 2340,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000002",
+     "date": "2028-02-27",
+     "amountCents": 575,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Bean There",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000003",
+     "date": "2028-02-28",
+     "amountCents": 1860,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9000-999999999999",
      "date": "2028-02-29",
      "amountCents": 1250,
@@ -32553,9 +32841,9 @@
     "icon": "Dining",
     "tone": "warn",
     "title": "Eating out more, cooking less",
-    "stat": "+$203/mo",
-    "detail": "76% of your food money went to eating out in the last two months, up from 58% before. That's about $203 a month more on restaurants than your old mix.",
-    "impactCents": 20279,
+    "stat": "+$192/mo",
+    "detail": "75% of your food money went to eating out in the last two months, up from 58% before. That's about $192 a month more on restaurants than your old mix.",
+    "impactCents": 19173,
     "actions": []
    },
    {
@@ -32608,8 +32896,8 @@
       "key": "2028-02-01",
       "label": "Feb",
       "title": "February so far",
-      "cents": 21550,
-      "doneCents": 21550,
+      "cents": 25750,
+      "doneCents": 25750,
       "kind": "now"
      }
     ],
@@ -32646,7 +32934,7 @@
     "icon": "income",
     "tone": "warn",
     "title": "Payday splurge",
-    "stat": "+$98",
+    "stat": "+$97",
     "detail": "In the 3 days after you get paid, you usually spend about $218, compared with $120 over 3 normal days. It's very common. Planning one payday treat ahead of time keeps the rest of the pay period comfortable.",
     "impactCents": 3000,
     "actions": [],
@@ -36439,6 +36727,42 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9400-000000000001",
+     "date": "2026-12-18",
+     "amountCents": 2340,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000002",
+     "date": "2026-12-19",
+     "amountCents": 575,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Bean There",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000003",
+     "date": "2026-12-20",
+     "amountCents": 1860,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9000-999999999999",
      "date": "2026-12-21",
      "amountCents": 1250,
@@ -36660,9 +36984,9 @@
     "icon": "Dining",
     "tone": "warn",
     "title": "Eating out more, cooking less",
-    "stat": "+$203/mo",
-    "detail": "76% of your food money went to eating out in the last two months, up from 58% before. That's about $203 a month more on restaurants than your old mix.",
-    "impactCents": 20279,
+    "stat": "+$192/mo",
+    "detail": "75% of your food money went to eating out in the last two months, up from 58% before. That's about $192 a month more on restaurants than your old mix.",
+    "impactCents": 19173,
     "actions": []
    },
    {
@@ -36722,8 +37046,8 @@
       "key": "2026-12-01",
       "label": "Dec",
       "title": "December so far",
-      "cents": 6325,
-      "doneCents": 6325,
+      "cents": 10525,
+      "doneCents": 10525,
       "kind": "now"
      }
     ],
@@ -40582,6 +40906,42 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9400-000000000001",
+     "date": "2026-12-18",
+     "amountCents": 2340,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000002",
+     "date": "2026-12-19",
+     "amountCents": 575,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Bean There",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000003",
+     "date": "2026-12-20",
+     "amountCents": 1860,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9000-999999999999",
      "date": "2026-12-21",
      "amountCents": 1250,
@@ -40803,9 +41163,9 @@
     "icon": "Dining",
     "tone": "warn",
     "title": "Eating out more, cooking less",
-    "stat": "+$203/mo",
-    "detail": "76% of your food money went to eating out in the last two months, up from 58% before. That's about $203 a month more on restaurants than your old mix.",
-    "impactCents": 20279,
+    "stat": "+$192/mo",
+    "detail": "75% of your food money went to eating out in the last two months, up from 58% before. That's about $192 a month more on restaurants than your old mix.",
+    "impactCents": 19173,
     "actions": []
    },
    {
@@ -40865,8 +41225,8 @@
       "key": "2026-12-01",
       "label": "Dec",
       "title": "December so far",
-      "cents": 6325,
-      "doneCents": 6325,
+      "cents": 10525,
+      "doneCents": 10525,
       "kind": "now"
      }
     ],
@@ -44725,6 +45085,42 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9400-000000000001",
+     "date": "2026-12-18",
+     "amountCents": 2340,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000002",
+     "date": "2026-12-19",
+     "amountCents": 575,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Bean There",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000003",
+     "date": "2026-12-20",
+     "amountCents": 1860,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9000-999999999999",
      "date": "2026-12-21",
      "amountCents": 1250,
@@ -44934,9 +45330,9 @@
     "icon": "Dining",
     "tone": "warn",
     "title": "Eating out more, cooking less",
-    "stat": "+$203/mo",
-    "detail": "76% of your food money went to eating out in the last two months, up from 58% before. That's about $203 a month more on restaurants than your old mix.",
-    "impactCents": 20279,
+    "stat": "+$192/mo",
+    "detail": "75% of your food money went to eating out in the last two months, up from 58% before. That's about $192 a month more on restaurants than your old mix.",
+    "impactCents": 19173,
     "actions": []
    },
    {
@@ -44996,8 +45392,8 @@
       "key": "2026-12-01",
       "label": "Dec",
       "title": "December so far",
-      "cents": 6325,
-      "doneCents": 6325,
+      "cents": 10525,
+      "doneCents": 10525,
       "kind": "now"
      }
     ],
@@ -48899,6 +49295,42 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9400-000000000001",
+     "date": "2026-12-18",
+     "amountCents": 2340,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000002",
+     "date": "2026-12-19",
+     "amountCents": 575,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Bean There",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000003",
+     "date": "2026-12-20",
+     "amountCents": 1860,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9000-999999999999",
      "date": "2026-12-21",
      "amountCents": 1250,
@@ -49634,9 +50066,9 @@
     "tone": "warn",
     "category": "Dining",
     "title": "Dining is heading for a big month",
-    "stat": "~$1,200",
-    "detail": "$989 already, more than you'd normally spend by the 21st (about $494). An ordinary rest of December puts it near $1,200, against a usual $716.",
-    "impactCents": 48498,
+    "stat": "~$1,206",
+    "detail": "$995 already, more than you'd normally spend by the 21st (about $494). An ordinary rest of December puts it near $1,206, against a usual $716.",
+    "impactCents": 49073,
     "bars": [
      {
       "key": "2026-06-01",
@@ -49684,8 +50116,8 @@
       "key": "2026-12-01",
       "label": "Dec",
       "title": "December, likely",
-      "cents": 120048,
-      "doneCents": 98910,
+      "cents": 120623,
+      "doneCents": 99485,
       "kind": "now"
      }
     ],
@@ -49704,20 +50136,10 @@
      "00000000-0000-4000-9200-000000000288",
      "00000000-0000-4000-9300-000000000001",
      "00000000-0000-4000-9300-000000000003",
+     "00000000-0000-4000-9400-000000000002",
      "00000000-0000-4000-9000-999999999999",
      "big-dinner"
     ],
-    "actions": []
-   },
-   {
-    "id": "mix-2026-12",
-    "kind": "mix",
-    "icon": "Dining",
-    "tone": "warn",
-    "title": "Eating out more, cooking less",
-    "stat": "+$324/mo",
-    "detail": "81% of your food money went to eating out in the last two months, up from 59% before. That's about $324 a month more on restaurants than your old mix.",
-    "impactCents": 32441,
     "actions": []
    },
    {
@@ -49730,6 +50152,17 @@
     "stat": "13×",
     "detail": "13 times in the last 30 days, against about 7 usually. At about $57 each, the extra ones came to $323.",
     "impactCents": 32300,
+    "actions": []
+   },
+   {
+    "id": "mix-2026-12",
+    "kind": "mix",
+    "icon": "Dining",
+    "tone": "warn",
+    "title": "Eating out more, cooking less",
+    "stat": "+$313/mo",
+    "detail": "80% of your food money went to eating out in the last two months, up from 59% before. That's about $313 a month more on restaurants than your old mix.",
+    "impactCents": 31326,
     "actions": []
    },
    {
@@ -49801,8 +50234,8 @@
       "key": "2026-12-01",
       "label": "Dec",
       "title": "December so far",
-      "cents": 6325,
-      "doneCents": 6325,
+      "cents": 10525,
+      "doneCents": 10525,
       "kind": "now"
      }
     ],
@@ -49858,7 +50291,7 @@
     "title": "Big one: Chez Fancy",
     "stat": "$400",
     "detail": "Dec 16, about 12× a typical Dining charge ($34). Work or reimbursed? Exclude it.",
-    "impactCents": 12192,
+    "impactCents": 12200,
     "txnIds": [
      "big-dinner"
     ],
@@ -49926,10 +50359,10 @@
     "kind": "small",
     "icon": "spend",
     "tone": "info",
-    "title": "38 small buys added up",
-    "stat": "$368",
-    "detail": "Under $20 each, 38 of them in the last 30 days, mostly coffee (29) and books (5). That's 13% of your everyday spending, and easy to miss one at a time.",
-    "impactCents": 9188,
+    "title": "40 small buys added up",
+    "stat": "$392",
+    "detail": "Under $20 each, 40 of them in the last 30 days, mostly coffee (29) and dining (5). That's 13% of your everyday spending, and easy to miss one at a time.",
+    "impactCents": 9796,
     "txnIds": [
      "00000000-0000-4000-9000-000000000240",
      "00000000-0000-4000-9000-000000000230",
@@ -49942,6 +50375,8 @@
      "00000000-0000-4000-9200-000000000286",
      "00000000-0000-4000-9200-000000000287",
      "00000000-0000-4000-9200-000000000288",
+     "00000000-0000-4000-9400-000000000002",
+     "00000000-0000-4000-9400-000000000003",
      "00000000-0000-4000-9000-999999999999",
      "cof-old-2-4",
      "cof-0",
@@ -53833,6 +54268,42 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9400-000000000001",
+     "date": "2026-12-18",
+     "amountCents": 2340,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000002",
+     "date": "2026-12-19",
+     "amountCents": 575,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Bean There",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000003",
+     "date": "2026-12-20",
+     "amountCents": 1860,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9000-999999999999",
      "date": "2026-12-21",
      "amountCents": 1250,
@@ -54568,9 +55039,9 @@
     "tone": "warn",
     "category": "Dining",
     "title": "Dining is heading for a big month",
-    "stat": "~$1,200",
-    "detail": "$989 already, more than you'd normally spend by the 21st (about $494). An ordinary rest of December puts it near $1,200, against a usual $716.",
-    "impactCents": 48498,
+    "stat": "~$1,206",
+    "detail": "$995 already, more than you'd normally spend by the 21st (about $494). An ordinary rest of December puts it near $1,206, against a usual $716.",
+    "impactCents": 49073,
     "bars": [
      {
       "key": "2026-06-01",
@@ -54618,8 +55089,8 @@
       "key": "2026-12-01",
       "label": "Dec",
       "title": "December, likely",
-      "cents": 120048,
-      "doneCents": 98910,
+      "cents": 120623,
+      "doneCents": 99485,
       "kind": "now"
      }
     ],
@@ -54638,20 +55109,10 @@
      "00000000-0000-4000-9200-000000000288",
      "00000000-0000-4000-9300-000000000001",
      "00000000-0000-4000-9300-000000000003",
+     "00000000-0000-4000-9400-000000000002",
      "00000000-0000-4000-9000-999999999999",
      "big-dinner"
     ],
-    "actions": []
-   },
-   {
-    "id": "mix-2026-12",
-    "kind": "mix",
-    "icon": "Dining",
-    "tone": "warn",
-    "title": "Eating out more, cooking less",
-    "stat": "+$324/mo",
-    "detail": "81% of your food money went to eating out in the last two months, up from 59% before. That's about $324 a month more on restaurants than your old mix.",
-    "impactCents": 32441,
     "actions": []
    },
    {
@@ -54664,6 +55125,17 @@
     "stat": "13×",
     "detail": "13 times in the last 30 days, against about 7 usually. At about $57 each, the extra ones came to $323.",
     "impactCents": 32300,
+    "actions": []
+   },
+   {
+    "id": "mix-2026-12",
+    "kind": "mix",
+    "icon": "Dining",
+    "tone": "warn",
+    "title": "Eating out more, cooking less",
+    "stat": "+$313/mo",
+    "detail": "80% of your food money went to eating out in the last two months, up from 59% before. That's about $313 a month more on restaurants than your old mix.",
+    "impactCents": 31326,
     "actions": []
    },
    {
@@ -54735,8 +55207,8 @@
       "key": "2026-12-01",
       "label": "Dec",
       "title": "December so far",
-      "cents": 6325,
-      "doneCents": 6325,
+      "cents": 10525,
+      "doneCents": 10525,
       "kind": "now"
      }
     ],
@@ -58555,6 +59027,42 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9400-000000000001",
+     "date": "2026-11-30",
+     "amountCents": 2340,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000002",
+     "date": "2026-12-01",
+     "amountCents": 575,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Bean There",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000003",
+     "date": "2026-12-02",
+     "amountCents": 1860,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9000-999999999999",
      "date": "2026-12-03",
      "amountCents": 1250,
@@ -58618,71 +59126,6 @@
   },
   "limit": 30,
   "expected": [
-   {
-    "id": "win-Groceries-2026-11-01",
-    "kind": "win",
-    "icon": "Groceries",
-    "tone": "good",
-    "category": "Groceries",
-    "title": "Groceries down last month",
-    "stat": "−$197",
-    "detail": "$273 last month, against a usual $470. You kept $197.",
-    "impactCents": 19675,
-    "bars": [
-     {
-      "key": "2026-06-01",
-      "label": "Jun",
-      "title": "June",
-      "cents": 33750,
-      "kind": "past"
-     },
-     {
-      "key": "2026-07-01",
-      "label": "Jul",
-      "title": "July",
-      "cents": 56850,
-      "kind": "past"
-     },
-     {
-      "key": "2026-08-01",
-      "label": "Aug",
-      "title": "August",
-      "cents": 58700,
-      "kind": "past"
-     },
-     {
-      "key": "2026-09-01",
-      "label": "Sep",
-      "title": "September",
-      "cents": 39525,
-      "kind": "past"
-     },
-     {
-      "key": "2026-10-01",
-      "label": "Oct",
-      "title": "October",
-      "cents": 46975,
-      "kind": "past"
-     },
-     {
-      "key": "2026-11-01",
-      "label": "Nov",
-      "title": "November",
-      "cents": 27300,
-      "kind": "past"
-     },
-     {
-      "key": "2026-12-01",
-      "label": "Dec",
-      "title": "December so far",
-      "cents": 0,
-      "doneCents": 0,
-      "kind": "now"
-     }
-    ],
-    "avgCents": 46975,
-    "actions": []
-   },
    {
     "id": "hot-Shopping-2026-11-01",
     "kind": "hot",
@@ -58753,6 +59196,71 @@
     }
    },
    {
+    "id": "win-Groceries-2026-11-01",
+    "kind": "win",
+    "icon": "Groceries",
+    "tone": "good",
+    "category": "Groceries",
+    "title": "Groceries down last month",
+    "stat": "−$173",
+    "detail": "$296 last month, against a usual $470. You kept $173.",
+    "impactCents": 17335,
+    "bars": [
+     {
+      "key": "2026-06-01",
+      "label": "Jun",
+      "title": "June",
+      "cents": 33750,
+      "kind": "past"
+     },
+     {
+      "key": "2026-07-01",
+      "label": "Jul",
+      "title": "July",
+      "cents": 56850,
+      "kind": "past"
+     },
+     {
+      "key": "2026-08-01",
+      "label": "Aug",
+      "title": "August",
+      "cents": 58700,
+      "kind": "past"
+     },
+     {
+      "key": "2026-09-01",
+      "label": "Sep",
+      "title": "September",
+      "cents": 39525,
+      "kind": "past"
+     },
+     {
+      "key": "2026-10-01",
+      "label": "Oct",
+      "title": "October",
+      "cents": 46975,
+      "kind": "past"
+     },
+     {
+      "key": "2026-11-01",
+      "label": "Nov",
+      "title": "November",
+      "cents": 29640,
+      "kind": "past"
+     },
+     {
+      "key": "2026-12-01",
+      "label": "Dec",
+      "title": "December so far",
+      "cents": 1860,
+      "doneCents": 1860,
+      "kind": "now"
+     }
+    ],
+    "avgCents": 46975,
+    "actions": []
+   },
+   {
     "id": "hot-Dining-2026-11-01",
     "kind": "hot",
     "icon": "Dining",
@@ -58809,8 +59317,8 @@
       "key": "2026-12-01",
       "label": "Dec",
       "title": "December so far",
-      "cents": 1250,
-      "doneCents": 1250,
+      "cents": 1825,
+      "doneCents": 1825,
       "kind": "now"
      }
     ],
@@ -58827,7 +59335,7 @@
     "icon": "income",
     "tone": "warn",
     "title": "Payday splurge",
-    "stat": "+$60",
+    "stat": "+$59",
     "detail": "In the 3 days after you get paid, you usually spend about $185, compared with $126 over 3 normal days. It's very common. Planning one payday treat ahead of time keeps the rest of the pay period comfortable.",
     "impactCents": 3000,
     "actions": [],

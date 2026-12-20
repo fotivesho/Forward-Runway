@@ -3758,6 +3758,42 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9400-000000000001",
+     "date": "2026-12-02",
+     "amountCents": 2340,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000002",
+     "date": "2026-12-03",
+     "amountCents": 575,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Bean There",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000003",
+     "date": "2026-12-04",
+     "amountCents": 1860,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9000-999999999999",
      "date": "2026-12-05",
      "amountCents": 1250,
@@ -3906,7 +3942,8 @@
     "current": true,
     "categories": {
      "Housing": 165000,
-     "Dining": 10370,
+     "Dining": 10945,
+     "Groceries": 4200,
      "Fitness": 4000
     }
    }
@@ -4111,14 +4148,14 @@
       {
        "month": "2026-12-01",
        "label": "Dec",
-       "cents": 10370,
+       "cents": 10945,
        "current": true
       }
      ],
      "avgCents": 73724,
-     "nowCents": 10370,
+     "nowCents": 10945,
      "vs": {
-      "text": "−$191 vs pace",
+      "text": "−$185 vs pace",
       "tone": "brand"
      },
      "trend": 9,
@@ -4255,14 +4292,14 @@
       {
        "month": "2026-12-01",
        "label": "Dec",
-       "cents": 0,
+       "cents": 4200,
        "current": true
       }
      ],
      "avgCents": 48475,
-     "nowCents": 0,
+     "nowCents": 4200,
      "vs": {
-      "text": "−$194 vs pace",
+      "text": "−$152 vs pace",
       "tone": "brand"
      },
      "trend": -41,
@@ -8351,6 +8388,42 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9400-000000000001",
+     "date": "2026-12-17",
+     "amountCents": 2340,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000002",
+     "date": "2026-12-18",
+     "amountCents": 575,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Bean There",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000003",
+     "date": "2026-12-19",
+     "amountCents": 1860,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9000-999999999999",
      "date": "2026-12-20",
      "amountCents": 1250,
@@ -8498,10 +8571,10 @@
     "current": true,
     "categories": {
      "Housing": 165000,
-     "Dining": 57385,
+     "Dining": 57960,
      "Shopping": 36225,
      "Utilities": 20500,
-     "Groceries": 6325,
+     "Groceries": 10525,
      "Fitness": 4000,
      "Entertainment": 3850,
      "Transport": 2375,
@@ -8711,14 +8784,14 @@
       {
        "month": "2026-12-01",
        "label": "Dec",
-       "cents": 57385,
+       "cents": 57960,
        "current": true
       }
      ],
      "avgCents": 73761,
-     "nowCents": 57385,
+     "nowCents": 57960,
      "vs": {
-      "text": "+$279 vs pace",
+      "text": "+$285 vs pace",
       "tone": "warn"
      },
      "trend": -5,
@@ -8855,14 +8928,14 @@
       {
        "month": "2026-12-01",
        "label": "Dec",
-       "cents": 6325,
+       "cents": 10525,
        "current": true
       }
      ],
      "avgCents": 50045,
-     "nowCents": 6325,
+     "nowCents": 10525,
      "vs": {
-      "text": "−$137 vs pace",
+      "text": "−$95 vs pace",
       "tone": "brand"
      },
      "trend": -14,
@@ -12939,6 +13012,42 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9400-000000000001",
+     "date": "2027-02-23",
+     "amountCents": 2340,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000002",
+     "date": "2027-02-24",
+     "amountCents": 575,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Bean There",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000003",
+     "date": "2027-02-25",
+     "amountCents": 1860,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9000-999999999999",
      "date": "2027-02-26",
      "amountCents": 1250,
@@ -13085,10 +13194,10 @@
     "current": true,
     "categories": {
      "Housing": 165000,
-     "Dining": 66960,
+     "Dining": 67535,
      "Shopping": 48525,
      "Utilities": 20500,
-     "Groceries": 6325,
+     "Groceries": 10525,
      "Transport": 5600,
      "Coffee": 5050,
      "Personal care": 4500,
@@ -13299,14 +13408,14 @@
       {
        "month": "2027-02-01",
        "label": "Feb",
-       "cents": 66960,
+       "cents": 67535,
        "current": true
       }
      ],
      "avgCents": 73246,
-     "nowCents": 66960,
+     "nowCents": 67535,
      "vs": {
-      "text": "−$63 vs avg",
+      "text": "−$57 vs avg",
       "tone": "brand"
      },
      "trend": 2,
@@ -13443,14 +13552,14 @@
       {
        "month": "2027-02-01",
        "label": "Feb",
-       "cents": 6325,
+       "cents": 10525,
        "current": true
       }
      ],
      "avgCents": 51355,
-     "nowCents": 6325,
+     "nowCents": 10525,
      "vs": {
-      "text": "−$142 vs pace",
+      "text": "−$100 vs pace",
       "tone": "brand"
      },
      "trend": -2,

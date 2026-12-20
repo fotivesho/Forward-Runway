@@ -124,6 +124,18 @@ public enum SampleHousehold {
                 note: n == 1 ? "Jordan's birthday dinner, split the wine" : nil
             ))
         }
+        // The last few days always have a little everyday spending, so recent days never look empty.
+        let lastDays: [(Int, Int, Int, String, String, String)] = [
+            (1, 3, 2_340, "Corner Market", "Groceries", ID.checking),
+            (2, 2, 575, "Bean There", "Dining", ID.visa),
+            (3, 1, 1_860, "Corner Market", "Groceries", ID.visa),
+        ]
+        for (n, ago, cents, description, category, account) in lastDays {
+            transactions.append(OneTimeTransaction(
+                id: "00000000-0000-4000-9400-\(pad(n, 12))", date: daysAgo(ago), amountCents: cents, direction: .outflow,
+                accountId: account, description: description, category: category, status: .posted, cleared: true, flexible: true
+            ))
+        }
         transactions.append(OneTimeTransaction(
             id: "00000000-0000-4000-9000-999999999999", date: today, amountCents: 1_250, direction: .outflow,
             accountId: ID.checking, description: "Lunch", category: "Dining", status: .posted, flexible: true

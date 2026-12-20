@@ -3761,6 +3761,42 @@
     "flexible": true
    },
    {
+    "id": "00000000-0000-4000-9400-000000000001",
+    "date": "2027-02-23",
+    "amountCents": 2340,
+    "direction": "out",
+    "accountId": "00000000-0000-4000-8000-000000000001",
+    "description": "Corner Market",
+    "category": "Groceries",
+    "status": "posted",
+    "cleared": true,
+    "flexible": true
+   },
+   {
+    "id": "00000000-0000-4000-9400-000000000002",
+    "date": "2027-02-24",
+    "amountCents": 575,
+    "direction": "out",
+    "accountId": "00000000-0000-4000-8000-000000000004",
+    "description": "Bean There",
+    "category": "Dining",
+    "status": "posted",
+    "cleared": true,
+    "flexible": true
+   },
+   {
+    "id": "00000000-0000-4000-9400-000000000003",
+    "date": "2027-02-25",
+    "amountCents": 1860,
+    "direction": "out",
+    "accountId": "00000000-0000-4000-8000-000000000004",
+    "description": "Corner Market",
+    "category": "Groceries",
+    "status": "posted",
+    "cleared": true,
+    "flexible": true
+   },
+   {
     "id": "00000000-0000-4000-9000-999999999999",
     "date": "2027-02-26",
     "amountCents": 1250,

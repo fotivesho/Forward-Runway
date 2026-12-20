@@ -1758,6 +1758,24 @@
    "c": 9120,
    "cat": "Dining",
    "desc": "Osteria Nove"
+  },
+  {
+   "d": "2026-12-02",
+   "c": 2340,
+   "cat": "Groceries",
+   "desc": "Corner Market"
+  },
+  {
+   "d": "2026-12-03",
+   "c": 575,
+   "cat": "Dining",
+   "desc": "Bean There"
+  },
+  {
+   "d": "2026-12-04",
+   "c": 1860,
+   "cat": "Groceries",
+   "desc": "Corner Market"
   }
  ],
  "profiles": [
@@ -1765,11 +1783,11 @@
    "cat": "Dining",
    "profile": {
     "cat": "Dining",
-    "count": 128,
-    "perWeek": 5.005586592178771,
-    "perWeekCents": 16972,
-    "avgCents": 3391,
-    "lowCents": 1950,
+    "count": 129,
+    "perWeek": 5.044692737430167,
+    "perWeekCents": 16994,
+    "avgCents": 3369,
+    "lowCents": 1925,
     "highCents": 4600,
     "treatCents": 5425,
     "months": [
@@ -1800,7 +1818,7 @@
      },
      {
       "month": "2026-12-01",
-      "cents": 9120,
+      "cents": 9695,
       "current": true
      }
     ],
@@ -1810,13 +1828,13 @@
      14705,
      40185,
      31325,
-     71525,
+     72100,
      36225,
      226375
     ],
     "busiestDow": 6,
-    "next30Cents": 72736,
-    "oneLessPerMonthCents": 14581,
+    "next30Cents": 72832,
+    "oneLessPerMonthCents": 14487,
     "top": [
      {
       "desc": "Dinner out",
@@ -1840,12 +1858,12 @@
    "cat": "Groceries",
    "profile": {
     "cat": "Groceries",
-    "count": 39,
-    "perWeek": 1.5251396648044693,
-    "perWeekCents": 10289,
-    "avgCents": 6746,
-    "lowCents": 5725,
-    "highCents": 7875,
+    "count": 41,
+    "perWeek": 1.6033519553072624,
+    "perWeekCents": 10453,
+    "avgCents": 6520,
+    "lowCents": 5450,
+    "highCents": 7700,
     "treatCents": 8575,
     "months": [
      {
@@ -1875,7 +1893,7 @@
      },
      {
       "month": "2026-12-01",
-      "cents": 0,
+      "cents": 4200,
       "current": true
      }
     ],
@@ -1884,14 +1902,14 @@
      19675,
      46250,
      57450,
-     38825,
+     41165,
      22175,
-     43550,
+     45410,
      35175
     ],
     "busiestDow": 2,
-    "next30Cents": 44095,
-    "oneLessPerMonthCents": 29008,
+    "next30Cents": 44799,
+    "oneLessPerMonthCents": 28036,
     "top": [
      {
       "desc": "Harbor Market",
@@ -2607,7 +2625,7 @@
     ]
    },
    "simple": {
-    "cents": 3632,
+    "cents": 3582,
     "source": "your_history",
     "category": "Dining",
     "basis": "Your average dining spend",
@@ -2716,7 +2734,7 @@
     ]
    },
    "simple": {
-    "cents": 3632,
+    "cents": 3582,
     "source": "your_history",
     "category": "Dining",
     "basis": "Your average dining spend",
@@ -2822,7 +2840,7 @@
     ]
    },
    "simple": {
-    "cents": 3632,
+    "cents": 3582,
     "source": "your_history",
     "category": "Dining",
     "basis": "Your average dining spend",
@@ -2931,7 +2949,7 @@
     ]
    },
    "simple": {
-    "cents": 3632,
+    "cents": 3582,
     "source": "your_history",
     "category": "Dining",
     "basis": "Your average dining spend",
@@ -3040,7 +3058,7 @@
     ]
    },
    "simple": {
-    "cents": 3632,
+    "cents": 3582,
     "source": "your_history",
     "category": "Dining",
     "basis": "Your average dining spend",
@@ -4391,7 +4409,7 @@
     ]
    },
    "simple": {
-    "cents": 3632,
+    "cents": 3582,
     "source": "your_history",
     "category": "Dining",
     "basis": "Your average dining spend",
@@ -5024,7 +5042,7 @@
     ]
    },
    "simple": {
-    "cents": 3632,
+    "cents": 3582,
     "source": "your_history",
     "category": "Dining",
     "basis": "Your average dining spend",
@@ -5236,7 +5254,7 @@
     ]
    },
    "simple": {
-    "cents": 3632,
+    "cents": 3582,
     "source": "your_history",
     "category": "Dining",
     "basis": "Your average dining spend",
@@ -5591,7 +5609,7 @@
   {
    "title": "Grand Vin wine bar",
    "simple": {
-    "cents": 3632,
+    "cents": 3582,
     "source": "your_history",
     "category": "Dining",
     "basis": "Your average dining spend",
@@ -5661,7 +5679,7 @@
   {
    "title": "Steak dinner at Keens",
    "simple": {
-    "cents": 3632,
+    "cents": 3582,
     "source": "your_history",
     "category": "Dining",
     "basis": "Your average dining spend",
@@ -5757,10 +5775,10 @@
   }
  ],
  "averages": {
-  "Dining": 3632,
+  "Dining": 3582,
   "Shopping": 4959,
   "Coffee": 651,
-  "Groceries": 6709,
+  "Groceries": 6197,
   "Transport": 2579,
   "Subscriptions": 1167
  },
@@ -9604,6 +9622,42 @@
       "flexible": true
      },
      {
+      "id": "00000000-0000-4000-9400-000000000001",
+      "date": "2026-12-02",
+      "amountCents": 2340,
+      "direction": "out",
+      "accountId": "00000000-0000-4000-8000-000000000001",
+      "description": "Corner Market",
+      "category": "Groceries",
+      "status": "posted",
+      "cleared": true,
+      "flexible": true
+     },
+     {
+      "id": "00000000-0000-4000-9400-000000000002",
+      "date": "2026-12-03",
+      "amountCents": 575,
+      "direction": "out",
+      "accountId": "00000000-0000-4000-8000-000000000004",
+      "description": "Bean There",
+      "category": "Dining",
+      "status": "posted",
+      "cleared": true,
+      "flexible": true
+     },
+     {
+      "id": "00000000-0000-4000-9400-000000000003",
+      "date": "2026-12-04",
+      "amountCents": 1860,
+      "direction": "out",
+      "accountId": "00000000-0000-4000-8000-000000000004",
+      "description": "Corner Market",
+      "category": "Groceries",
+      "status": "posted",
+      "cleared": true,
+      "flexible": true
+     },
+     {
       "id": "00000000-0000-4000-9000-999999999999",
       "date": "2026-12-05",
       "amountCents": 1250,
@@ -10328,28 +10382,28 @@
       "cents": 6325
      },
      {
+      "id": "00000000-0000-4000-9400-000000000001",
+      "description": "Corner Market",
+      "date": "2026-12-02",
+      "cents": 2340
+     },
+     {
       "id": "00000000-0000-4000-9000-000000000060",
       "description": "Corner Goods",
       "date": "2026-11-29",
       "cents": 4250
      },
      {
+      "id": "00000000-0000-4000-9400-000000000002",
+      "description": "Bean There",
+      "date": "2026-12-03",
+      "cents": 575
+     },
+     {
       "id": "00000000-0000-4000-9200-000000000251",
       "description": "Takeout",
       "date": "2026-11-28",
       "cents": 5825
-     },
-     {
-      "id": "00000000-0000-4000-9200-000000000250",
-      "description": "Dinner out",
-      "date": "2026-11-28",
-      "cents": 3625
-     },
-     {
-      "id": "00000000-0000-4000-9000-000000000070",
-      "description": "Morning Cup",
-      "date": "2026-11-28",
-      "cents": 725
      }
     ],
     [
@@ -14266,6 +14320,42 @@
       "flexible": true
      },
      {
+      "id": "00000000-0000-4000-9400-000000000001",
+      "date": "2026-12-02",
+      "amountCents": 2340,
+      "direction": "out",
+      "accountId": "00000000-0000-4000-8000-000000000001",
+      "description": "Corner Market",
+      "category": "Groceries",
+      "status": "posted",
+      "cleared": true,
+      "flexible": true
+     },
+     {
+      "id": "00000000-0000-4000-9400-000000000002",
+      "date": "2026-12-03",
+      "amountCents": 575,
+      "direction": "out",
+      "accountId": "00000000-0000-4000-8000-000000000004",
+      "description": "Bean There",
+      "category": "Dining",
+      "status": "posted",
+      "cleared": true,
+      "flexible": true
+     },
+     {
+      "id": "00000000-0000-4000-9400-000000000003",
+      "date": "2026-12-04",
+      "amountCents": 1860,
+      "direction": "out",
+      "accountId": "00000000-0000-4000-8000-000000000004",
+      "description": "Corner Market",
+      "category": "Groceries",
+      "status": "posted",
+      "cleared": true,
+      "flexible": true
+     },
+     {
       "id": "00000000-0000-4000-9000-999999999999",
       "date": "2026-12-05",
       "amountCents": 1250,
@@ -15504,6 +15594,12 @@
       "cents": 7000
      },
      {
+      "id": "00000000-0000-4000-9400-000000000001",
+      "description": "Corner Market",
+      "date": "2026-12-02",
+      "cents": 2340
+     },
+     {
       "id": "cv3",
       "description": "Corner Bar",
       "date": "2026-12-03",
@@ -15516,16 +15612,10 @@
       "cents": 9120
      },
      {
-      "id": "00000000-0000-4000-9000-000000000050",
-      "description": "Fresh Fields",
-      "date": "2026-11-30",
-      "cents": 6325
-     },
-     {
-      "id": "bl1",
-      "description": "BISTRO LUNE",
-      "date": "2026-11-29",
-      "cents": 7900
+      "id": "00000000-0000-4000-9400-000000000002",
+      "description": "Bean There",
+      "date": "2026-12-03",
+      "cents": 575
      }
     ],
     [
@@ -15554,16 +15644,16 @@
       "cents": 6325
      },
      {
+      "id": "00000000-0000-4000-9400-000000000001",
+      "description": "Corner Market",
+      "date": "2026-12-02",
+      "cents": 2340
+     },
+     {
       "id": "bl1",
       "description": "BISTRO LUNE",
       "date": "2026-11-29",
       "cents": 7900
-     },
-     {
-      "id": "cv3",
-      "description": "Corner Bar",
-      "date": "2026-12-03",
-      "cents": 9100
      }
     ],
     [

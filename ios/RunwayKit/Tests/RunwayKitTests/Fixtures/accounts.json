@@ -3757,6 +3757,42 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9400-000000000001",
+     "date": "2026-12-02",
+     "amountCents": 2340,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000002",
+     "date": "2026-12-03",
+     "amountCents": 575,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Bean There",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000003",
+     "date": "2026-12-04",
+     "amountCents": 1860,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9000-999999999999",
      "date": "2026-12-05",
      "amountCents": 1250,
@@ -4149,7 +4185,7 @@
    "assets": 1664000,
    "owed": 1244000,
    "lowAhead": {
-    "cents": 277781,
+    "cents": 277717,
     "date": "2026-12-08"
    }
   },
@@ -4191,18 +4227,18 @@
       },
       {
        "label": "Everyday until then",
-       "cents": -17859
+       "cents": -18238
       },
       {
        "label": "Kept for your lowest day ahead",
-       "cents": -25046
+       "cents": -25341
       },
       {
        "label": "Your minimum",
        "cents": -50000
       }
      ],
-     "maxCents": 377845,
+     "maxCents": 377171,
      "parts": {
       "scheduledCents": 86000,
       "plansCents": 0,
@@ -4275,18 +4311,18 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -17859
+        "cents": -18238
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -25046
+        "cents": -25341
        },
        {
         "label": "Your minimum",
         "cents": -50000
        }
       ],
-      "maxCents": 377845,
+      "maxCents": 377171,
       "parts": {
        "scheduledCents": 86000,
        "plansCents": 0,
@@ -4299,7 +4335,7 @@
      },
      {
       "due": "2027-01-15",
-      "billCents": 140594,
+      "billCents": 141141,
       "projected": true,
       "lines": [
        {
@@ -4320,22 +4356,22 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -66277
+        "cents": -68045
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -21405
+        "cents": -24048
        },
        {
         "label": "Your minimum",
         "cents": -50000
        }
       ],
-      "maxCents": 476068,
+      "maxCents": 471657,
       "parts": {
        "scheduledCents": 64500,
        "plansCents": 0,
-       "everydayCents": 76094
+       "everydayCents": 76641
       },
       "savingsInCents": 0,
       "closes": "2026-12-20",
@@ -4344,7 +4380,7 @@
      },
      {
       "due": "2027-02-15",
-      "billCents": 199407,
+      "billCents": 200787,
       "projected": true,
       "lines": [
        {
@@ -4365,7 +4401,7 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -193369
+        "cents": -196947
        },
        {
         "label": "Kept for your lowest day ahead",
@@ -4376,11 +4412,11 @@
         "cents": -50000
        }
       ],
-      "maxCents": 534881,
+      "maxCents": 531303,
       "parts": {
        "scheduledCents": 63498,
        "plansCents": 0,
-       "everydayCents": 135909
+       "everydayCents": 137289
       },
       "savingsInCents": 0,
       "closes": "2027-01-20",
@@ -4392,12 +4428,12 @@
      "due": "2027-01-15",
      "closes": "2026-12-20",
      "onCardCents": 38000,
-     "comingCents": 102594,
-     "billCents": 140594,
-     "maxCents": 476068,
-     "gapCents": 335474,
+     "comingCents": 103141,
+     "billCents": 141141,
+     "maxCents": 471657,
+     "gapCents": 330516,
      "daysLeft": 16,
-     "perDayCents": 20967,
+     "perDayCents": 20657,
      "billLines": [
       {
        "label": "On the card now",
@@ -4413,7 +4449,7 @@
       },
       {
        "label": "Everyday spending at your usual pace, to 12/20",
-       "cents": 76094
+       "cents": 76641
       }
      ],
      "maxLines": [
@@ -4435,11 +4471,11 @@
       },
       {
        "label": "Everyday until then",
-       "cents": -66277
+       "cents": -68045
       },
       {
        "label": "Kept for your lowest day ahead",
-       "cents": -21405
+       "cents": -24048
       },
       {
        "label": "Your minimum",
@@ -4456,9 +4492,9 @@
      ]
     ],
     "withCushion": [
-     291800,
-     335400,
-     335400
+     291100,
+     330500,
+     330500
     ]
    }
   ]
@@ -8233,6 +8269,42 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9400-000000000001",
+     "date": "2026-12-17",
+     "amountCents": 2340,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000002",
+     "date": "2026-12-18",
+     "amountCents": 575,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Bean There",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000003",
+     "date": "2026-12-19",
+     "amountCents": 1860,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9000-999999999999",
      "date": "2026-12-20",
      "amountCents": 1250,
@@ -8625,7 +8697,7 @@
    "assets": 1664000,
    "owed": 1244000,
    "lowAhead": {
-    "cents": 278411,
+    "cents": 278354,
     "date": "2026-12-23"
    }
   },
@@ -8646,7 +8718,7 @@
     "usedPct": 15.5,
     "room": {
      "due": "2027-01-15",
-     "billCents": 129811,
+     "billCents": 129785,
      "projected": true,
      "lines": [
       {
@@ -8667,22 +8739,22 @@
       },
       {
        "label": "Everyday until then",
-       "cents": -41549
+       "cents": -42633
       },
       {
        "label": "Kept for your lowest day ahead",
-       "cents": -32083
+       "cents": -37354
       },
       {
        "label": "Your minimum",
        "cents": -50000
       }
      ],
-     "maxCents": 402118,
+     "maxCents": 395763,
      "parts": {
       "scheduledCents": 124000,
       "plansCents": 0,
-      "everydayCents": 5811
+      "everydayCents": 5785
      },
      "savingsInCents": 0
     },
@@ -8727,7 +8799,7 @@
     "bills": [
      {
       "due": "2027-01-15",
-      "billCents": 129811,
+      "billCents": 129785,
       "projected": true,
       "lines": [
        {
@@ -8748,22 +8820,22 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -41549
+        "cents": -42633
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -32083
+        "cents": -37354
        },
        {
         "label": "Your minimum",
         "cents": -50000
        }
       ],
-      "maxCents": 402118,
+      "maxCents": 395763,
       "parts": {
        "scheduledCents": 124000,
        "plansCents": 0,
-       "everydayCents": 5811
+       "everydayCents": 5785
       },
       "savingsInCents": 0,
       "closes": "2026-12-20",
@@ -8772,7 +8844,7 @@
      },
      {
       "due": "2027-02-15",
-      "billCents": 199672,
+      "billCents": 200835,
       "projected": true,
       "lines": [
        {
@@ -8793,22 +8865,22 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -98807
+        "cents": -101195
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -9964
+        "cents": -12742
        },
        {
         "label": "Your minimum",
         "cents": -50000
        }
       ],
-      "maxCents": 471979,
+      "maxCents": 466813,
       "parts": {
        "scheduledCents": 63498,
        "plansCents": 0,
-       "everydayCents": 136174
+       "everydayCents": 137337
       },
       "savingsInCents": 0,
       "closes": "2027-01-20",
@@ -8817,7 +8889,7 @@
      },
      {
       "due": "2027-03-15",
-      "billCents": 193551,
+      "billCents": 195136,
       "projected": true,
       "lines": [
        {
@@ -8838,22 +8910,22 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -278220
+        "cents": -282938
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -2174
+        "cents": -2200
        },
        {
         "label": "Your minimum",
         "cents": -50000
        }
       ],
-      "maxCents": 465858,
+      "maxCents": 461114,
       "parts": {
        "scheduledCents": 53498,
        "plansCents": 0,
-       "everydayCents": 140053
+       "everydayCents": 141638
       },
       "savingsInCents": 0,
       "closes": "2027-02-20",
@@ -8865,12 +8937,12 @@
      "due": "2027-01-15",
      "closes": "2026-12-20",
      "onCardCents": 124000,
-     "comingCents": 5811,
-     "billCents": 129811,
-     "maxCents": 402118,
-     "gapCents": 272307,
+     "comingCents": 5785,
+     "billCents": 129785,
+     "maxCents": 395763,
+     "gapCents": 265978,
      "daysLeft": 1,
-     "perDayCents": 272307,
+     "perDayCents": 265978,
      "billLines": [
       {
        "label": "On the card now",
@@ -8886,7 +8958,7 @@
       },
       {
        "label": "Everyday spending at your usual pace, to 12/20",
-       "cents": 5811
+       "cents": 5785
       }
      ],
      "maxLines": [
@@ -8908,11 +8980,11 @@
       },
       {
        "label": "Everyday until then",
-       "cents": -41549
+       "cents": -42633
       },
       {
        "label": "Kept for your lowest day ahead",
-       "cents": -32083
+       "cents": -37354
       },
       {
        "label": "Your minimum",
@@ -8929,9 +9001,9 @@
      ]
     ],
     "withCushion": [
-     272300,
-     272300,
-     272300
+     265900,
+     265900,
+     265900
     ]
    }
   ]
@@ -12694,6 +12766,42 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9400-000000000001",
+     "date": "2027-02-23",
+     "amountCents": 2340,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000002",
+     "date": "2027-02-24",
+     "amountCents": 575,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Bean There",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000003",
+     "date": "2027-02-25",
+     "amountCents": 1860,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9000-999999999999",
      "date": "2027-02-26",
      "amountCents": 1250,
@@ -13086,7 +13194,7 @@
    "assets": 1664000,
    "owed": 1244000,
    "lowAhead": {
-    "cents": 82742,
+    "cents": 82678,
     "date": "2027-03-01"
    }
   },
@@ -13128,7 +13236,7 @@
       },
       {
        "label": "Everyday until then",
-       "cents": -28905
+       "cents": -29579
       },
       {
        "label": "Kept for your lowest day ahead",
@@ -13139,7 +13247,7 @@
        "cents": -50000
       }
      ],
-     "maxCents": 196845,
+     "maxCents": 196171,
      "parts": {
       "scheduledCents": 86000,
       "plansCents": 0,
@@ -13212,7 +13320,7 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -28905
+        "cents": -29579
        },
        {
         "label": "Kept for your lowest day ahead",
@@ -13223,7 +13331,7 @@
         "cents": -50000
        }
       ],
-      "maxCents": 196845,
+      "maxCents": 196171,
       "parts": {
        "scheduledCents": 86000,
        "plansCents": 0,
@@ -13236,7 +13344,7 @@
      },
      {
       "due": "2027-04-15",
-      "billCents": 187362,
+      "billCents": 188211,
       "projected": true,
       "lines": [
        {
@@ -13257,22 +13365,22 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -77324
+        "cents": -79386
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -46319
+        "cents": -49258
        },
        {
         "label": "Your minimum",
         "cents": -50000
        }
       ],
-      "maxCents": 495107,
+      "maxCents": 490106,
       "parts": {
        "scheduledCents": 79699,
        "plansCents": 0,
-       "everydayCents": 107663
+       "everydayCents": 108512
       },
       "savingsInCents": 0,
       "closes": "2027-03-20",
@@ -13281,7 +13389,7 @@
      },
      {
       "due": "2027-05-15",
-      "billCents": 199275,
+      "billCents": 200656,
       "projected": true,
       "lines": [
        {
@@ -13302,22 +13410,22 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -235985
+        "cents": -240159
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -25046
+        "cents": -25341
        },
        {
         "label": "Your minimum",
         "cents": -50000
        }
       ],
-      "maxCents": 507020,
+      "maxCents": 502551,
       "parts": {
        "scheduledCents": 63498,
        "plansCents": 0,
-       "everydayCents": 135777
+       "everydayCents": 137158
       },
       "savingsInCents": 0,
       "closes": "2027-04-20",
@@ -13329,12 +13437,12 @@
      "due": "2027-04-15",
      "closes": "2027-03-20",
      "onCardCents": 38000,
-     "comingCents": 149362,
-     "billCents": 187362,
-     "maxCents": 495107,
-     "gapCents": 307745,
+     "comingCents": 150211,
+     "billCents": 188211,
+     "maxCents": 490106,
+     "gapCents": 301895,
      "daysLeft": 23,
-     "perDayCents": 13380,
+     "perDayCents": 13125,
      "billLines": [
       {
        "label": "On the card now",
@@ -13350,7 +13458,7 @@
       },
       {
        "label": "Everyday spending at your usual pace, to 03/20",
-       "cents": 107663
+       "cents": 108512
       }
      ],
      "maxLines": [
@@ -13372,11 +13480,11 @@
       },
       {
        "label": "Everyday until then",
-       "cents": -77324
+       "cents": -79386
       },
       {
        "label": "Kept for your lowest day ahead",
-       "cents": -46319
+       "cents": -49258
       },
       {
        "label": "Your minimum",
@@ -13393,9 +13501,9 @@
      ]
     ],
     "withCushion": [
-     110800,
-     307700,
-     307700
+     110100,
+     301800,
+     301800
     ]
    }
   ]
@@ -17158,6 +17266,42 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9400-000000000001",
+     "date": "2026-12-02",
+     "amountCents": 2340,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000002",
+     "date": "2026-12-03",
+     "amountCents": 575,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Bean There",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000003",
+     "date": "2026-12-04",
+     "amountCents": 1860,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9000-999999999999",
      "date": "2026-12-05",
      "amountCents": 1250,
@@ -17550,7 +17694,7 @@
    "assets": 1410000,
    "owed": 1244000,
    "lowAhead": {
-    "cents": 23781,
+    "cents": 23717,
     "date": "2026-12-08"
    }
   },
@@ -17592,18 +17736,18 @@
       },
       {
        "label": "Everyday until then",
-       "cents": -17859
+       "cents": -18238
       },
       {
        "label": "Kept for your lowest day ahead",
-       "cents": -25046
+       "cents": -25341
       },
       {
        "label": "Your minimum",
        "cents": -50000
       }
      ],
-     "maxCents": 123845,
+     "maxCents": 123171,
      "parts": {
       "scheduledCents": 86000,
       "plansCents": 0,
@@ -17676,18 +17820,18 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -17859
+        "cents": -18238
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -25046
+        "cents": -25341
        },
        {
         "label": "Your minimum",
         "cents": -50000
        }
       ],
-      "maxCents": 123845,
+      "maxCents": 123171,
       "parts": {
        "scheduledCents": 86000,
        "plansCents": 0,
@@ -17700,7 +17844,7 @@
      },
      {
       "due": "2027-01-15",
-      "billCents": 140594,
+      "billCents": 141141,
       "projected": true,
       "lines": [
        {
@@ -17721,22 +17865,22 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -66277
+        "cents": -68045
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -21405
+        "cents": -24048
        },
        {
         "label": "Your minimum",
         "cents": -50000
        }
       ],
-      "maxCents": 222068,
+      "maxCents": 217657,
       "parts": {
        "scheduledCents": 64500,
        "plansCents": 0,
-       "everydayCents": 76094
+       "everydayCents": 76641
       },
       "savingsInCents": 0,
       "closes": "2026-12-20",
@@ -17745,7 +17889,7 @@
      },
      {
       "due": "2027-02-15",
-      "billCents": 199407,
+      "billCents": 200787,
       "projected": true,
       "lines": [
        {
@@ -17766,7 +17910,7 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -193369
+        "cents": -196947
        },
        {
         "label": "Kept for your lowest day ahead",
@@ -17777,11 +17921,11 @@
         "cents": -50000
        }
       ],
-      "maxCents": 280881,
+      "maxCents": 277303,
       "parts": {
        "scheduledCents": 63498,
        "plansCents": 0,
-       "everydayCents": 135909
+       "everydayCents": 137289
       },
       "savingsInCents": 0,
       "closes": "2027-01-20",
@@ -17793,12 +17937,12 @@
      "due": "2027-01-15",
      "closes": "2026-12-20",
      "onCardCents": 38000,
-     "comingCents": 102594,
-     "billCents": 140594,
-     "maxCents": 222068,
-     "gapCents": 81474,
+     "comingCents": 103141,
+     "billCents": 141141,
+     "maxCents": 217657,
+     "gapCents": 76516,
      "daysLeft": 16,
-     "perDayCents": 5092,
+     "perDayCents": 4782,
      "billLines": [
       {
        "label": "On the card now",
@@ -17814,7 +17958,7 @@
       },
       {
        "label": "Everyday spending at your usual pace, to 12/20",
-       "cents": 76094
+       "cents": 76641
       }
      ],
      "maxLines": [
@@ -17836,11 +17980,11 @@
       },
       {
        "label": "Everyday until then",
-       "cents": -66277
+       "cents": -68045
       },
       {
        "label": "Kept for your lowest day ahead",
-       "cents": -21405
+       "cents": -24048
       },
       {
        "label": "Your minimum",
@@ -17857,9 +18001,9 @@
      ]
     ],
     "withCushion": [
-     37800,
-     81400,
-     81400
+     37100,
+     76500,
+     76500
     ]
    }
   ]
@@ -21622,6 +21766,42 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9400-000000000001",
+     "date": "2026-12-02",
+     "amountCents": 2340,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000002",
+     "date": "2026-12-03",
+     "amountCents": 575,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Bean There",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000003",
+     "date": "2026-12-04",
+     "amountCents": 1860,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9000-999999999999",
      "date": "2026-12-05",
      "amountCents": 1250,
@@ -22025,7 +22205,7 @@
    "assets": 1664000,
    "owed": 1244000,
    "lowAhead": {
-    "cents": 277781,
+    "cents": 277717,
     "date": "2026-12-08"
    }
   },
@@ -22067,18 +22247,18 @@
       },
       {
        "label": "Everyday until then",
-       "cents": -17859
+       "cents": -18238
       },
       {
        "label": "Kept for your lowest day ahead",
-       "cents": -25046
+       "cents": -25341
       },
       {
        "label": "Your minimum",
        "cents": -50000
       }
      ],
-     "maxCents": 377845,
+     "maxCents": 377171,
      "parts": {
       "scheduledCents": 86000,
       "plansCents": 0,
@@ -22161,18 +22341,18 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -17859
+        "cents": -18238
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -25046
+        "cents": -25341
        },
        {
         "label": "Your minimum",
         "cents": -50000
        }
       ],
-      "maxCents": 377845,
+      "maxCents": 377171,
       "parts": {
        "scheduledCents": 86000,
        "plansCents": 0,
@@ -22185,7 +22365,7 @@
      },
      {
       "due": "2027-01-15",
-      "billCents": 140594,
+      "billCents": 141141,
       "projected": true,
       "lines": [
        {
@@ -22206,22 +22386,22 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -66277
+        "cents": -68045
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -21405
+        "cents": -24048
        },
        {
         "label": "Your minimum",
         "cents": -50000
        }
       ],
-      "maxCents": 476068,
+      "maxCents": 471657,
       "parts": {
        "scheduledCents": 64500,
        "plansCents": 0,
-       "everydayCents": 76094
+       "everydayCents": 76641
       },
       "savingsInCents": 0,
       "closes": "2026-12-20",
@@ -22230,7 +22410,7 @@
      },
      {
       "due": "2027-02-15",
-      "billCents": 199407,
+      "billCents": 200787,
       "projected": true,
       "lines": [
        {
@@ -22251,7 +22431,7 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -193369
+        "cents": -196947
        },
        {
         "label": "Kept for your lowest day ahead",
@@ -22262,11 +22442,11 @@
         "cents": -50000
        }
       ],
-      "maxCents": 534881,
+      "maxCents": 531303,
       "parts": {
        "scheduledCents": 63498,
        "plansCents": 0,
-       "everydayCents": 135909
+       "everydayCents": 137289
       },
       "savingsInCents": 0,
       "closes": "2027-01-20",
@@ -22278,12 +22458,12 @@
      "due": "2027-01-15",
      "closes": "2026-12-20",
      "onCardCents": 38000,
-     "comingCents": 102594,
-     "billCents": 140594,
-     "maxCents": 476068,
-     "gapCents": 335474,
+     "comingCents": 103141,
+     "billCents": 141141,
+     "maxCents": 471657,
+     "gapCents": 330516,
      "daysLeft": 16,
-     "perDayCents": 20967,
+     "perDayCents": 20657,
      "billLines": [
       {
        "label": "On the card now",
@@ -22299,7 +22479,7 @@
       },
       {
        "label": "Everyday spending at your usual pace, to 12/20",
-       "cents": 76094
+       "cents": 76641
       }
      ],
      "maxLines": [
@@ -22321,11 +22501,11 @@
       },
       {
        "label": "Everyday until then",
-       "cents": -66277
+       "cents": -68045
       },
       {
        "label": "Kept for your lowest day ahead",
-       "cents": -21405
+       "cents": -24048
       },
       {
        "label": "Your minimum",
@@ -22342,9 +22522,9 @@
      ]
     ],
     "withCushion": [
-     291800,
-     335400,
-     335400
+     291100,
+     330500,
+     330500
     ]
    }
   ]
@@ -26107,6 +26287,42 @@
      "flexible": true
     },
     {
+     "id": "00000000-0000-4000-9400-000000000001",
+     "date": "2027-06-29",
+     "amountCents": 2340,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000002",
+     "date": "2027-06-30",
+     "amountCents": 575,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Bean There",
+     "category": "Dining",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
+     "id": "00000000-0000-4000-9400-000000000003",
+     "date": "2027-07-01",
+     "amountCents": 1860,
+     "direction": "out",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "description": "Corner Market",
+     "category": "Groceries",
+     "status": "posted",
+     "cleared": true,
+     "flexible": true
+    },
+    {
      "id": "00000000-0000-4000-9000-999999999999",
      "date": "2027-07-02",
      "amountCents": 1250,
@@ -26510,7 +26726,7 @@
    "assets": 1664000,
    "owed": 1244000,
    "lowAhead": {
-    "cents": 277742,
+    "cents": 277678,
     "date": "2027-07-05"
    }
   },
@@ -26552,18 +26768,18 @@
       },
       {
        "label": "Everyday until then",
-       "cents": -22093
+       "cents": -22682
       },
       {
        "label": "Kept for your lowest day ahead",
-       "cents": -20812
+       "cents": -20897
       },
       {
        "label": "Your minimum",
        "cents": -50000
       }
      ],
-     "maxCents": 377845,
+     "maxCents": 377171,
      "parts": {
       "scheduledCents": 86000,
       "plansCents": 0,
@@ -26646,18 +26862,18 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -22093
+        "cents": -22682
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -20812
+        "cents": -20897
        },
        {
         "label": "Your minimum",
         "cents": -50000
        }
       ],
-      "maxCents": 377845,
+      "maxCents": 377171,
       "parts": {
        "scheduledCents": 86000,
        "plansCents": 0,
@@ -26670,7 +26886,7 @@
      },
      {
       "due": "2027-08-15",
-      "billCents": 164752,
+      "billCents": 165470,
       "projected": true,
       "lines": [
        {
@@ -26691,7 +26907,7 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -73090
+        "cents": -74942
        },
        {
         "label": "Kept for your lowest day ahead",
@@ -26702,11 +26918,11 @@
         "cents": -50000
        }
       ],
-      "maxCents": 490660,
+      "maxCents": 488808,
       "parts": {
        "scheduledCents": 78500,
        "plansCents": 0,
-       "everydayCents": 86252
+       "everydayCents": 86970
       },
       "savingsInCents": 0,
       "closes": "2027-07-20",
@@ -26715,7 +26931,7 @@
      },
      {
       "due": "2027-09-15",
-      "billCents": 193258,
+      "billCents": 194632,
       "projected": true,
       "lines": [
        {
@@ -26736,22 +26952,22 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -206071
+        "cents": -209946
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -33549
+        "cents": -34011
        },
        {
         "label": "Your minimum",
         "cents": -50000
        }
       ],
-      "maxCents": 724630,
+      "maxCents": 720293,
       "parts": {
        "scheduledCents": 53498,
        "plansCents": 0,
-       "everydayCents": 139760
+       "everydayCents": 141134
       },
       "savingsInCents": 0,
       "closes": "2027-08-20",
@@ -26763,12 +26979,12 @@
      "due": "2027-08-15",
      "closes": "2027-07-20",
      "onCardCents": 38000,
-     "comingCents": 126752,
-     "billCents": 164752,
-     "maxCents": 490660,
-     "gapCents": 325908,
+     "comingCents": 127470,
+     "billCents": 165470,
+     "maxCents": 488808,
+     "gapCents": 323338,
      "daysLeft": 19,
-     "perDayCents": 17153,
+     "perDayCents": 17017,
      "billLines": [
       {
        "label": "On the card now",
@@ -26784,7 +27000,7 @@
       },
       {
        "label": "Everyday spending at your usual pace, to 07/20",
-       "cents": 86252
+       "cents": 86970
       }
      ],
      "maxLines": [
@@ -26806,7 +27022,7 @@
       },
       {
        "label": "Everyday until then",
-       "cents": -73090
+       "cents": -74942
       },
       {
        "label": "Kept for your lowest day ahead",
@@ -26827,9 +27043,9 @@
      ]
     ],
     "withCushion": [
-     291800,
-     325900,
-     531300
+     291100,
+     323300,
+     525600
     ]
    }
   ]
