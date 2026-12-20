@@ -118,9 +118,9 @@ function CardTile({ card, cushion }: { card: NonNullable<AffordCheck["card"]>; /
     over <= 0 ? (
       <>Bill goes {from}to <B>{d(bill)}</B>, <B className="text-brand">all paid from cash</B>.</>
     ) : overSaid <= 0 ? (
-      <>Bill goes {from}to <B>{d(bill)}</B>. Cash covers {d(Math.max(0, card.capCents))}; <B className="text-brand">the other {d(Math.floor(extra / 100) * 100)} comes from the extra money already in checking</B>.</>
+      <>Bill goes {from}to <B>{d(bill)}</B>. Cash covers {d(Math.max(0, card.capCents))}; <B className="text-brand">the other {d(Math.ceil(extra / 100) * 100)} comes from the extra money already in checking</B>.</>
     ) : extra >= 100 ? (
-      <>Bill goes {from}to <B>{d(bill)}</B>. Cash and the extra money already in checking cover {d(Math.max(0, card.capCents) + Math.floor(extra / 100) * 100)}; <B className="text-warn">{d(overSaid)} comes from savings</B>.</>
+      <>Bill goes {from}to <B>{d(bill)}</B>. Cash and the extra money already in checking cover {d(Math.max(0, card.capCents) + Math.ceil(extra / 100) * 100)}; <B className="text-warn">{d(overSaid)} comes from savings</B>.</>
     ) : card.capCents <= 0 ? (
       <>Bill goes {from}to <B>{d(bill)}</B>. Cash can&apos;t cover it, so <B className="text-warn">{d(overSaid)} comes from savings</B>.</>
     ) : (
@@ -144,12 +144,14 @@ function LowTile({ before, after, date, floor }: { before: number; after: number
   const x = (v: number) => ((v - min) / span) * 100;
   const drop = before - after;
   const tiny = drop * 20 < Math.abs(floor - after);
+  // Under your minimum, the low point is said in whole dollars rounded down, as "Can I afford it?" says it.
+  const low = after < floor ? Math.floor(after / 100) * 100 : after;
   let say: React.ReactNode;
   if (drop <= 0) say = <>Doesn&apos;t change it: <B>{d(after)}</B>.</>;
   else if (after >= floor) say = <>From <B>{d(before)}</B> to <B>{d(after)}</B>, <B className="text-brand">still {d(after - floor)} above your minimum</B>.</>;
-  else if (before >= floor) say = <>From <B>{d(before)}</B> to <B>{d(after)}</B>, <B className="text-danger">{d(floor - after)} under your minimum</B>.</>;
-  else if (tiny) say = <>Barely moves it: <B>{d(after)}</B>, <B className="text-danger">{d(floor - after)} under your minimum</B> either way.</>;
-  else say = <>From <B>{d(before)}</B> to <B>{d(after)}</B>, <B className="text-danger">{d(floor - after)} under your minimum</B>.</>;
+  else if (before >= floor) say = <>From <B>{d(before)}</B> to <B>{d(low)}</B>, <B className="text-danger">{d(floor - low)} under your minimum</B>.</>;
+  else if (tiny) say = <>Barely moves it: <B>{d(low)}</B>, <B className="text-danger">{d(floor - low)} under your minimum</B> either way.</>;
+  else say = <>From <B>{d(before)}</B> to <B>{d(low)}</B>, <B className="text-danger">{d(floor - low)} under your minimum</B>.</>;
   const c = x(floor);
   return (
     <Shell label="Lowest in 90 days" when={formatShort(date)}>

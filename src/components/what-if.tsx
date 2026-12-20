@@ -173,12 +173,13 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
           },
         }
       : null;
-  // The cheapest fix that works: a smaller amount when you're close, another card, waiting (for a
+  // The cheapest fix that works: a smaller amount when you're close (not when the starred answer is a move
+  // from savings: that one leads, so the two never compete), another card, waiting (for a
   // statement to close, or a better day), then savings. When things were already short, the move comes first.
   const cheaper =
     !check || check.verdict === "yes"
       ? null
-      : smaller && !alreadyShort && cents && smaller * 2 >= cents
+      : smaller && !alreadyShort && cents && smaller * 2 >= cents && check.action.kind !== "move"
         ? { label: `Keep it to ${formatCentsWhole(smaller)}: fits`, go: () => setAmount(String(smaller / 100)) }
         : other && fitsOutright(other.c)
           ? { label: `Put it on ${other.id ? other.name : "debit"} instead: fits`, go: () => setPayWith(other.id) }
@@ -205,7 +206,10 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
   const model = useMemo(() => spendModel(snapshot, today), [snapshot, today]);
   const ripple = useMemo(() => {
     if (!check || !valid) return null;
-    const days = m.forecast90.days.slice(0, 61);
+    // 60 days, or past the low point the answer talks about (a card bill can be further out), whichever is longer.
+    const lowAt = m.forecast90.days.findIndex((d) => d.date === (check.lowestUsual ?? check.lowest).after.date);
+    const cashAt = m.forecast90.days.findIndex((d) => d.date === check.cash.date);
+    const days = m.forecast90.days.slice(0, Math.max(61, lowAt + 8, cashAt + 8));
     if (days.length < 2) return null;
     const p = model ? predict(model, today, days[days.length - 1]!.date) : null;
     const cash = everydayCash(input, m.forecast90, (d) => p?.byDay[d] ?? 0);
@@ -414,9 +418,9 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
                       {ripple && (
                         <div className="rounded-xl bg-surface-2/60 p-3">
                           <p className="flex items-center justify-between text-sm font-bold text-ink">
-                            <span>Next 60 days</span>
+                            <span>Next {ripple.dates.length - 1} days</span>
                             <Info label="The ripple">
-                              Your checking balance over the next 60 days, with and without this purchase. Both lines include paychecks, bills and your usual everyday spending. The gap between them is the purchase. The dashed line is your minimum: if the colored line dips below it, money gets tight that day.
+                              Your checking balance over the next {ripple.dates.length - 1} days (past the lowest day when that's further out), with and without this purchase. Both lines include paychecks, bills and your usual everyday spending. The gap between them is the purchase. The dashed line is your minimum: if the colored line dips below it, money gets tight that day.
                             </Info>
                           </p>
                           <div className="mt-2">

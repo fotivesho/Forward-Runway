@@ -422,8 +422,9 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
     } else if (pair && pair[0]!.a.capCents + pair[1]!.a.capCents >= need) {
       const freed = pair[0]!.a.capCents + pair[1]!.a.capCents;
       options.push({ kind: "skip_plan", rank: 5, title: `Skip ${pair[0]!.e.title} and ${pair[1]!.e.title}`, detail: `Cancel or move both. The ${money(freed)} set aside for them that pay period pays for this instead. Nothing else changes.`, apply: { skipEventIds: [pair[0]!.e.id, pair[1]!.e.id], freesCents: freed } });
-    } else if (cuttable.length && savingsCovers && shortfall > 0) {
-      // Not enough on its own: skip the biggest plan and cover the rest from savings (a smaller move).
+    } else if (cuttable.length && savingsCovers && shortfall > 0 && round1(shortfall - cuttable[cuttable.length - 1]!.a.capCents) < needFromSavings) {
+      // Not enough on its own: skip the biggest plan and cover the rest from savings (only when that's a smaller
+      // move than savings alone, which the extra money already in checking can make small).
       const biggest = cuttable[cuttable.length - 1]!;
       const rest = Math.min(available, round1(shortfall - biggest.a.capCents));
       options.push({

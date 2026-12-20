@@ -773,7 +773,7 @@ describe("iOS golden fixtures", () => {
           bills: cardBills(snap, today, a.id),
           guard: cardGuard(cardBills(snap, today, a.id), today),
           // Room counting the extra money already in checking (the same input the phone decodes, no plans).
-          withCushion: cardBills(snap, today, a.id).map((b) => roomWithCushion({ input: { ...clean, accounts: clean.accounts.map(({ balanceUpdatedAt: _, ...x }) => x) }, events: [], calendarIncomplete: false, nextPayday: null }, a.id, b)),
+          withCushion: cardBills(snap, today, a.id).map((b) => roomWithCushion({ input: { ...clean, accounts: clean.accounts.map(({ balanceUpdatedAt: _, ...x }) => x) } as EngineInput, events: [], calendarIncomplete: false, nextPayday: null }, a.id, b)),
         })),
       };
     });

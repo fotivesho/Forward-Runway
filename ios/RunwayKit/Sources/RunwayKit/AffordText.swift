@@ -168,9 +168,11 @@ public enum AffordText {
                     return Said(title: "Fits", why: "\(card.name) bill \(card.due.short) becomes \(dollars(card.withCents)), \(dollars(Cents((Double(cushion) / 100).rounded(.up)) * 100)) more than your max bill, and the extra money already in checking covers it. \(stays)")
                 }
                 if past <= 0 { return Said(title: "Fits", why: "It leaves \(dollars(r.after)) of your spare cash for \(period); the extra money already in checking covers the rest of your usual spending. \(stays)") }
-                // Spare cash and what's past it add up to the price exactly.
-                let pastUp = Cents((Double(past) / 100).rounded(.up)) * 100
-                return Said(title: "Fits", why: "It's \(dollars(pastUp)) more than your \(dollars(r.before + past - pastUp)) spare cash for \(period), so that comes from the extra money already in checking. \(stays)")
+                // Spare cash and what's past it add up to the price exactly, and spare cash is said the way the
+                // spare cash tile says it (to the nearest dollar).
+                let beforeD = Cents((Double(r.before) / 100).rounded()) * 100
+                let pastD = Cents((Double(r.before + past) / 100).rounded()) * 100 - beforeD
+                return Said(title: "Fits", why: "It's \(dollars(pastD)) more than your \(dollars(beforeD)) spare cash for \(period), so that comes from the extra money already in checking. \(stays)")
             }
             if leavesTooLittle(check) {
                 return Said(title: "With a change", why: "Fits if you spend less until \(r.end.short): it leaves \(dollars(r.after)) for everyday things, and you usually spend about \(dollars(r.usualAhead ?? 0)).")

@@ -128,7 +128,8 @@ struct AffordSheet: View {
                                 .font(.footnote.weight(.semibold))
                                 .frame(maxWidth: .infinity, alignment: .leading)
                         }
-                        if let slows {
+                        // Only when it matters: $50 a month or more off the goal, or past your spare cash.
+                        if let slows, slows.beforeCents - slows.afterCents >= 5_000 || check.room.cushion != nil {
                             Text(AffordText.goalSlowText(slows))
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)

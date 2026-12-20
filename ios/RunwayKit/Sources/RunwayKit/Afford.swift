@@ -656,7 +656,7 @@ public enum Afford {
                     detail: "Cancel or move both. The \(money(freed)) set aside for them that pay period pays for this instead. Nothing else changes.",
                     apply: .init(skipEventIds: [pair[0].event.id, pair[1].event.id], freesCents: freed)
                 ), 5))
-            } else if let biggest = cuttable.last, savingsCovers, shortfall > 0 {
+            } else if let biggest = cuttable.last, savingsCovers, shortfall > 0, round1(Double(shortfall - biggest.advice.capCents)) < needFromSavings {
                 let rest = min(available, round1(Double(shortfall - biggest.advice.capCents)))
                 options.append((AffordAction(
                     kind: .skipPlan, title: "Skip \(biggest.event.title) and move \(money(rest))",

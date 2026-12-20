@@ -159,11 +159,14 @@ describe("skip a plan and save up", () => {
   const ctx = { input: toEngineInput(d.snapshot, today), events: d.afford.events, calendarIncomplete: d.afford.calendarIncomplete, nextPayday: d.hero.nextPayday };
   const visa = d.snapshot.accounts.find((a) => a.kind === "credit_card")!.id;
 
-  it("suggests skipping a plan already budgeted in that pay period", () => {
+  it("never offers skipping a plan plus a bigger move than savings alone", () => {
+    // $2,800 on the card: savings alone needs $1,660, so "skip the getaway and move $1,829" isn't offered.
     const r = checkAffordability(ctx, { amountCents: 280_000, date: "2026-11-28", paymentAccountId: visa });
-    const skip = [r.action, ...r.alternatives].find((a) => a.kind === "skip_plan");
-    expect(skip).toBeTruthy();
-    expect(skip!.title).toMatch(/Skip (Birthday dinner for Maya|Weekend getaway to the coast)/);
+    const all = [r.action, ...r.alternatives];
+    const move = all.find((a) => a.kind === "move");
+    const moved = (a: (typeof all)[number]) => (a.apply?.moves ?? []).reduce((t, m) => t + m.cents, 0);
+    expect(move).toBeTruthy();
+    for (const a of all.filter((x) => x.kind === "skip_plan" && moved(x) > 0)) expect(moved(a)).toBeLessThan(moved(move!));
   });
 
   it("offers to save up when even savings can't cover it, at a pace that fits", () => {
