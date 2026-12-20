@@ -11,7 +11,7 @@ import { checkAffordability, goalSlowdown } from "@/lib/engine";
 import { goalLines } from "@/lib/view/accounts";
 import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
 import type { buildDashboard } from "@/lib/view/dashboard";
-import { LOOK, dollars, explain } from "./afford-result";
+import { LOOK, lookOf, dollars, explain } from "./afford-result";
 import { answerLine, doableTitle, fitsOutright, goalSlowText, shownVerdict, todayLine } from "@/lib/view/afford-text";
 import { Modal } from "./modal";
 import { DayStrip } from "./day-strip";
@@ -43,7 +43,8 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
   const onToday = check && date === today && cents ? todayLine(check, cents, m.spendToday.cents) : null;
   // When debit needs a change but a card fits, say so here too (the same fix Plan › What if offers first).
   const cardTry = useMemo(() => {
-    if (!input || !check || fitsOutright(check) || !cents) return null;
+    // Strict ("only say yes from spare cash"): the card isn't offered as a way around it.
+    if (!input || input.strictYes || !check || fitsOutright(check) || !cents) return null;
     let miss: { name: string; low: { cents: number; date: ISODate }; room: { cents: number; due: ISODate } | null; fix: string | null } | null = null;
     for (const c of snapshot.accounts.filter((a) => a.kind === "credit_card" && !a.archived)) {
       const r = checkAffordability({ input, events: m.planned, calendarIncomplete: m.coverage.incomplete, nextPayday: m.nextPayday, usualByDay: m.usualByDay }, { amountCents: cents, date, paymentAccountId: c.id, reservedCents: 0 });
@@ -123,7 +124,7 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
                   </div>
                 )}
                 <div className={`rounded-2xl border !border-transparent ${onCard ? "p-3.5" : "p-4"} ${LOOK[shownVerdict(check)].panel}`}>
-                  <p className={`text-xs font-bold uppercase tracking-[0.1em] ${LOOK[shownVerdict(check)].word}`}>{LOOK[shownVerdict(check)].icon} {onCard ? `On debit · ${said.title}` : said.title}</p>
+                  <p className={`text-xs font-bold uppercase tracking-[0.1em] ${lookOf(check).word}`}>{lookOf(check).icon} {(() => { const t = check.room.cushion != null && shownVerdict(check) === "yes" ? "Fits from extra cash" : said.title; return onCard ? `On debit · ${t}` : t; })()}</p>
                   {/* The answer in one plain line first; the why underneath. */}
                   {!onCard && <p className="mt-1 text-[20px] font-bold leading-tight text-ink">{answerLine(check, date === today && cents ? { amountCents: cents, leftTodayCents: m.spendToday.cents } : undefined)}</p>}
                   <p className={`mt-1 leading-snug ${onCard ? "text-sm text-ink" : "text-[14px] text-muted"}`}>{said.why}</p>
@@ -136,7 +137,7 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
                 {/* Only when it matters: $50 a month or more off the goal, or past your spare cash. */}
                 {slows && check && ((cents ?? 0) >= 25_000 && slows.beforeCents - slows.afterCents >= 5_000 || check.room.cushion != null) && <p className="px-1 text-[13px] text-muted">{goalSlowText(slows)}</p>}
                 {cardMiss?.fix ? (
-                  <p className="px-1 text-[13px] text-muted">On your {cardMiss.name}: {cardMiss.fix.charAt(0).toLowerCase() + cardMiss.fix.slice(1)}</p>
+                  cardMiss.fix !== doableTitle(check.action) && <p className="px-1 text-[13px] text-muted">If you put it on your {cardMiss.name} instead: {cardMiss.fix.charAt(0).toLowerCase() + cardMiss.fix.slice(1)}</p>
                 ) : cardMiss?.room ? (
                   <p className="px-1 text-[13px] text-muted">On credit it doesn&apos;t fit either: your {cardMiss.name} has room for {dollars(cardMiss.room.cents)} more on the {formatShort(cardMiss.room.due)} bill.</p>
                 ) : cardMiss && cardMiss.low.cents < check.floorCents && (

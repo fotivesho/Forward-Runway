@@ -1,4 +1,4 @@
-import { formatShort, type ISODate } from "@/lib/dates";
+import { diffDays, formatShort, type ISODate } from "@/lib/dates";
 import type { AffordCheck } from "@/lib/engine";
 import { verdictWord } from "@/lib/engine/afford";
 
@@ -72,8 +72,12 @@ export function todayLine(check: AffordCheck, amountCents: number, leftTodayCent
   const amt = Math.round(amountCents / 100);
   // (Not when it comes from the extra money already in checking: your limits don't change.)
   if (left <= 0 || amt <= 0 || shownVerdict(check) !== "yes" || check.room.cushion != null) return null;
-  if (amt <= left) return `Leaves ${dollars((left - amt) * 100)} of today's ${dollars(left * 100)} limit.`;
-  return `That's ${dollars((amt - left) * 100)} over today's ${dollars(left * 100)} limit, so the days ahead get a little less.`;
+  if (amt <= left) return `Leaves ${dollars((left - amt) * 100)} of the ${dollars(left * 100)} left today.`;
+  // Over it: the rest comes off the days until payday, said as a number.
+  const over = amt - left;
+  const days = Math.max(0, diffDays(check.room.start, check.room.end));
+  const ahead = days > 0 ? `, so the next ${days === 1 ? "day gets" : `${days} days get`} about ${dollars(Math.ceil(over / days) * 100)}${days === 1 ? "" : " a day"} less` : ", so it comes from your spare cash";
+  return `That's ${dollars(over * 100)} more than the ${dollars(left * 100)} left today${ahead}.`;
 }
 
 /** The answer in one plain line, before any detail: "Yes, you can.", "Only with savings.", "Not yet." */
@@ -83,7 +87,7 @@ export function answerLine(check: AffordCheck, today?: { amountCents: number; le
   // From the extra money already in checking, with little left above your minimum: still a yes, said plainly.
   if (v === "yes" && check.room.cushion != null && (check.lowestUsual ?? check.lowest).after.cents - check.floorCents < 25_000) return "Yes, but it's tight.";
   // Within spare cash, but it leaves less than your usual spending until payday (the extra money in checking covers that).
-  if (v === "yes" && check.room.cushion != null && !(check.card && !check.cash.beyondHorizon) && check.room.cushion - (check.room.keep ?? 0) <= 0) return "Yes, but it dips into your everyday money until payday.";
+  if (v === "yes" && check.room.cushion != null && !(check.card && !check.cash.beyondHorizon) && check.room.cushion - (check.room.keep ?? 0) <= 0) return "Yes, but it leaves less than you usually spend before payday.";
   // Past this pay period's spare cash (or the max card bill): a yes, but never the same yes as a coffee.
   if (v === "yes" && check.room.cushion != null) return check.cash.viaCard && !check.cash.beyondHorizon ? "Yes, but it's more than cash can pay on the bill." : "Yes, but it's over your spare cash.";
   // Bought today and more than today's limit (within spare cash): the days ahead get a little less, so say so.
@@ -177,7 +181,7 @@ export function explain(check: AffordCheck, reservedCents = 0, fixLabel?: string
     const usual = r.usualAhead != null ? ` (you usually spend about ${dollars(r.usualAhead)} until ${formatShort(r.end)})` : "";
     const keepWhy = check.action.kind === "move" && r.keep && r.keep > 0 && !card
       ? r.shortfall > 0
-        ? `That's ${extra} past your ${spare} spare cash for ${period}, plus ${dollars(r.keep)} to keep for everyday things${usual}.`
+        ? `That's ${extra} past your ${spare} spare cash for ${period}, plus ${dollars(r.keep)} so you keep about half of what you usually spend on everyday things${usual}.`
         : `It would leave ${dollars(r.after)} for everyday things; this keeps ${dollars(r.after + r.keep)}${usual}.`
       : null;
     const lessWhy = r.shortfall === 0 && !card && !below && r.usualAhead != null && r.after * 2 < r.usualAhead

@@ -27502,7 +27502,7 @@
     "title": "Fits",
     "why": "Your spare cash for Dec 3–6 goes from $269 to $244."
    },
-   "todayLine": "Leaves $32 of today's $57 limit.",
+   "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, you can."
   },
@@ -27656,7 +27656,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Jan 15 becomes $1,630, payable in full."
    },
-   "todayLine": "Leaves $32 of today's $57 limit.",
+   "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, you can."
   },
@@ -27763,7 +27763,7 @@
     "title": "Fits",
     "why": "Your spare cash for Dec 7–20 goes from $708 to $683."
    },
-   "todayLine": "Leaves $32 of today's $57 limit.",
+   "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, you can."
   },
@@ -27917,7 +27917,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Jan 15 becomes $1,630, payable in full."
    },
-   "todayLine": "Leaves $32 of today's $57 limit.",
+   "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, you can."
   },
@@ -28024,7 +28024,7 @@
     "title": "Fits",
     "why": "Your spare cash for Dec 21–Jan 3 goes from $1,258 to $1,233."
    },
-   "todayLine": "Leaves $32 of today's $57 limit.",
+   "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, you can."
   },
@@ -28178,7 +28178,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Feb 15 becomes $3,265, payable in full."
    },
-   "todayLine": "Leaves $32 of today's $57 limit.",
+   "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, you can."
   },
@@ -28441,7 +28441,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Jan 15 becomes $1,905, payable in full."
    },
-   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, but it's over today's limit."
   },
@@ -28551,8 +28551,8 @@
     "why": "It leaves $408 of your spare cash for Dec 7–20; the extra money already in checking covers the rest of your usual spending. Your balance stays at least $2,259 above your $500 minimum."
    },
    "todayLine": null,
-   "answer": "Yes, but it dips into your everyday money until payday.",
-   "answerToday": "Yes, but it dips into your everyday money until payday."
+   "answer": "Yes, but it leaves less than you usually spend before payday.",
+   "answerToday": "Yes, but it leaves less than you usually spend before payday."
   },
   {
    "name": "demo #9",
@@ -28704,7 +28704,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Jan 15 becomes $1,905, payable in full."
    },
-   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, but it's over today's limit."
   },
@@ -28811,7 +28811,7 @@
     "title": "Fits",
     "why": "Your spare cash for Dec 21–Jan 3 goes from $1,258 to $958."
    },
-   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, but it's over today's limit."
   },
@@ -28965,7 +28965,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Feb 15 becomes $3,540, payable in full."
    },
-   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, but it's over today's limit."
   },
@@ -29228,7 +29228,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Jan 15 becomes $2,805, payable in full."
    },
-   "todayLine": "That's $1,143 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $1,143 more than the $57 left today, so the next 13 days get about $88 a day less.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, but it's over today's limit."
   },
@@ -29491,7 +29491,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Jan 15 becomes $2,805, payable in full."
    },
-   "todayLine": "That's $1,143 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $1,143 more than the $57 left today, so the next 13 days get about $88 a day less.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, but it's over today's limit."
   },
@@ -29601,8 +29601,8 @@
     "why": "It leaves $58 of your spare cash for Dec 21–Jan 3; the extra money already in checking covers the rest of your usual spending. Your balance stays at least $1,633 above your $500 minimum."
    },
    "todayLine": null,
-   "answer": "Yes, but it dips into your everyday money until payday.",
-   "answerToday": "Yes, but it dips into your everyday money until payday."
+   "answer": "Yes, but it leaves less than you usually spend before payday.",
+   "answerToday": "Yes, but it leaves less than you usually spend before payday."
   },
   {
    "name": "demo #17",
@@ -29754,7 +29754,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Feb 15 becomes $4,440, payable in full."
    },
-   "todayLine": "That's $1,143 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $1,143 more than the $57 left today, so the next 13 days get about $88 a day less.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, but it's over today's limit."
   },
@@ -34558,7 +34558,7 @@
     "title": "Fits · planned",
     "why": "$250 already set aside for this."
    },
-   "todayLine": "That's $193 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $193 more than the $57 left today, so the next 3 days get about $65 a day less.",
    "answer": "Yes, it's already planned.",
    "answerToday": "Yes, it's already planned."
   },
@@ -34670,8 +34670,8 @@
     "why": "It leaves $208 of your spare cash for Dec 7–20; the extra money already in checking covers the rest of your usual spending. Your balance stays at least $2,259 above your $500 minimum."
    },
    "todayLine": null,
-   "answer": "Yes, but it dips into your everyday money until payday.",
-   "answerToday": "Yes, but it dips into your everyday money until payday."
+   "answer": "Yes, but it leaves less than you usually spend before payday.",
+   "answerToday": "Yes, but it leaves less than you usually spend before payday."
   },
   {
    "name": "demo #32",
@@ -34888,7 +34888,7 @@
     "title": "Fits",
     "why": "Your spare cash for Dec 3–6 goes from $423 to $398."
    },
-   "todayLine": "Leaves $32 of today's $57 limit.",
+   "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, you can."
   },
@@ -35042,7 +35042,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Jan 15 becomes $1,630, payable in full."
    },
-   "todayLine": "Leaves $32 of today's $57 limit.",
+   "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, you can."
   },
@@ -35149,7 +35149,7 @@
     "title": "Fits",
     "why": "Your spare cash for Dec 7–20 goes from $1,481 to $1,456."
    },
-   "todayLine": "Leaves $32 of today's $57 limit.",
+   "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, you can."
   },
@@ -35303,7 +35303,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Jan 15 becomes $1,630, payable in full."
    },
-   "todayLine": "Leaves $32 of today's $57 limit.",
+   "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, you can."
   },
@@ -35410,7 +35410,7 @@
     "title": "Fits",
     "why": "Your spare cash for Dec 21–Jan 3 goes from $1,481 to $1,456."
    },
-   "todayLine": "Leaves $32 of today's $57 limit.",
+   "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, you can."
   },
@@ -35564,7 +35564,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Feb 15 becomes $1,934, payable in full."
    },
-   "todayLine": "Leaves $32 of today's $57 limit.",
+   "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, you can."
   },
@@ -35674,8 +35674,8 @@
     "why": "It leaves $123 of your spare cash for Dec 3–6; the extra money already in checking covers the rest of your usual spending. Your balance stays at least $1,959 above your $500 minimum."
    },
    "todayLine": null,
-   "answer": "Yes, but it dips into your everyday money until payday.",
-   "answerToday": "Yes, but it dips into your everyday money until payday."
+   "answer": "Yes, but it leaves less than you usually spend before payday.",
+   "answerToday": "Yes, but it leaves less than you usually spend before payday."
   },
   {
    "name": "demo-quiet #7",
@@ -35827,7 +35827,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Jan 15 becomes $1,905, payable in full."
    },
-   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, but it's over today's limit."
   },
@@ -35934,7 +35934,7 @@
     "title": "Fits",
     "why": "Your spare cash for Dec 7–20 goes from $1,481 to $1,181."
    },
-   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, but it's over today's limit."
   },
@@ -36088,7 +36088,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Jan 15 becomes $1,905, payable in full."
    },
-   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, but it's over today's limit."
   },
@@ -36195,7 +36195,7 @@
     "title": "Fits",
     "why": "Your spare cash for Dec 21–Jan 3 goes from $1,481 to $1,181."
    },
-   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, but it's over today's limit."
   },
@@ -36349,7 +36349,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Feb 15 becomes $2,209, payable in full."
    },
-   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, but it's over today's limit."
   },
@@ -36612,7 +36612,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Jan 15 becomes $2,805, payable in full."
    },
-   "todayLine": "That's $1,143 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $1,143 more than the $57 left today, so the next 13 days get about $88 a day less.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, but it's over today's limit."
   },
@@ -36722,8 +36722,8 @@
     "why": "It leaves $281 of your spare cash for Dec 7–20; the extra money already in checking covers the rest of your usual spending. Your balance stays at least $1,719 above your $500 minimum."
    },
    "todayLine": null,
-   "answer": "Yes, but it dips into your everyday money until payday.",
-   "answerToday": "Yes, but it dips into your everyday money until payday."
+   "answer": "Yes, but it leaves less than you usually spend before payday.",
+   "answerToday": "Yes, but it leaves less than you usually spend before payday."
   },
   {
    "name": "demo-quiet #15",
@@ -36875,7 +36875,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Jan 15 becomes $2,805, payable in full."
    },
-   "todayLine": "That's $1,143 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $1,143 more than the $57 left today, so the next 13 days get about $88 a day less.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, but it's over today's limit."
   },
@@ -36985,8 +36985,8 @@
     "why": "It leaves $281 of your spare cash for Dec 21–Jan 3; the extra money already in checking covers the rest of your usual spending. Your balance stays at least $2,048 above your $500 minimum."
    },
    "todayLine": null,
-   "answer": "Yes, but it dips into your everyday money until payday.",
-   "answerToday": "Yes, but it dips into your everyday money until payday."
+   "answer": "Yes, but it leaves less than you usually spend before payday.",
+   "answerToday": "Yes, but it leaves less than you usually spend before payday."
   },
   {
    "name": "demo-quiet #17",
@@ -37138,7 +37138,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Feb 15 becomes $3,109, payable in full."
    },
-   "todayLine": "That's $1,143 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $1,143 more than the $57 left today, so the next 13 days get about $88 a day less.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, but it's over today's limit."
   },
@@ -39382,7 +39382,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Feb 15 becomes $5,909, payable in full."
    },
-   "todayLine": "That's $3,943 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $3,943 more than the $57 left today, so the next 13 days get about $304 a day less.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, but it's over today's limit."
   },
@@ -41183,7 +41183,7 @@
     "title": "Fits · planned",
     "why": "$250 already set aside for this."
    },
-   "todayLine": "That's $193 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $193 more than the $57 left today, so the next 3 days get about $65 a day less.",
    "answer": "Yes, it's already planned.",
    "answerToday": "Yes, it's already planned."
   },
@@ -41292,7 +41292,7 @@
     "title": "Fits",
     "why": "Your spare cash for Dec 7–20 goes from $1,481 to $981."
    },
-   "todayLine": "That's $843 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $843 more than the $57 left today, so the next 13 days get about $65 a day less.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, but it's over today's limit."
   },
@@ -41775,7 +41775,7 @@
     "title": "Fits",
     "why": "Your spare cash for Dec 7–20 goes from $679 to $654."
    },
-   "todayLine": "Leaves $32 of today's $57 limit.",
+   "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, you can."
   },
@@ -42037,7 +42037,7 @@
     "title": "Fits",
     "why": "Your spare cash for Dec 21–Jan 3 goes from $1,379 to $1,354."
    },
-   "todayLine": "Leaves $32 of today's $57 limit.",
+   "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, you can."
   },
@@ -46290,7 +46290,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $945 from Emergency fund. That's $522 past your $678 spare cash for Dec 7–20, plus $423 to keep for everyday things (you usually spend about $848 until Dec 20). Move it first: without it, checking goes below $0 on Jan 15, when the $865 Visa Rewards bill is paid (to −$455) and you could be charged an overdraft fee."
+    "why": "Needs $945 from Emergency fund. That's $522 past your $678 spare cash for Dec 7–20, plus $423 so you keep about half of what you usually spend on everyday things (you usually spend about $848 until Dec 20). Move it first: without it, checking goes below $0 on Jan 15, when the $865 Visa Rewards bill is paid (to −$455) and you could be charged an overdraft fee."
    },
    "todayLine": null,
    "answer": "Only with savings.",
@@ -48514,7 +48514,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $3,745 from Emergency fund. That's $3,322 past your $678 spare cash for Dec 7–20, plus $423 to keep for everyday things (you usually spend about $848 until Dec 20). Move it first: without it, checking goes below $0 on Dec 15 (to −$975) and you could be charged an overdraft fee."
+    "why": "Needs $3,745 from Emergency fund. That's $3,322 past your $678 spare cash for Dec 7–20, plus $423 so you keep about half of what you usually spend on everyday things (you usually spend about $848 until Dec 20). Move it first: without it, checking goes below $0 on Dec 15 (to −$975) and you could be charged an overdraft fee."
    },
    "todayLine": null,
    "answer": "Only with savings.",
@@ -49376,7 +49376,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $3,045 from Emergency fund. That's $2,622 past your $1,378 spare cash for Dec 21–Jan 3, plus $423 to keep for everyday things (you usually spend about $848 until Jan 3). Move it first: without it, checking goes below $0 on Jan 2 (to −$1,698) and you could be charged an overdraft fee."
+    "why": "Needs $3,045 from Emergency fund. That's $2,622 past your $1,378 spare cash for Dec 21–Jan 3, plus $423 so you keep about half of what you usually spend on everyday things (you usually spend about $848 until Jan 3). Move it first: without it, checking goes below $0 on Jan 2 (to −$1,698) and you could be charged an overdraft fee."
    },
    "todayLine": null,
    "answer": "Only with savings.",
@@ -51664,7 +51664,7 @@
     "title": "Fits · planned",
     "why": "$250 already set aside for this."
    },
-   "todayLine": "That's $193 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $193 more than the $57 left today, so the next 3 days get about $65 a day less.",
    "answer": "Yes, it's already planned.",
    "answerToday": "Yes, it's already planned."
   },
@@ -52375,7 +52375,7 @@
     "title": "Fits",
     "why": "Your spare cash for Mar 1–2 goes from $850 to $250."
    },
-   "todayLine": "That's $543 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $543 more than the $57 left today, so the next day gets about $543 less.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, but it's over today's limit."
   },
@@ -52658,7 +52658,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $156 from Emergency fund. That's $25 past your $0 spare cash for Dec 3–6, plus $131 to keep for everyday things (you usually spend about $261 until Dec 6). Move it first: without it, checking goes below $0 on Dec 15, after New laptop and phone ($4,500) on Dec 10 (to −$881) and you could be charged an overdraft fee."
+    "why": "Needs $156 from Emergency fund. That's $25 past your $0 spare cash for Dec 3–6, plus $131 so you keep about half of what you usually spend on everyday things (you usually spend about $261 until Dec 6). Move it first: without it, checking goes below $0 on Dec 15, after New laptop and phone ($4,500) on Dec 10 (to −$881) and you could be charged an overdraft fee."
    },
    "todayLine": null,
    "answer": "Only with savings.",
@@ -53309,7 +53309,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $449 from Emergency fund. That's $25 past your $0 spare cash for Dec 7–20, plus $424 to keep for everyday things (you usually spend about $848 until Dec 20). Move it first: without it, checking goes below $0 on Dec 15 (to −$881) and you could be charged an overdraft fee."
+    "why": "Needs $449 from Emergency fund. That's $25 past your $0 spare cash for Dec 7–20, plus $424 so you keep about half of what you usually spend on everyday things (you usually spend about $848 until Dec 20). Move it first: without it, checking goes below $0 on Dec 15 (to −$881) and you could be charged an overdraft fee."
    },
    "todayLine": null,
    "answer": "Only with savings.",
@@ -54137,7 +54137,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $449 from Emergency fund. That's $25 past your $0 spare cash for Dec 21–Jan 3, plus $424 to keep for everyday things (you usually spend about $848 until Jan 3). Move it first: without it, checking goes below $0 on Dec 15, after New laptop and phone ($4,500) on Dec 10 (to −$856) and you could be charged an overdraft fee."
+    "why": "Needs $449 from Emergency fund. That's $25 past your $0 spare cash for Dec 21–Jan 3, plus $424 so you keep about half of what you usually spend on everyday things (you usually spend about $848 until Jan 3). Move it first: without it, checking goes below $0 on Dec 15, after New laptop and phone ($4,500) on Dec 10 (to −$856) and you could be charged an overdraft fee."
    },
    "todayLine": null,
    "answer": "Only with savings.",
@@ -54611,7 +54611,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $431 from Emergency fund. That's $300 past your $0 spare cash for Dec 3–6, plus $131 to keep for everyday things (you usually spend about $261 until Dec 6). Move it first: without it, checking goes below $0 on Dec 15, after New laptop and phone ($4,500) on Dec 10 (to −$1,156) and you could be charged an overdraft fee."
+    "why": "Needs $431 from Emergency fund. That's $300 past your $0 spare cash for Dec 3–6, plus $131 so you keep about half of what you usually spend on everyday things (you usually spend about $261 until Dec 6). Move it first: without it, checking goes below $0 on Dec 15, after New laptop and phone ($4,500) on Dec 10 (to −$1,156) and you could be charged an overdraft fee."
    },
    "todayLine": null,
    "answer": "Only with savings.",
@@ -55262,7 +55262,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $724 from Emergency fund. That's $300 past your $0 spare cash for Dec 7–20, plus $424 to keep for everyday things (you usually spend about $848 until Dec 20). Move it first: without it, checking goes below $0 on Dec 15 (to −$1,156) and you could be charged an overdraft fee."
+    "why": "Needs $724 from Emergency fund. That's $300 past your $0 spare cash for Dec 7–20, plus $424 so you keep about half of what you usually spend on everyday things (you usually spend about $848 until Dec 20). Move it first: without it, checking goes below $0 on Dec 15 (to −$1,156) and you could be charged an overdraft fee."
    },
    "todayLine": null,
    "answer": "Only with savings.",
@@ -55926,7 +55926,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $724 from Emergency fund. That's $300 past your $0 spare cash for Dec 21–Jan 3, plus $424 to keep for everyday things (you usually spend about $848 until Jan 3). Move it first: without it, checking goes below $0 on Dec 15, after New laptop and phone ($4,500) on Dec 10 (to −$856) and you could be charged an overdraft fee."
+    "why": "Needs $724 from Emergency fund. That's $300 past your $0 spare cash for Dec 21–Jan 3, plus $424 so you keep about half of what you usually spend on everyday things (you usually spend about $848 until Jan 3). Move it first: without it, checking goes below $0 on Dec 15, after New laptop and phone ($4,500) on Dec 10 (to −$856) and you could be charged an overdraft fee."
    },
    "todayLine": null,
    "answer": "Only with savings.",
@@ -56400,7 +56400,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,331 from Emergency fund. That's $1,200 past your $0 spare cash for Dec 3–6, plus $131 to keep for everyday things (you usually spend about $261 until Dec 6). Move it first: without it, checking goes below $0 on Dec 10, when New laptop and phone ($4,500) comes out (to −$504) and you could be charged an overdraft fee."
+    "why": "Needs $1,331 from Emergency fund. That's $1,200 past your $0 spare cash for Dec 3–6, plus $131 so you keep about half of what you usually spend on everyday things (you usually spend about $261 until Dec 6). Move it first: without it, checking goes below $0 on Dec 10, when New laptop and phone ($4,500) comes out (to −$504) and you could be charged an overdraft fee."
    },
    "todayLine": null,
    "answer": "Only with savings.",
@@ -57051,7 +57051,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,624 from Emergency fund. That's $1,200 past your $0 spare cash for Dec 7–20, plus $424 to keep for everyday things (you usually spend about $848 until Dec 20). Move it first: without it, checking goes below $0 on Dec 15 (to −$2,056) and you could be charged an overdraft fee."
+    "why": "Needs $1,624 from Emergency fund. That's $1,200 past your $0 spare cash for Dec 7–20, plus $424 so you keep about half of what you usually spend on everyday things (you usually spend about $848 until Dec 20). Move it first: without it, checking goes below $0 on Dec 15 (to −$2,056) and you could be charged an overdraft fee."
    },
    "todayLine": null,
    "answer": "Only with savings.",
@@ -57702,7 +57702,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,624 from Emergency fund. That's $1,200 past your $0 spare cash for Dec 21–Jan 3, plus $424 to keep for everyday things (you usually spend about $848 until Jan 3). Move it first: without it, checking goes below $0 on Dec 15, after New laptop and phone ($4,500) on Dec 10 (to −$856) and you could be charged an overdraft fee."
+    "why": "Needs $1,624 from Emergency fund. That's $1,200 past your $0 spare cash for Dec 21–Jan 3, plus $424 so you keep about half of what you usually spend on everyday things (you usually spend about $848 until Jan 3). Move it first: without it, checking goes below $0 on Dec 15, after New laptop and phone ($4,500) on Dec 10 (to −$856) and you could be charged an overdraft fee."
    },
    "todayLine": null,
    "answer": "Only with savings.",
@@ -58541,7 +58541,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $4,131 from Emergency fund. That's $4,000 past your $0 spare cash for Dec 3–6, plus $131 to keep for everyday things (you usually spend about $261 until Dec 6). Move it first: without it, checking goes below $0 on Dec 4 (to −$1,210) and you could be charged an overdraft fee."
+    "why": "Needs $4,131 from Emergency fund. That's $4,000 past your $0 spare cash for Dec 3–6, plus $131 so you keep about half of what you usually spend on everyday things (you usually spend about $261 until Dec 6). Move it first: without it, checking goes below $0 on Dec 4 (to −$1,210) and you could be charged an overdraft fee."
    },
    "todayLine": null,
    "answer": "Only with savings.",
@@ -61337,7 +61337,7 @@
     "title": "Fits · planned",
     "why": "$250 already set aside for this."
    },
-   "todayLine": "That's $193 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $193 more than the $57 left today, so the next 3 days get about $65 a day less.",
    "answer": "Yes, it's already planned.",
    "answerToday": "Yes, it's already planned."
   },
@@ -61623,7 +61623,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $924 from Emergency fund. That's $500 past your $0 spare cash for Dec 7–20, plus $424 to keep for everyday things (you usually spend about $848 until Dec 20). Move it first: without it, checking goes below $0 on Dec 12, after New laptop and phone ($4,500) on Dec 10 (to −$160) and you could be charged an overdraft fee."
+    "why": "Needs $924 from Emergency fund. That's $500 past your $0 spare cash for Dec 7–20, plus $424 so you keep about half of what you usually spend on everyday things (you usually spend about $848 until Dec 20). Move it first: without it, checking goes below $0 on Dec 12, after New laptop and phone ($4,500) on Dec 10 (to −$160) and you could be charged an overdraft fee."
    },
    "todayLine": null,
    "answer": "Only with savings.",
@@ -61913,7 +61913,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $610 from Emergency fund. That's $561 past your $39 spare cash for Mar 1–2, plus $49 to keep for everyday things (you usually spend about $98 until Mar 2). Move it first: without it, checking goes below $0 on Dec 15, after New laptop and phone ($4,500) on Dec 10 (to −$856) and you could be charged an overdraft fee."
+    "why": "Needs $610 from Emergency fund. That's $561 past your $39 spare cash for Mar 1–2, plus $49 so you keep about half of what you usually spend on everyday things (you usually spend about $98 until Mar 2). Move it first: without it, checking goes below $0 on Dec 15, after New laptop and phone ($4,500) on Dec 10 (to −$856) and you could be charged an overdraft fee."
    },
    "todayLine": null,
    "answer": "Only with savings.",
@@ -62022,7 +62022,7 @@
     "title": "Fits",
     "why": "Your spare cash for Feb 26–Mar 1 goes from $265 to $240."
    },
-   "todayLine": "Leaves $32 of today's $57 limit.",
+   "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, you can."
   },
@@ -62176,7 +62176,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Apr 15 becomes $1,899, payable in full."
    },
-   "todayLine": "Leaves $32 of today's $57 limit.",
+   "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, you can."
   },
@@ -62283,7 +62283,7 @@
     "title": "Fits",
     "why": "Your spare cash for Mar 2–15 goes from $694 to $669."
    },
-   "todayLine": "Leaves $32 of today's $57 limit.",
+   "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, you can."
   },
@@ -62437,7 +62437,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Apr 15 becomes $1,899, payable in full."
    },
-   "todayLine": "Leaves $32 of today's $57 limit.",
+   "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, you can."
   },
@@ -62544,7 +62544,7 @@
     "title": "Fits",
     "why": "Your spare cash for Mar 16–29 goes from $1,244 to $1,219."
    },
-   "todayLine": "Leaves $32 of today's $57 limit.",
+   "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, you can."
   },
@@ -62698,7 +62698,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill May 15 becomes $3,350, payable in full."
    },
-   "todayLine": "Leaves $32 of today's $57 limit.",
+   "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, you can."
   },
@@ -62961,7 +62961,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Apr 15 becomes $2,174, payable in full."
    },
-   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, but it's over today's limit."
   },
@@ -63071,8 +63071,8 @@
     "why": "It leaves $394 of your spare cash for Mar 2–15; the extra money already in checking covers the rest of your usual spending. Your balance stays at least $309 above your $500 minimum."
    },
    "todayLine": null,
-   "answer": "Yes, but it dips into your everyday money until payday.",
-   "answerToday": "Yes, but it dips into your everyday money until payday."
+   "answer": "Yes, but it leaves less than you usually spend before payday.",
+   "answerToday": "Yes, but it leaves less than you usually spend before payday."
   },
   {
    "name": "later #9",
@@ -63224,7 +63224,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Apr 15 becomes $2,174, payable in full."
    },
-   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, but it's over today's limit."
   },
@@ -63331,7 +63331,7 @@
     "title": "Fits",
     "why": "Your spare cash for Mar 16–29 goes from $1,244 to $944."
    },
-   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, but it's over today's limit."
   },
@@ -63485,7 +63485,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill May 15 becomes $3,625, payable in full."
    },
-   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, but it's over today's limit."
   },
@@ -69261,7 +69261,7 @@
     "title": "Fits · planned",
     "why": "$250 already set aside for this."
    },
-   "todayLine": "That's $193 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $193 more than the $57 left today, so the next 3 days get about $65 a day less.",
    "answer": "Yes, it's already planned.",
    "answerToday": "Yes, it's already planned."
   },
@@ -69373,8 +69373,8 @@
     "why": "It leaves $194 of your spare cash for Mar 2–15; the extra money already in checking covers the rest of your usual spending. Your balance stays at least $309 above your $500 minimum."
    },
    "todayLine": null,
-   "answer": "Yes, but it dips into your everyday money until payday.",
-   "answerToday": "Yes, but it dips into your everyday money until payday."
+   "answer": "Yes, but it leaves less than you usually spend before payday.",
+   "answerToday": "Yes, but it leaves less than you usually spend before payday."
   },
   {
    "name": "later #32",
@@ -69606,7 +69606,7 @@
     "title": "Fits",
     "why": "Your spare cash for Dec 3–6 goes from $445 to $420."
    },
-   "todayLine": "Leaves $32 of today's $57 limit.",
+   "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, you can."
   },
@@ -69764,7 +69764,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Jan 15 becomes $1,630, payable in full."
    },
-   "todayLine": "Leaves $32 of today's $57 limit.",
+   "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, you can."
   },
@@ -69871,7 +69871,7 @@
     "title": "Fits",
     "why": "Your spare cash for Dec 7–20 goes from $1,558 to $1,533."
    },
-   "todayLine": "Leaves $32 of today's $57 limit.",
+   "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, you can."
   },
@@ -70029,7 +70029,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Jan 15 becomes $1,630, payable in full."
    },
-   "todayLine": "Leaves $32 of today's $57 limit.",
+   "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, you can."
   },
@@ -70136,7 +70136,7 @@
     "title": "Fits",
     "why": "Your spare cash for Dec 21–Jan 3 goes from $1,558 to $1,533."
    },
-   "todayLine": "Leaves $32 of today's $57 limit.",
+   "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, you can."
   },
@@ -70294,7 +70294,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Feb 15 becomes $1,934, payable in full."
    },
-   "todayLine": "Leaves $32 of today's $57 limit.",
+   "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, you can."
   },
@@ -70401,7 +70401,7 @@
     "title": "Fits",
     "why": "Your spare cash for Dec 3–6 goes from $445 to $145."
    },
-   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $243 more than the $57 left today, so the next 3 days get about $81 a day less.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, but it's over today's limit."
   },
@@ -70559,7 +70559,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Jan 15 becomes $1,905, payable in full."
    },
-   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, but it's over today's limit."
   },
@@ -70666,7 +70666,7 @@
     "title": "Fits",
     "why": "Your spare cash for Dec 7–20 goes from $1,558 to $1,258."
    },
-   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, but it's over today's limit."
   },
@@ -70824,7 +70824,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Jan 15 becomes $1,905, payable in full."
    },
-   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, but it's over today's limit."
   },
@@ -70931,7 +70931,7 @@
     "title": "Fits",
     "why": "Your spare cash for Dec 21–Jan 3 goes from $1,558 to $1,258."
    },
-   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, but it's over today's limit."
   },
@@ -71089,7 +71089,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Feb 15 becomes $2,209, payable in full."
    },
-   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, but it's over today's limit."
   },
@@ -71356,7 +71356,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Jan 15 becomes $2,805, payable in full."
    },
-   "todayLine": "That's $1,143 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $1,143 more than the $57 left today, so the next 13 days get about $88 a day less.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, but it's over today's limit."
   },
@@ -71466,8 +71466,8 @@
     "why": "It leaves $358 of your spare cash for Dec 7–20; the extra money already in checking covers the rest of your usual spending. Your balance stays at least $2,219 above your $500 minimum."
    },
    "todayLine": null,
-   "answer": "Yes, but it dips into your everyday money until payday.",
-   "answerToday": "Yes, but it dips into your everyday money until payday."
+   "answer": "Yes, but it leaves less than you usually spend before payday.",
+   "answerToday": "Yes, but it leaves less than you usually spend before payday."
   },
   {
    "name": "savings-move #15",
@@ -71623,7 +71623,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Jan 15 becomes $2,805, payable in full."
    },
-   "todayLine": "That's $1,143 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $1,143 more than the $57 left today, so the next 13 days get about $88 a day less.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, but it's over today's limit."
   },
@@ -71733,8 +71733,8 @@
     "why": "It leaves $358 of your spare cash for Dec 21–Jan 3; the extra money already in checking covers the rest of your usual spending. Your balance stays at least $2,259 above your $500 minimum."
    },
    "todayLine": null,
-   "answer": "Yes, but it dips into your everyday money until payday.",
-   "answerToday": "Yes, but it dips into your everyday money until payday."
+   "answer": "Yes, but it leaves less than you usually spend before payday.",
+   "answerToday": "Yes, but it leaves less than you usually spend before payday."
   },
   {
    "name": "savings-move #17",
@@ -71890,7 +71890,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Feb 15 becomes $3,109, payable in full."
    },
-   "todayLine": "That's $1,143 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $1,143 more than the $57 left today, so the next 13 days get about $88 a day less.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, but it's over today's limit."
   },
@@ -74086,7 +74086,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Feb 15 becomes $5,909, payable in full."
    },
-   "todayLine": "That's $3,943 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $3,943 more than the $57 left today, so the next 13 days get about $304 a day less.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, but it's over today's limit."
   },
@@ -75911,7 +75911,7 @@
     "title": "Fits · planned",
     "why": "$250 already set aside for this."
    },
-   "todayLine": "That's $193 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $193 more than the $57 left today, so the next 3 days get about $65 a day less.",
    "answer": "Yes, it's already planned.",
    "answerToday": "Yes, it's already planned."
   },
@@ -76020,7 +76020,7 @@
     "title": "Fits",
     "why": "Your spare cash for Dec 7–20 goes from $1,558 to $1,058."
    },
-   "todayLine": "That's $843 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $843 more than the $57 left today, so the next 13 days get about $65 a day less.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, but it's over today's limit."
   },
@@ -76239,7 +76239,7 @@
     "title": "Fits",
     "why": "Your spare cash for Dec 3–6 goes from $269 to $244."
    },
-   "todayLine": "Leaves $32 of today's $57 limit.",
+   "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, you can."
   },
@@ -76393,7 +76393,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Jan 15 becomes $1,630, payable in full."
    },
-   "todayLine": "Leaves $32 of today's $57 limit.",
+   "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, you can."
   },
@@ -76500,7 +76500,7 @@
     "title": "Fits",
     "why": "Your spare cash for Dec 7–20 goes from $708 to $683."
    },
-   "todayLine": "Leaves $32 of today's $57 limit.",
+   "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, you can."
   },
@@ -76654,7 +76654,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Jan 15 becomes $1,630, payable in full."
    },
-   "todayLine": "Leaves $32 of today's $57 limit.",
+   "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, you can."
   },
@@ -76761,7 +76761,7 @@
     "title": "Fits",
     "why": "Your spare cash for Dec 21–Jan 3 goes from $1,258 to $1,233."
    },
-   "todayLine": "Leaves $32 of today's $57 limit.",
+   "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, you can."
   },
@@ -76915,7 +76915,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Feb 15 becomes $3,265, payable in full."
    },
-   "todayLine": "Leaves $32 of today's $57 limit.",
+   "todayLine": "Leaves $32 of the $57 left today.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, you can."
   },
@@ -77433,7 +77433,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $162 from Emergency fund. That's $31 past your $269 spare cash for Dec 3–6, plus $131 to keep for everyday things (you usually spend about $261 until Dec 6)."
+    "why": "Needs $162 from Emergency fund. That's $31 past your $269 spare cash for Dec 3–6, plus $131 so you keep about half of what you usually spend on everyday things (you usually spend about $261 until Dec 6)."
    },
    "todayLine": null,
    "answer": "Only with savings.",
@@ -77589,7 +77589,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Jan 15 becomes $1,905, payable in full."
    },
-   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, but it's over today's limit."
   },
@@ -78222,7 +78222,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Jan 15 becomes $1,905, payable in full."
    },
-   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, but it's over today's limit."
   },
@@ -78329,7 +78329,7 @@
     "title": "Fits",
     "why": "Your spare cash for Dec 21–Jan 3 goes from $1,258 to $958."
    },
-   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, but it's over today's limit."
   },
@@ -78483,7 +78483,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Feb 15 becomes $3,540, payable in full."
    },
-   "todayLine": "That's $243 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $243 more than the $57 left today, so the next 13 days get about $19 a day less.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, but it's over today's limit."
   },
@@ -78868,7 +78868,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,062 from Emergency fund. That's $931 past your $269 spare cash for Dec 3–6, plus $131 to keep for everyday things (you usually spend about $261 until Dec 6)."
+    "why": "Needs $1,062 from Emergency fund. That's $931 past your $269 spare cash for Dec 3–6, plus $131 so you keep about half of what you usually spend on everyday things (you usually spend about $261 until Dec 6)."
    },
    "todayLine": null,
    "answer": "Only with savings.",
@@ -79024,7 +79024,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Jan 15 becomes $2,805, payable in full."
    },
-   "todayLine": "That's $1,143 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $1,143 more than the $57 left today, so the next 13 days get about $88 a day less.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, but it's over today's limit."
   },
@@ -79538,7 +79538,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $916 from Emergency fund. That's $492 past your $708 spare cash for Dec 7–20, plus $424 to keep for everyday things (you usually spend about $848 until Dec 20)."
+    "why": "Needs $916 from Emergency fund. That's $492 past your $708 spare cash for Dec 7–20, plus $424 so you keep about half of what you usually spend on everyday things (you usually spend about $848 until Dec 20)."
    },
    "todayLine": null,
    "answer": "Only with savings.",
@@ -79694,7 +79694,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Jan 15 becomes $2,805, payable in full."
    },
-   "todayLine": "That's $1,143 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $1,143 more than the $57 left today, so the next 13 days get about $88 a day less.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, but it's over today's limit."
   },
@@ -80076,7 +80076,7 @@
     "title": "Fits",
     "why": "Visa Rewards bill Feb 15 becomes $4,440, payable in full."
    },
-   "todayLine": "That's $1,143 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $1,143 more than the $57 left today, so the next 13 days get about $88 a day less.",
    "answer": "Yes, you can.",
    "answerToday": "Yes, but it's over today's limit."
   },
@@ -80479,7 +80479,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $3,862 from Emergency fund. That's $3,731 past your $269 spare cash for Dec 3–6, plus $131 to keep for everyday things (you usually spend about $261 until Dec 6). Move it first: without it, checking goes below $0 on Dec 4 (to −$1,210) and you could be charged an overdraft fee."
+    "why": "Needs $3,862 from Emergency fund. That's $3,731 past your $269 spare cash for Dec 3–6, plus $131 so you keep about half of what you usually spend on everyday things (you usually spend about $261 until Dec 6). Move it first: without it, checking goes below $0 on Dec 4 (to −$1,210) and you could be charged an overdraft fee."
    },
    "todayLine": null,
    "answer": "Only with savings.",
@@ -81574,7 +81574,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $3,716 from Emergency fund. That's $3,292 past your $708 spare cash for Dec 7–20, plus $424 to keep for everyday things (you usually spend about $848 until Dec 20). Move it first: without it, checking goes below $0 on Dec 15 (to −$356) and you could be charged an overdraft fee."
+    "why": "Needs $3,716 from Emergency fund. That's $3,292 past your $708 spare cash for Dec 7–20, plus $424 so you keep about half of what you usually spend on everyday things (you usually spend about $848 until Dec 20). Move it first: without it, checking goes below $0 on Dec 15 (to −$356) and you could be charged an overdraft fee."
    },
    "todayLine": null,
    "answer": "Only with savings.",
@@ -82656,7 +82656,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $3,166 from Emergency fund. That's $2,742 past your $1,258 spare cash for Dec 21–Jan 3, plus $424 to keep for everyday things (you usually spend about $848 until Jan 3). Move it first: without it, checking goes below $0 on Jan 2 (to −$242) and you could be charged an overdraft fee."
+    "why": "Needs $3,166 from Emergency fund. That's $2,742 past your $1,258 spare cash for Dec 21–Jan 3, plus $424 so you keep about half of what you usually spend on everyday things (you usually spend about $848 until Jan 3). Move it first: without it, checking goes below $0 on Jan 2 (to −$242) and you could be charged an overdraft fee."
    },
    "todayLine": null,
    "answer": "Only with savings.",
@@ -85002,7 +85002,7 @@
     "title": "Fits · planned",
     "why": "$250 already set aside for this."
    },
-   "todayLine": "That's $193 over today's $57 limit, so the days ahead get a little less.",
+   "todayLine": "That's $193 more than the $57 left today, so the next 3 days get about $65 a day less.",
    "answer": "Yes, it's already planned.",
    "answerToday": "Yes, it's already planned."
   },
@@ -85557,7 +85557,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $470 from Emergency fund. That's $421 past your $179 spare cash for Mar 1–2, plus $49 to keep for everyday things (you usually spend about $98 until Mar 2)."
+    "why": "Needs $470 from Emergency fund. That's $421 past your $179 spare cash for Mar 1–2, plus $49 so you keep about half of what you usually spend on everyday things (you usually spend about $98 until Mar 2)."
    },
    "todayLine": null,
    "answer": "Only with savings.",

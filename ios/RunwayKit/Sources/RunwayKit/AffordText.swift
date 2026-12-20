@@ -30,8 +30,14 @@ public enum AffordText {
         let amt = Cents(ForecastEngine.jsRound(Double(amountCents) / 100))
         // (Not when it comes from the extra money already in checking: your limits don't change.)
         if left <= 0 || amt <= 0 || shownVerdict(check) != .yes || check.room.cushion != nil { return nil }
-        if amt <= left { return "Leaves \(dollars((left - amt) * 100)) of today's \(dollars(left * 100)) limit." }
-        return "That's \(dollars((amt - left) * 100)) over today's \(dollars(left * 100)) limit, so the days ahead get a little less."
+        if amt <= left { return "Leaves \(dollars((left - amt) * 100)) of the \(dollars(left * 100)) left today." }
+        // Over it: the rest comes off the days until payday, said as a number.
+        let over = amt - left
+        let days = max(0, check.room.start.days(until: check.room.end))
+        let ahead = days > 0
+            ? ", so the next \(days == 1 ? "day gets" : "\(days) days get") about \(dollars(Cents((Double(over) / Double(days)).rounded(.up)) * 100))\(days == 1 ? "" : " a day") less"
+            : ", so it comes from your spare cash"
+        return "That's \(dollars(over * 100)) more than the \(dollars(left * 100)) left today\(ahead)."
     }
 
     /// The answer in one plain line, before any detail (afford-text.ts answerLine).
@@ -42,7 +48,7 @@ public enum AffordText {
             // From the extra money already in checking, with little left above your minimum: still a yes, said plainly.
             if check.room.cushion != nil && (check.lowestUsual ?? check.lowest).after.cents - check.floorCents < 25_000 { return "Yes, but it's tight." }
             // Within spare cash, but it leaves less than your usual spending until payday (the extra money in checking covers that).
-            if let cushion = check.room.cushion, !(check.card != nil && !check.cash.beyondHorizon), cushion - (check.room.keep ?? 0) <= 0 { return "Yes, but it dips into your everyday money until payday." }
+            if let cushion = check.room.cushion, !(check.card != nil && !check.cash.beyondHorizon), cushion - (check.room.keep ?? 0) <= 0 { return "Yes, but it leaves less than you usually spend before payday." }
             // Past this pay period's spare cash (or the max card bill): a yes, but never the same yes as a coffee.
             if check.room.cushion != nil { return check.cash.viaCard != nil && !check.cash.beyondHorizon ? "Yes, but it's more than cash can pay on the bill." : "Yes, but it's over your spare cash." }
             // Bought today and more than today's limit (within spare cash): the days ahead get a little less, so say so.
@@ -225,7 +231,7 @@ public enum AffordText {
                 why = "\(without) \(dip)\(zero != nil ? " Move it first." : "") The extra money already in checking covers the rest."
             } else if check.action.kind == .move, let keep = r.keep, keep > 0, card == nil {
                 why = r.shortfall > 0
-                    ? "That's \(extraUp) past your \(spare) spare cash for \(period), plus \(dollars(keep)) to keep for everyday things\(usual)."
+                    ? "That's \(extraUp) past your \(spare) spare cash for \(period), plus \(dollars(keep)) so you keep about half of what you usually spend on everyday things\(usual)."
                     : "It would leave \(dollars(r.after)) for everyday things; this keeps \(dollars(r.after + keep))\(usual)."
             } else if r.shortfall == 0, card == nil, !below, let u = r.usualAhead, r.after * 2 < u {
                 why = "It leaves \(dollars(r.after)) for everyday things until \(r.end.short), and you usually spend about \(dollars(u))."

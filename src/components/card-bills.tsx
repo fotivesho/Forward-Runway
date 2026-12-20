@@ -127,7 +127,7 @@ export function CardBills({ snapshot, today, accountId, inSheet = false }: { sna
                     <div className="fade-up space-y-1">
                       <p className="pt-1 text-xs font-semibold text-ink">Most you can pay {formatShort(r.due)} from cash</p>
                       {r.lines.map((l) => <Line key={l.label} label={l.label + (l.note ? ` · ${l.note}` : "")} cents={l.cents} sign faint />)}
-                      <Line label="Max bill" cents={r.maxCents} total />
+                      <Line label="Most cash can pay" cents={r.maxCents} total />
                     </div>
                   )}
                   {!fits && <p className="pt-1 text-xs text-warn">The other <Money cents={gap} whole /> would come from savings by {formatShort(addDays(r.due, -2))}.</p>}

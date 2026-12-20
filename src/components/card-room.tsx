@@ -18,11 +18,11 @@ export function CardRoomView({ rooms }: { rooms: CardRoom[] }) {
   // Whole dollars you can count on: room rounds down, an overage rounds up (the same as "Can I afford it?").
   const gap = fits ? Math.floor((r.maxCents - r.billCents) / 100) * 100 : Math.ceil((r.billCents - r.maxCents) / 100) * 100;
   return (
-    <section className="rounded-2xl border border-line p-3.5" aria-label="Max bill">
+    <section className="rounded-2xl border border-line p-3.5" aria-label="Most you can pay">
       <div className="flex items-center justify-between gap-2">
         <h3 className="flex items-center text-sm font-bold text-ink">
           Most you can pay
-          <Info label="Max bill">The biggest bill you can pay on its due date from your cash and paychecks, without moving money from savings. It counts every bill, card payment and plan before then, the everyday spending you usually do, what you&apos;ll still need afterwards until your next payday, and your minimum. It isn&apos;t your credit limit. What if uses this same number.</Info>
+          <Info label="Most you can pay">The biggest bill you can pay on its due date from your cash and paychecks, without moving money from savings. It counts every bill, card payment and plan before then, the everyday spending you usually do, what you&apos;ll still need afterwards until your next payday, and your minimum. It isn&apos;t your credit limit. What if uses this same number.</Info>
         </h3>
         {rooms.length > 1 && (
           <div role="group" aria-label="Which bill" className="flex rounded-full border border-line p-0.5">

@@ -132,7 +132,8 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
         : [],
     [ctx, valid, cents, date, cards, reserved],
   );
-  const firstGood = timeChecks.find((t) => fitsOutright(t.c));
+  // The earliest day it fits within spare cash; only if none does, the earliest it fits from the extra money in checking.
+  const firstGood = timeChecks.find((t) => fitsOutright(t.c) && t.c.room.cushion == null) ?? timeChecks.find((t) => fitsOutright(t.c));
   // The other way to pay, and the cheapest fix that works: another card, then another day; savings and the rest stay in the options.
   const other = payChecks.find((o) => o.id !== payWith) ?? null;
   // On the Debit / Credit switch: a ✓ beside the one that fits, only when debit and card answer differently.

@@ -155,8 +155,8 @@ struct AffordSheet: View {
                                 .foregroundStyle(.secondary)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                         }
-                        if let miss = cardMiss {
-                            Text(miss.fix.map { "On your \(miss.name): \($0.prefix(1).lowercased())\($0.dropFirst())" } ?? (miss.room != nil && miss.due != nil
+                        if let miss = cardMiss, miss.fix != AffordText.doableTitle(check.action) {
+                            Text(miss.fix.map { "If you put it on your \(miss.name) instead: \($0.prefix(1).lowercased())\($0.dropFirst())" } ?? (miss.room != nil && miss.due != nil
                                  ? "On credit it doesn't fit either: your \(miss.name) has room for \(AffordText.dollars(miss.room!)) more on the \(miss.due!.short) bill."
                                  : "On credit it doesn't fit either: your lowest balance would be \(AffordText.dollars(miss.low)) on \(miss.lowDate.short), under your \(AffordText.dollars(check.floorCents)) minimum."))
                                 .font(.footnote)
@@ -202,7 +202,7 @@ struct AffordSheet: View {
             var fits: (id: String, name: String, due: Day?, bill: Cents?, low: Cents, lowDate: Day)?
             var miss: (name: String, low: Cents, lowDate: Day, room: Cents?, due: Day?, fix: String?)?
             let paysCash = payOptions.first { $0.id == payWith }.map { AccountKind(rawValue: $0.kindRaw) != .creditCard } ?? true
-            if !AffordText.fitsOutright(result), paysCash, let card = payOptions.first(where: { AccountKind(rawValue: $0.kindRaw) == .creditCard }) {
+            if !AffordText.fitsOutright(result), paysCash, ctx.input.strictYes != true, let card = payOptions.first(where: { AccountKind(rawValue: $0.kindRaw) == .creditCard }) {
                 var onCard = request
                 onCard.paymentAccountId = card.id
                 let r = await Task.detached(priority: .userInitiated) { [onCard] in Afford.check(ctx, onCard) }.value
@@ -826,7 +826,8 @@ private struct LowPointBars: View {
                 }
             }
             .frame(height: 12)
-            Text(Format.dollars(cents))
+            // Under your minimum, whole dollars rounded down, as the answer says it.
+            Text(Format.dollars(cents < floorCents ? (cents >= 0 ? cents / 100 : (cents - 99) / 100) * 100 : cents))
                 .font(.system(.subheadline, design: .serif).weight(.bold))
                 .monospacedDigit()
                 .foregroundStyle(cents < 0 ? Theme.danger : Theme.display)
