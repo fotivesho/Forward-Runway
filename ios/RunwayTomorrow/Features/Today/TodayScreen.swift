@@ -314,6 +314,12 @@ struct TodayScreen: View {
                 .contentTransition(.numericText(value: Double(spend?.cents ?? plan.todayCap.capCents)))
                 .minimumScaleFactor(0.5)
                 .lineLimit(1)
+            // Today's spending is already taken out, so the big number never reads as "before lunch".
+            if plan.todayCap.spentCents > 0 {
+                Text("left today, after the \(Format.dollars(plan.todayCap.spentCents)) you've spent")
+                    .font(.footnote)
+                    .foregroundStyle(HeroInk.soft)
+            }
             Text(subline(plan))
                 .font(.callout)
                 .foregroundStyle(HeroInk.soft)

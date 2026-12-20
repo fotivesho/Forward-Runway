@@ -129,6 +129,8 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
             <p className={`font-num mt-3 text-7xl leading-none tracking-tight ${m.lean ? "text-warn" : "text-display"}`}>
               <CountUpMoney cents={st.cents} whole />
             </p>
+            {/* What you've spent today is already taken out, so "$55" never reads as before the lunch you bought. */}
+            {plan.todayCap.spentCents > 0 && <p className="mt-1.5 text-[13px] text-muted">left today, after the <Money cents={plan.todayCap.spentCents} whole /> you&apos;ve spent</p>}
             <p className="mt-3 text-sm text-faint">
               {m.lean ? (
                 <>today · running lean until {formatShort(m.lean.until)}<Info label="Lean mode">We recommend lean mode until <b>{formatShort(m.lean.until)}</b>.{m.lean.shortCents > 0 ? <> This pay period is short by <b><Money cents={m.lean.shortCents} whole /></b>.</> : null} Each day&apos;s limit is just what that day usually needs, from your history: groceries when they&apos;re due, transit on workdays, nothing for dining out or shopping. Even if savings covers the gap, staying lean refills it sooner.</Info></>
