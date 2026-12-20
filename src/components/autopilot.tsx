@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowLeftRight, Banknote, ChevronLeft, ChevronRight, House, PiggyBank, Search, Tv, X, Zap, type LucideIcon } from "lucide-react";
 import { Money } from "@/components/privacy";
+import { styleFor } from "@/components/icon";
 import type { Autopilot, AutoGroupKey } from "@/lib/view/autopilot";
 
 /** One colour per group, the same in the hero bar, the flow and the rows. */
@@ -26,7 +27,8 @@ const GROUP_ICON: Record<string, LucideIcon> = { "Money in": Banknote, Home: Hou
 /** A rounded square with a group's symbol, or an item's letters. */
 export function Monogram({ name, color, size = 38 }: { name: string; color: string; size?: number }) {
   const light = color === GROUP_COLOR.bills || color === GROUP_COLOR.yours;
-  const Icon = GROUP_ICON[name];
+  // A group, or a category with its own symbol (Utilities, Insurance…); letters only for an item of your own.
+  const Icon = GROUP_ICON[name] ?? styleFor(name)?.[0];
   return (
     <span aria-hidden className="flex shrink-0 items-center justify-center rounded-[11px] font-extrabold" style={{ width: size, height: size, background: color, color: light ? "#5a2f14" : "#fff", fontSize: size * 0.37 }}>
       {Icon ? <Icon size={Math.round(size * 0.5)} strokeWidth={2.2} /> : short(name)}

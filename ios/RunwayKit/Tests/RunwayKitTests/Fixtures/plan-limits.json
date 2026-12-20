@@ -5822,7 +5822,7 @@
     "x2"
    ],
    "ways": {
-    "x2": "Needs $995 from Emergency fund."
+    "x2": "Needs $995 from savings."
    },
    "slows": {
     "demo-1": "Wedding",
@@ -14411,9 +14411,9 @@
     "x2"
    ],
    "ways": {
-    "demo-2": "Needs $890 from Emergency fund.",
-    "demo-3": "Needs $490 from Emergency fund.",
-    "x2": "Needs $2,190 from Emergency fund."
+    "demo-2": "Needs $890 from savings.",
+    "demo-3": "Needs $490 from savings.",
+    "x2": "Needs $2,190 from savings."
    },
    "slows": {
     "demo-1": "Wedding",
@@ -24783,11 +24783,11 @@
     "x2"
    ],
    "ways": {
-    "demo-1": "Needs $311 from Emergency fund.",
-    "demo-2": "Needs $1,332 from Emergency fund.",
-    "demo-3": "Needs $932 from Emergency fund.",
-    "x1": "Needs $152 from Emergency fund.",
-    "x2": "Needs $2,632 from Emergency fund."
+    "demo-1": "Needs $311 from savings.",
+    "demo-2": "Needs $1,332 from savings.",
+    "demo-3": "Needs $932 from savings.",
+    "x1": "Needs $152 from savings.",
+    "x2": "Needs $2,632 from savings."
    },
    "slows": {}
   },
@@ -36519,9 +36519,9 @@
     "x2"
    ],
    "ways": {
-    "demo-2": "Needs $890 from Emergency fund.",
-    "demo-3": "Needs $490 from Emergency fund.",
-    "x2": "Needs $2,190 from Emergency fund."
+    "demo-2": "Needs $890 from savings.",
+    "demo-3": "Needs $490 from savings.",
+    "x2": "Needs $2,190 from savings."
    },
    "slows": {
     "demo-1": "Wedding",

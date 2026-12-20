@@ -216,7 +216,7 @@ export function explain(check: AffordCheck, reservedCents = 0, fixLabel?: string
     const keepWhy = check.action.kind === "move" && r.keep && r.keep > 0 && !card
       ? r.shortfall > 0
         ? `That's ${extra} past your ${spare} spare cash for ${period}, plus ${dollars(r.keep)} so you keep about half of what you usually spend on everyday things${usual}.`
-        : `It would leave ${dollars(r.after)} for everyday things; this keeps ${dollars(r.after + r.keep)}${usual}.`
+        : `It would leave ${dollars(r.after)} for everyday things; moving this much keeps ${dollars(r.after + r.keep)} for them${usual}.`
       : null;
     const lessWhy = r.shortfall === 0 && !card && !below && r.usualAhead != null && r.after * 2 < r.usualAhead
       ? `It leaves ${dollars(r.after)} for everyday things until ${formatShort(r.end)}, and you usually spend about ${dollars(r.usualAhead)}.`

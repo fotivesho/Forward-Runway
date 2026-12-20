@@ -611,8 +611,8 @@ public enum Afford {
         else if keepIt && savingsCovers && floorShort <= withKeep { room.keep = needFromSavings - round1(Double(shortfall)) }
         if savingsCovers {
             options.append((AffordAction(
-                kind: .move, title: "Move \(savingsTitle(needFromSavings)) by \(cash.date.short)",
-                detail: "Move \(savingsTitle(needFromSavings)) into checking by \(cash.date.short), so this is paid without squeezing your everyday spending. Afterwards, \(rebuildText(needFromSavings)) to refill your savings.",
+                kind: .move, title: "Move \(savingsTitle(needFromSavings)) \(cash.date <= input.today ? "today" : "by \(cash.date.short)")",
+                detail: "Move \(savingsTitle(needFromSavings)) into checking \(cash.date <= input.today ? "today" : "by \(cash.date.short)"), so this is paid without squeezing your everyday spending. Afterwards, \(rebuildText(needFromSavings)) to refill your savings.",
                 apply: .init(moves: movesFor(needFromSavings), date: cash.date)
             ), 3))
         }

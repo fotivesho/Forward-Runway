@@ -383,8 +383,8 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
     options.push({
       kind: "move",
       rank: 3,
-      title: `Move ${savingsTitle(needFromSavings)} by ${formatShort(cash.date)}`,
-      detail: `Move ${savingsTitle(needFromSavings)} into checking by ${formatShort(cash.date)}, so this is paid without squeezing your everyday spending. Afterwards, ${rebuildText(needFromSavings)} to refill your savings.`,
+      title: `Move ${savingsTitle(needFromSavings)} ${cash.date <= input.today ? "today" : `by ${formatShort(cash.date)}`}`,
+      detail: `Move ${savingsTitle(needFromSavings)} into checking ${cash.date <= input.today ? "today" : `by ${formatShort(cash.date)}`}, so this is paid without squeezing your everyday spending. Afterwards, ${rebuildText(needFromSavings)} to refill your savings.`,
       apply: { moves: movesFor(needFromSavings), date: cash.date },
     });
   }

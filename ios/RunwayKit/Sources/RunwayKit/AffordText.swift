@@ -270,7 +270,7 @@ public enum AffordText {
             } else if check.action.kind == .move, let keep = r.keep, keep > 0, card == nil {
                 why = r.shortfall > 0
                     ? "That's \(extraUp) past your \(spare) spare cash for \(period), plus \(dollars(keep)) so you keep about half of what you usually spend on everyday things\(usual)."
-                    : "It would leave \(dollars(r.after)) for everyday things; this keeps \(dollars(r.after + keep))\(usual)."
+                    : "It would leave \(dollars(r.after)) for everyday things; moving this much keeps \(dollars(r.after + keep)) for them\(usual)."
             } else if r.shortfall == 0, card == nil, !below, let u = r.usualAhead, r.after * 2 < u {
                 why = "It leaves \(dollars(r.after)) for everyday things until \(r.end.short), and you usually spend about \(dollars(u))."
             } else if r.shortfall > 0 && card == nil {

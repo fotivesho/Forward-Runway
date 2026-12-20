@@ -454,7 +454,8 @@ struct Monogram: View {
         case "Subscriptions": "play.tv.fill"
         case "Savings & debt": "building.columns.fill"
         case "Moves", "Moves between accounts": "arrow.left.arrow.right"
-        default: nil
+        // A category with its own symbol (Utilities, Insurance…), as on the website.
+        default: CategoryStyle.of(name)?.symbol
         }
     }
 
