@@ -323,7 +323,7 @@ struct DayByDayCard: View {
                 }
                 // Most of the last six of this weekday went over this day's limit: say so on the day, with the chart's own number.
                 let overUsual = past.map { $0.within <= 1 && $0.typical > r.everydayLimit + 500 } ?? false
-                let reasons = kept + (overUsual && !kept.contains { $0.hasSuffix("run high") } ? ["\(Self.longWeekdays[r.date.weekday])s usually run about \(Format.dollars(past!.typical)), over this day's limit"] : [])
+                let reasons = kept + (overUsual && !kept.contains { $0.hasSuffix("run high") } ? ["Your last 6 \(Self.longWeekdays[r.date.weekday])s ran about \(Format.dollars(past!.typical)), over this day's limit"] : [])
                 if !reasons.isEmpty { ReasonRows(reasons: reasons, date: r.date, today: today) }
             }
             // The 1st of a month where the limit steps: say why, as Today does.

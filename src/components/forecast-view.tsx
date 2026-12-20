@@ -466,7 +466,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
                     const shown = l.reasons.filter((x) => !/^Usually/.test(x) && !scheduledTrip(x, [...d.items, ...cardItems]) && agrees(x));
                     // Most of the last six of this weekday went over this day's limit: say so on the day, with the chart's own number.
                     if (pw && pw.within <= 1 && pw.typical > r.everydayLimit + 500 && !shown.some((x) => /run high$/.test(x)))
-                      shown.push(`${["Sundays", "Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays"][dayOfWeek(d.date)]} usually run about $${Math.round(pw.typical / 100)}, over this day's limit`);
+                      shown.push(`Your last 6 ${["Sundays", "Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays"][dayOfWeek(d.date)]} ran about $${Math.round(pw.typical / 100)}, over this day's limit`);
                     return <ReasonRows reasons={shown} date={d.date} />;
                   })()}
                   {(() => {
