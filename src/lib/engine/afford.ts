@@ -258,7 +258,7 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
     ...(reserved > 0 ? { reservedCents: reserved } : {}),
     belowZero,
     // (Not on the day of the purchase itself: that's the reason.)
-    zeroCause: belowZero && belowZero.date !== req.date ? biggestOut(usualWith, belowZero.date) : null,
+    zeroCause: belowZero && belowZero.date !== req.date ? biggestOut(usualAfterIn, usualWith, belowZero.date) : null,
   });
 
   // Already budgeted in full.
@@ -534,13 +534,29 @@ export function usualLow(input: EngineInput, f: Forecast, byDay?: Record<ISODate
 /** The first day the balance (with your usual everyday spending) goes under $0, and how far. */
 /** The biggest single thing taking cash out that day or in the week before it (at least $25), if any: what
  * pushed the balance down (the latest, of the same size). */
-function biggestOut(f: Forecast, date: ISODate): { label: string; kind: string; cents: Cents; date: ISODate } | null {
-  let big: { it: Forecast["days"][number]["items"][number]; date: ISODate } | null = null;
+function biggestOut(input: EngineInput, f: Forecast, date: ISODate): { label: string; kind: string; cents: Cents; date: ISODate } | null {
+  // A card bill counts your usual card spending and plans on it too: the whole bill, worked out the way the
+  // card's details work it out (cardRoomFor), so the two say the same amount.
+  const b = spendingBaseline(input);
+  const cash = everydayCash(input, f, (d) => (b.reliable ? b.byWeekday[dayOfWeek(d)]! : b.avgDailyCents));
+  const out = (it: Forecast["days"][number]["items"][number], day: ISODate) => {
+    let cents = -it.cashEffectCents;
+    if (it.kind === "card_payment") {
+      const cardId = it.postings.find((p) => p.deltaCents > 0)?.accountId;
+      const st = f.cards.find((c) => c.accountId === cardId)?.statements.find((x) => (x.payDate ?? x.dueDate) === day);
+      if (cardId && st) cents += Math.round((cash.onStatement.get(`${cardId}|${st.dueDate}`) ?? 0) + (cash.plansOnStatement.get(`${cardId}|${st.dueDate}`) ?? 0));
+    }
+    return cents;
+  };
+  let big: { it: Forecast["days"][number]["items"][number]; date: ISODate; cents: Cents } | null = null;
   for (const d of f.days) {
     if (d.date < addDays(date, -6) || d.date > date) continue;
-    for (const it of d.items) if (it.cashEffectCents <= (big?.it.cashEffectCents ?? 0)) big = { it, date: d.date };
+    for (const it of d.items) {
+      const c = out(it, d.date);
+      if (c >= (big?.cents ?? 0)) big = { it, date: d.date, cents: c };
+    }
   }
-  return big && big.it.cashEffectCents <= -2_500 ? { label: big.it.label, kind: big.it.kind, cents: -big.it.cashEffectCents, date: big.date } : null;
+  return big && big.cents >= 2_500 ? { label: big.it.label, kind: big.it.kind, cents: big.cents, date: big.date } : null;
 }
 
 function firstBelowZero(input: EngineInput, f: Forecast, byDay?: Record<ISODate, Cents>): { cents: Cents; date: ISODate } | null {

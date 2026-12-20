@@ -489,7 +489,7 @@ public enum Afford {
                         alreadyShort: floorShortBefore > 0 ? LowPoint(date: base.lowest.date, cents: floorShortBefore) : nil,
                         belowZero: belowZero,
                         // (Not on the day of the purchase itself: that's the reason.)
-                        zeroCause: belowZero.flatMap { $0.date != req.date ? biggestOut(usualWith, $0.date) : nil },
+                        zeroCause: belowZero.flatMap { $0.date != req.date ? biggestOut(usualAfterIn, usualWith, $0.date) : nil },
                         cash: cash, card: card, action: action, alternatives: alternatives, plan: plan,
                         reservedCents: reserved > 0 ? reserved : nil)
         }
@@ -752,14 +752,29 @@ public enum Afford {
     /// The first day the balance (with your usual everyday spending) goes under $0, and how far.
     /// The biggest single thing taking cash out on a day (at least $25), if any.
     /// That day or in the week before it: what pushed the balance down (the latest, of the same size).
-    static func biggestOut(_ f: Forecast, _ date: Day) -> AffordCheck.ZeroCause? {
-        var big: (it: ForecastItem, date: Day)?
+    /// A card bill counts your usual card spending and plans on it too: the whole bill, worked out the way the
+    /// card's details work it out (card room), so the two say the same amount (afford.ts biggestOut).
+    static func biggestOut(_ input: EngineInput, _ f: Forecast, _ date: Day) -> AffordCheck.ZeroCause? {
+        let cash = EverydayCash.compute(input, f, perDay: EverydayCash.perDay(input))
+        func out(_ it: ForecastItem, _ day: Day) -> Cents {
+            var cents = -it.cashEffectCents
+            if it.kind == .cardPayment, let cardId = it.postings.first(where: { $0.deltaCents > 0 })?.accountId,
+               let st = f.cards.first(where: { $0.accountId == cardId })?.statements.first(where: { $0.payDate == day }) {
+                let k = EverydayCash.key(cardId, st.dueDate)
+                cents += ForecastEngine.jsRound((cash.onStatement[k] ?? 0) + (cash.plansOnStatement[k] ?? 0))
+            }
+            return cents
+        }
+        var big: (it: ForecastItem, date: Day, cents: Cents)?
         let from = date.adding(days: -6)
         for d in f.days where d.date >= from && d.date <= date {
-            for it in d.items where it.cashEffectCents <= (big?.it.cashEffectCents ?? 0) { big = (it, d.date) }
+            for it in d.items {
+                let c = out(it, d.date)
+                if c >= (big?.cents ?? 0) { big = (it, d.date, c) }
+            }
         }
-        guard let big, big.it.cashEffectCents <= -2_500 else { return nil }
-        return .init(label: big.it.label, kind: big.it.kind.rawValue, cents: -big.it.cashEffectCents, date: big.date)
+        guard let big, big.cents >= 2_500 else { return nil }
+        return .init(label: big.it.label, kind: big.it.kind.rawValue, cents: big.cents, date: big.date)
     }
 
     static func firstBelowZero(_ input: EngineInput, _ f: Forecast, _ byDay: [Day: Cents]? = nil) -> LowPoint? {
