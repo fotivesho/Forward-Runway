@@ -269,7 +269,7 @@ public enum AffordText {
             if check.action.kind == .move, r.cushion != nil, below || zero != nil {
                 // Savings tops up the extra money already in checking, just enough to keep your minimum.
                 // An overdraft leads with its date; the move is just what keeps your minimum.
-                why = zero != nil ? "Move it first: without it, \(dip)" : "\(without) \(dip)"
+                why = zero != nil ? "Move it first: without it, \(dip)" : "\(without) \(dip) The move keeps you $100 above it."
             } else if check.action.kind == .move, let keep = r.keep, keep > 0, card == nil {
                 why = r.shortfall > 0
                     ? "That's \(extraUp) past your \(spare) spare cash for \(period), plus \(dollars(keep)) so you keep about half of what you usually spend on everyday things\(usual)."
