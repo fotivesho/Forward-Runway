@@ -338,6 +338,7 @@ export function insights(s: Snapshot, today: ISODate, m: SpendModel | null = spe
   }
 
   // Subscriptions: what they add up to, and any that quietly went up.
+  const price = (c: number) => (c % 100 === 0 ? `$${c / 100}` : `$${(c / 100).toFixed(2)}`);
   const subs = s.rules.filter((r) => r.active !== false && r.kind === "subscription");
   const charges = new Map<string, OneTimeTransaction[]>();
   for (const t of s.transactions) {
@@ -355,10 +356,11 @@ export function insights(s: Snapshot, today: ISODate, m: SpendModel | null = spe
     const first = sorted[0]!;
     if (last.amountCents > first.amountCents * 1.03 && last.amountCents >= prev.amountCents) {
       out.push({
-        id: `price-${cleanName(last.description)}`, icon: "🔺", stat: `+$${((last.amountCents - first.amountCents) / 100).toFixed(2)}`, tone: "warn", score: 2.5,
+        // Said per year, so a $1 rise reads as the $12 it is; a small one ranks below real trends.
+        id: `price-${cleanName(last.description)}`, icon: "🔺", stat: `+$${Math.round(((last.amountCents - first.amountCents) * 12) / 100)}/yr`, tone: "warn", score: (last.amountCents - first.amountCents) * 12 >= 3_000 ? 2.5 : 0.5,
         title: `${last.description} went up`,
         price: { name: last.description, cents: last.amountCents, oldCents: first.amountCents },
-        detail: `This charge used to be $${(first.amountCents / 100).toFixed(2)} and is now $${(last.amountCents / 100).toFixed(2)} a month. Subscription prices often rise without notice. If you don't use it much anymore, cancelling saves that every month.`,
+        detail: `This charge used to be ${price(first.amountCents)} and is now ${price(last.amountCents)} a month. Subscription prices often rise without notice. If you don't use it much anymore, cancelling saves that every month.`,
       });
     }
   }

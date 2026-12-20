@@ -15,6 +15,8 @@ export { BUILTIN_QUESTIONS } from "./ask-chips";
 
 
 const $ = (cents: number) => `$${Math.round(Math.abs(cents) / 100).toLocaleString("en-US")}`;
+/** Cents when there are any, as the hero shows today's amount ("$43.65"). */
+const $c = (cents: number) => (cents % 100 === 0 ? $(cents) : `$${(Math.abs(cents) / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`);
 
 /**
  * Answers for a few starter questions straight from the app's own numbers, for when smart help isn't
@@ -26,17 +28,20 @@ export function builtinAnswer(m: DashboardModel, today: ISODate, question: strin
   const period = m.payPeriods[0];
   if (question === "Why is today's limit this number?") {
     const st = m.spendToday;
+    // "Left" and "limit" said the way the hero says them: left of today's limit, after what's spent so far.
+    const spent = m.plan.todayCap.spentCents;
+    const lead = spent > 0 ? `You have ${$c(st.cents)} left of today's ${$c(st.cents + spent)} (${$c(spent)} spent so far). ` : "";
     if (st.by === "budget") {
       // Where the cash number comes from: the spare cash until payday, shared across the days left.
       const cashDays = period ? m.plan.days.filter((d) => d.date >= today && d.date <= period.end).length : 0;
       const cashWhy = period && cashDays > 0 ? `, today's share of ${$(period.freeCents)} spare cash until ${pay ? `payday (${formatShort(pay)})` : formatShort(period.end)}. It isn't an even split over the ${cashDays} days: days you usually spend more on get a bigger share` : " (today's share of your spare cash until payday)";
-      return `Today's limit is ${$(st.cents)}, set by your budgets. They have ${$(st.leftCents)} left for the ${st.daysLeft} days left this month (planned spending already counted), about ${$(st.perDayCents)} a day. Your cash alone would allow ${$(st.cashCents)} today${cashWhy}. Today's limit is the lower of the two.`;
+      return `${lead}${spent > 0 ? "Today's limit is" : `Today's limit is ${$c(st.cents)},`} set by your budgets. They have ${$(st.leftCents)} left for the ${st.daysLeft} days left this month (planned spending already counted), about ${$(st.perDayCents)} a day. Your cash alone would allow ${$(st.cashCents)} today${cashWhy}. Today's limit is the lower of the two.`;
     }
     if (!period) return null;
     const days = m.plan.days.filter((d) => d.date >= today && d.date <= period.end);
     const plans = days.reduce((t, d) => t + d.eventCents, 0);
     const until = pay ? `until payday (${formatWeekday(pay)} ${formatShort(pay)})` : `until ${formatShort(period.end)}`;
-    return `Today's limit is ${$(st.cents)}. You have ${$(period.freeCents)} of spare cash ${until}: your money after bills, savings and plans. It's shared across the ${days.length} days left${plans > 0 ? `, with ${$(plans)} already set aside for plans on their days` : ""}, and quieter days get a little less.`;
+    return `${lead || `Today's limit is ${$c(st.cents)}. `}You have ${$(period.freeCents)} of spare cash ${until}: your money after bills, savings and plans. It's shared across the ${days.length} days left${plans > 0 ? `, with ${$(plans)} already set aside for plans on their days` : ""}, and quieter days get a little less.`;
   }
   if (question === "What's coming up this week?") {
     const end = addDays(today, 7);

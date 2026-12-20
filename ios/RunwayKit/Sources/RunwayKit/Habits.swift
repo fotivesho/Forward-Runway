@@ -192,6 +192,7 @@ extension Patterns {
         }
 
         // Subscriptions: what they add up to, and any that quietly went up.
+        let price = { (c: Cents) -> String in c % 100 == 0 ? "$\(c / 100)" : "$\(JS.fixed(Double(c) / 100, 2))" }
         let subs = input.rules.filter { $0.active != false && $0.kind == .subscription }
         let subNames = subs.map { Budget.cleanName($0.name) }
         var charges = Ordered<[OneTimeTransaction]>()
@@ -207,9 +208,10 @@ extension Patterns {
             let last = sorted[sorted.count - 1], prev = sorted[sorted.count - 2], first = sorted[0]
             if Double(last.amountCents) > Double(first.amountCents) * 1.03 && last.amountCents >= prev.amountCents {
                 out.append((HabitInsight(id: "price-\(Budget.cleanName(last.description))", title: "\(last.description) went up",
-                    stat: "+$\(JS.fixed(Double(last.amountCents - first.amountCents) / 100, 2))",
-                    detail: "This charge used to be $\(JS.fixed(Double(first.amountCents) / 100, 2)) and is now $\(JS.fixed(Double(last.amountCents) / 100, 2)) a month. Subscription prices often rise without notice. If you don't use it much anymore, cancelling saves that every month.",
-                    tone: "warn", price: .init(name: last.description, cents: last.amountCents, oldCents: first.amountCents)), 2.5))
+                    // Said per year, so a $1 rise reads as the $12 it is; a small one ranks below real trends.
+                    stat: "+$\(ForecastEngine.jsRound(Double((last.amountCents - first.amountCents) * 12) / 100))/yr",
+                    detail: "This charge used to be \(price(first.amountCents)) and is now \(price(last.amountCents)) a month. Subscription prices often rise without notice. If you don't use it much anymore, cancelling saves that every month.",
+                    tone: "warn", price: .init(name: last.description, cents: last.amountCents, oldCents: first.amountCents)), (last.amountCents - first.amountCents) * 12 >= 3_000 ? 2.5 : 0.5))
             }
         }
         let unscheduled = charges.pairs.map(\.1).filter { l in l.count >= 2 && !subNames.contains(Budget.cleanName(l[0].description)) }
