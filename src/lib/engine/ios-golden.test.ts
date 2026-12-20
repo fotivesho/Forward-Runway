@@ -1080,7 +1080,7 @@ describe("iOS golden fixtures", () => {
     const looks = ["2026-12-11", "2027-01-20"].map((today) => ({ today, transactions: JSON.parse(JSON.stringify(lookTxns)), rules: JSON.parse(JSON.stringify(lookRules)), expected: needsLook(lookRules, lookTxns, today) }));
     sync("autopilot.json", { months: autoMonths, looks });
     // Today's number: cash is the ceiling, the budget sets the pace (on track, hot, over, tight, and no budget).
-    const st: Array<{ today: string; month: BudgetMonth; cash: number; tight: boolean }> = [];
+    const st: Array<{ today: string; month: BudgetMonth; cash: number; tight: boolean; spent?: number }> = [];
     for (const { today, month } of autoMonths) {
       for (const cash of [0, 2_000, 50_000]) st.push({ today, month, cash, tight: false });
       st.push({ today, month, cash: 9_000, tight: true });
@@ -1099,11 +1099,14 @@ describe("iOS golden fixtures", () => {
       // No budgets, and a month that's over.
       st.push({ today, month: { ...month, everyday: { ...month.everyday, categories: [] } }, cash: 7_000, tight: false });
       st.push({ today, month: { ...month, mode: "past" }, cash: 7_000, tight: false });
+      // Spent today already: under today's allowance, and over it.
+      st.push({ today, month, cash: 50_000, tight: false, spent: 1_250 });
+      st.push({ today, month, cash: 50_000, tight: false, spent: 20_000 });
     }
     sync(
       "spend-today.json",
       st.map((c) => {
-        const expected = spendToday(c.month, c.today as ISODate, c.cash, c.tight);
+        const expected = spendToday(c.month, c.today as ISODate, c.cash, c.tight, c.spent ?? 0);
         const t = c.today as ISODate;
         // Each day's limit with both rules in it: today, tomorrow (with a plan), the month's last day, next month, yesterday.
         const days: Array<[ISODate, number, number]> = [[t, 6_000, 0], [addDays(t, 1), 6_000, 2_500], [addDays(t, 1), 900, 0], [c.month.end, 12_000, 0], [addDays(c.month.end, 1), 6_000, 0], [addDays(t, -1), 6_000, 0]];

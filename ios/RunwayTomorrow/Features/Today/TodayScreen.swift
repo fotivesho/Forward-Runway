@@ -320,9 +320,7 @@ struct TodayScreen: View {
                 .lineLimit(1)
             // Today's spending is already taken out, so the big number never reads as "before lunch".
             if plan.todayCap.spentCents > 0 {
-                Text(spend?.by == .budget
-                     ? "\(Format.exact(plan.todayCap.spentCents)) spent today. What's left of \(today.date().formatted(.dateTime.month(.wide)))'s budget comes to about this much a day, today included."
-                     : "left of today's \(Format.dollars((spend?.cents ?? plan.todayCap.capCents) + plan.todayCap.spentCents)) · \(Format.exact(plan.todayCap.spentCents)) spent so far")
+                Text("left of today's \(Format.dollars((spend?.cents ?? plan.todayCap.capCents) + plan.todayCap.spentCents)) · \(Format.exact(plan.todayCap.spentCents)) spent so far")
                     .font(.footnote)
                     .foregroundStyle(HeroInk.soft)
             }

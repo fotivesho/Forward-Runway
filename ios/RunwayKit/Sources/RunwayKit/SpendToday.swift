@@ -30,7 +30,7 @@ public struct SpendToday: Codable, Sendable, Hashable {
     public var daysLeft: Int
 
     /// spend-today.ts spendToday.
-    public static func of(_ m: BudgetMonth, today: Day, cashCents: Cents, cashTight: Bool = false) -> SpendToday {
+    public static func of(_ m: BudgetMonth, today: Day, cashCents: Cents, cashTight: Bool = false, spentTodayCents: Cents = 0) -> SpendToday {
         let cash = max(0, cashCents)
         let cats = m.everyday.categories
         let budget = cats.reduce(0) { $0 + $1.budgetCents }
@@ -43,8 +43,12 @@ public struct SpendToday: Codable, Sendable, Hashable {
                               budgetTotalCents: budget, leftCents: 0, aheadCents: 0, perDayCents: 0, daysLeft: daysLeft)
         }
         let left = budget - spent - planned
-        let perDay = max(0, left) / Cents(daysLeft)
-        let budgetToday = perDay + plannedToday
+        // Today's allowance is set as the day began; what you spend today comes off it (spend-today.ts).
+        let spentToday = max(0, min(spentTodayCents, spent))
+        let perStart = max(0, left + spentToday) / Cents(daysLeft)
+        let budgetToday = max(0, perStart + plannedToday - spentToday)
+        // The days after today: what's left once today's allowance is used (less, when today ran over).
+        let perDay = daysLeft > 1 ? max(0, left - max(0, perStart - spentToday)) / Cents(daysLeft - 1) : perStart
         let evenNow = Cents((Double(budget) * m.pace).rounded())
         let ahead = spent - evenNow
         let status: Status = cashTight ? .tight : left < 0 ? .over : ahead > max(2_500, Cents((Double(budget) * 0.05).rounded())) ? .hot : .onTrack

@@ -481,7 +481,7 @@ export function buildDashboard(s: Snapshot, today: ISODate, horizon: number, now
 
   const monthPlans = events.filter((v) => !v.duplicate).map((v) => ({ id: v.event.id, title: v.event.title, date: v.event.date, cents: v.advice?.capCents ?? 0, category: planCategory(v) }));
   const budgetNow = budgetMonth(s, today, today, monthPlans);
-  const st = spendToday(budgetNow, today, plan.todayCap.capCents, leanDates.has(today) || plan.allowance.status === "shortfall");
+  const st = spendToday(budgetNow, today, plan.todayCap.capCents, leanDates.has(today) || plan.allowance.status === "shortfall", plan.todayCap.spentCents);
 
   return {
     today,

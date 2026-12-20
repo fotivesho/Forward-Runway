@@ -89,7 +89,8 @@ enum PlanStore {
     nonisolated static func spendToday(_ input: EngineInput, _ limits: DayLimits, own: [String: Cents], prefs: Budget.Prefs) -> SpendToday {
         let m = Budget.month(input, month: input.today, own: own, plans: budgetPlans(limits), prefs: prefs)
         return SpendToday.of(m, today: input.today, cashCents: limits.plan.todayCap.capCents,
-                             cashTight: limits.leanDates.contains(input.today) || limits.plan.allowance.status == .shortfall)
+                             cashTight: limits.leanDates.contains(input.today) || limits.plan.allowance.status == .shortfall,
+                             spentTodayCents: limits.plan.todayCap.spentCents)
     }
 
     // MARK: Actions

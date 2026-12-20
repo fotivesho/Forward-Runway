@@ -35,7 +35,12 @@ export interface SpendToday {
   daysLeft: number;
 }
 
-export function spendToday(m: BudgetMonth, today: ISODate, cashCents: number, cashTight = false): SpendToday {
+/**
+ * `spentTodayCents`: everyday spending already done today. Today's allowance is set as the day began
+ * (the month's budget left then, over the days left), so what you spend today comes off it; the days after
+ * share what's left once today's allowance is used.
+ */
+export function spendToday(m: BudgetMonth, today: ISODate, cashCents: number, cashTight = false, spentTodayCents = 0): SpendToday {
   const cash = Math.max(0, cashCents);
   const cats = m.everyday.categories;
   const budget = cats.reduce((t, c) => t + c.budgetCents, 0);
@@ -47,8 +52,11 @@ export function spendToday(m: BudgetMonth, today: ISODate, cashCents: number, ca
     return { cents: cash, cashCents: cash, budgetCents: null, by: "cash", status: cashTight ? "tight" : "none", budgetTotalCents: budget, leftCents: 0, aheadCents: 0, perDayCents: 0, daysLeft };
   }
   const left = budget - spent - planned;
-  const perDay = Math.floor(Math.max(0, left) / daysLeft);
-  const budgetToday = perDay + plannedToday;
+  const spentToday = Math.max(0, Math.min(spentTodayCents, spent));
+  const perStart = Math.floor(Math.max(0, left + spentToday) / daysLeft);
+  const budgetToday = Math.max(0, perStart + plannedToday - spentToday);
+  // The days after today: what's left once today's allowance is used (less, when today ran over).
+  const perDay = daysLeft > 1 ? Math.floor(Math.max(0, left - Math.max(0, perStart - spentToday)) / (daysLeft - 1)) : perStart;
   const evenNow = Math.round(budget * m.pace);
   const ahead = spent - evenNow;
   const status: MonthStatus = cashTight ? "tight" : left < 0 ? "over" : ahead > Math.max(2_500, Math.round(budget * 0.05)) ? "hot" : "on_track";
