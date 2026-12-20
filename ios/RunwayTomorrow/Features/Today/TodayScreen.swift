@@ -298,7 +298,7 @@ struct TodayScreen: View {
         let a = plan.allowance
         return VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Text("Today's limit")
+                Text(plan.todayCap.spentCents > 0 ? "Left today" : "Today's limit")
                     .font(.footnote.weight(.semibold))
                     .textCase(.uppercase)
                     .tracking(0.6)
@@ -320,7 +320,7 @@ struct TodayScreen: View {
                 .lineLimit(1)
             // Today's spending is already taken out, so the big number never reads as "before lunch".
             if plan.todayCap.spentCents > 0 {
-                Text("left today, after the \(Format.exact(plan.todayCap.spentCents)) you've spent")
+                Text("of a \(Format.dollars((spend?.cents ?? plan.todayCap.capCents) + plan.todayCap.spentCents)) limit, after the \(Format.exact(plan.todayCap.spentCents)) you've spent")
                     .font(.footnote)
                     .foregroundStyle(HeroInk.soft)
             }

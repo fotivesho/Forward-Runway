@@ -465,6 +465,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
                           <Money cents={-v.cents} sign tone="auto" whole className="shrink-0 font-semibold" />
                         </li>
                       ))}
+                      {snapshot.accounts.some((a) => a.kind === "credit_card" && !a.archived) && <li className="text-[11px] text-faint">What goes on a card leaves checking when that card&apos;s bill is paid, so the balance here drops by less.</li>}
                     </ul>
                   )}
                   {d.items.length > 0 && (

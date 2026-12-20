@@ -2,7 +2,7 @@ import SwiftUI
 import RunwayKit
 
 /// Your last days against each morning's limit, as the website's row under Day by day: a ✓ for a day
-/// under (gold for under a smaller limit than usual), "+$" for a day over, today dashed until it's over.
+/// under (gold for under on a needs-only day), "+$" for a day over, today dashed until it's over.
 struct StreakRow: View {
     let past: [Streaks.DayResult]
     let best: Int
@@ -45,7 +45,7 @@ struct StreakRow: View {
                 .buttonStyle(.plain)
                 .accessibilityLabel("About your last days")
                 .popover(isPresented: $showingInfo) {
-                    Text("A ✓ is a day you stayed under that morning's limit (gold: under a smaller limit than usual). Bills, plans already set aside and excluded charges don't count. A day over is spread across the next ones, and a single day never resets the count.")
+                    Text("A ✓ is a day you stayed under that morning's limit (gold: under on a needs-only day). Bills, plans already set aside and excluded charges don't count. A day over is spread across the next ones, and a single day never resets the count.")
                         .font(.footnote)
                         .padding()
                         .frame(width: 280)
@@ -323,7 +323,7 @@ struct StreakSheet: View {
                     }
                 }
             }
-            Text("A ✓ is a day under that morning's limit (gold: under a smaller limit than usual). A number with no colour is a day with no limit written down.")
+            Text("A ✓ is a day under that morning's limit (gold: under on a needs-only day). A number with no colour is a day with no limit written down.")
                 .font(.caption2).foregroundStyle(.tertiary)
         }
     }

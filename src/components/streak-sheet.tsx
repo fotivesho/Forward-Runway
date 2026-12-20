@@ -132,7 +132,7 @@ export function StreakSheet({ snapshot, today, start, run, onClose }: { snapshot
               );
             })}
           </div>
-          <p className="mt-3 text-[11px] text-faint">A ✓ is a day under that morning&apos;s limit (gold: under a smaller limit than usual). A number with no colour is a day with no limit written down.</p>
+          <p className="mt-3 text-[11px] text-faint">A ✓ is a day under that morning&apos;s limit (gold: under on a needs-only day). A number with no colour is a day with no limit written down.</p>
         </section>
       </div>
     </Modal>

@@ -313,6 +313,12 @@ struct DayByDayCard: View {
                                 .monospacedDigit()
                         }
                     }
+                    if accounts.contains(where: { $0.kindRaw == "credit_card" && $0.archived != true }) {
+                        Text("What goes on a card leaves checking when that card's bill is paid, so the balance here drops by less.")
+                            .font(.caption2)
+                            .foregroundStyle(.tertiary)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
                 }
             }
             if !items.isEmpty {

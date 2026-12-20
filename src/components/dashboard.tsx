@@ -76,7 +76,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
           <div className="px-5 pb-5 pt-5 sm:px-6">
             <div className="flex items-center justify-between gap-2">
               <h2 id="safe-title" className="text-sm font-bold text-muted">
-                Today&apos;s limit
+                {plan.todayCap.spentCents > 0 ? "Left today" : "Today\u2019s limit"}
                 <Info label="Today's limit">
                   How much you can spend today on everyday things (food, coffee, rides, shopping) and still have every bill, card payment, savings transfer and plan covered until payday.
                   <span className="mt-1.5 block">We take what&apos;s left of this paycheck after all of those, and spread it over the days until you&apos;re paid again. Spend less today and tomorrow&apos;s number goes up; spend more and it goes down.</span>
@@ -130,7 +130,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
               <CountUpMoney cents={st.cents} whole />
             </p>
             {/* What you've spent today is already taken out, so "$55" never reads as before the lunch you bought. */}
-            {plan.todayCap.spentCents > 0 && <p className="mt-1.5 text-[13px] text-muted">left today, after the <Money cents={plan.todayCap.spentCents} /> you&apos;ve spent</p>}
+            {plan.todayCap.spentCents > 0 && <p className="mt-1.5 text-[13px] text-muted">of a <Money cents={st.cents + plan.todayCap.spentCents} whole /> limit, after the <Money cents={plan.todayCap.spentCents} /> you&apos;ve spent</p>}
             <p className="mt-3 text-sm text-faint">
               {m.lean ? (
                 <>today · running lean until {formatShort(m.lean.until)}<Info label="Lean mode">We recommend lean mode until <b>{formatShort(m.lean.until)}</b>.{m.lean.shortCents > 0 ? <> This pay period is short by <b><Money cents={m.lean.shortCents} whole /></b>.</> : null} Each day&apos;s limit is just what that day usually needs, from your history: groceries when they&apos;re due, transit on workdays, nothing for dining out or shopping. Even if savings covers the gap, staying lean refills it sooner.</Info></>
@@ -410,7 +410,7 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
             ))}
           </ol>
           {best >= 5 && <span className="text-[11px] text-faint">best {best} days</span>}
-          <Info label="Your last days">A ✓ is a day you stayed under that morning&apos;s limit (gold: under a smaller limit than usual). Bills, plans already set aside and excluded charges don&apos;t count. A day over is spread across the next ones, and a single day never resets the count.</Info>
+          <Info label="Your last days">A ✓ is a day you stayed under that morning&apos;s limit (gold: under on a needs-only day). Bills, plans already set aside and excluded charges don&apos;t count. A day over is spread across the next ones, and a single day never resets the count.</Info>
         </div>
       )}
       {/* A small key when the strip shows more than plain ticks. */}
