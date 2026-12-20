@@ -92,9 +92,11 @@ export function answerLine(check: AffordCheck, today?: { amountCents: number; le
   const v = shownVerdict(check);
   if (v === "yes" && check.headline === "Yes, it's already planned.") return "Yes, it's already planned.";
   // From the extra money already in checking, with little left above your minimum: still a yes, said plainly.
-  if (v === "yes" && check.room.cushion != null && (check.lowestUsual ?? check.lowest).after.cents - check.floorCents < 25_000) return "Yes, but it's tight.";
+  // Tight: say how tight, in the headline (the margin above your minimum at the lowest point).
+  const tight = `Yes, but it leaves you ${dollars(Math.max(0, (check.lowestUsual ?? check.lowest).after.cents - check.floorCents))} above your minimum.`;
+  if (v === "yes" && check.room.cushion != null && (check.lowestUsual ?? check.lowest).after.cents - check.floorCents < 25_000) return tight;
   // Any yes that leaves under $500 above your minimum at the lowest point is tight too.
-  if (v === "yes" && check.room.cushion == null && nearFloor(check)) return "Yes, but it's tight.";
+  if (v === "yes" && check.room.cushion == null && nearFloor(check)) return tight;
   // Within spare cash, but it leaves less than your usual spending until payday (the extra money in checking covers that).
   if (v === "yes" && check.room.cushion != null && !(check.card && !check.cash.beyondHorizon) && check.room.cushion - (check.room.keep ?? 0) <= 0) return "Yes, but it leaves less than you usually spend before payday.";
   // Past this pay period's spare cash (or the max card bill): a yes, but never the same yes as a coffee.
