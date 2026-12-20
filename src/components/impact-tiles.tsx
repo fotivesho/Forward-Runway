@@ -54,7 +54,7 @@ export function ImpactTiles({ check, reservedCents = 0 }: { check: AffordCheck; 
   const low = check.lowestUsual ?? check.lowest;
   return (
     <div className="mt-3 grid gap-2">
-      {card ? <CardTile card={card} /> : <PotTile check={check} reservedCents={reservedCents} />}
+      {card ? <CardTile card={card} cushion={check.room.cushion ?? 0} /> : <PotTile check={check} reservedCents={reservedCents} />}
       <LowTile before={low.before.cents} after={low.after.cents} date={low.after.date} floor={check.floorCents} />
     </div>
   );
@@ -95,13 +95,16 @@ function PotTile({ check, reservedCents }: { check: AffordCheck; reservedCents: 
   );
 }
 
-function CardTile({ card }: { card: NonNullable<AffordCheck["card"]> }) {
+function CardTile({ card, cushion }: { card: NonNullable<AffordCheck["card"]>; /** What the extra money already in checking covers (the check's own number). */ cushion: number }) {
   const bill = card.withCents;
   const usual = Math.max(0, Math.min(bill, card.usualCents));
   const cap = Math.max(0, Math.min(bill, card.capCents));
   const over = card.withCents - card.capCents; // can exceed the bill when cash is already short
   // Said in whole dollars rounded up, the same as the "Move $X from savings" option beside it.
-  const overSaid = Math.ceil(over / 100) * 100;
+  // Past the max bill, the extra money already in checking covers what it can (the same rule as the verdict);
+  // only the rest comes from savings.
+  const extra = over > 0 ? Math.min(over, Math.max(0, cushion)) : 0;
+  const overSaid = Math.max(0, Math.ceil((over - extra) / 100) * 100);
   const name = card.name.replace(/^credit card\s*/i, "Card ").trim();
   const short = /^Card\b/.test(name) ? name : name.split(" ")[0]!;
   const segs: Seg[] = [
@@ -113,6 +116,10 @@ function CardTile({ card }: { card: NonNullable<AffordCheck["card"]> }) {
   const say =
     over <= 0 ? (
       <>Bill goes to <B>{d(bill)}</B>, <B className="text-brand">all paid from cash</B>.</>
+    ) : overSaid <= 0 ? (
+      <>Bill goes to <B>{d(bill)}</B>. Cash covers {d(Math.max(0, card.capCents))}; <B className="text-brand">the other {d(Math.floor(extra / 100) * 100)} comes from the extra money already in checking</B>.</>
+    ) : extra >= 100 ? (
+      <>Bill goes to <B>{d(bill)}</B>. Cash and the extra money already in checking cover {d(Math.max(0, card.capCents) + Math.floor(extra / 100) * 100)}; <B className="text-warn">{d(overSaid)} comes from savings</B>.</>
     ) : card.capCents <= 0 ? (
       <>Bill goes to <B>{d(bill)}</B>. Cash can&apos;t cover it, so <B className="text-warn">{d(overSaid)} comes from savings</B>.</>
     ) : (
@@ -121,7 +128,7 @@ function CardTile({ card }: { card: NonNullable<AffordCheck["card"]> }) {
   return (
     <Shell label={`${short} bill`} when={`due ${formatShort(card.due)}`}>
       <Parts label={`${short} bill ${d(bill)}`} segs={segs} />
-      <Key items={[...(cap > 0 ? [["var(--color-brand)", "cash covers"] as [string, string]] : []), [GOLD, "this"], ...(over > 0 ? [["var(--color-danger)", "from savings"] as [string, string]] : [])]} />
+      <Key items={[...(cap > 0 ? [["var(--color-brand)", "cash covers"] as [string, string]] : []), [GOLD, "this"], ...(overSaid > 0 ? [["var(--color-danger)", "from savings"] as [string, string]] : [])]} />
       <p className="mt-2 text-[13.5px] leading-snug text-muted">{say}</p>
     </Shell>
   );

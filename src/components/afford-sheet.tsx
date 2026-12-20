@@ -9,7 +9,7 @@ import { goalLines } from "@/lib/view/accounts";
 import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
 import type { buildDashboard } from "@/lib/view/dashboard";
 import { LOOK, dollars, explain } from "./afford-result";
-import { fitsOutright, goalSlowText, shownVerdict, todayLine } from "@/lib/view/afford-text";
+import { doableTitle, fitsOutright, goalSlowText, shownVerdict, todayLine } from "@/lib/view/afford-text";
 import { Modal } from "./modal";
 import { DayStrip } from "./day-strip";
 
@@ -41,7 +41,7 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
   // When debit needs a change but a card fits, say so here too (the same fix Plan › What if offers first).
   const cardTry = useMemo(() => {
     if (!input || !check || fitsOutright(check) || !cents) return null;
-    let miss: { name: string; low: { cents: number; date: ISODate }; room: { cents: number; due: ISODate } | null } | null = null;
+    let miss: { name: string; low: { cents: number; date: ISODate }; room: { cents: number; due: ISODate } | null; fix: string | null } | null = null;
     for (const c of snapshot.accounts.filter((a) => a.kind === "credit_card" && !a.archived)) {
       const r = checkAffordability({ input, events: m.planned, calendarIncomplete: m.coverage.incomplete, nextPayday: m.nextPayday, usualByDay: m.usualByDay }, { amountCents: cents, date, paymentAccountId: c.id, reservedCents: 0 });
       const low = (r.lowestUsual ?? r.lowest).after;
@@ -49,7 +49,9 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
       if (fitsOutright(r)) return { fits: { name: c.name, due: r.card?.due ?? null, bill: r.card?.withCents ?? null, low }, miss: null };
       // Over the card's max bill: name its room, the same number Accounts shows ("room for $X more").
       const over = r.card && r.card.withCents > r.card.capCents ? { cents: Math.max(0, Math.floor((r.card.capCents - r.card.usualCents) / 100) * 100), due: r.card.due } : null;
-      miss ??= { name: c.name, low, room: over };
+      // What it takes on the card, as the card's own check says it (it counts the extra money already in checking).
+      const fix = shownVerdict(r) === "yes_with_plan" ? doableTitle(r.action) : null;
+      miss ??= { name: c.name, low, room: over, fix };
     }
     return { fits: null, miss };
   }, [input, check, cents, date, snapshot.accounts, m]);
@@ -123,7 +125,9 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
                 </div>
                 {onToday && <p className="px-1 text-[13px] font-semibold text-ink">{onToday}</p>}
                 {slows && <p className="px-1 text-[13px] text-muted">{goalSlowText(slows)}</p>}
-                {cardMiss?.room ? (
+                {cardMiss?.fix ? (
+                  <p className="px-1 text-[13px] text-muted">On your {cardMiss.name}: {cardMiss.fix.charAt(0).toLowerCase() + cardMiss.fix.slice(1)}</p>
+                ) : cardMiss?.room ? (
                   <p className="px-1 text-[13px] text-muted">On credit it doesn&apos;t fit either: your {cardMiss.name} has room for {dollars(cardMiss.room.cents)} more on the {formatShort(cardMiss.room.due)} bill.</p>
                 ) : cardMiss && cardMiss.low.cents < check.floorCents && (
                   <p className="px-1 text-[13px] text-muted">On credit it doesn&apos;t fit either: your lowest balance would be {dollars(cardMiss.low.cents)} on {formatShort(cardMiss.low.date)}, under your {dollars(check.floorCents)} minimum.</p>

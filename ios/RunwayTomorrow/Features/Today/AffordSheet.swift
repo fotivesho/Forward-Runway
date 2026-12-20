@@ -35,7 +35,7 @@ struct AffordSheet: View {
     /// Paying cash needs a change but your card covers it: the card leads (as on the website).
     @State private var cardFits: (id: String, name: String, due: Day?, bill: Cents?, low: Cents, lowDate: Day)?
     /// Checked the card and it doesn't fit either (under your minimum): said, so it's clear it was considered.
-    @State private var cardMiss: (name: String, low: Cents, lowDate: Day, room: Cents?, due: Day?)?
+    @State private var cardMiss: (name: String, low: Cents, lowDate: Day, room: Cents?, due: Day?, fix: String?)?
     /// A goal that's behind, and how much less a month you could add to it after buying (as on the website).
     @State private var slows: GoalFit.Slowdown?
 
@@ -135,9 +135,9 @@ struct AffordSheet: View {
                                 .frame(maxWidth: .infinity, alignment: .leading)
                         }
                         if let miss = cardMiss {
-                            Text(miss.room != nil && miss.due != nil
+                            Text(miss.fix.map { "On your \(miss.name): \($0.prefix(1).lowercased())\($0.dropFirst())" } ?? (miss.room != nil && miss.due != nil
                                  ? "On credit it doesn't fit either: your \(miss.name) has room for \(AffordText.dollars(miss.room!)) more on the \(miss.due!.short) bill."
-                                 : "On credit it doesn't fit either: your lowest balance would be \(AffordText.dollars(miss.low)) on \(miss.lowDate.short), under your \(AffordText.dollars(check.floorCents)) minimum.")
+                                 : "On credit it doesn't fit either: your lowest balance would be \(AffordText.dollars(miss.low)) on \(miss.lowDate.short), under your \(AffordText.dollars(check.floorCents)) minimum."))
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -179,7 +179,7 @@ struct AffordSheet: View {
             if Task.isCancelled { return }
             // Paying cash needs a change: would the card cover it, keeping your minimum? The same test as Plan › What if.
             var fits: (id: String, name: String, due: Day?, bill: Cents?, low: Cents, lowDate: Day)?
-            var miss: (name: String, low: Cents, lowDate: Day, room: Cents?, due: Day?)?
+            var miss: (name: String, low: Cents, lowDate: Day, room: Cents?, due: Day?, fix: String?)?
             let paysCash = payOptions.first { $0.id == payWith }.map { AccountKind(rawValue: $0.kindRaw) != .creditCard } ?? true
             if !AffordText.fitsOutright(result), paysCash, let card = payOptions.first(where: { AccountKind(rawValue: $0.kindRaw) == .creditCard }) {
                 var onCard = request
@@ -191,10 +191,12 @@ struct AffordSheet: View {
                 } else {
                     let low = (r.lowestUsual ?? r.lowest).after
                     // Over the card's max bill: name its room, the same number Accounts shows ("room for $X more").
+                    // What it takes on the card, as the card's own check says it (it counts the extra money already in checking).
+                    let fix = AffordText.shownVerdict(r) == .yesWithPlan ? AffordText.doableTitle(r.action) : nil
                     if let c = r.card, c.withCents > c.capCents {
-                        miss = (card.name, low.cents, low.date, max(0, c.capCents - c.usualCents) / 100 * 100, c.due)
-                    } else if low.cents < r.floorCents {
-                        miss = (card.name, low.cents, low.date, nil, nil)
+                        miss = (card.name, low.cents, low.date, max(0, c.capCents - c.usualCents) / 100 * 100, c.due, fix)
+                    } else if low.cents < r.floorCents || fix != nil {
+                        miss = (card.name, low.cents, low.date, nil, nil, fix)
                     }
                 }
             }
