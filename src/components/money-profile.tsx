@@ -125,7 +125,7 @@ export function BestMove({ move, note, month, smart }: { move: NonNullable<Money
           </div>
         </div>
         <p className="mt-3 text-[13.5px] leading-snug text-muted">
-          {move.category} runs <b className="font-semibold text-ink"><Money cents={move.weekendMonthCents} whole /></b> a month Friday to Sunday, <b className="font-semibold text-ink"><Money cents={move.weekdayMonthCents} whole /></b> on weekdays, on average over the last 3 months.
+          {/* A share, not a second monthly total: Categories already says what it usually comes to. */}<b className="font-semibold text-ink">{Math.round((move.weekendMonthCents * 100) / Math.max(1, move.weekendMonthCents + move.weekdayMonthCents))}%</b> of your {move.category.toLowerCase()} lands Friday to Sunday, so that&apos;s the easy place to skip one.
           {note && <> {note}</>}
         </p>
         <div className="mt-3.5 flex flex-wrap items-center gap-2">

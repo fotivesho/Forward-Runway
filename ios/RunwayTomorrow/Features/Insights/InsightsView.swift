@@ -1024,7 +1024,8 @@ private struct BestMoveCard: View {
                         }
                     }
                 }
-                Text("\(move.category) runs **\(Format.dollars(move.weekendMonthCents))** a month Friday to Sunday, **\(Format.dollars(move.weekdayMonthCents))** on weekdays, on average over the last 3 months.\(note.map { " \($0)" } ?? "")")
+                // A share, not a second monthly total: Categories already says what it usually comes to.
+                Text("**\(Int((Double(move.weekendMonthCents) * 100 / Double(max(1, move.weekendMonthCents + move.weekdayMonthCents))).rounded()))%** of your \(move.category.lowercased()) lands Friday to Sunday, so that's the easy place to skip one.\(note.map { " \($0)" } ?? "")")
                     .font(.subheadline).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 Button {
                     withAnimation(.smooth) { dismissed = key }

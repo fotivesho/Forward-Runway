@@ -25,6 +25,7 @@ struct DayByDayCard: View {
     @Environment(\.modelContext) private var context
     @Query(sort: \AccountRecord.sortOrder) private var accounts: [AccountRecord]
     @AppStorage("rt.low") private var lowMemory = Data()
+    @AppStorage(PlanStore.key) private var plansData = Data()
     @State private var open: Day?
     @State private var all = false
     @State private var showInfo = false
@@ -268,6 +269,13 @@ struct DayByDayCard: View {
     }
 
     /// The everyday limit, as Today's chips show it: a plan's money is the blue dot and its own line.
+    /// How a plan is paid, as the website's Day by day says it (forecast-view.tsx onCardPlan).
+    private func payNote(_ id: String) -> String? {
+        let pay = PlanStore.decode(plansData).events.first { $0.id == id }?.paymentAccountId
+        if let pay { return accounts.contains { $0.id == pay && $0.kindRaw == "credit_card" } ? "On a card: leaves checking with that card's bill" : nil }
+        return accounts.contains { $0.kindRaw == "credit_card" && $0.archived != true } ? "Card or debit not picked: counted the way you usually pay" : nil
+    }
+
     private func planTake(_ r: PlanDayRow) -> Cents { r.plans.reduce(0) { $0 + $1.capCents } }
     private func everyday(_ r: PlanDayRow) -> Cents { max(0, (r.limit?.cents ?? 0) - planTake(r)) }
 
@@ -316,18 +324,17 @@ struct DayByDayCard: View {
                     ForEach(r.plans, id: \.id) { p in
                         HStack(spacing: 10) {
                             Glyph(style: CategoryStyle.plan, size: 26)
-                            Text(p.title).font(.subheadline).lineLimit(2)
+                            VStack(alignment: .leading, spacing: 1) {
+                                Text(p.title).font(.subheadline).lineLimit(2)
+                                if let how = payNote(p.id) {
+                                    Text(how).font(.caption2).foregroundStyle(.secondary)
+                                }
+                            }
                             Spacer(minLength: 6)
                             Text(Format.signedDollars(-p.cents))
                                 .font(.subheadline.weight(.semibold))
                                 .monospacedDigit()
                         }
-                    }
-                    if accounts.contains(where: { $0.kindRaw == "credit_card" && $0.archived != true }) {
-                        Text("What goes on a card leaves checking when that card's bill is paid, so the balance here drops by less.")
-                            .font(.caption2)
-                            .foregroundStyle(.tertiary)
-                            .frame(maxWidth: .infinity, alignment: .leading)
                     }
                 }
             }

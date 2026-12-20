@@ -314,6 +314,14 @@ function PastWeekdays({ snapshot, today, date, everydayLimit }: { snapshot: Snap
 
 function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lowDate }: { f: ReturnType<typeof buildForecast>; snapshot: Snapshot; today: ISODate; realOn: (d: ISODate) => number | null; usualOn: (d: ISODate) => number; horizon: number; setHorizon: (h: number) => void; lowDate?: ISODate }) {
   const m = useMemo(() => buildDashboard(snapshot, today, 30, new Date()), [snapshot, today]);
+  // A plan paid with a card: its money leaves checking with that card's bill.
+  // Not picked yet: counted the way you usually pay, so checking may drop by less than the plan.
+  const hasCard = snapshot.accounts.some((a) => a.kind === "credit_card" && !a.archived);
+  const onCardPlan = (id: string): string | null => {
+    const pay = m.allEvents.find((v) => v.event.id === id)?.event.paymentAccountId;
+    if (pay) return snapshot.accounts.some((a) => a.id === pay && a.kind === "credit_card") ? "On a card: leaves checking with that card's bill" : null;
+    return hasCard ? "Card or debit not picked: counted the way you usually pay" : null;
+  };
   const [open, setOpen] = useState<ISODate | null>(null);
   const [all, setAll] = useState(false);
   const pd = useMemo(
@@ -463,11 +471,10 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
                     <ul className="space-y-1">
                       {plans.map((v) => (
                         <li key={v.id} className="flex items-center justify-between gap-2">
-                          <span className="flex min-w-0 items-start gap-2"><Glyph name="plan" size="xs" /><span className="text-ink [overflow-wrap:anywhere]">{v.title}</span></span>
+                          <span className="flex min-w-0 items-start gap-2"><Glyph name="plan" size="xs" /><span className="min-w-0"><span className="block text-ink [overflow-wrap:anywhere]">{v.title}</span>{onCardPlan(v.id) && <span className="block text-[11px] text-faint">{onCardPlan(v.id)}</span>}</span></span>
                           <Money cents={-v.cents} sign tone="auto" whole className="shrink-0 font-semibold" />
                         </li>
                       ))}
-                      {snapshot.accounts.some((a) => a.kind === "credit_card" && !a.archived) && <li className="text-[11px] text-faint">What goes on a card leaves checking when that card&apos;s bill is paid, so the balance here drops by less.</li>}
                     </ul>
                   )}
                   {cardItems.length > 0 && (
