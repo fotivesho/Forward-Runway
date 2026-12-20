@@ -402,7 +402,12 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
                               >
                                 <span className="block truncate text-[10px] text-muted">{t.label}</span>
                                 <span className="block text-[11px] font-semibold text-ink">{formatShort(t.date)}</span>
-                                <span className={`block text-[11px] font-bold ${overToday(t) ? "text-out" : yesEyebrow(t.c)?.startsWith("Fits,") ? "text-warn" : lookOf(t.c).word}`}>{overToday(t) || yesEyebrow(t.c)?.startsWith("Fits,") ? "" : `${lookOf(t.c).icon} `}{overToday(t) ? "Over limit" : shownVerdict(t.c) !== t.c.verdict ? "On limits" : yesEyebrow(t.c) ? (yesEyebrow(t.c)!.startsWith("Fits,") ? "Tight" : "Extra cash") : verdictWord(t.c)}</span>
+                                {(() => {
+                                  // Tight (close to your minimum, or little spare until payday) is amber with no ✓; over today is red.
+                                  const eb = yesEyebrow(t.c);
+                                  const tight = !!eb && eb !== "Fits from extra cash";
+                                  return <span className={`block text-[11px] font-bold ${overToday(t) ? "text-out" : tight ? "text-warn" : lookOf(t.c).word}`}>{overToday(t) || tight ? "" : `${lookOf(t.c).icon} `}{overToday(t) ? "Over limit" : shownVerdict(t.c) !== t.c.verdict ? "On limits" : eb ? (tight ? "Tight" : "Extra cash") : verdictWord(t.c)}</span>;
+                                })()}
                               </button>
                             ))}
                           </div>

@@ -113,7 +113,7 @@ struct PlanLine: View {
                 if let status = view.status {
                     Text(status)
                         .font(.caption.weight(.semibold))
-                        .foregroundStyle(view.tint)
+                        .foregroundStyle(over != nil && !view.needsCost ? Theme.warn : view.tint)
                 }
             }
             Image(systemName: "chevron.right")

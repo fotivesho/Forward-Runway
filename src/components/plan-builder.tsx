@@ -178,6 +178,8 @@ export function PlanBuilder({ snapshot, today, nextPayday, events, calendarIncom
                   </div>
                   <ul className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] text-muted">
                     {committed.pay > 0 && <li>Paycheck <Money cents={committed.pay} whole className="font-semibold text-ink" /></li>}
+                    {/* Money left from before this paycheck, so the parts add up to what's here. */}
+                    {(() => { const before = period.freeCents - (committed.pay - committed.bills - committed.savings - committed.plansCents); return committed.pay > 0 && before >= 1_000 ? <li>+ from before <Money cents={before} whole className="font-semibold text-ink" /></li> : null; })()}
                     {/* Free last: the same spare cash Budget shows (no per-day average that could differ from a day's limit). */}
                     {seg.map((sg) => (
                       <li key={sg.k} className="flex items-center gap-1"><span className={`h-1.5 w-1.5 rounded-full ${sg.cls}`} />{sg.k} <Money cents={sg.c} whole className="font-semibold text-ink" /></li>

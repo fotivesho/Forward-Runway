@@ -40,7 +40,8 @@ export function TxnPlan({ txn }: { txn: OneTimeTransaction }) {
     .filter((p) => Math.abs(diffDays(p.date, txn.date)) <= 10 && p.eventId !== pairedId)
     .sort((a, b) => sameCat(a) - sameCat(b) || Math.abs(diffDays(a.date, txn.date)) - Math.abs(diffDays(b.date, txn.date)));
   const waiting = close.filter((p) => !chargeOf(p));
-  const near = (waiting.length ? waiting : close).slice(0, 4);
+  // With none waiting, a plan that already has a charge is offered only when it's the same kind of spending.
+  const near = (waiting.length ? waiting : close.filter((p) => sameCat(p) === 0)).slice(0, 4);
   if (!paired && near.length === 0) return null;
   const demo = typeof window !== "undefined" && window.location.pathname.startsWith("/demo");
 

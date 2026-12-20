@@ -60,7 +60,7 @@ public enum AffordText {
         if nearFloor(check) { return "Fits, but close to your minimum" }
         guard let cushion = check.room.cushion else { return nil }
         let keepOnly = !(check.card != nil && !check.cash.beyondHorizon) && cushion - (check.room.keep ?? 0) <= 0
-        return keepOnly ? "Fits, but leaves little spare until payday" : "Fits from extra cash"
+        return keepOnly ? "Little spare until payday" : "Fits from extra cash"
     }
 
     /// The answer in one plain line, before any detail (afford-text.ts answerLine).

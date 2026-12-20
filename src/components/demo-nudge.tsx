@@ -32,7 +32,20 @@ export function DemoNudge() {
       window.clearTimeout(fallback);
     };
   }, []);
-  if (!show) return null;
+  // It never sits on top of what you're reading: gone after 12 seconds, and hidden while a sheet is open.
+  useEffect(() => {
+    if (!show) return;
+    const t = window.setTimeout(() => setShow(false), 12_000);
+    return () => window.clearTimeout(t);
+  }, [show]);
+  const [sheet, setSheet] = useState(false);
+  useEffect(() => {
+    const look = () => setSheet(!!document.querySelector("dialog[open]"));
+    const mo = new MutationObserver(look);
+    mo.observe(document.body, { subtree: true, attributes: true, attributeFilter: ["open"], childList: true });
+    return () => mo.disconnect();
+  }, []);
+  if (!show || sheet) return null;
   const dismiss = () => {
     setShow(false);
     try {

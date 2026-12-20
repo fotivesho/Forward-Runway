@@ -197,7 +197,7 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
           <span className="min-w-0 flex-1">
             <span className="line-clamp-2 text-sm font-semibold leading-snug text-ink break-words">{event.title}</span>
             <span className="block text-[11px] text-faint">
-              {dateLabel ?? formatShort(event.date)} · <span className={`font-semibold ${tone}`}>{needs ? "Add a price" : verdictLabel || "Plan"}</span>{overNote && !needs && <span className="text-warn"> · {overNote}</span>}
+              {dateLabel ?? formatShort(event.date)} · <span className={`font-semibold ${overNote && !needs ? "text-warn" : tone}`}>{needs ? "Add a price" : verdictLabel || "Plan"}</span>{overNote && !needs && <span className="text-warn"> · {overNote}</span>}
             </span>
           </span>
           {!needs && cents > 0 && <Money cents={-cents} whole sign className="text-sm font-bold tabular text-ink" />}

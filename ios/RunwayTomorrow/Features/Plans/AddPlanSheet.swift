@@ -203,6 +203,9 @@ struct PlanBuilder: View {
 
     @ViewBuilder private func legends(_ p: DayLimits.PayPeriodFree, _ c: (pay: Cents, bills: Cents, savings: Cents, plans: [EventView], plansCents: Cents), _ segs: [(String, Cents, Color)]) -> some View {
         if c.pay > 0 { legend("Paycheck", c.pay, nil) }
+        // Money left from before this paycheck, so the parts add up (plan-builder.tsx).
+        let before = p.freeCents - (c.pay - c.bills - c.savings - c.plansCents)
+        if c.pay > 0 && before >= 1_000 { legend("+ from before", before, nil) }
         // Free last, the same spare cash Budget shows (no per-day average that could differ from a day's limit).
         ForEach(segs, id: \.0) { s in legend(s.0, s.1, s.2) }
     }

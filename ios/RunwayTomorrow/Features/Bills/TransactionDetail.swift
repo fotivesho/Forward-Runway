@@ -171,7 +171,8 @@ struct TransactionDetail: View {
                     return abs(a.date.days(until: txn.date)) < abs(b.date.days(until: txn.date))
                 }
             let waiting = close.filter { $0.actual == nil }
-            let near = (waiting.isEmpty ? close : waiting).prefix(4)
+            // With none waiting, a plan that already has a charge is offered only when it's the same kind of spending.
+            let near = (waiting.isEmpty ? close.filter { txn.category != nil && $0.category == txn.category } : waiting).prefix(4)
             if paired != nil || !near.isEmpty {
                 VStack(alignment: .leading, spacing: 10) {
                     if let p = paired {
