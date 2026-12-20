@@ -421,7 +421,8 @@ public struct DayLimits: Sendable {
                 d = d.adding(days: 1)
             }
             let lean = free < 100 * ds.count
-            let w = ds.map { max(0.1, shape?.weights[$0.iso] ?? 1) }
+            // Half shaped by your weekday rhythm, half even: busier days get more, without $175 / $42 swings.
+            let w = ds.map { 0.5 + 0.5 * max(0.1, shape?.weights[$0.iso] ?? 1) }
             var tw = w.reduce(0, +)
             if tw == 0 { tw = 1 }
             // Lean: your usual needs for the stretch, spread evenly, so no day reads $0 beside a $69 one.

@@ -406,7 +406,8 @@ export function buildDashboard(s: Snapshot, today: ISODate, horizon: number, now
     const ds: ISODate[] = [];
     for (let d = p.start; d <= p.end && d <= forecast90.endDate; d = addDays(d, 1)) ds.push(d);
     const lean = free < 100 * ds.length;
-    const w = ds.map((d) => Math.max(0.1, shape?.weights[d] ?? 1));
+    // Half shaped by your weekday rhythm, half even: busier days get more, without $175 / $42 swings.
+    const w = ds.map((d) => 0.5 + 0.5 * Math.max(0.1, shape?.weights[d] ?? 1));
     const tw = w.reduce((a, b) => a + b, 0) || 1;
     // Lean: your usual needs for the stretch, spread evenly, so no day reads $0 beside a $69 one.
     const leanEach = Math.floor(ds.reduce((t, d) => t + (leanMap[d]?.cents ?? 0), 0) / Math.max(1, ds.length));
