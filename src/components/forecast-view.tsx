@@ -351,7 +351,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
   const shortSet = new Set(pd.short);
   const days = all ? f.days : f.days.filter((d) => shortSet.has(d.date));
   return (
-    <section className="panel p-4 lg:max-w-3xl" aria-labelledby="days-title">
+    <section className="panel p-4" aria-labelledby="days-title">
       <div>
       <div className="flex items-center justify-between gap-2">
       <h2 id="days-title" className="flex items-center text-base font-bold text-ink">

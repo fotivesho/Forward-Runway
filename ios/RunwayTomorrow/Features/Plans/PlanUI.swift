@@ -19,7 +19,8 @@ extension EventView {
         // A yes from the cushion says so, amber, as its sheet leads (advisor.tsx verdictLabel).
         if let eyebrow = AffordText.yesEyebrow(c) { return eyebrow }
         switch c.verdict {
-        case .yes: return c.headline == "Yes, it's already planned." ? "Fits · planned" : "Fits"
+        // Its whole amount already set aside in your limits: "Fits · planned" (advisor.tsx setAside).
+        case .yes: return c.headline == "Yes, it's already planned." || ((advice?.capCents ?? 0) > 0 && (advice?.capCents ?? 0) >= plannedCents) ? "Fits · planned" : "Fits"
         case .yesWithPlan: return c.action.kind == .move ? "With savings" : "With a change"
         case .notYet: return "Not yet"
         }
