@@ -131,10 +131,17 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
                     <p className="mt-1 text-sm text-muted">Your lowest balance would be {dollars(onCard.low.cents)} ({formatShort(onCard.low.date)}), still {dollars(onCard.low.cents - check.floorCents)} above your minimum.</p>
                   </div>
                 )}
-                <div className={`rounded-2xl border !border-transparent ${onCard ? "p-3.5" : "p-4"} ${lookOf(check).panel}`}>
-                  <p className={`text-xs font-bold uppercase tracking-[0.1em] ${lookOf(check).word}`}>{lookOf(check).icon} {(() => { const t = yesEyebrow(check) ?? said.title; return onCard ? `On debit · ${t}` : t; })()}</p>
+                {(() => {
+                  const line = answerLine(check, date === today && cents ? { amountCents: cents, leftTodayCents: m.spendToday.cents } : undefined);
+                  // Over today's limit is still a yes, but amber, never the coffee green.
+                  const overToday = line === "Yes, but it's over today's limit.";
+                  const look = overToday ? LOOK.yes_extra : lookOf(check);
+                  const t = overToday ? "Over today's limit" : yesEyebrow(check) ?? said.title;
+                  return (
+                <div className={`rounded-2xl border !border-transparent ${onCard ? "p-3.5" : "p-4"} ${look.panel}`}>
+                  <p className={`text-xs font-bold uppercase tracking-[0.1em] ${look.word}`}>{look.icon} {onCard ? `On debit · ${t}` : t}</p>
                   {/* The answer in one plain line first; the why underneath. */}
-                  {!onCard && <p className="mt-1 text-[20px] font-bold leading-tight text-ink">{answerLine(check, date === today && cents ? { amountCents: cents, leftTodayCents: m.spendToday.cents } : undefined)}</p>}
+                  {!onCard && <p className="mt-1 text-[20px] font-bold leading-tight text-ink">{line}</p>}
                   {/* One line first; the rest of the why (and the side notes below) behind "Why?". */}
                   <p className={`mt-1 leading-snug ${onCard ? "text-sm text-ink" : "text-[14px] text-muted"}`}>
                     {whyOpen ? said.why : firstSentence(said.why)}
@@ -143,6 +150,8 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
                     )}
                   </p>
                 </div>
+                  );
+                })()}
                 {/* "Only with savings.": the move as one tap, so the answer is something you can do. */}
                 {!onCard && shownVerdict(check) === "yes_with_plan" && check.action.kind === "move" && (check.action.apply?.moves?.length ?? 0) > 0 && (
                   <MoveNow key={`${cents}-${date}`} action={check.action} by={check.action.apply?.date ?? date} today={today} names={snapshot.accounts} />

@@ -456,8 +456,10 @@ struct VerdictHero: View {
         // A yes from the extra money in checking is amber, never the same yes as a coffee (afford-result.tsx lookOf).
         let eyebrow = AffordText.yesEyebrow(check)
         let over = overBudget && AffordText.shownVerdict(check) == .yes
-        let style = eyebrow == nil && !over ? Self.style(AffordText.shownVerdict(check)) : (symbol: "checkmark.circle.fill", tint: Theme.warn)
         let answer = AffordText.answerLine(check, amountCents: amountCents, leftTodayCents: leftTodayCents)
+        // Over today's limit is still a yes, but amber (as on the website).
+        let overToday = answer == "Yes, but it's over today's limit."
+        let style = eyebrow == nil && !over && !overToday ? Self.style(AffordText.shownVerdict(check)) : (symbol: "checkmark.circle.fill", tint: Theme.warn)
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 14) {
                 Image(systemName: style.symbol)
@@ -470,11 +472,11 @@ struct VerdictHero: View {
                     .symbolEffect(.bounce, value: check.verdict)
                 VStack(alignment: .leading, spacing: 2) {
                     // The answer in one plain line (as on the website); the why underneath.
-                    Text(over ? "\(answer.hasSuffix(".") ? String(answer.dropLast()) : answer), but over budget." : answer)
+                    Text(over ? (answer == "Yes, it's already planned." ? "Planned, but over budget." : "\(answer.hasSuffix(".") ? String(answer.dropLast()) : answer), but over budget.") : answer)
                         .font(.title3.weight(.bold))
                         .foregroundStyle(Theme.display)
                     if !title.isEmpty {
-                        Text("\(eyebrow ?? Self.word(check)) · \(title)").font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
+                        Text("\(overToday ? "Over today's limit" : eyebrow ?? Self.word(check)) · \(title)").font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
                     }
                 }
             }

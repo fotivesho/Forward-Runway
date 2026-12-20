@@ -340,9 +340,10 @@ export function PlanImpact({
   if (chosen) return <ChosenBanner chosen={chosen} demo={demo} card={check.cash.viaCard ?? null} />;
   return (
     <div className={`mt-2 rounded-xl border p-3 ${look.panel}`}>
-      <p className={`flex items-center gap-1.5 whitespace-nowrap text-base font-bold leading-tight ${look.word}`}>
+      <p className={`flex items-start gap-1.5 text-base font-bold leading-tight ${look.word}`}>
         <span aria-hidden>{look.icon}</span>
-        <span className="truncate">{over ? `${answerLine(check, today).replace(/\.$/, "")}, but over budget.` : answerLine(check, today)}</span>
+        {/* Wraps to two lines rather than cutting off; a planned one over budget says just that. */}
+        <span className="min-w-0">{over ? (answerLine(check, today) === "Yes, it's already planned." ? "Planned, but over budget." : `${answerLine(check, today).replace(/\.$/, "")}, but over budget.`) : answerLine(check, today)}</span>
         <Info label="Why">
           {why}
           {check.cash.viaCard && !check.cash.beyondHorizon && <> On {check.cash.viaCard.split(" ")[0]}, cash leaves {formatShort(check.cash.date)}.</>}
