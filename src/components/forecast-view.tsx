@@ -377,7 +377,10 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
       <ul className="mt-1 divide-y divide-line">
         {days.map((d) => {
           const r = rowOf.get(d.date)!;
-          const { limit: l, plans, land: atLimits, usualLand, moveHere, label } = r;
+          const { limit: l0, plans, land: atLimits, usualLand, moveHere, label } = r;
+          // The everyday limit, as Today's chips show it: a plan's money is the blue dot and its own line below.
+          const planTake = plans.reduce((t, p) => t + p.capCents, 0);
+          const l = l0 ? { ...l0, cents: Math.max(0, l0.cents - planTake) } : null;
           const land = usualLand ?? atLimits;
           const low = lowDate ? d.date === lowDate : r.low;
           const on = open === d.date;
@@ -416,6 +419,11 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
                       <span>Limit <Money cents={l.cents + l.spent} whole className="font-semibold text-ink" /></span><span className="text-faint">·</span>
                       <span>spent <Money cents={l.spent} whole className="font-semibold text-ink" /></span><span className="text-faint">·</span>
                       <span><Money cents={l.cents} whole className="font-semibold text-brand" /> left</span>
+                    </p>
+                  )}
+                  {l && planTake > 0 && (
+                    <p className="text-[13px] text-muted">
+                      <Money cents={l.cents} whole className="font-semibold text-ink" /> everyday, plus <Money cents={planTake} whole className="font-semibold text-ink" /> set aside for {plans.filter((p) => p.capCents > 0).map((p) => p.title).join(" and ")}.
                     </p>
                   )}
                   {l && <ReasonRows reasons={l.reasons.filter((r) => !/^Usually/.test(r))} date={d.date} />}

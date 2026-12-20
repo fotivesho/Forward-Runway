@@ -145,7 +145,7 @@ struct DayByDayCard: View {
                 Spacer(minLength: 4)
                 VStack(alignment: .trailing, spacing: 0) {
                     if let l = r.limit {
-                        Text("\(l.firm ? "" : "~")\(Format.dollars(l.cents))")
+                        Text("\(l.firm ? "" : "~")\(Format.dollars(everyday(r)))")
                             .font(.system(.body, design: .serif).weight(.semibold))
                             .monospacedDigit()
                             .foregroundStyle(Theme.display)
@@ -251,19 +251,28 @@ struct DayByDayCard: View {
         return head + " Checking still holds extra money above your minimum; these limits just keep that paycheck from running short."
     }
 
+    /// The everyday limit, as Today's chips show it: a plan's money is the blue dot and its own line.
+    private func planTake(_ r: PlanDayRow) -> Cents { r.plans.reduce(0) { $0 + $1.capCents } }
+    private func everyday(_ r: PlanDayRow) -> Cents { max(0, (r.limit?.cents ?? 0) - planTake(r)) }
+
     private func detail(_ r: PlanDayRow) -> some View {
         let items = forecastDays.first { $0.day == r.date }?.items ?? []
         return VStack(alignment: .leading, spacing: 12) {
             if let l = r.limit, l.spent > 0 {
                 HStack(spacing: 6) {
-                    Text("Limit \(Format.dollars(l.cents + l.spent))")
+                    Text("Limit \(Format.dollars(everyday(r) + l.spent))")
                     Text("·").foregroundStyle(.tertiary)
                     Text("spent \(Format.dollars(l.spent))")
                     Text("·").foregroundStyle(.tertiary)
-                    Text("\(Format.dollars(l.cents)) left").foregroundStyle(Theme.brand).fontWeight(.semibold)
+                    Text("\(Format.dollars(everyday(r))) left").foregroundStyle(Theme.brand).fontWeight(.semibold)
                 }
                 .font(.footnote)
                 .foregroundStyle(.secondary)
+            }
+            if r.limit != nil, planTake(r) > 0 {
+                Text("\(Format.dollars(everyday(r))) everyday, plus \(Format.dollars(planTake(r))) set aside for \(r.plans.filter { $0.capCents > 0 }.map(\.title).joined(separator: " and ")).")
+                    .font(.footnote).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             if let l = r.limit {
                 let reasons = l.reasons.filter { !$0.hasPrefix("Usually") }

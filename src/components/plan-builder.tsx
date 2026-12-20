@@ -124,7 +124,7 @@ export function PlanBuilder({ snapshot, today, nextPayday, events, calendarIncom
   // The same context as What if and Plan (usual everyday spending included), so the lowest point and the answer match.
   const ctx = useMemo(() => ({ input: toEngineInput(snapshot, today), events, calendarIncomplete, nextPayday, usualByDay: m.usualByDay }), [snapshot, today, events, calendarIncomplete, nextPayday, m.usualByDay]);
   // Each day's limit as Today and Plan's days show it (budgets' pace and plans that day included).
-  const limitOf = useMemo(() => new Map(capDays(m, today).map((d) => [d.date, paceLimit(m.spendToday, today, d.date, d.baseCents, d.eventCents)])), [m, today]);
+  const limitOf = useMemo(() => new Map(capDays(m, today).map((d) => [d.date, Math.max(0, paceLimit(m.spendToday, today, d.date, d.baseCents, d.eventCents) - d.eventCents)])), [m, today]);
   const cents = parseDollars(useDeferredValue(amount));
   const req = cents && cents > 0 && date && isISODate(date) ? { amountCents: cents, date, paymentAccountId: payWith || null } : null;
   const check = useMemo(() => (req && req.amountCents <= 5_000_000 ? checkAffordability(ctx, req) : null), [ctx, req?.amountCents, req?.date, req?.paymentAccountId]); // eslint-disable-line react-hooks/exhaustive-deps

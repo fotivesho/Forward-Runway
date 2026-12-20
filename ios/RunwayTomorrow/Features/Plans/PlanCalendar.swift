@@ -66,7 +66,7 @@ struct PlanCalendarView: View {
     }
 
     private func dayTotal(_ d: Day) -> Cents? {
-        state.limits.baselineByDay[d.iso].map { SpendToday.paceLimit(state.spend, today: today, date: d, base: $0, event: planCaps(d)) }
+        state.limits.baselineByDay[d.iso].map { max(0, SpendToday.paceLimit(state.spend, today: today, date: d, base: $0, event: planCaps(d)) - planCaps(d)) }
     }
 
     var body: some View {
@@ -238,7 +238,7 @@ struct PlanCalendarView: View {
                 }
                 let caps = plansOn(d).filter { ($0.advice?.capCents ?? 0) > 0 }
                 if !caps.isEmpty {
-                    Text("Includes " + caps.map { "\(Format.dollars($0.advice!.capCents)) for \($0.event.title)" }.joined(separator: " and ") + ".")
+                    Text("Plus " + caps.map { "\(Format.dollars($0.advice!.capCents)) set aside for \($0.event.title)" }.joined(separator: " and ") + ".")
                         .font(.footnote).foregroundStyle(.secondary)
                 }
             }

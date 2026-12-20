@@ -681,7 +681,7 @@ private struct DayCard: View {
                 Text(cap.date == today ? "Today" : cap.date.date().formatted(.dateTime.weekday(.wide).month(.abbreviated).day()))
                     .font(.headline)
                 Spacer()
-                Text(Format.dollars(cap.capCents))
+                Text(Format.dollars(max(0, cap.capCents - cap.eventCents)))
                     .font(.system(.title2, design: .serif).weight(.bold))
                     .monospacedDigit()
                     .foregroundStyle(Theme.display)
@@ -691,9 +691,9 @@ private struct DayCard: View {
                     .foregroundStyle(.secondary)
             }
             // A day with a plan: how its number splits, in the same whole dollars, so it adds up (as on the website).
-            if cap.eventCents > 0 && cap.capCents > cap.eventCents {
+            if cap.eventCents > 0 {
                 let name = cap.eventIds.count == 1 ? (plans.first { $0.event.id == cap.eventIds[0] }?.event.title ?? "a plan") : "plans"
-                Text("\(Format.dollars(max(0, cap.capCents - cap.eventCents))) everyday + \(Format.dollars(Format.whole(cap.eventCents))) for \(name)")
+                Text("plus \(Format.dollars(cap.eventCents)) set aside for \(name)")
                     .font(.caption)
                     .monospacedDigit()
                     .foregroundStyle(.secondary)

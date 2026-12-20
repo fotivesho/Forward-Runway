@@ -98,7 +98,8 @@ export function PlanCalendar({
   const plansOn = (d: ISODate) => views.filter((v) => v.event.date === d);
   /** What's safe to spend that day: the everyday amount plus the cap of any plan that day. */
   const planCaps = (d: ISODate) => plansOn(d).reduce((t, v) => t + (v.advice?.capCents ?? 0), 0);
-  const dayTotal = (d: ISODate) => (baseline[d] == null ? null : paceLimit(st, today, d, baseline[d]!, planCaps(d)));
+  // The everyday limit, as Today's chips show it; plans are their own line.
+  const dayTotal = (d: ISODate) => (baseline[d] == null ? null : Math.max(0, paceLimit(st, today, d, baseline[d]!, planCaps(d)) - planCaps(d)));
   const periodOf = (d: ISODate) => periods.find((p) => d >= p.start && d <= p.end) ?? null;
   // After this pay period a day's limit is an estimate: "~", as Today shows it.
   const firmEnd = periodOf(today)?.end ?? today;
@@ -201,13 +202,13 @@ export function PlanCalendar({
             </p>
             {planCaps(selected) > 0 && (
               <p className="text-xs text-muted">
-                Includes{" "}
+                Plus{" "}
                 {plansOn(selected)
                   .filter((v) => (v.advice?.capCents ?? 0) > 0)
                   .map((v, i) => (
                     <span key={v.event.id}>
                       {i > 0 && " and "}
-                      <Money cents={v.advice!.capCents} whole /> for {v.event.title}
+                      <Money cents={v.advice!.capCents} whole /> set aside for {v.event.title}
                     </span>
                   ))}
                 .

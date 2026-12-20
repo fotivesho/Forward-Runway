@@ -487,13 +487,13 @@ function DayCard({
       <p className="flex items-baseline justify-between gap-2">
         <span className="text-sm font-bold text-ink">{sel.date === today ? "Today" : `${formatWeekday(sel.date)} ${formatShort(sel.date)}`}</span>
         <span className="text-sm">
-          <Money cents={sel.capCents} whole className="font-num text-2xl text-display" /> <span className="text-faint">{sel.date === today || sel.spentCents > 0 ? "left" : "to spend"}</span>
+          <Money cents={Math.max(0, sel.capCents - sel.eventCents)} whole className="font-num text-2xl text-display" /> <span className="text-faint">{sel.date === today || sel.spentCents > 0 ? "left" : "to spend"}</span>
         </span>
       </p>
       {/* A day with a plan: how its number splits, in the same whole dollars, so it adds up on screen. */}
-      {sel.eventCents > 0 && sel.capCents > sel.eventCents && (
+      {sel.eventCents > 0 && (
         <p className="mt-0.5 text-right text-[12px] text-faint tabular">
-          <Money cents={Math.max(0, sel.capCents - sel.eventCents)} whole /> everyday + <Money cents={Math.round(sel.eventCents / 100) * 100} whole /> for {sel.eventIds.length === 1 ? tidyLabel(planById.get(sel.eventIds[0]!)?.event.title ?? "a plan") : "plans"}
+          plus <Money cents={sel.eventCents} whole /> set aside for {sel.eventIds.length === 1 ? tidyLabel(planById.get(sel.eventIds[0]!)?.event.title ?? "a plan") : "plans"}
         </p>
       )}
       <ReasonRows reasons={sel.reasons} className="mt-2" compact date={sel.date} capCents={sel.capCents} />
