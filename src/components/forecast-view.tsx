@@ -385,6 +385,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
         <span className="flex items-center gap-1"><span aria-hidden className="h-1.5 w-1.5 rounded-full bg-in" />Money in</span>
         <span className="flex items-center gap-1"><span aria-hidden className="h-1.5 w-1.5 rounded-full bg-out" />Bill</span>
         <span className="flex items-center gap-1"><span aria-hidden className="h-1.5 w-1.5 rounded-full bg-info" />Plan</span>
+        <span className="flex items-center gap-1"><Lightbulb size={11} className="text-warn" aria-hidden />Likely trip</span>
         <span className="flex items-center gap-1"><span aria-hidden className="font-semibold text-faint">~</span>First look</span>
         {pd.rows.some((x) => x.lean) && <span className="flex items-center gap-1"><span aria-hidden className="font-medium text-warn/80">needs only</span>bills, savings and plans use up that pay period&apos;s spare cash</span>}
       </p>

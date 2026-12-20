@@ -59,14 +59,17 @@ struct DayByDayCard: View {
                     .padding(.horizontal, 4)
             }
             // Dot key, as on the website.
-            HStack(spacing: 12) {
+            HStack(spacing: 10) {
                 keyItem(Theme.inflow, "Money in")
                 keyItem(Theme.outflow, "Bill")
                 keyItem(Theme.info, "Plan")
+                HStack(spacing: 4) { Image(systemName: "lightbulb.fill").scaledFont(10).foregroundStyle(Theme.warn); Text("Likely trip") }
                 HStack(spacing: 4) { Text("~").fontWeight(.semibold).foregroundStyle(.tertiary); Text("First look") }
             }
             .font(.caption)
             .foregroundStyle(.secondary)
+            .lineLimit(1)
+            .minimumScaleFactor(0.75)
             .padding(.horizontal, 4)
             .accessibilityElement(children: .combine)
             if days.rows.contains(where: { $0.lean }) {
