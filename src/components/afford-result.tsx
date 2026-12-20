@@ -17,7 +17,7 @@ export const LOOK = {
   yes_with_plan: { panel: "border-warn/50 bg-warn/[0.07]", word: "text-warn", icon: "↺", badge: "border-warn/50 text-warn" },
   not_yet: { panel: "border-danger/40 bg-danger/[0.06]", word: "text-danger", icon: "✕", badge: "border-danger/50 text-danger" },
   /** A yes from the extra money already in checking (past spare cash): still a yes, never the same green as a coffee. */
-  yes_extra: { panel: "border-warn/40 bg-warn/[0.05]", word: "text-warn", icon: "!", badge: "border-warn/50 text-warn" },
+  yes_extra: { panel: "border-warn/40 bg-warn/[0.05]", word: "text-warn", icon: "✓", badge: "border-warn/50 text-warn" },
 } as const;
 
 /** The look for an answer: amber when the yes comes from the extra money in checking. */
