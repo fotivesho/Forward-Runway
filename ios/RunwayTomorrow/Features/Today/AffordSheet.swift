@@ -415,7 +415,9 @@ struct VerdictHero: View {
     }
 
     var body: some View {
-        let style = Self.style(AffordText.shownVerdict(check))
+        // A yes from the extra money in checking is amber, never the same yes as a coffee (afford-result.tsx lookOf).
+        let eyebrow = AffordText.yesEyebrow(check)
+        let style = eyebrow == nil ? Self.style(AffordText.shownVerdict(check)) : (symbol: "checkmark.circle.fill", tint: Theme.warn)
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 14) {
                 Image(systemName: style.symbol)
@@ -432,7 +434,7 @@ struct VerdictHero: View {
                         .font(.title3.weight(.bold))
                         .foregroundStyle(Theme.display)
                     if !title.isEmpty {
-                        Text("\(Self.word(check)) · \(title)").font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
+                        Text("\(eyebrow ?? Self.word(check)) · \(title)").font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
                     }
                 }
             }

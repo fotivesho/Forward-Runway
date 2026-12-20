@@ -12,7 +12,7 @@ import { goalLines } from "@/lib/view/accounts";
 import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
 import type { buildDashboard } from "@/lib/view/dashboard";
 import { LOOK, lookOf, dollars, explain } from "./afford-result";
-import { answerLine, doableTitle, fitsOutright, goalSlowText, shownVerdict, todayLine } from "@/lib/view/afford-text";
+import { answerLine, doableTitle, yesEyebrow, fitsOutright, goalSlowText, shownVerdict, todayLine } from "@/lib/view/afford-text";
 import { Modal } from "./modal";
 import { DayStrip } from "./day-strip";
 
@@ -124,7 +124,7 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
                   </div>
                 )}
                 <div className={`rounded-2xl border !border-transparent ${onCard ? "p-3.5" : "p-4"} ${LOOK[shownVerdict(check)].panel}`}>
-                  <p className={`text-xs font-bold uppercase tracking-[0.1em] ${lookOf(check).word}`}>{lookOf(check).icon} {(() => { const t = check.room.cushion != null && shownVerdict(check) === "yes" ? "Fits from extra cash" : said.title; return onCard ? `On debit · ${t}` : t; })()}</p>
+                  <p className={`text-xs font-bold uppercase tracking-[0.1em] ${lookOf(check).word}`}>{lookOf(check).icon} {(() => { const t = yesEyebrow(check) ?? said.title; return onCard ? `On debit · ${t}` : t; })()}</p>
                   {/* The answer in one plain line first; the why underneath. */}
                   {!onCard && <p className="mt-1 text-[20px] font-bold leading-tight text-ink">{answerLine(check, date === today && cents ? { amountCents: cents, leftTodayCents: m.spendToday.cents } : undefined)}</p>}
                   <p className={`mt-1 leading-snug ${onCard ? "text-sm text-ink" : "text-[14px] text-muted"}`}>{said.why}</p>

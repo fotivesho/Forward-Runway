@@ -103,6 +103,13 @@ export function answerLine(check: AffordCheck, today?: { amountCents: number; le
   return "Not yet.";
 }
 
+/** The small label over an amber yes: tight before payday (within spare cash) or past spare cash. Null otherwise. */
+export function yesEyebrow(check: AffordCheck): string | null {
+  if (shownVerdict(check) !== "yes" || check.room.cushion == null) return null;
+  const keepOnly = !(check.card && !check.cash.beyondHorizon) && check.room.cushion - (check.room.keep ?? 0) <= 0;
+  return keepOnly ? "Fits, but tight before payday" : "Fits from extra cash";
+}
+
 /** What a plan does to the days around it, in cash: "Takes $1,081 of your spare cash for Jan 20 – Feb 2, about $78 a day less those days."
  * Null on a card, when nothing is taken, or when it needs a change (the change says its own numbers). */
 export function daysLine(check: AffordCheck): string | null {

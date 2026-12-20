@@ -7,7 +7,7 @@ import { addDays, dayOfWeek, diffDays, formatShort, formatWeekday, isISODate, ty
 import { parseDollars } from "@/lib/money";
 import { checkAffordability, compareScenario, everydayCash, previewOption, nextOccurrence, ruleOccurrences, type Adjustment } from "@/lib/engine";
 import { lookOf, NoteLine, PlanImpact, explain, impactNote } from "./afford-result";
-import { answerLine, dollars, fitsOutright, shownVerdict } from "@/lib/view/afford-text";
+import { answerLine, dollars, fitsOutright, shownVerdict, yesEyebrow } from "@/lib/view/afford-text";
 import { Info } from "./info";
 import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
 import { ForecastChart } from "./forecast-chart";
@@ -323,7 +323,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
       {check && (
         <section className="panel p-4 sm:p-5" aria-live="polite" aria-labelledby="wi-a">
           <div className={`rounded-2xl p-4 ${lookOf(check).panel} !border-transparent border`}>
-            <h2 id="wi-a" className={`text-lg font-bold leading-snug ${lookOf(check).word}`}>{lookOf(check).icon} {answerLine(check)}</h2>
+            <h2 id="wi-a" className={`text-lg font-bold leading-snug ${lookOf(check).word}`}>{lookOf(check).icon} {answerLine(check, date === today && cents ? { amountCents: cents, leftTodayCents: m.spendToday.cents } : undefined)}</h2>
             {!note && <p className={`mt-1 text-sm ${lookOf(check).word}`}>{said.why}</p>}
             <NoteLine note={note} />
             {fix && (
@@ -393,7 +393,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
                               >
                                 <span className="block truncate text-[10px] text-muted">{t.label}</span>
                                 <span className="block text-[11px] font-semibold text-ink">{formatShort(t.date)}</span>
-                                <span className={`block text-[11px] font-bold ${lookOf(t.c).word}`}>{lookOf(t.c).icon} {shownVerdict(t.c) !== t.c.verdict ? "On limits" : t.c.room.cushion != null && shownVerdict(t.c) === "yes" ? "Extra cash" : verdictWord(t.c)}</span>
+                                <span className={`block text-[11px] font-bold ${lookOf(t.c).word}`}>{lookOf(t.c).icon} {shownVerdict(t.c) !== t.c.verdict ? "On limits" : yesEyebrow(t.c) ? (yesEyebrow(t.c)!.startsWith("Fits,") ? "Tight" : "Extra cash") : verdictWord(t.c)}</span>
                               </button>
                             ))}
                           </div>

@@ -48,6 +48,13 @@ public enum AffordText {
         return "That's \(dollars(over * 100)) more than the \(dollars(left * 100)) left today\(ahead)."
     }
 
+    /// The small label over an amber yes (afford-text.ts yesEyebrow): tight before payday, or past spare cash.
+    public static func yesEyebrow(_ check: AffordCheck) -> String? {
+        guard shownVerdict(check) == .yes, let cushion = check.room.cushion else { return nil }
+        let keepOnly = !(check.card != nil && !check.cash.beyondHorizon) && cushion - (check.room.keep ?? 0) <= 0
+        return keepOnly ? "Fits, but tight before payday" : "Fits from extra cash"
+    }
+
     /// The answer in one plain line, before any detail (afford-text.ts answerLine).
     public static func answerLine(_ check: AffordCheck, amountCents: Cents? = nil, leftTodayCents: Cents? = nil) -> String {
         switch shownVerdict(check) {
