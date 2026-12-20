@@ -9,7 +9,7 @@ import { goalLines } from "@/lib/view/accounts";
 import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
 import type { buildDashboard } from "@/lib/view/dashboard";
 import { LOOK, dollars, explain } from "./afford-result";
-import { doableTitle, fitsOutright, goalSlowText, shownVerdict, todayLine } from "@/lib/view/afford-text";
+import { answerLine, doableTitle, fitsOutright, goalSlowText, shownVerdict, todayLine } from "@/lib/view/afford-text";
 import { Modal } from "./modal";
 import { DayStrip } from "./day-strip";
 
@@ -121,7 +121,9 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
                 )}
                 <div className={`rounded-2xl border !border-transparent ${onCard ? "p-3.5" : "p-4"} ${LOOK[shownVerdict(check)].panel}`}>
                   <p className={`text-xs font-bold uppercase tracking-[0.1em] ${LOOK[shownVerdict(check)].word}`}>{LOOK[shownVerdict(check)].icon} {onCard ? `On debit · ${said.title}` : said.title}</p>
-                  <p className={`mt-1 leading-snug text-ink ${onCard ? "text-sm" : "text-base font-semibold"}`}>{said.why}</p>
+                  {/* The answer in one plain line first; the why underneath. */}
+                  {!onCard && <p className="mt-1 text-[20px] font-bold leading-tight text-ink">{answerLine(check)}</p>}
+                  <p className={`mt-1 leading-snug ${onCard ? "text-sm text-ink" : "text-[14px] text-muted"}`}>{said.why}</p>
                 </div>
                 {onToday && <p className="px-1 text-[13px] font-semibold text-ink">{onToday}</p>}
                 {slows && <p className="px-1 text-[13px] text-muted">{goalSlowText(slows)}</p>}

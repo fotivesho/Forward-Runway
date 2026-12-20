@@ -34,6 +34,15 @@ public enum AffordText {
         return "That's \(dollars((amt - left) * 100)) over today's \(dollars(left * 100)) limit, so the days ahead get a little less."
     }
 
+    /// The answer in one plain line, before any detail (afford-text.ts answerLine).
+    public static func answerLine(_ check: AffordCheck) -> String {
+        switch shownVerdict(check) {
+        case .yes: return check.headline == "Yes, it's already planned." ? "Yes, it's already planned." : "Yes, you can."
+        case .yesWithPlan: return "Not as it is. \(doableTitle(check.action))"
+        case .notYet: return "Not yet."
+        }
+    }
+
     /// A purchase and a goal that's behind (afford-text.ts goalSlowText).
     public static func goalSlowText(_ g: GoalFit.Slowdown) -> String {
         let after = g.afterCents > 0 ? "\(dollars(g.afterCents)) after this" : "nothing after this"

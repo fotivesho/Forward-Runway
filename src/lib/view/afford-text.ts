@@ -76,6 +76,14 @@ export function todayLine(check: AffordCheck, amountCents: number, leftTodayCent
   return `That's ${dollars((amt - left) * 100)} over today's ${dollars(left * 100)} limit, so the days ahead get a little less.`;
 }
 
+/** The answer in one plain line, before any detail: "Yes, you can.", "Not as it is. Needs $48 from Emergency fund.", "Not yet." */
+export function answerLine(check: AffordCheck): string {
+  const v = shownVerdict(check);
+  if (v === "yes") return check.headline === "Yes, it's already planned." ? "Yes, it's already planned." : "Yes, you can.";
+  if (v === "yes_with_plan") return `Not as it is. ${doableTitle(check.action)}`;
+  return "Not yet.";
+}
+
 /** A purchase and a goal that's behind: "Slows your Wedding goal: you could add up to $580 more a month to it now, $380 after this." */
 export function goalSlowText(g: { name: string; beforeCents: number; afterCents: number }): string {
   const after = g.afterCents > 0 ? `${dollars(g.afterCents)} after this` : "nothing after this";

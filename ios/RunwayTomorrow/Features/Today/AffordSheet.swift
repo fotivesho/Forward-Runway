@@ -382,11 +382,12 @@ struct VerdictHero: View {
                     .contentTransition(.symbolEffect(.replace))
                     .symbolEffect(.bounce, value: check.verdict)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(Self.word(check))
-                        .font(.title2.weight(.bold))
+                    // The answer in one plain line (as on the website); the why underneath.
+                    Text(AffordText.answerLine(check))
+                        .font(.title3.weight(.bold))
                         .foregroundStyle(Theme.display)
                     if !title.isEmpty {
-                        Text(title).font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
+                        Text("\(Self.word(check)) · \(title)").font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
                     }
                 }
             }
