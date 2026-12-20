@@ -135,7 +135,8 @@ export function builtinAnswer(m: DashboardModel, today: ISODate, question: strin
     const st = m.spendToday;
     const until = pay ? `payday (${formatWeekday(pay)} ${formatShort(pay)})` : period ? formatShort(period.end) : "payday";
     const days = period ? m.plan.days.filter((d) => d.date >= today && d.date <= period.end).length : 0;
-    return `${$(st.cents)} today. Until ${until} you have ${period ? $(period.freeCents) : "no"} spare cash after bills, savings and plans${days > 1 && period ? `, about ${$(period.freeCents / days)} a day over the ${days} days` : ""}. Today's limit is the tighter of that and your budgets.`;
+    // One daily figure: today's limit. The spare cash it comes from, and which rule set it, follow.
+    return `${$(st.cents)} today. It comes from your ${period ? $(period.freeCents) : "$0"} spare cash until ${until}, after bills, savings and plans${days > 1 ? `, shared over the ${days} days` : ""}${st.by === "budget" ? "; your budgets set a slower pace this month, so today's limit follows them" : ""}.`;
   }
   if (topic === "cardbill" && s) {
     // The same bill the card's sheet shows (its next one not yet due).
