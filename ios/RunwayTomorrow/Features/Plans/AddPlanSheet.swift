@@ -33,7 +33,7 @@ struct PlanBuilder: View {
 
     static let kinds = ["Dining", "Entertainment", "Celebrations", "Travel", "Gifts", "Shopping", "Personal care", "Home", "Health", "Car", "Other"]
     static let placeholder: [String: String] = [
-        "Dining": "Dinner with Sam", "Entertainment": "Concert, movie, game", "Celebrations": "Birthday, shower, wedding",
+        "Dining": "Brunch, date night", "Entertainment": "Concert, movie, game", "Celebrations": "Birthday, shower, wedding",
         "Travel": "Weekend away, flights", "Gifts": "Birthday gift", "Shopping": "New jacket", "Personal care": "Haircut",
         "Home": "New lamp", "Health": "Dentist", "Car": "Oil change", "Other": "What is it?",
     ]

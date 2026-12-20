@@ -25,7 +25,7 @@ import type { PlanDraft } from "@/app/app/ai-actions";
 
 const KINDS = ["Dining", "Entertainment", "Celebrations", "Travel", "Gifts", "Shopping", "Personal care", "Home", "Health", "Car", "Other"];
 const PLACEHOLDER: Record<string, string> = {
-  Dining: "Dinner with Sam", Entertainment: "Concert, movie, game", Celebrations: "Birthday, shower, wedding", Travel: "Weekend away, flights",
+  Dining: "Brunch, date night", Entertainment: "Concert, movie, game", Celebrations: "Birthday, shower, wedding", Travel: "Weekend away, flights",
   Gifts: "Birthday gift", Shopping: "New jacket", "Personal care": "Haircut", Home: "New lamp", Health: "Dentist", Car: "Oil change", Other: "What is it?",
 };
 const LABEL: Record<string, string> = { Entertainment: "Events", Celebrations: "Parties", "Personal care": "Self-care" };
