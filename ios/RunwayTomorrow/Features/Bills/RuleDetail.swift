@@ -22,11 +22,23 @@ struct RuleDetail: View {
     @State private var newAmount: Decimal = 0
     @State private var editing = false
     @State private var confirmingStop = false
+    /// "My pay varies" amounts (PayVariesStore): coming paychecks show at the planned amount, as on the website.
+    @AppStorage(PayVariesStore.key) private var floorsData = Data()
 
     private var rule: RecurringRule? { EngineMapping.rule(record) }
     private var overrides: [OccurrenceOverride] { overrideRows.compactMap(EngineMapping.override) }
     private var history: History.Summary? {
-        rule.map { History.of(rule: $0, txns: transactions.compactMap(EngineMapping.transaction), overrides: overrides, today: today) }
+        guard let rule else { return nil }
+        var h = History.of(rule: rule, txns: transactions.compactMap(EngineMapping.transaction), overrides: overrides, today: today)
+        // "My pay varies": coming paychecks are planned at the lower amount, so show them that way (spend-modals.tsx RuleBody).
+        if rule.kind == .income, let floor = PayVariesStore.decode(floorsData)[rule.id] {
+            h.bars = h.bars.map { b in
+                var b = b
+                if b.kind == .ahead && b.cents == rule.amountCents { b.cents = floor }
+                return b
+            }
+        }
+        return h
     }
     private var kind: RuleKind { RuleKind(rawValue: record.kindRaw) ?? .bill }
     private var income: Bool { kind == .income }

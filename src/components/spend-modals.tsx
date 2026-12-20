@@ -193,8 +193,7 @@ export function RecurringTiles({ tiles, accounts, today, layout = "tiles", edit 
             </div>
           ) : (
             <>
-              {open.payVaries && <PayVaries rule={open.rule} pv={open.payVaries} />}
-              <RuleBody tile={open} onEditFrom={editFrom} />
+              <RuleView tile={open} onEditFrom={editFrom} />
             </>
           )}
         </Modal>
@@ -207,7 +206,18 @@ export function RecurringTiles({ tiles, accounts, today, layout = "tiles", edit 
  * "My pay varies": plan this paycheck at a lower amount you choose (your lowest recent one is suggested), so the
  * forecast, today's limit and "Can I afford it?" hold even in a short month. Same as the app's paycheck screen.
  */
-function PayVaries({ rule, pv }: { rule: RecurringRule; pv: NonNullable<RuleTile["payVaries"]> }) {
+/** A repeating item's view: "My pay varies" (for a paycheck) and the chart, which follows the switch right away. */
+function RuleView({ tile, onEditFrom }: { tile: RuleTile; onEditFrom: (d: ISODate) => void }) {
+  const [floor, setFloor] = useState<number | null>(tile.payVaries?.floor ?? null);
+  return (
+    <>
+      {tile.payVaries && <PayVaries rule={tile.rule} pv={tile.payVaries} onChange={setFloor} />}
+      <RuleBody tile={tile} onEditFrom={onEditFrom} floor={floor} />
+    </>
+  );
+}
+
+function PayVaries({ rule, pv, onChange }: { rule: RecurringRule; pv: NonNullable<RuleTile["payVaries"]>; onChange?: (cents: number | null) => void }) {
   const router = useRouter();
   const demo = typeof window !== "undefined" && window.location.pathname.startsWith("/demo");
   const [floor, setFloor] = useState<number | null>(pv.floor);
@@ -215,6 +225,7 @@ function PayVaries({ rule, pv }: { rule: RecurringRule; pv: NonNullable<RuleTile
   const [note, setNote] = useState<string | null>(null);
   const save = async (cents: number | null) => {
     setFloor(cents);
+    onChange?.(cents);
     if (demo) return setNote("Demo: not saved.");
     const r = await setPayFloor(rule.id, cents);
     setNote(r.ok ? null : "Couldn't save that. Try again.");
@@ -249,11 +260,11 @@ function PayVaries({ rule, pv }: { rule: RecurringRule; pv: NonNullable<RuleTile
 
 /** Inside a repeating item: the chart (past solid, ahead dashed), the picked date's actions, details folded away. */
 /** A repeating item: the chart (the selected amount is the one big number), then every time, newest first. */
-function RuleBody({ tile, onEditFrom }: { tile: RuleTile; onEditFrom: (d: ISODate) => void }) {
+function RuleBody({ tile, onEditFrom, floor: shown }: { tile: RuleTile; onEditFrom: (d: ISODate) => void; /** "My pay varies" as just switched (before it's saved). */ floor?: number | null }) {
   const smart = useSmart();
   const { rule, history } = tile;
   // "My pay varies": coming paychecks are planned at the lower amount, so show them that way.
-  const floor = tile.payVaries?.floor ?? null;
+  const floor = shown !== undefined ? shown : (tile.payVaries?.floor ?? null);
   const bars = (history?.bars ?? []).map((b) => (floor != null && b.kind === "ahead" && b.cents === rule.amountCents ? { ...b, cents: floor } : b));
   const income = rule.kind === "income";
   const [sel, setSel] = useState<string | null>(bars.find((b) => b.kind === "ahead")?.key ?? bars[bars.length - 1]?.key ?? null);
