@@ -224,12 +224,16 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
     if (days.length < 2) return null;
     const p = model ? predict(model, today, days[days.length - 1]!.date) : null;
     const cash = everydayCash(input, m.forecast90, (d) => p?.byDay[d] ?? 0);
-    const without = days.map((d, i) => d.closingCents - cash.cumulative[i]!);
+    // The forecast already counts a plan you picked: "Without" puts its set-aside back, so the two lines differ by the plan.
+    const forecastLine = days.map((d, i) => d.closingCents - cash.cumulative[i]!);
+    const without = forecastLine.map((c, i) => c + (days[i]!.date >= check.cash.date ? reserved : 0));
     const extra = Math.max(0, cents! - reserved);
-    const withIt = days.map((d, i) => without[i]! - (d.date >= check.cash.date ? extra : 0));
+    const withIt = days.map((d, i) => forecastLine[i]! - (d.date >= check.cash.date ? extra : 0));
     const low = withIt.reduce((b, c, i) => (c < withIt[b]! ? i : b), 0);
-    const usualCents = p ? Object.entries(p.byDay).filter(([d]) => d <= m.plan.allowance.current.end).reduce((a, [, c]) => a + c, 0) : 0;
-    return { dates: days.map((d) => d.date), without, with: withIt, usualCents, lowWith: withIt[low]!, lowDate: days[low]!.date };
+    // Usual spending in the pay period the answer is about (its spare cash), not always this one.
+    const win = { start: check.room.start, end: check.room.end };
+    const usualCents = p ? Object.entries(p.byDay).filter(([d]) => d >= win.start && d <= win.end).reduce((a, [, c]) => a + c, 0) : 0;
+    return { dates: days.map((d) => d.date), without, with: withIt, usualCents, win, lowWith: withIt[low]!, lowDate: days[low]!.date };
   }, [check, valid, m, model, today, cents, reserved]);
 
   const plans = m.allEvents.filter((v) => v.plannedCents > 0 && v.event.decision !== "skip").slice(0, 4);
@@ -452,7 +456,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
                           </div>
                           {ripple.usualCents > 0 && (
                             <p className="mt-2 text-xs text-muted">
-                              Usual spend to {formatShort(m.plan.allowance.current.end)} ~<Money cents={ripple.usualCents} whole className="font-semibold text-ink" />
+                              Usual spend {formatShort(ripple.win.start)}–{formatShort(ripple.win.end)} ~<Money cents={ripple.usualCents} whole className="font-semibold text-ink" />
                               {ripple.lowWith < snapshot.settings.cashFloorCents && Math.min(...ripple.without) >= snapshot.settings.cashFloorCents && <span className="font-semibold text-warn"> · dips under your minimum {formatShort(ripple.lowDate)}</span>}
                             </p>
                           )}
