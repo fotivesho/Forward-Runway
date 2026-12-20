@@ -54,3 +54,20 @@ describe("the demo's typed questions", () => {
     for (const q of BUILTIN_QUESTIONS) expect(starters.has(q), q).toBe(true);
   });
 });
+
+describe("typed afford and cash questions", () => {
+  const today = "2026-12-19";
+  const snap = demoSnapshot(today, "2026-12-19T15:00:00Z");
+  const m = buildDashboard(snap, today, 90);
+  it("checks an amount the way Can I afford it? does, and says the cash", async () => {
+    const { closestBuiltin, affordAmount } = await import("./ask-chips");
+    expect(affordAmount("Can I afford a $300 jacket?")).toBe(30_000);
+    expect(affordAmount("can i buy shoes for 85")).toBe(8_500);
+    expect(affordAmount("when is payday")).toBeNull();
+    expect(closestBuiltin("Can I afford a $300 jacket?")).toBe("Can I afford a $300 jacket?");
+    expect(closestBuiltin("how much cash do i have")).toBe("How much cash do I have?");
+    const a = builtinAnswer(m, today, "Can I afford a $300 jacket?", snap)!;
+    expect(a).toMatch(/^\$300 today: /);
+    expect(builtinAnswer(m, today, "How much cash do I have?", snap)).toMatch(/in checking right now/);
+  });
+});

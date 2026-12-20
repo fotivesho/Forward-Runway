@@ -8,7 +8,7 @@ export function screenFor(path: string): { name: string; chips: string[] } {
   if (p.startsWith("/spend")) return { name: "Budget", chips: ["Which budget am I furthest over?", "How does this month compare to usual?", "Where is most of my money going?"] };
   if (p.startsWith("/plan") || p.startsWith("/plans") || p.startsWith("/what-if") || p.startsWith("/calendar"))
     return { name: "Plan", chips: ["What's my biggest cost coming up?", "When is my lowest balance?", "How much have I set aside for plans?"] };
-  if (p.startsWith("/accounts")) return { name: "Accounts", chips: ["How is my net worth changing?", "Which card should I pay down first?", "How long would my savings last?"] };
+  if (p.startsWith("/accounts")) return { name: "Accounts", chips: ["How is my net worth changing?", "Which card should I pay down first?", "How long would my savings last?", "How much cash do I have?"] };
   if (p.startsWith("/forecast")) return { name: "Forecast", chips: ["When is my lowest balance?", "Why does my balance dip?", "What's coming out before payday?"] };
   if (p.startsWith("/settings")) return { name: "Settings", chips: ["What can smart help do?", "What are all my subscriptions?"] };
   return { name: "Today", chips: ["Why is today's limit this number?", "What's coming up this week?", "Am I on track this month?"] };
@@ -26,6 +26,7 @@ export const BUILTIN_QUESTIONS = new Set([
   "When is my lowest balance?",
   "What's coming out before payday?",
   "What are all my subscriptions?",
+  "How much cash do I have?",
 ]);
 
 /** The screen's questions that can be answered without smart help (Today's when none of its own can). */
@@ -47,9 +48,21 @@ const CLOSEST: Array<[RegExp, string]> = [
   [/\b(today|limit|spend|afford|why)\b/, "Why is today's limit this number?"],
 ];
 
+/** "Can I afford a $300 jacket?" → 30000: a typed afford question with an amount, or null. */
+export function affordAmount(text: string): number | null {
+  const t = text.toLowerCase();
+  const m = t.match(/\$\s?(\d[\d,]*(?:\.\d{1,2})?)/) ?? (/(afford|buy|spend|get)\b/.test(t) ? t.match(/\b(\d[\d,]*(?:\.\d{1,2})?)\b/) : null);
+  if (!m) return null;
+  const cents = Math.round(Number(m[1]!.replace(/,/g, "")) * 100);
+  return cents >= 100 && cents <= 100_000_000 ? cents : null;
+}
+
 /** The built-in question closest to what you typed, or null when nothing fits. */
 export function closestBuiltin(text: string): string | null {
   const t = text.toLowerCase().replace(/[’']/g, "'");
+  // An amount to check: answered as itself ("Can I afford it?" with that amount).
+  if (affordAmount(text) != null) return text.trim();
+  if (/\b(cash|balance|checking|how much (money )?do i have)\b/.test(t)) return "How much cash do I have?";
   const exact = [...BUILTIN_QUESTIONS].find((b) => b.toLowerCase() === t.trim());
   if (exact) return exact;
   return CLOSEST.find(([re]) => re.test(t))?.[1] ?? null;

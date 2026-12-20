@@ -4,6 +4,9 @@ import { toEngineInput, type Snapshot } from "../data/snapshot";
 import { buildForecast } from "../engine";
 import { realLine } from "../view/real-line";
 import { profileFor } from "../view/profile";
+import { checkAffordability } from "../engine";
+import { answerLine, explain } from "../view/afford-text";
+import { affordAmount } from "./ask-chips";
 export { BUILTIN_QUESTIONS } from "./ask-chips";
 
 
@@ -22,7 +25,7 @@ export function builtinAnswer(m: DashboardModel, today: ISODate, question: strin
     if (st.by === "budget") {
       // Where the cash number comes from: the spare cash until payday, shared across the days left.
       const cashDays = period ? m.plan.days.filter((d) => d.date >= today && d.date <= period.end).length : 0;
-      const cashWhy = period && cashDays > 0 ? `: ${$(period.freeCents)} of spare cash until ${pay ? `payday (${formatShort(pay)})` : formatShort(period.end)}, shared across ${cashDays} days` : " (today's share of your spare cash until payday)";
+      const cashWhy = period && cashDays > 0 ? `, today's share of ${$(period.freeCents)} spare cash until ${pay ? `payday (${formatShort(pay)})` : formatShort(period.end)}. It isn't an even split over the ${cashDays} days: days you usually spend more on get a bigger share` : " (today's share of your spare cash until payday)";
       return `Today's limit is ${$(st.cents)}, set by your budgets. They have ${$(st.leftCents)} left for the ${st.daysLeft} days left this month (planned spending already counted), about ${$(st.perDayCents)} a day. Your cash alone would allow ${$(st.cashCents)} today${cashWhy}. Today's limit is the lower of the two.`;
     }
     if (!period) return null;
@@ -107,6 +110,20 @@ export function builtinAnswer(m: DashboardModel, today: ISODate, question: strin
     const cardNote = onCard.length ? ` On your card (paid with its bill): ${onCard.slice(0, 4).map((x) => `${x.label} ${$(x.cents)}`).join(", ")}.` : "";
     if (!list.length) return `Nothing comes out of checking before payday (${formatWeekday(pay)} ${formatShort(pay)}) besides your usual everyday spending.${cardNote}`;
     return `${$(total)} comes out of checking before payday (${formatWeekday(pay)} ${formatShort(pay)}): ${list.join(", ")}.${cardNote} Plus your usual everyday spending, which today's limit already allows for.`;
+  }
+  // A typed "Can I afford $X?": the same check as the Can I afford it? sheet, said in two lines.
+  const amount = affordAmount(question);
+  if (amount != null && s) {
+    const check = checkAffordability({ input: toEngineInput(s, today), events: m.planned, calendarIncomplete: m.coverage.incomplete, nextPayday: m.nextPayday, usualByDay: m.usualByDay }, { amountCents: amount, date: today });
+    const why = explain(check).why;
+    const first = why.match(/^.*?[.!?](?=\s+[A-Z(]|$)/)?.[0] ?? why;
+    return `${$(amount)} today: ${answerLine(check, { amountCents: amount, leftTodayCents: m.spendToday.cents })} ${first} For a different day or on a card, use Can I afford it? on Today.`;
+  }
+  if (question === "How much cash do I have?") {
+    if (!s) return null;
+    const cash = s.accounts.filter((a) => !a.archived && a.isSpendable).reduce((t, a) => t + (a.balanceCents ?? 0), 0);
+    const floor = m.forecast.floorCents;
+    return `${$(cash)} in checking right now, ${cash >= floor ? `${$(cash - floor)} above your ${$(floor)} minimum` : `${$(floor - cash)} under your ${$(floor)} minimum`}..` + (builtinAnswer(m, today, "When is my lowest balance?", s) ? ` ${builtinAnswer(m, today, "When is my lowest balance?", s)}` : "");
   }
   if (question === "What are all my subscriptions?") {
     if (!s) return null;

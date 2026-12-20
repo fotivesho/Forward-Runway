@@ -1,5 +1,6 @@
 "use server";
 
+import { affordAmount } from "@/lib/ai/ask-chips";
 import { getDemoSession } from "@/lib/data/demo-session";
 import { askFor, aiConfigured } from "@/lib/ai/claude";
 import { askRequest } from "@/lib/ai/ask";
@@ -22,7 +23,7 @@ const saved = new Map<string, string>();
  */
 export async function askDemo(question: string, context?: { screen?: string }): Promise<Result> {
   const q = String(question).trim();
-  if (!STARTERS.has(q)) return { ok: false, reason: "failed", message: "The demo answers the suggested questions. In your own account you can ask anything." };
+  if (!STARTERS.has(q) && affordAmount(q) == null && q !== "How much cash do I have?") return { ok: false, reason: "failed", message: "The demo answers the suggested questions. In your own account you can ask anything." };
   if (!aiConfigured()) {
     // Without smart help, the questions the app can answer from its own numbers still get an answer.
     const { snapshot, today } = await getDemoSession();

@@ -168,7 +168,7 @@ struct AskSheet: View {
     static let builtin: Set<String> = [
         "Why is today's limit this number?", "What's coming up this week?", "Am I on track this month?",
         "What's my biggest cost coming up?", "How much have I set aside for plans?", "Which budget am I furthest over?",
-        "How long would my savings last?", "When is my lowest balance?", "What's coming out before payday?", "What are all my subscriptions?",
+        "How long would my savings last?", "When is my lowest balance?", "What's coming out before payday?", "What are all my subscriptions?", "How much cash do I have?",
     ]
 
     struct Turn: Identifiable {
@@ -211,7 +211,7 @@ struct AskSheet: View {
         case "Insights": return ["What kind of spender am I?", "Why do my weekends cost more?", "What's one easy thing I could change?"]
         case "Budget": return ["Which budget am I furthest over?", "How does this month compare to usual?", "Where is most of my money going?"]
         case "Plan": return ["What's my biggest cost coming up?", "When is my lowest balance?", "How much have I set aside for plans?"]
-        case "Accounts": return ["How is my net worth changing?", "Which card should I pay down first?", "How long would my savings last?"]
+        case "Accounts": return ["How is my net worth changing?", "Which card should I pay down first?", "How long would my savings last?", "How much cash do I have?"]
         default: return ["Why is today's limit this number?", "What's coming up this week?", "Am I on track this month?"]
         }
     }
