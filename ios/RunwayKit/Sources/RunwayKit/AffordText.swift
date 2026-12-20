@@ -225,8 +225,7 @@ public enum AffordText {
                 // Spare cash and what's past it add up to the price exactly, and spare cash is said the way the
                 // spare cash tile says it (to the nearest dollar).
                 let beforeD = Cents((Double(r.before) / 100).rounded()) * 100
-                let pastD = Cents((Double(r.before + past) / 100).rounded()) * 100 - beforeD
-                return Said(title: "Fits", why: beforeD > 0 ? "It's \(dollars(pastD)) more than your \(dollars(beforeD)) spare cash for \(period), so that comes from \(xtra). \(stays)" : "Your plans already use the spare cash for \(period), so this comes from \(xtra). \(stays)")
+                return Said(title: "Fits", why: beforeD > 0 ? "It's past your \(dollars(beforeD)) spare cash for \(period), so it comes out of \(xtra), which already counts that spare cash. \(stays)" : "Your plans already use the spare cash for \(period), so this comes from \(xtra). \(stays)")
             }
             if leavesTooLittle(check) {
                 return Said(title: "With a change", why: "Fits if you spend less until \(r.end.short): it leaves \(dollars(r.after)) for everyday things, and you usually spend about \(dollars(r.usualAhead ?? 0)).")
