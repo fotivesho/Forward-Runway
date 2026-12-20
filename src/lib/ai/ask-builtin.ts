@@ -20,7 +20,10 @@ export function builtinAnswer(m: DashboardModel, today: ISODate, question: strin
   if (question === "Why is today's limit this number?") {
     const st = m.spendToday;
     if (st.by === "budget") {
-      return `Today's limit is ${$(st.cents)}. Your budgets have ${$(st.leftCents)} left for the ${st.daysLeft} days left this month (planned spending already counted), which is about ${$(st.perDayCents)} a day. Your cash would allow ${$(st.cashCents)} today (today's share of your spare cash until payday), so your budgets are the tighter of the two.`;
+      // Where the cash number comes from: the spare cash until payday, shared across the days left.
+      const cashDays = period ? m.plan.days.filter((d) => d.date >= today && d.date <= period.end).length : 0;
+      const cashWhy = period && cashDays > 0 ? `: ${$(period.freeCents)} of spare cash until ${pay ? `payday (${formatShort(pay)})` : formatShort(period.end)}, shared across ${cashDays} days` : " (today's share of your spare cash until payday)";
+      return `Today's limit is ${$(st.cents)}, set by your budgets. They have ${$(st.leftCents)} left for the ${st.daysLeft} days left this month (planned spending already counted), about ${$(st.perDayCents)} a day. Your cash alone would allow ${$(st.cashCents)} today${cashWhy}. Today's limit is the lower of the two.`;
     }
     if (!period) return null;
     const days = m.plan.days.filter((d) => d.date >= today && d.date <= period.end);
