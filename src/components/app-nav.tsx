@@ -37,6 +37,15 @@ export function AppNav({ base = "/app" }: { base?: "/app" | "/demo" }) {
               </Link>
             </li>
           ))}
+          {ask && (
+            <li className="pt-2">
+              <button type="button" onClick={() => window.dispatchEvent(new CustomEvent("runway:ask-open"))}
+                className="flex min-h-11 w-full items-center gap-3 rounded-xl border border-brand/40 px-3 text-sm font-semibold text-brand transition hover:bg-brand/10">
+                <Sparkles aria-hidden size={18} strokeWidth={2.2} />
+                Ask about your money
+              </button>
+            </li>
+          )}
         </ul>
       </nav>
 
@@ -59,10 +68,10 @@ export function AppNav({ base = "/app" }: { base?: "/app" | "/demo" }) {
           {ask && (
             <li>
               <button type="button" onClick={() => window.dispatchEvent(new CustomEvent("runway:ask-open"))} className="group flex w-full flex-col items-center gap-0.5 py-0.5" aria-label="Ask about your money">
-                <span className="flex h-8 w-12 items-center justify-center rounded-full bg-brand text-brand-ink shadow-sm">
-                  <Sparkles aria-hidden size={18} strokeWidth={2.1} />
+                <span className="flex h-8 w-12 items-center justify-center rounded-full text-brand">
+                  <Sparkles aria-hidden size={20} strokeWidth={2} />
                 </span>
-                <span className="text-[10.5px] leading-tight text-faint">Ask</span>
+                <span className="text-[10.5px] font-semibold leading-tight text-brand">Ask</span>
               </button>
             </li>
           )}
