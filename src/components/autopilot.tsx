@@ -122,7 +122,7 @@ export function GroupRow({ href, name, color, sub, cents, share }: { href: strin
       </span>
       <span className="text-right">
         <Money cents={cents} whole className="block text-[15px] font-bold text-ink" />
-        <span className="block text-[12px] text-muted">a month</span>
+        <span className="block text-[12px] text-muted">this month</span>
       </span>
       <ChevronRight size={20} className="text-faint" aria-hidden />
     </Link>

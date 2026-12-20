@@ -673,7 +673,7 @@ struct AutoRow: View {
                         .padding(.horizontal, 6).padding(.vertical, 2)
                         .background(Theme.warn.opacity(0.14), in: .rect(cornerRadius: 6))
                 } else if share != nil {
-                    Text("a month").font(.caption).foregroundStyle(.secondary)
+                    Text("this month").font(.caption).foregroundStyle(.secondary)
                 }
             }
             if chevron { Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary) }

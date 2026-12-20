@@ -283,8 +283,8 @@ function PlanCheckins({ items }: { items: ReturnType<typeof buildDashboard>["che
   return (
     <section className="panel p-4" aria-labelledby="checkin-title">
       <h2 id="checkin-title" className="flex items-center text-base font-bold text-ink">
-        How did it go?
-        <Info label="How did it go?">After a plan, we look for the charge that was probably it. Confirming teaches the app what plans like this really cost you, so the next estimate is closer.</Info>
+        Did we match these right?
+        <Info label="Did we match these right?">After a plan, we match it to the charge that was probably it (Plan shows it as matched). Confirming teaches the app what plans like this really cost you, so the next estimate is closer.</Info>
       </h2>
       <ul className="mt-2 space-y-2">
         {items.map((r) => {
@@ -296,13 +296,13 @@ function PlanCheckins({ items }: { items: ReturnType<typeof buildDashboard>["che
                 <span className="shrink-0 text-xs text-faint">{formatShort(r.date)}</span>
               </p>
               <p className="mt-0.5 text-xs text-muted">
-                Planned <Money cents={r.plannedCents} whole className="font-semibold text-ink" /> · came to <Money cents={r.actual!.cents} whole className={`font-semibold ${over ? "text-warn" : "text-brand"}`} /> <span className="text-faint">({r.actual!.description})</span>
+                Matched to <span className="font-semibold text-ink">{r.actual!.description}</span> · <Money cents={r.actual!.cents} whole className={`font-semibold ${over ? "text-warn" : "text-brand"}`} /> <span className="text-faint">(planned <Money cents={r.plannedCents} whole />)</span>
               </p>
               {done[r.eventId] ? (
                 <p className="mt-2 text-xs text-brand" aria-live="polite">{demo ? "Demo: not saved. " : ""}{done[r.eventId]}</p>
               ) : (
                 <div className="mt-2 flex flex-wrap gap-2">
-                  <button type="button" disabled={busy} onClick={() => answer(r, true)} className="btn btn-primary btn-sm">That&apos;s it</button>
+                  <button type="button" disabled={busy} onClick={() => answer(r, true)} className="btn btn-primary btn-sm">Yes, that&apos;s it</button>
                   <button type="button" disabled={busy} onClick={() => answer(r, false)} className="btn btn-ghost btn-sm">Not this one</button>
                   <button type="button" disabled={busy} onClick={() => answer(r, null)} className="btn btn-ghost btn-sm">Didn&apos;t spend</button>
                 </div>

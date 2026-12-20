@@ -65,7 +65,6 @@ function PotTile({ check, reservedCents }: { check: AffordCheck; reservedCents: 
   const left = Math.max(0, r.after);
   const take = Math.max(0, r.before - left);
   const over = r.shortfall + r.borrowed;
-  const days = Math.max(1, Math.round((Date.parse(r.end) - Date.parse(r.start)) / 86_400_000) + 1);
   const when = `to ${formatShort(r.end)}`;
   let say: React.ReactNode;
   // Of the price: the part past spare cash (what's kept for everyday things isn't part of it).
@@ -77,7 +76,7 @@ function PotTile({ check, reservedCents }: { check: AffordCheck; reservedCents: 
   } else if (r.borrowed > 0) {
     say = <>Uses all of your <B>{d(r.before)}</B> plus <B className="text-warn">{d(r.borrowed)}</B> from next pay period.</>;
   } else {
-    say = <>Takes <B>{d(take)}</B> of your {d(r.before)}. <B className="text-brand">{d(left)} left</B>, about {d(Math.floor(left / days))} a day.</>;
+    say = <>Takes <B>{d(take)}</B> of your {d(r.before)}. <B className="text-brand">{d(left)} left</B> {when}.</>;
   }
   return (
     <Shell label="Spare cash" when={when}>

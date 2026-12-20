@@ -1106,7 +1106,7 @@ private struct RunwayCard: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Emergency cushion").font(.title3.weight(.bold)).foregroundStyle(Theme.display)
+                    Text("Emergency runway").font(.title3.weight(.bold)).foregroundStyle(Theme.display)
                     HStack(alignment: .firstTextBaseline, spacing: 4) {
                         Text(runway.months.formatted(.number.precision(.fractionLength(0...1)))).scaledFont(32, design: .serif)
                         Text("months").scaledFont(18, design: .serif)
