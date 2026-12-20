@@ -23,6 +23,7 @@ import { budgetFacts, budgetInputs, budgetNotesKey, guardFacts, guardNoteKey, to
 import { checkFixes, merchantsToCheck, type CategoryFix } from "@/lib/ai/categories";
 import { checkGroups, merchantNames } from "@/lib/ai/merchants";
 import { askRequest, type AskContext } from "@/lib/ai/ask";
+import { builtinAnswer } from "@/lib/ai/ask-builtin";
 import { TRENDS_SYSTEM, trendFacts, trendsKey, type TrendsRead } from "@/lib/ai/trends";
 import { checkMatches, matchCandidates, matchFacts, openMatches, type PlanMatch } from "@/lib/ai/match";
 
@@ -120,7 +121,15 @@ export type Answer = { answer: string; followUps: string[] };
 export async function askMoney(question: string, context?: AskContext): Promise<AiOk<Answer> | AiFail> {
   if (String(question).trim().length < 3) return { ok: false, reason: "failed", message: "Ask a question about your money." };
   const r = await ready("ask");
-  if (isFail(r)) return r;
+  if (isFail(r)) {
+    // Smart help off, not set up or used up: the questions the app can answer from its own numbers still get one.
+    if (r.reason === "failed") return r;
+    const { user } = await getUser();
+    if (!user) return r;
+    const { snapshot, today } = await getAppSession();
+    const built = builtinAnswer(buildDashboard(snapshot, today, 90), today, String(question).trim());
+    return built ? { ok: true, data: { answer: built, followUps: [] } } : r;
+  }
   const a = askRequest(r.snapshot, r.today, question, context);
   const out = await askFor(S.answer, { system: a.system, prompt: a.prompt, maxTokens: 4_000, effort: "medium" });
   if (!out) return fail("failed");

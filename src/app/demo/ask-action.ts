@@ -5,6 +5,8 @@ import { askFor, aiConfigured } from "@/lib/ai/claude";
 import { askRequest } from "@/lib/ai/ask";
 import { screenFor } from "@/lib/ai/ask-chips";
 import * as S from "@/lib/ai/schemas";
+import { builtinAnswer } from "@/lib/ai/ask-builtin";
+import { buildDashboard } from "@/lib/view/dashboard";
 
 type Result = { ok: true; data: { answer: string; followUps: string[] } } | { ok: false; reason: "setup" | "failed"; message: string };
 
@@ -21,7 +23,13 @@ const saved = new Map<string, string>();
 export async function askDemo(question: string, context?: { screen?: string }): Promise<Result> {
   const q = String(question).trim();
   if (!STARTERS.has(q)) return { ok: false, reason: "failed", message: "The demo answers the suggested questions. In your own account you can ask anything." };
-  if (!aiConfigured()) return { ok: false, reason: "setup", message: "The demo's smart answers are switched off on this server right now. Everything else in the demo works, and in your own account you can ask anything." };
+  if (!aiConfigured()) {
+    // Without smart help, the questions the app can answer from its own numbers still get an answer.
+    const { snapshot, today } = await getDemoSession();
+    const built = builtinAnswer(buildDashboard(snapshot, today, 90), today, q);
+    if (built) return { ok: true, data: { answer: built, followUps: [] } };
+    return { ok: false, reason: "setup", message: "That one needs smart help, which is switched off on this server right now. Try another question." };
+  }
   const { snapshot, today } = await getDemoSession();
   const screen = String(context?.screen ?? "").replace(/[^A-Za-z ]/g, "").slice(0, 20);
   const key = `${today}|${screen}|${q}`;
