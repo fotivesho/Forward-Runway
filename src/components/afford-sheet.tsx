@@ -123,7 +123,7 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
                     <p className="mt-1 text-sm text-muted">Your lowest balance would be {dollars(onCard.low.cents)} ({formatShort(onCard.low.date)}), still {dollars(onCard.low.cents - check.floorCents)} above your minimum.</p>
                   </div>
                 )}
-                <div className={`rounded-2xl border !border-transparent ${onCard ? "p-3.5" : "p-4"} ${LOOK[shownVerdict(check)].panel}`}>
+                <div className={`rounded-2xl border !border-transparent ${onCard ? "p-3.5" : "p-4"} ${lookOf(check).panel}`}>
                   <p className={`text-xs font-bold uppercase tracking-[0.1em] ${lookOf(check).word}`}>{lookOf(check).icon} {(() => { const t = yesEyebrow(check) ?? said.title; return onCard ? `On debit · ${t}` : t; })()}</p>
                   {/* The answer in one plain line first; the why underneath. */}
                   {!onCard && <p className="mt-1 text-[20px] font-bold leading-tight text-ink">{answerLine(check, date === today && cents ? { amountCents: cents, leftTodayCents: m.spendToday.cents } : undefined)}</p>}

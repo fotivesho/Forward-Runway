@@ -247,7 +247,7 @@ struct EstimateCard: View {
             }
             HStack(spacing: 6) {
                 Circle().fill(dot).frame(width: 6, height: 6)
-                Text(estimate.confidence.label + (estimate.basedOn > 0 ? " (\(estimate.basedOn))" : ""))
+                Text(estimate.confidence.label + (estimate.basedOn > 0 ? ": \(estimate.basedOn) past purchase\(estimate.basedOn == 1 ? "" : "s")" : ""))
             }
             .font(.caption2)
             .foregroundStyle(.secondary)

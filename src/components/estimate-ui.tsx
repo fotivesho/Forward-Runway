@@ -39,7 +39,7 @@ export function EstimateLine({ e, selected, onPick }: { e: Estimate; selected?: 
       </p>
       <p className="mt-0.5 flex items-center gap-1.5 text-[11px] text-faint">
         <span className={`h-1.5 w-1.5 rounded-full ${CONF_DOT[e.confidence]}`} />
-        {CONFIDENCE_LABEL[e.confidence]}{e.basedOn ? ` (${e.basedOn})` : ""}
+        {CONFIDENCE_LABEL[e.confidence]}{e.basedOn ? `: ${e.basedOn} past purchase${e.basedOn === 1 ? "" : "s"}` : ""}
       </p>
       {onPick && (
         <div className="mt-2 flex flex-wrap gap-1.5">
