@@ -224,7 +224,7 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
             {!planCategory(view) && <span aria-hidden className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-info text-[10px] font-bold text-surface">?</span>}
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block text-[16px] font-semibold leading-snug text-ink [overflow-wrap:anywhere]">{event.title}</span>
+            <span className="line-clamp-2 text-[16px] font-semibold leading-snug text-ink break-words">{event.title}</span>
             {(smart || event.missingFromFeed) && (
               <span className="block text-[13px] text-faint">
                 {smart && <>likely <Money cents={smart.low} whole />–<Money cents={smart.high} whole /></>}
