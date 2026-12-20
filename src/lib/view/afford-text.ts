@@ -79,7 +79,10 @@ export function todayLine(check: AffordCheck, amountCents: number, leftTodayCent
 /** The answer in one plain line, before any detail: "Yes, you can.", "Only with savings.", "Not yet." */
 export function answerLine(check: AffordCheck): string {
   const v = shownVerdict(check);
-  if (v === "yes") return check.headline === "Yes, it's already planned." ? "Yes, it's already planned." : "Yes, you can.";
+  if (v === "yes" && check.headline === "Yes, it's already planned.") return "Yes, it's already planned.";
+  // From the extra money already in checking, with little left above your minimum: still a yes, said plainly.
+  if (v === "yes" && check.room.cushion != null && (check.lowestUsual ?? check.lowest).after.cents - check.floorCents < 25_000) return "Yes, but it's tight.";
+  if (v === "yes") return "Yes, you can.";
   if (v === "yes_with_plan") return check.action.kind === "move" ? "Only with savings." : "Only with a change.";
   return "Not yet.";
 }

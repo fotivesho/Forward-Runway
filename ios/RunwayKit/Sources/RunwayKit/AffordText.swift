@@ -37,7 +37,11 @@ public enum AffordText {
     /// The answer in one plain line, before any detail (afford-text.ts answerLine).
     public static func answerLine(_ check: AffordCheck) -> String {
         switch shownVerdict(check) {
-        case .yes: return check.headline == "Yes, it's already planned." ? "Yes, it's already planned." : "Yes, you can."
+        case .yes:
+            if check.headline == "Yes, it's already planned." { return "Yes, it's already planned." }
+            // From the extra money already in checking, with little left above your minimum: still a yes, said plainly.
+            if check.room.cushion != nil && (check.lowestUsual ?? check.lowest).after.cents - check.floorCents < 25_000 { return "Yes, but it's tight." }
+            return "Yes, you can."
         case .yesWithPlan: return check.action.kind == .move ? "Only with savings." : "Only with a change."
         case .notYet: return "Not yet."
         }
