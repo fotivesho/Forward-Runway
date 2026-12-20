@@ -444,8 +444,8 @@ export function buildDashboard(s: Snapshot, today: ISODate, horizon: number, now
     const ds: ISODate[] = [];
     for (let d = p.start; d <= p.end && d <= forecast90.endDate; d = addDays(d, 1)) ds.push(d);
     const lean = free < 100 * ds.length;
-    // A quarter shaped by your weekday rhythm, the rest even: busier days get a little more, without big day-to-day swings.
-    const w = ds.map((d) => 0.75 + 0.25 * Math.max(0.1, shape?.weights[d] ?? 1));
+    // Even across the days: one steady number a day ahead (the weekday rhythm shapes only this pay period).
+    const w = ds.map(() => 1);
     const tw = w.reduce((a, b) => a + b, 0) || 1;
     // Lean: your usual needs for the stretch, spread evenly, so no day reads $0 beside a $69 one.
     const leanEach = Math.floor(ds.reduce((t, d) => t + (leanMap[d]?.cents ?? 0), 0) / Math.max(1, ds.length));
