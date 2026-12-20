@@ -21,9 +21,11 @@ export function TxnPlan({ txn }: { txn: OneTimeTransaction }) {
   const router = useRouter();
   const [busy, start] = useTransition();
   const [note, setNote] = useState<string | null>(null);
+  // A plan that already has a charge: the first tap asks, the second moves it.
+  const [confirm, setConfirm] = useState<string | null>(null);
   // What's paired, as you change it here (the page catches up after it saves).
   const [mine, setMine] = useState<string | null | undefined>(undefined);
-  useEffect(() => { setMine(undefined); setNote(null); }, [txn.id]);
+  useEffect(() => { setMine(undefined); setNote(null); setConfirm(null); }, [txn.id]);
   const saved = all.find((p) => p.txnId === txn.id);
   const pairedId = mine === undefined ? saved?.eventId ?? null : mine;
   const paired = pairedId ? all.find((p) => p.eventId === pairedId) ?? null : null;
@@ -32,15 +34,22 @@ export function TxnPlan({ txn }: { txn: OneTimeTransaction }) {
   if (txn.direction !== "out" || all.length === 0) return null;
   // Plans within ten days of the charge, closest first. Only plans still waiting for a charge, unless none
   // are: then the ones already paired elsewhere show (pairing moves it).
+  // Plans in the charge's own category first (a Shopping charge isn't offered Movie night ahead of a Shopping plan).
+  const sameCat = (p: TxnPlanItem) => (txn.category && p.category === txn.category ? 0 : 1);
   const close = all
     .filter((p) => Math.abs(diffDays(p.date, txn.date)) <= 10 && p.eventId !== pairedId)
-    .sort((a, b) => Math.abs(diffDays(a.date, txn.date)) - Math.abs(diffDays(b.date, txn.date)));
+    .sort((a, b) => sameCat(a) - sameCat(b) || Math.abs(diffDays(a.date, txn.date)) - Math.abs(diffDays(b.date, txn.date)));
   const waiting = close.filter((p) => !chargeOf(p));
   const near = (waiting.length ? waiting : close).slice(0, 4);
   if (!paired && near.length === 0) return null;
   const demo = typeof window !== "undefined" && window.location.pathname.startsWith("/demo");
 
-  const pair = (p: TxnPlanItem) =>
+  const pair = (p: TxnPlanItem) => {
+    if (chargeOf(p) && confirm !== p.eventId) {
+      setConfirm(p.eventId);
+      return setNote(`${p.title} already has a charge. Tap it again to move it to this one.`);
+    }
+    setConfirm(null);
     start(async () => {
       setMine(p.eventId);
       if (demo) return setNote(`Paired with ${p.title}. Demo: not saved.`);
@@ -49,6 +58,7 @@ export function TxnPlan({ txn }: { txn: OneTimeTransaction }) {
       setNote(chargeOf(p) ? `Paired with ${p.title}. Its old charge is unpaired.` : `Paired with ${p.title}.`);
       router.refresh();
     });
+  };
   const unpair = (p: TxnPlanItem) =>
     start(async () => {
       setMine(null);
@@ -77,7 +87,7 @@ export function TxnPlan({ txn }: { txn: OneTimeTransaction }) {
             {near.map((p) => (
               <button key={p.eventId} type="button" disabled={busy} onClick={() => pair(p)}
                 className="min-h-9 rounded-full border border-line bg-surface px-3 text-left text-[13px] font-semibold text-ink transition active:scale-95 disabled:opacity-50">
-                {p.title} <span className="font-normal text-faint">· {formatShort(p.date)}{chargeOf(p) ? " · has a charge, moves it" : ""}</span>
+                {p.title} <span className="font-normal text-faint">· {formatShort(p.date)}{chargeOf(p) ? (confirm === p.eventId ? " · tap to move" : " · has a charge") : ""}</span>
               </button>
             ))}
           </div>

@@ -121,11 +121,12 @@ export interface TxnPlanItem {
   plannedCents: number;
   txnId: string | null;
   confirmed: boolean;
+  category?: string | null;
 }
 
 /** The plans a charge can be paired with: finished ones from the last 60 days, with their current pair. */
 export function plansForPairing(results: PlanResult[]): TxnPlanItem[] {
-  return results.map((r) => ({ eventId: r.eventId, title: r.title, date: r.date, plannedCents: r.plannedCents, txnId: r.actual?.txnId ?? null, confirmed: !!r.confirmed }));
+  return results.map((r) => ({ eventId: r.eventId, title: r.title, date: r.date, plannedCents: r.plannedCents, txnId: r.actual?.txnId ?? null, confirmed: !!r.confirmed, category: r.category }));
 }
 
 /** A charge you could pair a plan with. */

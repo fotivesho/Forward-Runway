@@ -20,6 +20,8 @@ struct TransactionDetail: View {
     @State private var showAll = false
     @State private var askCategory: String?
     @State private var note = ""
+    /// A plan that already has a charge: the first tap asks, the second moves it (txn-plan.tsx).
+    @State private var confirmMove: String?
     @State private var pickingDate = false
     @State private var editing = false
     @State private var repeating = false
@@ -162,7 +164,12 @@ struct TransactionDetail: View {
             // Closest first; only plans still waiting for a charge, unless none are (txn-plan.tsx).
             let close = all
                 .filter { abs($0.date.days(until: txn.date)) <= 10 && $0.eventId != paired?.eventId }
-                .sorted { abs($0.date.days(until: txn.date)) < abs($1.date.days(until: txn.date)) }
+                // The charge's own category first, then the closest day (txn-plan.tsx).
+                .sorted { a, b in
+                    let ca = txn.category != nil && a.category == txn.category, cb = txn.category != nil && b.category == txn.category
+                    if ca != cb { return ca }
+                    return abs(a.date.days(until: txn.date)) < abs(b.date.days(until: txn.date))
+                }
             let waiting = close.filter { $0.actual == nil }
             let near = (waiting.isEmpty ? close : waiting).prefix(4)
             if paired != nil || !near.isEmpty {
@@ -191,10 +198,16 @@ struct TransactionDetail: View {
                         ChipFlow(spacing: 6) {
                             ForEach(Array(near), id: \.eventId) { p in
                                 Button {
+                                    if p.actual != nil && confirmMove != p.eventId {
+                                        confirmMove = p.eventId
+                                        planNote = "\(p.title) already has a charge. Tap it again to move it to this one."
+                                        return
+                                    }
+                                    confirmMove = nil
                                     withAnimation(.smooth) { PlanStore.checkPlan(p.eventId, txnId: txn.id) }
                                     planNote = p.actual != nil ? "Paired with \(p.title). Its old charge is unpaired." : "Paired with \(p.title)."
                                 } label: {
-                                    (Text(p.title).fontWeight(.semibold) + Text(" · \(Format.shortDate(p.date))\(p.actual != nil ? " · has a charge, moves it" : "")").foregroundStyle(.secondary))
+                                    (Text(p.title).fontWeight(.semibold) + Text(" · \(Format.shortDate(p.date))\(p.actual != nil ? (confirmMove == p.eventId ? " · tap to move" : " · has a charge") : "")").foregroundStyle(.secondary))
                                         .font(.footnote)
                                         .padding(.horizontal, 12)
                                         .padding(.vertical, 8)
