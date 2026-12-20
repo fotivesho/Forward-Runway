@@ -37,7 +37,7 @@ public enum AffordText {
         if let daysLeft = budgetDaysLeft {
             let rest = max(0, daysLeft - 1)
             let ahead = rest > 0
-                ? ", so the rest of the month gets about \(dollars(max(1, Cents(ForecastEngine.jsRound(Double(over) / Double(rest)))) * 100)) a day less"
+                ? ", so the other \(rest == 1 ? "day" : "\(rest) days") this month get\(rest == 1 ? "s" : "") about \(dollars(max(1, Cents(ForecastEngine.jsRound(Double(over) / Double(rest)))) * 100))\(rest == 1 ? "" : " a day") less"
                 : ", so it comes out of this month's budgets"
             return "That's \(dollars(over * 100)) more than the \(dollars(left * 100)) left today\(ahead)."
         }

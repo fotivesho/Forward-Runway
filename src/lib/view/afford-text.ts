@@ -78,7 +78,7 @@ export function todayLine(check: AffordCheck, amountCents: number, leftTodayCent
   // When your budgets set today's limit, the rest of the month's days share it; otherwise the days until payday.
   if (budget) {
     const rest = Math.max(0, budget.daysLeft - 1);
-    const ahead = rest > 0 ? `, so the rest of the month gets about ${dollars(Math.max(1, Math.round(over / rest)) * 100)} a day less` : ", so it comes out of this month's budgets";
+    const ahead = rest > 0 ? `, so the other ${rest === 1 ? "day" : `${rest} days`} this month get${rest === 1 ? "s" : ""} about ${dollars(Math.max(1, Math.round(over / rest)) * 100)}${rest === 1 ? "" : " a day"} less` : ", so it comes out of this month's budgets";
     return `That's ${dollars(over * 100)} more than the ${dollars(left * 100)} left today${ahead}.`;
   }
   const days = Math.max(0, diffDays(check.room.start, check.room.end));
