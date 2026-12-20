@@ -307,6 +307,7 @@ export function PlanImpact({
   payWith,
   preview,
   hideNote = false,
+  hideAnswer = false,
   today,
   compact = false,
   overBudget = false,
@@ -317,6 +318,8 @@ export function PlanImpact({
   compact?: boolean;
   /** The note is already shown above (What if's answer card). */
   hideNote?: boolean;
+  /** The answer line is already the heading above (What if): only show one while trying another option. */
+  hideAnswer?: boolean;
   /** Bought today: the amount and what's left today, so the headline matches the top answer and the cost is spread the same way. */
   today?: { amountCents: number; leftTodayCents: number; budget?: { daysLeft: number } | null };
   check: AffordCheck;
@@ -333,7 +336,8 @@ export function PlanImpact({
   const previewed = tried && preview ? preview(tried) : null;
   const check = previewed ?? base;
   const over = overBudget && shownVerdict(check) === "yes";
-  const look = over ? LOOK.yes_extra : lookOf(check);
+  // Over budget: amber with a warning mark, never a ✓ beside "over".
+  const look = over ? { ...LOOK.yes_extra, icon: "!" } : lookOf(check);
   const floor = check.floorCents;
   const { why } = explain(check, reservedCents);
   const [chosen, setChosen] = useState<{ option: AffordCheck["action"]; payWith?: string | null; decline?: boolean } | null>(null);
@@ -342,7 +346,7 @@ export function PlanImpact({
   if (chosen) return <ChosenBanner chosen={chosen} demo={demo} card={check.cash.viaCard ?? null} />;
   return (
     <div className={`mt-2 rounded-xl border p-3 ${look.panel}`}>
-      <p className={`flex items-start gap-1.5 text-base font-bold leading-tight ${look.word}`}>
+      <p className={`flex items-start gap-1.5 text-base font-bold leading-tight ${look.word}${hideAnswer && !tried ? " sr-only" : ""}`}>
         <span aria-hidden>{look.icon}</span>
         {/* Wraps to two lines rather than cutting off; a planned one over budget says just that. */}
         <span className="min-w-0">{over ? (answerLine(check, today) === "Yes, it's already planned." ? "Planned, but over budget." : `${answerLine(check, today).replace(/\.$/, "")}, but over budget.`) : answerLine(check, today)}</span>

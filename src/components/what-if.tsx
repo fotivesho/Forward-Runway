@@ -262,6 +262,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
     return { dates: days.map((d) => d.date), without, with: withIt, usualCents, win, lowWith: withIt[low]!, lowDate: days[low]!.date };
   }, [check, valid, m, model, today, cents, reserved]);
 
+  const withMove = ripple && starMove && starTotal > 0 ? ripple.with.map((c, i) => c + (ripple.dates[i]! >= starBy ? starTotal : 0)) : null;
   const plans = m.allEvents.filter((v) => v.plannedCents > 0 && v.event.decision !== "skip").slice(0, 4);
   const pick = (label: string, c: number, d?: ISODate, r = 0, id?: string) => {
     setOwnCat(null);
@@ -464,7 +465,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
             )}
             <Line id="full" open={open} setOpen={setOpen} label="See the full picture" value={<span className="text-faint">options and chart</span>}>
               <div className="mt-1 grid grid-cols-[minmax(0,1fr)] gap-3">
-                        <PlanImpact hideNote check={check} reservedCents={reserved} today={date === today && cents ? { amountCents: cents, leftTodayCents: m.spendToday.cents, budget: m.spendToday.by === "budget" ? { daysLeft: m.spendToday.daysLeft } : null } : undefined} preview={(o) => previewOption(ctx, { amountCents: cents!, date, paymentAccountId: payWith, reservedCents: reserved, planId }, o)} />
+                        <PlanImpact hideNote hideAnswer check={check} reservedCents={reserved} today={date === today && cents ? { amountCents: cents, leftTodayCents: m.spendToday.cents, budget: m.spendToday.by === "budget" ? { daysLeft: m.spendToday.daysLeft } : null } : undefined} preview={(o) => previewOption(ctx, { amountCents: cents!, date, paymentAccountId: payWith, reservedCents: reserved, planId }, o)} />
               {/* Savings you could draw on (the spending money and lowest balance are in the tiles above) */}
               <p className="flex items-center justify-between rounded-xl bg-surface-2/60 px-3.5 py-2.5 text-sm">
                 <span className="text-muted">Savings you could use</span>
@@ -485,13 +486,15 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
                               lines={[
                                 { id: "without", label: "Without", cents: ripple.without, color: "text-muted", faint: true },
                                 { id: "with", label: "With this", cents: ripple.with, color: check.verdict === "not_yet" ? "text-danger" : check.verdict === "yes" ? "text-brand" : "text-warn" },
+                                // The suggested move from savings: where the balance goes once it's in checking.
+                                ...(withMove ? [{ id: "moved", label: "With the move", cents: withMove, color: "text-brand" }] : []),
                               ]}
                             />
                           </div>
                           {ripple.usualCents > 0 && (
                             <p className="mt-2 text-xs text-muted">
                               Usual spend {formatShort(ripple.win.start)}–{formatShort(ripple.win.end)} ~<Money cents={ripple.usualCents} whole className="font-semibold text-ink" />
-                              {ripple.lowWith < snapshot.settings.cashFloorCents && Math.min(...ripple.without) >= snapshot.settings.cashFloorCents && <span className="font-semibold text-warn"> · dips under your minimum {formatShort(ripple.lowDate)}</span>}
+                              {ripple.lowWith < snapshot.settings.cashFloorCents && Math.min(...ripple.without) >= snapshot.settings.cashFloorCents && <span className="font-semibold text-warn"> · dips under your minimum {formatShort(ripple.lowDate)}{withMove && Math.min(...withMove) >= snapshot.settings.cashFloorCents ? <span className="text-brand"> unless you make the move</span> : null}</span>}
                             </p>
                           )}
                         </div>
