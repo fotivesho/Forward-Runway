@@ -161,7 +161,7 @@ struct PlanCalendarView: View {
                     .font(.footnote.weight(d == today ? .heavy : .semibold))
                     .foregroundStyle(d == today ? Theme.brand : Theme.display)
                 if !past && !outside, let total = dayTotal(d) {
-                    Text(about(d) + Format.dollars(total))
+                    Text(about(d) + (d != today || total % 100 == 0 ? Format.dollars(total) : Format.exact(total)))
                         .scaledFont(9, weight: plans.isEmpty ? .medium : .bold)
                         .monospacedDigit()
                         .lineLimit(1)
@@ -231,7 +231,7 @@ struct PlanCalendarView: View {
                 HStack(alignment: .firstTextBaseline) {
                     Text("Limit").font(.subheadline.weight(.semibold))
                     Spacer()
-                    Text(about(d) + Format.dollars(total))
+                    Text(about(d) + (d != today || total % 100 == 0 ? Format.dollars(total) : Format.exact(total)))
                         .font(.system(.title2, design: .serif).weight(.bold))
                         .monospacedDigit()
                         .foregroundStyle(Theme.brand)

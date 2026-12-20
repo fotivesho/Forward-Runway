@@ -18,6 +18,7 @@ export function Money({
   className = "",
   tone,
   whole,
+  smallCents,
 }: {
   cents: number;
   sign?: boolean;
@@ -26,6 +27,8 @@ export function Money({
   tone?: "auto" | "in" | "out";
   /** Whole dollars, rounded toward zero (never overstates a cap). */
   whole?: boolean;
+  /** Cents as small raised digits ("$43⁶⁵"), so an exact amount keeps the size of whole ones beside it. */
+  smallCents?: boolean;
 }) {
   const hide = useHideAmounts();
   const color =
@@ -34,6 +37,14 @@ export function Money({
     return (
       <span className={`tabular ${className}`} aria-label="Amount hidden">
         $•••
+      </span>
+    );
+  }
+  if (smallCents && cents > 0 && cents % 100 !== 0) {
+    return (
+      <span className={`tabular ${color} ${className}`}>
+        ${Math.floor(cents / 100).toLocaleString("en-US")}
+        <span className="align-super text-[0.55em]">.{String(cents % 100).padStart(2, "0")}</span>
       </span>
     );
   }

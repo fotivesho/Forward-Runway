@@ -38,7 +38,7 @@ export function HistoryChart({
 
   return (
     // Kept to a readable width on desktop, so bars stay close enough to compare.
-    <div className="mx-auto w-full max-w-xl">
+    <div className="w-full max-w-xl">
       <p className="flex min-h-5 items-baseline justify-between gap-2 text-sm" aria-live="polite">
         {sel ? (
           <>

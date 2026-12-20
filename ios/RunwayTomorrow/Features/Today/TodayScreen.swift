@@ -122,7 +122,12 @@ struct TodayScreen: View {
                                      selected: Binding(get: { pickedDay ?? today }, set: { pickedDay = $0 }),
                                      payday: plan.allowance.periods.dropFirst().first(where: \.startsWithIncome)?.start,
                                      spareCents: max(0, plan.poolCents - plan.days.reduce(0) { $0 + $1.eventCents }))
-                        if let run { StreakRow(past: Array(run.results.suffix(7)), best: run.best) { streakDay = StreakSheet.Start(day: $0) } }
+                        if let run { StreakRow(past: {
+                            // This week from Monday, the same days "Your week" counts (the last 7 early in the week, when that card is hidden).
+                            let monday = today.adding(days: -((today.weekday + 6) % 7))
+                            let week = run.results.filter { $0.date >= monday && $0.date < today }
+                            return week.count >= 3 ? week : Array(run.results.suffix(7))
+                        }(), best: run.best) { streakDay = StreakSheet.Start(day: $0) } }
                         // A day's breakdown opens when you tap it (the hero already answers today), as on the website.
                         if pickedDay != nil, let picked = capDays.first(where: { $0.cap.date == (pickedDay ?? today) })
                             ?? plan.days.first.map({ DayLimits.CapDay(cap: $0, estimate: false) }) {
@@ -650,7 +655,11 @@ private struct DayCapsStrip: View {
             Text(isToday ? (plan.todayCap.spentCents > 0 ? "Left" : "Today") : d.date.date().formatted(.dateTime.weekday(.abbreviated)))
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(isToday ? Theme.onBrand.opacity(0.85) : .secondary)
-            Text((day.estimate ? "~" : "") + (!isToday || (d.capCents - d.eventCents) % 100 == 0 ? Format.dollars(max(0, d.capCents - d.eventCents)) : Format.exact(max(0, d.capCents - d.eventCents))))
+            // Today's exact amount keeps the chips' size: cents as small raised digits ("$43⁶⁵"), as on the website.
+            let v = max(0, d.capCents - d.eventCents)
+            (isToday && v % 100 != 0
+                ? Text((day.estimate ? "~" : "") + "$\(v / 100)") + Text(String(format: ".%02d", v % 100)).font(.system(.caption2, design: .serif).weight(.bold)).baselineOffset(6)
+                : Text((day.estimate ? "~" : "") + Format.dollars(v)))
                 .minimumScaleFactor(0.7)
                 .lineLimit(1)
                 .font(.system(.headline, design: .serif).weight(.bold))

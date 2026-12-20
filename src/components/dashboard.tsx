@@ -202,7 +202,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
         </Card>
       </div>
       <div className="flex flex-col gap-5">
-        <DailyCaps m={m} today={today} past={run.results.slice(-7)} best={run.best} onPickDay={setStreakDay} />
+        <DailyCaps m={m} today={today} past={thisWeek(run.results, today)} best={run.best} onPickDay={setStreakDay} />
         {streakDay && <StreakSheet snapshot={snapshot} today={today} start={streakDay} run={run.run} onClose={() => setStreakDay(null)} />}
         <NoticedLine items={recapWin ? lead.filter((n) => n.id !== recapWin.id) : lead} base={base} />
         {m.found.length > 0 && <FoundRepeats items={m.found} />}
@@ -320,6 +320,13 @@ function PlanCheckins({ items }: { items: ReturnType<typeof buildDashboard>["che
 }
 
 /** The week's daily limits: the selected day is unmistakable, the amounts scan at a glance. */
+/** The strip's days: this week from Monday, the same days "Your week" counts (the last 7 early in the week, when that card is hidden). */
+function thisWeek<T extends { date: ISODate }>(results: T[], today: ISODate): T[] {
+  const monday = addDays(today, -((dayOfWeek(today) + 6) % 7));
+  const week = results.filter((r) => r.date >= monday && r.date < today);
+  return week.length >= 3 ? week : results.slice(-7);
+}
+
 function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType<typeof buildDashboard>; today: ISODate; past?: DayResult[]; best?: number; /** A day of the streak, tapped: opens it with every day further back. */ onPickDay: (d: ISODate) => void }) {
   // The same number for each day as everywhere else: cash is the ceiling, the budget sets the pace.
   const days = capDays(m, today).map((d) => { const c = paceLimit(m.spendToday, today, d.date, d.baseCents, d.eventCents); return { ...d, capCents: c, remainingCents: c }; });
@@ -377,7 +384,7 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
                 <span className={`block text-[11px] font-medium ${on ? "opacity-80" : "text-faint"}`}>{d.date === today ? (m.plan.todayCap.spentCents > 0 ? "Left" : span > 7 ? "Now" : "Today") : span > 7 ? (d.date.endsWith("-01") || d === visible[0] ? formatShort(d.date).split(" ")[0] : Number(d.date.slice(8))) : formatWeekday(d.date)}</span>
                 {/* Estimates (after payday) are faded instead of "~", so the number always fits its chip. */}
                 {/* The everyday limit; a plan's money shows as the blue dot (and in the day's card), so a $1,800 plan doesn't read as a $1,865 day. */}
-                <span className={`font-num block whitespace-nowrap tracking-tight ${Math.max(0, d.capCents - d.eventCents) >= 100_000 ? (span > 7 ? "text-[11px] leading-[1.35rem]" : "text-[13px] leading-[1.9rem]") : Math.max(0, d.capCents - d.eventCents) >= 10_000 ? (span > 7 ? "text-[13px] leading-[1.35rem]" : "text-[16px] leading-[1.9rem]") : d.date === today && (d.capCents - d.eventCents) % 100 !== 0 ? (span > 7 ? "text-[11px] leading-[1.35rem]" : "text-[14px] leading-[1.9rem]") : span > 7 ? "text-[15px] leading-tight" : "text-[19px] leading-snug"} ${d.estimate && !on ? "opacity-55" : ""}`}>{d.estimate ? "~" : ""}<Money cents={Math.max(0, d.capCents - d.eventCents)} whole={d.date !== today || (d.capCents - d.eventCents) % 100 === 0} /></span>
+                <span className={`font-num block whitespace-nowrap tracking-tight ${Math.max(0, d.capCents - d.eventCents) >= 100_000 ? (span > 7 ? "text-[11px] leading-[1.35rem]" : "text-[13px] leading-[1.9rem]") : Math.max(0, d.capCents - d.eventCents) >= 10_000 ? (span > 7 ? "text-[13px] leading-[1.35rem]" : "text-[16px] leading-[1.9rem]") : span > 7 ? "text-[15px] leading-tight" : "text-[19px] leading-snug"} ${d.estimate && !on ? "opacity-55" : ""}`}>{d.estimate ? "~" : ""}<Money cents={Math.max(0, d.capCents - d.eventCents)} whole={d.date !== today} smallCents={d.date === today} /></span>
                 {/* One row of small dots under the number: a plan (blue), a lean day (gold). */}
                 <span aria-hidden className="mt-0.5 flex h-1.5 justify-center gap-1">
                   {d.eventIds.length > 0 && <span className={`h-1.5 w-1.5 rounded-full ${on ? "bg-brand-ink/80" : "bg-info"}`} />}
