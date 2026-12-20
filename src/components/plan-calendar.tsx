@@ -1,6 +1,7 @@
 "use client";
 
 import { paceLimit, type SpendToday } from "@/lib/view/spend-today";
+import { planNotes, type BudgetMonth } from "@/lib/view/budget-month";
 import { useContext, useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Check } from "lucide-react";
@@ -43,7 +44,10 @@ export function PlanCalendar({
   accounts,
   typical = {},
   st = null,
+  budget = null,
 }: {
+  /** This month's budgets, so a plan's sheet says when it tips one (as on Today). */
+  budget?: BudgetMonth | null;
   views: EventView[];
   marks: DayMark[];
   /** Everyday safe-to-spend per day (before plans). */
@@ -254,7 +258,7 @@ export function PlanCalendar({
                         </button>
                       </li>
                     ) : (
-                      <EventCard key={v.event.id} view={v} accounts={accounts} flat />
+                      <EventCard key={v.event.id} view={v} accounts={accounts} flat {...planNotes(budget, v.event.id)} />
                     ),
                   )}
                 </ul>
@@ -266,7 +270,7 @@ export function PlanCalendar({
           <details className="mt-4 rounded-[18px] bg-surface p-3 text-sm shadow-[var(--card-shadow)]">
             <summary className="cursor-pointer font-medium text-muted">{free.length} event{free.length === 1 ? "" : "s"} that cost nothing</summary>
             <ul className="mt-2 space-y-2">
-              {free.map((v) => <EventCard key={v.event.id} view={v} accounts={accounts} />)}
+              {free.map((v) => <EventCard key={v.event.id} view={v} accounts={accounts} {...planNotes(budget, v.event.id)} />)}
             </ul>
           </details>
         )}

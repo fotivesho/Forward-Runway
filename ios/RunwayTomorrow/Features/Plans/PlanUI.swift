@@ -111,7 +111,8 @@ struct PlanLine: View {
                         .foregroundStyle(.primary)
                 }
                 if let status = view.status {
-                    Text(status)
+                    // Over its budget: "Planned", never "Fits" beside the amber note (as on the website).
+                    Text(over != nil && !view.needsCost ? "Planned" : status)
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(over != nil && !view.needsCost ? Theme.warn : view.tint)
                 }

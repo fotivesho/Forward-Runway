@@ -167,3 +167,15 @@ export function planBudgetRoom(bm: BudgetMonth, planId: string): { category: str
   const left = row.budgetCents - row.spentCents - row.planned.reduce((t, p) => t + p.cents, 0);
   return left >= -50 ? { category: row.category, budgetCents: row.budgetCents, leftCents: Math.max(0, left) } : null;
 }
+
+const usd = (c: number) => (c < 0 ? "−$" : "$") + Math.abs(Math.round(c / 100)).toLocaleString("en-US");
+/** The plan sheet's budget notes, the same wherever a plan opens (Today, Calendar, Someday). */
+export function planNotes(bm: BudgetMonth | null | undefined, planId: string): { overNote?: string; roomNote?: string } {
+  if (!bm) return {};
+  const o = planPutsOver(bm, planId);
+  const r = planBudgetRoom(bm, planId);
+  return {
+    overNote: o ? `puts ${o.category} ${usd(o.cents)} over` : undefined,
+    roomNote: r ? `${r.category}: ${usd(r.leftCents)} of your ${usd(r.budgetCents)} budget left this month, with this counted.` : undefined,
+  };
+}

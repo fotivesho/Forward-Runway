@@ -18,6 +18,9 @@ nonisolated struct PlanState: Sendable {
     var somedayWays: [String: String] = [:]
     /// One that fits but slows a goal that's behind: that goal's name (as on the website).
     var somedaySlows: [String: String] = [:]
+    /// Plans that tip their budget this month, and what's left when they fit: their sheets say so wherever they open (as on Today).
+    var overs: [String: Budget.Over] = [:]
+    var rooms: [String: Budget.Room] = [:]
 
     var today: Day { input.today }
     /// Plans as the advisor sees them, duplicates left out.
@@ -37,7 +40,12 @@ nonisolated struct PlanState: Sendable {
         let limits = PlanStore.limits(input, book)
         let nextPayday = limits.forecast90.days.first { $0.date > input.today && $0.items.contains { $0.kind == .income && $0.cashEffectCents > 0 } }?.date
         var state = PlanState(input: input, book: book, limits: limits, nextPayday: nextPayday)
-        if let prefs { state.spend = PlanStore.spendToday(input, limits, own: own, prefs: prefs) }
+        if let prefs {
+            state.spend = PlanStore.spendToday(input, limits, own: own, prefs: prefs)
+            let bm = Budget.month(input, month: input.today, own: own, plans: PlanStore.budgetPlans(limits), prefs: prefs)
+            state.overs = Dictionary(uniqueKeysWithValues: limits.events.compactMap { v in Budget.planPutsOver(bm, planId: v.event.id).map { (v.event.id, $0) } })
+            state.rooms = Dictionary(uniqueKeysWithValues: limits.events.compactMap { v in Budget.planBudgetRoom(bm, planId: v.event.id).map { (v.event.id, $0) } })
+        }
         if !book.someday.isEmpty {
             let fits = Someday.fits(state.context(), book.someday, paydays: limits.payPeriods.map(\.start), today: input.today)
             state.somedayFits = fits

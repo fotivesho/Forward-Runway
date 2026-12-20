@@ -86,7 +86,7 @@ struct PlanCalendarView: View {
             if !state.duplicates.isEmpty { duplicates }
             PlanResultsCard(state: state)
         }
-        .sheet(item: $open) { v in PlanSheet(viewId: v.id) }
+        .sheet(item: $open) { v in PlanSheet(viewId: v.id, over: state.overs[v.event.id], room: state.rooms[v.event.id]) }
         .sheet(isPresented: $picking, onDismiss: { chosen = [] }) {
             BulkPlanBar(chosen: $chosen, canDelete: views.contains { chosen.contains($0.id) && $0.event.sourceId == nil }) { message in
                 withAnimation(.snappy) {
