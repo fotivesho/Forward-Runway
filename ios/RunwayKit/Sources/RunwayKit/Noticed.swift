@@ -170,7 +170,7 @@ public struct Noticed: Codable, Sendable, Hashable, Identifiable {
                 let extra = r(Double(months.reduce(0, +)) / Double(run) - usual)
                 out.append(Noticed(id: "hot-\(c)-\(starts[5].iso)", kind: "hot", icon: c, tone: "warn", title: "\(c) has run high for \(run) months",
                     stat: "+\(usd(Double(extra)))/mo",
-                    detail: "Since \(monthName(6 - run)) it's been running about \(usd(Double(r(usual) + extra))) a month, up from \(usd(usual)) in the months before. That's \(usd(Double(extra))) more every month.",
+                    detail: { let each = months.enumerated().map { j, v in "\(monthName(6 - run + j)) \(usd(Double(v)))" }; return each.dropLast().joined(separator: ", ") + " and " + each.last! }() + ", against about \(usd(usual)) a month before that. That's about \(usd(Double(extra))) more a month.",
                     impactCents: Double(extra), category: c, bars: barsFor(arr), avgCents: r(usual), cap: capAt(c, usual, arr)))
                 told.insert("hot-\(c)")
                 break

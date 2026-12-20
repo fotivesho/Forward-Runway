@@ -145,7 +145,7 @@ export function noticed(s: Snapshot, today: ISODate, limit = 8): Noticed[] {
         id: `hot-${c}-${starts[5]}`, kind: "hot", icon: c, tone: "warn", category: c,
         title: `${c} has run high for ${run} months`,
         stat: `+${usd(extra)}/mo`,
-        detail: `Since ${monthName(6 - run)} it's been running about ${usd(Math.round(usual) + extra)} a month, up from ${usd(usual)} in the months before. That's ${usd(extra)} more every month.`,
+        detail: `${(() => { const each = months.map((v, j) => `${monthName(6 - run + j)} ${usd(v)}`); return each.slice(0, -1).join(", ") + " and " + each[each.length - 1]; })()}, against about ${usd(usual)} a month before that. That's about ${usd(extra)} more a month.`,
         impactCents: extra, bars: barsFor(arr), avgCents: Math.round(usual), actions: [], cap: capAt(c, usual, arr),
       });
       told.add(`hot-${c}`);

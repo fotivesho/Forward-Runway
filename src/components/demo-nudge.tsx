@@ -32,10 +32,12 @@ export function DemoNudge() {
       window.clearTimeout(fallback);
     };
   }, []);
-  // It never sits on top of what you're reading: gone after 12 seconds, and hidden while a sheet is open.
+  // It never sits on top of what you're reading: gone after 8 seconds, once a visit, and hidden while a sheet is open.
   useEffect(() => {
     if (!show) return;
-    const t = window.setTimeout(() => setShow(false), 12_000);
+    // Once per visit: the demo bar at the top already offers the same step.
+    try { sessionStorage.setItem(KEY, "1"); } catch { /* ignore */ }
+    const t = window.setTimeout(() => setShow(false), 8_000);
     return () => window.clearTimeout(t);
   }, [show]);
   const [sheet, setSheet] = useState(false);
