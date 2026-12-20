@@ -377,7 +377,7 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
                 <span className={`block text-[11px] font-medium ${on ? "opacity-80" : "text-faint"}`}>{d.date === today ? (m.plan.todayCap.spentCents > 0 ? "Left" : span > 7 ? "Now" : "Today") : span > 7 ? (d.date.endsWith("-01") || d === visible[0] ? formatShort(d.date).split(" ")[0] : Number(d.date.slice(8))) : formatWeekday(d.date)}</span>
                 {/* Estimates (after payday) are faded instead of "~", so the number always fits its chip. */}
                 {/* The everyday limit; a plan's money shows as the blue dot (and in the day's card), so a $1,800 plan doesn't read as a $1,865 day. */}
-                <span className={`font-num block whitespace-nowrap tracking-tight ${Math.max(0, d.capCents - d.eventCents) >= 100_000 ? (span > 7 ? "text-[11px] leading-[1.35rem]" : "text-[13px] leading-[1.9rem]") : Math.max(0, d.capCents - d.eventCents) >= 10_000 ? (span > 7 ? "text-[13px] leading-[1.35rem]" : "text-[16px] leading-[1.9rem]") : (d.capCents - d.eventCents) % 100 !== 0 ? (span > 7 ? "text-[11px] leading-[1.35rem]" : "text-[14px] leading-[1.9rem]") : span > 7 ? "text-[15px] leading-tight" : "text-[19px] leading-snug"} ${d.estimate && !on ? "opacity-55" : ""}`}>{d.estimate ? "~" : ""}<Money cents={Math.max(0, d.capCents - d.eventCents)} whole={(d.capCents - d.eventCents) % 100 === 0} /></span>
+                <span className={`font-num block whitespace-nowrap tracking-tight ${Math.max(0, d.capCents - d.eventCents) >= 100_000 ? (span > 7 ? "text-[11px] leading-[1.35rem]" : "text-[13px] leading-[1.9rem]") : Math.max(0, d.capCents - d.eventCents) >= 10_000 ? (span > 7 ? "text-[13px] leading-[1.35rem]" : "text-[16px] leading-[1.9rem]") : d.date === today && (d.capCents - d.eventCents) % 100 !== 0 ? (span > 7 ? "text-[11px] leading-[1.35rem]" : "text-[14px] leading-[1.9rem]") : span > 7 ? "text-[15px] leading-tight" : "text-[19px] leading-snug"} ${d.estimate && !on ? "opacity-55" : ""}`}>{d.estimate ? "~" : ""}<Money cents={Math.max(0, d.capCents - d.eventCents)} whole={d.date !== today || (d.capCents - d.eventCents) % 100 === 0} /></span>
                 {/* One row of small dots under the number: a plan (blue), a lean day (gold). */}
                 <span aria-hidden className="mt-0.5 flex h-1.5 justify-center gap-1">
                   {d.eventIds.length > 0 && <span className={`h-1.5 w-1.5 rounded-full ${on ? "bg-brand-ink/80" : "bg-info"}`} />}
@@ -489,7 +489,7 @@ function DayCard({
       <p className="flex items-baseline justify-between gap-2">
         <span className="text-sm font-bold text-ink">{sel.date === today ? "Today" : `${formatWeekday(sel.date)} ${formatShort(sel.date)}`}</span>
         <span className="text-sm">
-          <Money cents={Math.max(0, sel.capCents - sel.eventCents)} whole={(sel.capCents - sel.eventCents) % 100 === 0} className="font-num text-2xl text-display" /> <span className="text-faint">{sel.date === today || sel.spentCents > 0 ? "left" : "to spend"}</span>
+          <Money cents={Math.max(0, sel.capCents - sel.eventCents)} whole={sel.date !== today || (sel.capCents - sel.eventCents) % 100 === 0} className="font-num text-2xl text-display" /> <span className="text-faint">{sel.date === today || sel.spentCents > 0 ? "left" : "to spend"}</span>
         </span>
       </p>
       {/* A day with a plan: how its number splits, in the same whole dollars, so it adds up on screen. */}

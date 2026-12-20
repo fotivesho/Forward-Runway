@@ -425,7 +425,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
 
                 </span>
                 <span className="w-16 text-right text-base font-semibold leading-tight tabular text-display">
-                  {l ? <>{l.firm ? "" : "~"}<Money cents={l.cents} whole={l.cents % 100 === 0} /></> : "—"}
+                  {l ? <>{l.firm ? "" : "~"}<Money cents={l.cents} whole={d.date !== today || l.cents % 100 === 0} /></> : "—"}
                   {l && l.spent > 0 && <span className="block font-sans text-[10px] font-normal text-faint">left</span>}
                 </span>
                 <span className="flex w-20 items-center justify-end gap-1 text-right text-xs tabular text-muted">

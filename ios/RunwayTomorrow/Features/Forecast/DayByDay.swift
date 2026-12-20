@@ -162,7 +162,7 @@ struct DayByDayCard: View {
                 Spacer(minLength: 4)
                 VStack(alignment: .trailing, spacing: 0) {
                     if let l = r.limit {
-                        Text("\(l.firm ? "" : "~")\(everyday(r) % 100 == 0 ? Format.dollars(everyday(r)) : Format.exact(everyday(r)))")
+                        Text("\(l.firm ? "" : "~")\(r.date != today || everyday(r) % 100 == 0 ? Format.dollars(everyday(r)) : Format.exact(everyday(r)))")
                             .font(.system(.body, design: .serif).weight(.semibold))
                             .monospacedDigit()
                             .foregroundStyle(Theme.display)
