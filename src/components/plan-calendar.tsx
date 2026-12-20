@@ -176,7 +176,7 @@ export function PlanCalendar({
         </ol>
         <ul className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted" aria-label="Calendar key">
           <li className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-brand" />Fits</li>
-          <li className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-warn" />With a change, extra cash or over budget</li>
+          <li className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-warn" />Needs a look</li>
           <li className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-danger" />Not yet</li>
           <li className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-faint/60" />Add a price</li>
           <li className="flex items-center">

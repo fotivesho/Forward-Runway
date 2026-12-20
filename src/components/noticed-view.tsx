@@ -90,7 +90,7 @@ export function NoticedView({ items, base, smart = false }: { items: Noticed[]; 
             <li key={n.id}>
               <button type="button" onClick={() => setOpen(n)} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition hover:bg-surface-2/60">
                 <Glyph name={n.icon} size="sm" />
-                <span className="min-w-0 flex-1 truncate text-sm font-semibold text-ink">{n.title}</span>
+                <span className="min-w-0 flex-1 text-sm font-semibold leading-snug text-ink">{n.title}</span>
                 <span className={`shrink-0 text-base font-semibold tabular ${STAT[n.tone]}`}>{n.stat}</span>
                 <span aria-hidden className="text-faint">›</span>
               </button>

@@ -183,7 +183,7 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
   const eyebrow = shown ? yesEyebrow(shown) : null;
   // Its whole amount already set aside in your limits: "Fits · planned", like the plans whose check says so.
   const setAside = !!advice && advice.capCents > 0 && advice.capCents >= view.plannedCents;
-  const verdictLabel = overNote && !needs ? "Planned · over budget" : shown ? eyebrow ?? (shown.verdict === "yes" && setAside ? "Fits · planned" : verdictWord(shown)) : "";
+  const verdictLabel = overNote && !needs ? "Over budget" : shown ? eyebrow ?? (shown.verdict === "yes" && setAside ? "Fits · planned" : verdictWord(shown)) : "";
   // The estimate gets its own box only when it disagrees with what's planned; otherwise its range sits on the planned line.
   const estimateDiffers = !!smart && Math.abs(smart.cents - view.plannedCents) >= Math.max(500, view.plannedCents * 0.1);
   const badge = needs ? (
