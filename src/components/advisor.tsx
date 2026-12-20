@@ -283,7 +283,8 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
                   <div className="flex rounded-lg border border-line p-0.5" role="group" aria-label="Pay with">
                     {[false, true].map((c) => (
                       <button key={String(c)} type="button" onClick={() => { setCredit(c); setPicked(true); }} aria-pressed={shownPick === c}
-                        className={`min-h-8 rounded-md px-3 text-xs font-semibold ${shownPick === c ? "bg-brand text-brand-ink" : "text-muted"}`}>
+                        className={`min-h-8 rounded-md px-3 text-xs font-semibold ${shownPick === c ? "bg-brand text-brand-ink" : shownPick == null && credit === c ? "border border-dashed border-brand/60 text-ink" : "text-muted"}`}>
+                        {/* Not picked yet: the one the answer is for is outlined, so one side always shows. */}
                         {c ? "Credit" : "Debit"}
                       </button>
                     ))}

@@ -56,7 +56,7 @@ struct StreakRow: View {
                 HStack(spacing: 10) {
                     Text("✓ under").foregroundStyle(Theme.brand)
                     if past.contains(where: { $0.under && $0.lean }) {
-                        Text("✓ under a small limit").foregroundStyle(Theme.warn)
+                        Text("✓ under, on a lean day").foregroundStyle(Theme.warn)
                     }
                     if past.contains(where: { !$0.under }) {
                         Text("+$ over").foregroundStyle(Theme.outflow)

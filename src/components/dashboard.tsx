@@ -417,7 +417,7 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
       {past.some((r) => !r.under || r.lean) && (
         <p className="mt-1 flex flex-wrap gap-x-3 text-[10.5px] text-faint">
           <span><span className="font-bold text-brand">✓</span> under</span>
-          {past.some((r) => r.under && r.lean) && <span><span className="font-bold text-warn">✓</span> under a small limit</span>}
+          {past.some((r) => r.under && r.lean) && <span><span className="font-bold text-warn">✓</span> under, on a lean day</span>}
           {past.some((r) => !r.under) && <span><span className="font-bold text-out">+$</span> over</span>}
         </p>
       )}
