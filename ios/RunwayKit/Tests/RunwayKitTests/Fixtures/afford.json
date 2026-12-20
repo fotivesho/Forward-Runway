@@ -30082,7 +30082,7 @@
      "shortfall": 373100,
      "borrowed": 0,
      "usualAhead": 26103,
-     "cushion": 211952,
+     "cushion": 201952,
      "keep": 13052
     },
     "lowest": {
@@ -30115,13 +30115,13 @@
     "card": null,
     "action": {
      "kind": "move",
-     "title": "Move $1,742 from Emergency fund by Dec 4",
-     "detail": "Move $1,742 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $291/month for 6 months to refill your savings.",
+     "title": "Move $1,842 from Emergency fund by Dec 4",
+     "detail": "Move $1,842 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $307/month for 6 months to refill your savings.",
      "apply": {
       "moves": [
        {
         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 174200
+        "cents": 184200
        }
       ],
       "date": "2026-12-04"
@@ -30219,7 +30219,7 @@
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 26103,
-      "cushion": 211952,
+      "cushion": 201952,
       "keep": 13052
      },
      "lowest": {
@@ -30229,7 +30229,7 @@
       },
       "after": {
        "date": "2026-12-04",
-       "cents": 56950
+       "cents": 66950
       }
      },
      "lowestUsual": {
@@ -30238,7 +30238,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 50063,
+       "cents": 60063,
        "date": "2026-12-06"
       }
      },
@@ -30252,13 +30252,13 @@
      "card": null,
      "action": {
       "kind": "move",
-      "title": "Move $1,742 from Emergency fund by Dec 4",
-      "detail": "Move $1,742 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $291/month for 6 months to refill your savings.",
+      "title": "Move $1,842 from Emergency fund by Dec 4",
+      "detail": "Move $1,842 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $307/month for 6 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 174200
+         "cents": 184200
         }
        ],
        "date": "2026-12-04"
@@ -30438,7 +30438,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,742 from Emergency fund. Move it first: without it, checking would go below $0 on Dec 4, down to −$1,242 on Dec 6: you could be charged an overdraft fee."
+    "why": "Needs $1,842 from Emergency fund. Move it first: without it, checking would go below $0 on Dec 4, down to −$1,242 on Dec 6: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -30465,7 +30465,7 @@
      "after": 0,
      "shortfall": 167163,
      "borrowed": 0,
-     "cushion": 47463
+     "cushion": 37463
     },
     "lowest": {
      "before": {
@@ -30536,13 +30536,13 @@
     },
     "action": {
      "kind": "move",
-     "title": "Move $1,197 from Emergency fund by Jan 15",
-     "detail": "Move $1,197 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $399/month for 3 months to refill your savings.",
+     "title": "Move $1,297 from Emergency fund by Jan 15",
+     "detail": "Move $1,297 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $433/month for 3 months to refill your savings.",
      "apply": {
       "moves": [
        {
         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 119700
+        "cents": 129700
        }
       ],
       "date": "2027-01-15"
@@ -30646,7 +30646,7 @@
       "after": 0,
       "shortfall": 0,
       "borrowed": 0,
-      "cushion": 47463
+      "cushion": 37463
      },
      "lowest": {
       "before": {
@@ -30655,7 +30655,7 @@
       },
       "after": {
        "date": "2027-01-15",
-       "cents": 254950
+       "cents": 264950
       }
      },
      "lowestUsual": {
@@ -30664,7 +30664,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 50029,
+       "cents": 60029,
        "date": "2027-01-17"
       }
      },
@@ -30683,7 +30683,7 @@
       "typicalCents": 82499,
       "usualCents": 160999,
       "withCents": 560999,
-      "capCents": 513536,
+      "capCents": 523536,
       "capLines": [
        {
         "label": "Cash now",
@@ -30717,13 +30717,13 @@
      },
      "action": {
       "kind": "move",
-      "title": "Move $1,197 from Emergency fund by Jan 15",
-      "detail": "Move $1,197 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $399/month for 3 months to refill your savings.",
+      "title": "Move $1,297 from Emergency fund by Jan 15",
+      "detail": "Move $1,297 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $433/month for 3 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 119700
+         "cents": 129700
         }
        ],
        "date": "2027-01-15"
@@ -30826,7 +30826,7 @@
       "after": 37,
       "shortfall": 0,
       "borrowed": 0,
-      "cushion": 47463
+      "cushion": 37463
      },
      "lowest": {
       "before": {
@@ -30897,13 +30897,13 @@
      },
      "action": {
       "kind": "move",
-      "title": "Move $1,197 from Emergency fund by Jan 15",
-      "detail": "Move $1,197 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $399/month for 3 months to refill your savings.",
+      "title": "Move $1,297 from Emergency fund by Jan 15",
+      "detail": "Move $1,297 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $433/month for 3 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 119700
+         "cents": 129700
         }
        ],
        "date": "2027-01-15"
@@ -31134,7 +31134,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,197 from Emergency fund. Move it first: without it, checking would go below $0 on Jan 15, when the $5,610 Visa Rewards bill is paid, down to −$697 on Jan 17: you could be charged an overdraft fee."
+    "why": "Needs $1,297 from Emergency fund. Move it first: without it, checking would go below $0 on Jan 15, when the $5,610 Visa Rewards bill is paid, down to −$697 on Jan 17: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -31161,7 +31161,7 @@
      "shortfall": 329158,
      "borrowed": 0,
      "usualAhead": 85964,
-     "cushion": 252440,
+     "cushion": 242440,
      "keep": 42982
     },
     "lowest": {
@@ -31194,13 +31194,13 @@
     "card": null,
     "action": {
      "kind": "move",
-     "title": "Move $1,197 from Emergency fund by Dec 15",
-     "detail": "Move $1,197 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $399/month for 3 months to refill your savings.",
+     "title": "Move $1,297 from Emergency fund by Dec 15",
+     "detail": "Move $1,297 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $433/month for 3 months to refill your savings.",
      "apply": {
       "moves": [
        {
         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 119700
+        "cents": 129700
        }
       ],
       "date": "2026-12-15"
@@ -31298,7 +31298,7 @@
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 85964,
-      "cushion": 252440,
+      "cushion": 242440,
       "keep": 42982
      },
      "lowest": {
@@ -31308,7 +31308,7 @@
       },
       "after": {
        "date": "2026-12-18",
-       "cents": 90450
+       "cents": 100450
       }
      },
      "lowestUsual": {
@@ -31317,7 +31317,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 50029,
+       "cents": 60029,
        "date": "2027-01-17"
       }
      },
@@ -31331,13 +31331,13 @@
      "card": null,
      "action": {
       "kind": "move",
-      "title": "Move $1,197 from Emergency fund by Dec 15",
-      "detail": "Move $1,197 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $399/month for 3 months to refill your savings.",
+      "title": "Move $1,297 from Emergency fund by Dec 15",
+      "detail": "Move $1,297 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $433/month for 3 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 119700
+         "cents": 129700
         }
        ],
        "date": "2026-12-15"
@@ -31517,7 +31517,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,197 from Emergency fund. Move it first: without it, checking would go below $0 on Dec 15, down to −$697 on Jan 17: you could be charged an overdraft fee."
+    "why": "Needs $1,297 from Emergency fund. Move it first: without it, checking would go below $0 on Dec 15, down to −$697 on Jan 17: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -31544,7 +31544,7 @@
      "after": 0,
      "shortfall": 167163,
      "borrowed": 0,
-     "cushion": 47463
+     "cushion": 37463
     },
     "lowest": {
      "before": {
@@ -31615,13 +31615,13 @@
     },
     "action": {
      "kind": "move",
-     "title": "Move $1,197 from Emergency fund by Jan 15",
-     "detail": "Move $1,197 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $399/month for 3 months to refill your savings.",
+     "title": "Move $1,297 from Emergency fund by Jan 15",
+     "detail": "Move $1,297 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $433/month for 3 months to refill your savings.",
      "apply": {
       "moves": [
        {
         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 119700
+        "cents": 129700
        }
       ],
       "date": "2027-01-15"
@@ -31725,7 +31725,7 @@
       "after": 0,
       "shortfall": 0,
       "borrowed": 0,
-      "cushion": 47463
+      "cushion": 37463
      },
      "lowest": {
       "before": {
@@ -31734,7 +31734,7 @@
       },
       "after": {
        "date": "2027-01-15",
-       "cents": 254950
+       "cents": 264950
       }
      },
      "lowestUsual": {
@@ -31743,7 +31743,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 50029,
+       "cents": 60029,
        "date": "2027-01-17"
       }
      },
@@ -31762,7 +31762,7 @@
       "typicalCents": 82499,
       "usualCents": 160999,
       "withCents": 560999,
-      "capCents": 513536,
+      "capCents": 523536,
       "capLines": [
        {
         "label": "Cash now",
@@ -31796,13 +31796,13 @@
      },
      "action": {
       "kind": "move",
-      "title": "Move $1,197 from Emergency fund by Jan 15",
-      "detail": "Move $1,197 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $399/month for 3 months to refill your savings.",
+      "title": "Move $1,297 from Emergency fund by Jan 15",
+      "detail": "Move $1,297 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $433/month for 3 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 119700
+         "cents": 129700
         }
        ],
        "date": "2027-01-15"
@@ -31905,7 +31905,7 @@
       "after": 37,
       "shortfall": 0,
       "borrowed": 0,
-      "cushion": 47463
+      "cushion": 37463
      },
      "lowest": {
       "before": {
@@ -31976,13 +31976,13 @@
      },
      "action": {
       "kind": "move",
-      "title": "Move $1,197 from Emergency fund by Jan 15",
-      "detail": "Move $1,197 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $399/month for 3 months to refill your savings.",
+      "title": "Move $1,297 from Emergency fund by Jan 15",
+      "detail": "Move $1,297 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $433/month for 3 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 119700
+         "cents": 129700
         }
        ],
        "date": "2027-01-15"
@@ -32213,7 +32213,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,197 from Emergency fund. Move it first: without it, checking would go below $0 on Jan 15, when the $5,610 Visa Rewards bill is paid, down to −$697 on Jan 17: you could be charged an overdraft fee."
+    "why": "Needs $1,297 from Emergency fund. Move it first: without it, checking would go below $0 on Jan 15, when the $5,610 Visa Rewards bill is paid, down to −$697 on Jan 17: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -32240,7 +32240,7 @@
      "shortfall": 274158,
      "borrowed": 0,
      "usualAhead": 85964,
-     "cushion": 197440,
+     "cushion": 187440,
      "keep": 42982
     },
     "lowest": {
@@ -32273,13 +32273,13 @@
     "card": null,
     "action": {
      "kind": "move",
-     "title": "Move $1,197 from Emergency fund by Jan 2",
-     "detail": "Move $1,197 from Emergency fund into checking by Jan 2, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $399/month for 3 months to refill your savings.",
+     "title": "Move $1,297 from Emergency fund by Jan 2",
+     "detail": "Move $1,297 from Emergency fund into checking by Jan 2, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $433/month for 3 months to refill your savings.",
      "apply": {
       "moves": [
        {
         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 119700
+        "cents": 129700
        }
       ],
       "date": "2027-01-02"
@@ -32377,7 +32377,7 @@
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 85964,
-      "cushion": 197440,
+      "cushion": 187440,
       "keep": 42982
      },
      "lowest": {
@@ -32387,7 +32387,7 @@
       },
       "after": {
        "date": "2027-01-02",
-       "cents": 145450
+       "cents": 155450
       }
      },
      "lowestUsual": {
@@ -32396,7 +32396,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 50029,
+       "cents": 60029,
        "date": "2027-01-17"
       }
      },
@@ -32410,13 +32410,13 @@
      "card": null,
      "action": {
       "kind": "move",
-      "title": "Move $1,197 from Emergency fund by Jan 2",
-      "detail": "Move $1,197 from Emergency fund into checking by Jan 2, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $399/month for 3 months to refill your savings.",
+      "title": "Move $1,297 from Emergency fund by Jan 2",
+      "detail": "Move $1,297 from Emergency fund into checking by Jan 2, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $433/month for 3 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 119700
+         "cents": 129700
         }
        ],
        "date": "2027-01-02"
@@ -32596,7 +32596,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,197 from Emergency fund. Move it first: without it, checking would go below $0 on Jan 2, down to −$697 on Jan 17: you could be charged an overdraft fee."
+    "why": "Needs $1,297 from Emergency fund. Move it first: without it, checking would go below $0 on Jan 2, down to −$697 on Jan 17: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -32623,7 +32623,7 @@
      "after": 0,
      "shortfall": 125204,
      "borrowed": 0,
-     "cushion": 47404
+     "cushion": 37404
     },
     "lowest": {
      "before": {
@@ -32694,13 +32694,13 @@
     },
     "action": {
      "kind": "move",
-     "title": "Move $778 from Emergency fund by Feb 16",
-     "detail": "Move $778 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $389/month for 2 months to refill your savings.",
+     "title": "Move $878 from Emergency fund by Feb 16",
+     "detail": "Move $878 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $439/month for 2 months to refill your savings.",
      "apply": {
       "moves": [
        {
         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 77800
+        "cents": 87800
        }
       ],
       "date": "2027-02-16"
@@ -32786,7 +32786,7 @@
       "after": 0,
       "shortfall": 0,
       "borrowed": 0,
-      "cushion": 47404
+      "cushion": 37404
      },
      "lowest": {
       "before": {
@@ -32795,7 +32795,7 @@
       },
       "after": {
        "date": "2026-12-03",
-       "cents": 360550
+       "cents": 370550
       }
      },
      "lowestUsual": {
@@ -32804,7 +32804,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 50088,
+       "cents": 60088,
        "date": "2027-02-28"
       }
      },
@@ -32823,7 +32823,7 @@
       "typicalCents": 271499,
       "usualCents": 324997,
       "withCents": 724997,
-      "capCents": 677593,
+      "capCents": 687593,
       "capLines": [
        {
         "label": "Cash now",
@@ -32857,13 +32857,13 @@
      },
      "action": {
       "kind": "move",
-      "title": "Move $778 from Emergency fund by Feb 16",
-      "detail": "Move $778 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $389/month for 2 months to refill your savings.",
+      "title": "Move $878 from Emergency fund by Feb 16",
+      "detail": "Move $878 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $439/month for 2 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 77800
+         "cents": 87800
         }
        ],
        "date": "2027-02-16"
@@ -33076,7 +33076,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $778 from Emergency fund. Move it first: without it, checking would go below $0 (to −$278) on Feb 28, when Wedding savings ($300) comes out: you could be charged an overdraft fee."
+    "why": "Needs $878 from Emergency fund. Move it first: without it, checking would go below $0 (to −$278) on Feb 28, when Wedding savings ($300) comes out: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -37565,7 +37565,7 @@
      "shortfall": 357700,
      "borrowed": 0,
      "usualAhead": 26103,
-     "cushion": 196552,
+     "cushion": 186552,
      "keep": 13052
     },
     "lowest": {
@@ -37598,13 +37598,13 @@
     "card": null,
     "action": {
      "kind": "move",
-     "title": "Move $1,742 from Emergency fund by Dec 4",
-     "detail": "Move $1,742 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $581/month for 3 months to refill your savings.",
+     "title": "Move $1,842 from Emergency fund by Dec 4",
+     "detail": "Move $1,842 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $614/month for 3 months to refill your savings.",
      "apply": {
       "moves": [
        {
         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 174200
+        "cents": 184200
        }
       ],
       "date": "2026-12-04"
@@ -37702,7 +37702,7 @@
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 26103,
-      "cushion": 196552,
+      "cushion": 186552,
       "keep": 13052
      },
      "lowest": {
@@ -37712,7 +37712,7 @@
       },
       "after": {
        "date": "2026-12-04",
-       "cents": 56950
+       "cents": 66950
       }
      },
      "lowestUsual": {
@@ -37721,7 +37721,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 50063,
+       "cents": 60063,
        "date": "2026-12-06"
       }
      },
@@ -37735,13 +37735,13 @@
      "card": null,
      "action": {
       "kind": "move",
-      "title": "Move $1,742 from Emergency fund by Dec 4",
-      "detail": "Move $1,742 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $581/month for 3 months to refill your savings.",
+      "title": "Move $1,842 from Emergency fund by Dec 4",
+      "detail": "Move $1,842 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $614/month for 3 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 174200
+         "cents": 184200
         }
        ],
        "date": "2026-12-04"
@@ -37921,7 +37921,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,742 from Emergency fund. Move it first: without it, checking would go below $0 on Dec 4, down to −$1,242 on Dec 6: you could be charged an overdraft fee."
+    "why": "Needs $1,842 from Emergency fund. Move it first: without it, checking would go below $0 on Dec 4, down to −$1,242 on Dec 6: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -38426,7 +38426,7 @@
      "shortfall": 251950,
      "borrowed": 0,
      "usualAhead": 85964,
-     "cushion": 186032,
+     "cushion": 176032,
      "keep": 42982
     },
     "lowest": {
@@ -38459,13 +38459,13 @@
     "card": null,
     "action": {
      "kind": "move",
-     "title": "Move $1,089 from Emergency fund by Dec 15",
-     "detail": "Move $1,089 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $545/month for 2 months to refill your savings.",
+     "title": "Move $1,189 from Emergency fund by Dec 15",
+     "detail": "Move $1,189 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $595/month for 2 months to refill your savings.",
      "apply": {
       "moves": [
        {
         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 108900
+        "cents": 118900
        }
       ],
       "date": "2026-12-15"
@@ -38563,7 +38563,7 @@
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 85964,
-      "cushion": 186032,
+      "cushion": 176032,
       "keep": 42982
      },
      "lowest": {
@@ -38573,7 +38573,7 @@
       },
       "after": {
        "date": "2026-12-18",
-       "cents": 79650
+       "cents": 89650
       }
      },
      "lowestUsual": {
@@ -38582,7 +38582,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 50082,
+       "cents": 60082,
        "date": "2026-12-20"
       }
      },
@@ -38596,13 +38596,13 @@
      "card": null,
      "action": {
       "kind": "move",
-      "title": "Move $1,089 from Emergency fund by Dec 15",
-      "detail": "Move $1,089 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $545/month for 2 months to refill your savings.",
+      "title": "Move $1,189 from Emergency fund by Dec 15",
+      "detail": "Move $1,189 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $595/month for 2 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 108900
+         "cents": 118900
         }
        ],
        "date": "2026-12-15"
@@ -38782,7 +38782,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,089 from Emergency fund. Move it first: without it, checking would go below $0 on Dec 15, down to −$589 on Dec 20: you could be charged an overdraft fee."
+    "why": "Needs $1,189 from Emergency fund. Move it first: without it, checking would go below $0 on Dec 15, down to −$589 on Dec 20: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -39287,7 +39287,7 @@
      "shortfall": 251950,
      "borrowed": 0,
      "usualAhead": 85964,
-     "cushion": 218432,
+     "cushion": 208432,
      "keep": 42982
     },
     "lowest": {
@@ -39320,13 +39320,13 @@
     "card": null,
     "action": {
      "kind": "move",
-     "title": "Move $765 from Emergency fund by Jan 2",
-     "detail": "Move $765 from Emergency fund into checking by Jan 2, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $383/month for 2 months to refill your savings.",
+     "title": "Move $865 from Emergency fund by Jan 2",
+     "detail": "Move $865 from Emergency fund into checking by Jan 2, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $433/month for 2 months to refill your savings.",
      "apply": {
       "moves": [
        {
         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 76500
+        "cents": 86500
        }
       ],
       "date": "2027-01-02"
@@ -39424,7 +39424,7 @@
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 85964,
-      "cushion": 218432,
+      "cushion": 208432,
       "keep": 42982
      },
      "lowest": {
@@ -39434,7 +39434,7 @@
       },
       "after": {
        "date": "2027-01-02",
-       "cents": 102250
+       "cents": 112250
       }
      },
      "lowestUsual": {
@@ -39443,7 +39443,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 50001,
+       "cents": 60001,
        "date": "2027-01-03"
       }
      },
@@ -39457,13 +39457,13 @@
      "card": null,
      "action": {
       "kind": "move",
-      "title": "Move $765 from Emergency fund by Jan 2",
-      "detail": "Move $765 from Emergency fund into checking by Jan 2, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $383/month for 2 months to refill your savings.",
+      "title": "Move $865 from Emergency fund by Jan 2",
+      "detail": "Move $865 from Emergency fund into checking by Jan 2, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $433/month for 2 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 76500
+         "cents": 86500
         }
        ],
        "date": "2027-01-02"
@@ -39643,7 +39643,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $765 from Emergency fund. Move it first: without it, checking would go below $0 on Jan 2, down to −$265 on Jan 3: you could be charged an overdraft fee."
+    "why": "Needs $865 from Emergency fund. Move it first: without it, checking would go below $0 on Jan 2, down to −$265 on Jan 3: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -42682,7 +42682,7 @@
      "shortfall": 17600,
      "borrowed": 0,
      "usualAhead": 26103,
-     "cushion": 9852,
+     "cushion": 0,
      "keep": 13052
     },
     "lowest": {
@@ -42715,13 +42715,13 @@
     "card": null,
     "action": {
      "kind": "move",
-     "title": "Move $208 from Emergency fund by Dec 4",
-     "detail": "Move $208 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $104/month for 2 months to refill your savings.",
+     "title": "Move $307 from Emergency fund by Dec 4",
+     "detail": "Move $307 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $154/month for 2 months to refill your savings.",
      "apply": {
       "moves": [
        {
         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 20800
+        "cents": 30700
        }
       ],
       "date": "2026-12-04"
@@ -42814,11 +42814,11 @@
       "start": "2026-12-03",
       "end": "2026-12-06",
       "before": 12400,
-      "after": 3200,
+      "after": 13100,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 26103,
-      "cushion": 9852,
+      "cushion": 0,
       "keep": 13052
      },
      "lowest": {
@@ -42828,7 +42828,7 @@
       },
       "after": {
        "date": "2026-12-04",
-       "cents": 273550
+       "cents": 283450
       }
      },
      "lowestUsual": {
@@ -42837,7 +42837,7 @@
        "date": "2027-01-17"
       },
       "after": {
-       "cents": 50055,
+       "cents": 59955,
        "date": "2027-01-17"
       }
      },
@@ -42851,13 +42851,13 @@
      "card": null,
      "action": {
       "kind": "move",
-      "title": "Move $208 from Emergency fund by Dec 4",
-      "detail": "Move $208 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $104/month for 2 months to refill your savings.",
+      "title": "Move $307 from Emergency fund by Dec 4",
+      "detail": "Move $307 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $154/month for 2 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 20800
+         "cents": 30700
         }
        ],
        "date": "2026-12-04"
@@ -42953,7 +42953,7 @@
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 26103,
-      "cushion": 9852,
+      "cushion": 0,
       "keep": 13052
      },
      "lowest": {
@@ -42986,13 +42986,13 @@
      "card": null,
      "action": {
       "kind": "move",
-      "title": "Move $208 from Emergency fund by Dec 4",
-      "detail": "Move $208 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $104/month for 2 months to refill your savings.",
+      "title": "Move $307 from Emergency fund by Dec 4",
+      "detail": "Move $307 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $154/month for 2 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 20800
+         "cents": 30700
         }
        ],
        "date": "2026-12-04"
@@ -43304,7 +43304,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $208 from Emergency fund. If you don't move savings, your balance would dip to $292 on Jan 17, under your $500 minimum."
+    "why": "Needs $307 from Emergency fund. If you don't move savings, your balance would dip to $292 on Jan 17, under your $500 minimum."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -43331,7 +43331,7 @@
      "after": 13886,
      "shortfall": 204745,
      "borrowed": 0,
-     "cushion": 183945
+     "cushion": 173945
     },
     "lowest": {
      "before": {
@@ -43402,13 +43402,13 @@
     },
     "action": {
      "kind": "move",
-     "title": "Move $208 from Emergency fund by Jan 15",
-     "detail": "Move $208 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $104/month for 2 months to refill your savings.",
+     "title": "Move $308 from Emergency fund by Jan 15",
+     "detail": "Move $308 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $154/month for 2 months to refill your savings.",
      "apply": {
       "moves": [
        {
         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 20800
+        "cents": 30800
        }
       ],
       "date": "2027-01-15"
@@ -43486,7 +43486,7 @@
       "after": 13886,
       "shortfall": 0,
       "borrowed": 0,
-      "cushion": 183945
+      "cushion": 173945
      },
      "lowest": {
       "before": {
@@ -43495,7 +43495,7 @@
       },
       "after": {
        "date": "2026-12-03",
-       "cents": 303550
+       "cents": 313550
       }
      },
      "lowestUsual": {
@@ -43504,7 +43504,7 @@
        "date": "2027-01-17"
       },
       "after": {
-       "cents": 50055,
+       "cents": 60055,
        "date": "2027-01-17"
       }
      },
@@ -43523,7 +43523,7 @@
       "typicalCents": 8000,
       "usualCents": 86500,
       "withCents": 116500,
-      "capCents": -67445,
+      "capCents": -57445,
       "capLines": [
        {
         "label": "Cash now",
@@ -43557,13 +43557,13 @@
      },
      "action": {
       "kind": "move",
-      "title": "Move $208 from Emergency fund by Jan 15",
-      "detail": "Move $208 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $104/month for 2 months to refill your savings.",
+      "title": "Move $308 from Emergency fund by Jan 15",
+      "detail": "Move $308 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $154/month for 2 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 20800
+         "cents": 30800
         }
        ],
        "date": "2027-01-15"
@@ -43769,7 +43769,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $208 from Emergency fund. If you don't move savings, your balance would dip to $292 on Jan 17, under your $500 minimum."
+    "why": "Needs $308 from Emergency fund. If you don't move savings, your balance would dip to $292 on Jan 17, under your $500 minimum."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -44391,7 +44391,7 @@
      "after": 13886,
      "shortfall": 204745,
      "borrowed": 0,
-     "cushion": 183945
+     "cushion": 173945
     },
     "lowest": {
      "before": {
@@ -44462,13 +44462,13 @@
     },
     "action": {
      "kind": "move",
-     "title": "Move $208 from Emergency fund by Jan 15",
-     "detail": "Move $208 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $104/month for 2 months to refill your savings.",
+     "title": "Move $308 from Emergency fund by Jan 15",
+     "detail": "Move $308 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $154/month for 2 months to refill your savings.",
      "apply": {
       "moves": [
        {
         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 20800
+        "cents": 30800
        }
       ],
       "date": "2027-01-15"
@@ -44546,7 +44546,7 @@
       "after": 13886,
       "shortfall": 0,
       "borrowed": 0,
-      "cushion": 183945
+      "cushion": 173945
      },
      "lowest": {
       "before": {
@@ -44555,7 +44555,7 @@
       },
       "after": {
        "date": "2026-12-03",
-       "cents": 303550
+       "cents": 313550
       }
      },
      "lowestUsual": {
@@ -44564,7 +44564,7 @@
        "date": "2027-01-17"
       },
       "after": {
-       "cents": 50055,
+       "cents": 60055,
        "date": "2027-01-17"
       }
      },
@@ -44583,7 +44583,7 @@
       "typicalCents": 8000,
       "usualCents": 86500,
       "withCents": 116500,
-      "capCents": -67445,
+      "capCents": -57445,
       "capLines": [
        {
         "label": "Cash now",
@@ -44617,13 +44617,13 @@
      },
      "action": {
       "kind": "move",
-      "title": "Move $208 from Emergency fund by Jan 15",
-      "detail": "Move $208 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $104/month for 2 months to refill your savings.",
+      "title": "Move $308 from Emergency fund by Jan 15",
+      "detail": "Move $308 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $154/month for 2 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 20800
+         "cents": 30800
         }
        ],
        "date": "2027-01-15"
@@ -44829,7 +44829,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $208 from Emergency fund. If you don't move savings, your balance would dip to $292 on Jan 17, under your $500 minimum."
+    "why": "Needs $308 from Emergency fund. If you don't move savings, your balance would dip to $292 on Jan 17, under your $500 minimum."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -45124,7 +45124,7 @@
      "shortfall": 107600,
      "borrowed": 0,
      "usualAhead": 26103,
-     "cushion": 9852,
+     "cushion": 0,
      "keep": 13052
     },
     "lowest": {
@@ -45157,13 +45157,13 @@
     "card": null,
     "action": {
      "kind": "move",
-     "title": "Move $1,108 from Emergency fund by Dec 4",
-     "detail": "Move $1,108 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $554/month for 2 months to refill your savings.",
+     "title": "Move $1,207 from Emergency fund by Dec 4",
+     "detail": "Move $1,207 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $604/month for 2 months to refill your savings.",
      "apply": {
       "moves": [
        {
         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 110800
+        "cents": 120700
        }
       ],
       "date": "2026-12-04"
@@ -45261,11 +45261,11 @@
       "start": "2026-12-03",
       "end": "2026-12-06",
       "before": 12400,
-      "after": 3200,
+      "after": 13100,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 26103,
-      "cushion": 9852,
+      "cushion": 0,
       "keep": 13052
      },
      "lowest": {
@@ -45275,7 +45275,7 @@
       },
       "after": {
        "date": "2026-12-04",
-       "cents": 273550
+       "cents": 283450
       }
      },
      "lowestUsual": {
@@ -45284,7 +45284,7 @@
        "date": "2027-01-17"
       },
       "after": {
-       "cents": 50055,
+       "cents": 59955,
        "date": "2027-01-17"
       }
      },
@@ -45298,13 +45298,13 @@
      "card": null,
      "action": {
       "kind": "move",
-      "title": "Move $1,108 from Emergency fund by Dec 4",
-      "detail": "Move $1,108 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $554/month for 2 months to refill your savings.",
+      "title": "Move $1,207 from Emergency fund by Dec 4",
+      "detail": "Move $1,207 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $604/month for 2 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 110800
+         "cents": 120700
         }
        ],
        "date": "2026-12-04"
@@ -45405,7 +45405,7 @@
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 26103,
-      "cushion": 9852,
+      "cushion": 0,
       "keep": 13052
      },
      "lowest": {
@@ -45438,13 +45438,13 @@
      "card": null,
      "action": {
       "kind": "move",
-      "title": "Move $1,108 from Emergency fund by Dec 4",
-      "detail": "Move $1,108 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $554/month for 2 months to refill your savings.",
+      "title": "Move $1,207 from Emergency fund by Dec 4",
+      "detail": "Move $1,207 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $604/month for 2 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 110800
+         "cents": 120700
         }
        ],
        "date": "2026-12-04"
@@ -45629,7 +45629,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,108 from Emergency fund. Move it first: without it, checking would go below $0 on Jan 15, when the $865 Visa Rewards bill is paid, down to −$608 on Jan 17: you could be charged an overdraft fee."
+    "why": "Needs $1,207 from Emergency fund. Move it first: without it, checking would go below $0 on Jan 15, when the $865 Visa Rewards bill is paid, down to −$608 on Jan 17: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -45656,7 +45656,7 @@
      "after": 0,
      "shortfall": 294745,
      "borrowed": 0,
-     "cushion": 183945
+     "cushion": 173945
     },
     "lowest": {
      "before": {
@@ -45727,13 +45727,13 @@
     },
     "action": {
      "kind": "move",
-     "title": "Move $1,108 from Emergency fund by Jan 15",
-     "detail": "Move $1,108 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $554/month for 2 months to refill your savings.",
+     "title": "Move $1,208 from Emergency fund by Jan 15",
+     "detail": "Move $1,208 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $604/month for 2 months to refill your savings.",
      "apply": {
       "moves": [
        {
         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 110800
+        "cents": 120800
        }
       ],
       "date": "2027-01-15"
@@ -45819,7 +45819,7 @@
       "after": 0,
       "shortfall": 0,
       "borrowed": 0,
-      "cushion": 183945
+      "cushion": 173945
      },
      "lowest": {
       "before": {
@@ -45828,7 +45828,7 @@
       },
       "after": {
        "date": "2026-12-03",
-       "cents": 393550
+       "cents": 403550
       }
      },
      "lowestUsual": {
@@ -45837,7 +45837,7 @@
        "date": "2027-01-17"
       },
       "after": {
-       "cents": 50055,
+       "cents": 60055,
        "date": "2027-01-17"
       }
      },
@@ -45856,7 +45856,7 @@
       "typicalCents": 8000,
       "usualCents": 86500,
       "withCents": 206500,
-      "capCents": 22555,
+      "capCents": 32555,
       "capLines": [
        {
         "label": "Cash now",
@@ -45890,13 +45890,13 @@
      },
      "action": {
       "kind": "move",
-      "title": "Move $1,108 from Emergency fund by Jan 15",
-      "detail": "Move $1,108 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $554/month for 2 months to refill your savings.",
+      "title": "Move $1,208 from Emergency fund by Jan 15",
+      "detail": "Move $1,208 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $604/month for 2 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 110800
+         "cents": 120800
         }
        ],
        "date": "2027-01-15"
@@ -46110,7 +46110,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,108 from Emergency fund. Move it first: without it, checking would go below $0 on Jan 15, when the $2,065 Visa Rewards bill is paid, down to −$608 on Jan 17: you could be charged an overdraft fee."
+    "why": "Needs $1,208 from Emergency fund. Move it first: without it, checking would go below $0 on Jan 15, when the $2,065 Visa Rewards bill is paid, down to −$608 on Jan 17: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -46809,7 +46809,7 @@
      "after": 0,
      "shortfall": 294745,
      "borrowed": 0,
-     "cushion": 183945
+     "cushion": 173945
     },
     "lowest": {
      "before": {
@@ -46880,13 +46880,13 @@
     },
     "action": {
      "kind": "move",
-     "title": "Move $1,108 from Emergency fund by Jan 15",
-     "detail": "Move $1,108 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $554/month for 2 months to refill your savings.",
+     "title": "Move $1,208 from Emergency fund by Jan 15",
+     "detail": "Move $1,208 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $604/month for 2 months to refill your savings.",
      "apply": {
       "moves": [
        {
         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 110800
+        "cents": 120800
        }
       ],
       "date": "2027-01-15"
@@ -46972,7 +46972,7 @@
       "after": 0,
       "shortfall": 0,
       "borrowed": 0,
-      "cushion": 183945
+      "cushion": 173945
      },
      "lowest": {
       "before": {
@@ -46981,7 +46981,7 @@
       },
       "after": {
        "date": "2026-12-03",
-       "cents": 393550
+       "cents": 403550
       }
      },
      "lowestUsual": {
@@ -46990,7 +46990,7 @@
        "date": "2027-01-17"
       },
       "after": {
-       "cents": 50055,
+       "cents": 60055,
        "date": "2027-01-17"
       }
      },
@@ -47009,7 +47009,7 @@
       "typicalCents": 8000,
       "usualCents": 86500,
       "withCents": 206500,
-      "capCents": 22555,
+      "capCents": 32555,
       "capLines": [
        {
         "label": "Cash now",
@@ -47043,13 +47043,13 @@
      },
      "action": {
       "kind": "move",
-      "title": "Move $1,108 from Emergency fund by Jan 15",
-      "detail": "Move $1,108 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $554/month for 2 months to refill your savings.",
+      "title": "Move $1,208 from Emergency fund by Jan 15",
+      "detail": "Move $1,208 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $604/month for 2 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 110800
+         "cents": 120800
         }
        ],
        "date": "2027-01-15"
@@ -47263,7 +47263,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,108 from Emergency fund. Move it first: without it, checking would go below $0 on Jan 15, when the $2,065 Visa Rewards bill is paid, down to −$608 on Jan 17: you could be charged an overdraft fee."
+    "why": "Needs $1,208 from Emergency fund. Move it first: without it, checking would go below $0 on Jan 15, when the $2,065 Visa Rewards bill is paid, down to −$608 on Jan 17: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -47808,7 +47808,7 @@
      "shortfall": 387600,
      "borrowed": 0,
      "usualAhead": 26103,
-     "cushion": 9852,
+     "cushion": 0,
      "keep": 13052
     },
     "lowest": {
@@ -47841,13 +47841,13 @@
     "card": null,
     "action": {
      "kind": "move",
-     "title": "Move $3,908 from Emergency fund by Dec 4",
-     "detail": "Move $3,908 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $326/month for 12 months to refill your savings.",
+     "title": "Move $4,007 from Emergency fund by Dec 4",
+     "detail": "Move $4,007 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $334/month for 12 months to refill your savings.",
      "apply": {
       "moves": [
        {
         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 390800
+        "cents": 400700
        }
       ],
       "date": "2026-12-04"
@@ -47941,11 +47941,11 @@
       "start": "2026-12-03",
       "end": "2026-12-06",
       "before": 12400,
-      "after": 3200,
+      "after": 13100,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 26103,
-      "cushion": 9852,
+      "cushion": 0,
       "keep": 13052
      },
      "lowest": {
@@ -47955,7 +47955,7 @@
       },
       "after": {
        "date": "2026-12-04",
-       "cents": 273550
+       "cents": 283450
       }
      },
      "lowestUsual": {
@@ -47964,7 +47964,7 @@
        "date": "2027-01-17"
       },
       "after": {
-       "cents": 50055,
+       "cents": 59955,
        "date": "2027-01-17"
       }
      },
@@ -47978,13 +47978,13 @@
      "card": null,
      "action": {
       "kind": "move",
-      "title": "Move $3,908 from Emergency fund by Dec 4",
-      "detail": "Move $3,908 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $326/month for 12 months to refill your savings.",
+      "title": "Move $4,007 from Emergency fund by Dec 4",
+      "detail": "Move $4,007 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $334/month for 12 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 390800
+         "cents": 400700
         }
        ],
        "date": "2026-12-04"
@@ -48164,7 +48164,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $3,908 from Emergency fund. Move it first: without it, checking would go below $0 on Dec 4, down to −$3,408 on Jan 17: you could be charged an overdraft fee."
+    "why": "Needs $4,007 from Emergency fund. Move it first: without it, checking would go below $0 on Dec 4, down to −$3,408 on Jan 17: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -48191,7 +48191,7 @@
      "after": 0,
      "shortfall": 574745,
      "borrowed": 0,
-     "cushion": 183945
+     "cushion": 173945
     },
     "lowest": {
      "before": {
@@ -48262,13 +48262,13 @@
     },
     "action": {
      "kind": "move",
-     "title": "Move $3,908 from Emergency fund by Jan 15",
-     "detail": "Move $3,908 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $326/month for 12 months to refill your savings.",
+     "title": "Move $4,008 from Emergency fund by Jan 15",
+     "detail": "Move $4,008 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $334/month for 12 months to refill your savings.",
      "apply": {
       "moves": [
        {
         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 390800
+        "cents": 400800
        }
       ],
       "date": "2027-01-15"
@@ -48354,7 +48354,7 @@
       "after": 0,
       "shortfall": 0,
       "borrowed": 0,
-      "cushion": 183945
+      "cushion": 173945
      },
      "lowest": {
       "before": {
@@ -48363,7 +48363,7 @@
       },
       "after": {
        "date": "2027-01-15",
-       "cents": 526050
+       "cents": 536050
       }
      },
      "lowestUsual": {
@@ -48372,7 +48372,7 @@
        "date": "2027-01-17"
       },
       "after": {
-       "cents": 50055,
+       "cents": 60055,
        "date": "2027-01-17"
       }
      },
@@ -48391,7 +48391,7 @@
       "typicalCents": 8000,
       "usualCents": 86500,
       "withCents": 486500,
-      "capCents": 302555,
+      "capCents": 312555,
       "capLines": [
        {
         "label": "Cash now",
@@ -48425,13 +48425,13 @@
      },
      "action": {
       "kind": "move",
-      "title": "Move $3,908 from Emergency fund by Jan 15",
-      "detail": "Move $3,908 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $326/month for 12 months to refill your savings.",
+      "title": "Move $4,008 from Emergency fund by Jan 15",
+      "detail": "Move $4,008 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $334/month for 12 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 390800
+         "cents": 400800
         }
        ],
        "date": "2027-01-15"
@@ -48645,7 +48645,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $3,908 from Emergency fund. Move it first: without it, checking would go below $0 on Jan 15, when the $4,865 Visa Rewards bill is paid, down to −$3,408 on Jan 17: you could be charged an overdraft fee."
+    "why": "Needs $4,008 from Emergency fund. Move it first: without it, checking would go below $0 on Jan 15, when the $4,865 Visa Rewards bill is paid, down to −$3,408 on Jan 17: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -49051,7 +49051,7 @@
      "after": 0,
      "shortfall": 574745,
      "borrowed": 0,
-     "cushion": 183945
+     "cushion": 173945
     },
     "lowest": {
      "before": {
@@ -49122,13 +49122,13 @@
     },
     "action": {
      "kind": "move",
-     "title": "Move $3,908 from Emergency fund by Jan 15",
-     "detail": "Move $3,908 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $326/month for 12 months to refill your savings.",
+     "title": "Move $4,008 from Emergency fund by Jan 15",
+     "detail": "Move $4,008 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $334/month for 12 months to refill your savings.",
      "apply": {
       "moves": [
        {
         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 390800
+        "cents": 400800
        }
       ],
       "date": "2027-01-15"
@@ -49214,7 +49214,7 @@
       "after": 0,
       "shortfall": 0,
       "borrowed": 0,
-      "cushion": 183945
+      "cushion": 173945
      },
      "lowest": {
       "before": {
@@ -49223,7 +49223,7 @@
       },
       "after": {
        "date": "2027-01-15",
-       "cents": 526050
+       "cents": 536050
       }
      },
      "lowestUsual": {
@@ -49232,7 +49232,7 @@
        "date": "2027-01-17"
       },
       "after": {
-       "cents": 50055,
+       "cents": 60055,
        "date": "2027-01-17"
       }
      },
@@ -49251,7 +49251,7 @@
       "typicalCents": 8000,
       "usualCents": 86500,
       "withCents": 486500,
-      "capCents": 302555,
+      "capCents": 312555,
       "capLines": [
        {
         "label": "Cash now",
@@ -49285,13 +49285,13 @@
      },
      "action": {
       "kind": "move",
-      "title": "Move $3,908 from Emergency fund by Jan 15",
-      "detail": "Move $3,908 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $326/month for 12 months to refill your savings.",
+      "title": "Move $4,008 from Emergency fund by Jan 15",
+      "detail": "Move $4,008 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $334/month for 12 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 390800
+         "cents": 400800
         }
        ],
        "date": "2027-01-15"
@@ -49505,7 +49505,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $3,908 from Emergency fund. Move it first: without it, checking would go below $0 on Jan 15, when the $4,865 Visa Rewards bill is paid, down to −$3,408 on Jan 17: you could be charged an overdraft fee."
+    "why": "Needs $4,008 from Emergency fund. Move it first: without it, checking would go below $0 on Jan 15, when the $4,865 Visa Rewards bill is paid, down to −$3,408 on Jan 17: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -49919,7 +49919,7 @@
      "after": 0,
      "shortfall": 459135,
      "borrowed": 0,
-     "cushion": 191935
+     "cushion": 181935
     },
     "lowest": {
      "before": {
@@ -49990,13 +49990,13 @@
     },
     "action": {
      "kind": "move",
-     "title": "Move $2,672 from Emergency fund by Feb 16",
-     "detail": "Move $2,672 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $446/month for 6 months to refill your savings.",
+     "title": "Move $2,772 from Emergency fund by Feb 16",
+     "detail": "Move $2,772 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $462/month for 6 months to refill your savings.",
      "apply": {
       "moves": [
        {
         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 267200
+        "cents": 277200
        }
       ],
       "date": "2027-02-16"
@@ -50082,7 +50082,7 @@
       "after": 0,
       "shortfall": 0,
       "borrowed": 0,
-      "cushion": 191935
+      "cushion": 181935
      },
      "lowest": {
       "before": {
@@ -50091,7 +50091,7 @@
       },
       "after": {
        "date": "2026-12-03",
-       "cents": 549950
+       "cents": 559950
       }
      },
      "lowestUsual": {
@@ -50100,7 +50100,7 @@
        "date": "2027-01-17"
       },
       "after": {
-       "cents": 50065,
+       "cents": 60065,
        "date": "2027-02-28"
       }
      },
@@ -50119,7 +50119,7 @@
       "typicalCents": 0,
       "usualCents": 53498,
       "withCents": 453498,
-      "capCents": 261563,
+      "capCents": 271563,
       "capLines": [
        {
         "label": "Cash now",
@@ -50153,13 +50153,13 @@
      },
      "action": {
       "kind": "move",
-      "title": "Move $2,672 from Emergency fund by Feb 16",
-      "detail": "Move $2,672 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $446/month for 6 months to refill your savings.",
+      "title": "Move $2,772 from Emergency fund by Feb 16",
+      "detail": "Move $2,772 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $462/month for 6 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 267200
+         "cents": 277200
         }
        ],
        "date": "2027-02-16"
@@ -50373,7 +50373,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $2,672 from Emergency fund. Move it first: without it, checking would go below $0 on Feb 16, when the $4,535 Visa Rewards bill is paid, down to −$2,172 on Feb 28: you could be charged an overdraft fee."
+    "why": "Needs $2,772 from Emergency fund. Move it first: without it, checking would go below $0 on Feb 16, when the $4,535 Visa Rewards bill is paid, down to −$2,172 on Feb 28: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -64191,7 +64191,7 @@
      "shortfall": 93500,
      "borrowed": 0,
      "usualAhead": 26202,
-     "cushion": 17401,
+     "cushion": 7401,
      "keep": 13101
     },
     "lowest": {
@@ -64224,13 +64224,13 @@
     "card": null,
     "action": {
      "kind": "move",
-     "title": "Move $892 from Emergency fund by Feb 27",
-     "detail": "Move $892 from Emergency fund into checking by Feb 27, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $446/month for 2 months to refill your savings.",
+     "title": "Move $992 from Emergency fund by Feb 27",
+     "detail": "Move $992 from Emergency fund into checking by Feb 27, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $496/month for 2 months to refill your savings.",
      "apply": {
       "moves": [
        {
         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 89200
+        "cents": 99200
        }
       ],
       "date": "2027-02-27"
@@ -64329,11 +64329,11 @@
       "start": "2027-02-26",
       "end": "2027-03-01",
       "before": 26500,
-      "after": 0,
+      "after": 5700,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 26202,
-      "cushion": 17401,
+      "cushion": 7401,
       "keep": 13101
      },
      "lowest": {
@@ -64343,7 +64343,7 @@
       },
       "after": {
        "date": "2027-03-01",
-       "cents": 56950
+       "cents": 66950
       }
      },
      "lowestUsual": {
@@ -64352,7 +64352,7 @@
        "date": "2027-03-01"
       },
       "after": {
-       "cents": 50052,
+       "cents": 60052,
        "date": "2027-03-01"
       }
      },
@@ -64366,13 +64366,13 @@
      "card": null,
      "action": {
       "kind": "move",
-      "title": "Move $892 from Emergency fund by Feb 27",
-      "detail": "Move $892 from Emergency fund into checking by Feb 27, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $446/month for 2 months to refill your savings.",
+      "title": "Move $992 from Emergency fund by Feb 27",
+      "detail": "Move $992 from Emergency fund into checking by Feb 27, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $496/month for 2 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 89200
+         "cents": 99200
         }
        ],
        "date": "2027-02-27"
@@ -64557,7 +64557,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $892 from Emergency fund. Move it first: without it, checking would go below $0 (to −$392) on Mar 1, when Rent ($1,650) comes out: you could be charged an overdraft fee."
+    "why": "Needs $992 from Emergency fund. Move it first: without it, checking would go below $0 (to −$392) on Mar 1, when Rent ($1,650) comes out: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -64742,7 +64742,7 @@
      "shortfall": 50645,
      "borrowed": 0,
      "usualAhead": 86162,
-     "cushion": 83826,
+     "cushion": 73826,
      "keep": 43081
     },
     "lowest": {
@@ -64775,13 +64775,13 @@
     "card": null,
     "action": {
      "kind": "move",
-     "title": "Move $99 from Emergency fund by Mar 10",
-     "detail": "Move $99 from Emergency fund into checking by Mar 10, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $50/month for 2 months to refill your savings.",
+     "title": "Move $199 from Emergency fund by Mar 10",
+     "detail": "Move $199 from Emergency fund into checking by Mar 10, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $100/month for 2 months to refill your savings.",
      "apply": {
       "moves": [
        {
         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 9900
+        "cents": 19900
        }
       ],
       "date": "2027-03-10"
@@ -64865,7 +64865,7 @@
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 86162,
-      "cushion": 83826,
+      "cushion": 73826,
       "keep": 43081
      },
      "lowest": {
@@ -64875,7 +64875,7 @@
       },
       "after": {
        "date": "2027-03-15",
-       "cents": 79650
+       "cents": 89650
       }
      },
      "lowestUsual": {
@@ -64884,7 +64884,7 @@
        "date": "2027-03-01"
       },
       "after": {
-       "cents": 50071,
+       "cents": 60071,
        "date": "2027-03-15"
       }
      },
@@ -64898,13 +64898,13 @@
      "card": null,
      "action": {
       "kind": "move",
-      "title": "Move $99 from Emergency fund by Mar 10",
-      "detail": "Move $99 from Emergency fund into checking by Mar 10, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $50/month for 2 months to refill your savings.",
+      "title": "Move $199 from Emergency fund by Mar 10",
+      "detail": "Move $199 from Emergency fund into checking by Mar 10, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $100/month for 2 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 9900
+         "cents": 19900
         }
        ],
        "date": "2027-03-10"
@@ -65162,7 +65162,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $99 from Emergency fund. If you don't move savings, your balance would dip to $401 on Mar 15, under your $500 minimum."
+    "why": "Needs $199 from Emergency fund. If you don't move savings, your balance would dip to $401 on Mar 15, under your $500 minimum."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -65617,7 +65617,7 @@
      "shortfall": 373500,
      "borrowed": 0,
      "usualAhead": 26202,
-     "cushion": 17401,
+     "cushion": 7401,
      "keep": 13101
     },
     "lowest": {
@@ -65650,13 +65650,13 @@
     "card": null,
     "action": {
      "kind": "move",
-     "title": "Move $3,692 from Emergency fund by Feb 27",
-     "detail": "Move $3,692 from Emergency fund into checking by Feb 27, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $308/month for 12 months to refill your savings.",
+     "title": "Move $3,792 from Emergency fund by Feb 27",
+     "detail": "Move $3,792 from Emergency fund into checking by Feb 27, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $316/month for 12 months to refill your savings.",
      "apply": {
       "moves": [
        {
         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 369200
+        "cents": 379200
        }
       ],
       "date": "2027-02-27"
@@ -65750,11 +65750,11 @@
       "start": "2027-02-26",
       "end": "2027-03-01",
       "before": 26500,
-      "after": 0,
+      "after": 5700,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 26202,
-      "cushion": 17401,
+      "cushion": 7401,
       "keep": 13101
      },
      "lowest": {
@@ -65764,7 +65764,7 @@
       },
       "after": {
        "date": "2027-03-01",
-       "cents": 56950
+       "cents": 66950
       }
      },
      "lowestUsual": {
@@ -65773,7 +65773,7 @@
        "date": "2027-03-01"
       },
       "after": {
-       "cents": 50052,
+       "cents": 60052,
        "date": "2027-03-01"
       }
      },
@@ -65787,13 +65787,13 @@
      "card": null,
      "action": {
       "kind": "move",
-      "title": "Move $3,692 from Emergency fund by Feb 27",
-      "detail": "Move $3,692 from Emergency fund into checking by Feb 27, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $308/month for 12 months to refill your savings.",
+      "title": "Move $3,792 from Emergency fund by Feb 27",
+      "detail": "Move $3,792 from Emergency fund into checking by Feb 27, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $316/month for 12 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 369200
+         "cents": 379200
         }
        ],
        "date": "2027-02-27"
@@ -65973,7 +65973,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $3,692 from Emergency fund. Move it first: without it, checking would go below $0 on Feb 27, down to −$3,192 on Mar 1: you could be charged an overdraft fee."
+    "why": "Needs $3,792 from Emergency fund. Move it first: without it, checking would go below $0 on Feb 27, down to −$3,192 on Mar 1: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -66000,7 +66000,7 @@
      "after": 0,
      "shortfall": 325489,
      "borrowed": 0,
-     "cushion": 47289
+     "cushion": 37289
     },
     "lowest": {
      "before": {
@@ -66071,13 +66071,13 @@
     },
     "action": {
      "kind": "move",
-     "title": "Move $2,782 from Emergency fund by Apr 15",
-     "detail": "Move $2,782 from Emergency fund into checking by Apr 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $464/month for 6 months to refill your savings.",
+     "title": "Move $2,882 from Emergency fund by Apr 15",
+     "detail": "Move $2,882 from Emergency fund into checking by Apr 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $481/month for 6 months to refill your savings.",
      "apply": {
       "moves": [
        {
         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 278200
+        "cents": 288200
        }
       ],
       "date": "2027-04-15"
@@ -66163,7 +66163,7 @@
       "after": 0,
       "shortfall": 0,
       "borrowed": 0,
-      "cushion": 47289
+      "cushion": 37289
      },
      "lowest": {
       "before": {
@@ -66172,7 +66172,7 @@
       },
       "after": {
        "date": "2027-03-01",
-       "cents": 365950
+       "cents": 375950
       }
      },
      "lowestUsual": {
@@ -66181,7 +66181,7 @@
        "date": "2027-03-01"
       },
       "after": {
-       "cents": 50095,
+       "cents": 60095,
        "date": "2027-05-24"
       }
      },
@@ -66200,7 +66200,7 @@
       "typicalCents": 108512,
       "usualCents": 188211,
       "withCents": 588211,
-      "capCents": 540922,
+      "capCents": 550922,
       "capLines": [
        {
         "label": "Cash now",
@@ -66234,13 +66234,13 @@
      },
      "action": {
       "kind": "move",
-      "title": "Move $2,782 from Emergency fund by Apr 15",
-      "detail": "Move $2,782 from Emergency fund into checking by Apr 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $464/month for 6 months to refill your savings.",
+      "title": "Move $2,882 from Emergency fund by Apr 15",
+      "detail": "Move $2,882 from Emergency fund into checking by Apr 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $481/month for 6 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 278200
+         "cents": 288200
         }
        ],
        "date": "2027-04-15"
@@ -66453,7 +66453,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $2,782 from Emergency fund. Move it first: without it, checking would go below $0 on Apr 15, when the $5,882 Visa Rewards bill is paid, down to −$2,282 on May 24: you could be charged an overdraft fee."
+    "why": "Needs $2,882 from Emergency fund. Move it first: without it, checking would go below $0 on Apr 15, when the $5,882 Visa Rewards bill is paid, down to −$2,282 on May 24: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -66480,7 +66480,7 @@
      "shortfall": 330645,
      "borrowed": 0,
      "usualAhead": 86162,
-     "cushion": 83826,
+     "cushion": 73826,
      "keep": 43081
     },
     "lowest": {
@@ -66513,13 +66513,13 @@
     "card": null,
     "action": {
      "kind": "move",
-     "title": "Move $2,899 from Emergency fund by Mar 10",
-     "detail": "Move $2,899 from Emergency fund into checking by Mar 10, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $484/month for 6 months to refill your savings.",
+     "title": "Move $2,999 from Emergency fund by Mar 10",
+     "detail": "Move $2,999 from Emergency fund into checking by Mar 10, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $500/month for 6 months to refill your savings.",
      "apply": {
       "moves": [
        {
         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 289900
+        "cents": 299900
        }
       ],
       "date": "2027-03-10"
@@ -66617,7 +66617,7 @@
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 86162,
-      "cushion": 83826,
+      "cushion": 73826,
       "keep": 43081
      },
      "lowest": {
@@ -66627,7 +66627,7 @@
       },
       "after": {
        "date": "2027-03-15",
-       "cents": 79650
+       "cents": 89650
       }
      },
      "lowestUsual": {
@@ -66636,7 +66636,7 @@
        "date": "2027-03-01"
       },
       "after": {
-       "cents": 50071,
+       "cents": 60071,
        "date": "2027-03-15"
       }
      },
@@ -66650,13 +66650,13 @@
      "card": null,
      "action": {
       "kind": "move",
-      "title": "Move $2,899 from Emergency fund by Mar 10",
-      "detail": "Move $2,899 from Emergency fund into checking by Mar 10, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $484/month for 6 months to refill your savings.",
+      "title": "Move $2,999 from Emergency fund by Mar 10",
+      "detail": "Move $2,999 from Emergency fund into checking by Mar 10, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $500/month for 6 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 289900
+         "cents": 299900
         }
        ],
        "date": "2027-03-10"
@@ -66836,7 +66836,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $2,899 from Emergency fund. Move it first: without it, checking would go below $0 on Mar 10, down to −$2,399 on Mar 15: you could be charged an overdraft fee."
+    "why": "Needs $2,999 from Emergency fund. Move it first: without it, checking would go below $0 on Mar 10, down to −$2,399 on Mar 15: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -66863,7 +66863,7 @@
      "after": 0,
      "shortfall": 325489,
      "borrowed": 0,
-     "cushion": 47289
+     "cushion": 37289
     },
     "lowest": {
      "before": {
@@ -66934,13 +66934,13 @@
     },
     "action": {
      "kind": "move",
-     "title": "Move $2,782 from Emergency fund by Apr 15",
-     "detail": "Move $2,782 from Emergency fund into checking by Apr 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $464/month for 6 months to refill your savings.",
+     "title": "Move $2,882 from Emergency fund by Apr 15",
+     "detail": "Move $2,882 from Emergency fund into checking by Apr 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $481/month for 6 months to refill your savings.",
      "apply": {
       "moves": [
        {
         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 278200
+        "cents": 288200
        }
       ],
       "date": "2027-04-15"
@@ -67026,7 +67026,7 @@
       "after": 0,
       "shortfall": 0,
       "borrowed": 0,
-      "cushion": 47289
+      "cushion": 37289
      },
      "lowest": {
       "before": {
@@ -67035,7 +67035,7 @@
       },
       "after": {
        "date": "2027-03-01",
-       "cents": 365950
+       "cents": 375950
       }
      },
      "lowestUsual": {
@@ -67044,7 +67044,7 @@
        "date": "2027-03-01"
       },
       "after": {
-       "cents": 50095,
+       "cents": 60095,
        "date": "2027-05-24"
       }
      },
@@ -67063,7 +67063,7 @@
       "typicalCents": 108512,
       "usualCents": 188211,
       "withCents": 588211,
-      "capCents": 540922,
+      "capCents": 550922,
       "capLines": [
        {
         "label": "Cash now",
@@ -67097,13 +67097,13 @@
      },
      "action": {
       "kind": "move",
-      "title": "Move $2,782 from Emergency fund by Apr 15",
-      "detail": "Move $2,782 from Emergency fund into checking by Apr 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $464/month for 6 months to refill your savings.",
+      "title": "Move $2,882 from Emergency fund by Apr 15",
+      "detail": "Move $2,882 from Emergency fund into checking by Apr 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $481/month for 6 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 278200
+         "cents": 288200
         }
        ],
        "date": "2027-04-15"
@@ -67316,7 +67316,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $2,782 from Emergency fund. Move it first: without it, checking would go below $0 on Apr 15, when the $5,882 Visa Rewards bill is paid, down to −$2,282 on May 24: you could be charged an overdraft fee."
+    "why": "Needs $2,882 from Emergency fund. Move it first: without it, checking would go below $0 on Apr 15, when the $5,882 Visa Rewards bill is paid, down to −$2,282 on May 24: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -67343,7 +67343,7 @@
      "shortfall": 275645,
      "borrowed": 0,
      "usualAhead": 86162,
-     "cushion": 40526,
+     "cushion": 30526,
      "keep": 43081
     },
     "lowest": {
@@ -67376,13 +67376,13 @@
     "card": null,
     "action": {
      "kind": "move",
-     "title": "Move $2,782 from Emergency fund by Mar 28",
-     "detail": "Move $2,782 from Emergency fund into checking by Mar 28, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $464/month for 6 months to refill your savings.",
+     "title": "Move $2,882 from Emergency fund by Mar 28",
+     "detail": "Move $2,882 from Emergency fund into checking by Mar 28, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $481/month for 6 months to refill your savings.",
      "apply": {
       "moves": [
        {
         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 278200
+        "cents": 288200
        }
       ],
       "date": "2027-03-28"
@@ -67476,11 +67476,11 @@
       "start": "2027-03-16",
       "end": "2027-03-29",
       "before": 124355,
-      "after": 2555,
+      "after": 12555,
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 86162,
-      "cushion": 40526,
+      "cushion": 30526,
       "keep": 43081
      },
      "lowest": {
@@ -67490,7 +67490,7 @@
       },
       "after": {
        "date": "2027-03-28",
-       "cents": 303950
+       "cents": 313950
       }
      },
      "lowestUsual": {
@@ -67499,7 +67499,7 @@
        "date": "2027-03-01"
       },
       "after": {
-       "cents": 50095,
+       "cents": 60095,
        "date": "2027-05-24"
       }
      },
@@ -67513,13 +67513,13 @@
      "card": null,
      "action": {
       "kind": "move",
-      "title": "Move $2,782 from Emergency fund by Mar 28",
-      "detail": "Move $2,782 from Emergency fund into checking by Mar 28, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $464/month for 6 months to refill your savings.",
+      "title": "Move $2,882 from Emergency fund by Mar 28",
+      "detail": "Move $2,882 from Emergency fund into checking by Mar 28, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $481/month for 6 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 278200
+         "cents": 288200
         }
        ],
        "date": "2027-03-28"
@@ -67697,7 +67697,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $2,782 from Emergency fund. Move it first: without it, checking would go below $0 on Mar 28, down to −$2,282 on May 24: you could be charged an overdraft fee."
+    "why": "Needs $2,882 from Emergency fund. Move it first: without it, checking would go below $0 on Mar 28, down to −$2,282 on May 24: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -67724,7 +67724,7 @@
      "after": 0,
      "shortfall": 325489,
      "borrowed": 0,
-     "cushion": 47289
+     "cushion": 37289
     },
     "lowest": {
      "before": {
@@ -67795,13 +67795,13 @@
     },
     "action": {
      "kind": "move",
-     "title": "Move $2,782 from Emergency fund by May 17",
-     "detail": "Move $2,782 from Emergency fund into checking by May 17, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $464/month for 6 months to refill your savings.",
+     "title": "Move $2,882 from Emergency fund by May 17",
+     "detail": "Move $2,882 from Emergency fund into checking by May 17, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $481/month for 6 months to refill your savings.",
      "apply": {
       "moves": [
        {
         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 278200
+        "cents": 288200
        }
       ],
       "date": "2027-05-17"
@@ -67887,7 +67887,7 @@
       "after": 0,
       "shortfall": 0,
       "borrowed": 0,
-      "cushion": 47289
+      "cushion": 37289
      },
      "lowest": {
       "before": {
@@ -67896,7 +67896,7 @@
       },
       "after": {
        "date": "2027-03-01",
-       "cents": 365950
+       "cents": 375950
       }
      },
      "lowestUsual": {
@@ -67905,7 +67905,7 @@
        "date": "2027-03-01"
       },
       "after": {
-       "cents": 50095,
+       "cents": 60095,
        "date": "2027-05-24"
       }
      },
@@ -67924,7 +67924,7 @@
       "typicalCents": 269774,
       "usualCents": 333272,
       "withCents": 733272,
-      "capCents": 685983,
+      "capCents": 695983,
       "capLines": [
        {
         "label": "Cash now",
@@ -67958,13 +67958,13 @@
      },
      "action": {
       "kind": "move",
-      "title": "Move $2,782 from Emergency fund by May 17",
-      "detail": "Move $2,782 from Emergency fund into checking by May 17, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $464/month for 6 months to refill your savings.",
+      "title": "Move $2,882 from Emergency fund by May 17",
+      "detail": "Move $2,882 from Emergency fund into checking by May 17, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $481/month for 6 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 278200
+         "cents": 288200
         }
        ],
        "date": "2027-05-17"
@@ -68177,7 +68177,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $2,782 from Emergency fund. Move it first: without it, checking would go below $0 on May 17, when the $7,333 Visa Rewards bill is paid, down to −$2,282 on May 24: you could be charged an overdraft fee."
+    "why": "Needs $2,882 from Emergency fund. Move it first: without it, checking would go below $0 on May 17, when the $7,333 Visa Rewards bill is paid, down to −$2,282 on May 24: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -72713,7 +72713,7 @@
      "shortfall": 355500,
      "borrowed": 0,
      "usualAhead": 26103,
-     "cushion": 194352,
+     "cushion": 184352,
      "keep": 13052
     },
     "lowest": {
@@ -72746,13 +72746,13 @@
     "card": null,
     "action": {
      "kind": "move",
-     "title": "Move $1,742 from Emergency fund by Dec 4",
-     "detail": "Move $1,742 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $581/month for 3 months to refill your savings.",
+     "title": "Move $1,842 from Emergency fund by Dec 4",
+     "detail": "Move $1,842 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $614/month for 3 months to refill your savings.",
      "apply": {
       "moves": [
        {
         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 174200
+        "cents": 184200
        }
       ],
       "date": "2026-12-04"
@@ -72850,7 +72850,7 @@
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 26103,
-      "cushion": 194352,
+      "cushion": 184352,
       "keep": 13052
      },
      "lowest": {
@@ -72860,7 +72860,7 @@
       },
       "after": {
        "date": "2026-12-04",
-       "cents": 56950
+       "cents": 66950
       }
      },
      "lowestUsual": {
@@ -72869,7 +72869,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 50063,
+       "cents": 60063,
        "date": "2026-12-06"
       }
      },
@@ -72883,13 +72883,13 @@
      "card": null,
      "action": {
       "kind": "move",
-      "title": "Move $1,742 from Emergency fund by Dec 4",
-      "detail": "Move $1,742 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $581/month for 3 months to refill your savings.",
+      "title": "Move $1,842 from Emergency fund by Dec 4",
+      "detail": "Move $1,842 from Emergency fund into checking by Dec 4, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $614/month for 3 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 174200
+         "cents": 184200
         }
        ],
        "date": "2026-12-04"
@@ -73069,7 +73069,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $1,742 from Emergency fund. Move it first: without it, checking would go below $0 on Dec 4, down to −$1,242 on Dec 6: you could be charged an overdraft fee."
+    "why": "Needs $1,842 from Emergency fund. Move it first: without it, checking would go below $0 on Dec 4, down to −$1,242 on Dec 6: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -73570,7 +73570,7 @@
      "shortfall": 244180,
      "borrowed": 0,
      "usualAhead": 85964,
-     "cushion": 228262,
+     "cushion": 218262,
      "keep": 42982
     },
     "lowest": {
@@ -73603,13 +73603,13 @@
     "card": null,
     "action": {
      "kind": "move",
-     "title": "Move $589 from Emergency fund by Dec 15",
-     "detail": "Move $589 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $295/month for 2 months to refill your savings.",
+     "title": "Move $689 from Emergency fund by Dec 15",
+     "detail": "Move $689 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $345/month for 2 months to refill your savings.",
      "apply": {
       "moves": [
        {
         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 58900
+        "cents": 68900
        }
       ],
       "date": "2026-12-15"
@@ -73712,7 +73712,7 @@
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 85964,
-      "cushion": 228262,
+      "cushion": 218262,
       "keep": 42982
      },
      "lowest": {
@@ -73722,7 +73722,7 @@
       },
       "after": {
        "date": "2026-12-18",
-       "cents": 79650
+       "cents": 89650
       }
      },
      "lowestUsual": {
@@ -73731,7 +73731,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 50082,
+       "cents": 60082,
        "date": "2026-12-20"
       }
      },
@@ -73745,13 +73745,13 @@
      "card": null,
      "action": {
       "kind": "move",
-      "title": "Move $589 from Emergency fund by Dec 15",
-      "detail": "Move $589 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $295/month for 2 months to refill your savings.",
+      "title": "Move $689 from Emergency fund by Dec 15",
+      "detail": "Move $689 from Emergency fund into checking by Dec 15, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $345/month for 2 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 58900
+         "cents": 68900
         }
        ],
        "date": "2026-12-15"
@@ -73936,7 +73936,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $589 from Emergency fund. Move it first: without it, checking would go below $0 on Dec 18, after Purchase ($4,000) on Dec 15, down to −$89 on Dec 20: you could be charged an overdraft fee."
+    "why": "Needs $689 from Emergency fund. Move it first: without it, checking would go below $0 on Dec 18, after Purchase ($4,000) on Dec 15, down to −$89 on Dec 20: you could be charged an overdraft fee."
    },
    "todayLine": null,
    "todayBudget": null,
@@ -74437,7 +74437,7 @@
      "shortfall": 244180,
      "borrowed": 0,
      "usualAhead": 85964,
-     "cushion": 260662,
+     "cushion": 250662,
      "keep": 42982
     },
     "lowest": {
@@ -74470,13 +74470,13 @@
     "card": null,
     "action": {
      "kind": "move",
-     "title": "Move $265 from Emergency fund by Jan 2",
-     "detail": "Move $265 from Emergency fund into checking by Jan 2, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $133/month for 2 months to refill your savings.",
+     "title": "Move $365 from Emergency fund by Jan 2",
+     "detail": "Move $365 from Emergency fund into checking by Jan 2, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $183/month for 2 months to refill your savings.",
      "apply": {
       "moves": [
        {
         "fromAccountId": "00000000-0000-4000-8000-000000000002",
-        "cents": 26500
+        "cents": 36500
        }
       ],
       "date": "2027-01-02"
@@ -74547,7 +74547,7 @@
       "shortfall": 0,
       "borrowed": 0,
       "usualAhead": 85964,
-      "cushion": 260662,
+      "cushion": 250662,
       "keep": 42982
      },
      "lowest": {
@@ -74557,7 +74557,7 @@
       },
       "after": {
        "date": "2027-01-02",
-       "cents": 102250
+       "cents": 112250
       }
      },
      "lowestUsual": {
@@ -74566,7 +74566,7 @@
        "date": "2026-12-06"
       },
       "after": {
-       "cents": 50001,
+       "cents": 60001,
        "date": "2027-01-03"
       }
      },
@@ -74580,13 +74580,13 @@
      "card": null,
      "action": {
       "kind": "move",
-      "title": "Move $265 from Emergency fund by Jan 2",
-      "detail": "Move $265 from Emergency fund into checking by Jan 2, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $133/month for 2 months to refill your savings.",
+      "title": "Move $365 from Emergency fund by Jan 2",
+      "detail": "Move $365 from Emergency fund into checking by Jan 2, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $183/month for 2 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 26500
+         "cents": 36500
         }
        ],
        "date": "2027-01-02"
@@ -74739,7 +74739,7 @@
    ],
    "said": {
     "title": "With savings",
-    "why": "Needs $265 from Emergency fund. If you don't move savings, your balance would dip to $235 on Jan 3, under your $500 minimum."
+    "why": "Needs $365 from Emergency fund. If you don't move savings, your balance would dip to $235 on Jan 3, under your $500 minimum."
    },
    "todayLine": null,
    "todayBudget": null,

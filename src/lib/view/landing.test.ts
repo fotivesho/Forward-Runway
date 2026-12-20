@@ -61,7 +61,7 @@ describe("can I afford it: pay-period free money", () => {
     }
   });
 
-  it("a savings move covers the shortfall to the dollar, and never uses the wedding fund", () => {
+  it("a savings move covers the shortfall to the dollar (with $100 of room), and never uses the wedding fund", () => {
     const r = check(170_000, "2026-11-25");
     const move = [r.action, ...r.alternatives].find((a) => a.kind === "move")!;
     expect(move).toBeTruthy();
@@ -69,11 +69,11 @@ describe("can I afford it: pay-period free money", () => {
     const moved = Number(move.title.match(/\$([\d,]+(?:\.\d\d)?)/)![1]!.replace(/,/g, "")) * 100;
     expect(moved % 100).toBe(0);
     if (r.room.cushion) {
-      // The cushion already in checking covers the rest: savings just keeps your minimum, to the dollar.
+      // The cushion already in checking covers the rest: savings keeps your minimum plus $100 of room, to the dollar.
       expect(moved + r.room.cushion).toBeGreaterThanOrEqual(r.room.shortfall);
       const low = r.lowestUsual!.after.cents;
-      expect(low + moved).toBeGreaterThanOrEqual(r.floorCents);
-      expect(low + moved - 100).toBeLessThan(r.floorCents);
+      expect(low + moved).toBeGreaterThanOrEqual(r.floorCents + 10_000);
+      expect(low + moved - 100).toBeLessThan(r.floorCents + 10_000);
     } else {
       expect(moved).toBeGreaterThanOrEqual(r.room.shortfall);
       // The shortfall to the dollar, plus what keeps half your usual everyday spending until payday.

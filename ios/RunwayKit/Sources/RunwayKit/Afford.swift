@@ -601,7 +601,8 @@ public enum Afford {
         let potGap = max(keepIt ? withKeep : shortfall, floorShort)
         let cushionGap = max(floorShort, floor - lowestUsual.after.cents)
         let usesCushion = input.strictYes != true && cushionGap > 0 && cushionGap < potGap
-        let gap = usesCushion ? cushionGap : potGap
+        // A little room above your minimum too ($100, never more than covering it all) (afford.ts).
+        let gap = usesCushion ? min(potGap, cushionGap + 10_000) : potGap
         let needFromSavings = min(available, round1(Double(gap)))
         let savingsCovers = gap > 0 && available >= gap
         if usesCushion && savingsCovers {

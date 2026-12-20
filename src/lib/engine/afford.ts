@@ -371,7 +371,8 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
   const potGap = Math.max(keepIt ? withKeep : shortfall, floorShort);
   const cushionGap = Math.max(floorShort, floor - lowestUsual.after.cents);
   const usesCushion = !input.strictYes && cushionGap > 0 && cushionGap < potGap;
-  const gap = usesCushion ? cushionGap : potGap;
+  // A little room above your minimum too ($100, never more than covering it all), so the move doesn't land you on it.
+  const gap = usesCushion ? Math.min(potGap, cushionGap + 10_000) : potGap;
   const needFromSavings = Math.min(available, round1(gap));
   const savingsCovers = gap > 0 && available >= gap;
   if (usesCushion && savingsCovers) {
