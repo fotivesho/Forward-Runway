@@ -41968,7 +41968,7 @@
    "answer": "Yes, but it's tight.",
    "answerToday": "Yes, but it's tight.",
    "daysLine": "Takes $25 of your spare cash for Dec 3–6, about $7 a day less those days.",
-   "eyebrow": "Fits, but tight before payday"
+   "eyebrow": "Fits, but close to your minimum"
   },
   {
    "name": "plans-debit #1",
@@ -42126,7 +42126,7 @@
    "answer": "Yes, but it's tight.",
    "answerToday": "Yes, but it's tight.",
    "daysLine": null,
-   "eyebrow": "Fits from extra cash"
+   "eyebrow": "Fits, but close to your minimum"
   },
   {
    "name": "plans-debit #2",
@@ -42394,7 +42394,7 @@
    "answer": "Yes, but it's tight.",
    "answerToday": "Yes, but it's tight.",
    "daysLine": null,
-   "eyebrow": "Fits from extra cash"
+   "eyebrow": "Fits, but close to your minimum"
   },
   {
    "name": "plans-debit #4",
@@ -42662,7 +42662,7 @@
    "answer": "Yes, but it's tight.",
    "answerToday": "Yes, but it's tight.",
    "daysLine": null,
-   "eyebrow": "Fits from extra cash"
+   "eyebrow": "Fits, but close to your minimum"
   },
   {
    "name": "plans-debit #6",
@@ -45104,7 +45104,7 @@
    "answer": "Yes, but it's tight.",
    "answerToday": "Yes, but it's tight.",
    "daysLine": null,
-   "eyebrow": "Fits from extra cash"
+   "eyebrow": "Fits, but close to your minimum"
   },
   {
    "name": "plans-debit #12",
@@ -47788,7 +47788,7 @@
    "answer": "Yes, but it's tight.",
    "answerToday": "Yes, but it's tight.",
    "daysLine": null,
-   "eyebrow": "Fits from extra cash"
+   "eyebrow": "Fits, but close to your minimum"
   },
   {
    "name": "plans-debit #18",
@@ -63478,7 +63478,7 @@
    "answer": "Yes, but it's tight.",
    "answerToday": "Yes, but it's tight.",
    "daysLine": "Takes all $265 of your spare cash for Feb 26–Mar 1, so those days have nothing left for everyday things.",
-   "eyebrow": "Fits from extra cash"
+   "eyebrow": "Fits, but close to your minimum"
   },
   {
    "name": "later #7",
@@ -63747,7 +63747,7 @@
    "answer": "Yes, but it leaves less than you usually spend before payday.",
    "answerToday": "Yes, but it leaves less than you usually spend before payday.",
    "daysLine": "Takes $300 of your spare cash for Mar 2–15, about $22 a day less those days.",
-   "eyebrow": "Fits, but tight before payday"
+   "eyebrow": "Fits, but close to your minimum"
   },
   {
    "name": "later #9",
@@ -64722,7 +64722,7 @@
    "answer": "Yes, but it's tight.",
    "answerToday": "Yes, but it's tight.",
    "daysLine": null,
-   "eyebrow": "Fits from extra cash"
+   "eyebrow": "Fits, but close to your minimum"
   },
   {
    "name": "later #14",
@@ -65327,7 +65327,7 @@
    "answer": "Yes, but it's tight.",
    "answerToday": "Yes, but it's tight.",
    "daysLine": null,
-   "eyebrow": "Fits from extra cash"
+   "eyebrow": "Fits, but close to your minimum"
   },
   {
    "name": "later #16",
@@ -65439,7 +65439,7 @@
    "answer": "Yes, but it's tight.",
    "answerToday": "Yes, but it's tight.",
    "daysLine": "Takes $1,200 of your spare cash for Mar 16–29, about $86 a day less those days.",
-   "eyebrow": "Fits, but tight before payday"
+   "eyebrow": "Fits, but close to your minimum"
   },
   {
    "name": "later #17",
@@ -65597,7 +65597,7 @@
    "answer": "Yes, but it's tight.",
    "answerToday": "Yes, but it's tight.",
    "daysLine": null,
-   "eyebrow": "Fits from extra cash"
+   "eyebrow": "Fits, but close to your minimum"
   },
   {
    "name": "later #18",
@@ -70118,7 +70118,7 @@
    "answer": "Yes, but it leaves less than you usually spend before payday.",
    "answerToday": "Yes, but it leaves less than you usually spend before payday.",
    "daysLine": "Takes $500 of your spare cash for Mar 2–15, about $36 a day less those days.",
-   "eyebrow": "Fits, but tight before payday"
+   "eyebrow": "Fits, but close to your minimum"
   },
   {
    "name": "later #32",
@@ -70248,7 +70248,7 @@
    "answer": "Yes, but it's over your spare cash.",
    "answerToday": "Yes, but it's over your spare cash.",
    "daysLine": "Takes all $178 of your spare cash for May 25–26, so those days have nothing left for everyday things.",
-   "eyebrow": "Fits from extra cash"
+   "eyebrow": "Fits, but close to your minimum"
   },
   {
    "name": "savings-move #0",

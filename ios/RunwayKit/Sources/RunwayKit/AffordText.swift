@@ -55,10 +55,10 @@ public enum AffordText {
 
     /// The small label over an amber yes (afford-text.ts yesEyebrow): tight before payday, or past spare cash.
     public static func yesEyebrow(_ check: AffordCheck) -> String? {
-        guard shownVerdict(check) == .yes else { return nil }
-        guard let cushion = check.room.cushion else {
-            return check.headline != "Yes, it's already planned." && nearFloor(check) ? "Fits, but close to your minimum" : nil
-        }
+        guard shownVerdict(check) == .yes, check.headline != "Yes, it's already planned." else { return nil }
+        // Close to your minimum says the most, so it comes first.
+        if nearFloor(check) { return "Fits, but close to your minimum" }
+        guard let cushion = check.room.cushion else { return nil }
         let keepOnly = !(check.card != nil && !check.cash.beyondHorizon) && cushion - (check.room.keep ?? 0) <= 0
         return keepOnly ? "Fits, but tight before payday" : "Fits from extra cash"
     }

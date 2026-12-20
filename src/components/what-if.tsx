@@ -402,7 +402,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
                               >
                                 <span className="block truncate text-[10px] text-muted">{t.label}</span>
                                 <span className="block text-[11px] font-semibold text-ink">{formatShort(t.date)}</span>
-                                <span className={`block text-[11px] font-bold ${lookOf(t.c).word}`}>{lookOf(t.c).icon} {shownVerdict(t.c) !== t.c.verdict ? "On limits" : yesEyebrow(t.c) ? (yesEyebrow(t.c)!.startsWith("Fits,") ? "Tight" : "Extra cash") : verdictWord(t.c)}</span>
+                                <span className={`block text-[11px] font-bold ${lookOf(t.c).word}`}>{lookOf(t.c).icon} {overToday(t) ? "Over limit" : shownVerdict(t.c) !== t.c.verdict ? "On limits" : yesEyebrow(t.c) ? (yesEyebrow(t.c)!.startsWith("Fits,") ? "Tight" : "Extra cash") : verdictWord(t.c)}</span>
                               </button>
                             ))}
                           </div>

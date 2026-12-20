@@ -112,8 +112,10 @@ function nearFloor(check: AffordCheck): boolean {
 
 /** The small label over an amber yes: tight before payday (within spare cash) or past spare cash. Null otherwise. */
 export function yesEyebrow(check: AffordCheck): string | null {
-  if (shownVerdict(check) !== "yes") return null;
-  if (check.room.cushion == null) return check.headline !== "Yes, it's already planned." && nearFloor(check) ? "Fits, but close to your minimum" : null;
+  if (shownVerdict(check) !== "yes" || check.headline === "Yes, it's already planned.") return null;
+  // Close to your minimum says the most, so it comes first.
+  if (nearFloor(check)) return "Fits, but close to your minimum";
+  if (check.room.cushion == null) return null;
   const keepOnly = !(check.card && !check.cash.beyondHorizon) && check.room.cushion - (check.room.keep ?? 0) <= 0;
   return keepOnly ? "Fits, but tight before payday" : "Fits from extra cash";
 }

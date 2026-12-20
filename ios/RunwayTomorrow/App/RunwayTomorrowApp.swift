@@ -206,7 +206,7 @@ struct AskSheet: View {
 
     static func chips(_ screen: String) -> [String] {
         switch screen {
-        case "Bills": return ["What are all my subscriptions?", "Which bills went up lately?", "How much goes out on autopilot each month?"]
+        case "Bills": return ["What's coming out before payday?", "What are all my subscriptions?", "Which bills went up lately?"]
         case "Activity": return ["What did I spend most on this week?", "Any charges that look unusual?", "How much do I spend on coffee?"]
         case "Insights": return ["What kind of spender am I?", "Why do my weekends cost more?", "What's one easy thing I could change?"]
         case "Budget": return ["Which budget am I furthest over?", "How does this month compare to usual?", "Where is most of my money going?"]
