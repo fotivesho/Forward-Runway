@@ -352,6 +352,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
   const days = all ? f.days : f.days.filter((d) => shortSet.has(d.date));
   return (
     <section className="panel p-4" aria-labelledby="days-title">
+      <div className="mx-auto max-w-2xl">
       <div className="flex items-center justify-between gap-2">
       <h2 id="days-title" className="flex items-center text-base font-bold text-ink">
         Day by day
@@ -505,6 +506,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
       {f.days.length > 14 && (
         <button type="button" onClick={() => setAll((x) => !x)} className="mt-2 text-xs font-semibold text-brand">{all ? "Show fewer" : `Show all ${f.days.length} days`}</button>
       )}
+      </div>
     </section>
   );
 }
