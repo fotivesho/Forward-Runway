@@ -3954,6 +3954,9 @@
     "minimumPaymentCents": 32000
    }
   ],
+  "protectedIds": [
+   "00000000-0000-4000-8000-000000000003"
+  ],
   "expected": {
    "title": "Steady saver, weekend spender",
    "week": [
@@ -4064,8 +4067,8 @@
     }
    ],
    "runway": {
-    "months": 7.2,
-    "savingsCents": 1380000,
+    "months": 2.2,
+    "savingsCents": 420000,
     "monthlyCents": 192499
    }
   }
@@ -8013,6 +8016,9 @@
     "minimumPaymentCents": 32000
    }
   ],
+  "protectedIds": [
+   "00000000-0000-4000-8000-000000000003"
+  ],
   "expected": {
    "title": "Steady saver, bills on autopilot",
    "week": [
@@ -8119,8 +8125,8 @@
     }
    ],
    "runway": {
-    "months": 7.2,
-    "savingsCents": 1380000,
+    "months": 2.2,
+    "savingsCents": 420000,
     "monthlyCents": 192499
    }
   }
@@ -8557,6 +8563,9 @@
     "minimumPaymentCents": 32000
    }
   ],
+  "protectedIds": [
+   "00000000-0000-4000-8000-000000000003"
+  ],
   "expected": {
    "title": "Steady saver, bills on autopilot",
    "week": [
@@ -8644,8 +8653,8 @@
     }
    ],
    "runway": {
-    "months": 7.2,
-    "savingsCents": 1380000,
+    "months": 2.2,
+    "savingsCents": 420000,
     "monthlyCents": 192498
    }
   }

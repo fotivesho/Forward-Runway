@@ -123,7 +123,7 @@ struct InsightsView: View {
                     kept: OneOffs.confirmed(input.transactions),
                     profile: {
                         let bm = Budget.month(input, month: today, own: own, prefs: prefs)
-                        return MoneyProfile.of(txns: input.transactions, rules: input.rules, accounts: input.accounts, today: today, month: bm, auto: Autopilot.of(bm, rules: input.rules))
+                        return MoneyProfile.of(txns: input.transactions, rules: input.rules, accounts: input.accounts, today: today, month: bm, auto: Autopilot.of(bm, rules: input.rules), protectedIds: MoneyProfile.protectedGoalAccounts(input.goals))
                     }(),
                     month: ActivityMonth.of(input.transactions, today: today, rules: input.rules)
                 )
@@ -1117,7 +1117,7 @@ private struct RunwayCard: View {
                 Spacer()
                 Image(systemName: "checkmark.shield").font(.title3).foregroundStyle(Theme.brand)
             }
-            Text("If pay stopped today, your savings (\(Format.dollars(runway.savingsCents))) would cover housing, bills and subscriptions (\(Format.dollars(runway.monthlyCents)) a month) this long.")
+            Text("If pay stopped today, your savings (\(Format.dollars(runway.savingsCents)), not counting protected goals) would cover housing, bills and subscriptions (\(Format.dollars(runway.monthlyCents)) a month) this long.")
                 .font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             GeometryReader { geo in
                 ZStack(alignment: .leading) {

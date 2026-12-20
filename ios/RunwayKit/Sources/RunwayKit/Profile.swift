@@ -95,7 +95,7 @@ public struct MoneyProfile: Codable, Sendable, Hashable {
     }
 
     /// profile.ts moneyProfile.
-    public static func of(txns: [OneTimeTransaction], rules: [RecurringRule], accounts: [Account], today: Day, month bm: BudgetMonth, auto: Autopilot) -> MoneyProfile {
+    public static func of(txns: [OneTimeTransaction], rules: [RecurringRule], accounts: [Account], today: Day, month bm: BudgetMonth, auto: Autopilot, protectedIds: Set<String> = []) -> MoneyProfile {
         let from = today.adding(days: -(weeks * 7 - 1))
         let weekendDays: Set<Int> = [0, 5, 6]
         let recent = txns.filter { $0.direction == .outflow && $0.status == .posted && !Patterns.notSpendingTxn($0) && ($0.oneOff ?? "").isEmpty && $0.date >= from && $0.date <= today }
@@ -163,7 +163,7 @@ public struct MoneyProfile: Codable, Sendable, Hashable {
         }
 
         let monthly = auto.groups.filter { $0.key != .save }.reduce(0) { $0 + $1.cents }
-        let savingsAccts = accounts.filter { $0.kind == .savings && $0.archived != true && $0.balanceCents != nil }
+        let savingsAccts = accounts.filter { $0.kind == .savings && $0.archived != true && $0.balanceCents != nil && !protectedIds.contains($0.id) }
         let savingsCents = savingsAccts.reduce(0) { $0 + ($1.balanceCents ?? 0) }
         let runway = monthly > 0 && !savingsAccts.isEmpty
             ? Runway(months: (Double(savingsCents * 10) / Double(monthly)).rounded() / 10, savingsCents: savingsCents, monthlyCents: monthly) : nil
@@ -171,5 +171,12 @@ public struct MoneyProfile: Codable, Sendable, Hashable {
         let first = savePct >= 10 ? "Steady saver" : freq != nil ? "Steady earner" : "Finding your rhythm"
         let second = weekendPct >= 55 ? "weekend spender" : autoCount >= 6 ? "bills on autopilot" : "everyday planner"
         return MoneyProfile(title: "\(first), \(second)", week: week, traits: traits, move: move, every100: every100, runway: runway)
+    }
+}
+
+extension MoneyProfile {
+    /// Accounts that back protected goals: never counted as emergency runway.
+    public static func protectedGoalAccounts(_ goals: [SavingsGoal]) -> Set<String> {
+        Set(goals.filter { $0.protected == true }.compactMap(\.accountId))
     }
 }

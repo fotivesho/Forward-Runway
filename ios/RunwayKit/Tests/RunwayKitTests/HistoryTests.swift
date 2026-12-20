@@ -146,7 +146,7 @@ struct ActivityTests {
 struct ProfileTests {
     struct Case: Decodable {
         let today: Day; let month: BudgetMonth; let transactions: [OneTimeTransaction]
-        let rules: [RecurringRule]; let accounts: [Account]; let expected: MoneyProfile
+        let rules: [RecurringRule]; let accounts: [Account]; let protectedIds: [String]; let expected: MoneyProfile
     }
 
     @Test("Money profile matches the website")
@@ -156,7 +156,7 @@ struct ProfileTests {
         #expect(cases.contains { $0.expected.move != nil } && cases.contains { $0.expected.runway != nil })
         for c in cases {
             let auto = Autopilot.of(c.month, rules: c.rules)
-            #expect(MoneyProfile.of(txns: c.transactions, rules: c.rules, accounts: c.accounts, today: c.today, month: c.month, auto: auto) == c.expected, "\(c.today.iso)")
+            #expect(MoneyProfile.of(txns: c.transactions, rules: c.rules, accounts: c.accounts, today: c.today, month: c.month, auto: auto, protectedIds: Set(c.protectedIds)) == c.expected, "\(c.today.iso)")
         }
     }
 

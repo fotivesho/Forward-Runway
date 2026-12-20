@@ -54,7 +54,7 @@ export function shares(cents: number[]): number[] {
   return out;
 }
 
-export function moneyProfile(txns: OneTimeTransaction[], rules: RecurringRule[], accounts: Account[], today: ISODate, bm: BudgetMonth, auto: Autopilot): MoneyProfile {
+export function moneyProfile(txns: OneTimeTransaction[], rules: RecurringRule[], accounts: Account[], today: ISODate, bm: BudgetMonth, auto: Autopilot, protectedIds: Set<string> = new Set()): MoneyProfile {
   const from = addDays(today, -(WEEKS * 7 - 1));
   const recent = txns.filter((t) => t.direction === "out" && t.status === "posted" && !notSpendingTxn(t) && !t.oneOff && t.date >= from && t.date <= today);
 
@@ -128,7 +128,7 @@ export function moneyProfile(txns: OneTimeTransaction[], rules: RecurringRule[],
 
   // Runway: savings over what has to be paid each month.
   const monthly = auto.groups.filter((x) => x.key !== "save").reduce((t, x) => t + x.cents, 0);
-  const savingsAccts = accounts.filter((a) => a.kind === "savings" && !a.archived && a.balanceCents != null);
+  const savingsAccts = accounts.filter((a) => a.kind === "savings" && !a.archived && a.balanceCents != null && !protectedIds.has(a.id));
   const savingsCents = savingsAccts.reduce((t, a) => t + (a.balanceCents ?? 0), 0);
   const runway = monthly > 0 && savingsAccts.length > 0 ? { months: Math.round((savingsCents * 10) / monthly) / 10, savingsCents, monthlyCents: monthly } : null;
 
@@ -140,7 +140,7 @@ export function moneyProfile(txns: OneTimeTransaction[], rules: RecurringRule[],
 /** The profile from a snapshot, with this month's budget and Autopilot as Budget builds them (no plans). */
 export function profileFor(s: Snapshot, today: ISODate): MoneyProfile {
   const bm = budgetMonth(s, today, today, []);
-  return moneyProfile(s.transactions, s.rules, s.accounts, today, bm, autopilot(bm, s.rules));
+  return moneyProfile(s.transactions, s.rules, s.accounts, today, bm, autopilot(bm, s.rules), protectedGoalAccounts(s.goals));
 }
 
 const usd = (c: number) => `$${Math.round(Math.abs(c) / 100).toLocaleString("en-US")}`;
@@ -174,4 +174,9 @@ export function profileFacts(p: MoneyProfile): string[] {
   if (p.every100) lines.push(`Of every $100 of pay this month: ${p.every100.map((e) => `${E100[e.key]} $${e.share}`).join(", ")}.`);
   if (p.runway) lines.push(`Savings of ${usd(p.runway.savingsCents)} cover ${p.runway.months} months of home, bills and subscriptions (${usd(p.runway.monthlyCents)} a month).`);
   return lines;
+}
+
+/** Accounts that back protected goals: never counted as emergency runway. */
+export function protectedGoalAccounts(goals: { protected?: boolean; accountId?: string | null }[]): Set<string> {
+  return new Set(goals.filter((g) => g.protected && g.accountId).map((g) => g.accountId as string));
 }

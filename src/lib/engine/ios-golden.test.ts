@@ -11,7 +11,7 @@
 import { duplicateRules, repeatsOf } from "@/lib/view/repeats";
 import { autopilot, needsLook } from "@/lib/view/autopilot";
 import { activityMonth } from "@/lib/view/activity";
-import { moneyProfile } from "@/lib/view/profile";
+import { moneyProfile, protectedGoalAccounts } from "@/lib/view/profile";
 import type { RecurringRule } from "@/lib/engine";
 import { describe, expect, test } from "vitest";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -1142,7 +1142,8 @@ describe("iOS golden fixtures", () => {
       return {
         today, month,
         transactions: JSON.parse(JSON.stringify(txns)), rules: JSON.parse(JSON.stringify(snap.rules)), accounts: JSON.parse(JSON.stringify(snap.accounts)),
-        expected: moneyProfile(txns, snap.rules, snap.accounts, today, month, auto),
+        protectedIds: [...protectedGoalAccounts(snap.goals)],
+        expected: moneyProfile(txns, snap.rules, snap.accounts, today, month, auto, protectedGoalAccounts(snap.goals)),
       };
     });
     sync("profile.json", profiles);
