@@ -1,5 +1,6 @@
 import { addDays, type ISODate } from "@/lib/dates";
-import { checkAffordability, type AffordContext } from "@/lib/engine";
+import { buildForecast, checkAffordability, goalSlowdown, type AffordContext } from "@/lib/engine";
+import { goalLines } from "./accounts";
 import { doableTitle, shownVerdict } from "./afford-text";
 
 /** Something you want, with a price and no date yet. */
@@ -41,4 +42,21 @@ export function somedayWays(ctx: AffordContext, items: SomedayItem[], fits: Reco
 export function somedaySorted(items: SomedayItem[], fits: Record<string, ISODate | null>): SomedayItem[] {
   const at = (it: SomedayItem) => fits[it.id] ?? "9";
   return [...items].sort((a, b) => (at(a) < at(b) ? -1 : at(a) > at(b) ? 1 : a.cents - b.cents));
+}
+
+/**
+ * For one that fits: the goal that's behind which buying it on that day slows ("Fits now · slows Wedding").
+ * Missing when none. The same in the app (Someday.slows).
+ */
+export function somedaySlows(ctx: AffordContext, items: SomedayItem[], fits: Record<string, ISODate | null>): Record<string, string> {
+  const out: Record<string, string> = {};
+  if (!ctx.input.goals.some((g) => g.targetDate && g.accountId)) return out;
+  const lines = goalLines({ goals: ctx.input.goals, rules: ctx.input.rules, overrides: ctx.input.overrides }, ctx.input.today, buildForecast(ctx.input, 90));
+  for (const it of items) {
+    const d = fits[it.id];
+    if (!d) continue;
+    const g = goalSlowdown(ctx.input, lines, { amountCents: it.cents, date: d }, ctx.usualByDay);
+    if (g) out[it.id] = g.name;
+  }
+  return out;
 }

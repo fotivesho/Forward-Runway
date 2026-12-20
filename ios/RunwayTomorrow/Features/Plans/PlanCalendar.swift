@@ -597,6 +597,11 @@ struct SomedayCard: View {
                 Label(Self.when(fit, today: state.today, way: state.somedayWays[it.id]), systemImage: fit == nil ? "hourglass" : "checkmark.circle.fill")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(fit == nil ? AnyShapeStyle(.secondary) : AnyShapeStyle(Theme.brand))
+                if let goal = state.somedaySlows[it.id] {
+                    Text("Slows \(goal)")
+                        .font(.caption)
+                        .foregroundStyle(Theme.warn)
+                }
             }
             Spacer(minLength: 8)
             Text(Format.dollars(it.cents))

@@ -4,7 +4,7 @@ import { useContext, useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Check, Plus } from "lucide-react";
 import { formatShort, type ISODate } from "@/lib/dates";
-import { somedayFits, somedaySorted, somedayWays, type SomedayItem } from "@/lib/view/someday";
+import { somedayFits, somedaySlows, somedaySorted, somedayWays, type SomedayItem } from "@/lib/view/someday";
 import { toEngineInput } from "@/lib/data/snapshot";
 import { readTitle } from "@/lib/view/estimate";
 import { addSomeday, planSomeday, removeSomeday } from "@/app/app/actions";
@@ -32,11 +32,11 @@ export function Someday({ items: initial, paydays }: { items: SomedayItem[]; pay
   const [, start] = useTransition();
 
   // The first day it fits: today, then each payday ahead (checked like a plan, nothing else changes).
-  const { fits, ways } = useMemo(() => {
-    if (!ctx) return { fits: {} as Record<string, ISODate | null>, ways: {} as Record<string, string | null> };
+  const { fits, ways, slows } = useMemo(() => {
+    if (!ctx) return { fits: {} as Record<string, ISODate | null>, ways: {} as Record<string, string | null>, slows: {} as Record<string, string> };
     const c = { input: toEngineInput(ctx.snapshot, ctx.today), events: ctx.events, calendarIncomplete: ctx.calendarIncomplete, nextPayday: ctx.nextPayday, usualByDay: ctx.usualByDay };
     const fits = somedayFits(c, items, paydays, ctx.today);
-    return { fits, ways: somedayWays(c, items, fits, ctx.today) };
+    return { fits, ways: somedayWays(c, items, fits, ctx.today), slows: somedaySlows(c, items, fits) };
   }, [ctx, items, paydays]);
   // Not as is in the next 3 months: what would make it fit now (savings, usually), as "Can I afford it?" says it.
   const when = (d: ISODate | null | undefined, id?: string) =>
@@ -86,7 +86,7 @@ export function Someday({ items: initial, paydays }: { items: SomedayItem[]; pay
               <Glyph name={it.category ?? "plan"} size="md" />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[16px] font-semibold text-ink">{it.title}</span>
-                <span className={`block text-[13px] ${fits[it.id] ? "text-brand" : "text-faint"}`}>{when(fits[it.id], it.id)}</span>
+                <span className={`block text-[13px] ${fits[it.id] ? "text-brand" : "text-faint"}`}>{when(fits[it.id], it.id)}{slows[it.id] && <span className="text-warn"> · slows {slows[it.id]}</span>}</span>
               </span>
               <Money cents={it.cents} whole className="shrink-0 text-[16px] font-semibold tabular text-ink" />
             </button>

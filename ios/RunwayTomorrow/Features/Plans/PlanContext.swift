@@ -16,6 +16,8 @@ nonisolated struct PlanState: Sendable {
     var somedayFits: [String: Day] = [:]
     /// For one that doesn't fit as is: what would make it fit today ("Needs $876 from Emergency fund.").
     var somedayWays: [String: String] = [:]
+    /// One that fits but slows a goal that's behind: that goal's name (as on the website).
+    var somedaySlows: [String: String] = [:]
 
     var today: Day { input.today }
     /// Plans as the advisor sees them, duplicates left out.
@@ -40,6 +42,7 @@ nonisolated struct PlanState: Sendable {
             let fits = Someday.fits(state.context(), book.someday, paydays: limits.payPeriods.map(\.start), today: input.today)
             state.somedayFits = fits
             state.somedayWays = Someday.ways(state.context(), book.someday, fits: fits, today: input.today)
+            state.somedaySlows = Someday.slows(state.context(), book.someday, fits: fits)
             state.someday = Someday.sorted(book.someday, fits)
         }
         return state

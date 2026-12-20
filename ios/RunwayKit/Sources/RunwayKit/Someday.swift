@@ -45,6 +45,19 @@ public enum Someday {
         return out
     }
 
+    /// somedaySlows: for one that fits, the goal that's behind which buying it on that day slows
+    /// ("Fits now · slows Wedding"). Missing when none.
+    public static func slows(_ ctx: AffordContext, _ items: [SomedayItem], fits: [String: Day]) -> [String: String] {
+        var out: [String: String] = [:]
+        guard ctx.input.goals.contains(where: { $0.targetDate != nil && $0.accountId != nil }) else { return out }
+        let lines = GoalLine.all(ctx.input, forecast: ForecastEngine.build(ctx.input, horizonDays: 90))
+        for it in items {
+            guard let d = fits[it.id] else { continue }
+            if let g = GoalFit.slowdown(ctx.input, lines: lines, amountCents: it.cents, date: d, byDay: ctx.usualByDay) { out[it.id] = g.name }
+        }
+        return out
+    }
+
     /// somedaySorted: soonest to fit first, then cheapest; ones that don't fit yet last.
     public static func sorted(_ items: [SomedayItem], _ fits: [String: Day]) -> [SomedayItem] {
         let at = { (it: SomedayItem) in fits[it.id]?.iso ?? "9" }

@@ -4,11 +4,12 @@ import Link from "next/link";
 import { useDeferredValue, useMemo, useState } from "react";
 import { addDays, formatShort, formatWeekday, isISODate, type ISODate } from "@/lib/dates";
 import { parseDollars } from "@/lib/money";
-import { checkAffordability } from "@/lib/engine";
+import { checkAffordability, goalSlowdown } from "@/lib/engine";
+import { goalLines } from "@/lib/view/accounts";
 import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
 import type { buildDashboard } from "@/lib/view/dashboard";
 import { LOOK, dollars, explain } from "./afford-result";
-import { fitsOutright, shownVerdict, todayLine } from "@/lib/view/afford-text";
+import { fitsOutright, goalSlowText, shownVerdict, todayLine } from "@/lib/view/afford-text";
 import { Modal } from "./modal";
 import { DayStrip } from "./day-strip";
 
@@ -53,6 +54,11 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
     return { fits: null, miss };
   }, [input, check, cents, date, snapshot.accounts, m]);
   const onCard = cardTry?.fits ?? null;
+  // Your goals in it: a goal that's behind, and how much less a month you could add to it after buying (debit).
+  const slows = useMemo(
+    () => (input && check && cents && !onCard && shownVerdict(check) !== "not_yet" ? goalSlowdown(input, goalLines(snapshot, today, m.forecast90), { amountCents: cents, date }, m.usualByDay) : null),
+    [input, check, cents, onCard, snapshot, today, m, date],
+  );
   // Checked the card and it doesn't fit either: say so, so it's clear it was considered.
   const cardMiss = cardTry?.miss ?? null;
 
@@ -116,6 +122,7 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
                   <p className={`mt-1 leading-snug text-ink ${onCard ? "text-sm" : "text-base font-semibold"}`}>{said.why}</p>
                 </div>
                 {onToday && <p className="px-1 text-[13px] font-semibold text-ink">{onToday}</p>}
+                {slows && <p className="px-1 text-[13px] text-muted">{goalSlowText(slows)}</p>}
                 {cardMiss?.room ? (
                   <p className="px-1 text-[13px] text-muted">On credit it doesn&apos;t fit either: your {cardMiss.name} has room for {dollars(cardMiss.room.cents)} more on the {formatShort(cardMiss.room.due)} bill.</p>
                 ) : cardMiss && cardMiss.low.cents < check.floorCents && (

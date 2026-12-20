@@ -76,6 +76,12 @@ export function todayLine(check: AffordCheck, amountCents: number, leftTodayCent
   return `That's ${dollars((amt - left) * 100)} over today's ${dollars(left * 100)} limit, so the days ahead get a little less.`;
 }
 
+/** A purchase and a goal that's behind: "Slows your Wedding goal: you could add up to $580 more a month to it now, $380 after this." */
+export function goalSlowText(g: { name: string; beforeCents: number; afterCents: number }): string {
+  const after = g.afterCents > 0 ? `${dollars(g.afterCents)} after this` : "nothing after this";
+  return `Slows your ${g.name} goal: you could add up to ${dollars(g.beforeCents)} more a month to it now, ${after}.`;
+}
+
 /** Why checking goes under $0 that day: ", when the $3,295 Visa Rewards bill is paid" (that day), or
  * ", after the $3,295 Visa Rewards bill on Jan 15" (earlier that week). */
 export function zeroWhen(check: AffordCheck): string {

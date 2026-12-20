@@ -14,7 +14,7 @@ import { addDays, diffDays, formatShort } from "@/lib/dates";
 import { archiveAccount, deleteAccount, deleteGoal, deleteStatement, markStatementPaid, setGoalDate } from "@/app/app/actions";
 import { ReplaceWithBankForm } from "@/components/replace-with-bank";
 import { BankAccountPanel } from "@/components/bank-account-panel";
-import { buildForecast, goalFit } from "@/lib/engine";
+import { buildForecast, goalFit, goalPace } from "@/lib/engine";
 import { predict, spendModel } from "@/lib/view/patterns";
 import { cardBills } from "@/lib/view/card-room";
 import { toEngineInput } from "@/lib/data/snapshot";
@@ -173,15 +173,15 @@ export function AccountsView({
           {/* Progress first: saved, what's going in, and what it takes to get there on time. */}
           {(() => {
             const left = Math.max(0, g.targetCents - bal);
-            const months = g.targetDate ? Math.max(1, diffDays(today, g.targetDate) / 30.4) : null;
-            const need = months ? Math.ceil(left / months / 100) * 100 : null;
+            // What it takes a month, today's pace, and the extra past it (the same helper Can I afford it? uses).
+            const gp = goalPace(g, bal, reach, today);
+            const need = gp?.needCents ?? null;
             // Keep today's pace instead: roughly when it gets there, so short isn't the only answer.
-            const exact = g.targetDate ? diffDays(today, g.targetDate) / 30.4 : 0;
-            const pace = reach != null && exact > 0 ? (reach - bal) / exact : 0;
+            const pace = gp?.paceCents ?? 0;
             const at = pace > 0 && left / pace <= 120 ? addDays(today, Math.ceil((left / pace) * 30.4)) : null;
             const atLabel = at ? `${formatShort(at).split(" ")[0]} ${at.slice(0, 4)}` : null;
             // Can you afford the monthly amount? The extra past today's pace, with your usual line in it.
-            const extra = need != null && left > 0 && !(reach != null && reach >= g.targetCents) ? Math.max(0, need - Math.round(Math.max(0, pace) / 100) * 100) : 0;
+            const extra = gp?.extraCents ?? 0;
             const fit = extra > 0 ? goalFit(input, g, extra, usualByDay) : null;
             return (
               <div className="rounded-xl bg-surface-2/60 p-3 text-[13px] text-muted">

@@ -34,6 +34,12 @@ public enum AffordText {
         return "That's \(dollars((amt - left) * 100)) over today's \(dollars(left * 100)) limit, so the days ahead get a little less."
     }
 
+    /// A purchase and a goal that's behind (afford-text.ts goalSlowText).
+    public static func goalSlowText(_ g: GoalFit.Slowdown) -> String {
+        let after = g.afterCents > 0 ? "\(dollars(g.afterCents)) after this" : "nothing after this"
+        return "Slows your \(g.name) goal: you could add up to \(dollars(g.beforeCents)) more a month to it now, \(after)."
+    }
+
     public static func dollars(_ c: Cents) -> String {
         let r = ForecastEngine.jsRound(Double(c) / 100)
         return (c < 0 ? "\u{2212}$" : "$") + Money.grouped(UInt(abs(r)))

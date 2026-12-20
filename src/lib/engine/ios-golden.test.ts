@@ -18,11 +18,11 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { buildForecast } from "./forecast";
 import { lowestRecentPay, withPayFloors } from "./pay-varies";
-import { goalFit } from "./goal-fit";
+import { goalFit, goalPace, goalSlowdown } from "./goal-fit";
 import { compareScenario, type Adjustment } from "./scenario";
 import { planPurchase, type PurchaseRequest } from "./purchase";
 import { checkAffordability, previewOption, type AffordContext, type AffordRequest } from "./afford";
-import { explain, todayLine } from "@/lib/view/afford-text";
+import { explain, goalSlowText, todayLine } from "@/lib/view/afford-text";
 import { cardRoomFor } from "./card-room";
 import { everydayPaySplit } from "./everyday-cash";
 import { computeAllowance, planDailySpending, type PlannedEvent, type PlanOptions } from "./advisor";
@@ -44,7 +44,7 @@ import { categoryItems, spendingReport } from "../view/budget";
 import { categoryRows, periodFrac } from "../view/category-history";
 import { shortfallWays } from "../view/shortfall";
 import { buildDashboard, capDays, pickQuestion } from "../view/dashboard";
-import { DEMO_SOMEDAY, somedayFits, somedaySorted, somedayWays } from "../view/someday";
+import { DEMO_SOMEDAY, somedayFits, somedaySlows, somedaySorted, somedayWays } from "../view/someday";
 import { dayShape, dueTrips, leanDays } from "../view/day-shape";
 import { daySpendOf, limitLogs, streakHistoryOf, streakOf, weekRecapOf } from "../view/streak";
 import { noticed } from "../view/noticed";
@@ -939,7 +939,7 @@ describe("iOS golden fixtures", () => {
           const items = [...DEMO_SOMEDAY, { id: "x1", title: "Book", cents: 2_000, category: null }, { id: "x2", title: "Laptop", cents: 250_000, category: "Shopping" }];
           const sctx = { input: toEngineInput(s, today), events: m.planned, calendarIncomplete: m.coverage.incomplete, nextPayday: m.nextPayday };
           const fits = somedayFits(sctx, items, m.payPeriods.map((p) => p.start), today);
-          return { items, paydays: m.payPeriods.map((p) => p.start), fits, sorted: somedaySorted(items, fits).map((i) => i.id), ways: somedayWays(sctx, items, fits, today) };
+          return { items, paydays: m.payPeriods.map((p) => p.start), fits, sorted: somedaySorted(items, fits).map((i) => i.id), ways: somedayWays(sctx, items, fits, today), slows: somedaySlows(sctx, items, fits) };
         })(),
         views: [...m.allEvents, ...m.duplicates].map((v) => ({ id: v.event.id, duplicate: !!v.duplicate, advice: v.advice ?? null, check: v.check ?? null, checkDebit: v.checkDebit ?? null, checkCredit: v.checkCredit ?? null, creditCardId: v.creditCardId ?? null })),
       };
@@ -1435,6 +1435,25 @@ describe("iOS golden fixtures", () => {
       "goal-fit.json",
       { input, byDay, accountId: goal.accountId, targetDate: goal.targetDate ?? null, cases: [50_000, 96_100, 156_100, 0].map((extra) => ({ extra, out: goalFit(input, goal, extra, byDay) })) },
     );
+  });
+
+  test("a purchase slows a goal that's behind", () => {
+    const today = "2026-12-19";
+    const snap = demoSnapshot(today, "2026-12-19T15:00:00.000Z");
+    const input = toEngineInput(snap, today);
+    const f = buildForecast(input, 90);
+    const model = spendModel(snap, today);
+    const byDay = model ? predict(model, today, f.endDate).byDay : {};
+    const lines = goalLines(snap, today, f);
+    const paces = snap.goals.map((g) => {
+      const l = lines.find((x) => x.id === g.id)!;
+      return { targetCents: g.targetCents, targetDate: g.targetDate ?? null, balance: l.balance, reach: l.reach, out: goalPace(g, l.balance, l.reach, today) };
+    });
+    const cases = [5_000, 60_000, 120_000, 250_000].flatMap((amount) => [today, "2027-01-05"].map((date) => {
+      const out = goalSlowdown(input, lines, { amountCents: amount, date }, byDay);
+      return { amount, date, out, text: out ? goalSlowText(out) : null };
+    }));
+    sync("goal-slowdown.json", { input, byDay, lines, today, paces, cases });
   });
 
   test("my pay varies", () => {

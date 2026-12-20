@@ -112,7 +112,7 @@ export interface GoalLine {
  * With no repeating transfer into it, the goal's planned monthly amount is the pace (the forecast sets it
  * aside on the 1st).
  */
-export function goalLines(s: Snapshot, today: ISODate, forecast: Forecast): GoalLine[] {
+export function goalLines(s: Pick<Snapshot, "goals" | "rules" | "overrides">, today: ISODate, forecast: Forecast): GoalLine[] {
   return s.goals.map((g: Goal) => {
     const balance = g.accountId ? (forecast.openingByAccount[g.accountId] ?? 0) : 0;
     const move = g.accountId ? s.rules.find((r) => r.active !== false && r.kind === "savings_transfer" && r.toAccountId === g.accountId) : undefined;

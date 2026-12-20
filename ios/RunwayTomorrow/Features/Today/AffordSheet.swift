@@ -36,6 +36,8 @@ struct AffordSheet: View {
     @State private var cardFits: (id: String, name: String, due: Day?, bill: Cents?, low: Cents, lowDate: Day)?
     /// Checked the card and it doesn't fit either (under your minimum): said, so it's clear it was considered.
     @State private var cardMiss: (name: String, low: Cents, lowDate: Day, room: Cents?, due: Day?)?
+    /// A goal that's behind, and how much less a month you could add to it after buying (as on the website).
+    @State private var slows: GoalFit.Slowdown?
 
     enum When: Hashable { case today, tomorrow, payday, pick }
 
@@ -126,6 +128,12 @@ struct AffordSheet: View {
                                 .font(.footnote.weight(.semibold))
                                 .frame(maxWidth: .infinity, alignment: .leading)
                         }
+                        if let slows {
+                            Text(AffordText.goalSlowText(slows))
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                        }
                         if let miss = cardMiss {
                             Text(miss.room != nil && miss.due != nil
                                  ? "On credit it doesn't fit either: your \(miss.name) has room for \(AffordText.dollars(miss.room!)) more on the \(miss.due!.short) bill."
@@ -160,7 +168,7 @@ struct AffordSheet: View {
         .tint(Theme.brand)
         .task(id: CheckKey(input: input, request: request)) {
             guard let request else {
-                withAnimation(.smooth) { check = nil; cardFits = nil; cardMiss = nil }
+                withAnimation(.smooth) { check = nil; cardFits = nil; cardMiss = nil; slows = nil }
                 return
             }
             // A short pause so typing "1200" checks once, not four times.
@@ -190,8 +198,18 @@ struct AffordSheet: View {
                     }
                 }
             }
+            // Your goals in it (debit, and only when it can fit): the goal it slows most.
+            var slow: GoalFit.Slowdown?
+            if fits == nil, paysCash, AffordText.shownVerdict(result) != .notYet {
+                let amountCents = request.amountCents, date = request.date
+                slow = await Task.detached(priority: .userInitiated) {
+                    let lines = GoalLine.all(ctx.input, forecast: ForecastEngine.build(ctx.input, horizonDays: 90))
+                    return GoalFit.slowdown(ctx.input, lines: lines, amountCents: amountCents, date: date, byDay: ctx.usualByDay)
+                }.value
+            }
             if Task.isCancelled { return }
             withAnimation(.smooth) {
+                slows = slow
                 cardFits = fits
                 cardMiss = miss
                 check = result
