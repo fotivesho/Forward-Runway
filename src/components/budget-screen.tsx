@@ -153,7 +153,10 @@ export function BudgetHero({
   verdict,
   plannedAhead = 0,
   overInRows = 0,
+  bridge,
 }: {
+  /** One quiet line tying "left to spend" (the month's budgets) to Today's spare cash (until payday). */
+  bridge?: React.ReactNode;
   /** What categories went past their own budget (spent plus plans): it comes out of what's left, so the rows below add up to the hero. */
   overInRows?: number;
   /** How the month is going, and today's number (cash ceiling, budget pace): the month you're in. */
@@ -208,7 +211,7 @@ export function BudgetHero({
   return (
     <section aria-label="This month" className="pt-1">
       <MonthBar label={month} nav={nav} />
-      <PayBar income={income} auto={b + sv} budgets={ev} spent={spent} ahead={plannedAhead} overInRows={overInRows} pace={pace} groups={groups} mode={mode} note={verdict && verdict.status !== "none" ? null : note} verdict={verdict}
+      <PayBar bridge={bridge} income={income} auto={b + sv} budgets={ev} spent={spent} ahead={plannedAhead} overInRows={overInRows} pace={pace} groups={groups} mode={mode} note={verdict && verdict.status !== "none" ? null : note} verdict={verdict}
         save={left > 0 && !balanced && mode !== "past" && monthStart ? <SaveTheRest cents={left} month={monthStart} accounts={savings} /> : null}
         incomeHref={incomeRow?.href} />
       {today && (
@@ -231,7 +234,8 @@ const heroStripes = (c: string) => `repeating-linear-gradient(135deg, ${c} 0 3px
  * as you spend, a mint tick where you should be today), then what's not planned yet (mint stripes).
  * When plans add up to more than pay, the part past the pay line turns red.
  */
-function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace, groups, mode, note, save, incomeHref, verdict }: {
+function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace, groups, mode, note, save, incomeHref, verdict, bridge }: {
+  bridge?: React.ReactNode;
   income: number; auto: number; budgets: number; spent: number; ahead?: number; overInRows?: number; pace?: number; groups: Array<{ key: AutoGroupKey; cents: number }>;
   mode: "now" | "past" | "plan"; note?: React.ReactNode; save?: React.ReactNode; incomeHref?: string; verdict?: SpendToday | null;
 }) {
@@ -293,6 +297,7 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace,
               </>
             )}
           </p>
+          {bridge && <p className="mt-1.5 text-[12.5px] leading-snug" style={{ color: HERO.soft }}>{bridge}</p>}
         </>
       ) : balanced ? (
         <p className="font-display text-[30px] leading-tight" style={{ color: HERO.mint }}>Every dollar has a job</p>

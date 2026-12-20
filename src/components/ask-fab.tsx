@@ -61,10 +61,10 @@ export function AskFab({ demo = false }: { demo?: boolean }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="fixed right-4 z-40 flex items-center gap-1.5 rounded-full bg-brand px-4 py-2.5 text-sm font-semibold text-[var(--color-brand-ink)] shadow-[0_10px_30px_-10px_rgba(0,0,0,0.55)] transition hover:brightness-110 active:scale-95 bottom-[calc(env(safe-area-inset-bottom)+5.5rem)] lg:bottom-6 lg:right-6"
+        className="fixed right-3 z-40 flex h-11 w-11 items-center justify-center gap-1.5 rounded-full bg-brand text-sm sm:right-4 sm:h-auto sm:w-auto sm:px-4 sm:py-2.5 font-semibold text-[var(--color-brand-ink)] shadow-[0_10px_30px_-10px_rgba(0,0,0,0.55)] transition hover:brightness-110 active:scale-95 bottom-[calc(env(safe-area-inset-bottom)+5.5rem)] lg:bottom-6 lg:right-6"
         aria-label={`Ask about your money (${screen.name})`}
       >
-        <Sparkles size={16} aria-hidden /> Ask
+        <Sparkles size={18} aria-hidden /><span className="hidden sm:inline">Ask</span>
       </button>
       <Modal open={open} onClose={() => setOpen(false)} title="Ask about your money" subtitle={`From ${screen.name}. Answers come from your own numbers.`} iconNode={<Sparkles size={18} className="text-brand" aria-hidden />}>
         <div className="space-y-3" aria-live="polite">
