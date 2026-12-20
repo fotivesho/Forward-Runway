@@ -327,6 +327,8 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
   // Nothing picked at first: the hero already answers today, so a day's breakdown opens when you tap it.
   const [selected, setSelected] = useState<ISODate | null>(null);
   const visible = days.slice(0, span);
+  // A new month starts its own budgets: say so where the limit steps on the 1st.
+  const monthStep = visible.find((d, i) => i > 0 && d.date.endsWith("-01") && Math.abs((d.capCents - d.eventCents) - (visible[i - 1]!.capCents - visible[i - 1]!.eventCents)) >= 500);
   const sel = days.find((d) => d.date === selected) ?? null;
   const fday = sel ? m.forecast90.days.find((d) => d.date === sel.date) : undefined;
   const planById = new Map(m.allEvents.map((v) => [v.event.id, v]));
@@ -421,7 +423,7 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
           {past.some((r) => !r.under) && <span><span className="font-bold text-out">+$</span> over</span>}
         </p>
       )}
-      {sel ? <DayCard sel={sel} fday={fday} planById={planById} today={today} onCard={(fday?.nonCashItems ?? []).filter((u) => u.kind === "card_purchase")} /> : <p className="mt-2 text-[12px] text-faint">Tap a day to see what&apos;s in it.{days.some((d) => d.estimate) ? " Faded days with ~ are estimates until their pay period starts." : ""}</p>}
+      {sel ? <DayCard sel={sel} fday={fday} planById={planById} today={today} onCard={(fday?.nonCashItems ?? []).filter((u) => u.kind === "card_purchase")} /> : <p className="mt-2 text-[12px] text-faint">Tap a day to see what&apos;s in it.{days.some((d) => d.estimate) ? " Faded days with ~ are estimates until their pay period starts." : ""}{monthStep ? ` From ${formatShort(monthStep.date)}, limits follow ${new Date(`${monthStep.date}T12:00:00`).toLocaleString("en-US", { month: "long" })}'s budgets.` : ""}</p>}
     </section>
   );
 }

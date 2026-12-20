@@ -314,7 +314,7 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
                 </p>
               )}
               {/* The same note as its row on Today: this plan tips its budget this month. */}
-              {overNote && !needs && <p className="mt-1.5 rounded-xl bg-warn/10 px-3 py-2 text-[12.5px] font-semibold text-warn">It {overNote}. Budget shows it the same way; raise that budget or trim another to make room.</p>}
+              {overNote && !needs && <p className="mt-1.5 rounded-xl bg-warn/10 px-3 py-2 text-[12.5px] font-semibold text-warn">{guessed ? <>At our estimate, it {overNote}. If the real price is lower it may fit; otherwise raise that budget or trim another.</> : <>It {overNote}. Budget shows it the same way; raise that budget or trim another to make room.</>}</p>}
               {!overNote && roomNote && !needs && <p className="mt-1.5 text-[12.5px] text-muted">{roomNote}</p>}
               {check && !advice?.userDecided ? (
                 <PlanImpact

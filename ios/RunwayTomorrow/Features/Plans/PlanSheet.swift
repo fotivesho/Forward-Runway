@@ -136,7 +136,9 @@ private struct PlanDetail: View {
                                 .foregroundStyle(.secondary)
                         }
                         if let over, !view.needsCost {
-                            Text("It puts \(over.category) \(Format.dollars(over.cents)) over. Budget shows it the same way; raise that budget or trim another to make room.")
+                            Text(guessed
+                                 ? "At our estimate, it puts \(over.category) \(Format.dollars(over.cents)) over. If the real price is lower it may fit; otherwise raise that budget or trim another."
+                                 : "It puts \(over.category) \(Format.dollars(over.cents)) over. Budget shows it the same way; raise that budget or trim another to make room.")
                                 .font(.footnote.weight(.semibold))
                                 .foregroundStyle(Theme.warn)
                                 .padding(10)

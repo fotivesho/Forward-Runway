@@ -571,6 +571,14 @@ private struct DayCapsStrip: View {
     }
 
     private var shown: ArraySlice<DayLimits.CapDay> { days.prefix(Int(span) ?? 7) }
+    /// A new month starts its own budgets: the 1st where the limit steps.
+    private var monthStep: Day? {
+        let s = Array(shown)
+        return s.indices.dropFirst().first { i in
+            s[i].cap.date.iso.hasSuffix("-01")
+                && abs((s[i].cap.capCents - s[i].cap.eventCents) - (s[i - 1].cap.capCents - s[i - 1].cap.eventCents)) >= 500
+        }.map { s[$0].cap.date }
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -615,6 +623,12 @@ private struct DayCapsStrip: View {
             .scrollIndicators(.hidden)
             .onChange(of: span) {
                 if !shown.contains(where: { $0.cap.date == selected }) { selected = today }
+            }
+            if let step = monthStep {
+                Text("From \(step.short), limits follow \(step.date().formatted(.dateTime.month(.wide)))'s budgets.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             if shown.contains(where: \.estimate) {
                 HStack(spacing: 12) {
