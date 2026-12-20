@@ -10,6 +10,7 @@ import { dollars } from "@/lib/view/afford-text";
 import { ReasonRows } from "@/components/reason-rows";
 import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
 import { lowWhy, realLine } from "@/lib/view/real-line";
+import { cardBills } from "@/lib/view/card-room";
 import { CashPath } from "./cash-path";
 import { Glyph } from "./icon";
 import { Info } from "./info";
@@ -323,6 +324,14 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [m, f, snapshot, today],
   );
+  // Each card bill as the card's own sheet says it (your usual pace), so the two screens show one number.
+  const sheetBills = useMemo(() => {
+    const out: Array<{ accountId: string; due: ISODate; cents: number }> = [];
+    for (const a of snapshot.accounts.filter((x) => x.kind === "credit_card" && !x.archived)) for (const b of cardBills(snapshot, today, a.id)) out.push({ accountId: a.id, due: b.due, cents: b.billCents });
+    return out;
+  }, [snapshot, today]);
+  // Paid on the next business day when the due date falls on a weekend: the bill due up to 3 days before.
+  const sheetBillFor = (it: { date: ISODate; postings: { accountId: string }[] }) => sheetBills.find((b) => it.postings.some((p) => p.accountId === b.accountId) && b.due <= it.date && diffDays(b.due, it.date) <= 3);
   const limitsLow = [pd.limitsLow.date, pd.limitsLow.cents] as const;
   // Slipping: how the low point at your limits moved since you last looked (yesterday or before).
   const [slip, setSlip] = useState<number | null>(null);
@@ -456,6 +465,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
                       {d.items.map((it) => {
                         // A card bill that hasn't closed: at your limits, like the end of day.
                         const card = pd.cardAtLimits[it.id];
+                        const sheet = card ? sheetBillFor({ date: d.date, postings: it.postings }) : undefined;
                         return (
                           <li key={it.id} className="flex items-center justify-between gap-2">
                             <span className="flex min-w-0 items-start gap-2"><Glyph name={it.cashEffectCents > 0 ? "income" : (KIND_GLYPH[it.kind] ?? it.category ?? "bill")} size="xs" />
@@ -463,13 +473,13 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
                                 <span className="block text-ink [overflow-wrap:anywhere]">{tidy(it.label)}</span>
                                 {card && (
                                   <span className="block text-[11px] text-faint">
-                                    <Money cents={card.onCard} whole /> on it now + ~<Money cents={card.toCome} whole /> at your limits until it closes
+                                    {sheet ? <>Due {formatShort(sheet.due)}{sheet.due !== d.date ? ", paid the next business day" : ""}. <Money cents={card.onCard} whole /> on it now; ~<Money cents={card.onCard + card.toCome} whole /> if you keep to your limits until it closes.</> : <><Money cents={card.onCard} whole /> on it now + ~<Money cents={card.toCome} whole /> at your limits until it closes</>}
                                   </span>
                                 )}
                               </span>
                             </span>
                             {card
-                              ? <span className="shrink-0 font-semibold text-out">~<Money cents={-(card.onCard + card.toCome)} sign whole /></span>
+                              ? <span className="shrink-0 font-semibold text-out">~<Money cents={-(sheet ? sheet.cents : card.onCard + card.toCome)} sign whole /></span>
                               : <Money cents={it.cashEffectCents} sign tone="auto" whole className="shrink-0 font-semibold" />}
                           </li>
                         );

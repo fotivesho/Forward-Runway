@@ -17,6 +17,8 @@ struct DayByDayCard: View {
     var lowDate: Day? = nil
     /// Pay periods and plans, to say where a small limit's pay period went (as on the website).
     var limits: DayLimits? = nil
+    /// Card bills as the card's sheet says them (forecast-view.tsx sheetBills).
+    var sheetBills: [SheetBill] = []
 
     @Environment(\.modelContext) private var context
     @Query(sort: \AccountRecord.sortOrder) private var accounts: [AccountRecord]
@@ -302,19 +304,21 @@ struct DayByDayCard: View {
                     ForEach(items) { it in
                         // A card bill that hasn't closed: at your limits, like the end of day.
                         let card = days.cardAtLimits[it.id]
+                        // Paid the next business day when due on a weekend: the bill due up to 3 days before.
+                        let sheet = card == nil ? nil : sheetBills.first { b in it.postings.contains { $0.accountId == b.accountId } && b.due <= r.date && b.due.days(until: r.date) <= 3 }
                         HStack(spacing: 10) {
                             Glyph(style: it.glyph, size: 26)
                             VStack(alignment: .leading, spacing: 1) {
                                 Text(it.label).font(.subheadline).lineLimit(2)
                                 if let card {
-                                    Text("\(Format.dollars(card.onCard)) on it now + ~\(Format.dollars(card.toCome)) at your limits until it closes")
+                                    Text(sheet.map { "Due \($0.due.short)\($0.due != r.date ? ", paid the next business day" : ""). \(Format.dollars(card.onCard)) on it now; ~\(Format.dollars(card.onCard + card.toCome)) if you keep to your limits until it closes." } ?? "\(Format.dollars(card.onCard)) on it now + ~\(Format.dollars(card.toCome)) at your limits until it closes")
                                         .font(.caption2)
                                         .foregroundStyle(.secondary)
                                         .fixedSize(horizontal: false, vertical: true)
                                 }
                             }
                             Spacer(minLength: 6)
-                            Text(card.map { "~" + Format.signedDollars(-($0.onCard + $0.toCome)) } ?? Format.signedDollars(it.cashEffectCents))
+                            Text(card.map { "~" + Format.signedDollars(-(sheet?.cents ?? ($0.onCard + $0.toCome))) } ?? Format.signedDollars(it.cashEffectCents))
                                 .font(.subheadline.weight(.semibold))
                                 .monospacedDigit()
                                 .foregroundStyle(it.cashEffectCents > 0 ? Theme.inflow : card != nil ? Theme.outflow : .primary)

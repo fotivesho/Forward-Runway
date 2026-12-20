@@ -3,6 +3,13 @@ import Observation
 import RunwayKit
 
 /// One point on the chart: a day's closing cash.
+/// A card's bill as its sheet shows it (card-room.ts cardBills).
+struct SheetBill: Hashable {
+    let accountId: String
+    let due: Day
+    let cents: Cents
+}
+
 struct BalancePoint: Identifiable, Hashable {
     let day: Day
     let date: Date
@@ -63,6 +70,8 @@ final class ForecastViewModel {
     private(set) var planDays: PlanDays?
     /// The limits with your plans set aside, and each plan's answer.
     private(set) var limits: DayLimits?
+    /// Each card bill as the card's own sheet says it (your usual pace), so Day by day shows the same number.
+    private(set) var sheetBills: [SheetBill] = []
     /// Today's number and the budget's pace: each day's limit follows both rules, as on Today.
     private(set) var spend: SpendToday?
 
@@ -97,6 +106,9 @@ final class ForecastViewModel {
         self.input = input
         horizon = Horizon(rawValue: horizonDays) ?? .threeMonths
         limits = PlanStore.limits(input, book)
+        sheetBills = input.accounts.filter { $0.kind == .creditCard && $0.archived != true }.flatMap { a in
+            CardBill.all(input, accountId: a.id).map { SheetBill(accountId: a.id, due: $0.room.due, cents: $0.room.billCents) }
+        }
         spend = limits.map { PlanStore.spendToday(input, $0, own: own, prefs: CloudSync.budgetPrefs()) }
         let long = ForecastEngine.build(input, horizonDays: Self.runwayHorizonDays)
         runway = RunwaySummary(long, real: RealLine.compute(input, long))
