@@ -83,7 +83,7 @@ export function answerLine(check: AffordCheck): string {
   // From the extra money already in checking, with little left above your minimum: still a yes, said plainly.
   if (v === "yes" && check.room.cushion != null && (check.lowestUsual ?? check.lowest).after.cents - check.floorCents < 25_000) return "Yes, but it's tight.";
   // Past this pay period's spare cash (or the max card bill): a yes, but never the same yes as a coffee.
-  if (v === "yes" && check.room.cushion != null) return check.cash.viaCard && !check.cash.beyondHorizon ? "Yes, but it's over your max card bill." : "Yes, but it's over your spare cash.";
+  if (v === "yes" && check.room.cushion != null) return check.cash.viaCard && !check.cash.beyondHorizon ? "Yes, but it's more than cash can pay on the bill." : "Yes, but it's over your spare cash.";
   if (v === "yes") return "Yes, you can.";
   if (v === "yes_with_plan") return check.action.kind === "move" ? "Only with savings." : "Only with a change.";
   return "Not yet.";
@@ -129,7 +129,7 @@ export function explain(check: AffordCheck, reservedCents = 0, fixLabel?: string
     if (r.cushion != null) {
       const past = r.cushion - (r.keep ?? 0);
       const stays = `Your balance stays at least ${dollars(after - floor)} above your ${dollars(floor)} minimum.`;
-      if (card) return { title: "Fits", why: `${card.name} bill ${formatShort(card.due)} becomes ${dollars(card.withCents)}, ${dollars(Math.ceil(r.cushion / 100) * 100)} more than your max bill, and the extra money already in checking covers it. ${stays}` };
+      if (card) return { title: "Fits", why: `${card.name} bill ${formatShort(card.due)} becomes ${dollars(card.withCents)}, ${dollars(Math.ceil(r.cushion / 100) * 100)} more than cash can pay on it, and the extra money already in checking covers it. ${stays}` };
       if (past <= 0) return { title: "Fits", why: `It leaves ${dollars(r.after)} of your spare cash for ${period}; the extra money already in checking covers the rest of your usual spending. ${stays}` };
       // Spare cash and what's past it add up to the price exactly, and spare cash is said the way the
       // spare cash tile says it (to the nearest dollar).

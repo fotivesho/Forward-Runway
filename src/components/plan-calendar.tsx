@@ -100,6 +100,9 @@ export function PlanCalendar({
   const planCaps = (d: ISODate) => plansOn(d).reduce((t, v) => t + (v.advice?.capCents ?? 0), 0);
   const dayTotal = (d: ISODate) => (baseline[d] == null ? null : paceLimit(st, today, d, baseline[d]!, planCaps(d)));
   const periodOf = (d: ISODate) => periods.find((p) => d >= p.start && d <= p.end) ?? null;
+  // After this pay period a day's limit is an estimate: "~", as Today shows it.
+  const firmEnd = periodOf(today)?.end ?? today;
+  const about = (d: ISODate) => (d > firmEnd ? "~" : "");
   const marksOn = (d: ISODate) => marks.filter((k) => k.date === d);
 
   // Plans that cost nothing (meetings, "not spending") stay out of the way.
@@ -146,7 +149,7 @@ export function PlanCalendar({
                 >
                   <span className={`tabular ${d === today ? "font-bold text-brand" : "text-ink"}`}>{Number(d.slice(8))}</span>
                   {!past && !outside && dayTotal(d) != null && (
-                    <Money cents={dayTotal(d)!} whole className={`text-[9px] leading-tight sm:text-[10px] ${plans.length ? "font-semibold text-ink" : "text-faint"}`} />
+                    <span className={`text-[9px] leading-tight sm:text-[10px] ${plans.length ? "font-semibold text-ink" : "text-faint"}`}>{about(d)}<Money cents={dayTotal(d)!} whole /></span>
                   )}
                   {plans.length > 0 && (
                     <span className="mt-0.5 flex items-center gap-0.5">
@@ -194,7 +197,7 @@ export function PlanCalendar({
           <div className="mb-2 rounded-xl border border-brand/30 bg-brand/[0.06] px-3 py-2 text-sm">
             <p className="flex justify-between gap-2">
               <span className="font-medium text-ink">Limit</span>
-              <Money cents={dayTotal(selected)!} whole className="text-base font-semibold text-brand" />
+              <span className="text-base font-semibold text-brand">{about(selected)}<Money cents={dayTotal(selected)!} whole /></span>
             </p>
             {planCaps(selected) > 0 && (
               <p className="text-xs text-muted">

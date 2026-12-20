@@ -41239,7 +41239,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "It's more than your max card bill, so $1,737 comes from the extra money already in checking. At your usual pace your balance stays at least $103 above your minimum."
+     "detail": "It's more than what cash can pay on that card bill, so $1,737 comes from the extra money already in checking. At your usual pace your balance stays at least $103 above your minimum."
     },
     "alternatives": [],
     "plan": {
@@ -41298,7 +41298,7 @@
    ],
    "said": {
     "title": "Fits",
-    "why": "Visa Rewards bill Jan 15 becomes $890, $1,737 more than your max bill, and the extra money already in checking covers it. Your balance stays at least $103 above your $500 minimum."
+    "why": "Visa Rewards bill Jan 15 becomes $890, $1,737 more than cash can pay on it, and the extra money already in checking covers it. Your balance stays at least $103 above your $500 minimum."
    },
    "todayLine": null,
    "answer": "Yes, but it's tight."
@@ -41499,7 +41499,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "It's more than your max card bill, so $1,737 comes from the extra money already in checking. At your usual pace your balance stays at least $103 above your minimum."
+     "detail": "It's more than what cash can pay on that card bill, so $1,737 comes from the extra money already in checking. At your usual pace your balance stays at least $103 above your minimum."
     },
     "alternatives": [],
     "plan": {
@@ -41558,7 +41558,7 @@
    ],
    "said": {
     "title": "Fits",
-    "why": "Visa Rewards bill Jan 15 becomes $890, $1,737 more than your max bill, and the extra money already in checking covers it. Your balance stays at least $103 above your $500 minimum."
+    "why": "Visa Rewards bill Jan 15 becomes $890, $1,737 more than cash can pay on it, and the extra money already in checking covers it. Your balance stays at least $103 above your $500 minimum."
    },
    "todayLine": null,
    "answer": "Yes, but it's tight."
@@ -41759,7 +41759,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "It's more than your max card bill, so $545 comes from the extra money already in checking. At your usual pace your balance stays at least $128 above your minimum."
+     "detail": "It's more than what cash can pay on that card bill, so $545 comes from the extra money already in checking. At your usual pace your balance stays at least $128 above your minimum."
     },
     "alternatives": [],
     "plan": {
@@ -41818,7 +41818,7 @@
    ],
    "said": {
     "title": "Fits",
-    "why": "Visa Rewards bill Feb 15 becomes $560, $545 more than your max bill, and the extra money already in checking covers it. Your balance stays at least $128 above your $500 minimum."
+    "why": "Visa Rewards bill Feb 15 becomes $560, $545 more than cash can pay on it, and the extra money already in checking covers it. Your balance stays at least $128 above your $500 minimum."
    },
    "todayLine": null,
    "answer": "Yes, but it's tight."
@@ -42867,7 +42867,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than your max card bill, so $1,840 comes from the extra money already in checking. At your usual pace your balance stays at least $0 above your minimum."
+      "detail": "It's more than what cash can pay on that card bill, so $1,840 comes from the extra money already in checking. At your usual pace your balance stays at least $0 above your minimum."
      },
      "alternatives": [],
      "plan": {
@@ -43919,7 +43919,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than your max card bill, so $1,840 comes from the extra money already in checking. At your usual pace your balance stays at least $0 above your minimum."
+      "detail": "It's more than what cash can pay on that card bill, so $1,840 comes from the extra money already in checking. At your usual pace your balance stays at least $0 above your minimum."
      },
      "alternatives": [],
      "plan": {
@@ -44177,7 +44177,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "It's more than your max card bill, so $820 comes from the extra money already in checking. At your usual pace your balance stays at least $128 above your minimum."
+     "detail": "It's more than what cash can pay on that card bill, so $820 comes from the extra money already in checking. At your usual pace your balance stays at least $128 above your minimum."
     },
     "alternatives": [],
     "plan": {
@@ -44236,7 +44236,7 @@
    ],
    "said": {
     "title": "Fits",
-    "why": "Visa Rewards bill Feb 15 becomes $835, $820 more than your max bill, and the extra money already in checking covers it. Your balance stays at least $128 above your $500 minimum."
+    "why": "Visa Rewards bill Feb 15 becomes $835, $820 more than cash can pay on it, and the extra money already in checking covers it. Your balance stays at least $128 above your $500 minimum."
    },
    "todayLine": null,
    "answer": "Yes, but it's tight."
@@ -45184,7 +45184,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than your max card bill, so $1,840 comes from the extra money already in checking. At your usual pace your balance stays at least $0 above your minimum."
+      "detail": "It's more than what cash can pay on that card bill, so $1,840 comes from the extra money already in checking. At your usual pace your balance stays at least $0 above your minimum."
      },
      "alternatives": [],
      "plan": {
@@ -46329,7 +46329,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than your max card bill, so $1,840 comes from the extra money already in checking. At your usual pace your balance stays at least $0 above your minimum."
+      "detail": "It's more than what cash can pay on that card bill, so $1,840 comes from the extra money already in checking. At your usual pace your balance stays at least $0 above your minimum."
      },
      "alternatives": [],
      "plan": {
@@ -46837,7 +46837,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "It's more than your max card bill, so $1,720 comes from the extra money already in checking. At your usual pace your balance stays at least $128 above your minimum."
+     "detail": "It's more than what cash can pay on that card bill, so $1,720 comes from the extra money already in checking. At your usual pace your balance stays at least $128 above your minimum."
     },
     "alternatives": [],
     "plan": {
@@ -46896,7 +46896,7 @@
    ],
    "said": {
     "title": "Fits",
-    "why": "Visa Rewards bill Feb 15 becomes $1,735, $1,720 more than your max bill, and the extra money already in checking covers it. Your balance stays at least $128 above your $500 minimum."
+    "why": "Visa Rewards bill Feb 15 becomes $1,735, $1,720 more than cash can pay on it, and the extra money already in checking covers it. Your balance stays at least $128 above your $500 minimum."
    },
    "todayLine": null,
    "answer": "Yes, but it's tight."
@@ -47695,7 +47695,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than your max card bill, so $1,840 comes from the extra money already in checking. At your usual pace your balance stays at least $0 above your minimum."
+      "detail": "It's more than what cash can pay on that card bill, so $1,840 comes from the extra money already in checking. At your usual pace your balance stays at least $0 above your minimum."
      },
      "alternatives": [],
      "plan": {
@@ -48547,7 +48547,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than your max card bill, so $1,840 comes from the extra money already in checking. At your usual pace your balance stays at least $0 above your minimum."
+      "detail": "It's more than what cash can pay on that card bill, so $1,840 comes from the extra money already in checking. At your usual pace your balance stays at least $0 above your minimum."
      },
      "alternatives": [],
      "plan": {
@@ -49407,7 +49407,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than your max card bill, so $648 comes from the extra money already in checking. At your usual pace your balance stays at least $128 above your minimum."
+      "detail": "It's more than what cash can pay on that card bill, so $648 comes from the extra money already in checking. At your usual pace your balance stays at least $128 above your minimum."
      },
      "alternatives": [],
      "plan": {
@@ -49970,7 +49970,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than your max card bill, so $1,840 comes from the extra money already in checking. At your usual pace your balance stays at least $0 above your minimum."
+      "detail": "It's more than what cash can pay on that card bill, so $1,840 comes from the extra money already in checking. At your usual pace your balance stays at least $0 above your minimum."
      },
      "alternatives": [],
      "plan": {
@@ -50531,7 +50531,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than your max card bill, so $1,840 comes from the extra money already in checking. At your usual pace your balance stays at least $0 above your minimum."
+      "detail": "It's more than what cash can pay on that card bill, so $1,840 comes from the extra money already in checking. At your usual pace your balance stays at least $0 above your minimum."
      },
      "alternatives": [],
      "plan": {
@@ -51100,7 +51100,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than your max card bill, so $648 comes from the extra money already in checking. At your usual pace your balance stays at least $128 above your minimum."
+      "detail": "It's more than what cash can pay on that card bill, so $648 comes from the extra money already in checking. At your usual pace your balance stays at least $128 above your minimum."
      },
      "alternatives": [],
      "plan": {
@@ -63523,7 +63523,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "It's more than your max card bill, so $391 comes from the extra money already in checking. At your usual pace your balance stays at least $77 above your minimum."
+     "detail": "It's more than what cash can pay on that card bill, so $391 comes from the extra money already in checking. At your usual pace your balance stays at least $77 above your minimum."
     },
     "alternatives": [],
     "plan": {
@@ -63582,7 +63582,7 @@
    ],
    "said": {
     "title": "Fits",
-    "why": "Visa Rewards bill Apr 15 becomes $3,074, $391 more than your max bill, and the extra money already in checking covers it. Your balance stays at least $77 above your $500 minimum."
+    "why": "Visa Rewards bill Apr 15 becomes $3,074, $391 more than cash can pay on it, and the extra money already in checking covers it. Your balance stays at least $77 above your $500 minimum."
    },
    "todayLine": null,
    "answer": "Yes, but it's tight."
@@ -64120,7 +64120,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "It's more than your max card bill, so $391 comes from the extra money already in checking. At your usual pace your balance stays at least $77 above your minimum."
+     "detail": "It's more than what cash can pay on that card bill, so $391 comes from the extra money already in checking. At your usual pace your balance stays at least $77 above your minimum."
     },
     "alternatives": [],
     "plan": {
@@ -64179,7 +64179,7 @@
    ],
    "said": {
     "title": "Fits",
-    "why": "Visa Rewards bill Apr 15 becomes $3,074, $391 more than your max bill, and the extra money already in checking covers it. Your balance stays at least $77 above your $500 minimum."
+    "why": "Visa Rewards bill Apr 15 becomes $3,074, $391 more than cash can pay on it, and the extra money already in checking covers it. Your balance stays at least $77 above your $500 minimum."
    },
    "todayLine": null,
    "answer": "Yes, but it's tight."
@@ -64382,7 +64382,7 @@
     "action": {
      "kind": "go",
      "title": "Go ahead",
-     "detail": "It's more than your max card bill, so $391 comes from the extra money already in checking. At your usual pace your balance stays at least $77 above your minimum."
+     "detail": "It's more than what cash can pay on that card bill, so $391 comes from the extra money already in checking. At your usual pace your balance stays at least $77 above your minimum."
     },
     "alternatives": [],
     "plan": {
@@ -64441,7 +64441,7 @@
    ],
    "said": {
     "title": "Fits",
-    "why": "Visa Rewards bill May 15 becomes $4,525, $391 more than your max bill, and the extra money already in checking covers it. Your balance stays at least $77 above your $500 minimum."
+    "why": "Visa Rewards bill May 15 becomes $4,525, $391 more than cash can pay on it, and the extra money already in checking covers it. Your balance stays at least $77 above your $500 minimum."
    },
    "todayLine": null,
    "answer": "Yes, but it's tight."

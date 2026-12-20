@@ -59,6 +59,12 @@ struct PlanCalendarView: View {
     private var spending: [EventView] { views.filter { !$0.isFree } }
     private func plansOn(_ d: Day) -> [EventView] { views.filter { $0.event.date == d } }
     private func planCaps(_ d: Day) -> Cents { plansOn(d).reduce(0) { $0 + ($1.advice?.capCents ?? 0) } }
+    /// After this pay period a day's limit is an estimate: "~", as Today shows it.
+    private func about(_ d: Day) -> String {
+        let end = state.limits.payPeriods.first { $0.start <= today && today <= $0.end }?.end ?? today
+        return d > end ? "~" : ""
+    }
+
     private func dayTotal(_ d: Day) -> Cents? {
         state.limits.baselineByDay[d.iso].map { SpendToday.paceLimit(state.spend, today: today, date: d, base: $0, event: planCaps(d)) }
     }
@@ -155,7 +161,7 @@ struct PlanCalendarView: View {
                     .font(.footnote.weight(d == today ? .heavy : .semibold))
                     .foregroundStyle(d == today ? Theme.brand : Theme.display)
                 if !past && !outside, let total = dayTotal(d) {
-                    Text(Format.dollars(total))
+                    Text(about(d) + Format.dollars(total))
                         .scaledFont(9, weight: plans.isEmpty ? .medium : .bold)
                         .monospacedDigit()
                         .lineLimit(1)
@@ -225,7 +231,7 @@ struct PlanCalendarView: View {
                 HStack(alignment: .firstTextBaseline) {
                     Text("Limit").font(.subheadline.weight(.semibold))
                     Spacer()
-                    Text(Format.dollars(total))
+                    Text(about(d) + Format.dollars(total))
                         .font(.system(.title2, design: .serif).weight(.bold))
                         .monospacedDigit()
                         .foregroundStyle(Theme.brand)

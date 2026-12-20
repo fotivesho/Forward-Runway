@@ -16333,7 +16333,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than your max card bill, so $688 comes from the extra money already in checking. At your usual pace your balance stays at least $797 above your minimum."
+      "detail": "It's more than what cash can pay on that card bill, so $688 comes from the extra money already in checking. At your usual pace your balance stays at least $797 above your minimum."
      },
      "alternatives": [],
      "plan": {
@@ -17041,7 +17041,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than your max card bill, so $59 comes from the extra money already in checking. At your usual pace your balance stays at least $1,097 above your minimum."
+      "detail": "It's more than what cash can pay on that card bill, so $59 comes from the extra money already in checking. At your usual pace your balance stays at least $1,097 above your minimum."
      },
      "alternatives": [],
      "plan": {
@@ -38282,7 +38282,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than your max card bill, so $688 comes from the extra money already in checking. At your usual pace your balance stays at least $797 above your minimum."
+      "detail": "It's more than what cash can pay on that card bill, so $688 comes from the extra money already in checking. At your usual pace your balance stays at least $797 above your minimum."
      },
      "alternatives": [],
      "plan": {
@@ -38990,7 +38990,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than your max card bill, so $59 comes from the extra money already in checking. At your usual pace your balance stays at least $1,097 above your minimum."
+      "detail": "It's more than what cash can pay on that card bill, so $59 comes from the extra money already in checking. At your usual pace your balance stays at least $1,097 above your minimum."
      },
      "alternatives": [],
      "plan": {
