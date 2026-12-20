@@ -356,7 +356,7 @@ private struct FixedCostsCard: View {
                             if let note = b.note { Text("· \(note)").font(.caption2).foregroundStyle(.tertiary) }
                             Spacer(minLength: 6)
                             Text(Format.dollars(b.monthlyCents)).font(.subheadline.weight(.semibold)).monospacedDigit()
-                            Text("\(pct(b.monthlyCents))%").font(.caption).foregroundStyle(.tertiary).monospacedDigit()
+                            Text(pct(b.monthlyCents) == 0 && b.monthlyCents > 0 ? "<1%" : "\(pct(b.monthlyCents))%").font(.caption).foregroundStyle(.tertiary).monospacedDigit()
                         }
                         GeometryReader { g in
                             Capsule().fill(Theme.outflow.opacity(0.8))
@@ -726,7 +726,7 @@ private struct CategoriesCard: View {
             Glyph(style: CategoryStyle.of(r.c) ?? CategoryStyle.other, size: 38)
             VStack(alignment: .leading, spacing: 2) {
                 Text(r.c).font(.body.weight(.semibold)).lineLimit(1)
-                Text(u.map { "usually \(Format.dollars($0.usualCents)) a month" } ?? (r.avg > 0 ? "avg \(Format.dollars(r.avg)) a month" : "New this month")).font(.caption).foregroundStyle(.secondary)
+                Text(u.map { "usually \(Format.dollars($0.usualCents)) a month" } ?? (r.avg > 0 ? "avg \(Format.dollars(r.avg)) a month" : "Nothing here in recent months")).font(.caption).foregroundStyle(.secondary)
             }
             Spacer(minLength: 8)
             VStack(alignment: .trailing, spacing: 2) {
@@ -1054,7 +1054,7 @@ private struct Every100Card: View {
         case "home": ("Housing", AutoColor.of("home"), 1)
         case "bills": ("Bills", AutoColor.of("bills"), 1)
         case "subs": ("Subscriptions", AutoColor.of("subs"), 1)
-        case "save": ("Savings", AutoColor.of("save"), 1)
+        case "save": ("Savings & debt", AutoColor.of("save"), 1)
         case "everyday": ("Everyday", Color(light: 0x3F8F5A, dark: 0x3F8F5A), 1)
         default: ("Not planned", Color(light: 0x8F9C8C, dark: 0x8F9C8C), 0.55)
         }

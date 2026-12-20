@@ -179,7 +179,7 @@ export function ReportsView({
                     {u(r.c) ? (
                       <span className="block truncate text-[13px] text-faint">usually <Money cents={u(r.c)!.usualCents} whole />/mo</span>
                     ) : (
-                      <span className="block text-[13px] text-faint">{r.avg > 0 ? <>avg <Money cents={r.avg} whole /> a {by === "month" ? "month" : "pay period"}</> : <>New this {by === "month" ? "month" : "pay period"}</>}</span>
+                      <span className="block text-[13px] text-faint">{r.avg > 0 ? <>avg <Money cents={r.avg} whole /> a {by === "month" ? "month" : "pay period"}</> : <>Nothing here in recent {by === "month" ? "months" : "pay periods"}</>}</span>
                     )}
                   </span>
                   <span className="shrink-0 text-right text-sm tabular">
