@@ -556,8 +556,8 @@ private struct CashFlowCard: View {
                 .sensoryFeedback(.selection, trigger: idx)
                 HStack(spacing: 14) {
                     flowKey(Theme.inflow, "Money in")
-                    flowKey(Theme.outflow, "Money out")
-                    if view == .expected && canExpect { flowKey(Theme.outflow.opacity(0.5), "Includes what's still coming") }
+                    flowKey(Theme.flowOut, "Money out")
+                    if view == .expected && canExpect { flowKey(Theme.flowOut.opacity(0.5), "Includes what's still coming") }
                 }
                 .accessibilityElement(children: .combine)
                 // What's behind the picked period: in and out, grouped.
@@ -573,7 +573,7 @@ private struct CashFlowCard: View {
                             .contentTransition(.numericText(value: Double(net)))
                     }
                     groupList("Money in", total: side.inCents, tint: Theme.inflow, groups: side.ins)
-                    groupList("Money out", total: side.outCents, tint: Theme.outflow, groups: allOut ? side.outs : Array(side.outs.prefix(6)))
+                    groupList("Money out", total: side.outCents, tint: Theme.flowOut, groups: allOut ? side.outs : Array(side.outs.prefix(6)))
                     if side.outs.count > 6 {
                         Button(allOut ? "Show fewer" : "Show all \(side.outs.count)") { withAnimation(.smooth) { allOut.toggle() } }
                             .font(.footnote.weight(.semibold))
@@ -657,7 +657,7 @@ private struct CashFlowCard: View {
                             .fill(Theme.inflow)
                             .frame(height: g.size.height * CGFloat(max(0, s.inCents)) / top)
                         UnevenRoundedRectangle(topLeadingRadius: 4, topTrailingRadius: 4)
-                            .fill(Theme.outflow)
+                            .fill(Theme.flowOut)
                             .frame(height: g.size.height * CGFloat(max(0, s.outCents)) / top)
                     }
                     .frame(maxWidth: 30, maxHeight: .infinity, alignment: .bottom)

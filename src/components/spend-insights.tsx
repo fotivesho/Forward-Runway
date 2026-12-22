@@ -94,7 +94,7 @@ export function CashFlowCard({ data: d }: { data: FlowCardData }) {
                 <span className={`mb-1 whitespace-nowrap text-[11px] font-semibold tabular sm:text-xs ${n >= 0 ? "text-in" : "text-out"}`}>{n >= 0 ? "+" : "−"}{compact(Math.abs(n), hide)}</span>
                 <span className="flex w-full flex-1 items-end justify-center gap-0.5">
                   <span className={`w-1/2 max-w-4 rounded-t bg-in ${ahead ? "bar-ahead" : ""}`} style={{ height: `${(s.inCents / max) * 100}%` }} />
-                  <span className={`w-1/2 max-w-4 rounded-t bg-out ${ahead ? "bar-ahead" : ""}`} style={{ height: `${(s.outCents / max) * 100}%` }} />
+                  <span className={`w-1/2 max-w-4 rounded-t bg-flow-out ${ahead ? "bar-ahead" : ""}`} style={{ height: `${(s.outCents / max) * 100}%` }} />
                 </span>
               </button>
               <span className={`mt-1 truncate text-center text-[11px] sm:text-xs ${active ? "font-semibold text-ink" : "text-faint"}`}>{x.label}</span>
@@ -104,8 +104,8 @@ export function CashFlowCard({ data: d }: { data: FlowCardData }) {
       </ol>
       <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted" aria-label="Key">
         <li className="flex items-center gap-1.5"><span aria-hidden className="h-2.5 w-2.5 rounded-sm bg-in" />Money in</li>
-        <li className="flex items-center gap-1.5"><span aria-hidden className="h-2.5 w-2.5 rounded-sm bg-out" />Money out</li>
-        {view === "expected" && showToggle && <li className="flex items-center gap-1.5"><span aria-hidden className="bar-ahead h-2.5 w-2.5 rounded-sm bg-out" />Includes what&apos;s still coming</li>}
+        <li className="flex items-center gap-1.5"><span aria-hidden className="h-2.5 w-2.5 rounded-sm bg-flow-out" />Money out</li>
+        {view === "expected" && showToggle && <li className="flex items-center gap-1.5"><span aria-hidden className="bar-ahead h-2.5 w-2.5 rounded-sm bg-flow-out" />Includes what&apos;s still coming</li>}
       </ul>
       {/* What's behind the picked period: in and out, grouped. */}
       <div className="mt-4 rounded-2xl bg-surface-2/60 p-3.5">
@@ -147,7 +147,7 @@ function FlowList({ title, total, tone, groups, max }: { title: string; total: n
                   <span className="shrink-0 font-semibold tabular-nums text-ink"><Money cents={g.cents} whole /></span>
                 </span>
                 <span className="mt-1 block h-1 overflow-hidden rounded-full bg-line/50">
-                  <span className={`block h-full rounded-full ${tone === "in" ? "bg-in" : "bg-out"} ${g.kind === "budget" ? "bar-ahead" : ""}`} style={{ width: `${Math.max(2, (g.cents / max) * 100)}%` }} />
+                  <span className={`block h-full rounded-full ${tone === "in" ? "bg-in" : "bg-flow-out"} ${g.kind === "budget" ? "bar-ahead" : ""}`} style={{ width: `${Math.max(2, (g.cents / max) * 100)}%` }} />
                 </span>
               </span>
             </li>

@@ -287,10 +287,11 @@ export function AccountsView({
         )}
 
         <section aria-labelledby="goals-h">
-          <div className="mb-2 flex items-center justify-between">
-            <div><h2 id="goals-h" className="text-sm font-bold text-ink">Goals</h2><p className="text-xs text-muted"><Glyph name="🔒" size="xs" /> Protected goals are never suggested for spending</p></div>
+          <div className="flex items-center justify-between gap-3">
+            <h2 id="goals-h" className="text-sm font-bold text-ink">Goals</h2>
             <AddInModal label="+ Goal" title="Add a goal" icon="🎯"><GoalForm accounts={accounts} /></AddInModal>
           </div>
+          <p className="mb-2 text-xs text-muted"><Glyph name="🔒" size="xs" /> Protected goals are never suggested for spending</p>
           {goalTiles.length > 0 ? <AccountGrid tiles={goalTiles} /> : <p className="text-sm text-muted">No goals yet.</p>}
         </section>
 

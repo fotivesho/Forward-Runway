@@ -17,6 +17,7 @@
   --color-brand-ink: #ffffff;
   --color-in: #2e7346;
   --color-out: #a8502a;
+  --color-flow-out: #6f7468; /* money out in "In vs out": neutral, so it isn't read as a category */
   --color-warn: #865d00;
   --color-danger: #b3261e;
   --color-info: #2a6190;
@@ -84,6 +85,8 @@
     --color-brand-ink: #0f1d14;
     --color-in: #7fd39a;
     --color-out: #f0a37a;
+  --color-flow-out: #a3aa9b;
+    --color-flow-out: #a3aa9b;
     --color-warn: #dcc08a;
     --color-danger: #ff9a90;
     --color-info: #93c4f5;
