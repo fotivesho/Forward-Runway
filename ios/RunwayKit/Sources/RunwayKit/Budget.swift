@@ -172,7 +172,12 @@ public enum Budget {
         if t.direction != (rule.kind == .income ? .inflow : .outflow) { return false }
         let ratio = Double(t.amountCents) / Double(max(1, rule.amountCents))
         // The same name counts from any of your accounts (a loan paid from checking one month, savings the next).
-        if sameName(t.description, rule.name) { return ratio >= 0.5 && ratio <= 2 }
+        let kt = cleanName(t.description)
+        if (!kt.isEmpty && kt == cleanName(rule.name)) || (kt.isEmpty && sameName(t.description, rule.name)) { return ratio >= 0.5 && ratio <= 2 }
+        // Only part of the name ("Amazon" for your "Amazon Prime"): nearly the same amount, and the same category when the charge has one.
+        if sameName(t.description, rule.name) {
+            return abs(ratio - 1) <= 0.15 && (t.category == nil || rule.category == nil || t.category == rule.category)
+        }
         if t.accountId != rule.accountId { return false }
         if rule.kind == .income { return abs(ratio - 1) <= 0.03 }
         guard let c = rule.category, !c.isEmpty, !manyPerCard.contains(c) else { return false }

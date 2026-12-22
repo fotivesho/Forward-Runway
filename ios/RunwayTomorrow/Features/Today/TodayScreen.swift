@@ -654,7 +654,7 @@ private struct DayCapsStrip: View {
         let isToday = d.date == today
         let isSelected = d.date == selected
         return VStack(spacing: 6) {
-            Text(isToday ? (plan.todayCap.spentCents > 0 ? "Left" : "Today") : d.date.date().formatted(.dateTime.weekday(.abbreviated)))
+            Text(isToday ? (d.spentCents > 0 ? "Left" : "Today") : d.date.date().formatted(.dateTime.weekday(.abbreviated)))
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(isToday ? Theme.onBrand.opacity(0.85) : .secondary)
             // Today's exact amount keeps the chips' size: cents as small raised digits ("$43⁶⁵"), as on the website.

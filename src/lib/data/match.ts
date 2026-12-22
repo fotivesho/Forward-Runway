@@ -26,7 +26,10 @@ export function looksLike(rule: RecurringRule, t: OneTimeTransaction): boolean {
   if (t.direction !== (rule.kind === "income" ? "in" : "out")) return false;
   const ratio = t.amountCents / Math.max(1, rule.amountCents);
   // The same name counts from any of your accounts (a loan paid from checking one month, savings the next).
-  if (sameName(t.description, rule.name)) return ratio >= 0.5 && ratio <= 2;
+  if ((!!cleanName(t.description) && cleanName(t.description) === cleanName(rule.name)) || (!cleanName(t.description) && sameName(t.description, rule.name))) return ratio >= 0.5 && ratio <= 2;
+  // Only part of the name ("Amazon" for your "Amazon Prime"): a store can sell many things, so it has to be
+  // nearly the same amount, and in the same category when the charge has one. Amazon gifts aren't Prime.
+  if (sameName(t.description, rule.name)) return Math.abs(ratio - 1) <= 0.15 && (!t.category || !rule.category || t.category === rule.category);
   if (t.accountId !== rule.accountId) return false;
   // Paychecks rarely arrive under the name you gave them ("ACME PAYROLL" for "Paycheck"): the same amount into the same account is enough.
   if (rule.kind === "income") return Math.abs(ratio - 1) <= 0.03;

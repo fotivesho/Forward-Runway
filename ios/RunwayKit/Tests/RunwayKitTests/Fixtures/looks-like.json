@@ -1,0 +1,132 @@
+{
+ "rule": {
+  "id": "prime",
+  "name": "Amazon Prime",
+  "kind": "expense",
+  "amountCents": 1598,
+  "accountId": "card",
+  "category": "Subscriptions",
+  "schedule": {
+   "frequency": "monthly",
+   "startDate": "2026-01-19",
+   "dayOfMonth": 19
+  }
+ },
+ "cases": [
+  {
+   "txn": {
+    "id": "a",
+    "date": "2026-12-10",
+    "amountCents": 1598,
+    "direction": "out",
+    "status": "posted",
+    "accountId": "card",
+    "description": "Amazon Prime",
+    "category": "Subscriptions"
+   },
+   "expected": true
+  },
+  {
+   "txn": {
+    "id": "b",
+    "date": "2026-12-10",
+    "amountCents": 1699,
+    "direction": "out",
+    "status": "posted",
+    "accountId": "card",
+    "description": "AMAZON PRIME*1A2B3"
+   },
+   "expected": true
+  },
+  {
+   "txn": {
+    "id": "c",
+    "date": "2026-12-10",
+    "amountCents": 1598,
+    "direction": "out",
+    "status": "posted",
+    "accountId": "card",
+    "description": "Amazon",
+    "category": "Subscriptions"
+   },
+   "expected": true
+  },
+  {
+   "txn": {
+    "id": "d",
+    "date": "2026-12-10",
+    "amountCents": 3166,
+    "direction": "out",
+    "status": "posted",
+    "accountId": "card",
+    "description": "Amazon",
+    "category": "Gifts"
+   },
+   "expected": false
+  },
+  {
+   "txn": {
+    "id": "e",
+    "date": "2026-12-10",
+    "amountCents": 1339,
+    "direction": "out",
+    "status": "posted",
+    "accountId": "card",
+    "description": "Amazon",
+    "category": "Gifts"
+   },
+   "expected": false
+  },
+  {
+   "txn": {
+    "id": "f",
+    "date": "2026-12-10",
+    "amountCents": 1290,
+    "direction": "out",
+    "status": "posted",
+    "accountId": "card",
+    "description": "Amazon",
+    "category": "Everyday Things"
+   },
+   "expected": false
+  },
+  {
+   "txn": {
+    "id": "g",
+    "date": "2026-12-10",
+    "amountCents": 1650,
+    "direction": "out",
+    "status": "posted",
+    "accountId": "card",
+    "description": "Amazon"
+   },
+   "expected": true
+  },
+  {
+   "txn": {
+    "id": "h",
+    "date": "2026-12-10",
+    "amountCents": 899,
+    "direction": "out",
+    "status": "posted",
+    "accountId": "checking",
+    "description": "Amazon Prime Video",
+    "category": "Subscriptions"
+   },
+   "expected": false
+  },
+  {
+   "txn": {
+    "id": "i",
+    "date": "2026-12-10",
+    "amountCents": 1598,
+    "direction": "out",
+    "status": "posted",
+    "accountId": "card",
+    "description": "Netflix",
+    "category": "Subscriptions"
+   },
+   "expected": false
+  }
+ ]
+}

@@ -60,7 +60,7 @@ import { categoryList, exploreData, profileCategory } from "../view/explore";
 import { biasByCategory, likeLastTime, pairOptions, planResults } from "../view/actuals";
 import { estimateEventCost, normalizeTitle, similarity } from "../calendar/estimate";
 import { findDuplicates } from "../calendar/duplicates";
-import { autoPosted } from "../data/match";
+import { autoPosted, looksLike } from "../data/match";
 import { niceName } from "../names";
 
 const DIR = join(process.cwd(), "ios/RunwayKit/Tests/RunwayKitTests/Fixtures");
@@ -1567,5 +1567,16 @@ describe("iOS golden fixtures", () => {
       addDays: ([["2024-02-28", 1], ["2024-12-31", 1], ["2025-03-01", -1], ["2000-02-28", 1], ["2100-02-28", 1], ["2026-01-29", 365], ["1969-12-31", 1]] as const).map(([from, n]) => ({ from, days: n, result: addDays(from, n) })),
       formatCents: amounts.map((cents) => ({ cents, plain: formatCents(cents), signed: formatCents(cents, { sign: true }) })),
     });
+  });
+
+  test("a repeating item's charges, and a store's other purchases", () => {
+    const rule: RecurringRule = { id: "prime", name: "Amazon Prime", kind: "expense", amountCents: 1_598, accountId: "card", category: "Subscriptions", schedule: { frequency: "monthly", startDate: "2026-01-19", dayOfMonth: 19 } };
+    const t = (id: string, description: string, amountCents: number, category?: string, accountId = "card") => ({ id, date: "2026-12-10", amountCents, direction: "out" as const, status: "posted" as const, accountId, description, category });
+    const txns = [
+      t("a", "Amazon Prime", 1_598, "Subscriptions"), t("b", "AMAZON PRIME*1A2B3", 1_699), t("c", "Amazon", 1_598, "Subscriptions"),
+      t("d", "Amazon", 3_166, "Gifts"), t("e", "Amazon", 1_339, "Gifts"), t("f", "Amazon", 1_290, "Everyday Things"), t("g", "Amazon", 1_650),
+      t("h", "Amazon Prime Video", 899, "Subscriptions", "checking"), t("i", "Netflix", 1_598, "Subscriptions"),
+    ];
+    sync("looks-like.json", { rule, cases: txns.map((x) => ({ txn: x, expected: looksLike(rule, x) })) });
   });
 });
