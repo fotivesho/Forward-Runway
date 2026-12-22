@@ -13,7 +13,7 @@ export const GROUP_COLOR: Record<AutoGroupKey | "yours" | "in", string> = {
   yours: "#7fd39a",
   in: "#2e7346",
 };
-const stripes = (c: string) => `repeating-linear-gradient(135deg, ${c} 0 2px, #12271a 2px 5px)`;
+const stripes = (c: string) => `repeating-linear-gradient(135deg, ${c} 0 2px, var(--color-surface) 2px 5px)`;
 /** Two letters: the first two words' initials ("YouTube TV" is YT), or a one-word name's first two ("Rent" is Re). */
 const short = (n: string) => {
   const w = n.split(/[^A-Za-z0-9]+/).filter((x) => x && !/^(the|and|of|inc|llc)$/i.test(x));
@@ -42,13 +42,13 @@ export function AutoHero({ a, monthName, flowHref, mode, budgetsCents, budgetHre
   const total = Math.max(1, a.outCents + yours);
   const still = a.outCents - a.doneCents;
   return (
-    <section className="rounded-[24px] bg-[#12271a] p-4 text-[#f6f1e4] sm:p-5" aria-label="Bills this month">
+    <section className="hero-soft p-4 sm:p-5" aria-label="Bills this month">
       <div className="flex items-baseline justify-between gap-2">
-        <p className="text-[13px] text-[#b4bcaa]">{monthName} pay <Money cents={a.payCents} whole className="font-bold text-[#f6f1e4]" /></p>
-        <Link href={flowHref} className="press tap inline-flex min-h-9 items-center text-[13px] font-bold text-[#7fd39a]">See the flow <ChevronRight size={15} aria-hidden /></Link>
+        <p className="text-[13px] text-muted">{monthName} pay <Money cents={a.payCents} whole className="font-bold text-ink" /></p>
+        <Link href={flowHref} className="press tap inline-flex min-h-9 items-center text-[13px] font-bold text-brand">See the flow <ChevronRight size={15} aria-hidden /></Link>
       </div>
       <p className="mt-0.5 font-display text-[38px] leading-tight">
-        <Money cents={a.outCents} whole /> <span className="font-sans text-[15px] text-[#d9dccf]">{mode === "past" ? "went out on its own" : "goes out on its own"}</span>
+        <Money cents={a.outCents} whole /> <span className="font-sans text-[15px] text-ink">{mode === "past" ? "went out on its own" : "goes out on its own"}</span>
       </p>
       <div role="img" aria-label={`${a.groups.map((g) => `${g.name} ${Math.round(g.cents / 100)} dollars`).join(", ")}, yours ${Math.round(yours / 100)} dollars. Solid is paid, striped is still to come.`} className="mt-3 flex h-[34px] gap-[2px] overflow-hidden rounded-[9px]">
         {a.groups.map((g) => (
@@ -60,35 +60,35 @@ export function AutoHero({ a, monthName, flowHref, mode, budgetsCents, budgetHre
         {yours > 0 && <span style={{ flex: yours / total, background: GROUP_COLOR.yours }} />}
       </div>
       {mode === "now" && (
-        <p className="mt-1.5 flex flex-wrap gap-x-3.5 text-[12px] text-[#b4bcaa]">
-          <span><Swatch c="#f6f1e4" /> Paid <Money cents={a.doneCents} whole className="font-bold text-[#f6f1e4]" /></span>
-          <span><Swatch c="#f6f1e4" striped /> Still to come <Money cents={still} whole className="font-bold text-[#f6f1e4]" /></span>
+        <p className="mt-1.5 flex flex-wrap gap-x-3.5 text-[12px] text-muted">
+          <span><Swatch c="var(--color-ink)" /> Paid <Money cents={a.doneCents} whole className="font-bold text-ink" /></span>
+          <span><Swatch c="var(--color-ink)" striped /> Still to come <Money cents={still} whole className="font-bold text-ink" /></span>
         </p>
       )}
       <div className="mt-3 grid gap-1.5">
         {a.groups.map((g) => (
           <div key={g.key} className="flex items-center gap-2 text-[13px]">
             <Swatch c={GROUP_COLOR[g.key]} />
-            <span className="flex-1 text-[#d9dccf]">{g.name}</span>
-            {mode !== "past" && g.cents > g.doneCents && <span className="text-[12px] text-[#8f9c8c]"><Money cents={g.cents - g.doneCents} whole /> to come</span>}
+            <span className="flex-1 text-ink">{g.name}</span>
+            {mode !== "past" && g.cents > g.doneCents && <span className="text-[12px] text-muted"><Money cents={g.cents - g.doneCents} whole /> to come</span>}
             <Money cents={g.cents} whole className="w-[64px] text-right font-bold" />
           </div>
         ))}
-        <div className="flex items-center gap-2 border-t border-[#2b4a36] pt-2 text-[14px] font-bold text-[#7fd39a]">
+        <div className="flex items-center gap-2 border-t border-line pt-2 text-[14px] font-bold text-brand">
           <Swatch c={GROUP_COLOR.yours} />
           <span className="flex-1">{a.yoursCents < 0 ? "Short this month" : "After bills & savings"}</span>
           <Money cents={a.yoursCents} whole />
         </div>
         {/* Beside it, the budgets that have to fit in it: the same gap Budget calls "over your pay". */}
         {budgetsCents != null && budgetsCents > 0 && Math.abs(budgetsCents - a.yoursCents) >= 500 && (
-          <p className="flex items-center gap-2 text-[12.5px] text-[#b4bcaa]">
+          <p className="flex items-center gap-2 text-[12.5px] text-muted">
             <span className="flex-1">
-              Everyday with plans <Money cents={budgetsCents} whole className="font-bold text-[#f6f1e4]" />
+              Everyday with plans <Money cents={budgetsCents} whole className="font-bold text-ink" />
               {budgetsCents > a.yoursCents
-                ? <> · <span className="font-semibold text-[#f5c94f]"><Money cents={(Math.round(budgetsCents / 100) - Math.round(a.yoursCents / 100)) * 100} whole /> more than this</span></>
+                ? <> · <span className="font-semibold text-warn"><Money cents={(Math.round(budgetsCents / 100) - Math.round(a.yoursCents / 100)) * 100} whole /> more than this</span></>
                 : <> · <Money cents={(Math.round(a.yoursCents / 100) - Math.round(budgetsCents / 100)) * 100} whole /> not planned</>}
             </span>
-            {budgetHref && <Link href={budgetHref} className="press inline-flex items-center font-bold text-[#7fd39a]">Budget <ChevronRight size={14} aria-hidden /></Link>}
+            {budgetHref && <Link href={budgetHref} className="press inline-flex items-center font-bold text-brand">Budget <ChevronRight size={14} aria-hidden /></Link>}
           </p>
         )}
       </div>

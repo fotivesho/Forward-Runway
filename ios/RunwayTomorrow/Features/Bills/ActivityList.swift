@@ -543,13 +543,14 @@ private struct ActivityHeroView: View {
     let m: ActivityMonth
     let today: Day
 
-    private static let hero = Color(red: 0.07, green: 0.153, blue: 0.102)
-    private static let cream = Color(red: 0.965, green: 0.945, blue: 0.894)
-    private static let soft = Color(red: 0.706, green: 0.737, blue: 0.667)
-    private static let mid = Color(red: 0.851, green: 0.863, blue: 0.812)
-    private static let mint = Color(red: 0.498, green: 0.827, blue: 0.604)
-    private static let grid = Color(red: 0.169, green: 0.290, blue: 0.212)
-    private static let over = Color(red: 1, green: 0.541, blue: 0.478)
+    // A light card in light mode, deep green in dark (only Today keeps the dark hero), as on the website.
+    private static let hero = AutoColor.ink
+    private static let cream = AutoColor.cream
+    private static let soft = AutoColor.soft
+    private static let mid = AutoColor.cream
+    private static let mint = AutoColor.yours
+    private static let grid = Theme.hairline
+    private static let over = Theme.danger
 
     private struct Point: Identifiable { let day: Int; let cents: Cents; var id: Int { day } }
 
@@ -670,6 +671,7 @@ private struct ActivityHeroView: View {
         .padding(.horizontal, 16)
         .padding(.vertical, 14)
         .background(Self.hero, in: .rect(cornerRadius: 24, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(Theme.hairline))
         .sheet(isPresented: $explain) {
             UsualMonthSheet(m: m)
                 .presentationDetents([.medium, .large])

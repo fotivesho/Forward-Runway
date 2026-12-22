@@ -223,7 +223,7 @@ export function AccountsView({
 
   return (
     <>
-      <PageHeader title="Accounts" action={<span className="flex items-center gap-2"><AddInModal label="+ Add" title="Add an account" icon="🏦"><AccountForm accounts={accounts} today={today} /></AddInModal><a href={(demo ? "/demo" : "/app") + "/settings"} aria-label="Settings" className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-muted transition hover:text-ink">⚙︎</a></span>} />
+      <PageHeader title="Accounts" action={<span className="flex items-center gap-2"><AddInModal label="+ Add" title="Add an account" icon="🏦"><AccountForm accounts={accounts} today={today} /></AddInModal><a href={(demo ? "/demo" : "/app") + "/settings"} aria-label="Settings" className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-muted transition hover:text-ink">⚙︎</a></span>} />
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
         {!bank && !demo && bankSetupMissing && (
           <section className="rounded-[20px] bg-warn/10 p-4 text-sm">
@@ -235,7 +235,7 @@ export function AccountsView({
         <StaleBanks snapshot={snapshot} base={demo ? "/demo" : "/app"} />
 
         {/* The whole picture: what you have vs what you owe */}
-        <section className="hero-dark overflow-hidden" aria-label="Net worth">
+        <section className="hero-soft overflow-hidden" aria-label="Net worth">
           <div className="p-4 sm:p-5">
           <h2 className="text-base font-bold text-ink">Net worth <Info label="Net worth">Everything you own minus everything you owe. Add up your cash and savings, then subtract what&apos;s on your credit cards and loans. Watching it grow over time is one of the simplest signs of progress.</Info></h2>
           <p className={`mt-1 font-num text-6xl leading-none tracking-tight tabular ${assets - owed < 0 ? "text-danger" : "text-display"}`}><CountUpMoney cents={assets - owed} whole sign={assets - owed < 0} /></p>

@@ -398,11 +398,12 @@ enum AutoRoute: Hashable { case group(String), look, flow, all }
 
 /// One colour per group, the same in the hero bar, the flow and the rows.
 nonisolated enum AutoColor {
-    static let ink = Color(light: 0x12271A, dark: 0x12271A)
-    static let panel = Color(light: 0x1D3A28, dark: 0x1D3A28)
-    static let cream = Color(light: 0xF6F1E4, dark: 0xF6F1E4)
-    static let soft = Color(light: 0xB4BCAA, dark: 0xB4BCAA)
-    static let yours = Color(light: 0x7FD39A, dark: 0x7FD39A)
+    // Only Today keeps the dark hero; these heroes are a light card in light mode and a deep green one in dark.
+    static let ink = Color(light: 0xFFFCF4, dark: 0x1A3324)
+    static let panel = Color(light: 0xEFE7D2, dark: 0x234030)
+    static let cream = Color(light: 0x1A2A20, dark: 0xF6F1E4)
+    static let soft = Color(light: 0x5E6B5F, dark: 0xB4BCAA)
+    static let yours = Color(light: 0x2E7346, dark: 0x7FD39A)
     static func of(_ key: String) -> Color {
         switch key {
         case "home": Color(light: 0xC8653A, dark: 0xC8653A)
@@ -632,6 +633,7 @@ struct AutoHero: View {
         }
         .padding(18)
         .background(AutoColor.ink, in: .rect(cornerRadius: 24, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(Theme.hairline))
     }
 
     private func swatch(_ c: Color) -> some View { RoundedRectangle(cornerRadius: 3).fill(c).frame(width: 10, height: 10) }

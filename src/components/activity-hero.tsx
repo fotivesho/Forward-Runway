@@ -39,21 +39,21 @@ export function ActivityHero({ m, today }: { m: ActivityMonth; today: ISODate })
   const pct = (v: number, of: number) => `${(v / of) * 100}%`;
   const ahead = m.usualMonthCents > 0 && m.vsUsualCents < 0;
   // The line takes today's colour: coral when you're more than $25 over a normal month by now, green otherwise.
-  const tone = m.usualMonthCents > 0 && m.vsUsualCents <= -2500 ? "#ff8a7a" : "#7fd39a";
+  const tone = m.usualMonthCents > 0 && m.vsUsualCents <= -2500 ? "var(--color-danger)" : "var(--color-brand)";
   return (
-    <section className="mb-4 rounded-[24px] bg-[#12271a] px-4 pb-3 pt-3.5 text-[#f6f1e4] sm:px-5" aria-label={`Spending in ${month}`}>
+    <section className="hero-soft mb-4 px-4 pb-3 pt-3.5 text-ink sm:px-5" aria-label={`Spending in ${month}`}>
       <div className="flex items-baseline justify-between gap-2">
-        <p className="text-[13px] text-[#b4bcaa]">Everyday spending in {month}</p>
+        <p className="text-[13px] text-muted">Everyday spending in {month}</p>
         {m.usualMonthCents > 0 && (
           <button type="button" onClick={() => setExplain(true)} aria-label="What does this mean?"
-            className="flex h-6 w-6 items-center justify-center rounded-full bg-white/10 text-[12px] font-bold text-[#d9dccf]">i</button>
+            className="flex h-6 w-6 items-center justify-center rounded-full bg-surface-2 text-[12px] font-bold text-muted">i</button>
         )}
       </div>
       <p className="mt-0.5 font-display text-[34px] leading-none"><Money cents={m.spentCents} whole /></p>
       {m.usualMonthCents > 0 && (
-        <p className="mt-1.5 text-[13px] text-[#d9dccf]">
+        <p className="mt-1.5 text-[13px] text-ink">
           {Math.abs(m.vsUsualCents) < 2500 ? "Right where you normally are by now." : <>
-            <span className={`font-bold ${ahead ? "text-[#ff8a7a]" : "text-[#7fd39a]"}`}><Money cents={Math.abs(m.vsUsualCents)} whole /> {ahead ? "more" : "less"}</span> than you normally spend by now.
+            <span className={`font-bold ${ahead ? "text-danger" : "text-brand"}`}><Money cents={Math.abs(m.vsUsualCents)} whole /> {ahead ? "more" : "less"}</span> than you normally spend by now.
           </>}
         </p>
       )}
@@ -61,38 +61,38 @@ export function ActivityHero({ m, today }: { m: ActivityMonth; today: ISODate })
       <div className="relative mt-4 h-[120px]">
         <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full overflow-visible" role="img"
           aria-label={`Spending adds up to ${Math.round(m.spentCents / 100)} dollars by day ${n}${m.usualMonthCents > 0 ? `, against about ${Math.round((m.usualDayCents * n) / 100)} dollars in a normal month by now` : ""}.`}>
-          {[0.25, 0.5, 0.75].map((f) => <line key={f} x1="0" x2={W} y1={H * f} y2={H * f} stroke="#2b4a36" strokeWidth="1" vectorEffect="non-scaling-stroke" />)}
+          {[0.25, 0.5, 0.75].map((f) => <line key={f} x1="0" x2={W} y1={H * f} y2={H * f} stroke="var(--color-line)" strokeWidth="1" vectorEffect="non-scaling-stroke" />)}
           <path d={area} fill={tone} fillOpacity="0.14" />
           {m.usualMonthCents > 0 && (
-            <line x1="0" y1={H} x2={W} y2={yv(usualMonth)} stroke="#b4bcaa" strokeWidth="1.5" strokeDasharray="5 4" vectorEffect="non-scaling-stroke" />
+            <line x1="0" y1={H} x2={W} y2={yv(usualMonth)} stroke="var(--color-muted)" strokeWidth="1.5" strokeDasharray="5 4" vectorEffect="non-scaling-stroke" />
           )}
           <path d={line} fill="none" stroke={tone} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-          <line x1={x(n)} x2={x(n)} y1="0" y2={H} stroke="#b4bcaa" strokeOpacity="0.35" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+          <line x1={x(n)} x2={x(n)} y1="0" y2={H} stroke="var(--color-muted)" strokeOpacity="0.35" strokeWidth="1" vectorEffect="non-scaling-stroke" />
         </svg>
-        <span aria-hidden className="absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-[#12271a]" style={{ background: tone, left: pct(x(n), W), top: pct(yv(cum[n - 1] ?? 0), H) }} />
+        <span aria-hidden className="absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-surface" style={{ background: tone, left: pct(x(n), W), top: pct(yv(cum[n - 1] ?? 0), H) }} />
         {showBig && (
-          <span className="absolute -translate-x-1/2 whitespace-nowrap rounded-md bg-[#1d3a28] px-1.5 py-0.5 text-[11px] font-semibold text-[#d9dccf]"
+          <span className="absolute -translate-x-1/2 whitespace-nowrap rounded-md bg-surface-2 px-1.5 py-0.5 text-[11px] font-semibold text-ink"
             style={{ left: `clamp(2.5rem, ${pct(x(big + 1), W)}, calc(100% - 2.5rem))`, top: `calc(${pct(yv(cum[big] ?? 0), H)} - 1.6rem)` }}>
             {month.slice(0, 3)} {big + 1} · <Money cents={bigC} whole />
           </span>
         )}
         {m.usualMonthCents > 0 && (
-          <button type="button" onClick={() => setExplain(true)} className="absolute right-0 -translate-y-full whitespace-nowrap pb-0.5 text-[11px] text-[#b4bcaa] underline decoration-dotted underline-offset-2" style={{ top: pct(yv(usualMonth), H) }}>
+          <button type="button" onClick={() => setExplain(true)} className="absolute right-0 -translate-y-full whitespace-nowrap pb-0.5 text-[11px] text-muted underline decoration-dotted underline-offset-2" style={{ top: pct(yv(usualMonth), H) }}>
             normal month <Money cents={usualMonth} whole />
           </button>
         )}
       </div>
-      <div aria-hidden className="relative mt-1 h-4 text-[11px] text-[#b4bcaa]">
+      <div aria-hidden className="relative mt-1 h-4 text-[11px] text-muted">
         <span className="absolute left-0">1</span>
-        {n > 3 && n < monthDays - 3 && <span className="absolute -translate-x-1/2 font-semibold text-[#d9dccf]" style={{ left: pct(x(n), W) }}>today</span>}
+        {n > 3 && n < monthDays - 3 && <span className="absolute -translate-x-1/2 font-semibold text-ink" style={{ left: pct(x(n), W) }}>today</span>}
         <span className="absolute right-0">{monthDays}</span>
       </div>
-      <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[#b4bcaa]">
+      <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted">
         <span className="inline-flex items-center gap-1.5"><span aria-hidden className="h-0.5 w-3.5 rounded" style={{ background: tone }} />this month, adding up</span>
         {m.usualMonthCents > 0 && (
           <button type="button" onClick={() => setExplain(true)} className="inline-flex items-center gap-1.5 text-left">
-            <span aria-hidden className="w-3.5 border-t-[1.5px] border-dashed border-[#b4bcaa]" />a normal month
-            <span className="font-semibold text-[#7fd39a]">What&apos;s this?</span>
+            <span aria-hidden className="w-3.5 border-t-[1.5px] border-dashed border-muted" />a normal month
+            <span className="font-semibold text-brand">What&apos;s this?</span>
           </button>
         )}
       </div>

@@ -98,7 +98,7 @@ function SaveTheRest({ cents, month, accounts }: { cents: number; month: string;
     });
   return (
     <>
-      <button type="button" onClick={() => { setAmount(Math.round(cents / 100)); setMsg(null); setOpen(true); }} className="press inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#7fd39a] px-4 py-2 text-sm font-bold text-[#12271a]">
+      <button type="button" onClick={() => { setAmount(Math.round(cents / 100)); setMsg(null); setOpen(true); }} className="press inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-brand px-4 py-2 text-sm font-bold text-brand-ink">
         <PiggyBank size={16} aria-hidden /> Save it
       </button>
       <Modal open={open} onClose={() => setOpen(false)} title="Save what's left" subtitle={`Instead of leaving it for everyday spending, set it aside at the end of ${monthName}.`}>
@@ -153,8 +153,11 @@ export function BudgetHero({
   verdict,
   plannedAhead = 0,
   overInRows = 0,
+  worstOver = null,
   bridge,
 }: {
+  /** The category furthest past its budget, named in the headline. */
+  worstOver?: { name: string; cents: number } | null;
   /** One quiet line tying "left to spend" (the month's budgets) to Today's spare cash (until payday). */
   bridge?: React.ReactNode;
   /** What categories went past their own budget (spent plus plans): it comes out of what's left, so the rows below add up to the hero. */
@@ -211,7 +214,7 @@ export function BudgetHero({
   return (
     <section aria-label="This month" className="pt-1">
       <MonthBar label={month} nav={nav} />
-      <PayBar bridge={bridge} income={income} auto={b + sv} budgets={ev} spent={spent} ahead={plannedAhead} overInRows={overInRows} pace={pace} groups={groups} mode={mode} note={verdict && verdict.status !== "none" ? null : note} verdict={verdict}
+      <PayBar bridge={bridge} income={income} auto={b + sv} budgets={ev} spent={spent} ahead={plannedAhead} overInRows={overInRows} worstOver={worstOver} pace={pace} groups={groups} mode={mode} note={verdict && verdict.status !== "none" ? null : note} verdict={verdict}
         save={left > 0 && !balanced && mode !== "past" && monthStart ? <SaveTheRest cents={(Math.round(income / 100) - Math.round((b + sv) / 100) - Math.round(ev / 100)) * 100} month={monthStart} accounts={savings} /> : null}
         incomeHref={incomeRow?.href} />
       {today && (
@@ -226,16 +229,17 @@ export function BudgetHero({
   );
 }
 
-const HERO = { bg: "#12271a", line: "#2b4a36", cream: "#f6f1e4", soft: "#b4bcaa", mid: "#d9dccf", mint: "#7fd39a", sage: "#4f7a5e", over: "#ff8a7a" };
-const heroStripes = (c: string) => `repeating-linear-gradient(135deg, ${c} 0 3px, #1d3a28 3px 6px)`;
+/** The Budget hero sits on a light card (only Today keeps the dark hero); these follow light and dark mode. */
+const HERO = { bg: "var(--color-surface)", line: "var(--color-line)", cream: "var(--color-ink)", soft: "var(--color-muted)", mid: "var(--color-ink)", mint: "var(--color-brand)", sage: "#4f7a5e", over: "var(--color-danger)" };
+const heroStripes = (c: string) => `repeating-linear-gradient(135deg, ${c} 0 3px, var(--color-surface-2) 3px 6px)`;
 
 /**
  * Budget's hero: your pay as one bar. Autopilot (in its group colours), then your budgets (cream fills
  * as you spend, a mint tick where you should be today), then what's not planned yet (mint stripes).
  * When plans add up to more than pay, the part past the pay line turns red.
  */
-function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace, groups, mode, note, save, incomeHref, verdict, bridge }: {
-  bridge?: React.ReactNode;
+function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, worstOver = null, pace, groups, mode, note, save, incomeHref, verdict, bridge }: {
+  bridge?: React.ReactNode; worstOver?: { name: string; cents: number } | null;
   income: number; auto: number; budgets: number; spent: number; ahead?: number; overInRows?: number; pace?: number; groups: Array<{ key: AutoGroupKey; cents: number }>;
   mode: "now" | "past" | "plan"; note?: React.ReactNode; save?: React.ReactNode; incomeHref?: string; verdict?: SpendToday | null;
 }) {
@@ -263,7 +267,7 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace,
   // Over (or not planned) from the rounded numbers on screen, so it matches Bills' "Everyday with plans" gap to the dollar.
   const freeW = whole(income) - whole(auto) - whole(budgets);
   // One colour per meaning, and the key below lists them in the same order as the bar.
-  const C = { bills: HERO.sage, spent: HERO.mint, ahead: "rgba(143,184,222,.8)", left: "rgba(127,211,154,.22)", free: "rgba(246,241,228,.55)" };
+  const C = { bills: HERO.sage, spent: HERO.mint, ahead: "rgba(110,160,210,.8)", left: "color-mix(in srgb, var(--color-brand) 24%, transparent)", free: "color-mix(in srgb, var(--color-ink) 22%, transparent)" };
   void groups;
   // One word for how spending is going; planned past your pay gets its own plain line under the number.
   // "On track" can't sit over a line saying you'll run past your pay: then the one word says so.
@@ -272,9 +276,9 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace,
   const overPay = verdict?.status === "on_track" && pastPay && net >= 0;
   // On track overall with a category already past its budget: the word says both.
   const someOver = mode !== "plan" && (overInRows ?? 0) >= 100;
-  const head = verdict && verdict.status !== "none" ? (verdict.status === "on_track" && pastPay ? { title: "Bills and plans covered", color: HERO.mint } : verdict.status === "on_track" && someOver ? { title: "On track overall · a category is over", color: HERO.mint } : VERDICT[verdict.status]) : null;
+  const head = verdict && verdict.status !== "none" ? (verdict.status === "on_track" && pastPay ? { title: "Bills and plans covered", color: HERO.mint } : verdict.status === "on_track" && someOver ? { title: worstOver ? <>On track · {worstOver.name} <Money cents={worstOver.cents} whole /> over</> : "On track · a category is over", color: HERO.mint } : VERDICT[verdict.status]) : null;
   return (
-    <div className="mt-4 rounded-[24px] p-4 sm:p-5" style={{ background: HERO.bg, color: HERO.cream }}>
+    <div className="hero-soft mt-4 p-4 sm:p-5">
       {/* The one answer. This month: how it's going. Another month: does your pay cover it? */}
       {verdict && verdict.status !== "none" ? (
         <>
@@ -312,13 +316,13 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace,
         {verdict && verdict.status !== "none" && free < 0 && !balanced ? (
           <span>
             {/* Two ideas, linked: how spending is going, and what's planned against pay. */}
-            {overPay ? "Every bill and plan is covered. Budgets add up to more than your" : "Bills, budgets and plans add up to more than your"}{incomeHref ? <> <Link href={incomeHref} className="press underline decoration-[#4d7a5b] underline-offset-2"><Money cents={income} whole /></Link></> : <> <Money cents={income} whole /></>} pay{overPay ? "" : <> by <Money cents={-freeW} whole />.</>}
+            {overPay ? "Every bill and plan is covered. Budgets add up to more than your" : "Bills, budgets and plans add up to more than your"}{incomeHref ? <> <Link href={incomeHref} className="press underline decoration-line underline-offset-2"><Money cents={income} whole /></Link></> : <> <Money cents={income} whole /></>} pay{overPay ? "" : <> by <Money cents={-freeW} whole />.</>}
             {/* It's a budgeting problem, not a cash one: say so, so it agrees with Today and Plan. */}
             {overPay && <>, so lower one by <Money cents={-freeW} whole /> to fit.</>}
           </span>
         ) : (
           <>
-            {incomeHref ? <Link href={incomeHref} className="press underline decoration-[#4d7a5b] underline-offset-2">Income <Money cents={income} whole /></Link> : <>Income <Money cents={income} whole /></>} · planned <Money cents={whole(auto) + whole(budgets)} whole />
+            {incomeHref ? <Link href={incomeHref} className="press underline decoration-line underline-offset-2">Income <Money cents={income} whole /></Link> : <>Income <Money cents={income} whole /></>} · planned <Money cents={whole(auto) + whole(budgets)} whole />
             {verdict && verdict.status !== "none" && !balanced && free > 0 && <> · <span style={{ color: HERO.mint }}><Money cents={freeW} whole /> not planned</span></>}
           </>
         )}
@@ -367,7 +371,7 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace,
 /** How the month is going, in a word (the colours of the hero). */
 const VERDICT: Record<Exclude<SpendToday["status"], "none">, { title: React.ReactNode; color: string }> = {
   on_track: { title: "Spending on track", color: HERO.mint },
-  hot: { title: "Spending running hot", color: "#f5c94f" },
+  hot: { title: "Spending running hot", color: "var(--color-warn)" },
   over: { title: "Over budget", color: HERO.over },
   tight: { title: "Cash is tight", color: HERO.over },
 };

@@ -53,7 +53,7 @@ export function ForecastView({ snapshot, today }: { snapshot: Snapshot; today: I
       <PageHeader title="Plan" />
       <PlanTabs />
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
-        <section className="hero-dark overflow-hidden" aria-labelledby="fc-title">
+        <section className="hero-soft overflow-hidden" aria-labelledby="fc-title">
           <div className="p-4 sm:p-5">
             <div className="flex items-center justify-between gap-2">
               <h2 id="fc-title" className="text-sm font-bold text-muted">

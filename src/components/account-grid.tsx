@@ -64,7 +64,7 @@ export function AddInModal({ label, title, icon, children }: { label: string; ti
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" className="press rounded-full bg-brand/15 px-4 py-2 text-sm font-semibold text-brand" onClick={() => setOpen(true)}>{label}</button>
+      <button type="button" className="press min-h-11 rounded-full bg-brand/15 px-4 text-sm font-semibold text-brand-strong" onClick={() => setOpen(true)}>{label}</button>
       <Modal open={open} onClose={() => setOpen(false)} icon={icon} title={title}>
         {children}
       </Modal>

@@ -280,9 +280,9 @@ private struct BudgetHero: View {
     /// The pay bar and its key, one tap away (as on the website): the card leads with one number and one line.
     @State private var showBar = false
 
-    private static let mid = Color(red: 0.851, green: 0.863, blue: 0.812)
-    private static let over = Color(red: 1, green: 0.541, blue: 0.478)
-    private static let line = Color(red: 0.169, green: 0.29, blue: 0.212)
+    private static let mid = AutoColor.cream
+    private static let over = Theme.danger
+    private static let line = Theme.hairline
     private static let sage = Color(red: 0.31, green: 0.478, blue: 0.369)
 
     var body: some View {
@@ -301,6 +301,8 @@ private struct BudgetHero: View {
         let aheadIn = month.mode == .plan ? 0 : min(month.everyday.planned, max(0, budgets - spentIn))
         // Left is the rows' own sum: a category past its budget (spent plus plans) counts against it, as on the website.
         let overInRows = month.mode == .plan ? 0 : month.everyday.categories.reduce(0) { $0 + max(0, $1.spentCents + $1.plannedCents - $1.budgetCents) }
+        // The category furthest past its budget, named in the headline (as on the website).
+        let worstOver = month.mode == .plan ? nil : month.everyday.categories.map { ($0.category, $0.spentCents + $0.plannedCents - $0.budgetCents) }.filter { $0.1 >= 100 }.max { $0.1 < $1.1 }
         let net = budgets - spent - aheadIn - overInRows
         let leftIn = max(0, net)
         // Spent past a category's budget: part of "planned", so it gets its own piece, as on the website.
@@ -331,7 +333,7 @@ private struct BudgetHero: View {
                 let headColor = pastPay ? AutoColor.yours : Self.color(v.status)
                 HStack(spacing: 6) {
                     Circle().fill(headColor).frame(width: 8, height: 8)
-                    Text((pastPay ? "Bills and plans covered" : v.status == .onTrack && overInRows >= 100 ? "On track overall · a category is over" : Self.title(v.status)).uppercased())
+                    Text((pastPay ? "Bills and plans covered" : v.status == .onTrack && overInRows >= 100 ? (worstOver.map { "On track · \($0.0) \(Format.dollars($0.1)) over" } ?? "On track · a category is over") : Self.title(v.status)).uppercased())
                         .font(.caption.weight(.bold)).tracking(1)
                 }
                 .foregroundStyle(headColor)
@@ -467,6 +469,7 @@ private struct BudgetHero: View {
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(AutoColor.ink, in: .rect(cornerRadius: 24, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(Theme.hairline))
     }
 
     private static func title(_ s: SpendToday.Status) -> String {
@@ -482,7 +485,7 @@ private struct BudgetHero: View {
     private static func color(_ s: SpendToday.Status) -> Color {
         switch s {
         case .onTrack, .none: AutoColor.yours
-        case .hot: Color(red: 0.961, green: 0.788, blue: 0.31)
+        case .hot: Theme.warn
         case .over, .tight: over
         }
     }
