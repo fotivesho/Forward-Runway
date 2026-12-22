@@ -62,10 +62,10 @@ export function ForecastView({ snapshot, today }: { snapshot: Snapshot; today: I
                   The lowest your checking balance will get, looking ahead. We start from today&apos;s balance, add each paycheck, subtract each bill, card payment and plan{life.hasModel ? ", and also subtract your usual everyday spending (learned from your habits)" : ""}. The lowest point is when money is tightest. If it stays above your minimum, you&apos;re safe.
                 </Info>
               </h2>
-              <div role="group" aria-label="Forecast horizon" className="flex rounded-full bg-surface-3 p-1">
+              <div role="group" aria-label="Forecast horizon" className="flex rounded-full bg-surface-2 p-1">
                 {HORIZONS.map((h) => (
                   <button key={h} type="button" onClick={() => setHorizon(h)} aria-pressed={horizon === h}
-                    className={`min-h-8 tap rounded-full px-3.5 text-xs font-bold transition ${horizon === h ? "bg-brand text-brand-ink shadow" : "text-faint hover:text-ink"}`}>
+                    className={`min-h-8 tap rounded-full px-3.5 text-xs font-bold transition ${horizon === h ? "bg-surface text-ink shadow-sm" : "text-muted hover:text-ink"}`}>
                     {h}d
                   </button>
                 ))}
@@ -369,10 +369,10 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
         Day by day
         <Info label="Day by day">Each day&apos;s <b>limit</b> (a reasonable most to spend that day, the same as on Today) and your checking balance at the <b>end of the day</b> at your usual pace (the line above), after bills, paychecks and plans. Card purchases count when their statement is paid. Tap a day to see how your last few of that weekday went, and where you&apos;d end up if you keep to your limits. If that dips below your minimum, the day says how much to move and by when. Limits after your next payday are a first look (~).</Info>
       </h2>
-        <div role="group" aria-label="How far ahead" className="flex rounded-full border border-line p-0.5">
+        <div role="group" aria-label="How far ahead" className="flex rounded-full bg-surface-2 p-0.5">
           {HORIZONS.map((h) => (
             <button key={h} type="button" onClick={() => { setHorizon(h); setAll(true); }} aria-pressed={horizon === h}
-              className={`min-h-7 tap rounded-full px-2.5 text-[11px] font-bold transition ${horizon === h ? "bg-surface-3 text-ink" : "text-faint hover:text-ink"}`}>
+              className={`min-h-7 tap rounded-full px-2.5 text-[11px] font-bold transition ${horizon === h ? "bg-surface text-ink shadow-sm" : "text-muted hover:text-ink"}`}>
               {h}d
             </button>
           ))}

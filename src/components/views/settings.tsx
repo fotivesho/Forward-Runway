@@ -32,7 +32,7 @@ export function SettingsView({ snapshot, user, demo = false }: ViewProps) {
     <>
       <PageHeader title="Settings" subtitle={user.email ? `Signed in as ${user.email}` : undefined} />
       <div className="grid gap-4">
-        <Fold title="Profile"><ProfileForm snapshot={snapshot} /></Fold>
+        <Fold title="Profile" sub="Your name, and hiding amounts"><ProfileForm snapshot={snapshot} /></Fold>
         <Fold title={<>Appearance</>} sub="Light, dark or auto" about={<>&ldquo;Auto&rdquo; matches your phone or computer&apos;s light or dark setting. Whatever you pick is saved to your account and used on every device.</>}>
           <ThemeToggle saved={snapshot.profile.theme} persist={!demo} showLabels />
         </Fold>

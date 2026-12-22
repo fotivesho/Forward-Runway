@@ -37,6 +37,13 @@
   --color-flow-panel: #1d3a28;
   --color-flow-ink: #f6f1e4;
   --color-flow-soft: #b4bcaa;
+  /* One type scale: 11 / 13 / 15 (16 body) / 17 / 20 / 22 / 28 / 40 / 48. Tailwind's in-between sizes snap onto it. */
+  --text-xs: 0.6875rem;
+  --text-xs--line-height: 1.35;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.4;
+  --text-lg: 1.0625rem;
+  --text-lg--line-height: 1.45;
   --font-serif: ui-serif, var(--font-newsreader), Georgia, serif;
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -194,7 +201,7 @@ select.input {
   border-radius: 0.65rem;
   padding: 0.55rem 1rem;
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 0.9375rem; /* 15px */
   transition: background 120ms, border-color 120ms;
 }
 .btn-primary {
@@ -242,7 +249,7 @@ select.input {
 .btn-sm {
   min-height: 36px;
   padding: 0.3rem 0.7rem;
-  font-size: 0.85rem;
+  font-size: 0.8125rem; /* 13px */
 }
 
 /* Design tokens: one radius, one spacing scale, one card. Everything reads from these. */

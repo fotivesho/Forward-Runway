@@ -22,7 +22,7 @@ export function ViewTabs({ label, items, root }: { label: string; items: Array<{
               key={t.href}
               href={href}
               aria-current={on ? "page" : undefined}
-              className={`flex min-h-9 tap flex-1 items-center justify-center whitespace-nowrap rounded-lg px-2 text-[15px] font-semibold transition lg:min-h-10 ${on ? "bg-surface text-ink shadow-sm lg:bg-brand lg:text-brand-ink" : "text-muted hover:text-ink"}`}
+              className={`flex min-h-9 tap flex-1 items-center justify-center whitespace-nowrap rounded-lg px-2 text-[15px] font-semibold transition lg:min-h-10 ${on ? "bg-surface text-ink shadow-sm" : "text-muted hover:text-ink"}`}
             >
               {t.label}
             </Link>

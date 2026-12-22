@@ -30,7 +30,7 @@ import { CategoryEditButton } from "./category-editor";
 import { MerchantDrill } from "./transaction-list";
 
 const COLOR: Record<CategoryGroup, string> = { needs: "bg-info", wants: "bg-brand", savings: "bg-warn" };
-const seg = (active: boolean) => `min-h-9 tap flex-1 rounded-md px-2 text-xs font-medium sm:text-sm ${active ? "bg-brand text-brand-ink" : "text-muted hover:text-ink"}`;
+const seg = (active: boolean) => `min-h-9 tap flex-1 rounded-md px-2 text-xs font-medium sm:text-sm ${active ? "bg-surface text-ink shadow-sm" : "text-muted hover:text-ink"}`;
 /** "$557", "$3.5k": short enough to sit above a bar. */
 const short = (c: number) => (c >= 100_000 ? `$${(c / 100_000).toFixed(1).replace(/\.0$/, "")}k` : `$${Math.round(c / 100)}`);
 
