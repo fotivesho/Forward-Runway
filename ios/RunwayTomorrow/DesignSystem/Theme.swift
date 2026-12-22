@@ -8,7 +8,7 @@ enum Theme {
     static let brandStrong = Color(light: 0x255D39, dark: 0x9BE0B1)
     static let inflow = Color(light: 0x2E7346, dark: 0x7FD39A)
     static let outflow = Color(light: 0xA8502A, dark: 0xF0A37A)
-    static let warn = Color(light: 0x865D00, dark: 0xE8C26A)
+    static let warn = Color(light: 0x865D00, dark: 0xDCC08A)
     static let danger = Color(light: 0xB3261E, dark: 0xFF9A90)
     /// Savings and other money set aside (charts only; never a status).
     static let info = Color(light: 0x2F6690, dark: 0x8EC3EA)

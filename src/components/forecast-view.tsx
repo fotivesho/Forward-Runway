@@ -65,7 +65,7 @@ export function ForecastView({ snapshot, today }: { snapshot: Snapshot; today: I
               <div role="group" aria-label="Forecast horizon" className="flex rounded-full bg-surface-2 p-1">
                 {HORIZONS.map((h) => (
                   <button key={h} type="button" onClick={() => setHorizon(h)} aria-pressed={horizon === h}
-                    className={`min-h-8 tap rounded-full px-3.5 text-xs font-bold transition ${horizon === h ? "bg-surface text-ink shadow-sm" : "text-muted hover:text-ink"}`}>
+                    className={`min-h-8 tap rounded-full px-3.5 text-xs font-bold transition ${horizon === h ? "bg-seg text-ink shadow-sm" : "text-muted hover:text-ink"}`}>
                     {h}d
                   </button>
                 ))}
@@ -372,7 +372,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
         <div role="group" aria-label="How far ahead" className="flex rounded-full bg-surface-2 p-0.5">
           {HORIZONS.map((h) => (
             <button key={h} type="button" onClick={() => { setHorizon(h); setAll(true); }} aria-pressed={horizon === h}
-              className={`min-h-7 tap rounded-full px-2.5 text-[11px] font-bold transition ${horizon === h ? "bg-surface text-ink shadow-sm" : "text-muted hover:text-ink"}`}>
+              className={`min-h-7 tap rounded-full px-2.5 text-[11px] font-bold transition ${horizon === h ? "bg-seg text-ink shadow-sm" : "text-muted hover:text-ink"}`}>
               {h}d
             </button>
           ))}

@@ -8,7 +8,7 @@ import { Money, useHideAmounts } from "./privacy";
 import { formatCents } from "@/lib/money";
 
 const toggle = (active: boolean) =>
-  `min-h-9 tap rounded-full px-3 text-xs font-semibold sm:text-sm ${active ? "bg-surface text-ink shadow-sm" : "text-muted hover:text-ink"}`;
+  `min-h-9 tap rounded-full px-3 text-xs font-semibold sm:text-sm ${active ? "bg-seg text-ink shadow-sm" : "text-muted hover:text-ink"}`;
 /** "$459", "$1.4k": short enough to sit above a bar without wrapping. */
 const compact = (c: number, hide: boolean) =>
   hide ? "•••" : c >= 100_000 ? "$" + (c / 100_000).toFixed(1).replace(/\.0$/, "") + "k" : "$" + Math.round(c / 100).toLocaleString("en-US");
@@ -121,7 +121,7 @@ export function CashFlowCard({ data: d }: { data: FlowCardData }) {
   );
 }
 
-const pill = (active: boolean) => `min-h-9 tap rounded-full px-3 text-[13px] font-semibold transition ${active ? "bg-surface text-ink shadow-sm" : "text-muted hover:text-ink"}`;
+const pill = (active: boolean) => `min-h-9 tap rounded-full px-3 text-[13px] font-semibold transition ${active ? "bg-seg text-ink shadow-sm" : "text-muted hover:text-ink"}`;
 
 function FlowList({ title, total, tone, groups, max }: { title: string; total: number; tone: "in" | "out"; groups: FlowGroup[]; max: number }) {
   return (
