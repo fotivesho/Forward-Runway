@@ -245,20 +245,20 @@ export function AccountsView({
           <UpdatedAgo snapshot={snapshot} className="mt-1" />
           <div className="mt-3 space-y-1.5">
             <div className="flex h-3 gap-0.5 overflow-hidden rounded-full bg-surface-3" aria-hidden>
-              <span className="bg-[#7fd39a]" style={{ width: `${(cash / scale) * 100}%` }} />
-              <span className="bg-[#6fa3d6]" style={{ width: `${(saved / scale) * 100}%` }} />
+              <span className="bg-pine-300" style={{ width: `${(cash / scale) * 100}%` }} />
+              <span className="bg-grp-save" style={{ width: `${(saved / scale) * 100}%` }} />
             </div>
             <div className="flex h-3 gap-0.5 overflow-hidden rounded-full bg-surface-3" aria-hidden>
-              <span className="bg-[#d9a441]" style={{ width: `${(cardsOwed / scale) * 100}%` }} />
-              <span className="bg-[#c8653a]" style={{ width: `${(loans / scale) * 100}%` }} />
+              <span className="bg-grp-bills" style={{ width: `${(cardsOwed / scale) * 100}%` }} />
+              <span className="bg-grp-home" style={{ width: `${(loans / scale) * 100}%` }} />
             </div>
           </div>
           <ul className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-xs sm:grid-cols-4">
             {[
-              ["bg-[#7fd39a]", "Cash", cash],
-              ["bg-[#6fa3d6]", "Savings", saved],
-              ["bg-[#d9a441]", "Cards", -cardsOwed],
-              ["bg-[#c8653a]", "Loans", -loans],
+              ["bg-pine-300", "Cash", cash],
+              ["bg-grp-save", "Savings", saved],
+              ["bg-grp-bills", "Cards", -cardsOwed],
+              ["bg-grp-home", "Loans", -loans],
             ].map(([cls, label, v]) => (
               <li key={label as string} className="flex items-center justify-between gap-1">
                 <span className="text-muted"><span className={`mr-1 inline-block h-2 w-2 rounded-full ${cls}`} />{label}</span>

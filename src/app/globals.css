@@ -27,6 +27,16 @@
   --color-pine-600: #2e7346;
   --color-pine-300: #7fd39a;
   --color-pine-100: #ddefbf;
+  /* Money groups: the same colour for each wherever it shows (bills flow, accounts, month tiles; the app's AutoColor). */
+  --color-grp-home: #c8653a;
+  --color-grp-bills: #d9a441;
+  --color-grp-subs: #a58be0;
+  --color-grp-save: #6fa3d6;
+  --color-grp-moves: #8f9c8c;
+  /* The bills flow's own dark panel. */
+  --color-flow-panel: #1d3a28;
+  --color-flow-ink: #f6f1e4;
+  --color-flow-soft: #b4bcaa;
   --font-serif: ui-serif, var(--font-newsreader), Georgia, serif;
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;

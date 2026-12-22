@@ -6,12 +6,12 @@ import type { Autopilot, AutoGroupKey } from "@/lib/view/autopilot";
 
 /** One colour per group, the same in the hero bar, the flow and the rows. */
 export const GROUP_COLOR: Record<AutoGroupKey | "yours" | "in", string> = {
-  home: "#c8653a",
-  bills: "#d9a441",
-  subs: "#a58be0",
-  save: "#6fa3d6",
-  yours: "#7fd39a",
-  in: "#2e7346",
+  home: "var(--color-grp-home)",
+  bills: "var(--color-grp-bills)",
+  subs: "var(--color-grp-subs)",
+  save: "var(--color-grp-save)",
+  yours: "var(--color-pine-300)",
+  in: "var(--color-pine-600)",
 };
 const stripes = (c: string) => `color-mix(in srgb, ${c} 40%, transparent)`;
 /** Two letters: the first two words' initials ("YouTube TV" is YT), or a one-word name's first two ("Rent" is Re). */
@@ -189,7 +189,7 @@ export function FlowChart({ a, mode, hide }: { a: Autopilot; mode: "now" | "past
   const usd = (c: number) => (hide ? "$•••" : `$${Math.round(c / 100).toLocaleString("en-US")}`);
   const yours = Math.max(0, a.yoursCents);
   const total = a.outCents + yours;
-  if (total <= 0) return <p className="text-sm text-[#b4bcaa]">Nothing repeats this month yet.</p>;
+  if (total <= 0) return <p className="text-sm text-flow-soft">Nothing repeats this month yet.</p>;
   const W = 350, H = 380, gap = 9, T = 40;
   const nodes = [...a.groups.map((g) => ({ key: g.key as string, name: g.name, cents: g.cents, done: g.doneCents, color: GROUP_COLOR[g.key] })), ...(yours > 0 ? [{ key: "yours", name: "Yours", cents: yours, done: yours, color: GROUP_COLOR.yours }] : [])];
   const k = (H - gap * (nodes.length - 1)) / total;
@@ -215,9 +215,9 @@ export function FlowChart({ a, mode, hide }: { a: Autopilot; mode: "now" | "past
         const spent = Math.min(yours, spentAll);
         const s1 = spent * k, s2 = h - s1, Y2 = ty - 4;
         parts.push(
-          <path key="ys" d={`M${NX},${ty} C200,${ty} 200,${Y2} ${X2},${Y2} L${X2},${Y2 + s1} C200,${Y2 + s1} 200,${ty + s1} ${NX},${ty + s1} Z`} fill="#7fd39a" fillOpacity={0.22} />,
+          <path key="ys" d={`M${NX},${ty} C200,${ty} 200,${Y2} ${X2},${Y2} L${X2},${Y2 + s1} C200,${Y2 + s1} 200,${ty + s1} ${NX},${ty + s1} Z`} fill="var(--color-pine-300)" fillOpacity={0.22} />,
           <rect key="ysr" x={X2} y={Y2} width={12} height={s1} rx={2} fill="#4f8a62" />,
-          <text key="yst" x={278} y={Y2 + Math.min(s1 / 2, 40) - 2} fontSize={12} fill="#b4bcaa">Spent</text>,
+          <text key="yst" x={278} y={Y2 + Math.min(s1 / 2, 40) - 2} fontSize={12} fill="var(--color-flow-soft)">Spent</text>,
           <text key="ysa" x={278} y={Y2 + Math.min(s1 / 2, 40) + 13} fontWeight={700}>{usd(spentAll)}</text>,
         );
         if (over > 0) {
@@ -231,18 +231,18 @@ export function FlowChart({ a, mode, hide }: { a: Autopilot; mode: "now" | "past
           );
         } else {
           parts.push(
-            <path key="yl" d={`M${NX},${ty + s1} C200,${ty + s1} 200,${Y2 + s1 + gap} ${X2},${Y2 + s1 + gap} L${X2},${Y2 + s1 + gap + s2} C200,${Y2 + s1 + gap + s2} 200,${ty + h} ${NX},${ty + h} Z`} fill="#7fd39a" fillOpacity={0.45} />,
-            <rect key="ylr" x={X2} y={Y2 + s1 + gap} width={12} height={s2} rx={2} fill="#7fd39a" />,
-            <text key="ylt" x={278} y={Y2 + s1 + gap + s2 / 2 - 2} fontSize={12} fill="#7fd39a">Unspent</text>,
-            <text key="yla" x={278} y={Y2 + s1 + gap + s2 / 2 + 15} fontWeight={800} fontSize={16} fill="#7fd39a">{usd(yours - spentAll)}</text>,
+            <path key="yl" d={`M${NX},${ty + s1} C200,${ty + s1} 200,${Y2 + s1 + gap} ${X2},${Y2 + s1 + gap} L${X2},${Y2 + s1 + gap + s2} C200,${Y2 + s1 + gap + s2} 200,${ty + h} ${NX},${ty + h} Z`} fill="var(--color-pine-300)" fillOpacity={0.45} />,
+            <rect key="ylr" x={X2} y={Y2 + s1 + gap} width={12} height={s2} rx={2} fill="var(--color-pine-300)" />,
+            <text key="ylt" x={278} y={Y2 + s1 + gap + s2 / 2 - 2} fontSize={12} fill="var(--color-pine-300)">Unspent</text>,
+            <text key="yla" x={278} y={Y2 + s1 + gap + s2 / 2 + 15} fontWeight={800} fontSize={16} fill="var(--color-pine-300)">{usd(yours - spentAll)}</text>,
             // Before plans: Budget's "left to spend" also takes off plans still ahead, so it's smaller.
-            <text key="ylp" x={278} y={Y2 + s1 + gap + s2 / 2 + 29} fontSize={11} fill="#b4bcaa">before plans</text>,
+            <text key="ylp" x={278} y={Y2 + s1 + gap + s2 / 2 + 29} fontSize={11} fill="var(--color-flow-soft)">before plans</text>,
           );
         }
       }
       parts.push(
-        <text key="yn" x={156} y={mid - 2} fontWeight={700} fontSize={15} fill="#7fd39a">After bills</text>,
-        <text key="yc" x={156} y={mid + 16} fontWeight={700} fill="#7fd39a">{usd(yours)}</text>,
+        <text key="yn" x={156} y={mid - 2} fontWeight={700} fontSize={15} fill="var(--color-pine-300)">After bills</text>,
+        <text key="yc" x={156} y={mid + 16} fontWeight={700} fill="var(--color-pine-300)">{usd(yours)}</text>,
       );
     }
     sy += h;
@@ -257,13 +257,13 @@ export function FlowChart({ a, mode, hide }: { a: Autopilot; mode: "now" | "past
       <text key={`n${i}`} x={156} y={top + 12} fontWeight={700}>{l.name}</text>,
       <text key={`c${i}`} x={156} y={top + 27} fontSize={12}>
         <tspan fontWeight={700}>{usd(l.cents)}</tspan>
-        {l.still > 0 && <tspan fill="#8f9c8c">{` · ${usd(l.still)} due`}</tspan>}
+        {l.still > 0 && <tspan fill="var(--color-grp-moves)">{` · ${usd(l.still)} due`}</tspan>}
       </text>,
     );
   }
   const top = T + (gap * (nodes.length - 1)) / 2;
   return (
-    <svg viewBox={`0 0 ${W} ${bottomY + 4}`} className="block h-auto w-full max-w-[520px] fill-[#f6f1e4] font-sans text-[13px]" role="img" aria-label={`Income of ${usd(a.payCents)} goes to ${nodes.map((n) => `${n.name} ${usd(n.cents)}`).join(", ")}.${showSpend ? ` Spent so far ${usd(spentAll)}, ${over > 0 ? `over by ${usd(over)}` : `left ${usd(yours - spentAll)}`}.` : ""} Solid is paid, striped is still to come.`}>
+    <svg viewBox={`0 0 ${W} ${bottomY + 4}`} className="block h-auto w-full max-w-[520px] fill-flow-ink font-sans text-[13px]" role="img" aria-label={`Income of ${usd(a.payCents)} goes to ${nodes.map((n) => `${n.name} ${usd(n.cents)}`).join(", ")}.${showSpend ? ` Spent so far ${usd(spentAll)}, ${over > 0 ? `over by ${usd(over)}` : `left ${usd(yours - spentAll)}`}.` : ""} Solid is paid, striped is still to come.`}>
       <defs>
         {nodes.filter((n) => n.key !== "yours").map((n) => (
           <pattern key={n.key} id={`st-${n.key}`} width={5} height={5} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
@@ -273,11 +273,11 @@ export function FlowChart({ a, mode, hide }: { a: Autopilot; mode: "now" | "past
         ))}
       </defs>
       {/* Column captions: where it starts, where it goes, and (this month) what's spent and left. */}
-      <text x={0} y={12} fontSize={11} fill="#b4bcaa" letterSpacing={0.6}>INCOME</text>
+      <text x={0} y={12} fontSize={11} fill="var(--color-flow-soft)" letterSpacing={0.6}>INCOME</text>
       <text x={0} y={30} fontWeight={800} fontSize={15}>{usd(a.payCents)}</text>
-      <text x={156} y={12} fontSize={11} fill="#b4bcaa" letterSpacing={0.6}>WHERE IT GOES</text>
-      {showSpend && <text x={278} y={12} fontSize={11} fill="#b4bcaa" letterSpacing={0.6}>SO FAR</text>}
-      <rect x={0} y={top} width={12} height={H - gap * (nodes.length - 1)} rx={4} fill="#f6f1e4" />
+      <text x={156} y={12} fontSize={11} fill="var(--color-flow-soft)" letterSpacing={0.6}>WHERE IT GOES</text>
+      {showSpend && <text x={278} y={12} fontSize={11} fill="var(--color-flow-soft)" letterSpacing={0.6}>SO FAR</text>}
+      <rect x={0} y={top} width={12} height={H - gap * (nodes.length - 1)} rx={4} fill="var(--color-flow-ink)" />
       {parts}
     </svg>
   );
@@ -285,7 +285,7 @@ export function FlowChart({ a, mode, hide }: { a: Autopilot; mode: "now" | "past
 
 export function CloseLink({ href }: { href: string }) {
   return (
-    <Link href={href} aria-label="Close" className="press flex size-9 items-center justify-center rounded-full bg-[#1d3a28] text-[#f6f1e4]">
+    <Link href={href} aria-label="Close" className="press flex size-9 items-center justify-center rounded-full bg-flow-panel text-flow-ink">
       <X size={16} aria-hidden />
     </Link>
   );

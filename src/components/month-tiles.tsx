@@ -46,7 +46,7 @@ export function MonthTiles({ month, items, today, expectedPerDayCents, calendarH
     { k: "spent", label: "Everyday", value: <Money cents={everyday} whole /> },
     { k: "net", label: "Left", value: <Money cents={net} whole sign tone="auto" /> },
   ];
-  const dot = { income: "bg-brand", fixed: "bg-[#c0714f]", save: "bg-[#5b8fd9]", spent: "bg-[#d6a136]", net: net < 0 ? "bg-danger" : "bg-brand/50" } as const;
+  const dot = { income: "bg-brand", fixed: "bg-grp-home", save: "bg-grp-save", spent: "bg-grp-bills", net: net < 0 ? "bg-danger" : "bg-brand/50" } as const;
   const total = Math.max(income, bills + saved + everyday, 1);
   const paidBills = sum(billItems.filter((i) => i.when === "done"));
   return (
@@ -66,10 +66,10 @@ export function MonthTiles({ month, items, today, expectedPerDayCents, calendarH
       </h2>
       {future && <p className="mt-0.5 text-xs text-faint">Planning ahead: what&apos;s scheduled, plus your everyday budget.</p>}
       <div className="mt-3 flex h-3.5 overflow-hidden rounded-full bg-surface-3" aria-hidden>
-        <span className="h-full bg-[#c0714f]" style={{ width: `${(bills / total) * 100}%` }} />
-        <span className="h-full bg-[#5b8fd9]" style={{ width: `${(saved / total) * 100}%` }} />
-        <span className="h-full bg-[#d6a136]" style={{ width: `${(spent / total) * 100}%` }} />
-        <span className="h-full" style={{ width: `${(plans / total) * 100}%`, background: "repeating-linear-gradient(135deg,#d6a136 0 4px,color-mix(in srgb,#d6a136 40%,transparent) 4px 8px)" }} />
+        <span className="h-full bg-grp-home" style={{ width: `${(bills / total) * 100}%` }} />
+        <span className="h-full bg-grp-save" style={{ width: `${(saved / total) * 100}%` }} />
+        <span className="h-full bg-grp-bills" style={{ width: `${(spent / total) * 100}%` }} />
+        <span className="h-full" style={{ width: `${(plans / total) * 100}%`, background: "repeating-linear-gradient(135deg,var(--color-grp-bills) 0 4px,color-mix(in srgb,var(--color-grp-bills) 40%,transparent) 4px 8px)" }} />
         {net < 0 && <span className="h-full" style={{ width: `${(-net / total) * 100}%`, background: "repeating-linear-gradient(135deg,var(--color-danger) 0 4px,color-mix(in srgb,var(--color-danger) 35%,transparent) 4px 8px)" }} />}
       </div>
       <ul className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 sm:grid-cols-5 sm:gap-1.5">

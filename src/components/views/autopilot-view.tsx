@@ -26,7 +26,7 @@ const usd = (c: number) => `$${Math.round(c / 100).toLocaleString("en-US")}`;
 type Part = AutoGroupKey | "in" | "moves" | "look" | "all";
 const PARTS: Part[] = ["home", "bills", "subs", "save", "in", "moves", "look", "all"];
 const PART_NAME: Record<Exclude<Part, "look" | "all">, string> = { home: "Housing", bills: "Bills", subs: "Subscriptions", save: "Savings & debt", in: "Money in", moves: "Moves between accounts" };
-const PART_COLOR: Record<Exclude<Part, "look" | "all">, string> = { ...GROUP_COLOR, moves: "#8f9c8c" };
+const PART_COLOR: Record<Exclude<Part, "look" | "all">, string> = { ...GROUP_COLOR, moves: "var(--color-grp-moves)" };
 
 /** Which group a repeating item belongs in (the same rule autopilot.ts uses for this month's lines). */
 function groupOf(r: RecurringRule): Exclude<Part, "look" | "all"> {
@@ -276,43 +276,43 @@ export function FlowView({ snapshot, today, base, month, hide }: { snapshot: Sna
   const signed = (c: number) => (hide ? "$•••" : `${c > 0 ? "+" : "−"}${usd(Math.abs(c))}`);
   const name = monthName(sel);
   return (
-    <section className="-mx-4 grid min-h-[85dvh] content-start gap-4 bg-[#12271a] px-5 pb-28 pt-5 text-[#f6f1e4] sm:mx-0 sm:rounded-[28px] sm:pb-8">
+    <section className="-mx-4 grid min-h-[85dvh] content-start gap-4 bg-pine-950 px-5 pb-28 pt-5 text-flow-ink sm:mx-0 sm:rounded-[28px] sm:pb-8">
       <div className="flex items-start justify-between gap-3">
         <h1 className="font-display text-[28px] leading-tight">Where {name} goes</h1>
         <CloseLink href={`${base}/spend/bills`} />
       </div>
-      <nav aria-label="Month" className="flex rounded-full bg-[#1d3a28] p-[3px]">
+      <nav aria-label="Month" className="flex rounded-full bg-flow-panel p-[3px]">
         {tabs.map((m) => (
-          <Link key={m} href={m === now ? `${base}/spend/flow` : `${base}/spend/flow?month=${m.slice(0, 7)}`} aria-current={m === sel ? "page" : undefined} className={`flex-1 rounded-full py-2 text-center text-[13px] font-bold ${m === sel ? "bg-[#f6f1e4] text-[#12271a]" : "text-[#b4bcaa]"}`}>
+          <Link key={m} href={m === now ? `${base}/spend/flow` : `${base}/spend/flow?month=${m.slice(0, 7)}`} aria-current={m === sel ? "page" : undefined} className={`flex-1 rounded-full py-2 text-center text-[13px] font-bold ${m === sel ? "bg-[#f6f1e4] text-[#12271a]" : "text-flow-soft"}`}>
             {monthName(m).slice(0, 3)}{m > now && <span className="font-medium"> est.</span>}
           </Link>
         ))}
       </nav>
-      <p className="text-[13px] leading-snug text-[#b4bcaa]">Your income on the left flows into what leaves on its own. What&apos;s left is yours{bm.mode === "now" ? <>, and on the right, what you&apos;ve spent of it so far</> : null}.</p>
+      <p className="text-[13px] leading-snug text-flow-soft">Your income on the left flows into what leaves on its own. What&apos;s left is yours{bm.mode === "now" ? <>, and on the right, what you&apos;ve spent of it so far</> : null}.</p>
       <FlowChart a={a} mode={bm.mode} hide={hide} />
       {a.yoursCents < 0 && (
         <p className="rounded-[14px] bg-[#3a1f1c] px-3.5 py-2.5 text-[15px] text-[#ffb4a8]">What leaves on its own is <Money cents={-a.yoursCents} whole className="font-bold" /> more than your income this month.</p>
       )}
       {bm.mode === "now" && (
-        <p className="flex flex-wrap gap-x-3.5 text-[13px] text-[#b4bcaa]">
-          <span>Paid <Money cents={a.doneCents} whole className="text-[#f6f1e4]" /></span>
-          <span>Still to come <Money cents={a.outCents - a.doneCents} whole className="text-[#f6f1e4]" /> (striped)</span>
+        <p className="flex flex-wrap gap-x-3.5 text-[13px] text-flow-soft">
+          <span>Paid <Money cents={a.doneCents} whole className="text-flow-ink" /></span>
+          <span>Still to come <Money cents={a.outCents - a.doneCents} whole className="text-flow-ink" /> (striped)</span>
           <span>Today {formatShort(today)}</span>
         </p>
       )}
       {changes.length > 0 && (
-        <section className="rounded-[18px] bg-[#1d3a28] px-3.5 py-3 text-[15px] leading-relaxed">
+        <section className="rounded-[18px] bg-flow-panel px-3.5 py-3 text-[15px] leading-relaxed">
           <b>Compared with {monthName(addMonths(sel, -1))}</b>
           <br />
           {changes.map((c, i) => (
-            <span key={c.name}>{i > 0 && " · "}<span className={c.d > 0 ? "text-[#f0b98d]" : "text-[#7fd39a]"}>{c.name} {signed(c.d)}</span>{c.why && <span className="text-[#b4bcaa]"> ({c.why})</span>}</span>
+            <span key={c.name}>{i > 0 && " · "}<span className={c.d > 0 ? "text-[#f0b98d]" : "text-pine-300"}>{c.name} {signed(c.d)}</span>{c.why && <span className="text-flow-soft"> ({c.why})</span>}</span>
           ))}
-          {Math.abs(keep) >= 100 && <><br /><span className="text-[#7fd39a]">That leaves you {hide ? "$•••" : usd(Math.abs(keep))} {keep < 0 ? "less" : "more"} a month.</span></>}
+          {Math.abs(keep) >= 100 && <><br /><span className="text-pine-300">That leaves you {hide ? "$•••" : usd(Math.abs(keep))} {keep < 0 ? "less" : "more"} a month.</span></>}
         </section>
       )}
       <div className="flex flex-wrap gap-2">
         {a.groups.map((g) => (
-          <Link key={g.key} href={`${base}/spend/bills?part=${g.key}`} className="press inline-flex items-center gap-2 rounded-full bg-[#1d3a28] px-3 py-1.5 text-[13px] font-semibold">
+          <Link key={g.key} href={`${base}/spend/bills?part=${g.key}`} className="press inline-flex items-center gap-2 rounded-full bg-flow-panel px-3 py-1.5 text-[13px] font-semibold">
             <span aria-hidden className="size-2.5 rounded-[3px]" style={{ background: GROUP_COLOR[g.key] }} />{g.name}<ChevronRight size={14} aria-hidden />
           </Link>
         ))}
