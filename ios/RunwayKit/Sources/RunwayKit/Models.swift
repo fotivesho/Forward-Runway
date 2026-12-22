@@ -355,6 +355,9 @@ public struct EngineInput: Codable, Sendable, Hashable {
     /// "Not today" on a likely trip: category → the day it starts again (the web keeps these as
     /// corrections "trip_later:<category>"; the phone keeps them with its own settings).
     public var tripLater: [String: Day]?
+    /// "More room on Saturdays": weekday (0 = Sunday, as text) → how much more of a share it gets; 1 = you said
+    /// no. The web keeps these as corrections "day_room:<weekday>" (day-shape.ts dayRoom).
+    public var dayRoom: [String: Double]?
     /// "Only say yes from spare cash": a purchase past this pay period's spare cash (or the max card bill) is
     /// never a plain yes from the extra money already in checking; it needs savings or a change.
     public var strictYes: Bool?

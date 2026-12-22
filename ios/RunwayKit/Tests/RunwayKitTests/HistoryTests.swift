@@ -171,15 +171,15 @@ struct ProfileTests {
 /// Today's number (src/lib/view/spend-today.ts), against results written by the web.
 struct SpendTodayTests {
     struct Limit: Decodable { let date: Day; let base: Cents; let event: Cents; let expected: Cents }
-    struct Case: Decodable { let today: Day; let month: BudgetMonth; let cash: Cents; let tight: Bool; var spent: Cents?; let expected: SpendToday; let limits: [Limit] }
+    struct Case: Decodable { let today: Day; let month: BudgetMonth; let cash: Cents; let tight: Bool; var spent: Cents?; var room: [String: Double]?; let expected: SpendToday; let limits: [Limit] }
 
     @Test("Today's number (cash ceiling, budget pace) matches the website")
     func spendToday() throws {
         let cases = try Fixtures.load([Case].self, "spend-today")
-        #expect(cases.count == 22)
+        #expect(cases.count == 24)
         for s in [SpendToday.Status.none, .onTrack, .hot, .over, .tight] { #expect(cases.contains { $0.expected.status == s }, "\(s)") }
         for c in cases {
-            #expect(SpendToday.of(c.month, today: c.today, cashCents: c.cash, cashTight: c.tight, spentTodayCents: c.spent ?? 0) == c.expected, "\(c.today.iso) \(c.cash)")
+            #expect(SpendToday.of(c.month, today: c.today, cashCents: c.cash, cashTight: c.tight, spentTodayCents: c.spent ?? 0, room: c.room ?? [:]) == c.expected, "\(c.today.iso) \(c.cash)")
             // Each day's limit with both rules in it (today, later this month, next month, a past day).
             for l in c.limits { #expect(SpendToday.paceLimit(c.expected, today: c.today, date: l.date, base: l.base, event: l.event) == l.expected, "\(c.today.iso) \(l.date.iso)") }
         }

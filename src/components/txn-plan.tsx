@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { checkPlan, unmatchPlan } from "@/app/app/actions";
 import { diffDays, formatShort, type ISODate } from "@/lib/dates";
 import type { OneTimeTransaction } from "@/lib/engine";
+import { ChevronDown, Link2, Search } from "lucide-react";
 import { Money } from "./privacy";
 
 import type { TxnPlanItem } from "@/lib/view/actuals";
@@ -25,7 +26,10 @@ export function TxnPlan({ txn }: { txn: OneTimeTransaction }) {
   const [confirm, setConfirm] = useState<string | null>(null);
   // What's paired, as you change it here (the page catches up after it saves).
   const [mine, setMine] = useState<string | null | undefined>(undefined);
-  useEffect(() => { setMine(undefined); setNote(null); setConfirm(null); }, [txn.id]);
+  // The plan picker: closed until you tap, with a search.
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  useEffect(() => { setMine(undefined); setNote(null); setConfirm(null); setOpen(false); setQuery(""); }, [txn.id]);
   const saved = all.find((p) => p.txnId === txn.id);
   const pairedId = mine === undefined ? saved?.eventId ?? null : mine;
   const paired = pairedId ? all.find((p) => p.eventId === pairedId) ?? null : null;
@@ -44,7 +48,14 @@ export function TxnPlan({ txn }: { txn: OneTimeTransaction }) {
   // and close in amount (a $12 lunch isn't offered a $91 dinner that already has its charge).
   const closeAmount = (p: TxnPlanItem) => p.plannedCents > 0 && txn.amountCents >= p.plannedCents / 2 && txn.amountCents <= p.plannedCents * 2;
   const near = (waiting.length ? waiting : close.filter((p) => sameCat(p) === 0 && closeAmount(p))).slice(0, 4);
-  if (!paired && near.length === 0) return null;
+  // Every plan you could pick, newest first, for the dropdown (the near ones lead).
+  const q = query.trim().toLowerCase();
+  const nearIds = new Set(near.map((p) => p.eventId));
+  const rest = all.filter((p) => p.eventId !== pairedId && !nearIds.has(p.eventId)).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+  const match = (p: TxnPlanItem) => !q || p.title.toLowerCase().includes(q) || formatShort(p.date).toLowerCase().includes(q);
+  const listNear = near.filter(match);
+  const listRest = rest.filter(match);
+  if (!paired && all.filter((p) => p.eventId !== pairedId).length === 0) return null;
   const demo = typeof window !== "undefined" && window.location.pathname.startsWith("/demo");
 
   const pair = (p: TxnPlanItem) => {
@@ -53,6 +64,8 @@ export function TxnPlan({ txn }: { txn: OneTimeTransaction }) {
       return setNote(`${p.title} already has a charge. Tap it again to move it to this one.`);
     }
     setConfirm(null);
+    setOpen(false);
+    setQuery("");
     start(async () => {
       setMine(p.eventId);
       if (demo) return setNote(`Paired with ${p.title}. Demo: not saved.`);
@@ -72,29 +85,62 @@ export function TxnPlan({ txn }: { txn: OneTimeTransaction }) {
       router.refresh();
     });
 
+  const top = near[0];
+  const option = (p: TxnPlanItem) => (
+    <li key={p.eventId}>
+      <button type="button" disabled={busy} onClick={() => pair(p)}
+        className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-left transition hover:bg-surface-2 active:scale-[0.99] disabled:opacity-50">
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-[14px] font-semibold text-ink">{p.title}</span>
+          {chargeOf(p) && <span className="block text-[12px] text-faint">{confirm === p.eventId ? "Tap again to move its charge here" : "Already has a charge"}</span>}
+        </span>
+        <span className="shrink-0 text-[12px] tabular-nums text-muted">{formatShort(p.date)}</span>
+      </button>
+    </li>
+  );
+
   return (
-    <section className="rounded-2xl bg-surface-2/60 p-3.5" aria-label="Plan">
+    <section className="px-1" aria-label="Plan">
       {paired ? (
         <div className="flex items-center justify-between gap-3">
-          <p className="min-w-0 text-sm">
-            <span className="block text-[11px] font-semibold uppercase tracking-wide text-faint">For a plan</span>
-            <span className="block truncate font-semibold text-ink">{paired.title}</span>
+          <p className="min-w-0 text-[13px]">
+            <span className="flex items-center gap-1.5 truncate font-semibold text-ink"><Link2 className="h-3.5 w-3.5 shrink-0 text-brand" aria-hidden />{paired.title}</span>
             <span className="block text-[12px] text-muted">{formatShort(paired.date)} · planned <Money cents={paired.plannedCents} whole /> · spent <Money cents={txn.amountCents} whole /></span>
           </p>
-          <button type="button" disabled={busy} onClick={() => unpair(paired)} className="shrink-0 rounded-full border border-line px-3 py-1.5 text-[13px] font-semibold text-ink transition active:scale-95 disabled:opacity-50">Unpair</button>
+          <button type="button" disabled={busy} onClick={() => unpair(paired)} className="shrink-0 rounded-full px-3 py-1.5 text-[13px] font-semibold text-muted transition hover:text-ink active:scale-95 disabled:opacity-50">Unpair</button>
         </div>
       ) : (
-        <>
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-faint">Was this for a plan?</p>
-          <div className="mt-2 flex flex-wrap gap-1.5">
-            {near.map((p) => (
-              <button key={p.eventId} type="button" disabled={busy} onClick={() => pair(p)}
-                className="min-h-9 rounded-full border border-line bg-surface px-3 text-left text-[13px] font-semibold text-ink transition active:scale-95 disabled:opacity-50">
-                {p.title} <span className="font-normal text-faint">· {formatShort(p.date)}{chargeOf(p) ? (confirm === p.eventId ? " · tap to move" : " · has a charge") : ""}</span>
+        <div className="flex items-center gap-2">
+          <span className="flex shrink-0 items-center gap-1.5 text-[13px] text-muted"><Link2 className="h-3.5 w-3.5" aria-hidden />For a plan?</span>
+          <div className="ml-auto flex min-w-0 items-center gap-1.5">
+            {top && !open && (
+              <button type="button" disabled={busy} onClick={() => pair(top)} title={`Pair with ${top.title} (${formatShort(top.date)})`}
+                className="min-h-9 min-w-0 max-w-[12rem] truncate rounded-full bg-surface-2 px-3 text-[13px] font-semibold text-ink transition active:scale-95 disabled:opacity-50">
+                {top.title}
               </button>
-            ))}
+            )}
+            <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open}
+              className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full px-2.5 text-[13px] font-semibold text-brand transition active:scale-95">
+              {top ? "Other" : "Choose"}<ChevronDown className={`h-3.5 w-3.5 transition ${open ? "rotate-180" : ""}`} aria-hidden />
+            </button>
           </div>
-        </>
+        </div>
+      )}
+      {open && !paired && (
+        <div className="mt-2 rounded-2xl border border-line bg-surface p-1.5 shadow-lg">
+          <label className="flex items-center gap-2 rounded-xl bg-surface-2 px-3 ring-brand/50 focus-within:ring-2">
+            <Search className="h-4 w-4 shrink-0 text-faint" aria-hidden />
+            <input autoFocus value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search plans" aria-label="Search plans"
+              style={{ outline: "none" }} className="min-h-10 w-full bg-transparent text-base text-ink outline-none placeholder:text-faint sm:text-sm" />
+          </label>
+          <ul className="mt-1 max-h-64 overflow-y-auto">
+            {listNear.length > 0 && <li className="px-3 pb-0.5 pt-2 text-[11px] font-semibold uppercase tracking-wide text-faint">Near this charge</li>}
+            {listNear.map(option)}
+            {listRest.length > 0 && <li className="px-3 pb-0.5 pt-2 text-[11px] font-semibold uppercase tracking-wide text-faint">{listNear.length ? "All plans" : "Plans, newest first"}</li>}
+            {listRest.map(option)}
+            {listNear.length + listRest.length === 0 && <li className="px-3 py-3 text-[13px] text-muted">No plan matches "{query}".</li>}
+          </ul>
+        </div>
       )}
       {note && <p className="mt-2 text-[12px] text-muted" aria-live="polite">{note}</p>}
     </section>

@@ -129,7 +129,13 @@ public enum DayShape {
         if avg == 0 || avg.isNaN { avg = 1 }
         // Mostly your pattern (weekends and payday where you really spend), a little even so a quiet day isn't zero.
         var weights: [String: Double] = [:]
-        for (d, v) in expected.pairs { weights[d] = 0.2 + 0.8 * (v / avg) }
+        let room = input.dayRoom ?? [:]
+        for (d, v) in expected.pairs {
+            let wd = Day(iso: d)?.weekday ?? 0
+            let r = room[String(wd)] ?? 1
+            weights[d] = (0.2 + 0.8 * (v / avg)) * r
+            if r > 1 { reasons[d, default: []].append("More room on \(DayShape.wd[wd]): you chose this") }
+        }
         return DayShapeResult(weights: weights, reasons: reasons)
     }
 

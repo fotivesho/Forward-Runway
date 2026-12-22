@@ -8,6 +8,7 @@ struct DayLimitsTests {
         let name: String
         var input: EngineInput
         let later: [String: Day]
+        let room: [String: Double]
         let leanWhy: DayLimits.LeanWhy?
         let shape: DayShapeResult?
         let lean: [String: LeanDay]
@@ -21,9 +22,10 @@ struct DayLimitsTests {
     @Test("Daily limits match the website")
     func limits() throws {
         let cases = try Fixtures.load([Case].self, "day-limits")
-        #expect(cases.count == 8)
+        #expect(cases.count == 10)
         for var c in cases {
             c.input.tripLater = c.later
+            c.input.dayRoom = c.room
             let until = ForecastEngine.build(c.input, horizonDays: 90).endDate
             let shape = DayShape.dayShape(c.input, today: c.input.today, until: until)
             #expect(shape?.reasons == c.shape?.reasons, "\(c.name) reasons")

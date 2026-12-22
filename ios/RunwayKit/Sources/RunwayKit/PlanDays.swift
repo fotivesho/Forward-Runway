@@ -200,6 +200,42 @@ public struct PlanDays: Codable, Sendable, Hashable {
     }
 }
 
+/// plan-days.ts roomSuggestion: a weekday that keeps running over its limit (4+ of the last 6, by $15+ and a
+/// quarter more) is offered more room, taken a little from the other days. Only a suggestion; a weekday you
+/// answered (yes or no) isn't offered again. The biggest gap in the week ahead wins.
+public struct RoomSuggestion: Codable, Sendable, Hashable {
+    /// 0 = Sunday.
+    public var weekday: Int
+    /// The next one of them.
+    public var date: Day
+    /// What that weekday usually comes to (your last six).
+    public var typical: Cents
+    /// Its everyday limit now.
+    public var limit: Cents
+    /// How much more of a share it would get.
+    public var mult: Double
+
+    public static func of(_ input: EngineInput, today: Day, rows: [PlanDayRow]) -> RoomSuggestion? {
+        let room = input.dayRoom ?? [:]
+        var best: RoomSuggestion?
+        for r in rows.dropFirst().prefix(7) {
+            if r.limit == nil || r.lean || r.everydayLimit <= 0 { continue }
+            let wd = r.date.weekday
+            if room[String(wd)] != nil { continue }
+            guard let pw = PastWeekdays.of(input.transactions, today: today, date: r.date, everydayLimit: r.everydayLimit), pw.within <= 2 else { continue }
+            let gap = pw.typical - r.everydayLimit
+            if gap < 1_500 || Double(pw.typical) < Double(r.everydayLimit) * 1.25 { continue }
+            if let b = best, gap <= b.typical - b.limit { continue }
+            let mult = min(2, Double(ForecastEngine.jsRound(Double(pw.typical) / Double(r.everydayLimit) * 10)) / 10)
+            best = RoomSuggestion(weekday: wd, date: r.date, typical: pw.typical, limit: r.everydayLimit, mult: mult)
+        }
+        return best
+    }
+
+    /// "Saturdays", for the copy.
+    public var dayName: String { DayShape.wd[weekday] }
+}
+
 /// How that weekday usually goes: your last six of them, against this day's everyday limit (plans aside).
 public struct PastWeekdays: Codable, Sendable, Hashable {
     public struct Entry: Codable, Sendable, Hashable, Identifiable {

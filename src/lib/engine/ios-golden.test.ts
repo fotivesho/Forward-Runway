@@ -51,7 +51,7 @@ import { noticed } from "../view/noticed";
 import { cashFlow, monthBuckets, payPeriodBuckets } from "../view/spend";
 import { fixedCosts, weekdayShape } from "../view/insights";
 import { confirmedOneOffs } from "../view/one-offs";
-import { pastWeekdays, planDays } from "../view/plan-days";
+import { pastWeekdays, planDays, roomSuggestion } from "../view/plan-days";
 import { cardBills, cardGuard, plansOnBill, roomWithCushion } from "../view/card-room";
 import { accountLines, goalLines, netWorth } from "../view/accounts";
 import { buildEventViews, categoryAverages, eventCorrections } from "../view/dashboard";
@@ -672,20 +672,30 @@ describe("iOS golden fixtures", () => {
       // "Not today" on the first likely trip: it moves two days on.
       { today: "2026-12-05", low: true, later: true },
       { today: "2026-12-20", low: false, later: true },
-    ].map(({ today, low, later }) => {
+      // "More room on Saturdays" (and a no on Sundays).
+      { today: "2026-12-05", low: false, room: { "6": 1.6, "0": 1 } as Record<string, number> },
+      { today: "2026-12-20", low: false, room: { "5": 2 } as Record<string, number> },
+    ].map(({ today, low, later, room }: { today: string; low: boolean; later?: boolean; room?: Record<string, number> }) => {
       const demo = demoSnapshot(today, `${today}T15:00:00.000Z`);
       const plain: Snapshot = { ...demo, calendarEvents: [], calendarSources: [], corrections: [], categorySettings: [] };
       const trip = later ? dueTrips(plain, today, addDays(today, 30))[0] : undefined;
       const moved: Record<string, string> = trip ? { [trip.category]: addDays(trip.date, 2) } : {};
-      const withLater: Snapshot = { ...plain, corrections: Object.entries(moved).map(([cat, until], k) => ({ id: `00000000-0000-4000-e000-${String(k).padStart(12, "0")}`, kind: "preference" as const, matchKey: `trip_later:${cat}`, value: { until }, updatedAt: `${today}T15:00:00.000Z` })) };
+      const withLater: Snapshot = {
+        ...plain,
+        corrections: [
+          ...Object.entries(moved).map(([cat, until], k) => ({ id: `00000000-0000-4000-e000-${String(k).padStart(12, "0")}`, kind: "preference" as const, matchKey: `trip_later:${cat}`, value: { until }, updatedAt: `${today}T15:00:00.000Z` })),
+          ...Object.entries(room ?? {}).map(([wd, mult], k) => ({ id: `00000000-0000-4000-e100-${String(k).padStart(12, "0")}`, kind: "preference" as const, matchKey: `day_room:${wd}`, value: { mult }, updatedAt: `${today}T15:00:00.000Z` })),
+        ],
+      };
       const snap = low ? lowCash(withLater) : withLater;
       const input = JSON.parse(JSON.stringify({ ...toEngineInput(snap, today), plans: undefined, everydayPay: undefined })) as EngineInput;
       const m = buildDashboard(snap, today, 30, new Date(`${today}T15:00:00.000Z`));
       const until = m.forecast90.endDate;
       return {
-        name: `${today}${low ? " low" : ""}${later ? " later" : ""}`,
+        name: `${today}${low ? " low" : ""}${later ? " later" : ""}${room ? " room" : ""}`,
         input: { ...input, accounts: input.accounts.map(({ balanceUpdatedAt: _, ...a }) => a) },
         later: moved,
+        room: room ?? {},
         leanWhy: m.lean,
         shape: dayShape(snap, today, until),
         lean: leanDays(snap, today, until),
@@ -710,9 +720,13 @@ describe("iOS golden fixtures", () => {
       { today: "2027-02-26", low: false, horizon: 30 },
       { today: "2026-12-05", low: true, horizon: 30 },
       { today: "2027-02-26", low: true, horizon: 90 },
-    ].map(({ today, low, horizon }) => {
+      // You gave Saturdays more room (and said no for Fridays): limits follow, and Saturday isn't offered again.
+      { today: "2026-12-05", low: false, horizon: 30, room: { "6": 2, "5": 1 } as Record<string, number> },
+      { today: "2026-12-21", low: false, horizon: 30, room: { "6": 1.3 } as Record<string, number> },
+    ].map(({ today, low, horizon, room }: { today: string; low: boolean; horizon: number; room?: Record<string, number> }) => {
       const demo = demoSnapshot(today, `${today}T15:00:00.000Z`);
-      const plain: Snapshot = { ...demo, calendarEvents: [], calendarSources: [], corrections: [], categorySettings: [] };
+      const roomRows = Object.entries(room ?? {}).map(([wd, mult], k) => ({ id: `00000000-0000-4000-e100-${String(k).padStart(12, "0")}`, kind: "preference" as const, matchKey: `day_room:${wd}`, value: { mult }, updatedAt: `${today}T15:00:00.000Z` }));
+      const plain: Snapshot = { ...demo, calendarEvents: [], calendarSources: [], corrections: roomRows, categorySettings: [] };
       const snap = low ? lowCash(plain) : plain;
       const input = toEngineInput(snap, today);
       const f = buildForecast(input, horizon);
@@ -721,8 +735,10 @@ describe("iOS golden fixtures", () => {
       const pd = planDays(snap, input, f, life.real, m, [], m.spendToday);
       const clean = JSON.parse(JSON.stringify({ ...input, plans: undefined, everydayPay: undefined })) as EngineInput;
       return {
-        name: `${today} ${horizon}d${low ? " low" : ""}`,
+        name: `${today} ${horizon}d${low ? " low" : ""}${room ? " room" : ""}`,
         horizon,
+        room: room ?? {},
+        suggest: roomSuggestion(snap, today, pd.rows),
         input: { ...clean, accounts: clean.accounts.map(({ balanceUpdatedAt: _, ...a }) => a) },
         spend: m.spendToday,
         expected: pd,
@@ -1086,7 +1102,7 @@ describe("iOS golden fixtures", () => {
     const looks = ["2026-12-11", "2027-01-20"].map((today) => ({ today, transactions: JSON.parse(JSON.stringify(lookTxns)), rules: JSON.parse(JSON.stringify(lookRules)), expected: needsLook(lookRules, lookTxns, today) }));
     sync("autopilot.json", { months: autoMonths, looks });
     // Today's number: cash is the ceiling, the budget sets the pace (on track, hot, over, tight, and no budget).
-    const st: Array<{ today: string; month: BudgetMonth; cash: number; tight: boolean; spent?: number }> = [];
+    const st: Array<{ today: string; month: BudgetMonth; cash: number; tight: boolean; spent?: number; room?: Record<string, number> }> = [];
     for (const { today, month } of autoMonths) {
       for (const cash of [0, 2_000, 50_000]) st.push({ today, month, cash, tight: false });
       st.push({ today, month, cash: 9_000, tight: true });
@@ -1108,14 +1124,16 @@ describe("iOS golden fixtures", () => {
       // Spent today already: under today's allowance, and over it.
       st.push({ today, month, cash: 50_000, tight: false, spent: 1_250 });
       st.push({ today, month, cash: 50_000, tight: false, spent: 20_000 });
+      // More room on Saturdays (and a no on Mondays).
+      st.push({ today, month, cash: 50_000, tight: false, room: { "6": 1.5, "1": 1 } });
     }
     sync(
       "spend-today.json",
       st.map((c) => {
-        const expected = spendToday(c.month, c.today as ISODate, c.cash, c.tight, c.spent ?? 0);
+        const expected = spendToday(c.month, c.today as ISODate, c.cash, c.tight, c.spent ?? 0, c.room);
         const t = c.today as ISODate;
         // Each day's limit with both rules in it: today, tomorrow (with a plan), the month's last day, next month, yesterday.
-        const days: Array<[ISODate, number, number]> = [[t, 6_000, 0], [addDays(t, 1), 6_000, 2_500], [addDays(t, 1), 900, 0], [c.month.end, 12_000, 0], [addDays(c.month.end, 1), 6_000, 0], [addDays(t, -1), 6_000, 0]];
+        const days: Array<[ISODate, number, number]> = [[t, 6_000, 0], [addDays(t, 1), 6_000, 2_500], [addDays(t, 1), 900, 0], ...[2, 3, 4, 5, 6, 7].map((k): [ISODate, number, number] => [addDays(t, k), 12_000, 0]), [c.month.end, 12_000, 0], [addDays(c.month.end, 1), 6_000, 0], [addDays(t, -1), 6_000, 0]];
         return { ...c, expected, limits: days.map(([date, base, event]) => ({ date, base, event, expected: paceLimit(expected, t, date, base, event) })) };
       }),
     );

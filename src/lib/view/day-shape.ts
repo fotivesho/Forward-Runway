@@ -79,6 +79,22 @@ export function dueTrips(s: Snapshot, today: ISODate, until: ISODate): DueTrip[]
   return out;
 }
 
+/**
+ * "More room on Saturdays": corrections "day_room:<weekday 0-6>" → { mult }. A weekday you gave more room
+ * gets that many times its usual share of everyday money; the other days get a little less, same total.
+ * A mult of 1 means you said no (or went back to usual), so it isn't suggested again.
+ */
+export function dayRoom(s: Pick<Snapshot, "corrections">): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const c of s.corrections) {
+    if (c.kind !== "preference" || !c.matchKey.startsWith("day_room:")) continue;
+    const wd = Number(c.matchKey.slice(9));
+    const mult = Number((c.value as { mult?: number } | null)?.mult);
+    if (Number.isInteger(wd) && wd >= 0 && wd <= 6 && Number.isFinite(mult) && mult >= 1 && mult <= 3) out[String(wd)] = mult;
+  }
+  return out;
+}
+
 export interface DayShape {
   /** Relative weight per day (1 = an average day). */
   weights: Record<ISODate, number>;
@@ -115,7 +131,13 @@ export function dayShape(s: Snapshot, today: ISODate, until: ISODate): DayShape 
   const avg = vals.reduce((a, b) => a + b, 0) / Math.max(1, vals.length) || 1;
   // Mostly your pattern (weekends and payday where you really spend), a little even so a quiet day isn't zero.
   const weights: Record<ISODate, number> = {};
-  for (const [d, v] of Object.entries(expected)) weights[d] = 0.2 + 0.8 * (v / avg);
+  const room = dayRoom(s);
+  for (const [d, v] of Object.entries(expected)) {
+    const wd = dayOfWeek(d);
+    const r = room[String(wd)] ?? 1;
+    weights[d] = (0.2 + 0.8 * (v / avg)) * r;
+    if (r > 1) (reasons[d] ??= []).push(`More room on ${WD[wd]}: you chose this`);
+  }
   return { weights, reasons };
 }
 

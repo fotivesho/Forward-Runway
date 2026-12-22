@@ -9,7 +9,7 @@ import { everydayCash } from "../engine/everyday-cash";
 import type { EngineInput, Forecast } from "../engine/types";
 import type { DailyPlan } from "../engine/advisor";
 import type { Snapshot } from "../data/snapshot";
-import { isNeedTxn } from "./day-shape";
+import { dayRoom, isNeedTxn } from "./day-shape";
 import { paceLimit, type SpendToday } from "./spend-today";
 
 /** A calendar plan on a day: what it's set to cost, and what it takes from that day's limit. */
@@ -219,4 +219,39 @@ export function pastWeekdays(s: Pick<Snapshot, "transactions">, today: ISODate, 
   const sorted = days.map((x) => x.total).sort((a, b) => b - a);
   const scale = Math.max(everydayLimit * 1.25, sorted[0]! > sorted[1]! * 2 ? sorted[1]! : sorted[0]!, 1);
   return { days, typical, within: days.filter((x) => x.total <= everydayLimit + 100).length, scale };
+}
+
+export interface RoomSuggestion {
+  /** 0 = Sunday. */
+  weekday: number;
+  /** The next one of them. */
+  date: ISODate;
+  /** What that weekday usually comes to (your last six). */
+  typical: Cents;
+  /** Its everyday limit now. */
+  limit: Cents;
+  /** How much more of a share it would get. */
+  mult: number;
+}
+
+/**
+ * A weekday that keeps running over its limit (4+ of the last 6, by $15+ and a quarter more): offer it
+ * more room, taken a little from the other days. Only a suggestion: nothing changes unless you say yes,
+ * and a weekday you answered (yes or no) isn't offered again. The biggest gap in the week ahead wins.
+ */
+export function roomSuggestion(s: Pick<Snapshot, "transactions" | "corrections">, today: ISODate, rows: PlanDayRow[]): RoomSuggestion | null {
+  const room = dayRoom(s);
+  let best: RoomSuggestion | null = null;
+  for (const r of rows.slice(1, 8)) {
+    if (!r.limit || r.lean || r.everydayLimit <= 0) continue;
+    const wd = dayOfWeek(r.date);
+    if (room[String(wd)] !== undefined) continue;
+    const pw = pastWeekdays(s, today, r.date, r.everydayLimit);
+    if (!pw || pw.within > 2) continue;
+    const gap = pw.typical - r.everydayLimit;
+    if (gap < 1_500 || pw.typical < r.everydayLimit * 1.25) continue;
+    if (best && gap <= best.typical - best.limit) continue;
+    best = { weekday: wd, date: r.date, typical: pw.typical, limit: r.everydayLimit, mult: Math.min(2, Math.round((pw.typical / r.everydayLimit) * 10) / 10) };
+  }
+  return best;
 }

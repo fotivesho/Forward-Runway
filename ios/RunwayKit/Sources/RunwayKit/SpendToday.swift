@@ -28,9 +28,11 @@ public struct SpendToday: Codable, Sendable, Hashable {
     public var perDayCents: Cents
     /// Days left in the month, today included.
     public var daysLeft: Int
+    /// A weekday you gave more room: each later day's share of the pace (they average 1). Nil: even.
+    public var room: [String: Double]? = nil
 
     /// spend-today.ts spendToday.
-    public static func of(_ m: BudgetMonth, today: Day, cashCents: Cents, cashTight: Bool = false, spentTodayCents: Cents = 0) -> SpendToday {
+    public static func of(_ m: BudgetMonth, today: Day, cashCents: Cents, cashTight: Bool = false, spentTodayCents: Cents = 0, room: [String: Double] = [:]) -> SpendToday {
         let cash = max(0, cashCents)
         let cats = m.everyday.categories
         let budget = cats.reduce(0) { $0 + $1.budgetCents }
@@ -53,8 +55,18 @@ public struct SpendToday: Codable, Sendable, Hashable {
         let ahead = spent - evenNow
         let status: Status = cashTight ? .tight : left < 0 ? .over : ahead > max(2_500, Cents((Double(budget) * 0.05).rounded())) ? .hot : .onTrack
         let byBudget = budgetToday < cash
+        // "More room on Saturdays": the days after today share the pace by your choice, same total.
+        let later = (0..<(daysLeft - 1)).map { today.adding(days: $0 + 1) }
+        let rs = later.map { room[String($0.weekday)] ?? 1 }
+        let sum = rs.reduce(0, +)
+        var shares: [String: Double]?
+        if rs.contains(where: { $0 > 1 }) {
+            var m: [String: Double] = [:]
+            for (i, d) in later.enumerated() { m[d.iso] = rs[i] * Double(later.count) / sum }
+            shares = m
+        }
         return SpendToday(cents: byBudget ? budgetToday : cash, cashCents: cash, budgetCents: budgetToday, by: byBudget ? .budget : .cash,
-                          status: status, budgetTotalCents: budget, leftCents: left, aheadCents: ahead, perDayCents: perDay, daysLeft: daysLeft)
+                          status: status, budgetTotalCents: budget, leftCents: left, aheadCents: ahead, perDayCents: perDay, daysLeft: daysLeft, room: shares)
     }
 
     /// spend-today.ts paceLimit: any day's limit with both rules in it, so every screen shows the same number
@@ -63,6 +75,6 @@ public struct SpendToday: Codable, Sendable, Hashable {
     public static func paceLimit(_ st: SpendToday?, today: Day, date: Day, base: Cents, event: Cents) -> Cents {
         if let st, date == today { return st.cents }
         guard let st, st.budgetCents != nil, date >= today, today.days(until: date) < st.daysLeft else { return base + event }
-        return min(base, st.perDayCents) + event
+        return min(base, Cents((Double(st.perDayCents) * (st.room?[date.iso] ?? 1)).rounded(.down))) + event
     }
 }
