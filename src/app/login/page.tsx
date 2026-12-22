@@ -15,12 +15,12 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         <Logo tagline />
       </Link>
       {!isSupabaseConfigured() ? (
-        <div role="alert" className="card p-5">
-          <h1 className="text-xl font-bold">Setup needed</h1>
-          <p className="mt-2 text-sm text-muted">
-            This server doesn't have Supabase configured yet. Set <code>NEXT_PUBLIC_SUPABASE_URL</code> and <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> (see
-            README → Deployment). Meanwhile, the <Link href="/demo" className="text-brand underline">demo</Link> works without an account.
+        <div role="alert" className="card p-6 text-center">
+          <h1 className="font-display text-[28px] leading-tight text-display">Sign-in is resting for a moment</h1>
+          <p className="mt-2 text-[15px] text-muted">
+            We can&apos;t open accounts right now. Your data is safe. Please try again soon, or look around the demo in the meantime.
           </p>
+          <Link href="/demo" className="btn btn-primary mt-5 inline-flex min-h-11 px-6">Try the demo</Link>
         </div>
       ) : (
         <LoginForm initialMode={sp.mode === "signup" ? "signup" : sp.mode === "reset" ? "reset" : "signin"} next={next} callbackError={sp.error ?? null} />

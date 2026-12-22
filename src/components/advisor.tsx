@@ -284,7 +284,7 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
                 </div>
               )}
               {like && !needs && (
-                <div className="mb-3 rounded-xl bg-info/10 px-3 py-2 text-[12.5px] leading-snug text-ink">
+                <div className="mb-3 rounded-xl bg-surface-2 px-3 py-2.5 text-[13px] leading-snug text-ink">
                   <span className="font-semibold">Like last time:</span> your last {like.count} plans with &ldquo;{like.word[0]!.toUpperCase() + like.word.slice(1)}&rdquo; came to about <Money cents={like.avgActualCents} whole className="font-semibold" /> each{like.avgPlannedCents !== like.avgActualCents ? <> (planned <Money cents={like.avgPlannedCents} whole />)</> : null}.
                   {like.suggestCents !== view.plannedCents && (
                     <ActionForm action={correctEvent} demoPreview demoNote={false} className="mt-1.5" aria-label="Plan it like last time">
