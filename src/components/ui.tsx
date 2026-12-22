@@ -1,7 +1,6 @@
 import { Sparkles } from "lucide-react";
 import { Glyph } from "@/components/icon";
 import Link from "next/link";
-import { Info } from "./info";
 
 export function Card({ title, action, children, className = "", id, as: Tag = "section" }: {
   title?: React.ReactNode;
@@ -70,14 +69,16 @@ export function Notice({ tone = "info", title, children }: { tone?: "info" | "wa
   );
 }
 
-export function PageHeader({ title, subtitle, action }: { title: string; subtitle?: React.ReactNode; action?: React.ReactNode }) {
+/** A page title. `subtitle` is kept for screen readers only (titles carry no ⓘ); `note` shows as a small line under it. */
+export function PageHeader({ title, subtitle, note, action }: { title: string; subtitle?: React.ReactNode; note?: React.ReactNode; action?: React.ReactNode }) {
   return (
     <header className="mb-4 flex flex-wrap items-end justify-between gap-3">
       <div>
         <h1 data-title={title} className="font-display text-3xl leading-tight text-display">
           {title}
-          {subtitle && <Info label={`About ${title}`}>{subtitle}</Info>}
+          {subtitle && <span className="sr-only">. {subtitle}</span>}
         </h1>
+        {note && <p className="mt-0.5 text-sm text-muted">{note}</p>}
       </div>
       {action}
     </header>

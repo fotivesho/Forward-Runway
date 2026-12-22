@@ -30,7 +30,7 @@ export function SettingsView({ snapshot, user, demo = false }: ViewProps) {
   const corrections = snapshot.corrections.filter((c) => c.kind === "event_estimate");
   return (
     <>
-      <PageHeader title="Settings" subtitle={user.email ? `Signed in as ${user.email}` : undefined} />
+      <PageHeader title="Settings" note={user.email ? `Signed in as ${user.email}` : undefined} />
       <div className="grid gap-4">
         <Fold title="Profile" sub="Your name, and hiding amounts"><ProfileForm snapshot={snapshot} /></Fold>
         <Fold title={<>Appearance</>} sub="Light, dark or auto" about={<>&ldquo;Auto&rdquo; matches your phone or computer&apos;s light or dark setting. Whatever you pick is saved to your account and used on every device.</>}>
