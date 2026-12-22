@@ -408,7 +408,7 @@ enum PlanStore {
 /// "Not today" on a likely trip (groceries, a haircut): category → the day it starts again. The website keeps
 /// these as corrections "trip_later:<category>"; the phone keeps them here, and every forecast reads them.
 enum TripLaterStore {
-    static let key = "tripLater"
+    nonisolated static let key = "tripLater"
 
     nonisolated static func decode(_ data: Data) -> [String: Day] {
         let raw = (try? JSONDecoder().decode([String: String].self, from: data)) ?? [:]
@@ -433,7 +433,7 @@ enum TripLaterStore {
 /// "My pay varies": paycheck rule id → the amount it's planned at. The website keeps these as corrections
 /// "pay_varies:<ruleId>"; the phone keeps them here, and every forecast reads them (PayVaries.withFloors).
 enum PayVariesStore {
-    static let key = "payVaries"
+    nonisolated static let key = "payVaries"
 
     nonisolated static func decode(_ data: Data) -> [String: Cents] {
         ((try? JSONDecoder().decode([String: Cents].self, from: data)) ?? [:]).filter { $0.value > 0 }
@@ -455,7 +455,7 @@ enum PayVariesStore {
 /// "More room on Saturdays": weekday ("0"-"6") → its share (1 = you said keep it even). The website keeps these as
 /// corrections "day_room:<weekday>"; the phone keeps them here, and every limit reads them (day-shape.ts dayRoom).
 enum DayRoomStore {
-    static let key = "dayRoom"
+    nonisolated static let key = "dayRoom"
 
     nonisolated static func decode(_ data: Data) -> [String: Double] {
         ((try? JSONDecoder().decode([String: Double].self, from: data)) ?? [:]).filter { $0.value >= 1 && $0.value <= 3 }
