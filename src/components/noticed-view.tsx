@@ -208,7 +208,7 @@ function DigestCard({ n, base, smart, onOpen, onHide }: { n: Noticed; base: stri
       <button type="button" onClick={onOpen} className="mt-2 flex flex-1 flex-col text-left">
         <span className="flex items-center gap-3">
           <Glyph name={n.icon} size="md" />
-          <span className={`text-[28px] font-semibold leading-none tracking-tight tabular ${STAT[n.tone]}`}>{n.stat}</span>
+          <span className={`whitespace-nowrap font-display text-[28px] leading-none tabular ${STAT[n.tone]}`}>{n.stat}</span>
         </span>
         <span className="mt-3 block text-[16px] font-semibold leading-snug text-ink">{n.title}</span>
         <span className="mt-1 line-clamp-3 block text-[15px] leading-snug text-muted">{first}</span>
