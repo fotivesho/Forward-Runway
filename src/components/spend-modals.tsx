@@ -237,7 +237,7 @@ function PayVaries({ rule, pv, onChange }: { rule: RecurringRule; pv: NonNullabl
       <div className="flex items-center justify-between gap-3">
         <p className="min-w-0 text-sm">
           <span className="block font-semibold text-ink">My pay varies</span>
-          <span className="block text-[12.5px] text-muted">
+          <span className="block text-[13px] text-muted">
             {floor != null ? <>Planned at <Money cents={floor} whole /> a check (usually <Money cents={rule.amountCents} whole />). Your forecast, today&apos;s limit and &ldquo;Can I afford it?&rdquo; use the lower amount.</> : pv.suggest ? <>Your lowest of the last {pv.suggest.count} checks was <Money cents={pv.suggest.cents} whole />. Plan on that so a short month never surprises you.</> : <>Plan on a lower amount so a short month never surprises you.</>}
           </span>
         </p>
@@ -253,7 +253,7 @@ function PayVaries({ rule, pv, onChange }: { rule: RecurringRule; pv: NonNullabl
           <button type="submit" className="press rounded-full bg-brand px-3.5 py-1.5 text-[13px] font-semibold text-brand-ink">Save</button>
         </form>
       )}
-      {note && <p className="mt-1.5 text-[12px] text-brand" aria-live="polite">{note}</p>}
+      {note && <p className="mt-1.5 text-[13px] text-brand" aria-live="polite">{note}</p>}
     </section>
   );
 }
@@ -373,7 +373,7 @@ export function AddButton({ what, accounts, today, label = "+ Add", row = false,
           <span className="text-[15px] font-semibold text-brand">{label}</span>
         </button>
       ) : (
-        <button type="button" aria-label={icon ? `Add a ${what}` : undefined} className={icon ? "press flex size-11 shrink-0 items-center justify-center rounded-full bg-brand text-[24px] leading-none text-brand-ink" : soft ? "press shrink-0 rounded-full bg-brand/15 px-4 py-2.5 text-sm font-semibold text-brand-strong" : "btn btn-secondary btn-sm"} onClick={() => setOpen(true)}>
+        <button type="button" aria-label={icon ? `Add a ${what}` : undefined} className={icon ? "press flex size-11 shrink-0 items-center justify-center rounded-full bg-brand text-[22px] leading-none text-brand-ink" : soft ? "press shrink-0 rounded-full bg-brand/15 px-4 py-2.5 text-sm font-semibold text-brand-strong" : "btn btn-secondary btn-sm"} onClick={() => setOpen(true)}>
           {icon ? <span aria-hidden>+</span> : label}
         </button>
       )}

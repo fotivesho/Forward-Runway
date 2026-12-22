@@ -47,7 +47,7 @@ export function AutoHero({ a, monthName, flowHref, mode, budgetsCents, budgetHre
         <p className="text-[13px] text-muted">{monthName} pay <Money cents={a.payCents} whole className="font-bold text-ink" /></p>
         <Link href={flowHref} className="press tap inline-flex min-h-9 items-center text-[13px] font-bold text-brand">See the flow <ChevronRight size={15} aria-hidden /></Link>
       </div>
-      <p className="mt-0.5 font-display text-[38px] leading-tight">
+      <p className="mt-0.5 font-display text-[40px] leading-tight">
         <Money cents={a.outCents} whole /> <span className="font-sans text-[15px] text-ink">{mode === "past" ? "went out automatically" : "goes out automatically"}</span>
       </p>
       <div role="img" aria-label={`${a.groups.map((g) => `${g.name} ${Math.round(g.cents / 100)} dollars`).join(", ")}, yours ${Math.round(yours / 100)} dollars. Solid is paid, striped is still to come.`} className="mt-3 flex h-[34px] gap-[2px] overflow-hidden rounded-[9px]">
@@ -60,7 +60,7 @@ export function AutoHero({ a, monthName, flowHref, mode, budgetsCents, budgetHre
         {yours > 0 && <span style={{ flex: yours / total, background: GROUP_COLOR.yours }} />}
       </div>
       {mode === "now" && (
-        <p className="mt-1.5 flex flex-wrap gap-x-3.5 text-[12px] text-muted">
+        <p className="mt-1.5 flex flex-wrap gap-x-3.5 text-[13px] text-muted">
           <span><Swatch c="var(--color-ink)" /> Paid <Money cents={a.doneCents} whole className="font-bold text-ink" /></span>
           <span><Swatch c="var(--color-ink)" striped /> Still to come <Money cents={still} whole className="font-bold text-ink" /></span>
         </p>
@@ -70,18 +70,18 @@ export function AutoHero({ a, monthName, flowHref, mode, budgetsCents, budgetHre
           <div key={g.key} className="flex items-center gap-2 text-[13px]">
             <Swatch c={GROUP_COLOR[g.key]} />
             <span className="flex-1 text-ink">{g.name}</span>
-            {mode !== "past" && g.cents > g.doneCents && <span className="text-[12px] text-muted"><Money cents={g.cents - g.doneCents} whole /> to come</span>}
+            {mode !== "past" && g.cents > g.doneCents && <span className="text-[13px] text-muted"><Money cents={g.cents - g.doneCents} whole /> to come</span>}
             <Money cents={g.cents} whole className="w-[64px] text-right font-bold" />
           </div>
         ))}
-        <div className="flex items-center gap-2 border-t border-line pt-2 text-[14px] font-bold text-brand">
+        <div className="flex items-center gap-2 border-t border-line pt-2 text-[15px] font-bold text-brand">
           <Swatch c={GROUP_COLOR.yours} />
           <span className="flex-1">{a.yoursCents < 0 ? "Short this month" : "After bills & savings"}</span>
           <Money cents={a.yoursCents} whole />
         </div>
         {/* Beside it, the budgets that have to fit in it: the same gap Budget calls "over your pay". */}
         {budgetsCents != null && budgetsCents > 0 && Math.abs(budgetsCents - a.yoursCents) >= 500 && (
-          <p className="flex items-center gap-2 text-[12.5px] text-muted">
+          <p className="flex items-center gap-2 text-[13px] text-muted">
             <span className="flex-1">
               Everyday with plans <Money cents={budgetsCents} whole className="font-bold text-ink" />
               {budgetsCents > a.yoursCents
@@ -106,7 +106,7 @@ export function LookRow({ count, href, words }: { count: number; href: string; w
   return (
     <Link href={href} className="press flex items-center gap-3 rounded-[18px] border border-[#e7b07f] bg-[#fbeedd] px-3.5 py-2.5 text-ink dark:border-[#7a5236] dark:bg-[#2e2418]">
       <span className="flex size-[30px] shrink-0 items-center justify-center rounded-full bg-out font-extrabold text-white dark:text-[#1d1208]">{count}</span>
-      <span className="min-w-0 flex-1 truncate text-[14px]"><b>Needs a look</b> <span className="text-muted">· {words}</span></span>
+      <span className="min-w-0 flex-1 truncate text-[15px]"><b>Needs a look</b> <span className="text-muted">· {words}</span></span>
       <ChevronRight size={20} className="text-faint" aria-hidden />
     </Link>
   );
@@ -124,7 +124,7 @@ export function GroupRow({ href, name, color, sub, cents, share }: { href: strin
       </span>
       <span className="text-right">
         <Money cents={cents} whole className="block text-[15px] font-bold text-ink" />
-        <span className="block text-[12px] text-muted">this month</span>
+        <span className="block text-[13px] text-muted">this month</span>
       </span>
       <ChevronRight size={20} className="text-faint" aria-hidden />
     </Link>

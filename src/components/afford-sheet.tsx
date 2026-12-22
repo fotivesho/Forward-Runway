@@ -84,8 +84,8 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
           <label className="block text-center">
             <span className="text-xs font-semibold uppercase tracking-wide text-faint">How much?</span>
             {/* One soft amount field: the dollar sign quiet beside the number, no default box. */}
-            <span className="mx-auto mt-2 flex w-fit items-baseline justify-center gap-1 rounded-[22px] bg-surface-2/80 px-6 py-3 font-display text-[44px] leading-none text-ink ring-1 ring-line/60 transition focus-within:ring-2 focus-within:ring-brand/50">
-              <span aria-hidden className="text-[30px] text-faint">$</span><input
+            <span className="mx-auto mt-2 flex w-fit items-baseline justify-center gap-1 rounded-[22px] bg-surface-2/80 px-6 py-3 font-display text-[48px] leading-none text-ink ring-1 ring-line/60 transition focus-within:ring-2 focus-within:ring-brand/50">
+              <span aria-hidden className="text-[28px] text-faint">$</span><input
                 autoFocus
                 inputMode="decimal"
                 aria-label="Amount in dollars"
@@ -143,7 +143,7 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
                   {/* The answer in one plain line first; the why underneath. */}
                   {!onCard && <p className="mt-1 text-[20px] font-bold leading-tight text-ink">{line}</p>}
                   {/* One line first; the rest of the why (and the side notes below) behind "Why?". */}
-                  <p className={`mt-1 leading-snug ${onCard ? "text-sm text-ink" : "text-[14px] text-muted"}`}>
+                  <p className={`mt-1 leading-snug ${onCard ? "text-sm text-ink" : "text-[15px] text-muted"}`}>
                     {whyOpen ? said.why : firstSentence(said.why)}
                     {(said.why.length > firstSentence(said.why).length || hasMore) && (
                       <button type="button" onClick={() => setWhyOpen(!whyOpen)} aria-expanded={whyOpen} className="ml-1.5 whitespace-nowrap text-[13px] font-semibold text-brand">{whyOpen ? "Less" : "Why?"}</button>

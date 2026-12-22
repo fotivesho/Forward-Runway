@@ -580,7 +580,7 @@ function RoomCard({ s }: { s: RoomSuggestion }) {
   if (done) return <p className="mt-3 rounded-2xl bg-surface-2/70 px-3.5 py-3 text-[13px] text-muted" aria-live="polite">{done}</p>;
   return (
     <div className="mt-3 rounded-2xl bg-surface-2/70 p-3.5">
-      <p className="flex items-center gap-1.5 text-[14px] font-semibold text-ink"><Lightbulb size={14} className="text-brand" aria-hidden />Give {day} more room?</p>
+      <p className="flex items-center gap-1.5 text-[15px] font-semibold text-ink"><Lightbulb size={14} className="text-brand" aria-hidden />Give {day} more room?</p>
       <p className="mt-1 text-[13px] leading-snug text-muted">
         Your last 6 {day} came to about <Money cents={s.typical} whole />, but get <Money cents={s.limit} whole />. Take a little from the other days instead: same total, same budgets.
       </p>
@@ -608,7 +608,7 @@ function RoomUndo({ days }: { days: number[] }) {
       setGone(true);
     });
   return (
-    <p className="mt-2 flex flex-wrap items-center gap-x-2 px-1 text-[12px] text-muted">
+    <p className="mt-2 flex flex-wrap items-center gap-x-2 px-1 text-[13px] text-muted">
       More room on {names.join(" and ")}, by your choice.
       <button type="button" disabled={busy} onClick={back} className="inline-flex min-h-9 tap items-center font-semibold text-brand-strong">Back to even</button>
     </p>

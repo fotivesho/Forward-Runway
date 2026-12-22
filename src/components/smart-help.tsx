@@ -589,7 +589,7 @@ export function SmartTrends({ read, patterns = false }: { read: TrendsRead; patt
           </h2>
           {!patterns && <SmartTag />}
         </div>
-        {!patterns && <p className="mt-2 font-display text-[21px] leading-snug text-ink">{read.summary}</p>}
+        {!patterns && <p className="mt-2 font-display text-[20px] leading-snug text-ink">{read.summary}</p>}
       </div>
       {read.observations.length > 0 && (
         <ul className="divide-y divide-line px-5">

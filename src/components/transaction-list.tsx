@@ -197,7 +197,7 @@ export function TransactionList({
       {bulkNote && <p className="mb-2 px-1.5 text-[13px] text-muted" aria-live="polite">{bulkNote}</p>}
       {(showFilters || !!(acct || range || wd)) && <div className="-mx-1 -mt-1 mb-3 flex gap-2 overflow-x-auto px-1 pb-0.5">
         {/* Select lives with the filters: picking several transactions to change at once. */}
-        {!picking && <button type="button" onClick={() => { setPicking(true); setBulkNote(null); setShowFilters(false); }} className="press min-h-11 shrink-0 rounded-full bg-surface-2/80 px-4 text-[14px] font-semibold text-brand-strong">Select several</button>}
+        {!picking && <button type="button" onClick={() => { setPicking(true); setBulkNote(null); setShowFilters(false); }} className="press min-h-11 shrink-0 rounded-full bg-surface-2/80 px-4 text-[15px] font-semibold text-brand-strong">Select several</button>}
         <FilterSelect label="Account" value={acct} onChange={setAcct} options={[{ value: "", label: "All accounts", icon: "bank" }, ...accounts.filter((a) => !a.archived && txns.some((t) => t.accountId === a.id)).map((a) => ({ value: a.id, label: a.name, icon: accountGlyph(a.kind) }))]} />
         <FilterSelect label="Time" value={range} onChange={(v) => { setRange(v); setPeriod(null); }} options={[{ value: "", label: "Any time", icon: "plan" }, ...Object.entries(ranges).map(([k, v]) => ({ value: k, label: v.label, icon: "plan" }))]} />
         <FilterSelect label="Category" value={cat ?? ""} onChange={(v) => setCat(v || null)} options={[{ value: "", label: "All categories", icon: "spend" }, ...allCats.map((c) => ({ value: c, label: c, icon: c }))]} />
@@ -264,7 +264,7 @@ export function TransactionList({
           const dayOut = list.filter((t) => t.direction === "out").reduce((s, t) => s + t.amountCents, 0);
           return (
             <section key={date} aria-label={formatLong(date)}>
-              <h3 className="flex justify-between px-0.5 pb-0.5 text-[12px] font-bold uppercase tracking-[0.05em] text-muted">
+              <h3 className="flex justify-between px-0.5 pb-0.5 text-[13px] font-bold uppercase tracking-[0.05em] text-muted">
                 <span>{date === today ? "Today" : formatLong(date)}</span>
                 {dayOut > 0 && <Money cents={-dayOut} sign className="tabular" />}
               </h3>
@@ -304,10 +304,10 @@ export function TransactionList({
                           <span className="truncate">{t.description}</span>
                           {repeats(t) && <Repeat size={12} strokeWidth={2.6} className="shrink-0 text-brand" aria-label="Repeating" />}
                           {t.note && <Pencil size={11} strokeWidth={2.4} className="shrink-0 text-faint" aria-label="Has a note"><title>{t.note}</title></Pencil>}
-                          {t.status === "planned" && <span className="shrink-0 text-[12px] font-medium text-faint">planned</span>}
+                          {t.status === "planned" && <span className="shrink-0 text-[13px] font-medium text-faint">planned</span>}
                         </span>
                         {/* The category in words, so the icon never has to be guessed. */}
-                        <span className="block truncate text-[12px] leading-tight text-muted">{catOf(t) ?? (t.direction === "in" ? "Income" : "Uncategorized")}</span>
+                        <span className="block truncate text-[13px] leading-tight text-muted">{catOf(t) ?? (t.direction === "in" ? "Income" : "Uncategorized")}</span>
                       </span>
                       <Money cents={t.direction === "in" ? t.amountCents : -t.amountCents} sign tone={t.direction === "in" ? "in" : undefined} className={`shrink-0 text-[15px] font-bold tabular ${t.direction === "in" ? "" : "text-ink"}`} />
                     </button>
@@ -325,7 +325,7 @@ export function TransactionList({
       )}
       {picking && (
         <div className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+5.5rem)] z-40 mx-auto flex max-w-md items-center gap-2 rounded-full bg-surface-3 p-1.5 pl-4 shadow-2xl lg:bottom-6">
-          <span className="min-w-0 flex-1 whitespace-nowrap text-[14px] font-semibold text-ink">{chosen.size ? `${chosen.size} selected` : "Tap to select"}</span>
+          <span className="min-w-0 flex-1 whitespace-nowrap text-[15px] font-semibold text-ink">{chosen.size ? `${chosen.size} selected` : "Tap to select"}</span>
           <button type="button" disabled={!chosen.size || bulkBusy} onClick={() => setBulkCat(true)} className="press whitespace-nowrap rounded-full bg-surface-2 px-3 py-2 text-[13px] font-semibold text-ink disabled:opacity-40">Category</button>
           <button type="button" disabled={!chosen.size || bulkBusy} onClick={() => runBulk(allLeftOut ? "include" : "exclude")} className="press whitespace-nowrap rounded-full bg-surface-2 px-3 py-2 text-[13px] font-semibold text-ink disabled:opacity-40">{allLeftOut ? "Count" : "Exclude"}</button>
           <button type="button" disabled={!chosen.size || bulkBusy} onClick={() => runBulk("delete")} className="press rounded-full bg-danger/15 px-3 py-2 text-[13px] font-semibold text-danger disabled:opacity-40">Delete</button>

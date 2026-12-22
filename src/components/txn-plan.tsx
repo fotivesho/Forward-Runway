@@ -91,10 +91,10 @@ export function TxnPlan({ txn }: { txn: OneTimeTransaction }) {
       <button type="button" disabled={busy} onClick={() => pair(p)}
         className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-left transition hover:bg-surface-2 active:scale-[0.99] disabled:opacity-50">
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-[14px] font-semibold text-ink">{p.title}</span>
-          {chargeOf(p) && <span className="block text-[12px] text-faint">{confirm === p.eventId ? "Tap again to move its charge here" : "Already has a charge"}</span>}
+          <span className="block truncate text-[15px] font-semibold text-ink">{p.title}</span>
+          {chargeOf(p) && <span className="block text-[13px] text-faint">{confirm === p.eventId ? "Tap again to move its charge here" : "Already has a charge"}</span>}
         </span>
-        <span className="shrink-0 text-[12px] tabular-nums text-muted">{formatShort(p.date)}</span>
+        <span className="shrink-0 text-[13px] tabular-nums text-muted">{formatShort(p.date)}</span>
       </button>
     </li>
   );
@@ -105,7 +105,7 @@ export function TxnPlan({ txn }: { txn: OneTimeTransaction }) {
         <div className="flex items-center justify-between gap-3">
           <p className="min-w-0 text-[13px]">
             <span className="flex items-center gap-1.5 truncate font-semibold text-ink"><Link2 className="h-3.5 w-3.5 shrink-0 text-brand" aria-hidden />{paired.title}</span>
-            <span className="block text-[12px] text-muted">{formatShort(paired.date)} · planned <Money cents={paired.plannedCents} whole /> · spent <Money cents={txn.amountCents} whole /></span>
+            <span className="block text-[13px] text-muted">{formatShort(paired.date)} · planned <Money cents={paired.plannedCents} whole /> · spent <Money cents={txn.amountCents} whole /></span>
           </p>
           <button type="button" disabled={busy} onClick={() => unpair(paired)} className="shrink-0 rounded-full px-3 py-1.5 text-[13px] font-semibold text-muted transition hover:text-ink active:scale-95 disabled:opacity-50">Unpair</button>
         </div>
@@ -142,7 +142,7 @@ export function TxnPlan({ txn }: { txn: OneTimeTransaction }) {
           </ul>
         </div>
       )}
-      {note && <p className="mt-2 text-[12px] text-muted" aria-live="polite">{note}</p>}
+      {note && <p className="mt-2 text-[13px] text-muted" aria-live="polite">{note}</p>}
     </section>
   );
 }

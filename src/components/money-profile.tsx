@@ -40,10 +40,10 @@ export function MonthPulse({ m }: { m: ActivityMonth }) {
   return (
     <section aria-labelledby="pulse-title" className="hero-soft px-4 pb-4 pt-4 sm:px-6 sm:pt-5">
       <p className="text-[11px] font-bold uppercase tracking-[0.12em]" style={{ color: HERO.soft }}>This month so far</p>
-      <h2 id="pulse-title" className="mt-1.5 font-display text-[30px] leading-[1.08] sm:text-[36px]">
+      <h2 id="pulse-title" className="mt-1.5 font-display text-[28px] leading-[1.08] sm:text-[40px]">
         {even ? "Right on your usual pace" : <><span style={{ color: gap > 0 ? HERO.mint : HERO.over }}>{usd(gapShown)} {gap > 0 ? "less" : "more"}</span> than usual</>}
       </h2>
-      <p className="mt-2 text-[14px] leading-snug" style={{ color: HERO.mid }}>
+      <p className="mt-2 text-[15px] leading-snug" style={{ color: HERO.mid }}>
         You&rsquo;ve spent <b className="font-semibold" style={{ color: HERO.cream }}>{usd(m.spentCents)}</b> on everyday things. By this day you&rsquo;ve usually spent {usd(usualNow)}.
       </p>
       {m.moved.length > 0 && (
@@ -57,8 +57,8 @@ export function MonthPulse({ m }: { m: ActivityMonth }) {
                 <li key={x.category} className="flex items-center gap-2.5 py-2" style={{ borderColor: HERO.line }}>
                   <Glyph name={x.category} size="sm" />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[14px] font-medium" style={{ color: HERO.cream }}>{x.category}</p>
-                    <p className="text-[12px]" style={{ color: HERO.soft }}>{usd(x.nowCents)} so far · usually {usd(x.byNowCents)} by now</p>
+                    <p className="truncate text-[15px] font-medium" style={{ color: HERO.cream }}>{x.category}</p>
+                    <p className="text-[13px]" style={{ color: HERO.soft }}>{usd(x.nowCents)} so far · usually {usd(x.byNowCents)} by now</p>
                   </div>
                   <span className="text-[15px] font-semibold tabular-nums" style={{ color: d > 0 ? HERO.over : HERO.mint }}>{d > 0 ? "+" : "−"}{usd(d)}</span>
                 </li>
@@ -67,7 +67,7 @@ export function MonthPulse({ m }: { m: ActivityMonth }) {
           </ul>
         </div>
       )}
-      <p className="mt-2.5 text-[11.5px]" style={{ color: HERO.soft }}>Everyday spending only. Bills and savings aren&rsquo;t counted.</p>
+      <p className="mt-2.5 text-[11px]" style={{ color: HERO.soft }}>Everyday spending only. Bills and savings aren&rsquo;t counted.</p>
     </section>
   );
 }
@@ -87,14 +87,14 @@ export function ProfileHero({ p, name, summary, smart }: { p: MoneyProfile; name
           </span>
         )}
       </div>
-      <h2 id="profile-title" className="mt-1 font-display text-[24px] leading-[1.12] text-ink">
+      <h2 id="profile-title" className="mt-1 font-display text-[22px] leading-[1.12] text-ink">
         {first} {second && <span className="text-brand">{second}</span>}
       </h2>
-      {(summary || fallback(p)) && <p className="mt-1.5 max-w-prose text-[14px] leading-snug text-muted">{summary || fallback(p)}</p>}
+      {(summary || fallback(p)) && <p className="mt-1.5 max-w-prose text-[15px] leading-snug text-muted">{summary || fallback(p)}</p>}
       {p.traits.length > 0 && (
         <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Your traits">
           {p.traits.map((t) => (
-            <li key={t.kind} className="rounded-full border border-line px-2.5 py-1 text-[12px] font-medium text-muted">{traitText(t)}</li>
+            <li key={t.kind} className="rounded-full border border-line px-2.5 py-1 text-[13px] font-medium text-muted">{traitText(t)}</li>
           ))}
         </ul>
       )}
@@ -125,7 +125,7 @@ export function BestMove({ move, note, month, smart }: { move: NonNullable<Money
             </p>
           </div>
         </div>
-        <p className="mt-3 text-[13.5px] leading-snug text-muted">
+        <p className="mt-3 text-[13px] leading-snug text-muted">
           {/* A share, not a second monthly total: Categories already says what it usually comes to. */}<b className="font-semibold text-ink">{Math.round((move.weekendMonthCents * 100) / Math.max(1, move.weekendMonthCents + move.weekdayMonthCents))}%</b> of your {move.category.toLowerCase()} lands Friday to Sunday, so that&apos;s the easy place to skip one.
           {note && <> {note}</>}
         </p>
@@ -139,7 +139,7 @@ export function BestMove({ move, note, month, smart }: { move: NonNullable<Money
             <X size={14} aria-hidden /> Not for me
           </button>
         </div>
-        <p className="mt-2.5 text-[11.5px] text-faint">Just an idea. Nothing in your budget changes unless you change it.</p>
+        <p className="mt-2.5 text-[11px] text-faint">Just an idea. Nothing in your budget changes unless you change it.</p>
       </div>
     </section>
   );
@@ -161,14 +161,14 @@ export function Every100({ parts }: { parts: NonNullable<MoneyProfile["every100"
   return (
     <section aria-labelledby="e100-title" className="panel p-4 sm:p-5">
       <h2 id="e100-title" className="text-[15px] font-semibold text-ink">Every $100 you&rsquo;re paid</h2>
-      <p className="text-[12.5px] text-muted">This month, where each dollar is headed</p>
+      <p className="text-[13px] text-muted">This month, where each dollar is headed</p>
       <div className="mt-3 grid grid-cols-[minmax(0,180px)_minmax(0,1fr)] items-center gap-4 sm:gap-6">
         <div role="img" aria-label={shown.map((p) => `${E100[p.key].label} $${p.share}`).join(", ")} className="grid aspect-square grid-cols-10 gap-[3px]">
           {dots.map((k, i) => <span key={i} className="rounded-full" style={{ background: E100[k].color, opacity: k === "left" ? 0.55 : 1 }} />)}
         </div>
         <ul className="space-y-1.5">
           {shown.map((p) => (
-            <li key={p.key} className="flex items-center gap-2 text-[13.5px]">
+            <li key={p.key} className="flex items-center gap-2 text-[13px]">
               <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: E100[p.key].color, opacity: p.key === "left" ? 0.55 : 1 }} />
               <span className="min-w-0 flex-1 truncate text-muted">{E100[p.key].label}</span>
               <span className="font-semibold tabular-nums text-ink">${p.share}</span>
@@ -190,7 +190,7 @@ export function RunwayCard({ runway }: { runway: NonNullable<MoneyProfile["runwa
       <div className="flex items-start justify-between gap-3">
         <div>
           <h2 id="runway-title" className="text-[15px] font-semibold text-ink">Emergency runway</h2>
-          <p className="mt-0.5 font-display text-[32px] leading-none text-ink">{runway.months} <span className="text-[18px]">months</span></p>
+          <p className="mt-0.5 font-display text-[28px] leading-none text-ink">{runway.months} <span className="text-[20px]">months</span></p>
         </div>
         <ShieldCheck size={22} className="mt-1 text-brand" aria-hidden />
       </div>

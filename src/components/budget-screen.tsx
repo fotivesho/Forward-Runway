@@ -220,7 +220,7 @@ export function BudgetHero({
       {today && (
         <Link href={today.href} className="press mt-3 flex items-center justify-between rounded-2xl bg-brand/10 px-4 py-3">
           <span className="min-w-0">
-            <span className="block text-[14px] text-ink">You can spend <b className="font-semibold">today</b></span>
+            <span className="block text-[15px] text-ink">You can spend <b className="font-semibold">today</b></span>
           </span>
           <span className="flex items-center gap-1 text-[15px] font-semibold tabular-nums text-brand-strong"><Money cents={today.cents} whole /><ChevronRight size={17} aria-hidden /></span>
         </Link>
@@ -283,7 +283,7 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, worst
       {verdict && verdict.status !== "none" ? (
         <>
           {/* The month at a glance: spent against budget, and one word for how it's going. */}
-          <p className="flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-[0.1em]" style={{ color: head!.color }}>
+          <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.1em]" style={{ color: head!.color }}>
             <span aria-hidden className="size-2 rounded-full" style={{ background: head!.color }} />
             {head!.title}
           </p>
@@ -292,27 +292,27 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, worst
             {overPay ? (
               <>
                 {/* Calm first: what's left to spend. How far budgets run past pay is the small line under it. */}
-                <span className="text-[44px] sm:text-[48px]" style={{ color: HERO.cream }}><Money cents={net} whole /></span>
+                <span className="text-[48px] sm:text-[48px]" style={{ color: HERO.cream }}><Money cents={net} whole /></span>
                 <span className="text-[16px]" style={{ color: HERO.soft }}> left to spend</span>
                 <span className="mt-1.5 block font-sans text-[13px]" style={{ color: HERO.soft }}><Money cents={-freeW} whole /> of budgets past your pay</span>
               </>
             ) : (
               <>
-                <span className="text-[44px] sm:text-[48px]" style={{ color: net < 0 ? HERO.over : HERO.cream }}><Money cents={Math.abs(net)} whole /></span>
+                <span className="text-[48px] sm:text-[48px]" style={{ color: net < 0 ? HERO.over : HERO.cream }}><Money cents={Math.abs(net)} whole /></span>
                 <span className="text-[16px]" style={{ color: HERO.soft }}> {net < 0 ? "over budget" : "left to spend"}</span>
               </>
             )}
           </p>
-          {bridge && <p className="mt-1.5 text-[12.5px] leading-snug" style={{ color: HERO.soft }}>{bridge}</p>}
+          {bridge && <p className="mt-1.5 text-[13px] leading-snug" style={{ color: HERO.soft }}>{bridge}</p>}
         </>
       ) : balanced ? (
-        <p className="font-display text-[30px] leading-tight" style={{ color: HERO.mint }}>Every dollar has a job</p>
+        <p className="font-display text-[28px] leading-tight" style={{ color: HERO.mint }}>Every dollar has a job</p>
       ) : (
         <p className="font-display text-[34px] leading-none" style={{ color: free > 0 ? HERO.mint : HERO.over }}>
           <Money cents={Math.abs(freeW)} whole /> <span className="text-[20px]">{free > 0 ? (mode === "past" ? "left over" : "not planned yet") : "over your income"}</span>
         </p>
       )}
-      <p className={`${verdict && verdict.status !== "none" ? "mt-3" : "mt-1.5"} text-[12.5px]`} style={{ color: HERO.soft }}>
+      <p className={`${verdict && verdict.status !== "none" ? "mt-3" : "mt-1.5"} text-[13px]`} style={{ color: HERO.soft }}>
         {verdict && verdict.status !== "none" && free < 0 && !balanced ? (
           <span>
             {/* Two ideas, linked: how spending is going, and what's planned against pay. */}
@@ -329,7 +329,7 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, worst
       </p>
       {/* The pay bar and its key, one tap away: the card leads with one number and one line. */}
       <details className="group mt-3">
-        <summary className="press flex min-h-9 tap cursor-pointer list-none items-center gap-1.5 text-[12.5px] font-semibold [&::-webkit-details-marker]:hidden" style={{ color: HERO.mid }}>
+        <summary className="press flex min-h-9 tap cursor-pointer list-none items-center gap-1.5 text-[13px] font-semibold [&::-webkit-details-marker]:hidden" style={{ color: HERO.mid }}>
           See where your pay goes <span aria-hidden className="transition group-open:rotate-180">⌄</span>
         </summary>
       <div className="relative mt-2">
@@ -344,7 +344,7 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, worst
         {free < 0 && !balanced && <span aria-hidden className="pointer-events-none absolute inset-y-0 right-0 rounded-r-[8px]" style={{ left: `${incomeAt}%`, background: `repeating-linear-gradient(135deg, ${HERO.over} 0 3px, transparent 3px 6px)` }} />}
         {free < 0 && <span aria-hidden className="absolute -inset-y-1.5 w-[2px]" style={{ left: `calc(${incomeAt}% - 1px)`, background: HERO.cream }} />}
       </div>
-      <p className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[12.5px]" style={{ color: HERO.mid }}>
+      <p className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[13px]" style={{ color: HERO.mid }}>
         <PayKey c={C.bills} label="Fixed & savings" cents={auto} />
         <PayKey c={C.spent} label="Spent" cents={spentIn} />
         {aheadIn > 0 && <PayKey c={C.ahead} label="Plans ahead" cents={aheadIn} />}
@@ -354,7 +354,7 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, worst
         {!balanced && free > 0 && <PayKey c={C.free} label={mode === "past" ? "Left over" : "Not planned"} cents={freeW} stripes />}
       </p>
       {/* The sum, said once, so the key visibly adds up to the number on top. */}
-      <p className="mt-2 border-t pt-2 text-[12px] tabular" style={{ borderColor: HERO.line, color: HERO.soft }} data-keysum={keySum}>
+      <p className="mt-2 border-t pt-2 text-[13px] tabular" style={{ borderColor: HERO.line, color: HERO.soft }} data-keysum={keySum}>
         Together <Money cents={keySum} whole /> against <Money cents={income} whole /> pay
         {!balanced && free < 0 ? <> · <Money cents={-freeW} whole /> over</> : !balanced && free > 0 ? <> · <Money cents={freeW} whole /> not planned</> : null}
       </p>
@@ -464,7 +464,7 @@ export function DrillHeader({ back, title, month, nav }: { back: string; title: 
       <Link href={back} onClick={markBack} className="-ml-1 inline-flex items-center text-[16px] font-medium text-brand">
         <ChevronLeft size={20} aria-hidden /> Budget
       </Link>
-      <h1 data-title={title} className="mt-1 font-display text-[36px] leading-tight text-display">{title}</h1>
+      <h1 data-title={title} className="mt-1 font-display text-[40px] leading-tight text-display">{title}</h1>
       <div className="mt-2">
         <MonthBar label={month} nav={nav} align="start" />
       </div>
@@ -480,7 +480,7 @@ export function DrillHero({ cents, caption, of, section }: { cents: number; capt
   const over = of != null && cents > total;
   return (
     <div>
-      <p className="font-display text-[46px] leading-none text-display"><Money cents={of != null ? cents : total} whole /></p>
+      <p className="font-display text-[48px] leading-none text-display"><Money cents={of != null ? cents : total} whole /></p>
       <p className="mt-2 text-[15px] text-muted">
         {of != null ? <>{caption} <Money cents={total} whole /></> : caption}
       </p>
@@ -563,7 +563,7 @@ export function EverydayRows({
               </button>
               <span className="flex shrink-0 flex-col items-end">
                 <span className="text-[16px] font-semibold tabular" style={{ color: tone }}>
-                  <Money cents={Math.abs(free)} whole /> <span className="text-[12.5px] font-medium">{isOver ? (r.spentCents <= r.budgetCents && planned > 0 ? "over with plans" : "over") : mode === "past" ? "unspent" : "free"}</span>
+                  <Money cents={Math.abs(free)} whole /> <span className="text-[13px] font-medium">{isOver ? (r.spentCents <= r.budgetCents && planned > 0 ? "over with plans" : "over") : mode === "past" ? "unspent" : "free"}</span>
                 </span>
                 <AmountBox
                   of
@@ -699,7 +699,7 @@ export function SaveTrend({ months }: { months: Array<{ label: string; cents: nu
               {m.now && m.cents > m.done && <div className="w-full bg-brand/35" style={{ height: `${((m.cents - m.done) / max) * 100}%` }} />}
               <div className="w-full bg-brand" style={{ height: `${((m.now ? m.done : m.cents) / max) * 100}%` }} />
             </div>
-            <span className={`text-[12px] ${m.now ? "font-semibold text-ink" : "text-faint"}`}>{m.label}</span>
+            <span className={`text-[13px] ${m.now ? "font-semibold text-ink" : "text-faint"}`}>{m.label}</span>
           </div>
         ))}
       </div>
@@ -733,7 +733,7 @@ function MonthStack({ gone, planned, free, over, past }: { gone: number; planned
         {still > 0 && <span className="planned-fill rounded-full" style={{ ...seg(still), ["--c" as string]: "var(--color-brand)" }} />}
         {free > 0 && <span className="rounded-full border border-dashed border-brand/60" style={seg(free)} />}
       </div>
-      <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[12.5px] text-muted">
+      <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-muted">
         {gone > 0 && <Key swatch={<span className="h-2.5 w-2.5 rounded-[3px] bg-brand" />}><Money cents={gone} whole className="font-semibold text-ink" /> gone</Key>}
         {still > 0 && <Key swatch={<span className="planned-fill h-2.5 w-2.5 rounded-[3px]" style={{ ["--c" as string]: "var(--color-brand)" }} />}><Money cents={still} whole className="font-semibold text-ink" /> still planned</Key>}
         {free > 0 && <Key swatch={<span className="h-2.5 w-2.5 rounded-[3px] border border-dashed border-brand/70" />}><Money cents={free} whole className="font-semibold text-ink" /> {past ? "left over" : "free"}</Key>}
@@ -861,8 +861,8 @@ export function BudgetList({ fixed, rows, pace, mode, monthKey, monthName, histo
                 {f.items.map((i) => (
                   <Link key={i.key} href={f.href} className="press flex items-center gap-3 px-4 py-2.5">
                     <Glyph name={i.icon} size="sm" />
-                    <span className="min-w-0 flex-1 truncate text-[15px] text-ink">{i.label}<span className="ml-1.5 text-[12px] text-faint tabular">{pctOf(i.cents, income)}</span></span>
-                    <span className={`shrink-0 text-[12.5px] ${i.done ? "text-brand" : "text-faint"}`}>{i.done ? "✓ Paid" : i.date ? formatShort(i.date) : ""}</span>
+                    <span className="min-w-0 flex-1 truncate text-[15px] text-ink">{i.label}<span className="ml-1.5 text-[13px] text-faint tabular">{pctOf(i.cents, income)}</span></span>
+                    <span className={`shrink-0 text-[13px] ${i.done ? "text-brand" : "text-faint"}`}>{i.done ? "✓ Paid" : i.date ? formatShort(i.date) : ""}</span>
                     <Money cents={i.cents} whole className={`w-16 shrink-0 text-right text-[15px] font-semibold tabular ${i.done ? "text-muted" : "text-ink"}`} />
                   </Link>
                 ))}
@@ -883,7 +883,7 @@ export function BudgetList({ fixed, rows, pace, mode, monthKey, monthName, histo
           {open.everyday && (
             <div className="border-t border-line/60 py-1">
               {mode === "now" && pace != null && pace > 0 && pace < 1 && (
-                <p className="flex items-center gap-1.5 px-4 pb-1 pt-2 text-[11.5px] text-faint">
+                <p className="flex items-center gap-1.5 px-4 pb-1 pt-2 text-[11px] text-faint">
                   <span aria-hidden className="h-3 w-0.5 rounded-full bg-ink/50" /> Where an even pace would have you today. Fill past it and you&rsquo;re spending ahead.
                 </p>
               )}
@@ -896,7 +896,7 @@ export function BudgetList({ fixed, rows, pace, mode, monthKey, monthName, histo
                     <button type="button" onClick={() => setOpenCat(r.category)} className="press flex min-w-0 flex-1 items-center gap-3 text-left">
                       <Glyph name={r.category} size="md" />
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-[15.5px] font-semibold text-ink">{r.category}<span className="ml-1.5 text-[12px] font-normal text-faint tabular">{pctOf(r.budgetCents, income)}</span></span>
+                        <span className="block truncate text-[15px] font-semibold text-ink">{r.category}<span className="ml-1.5 text-[13px] font-normal text-faint tabular">{pctOf(r.budgetCents, income)}</span></span>
                         <span className="block [&>span]:mt-1.5 [&>span]:h-[5px]">
                           <TriBar spent={r.spentCents} planned={p} budget={r.budgetCents} color={isOver ? tone : catColor} pace={mode === "now" ? pace : undefined} />
                         </span>
@@ -907,7 +907,7 @@ export function BudgetList({ fixed, rows, pace, mode, monthKey, monthName, histo
                             {!isOver && mode !== "past" && p > 0 && free < 50 ? <><Money cents={p} whole /> planned</> : <><Money cents={Math.abs(free)} whole /> {isOver ? "over" : mode === "past" ? "unspent" : "left"}</>}
                           </span>
                           {/* Left counts what's planned in it too: say so, so it agrees with "spent" on Activity and Insights. */}
-                          <span className="block text-[12px] text-faint"><>of <Money cents={r.budgetCents} whole />{mode !== "past" && p > 0 && !(!isOver && free < 50) ? <> · <Money cents={p} whole /> planned</> : planOver ? ", after plans" : ""}</></span>
+                          <span className="block text-[13px] text-faint"><>of <Money cents={r.budgetCents} whole />{mode !== "past" && p > 0 && !(!isOver && free < 50) ? <> · <Money cents={p} whole /> planned</> : planOver ? ", after plans" : ""}</></span>
                         </span>
                       )}
                     </button>
@@ -979,7 +979,7 @@ export function DrillStage({ eyebrow, big, caption, done, total, free = 0, over 
   return (
     <section className="stage overflow-hidden rounded-[28px] p-5 pt-6 shadow-[0_1px_2px_rgba(20,40,28,0.06),0_12px_32px_-18px_rgba(20,40,28,0.35)] sm:p-7">
       <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">{eyebrow}</p>
-      <p className="font-display mt-2 text-[46px] leading-[0.95] text-display sm:text-[56px]"><Money cents={cents} whole /></p>
+      <p className="font-display mt-2 text-[48px] leading-[0.95] text-display sm:text-[56px]"><Money cents={cents} whole /></p>
       <p className="mt-2.5 text-[13px] leading-snug text-muted">{caption}</p>
       <div className="mt-6 flex h-3 gap-[3px]" aria-hidden>
         {done > 0 && <span className="rounded-full bg-brand" style={seg(done)} />}
@@ -988,7 +988,7 @@ export function DrillStage({ eyebrow, big, caption, done, total, free = 0, over 
         {over > 0 && <span className="rounded-full bg-danger" style={seg(over)} />}
         {done + still + free === 0 && <span className="flex-1 rounded-full bg-surface-2" />}
       </div>
-      <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[12.5px] text-muted">
+      <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-muted">
         {done > 0 && <Key swatch={<span className="h-2.5 w-2.5 rounded-[3px] bg-brand" />}><Money cents={done} whole className="font-semibold text-ink" /> {doneWord}</Key>}
         {still > 0 && <Key swatch={<span className="planned-fill h-2.5 w-2.5 rounded-[3px]" style={{ ["--c" as string]: "var(--color-brand)" }} />}><Money cents={still} whole className="font-semibold text-ink" /> {stillWord}</Key>}
         {free > 0 && <Key swatch={<span className="h-2.5 w-2.5 rounded-[3px] border border-dashed border-brand/70" />}><Money cents={free} whole className="font-semibold text-ink" /> {past ? "unspent" : "free"}</Key>}

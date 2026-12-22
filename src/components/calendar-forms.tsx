@@ -93,10 +93,10 @@ function EditPlanForm({ snapshot, today, nextPayday, events, calendarIncomplete,
           <input type="hidden" name="title" value={title} />
           <div className="flex items-center gap-3">
             <label className="flex min-w-0 flex-1 items-baseline gap-1 rounded-2xl bg-surface-2/70 px-4 py-3 ring-brand/50 focus-within:ring-2">
-              <span className="font-display text-[30px] leading-none text-faint">$</span>
+              <span className="font-display text-[28px] leading-none text-faint">$</span>
               <span className="sr-only">Amount</span>
               <input name="estimate" inputMode="decimal" autoComplete="off" placeholder="0" value={notSpending ? "0" : amount} disabled={notSpending} onChange={(e) => setAmount(e.target.value)}
-                className="pill-input w-full min-w-0 border-0 bg-transparent p-0 font-display text-[36px] leading-none text-ink outline-none ring-0 placeholder:text-faint/50 focus:ring-0" />
+                className="pill-input w-full min-w-0 border-0 bg-transparent p-0 font-display text-[40px] leading-none text-ink outline-none ring-0 placeholder:text-faint/50 focus:ring-0" />
             </label>
             <label className="shrink-0">
               <span className="sr-only">Date</span>

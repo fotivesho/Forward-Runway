@@ -241,7 +241,7 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
           </span>
           <span className="max-w-[38%] shrink-0 text-right">
             {!needs && cents > 0 && <Money cents={cents} whole className="block text-[16px] font-semibold tabular text-ink" />}
-            {needs || (saved && !advice?.userDecided) ? <span className={`block text-[12px] font-semibold ${tone}`}>{needs ? "Add a price" : verdictLabel}</span> : badge}
+            {needs || (saved && !advice?.userDecided) ? <span className={`block text-[13px] font-semibold ${tone}`}>{needs ? "Add a price" : verdictLabel}</span> : badge}
           </span>
       </button>
       </div>
@@ -323,18 +323,18 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
                 </div>
               )}
               {check && view.checkCredit && !advice?.userDecided && !picked && cardShare != null && cardShare > 0 && !guessed && (
-                <p className="mt-1.5 text-[12px] leading-snug text-muted">
+                <p className="mt-1.5 text-[13px] leading-snug text-muted">
                   Not picked yet: counted the way you usually pay, about {Math.round(cardShare * 100)}% on your card. The answer below is for {credit ? "your card" : "debit"}; pick one to set it.
                 </p>
               )}
               {check && !advice?.userDecided && guessed && (
-                <p className="mt-1.5 text-[12px] leading-snug text-muted">
+                <p className="mt-1.5 text-[13px] leading-snug text-muted">
                   This amount is our estimate. Confirm it{view.checkCredit && !picked ? " and how you'll pay" : ""} so every screen counts the real price.
                 </p>
               )}
               {/* The same note as its row on Today: this plan tips its budget this month. */}
-              {overNote && !needs && <p className="mt-1.5 rounded-xl bg-warn/10 px-3 py-2 text-[12.5px] font-semibold text-warn">{guessed ? <>At our estimate, it {overNote}. If the real price is lower it may fit; otherwise raise that budget or trim another.</> : <>It {overNote}. Budget shows it the same way; raise that budget or trim another to make room.</>}</p>}
-              {!overNote && roomNote && !needs && <p className="mt-1.5 text-[12.5px] text-muted">{roomNote}</p>}
+              {overNote && !needs && <p className="mt-1.5 rounded-xl bg-warn/10 px-3 py-2 text-[13px] font-semibold text-warn">{guessed ? <>At our estimate, it {overNote}. If the real price is lower it may fit; otherwise raise that budget or trim another.</> : <>It {overNote}. Budget shows it the same way; raise that budget or trim another to make room.</>}</p>}
+              {!overNote && roomNote && !needs && <p className="mt-1.5 text-[13px] text-muted">{roomNote}</p>}
               {check && !advice?.userDecided ? (
                 <PlanImpact
                   compact
@@ -358,7 +358,7 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
                 if (!showSave && needs) return null;
                 return (
                   <>
-                    {showSave && <p className="mt-3 text-[12.5px] text-muted">{credit ? "On the card, it's paid with that card's bill, not from checking on the day." : "On debit, it leaves checking on the day."}</p>}
+                    {showSave && <p className="mt-3 text-[13px] text-muted">{credit ? "On the card, it's paid with that card's bill, not from checking on the day." : "On debit, it leaves checking on the day."}</p>}
                     <div className="mt-2 flex flex-wrap items-center justify-end gap-2">
                       {!needs && <EditPlanButton view={view} />}
                       {showSave && (

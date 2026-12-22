@@ -304,7 +304,7 @@ export function QuickAction({
         <input key={k} type="hidden" name={k} value={v} />
       ))}
       {demoNote ? (
-        <span className="inline-block py-1 text-[12px] font-semibold text-brand">Demo: this would be saved</span>
+        <span className="inline-block py-1 text-[13px] font-semibold text-brand">Demo: this would be saved</span>
       ) : (
         <QuickButton variant={variant} disabled={disabled} label={label}>
           {children}

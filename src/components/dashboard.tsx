@@ -96,7 +96,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
                         <span className="flex justify-between gap-2 font-semibold text-ink"><span>Spare cash until payday</span><Money cents={Math.max(0, plan.poolCents - plan.days.reduce((t, d) => t + d.eventCents, 0))} whole /></span>
                       )}
                       <details className="mt-1.5 border-t border-line/60 pt-1.5">
-                        <summary className="cursor-pointer text-[12px] font-semibold text-brand">How your cash is worked out</summary>
+                        <summary className="cursor-pointer text-[13px] font-semibold text-brand">How your cash is worked out</summary>
                         <span className="mt-1 flex justify-between gap-2"><span>Your money for the {allowance.current.days} {allowance.current.days === 1 ? "day" : "days"} to payday</span><Money cents={plan.poolCents} whole /></span>
                         {plan.days.reduce((t, d) => t + d.eventCents, 0) > 0 && <span className="flex justify-between gap-2"><span>Plans</span><span>−<Money cents={plan.days.reduce((t, d) => t + d.eventCents, 0)} whole /></span></span>}
                         <span className="flex justify-between gap-2 font-semibold text-ink"><span>Spare cash</span><Money cents={Math.max(0, plan.poolCents - plan.days.reduce((t, d) => t + d.eventCents, 0))} whole /></span>
@@ -364,7 +364,7 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
       </div>
       {/* How the limits connect to the hero's spare cash, in plain sight (not only behind the ⓘ). */}
       {toPay.length > 1 && (
-        <p className="-mt-1 mb-3 text-[12.5px] leading-snug text-muted">
+        <p className="-mt-1 mb-3 text-[13px] leading-snug text-muted">
           {/* The chips are everyday limits (plans are the blue dot), so they add up against spare cash alone. */}
           Until payday these add up to <Money cents={limitsSum} whole className="font-semibold text-ink" /> of
           {" "}your <Money cents={spare} whole className="font-semibold text-ink" /> spare cash{spare > limitsSum + 500 ? <>; the other <Money cents={spare - limitsSum} whole className="font-semibold text-ink" /> stays free as a buffer.</> : "."}{plansSum > 0 && <> Plans (<Money cents={plansSum} whole className="font-semibold text-ink" />) are set aside on top.</>}
@@ -384,7 +384,7 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
                 <span className={`block text-[11px] font-medium ${on ? "opacity-80" : "text-faint"}`}>{d.date === today ? (m.plan.todayCap.spentCents > 0 ? "Left" : span > 7 ? "Now" : "Today") : span > 7 ? (d.date.endsWith("-01") || d === visible[0] ? formatShort(d.date).split(" ")[0] : Number(d.date.slice(8))) : formatWeekday(d.date)}</span>
                 {/* Estimates (after payday) are faded instead of "~", so the number always fits its chip. */}
                 {/* The everyday limit; a plan's money shows as the blue dot (and in the day's card), so a $1,800 plan doesn't read as a $1,865 day. */}
-                <span className={`font-num block whitespace-nowrap tracking-tight ${Math.max(0, d.capCents - d.eventCents) >= 100_000 ? (span > 7 ? "text-[11px] leading-[1.35rem]" : "text-[13px] leading-[1.9rem]") : Math.max(0, d.capCents - d.eventCents) >= 10_000 ? (span > 7 ? "text-[13px] leading-[1.35rem]" : "text-[16px] leading-[1.9rem]") : span > 7 ? "text-[15px] leading-tight" : "text-[19px] leading-snug"} ${d.estimate && !on ? "opacity-55" : ""}`}>{d.estimate ? "~" : ""}<Money cents={Math.max(0, d.capCents - d.eventCents)} whole={d.date !== today} smallCents={d.date === today} /></span>
+                <span className={`font-num block whitespace-nowrap tracking-tight ${Math.max(0, d.capCents - d.eventCents) >= 100_000 ? (span > 7 ? "text-[11px] leading-[1.35rem]" : "text-[13px] leading-[1.9rem]") : Math.max(0, d.capCents - d.eventCents) >= 10_000 ? (span > 7 ? "text-[13px] leading-[1.35rem]" : "text-[16px] leading-[1.9rem]") : span > 7 ? "text-[15px] leading-tight" : "text-[20px] leading-snug"} ${d.estimate && !on ? "opacity-55" : ""}`}>{d.estimate ? "~" : ""}<Money cents={Math.max(0, d.capCents - d.eventCents)} whole={d.date !== today} smallCents={d.date === today} /></span>
                 {/* One row of small dots under the number: a plan (blue), a lean day (gold). */}
                 <span aria-hidden className="mt-0.5 flex h-1.5 justify-center gap-1">
                   {d.eventIds.length > 0 && <span className={`h-1.5 w-1.5 rounded-full ${on ? "bg-brand-ink/80" : "bg-info"}`} />}
@@ -430,7 +430,7 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
           {past.some((r) => !r.under) && <span><span className="font-bold text-out">+$</span> over</span>}
         </p>
       )}
-      {sel ? <DayCard sel={sel} fday={fday} planById={planById} today={today} onCard={(fday?.nonCashItems ?? []).filter((u) => u.kind === "card_purchase")} /> : <p className="mt-2 text-[12px] text-faint">Tap a day to see what&apos;s in it.{days.some((d) => d.estimate) ? " Faded days with ~ are estimates until their pay period starts." : ""}{monthStep ? ` From ${formatShort(monthStep.date)}, limits follow ${new Date(`${monthStep.date}T12:00:00`).toLocaleString("en-US", { month: "long" })}'s budgets.` : ""}</p>}
+      {sel ? <DayCard sel={sel} fday={fday} planById={planById} today={today} onCard={(fday?.nonCashItems ?? []).filter((u) => u.kind === "card_purchase")} /> : <p className="mt-2 text-[13px] text-faint">Tap a day to see what&apos;s in it.{days.some((d) => d.estimate) ? " Faded days with ~ are estimates until their pay period starts." : ""}{monthStep ? ` From ${formatShort(monthStep.date)}, limits follow ${new Date(`${monthStep.date}T12:00:00`).toLocaleString("en-US", { month: "long" })}'s budgets.` : ""}</p>}
     </section>
   );
 }
@@ -501,7 +501,7 @@ function DayCard({
       </p>
       {/* A day with a plan: how its number splits, in the same whole dollars, so it adds up on screen. */}
       {sel.eventCents > 0 && (
-        <p className="mt-0.5 text-right text-[12px] text-faint tabular">
+        <p className="mt-0.5 text-right text-[13px] text-faint tabular">
           plus <Money cents={sel.eventCents} whole /> set aside for {sel.eventIds.length === 1 ? tidyLabel(planById.get(sel.eventIds[0]!)?.event.title ?? "a plan") : "plans"}
         </p>
       )}
@@ -713,7 +713,7 @@ function WeekRecap({ snapshot, today, m, win, smart }: { snapshot: Snapshot; tod
         <div className="mt-4 rounded-2xl bg-brand/[0.06] px-4 py-3">
           <span className="mb-1 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-brand"><Sparkles size={12} aria-hidden /> Your check-in</span>
           <p className="font-display text-lg leading-snug text-ink">{smart.headline}</p>
-          <p className="mt-1 text-[14px] leading-snug text-muted">{smart.note}</p>
+          <p className="mt-1 text-[15px] leading-snug text-muted">{smart.note}</p>
         </div>
       )}
       {tight && <p className="mt-2 text-xs text-muted">Next week: tightest day <b className="text-ink">{formatWeekday(tight.date)} {formatShort(tight.date)}</b> · lowest <Money cents={tight.closingCents} whole /></p>}

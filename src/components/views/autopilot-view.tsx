@@ -210,9 +210,9 @@ function LookScreen(p: AutoProps & { here: string; looks: Look[]; autoTile: (r: 
         const fields = { id: l.ruleId, kind: l.kind, date };
         return (
           <section key={lookKey(l)} className="rounded-[20px] border border-line bg-surface p-3.5">
-            <p className="text-[12px] font-bold uppercase tracking-wide text-out">{l.kind === "price_up" ? "Price went up" : "May have stopped"}</p>
+            <p className="text-[13px] font-bold uppercase tracking-wide text-out">{l.kind === "price_up" ? "Price went up" : "May have stopped"}</p>
             <RecurringTiles layout="auto" tiles={[p.autoTile(r)]} accounts={p.accounts} today={p.today} />
-            <p className="mt-1 text-[14px] leading-snug text-muted">
+            <p className="mt-1 text-[15px] leading-snug text-muted">
               {l.kind === "price_up"
                 ? <><Money cents={l.fromCents} /> → <Money cents={l.toCents} /> on {formatShort(l.date)}. That&apos;s about <Money cents={(l.toCents - l.fromCents) * 12} whole /> more a year.</>
                 : <>No charge since {formatShort(l.lastDate)}. If you cancelled it, we&apos;ll stop planning for it.</>}
@@ -291,17 +291,17 @@ export function FlowView({ snapshot, today, base, month, hide }: { snapshot: Sna
       <p className="text-[13px] leading-snug text-[#b4bcaa]">Your income on the left flows into what leaves on its own. What&apos;s left is yours{bm.mode === "now" ? <>, and on the right, what you&apos;ve spent of it so far</> : null}.</p>
       <FlowChart a={a} mode={bm.mode} hide={hide} />
       {a.yoursCents < 0 && (
-        <p className="rounded-[14px] bg-[#3a1f1c] px-3.5 py-2.5 text-[14px] text-[#ffb4a8]">What leaves on its own is <Money cents={-a.yoursCents} whole className="font-bold" /> more than your income this month.</p>
+        <p className="rounded-[14px] bg-[#3a1f1c] px-3.5 py-2.5 text-[15px] text-[#ffb4a8]">What leaves on its own is <Money cents={-a.yoursCents} whole className="font-bold" /> more than your income this month.</p>
       )}
       {bm.mode === "now" && (
-        <p className="flex flex-wrap gap-x-3.5 text-[12px] text-[#b4bcaa]">
+        <p className="flex flex-wrap gap-x-3.5 text-[13px] text-[#b4bcaa]">
           <span>Paid <Money cents={a.doneCents} whole className="text-[#f6f1e4]" /></span>
           <span>Still to come <Money cents={a.outCents - a.doneCents} whole className="text-[#f6f1e4]" /> (striped)</span>
           <span>Today {formatShort(today)}</span>
         </p>
       )}
       {changes.length > 0 && (
-        <section className="rounded-[18px] bg-[#1d3a28] px-3.5 py-3 text-[14px] leading-relaxed">
+        <section className="rounded-[18px] bg-[#1d3a28] px-3.5 py-3 text-[15px] leading-relaxed">
           <b>Compared with {monthName(addMonths(sel, -1))}</b>
           <br />
           {changes.map((c, i) => (

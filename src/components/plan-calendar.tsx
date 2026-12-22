@@ -278,7 +278,7 @@ export function PlanCalendar({
       </div>
       {picking && (
         <div className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+5.5rem)] z-40 mx-auto flex max-w-md items-center gap-2 rounded-full bg-surface-3 p-1.5 pl-4 shadow-2xl lg:bottom-6">
-          <span className="min-w-0 flex-1 whitespace-nowrap text-[14px] font-semibold text-ink">{chosen.size ? `${chosen.size} selected` : "Tap plans"}</span>
+          <span className="min-w-0 flex-1 whitespace-nowrap text-[15px] font-semibold text-ink">{chosen.size ? `${chosen.size} selected` : "Tap plans"}</span>
           <button type="button" disabled={!chosen.size || busy} onClick={() => setCatOpen(true)} className="press whitespace-nowrap rounded-full bg-surface-2 px-3 py-2 text-[13px] font-semibold text-ink disabled:opacity-40">Category</button>
           <button type="button" disabled={!chosen.size || busy} onClick={() => run("notSpending")} className="press whitespace-nowrap rounded-full bg-surface-2 px-3 py-2 text-[13px] font-semibold text-ink disabled:opacity-40">Not spending</button>
           <button type="button" disabled={!chosen.size || busy || !views.some((v) => chosen.has(v.event.id) && !v.event.sourceId)} onClick={() => run("delete")} className="press rounded-full bg-danger/15 px-3 py-2 text-[13px] font-semibold text-danger disabled:opacity-40">Delete</button>

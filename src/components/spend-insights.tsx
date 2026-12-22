@@ -56,7 +56,7 @@ export function CashFlowCard({ data: d }: { data: FlowCardData }) {
       {cur && curIdx >= 0 && (
         <div className="mt-3 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-[12px] font-medium text-muted">{data[curIdx]!.label} · {view === "expected" && cur.expected ? "expected by the end" : "so far"}</p>
+            <p className="text-[13px] font-medium text-muted">{data[curIdx]!.label} · {view === "expected" && cur.expected ? "expected by the end" : "so far"}</p>
             {(() => {
               const s = view === "expected" && cur.expected ? cur.expected : cur.soFar;
               const n = s.inCents - s.outCents;
@@ -126,7 +126,7 @@ const pill = (active: boolean) => `min-h-9 tap rounded-full px-3 text-[13px] fon
 function FlowList({ title, total, tone, groups, max }: { title: string; total: number; tone: "in" | "out"; groups: FlowGroup[]; max: number }) {
   return (
     <div className="mt-3">
-      <p className="flex items-baseline justify-between text-[12px] font-semibold text-muted">
+      <p className="flex items-baseline justify-between text-[13px] font-semibold text-muted">
         <span>{title}</span>
         <Money cents={tone === "in" ? total : -total} whole tone={tone} />
       </p>
@@ -138,7 +138,7 @@ function FlowList({ title, total, tone, groups, max }: { title: string; total: n
             <li key={g.label} className="flex items-center gap-2.5">
               <Glyph name={g.kind === "income" ? "Income" : g.kind === "savings" ? "Savings" : g.kind === "budget" ? "cash" : g.label} size="sm" />
               <span className="min-w-0 flex-1">
-                <span className="flex items-baseline justify-between gap-2 text-[14px]">
+                <span className="flex items-baseline justify-between gap-2 text-[15px]">
                   <span className="truncate text-ink">{g.label}{g.kind === "budget" ? "" : g.count > 1 ? <span className="text-faint"> · {g.count}</span> : null}</span>
                   <span className="shrink-0 font-semibold tabular-nums text-ink"><Money cents={g.cents} whole /></span>
                 </span>

@@ -115,7 +115,7 @@ function PotTile({ check, reservedCents }: { check: AffordCheck; reservedCents: 
           <Key items={[...(left > 0 ? [["var(--color-brand)", "left"] as [string, string]] : []), [GOLD, "this"], ...(over > 0 ? [["var(--color-danger)", r.borrowed > 0 && !r.shortfall ? "next pay" : "short"] as [string, string]] : [])]} />
         </>
       )}
-      <p className="mt-2 text-[13.5px] leading-snug text-muted">{say}</p>
+      <p className="mt-2 text-[13px] leading-snug text-muted">{say}</p>
     </Shell>
   );
 }
@@ -156,7 +156,7 @@ function CardTile({ card, cushion, own }: { own: boolean; card: NonNullable<Affo
     <Shell label={`${short} bill`} when={`due ${formatShort(card.due)}`}>
       <Parts label={`${short} bill ${d(bill)}`} segs={segs} />
       <Key items={[...(cap > 0 ? [["var(--color-brand)", "cash covers"] as [string, string]] : []), [GOLD, "this"], ...(overSaid > 0 ? [["var(--color-danger)", "from savings"] as [string, string]] : [])]} />
-      <p className="mt-2 text-[13.5px] leading-snug text-muted">{say}</p>
+      <p className="mt-2 text-[13px] leading-snug text-muted">{say}</p>
     </Shell>
   );
 }
@@ -192,9 +192,9 @@ function LowTile({ before, after, date, floor, own, moved = 0 }: { before: numbe
         <span className="absolute top-[8px] h-4 w-4 -translate-x-1/2 rounded-full bg-ink" style={{ left: `${x(after)}%` }} title={`After: ${d(after)}`} />
         {fixed != null && <span className="absolute top-[8px] h-4 w-4 -translate-x-1/2 rounded-full bg-brand ring-2 ring-surface" style={{ left: `${x(fixed)}%` }} title={`With the move: ${d(fixed)}`} />}
       </div>
-      <p className="mt-2 text-[13.5px] leading-snug text-muted">{say}</p>
+      <p className="mt-2 text-[13px] leading-snug text-muted">{say}</p>
       {fixed != null && (
-        <p className="mt-1 flex items-start gap-1.5 text-[13.5px] leading-snug text-muted">
+        <p className="mt-1 flex items-start gap-1.5 text-[13px] leading-snug text-muted">
           <i className="mt-[5px] inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-brand" aria-hidden />
           <span>With the {d(moved)} move from savings, it stays at <B>{d(fixed)}</B>{fixed >= floor ? <>, <B className="text-brand">{d(fixed - floor)} above your minimum</B></> : null}.</span>
         </p>

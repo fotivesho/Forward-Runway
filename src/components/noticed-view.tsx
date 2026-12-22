@@ -165,7 +165,7 @@ export function DigestView({ items, base, story, smart = false }: { items: Notic
           <div className="flex h-full min-h-[220px] flex-col items-center justify-center rounded-[20px] border border-dashed border-line p-5 text-center">
             <span aria-hidden className="flex size-11 items-center justify-center rounded-full bg-brand/15 text-xl text-brand-strong">✓</span>
             <p className="mt-3 font-display text-[22px] leading-tight text-ink">You&apos;re caught up</p>
-            <p className="mt-1 text-[14px] text-muted">New ones show up as your week unfolds. Everything else is below.</p>
+            <p className="mt-1 text-[15px] text-muted">New ones show up as your week unfolds. Everything else is below.</p>
           </div>
         </li>
       </ol>
@@ -198,8 +198,8 @@ function DigestCard({ n, base, smart, onOpen, onHide }: { n: Noticed; base: stri
         <button type="button" onClick={() => setMenu((m) => !m)} aria-expanded={menu} aria-label="More options" className="tap -mr-2 -mt-2 flex size-9 items-center justify-center rounded-full text-muted hover:bg-surface-2"><MoreHorizontal size={18} aria-hidden /></button>
         {menu && (
           <div role="menu" className="absolute right-3 top-11 z-10 w-48 overflow-hidden rounded-xl border border-line bg-surface shadow-lg">
-            <button role="menuitem" type="button" onClick={() => hide(null)} className="block min-h-11 w-full px-4 text-left text-[14px] text-ink hover:bg-surface-2">Snooze for a week</button>
-            <button role="menuitem" type="button" onClick={() => hide(false)} className="block min-h-11 w-full px-4 text-left text-[14px] text-ink hover:bg-surface-2">Not useful</button>
+            <button role="menuitem" type="button" onClick={() => hide(null)} className="block min-h-11 w-full px-4 text-left text-[15px] text-ink hover:bg-surface-2">Snooze for a week</button>
+            <button role="menuitem" type="button" onClick={() => hide(false)} className="block min-h-11 w-full px-4 text-left text-[15px] text-ink hover:bg-surface-2">Not useful</button>
           </div>
         )}
       </div>
@@ -209,7 +209,7 @@ function DigestCard({ n, base, smart, onOpen, onHide }: { n: Noticed; base: stri
           <span className={`text-[28px] font-semibold leading-none tracking-tight tabular ${STAT[n.tone]}`}>{n.stat}</span>
         </span>
         <span className="mt-3 block text-[16px] font-semibold leading-snug text-ink">{n.title}</span>
-        <span className="mt-1 line-clamp-3 block text-[14px] leading-snug text-muted">{first}</span>
+        <span className="mt-1 line-clamp-3 block text-[15px] leading-snug text-muted">{first}</span>
       </button>
       <div className="mt-3 flex flex-wrap items-center gap-2">
         {n.cap ? <CapButton cap={n.cap} /> : primary ? <QuickButton n={n} q={primary} base={base} onDone={onHide} /> : smart && n.price ? <DraftButton kind="price" name={n.price.name} cents={n.price.cents} oldCents={n.price.oldCents} /> : n.actions[0] ? <Link href={base + n.actions[0].path} className="btn btn-secondary btn-sm">{n.actions[0].label}</Link> : null}

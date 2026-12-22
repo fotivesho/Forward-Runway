@@ -46,7 +46,7 @@ export function ActivityHero({ m, today }: { m: ActivityMonth; today: ISODate })
         <p className="text-[13px] text-muted">Everyday spending in {month}</p>
         {m.usualMonthCents > 0 && (
           <button type="button" onClick={() => setExplain(true)} aria-label="What does this mean?"
-            className="flex h-6 w-6 items-center justify-center rounded-full bg-surface-2 text-[12px] font-bold text-muted">i</button>
+            className="flex h-6 w-6 items-center justify-center rounded-full bg-surface-2 text-[13px] font-bold text-muted">i</button>
         )}
       </div>
       <p className="mt-0.5 font-display text-[34px] leading-none"><Money cents={m.spentCents} whole /></p>
