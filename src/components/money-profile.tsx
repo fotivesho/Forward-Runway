@@ -25,7 +25,8 @@ function fallback(p: MoneyProfile): string {
   return parts.filter(Boolean).join(" ");
 }
 
-const HERO = { bg: "#12271a", line: "#2b4a36", cream: "#f6f1e4", soft: "#b4bcaa", mid: "#d9dccf", mint: "#7fd39a", over: "#ff8a7a" };
+/** A light card (deep green in dark mode): only Today keeps the dark hero. */
+const HERO = { bg: "var(--color-surface)", line: "var(--color-line)", cream: "var(--color-ink)", soft: "var(--color-muted)", mid: "var(--color-ink)", mint: "var(--color-brand)", over: "var(--color-danger)" };
 const usd = (c: number) => `$${Math.round(Math.abs(c) / 100).toLocaleString("en-US")}`;
 
 /** Insights' top card: this month's everyday spending against a usual month by now, and what's different. */
@@ -37,7 +38,7 @@ export function MonthPulse({ m }: { m: ActivityMonth }) {
   // The gap from the two rounded numbers below it, so "$39 less" is exactly $1,074 − $1,035.
   const gapShown = Math.round(usualNow / 100) * 100 - Math.round(m.spentCents / 100) * 100;
   return (
-    <section aria-labelledby="pulse-title" className="rounded-[24px] px-4 pb-4 pt-4 sm:px-6 sm:pt-5" style={{ background: HERO.bg, color: HERO.cream }}>
+    <section aria-labelledby="pulse-title" className="hero-soft px-4 pb-4 pt-4 sm:px-6 sm:pt-5">
       <p className="text-[11px] font-bold uppercase tracking-[0.12em]" style={{ color: HERO.soft }}>This month so far</p>
       <h2 id="pulse-title" className="mt-1.5 font-display text-[30px] leading-[1.08] sm:text-[36px]">
         {even ? "Right on your usual pace" : <><span style={{ color: gap > 0 ? HERO.mint : HERO.over }}>{usd(gapShown)} {gap > 0 ? "less" : "more"}</span> than usual</>}

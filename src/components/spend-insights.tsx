@@ -61,8 +61,9 @@ export function CashFlowCard({ data: d }: { data: FlowCardData }) {
               const s = view === "expected" && cur.expected ? cur.expected : cur.soFar;
               const n = s.inCents - s.outCents;
               return (
-                <p className="font-display text-4xl font-semibold tabular-nums leading-tight" style={{ color: n >= 0 ? "var(--color-in)" : "var(--color-out)" }}>
-                  <Money cents={n} whole sign />
+                <p className="flex items-baseline gap-2 leading-tight">
+                  <span className="text-[28px] font-semibold tabular-nums text-ink"><Money cents={n} whole sign /></span>
+                  <span className="text-[13px] text-muted">{n >= 0 ? "more in than out" : "spent more than earned"}</span>
                 </p>
               );
             })()}

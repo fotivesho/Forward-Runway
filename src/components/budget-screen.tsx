@@ -222,7 +222,7 @@ export function BudgetHero({
           <span className="min-w-0">
             <span className="block text-[14px] text-ink">You can spend <b className="font-semibold">today</b></span>
           </span>
-          <span className="flex items-center gap-1 font-num text-[18px] text-brand"><Money cents={today.cents} whole /><ChevronRight size={17} aria-hidden /></span>
+          <span className="flex items-center gap-1 text-[15px] font-semibold tabular-nums text-brand-strong"><Money cents={today.cents} whole /><ChevronRight size={17} aria-hidden /></span>
         </Link>
       )}
     </section>
@@ -276,7 +276,7 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, worst
   const overPay = verdict?.status === "on_track" && pastPay && net >= 0;
   // On track overall with a category already past its budget: the word says both.
   const someOver = mode !== "plan" && (overInRows ?? 0) >= 100;
-  const head = verdict && verdict.status !== "none" ? (verdict.status === "on_track" && pastPay ? { title: "Bills and plans covered", color: HERO.mint } : verdict.status === "on_track" && someOver ? { title: worstOver ? <>On track · {worstOver.name} <Money cents={worstOver.cents} whole /> over</> : "On track · a category is over", color: HERO.mint } : VERDICT[verdict.status]) : null;
+  const head = verdict && verdict.status !== "none" ? (verdict.status === "on_track" && pastPay ? { title: "Bills and plans covered", color: HERO.mint } : verdict.status === "on_track" && someOver ? { title: worstOver ? <>On track · <span style={{ color: "var(--color-warn)" }}>{worstOver.name} <Money cents={worstOver.cents} whole /> over</span></> : <>On track · <span style={{ color: "var(--color-warn)" }}>a category is over</span></>, color: HERO.mint } : VERDICT[verdict.status]) : null;
   return (
     <div className="hero-soft mt-4 p-4 sm:p-5">
       {/* The one answer. This month: how it's going. Another month: does your pay cover it? */}

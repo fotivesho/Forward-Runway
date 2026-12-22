@@ -485,11 +485,14 @@ private struct CashFlowCard: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("\(data[c].label) · \(view == .expected && canExpect ? "expected by the end" : "so far")")
                             .font(.caption.weight(.medium)).foregroundStyle(.secondary)
-                        Text(Format.signedDollars(n))
-                            .font(.system(size: 40, weight: .semibold, design: .serif))
-                            .monospacedDigit()
-                            .foregroundStyle(n >= 0 ? Theme.inflow : Theme.outflow)
-                            .contentTransition(.numericText(value: Double(n)))
+                        HStack(alignment: .firstTextBaseline, spacing: 8) {
+                            Text(Format.signedDollars(n))
+                                .scaledFont(28, weight: .semibold)
+                                .monospacedDigit()
+                                .contentTransition(.numericText(value: Double(n)))
+                            Text(n >= 0 ? "more in than out" : "spent more than earned")
+                                .font(.footnote).foregroundStyle(.secondary)
+                        }
                     }
                     if canExpect {
                         PillSwitch(options: [PillOption(value: View2.soFar, label: "So far"), PillOption(value: .expected, label: "With plans & budgets")],
@@ -947,15 +950,16 @@ private struct CategoryTrendSheet: View {
 
 // MARK: - Your money profile (the website's Insights top: src/components/money-profile.tsx)
 
+/// A light card (deep green in dark mode): only Today keeps the dark hero, as on the website.
 private enum Hero {
-    static let bg = Color(red: 0.071, green: 0.153, blue: 0.102)
-    static let line = Color(red: 0.169, green: 0.290, blue: 0.212)
-    static let chip = Color(red: 0.090, green: 0.188, blue: 0.133)
-    static let cream = Color(red: 0.965, green: 0.945, blue: 0.894)
-    static let soft = Color(red: 0.706, green: 0.737, blue: 0.667)
-    static let mid = Color(red: 0.851, green: 0.863, blue: 0.812)
-    static let mint = Color(red: 0.498, green: 0.827, blue: 0.604)
-    static let over = Color(light: 0xFF8A7A, dark: 0xFF8A7A)
+    static let bg = AutoColor.ink
+    static let line = Theme.hairline
+    static let chip = AutoColor.panel
+    static let cream = AutoColor.cream
+    static let soft = AutoColor.soft
+    static let mid = AutoColor.cream
+    static let mint = AutoColor.yours
+    static let over = Theme.danger
 }
 
 /// Insights' top card, as the website's MonthPulse: everyday spending so far against a usual month by
@@ -1007,6 +1011,7 @@ private struct MonthPulseCard: View {
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Hero.bg, in: .rect(cornerRadius: 24, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(Theme.hairline))
     }
 }
 

@@ -137,7 +137,7 @@ struct BudgetView: View {
                 } else {
                     VStack(spacing: 10) {
                         BudgetHero(month: m, groups: Autopilot.of(m, rules: rules.compactMap(EngineMapping.rule)).groups, verdict: m.mode == .now ? spend : nil,
-                                   bridge: m.mode == .now ? spare.map { "Your budgets for the rest of \(m.start.date().formatted(.dateTime.month(.wide))). Separately, you have \(Format.dollars($0.cents)) of spare cash until payday (\(Format.shortDate($0.payday))); Today's limit uses whichever is tighter." } : nil) { drill = .income }
+                                   bridge: m.mode == .now ? spare.map { "Plus \(Format.dollars($0.cents)) spare until payday (\(Format.shortDate($0.payday))). Today's limit uses the tighter of the two." } : nil) { drill = .income }
                         if m.mode == .now, let spend { todayRow(spend) }
                     }
                 }

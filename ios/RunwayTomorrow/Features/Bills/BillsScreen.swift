@@ -563,7 +563,7 @@ struct AutoHero: View {
             .font(.footnote)
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Text(Format.dollars(a.outCents)).scaledFont(38, design: .serif).monospacedDigit()
-                Text(mode == .past ? "went out on its own" : "goes out on its own").font(.subheadline).foregroundStyle(AutoColor.soft)
+                Text(mode == .past ? "went out automatically" : "goes out automatically").font(.subheadline).foregroundStyle(AutoColor.soft)
             }
             .foregroundStyle(AutoColor.cream)
             GeometryReader { geo in

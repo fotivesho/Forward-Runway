@@ -13,7 +13,7 @@ export const GROUP_COLOR: Record<AutoGroupKey | "yours" | "in", string> = {
   yours: "#7fd39a",
   in: "#2e7346",
 };
-const stripes = (c: string) => `repeating-linear-gradient(135deg, ${c} 0 2px, var(--color-surface) 2px 5px)`;
+const stripes = (c: string) => `color-mix(in srgb, ${c} 40%, transparent)`;
 /** Two letters: the first two words' initials ("YouTube TV" is YT), or a one-word name's first two ("Rent" is Re). */
 const short = (n: string) => {
   const w = n.split(/[^A-Za-z0-9]+/).filter((x) => x && !/^(the|and|of|inc|llc)$/i.test(x));
@@ -48,7 +48,7 @@ export function AutoHero({ a, monthName, flowHref, mode, budgetsCents, budgetHre
         <Link href={flowHref} className="press tap inline-flex min-h-9 items-center text-[13px] font-bold text-brand">See the flow <ChevronRight size={15} aria-hidden /></Link>
       </div>
       <p className="mt-0.5 font-display text-[38px] leading-tight">
-        <Money cents={a.outCents} whole /> <span className="font-sans text-[15px] text-ink">{mode === "past" ? "went out on its own" : "goes out on its own"}</span>
+        <Money cents={a.outCents} whole /> <span className="font-sans text-[15px] text-ink">{mode === "past" ? "went out automatically" : "goes out automatically"}</span>
       </p>
       <div role="img" aria-label={`${a.groups.map((g) => `${g.name} ${Math.round(g.cents / 100)} dollars`).join(", ")}, yours ${Math.round(yours / 100)} dollars. Solid is paid, striped is still to come.`} className="mt-3 flex h-[34px] gap-[2px] overflow-hidden rounded-[9px]">
         {a.groups.map((g) => (

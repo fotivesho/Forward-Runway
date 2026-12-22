@@ -21,6 +21,12 @@
   --color-info: #2a6190;
   /* Headlines and big numbers: New York on Apple devices (as the app), Newsreader elsewhere; lining figures. */
   --color-display: #1f4531;
+  /* The brand's green ramp: one set of greens everywhere (web and app). */
+  --color-pine-950: #12271a;
+  --color-pine-800: #1f4531;
+  --color-pine-600: #2e7346;
+  --color-pine-300: #7fd39a;
+  --color-pine-100: #ddefbf;
   --font-serif: ui-serif, var(--font-newsreader), Georgia, serif;
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -232,7 +238,8 @@ select.input {
 /* Design tokens: one radius, one spacing scale, one card. Everything reads from these. */
 :root {
   --radius-card: 1.25rem;
-  --radius-control: 0.875rem;
+  --radius-control: 0.75rem;
+  --radius-pill: 999px;
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px;
 }
 .card {
