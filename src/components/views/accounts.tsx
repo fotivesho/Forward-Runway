@@ -160,7 +160,7 @@ export function AccountsView({
       bar: { pct, tone: "good" },
       sub: (() => {
         // Its pace: the next move into it, and whether the moves get there by the target date.
-        const pace = reach == null ? null : reach >= g.targetCents ? <span className="text-brand">on track</span> : <span className="text-warn">on pace for <Money cents={Math.round(reach)} whole />{g.targetDate ? ` by ${formatShort(g.targetDate)}` : ""}, <Money cents={g.targetCents - Math.round(reach)} whole /> short</span>;
+        const pace = reach == null ? null : reach >= g.targetCents ? <span className="text-brand">on track</span> : <span className="text-warn"><Money cents={g.targetCents - Math.round(reach)} whole /> short{g.targetDate ? ` by ${formatShort(g.targetDate)}` : ""}</span>;
         return (
           <>
             <Money cents={bal} whole /> saved of <Money cents={g.targetCents} whole />
@@ -288,7 +288,7 @@ export function AccountsView({
 
         <section aria-labelledby="goals-h">
           <div className="flex items-center justify-between gap-3">
-            <h2 id="goals-h" className="text-sm font-bold text-ink">Goals</h2>
+            <h2 id="goals-h" className="text-base font-bold text-ink">Goals</h2>
             <AddInModal label="+ Goal" title="Add a goal" icon="🎯"><GoalForm accounts={accounts} /></AddInModal>
           </div>
           <p className="mb-2 text-xs text-muted"><Glyph name="🔒" size="xs" /> Protected goals are never suggested for spending</p>

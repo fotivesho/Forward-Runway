@@ -297,7 +297,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
             <h2 id="wi-q" className="text-base font-bold text-ink">What if I spend</h2>
           </div>
           <label className="mt-1 flex items-baseline gap-1">
-            <span className="text-4xl font-bold text-muted">$</span>
+            <span className="font-display text-4xl text-muted">$</span>
             <input
               id="wi-amount"
               aria-label="How much"
