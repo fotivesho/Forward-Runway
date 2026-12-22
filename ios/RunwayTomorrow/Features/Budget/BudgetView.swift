@@ -333,7 +333,7 @@ private struct BudgetHero: View {
                 let headColor = pastPay ? AutoColor.yours : Self.color(v.status)
                 HStack(spacing: 6) {
                     Circle().fill(headColor).frame(width: 8, height: 8)
-                    Text((pastPay ? "Bills and plans covered" : v.status == .onTrack && overInRows >= 100 ? (worstOver.map { "On track · \($0.0) \(Format.dollars($0.1)) over" } ?? "On track · a category is over") : Self.title(v.status)).uppercased())
+                    Text((pastPay ? "Bills and plans covered" : Self.title(v.status)).uppercased())
                         .font(.caption.weight(.bold)).tracking(1)
                 }
                 .foregroundStyle(headColor)
@@ -347,6 +347,12 @@ private struct BudgetHero: View {
                     Text("\(Format.dollars(-freeW)) of budgets past your pay")
                         .font(.footnote)
                         .foregroundStyle(AutoColor.soft)
+                }
+                // One state per line: "On track" up top, the one category that's over on its own row (as on the website).
+                if !pastPay, v.status == .onTrack, overInRows >= 100 {
+                    Label(worstOver.map { "\($0.0) is \(Format.dollars($0.1)) over its budget" } ?? "A category is over its budget", systemImage: "exclamationmark.circle.fill")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(Theme.warn)
                 }
                 if let bridge {
                     Text(bridge)

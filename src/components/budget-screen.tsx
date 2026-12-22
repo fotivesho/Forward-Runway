@@ -276,7 +276,7 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, worst
   const overPay = verdict?.status === "on_track" && pastPay && net >= 0;
   // On track overall with a category already past its budget: the word says both.
   const someOver = mode !== "plan" && (overInRows ?? 0) >= 100;
-  const head = verdict && verdict.status !== "none" ? (verdict.status === "on_track" && pastPay ? { title: "Bills and plans covered", color: HERO.mint } : verdict.status === "on_track" && someOver ? { title: worstOver ? <>On track · <span style={{ color: "var(--color-warn)" }}>{worstOver.name} <Money cents={worstOver.cents} whole /> over</span></> : <>On track · <span style={{ color: "var(--color-warn)" }}>a category is over</span></>, color: HERO.mint } : VERDICT[verdict.status]) : null;
+  const head = verdict && verdict.status !== "none" ? (verdict.status === "on_track" && pastPay ? { title: "Bills and plans covered", color: HERO.mint } : verdict.status === "on_track" && someOver ? { title: "On track", color: HERO.mint } : VERDICT[verdict.status]) : null;
   return (
     <div className="hero-soft mt-4 p-4 sm:p-5">
       {/* The one answer. This month: how it's going. Another month: does your pay cover it? */}
@@ -304,6 +304,10 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, worst
             )}
           </p>
           {bridge && <p className="mt-1.5 text-[13px] leading-snug" style={{ color: HERO.soft }}>{bridge}</p>}
+          {/* One state per line: "On track" up top, the one category that's over on its own row. */}
+          {verdict?.status === "on_track" && someOver && !pastPay && (
+            <p className="mt-1.5 flex items-center gap-1.5 text-[13px] font-semibold text-warn"><span aria-hidden>!</span>{worstOver ? <span>{worstOver.name} is <Money cents={worstOver.cents} whole /> over its budget</span> : <span>A category is over its budget</span>}</p>
+          )}
         </>
       ) : balanced ? (
         <p className="font-display text-[28px] leading-tight" style={{ color: HERO.mint }}>Every dollar has a job</p>
