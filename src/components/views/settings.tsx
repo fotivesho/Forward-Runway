@@ -31,7 +31,9 @@ export function SettingsView({ snapshot, user, demo = false }: ViewProps) {
   return (
     <>
       <PageHeader title="Settings" note={user.email ? `Signed in as ${user.email}` : undefined} />
-      <div className="grid gap-4">
+      <div className="grid gap-2">
+        <h2 className="list-label">You</h2>
+        <div className="settings-list">
         <Fold title="Profile" sub="Your name, and hiding amounts"><ProfileForm snapshot={snapshot} /></Fold>
         <Fold title={<>Appearance</>} sub="Light, dark or auto" about={<>&ldquo;Auto&rdquo; matches your phone or computer&apos;s light or dark setting. Whatever you pick is saved to your account and used on every device.</>}>
           <ThemeToggle saved={snapshot.profile.theme} persist={!demo} showLabels />
@@ -46,6 +48,9 @@ export function SettingsView({ snapshot, user, demo = false }: ViewProps) {
             {aiState(snapshot).on && <AiVoicePicker initial={aiVoicePref(snapshot)} />}
           </Fold>
         )}
+        </div>
+        <h2 className="list-label mt-2">How the numbers work</h2>
+        <div className="settings-list">
         <Fold title={<>Everyday purchases</>} sub="When card buys leave your cash" about={<>Card purchases leave your cash on the statement&apos;s due date, not the day you buy. Debit purchases leave the same day. Auto reads it from your recent history. This changes when your forecast shows money leaving, not your daily limits.</>}>
           {(() => {
             const input = toEngineInput(snapshot, new Date().toISOString().slice(0, 10));
@@ -59,7 +64,7 @@ export function SettingsView({ snapshot, user, demo = false }: ViewProps) {
           <StrictYes demo={demo} on={toEngineInput(snapshot, new Date().toISOString().slice(0, 10)).strictYes === true} />
         </Fold>
         <Fold id="calendars" title={<>Calendars</>} sub="Where your plans come from" about={<>Plans come from the calendars you connect here. We read them on a schedule and price each plan; only calendars you add are read.</>}><CalendarSettings snapshot={snapshot} /></Fold>
-        <Fold title="Forecast & advice" open><SettingsForm snapshot={snapshot} /></Fold>
+        <Fold id="forecast" title="Forecast & advice" sub="Your minimum balance, how far ahead"><SettingsForm snapshot={snapshot} /></Fold>
         <Fold id="categories" title={<>Categories</>} sub="Rename, merge, pick symbols" about={<>Rename any category, built-in ones too, or delete one by moving what&apos;s in it to another. Everything in it moves: transactions, repeating items, plans, its budget and symbol. New transactions from your bank that would have landed in the old one land in the new one.</>}>
           {(() => {
             const hidden = snapshot.hiddenCategories ?? [];
@@ -71,6 +76,9 @@ export function SettingsView({ snapshot, user, demo = false }: ViewProps) {
             return <CategoryManager categories={names.map((n) => ({ name: n, count: count.get(n) ?? 0 }))} hidden={hidden} />;
           })()}
         </Fold>
+        </div>
+        <h2 className="list-label mt-2">Your data</h2>
+        <div className="settings-list">
         <Fold title={<>What {APP_NAME} remembers</>} about={<>When you correct a cost or make a decision, we remember it so you don&apos;t have to repeat yourself next time. Remove anything you&apos;d rather we forget.</>} id="memory">
           <h3 className="text-sm font-bold text-ink">Event cost corrections</h3>
           {corrections.length === 0 ? (
@@ -142,6 +150,7 @@ export function SettingsView({ snapshot, user, demo = false }: ViewProps) {
             </div>
           </div>
         </Fold>
+        </div>
         {snapshot.accounts.length === 0 && <EmptyState title="Nothing set up yet" action={<a className="btn btn-primary" href={base + "/onboarding"}>Start setup</a>} />}
       </div>
     </>
