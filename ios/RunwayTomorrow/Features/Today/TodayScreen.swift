@@ -660,7 +660,7 @@ private struct DayCapsStrip: View {
             // Today's exact amount keeps the chips' size: cents as small raised digits ("$43⁶⁵"), as on the website.
             let v = max(0, d.capCents - d.eventCents)
             (isToday && v % 100 != 0
-                ? Text((day.estimate ? "~" : "") + "$\(v / 100)") + Text(String(format: ".%02d", v % 100)).font(.system(.caption2, design: .serif).weight(.bold)).baselineOffset(6)
+                ? Text("\(day.estimate ? "~" : "")$\(v / 100)\(Text(String(format: ".%02d", v % 100)).font(.system(.caption2, design: .serif).weight(.bold)).baselineOffset(6))")
                 : Text((day.estimate ? "~" : "") + Format.dollars(v)))
                 .minimumScaleFactor(0.7)
                 .lineLimit(1)

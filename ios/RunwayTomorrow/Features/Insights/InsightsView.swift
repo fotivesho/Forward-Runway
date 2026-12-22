@@ -555,8 +555,7 @@ private struct CashFlowCard: View {
                 // What's behind the picked period: in and out, grouped.
                 VStack(alignment: .leading, spacing: 12) {
                     HStack(alignment: .firstTextBaseline) {
-                        (Text(data[idx].label).fontWeight(.semibold)
-                            + Text(data[idx].current ? (view == .expected && details[idx].expected != nil ? " · expected" : " · so far") : "").foregroundStyle(.secondary))
+                        Text("\(Text(data[idx].label).fontWeight(.semibold))\(Text(data[idx].current ? (view == .expected && details[idx].expected != nil ? " · expected" : " · so far") : "").foregroundStyle(.secondary))")
                             .font(.subheadline)
                         Spacer()
                         Text(Format.signedDollars(net))
@@ -607,7 +606,7 @@ private struct CashFlowCard: View {
                     Glyph(style: style(g), size: 30)
                     VStack(alignment: .leading, spacing: 4) {
                         HStack(alignment: .firstTextBaseline) {
-                            (Text(g.label) + Text(g.kind != "budget" && g.count > 1 ? " · \(g.count)" : "").foregroundStyle(.tertiary))
+                            Text("\(g.label)\(Text(g.kind != "budget" && g.count > 1 ? " · \(g.count)" : "").foregroundStyle(.tertiary))")
                                 .font(.subheadline).lineLimit(1)
                             Spacer(minLength: 8)
                             Text(Format.dollars(g.cents)).font(.subheadline.weight(.semibold)).monospacedDigit()
