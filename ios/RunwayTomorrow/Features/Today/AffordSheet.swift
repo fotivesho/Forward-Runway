@@ -43,6 +43,7 @@ struct AffordSheet: View {
     @State private var cardMiss: (name: String, low: Cents, lowDate: Day, room: Cents?, due: Day?, fix: String?)?
     /// A goal that's behind, and how much less a month you could add to it after buying (as on the website).
     @State private var slows: GoalFit.Slowdown?
+    @State private var goalTime: [GoalDelay.Item] = []
 
     enum When: Hashable { case today, tomorrow, payday, pick }
 
@@ -176,6 +177,13 @@ struct AffordSheet: View {
                                 .foregroundStyle(.secondary)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                         }
+                        // In goal time: about how many days of saving toward a goal this is (as on the website).
+                        if !goalTime.isEmpty {
+                            Text("In goal time: " + goalTime.prefix(2).map { "\(GoalDelay.time($0.days)) of your \($0.name)" }.joined(separator: " · "))
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                        }
                         if let miss = cardMiss, miss.fix != AffordText.doableTitle(check.action) {
                             Text(miss.fix.map { "If you put it on your \(miss.name) instead: \($0.prefix(1).lowercased())\($0.dropFirst())" } ?? (miss.room != nil && miss.due != nil
                                  ? "On credit it doesn't fit either: your \(miss.name) has room for \(AffordText.dollars(miss.room!)) more on the \(miss.due!.short) bill."
@@ -253,8 +261,13 @@ struct AffordSheet: View {
                     return GoalFit.slowdown(ctx.input, lines: lines, amountCents: amountCents, date: date, byDay: ctx.usualByDay)
                 }.value
             }
+            let amountForGoals = request.amountCents
+            let delays = await Task.detached(priority: .userInitiated) {
+                GoalDelay.of(ctx.input, balances: ForecastEngine.build(ctx.input, horizonDays: 90).openingByAccount, amountCents: amountForGoals)
+            }.value
             if Task.isCancelled { return }
             withAnimation(.smooth) {
+                goalTime = delays
                 slows = slow
                 cardFits = fits
                 cardMiss = miss

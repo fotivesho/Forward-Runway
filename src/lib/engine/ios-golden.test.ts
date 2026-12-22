@@ -53,7 +53,7 @@ import { fixedCosts, weekdayShape } from "../view/insights";
 import { confirmedOneOffs } from "../view/one-offs";
 import { pastWeekdays, planDays, roomSuggestion } from "../view/plan-days";
 import { cardBills, cardGuard, plansOnBill, roomWithCushion } from "../view/card-room";
-import { accountLines, goalLines, netWorth } from "../view/accounts";
+import { accountLines, goalDelays, goalLines, goalTime, netWorth } from "../view/accounts";
 import { buildEventViews, categoryAverages, eventCorrections } from "../view/dashboard";
 import { estimatePlan, planCategory, readTitle } from "../view/estimate";
 import { categoryList, exploreData, profileCategory } from "../view/explore";
@@ -1498,6 +1498,16 @@ describe("iOS golden fixtures", () => {
       return { amount, date, out, text: out ? goalSlowText(out) : null };
     }));
     sync("goal-slowdown.json", { input, byDay, lines, today, paces, cases });
+  });
+
+  test("a purchase in goal time", () => {
+    const today = "2026-12-19";
+    const snap = demoSnapshot(today, "2026-12-19T15:00:00.000Z");
+    const input = toEngineInput(snap, today);
+    const balances = buildForecast(input, 90).openingByAccount;
+    const cases = [0, 5_000, 60_000, 250_000, 1_500_000].map((amount) => ({ amount, out: goalDelays(snap, balances, amount) }));
+    const times = [1, 5, 13, 14, 30, 59, 60, 200].map((d) => ({ days: d, text: goalTime(d) }));
+    sync("goal-delay.json", { input, balances, cases, times });
   });
 
   test("my pay varies", () => {

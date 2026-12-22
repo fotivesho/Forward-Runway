@@ -132,3 +132,29 @@ export function goalLines(s: Pick<Snapshot, "goals" | "rules" | "overrides">, to
     };
   });
 }
+
+/**
+ * What a purchase is worth in goal time: for each goal still short of its target with a regular pace (a
+ * repeating transfer into it, or its planned monthly amount), about how many days of saving the amount is.
+ * "That $600 is about 3 weeks of your Wedding fund." The same in the app (GoalDelay.of).
+ */
+export function goalDelays(s: Pick<Snapshot, "goals" | "rules">, balances: Record<string, Cents>, amountCents: Cents): Array<{ id: string; name: string; days: number }> {
+  if (amountCents <= 0) return [];
+  return s.goals
+    .map((g) => {
+      const move = g.accountId ? s.rules.find((r) => r.active !== false && r.kind === "savings_transfer" && r.toAccountId === g.accountId) : undefined;
+      const perMonth = move ? monthlyEquivalent(move) : (g.monthlyContributionCents ?? 0);
+      const balance = g.accountId ? (balances[g.accountId] ?? 0) : 0;
+      if (perMonth <= 0 || balance >= g.targetCents) return null;
+      return { id: g.id, name: g.name, days: Math.max(1, Math.round((amountCents / perMonth) * 30.4)) };
+    })
+    .filter((x): x is { id: string; name: string; days: number } => x != null)
+    .sort((a, b) => b.days - a.days);
+}
+
+/** "12 days", "about 3 weeks", "about 2 months". */
+export function goalTime(days: number): string {
+  if (days < 14) return `${days} ${days === 1 ? "day" : "days"}`;
+  if (days < 60) return `about ${Math.round(days / 7)} weeks`;
+  return `about ${Math.round(days / 30.4)} months`;
+}

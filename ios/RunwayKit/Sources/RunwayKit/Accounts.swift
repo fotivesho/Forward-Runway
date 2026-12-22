@@ -251,3 +251,29 @@ public struct CardGuard: Codable, Sendable, Hashable {
         )
     }
 }
+
+/// accounts.ts goalDelays / goalTime: what a purchase is worth in goal time, as days of saving toward each goal
+/// still short of its target with a regular pace.
+public enum GoalDelay {
+    public struct Item: Codable, Sendable, Hashable { public let id: String; public let name: String; public let days: Int }
+
+    public static func of(_ input: EngineInput, balances: [String: Cents], amountCents: Cents) -> [Item] {
+        guard amountCents > 0 else { return [] }
+        let items: [Item] = input.goals.compactMap { g in
+            let move = g.accountId.flatMap { id in input.rules.first { $0.active != false && $0.kind == .savingsTransfer && $0.toAccountId == id } }
+            let perMonth = move.map(GoalLine.dashboardMonthly) ?? (g.monthlyContributionCents ?? 0)
+            let balance = g.accountId.map { balances[$0] ?? 0 } ?? 0
+            if perMonth <= 0 || balance >= g.targetCents { return nil }
+            return Item(id: g.id, name: g.name, days: max(1, Int((Double(amountCents) / Double(perMonth) * 30.4).rounded(.toNearestOrAwayFromZero))))
+        }
+        // Stable, as the web's sort: most days first.
+        return items.enumerated().sorted { $0.element.days != $1.element.days ? $0.element.days > $1.element.days : $0.offset < $1.offset }.map(\.element)
+    }
+
+    /// "12 days", "about 3 weeks", "about 2 months".
+    public static func time(_ days: Int) -> String {
+        if days < 14 { return "\(days) \(days == 1 ? "day" : "days")" }
+        if days < 60 { return "about \(Int((Double(days) / 7).rounded(.toNearestOrAwayFromZero))) weeks" }
+        return "about \(Int((Double(days) / 30.4).rounded(.toNearestOrAwayFromZero))) months"
+    }
+}

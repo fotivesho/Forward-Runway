@@ -1,5 +1,6 @@
 "use client";
 
+import { goalDelays, goalTime } from "@/lib/view/accounts";
 import { verdictWord } from "@/lib/engine/afford";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { addManualEvent, coverShortfall, deleteEvent, deleteScenario, saveScenario } from "@/app/app/actions";
@@ -280,6 +281,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
     setReserved(r);
     setAdded(null);
   };
+  const goalCost = useMemo(() => (cents ? goalDelays(snapshot, m.forecast90.openingByAccount, cents) : []), [snapshot, m, cents]);
   const savings = [...m.savings.map((v) => v.valueCents), ...m.goals.filter((g) => !g.goal.protected).map((g) => g.balanceCents)].reduce((a, b) => a + b, 0);
   const seg = (on: boolean) => `min-h-8 tap rounded-full px-3 text-[13px] font-medium ${on ? "bg-brand text-brand-ink" : "text-muted"}`;
   const chip = (on: boolean) => `min-h-9 tap shrink-0 whitespace-nowrap rounded-full px-3 text-[13px] font-medium transition active:scale-95 ${on ? "bg-brand font-semibold text-brand-ink" : "bg-surface-2/80 text-muted"}`;
@@ -388,6 +390,12 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
             )}
             {fix?.sub && <p className="mt-1.5 text-center text-[13px] text-warn">{fix.sub}</p>}
             {moved && <p className="mt-1.5 text-center text-[13px] text-muted">{moved}</p>}
+            {/* In goal time: about how many days of saving toward each goal this is. */}
+            {cents && goalCost.length > 0 && (
+              <p className="mt-2 text-center text-[13px] text-muted">
+                In goal time: {goalCost.slice(0, 2).map((g, i) => <span key={g.id}>{i > 0 ? " · " : ""}{goalTime(g.days)} of your <b className="font-semibold text-ink">{g.name}</b></span>)}
+              </p>
+            )}
             {/* A plan you already have: it's in your plans, so no "add" and no best day to hunt for. */}
             {reserved > 0 ? (
               <p className="mt-2 text-center text-[13px] text-muted">Already in your plans for {formatShort(date)}. Change it on Today or in Plan.</p>

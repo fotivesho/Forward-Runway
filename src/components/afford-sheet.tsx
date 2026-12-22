@@ -8,7 +8,7 @@ import type { AffordCheck } from "@/lib/engine";
 import { addDays, formatShort, formatWeekday, isISODate, type ISODate } from "@/lib/dates";
 import { parseDollars } from "@/lib/money";
 import { checkAffordability, goalSlowdown } from "@/lib/engine";
-import { goalLines } from "@/lib/view/accounts";
+import { goalDelays, goalLines, goalTime } from "@/lib/view/accounts";
 import { toEngineInput, type Snapshot } from "@/lib/data/snapshot";
 import type { buildDashboard } from "@/lib/view/dashboard";
 import { LOOK, lookOf, dollars, explain } from "./afford-result";
@@ -60,6 +60,8 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
     return { fits: null, miss };
   }, [input, check, cents, date, snapshot.accounts, m]);
   const onCard = cardTry?.fits ?? null;
+  // In goal time: about how many days of saving toward each goal this is.
+  const goalCost = useMemo(() => (cents ? goalDelays(snapshot, m.forecast90.openingByAccount, cents) : []), [snapshot, m, cents]);
   // Your goals in it: a goal that's behind, and how much less a month you could add to it after buying (debit).
   const slows = useMemo(
     () => (input && check && cents && !onCard && shownVerdict(check) !== "not_yet" ? goalSlowdown(input, goalLines(snapshot, today, m.forecast90), { amountCents: cents, date }, m.usualByDay) : null),
@@ -165,6 +167,7 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
                 })()}
                 {/* Only when it matters: $50 a month or more off the goal, or past your spare cash. */}
                 {slows && check && ((cents ?? 0) >= 25_000 && slows.beforeCents - slows.afterCents >= 5_000 || check.room.cushion != null) && <p className="px-1 text-[13px] text-muted">{goalSlowText(slows)}</p>}
+                {cents && goalCost.length > 0 && <p className="px-1 text-[13px] text-muted">In goal time: {goalCost.slice(0, 2).map((g) => `${goalTime(g.days)} of your ${g.name}`).join(" · ")}</p>}
                 {cardMiss?.fix ? (
                   cardMiss.fix !== doableTitle(check.action) && <p className="px-1 text-[13px] text-muted">If you put it on your {cardMiss.name} instead: {cardMiss.fix.charAt(0).toLowerCase() + cardMiss.fix.slice(1)}</p>
                 ) : cardMiss?.room ? (
