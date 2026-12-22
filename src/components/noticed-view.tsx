@@ -3,7 +3,7 @@
 import { useContext, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ChevronLeft, ChevronRight, EyeOff, Lightbulb, MoreHorizontal, ThumbsDown, ThumbsUp } from "lucide-react";
+import { ChevronLeft, ChevronRight, Crosshair, EyeOff, Lightbulb, MoreHorizontal, ThumbsDown, ThumbsUp } from "lucide-react";
 import { capCategory, excludeTransaction, planFromInsight, rateInsight, snoozeInsight } from "@/app/app/actions";
 import { formatShort } from "@/lib/dates";
 import { noticedFrame, type Noticed, type Quick } from "@/lib/view/noticed";
@@ -108,7 +108,7 @@ export function NoticedView({ items, base, smart = false }: { items: Noticed[]; 
  * This week's digest: the top few insights as swipeable cards, each with its time frame, the number,
  * one sentence and one thing to do, ending on "You're caught up". Everything stays in the full list below.
  */
-export function DigestView({ items, base, story, smart = false }: { items: Noticed[]; base: string; /** The month's story, first after a month closes. */ story?: React.ReactNode; smart?: boolean }) {
+export function DigestView({ items, base, story, smart = false, grade }: { items: Noticed[]; base: string; /** The month's story, first after a month closes. */ story?: React.ReactNode; smart?: boolean; /** How close last week's forecast was (gradeLine). */ grade?: string | null }) {
   const [open, setOpen] = useState<Noticed | null>(null);
   const [hidden, setHidden] = useState<string[]>([]);
   const [at, setAt] = useState(0);
@@ -131,6 +131,7 @@ export function DigestView({ items, base, story, smart = false }: { items: Notic
         <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-brand-strong">This week</p>
         <h2 id="digest-title" className="mt-1 font-display text-[22px] leading-tight text-ink">Quiet week</h2>
         <p className="mt-1 text-[15px] text-muted">Nothing unusual. Your full picture is below.</p>
+        {grade && <p className="mt-2 flex items-start gap-1.5 text-[13px] text-muted"><Crosshair size={14} aria-hidden className="mt-0.5 shrink-0 text-brand-strong" /><span><span className="font-semibold text-ink">How the forecast did:</span> {grade}</span></p>}
       </section>
     );
   }
@@ -172,6 +173,7 @@ export function DigestView({ items, base, story, smart = false }: { items: Notic
       <div className="mt-1 flex justify-center gap-1.5" aria-hidden>
         {Array.from({ length: count + 1 }, (_, i) => <span key={i} className={`h-1.5 rounded-full transition-all ${i === at ? "w-4 bg-brand" : "w-1.5 bg-line"}`} />)}
       </div>
+      {grade && <p className="mt-2 flex items-start gap-1.5 text-[13px] text-muted"><Crosshair size={14} aria-hidden className="mt-0.5 shrink-0 text-brand-strong" /><span><span className="font-semibold text-ink">How the forecast did:</span> {grade}</span></p>}
       {open && <NoticedModal n={open} base={base} onClose={() => setOpen(null)} />}
     </section>
   );

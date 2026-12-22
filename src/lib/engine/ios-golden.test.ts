@@ -61,6 +61,7 @@ import { biasByCategory, likeLastTime, pairOptions, planResults } from "../view/
 import { estimateEventCost, normalizeTitle, similarity } from "../calendar/estimate";
 import { findDuplicates } from "../calendar/duplicates";
 import { autoPosted, looksLike } from "../data/match";
+import { forecastGrade, gradeLine } from "../view/patterns";
 import { niceName } from "../names";
 
 const DIR = join(process.cwd(), "ios/RunwayKit/Tests/RunwayKitTests/Fixtures");
@@ -1578,5 +1579,15 @@ describe("iOS golden fixtures", () => {
       t("h", "Amazon Prime Video", 899, "Subscriptions", "checking"), t("i", "Netflix", 1_598, "Subscriptions"),
     ];
     sync("looks-like.json", { rule, cases: txns.map((x) => ({ txn: x, expected: looksLike(rule, x) })) });
+  });
+
+  test("how close last week's forecast was", () => {
+    const days = ["2026-12-19", "2026-12-08", "2026-11-03", "2026-09-30"];
+    const cases = days.map((today) => {
+      const snap = demoSnapshot(today, `${today}T15:00:00.000Z`);
+      const g = forecastGrade(snap, today);
+      return { today, input: toEngineInput(snap, today), grade: g, line: g ? gradeLine(g) : null };
+    });
+    sync("forecast-grade.json", { cases });
   });
 });

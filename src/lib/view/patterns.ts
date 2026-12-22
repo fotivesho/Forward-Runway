@@ -477,3 +477,39 @@ export function everydayHabits(s: Snapshot, today: ISODate, days = 7, m: SpendMo
     .filter((h) => h.perWeek >= 0.75)
     .sort((a, b) => b.expectedCents - a.expectedCents);
 }
+
+/**
+ * How close the forecast was last week: everyday spending it expected for the last 7 days (learned only from
+ * before them, so it's a real forecast) against what you spent. Big, rare costs it predicts on their own are
+ * left out of both. Null without enough history. The same in the app (Patterns.grade).
+ */
+export interface ForecastGrade {
+  from: ISODate;
+  to: ISODate;
+  expectedCents: Cents;
+  actualCents: Cents;
+  /** How far off, as a share of what it expected (0.08 = 8%). */
+  off: number;
+  grade: "spot on" | "close" | "off";
+}
+
+export function forecastGrade(s: Snapshot, today: ISODate): ForecastGrade | null {
+  const from = addDays(today, -7);
+  const to = addDays(today, -1);
+  const m = spendModel(s, from);
+  if (!m) return null;
+  const expectedCents = predict(m, from, to).totalCents;
+  if (expectedCents < 1_000) return null;
+  const rare = new Set(m.lumpy.map((l) => l.category));
+  const actualCents = everyday(s, from, to).filter((t) => !rare.has(t.category ?? "Other")).reduce((a, t) => a + t.amountCents, 0);
+  const off = Math.round((Math.abs(actualCents - expectedCents) / expectedCents) * 100) / 100;
+  return { from, to, expectedCents, actualCents, off, grade: off <= 0.1 ? "spot on" : off <= 0.25 ? "close" : "off" };
+}
+
+/** "Last week we expected about $420 of everyday spending. You spent $455: close (8% off)." */
+export function gradeLine(g: ForecastGrade): string {
+  const usd = (c: Cents) => `$${Math.round(c / 100).toLocaleString("en-US")}`;
+  const pct = Math.round(g.off * 100);
+  const how = g.grade === "spot on" ? "spot on" : g.grade === "close" ? `close (${pct}% off)` : `${pct}% ${g.actualCents > g.expectedCents ? "more" : "less"} than expected`;
+  return `Last week we expected about ${usd(g.expectedCents)} of everyday spending. You spent ${usd(g.actualCents)}: ${how}.`;
+}

@@ -388,3 +388,37 @@ extension LowWhy {
         return LowMove(cents: diff, text: "Your lowest point is \(amount) \(diff > 0 ? "higher" : "lower") than \(since)\(when)\(tail).")
     }
 }
+
+// Port of patterns.ts forecastGrade / gradeLine: how close last week's everyday forecast was.
+extension Patterns {
+    public struct ForecastGrade: Codable, Sendable, Hashable {
+        public let from: Day
+        public let to: Day
+        public let expectedCents: Cents
+        public let actualCents: Cents
+        /// How far off, as a share of what it expected (0.08 = 8%).
+        public let off: Double
+        /// "spot on", "close" or "off".
+        public let grade: String
+    }
+
+    public static func grade(_ input: EngineInput, today: Day) -> ForecastGrade? {
+        let from = today.adding(days: -7), to = today.adding(days: -1)
+        guard let m = spendModel(input, today: from) else { return nil }
+        let expected = predict(m, start: from, end: to).totalCents
+        if expected < 1_000 { return nil }
+        let rare = Set(m.lumpy.map(\.category))
+        let actual = everyday(input, from: from, to: to).filter { !rare.contains($0.category ?? "Other") }.reduce(0) { $0 + $1.amountCents }
+        let off = Double(ForecastEngine.jsRound(Double(abs(actual - expected)) / Double(expected) * 100)) / 100
+        return ForecastGrade(from: from, to: to, expectedCents: expected, actualCents: actual, off: off,
+                             grade: off <= 0.1 ? "spot on" : off <= 0.25 ? "close" : "off")
+    }
+
+    /// "Last week we expected about $420 of everyday spending. You spent $455: close (8% off)."
+    public static func gradeLine(_ g: ForecastGrade) -> String {
+        let usd = AffordText.dollars
+        let pct = ForecastEngine.jsRound(g.off * 100)
+        let how = g.grade == "spot on" ? "spot on" : g.grade == "close" ? "close (\(pct)% off)" : "\(pct)% \(g.actualCents > g.expectedCents ? "more" : "less") than expected"
+        return "Last week we expected about \(usd(g.expectedCents)) of everyday spending. You spent \(usd(g.actualCents)): \(how)."
+    }
+}

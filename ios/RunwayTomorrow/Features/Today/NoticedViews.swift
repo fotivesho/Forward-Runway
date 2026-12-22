@@ -485,6 +485,8 @@ struct NoticedActions: View {
 struct DigestSection: View {
     let items: [Noticed]
     let today: Day
+    /// How close last week's forecast was (gradeLine).
+    var grade: String? = nil
     @AppStorage(NoticedStore.key) private var memoryData = Data()
 
     var body: some View {
@@ -506,6 +508,15 @@ struct DigestSection: View {
             .scrollTargetBehavior(.viewAligned)
             .scrollIndicators(.hidden)
             .contentMargins(.horizontal, 0, for: .scrollContent)
+            if let grade {
+                Label {
+                    Text("\(Text("How the forecast did:").fontWeight(.semibold).foregroundStyle(.primary)) \(grade)")
+                } icon: {
+                    Image(systemName: "scope").foregroundStyle(Theme.brand)
+                }
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+            }
         }
     }
 
