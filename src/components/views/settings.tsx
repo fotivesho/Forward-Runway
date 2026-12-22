@@ -33,20 +33,20 @@ export function SettingsView({ snapshot, user, demo = false }: ViewProps) {
       <PageHeader title="Settings" subtitle={user.email ? `Signed in as ${user.email}` : undefined} />
       <div className="grid gap-4">
         <Fold title="Profile"><ProfileForm snapshot={snapshot} /></Fold>
-        <Fold title={<>Appearance <Info label="Appearance">&ldquo;Auto&rdquo; matches your phone or computer&apos;s light or dark setting. Whatever you pick is saved to your account and used on every device.</Info></>}>
+        <Fold title={<>Appearance</>} sub="Light, dark or auto" about={<>&ldquo;Auto&rdquo; matches your phone or computer&apos;s light or dark setting. Whatever you pick is saved to your account and used on every device.</>}>
           <ThemeToggle saved={snapshot.profile.theme} persist={!demo} showLabels />
         </Fold>
-        <Fold title={<>Morning note <Info label="Morning note">Each morning, a notification with today&apos;s limit and the one thing worth knowing about the day (a plan, payday, a grocery run that&apos;s due). Tap it to open your day. It&apos;s set per device.</Info></>}>
+        <Fold title={<>Morning note</>} sub="Today's limit, each morning" about={<>Each morning, a notification with today&apos;s limit and the one thing worth knowing about the day (a plan, payday, a grocery run that&apos;s due). Tap it to open your day. It&apos;s set per device.</>}>
           <MorningToggle demo={demo} />
           <NotifyChoices demo={demo} evening={(snapshot.corrections.find((c) => c.kind === "preference" && c.matchKey === "notify_evening")?.value as { on?: boolean } | undefined)?.on !== false} recap={(snapshot.corrections.find((c) => c.kind === "preference" && c.matchKey === "notify_recap")?.value as { on?: boolean } | undefined)?.on !== false} />
         </Fold>
         {!demo && aiState(snapshot).configured && (
-          <Fold id="smart-help" title={<>Smart help <Info label="Smart help">Optional AI that explains your money in plain words. It reads the same numbers you see; your forecast, limits and insights are worked out by the app itself either way.</Info></>}>
+          <Fold id="smart-help" title={<>Smart help</>} sub="Plain-words help, optional" about={<>Optional AI that explains your money in plain words. It reads the same numbers you see; your forecast, limits and insights are worked out by the app itself either way.</>}>
             <SmartHelpSwitch configured on={aiState(snapshot).on} />
             {aiState(snapshot).on && <AiVoicePicker initial={aiVoicePref(snapshot)} />}
           </Fold>
         )}
-        <Fold title={<>Everyday purchases <Info label="Everyday purchases">Card purchases leave your cash on the statement&apos;s due date, not the day you buy. Debit purchases leave the same day. Auto reads it from your recent history. This changes when your forecast shows money leaving, not your daily limits.</Info></>}>
+        <Fold title={<>Everyday purchases</>} sub="When card buys leave your cash" about={<>Card purchases leave your cash on the statement&apos;s due date, not the day you buy. Debit purchases leave the same day. Auto reads it from your recent history. This changes when your forecast shows money leaving, not your daily limits.</>}>
           {(() => {
             const input = toEngineInput(snapshot, new Date().toISOString().slice(0, 10));
             const split = everydayPaySplit({ ...input, everydayPay: "auto" });
@@ -55,12 +55,12 @@ export function SettingsView({ snapshot, user, demo = false }: ViewProps) {
             return <PayWith value={input.everydayPay ?? "auto"} cards={cards.map((c) => ({ id: c.id, name: c.name }))} auto={auto} />;
           })()}
         </Fold>
-        <Fold id="afford" title={<>Can I afford it? <Info label="Can I afford it?">How cautious the answer is. Your forecast and daily limits don&apos;t change either way.</Info></>}>
+        <Fold id="afford" title={<>Can I afford it?</>} sub="How cautious the answer is" about={<>How cautious the answer is. Your forecast and daily limits don&apos;t change either way.</>}>
           <StrictYes demo={demo} on={toEngineInput(snapshot, new Date().toISOString().slice(0, 10)).strictYes === true} />
         </Fold>
-        <Fold id="calendars" title={<>Calendars <Info label="Calendars">Plans come from the calendars you connect here. We read them on a schedule and price each plan; only calendars you add are read.</Info></>}><CalendarSettings snapshot={snapshot} /></Fold>
+        <Fold id="calendars" title={<>Calendars</>} sub="Where your plans come from" about={<>Plans come from the calendars you connect here. We read them on a schedule and price each plan; only calendars you add are read.</>}><CalendarSettings snapshot={snapshot} /></Fold>
         <Fold title="Forecast & advice" open><SettingsForm snapshot={snapshot} /></Fold>
-        <Fold id="categories" title={<>Categories <Info label="Categories">Rename any category, built-in ones too, or delete one by moving what&apos;s in it to another. Everything in it moves: transactions, repeating items, plans, its budget and symbol. New transactions from your bank that would have landed in the old one land in the new one.</Info></>}>
+        <Fold id="categories" title={<>Categories</>} sub="Rename, merge, pick symbols" about={<>Rename any category, built-in ones too, or delete one by moving what&apos;s in it to another. Everything in it moves: transactions, repeating items, plans, its budget and symbol. New transactions from your bank that would have landed in the old one land in the new one.</>}>
           {(() => {
             const hidden = snapshot.hiddenCategories ?? [];
             const count = new Map<string, number>();
@@ -71,7 +71,7 @@ export function SettingsView({ snapshot, user, demo = false }: ViewProps) {
             return <CategoryManager categories={names.map((n) => ({ name: n, count: count.get(n) ?? 0 }))} hidden={hidden} />;
           })()}
         </Fold>
-        <Fold title={<>What {APP_NAME} remembers <Info label="What we remember">When you correct a cost or make a decision, we remember it so you don&apos;t have to repeat yourself next time. Remove anything you&apos;d rather we forget.</Info></>} id="memory">
+        <Fold title={<>What {APP_NAME} remembers</>} about={<>When you correct a cost or make a decision, we remember it so you don&apos;t have to repeat yourself next time. Remove anything you&apos;d rather we forget.</>} id="memory">
           <h3 className="text-sm font-bold text-ink">Event cost corrections</h3>
           {corrections.length === 0 ? (
             <p className="text-sm text-faint">None yet. Correct an event's cost and tick “Remember this for similar events”.</p>

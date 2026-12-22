@@ -783,7 +783,7 @@ struct AutopilotView: View {
     private func incomeSub(_ lines: [BudgetMonth.Line], rules: [RecurringRule]) -> String {
         guard lines.count == 1, let id = lines[0].ruleId, let rule = rules.first(where: { $0.id == id }), rule.amountCents != lines[0].cents else { return sub(lines) }
         let n = lines[0].date
-        return "\(rule.name) \(Format.dollars(rule.amountCents)) each" + (n.map { " · next \($0.short)" } ?? "")
+        return "\(Format.dollars(rule.amountCents)) each" + (n.map { " · next \($0.short)" } ?? "")
     }
 
     private func sub(_ lines: [BudgetMonth.Line]) -> String {

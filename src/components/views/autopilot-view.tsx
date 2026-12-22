@@ -94,7 +94,8 @@ export function AutopilotView(p: AutoProps) {
     const rule = lines.length === 1 ? snapshot.rules.find((r) => r.id === lines[0]!.ruleId) : undefined;
     if (!rule || rule.amountCents === lines[0]!.cents) return sub(lines);
     const n = nextOf(lines);
-    return `${rule.name} $${Math.round(rule.amountCents / 100).toLocaleString("en-US")} each${n ? ` · next ${formatShort(n.date!)}` : ""}`;
+    // Short enough for one line on a phone: the amount and the next date, the name is the row's own title.
+    return `$${Math.round(rule.amountCents / 100).toLocaleString("en-US")} each${n ? ` · next ${formatShort(n.date!)}` : ""}`;
   };
   const moves = snapshot.rules.filter((r) => r.active !== false && groupOf(r) === "moves");
   const pay = Math.max(1, a.payCents);
