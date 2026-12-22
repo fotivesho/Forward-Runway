@@ -907,12 +907,12 @@ export function BudgetList({ fixed, rows, pace, mode, monthKey, monthName, histo
                         </span>
                       </span>
                       {!editing && (
-                        <span className="w-[96px] shrink-0 text-right leading-tight">
+                        <span className="w-[96px] shrink-0 text-right leading-tight sm:w-auto sm:min-w-[96px]">
                           <span className="block text-[15px] font-bold tabular" style={{ color: isOver ? tone : undefined }}>
                             {!isOver && mode !== "past" && p > 0 && free < 50 ? <><Money cents={p} whole /> planned</> : <><Money cents={Math.abs(free)} whole /> {isOver ? "over" : mode === "past" ? "unspent" : "left"}</>}
                           </span>
                           {/* Left counts what's planned in it too: say so, so it agrees with "spent" on Activity and Insights. */}
-                          <span className="block text-[13px] text-faint"><>of <Money cents={r.budgetCents} whole />{mode !== "past" && p > 0 && !(!isOver && free < 50) ? <> · <Money cents={p} whole /> planned</> : planOver ? ", after plans" : ""}</></span>
+                          <span className="block text-[13px] text-faint sm:whitespace-nowrap"><>of <Money cents={r.budgetCents} whole />{mode !== "past" && p > 0 && !(!isOver && free < 50) ? <> · <Money cents={p} whole /> planned</> : planOver ? ", after plans" : ""}</></span>
                         </span>
                       )}
                     </button>

@@ -284,7 +284,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
   const goalCost = useMemo(() => (cents ? goalDelays(snapshot, m.forecast90.openingByAccount, cents) : []), [snapshot, m, cents]);
   const savings = [...m.savings.map((v) => v.valueCents), ...m.goals.filter((g) => !g.goal.protected).map((g) => g.balanceCents)].reduce((a, b) => a + b, 0);
   const seg = (on: boolean) => `min-h-8 tap rounded-full px-3 text-[13px] font-medium ${on ? "bg-seg text-ink shadow-sm" : "text-muted"}`;
-  const chip = (on: boolean) => `min-h-9 tap shrink-0 whitespace-nowrap rounded-full px-3 text-[13px] font-medium transition active:scale-95 ${on ? "bg-brand font-semibold text-brand-ink" : "bg-surface-2/80 text-muted"}`;
+  const chip = (on: boolean) => `min-h-9 tap shrink-0 whitespace-nowrap rounded-full px-3 text-[13px] font-medium transition active:scale-95 ${on ? "bg-surface-3 font-semibold text-ink ring-1 ring-brand/40" : "bg-surface-2/80 text-muted"}`;
 
   if (!hasAccounts) return <EmptyState title="Add a cash account first">What if needs a checking balance to work from.</EmptyState>;
 

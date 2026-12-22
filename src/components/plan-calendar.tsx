@@ -155,7 +155,7 @@ export function PlanCalendar({
                 >
                   <span className={`tabular ${d === today ? "font-bold text-brand" : "text-ink"}`}>{Number(d.slice(8))}</span>
                   {!past && !outside && dayTotal(d) != null && (
-                    <span className={`text-[11px] leading-tight sm:text-[11px] ${plans.length ? "font-semibold text-ink" : "text-faint"}`}>{about(d)}<Money cents={dayTotal(d)!} whole={d !== today || dayTotal(d)! % 100 === 0} /></span>
+                    <span className={`text-[11px] leading-tight sm:text-[11px] ${plans.length ? "font-semibold text-ink" : "text-faint"}`}>{about(d)}<Money cents={dayTotal(d)!} whole /></span>
                   )}
                   {plans.length > 0 && (
                     <span className="mt-0.5 flex items-center gap-0.5">

@@ -48,7 +48,7 @@ export function AutoHero({ a, monthName, mode, budgetsCents, budgetHref }: { a: 
         <p className="text-[13px] text-muted">{monthName} pay <Money cents={a.payCents} whole className="font-bold text-ink" /></p>
       </div>
       <p className="mt-0.5 font-display text-[40px] leading-tight">
-        <Money cents={a.outCents} whole /> <span className="font-sans text-[15px] text-ink">{mode === "past" ? "went out automatically" : "goes out automatically"}</span>
+        <Money cents={a.outCents} whole /> <span className="text-[16px] text-muted">{mode === "past" ? "went out automatically" : "goes out automatically"}</span>
       </p>
       <div role="img" aria-label={`${a.groups.map((g) => `${g.name} ${Math.round(g.cents / 100)} dollars`).join(", ")}, yours ${Math.round(yours / 100)} dollars. Solid is paid, striped is still to come.`} className="mt-3 flex h-[34px] gap-[2px] overflow-hidden rounded-lg">
         {a.groups.map((g) => (

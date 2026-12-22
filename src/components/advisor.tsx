@@ -232,6 +232,8 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
           </span>
           <span className="min-w-0 flex-1">
             <span className="line-clamp-2 text-[16px] font-semibold leading-snug text-ink break-words">{event.title}</span>
+            {/* The status sits under the name (as in Coming up on Today), so the name gets the room. */}
+            {!needs && saved && !advice?.userDecided && verdictLabel && <span className={`block text-[13px] font-semibold ${tone}`}>{verdictLabel}</span>}
             {((smart && smart.confidence !== "starter") || event.missingFromFeed) && (
               <span className="block whitespace-nowrap text-[13px] text-faint">
                 {smart && smart.confidence !== "starter" && <>likely <Money cents={smart.low} whole />–<Money cents={smart.high} whole /></>}
@@ -241,7 +243,7 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
           </span>
           <span className="max-w-[38%] shrink-0 text-right">
             {!needs && cents > 0 && <Money cents={cents} whole className="block text-[16px] font-semibold tabular text-ink" />}
-            {needs || (saved && !advice?.userDecided) ? <span className={`block text-[13px] font-semibold ${tone}`}>{needs ? "Add a price" : verdictLabel}</span> : badge}
+            {needs ? <span className={`block text-[13px] font-semibold ${tone}`}>Add a price</span> : saved && !advice?.userDecided ? null : badge}
           </span>
       </button>
       </div>

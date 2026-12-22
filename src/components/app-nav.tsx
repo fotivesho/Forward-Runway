@@ -30,7 +30,7 @@ export function AppNav({ base = "/app" }: { base?: "/app" | "/demo" }) {
               <Link
                 href={to(OPENS[href] ?? href)}
                 aria-current={active(href) ? "page" : undefined}
-                className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold transition ${active(href) ? "bg-brand text-brand-ink shadow-sm" : "text-muted hover:bg-surface-2 hover:text-ink"}`}
+                className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold transition ${active(href) ? "bg-surface-3 text-ink" : "text-muted hover:bg-surface-2 hover:text-ink"}`}
               >
                 <Icon aria-hidden size={18} strokeWidth={2.2} />
                 {label}

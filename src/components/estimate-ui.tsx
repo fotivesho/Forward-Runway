@@ -47,7 +47,7 @@ export function EstimateLine({ e, selected, onPick }: { e: Estimate; selected?: 
             const on = selected === o.cents;
             return (
               <button key={o.label} type="button" onClick={() => onPick(o.cents)} aria-pressed={on}
-                className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${on ? "bg-brand text-brand-ink shadow" : "bg-surface text-muted hover:text-ink"}`}>
+                className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${on ? "bg-surface-3 text-ink ring-1 ring-brand/40" : "bg-surface text-muted hover:text-ink"}`}>
                 {o.label} <Money cents={o.cents} whole />
               </button>
             );

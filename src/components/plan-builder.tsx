@@ -130,7 +130,7 @@ export function PlanBuilder({ snapshot, today, nextPayday, events, calendarIncom
   const check = useMemo(() => (req && req.amountCents <= 5_000_000 ? checkAffordability(ctx, req) : null), [ctx, req?.amountCents, req?.date, req?.paymentAccountId]); // eslint-disable-line react-hooks/exhaustive-deps
   const sameKind = cat && period ? m.allEvents.filter((v) => planCategory(v) === cat && v.event.date >= period.start && v.event.date <= period.end && v.plannedCents > 0) : [];
   const name = title.trim() || (cat ? `${cat === "Other" ? "Plan" : cat} plan` : "");
-  const chip = (on: boolean) => `shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition ${on ? "bg-brand text-brand-ink shadow" : "bg-surface-2 text-muted hover:text-ink"}`;
+  const chip = (on: boolean) => `shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition ${on ? "bg-surface-3 text-ink ring-1 ring-brand/40" : "bg-surface-2 text-muted hover:text-ink"}`;
 
   return (
     <ActionForm action={addManualEvent} demoPreview demoNote={false} onSuccess={onDone} className="grid grid-cols-[minmax(0,1fr)] gap-5" aria-label="Add a plan">

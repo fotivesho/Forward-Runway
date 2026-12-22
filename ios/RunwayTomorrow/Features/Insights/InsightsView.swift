@@ -528,10 +528,15 @@ private struct CashFlowCard: View {
                             .font(.caption.weight(.medium)).foregroundStyle(.secondary)
                         HStack(alignment: .firstTextBaseline, spacing: 8) {
                             Text(Format.signedDollars(n))
-                                .scaledFont(28, weight: .semibold)
+                                .scaledFont(28, design: .serif)
                                 .monospacedDigit()
                                 .contentTransition(.numericText(value: Double(n)))
                             Text(n >= 0 ? "more in than out" : "spent more than earned")
+                                .font(.footnote).foregroundStyle(.secondary)
+                        }
+                        // Ties this to the "after bills" number above: so far, pay that hasn't landed yet isn't counted (as on the website).
+                        if view != .expected, n < 0, let e = details[c].expected, e.inCents > sides[c].inCents {
+                            Text("So far: \(Format.dollars(e.inCents - sides[c].inCents)) of pay hasn't landed yet.")
                                 .font(.footnote).foregroundStyle(.secondary)
                         }
                     }
