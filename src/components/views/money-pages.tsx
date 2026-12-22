@@ -4,7 +4,7 @@ import { WeekdayView } from "@/components/weekday-view";
 import { noticed } from "@/lib/view/noticed";
 import { TxnDrillProvider } from "@/components/txn-drill";
 import { CashFlowCard } from "@/components/spend-insights";
-import { cashFlow, monthBuckets, payPeriodBuckets } from "@/lib/view/spend";
+import { flowCards } from "@/lib/view/flow-cards";
 import { BudgetView } from "@/components/budget-view";
 import { MoneyTabs } from "@/components/money-tabs";
 import { ReportsView, UsualProvider } from "@/components/reports-view";
@@ -59,7 +59,7 @@ export async function BudgetPage({ snapshot, today, nowIso, demo = false }: View
   );
 }
 
-export function ReportsPage({ snapshot, today, demo = false }: ViewProps) {
+export function ReportsPage({ snapshot, today, nowIso, demo = false }: ViewProps) {
   const byMonth = spendingReport(snapshot, today, 12, "month");
   const byPeriod = spendingReport(snapshot, today, 12, "period");
   const names = new Set([...byMonth, ...byPeriod].flatMap((m) => Object.keys(m.categories)));
@@ -77,10 +77,7 @@ export function ReportsPage({ snapshot, today, demo = false }: ViewProps) {
             items={categoryItems(snapshot, today, from)}
           />
         </TxnDrillProvider>
-        {(() => {
-          const periods = payPeriodBuckets(snapshot, today);
-          return <CashFlowCard months={cashFlow(snapshot, today, monthBuckets(today))} periods={periods ? cashFlow(snapshot, today, periods) : null} />;
-        })()}
+        <CashFlowCard data={flowCards(snapshot, today, buildDashboard(snapshot, today, 30, new Date(nowIso)))} />
       </div>
     </>
   );
@@ -103,8 +100,8 @@ export async function TrendsPage({ snapshot, today, nowIso, demo = false }: View
   const byPeriod = spendingReport(snapshot, today, 12, "period");
   const names = new Set([...byMonth, ...byPeriod].flatMap((x) => Object.keys(x.categories)));
   const from = [byMonth[0]?.month, byPeriod[0]?.month].filter(Boolean).sort()[0] ?? today;
-  const periods = payPeriodBuckets(snapshot, today);
-  const profile = profileFor(snapshot, today, buildDashboard(snapshot, today, 30, new Date(nowIso)).budgetMonth);
+  const dash = buildDashboard(snapshot, today, 30, new Date(nowIso));
+  const profile = profileFor(snapshot, today, dash.budgetMonth);
   const pulse = activityMonth(snapshot.transactions, today, snapshot.rules);
   return (
     <>
@@ -114,6 +111,7 @@ export async function TrendsPage({ snapshot, today, nowIso, demo = false }: View
         <TxnDrillProvider txns={snapshot.transactions} accounts={snapshot.accounts} today={today}>
           <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
             <MonthPulse m={pulse} />
+            <CashFlowCard data={flowCards(snapshot, today, dash)} />
             <UsualProvider usual={Object.fromEntries(pulse.usual.filter((u) => u.usualCents > 0).map((u) => [u.category, u.usualCents]))}><NoticedView items={shown} base={demo ? "/demo" : "/app"} smart={ai.on} /></UsualProvider>
             {ai.on && !smartSaved && found.length > 0 && <SmartInsightsLoader />}
             <ReportsView chart={false} today={today} byMonth={byMonth} byPeriod={byPeriod} groupOf={Object.fromEntries([...names].map((c) => [c, groupOf(c, snapshot)]))} items={categoryItems(snapshot, today, from)} usual={pulse.usual} />
@@ -138,7 +136,6 @@ export async function TrendsPage({ snapshot, today, nowIso, demo = false }: View
               <OneOffReview smart={ai.on} initial={spotted?.groups ?? null} confirmed={kept} demo={demo} />
               <WeekdayView txns={snapshot.transactions} today={today} base={demo ? "/demo" : "/app"} />
               <FixedCostsCard snapshot={snapshot} today={today} />
-              <CashFlowCard months={cashFlow(snapshot, today, monthBuckets(today))} periods={periods ? cashFlow(snapshot, today, periods) : null} />
             </div>
           </details>
         </TxnDrillProvider>

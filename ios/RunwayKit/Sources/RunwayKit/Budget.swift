@@ -252,6 +252,64 @@ public enum Budget {
         return (ins.stableSorted(by: byDate), outs.stableSorted(by: byDate))
     }
 
+    // MARK: - One period grouped (src/lib/view/spend.ts flowDetail)
+
+    public struct FlowGroup: Codable, Sendable, Hashable, Identifiable {
+        public var label: String
+        public var cents: Cents
+        /// How many items it adds up (0 for the budget line).
+        public var count: Int
+        /// "spending", "bill", "savings", "income", "plan", or "budget" (everyday budgets still to spend).
+        public var kind: String
+        public var id: String { label }
+    }
+
+    public struct FlowSide: Codable, Sendable, Hashable {
+        public var inCents: Cents
+        public var outCents: Cents
+        public var ins: [FlowGroup]
+        public var outs: [FlowGroup]
+    }
+
+    public struct FlowDetail: Codable, Sendable, Hashable {
+        public var soFar: FlowSide
+        /// Nil when nothing is still coming.
+        public var expected: FlowSide?
+    }
+
+    static func kindName(_ k: FlowItem.Kind) -> String {
+        switch k { case .spending: "spending"; case .bill: "bill"; case .savings: "savings"; case .income: "income"; case .plan: "plan" }
+    }
+
+    /// spend.ts flowDetail: in by category (or name, for a paycheck), out by category, savings as one line. So far is
+    /// only what happened; expected adds what's still coming and, for this month, the everyday budget still to spend.
+    public static func flowDetail(ins: [FlowItem], outs: [FlowItem], budgetLeftCents: Cents = 0) -> FlowDetail {
+        func groups(_ xs: [FlowItem], _ key: (FlowItem) -> String) -> [FlowGroup] {
+            var order: [String] = []
+            var m: [String: FlowGroup] = [:]
+            for x in xs {
+                let k = key(x)
+                if m[k] == nil { order.append(k); m[k] = FlowGroup(label: k, cents: 0, count: 0, kind: kindName(x.kind)) }
+                m[k]!.cents += x.cents
+                m[k]!.count += 1
+            }
+            return order.map { m[$0]! }
+        }
+        let inKey = { (x: FlowItem) in (x.category ?? "").isEmpty ? x.label : x.category! }
+        let outKey = { (x: FlowItem) in x.kind == .savings ? "Savings" : ((x.category ?? "").isEmpty ? "Other" : x.category!) }
+        let order: (FlowGroup, FlowGroup) -> Bool = { a, b in a.cents != b.cents ? a.cents > b.cents : a.label < b.label }
+        func side(_ i: [FlowItem], _ o: [FlowItem], _ budget: Cents) -> FlowSide {
+            let gi = groups(i, inKey).stableSorted(by: order)
+            var go = groups(o, outKey)
+            if budget > 0 { go.append(FlowGroup(label: "Everyday budgets left", cents: budget, count: 0, kind: "budget")) }
+            go = go.stableSorted(by: order)
+            return FlowSide(inCents: gi.reduce(0) { $0 + $1.cents }, outCents: go.reduce(0) { $0 + $1.cents }, ins: gi, outs: go)
+        }
+        let soFar = side(ins.filter { $0.when == .done }, outs.filter { $0.when == .done }, 0)
+        let coming = ins.contains { $0.when != .done } || outs.contains { $0.when != .done } || budgetLeftCents > 0
+        return FlowDetail(soFar: soFar, expected: coming ? side(ins, outs, max(0, budgetLeftCents)) : nil)
+    }
+
     // MARK: - Spending per month (src/lib/view/budget.ts spendByBuckets, monthlyByCategory)
 
     static func monthlyByCategory(_ input: EngineInput, months: [Day]) -> [(month: Day, byCategory: Ordered)] {

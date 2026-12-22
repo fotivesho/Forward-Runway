@@ -35,6 +35,8 @@ struct InsightsTests {
         let input: EngineInput
         let months: [Flow]
         let periods: [Flow]?
+        let monthDetail: [Budget.FlowDetail]
+        let periodDetail: [Budget.FlowDetail]?
         let weekday: [WeekdayShape]
         let fixed: Fixed?
     }
@@ -52,6 +54,17 @@ struct InsightsTests {
             #expect(CashFlow.of(c.input, today: today, buckets: CashFlow.monthBuckets(today)).map(Self.flow) == c.months, "\(c.name) months")
             let periods = CashFlow.payPeriodBuckets(c.input, today: today).map { CashFlow.of(c.input, today: today, buckets: $0).map(Self.flow) }
             #expect(periods == c.periods, "\(c.name) periods")
+            // Each period grouped, so far and expected (this month with $250 of everyday budget still to spend).
+            let md = CashFlow.monthBuckets(today).map { b in
+                let it = Budget.flowItems(c.input, start: b.start, end: b.end)
+                return Budget.flowDetail(ins: it.ins, outs: it.outs, budgetLeftCents: b.current ? 25_000 : 0)
+            }
+            #expect(md == c.monthDetail, "\(c.name) month detail")
+            let pd = CashFlow.payPeriodBuckets(c.input, today: today).map { bs in bs.map { b in
+                let it = Budget.flowItems(c.input, start: b.start, end: b.end)
+                return Budget.flowDetail(ins: it.ins, outs: it.outs)
+            } }
+            #expect(pd == c.periodDetail, "\(c.name) period detail")
             #expect(Insights.weekdayShape(c.input.transactions, today: today) == c.weekday, "\(c.name) weekday")
             let fixed = Insights.fixedCosts(c.input)
             #expect((fixed == nil) == (c.fixed == nil), "\(c.name) fixed")

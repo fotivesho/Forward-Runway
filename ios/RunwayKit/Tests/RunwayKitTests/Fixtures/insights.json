@@ -3981,6 +3981,983 @@
     "savingsCents": 30000
    }
   ],
+  "monthDetail": [
+   {
+    "soFar": {
+     "inCents": 500000,
+     "outCents": 646999,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 500000,
+       "count": 2,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Housing",
+       "cents": 330000,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Savings",
+       "cents": 92000,
+       "count": 3,
+       "kind": "savings"
+      },
+      {
+       "label": "Dining",
+       "cents": 62300,
+       "count": 21,
+       "kind": "spending"
+      },
+      {
+       "label": "Groceries",
+       "cents": 56850,
+       "count": 8,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 38075,
+       "count": 8,
+       "kind": "spending"
+      },
+      {
+       "label": "Car",
+       "cents": 26000,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Utilities",
+       "cents": 20500,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Transport",
+       "cents": 9125,
+       "count": 3,
+       "kind": "spending"
+      },
+      {
+       "label": "Coffee",
+       "cents": 5250,
+       "count": 8,
+       "kind": "spending"
+      },
+      {
+       "label": "Fitness",
+       "cents": 4000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 2899,
+       "count": 2,
+       "kind": "bill"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 750000,
+     "outCents": 296024,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 750000,
+       "count": 3,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Savings",
+       "cents": 92000,
+       "count": 3,
+       "kind": "savings"
+      },
+      {
+       "label": "Dining",
+       "cents": 78700,
+       "count": 25,
+       "kind": "spending"
+      },
+      {
+       "label": "Groceries",
+       "cents": 58700,
+       "count": 9,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 26100,
+       "count": 5,
+       "kind": "spending"
+      },
+      {
+       "label": "Utilities",
+       "cents": 20500,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Transport",
+       "cents": 9300,
+       "count": 5,
+       "kind": "spending"
+      },
+      {
+       "label": "Fitness",
+       "cents": 4000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Coffee",
+       "cents": 3825,
+       "count": 6,
+       "kind": "spending"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 2899,
+       "count": 2,
+       "kind": "bill"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 481000,
+     "outCents": 446249,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 481000,
+       "count": 2,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Housing",
+       "cents": 165000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Savings",
+       "cents": 92000,
+       "count": 3,
+       "kind": "savings"
+      },
+      {
+       "label": "Dining",
+       "cents": 69550,
+       "count": 21,
+       "kind": "spending"
+      },
+      {
+       "label": "Groceries",
+       "cents": 39525,
+       "count": 6,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 33350,
+       "count": 6,
+       "kind": "spending"
+      },
+      {
+       "label": "Utilities",
+       "cents": 20500,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Transport",
+       "cents": 17450,
+       "count": 7,
+       "kind": "spending"
+      },
+      {
+       "label": "Fitness",
+       "cents": 4000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 2899,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Coffee",
+       "cents": 1975,
+       "count": 3,
+       "kind": "spending"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 509000,
+     "outCents": 684754,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 509000,
+       "count": 2,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Housing",
+       "cents": 330000,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Dining",
+       "cents": 94655,
+       "count": 25,
+       "kind": "spending"
+      },
+      {
+       "label": "Savings",
+       "cents": 92000,
+       "count": 3,
+       "kind": "savings"
+      },
+      {
+       "label": "Shopping",
+       "cents": 50500,
+       "count": 11,
+       "kind": "spending"
+      },
+      {
+       "label": "Groceries",
+       "cents": 46975,
+       "count": 7,
+       "kind": "spending"
+      },
+      {
+       "label": "Car",
+       "cents": 31000,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Utilities",
+       "cents": 20500,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Transport",
+       "cents": 7900,
+       "count": 3,
+       "kind": "spending"
+      },
+      {
+       "label": "Coffee",
+       "cents": 4225,
+       "count": 6,
+       "kind": "spending"
+      },
+      {
+       "label": "Fitness",
+       "cents": 4000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 2999,
+       "count": 2,
+       "kind": "bill"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 500000,
+     "outCents": 312849,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 500000,
+       "count": 2,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Savings",
+       "cents": 92000,
+       "count": 3,
+       "kind": "savings"
+      },
+      {
+       "label": "Dining",
+       "cents": 82985,
+       "count": 20,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 59950,
+       "count": 12,
+       "kind": "spending"
+      },
+      {
+       "label": "Groceries",
+       "cents": 29640,
+       "count": 5,
+       "kind": "spending"
+      },
+      {
+       "label": "Utilities",
+       "cents": 20500,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Coffee",
+       "cents": 6825,
+       "count": 11,
+       "kind": "spending"
+      },
+      {
+       "label": "Transport",
+       "cents": 5600,
+       "count": 2,
+       "kind": "spending"
+      },
+      {
+       "label": "Personal care",
+       "cents": 4500,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Fitness",
+       "cents": 4000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Entertainment",
+       "cents": 3850,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 2999,
+       "count": 2,
+       "kind": "bill"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 0,
+     "outCents": 168685,
+     "ins": [],
+     "outs": [
+      {
+       "label": "Housing",
+       "cents": 165000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Groceries",
+       "cents": 1860,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Dining",
+       "cents": 1250,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Coffee",
+       "cents": 575,
+       "count": 1,
+       "kind": "spending"
+      }
+     ]
+    },
+    "expected": {
+     "inCents": 500000,
+     "outCents": 353183,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 500000,
+       "count": 2,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Housing",
+       "cents": 165000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Savings",
+       "cents": 92000,
+       "count": 3,
+       "kind": "savings"
+      },
+      {
+       "label": "Groceries",
+       "cents": 41860,
+       "count": 5,
+       "kind": "plan"
+      },
+      {
+       "label": "Everyday budgets left",
+       "cents": 25000,
+       "count": 0,
+       "kind": "budget"
+      },
+      {
+       "label": "Utilities",
+       "cents": 20500,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Fitness",
+       "cents": 4000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 2998,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Dining",
+       "cents": 1250,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Coffee",
+       "cents": 575,
+       "count": 1,
+       "kind": "spending"
+      }
+     ]
+    }
+   }
+  ],
+  "periodDetail": [
+   {
+    "soFar": {
+     "inCents": 259000,
+     "outCents": 125999,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 259000,
+       "count": 1,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Dining",
+       "cents": 32150,
+       "count": 8,
+       "kind": "spending"
+      },
+      {
+       "label": "Savings",
+       "cents": 30000,
+       "count": 1,
+       "kind": "savings"
+      },
+      {
+       "label": "Shopping",
+       "cents": 22850,
+       "count": 4,
+       "kind": "spending"
+      },
+      {
+       "label": "Utilities",
+       "cents": 14000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Groceries",
+       "cents": 13275,
+       "count": 2,
+       "kind": "spending"
+      },
+      {
+       "label": "Transport",
+       "cents": 9575,
+       "count": 4,
+       "kind": "spending"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 2899,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Coffee",
+       "cents": 1250,
+       "count": 2,
+       "kind": "spending"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 222000,
+     "outCents": 315950,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 222000,
+       "count": 1,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Housing",
+       "cents": 165000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Groceries",
+       "cents": 33975,
+       "count": 5,
+       "kind": "spending"
+      },
+      {
+       "label": "Car",
+       "cents": 31000,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Savings",
+       "cents": 30000,
+       "count": 1,
+       "kind": "savings"
+      },
+      {
+       "label": "Dining",
+       "cents": 24925,
+       "count": 7,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 12575,
+       "count": 3,
+       "kind": "spending"
+      },
+      {
+       "label": "Utilities",
+       "cents": 6500,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Transport",
+       "cents": 4475,
+       "count": 2,
+       "kind": "spending"
+      },
+      {
+       "label": "Fitness",
+       "cents": 4000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Coffee",
+       "cents": 3500,
+       "count": 5,
+       "kind": "spending"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 268000,
+     "outCents": 170049,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 268000,
+       "count": 1,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Savings",
+       "cents": 62000,
+       "count": 2,
+       "kind": "savings"
+      },
+      {
+       "label": "Dining",
+       "cents": 49525,
+       "count": 14,
+       "kind": "spending"
+      },
+      {
+       "label": "Groceries",
+       "cents": 18450,
+       "count": 3,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 16950,
+       "count": 4,
+       "kind": "spending"
+      },
+      {
+       "label": "Utilities",
+       "cents": 14000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Transport",
+       "cents": 5250,
+       "count": 2,
+       "kind": "spending"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 2999,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Coffee",
+       "cents": 875,
+       "count": 1,
+       "kind": "spending"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 241000,
+     "outCents": 312105,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 241000,
+       "count": 1,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Housing",
+       "cents": 165000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Dining",
+       "cents": 41955,
+       "count": 11,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 36825,
+       "count": 7,
+       "kind": "spending"
+      },
+      {
+       "label": "Savings",
+       "cents": 30000,
+       "count": 1,
+       "kind": "savings"
+      },
+      {
+       "label": "Groceries",
+       "cents": 20975,
+       "count": 3,
+       "kind": "spending"
+      },
+      {
+       "label": "Utilities",
+       "cents": 6500,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Personal care",
+       "cents": 4500,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Fitness",
+       "cents": 4000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Coffee",
+       "cents": 2350,
+       "count": 4,
+       "kind": "spending"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 186000,
+     "outCents": 152014,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 186000,
+       "count": 1,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Savings",
+       "cents": 62000,
+       "count": 2,
+       "kind": "savings"
+      },
+      {
+       "label": "Dining",
+       "cents": 38315,
+       "count": 10,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 24500,
+       "count": 5,
+       "kind": "spending"
+      },
+      {
+       "label": "Utilities",
+       "cents": 14000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Coffee",
+       "cents": 4325,
+       "count": 7,
+       "kind": "spending"
+      },
+      {
+       "label": "Entertainment",
+       "cents": 3850,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Transport",
+       "cents": 3225,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 1799,
+       "count": 1,
+       "kind": "bill"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 314000,
+     "outCents": 263195,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 314000,
+       "count": 1,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Housing",
+       "cents": 165000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Savings",
+       "cents": 30000,
+       "count": 1,
+       "kind": "savings"
+      },
+      {
+       "label": "Dining",
+       "cents": 28770,
+       "count": 6,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 24025,
+       "count": 5,
+       "kind": "spending"
+      },
+      {
+       "label": "Groceries",
+       "cents": 10525,
+       "count": 3,
+       "kind": "spending"
+      },
+      {
+       "label": "Transport",
+       "cents": 2375,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Coffee",
+       "cents": 1300,
+       "count": 2,
+       "kind": "spending"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 1200,
+       "count": 1,
+       "kind": "bill"
+      }
+     ]
+    },
+    "expected": {
+     "inCents": 314000,
+     "outCents": 277195,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 314000,
+       "count": 1,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Housing",
+       "cents": 165000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Savings",
+       "cents": 30000,
+       "count": 1,
+       "kind": "savings"
+      },
+      {
+       "label": "Dining",
+       "cents": 28770,
+       "count": 6,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 24025,
+       "count": 5,
+       "kind": "spending"
+      },
+      {
+       "label": "Groceries",
+       "cents": 20525,
+       "count": 4,
+       "kind": "plan"
+      },
+      {
+       "label": "Fitness",
+       "cents": 4000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Transport",
+       "cents": 2375,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Coffee",
+       "cents": 1300,
+       "count": 2,
+       "kind": "spending"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 1200,
+       "count": 1,
+       "kind": "bill"
+      }
+     ]
+    }
+   }
+  ],
   "weekday": [
    {
     "wd": 1,
@@ -8972,6 +9949,1044 @@
     "savingsCents": 30000
    }
   ],
+  "monthDetail": [
+   {
+    "soFar": {
+     "inCents": 500000,
+     "outCents": 658624,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 500000,
+       "count": 2,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Housing",
+       "cents": 330000,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Savings",
+       "cents": 92000,
+       "count": 3,
+       "kind": "savings"
+      },
+      {
+       "label": "Dining",
+       "cents": 72125,
+       "count": 20,
+       "kind": "spending"
+      },
+      {
+       "label": "Groceries",
+       "cents": 57575,
+       "count": 8,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 37825,
+       "count": 8,
+       "kind": "spending"
+      },
+      {
+       "label": "Car",
+       "cents": 26000,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Utilities",
+       "cents": 20500,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Transport",
+       "cents": 9775,
+       "count": 4,
+       "kind": "spending"
+      },
+      {
+       "label": "Coffee",
+       "cents": 5925,
+       "count": 9,
+       "kind": "spending"
+      },
+      {
+       "label": "Fitness",
+       "cents": 4000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 2899,
+       "count": 2,
+       "kind": "bill"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 500000,
+     "outCents": 300174,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 500000,
+       "count": 2,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Savings",
+       "cents": 92000,
+       "count": 3,
+       "kind": "savings"
+      },
+      {
+       "label": "Dining",
+       "cents": 74950,
+       "count": 24,
+       "kind": "spending"
+      },
+      {
+       "label": "Groceries",
+       "cents": 51800,
+       "count": 8,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 37975,
+       "count": 8,
+       "kind": "spending"
+      },
+      {
+       "label": "Utilities",
+       "cents": 20500,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Transport",
+       "cents": 11225,
+       "count": 5,
+       "kind": "spending"
+      },
+      {
+       "label": "Coffee",
+       "cents": 4825,
+       "count": 8,
+       "kind": "spending"
+      },
+      {
+       "label": "Fitness",
+       "cents": 4000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 2899,
+       "count": 2,
+       "kind": "bill"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 500000,
+     "outCents": 445899,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 500000,
+       "count": 2,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Housing",
+       "cents": 165000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Savings",
+       "cents": 92000,
+       "count": 3,
+       "kind": "savings"
+      },
+      {
+       "label": "Dining",
+       "cents": 70975,
+       "count": 25,
+       "kind": "spending"
+      },
+      {
+       "label": "Groceries",
+       "cents": 54175,
+       "count": 8,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 23900,
+       "count": 4,
+       "kind": "spending"
+      },
+      {
+       "label": "Utilities",
+       "cents": 20500,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Transport",
+       "cents": 10300,
+       "count": 4,
+       "kind": "spending"
+      },
+      {
+       "label": "Fitness",
+       "cents": 4000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 2899,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Coffee",
+       "cents": 2150,
+       "count": 3,
+       "kind": "spending"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 749000,
+     "outCents": 661174,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 749000,
+       "count": 3,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Housing",
+       "cents": 330000,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Savings",
+       "cents": 92000,
+       "count": 3,
+       "kind": "savings"
+      },
+      {
+       "label": "Dining",
+       "cents": 69225,
+       "count": 19,
+       "kind": "spending"
+      },
+      {
+       "label": "Groceries",
+       "cents": 52975,
+       "count": 8,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 39775,
+       "count": 8,
+       "kind": "spending"
+      },
+      {
+       "label": "Car",
+       "cents": 31000,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Utilities",
+       "cents": 20500,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Transport",
+       "cents": 14050,
+       "count": 6,
+       "kind": "spending"
+      },
+      {
+       "label": "Coffee",
+       "cents": 4750,
+       "count": 7,
+       "kind": "spending"
+      },
+      {
+       "label": "Fitness",
+       "cents": 4000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 2899,
+       "count": 2,
+       "kind": "bill"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 427000,
+     "outCents": 324629,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 427000,
+       "count": 2,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Savings",
+       "cents": 92000,
+       "count": 3,
+       "kind": "savings"
+      },
+      {
+       "label": "Dining",
+       "cents": 91205,
+       "count": 24,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 61725,
+       "count": 12,
+       "kind": "spending"
+      },
+      {
+       "label": "Groceries",
+       "cents": 33700,
+       "count": 5,
+       "kind": "spending"
+      },
+      {
+       "label": "Utilities",
+       "cents": 20500,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Transport",
+       "cents": 8475,
+       "count": 3,
+       "kind": "spending"
+      },
+      {
+       "label": "Coffee",
+       "cents": 5525,
+       "count": 9,
+       "kind": "spending"
+      },
+      {
+       "label": "Personal care",
+       "cents": 4500,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Fitness",
+       "cents": 4000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 2999,
+       "count": 2,
+       "kind": "bill"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 314000,
+     "outCents": 367910,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 314000,
+       "count": 1,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Housing",
+       "cents": 165000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Savings",
+       "cents": 62000,
+       "count": 2,
+       "kind": "savings"
+      },
+      {
+       "label": "Dining",
+       "cents": 58910,
+       "count": 14,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 36225,
+       "count": 8,
+       "kind": "spending"
+      },
+      {
+       "label": "Utilities",
+       "cents": 20500,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Groceries",
+       "cents": 10525,
+       "count": 3,
+       "kind": "spending"
+      },
+      {
+       "label": "Fitness",
+       "cents": 4000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Entertainment",
+       "cents": 3850,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Coffee",
+       "cents": 3325,
+       "count": 5,
+       "kind": "spending"
+      },
+      {
+       "label": "Transport",
+       "cents": 2375,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 1200,
+       "count": 1,
+       "kind": "bill"
+      }
+     ]
+    },
+    "expected": {
+     "inCents": 564000,
+     "outCents": 444709,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 564000,
+       "count": 2,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Housing",
+       "cents": 165000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Savings",
+       "cents": 92000,
+       "count": 3,
+       "kind": "savings"
+      },
+      {
+       "label": "Dining",
+       "cents": 58910,
+       "count": 14,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 36225,
+       "count": 8,
+       "kind": "spending"
+      },
+      {
+       "label": "Groceries",
+       "cents": 30525,
+       "count": 5,
+       "kind": "plan"
+      },
+      {
+       "label": "Everyday budgets left",
+       "cents": 25000,
+       "count": 0,
+       "kind": "budget"
+      },
+      {
+       "label": "Utilities",
+       "cents": 20500,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Fitness",
+       "cents": 4000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Entertainment",
+       "cents": 3850,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Coffee",
+       "cents": 3325,
+       "count": 5,
+       "kind": "spending"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 2999,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Transport",
+       "cents": 2375,
+       "count": 1,
+       "kind": "spending"
+      }
+     ]
+    }
+   }
+  ],
+  "periodDetail": [
+   {
+    "soFar": {
+     "inCents": 259000,
+     "outCents": 151525,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 259000,
+       "count": 1,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Savings",
+       "cents": 62000,
+       "count": 2,
+       "kind": "savings"
+      },
+      {
+       "label": "Dining",
+       "cents": 30975,
+       "count": 8,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 22850,
+       "count": 4,
+       "kind": "spending"
+      },
+      {
+       "label": "Groceries",
+       "cents": 13275,
+       "count": 2,
+       "kind": "spending"
+      },
+      {
+       "label": "Transport",
+       "cents": 9575,
+       "count": 4,
+       "kind": "spending"
+      },
+      {
+       "label": "Utilities",
+       "cents": 6500,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Fitness",
+       "cents": 4000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Coffee",
+       "cents": 1250,
+       "count": 2,
+       "kind": "spending"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 1100,
+       "count": 1,
+       "kind": "bill"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 222000,
+     "outCents": 126299,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 222000,
+       "count": 1,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Groceries",
+       "cents": 33975,
+       "count": 5,
+       "kind": "spending"
+      },
+      {
+       "label": "Car",
+       "cents": 31000,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Dining",
+       "cents": 24975,
+       "count": 7,
+       "kind": "spending"
+      },
+      {
+       "label": "Utilities",
+       "cents": 14000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Shopping",
+       "cents": 12575,
+       "count": 3,
+       "kind": "spending"
+      },
+      {
+       "label": "Transport",
+       "cents": 4475,
+       "count": 2,
+       "kind": "spending"
+      },
+      {
+       "label": "Coffee",
+       "cents": 3500,
+       "count": 5,
+       "kind": "spending"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 1799,
+       "count": 1,
+       "kind": "bill"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 268000,
+     "outCents": 330425,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 268000,
+       "count": 1,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Housing",
+       "cents": 165000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Savings",
+       "cents": 62000,
+       "count": 2,
+       "kind": "savings"
+      },
+      {
+       "label": "Dining",
+       "cents": 50200,
+       "count": 14,
+       "kind": "spending"
+      },
+      {
+       "label": "Groceries",
+       "cents": 18450,
+       "count": 3,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 16950,
+       "count": 4,
+       "kind": "spending"
+      },
+      {
+       "label": "Utilities",
+       "cents": 6500,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Transport",
+       "cents": 5250,
+       "count": 2,
+       "kind": "spending"
+      },
+      {
+       "label": "Fitness",
+       "cents": 4000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 1200,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Coffee",
+       "cents": 875,
+       "count": 1,
+       "kind": "spending"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 241000,
+     "outCents": 152129,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 241000,
+       "count": 1,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Dining",
+       "cents": 41680,
+       "count": 11,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 36825,
+       "count": 7,
+       "kind": "spending"
+      },
+      {
+       "label": "Savings",
+       "cents": 30000,
+       "count": 1,
+       "kind": "savings"
+      },
+      {
+       "label": "Groceries",
+       "cents": 20975,
+       "count": 3,
+       "kind": "spending"
+      },
+      {
+       "label": "Utilities",
+       "cents": 14000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Personal care",
+       "cents": 4500,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Coffee",
+       "cents": 2350,
+       "count": 4,
+       "kind": "spending"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 1799,
+       "count": 1,
+       "kind": "bill"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 186000,
+     "outCents": 280515,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 186000,
+       "count": 1,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Housing",
+       "cents": 165000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Dining",
+       "cents": 39115,
+       "count": 10,
+       "kind": "spending"
+      },
+      {
+       "label": "Savings",
+       "cents": 30000,
+       "count": 1,
+       "kind": "savings"
+      },
+      {
+       "label": "Shopping",
+       "cents": 24500,
+       "count": 5,
+       "kind": "spending"
+      },
+      {
+       "label": "Utilities",
+       "cents": 6500,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Coffee",
+       "cents": 4325,
+       "count": 7,
+       "kind": "spending"
+      },
+      {
+       "label": "Fitness",
+       "cents": 4000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Entertainment",
+       "cents": 3850,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Transport",
+       "cents": 3225,
+       "count": 1,
+       "kind": "spending"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 314000,
+     "outCents": 147820,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 314000,
+       "count": 1,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Savings",
+       "cents": 62000,
+       "count": 2,
+       "kind": "savings"
+      },
+      {
+       "label": "Dining",
+       "cents": 32395,
+       "count": 7,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 24025,
+       "count": 5,
+       "kind": "spending"
+      },
+      {
+       "label": "Utilities",
+       "cents": 14000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Groceries",
+       "cents": 10525,
+       "count": 3,
+       "kind": "spending"
+      },
+      {
+       "label": "Transport",
+       "cents": 2375,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Coffee",
+       "cents": 1300,
+       "count": 2,
+       "kind": "spending"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 1200,
+       "count": 1,
+       "kind": "bill"
+      }
+     ]
+    },
+    "expected": {
+     "inCents": 314000,
+     "outCents": 159619,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 314000,
+       "count": 1,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Savings",
+       "cents": 62000,
+       "count": 2,
+       "kind": "savings"
+      },
+      {
+       "label": "Dining",
+       "cents": 32395,
+       "count": 7,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 24025,
+       "count": 5,
+       "kind": "spending"
+      },
+      {
+       "label": "Groceries",
+       "cents": 20525,
+       "count": 4,
+       "kind": "plan"
+      },
+      {
+       "label": "Utilities",
+       "cents": 14000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 2999,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Transport",
+       "cents": 2375,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Coffee",
+       "cents": 1300,
+       "count": 2,
+       "kind": "spending"
+      }
+     ]
+    }
+   }
+  ],
   "weekday": [
    {
     "wd": 1,
@@ -13950,6 +15965,1044 @@
     "inCents": 314000,
     "outCents": 288069,
     "savingsCents": 30000
+   }
+  ],
+  "monthDetail": [
+   {
+    "soFar": {
+     "inCents": 750000,
+     "outCents": 491449,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 750000,
+       "count": 3,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Housing",
+       "cents": 165000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Savings",
+       "cents": 92000,
+       "count": 3,
+       "kind": "savings"
+      },
+      {
+       "label": "Dining",
+       "cents": 76325,
+       "count": 22,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 46850,
+       "count": 10,
+       "kind": "spending"
+      },
+      {
+       "label": "Groceries",
+       "cents": 42350,
+       "count": 6,
+       "kind": "spending"
+      },
+      {
+       "label": "Car",
+       "cents": 26000,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Utilities",
+       "cents": 20500,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Transport",
+       "cents": 9825,
+       "count": 4,
+       "kind": "spending"
+      },
+      {
+       "label": "Coffee",
+       "cents": 5700,
+       "count": 9,
+       "kind": "spending"
+      },
+      {
+       "label": "Fitness",
+       "cents": 4000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 2899,
+       "count": 2,
+       "kind": "bill"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 500000,
+     "outCents": 635099,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 500000,
+       "count": 2,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Housing",
+       "cents": 330000,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Savings",
+       "cents": 92000,
+       "count": 3,
+       "kind": "savings"
+      },
+      {
+       "label": "Dining",
+       "cents": 68700,
+       "count": 23,
+       "kind": "spending"
+      },
+      {
+       "label": "Groceries",
+       "cents": 61825,
+       "count": 9,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 37975,
+       "count": 8,
+       "kind": "spending"
+      },
+      {
+       "label": "Utilities",
+       "cents": 20500,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Transport",
+       "cents": 12550,
+       "count": 5,
+       "kind": "spending"
+      },
+      {
+       "label": "Coffee",
+       "cents": 4650,
+       "count": 7,
+       "kind": "spending"
+      },
+      {
+       "label": "Fitness",
+       "cents": 4000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 2899,
+       "count": 2,
+       "kind": "bill"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 500000,
+     "outCents": 268074,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 500000,
+       "count": 2,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Savings",
+       "cents": 92000,
+       "count": 3,
+       "kind": "savings"
+      },
+      {
+       "label": "Dining",
+       "cents": 70200,
+       "count": 23,
+       "kind": "spending"
+      },
+      {
+       "label": "Groceries",
+       "cents": 51575,
+       "count": 8,
+       "kind": "spending"
+      },
+      {
+       "label": "Utilities",
+       "cents": 20500,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Shopping",
+       "cents": 17825,
+       "count": 3,
+       "kind": "spending"
+      },
+      {
+       "label": "Transport",
+       "cents": 5875,
+       "count": 3,
+       "kind": "spending"
+      },
+      {
+       "label": "Fitness",
+       "cents": 4000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Coffee",
+       "cents": 3200,
+       "count": 5,
+       "kind": "spending"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 2899,
+       "count": 2,
+       "kind": "bill"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 481000,
+     "outCents": 498124,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 481000,
+       "count": 2,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Housing",
+       "cents": 165000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Savings",
+       "cents": 92000,
+       "count": 3,
+       "kind": "savings"
+      },
+      {
+       "label": "Groceries",
+       "cents": 61600,
+       "count": 9,
+       "kind": "spending"
+      },
+      {
+       "label": "Dining",
+       "cents": 59250,
+       "count": 17,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 38550,
+       "count": 7,
+       "kind": "spending"
+      },
+      {
+       "label": "Car",
+       "cents": 31000,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Utilities",
+       "cents": 20500,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Transport",
+       "cents": 20100,
+       "count": 8,
+       "kind": "spending"
+      },
+      {
+       "label": "Fitness",
+       "cents": 4000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Coffee",
+       "cents": 3225,
+       "count": 5,
+       "kind": "spending"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 2899,
+       "count": 2,
+       "kind": "bill"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 509000,
+     "outCents": 493604,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 509000,
+       "count": 2,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Housing",
+       "cents": 165000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Dining",
+       "cents": 102955,
+       "count": 28,
+       "kind": "spending"
+      },
+      {
+       "label": "Savings",
+       "cents": 92000,
+       "count": 3,
+       "kind": "savings"
+      },
+      {
+       "label": "Shopping",
+       "cents": 56725,
+       "count": 12,
+       "kind": "spending"
+      },
+      {
+       "label": "Groceries",
+       "cents": 39425,
+       "count": 6,
+       "kind": "spending"
+      },
+      {
+       "label": "Utilities",
+       "cents": 20500,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Transport",
+       "cents": 5250,
+       "count": 2,
+       "kind": "spending"
+      },
+      {
+       "label": "Coffee",
+       "cents": 4750,
+       "count": 7,
+       "kind": "spending"
+      },
+      {
+       "label": "Fitness",
+       "cents": 4000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 2999,
+       "count": 2,
+       "kind": "bill"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 500000,
+     "outCents": 400084,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 500000,
+       "count": 2,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Housing",
+       "cents": 165000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Dining",
+       "cents": 66960,
+       "count": 16,
+       "kind": "spending"
+      },
+      {
+       "label": "Savings",
+       "cents": 62000,
+       "count": 2,
+       "kind": "savings"
+      },
+      {
+       "label": "Shopping",
+       "cents": 48525,
+       "count": 10,
+       "kind": "spending"
+      },
+      {
+       "label": "Utilities",
+       "cents": 20500,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Groceries",
+       "cents": 10525,
+       "count": 3,
+       "kind": "spending"
+      },
+      {
+       "label": "Coffee",
+       "cents": 5625,
+       "count": 9,
+       "kind": "spending"
+      },
+      {
+       "label": "Transport",
+       "cents": 5600,
+       "count": 2,
+       "kind": "spending"
+      },
+      {
+       "label": "Personal care",
+       "cents": 4500,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Fitness",
+       "cents": 4000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Entertainment",
+       "cents": 3850,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 2999,
+       "count": 2,
+       "kind": "bill"
+      }
+     ]
+    },
+    "expected": {
+     "inCents": 500000,
+     "outCents": 465084,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 500000,
+       "count": 2,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Housing",
+       "cents": 165000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Savings",
+       "cents": 92000,
+       "count": 3,
+       "kind": "savings"
+      },
+      {
+       "label": "Dining",
+       "cents": 66960,
+       "count": 16,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 48525,
+       "count": 10,
+       "kind": "spending"
+      },
+      {
+       "label": "Everyday budgets left",
+       "cents": 25000,
+       "count": 0,
+       "kind": "budget"
+      },
+      {
+       "label": "Groceries",
+       "cents": 20525,
+       "count": 4,
+       "kind": "plan"
+      },
+      {
+       "label": "Utilities",
+       "cents": 20500,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Coffee",
+       "cents": 5625,
+       "count": 9,
+       "kind": "spending"
+      },
+      {
+       "label": "Transport",
+       "cents": 5600,
+       "count": 2,
+       "kind": "spending"
+      },
+      {
+       "label": "Personal care",
+       "cents": 4500,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Fitness",
+       "cents": 4000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Entertainment",
+       "cents": 3850,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 2999,
+       "count": 2,
+       "kind": "bill"
+      }
+     ]
+    }
+   }
+  ],
+  "periodDetail": [
+   {
+    "soFar": {
+     "inCents": 259000,
+     "outCents": 161525,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 259000,
+       "count": 1,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Savings",
+       "cents": 62000,
+       "count": 2,
+       "kind": "savings"
+      },
+      {
+       "label": "Dining",
+       "cents": 30975,
+       "count": 8,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 22850,
+       "count": 4,
+       "kind": "spending"
+      },
+      {
+       "label": "Utilities",
+       "cents": 20500,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Groceries",
+       "cents": 13275,
+       "count": 2,
+       "kind": "spending"
+      },
+      {
+       "label": "Transport",
+       "cents": 9575,
+       "count": 4,
+       "kind": "spending"
+      },
+      {
+       "label": "Coffee",
+       "cents": 1250,
+       "count": 2,
+       "kind": "spending"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 1100,
+       "count": 1,
+       "kind": "bill"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 222000,
+     "outCents": 311299,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 222000,
+       "count": 1,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Housing",
+       "cents": 165000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Groceries",
+       "cents": 33975,
+       "count": 5,
+       "kind": "spending"
+      },
+      {
+       "label": "Car",
+       "cents": 31000,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Savings",
+       "cents": 30000,
+       "count": 1,
+       "kind": "savings"
+      },
+      {
+       "label": "Dining",
+       "cents": 24975,
+       "count": 7,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 12575,
+       "count": 3,
+       "kind": "spending"
+      },
+      {
+       "label": "Transport",
+       "cents": 4475,
+       "count": 2,
+       "kind": "spending"
+      },
+      {
+       "label": "Fitness",
+       "cents": 4000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Coffee",
+       "cents": 3500,
+       "count": 5,
+       "kind": "spending"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 1799,
+       "count": 1,
+       "kind": "bill"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 268000,
+     "outCents": 175425,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 268000,
+       "count": 1,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Savings",
+       "cents": 62000,
+       "count": 2,
+       "kind": "savings"
+      },
+      {
+       "label": "Dining",
+       "cents": 50200,
+       "count": 14,
+       "kind": "spending"
+      },
+      {
+       "label": "Utilities",
+       "cents": 20500,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Groceries",
+       "cents": 18450,
+       "count": 3,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 16950,
+       "count": 4,
+       "kind": "spending"
+      },
+      {
+       "label": "Transport",
+       "cents": 5250,
+       "count": 2,
+       "kind": "spending"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 1200,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Coffee",
+       "cents": 875,
+       "count": 1,
+       "kind": "spending"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 241000,
+     "outCents": 303129,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 241000,
+       "count": 1,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Housing",
+       "cents": 165000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Dining",
+       "cents": 41680,
+       "count": 11,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 36825,
+       "count": 7,
+       "kind": "spending"
+      },
+      {
+       "label": "Savings",
+       "cents": 30000,
+       "count": 1,
+       "kind": "savings"
+      },
+      {
+       "label": "Groceries",
+       "cents": 20975,
+       "count": 3,
+       "kind": "spending"
+      },
+      {
+       "label": "Personal care",
+       "cents": 4500,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Coffee",
+       "cents": 2350,
+       "count": 4,
+       "kind": "spending"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 1799,
+       "count": 1,
+       "kind": "bill"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 186000,
+     "outCents": 147515,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 186000,
+       "count": 1,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Savings",
+       "cents": 62000,
+       "count": 2,
+       "kind": "savings"
+      },
+      {
+       "label": "Dining",
+       "cents": 39115,
+       "count": 10,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 24500,
+       "count": 5,
+       "kind": "spending"
+      },
+      {
+       "label": "Utilities",
+       "cents": 6500,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Coffee",
+       "cents": 4325,
+       "count": 7,
+       "kind": "spending"
+      },
+      {
+       "label": "Fitness",
+       "cents": 4000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Entertainment",
+       "cents": 3850,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Transport",
+       "cents": 3225,
+       "count": 1,
+       "kind": "spending"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 314000,
+     "outCents": 83069,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 314000,
+       "count": 1,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Dining",
+       "cents": 27845,
+       "count": 6,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 24025,
+       "count": 5,
+       "kind": "spending"
+      },
+      {
+       "label": "Utilities",
+       "cents": 14000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Groceries",
+       "cents": 10525,
+       "count": 3,
+       "kind": "spending"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 2999,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Transport",
+       "cents": 2375,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Coffee",
+       "cents": 1300,
+       "count": 2,
+       "kind": "spending"
+      }
+     ]
+    },
+    "expected": {
+     "inCents": 314000,
+     "outCents": 288069,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 314000,
+       "count": 1,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Housing",
+       "cents": 165000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Savings",
+       "cents": 30000,
+       "count": 1,
+       "kind": "savings"
+      },
+      {
+       "label": "Dining",
+       "cents": 27845,
+       "count": 6,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 24025,
+       "count": 5,
+       "kind": "spending"
+      },
+      {
+       "label": "Groceries",
+       "cents": 20525,
+       "count": 4,
+       "kind": "plan"
+      },
+      {
+       "label": "Utilities",
+       "cents": 14000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 2999,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Transport",
+       "cents": 2375,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Coffee",
+       "cents": 1300,
+       "count": 2,
+       "kind": "spending"
+      }
+     ]
+    }
    }
   ],
   "weekday": [
@@ -18942,6 +21995,959 @@
     "savingsCents": 30000
    }
   ],
+  "monthDetail": [
+   {
+    "soFar": {
+     "inCents": 500000,
+     "outCents": 448524,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 500000,
+       "count": 2,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Housing",
+       "cents": 165000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Savings",
+       "cents": 92000,
+       "count": 3,
+       "kind": "savings"
+      },
+      {
+       "label": "Groceries",
+       "cents": 56850,
+       "count": 8,
+       "kind": "spending"
+      },
+      {
+       "label": "Dining",
+       "cents": 56050,
+       "count": 19,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 38075,
+       "count": 8,
+       "kind": "spending"
+      },
+      {
+       "label": "Utilities",
+       "cents": 20500,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Transport",
+       "cents": 9125,
+       "count": 3,
+       "kind": "spending"
+      },
+      {
+       "label": "Coffee",
+       "cents": 4025,
+       "count": 6,
+       "kind": "spending"
+      },
+      {
+       "label": "Fitness",
+       "cents": 4000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 2899,
+       "count": 2,
+       "kind": "bill"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 750000,
+     "outCents": 464249,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 750000,
+       "count": 3,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Housing",
+       "cents": 165000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Savings",
+       "cents": 92000,
+       "count": 3,
+       "kind": "savings"
+      },
+      {
+       "label": "Dining",
+       "cents": 81925,
+       "count": 26,
+       "kind": "spending"
+      },
+      {
+       "label": "Groceries",
+       "cents": 58700,
+       "count": 9,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 26100,
+       "count": 5,
+       "kind": "spending"
+      },
+      {
+       "label": "Utilities",
+       "cents": 20500,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Transport",
+       "cents": 9300,
+       "count": 5,
+       "kind": "spending"
+      },
+      {
+       "label": "Fitness",
+       "cents": 4000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Coffee",
+       "cents": 3825,
+       "count": 6,
+       "kind": "spending"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 2899,
+       "count": 2,
+       "kind": "bill"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 481000,
+     "outCents": 648549,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 481000,
+       "count": 2,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Housing",
+       "cents": 330000,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Savings",
+       "cents": 92000,
+       "count": 3,
+       "kind": "savings"
+      },
+      {
+       "label": "Dining",
+       "cents": 65875,
+       "count": 20,
+       "kind": "spending"
+      },
+      {
+       "label": "Groceries",
+       "cents": 44300,
+       "count": 7,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 38550,
+       "count": 7,
+       "kind": "spending"
+      },
+      {
+       "label": "Car",
+       "cents": 31000,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Utilities",
+       "cents": 20500,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Transport",
+       "cents": 17450,
+       "count": 7,
+       "kind": "spending"
+      },
+      {
+       "label": "Fitness",
+       "cents": 4000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 2899,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Coffee",
+       "cents": 1975,
+       "count": 3,
+       "kind": "spending"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 509000,
+     "outCents": 309754,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 509000,
+       "count": 2,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Savings",
+       "cents": 92000,
+       "count": 3,
+       "kind": "savings"
+      },
+      {
+       "label": "Dining",
+       "cents": 90630,
+       "count": 24,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 45300,
+       "count": 10,
+       "kind": "spending"
+      },
+      {
+       "label": "Groceries",
+       "cents": 42200,
+       "count": 6,
+       "kind": "spending"
+      },
+      {
+       "label": "Utilities",
+       "cents": 20500,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Transport",
+       "cents": 7900,
+       "count": 3,
+       "kind": "spending"
+      },
+      {
+       "label": "Coffee",
+       "cents": 4225,
+       "count": 6,
+       "kind": "spending"
+      },
+      {
+       "label": "Fitness",
+       "cents": 4000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 2999,
+       "count": 2,
+       "kind": "bill"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 500000,
+     "outCents": 478349,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 500000,
+       "count": 2,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Housing",
+       "cents": 165000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Savings",
+       "cents": 92000,
+       "count": 3,
+       "kind": "savings"
+      },
+      {
+       "label": "Dining",
+       "cents": 82910,
+       "count": 20,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 59950,
+       "count": 12,
+       "kind": "spending"
+      },
+      {
+       "label": "Groceries",
+       "cents": 29640,
+       "count": 5,
+       "kind": "spending"
+      },
+      {
+       "label": "Utilities",
+       "cents": 20500,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Coffee",
+       "cents": 7400,
+       "count": 12,
+       "kind": "spending"
+      },
+      {
+       "label": "Transport",
+       "cents": 5600,
+       "count": 2,
+       "kind": "spending"
+      },
+      {
+       "label": "Personal care",
+       "cents": 4500,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Fitness",
+       "cents": 4000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Entertainment",
+       "cents": 3850,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 2999,
+       "count": 2,
+       "kind": "bill"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 0,
+     "outCents": 168110,
+     "ins": [],
+     "outs": [
+      {
+       "label": "Housing",
+       "cents": 165000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Groceries",
+       "cents": 1860,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Dining",
+       "cents": 1250,
+       "count": 1,
+       "kind": "spending"
+      }
+     ]
+    },
+    "expected": {
+     "inCents": 500000,
+     "outCents": 517608,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 500000,
+       "count": 2,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Housing",
+       "cents": 330000,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Savings",
+       "cents": 92000,
+       "count": 3,
+       "kind": "savings"
+      },
+      {
+       "label": "Groceries",
+       "cents": 41860,
+       "count": 5,
+       "kind": "plan"
+      },
+      {
+       "label": "Everyday budgets left",
+       "cents": 25000,
+       "count": 0,
+       "kind": "budget"
+      },
+      {
+       "label": "Utilities",
+       "cents": 20500,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Fitness",
+       "cents": 4000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 2998,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Dining",
+       "cents": 1250,
+       "count": 1,
+       "kind": "spending"
+      }
+     ]
+    }
+   }
+  ],
+  "periodDetail": [
+   {
+    "soFar": {
+     "inCents": 259000,
+     "outCents": 124824,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 259000,
+       "count": 1,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Dining",
+       "cents": 30975,
+       "count": 8,
+       "kind": "spending"
+      },
+      {
+       "label": "Savings",
+       "cents": 30000,
+       "count": 1,
+       "kind": "savings"
+      },
+      {
+       "label": "Shopping",
+       "cents": 22850,
+       "count": 4,
+       "kind": "spending"
+      },
+      {
+       "label": "Utilities",
+       "cents": 14000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Groceries",
+       "cents": 13275,
+       "count": 2,
+       "kind": "spending"
+      },
+      {
+       "label": "Transport",
+       "cents": 9575,
+       "count": 4,
+       "kind": "spending"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 2899,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Coffee",
+       "cents": 1250,
+       "count": 2,
+       "kind": "spending"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 222000,
+     "outCents": 316000,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 222000,
+       "count": 1,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Housing",
+       "cents": 165000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Groceries",
+       "cents": 33975,
+       "count": 5,
+       "kind": "spending"
+      },
+      {
+       "label": "Car",
+       "cents": 31000,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Savings",
+       "cents": 30000,
+       "count": 1,
+       "kind": "savings"
+      },
+      {
+       "label": "Dining",
+       "cents": 24975,
+       "count": 7,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 12575,
+       "count": 3,
+       "kind": "spending"
+      },
+      {
+       "label": "Utilities",
+       "cents": 6500,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Transport",
+       "cents": 4475,
+       "count": 2,
+       "kind": "spending"
+      },
+      {
+       "label": "Fitness",
+       "cents": 4000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Coffee",
+       "cents": 3500,
+       "count": 5,
+       "kind": "spending"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 268000,
+     "outCents": 170724,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 268000,
+       "count": 1,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Savings",
+       "cents": 62000,
+       "count": 2,
+       "kind": "savings"
+      },
+      {
+       "label": "Dining",
+       "cents": 50200,
+       "count": 14,
+       "kind": "spending"
+      },
+      {
+       "label": "Groceries",
+       "cents": 18450,
+       "count": 3,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 16950,
+       "count": 4,
+       "kind": "spending"
+      },
+      {
+       "label": "Utilities",
+       "cents": 14000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Transport",
+       "cents": 5250,
+       "count": 2,
+       "kind": "spending"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 2999,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Coffee",
+       "cents": 875,
+       "count": 1,
+       "kind": "spending"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 241000,
+     "outCents": 305330,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 241000,
+       "count": 1,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Housing",
+       "cents": 165000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Dining",
+       "cents": 41680,
+       "count": 11,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 36825,
+       "count": 7,
+       "kind": "spending"
+      },
+      {
+       "label": "Savings",
+       "cents": 30000,
+       "count": 1,
+       "kind": "savings"
+      },
+      {
+       "label": "Groceries",
+       "cents": 20975,
+       "count": 3,
+       "kind": "spending"
+      },
+      {
+       "label": "Personal care",
+       "cents": 4500,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Fitness",
+       "cents": 4000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Coffee",
+       "cents": 2350,
+       "count": 4,
+       "kind": "spending"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 186000,
+     "outCents": 157515,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 186000,
+       "count": 1,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Savings",
+       "cents": 62000,
+       "count": 2,
+       "kind": "savings"
+      },
+      {
+       "label": "Dining",
+       "cents": 39115,
+       "count": 10,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 24500,
+       "count": 5,
+       "kind": "spending"
+      },
+      {
+       "label": "Utilities",
+       "cents": 20500,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Coffee",
+       "cents": 4325,
+       "count": 7,
+       "kind": "spending"
+      },
+      {
+       "label": "Entertainment",
+       "cents": 3850,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Transport",
+       "cents": 3225,
+       "count": 1,
+       "kind": "spending"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 314000,
+     "outCents": 264069,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 314000,
+       "count": 1,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Housing",
+       "cents": 165000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Savings",
+       "cents": 30000,
+       "count": 1,
+       "kind": "savings"
+      },
+      {
+       "label": "Dining",
+       "cents": 27845,
+       "count": 6,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 24025,
+       "count": 5,
+       "kind": "spending"
+      },
+      {
+       "label": "Groceries",
+       "cents": 10525,
+       "count": 3,
+       "kind": "spending"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 2999,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Transport",
+       "cents": 2375,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Coffee",
+       "cents": 1300,
+       "count": 2,
+       "kind": "spending"
+      }
+     ]
+    },
+    "expected": {
+     "inCents": 314000,
+     "outCents": 278069,
+     "ins": [
+      {
+       "label": "Salary",
+       "cents": 314000,
+       "count": 1,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Housing",
+       "cents": 165000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Savings",
+       "cents": 30000,
+       "count": 1,
+       "kind": "savings"
+      },
+      {
+       "label": "Dining",
+       "cents": 27845,
+       "count": 6,
+       "kind": "spending"
+      },
+      {
+       "label": "Shopping",
+       "cents": 24025,
+       "count": 5,
+       "kind": "spending"
+      },
+      {
+       "label": "Groceries",
+       "cents": 20525,
+       "count": 4,
+       "kind": "plan"
+      },
+      {
+       "label": "Fitness",
+       "cents": 4000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Subscriptions",
+       "cents": 2999,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Transport",
+       "cents": 2375,
+       "count": 1,
+       "kind": "spending"
+      },
+      {
+       "label": "Coffee",
+       "cents": 1300,
+       "count": 2,
+       "kind": "spending"
+      }
+     ]
+    }
+   }
+  ],
   "weekday": [
    {
     "wd": 1,
@@ -20472,6 +24478,460 @@
     "savingsCents": 0
    }
   ],
+  "monthDetail": [
+   {
+    "soFar": {
+     "inCents": 420000,
+     "outCents": 69200,
+     "ins": [
+      {
+       "label": "Paycheck",
+       "cents": 420000,
+       "count": 2,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Savings",
+       "cents": 57000,
+       "count": 2,
+       "kind": "savings"
+      },
+      {
+       "label": "Other",
+       "cents": 12200,
+       "count": 2,
+       "kind": "bill"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 420000,
+     "outCents": 349200,
+     "ins": [
+      {
+       "label": "Paycheck",
+       "cents": 420000,
+       "count": 2,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Housing",
+       "cents": 280000,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Savings",
+       "cents": 57000,
+       "count": 2,
+       "kind": "savings"
+      },
+      {
+       "label": "Other",
+       "cents": 12200,
+       "count": 2,
+       "kind": "bill"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 420000,
+     "outCents": 209200,
+     "ins": [
+      {
+       "label": "Paycheck",
+       "cents": 420000,
+       "count": 2,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Housing",
+       "cents": 140000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Savings",
+       "cents": 57000,
+       "count": 2,
+       "kind": "savings"
+      },
+      {
+       "label": "Other",
+       "cents": 12200,
+       "count": 2,
+       "kind": "bill"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 420000,
+     "outCents": 69200,
+     "ins": [
+      {
+       "label": "Paycheck",
+       "cents": 420000,
+       "count": 2,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Savings",
+       "cents": 57000,
+       "count": 2,
+       "kind": "savings"
+      },
+      {
+       "label": "Other",
+       "cents": 12200,
+       "count": 2,
+       "kind": "bill"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 420000,
+     "outCents": 349200,
+     "ins": [
+      {
+       "label": "Paycheck",
+       "cents": 420000,
+       "count": 2,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Housing",
+       "cents": 280000,
+       "count": 2,
+       "kind": "bill"
+      },
+      {
+       "label": "Savings",
+       "cents": 57000,
+       "count": 2,
+       "kind": "savings"
+      },
+      {
+       "label": "Other",
+       "cents": 12200,
+       "count": 2,
+       "kind": "bill"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 292000,
+     "outCents": 84200,
+     "ins": [
+      {
+       "label": "Paycheck",
+       "cents": 210000,
+       "count": 1,
+       "kind": "income"
+      },
+      {
+       "label": "Side gig",
+       "cents": 60000,
+       "count": 2,
+       "kind": "income"
+      },
+      {
+       "label": "AUTOPAY PAYMENT - THANK YOU",
+       "cents": 15000,
+       "count": 1,
+       "kind": "income"
+      },
+      {
+       "label": "Payment received",
+       "cents": 7000,
+       "count": 1,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Savings",
+       "cents": 57000,
+       "count": 2,
+       "kind": "savings"
+      },
+      {
+       "label": "Other",
+       "cents": 27200,
+       "count": 5,
+       "kind": "bill"
+      }
+     ]
+    },
+    "expected": {
+     "inCents": 502000,
+     "outCents": 111700,
+     "ins": [
+      {
+       "label": "Paycheck",
+       "cents": 420000,
+       "count": 2,
+       "kind": "income"
+      },
+      {
+       "label": "Side gig",
+       "cents": 60000,
+       "count": 2,
+       "kind": "income"
+      },
+      {
+       "label": "AUTOPAY PAYMENT - THANK YOU",
+       "cents": 15000,
+       "count": 1,
+       "kind": "income"
+      },
+      {
+       "label": "Payment received",
+       "cents": 7000,
+       "count": 1,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Savings",
+       "cents": 57000,
+       "count": 2,
+       "kind": "savings"
+      },
+      {
+       "label": "Other",
+       "cents": 29700,
+       "count": 6,
+       "kind": "bill"
+      },
+      {
+       "label": "Everyday budgets left",
+       "cents": 25000,
+       "count": 0,
+       "kind": "budget"
+      }
+     ]
+    }
+   }
+  ],
+  "periodDetail": [
+   {
+    "soFar": {
+     "inCents": 210000,
+     "outCents": 204700,
+     "ins": [
+      {
+       "label": "Paycheck",
+       "cents": 210000,
+       "count": 1,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Housing",
+       "cents": 140000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Savings",
+       "cents": 57000,
+       "count": 2,
+       "kind": "savings"
+      },
+      {
+       "label": "Other",
+       "cents": 7700,
+       "count": 1,
+       "kind": "bill"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 210000,
+     "outCents": 0,
+     "ins": [
+      {
+       "label": "Paycheck",
+       "cents": 210000,
+       "count": 1,
+       "kind": "income"
+      }
+     ],
+     "outs": []
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 210000,
+     "outCents": 209200,
+     "ins": [
+      {
+       "label": "Paycheck",
+       "cents": 210000,
+       "count": 1,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Housing",
+       "cents": 140000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Savings",
+       "cents": 57000,
+       "count": 2,
+       "kind": "savings"
+      },
+      {
+       "label": "Other",
+       "cents": 12200,
+       "count": 2,
+       "kind": "bill"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 210000,
+     "outCents": 4500,
+     "ins": [
+      {
+       "label": "Paycheck",
+       "cents": 210000,
+       "count": 1,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Other",
+       "cents": 4500,
+       "count": 1,
+       "kind": "bill"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 240000,
+     "outCents": 204700,
+     "ins": [
+      {
+       "label": "Paycheck",
+       "cents": 210000,
+       "count": 1,
+       "kind": "income"
+      },
+      {
+       "label": "Side gig",
+       "cents": 30000,
+       "count": 1,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Housing",
+       "cents": 140000,
+       "count": 1,
+       "kind": "bill"
+      },
+      {
+       "label": "Savings",
+       "cents": 57000,
+       "count": 2,
+       "kind": "savings"
+      },
+      {
+       "label": "Other",
+       "cents": 7700,
+       "count": 1,
+       "kind": "bill"
+      }
+     ]
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 262000,
+     "outCents": 15000,
+     "ins": [
+      {
+       "label": "Paycheck",
+       "cents": 210000,
+       "count": 1,
+       "kind": "income"
+      },
+      {
+       "label": "Side gig",
+       "cents": 30000,
+       "count": 1,
+       "kind": "income"
+      },
+      {
+       "label": "AUTOPAY PAYMENT - THANK YOU",
+       "cents": 15000,
+       "count": 1,
+       "kind": "income"
+      },
+      {
+       "label": "Payment received",
+       "cents": 7000,
+       "count": 1,
+       "kind": "income"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Other",
+       "cents": 15000,
+       "count": 3,
+       "kind": "spending"
+      }
+     ]
+    },
+    "expected": null
+   }
+  ],
   "weekday": [
    {
     "wd": 1,
@@ -21139,6 +25599,75 @@
    }
   ],
   "periods": null,
+  "monthDetail": [
+   {
+    "soFar": {
+     "inCents": 0,
+     "outCents": 0,
+     "ins": [],
+     "outs": []
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 0,
+     "outCents": 0,
+     "ins": [],
+     "outs": []
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 0,
+     "outCents": 0,
+     "ins": [],
+     "outs": []
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 0,
+     "outCents": 0,
+     "ins": [],
+     "outs": []
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 0,
+     "outCents": 0,
+     "ins": [],
+     "outs": []
+    },
+    "expected": null
+   },
+   {
+    "soFar": {
+     "inCents": 0,
+     "outCents": 0,
+     "ins": [],
+     "outs": []
+    },
+    "expected": {
+     "inCents": 0,
+     "outCents": 25000,
+     "ins": [],
+     "outs": [
+      {
+       "label": "Everyday budgets left",
+       "cents": 25000,
+       "count": 0,
+       "kind": "budget"
+      }
+     ]
+    }
+   }
+  ],
+  "periodDetail": null,
   "weekday": [
    {
     "wd": 1,

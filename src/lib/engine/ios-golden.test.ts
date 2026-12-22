@@ -48,7 +48,7 @@ import { DEMO_SOMEDAY, somedayFits, somedaySlows, somedaySorted, somedayWays } f
 import { dayShape, dueTrips, leanDays } from "../view/day-shape";
 import { daySpendOf, limitLogs, streakHistoryOf, streakOf, weekRecapOf } from "../view/streak";
 import { noticed } from "../view/noticed";
-import { cashFlow, monthBuckets, payPeriodBuckets } from "../view/spend";
+import { cashFlow, flowDetail, flowItems, monthBuckets, payPeriodBuckets } from "../view/spend";
 import { fixedCosts, weekdayShape } from "../view/insights";
 import { confirmedOneOffs } from "../view/one-offs";
 import { pastWeekdays, planDays, roomSuggestion } from "../view/plan-days";
@@ -1380,6 +1380,9 @@ describe("iOS golden fixtures", () => {
           input,
           months: cashFlow(s, input.today, monthBuckets(input.today)),
           periods: periods ? cashFlow(s, input.today, periods) : null,
+          // Each period grouped, so far and expected (this month with $250 of everyday budget still to spend).
+          monthDetail: monthBuckets(input.today).map((b) => flowDetail(flowItems(s, input.today, b), b.current ? 25_000 : 0)),
+          periodDetail: periods ? periods.map((b) => flowDetail(flowItems(s, input.today, b))) : null,
           weekday: weekdayShape(input.transactions, input.today),
           fixed: fixedCosts(s, input.today),
         }));

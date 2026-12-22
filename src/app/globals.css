@@ -504,3 +504,9 @@ html { touch-action: manipulation; }
 @media (pointer: coarse) {
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea { font-size: 16px !important; }
 }
+
+/* A bar that includes money still to come: striped, so it reads as "expected" without colour alone. */
+.bar-ahead {
+  background-image: repeating-linear-gradient(135deg, rgb(255 255 255 / 0.38) 0 3px, transparent 3px 7px);
+  opacity: 0.8;
+}

@@ -192,3 +192,50 @@ export function categoryHistory(s: Snapshot, category: string, buckets: Bucket[]
       .reduce((sum, t) => sum + t.amountCents, 0),
   }));
 }
+
+export interface FlowGroup {
+  label: string;
+  cents: Cents;
+  /** How many items it adds up (0 for the budget line). */
+  count: number;
+  /** What it mostly is, for its icon: the first item's kind, or "budget" for everyday budgets still to spend. */
+  kind: FlowItem["kind"] | "budget";
+}
+export interface FlowSide {
+  inCents: Cents;
+  outCents: Cents;
+  ins: FlowGroup[];
+  outs: FlowGroup[];
+}
+/**
+ * One period's money in and out, grouped: in by category (or name, for a paycheck), out by category, savings
+ * as one line. "So far" is only what happened; "expected" adds what's still coming (bills, paychecks, plans)
+ * and, for this month, the everyday budget you still have to spend. Expected is null when nothing is coming.
+ */
+export function flowDetail(items: { in: FlowItem[]; out: FlowItem[] }, budgetLeftCents = 0): { soFar: FlowSide; expected: FlowSide | null } {
+  const groups = (xs: FlowItem[], key: (x: FlowItem) => string) => {
+    const m = new Map<string, FlowGroup>();
+    for (const x of xs) {
+      const k = key(x);
+      const g = m.get(k) ?? { label: k, cents: 0, count: 0, kind: x.kind };
+      g.cents += x.cents;
+      g.count += 1;
+      m.set(k, g);
+    }
+    return [...m.values()];
+  };
+  const inKey = (x: FlowItem) => x.category || x.label;
+  const outKey = (x: FlowItem) => (x.kind === "savings" ? "Savings" : x.category || "Other");
+  const order = (a: FlowGroup, b: FlowGroup) => b.cents - a.cents || (a.label < b.label ? -1 : a.label > b.label ? 1 : 0);
+  const side = (ins: FlowItem[], outs: FlowItem[], budget: number): FlowSide => {
+    const i = groups(ins, inKey).sort(order);
+    const o = groups(outs, outKey);
+    if (budget > 0) o.push({ label: "Everyday budgets left", cents: budget, count: 0, kind: "budget" });
+    o.sort(order);
+    return { inCents: i.reduce((a, g) => a + g.cents, 0), outCents: o.reduce((a, g) => a + g.cents, 0), ins: i, outs: o };
+  };
+  const done = (x: FlowItem) => x.when === "done";
+  const soFar = side(items.in.filter(done), items.out.filter(done), 0);
+  const coming = items.in.some((x) => !done(x)) || items.out.some((x) => !done(x)) || budgetLeftCents > 0;
+  return { soFar, expected: coming ? side(items.in, items.out, Math.max(0, budgetLeftCents)) : null };
+}
