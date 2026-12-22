@@ -203,7 +203,7 @@ export function noticed(s: Snapshot, today: ISODate, limit = 8): Noticed[] {
       out.push({
         id: `win-${c}-${starts[5]}`, kind: "win", icon: c, tone: "good", category: c,
         title: `${c} down last month`,
-        stat: `${usd(usualBefore - last)} kept`,
+        stat: `${usd(usualBefore - last)} less`,
         detail: `${usd(last)} last month, against a usual ${usd(usualBefore)}. You kept ${usd(usualBefore - last)}.`,
         impactCents: usualBefore - last, bars: barsFor(arr), avgCents: Math.round(usualBefore), actions: [],
       });

@@ -4018,7 +4018,7 @@
     "tone": "good",
     "category": "Groceries",
     "title": "Groceries down last month",
-    "stat": "$173 kept",
+    "stat": "$173 less",
     "detail": "$296 last month, against a usual $470. You kept $173.",
     "impactCents": 17335,
     "bars": [
@@ -8122,7 +8122,7 @@
     "tone": "good",
     "category": "Groceries",
     "title": "Groceries down last month",
-    "stat": "$278 kept",
+    "stat": "$278 less",
     "detail": "$260 last month, against a usual $538. You kept $278.",
     "impactCents": 27750,
     "bars": [
@@ -8280,7 +8280,7 @@
     "tone": "good",
     "category": "Transport",
     "title": "Transport down last month",
-    "stat": "$81 kept",
+    "stat": "$81 less",
     "detail": "$32 last month, against a usual $114. You kept $81.",
     "impactCents": 8125,
     "bars": [
@@ -12413,7 +12413,7 @@
     "tone": "good",
     "category": "Groceries",
     "title": "Groceries down last month",
-    "stat": "$193 kept",
+    "stat": "$193 less",
     "detail": "$337 last month, against a usual $530. You kept $193.",
     "impactCents": 19275,
     "bars": [
@@ -16524,7 +16524,7 @@
     "tone": "good",
     "category": "Groceries",
     "title": "Groceries down last month",
-    "stat": "$193 kept",
+    "stat": "$193 less",
     "detail": "$337 last month, against a usual $530. You kept $193.",
     "impactCents": 19275,
     "bars": [
@@ -20627,7 +20627,7 @@
     "tone": "good",
     "category": "Groceries",
     "title": "Groceries down last month",
-    "stat": "$172 kept",
+    "stat": "$172 less",
     "detail": "$394 last month, against a usual $566. You kept $172.",
     "impactCents": 17162.5,
     "bars": [
@@ -20709,7 +20709,7 @@
     "tone": "good",
     "category": "Transport",
     "title": "Transport down last month",
-    "stat": "$59 kept",
+    "stat": "$59 less",
     "detail": "$53 last month, against a usual $112. You kept $59.",
     "impactCents": 5937.5,
     "bars": [
@@ -24839,7 +24839,7 @@
     "tone": "good",
     "category": "Groceries",
     "title": "Groceries down last month",
-    "stat": "$259 kept",
+    "stat": "$259 less",
     "detail": "$260 last month, against a usual $519. You kept $259.",
     "impactCents": 25900,
     "bars": [
@@ -24928,7 +24928,7 @@
     "tone": "good",
     "category": "Transport",
     "title": "Transport down last month",
-    "stat": "$65 kept",
+    "stat": "$65 less",
     "detail": "$32 last month, against a usual $97. You kept $65.",
     "impactCents": 6500,
     "bars": [
@@ -28995,7 +28995,7 @@
     "tone": "good",
     "category": "Groceries",
     "title": "Groceries down last month",
-    "stat": "$147 kept",
+    "stat": "$147 less",
     "detail": "$296 last month, against a usual $443. You kept $147.",
     "impactCents": 14660,
     "bars": [
@@ -33099,7 +33099,7 @@
     "tone": "good",
     "category": "Groceries",
     "title": "Groceries down last month",
-    "stat": "$224 kept",
+    "stat": "$224 less",
     "detail": "$327 last month, against a usual $551. You kept $224.",
     "impactCents": 22375,
     "bars": [
@@ -37312,7 +37312,7 @@
     "tone": "good",
     "category": "Groceries",
     "title": "Groceries down last month",
-    "stat": "$193 kept",
+    "stat": "$193 less",
     "detail": "$337 last month, against a usual $530. You kept $193.",
     "impactCents": 19275,
     "bars": [
@@ -41561,7 +41561,7 @@
     "tone": "good",
     "category": "Groceries",
     "title": "Groceries down last month",
-    "stat": "$193 kept",
+    "stat": "$193 less",
     "detail": "$337 last month, against a usual $530. You kept $193.",
     "impactCents": 19275,
     "bars": [
@@ -45798,7 +45798,7 @@
     "tone": "good",
     "category": "Groceries",
     "title": "Groceries down last month",
-    "stat": "$193 kept",
+    "stat": "$193 less",
     "detail": "$337 last month, against a usual $530. You kept $193.",
     "impactCents": 19275,
     "bars": [
@@ -50640,7 +50640,7 @@
     "tone": "good",
     "category": "Groceries",
     "title": "Groceries down last month",
-    "stat": "$193 kept",
+    "stat": "$193 less",
     "detail": "$337 last month, against a usual $530. You kept $193.",
     "impactCents": 19275,
     "bars": [
@@ -55613,7 +55613,7 @@
     "tone": "good",
     "category": "Groceries",
     "title": "Groceries down last month",
-    "stat": "$193 kept",
+    "stat": "$193 less",
     "detail": "$337 last month, against a usual $530. You kept $193.",
     "impactCents": 19275,
     "bars": [
@@ -59767,7 +59767,7 @@
     "tone": "good",
     "category": "Groceries",
     "title": "Groceries down last month",
-    "stat": "$173 kept",
+    "stat": "$173 less",
     "detail": "$296 last month, against a usual $470. You kept $173.",
     "impactCents": 17335,
     "bars": [

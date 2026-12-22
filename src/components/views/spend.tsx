@@ -33,6 +33,7 @@ import { BillsOverview } from "@/components/bills-overview";
 import { fixedCosts } from "@/lib/view/insights";
 import type { FlowItem } from "@/lib/view/spend";
 import { BudgetView } from "@/components/budget-view";
+import { flowCards } from "@/lib/view/flow-cards";
 import { buildBudget, categoryItems, spendingReport } from "@/lib/view/budget";
 import { budgetMonth, type MonthLine } from "@/lib/view/budget-month";
 import { buildDashboard, monthlyEquivalent } from "@/lib/view/dashboard";
@@ -338,7 +339,7 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
         })()}
 
         {section === "bills" && (
-          <AutopilotView everydayCents={budgetMonth(snapshot, today, monthStart, plans).everyday.cents} snapshot={snapshot} today={today} base={base} part={partParam} sort={sort} q={q} accounts={accounts} hasAccounts={hasAccounts} ai={ai} dupes={dupes} suggestions={suggestions} tile={tile} />
+          <AutopilotView flow={dash ? flowCards(snapshot, today, dash) : undefined} everydayCents={budgetMonth(snapshot, today, monthStart, plans).everyday.cents} snapshot={snapshot} today={today} base={base} part={partParam} sort={sort} q={q} accounts={accounts} hasAccounts={hasAccounts} ai={ai} dupes={dupes} suggestions={suggestions} tile={tile} />
         )}
 
         {section === "flow" && <FlowView snapshot={snapshot} today={today} base={base} month={monthParam} hide={!!snapshot.profile.hideAmounts} />}
@@ -347,7 +348,7 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
           {ai && <TidyNames count={namesToTidy(snapshot, namesTried(snapshot), 60).length} />}
           {ai && <CategoryFixReview smart initial={fixes} />}
           {ai && <MerchantMatchLoader />}
-          <TransactionList plans={plansForPairing(planResults(snapshot, today))} action={hasAccounts ? <AddButton soft what="transaction" accounts={accounts} today={today} /> : undefined} txns={txns} accounts={accounts} today={today} monthStart={monthStart} report={report} catItems={catItems} categories={yourCategories} rules={snapshot.rules} />
+          <TransactionList plans={plansForPairing(planResults(snapshot, today))} action={hasAccounts ? <AddButton icon what="transaction" accounts={accounts} today={today} /> : undefined} txns={txns} accounts={accounts} today={today} monthStart={monthStart} report={report} catItems={catItems} categories={yourCategories} rules={snapshot.rules} />
           <ListGroup label="Transfers & card payments">
             {transfers.length === 0 && <p className="px-4 py-3 text-sm text-muted">None added by hand. Repeating moves, like savings transfers and card payments, are under <Link href={`${base}/spend/bills`} className="font-semibold text-brand">Bills</Link>.</p>}
             {transfers.slice(0, 5).map((t) => <TransferRow key={t.id} t={t} name={accountName} />)}

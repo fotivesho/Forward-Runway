@@ -187,8 +187,8 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
           title="Coming up"
           action={
             <span className="flex items-center gap-1">
-              <AddPlanButton snapshot={snapshot} today={today} nextPayday={m.nextPayday} events={m.planned} calendarIncomplete={m.coverage.incomplete} className="btn btn-ghost btn-sm" />
-              <Link href={base + "/plan"} className="btn btn-ghost btn-sm">Plan →</Link>
+              <AddPlanButton snapshot={snapshot} today={today} nextPayday={m.nextPayday} events={m.planned} calendarIncomplete={m.coverage.incomplete} className="tap rounded-full px-2 py-1 text-[15px] font-medium text-brand-strong hover:bg-brand/10" />
+              <Link href={base + "/plan"} className="tap rounded-full px-2 py-1 text-[15px] font-medium text-brand-strong hover:bg-brand/10">Plan →</Link>
             </span>
           }
         >

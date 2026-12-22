@@ -165,8 +165,8 @@ export function ReportsView({
 
       {rows.length > 0 && <section className="panel p-4 sm:p-5" aria-labelledby="cats-title">
         <div className="flex items-baseline justify-between gap-2">
-          <h2 id="cats-title" className="flex items-center text-base font-bold text-ink">Categories{usual && <Info label="Usually">&ldquo;Usually&rdquo; is your middle month of the last three, so one big month doesn&apos;t skew it. It&apos;s what you tend to spend, not your budget (your budget is what you plan to spend). Noticed compares against the months before a change started, so its number can differ.</Info>}</h2>
-          <span className="text-xs text-muted">{picked ? `${periodName(picked)} vs avg` : frac < 0.2 ? "Early in the month: your averages" : frac < 1 ? "So far vs your usual pace" : "vs avg"}</span>
+          <h2 id="cats-title" className="flex items-center text-base font-bold text-ink">Categories{usual && <Info label="Usually">&ldquo;Usually&rdquo; is your middle month of the last three, so one big month doesn&apos;t skew it. It&apos;s what you tend to spend, not your budget (your budget is what you plan to spend). Mid-month, each row compares with what you&apos;d usually have spent by this day: usual × days so far ÷ days in the month. One-off buys you marked aren&apos;t counted in &ldquo;usually&rdquo;. Noticed compares against the months before a change started, so its number can differ.</Info>}</h2>
+          <span className="text-xs text-muted">{picked ? `${periodName(picked)} vs avg` : frac < 0.2 ? "Early in the month: your averages" : frac < 1 ? (usual ? `So far vs usual by the ${ordinal(dayOfMonth)}` : "So far vs your usual pace") : "vs avg"}</span>
         </div>
         <ul className="mt-2 divide-y divide-line">
           {(quietOpen ? rows : rows.filter((r) => r.now > 0 || rows.every((x) => x.now <= 0))).filter((r) => billsOpen || !fixedCat(r.c) || rows.every((x) => fixedCat(x.c))).map((r) => {
@@ -177,7 +177,7 @@ export function ReportsView({
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[16px] font-semibold text-ink">{r.c}</span>
                     {u(r.c) ? (
-                      <span className="block truncate text-[13px] text-faint">usually <Money cents={u(r.c)!.usualCents} whole />/mo</span>
+                      <span className="block truncate text-[13px] text-faint">{dayOfMonth < monthLen ? <>usually <Money cents={Math.round((u(r.c)!.usualCents * dayOfMonth) / monthLen)} whole /> by now</> : <>usually <Money cents={u(r.c)!.usualCents} whole />/mo</>}</span>
                     ) : (
                       <span className="block text-[13px] text-faint">{r.avg > 0 ? <>avg <Money cents={r.avg} whole /> a {by === "month" ? "month" : "pay period"}</> : <>Nothing here in recent {by === "month" ? "months" : "pay periods"}</>}</span>
                     )}
@@ -207,7 +207,7 @@ export function ReportsView({
 
       {cat && (
         <Modal open onClose={() => setCat(null)} icon={cat} title={cat} action={<CategoryEditButton name={cat} onChanged={() => setCat(null)} />} subtitle={<>Last {range} {by === "month" ? "months" : "pay periods"}</>}>
-          <CategoryReport cat={cat} data={data} items={items[cat] ?? []} by={by} periodName={periodName} usualCents={live ? u(cat)?.usualCents : undefined} />
+          <CategoryReport cat={cat} data={data} items={items[cat] ?? []} by={by} periodName={periodName} usualCents={live ? u(cat)?.usualCents : undefined} today={today} />
         </Modal>
       )}
     </div>
@@ -222,7 +222,7 @@ export function ReportsView({
  */
 export const monthPeriodName = (m: SpendingReport[number]) => `${m.label} ${m.month.slice(0, 4)}`;
 
-export function CategoryReport({ cat, data, items, by = "month", periodName = monthPeriodName, usualCents: given, children }: { cat: string; data: SpendingReport; items: CategoryItem[]; by?: "month" | "period"; periodName?: (m: SpendingReport[number]) => string; /** Your usual month for it (the same number as the row that opened this), used instead of a plain average so the two agree. */ usualCents?: number; children?: React.ReactNode }) {
+export function CategoryReport({ cat, data, items, by = "month", periodName = monthPeriodName, usualCents: given, today, children }: { /** The page's today (the same date the row used), so the row and the sheet never disagree by a day. */ today?: string; cat: string; data: SpendingReport; items: CategoryItem[]; by?: "month" | "period"; periodName?: (m: SpendingReport[number]) => string; /** Your usual month for it (the same number as the row that opened this), used instead of a plain average so the two agree. */ usualCents?: number; children?: React.ReactNode }) {
   const shared = useContext(UsualCtx);
   const usualCents = given ?? (by === "month" && shared?.[cat] ? shared[cat] : undefined);
   const hide = useHideAmounts();
@@ -245,7 +245,12 @@ export function CategoryReport({ cat, data, items, by = "month", periodName = mo
   const to = picked?.end ?? now.end;
   const list = items.filter((i) => i.date >= from && i.date <= to);
   const rows = list;
-  const pace = avg ? nowCents / avg : 0;
+  // How far into this month or period today is, and what you'd usually have spent by now: the number that ties "this month" to "usually".
+  const day = today ?? localToday();
+  const frac = now.current ? Math.min(1, (diffDays(now.month, day) + 1) / (diffDays(now.month, now.end) + 1)) : 1;
+  const byNow = usualCents != null ? Math.round(usualCents * frac) : null;
+  // One rule for amber everywhere: at least $25 past usual by now (as the row's "+$X vs usual").
+  const overNow = byNow != null && now.current ? Math.round(nowCents / 100) - Math.round(byNow / 100) >= 25 : avg > 0 && nowCents > avg * 1.1;
   // The one before this: a plain fact, so it can't disagree with what Insights noticed.
   const prevBar = shown[shown.findIndex((m) => m.month === now.month) - 1] ?? null;
 
@@ -256,17 +261,17 @@ export function CategoryReport({ cat, data, items, by = "month", periodName = mo
       <ul className={`grid gap-2 text-center ${prevBar == null ? "grid-cols-2" : "grid-cols-3"}`}>
         <li className="rounded-xl bg-surface-2/60 px-1 py-2">
           <span className="block text-[11px] text-faint">This {unit}</span>
-          <span className={`block font-num text-lg leading-tight ${pace > 1.1 ? "text-warn" : "text-display"}`}><Money cents={nowCents} whole /></span>
+          <span className={`block font-num text-lg leading-tight ${overNow ? "text-warn" : "text-ink"}`}><Money cents={nowCents} whole /></span>
           {/* With your usual month known, the same "vs usual by today" the Insights row shows. */}
           {usualCents != null && now.current
-            ? <VsUsual small now={nowCents} byNow={Math.round(usualCents * Math.min(1, (diffDays(now.month, localToday()) + 1) / (diffDays(now.month, now.end) + 1)))} />
-            : <VsAvg now={nowCents} avg={avg} small frac={now.current ? Math.min(1, (diffDays(now.month, localToday()) + 1) / (diffDays(now.month, now.end) + 1)) : 1} />}
+            ? <VsUsual small now={nowCents} byNow={byNow!} showBase={frac < 1} />
+            : <VsAvg now={nowCents} avg={avg} small frac={frac} />}
         </li>
         <li className="rounded-xl bg-surface-2/60 px-1 py-2">
           {/* Nothing before this month: new, not "average $0". */}
           <span className="block text-[11px] text-faint">{usualCents != null ? "Usually" : avg > 0 ? "Average" : "History"}</span>
           <span className="block font-num text-lg leading-tight text-display">{usualCents != null || avg > 0 ? <Money cents={avg} whole /> : "New"}</span>
-          <span className="block text-[11px] text-faint">{usualCents != null || avg > 0 ? `a ${unit}` : `this ${unit}`}</span>
+          <span className="block text-[11px] text-faint">{usualCents != null || avg > 0 ? `for a whole ${unit}` : `this ${unit}`}</span>
         </li>
         {prevBar != null && <li className="rounded-xl bg-surface-2/60 px-1 py-2">
           <span className="block text-[11px] text-faint">Last {unit}</span>
@@ -284,11 +289,13 @@ export function CategoryReport({ cat, data, items, by = "month", periodName = mo
             const v = m.categories[cat] ?? 0;
             const on = pick === m.month;
             const dim = pick != null && !on;
+            // The bar still going is judged against usual by now (the same as the tile above); finished ones against the whole month.
+            const hot = m.current && byNow != null ? Math.round(v / 100) - Math.round(byNow / 100) >= 25 : v > avg * 1.1 && avg > 0;
             return (
               <li key={m.month}>
                 <button type="button" onClick={() => setPick(on ? null : m.month)} aria-pressed={on} aria-label={`${periodName(m)}: ${hide ? "hidden" : shortMoney(v)}`} className="flex w-full flex-col items-center">
                   <span className="flex h-32 w-full items-end justify-center">
-                    <span className={`w-full max-w-[22px] rounded-full transition ${m.current ? "opacity-60" : ""} ${dim ? "opacity-25" : ""}`} style={{ height: `${Math.max(v ? 4 : 0, (v / max) * 100)}%`, background: `linear-gradient(to top, color-mix(in srgb, var(${v > avg * 1.1 && avg > 0 ? "--color-warn" : "--color-brand"}) 50%, transparent), var(${v > avg * 1.1 && avg > 0 ? "--color-warn" : "--color-brand"}))`, boxShadow: on ? "0 0 12px -2px var(--color-brand)" : undefined }} />
+                    <span className={`w-full max-w-[22px] rounded-full transition ${m.current ? "opacity-60" : ""} ${dim ? "opacity-25" : ""}`} style={{ height: `${Math.max(v ? 4 : 0, (v / max) * 100)}%`, background: `linear-gradient(to top, color-mix(in srgb, var(${hot ? "--color-warn" : "--color-brand"}) 50%, transparent), var(${hot ? "--color-warn" : "--color-brand"}))`, boxShadow: on ? "0 0 12px -2px var(--color-brand)" : undefined }} />
                   </span>
                   <span className={`mt-1 h-4 text-[11px] ${on ? "font-bold text-ink" : "text-faint"}`}>{by === "month" ? m.label : `${Number(m.month.slice(5, 7))}/${Number(m.month.slice(8))}`}</span>
                 </button>
@@ -298,7 +305,7 @@ export function CategoryReport({ cat, data, items, by = "month", periodName = mo
         </ol>
         {(shown.some((m) => m.current) || shown.some((m) => avg > 0 && (m.categories[cat] ?? 0) > avg * 1.1)) && (
           <p className="mt-1 flex flex-wrap gap-x-3 text-[11px] text-muted">
-            {shown.some((m) => m.current) && <span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-brand opacity-60" />Lighter: {by === "month" ? "this month" : "this period"} so far</span>}
+            {shown.some((m) => m.current) && <span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-muted opacity-50" />Faded bar: {by === "month" ? "this month" : "this period"} so far (not finished)</span>}
             {shown.some((m) => avg > 0 && (m.categories[cat] ?? 0) > avg * 1.1) && <span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-warn" />Over {usualCents != null ? "usual" : "avg"}</span>}
           </p>
         )}
@@ -367,14 +374,14 @@ const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "Ju
 const monthYear = (key: string) => `${MONTH_NAMES[Number(key.slice(5, 7)) - 1]} ${key.slice(0, 4)}`;
 
 /** This month so far against your usual by this day, in dollars (the top card's numbers): "+$173", "−$40", "on pace". */
-function VsUsual({ now, byNow, small, short }: { now: number; byNow: number; small?: boolean; /** In a list row: "+$72 vs usual", so the name keeps its room. */ short?: boolean }) {
+function VsUsual({ now, byNow, small, short, showBase }: { now: number; byNow: number; small?: boolean; /** In a list row: "+$72 vs usual", so the name keeps its room. */ short?: boolean; /** Say what "usual so far" is ("than the $319 usual by now"), so the numbers add up on screen. */ showBase?: boolean }) {
   // From the whole dollars shown, so "$528 vs $457" reads "+$71", not "+$72".
   const d = Math.round(now / 100) * 100 - Math.round(byNow / 100) * 100;
   const size = small ? "text-[11px]" : "text-[13px]";
   if (Math.abs(d) < 2_500) return <span className={`block ${size} whitespace-nowrap text-faint`}>{short ? "≈ usual" : "about usual so far"}</span>;
   if (short) return <span className={`block ${size} whitespace-nowrap font-semibold ${d > 0 ? "text-warn" : "text-brand"}`}>{d > 0 ? "+" : "−"}<Money cents={Math.abs(d)} whole /> vs usual</span>;
   // Against your usual by this day (not the budget), so it says "usual".
-  return <span className={`block ${size} font-semibold ${d > 0 ? "text-warn" : "text-brand"}`}><Money cents={Math.abs(d)} whole /> {d > 0 ? "more" : "less"} than usual so far</span>;
+  return <span className={`block ${size} font-semibold ${d > 0 ? "text-warn" : "text-brand"}`}><Money cents={Math.abs(d)} whole /> {d > 0 ? "more" : "less"} than {showBase ? <>the <Money cents={byNow} whole /> usual by now</> : "usual so far"}</span>;
 }
 
 /** How far from average: "+20%" in amber when higher, "−15%" in green when lower, "≈ avg" when close. */
@@ -389,4 +396,10 @@ function VsAvg({ now, avg, small, frac = 1 }: { now: number; avg: number; small?
 function localToday() {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+/** 21 → "21st". */
+function ordinal(n: number) {
+  const t = n % 100;
+  return `${n}${t >= 11 && t <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] ?? "th"}`;
 }

@@ -218,7 +218,7 @@ public struct Noticed: Codable, Sendable, Hashable, Identifiable {
             let usualBefore = JS.median(pastFive)
             if pastFive.count >= 2 && JS.median(dbl(slice(n, first, 5))) >= 2 && last > 0 && Double(last) <= usualBefore * 0.75 && usualBefore - Double(last) >= 5_000 {
                 out.append(Noticed(id: "win-\(c)-\(starts[5].iso)", kind: "win", icon: c, tone: "good", title: "\(c) down last month",
-                    stat: "\(usd(usualBefore - Double(last))) kept",
+                    stat: "\(usd(usualBefore - Double(last))) less",
                     detail: "\(usd(Double(last))) last month, against a usual \(usd(usualBefore)). You kept \(usd(usualBefore - Double(last))).",
                     impactCents: usualBefore - Double(last), category: c, bars: barsFor(arr), avgCents: r(usualBefore)))
             }

@@ -191,12 +191,13 @@ export function TransactionList({
           <span className="sr-only">Search transactions</span>
           <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search" className="pill-input min-w-0 flex-1 border-0 bg-transparent py-2.5 text-[15px] text-ink outline-none ring-0 placeholder:text-faint focus:ring-0" />
         </label>
-        <button type="button" onClick={() => setShowFilters((v) => !v)} aria-expanded={showFilters || !!(acct || range || wd)} aria-label="Filters" title="Filters" className={`press flex size-10 shrink-0 items-center justify-center rounded-full ${acct || range || wd ? "bg-brand text-brand-ink" : "bg-surface-2/80 text-ink"}`}><SlidersHorizontal size={17} aria-hidden /></button>
-        <button type="button" onClick={() => (picking ? endPick() : (setPicking(true), setBulkNote(null)))} className="tap shrink-0 px-1 text-[15px] font-semibold text-brand-strong">{picking ? "Done" : "Select"}</button>
-        {!picking && action}
+        <button type="button" onClick={() => setShowFilters((v) => !v)} aria-expanded={showFilters || !!(acct || range || wd)} aria-label="Filters" title="Filters" className={`press flex size-11 shrink-0 items-center justify-center rounded-full ${acct || range || wd ? "bg-brand text-brand-ink" : "bg-surface-2/80 text-ink"}`}><SlidersHorizontal size={17} aria-hidden /></button>
+        {picking ? <button type="button" onClick={endPick} className="tap shrink-0 px-1 text-[15px] font-semibold text-brand-strong">Done</button> : action}
       </div>
       {bulkNote && <p className="mb-2 px-1.5 text-[13px] text-muted" aria-live="polite">{bulkNote}</p>}
       {(showFilters || !!(acct || range || wd)) && <div className="-mx-1 -mt-1 mb-3 flex gap-2 overflow-x-auto px-1 pb-0.5">
+        {/* Select lives with the filters: picking several transactions to change at once. */}
+        {!picking && <button type="button" onClick={() => { setPicking(true); setBulkNote(null); setShowFilters(false); }} className="press min-h-11 shrink-0 rounded-full bg-surface-2/80 px-4 text-[14px] font-semibold text-brand-strong">Select several</button>}
         <FilterSelect label="Account" value={acct} onChange={setAcct} options={[{ value: "", label: "All accounts", icon: "bank" }, ...accounts.filter((a) => !a.archived && txns.some((t) => t.accountId === a.id)).map((a) => ({ value: a.id, label: a.name, icon: accountGlyph(a.kind) }))]} />
         <FilterSelect label="Time" value={range} onChange={(v) => { setRange(v); setPeriod(null); }} options={[{ value: "", label: "Any time", icon: "plan" }, ...Object.entries(ranges).map(([k, v]) => ({ value: k, label: v.label, icon: "plan" }))]} />
         <FilterSelect label="Category" value={cat ?? ""} onChange={(v) => setCat(v || null)} options={[{ value: "", label: "All categories", icon: "spend" }, ...allCats.map((c) => ({ value: c, label: c, icon: c }))]} />

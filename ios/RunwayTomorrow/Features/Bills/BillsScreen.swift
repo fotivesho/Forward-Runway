@@ -716,6 +716,8 @@ struct AutopilotView: View {
         let a = d.auto
         VStack(alignment: .leading, spacing: 16) {
             AutoHero(a: a, mode: d.month.mode, monthName: monthsLong[today.month - 1], budgetsCents: everydayCents)
+            // In vs out: pay coming in against everything going out (moved here from Insights, as on the website).
+            InOutCard(input: input, own: Dictionary(budgets.map { ($0.name, $0.monthlyCents) }, uniquingKeysWith: { _, last in last }))
             let count = d.looks.count + dupeCount
             if count > 0 {
                 NavigationLink(value: AutoRoute.look) {

@@ -64,7 +64,6 @@ struct InsightsView: View {
             if let cards {
                 // The short page: this month vs usual, what we noticed, and categories. The rest waits under More insights.
                 if let m = cards.month, m.usualMonthCents > 0 { MonthPulseCard(m: m) }
-                CashFlowCard(months: cards.months, periods: cards.periods, monthDetail: cards.monthDetail, periodDetail: cards.periodDetail)
                 VStack(alignment: .leading, spacing: 12) {
                     SectionTitle(text: "Noticed")
                     NoticedSection(items: cards.noticed, today: today)
@@ -443,6 +442,51 @@ private extension Array where Element == BillShare {
 
 // MARK: - Money in vs out
 
+/// In vs out on Money › Bills (the website's autopilot-view.tsx): builds flow-cards.ts's data, then the card below.
+struct InOutCard: View {
+    let input: EngineInput
+    let own: [String: Cents]
+    @AppStorage(PlanStore.key) private var plansData = Data()
+
+    nonisolated private struct Built: Sendable {
+        var months: [FlowBucket] = []
+        var periods: [FlowBucket]?
+        var monthDetail: [Budget.FlowDetail] = []
+        var periodDetail: [Budget.FlowDetail]?
+    }
+    nonisolated private struct Key: Equatable { let input: EngineInput; let own: [String: Cents]; let plans: Data }
+    @State private var built: Built?
+
+    var body: some View {
+        Group {
+            if let b = built, !b.months.isEmpty {
+                CashFlowCard(months: b.months, periods: b.periods, monthDetail: b.monthDetail, periodDetail: b.periodDetail)
+            }
+        }
+        .task(id: Key(input: input, own: own, plans: plansData)) {
+            let input = input, own = own, prefs = CloudSync.budgetPrefs(), book = PlanStore.decode(plansData)
+            let b = await Task.detached(priority: .userInitiated) {
+                let today = input.today
+                let periods = CashFlow.payPeriodBuckets(input, today: today)
+                let limits = PlanStore.limits(input, book)
+                let plans = PlanStore.budgetPlans(limits)
+                let st = PlanStore.spendToday(input, limits, own: own, prefs: prefs)
+                let left = st.budgetCents != nil ? max(0, st.leftCents) : 0
+                func detail(_ b: FlowBucket, _ budget: Cents) -> Budget.FlowDetail {
+                    let it = Budget.flowItems(input, start: b.start, end: b.end, plans: plans)
+                    return Budget.flowDetail(ins: it.ins, outs: it.outs, budgetLeftCents: budget)
+                }
+                let mb = CashFlow.monthBuckets(today)
+                return Built(months: CashFlow.of(input, today: today, buckets: mb),
+                             periods: periods.map { CashFlow.of(input, today: today, buckets: $0) },
+                             monthDetail: mb.map { detail($0, $0.current ? left : 0) },
+                             periodDetail: periods.map { $0.map { detail($0, 0) } })
+            }.value
+            withAnimation(.smooth) { built = b }
+        }
+    }
+}
+
 /// Money in vs out by month or pay period (spend-insights.tsx CashFlowCard): this period at a glance, so far or
 /// with plans and budgets still to come, then tap any period for what's behind it, grouped.
 private struct CashFlowCard: View {
@@ -472,7 +516,7 @@ private struct CashFlowCard: View {
             let net = side.inCents - side.outCents
             VStack(alignment: .leading, spacing: 14) {
                 HStack {
-                    Text("Cash flow").font(.title3.weight(.bold)).foregroundStyle(Theme.display)
+                    Text("In vs out").font(.title3.weight(.bold)).foregroundStyle(Theme.display)
                     Spacer()
                 }
                 if periods != nil {
@@ -824,7 +868,7 @@ private struct CategoriesCard: View {
             Glyph(style: CategoryStyle.of(r.c) ?? CategoryStyle.other, size: 38)
             VStack(alignment: .leading, spacing: 2) {
                 Text(r.c).font(.body.weight(.semibold)).lineLimit(1)
-                Text(u.map { "usually \(Format.dollars($0.usualCents)) a month" } ?? (r.avg > 0 ? "avg \(Format.dollars(r.avg)) a month" : "Nothing here in recent months")).font(.caption).foregroundStyle(.secondary)
+                Text(u.map { today.dayOfMonth < monthLen ? "usually \(Format.dollars(Cents((Double($0.usualCents * today.dayOfMonth) / Double(monthLen)).rounded()))) by now" : "usually \(Format.dollars($0.usualCents)) a month" } ?? (r.avg > 0 ? "avg \(Format.dollars(r.avg)) a month" : "Nothing here in recent months")).font(.caption).foregroundStyle(.secondary)
             }
             Spacer(minLength: 8)
             VStack(alignment: .trailing, spacing: 2) {

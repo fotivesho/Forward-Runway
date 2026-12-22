@@ -357,7 +357,7 @@ function prettyName(s: string): string {
 }
 
 /** "+ Add" buttons that open the matching form in a pop-up. */
-export function AddButton({ what, accounts, today, label = "+ Add", row = false, soft = false }: { what: "rule" | "transaction" | "transfer"; accounts: Account[]; today: ISODate; label?: string; /** A list row with a + tile. */ row?: boolean; /** A soft green pill. */ soft?: boolean }) {
+export function AddButton({ what, accounts, today, label = "+ Add", row = false, soft = false, icon = false }: { what: "rule" | "transaction" | "transfer"; accounts: Account[]; today: ISODate; label?: string; /** A list row with a + tile. */ row?: boolean; /** A soft green pill. */ soft?: boolean; /** A round + icon button (44px), beside other round buttons. */ icon?: boolean }) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
   const meta = {
@@ -373,8 +373,8 @@ export function AddButton({ what, accounts, today, label = "+ Add", row = false,
           <span className="text-[15px] font-semibold text-brand">{label}</span>
         </button>
       ) : (
-        <button type="button" className={soft ? "press shrink-0 rounded-full bg-brand/15 px-4 py-2.5 text-sm font-semibold text-brand" : "btn btn-secondary btn-sm"} onClick={() => setOpen(true)}>
-          {label}
+        <button type="button" aria-label={icon ? `Add a ${what}` : undefined} className={icon ? "press flex size-11 shrink-0 items-center justify-center rounded-full bg-brand text-[24px] leading-none text-brand-ink" : soft ? "press shrink-0 rounded-full bg-brand/15 px-4 py-2.5 text-sm font-semibold text-brand-strong" : "btn btn-secondary btn-sm"} onClick={() => setOpen(true)}>
+          {icon ? <span aria-hidden>+</span> : label}
         </button>
       )}
       <Modal open={open} onClose={close} icon={meta.icon} title={meta.title} subtitle={meta.subtitle}>

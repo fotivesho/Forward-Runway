@@ -8,6 +8,8 @@ import { autopilot, needsLook, type AutoGroupKey, type Autopilot, type Look } fr
 import { monthlyEquivalent } from "@/lib/view/dashboard";
 import type { DuplicateRules } from "@/lib/view/repeats";
 import type { RecurringSuggestion } from "@/lib/view/recurring";
+import { CashFlowCard } from "@/components/spend-insights";
+import type { FlowCardData } from "@/lib/view/flow-cards";
 import { AutoHeader, AutoHero, CloseLink, FlowChart, GROUP_COLOR, GroupRow, ListHead, LookRow, Monogram, ShareBar, SortChips } from "@/components/autopilot";
 import { AddButton, RecurringTiles, type RuleTile } from "@/components/spend-modals";
 import { DuplicateRulesCard } from "@/components/recurring-suggestions";
@@ -38,6 +40,8 @@ function groupOf(r: RecurringRule): Exclude<Part, "look" | "all"> {
 const lookKey = (l: Look) => `${l.kind}:${l.ruleId}:${l.kind === "price_up" ? l.date : l.lastDate}`;
 
 export interface AutoProps {
+  /** In vs out, by month or pay period (shown under the bills card). */
+  flow?: FlowCardData;
   snapshot: Snapshot;
   today: ISODate;
   base: string;
@@ -102,6 +106,8 @@ export function AutopilotView(p: AutoProps) {
       ) : (
         <AutoHero a={a} monthName={monthName(bm.start)} flowHref={`${base}/spend/flow`} mode={bm.mode} budgetsCents={p.everydayCents ?? bm.everyday.cents} budgetHref={`${base}/spend`} />
       )}
+      {/* In vs out: pay coming in against everything going out, by month or pay period. */}
+      {p.flow && <CashFlowCard data={p.flow} />}
       <LookRow count={lookCount} href={`${here}?part=look`} words={words} />
       {a.count > 0 && (
         <div>

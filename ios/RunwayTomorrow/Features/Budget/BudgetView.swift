@@ -929,16 +929,26 @@ struct HistoryCard: View {
     private var avg: Cents { usualCents ?? history.avgCents }
 
     /// With your usual month known: this month against where you usually are by today, the same "vs usual" as Insights.
-    private var vs: (text: String, tone: CategoryHistory.Tone)? {
-        guard let usualCents else { return history.vs.map { ($0.text, $0.tone) } }
+    /// How far into this month today is, and what you'd usually have spent by now: the number that ties "this month" to "usually".
+    private var monthFrac: Double {
         let today = Day.today()
         let start = today.startOfMonth
-        let frac = min(1, Double(start.days(until: today) + 1) / Double(start.days(until: start.endOfMonth) + 1))
+        return min(1, Double(start.days(until: today) + 1) / Double(start.days(until: start.endOfMonth) + 1))
+    }
+    private var byNow: Cents? { usualCents.map { Cents((Double($0) * monthFrac).rounded()) } }
+    /// One rule for amber (reports-view.tsx): the bar still going is judged against usual by now, $25 or more past it.
+    private func isHot(_ bar: CategoryHistory.Bar) -> Bool {
+        if bar.current, let byNow { return Format.whole(bar.cents) - Format.whole(byNow) >= 2_500 }
+        return avg > 0 && Double(bar.cents) > Double(avg) * 1.1
+    }
+    private var vs: (text: String, tone: CategoryHistory.Tone)? {
+        guard let byNow else { return history.vs.map { ($0.text, $0.tone) } }
         // From the whole dollars shown (as on the website).
-        let d = Format.whole(history.nowCents) - Format.whole(Cents((Double(usualCents) * frac).rounded()))
+        let d = Format.whole(history.nowCents) - Format.whole(byNow)
         if abs(d) < 2_500 { return ("about usual so far", .muted) }
-        // Against your usual by this day (not the budget), so it says "usual", as on the website.
-        return ("\(Format.dollars(abs(d))) \(d > 0 ? "more" : "less") than usual so far", d > 0 ? .warn : .brand)
+        // Says what "usual so far" is, so the numbers add up on screen.
+        let base = monthFrac < 1 ? "the \(Format.dollars(byNow)) usual by now" : "usual so far"
+        return ("\(Format.dollars(abs(d))) \(d > 0 ? "more" : "less") than \(base)", d > 0 ? .warn : .brand)
     }
 
     private func color(_ tone: CategoryHistory.Tone) -> Color {
@@ -956,7 +966,7 @@ struct HistoryCard: View {
                      valueTone: (vs?.tone ?? .muted) == .warn ? Theme.warn : Theme.display)
                 // Nothing before this month: new, not "average $0" (as on the website).
                 tile(usualCents != nil ? "Usually" : avg > 0 ? "Average" : "History", usualCents != nil || avg > 0 ? Format.dollars(avg) : "New",
-                     sub: usualCents != nil || avg > 0 ? "a month" : "this month", subTone: .muted, valueTone: Theme.display)
+                     sub: usualCents != nil || avg > 0 ? "for a whole month" : "this month", subTone: .muted, valueTone: Theme.display)
                 // Last month: a plain fact, so it can't disagree with what Insights noticed (as on the website).
                 if let i = history.bars.firstIndex(where: { $0.current }), i > 0 {
                     let prev = history.bars[i - 1]
@@ -992,7 +1002,7 @@ struct HistoryCard: View {
         let height: CGFloat = 120
         let max = CGFloat(history.maxCents)
         let anyCurrent = history.bars.contains { $0.current }
-        let anyHot = avg > 0 && history.bars.contains { Double($0.cents) > Double(avg) * 1.1 }
+        let anyHot = history.bars.contains { isHot($0) }
         return VStack(alignment: .leading, spacing: 6) {
         ZStack(alignment: .bottom) {
             if avg > 0 {
@@ -1007,7 +1017,7 @@ struct HistoryCard: View {
             HStack(alignment: .bottom, spacing: 8) {
                 ForEach(history.bars) { bar in
                     let on = picked == bar.month || (picked == nil && bar.current)
-                    let hot = avg > 0 && Double(bar.cents) > Double(avg) * 1.1
+                    let hot = isHot(bar)
                     let tint = hot ? Theme.warn : Theme.brand
                     Button {
                         withAnimation(.snappy) { picked = bar.current || picked == bar.month ? nil : bar.month }
@@ -1035,7 +1045,7 @@ struct HistoryCard: View {
         .frame(height: height + 22)
             if anyCurrent || anyHot {
                 HStack(spacing: 12) {
-                    if anyCurrent { key(Theme.brand.opacity(0.6), "Lighter: this month so far") }
+                    if anyCurrent { key(Color.secondary.opacity(0.5), "Faded bar: this month so far (not finished)") }
                     if anyHot { key(Theme.warn, "Over \(usualCents != nil ? "usual" : "avg")") }
                 }
             }
