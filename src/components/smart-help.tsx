@@ -355,7 +355,7 @@ export function OneOffReview({ smart, initial, confirmed, demo = false }: {
       setGroups((x) => (x ?? []).filter((y) => y.key !== g.key));
       if (demo) return;
       const r = yes ? await markOneOff(g.ids, g.label) : await markOneOff([], null, g.key);
-      setNote(r.ok ? (yes ? `${g.label} is kept out of your usual now.` : "Got it. It won't be suggested again.") : "Couldn't save that. Try again.");
+      setNote(r.ok ? (yes ? `${g.label} is left out of your usual now.` : "Got it. It won't be suggested again.") : "Couldn't save that. Try again.");
       router.refresh();
     });
   const undo = (c: { label: string; ids: string[] }) =>
@@ -397,7 +397,7 @@ export function OneOffReview({ smart, initial, confirmed, demo = false }: {
       {confirmed.length > 0 && (
         <details className="px-1 text-sm">
           <summary className="cursor-pointer list-none text-muted transition hover:text-ink">
-            Kept out of your usual: {confirmed.slice(0, 2).map((c) => c.label).join(", ")}{confirmed.length > 2 ? ` and ${confirmed.length - 2} more` : ""}
+            Left out of your usual: {confirmed.slice(0, 2).map((c) => c.label).join(", ")}{confirmed.length > 2 ? ` and ${confirmed.length - 2} more` : ""}
           </summary>
           <ul className="mt-2 space-y-1.5">
             {confirmed.map((c) => (

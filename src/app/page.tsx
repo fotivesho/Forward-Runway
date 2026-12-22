@@ -15,7 +15,7 @@ import { buildLanding } from "@/lib/view/landing";
 export const dynamic = "force-dynamic";
 
 
-const PRIMARY = "btn bg-[#ddefbf] px-6 text-base text-[#182d26] hover:bg-white";
+const PRIMARY = "btn bg-[#7fd39a] px-6 text-base text-[#182d26] hover:bg-white";
 const SECONDARY = "btn border border-white/25 px-6 text-base text-[#f1f6ea] hover:bg-white/10";
 
 export default async function Landing({ searchParams }: { searchParams: Promise<{ deleted?: string }> }) {
@@ -31,21 +31,21 @@ export default async function Landing({ searchParams }: { searchParams: Promise<
       {/* ------------------------------------------------------------ hero */}
       <div className="brand-band">
         <header className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 sm:py-5">
-          <Logo size="lg" inverse tagline />
+          <Logo size="lg" inverse />
           <nav aria-label="Site" className="flex items-center gap-2">
             <ThemeToggle inverse />
             <Link href="/login" className="btn btn-sm border border-white/20 text-[#f1f6ea] hover:bg-white/10">Sign in</Link>
           </nav>
         </header>
         {deleted && (
-          <p role="status" className="mx-auto max-w-6xl px-4 text-sm text-[#ddefbf] sm:px-6">Your account and all of its data have been deleted.</p>
+          <p role="status" className="mx-auto max-w-6xl px-4 text-sm text-[#7fd39a] sm:px-6">Your account and all of its data have been deleted.</p>
         )}
         {/* Mobile order: headline, live card, buttons. Desktop: text + buttons left, card right. */}
         <main id="main" className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-x-12 gap-y-8 px-4 pb-10 pt-4 sm:px-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:pb-24 lg:pt-12">
           <div className="lg:col-start-1 lg:row-start-1 lg:self-end">
-            <p className="fade-up text-xs font-semibold uppercase tracking-[0.2em] text-[#ddefbf] sm:text-sm">{APP_TAGLINE}</p>
+            <p className="fade-up text-xs font-semibold uppercase tracking-[0.2em] text-[#7fd39a] sm:text-sm">{APP_TAGLINE}</p>
             <h1 className="font-display fade-up mt-3 text-[2.6rem] leading-[1.04] sm:text-6xl lg:text-7xl" style={{ animationDelay: "120ms" }}>
-              Budgets look back. <span className="text-[#ddefbf]">Runway looks ahead.</span>
+              Budgets look back. <span className="text-[#7fd39a]">Runway looks ahead.</span>
             </h1>
             <p className="fade-up mt-4 max-w-xl text-base leading-relaxed text-[#b9cbb4] sm:mt-6 sm:text-xl" style={{ animationDelay: "240ms" }}>
               {APP_NAME} turns the life you&apos;ve planned and the habits you haven&apos;t into a budget for the month ahead. Ask &ldquo;can I afford it?&rdquo; about anything, down to the restaurant, and know before you spend.
@@ -60,7 +60,7 @@ export default async function Landing({ searchParams }: { searchParams: Promise<
               <Link href="/login?mode=signup" className={`${SECONDARY} justify-center px-3 sm:px-6`}>Sign up free</Link>
             </div>
             <p className="mt-3 flex items-center gap-2 whitespace-nowrap text-xs text-[#b9cbb4] sm:text-sm">
-              <span className="rounded-full bg-[#ddefbf]/15 px-2 py-0.5 font-semibold text-[#ddefbf]">Free beta</span>
+              <span className="rounded-full bg-[#7fd39a]/15 px-2 py-0.5 font-semibold text-[#7fd39a]">Free beta</span>
               <span>Connect your bank, cards and calendar once.</span>
             </p>
           </div>

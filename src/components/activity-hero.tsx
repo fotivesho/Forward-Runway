@@ -149,7 +149,7 @@ function UsualMonth({ m, open, onClose }: { m: ActivityMonth; open: boolean; onC
             Trips &amp; big buys: about <Money cents={m.lumpyCents} whole /> a month on average
           </p>
           <p className="mt-2 text-sm text-muted">
-            Mostly {listOf(m.lumpyFrom)}. These come and go, so they&apos;re kept out of a normal month. Planning one? Add it in Plan and we&apos;ll make room for it.
+            Mostly {listOf(m.lumpyFrom)}. These come and go, so they&apos;re left out of a normal month. Planning one? Add it in Plan and we&apos;ll make room for it.
           </p>
           {m.bigOnes.length > 0 && (
             <ul className="mt-3 space-y-1 text-[13px]">

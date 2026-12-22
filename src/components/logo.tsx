@@ -18,7 +18,7 @@ export function LogoMark({ size = 32, className = "" }: { size?: number; classNa
 export function Logo({ size = "md", inverse = false, tagline = false }: { size?: "md" | "lg"; inverse?: boolean; tagline?: boolean }) {
   const mark = size === "lg" ? 44 : 32;
   const ink = inverse ? "text-[#f1f6ea]" : "text-ink";
-  const dot = inverse ? "text-[#ddefbf]" : "text-brand";
+  const dot = inverse ? "text-[#7fd39a]" : "text-brand";
   const sub = inverse ? "text-[#b9cbb4]" : "text-muted";
   return (
     <span className="inline-flex items-center gap-2" aria-label={APP_NAME} role="img">

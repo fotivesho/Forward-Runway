@@ -65,7 +65,7 @@ export function DemoNudge() {
         <strong className="block">Imagine this with your numbers.</strong>
         <span className="text-[#b9cbb4]">About five minutes to set up. Connect your bank or type it in.</span>
       </p>
-      <Link href="/login?mode=signup" className="btn btn-sm shrink-0 bg-[#ddefbf] text-[#182d26] hover:bg-white">Create yours</Link>
+      <Link href="/login?mode=signup" className="btn btn-sm shrink-0 bg-[#7fd39a] text-[#182d26] hover:bg-white">Create yours</Link>
       <button type="button" onClick={dismiss} className="btn btn-sm btn-ghost shrink-0 text-[#b9cbb4]" aria-label="Dismiss">✕</button>
     </aside>
   );

@@ -543,7 +543,7 @@ struct TransactionDetail: View {
                 Label {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Day-to-day").font(.subheadline.weight(.semibold))
-                        Text(record.oneOff.map { "Kept out of your usual as “\($0)”" } ?? "Counts toward your limits, averages and insights")
+                        Text(record.oneOff.map { "Left out of your usual as “\($0)”" } ?? "Counts toward your limits, averages and insights")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }

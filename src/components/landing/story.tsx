@@ -190,7 +190,7 @@ export function Story({ d }: { d: LandingData }) {
           </span>
           <span className="text-right">
             <span className="block font-num text-lg leading-none text-ink">$684</span>
-            <span className="mt-1 block text-[11px] font-semibold text-brand">Kept out ✓</span>
+            <span className="mt-1 block text-[11px] font-semibold text-brand">One-off ✓</span>
           </span>
         </div>
 

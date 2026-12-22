@@ -749,7 +749,7 @@ private struct UsualMonthSheet: View {
                 Glyph(style: CategoryStyle.of("Travel") ?? CategoryStyle.other, size: 30)
                 Text("Trips & big buys: about \(Format.dollars(m.lumpyCents)) a month on average").font(.subheadline.weight(.bold))
             }
-            Text("Mostly \(Self.list(m.lumpyFrom)). These come and go, so they're kept out of a normal month. Planning one? Add it in Plan and we'll make room for it.")
+            Text("Mostly \(Self.list(m.lumpyFrom)). These come and go, so they're left out of a normal month. Planning one? Add it in Plan and we'll make room for it.")
                 .font(.subheadline).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             ForEach(m.bigOnes, id: \.id) { b in

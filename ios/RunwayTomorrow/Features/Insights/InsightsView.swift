@@ -699,7 +699,7 @@ private struct KeptOutCard: View {
                     HStack(spacing: 12) {
                         Glyph(style: GlyphStyle(symbol: "airplane", tint: Theme.brand), size: 38)
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Kept out of your usual").font(.body.weight(.semibold))
+                            Text("Left out of your usual").font(.body.weight(.semibold))
                             Text(summary).font(.caption).foregroundStyle(.secondary).lineLimit(2)
                         }
                         Spacer(minLength: 8)

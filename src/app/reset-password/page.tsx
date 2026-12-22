@@ -9,7 +9,7 @@ export default function ResetPasswordPage() {
   return (
     <main id="main" className="mx-auto flex min-h-dvh max-w-md flex-col justify-center px-4 py-10">
       <Link href="/" className="mb-6 flex items-center">
-        <Logo tagline />
+        <Logo />
       </Link>
       <ResetPasswordForm />
     </main>
