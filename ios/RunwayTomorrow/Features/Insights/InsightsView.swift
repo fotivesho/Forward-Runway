@@ -25,6 +25,9 @@ struct InsightsView: View {
         var fixed: FixedCosts?
         var months: [FlowBucket] = []
         var periods: [FlowBucket]?
+        /// Each period grouped, so far and expected (flow-cards.ts): this month adds plans and budgets still to spend.
+        var monthDetail: [Budget.FlowDetail] = []
+        var periodDetail: [Budget.FlowDetail]?
         /// The last six months by category, and everything counted in each.
         var report: [SpendingMonth] = []
         var items: [String: [CategoryItem]] = [:]
@@ -61,6 +64,7 @@ struct InsightsView: View {
             if let cards {
                 // The short page: this month vs usual, what we noticed, and categories. The rest waits under More insights.
                 if let m = cards.month, m.usualMonthCents > 0 { MonthPulseCard(m: m) }
+                CashFlowCard(months: cards.months, periods: cards.periods, monthDetail: cards.monthDetail, periodDetail: cards.periodDetail)
                 VStack(alignment: .leading, spacing: 12) {
                     SectionTitle(text: "Noticed")
                     NoticedSection(items: cards.noticed, today: today)
@@ -86,7 +90,6 @@ struct InsightsView: View {
                     if !cards.kept.isEmpty { KeptOutCard(kept: cards.kept) }
                     WeekCard(days: cards.week)
                     if let fixed = cards.fixed { FixedCostsCard(fixed: fixed) }
-                    CashFlowCard(months: cards.months, periods: cards.periods)
                 }
             } else {
                 ProgressView()
@@ -113,12 +116,24 @@ struct InsightsView: View {
                 let today = input.today
                 let periods = CashFlow.payPeriodBuckets(input, today: today)
                 let report = CategoryHistory.report(input)
+                // flow-cards.ts: plans ahead and, this month, the everyday budget still to spend.
+                let limits = PlanStore.limits(input, book)
+                let plans = PlanStore.budgetPlans(limits)
+                let st = PlanStore.spendToday(input, limits, own: own, prefs: prefs)
+                let left = st.budgetCents != nil ? max(0, st.leftCents) : 0
+                func detail(_ b: FlowBucket, _ budget: Cents) -> Budget.FlowDetail {
+                    let it = Budget.flowItems(input, start: b.start, end: b.end, plans: plans)
+                    return Budget.flowDetail(ins: it.ins, outs: it.outs, budgetLeftCents: budget)
+                }
+                let mb = CashFlow.monthBuckets(today)
                 return Cards(
                     noticed: Noticed.of(input, today: today, snoozed: memory.snoozed, ratings: memory.ratings),
                     week: Insights.weekdayShape(input.transactions, today: today),
                     fixed: Insights.fixedCosts(input),
-                    months: CashFlow.of(input, today: today, buckets: CashFlow.monthBuckets(today)),
+                    months: CashFlow.of(input, today: today, buckets: mb),
                     periods: periods.map { CashFlow.of(input, today: today, buckets: $0) },
+                    monthDetail: mb.map { detail($0, $0.current ? left : 0) },
+                    periodDetail: periods.map { $0.map { detail($0, 0) } },
                     report: report,
                     items: report.first.map { Budget.categoryItems(input, from: $0.month) } ?? [:],
                     kept: OneOffs.confirmed(input.transactions),
@@ -428,43 +443,80 @@ private extension Array where Element == BillShare {
 
 // MARK: - Money in vs out
 
+/// Money in vs out by month or pay period (spend-insights.tsx CashFlowCard): this period at a glance, so far or
+/// with plans and budgets still to come, then tap any period for what's behind it, grouped.
 private struct CashFlowCard: View {
     let months: [FlowBucket]
     let periods: [FlowBucket]?
+    let monthDetail: [Budget.FlowDetail]
+    let periodDetail: [Budget.FlowDetail]?
 
     enum Mode: Hashable { case month, period }
+    enum View2: Hashable { case soFar, expected }
     @State private var mode: Mode = .month
+    @State private var view: View2 = .soFar
     @State private var picked: Int?
+    @State private var allOut = false
 
     var body: some View {
-        let data = mode == .period ? (periods ?? months) : months
-        if !months.allSatisfy({ $0.inCents == 0 && $0.outCents == 0 }), !data.isEmpty {
+        let byPeriod = mode == .period && periods != nil && periodDetail != nil
+        let data = byPeriod ? periods! : months
+        let details = byPeriod ? periodDetail! : monthDetail
+        if !months.allSatisfy({ $0.inCents == 0 && $0.outCents == 0 }), !data.isEmpty, details.count == data.count {
+            let sides = data.indices.map { i in data[i].current && view == .expected ? (details[i].expected ?? details[i].soFar) : details[i].soFar }
             let idx = picked.map { min($0, data.count - 1) } ?? data.count - 1
-            let top = CGFloat(max(1, data.flatMap { [$0.inCents, $0.outCents] }.max() ?? 1))
-            let b = data[idx]
-            let net = b.inCents - b.outCents
+            let top = CGFloat(max(1, sides.flatMap { [$0.inCents, $0.outCents] }.max() ?? 1))
+            let curIdx = data.firstIndex(where: \.current)
+            let canExpect = curIdx.map { details[$0].expected != nil } ?? false
+            let side = sides[idx]
+            let net = side.inCents - side.outCents
             VStack(alignment: .leading, spacing: 14) {
-                Text("Net cash flow").font(.title3.weight(.bold)).foregroundStyle(Theme.display)
+                HStack {
+                    Text("Cash flow").font(.title3.weight(.bold)).foregroundStyle(Theme.display)
+                    Spacer()
+                }
                 if periods != nil {
                     PillSwitch(options: [PillOption(value: Mode.month, label: "By month"), PillOption(value: .period, label: "By pay period")],
-                               selection: Binding(get: { mode }, set: { m in withAnimation(.smooth) { mode = m; picked = nil } }))
+                               selection: Binding(get: { mode }, set: { m in withAnimation(.smooth) { mode = m; picked = nil; allOut = false } }))
+                }
+                // At a glance: the period you're in, so far or as it's expected to end.
+                if let c = curIdx {
+                    let n = sides[c].inCents - sides[c].outCents
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("\(data[c].label) · \(view == .expected && canExpect ? "expected by the end" : "so far")")
+                            .font(.caption.weight(.medium)).foregroundStyle(.secondary)
+                        Text(Format.signedDollars(n))
+                            .font(.system(size: 40, weight: .semibold, design: .serif))
+                            .monospacedDigit()
+                            .foregroundStyle(n >= 0 ? Theme.inflow : Theme.outflow)
+                            .contentTransition(.numericText(value: Double(n)))
+                    }
+                    if canExpect {
+                        PillSwitch(options: [PillOption(value: View2.soFar, label: "So far"), PillOption(value: .expected, label: "With plans & budgets")],
+                                   selection: Binding(get: { view }, set: { v in withAnimation(.smooth) { view = v } }))
+                    }
                 }
                 HStack(alignment: .bottom, spacing: 6) {
                     ForEach(Array(data.enumerated()), id: \.element.start) { i, d in
-                        column(d, on: i == idx, top: top) { withAnimation(.snappy) { picked = i } }
+                        column(d, sides[i], ahead: d.current && view == .expected && details[i].expected != nil, on: i == idx, top: top) {
+                            withAnimation(.snappy) { picked = i; allOut = false }
+                        }
                     }
                 }
-                .frame(height: 176)
+                .frame(height: 168)
                 .sensoryFeedback(.selection, trigger: idx)
                 HStack(spacing: 14) {
                     flowKey(Theme.inflow, "Money in")
                     flowKey(Theme.outflow, "Money out")
-                    if data.contains(where: \.current) { flowKey(Theme.outflow.opacity(0.6), "Lighter: still going") }
+                    if view == .expected && canExpect { flowKey(Theme.outflow.opacity(0.5), "Includes what's still coming") }
                 }
                 .accessibilityElement(children: .combine)
-                VStack(alignment: .leading, spacing: 4) {
+                // What's behind the picked period: in and out, grouped.
+                VStack(alignment: .leading, spacing: 12) {
                     HStack(alignment: .firstTextBaseline) {
-                        Text(b.current ? "\(b.label) · so far + scheduled" : b.label).font(.subheadline.weight(.semibold))
+                        (Text(data[idx].label).fontWeight(.semibold)
+                            + Text(data[idx].current ? (view == .expected && details[idx].expected != nil ? " · expected" : " · so far") : "").foregroundStyle(.secondary))
+                            .font(.subheadline)
                         Spacer()
                         Text(Format.signedDollars(net))
                             .font(.system(.title3, design: .serif).weight(.bold))
@@ -472,16 +524,14 @@ private struct CashFlowCard: View {
                             .foregroundStyle(net >= 0 ? Theme.inflow : Theme.outflow)
                             .contentTransition(.numericText(value: Double(net)))
                     }
-                    HStack(spacing: 4) {
-                        Text("\(Format.dollars(b.inCents)) in").foregroundStyle(Theme.inflow)
-                        Text("·").foregroundStyle(.tertiary)
-                        Text("\(Format.dollars(b.outCents)) out").foregroundStyle(Theme.outflow)
-                    }
-                    .font(.footnote.weight(.medium))
-                    if b.savingsCents > 0 {
-                        Text("Out includes \(Format.dollars(b.savingsCents)) moved to savings: still yours, just set aside.")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
+                    groupList("Money in", total: side.inCents, tint: Theme.inflow, groups: side.ins)
+                    groupList("Money out", total: side.outCents, tint: Theme.outflow, groups: allOut ? side.outs : Array(side.outs.prefix(6)))
+                    if side.outs.count > 6 {
+                        Button(allOut ? "Show fewer" : "Show all \(side.outs.count)") { withAnimation(.smooth) { allOut.toggle() } }
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(Theme.brand)
+                            .buttonStyle(.plain)
+                            .frame(minHeight: 44)
                     }
                 }
                 .padding(14)
@@ -491,19 +541,64 @@ private struct CashFlowCard: View {
         }
     }
 
-    private func flowKey(_ c: Color, _ label: String) -> some View {
-        HStack(spacing: 5) {
-            RoundedRectangle(cornerRadius: 2, style: .continuous).fill(c).frame(width: 10, height: 10)
-            Text(label).font(.caption2).foregroundStyle(.secondary)
+    private func style(_ g: Budget.FlowGroup) -> GlyphStyle {
+        switch g.kind {
+        case "income": CategoryStyle.income
+        case "savings": CategoryStyle.savings
+        case "budget": CategoryStyle.wallet
+        default: CategoryStyle.of(g.label) ?? CategoryStyle.other
         }
     }
 
-    private func column(_ d: FlowBucket, on: Bool, top: CGFloat, tap: @escaping () -> Void) -> some View {
-        let n = d.inCents - d.outCents
+    @ViewBuilder private func groupList(_ title: String, total: Cents, tint: Color, groups: [Budget.FlowGroup]) -> some View {
+        let maxC = CGFloat(max(1, groups.map(\.cents).max() ?? 1))
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text(title).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                Spacer()
+                Text(Format.dollars(total)).font(.caption.weight(.semibold)).monospacedDigit().foregroundStyle(tint)
+            }
+            if groups.isEmpty {
+                Text("Nothing yet.").font(.footnote).foregroundStyle(.tertiary)
+            }
+            ForEach(groups) { g in
+                HStack(spacing: 10) {
+                    Glyph(style: style(g), size: 30)
+                    VStack(alignment: .leading, spacing: 4) {
+                        HStack(alignment: .firstTextBaseline) {
+                            (Text(g.label) + Text(g.kind != "budget" && g.count > 1 ? " · \(g.count)" : "").foregroundStyle(.tertiary))
+                                .font(.subheadline).lineLimit(1)
+                            Spacer(minLength: 8)
+                            Text(Format.dollars(g.cents)).font(.subheadline.weight(.semibold)).monospacedDigit()
+                        }
+                        GeometryReader { geo in
+                            Capsule().fill(Theme.hairline.opacity(0.6))
+                                .overlay(alignment: .leading) {
+                                    Capsule().fill(tint.opacity(g.kind == "budget" ? 0.45 : 1))
+                                        .frame(width: max(3, geo.size.width * CGFloat(max(0, g.cents)) / maxC))
+                                }
+                        }
+                        .frame(height: 4)
+                    }
+                }
+                .accessibilityElement(children: .combine)
+            }
+        }
+    }
+
+    private func flowKey(_ c: Color, _ label: String) -> some View {
+        HStack(spacing: 5) {
+            RoundedRectangle(cornerRadius: 2, style: .continuous).fill(c).frame(width: 10, height: 10)
+            Text(label).font(.caption).foregroundStyle(.secondary)
+        }
+    }
+
+    private func column(_ d: FlowBucket, _ s: Budget.FlowSide, ahead: Bool, on: Bool, top: CGFloat, tap: @escaping () -> Void) -> some View {
+        let n = s.inCents - s.outCents
         return Button(action: tap) {
             VStack(spacing: 4) {
                 Text("\(n >= 0 ? "+" : "−")\(compact(abs(n)))")
-                    .scaledFont(10, weight: .semibold)
+                    .scaledFont(11, weight: .semibold)
                     .monospacedDigit()
                     .foregroundStyle(n >= 0 ? Theme.inflow : Theme.outflow)
                     .lineLimit(1)
@@ -512,17 +607,17 @@ private struct CashFlowCard: View {
                     HStack(alignment: .bottom, spacing: 2) {
                         UnevenRoundedRectangle(topLeadingRadius: 4, topTrailingRadius: 4)
                             .fill(Theme.inflow)
-                            .frame(height: g.size.height * CGFloat(d.inCents) / top)
+                            .frame(height: g.size.height * CGFloat(max(0, s.inCents)) / top)
                         UnevenRoundedRectangle(topLeadingRadius: 4, topTrailingRadius: 4)
                             .fill(Theme.outflow)
-                            .frame(height: g.size.height * CGFloat(max(0, d.outCents)) / top)
+                            .frame(height: g.size.height * CGFloat(max(0, s.outCents)) / top)
                     }
                     .frame(maxWidth: 30, maxHeight: .infinity, alignment: .bottom)
                     .frame(maxWidth: .infinity)
-                    .opacity(d.current ? 0.6 : 1)
+                    .opacity(ahead ? 0.5 : 1)
                 }
                 Text(d.label)
-                    .scaledFont(10, weight: on ? .bold : .regular)
+                    .scaledFont(11, weight: on ? .bold : .regular)
                     .foregroundStyle(on ? .primary : .secondary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
@@ -533,7 +628,7 @@ private struct CashFlowCard: View {
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("\(d.label): \(Format.dollars(d.inCents)) in, \(Format.dollars(d.outCents)) out")
+        .accessibilityLabel("\(d.label): \(Format.dollars(s.inCents)) in, \(Format.dollars(s.outCents)) out")
     }
 }
 

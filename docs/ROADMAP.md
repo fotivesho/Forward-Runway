@@ -86,3 +86,5 @@ bank (Plaid) and AI costs.
 - Community and shared plans.
 - CSV import.
 - Keep Plaid's own category labels (needs a Supabase migration; skipped for now, AI covers it later).
+- **Pin to Today** (asked Dec 22, 2026): let people pin the cards they like (cash flow first) to the Today screen,
+  on the website and the app. Remind the owner when the launch steps are done.
