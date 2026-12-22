@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import type { Account, RecurringRule } from "@/lib/engine";
-import { addMonths, formatShort, startOfMonth, type ISODate } from "@/lib/dates";
+import { formatShort, startOfMonth, type ISODate } from "@/lib/dates";
 import type { Snapshot } from "@/lib/data/snapshot";
 import { budgetMonth, type MonthLine } from "@/lib/view/budget-month";
 import { autopilot, needsLook, type AutoGroupKey, type Autopilot, type Look } from "@/lib/view/autopilot";
@@ -10,7 +10,7 @@ import type { DuplicateRules } from "@/lib/view/repeats";
 import type { RecurringSuggestion } from "@/lib/view/recurring";
 import { CashFlowCard } from "@/components/spend-insights";
 import type { FlowCardData } from "@/lib/view/flow-cards";
-import { AutoHeader, AutoHero, CloseLink, FlowChart, GROUP_COLOR, GroupRow, ListHead, LookRow, Monogram, ShareBar, SortChips } from "@/components/autopilot";
+import { AutoHeader, AutoHero, GROUP_COLOR, GroupRow, ListHead, LookRow, Monogram, ShareBar, SortChips } from "@/components/autopilot";
 import { AddButton, RecurringTiles, type RuleTile } from "@/components/spend-modals";
 import { DuplicateRulesCard } from "@/components/recurring-suggestions";
 import { FoundRow } from "@/components/budget-screen";
@@ -105,10 +105,8 @@ export function AutopilotView(p: AutoProps) {
       {snapshot.rules.length === 0 ? (
         <p className="text-sm text-muted">Nothing repeats yet. Add your pay and bills, or tap a transaction and make it repeating.</p>
       ) : (
-        <AutoHero a={a} monthName={monthName(bm.start)} flowHref={`${base}/spend/flow`} mode={bm.mode} budgetsCents={p.everydayCents ?? bm.everyday.cents} budgetHref={`${base}/spend`} />
+        <AutoHero a={a} monthName={monthName(bm.start)} mode={bm.mode} budgetsCents={p.everydayCents ?? bm.everyday.cents} budgetHref={`${base}/spend`} />
       )}
-      {/* In vs out: pay coming in against everything going out, by month or pay period. */}
-      {p.flow && <CashFlowCard data={p.flow} />}
       <LookRow count={lookCount} href={`${here}?part=look`} words={words} />
       {a.count > 0 && (
         <div>
@@ -131,6 +129,8 @@ export function AutopilotView(p: AutoProps) {
       )}
       {p.hasAccounts && <AddButton soft what="rule" accounts={accounts} today={today} label="Add something that repeats" />}
       <FoundRow suggestions={p.suggestions} accounts={accounts} today={today} />
+      {/* In vs out, below what repeats: pay coming in against everything going out, by month or pay period. */}
+      {p.flow && <CashFlowCard data={p.flow} />}
     </div>
   );
 }
@@ -251,72 +251,3 @@ function SearchScreen(p: AutoProps & { here: string; autoTile: (r: RecurringRule
   );
 }
 
-/** See the flow: where a month's pay goes, with months to flip through and what changed since the month before. */
-export function FlowView({ snapshot, today, base, month, hide }: { snapshot: Snapshot; today: ISODate; base: string; month?: string; hide: boolean }) {
-  const now = startOfMonth(today);
-  const pick = /^\d{4}-\d{2}$/.test(month ?? "") ? `${month}-01` : now;
-  const sel = pick < addMonths(now, -3) ? addMonths(now, -3) : pick > addMonths(now, 1) ? addMonths(now, 1) : pick;
-  const bm = budgetMonth(snapshot, today, sel, []);
-  const a = autopilot(bm, snapshot.rules);
-  const prev = autopilot(budgetMonth(snapshot, today, addMonths(sel, -1), []), snapshot.rules);
-  const tabs = [-3, -2, -1, 0, 1].map((i) => addMonths(now, i));
-  // What changed since the month before: each group up or down, with the item that moved most.
-  // Only items in both months count, so a price change shows (not a bill that simply wasn't due last month).
-  const changes = a.groups.flatMap((g) => {
-    const before = prev.groups.find((x) => x.key === g.key);
-    const moved = g.items.flatMap((i) => {
-      const was = before?.items.find((x) => x.key === i.key);
-      return was ? [{ label: i.label, d: i.cents - was.cents }] : [];
-    }).sort((x, y) => Math.abs(y.d) - Math.abs(x.d));
-    const d = moved.reduce((t, m) => t + m.d, 0);
-    if (Math.abs(d) < 100) return [];
-    return [{ name: g.name, d, why: Math.abs(moved[0]!.d) >= 100 ? moved[0]!.label : null }];
-  }).sort((x, y) => Math.abs(y.d) - Math.abs(x.d)).slice(0, 3);
-  const keep = -changes.reduce((t, c) => t + c.d, 0);
-  const signed = (c: number) => (hide ? "$•••" : `${c > 0 ? "+" : "−"}${usd(Math.abs(c))}`);
-  const name = monthName(sel);
-  return (
-    <section className="-mx-4 grid min-h-[85dvh] content-start gap-4 bg-pine-950 px-5 pb-28 pt-5 text-flow-ink sm:mx-0 sm:rounded-3xl sm:pb-8">
-      <div className="flex items-start justify-between gap-3">
-        <h1 className="font-display text-[28px] leading-tight">Where {name} goes</h1>
-        <CloseLink href={`${base}/spend/bills`} />
-      </div>
-      <nav aria-label="Month" className="flex rounded-full bg-flow-panel p-[3px]">
-        {tabs.map((m) => (
-          <Link key={m} href={m === now ? `${base}/spend/flow` : `${base}/spend/flow?month=${m.slice(0, 7)}`} aria-current={m === sel ? "page" : undefined} className={`flex-1 rounded-full py-2 text-center text-[13px] font-bold ${m === sel ? "bg-[#f6f1e4] text-[#12271a]" : "text-flow-soft"}`}>
-            {monthName(m).slice(0, 3)}{m > now && <span className="font-medium"> est.</span>}
-          </Link>
-        ))}
-      </nav>
-      <p className="text-[13px] leading-snug text-flow-soft">Your income on the left flows into what leaves on its own. What&apos;s left is yours{bm.mode === "now" ? <>, and on the right, what you&apos;ve spent of it so far</> : null}.</p>
-      <FlowChart a={a} mode={bm.mode} hide={hide} />
-      {a.yoursCents < 0 && (
-        <p className="rounded-xl bg-[#3a1f1c] px-3.5 py-2.5 text-[15px] text-[#ffb4a8]">What leaves on its own is <Money cents={-a.yoursCents} whole className="font-bold" /> more than your income this month.</p>
-      )}
-      {bm.mode === "now" && (
-        <p className="flex flex-wrap gap-x-3.5 text-[13px] text-flow-soft">
-          <span>Paid <Money cents={a.doneCents} whole className="text-flow-ink" /></span>
-          <span>Still to come <Money cents={a.outCents - a.doneCents} whole className="text-flow-ink" /> (striped)</span>
-          <span>Today {formatShort(today)}</span>
-        </p>
-      )}
-      {changes.length > 0 && (
-        <section className="rounded-2xl bg-flow-panel px-3.5 py-3 text-[15px] leading-relaxed">
-          <b>Compared with {monthName(addMonths(sel, -1))}</b>
-          <br />
-          {changes.map((c, i) => (
-            <span key={c.name}>{i > 0 && " · "}<span className={c.d > 0 ? "text-[#f0b98d]" : "text-pine-300"}>{c.name} {signed(c.d)}</span>{c.why && <span className="text-flow-soft"> ({c.why})</span>}</span>
-          ))}
-          {Math.abs(keep) >= 100 && <><br /><span className="text-pine-300">That leaves you {hide ? "$•••" : usd(Math.abs(keep))} {keep < 0 ? "less" : "more"} a month.</span></>}
-        </section>
-      )}
-      <div className="flex flex-wrap gap-2">
-        {a.groups.map((g) => (
-          <Link key={g.key} href={`${base}/spend/bills?part=${g.key}`} className="press inline-flex items-center gap-2 rounded-full bg-flow-panel px-3 py-1.5 text-[13px] font-semibold">
-            <span aria-hidden className="size-2.5 rounded-sm" style={{ background: GROUP_COLOR[g.key] }} />{g.name}<ChevronRight size={14} aria-hidden />
-          </Link>
-        ))}
-      </div>
-    </section>
-  );
-}

@@ -13,7 +13,7 @@ import { UsualProvider } from "@/components/reports-view";
 import { activityMonth } from "@/lib/view/activity";
 import { MoneyTabs } from "@/components/money-tabs";
 import { autopilot } from "@/lib/view/autopilot";
-import { AutopilotView, FlowView } from "./autopilot-view";
+import { AutopilotView } from "./autopilot-view";
 import { findRecurring } from "@/lib/view/recurring";
 import { ruleHistory } from "@/lib/view/history";
 import { DuplicateRulesCard, RecurringSuggestions } from "@/components/recurring-suggestions";
@@ -52,10 +52,10 @@ import { namesToTidy, namesTried } from "@/lib/ai/facts";
 export type BudgetPart = "income" | "bills" | "save" | "everyday";
 const PARTS: Record<BudgetPart, string> = { income: "Income", bills: "Fixed costs", save: "Savings & debt", everyday: "Everyday" };
 
-export async function SpendView({ snapshot, today, nowIso, demo = false, section = "overview", month: monthParam, part: partParam, cat, sort, q }: ViewProps & { section?: "overview" | "transactions" | "bills" | "flow"; month?: string; part?: string; cat?: string; sort?: string; q?: string }) {
+export async function SpendView({ snapshot, today, nowIso, demo = false, section = "overview", month: monthParam, part: partParam, cat, sort, q }: ViewProps & { section?: "overview" | "transactions" | "bills"; month?: string; part?: string; cat?: string; sort?: string; q?: string }) {
   const part = section === "overview" && partParam && partParam in PARTS ? (partParam as BudgetPart) : null;
   // Inside Autopilot (a group, needs a look, search) and the flow: their own header, no tabs.
-  const inside = section === "flow" || (section === "bills" && !!partParam);
+  const inside = section === "bills" && !!partParam;
   const base = demo ? "/demo" : "/app";
   const accountName = (id?: string | null) => snapshot.accounts.find((a) => a.id === id)?.name ?? "—";
   const accounts = snapshot.accounts;
@@ -342,7 +342,6 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
           <AutopilotView flow={dash ? flowCards(snapshot, today, dash) : undefined} everydayCents={budgetMonth(snapshot, today, monthStart, plans).everyday.cents} snapshot={snapshot} today={today} base={base} part={partParam} sort={sort} q={q} accounts={accounts} hasAccounts={hasAccounts} ai={ai} dupes={dupes} suggestions={suggestions} tile={tile} />
         )}
 
-        {section === "flow" && <FlowView snapshot={snapshot} today={today} base={base} month={monthParam} hide={!!snapshot.profile.hideAmounts} />}
 
         {section === "transactions" && (<>
           {ai && <TidyNames count={namesToTidy(snapshot, namesTried(snapshot), 60).length} />}

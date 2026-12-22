@@ -117,7 +117,6 @@ struct BillsScreen: View {
                 switch route {
                 case let .group(key): AutoGroupScreen(key: key, today: today)
                 case .look: AutoLookScreen(today: today, dupes: AnyView(Group { if !duplicates.isEmpty { duplicatesCard } }))
-                case .flow: AutoFlowScreen(today: today)
                 case .all: AutoSearchScreen(today: today)
                 }
             }
@@ -394,7 +393,7 @@ enum RuleFrequencyText {
 // MARK: - Autopilot (as on the website: src/components/views/autopilot-view.tsx)
 
 /// Where Autopilot goes when you tap something.
-enum AutoRoute: Hashable { case group(String), look, flow, all }
+enum AutoRoute: Hashable { case group(String), look, all }
 
 /// One colour per group, the same in the hero bar, the flow and the rows.
 nonisolated enum AutoColor {
@@ -555,10 +554,6 @@ struct AutoHero: View {
             HStack(alignment: .firstTextBaseline) {
                 Text("\(monthName) pay \(Text(Format.dollars(a.payCents)).bold().foregroundStyle(AutoColor.cream))").foregroundStyle(AutoColor.soft)
                 Spacer()
-                NavigationLink(value: AutoRoute.flow) {
-                    HStack(spacing: 2) { Text("See the flow"); Image(systemName: "chevron.right") }
-                        .font(.footnote.weight(.bold)).foregroundStyle(AutoColor.yours)
-                }
             }
             .font(.footnote)
             HStack(alignment: .firstTextBaseline, spacing: 8) {
@@ -716,8 +711,6 @@ struct AutopilotView: View {
         let a = d.auto
         VStack(alignment: .leading, spacing: 16) {
             AutoHero(a: a, mode: d.month.mode, monthName: monthsLong[today.month - 1], budgetsCents: everydayCents)
-            // In vs out: pay coming in against everything going out (moved here from Insights, as on the website).
-            InOutCard(input: input, own: Dictionary(budgets.map { ($0.name, $0.monthlyCents) }, uniquingKeysWith: { _, last in last }))
             let count = d.looks.count + dupeCount
             if count > 0 {
                 NavigationLink(value: AutoRoute.look) {
@@ -759,6 +752,9 @@ struct AutopilotView: View {
                     .buttonStyle(.plain)
                 }
             }
+            // In vs out, below what repeats (as on the website).
+            InOutCard(input: input, own: Dictionary(budgets.map { ($0.name, $0.monthlyCents) }, uniquingKeysWith: { _, last in last }))
+                .padding(.top, 8)
         }
         .task(id: BudgetPlansKey(input: input, plans: plansData)) {
             let own = Dictionary(budgets.map { ($0.name, $0.monthlyCents) }, uniquingKeysWith: { _, last in last })
@@ -1033,215 +1029,5 @@ struct AutoSearchScreen: View {
         .navigationBarTitleDisplayMode(.inline)
         .searchable(text: $q, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search by name or category")
         .sheet(item: $opened) { RuleDetail(record: $0, today: today) }
-    }
-}
-
-/// See the flow: where a month's pay goes, months to flip through, and what changed since the month before.
-struct AutoFlowScreen: View {
-    let today: Day
-    @Query(sort: \AccountRecord.sortOrder) private var accounts: [AccountRecord]
-    @Query(sort: \RuleRecord.name) private var ruleRows: [RuleRecord]
-    @Query private var transactions: [TransactionRecord]
-    @Query private var statements: [StatementRecord]
-    @Query private var goals: [GoalRecord]
-    @Query private var overrides: [OverrideRecord]
-    @Query private var transfers: [TransferRecord]
-    @Query private var settingsRows: [SettingsRecord]
-    @AppStorage(PlanStore.key) private var plansData = Data()
-    @State private var offset = 0
-
-    private var input: EngineInput {
-        EngineMapping.input(today: today, accounts: accounts, rules: ruleRows, transactions: transactions, statements: statements,
-                            goals: goals, overrides: overrides, transfers: transfers, settings: settingsRows.first, plans: PlanStore.decode(plansData).events)
-    }
-
-    var body: some View {
-        let sel = today.startOfMonth.adding(months: offset)
-        let cur = AutoData.make(input, today: today, month: sel, done: [])
-        let prev = AutoData.make(input, today: today, month: sel.adding(months: -1), done: [])
-        let changes = Self.changes(cur.auto, prev.auto)
-        ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                Text("Where \(monthsLong[sel.month - 1]) goes").scaledFont(28, design: .serif).foregroundStyle(AutoColor.cream)
-                    .padding(.top, 8)
-                HStack(spacing: 0) {
-                    ForEach(-3...1, id: \.self) { i in
-                        let m = today.startOfMonth.adding(months: i)
-                        Button { withAnimation(.smooth) { offset = i } } label: {
-                            Text(String(monthsLong[m.month - 1].prefix(3)) + (i > 0 ? " est." : ""))
-                                .font(.footnote.weight(.bold))
-                                .foregroundStyle(offset == i ? AutoColor.ink : AutoColor.soft)
-                                .frame(maxWidth: .infinity, minHeight: 34)
-                                .background { if offset == i { Capsule().fill(AutoColor.cream) } }
-                        }
-                        .buttonStyle(.plain)
-                    }
-                }
-                .padding(3).background(AutoColor.panel, in: .capsule)
-                .sensoryFeedback(.selection, trigger: offset)
-                Text(cur.month.mode == .now ? "Your income on the left flows into what leaves on its own. What's left is yours, and on the right, what you've spent of it so far." : "Your income on the left flows into what leaves on its own. What's left is yours.")
-                    .font(.footnote).foregroundStyle(AutoColor.soft).fixedSize(horizontal: false, vertical: true)
-                FlowCanvas(a: cur.auto, mode: cur.month.mode).frame(height: 440).id(offset).transition(.opacity)
-                if cur.auto.yoursCents < 0 {
-                    Text("What leaves on its own is \(Text(Format.dollars(-cur.auto.yoursCents)).bold()) more than your income this month.")
-                        .font(.subheadline).foregroundStyle(Color(light: 0xFFB4A8, dark: 0xFFB4A8))
-                        .padding(12).frame(maxWidth: .infinity, alignment: .leading)
-                        .background(Color(light: 0x3A1F1C, dark: 0x3A1F1C), in: .rect(cornerRadius: 14, style: .continuous))
-                }
-                if cur.month.mode == .now {
-                    Text("Paid \(Text(Format.dollars(cur.auto.doneCents)).foregroundStyle(AutoColor.cream))   Still to come \(Text(Format.dollars(cur.auto.outCents - cur.auto.doneCents)).foregroundStyle(AutoColor.cream)) (striped)   Today \(today.short)")
-                        .font(.caption).foregroundStyle(AutoColor.soft)
-                }
-                if !changes.isEmpty {
-                    let keep = -changes.reduce(0) { $0 + $1.d }
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("Compared with \(monthsLong[sel.adding(months: -1).month - 1])").bold()
-                        ForEach(changes, id: \.name) { c in
-                            Text("\(Text("\(c.name) \(c.d > 0 ? "+" : "−")\(Format.dollars(abs(c.d)))").foregroundStyle(c.d > 0 ? AutoColor.of("subs") : AutoColor.yours))\(Text(c.why.map { " (\($0))" } ?? "").foregroundStyle(AutoColor.soft))")
-                        }
-                        if abs(keep) >= 100 {
-                            Text("That leaves you \(Format.dollars(abs(keep))) \(keep < 0 ? "less" : "more") a month.").foregroundStyle(AutoColor.yours)
-                        }
-                    }
-                    .font(.subheadline).foregroundStyle(AutoColor.cream)
-                    .padding(14).frame(maxWidth: .infinity, alignment: .leading)
-                    .background(AutoColor.panel, in: .rect(cornerRadius: 18, style: .continuous))
-                }
-                ScrollView(.horizontal) {
-                    HStack(spacing: 8) {
-                        ForEach(cur.auto.groups) { g in
-                            NavigationLink(value: AutoRoute.group(g.key.rawValue)) {
-                                HStack(spacing: 6) {
-                                    RoundedRectangle(cornerRadius: 3).fill(AutoColor.of(g.key.rawValue)).frame(width: 10, height: 10)
-                                    Text(g.name); Image(systemName: "chevron.right").font(.caption2)
-                                }
-                                .font(.footnote.weight(.semibold)).foregroundStyle(AutoColor.cream)
-                                .padding(.horizontal, 12).padding(.vertical, 8).background(AutoColor.panel, in: .capsule)
-                            }
-                        }
-                    }
-                }
-                .scrollIndicators(.hidden)
-            }
-            .padding(.horizontal, 20).padding(.bottom, 32)
-        }
-        .background(AutoColor.ink.ignoresSafeArea())
-        .toolbarColorScheme(.dark, for: .navigationBar)
-        .navigationBarTitleDisplayMode(.inline)
-    }
-
-    /// Only items in both months count, so a price change shows (not a bill that wasn't due last month).
-    static func changes(_ a: Autopilot, _ prev: Autopilot) -> [(name: String, d: Cents, why: String?)] {
-        let list = a.groups.compactMap { g -> (name: String, d: Cents, why: String?)? in
-            let before = prev.groups.first { $0.key == g.key }
-            let moved = g.items.compactMap { i -> (String, Cents)? in
-                guard let was = before?.items.first(where: { $0.key == i.key }) else { return nil }
-                return (i.label, i.cents - was.cents)
-            }.sorted { abs($0.1) > abs($1.1) }
-            let d = moved.reduce(0) { $0 + $1.1 }
-            guard abs(d) >= 100 else { return nil }
-            return (name: g.name, d: d, why: abs(moved[0].1) >= 100 ? moved[0].0 : nil)
-        }
-        return Array(list.sorted { abs($0.d) > abs($1.d) }.prefix(3))
-    }
-}
-
-/// The flow drawn: pay on the left streaming into each group (solid paid, striped to come), and yours into spent and left.
-struct FlowCanvas: View {
-    let a: Autopilot
-    let mode: BudgetMonth.Mode
-
-    var body: some View {
-        Canvas { ctx, size in
-            let yours = max(0, a.yoursCents)
-            let total = a.outCents + yours
-            guard total > 0 else { return }
-            var nodes: [(key: String, name: String, cents: Cents, done: Cents)] = a.groups.map { (key: $0.key.rawValue, name: $0.name, cents: $0.cents, done: $0.doneCents) }
-            if yours > 0 { nodes.append((key: "yours", name: "Yours", cents: yours, done: yours)) }
-            let W = size.width, T: CGFloat = 40, H = size.height - T - 30, gap: CGFloat = 9
-            let k = (H - gap * CGFloat(nodes.count - 1)) / CGFloat(total)
-            let x1 = W * 0.37, nx = x1 + 12, x2 = W * 0.737, lx = x1 + 26
-            var sy = T + gap * CGFloat(nodes.count - 1) / 2, ty: CGFloat = T
-            let spentAll = max(0, a.spentCents)
-            let showSpend = mode != .plan && spentAll > 0 && yours > 0
-            let over = max(0, spentAll - yours)
-            ctx.fill(Path(roundedRect: CGRect(x: 0, y: sy, width: 12, height: H - gap * CGFloat(nodes.count - 1)), cornerRadius: 4), with: .color(AutoColor.cream))
-            func caption(_ s: String, _ x: CGFloat) {
-                ctx.draw(Text(s).font(.caption2.weight(.semibold)).tracking(0.6).foregroundStyle(AutoColor.soft), at: CGPoint(x: x, y: 6), anchor: .leading)
-            }
-            caption("INCOME", 0)
-            ctx.draw(Text(Format.dollars(a.payCents)).font(.subheadline.weight(.heavy)).foregroundStyle(AutoColor.cream), at: CGPoint(x: 0, y: 24), anchor: .leading)
-            caption("WHERE IT GOES", lx)
-            if showSpend { caption("SO FAR", x2 + 20) }
-            var labels: [(mid: CGFloat, name: String, cents: Cents, still: Cents)] = []
-            func ribbon(_ ax: CGFloat, _ ay: CGFloat, _ bx: CGFloat, _ by: CGFloat, _ h1: CGFloat, _ h2: CGFloat) -> Path {
-                var p = Path(); let mx = (ax + bx) / 2
-                p.move(to: CGPoint(x: ax, y: ay))
-                p.addCurve(to: CGPoint(x: bx, y: by), control1: CGPoint(x: mx, y: ay), control2: CGPoint(x: mx, y: by))
-                p.addLine(to: CGPoint(x: bx, y: by + h2))
-                p.addCurve(to: CGPoint(x: ax, y: ay + h1), control1: CGPoint(x: mx, y: by + h2), control2: CGPoint(x: mx, y: ay + h1))
-                p.closeSubpath(); return p
-            }
-            func text(_ s: String, _ x: CGFloat, _ y: CGFloat, _ font: Font, _ c: Color, _ anchor: UnitPoint = .leading) {
-                ctx.draw(Text(s).font(font).foregroundStyle(c), at: CGPoint(x: x, y: y), anchor: anchor)
-            }
-            for n in nodes {
-                let h = max(2, CGFloat(n.cents) * k)
-                let c = AutoColor.of(n.key)
-                ctx.fill(ribbon(12, sy, x1, ty, h, h), with: .color(c.opacity(0.38)))
-                if n.key != "yours" {
-                    let ph = n.cents > 0 ? CGFloat(n.done) / CGFloat(n.cents) * h : 0
-                    ctx.fill(Path(CGRect(x: x1, y: ty, width: 12, height: ph)), with: .color(c))
-                    let rest = CGRect(x: x1, y: ty + ph, width: 12, height: h - ph)
-                    ctx.drawLayer { l in
-                        l.clip(to: Path(rest))
-                        l.fill(Path(rest), with: .color(AutoColor.ink))
-                        var x = rest.minX - rest.height
-                        while x < rest.maxX { var p = Path(); p.move(to: CGPoint(x: x, y: rest.maxY)); p.addLine(to: CGPoint(x: x + rest.height, y: rest.minY)); l.stroke(p, with: .color(c), lineWidth: 2); x += 5 }
-                    }
-                    ctx.stroke(Path(rest), with: .color(c), lineWidth: 1)
-                    labels.append((mid: ty + h / 2, name: n.name, cents: n.cents, still: mode == .now && n.cents > n.done ? n.cents - n.done : 0))
-                } else {
-                    ctx.fill(Path(roundedRect: CGRect(x: x1, y: ty, width: 12, height: h), cornerRadius: 2), with: .color(c))
-                    if showSpend {
-                        let spent = min(yours, spentAll)
-                        let s1 = CGFloat(spent) * k, s2 = h - s1, y2 = ty - 4
-                        let sm = y2 + min(s1 / 2, 40)
-                        ctx.fill(ribbon(nx, ty, x2, y2, s1, s1), with: .color(c.opacity(0.22)))
-                        ctx.fill(Path(roundedRect: CGRect(x: x2, y: y2, width: 12, height: s1), cornerRadius: 2), with: .color(Color(light: 0x4F8A62, dark: 0x4F8A62)))
-                        text("Spent", x2 + 20, sm - 7, .caption, AutoColor.soft)
-                        text(Format.dollars(spentAll), x2 + 20, sm + 8, .footnote.bold(), AutoColor.cream)
-                        if over > 0 {
-                            // Spent more than yours: the extra came from somewhere else (savings, the card, your minimum).
-                            let oh = min(70, max(10, CGFloat(over) * k))
-                            ctx.fill(Path(roundedRect: CGRect(x: x2, y: y2 + s1 + gap, width: 12, height: oh), cornerRadius: 2), with: .color(AutoColor.over))
-                            text("Over by", x2 + 20, y2 + s1 + gap + 8, .caption, AutoColor.over)
-                            text(Format.dollars(over), x2 + 20, y2 + s1 + gap + 25, .callout.weight(.heavy), AutoColor.over)
-                        } else {
-                            ctx.fill(ribbon(nx, ty + s1, x2, y2 + s1 + gap, s2, s2), with: .color(c.opacity(0.45)))
-                            ctx.fill(Path(roundedRect: CGRect(x: x2, y: y2 + s1 + gap, width: 12, height: s2), cornerRadius: 2), with: .color(c))
-                            text("Unspent", x2 + 20, y2 + s1 + gap + s2 / 2 - 8, .caption, c)
-                            text(Format.dollars(yours - spentAll), x2 + 20, y2 + s1 + gap + s2 / 2 + 9, .callout.weight(.heavy), c)
-                            text("before plans", x2 + 20, y2 + s1 + gap + s2 / 2 + 24, .caption2, AutoColor.soft)
-                        }
-                    }
-                    text("After bills", lx, ty + h / 2 - 8, .subheadline.bold(), c)
-                    text(Format.dollars(yours), lx, ty + h / 2 + 10, .footnote.bold(), c)
-                }
-                sy += h; ty += h + gap
-            }
-            var bottom = -CGFloat.infinity
-            for l in labels {
-                let hgt: CGFloat = 30
-                let top = max(l.mid - hgt / 2, bottom + 4)
-                bottom = top + hgt
-                text(l.name, lx, top + 7, .footnote.bold(), AutoColor.cream)
-                let due = l.still > 0 ? " · \(Format.dollars(l.still)) due" : ""
-                ctx.draw(Text("\(Text(Format.dollars(l.cents)).bold().foregroundStyle(AutoColor.cream))\(Text(due).foregroundStyle(Color(light: 0x8F9C8C, dark: 0x8F9C8C)))").font(.caption),
-                         at: CGPoint(x: lx, y: top + 22), anchor: .leading)
-            }
-        }
-        .accessibilityElement()
-        .accessibilityLabel("Income of \(Format.dollars(a.payCents)) goes to " + a.groups.map { "\($0.name) \(Format.dollars($0.cents))" }.joined(separator: ", ") + ", yours \(Format.dollars(max(0, a.yoursCents)))")
     }
 }
