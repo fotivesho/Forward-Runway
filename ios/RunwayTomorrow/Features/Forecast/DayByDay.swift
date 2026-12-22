@@ -135,7 +135,7 @@ struct DayByDayCard: View {
             .padding(.horizontal, 4)
             .accessibilityElement(children: .combine)
             if days.rows.contains(where: { $0.lean }) {
-                (Text("needs only ").fontWeight(.medium).foregroundStyle(Theme.warn.opacity(0.85)) + Text("bills, savings and plans use up that pay period's spare cash"))
+                Text("\(Text("needs only ").fontWeight(.medium).foregroundStyle(Theme.warn.opacity(0.85)))bills, savings and plans use up that pay period's spare cash")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .padding(.horizontal, 4)

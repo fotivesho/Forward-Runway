@@ -276,7 +276,7 @@ private struct NetWorthCard: View {
                         Image(systemName: low.cents < floor ? "exclamationmark.triangle.fill" : "chart.line.downtrend.xyaxis")
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(low.cents < floor ? Theme.warn : Theme.brand)
-                        Text("Lowest in \(settingsRows.first?.horizonDays ?? 90) days \(Text(Format.dollars(low.cents)).bold().foregroundStyle(low.cents < floor ? Theme.warn : .primary)) · \(Format.shortDate(low.date))")
+                        Text("Lowest in 90 days \(Text(Format.dollars(low.cents)).bold().foregroundStyle(low.cents < floor ? Theme.warn : .primary)) · \(Format.shortDate(low.date))")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                         Spacer(minLength: 8)
