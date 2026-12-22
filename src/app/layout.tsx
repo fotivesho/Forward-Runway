@@ -1,9 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { cookies } from "next/headers";
+import { Newsreader } from "next/font/google";
 import "./globals.css";
 import { ServiceWorker } from "@/components/service-worker";
 import { isThemePref, THEME_COLOR, THEME_COOKIE } from "@/lib/theme";
 import { APP_NAME, APP_SHORT_NAME } from "@/lib/brand";
+
+/** Headlines and big numbers: a serif with even (lining) figures. Apple devices use their own New York first, as the app does. */
+const serif = Newsreader({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-newsreader", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://runwaytomorrow.com"),
@@ -48,7 +52,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const pref = (await cookies()).get(THEME_COOKIE)?.value;
   const theme = isThemePref(pref) && pref !== "system" ? pref : undefined;
   return (
-    <html lang="en" data-theme={theme}>
+    <html lang="en" data-theme={theme} className={serif.variable}>
       <body>
         <a href="#main" className="sr-only-focusable fixed left-2 top-2 z-50 rounded bg-brand px-3 py-2 font-semibold text-brand-ink">
           Skip to content

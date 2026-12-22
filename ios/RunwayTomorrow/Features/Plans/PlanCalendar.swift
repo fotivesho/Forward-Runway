@@ -162,7 +162,7 @@ struct PlanCalendarView: View {
                     .foregroundStyle(d == today ? Theme.brand : Theme.display)
                 if !past && !outside, let total = dayTotal(d) {
                     Text(about(d) + (d != today || total % 100 == 0 ? Format.dollars(total) : Format.exact(total)))
-                        .scaledFont(9, weight: plans.isEmpty ? .medium : .bold)
+                        .scaledFont(11, weight: plans.isEmpty ? .medium : .bold)
                         .monospacedDigit()
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
@@ -194,7 +194,7 @@ struct PlanCalendarView: View {
 
     private func tag(_ text: String, _ color: Color) -> some View {
         Text(text.uppercased())
-            .scaledFont(8, weight: .heavy)
+            .scaledFont(11, weight: .heavy)
             .lineLimit(1)
             .minimumScaleFactor(0.7)
             .foregroundStyle(Theme.onBrand)

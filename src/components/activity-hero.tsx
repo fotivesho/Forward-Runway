@@ -71,18 +71,18 @@ export function ActivityHero({ m, today }: { m: ActivityMonth; today: ISODate })
         </svg>
         <span aria-hidden className="absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-[#12271a]" style={{ background: tone, left: pct(x(n), W), top: pct(yv(cum[n - 1] ?? 0), H) }} />
         {showBig && (
-          <span className="absolute -translate-x-1/2 whitespace-nowrap rounded-md bg-[#1d3a28] px-1.5 py-0.5 text-[10.5px] font-semibold text-[#d9dccf]"
+          <span className="absolute -translate-x-1/2 whitespace-nowrap rounded-md bg-[#1d3a28] px-1.5 py-0.5 text-[11px] font-semibold text-[#d9dccf]"
             style={{ left: `clamp(2.5rem, ${pct(x(big + 1), W)}, calc(100% - 2.5rem))`, top: `calc(${pct(yv(cum[big] ?? 0), H)} - 1.6rem)` }}>
             {month.slice(0, 3)} {big + 1} · <Money cents={bigC} whole />
           </span>
         )}
         {m.usualMonthCents > 0 && (
-          <button type="button" onClick={() => setExplain(true)} className="absolute right-0 -translate-y-full whitespace-nowrap pb-0.5 text-[10.5px] text-[#b4bcaa] underline decoration-dotted underline-offset-2" style={{ top: pct(yv(usualMonth), H) }}>
+          <button type="button" onClick={() => setExplain(true)} className="absolute right-0 -translate-y-full whitespace-nowrap pb-0.5 text-[11px] text-[#b4bcaa] underline decoration-dotted underline-offset-2" style={{ top: pct(yv(usualMonth), H) }}>
             normal month <Money cents={usualMonth} whole />
           </button>
         )}
       </div>
-      <div aria-hidden className="relative mt-1 h-4 text-[10.5px] text-[#b4bcaa]">
+      <div aria-hidden className="relative mt-1 h-4 text-[11px] text-[#b4bcaa]">
         <span className="absolute left-0">1</span>
         {n > 3 && n < monthDays - 3 && <span className="absolute -translate-x-1/2 font-semibold text-[#d9dccf]" style={{ left: pct(x(n), W) }}>today</span>}
         <span className="absolute right-0">{monthDays}</span>

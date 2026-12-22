@@ -122,7 +122,7 @@ function EditPlanForm({ snapshot, today, nextPayday, events, calendarIncomplete,
               type="button"
               onClick={() => setPayWith(o.id)}
               aria-pressed={payWith === o.id}
-              className={`min-h-8 rounded-full px-4 text-sm font-semibold transition ${payWith === o.id ? "bg-brand text-brand-ink" : "text-muted"}`}
+              className={`min-h-8 tap rounded-full px-4 text-sm font-semibold transition ${payWith === o.id ? "bg-brand text-brand-ink" : "text-muted"}`}
             >
               {o.name}
             </button>
@@ -148,7 +148,7 @@ function EditPlanForm({ snapshot, today, nextPayday, events, calendarIncomplete,
                 type="button"
                 onClick={() => setDecision(id!)}
                 aria-pressed={decision === id}
-                className={`min-h-8 rounded-full px-3 text-sm font-medium transition ${decision === id ? "bg-brand font-semibold text-brand-ink" : "bg-surface-2 text-muted"}`}
+                className={`min-h-8 tap rounded-full px-3 text-sm font-medium transition ${decision === id ? "bg-brand font-semibold text-brand-ink" : "bg-surface-2 text-muted"}`}
               >
                 {label}
               </button>

@@ -601,7 +601,7 @@ private struct ActivityHeroView: View {
                         .foregroundStyle(Self.soft)
                         .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
                         .annotation(position: .top, alignment: .trailing) {
-                            Text("normal month \(Format.dollars(usualMonth))").scaledFont(10.5).foregroundStyle(Self.soft)
+                            Text("normal month \(Format.dollars(usualMonth))").scaledFont(11).foregroundStyle(Self.soft)
                         }
                 }
                 ForEach(points) { p in
@@ -620,7 +620,7 @@ private struct ActivityHeroView: View {
                         .opacity(0)
                         .annotation(position: .top, spacing: 4) {
                             Text("\(month.prefix(3)) \(big + 1) · \(Format.dollars(bigC))")
-                                .scaledFont(10.5, weight: .semibold)
+                                .scaledFont(11, weight: .semibold)
                                 .foregroundStyle(Self.mid)
                                 .padding(.horizontal, 6).padding(.vertical, 2)
                                 .background(Color(red: 0.114, green: 0.227, blue: 0.157), in: .rect(cornerRadius: 6))
@@ -633,7 +633,7 @@ private struct ActivityHeroView: View {
                 AxisMarks(values: [1, n, monthDays].filter { $0 == 1 || $0 == monthDays || ($0 > 3 && $0 < monthDays - 3) }) { v in
                     AxisValueLabel {
                         if let d = v.as(Int.self) {
-                            Text(d == n && d != monthDays && d != 1 ? "today" : "\(d)").scaledFont(10.5, weight: d == n ? .semibold : .regular)
+                            Text(d == n && d != monthDays && d != 1 ? "today" : "\(d)").scaledFont(11, weight: d == n ? .semibold : .regular)
                                 .foregroundStyle(d == n ? Self.mid : Self.soft)
                         }
                     }

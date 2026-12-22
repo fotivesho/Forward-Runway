@@ -82,7 +82,7 @@ struct PlanLine: View {
                 .overlay(alignment: .topTrailing) {
                     if view.category == nil {
                         Text("?")
-                            .scaledFont(10, weight: .heavy)
+                            .scaledFont(11, weight: .heavy)
                             .foregroundStyle(Theme.onBrand)
                             .frame(width: 15, height: 15)
                             .background(Theme.info, in: .circle)

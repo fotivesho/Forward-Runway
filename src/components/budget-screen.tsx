@@ -325,7 +325,7 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, pace,
       </p>
       {/* The pay bar and its key, one tap away: the card leads with one number and one line. */}
       <details className="group mt-3">
-        <summary className="press flex min-h-9 cursor-pointer list-none items-center gap-1.5 text-[12.5px] font-semibold [&::-webkit-details-marker]:hidden" style={{ color: HERO.mid }}>
+        <summary className="press flex min-h-9 tap cursor-pointer list-none items-center gap-1.5 text-[12.5px] font-semibold [&::-webkit-details-marker]:hidden" style={{ color: HERO.mid }}>
           See where your pay goes <span aria-hidden className="transition group-open:rotate-180">⌄</span>
         </summary>
       <div className="relative mt-2">

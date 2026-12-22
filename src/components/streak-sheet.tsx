@@ -97,7 +97,7 @@ export function StreakSheet({ snapshot, today, start, run, onClose }: { snapshot
             <span className="text-sm font-bold text-ink">Every day</span>
             <span className="text-xs text-faint">{history.under} of {history.of} days under</span>
           </p>
-          <ol aria-hidden className="mt-2 grid max-w-sm grid-cols-7 gap-1 text-center text-[10px] font-semibold text-faint">
+          <ol aria-hidden className="mt-2 grid max-w-sm grid-cols-7 gap-1 text-center text-[11px] font-semibold text-faint">
             {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => <li key={i}>{d}</li>)}
           </ol>
           <div className="mt-1 max-w-sm space-y-4">
@@ -121,7 +121,7 @@ export function StreakSheet({ snapshot, today, start, run, onClose }: { snapshot
                         <li key={d}>
                           <button type="button" disabled={d >= today} onClick={() => setDate(d)} aria-pressed={on}
                             aria-label={`${formatShort(d)}${r ? (r.under ? ": under" : ": over") : ""}`}
-                            className={`flex aspect-square w-full items-center justify-center rounded-md text-[10px] font-bold transition disabled:opacity-30 ${tone} ${on ? "ring-2 ring-ink" : ""}`}>
+                            className={`flex aspect-square w-full items-center justify-center rounded-md text-[11px] font-bold transition disabled:opacity-30 ${tone} ${on ? "ring-2 ring-ink" : ""}`}>
                             {r ? (r.under ? "✓" : k + 1) : k + 1}
                           </button>
                         </li>

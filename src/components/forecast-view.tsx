@@ -65,7 +65,7 @@ export function ForecastView({ snapshot, today }: { snapshot: Snapshot; today: I
               <div role="group" aria-label="Forecast horizon" className="flex rounded-full bg-surface-3 p-1">
                 {HORIZONS.map((h) => (
                   <button key={h} type="button" onClick={() => setHorizon(h)} aria-pressed={horizon === h}
-                    className={`min-h-8 rounded-full px-3.5 text-xs font-bold transition ${horizon === h ? "bg-brand text-brand-ink shadow" : "text-faint hover:text-ink"}`}>
+                    className={`min-h-8 tap rounded-full px-3.5 text-xs font-bold transition ${horizon === h ? "bg-brand text-brand-ink shadow" : "text-faint hover:text-ink"}`}>
                     {h}d
                   </button>
                 ))}
@@ -209,12 +209,12 @@ export function CardBillForecast({ card, snapshot, today, realOn }: { card: Retu
           <path d={path(proj)} fill="none" stroke="currentColor" className={trend === "above" ? "text-warn" : "text-brand"} strokeWidth="2" strokeDasharray="5 4" vectorEffect="non-scaling-stroke" />
         </svg>
         {last != null && (
-          <span className="absolute left-0 -translate-y-full text-[10px] text-faint" style={{ top: `${(y(last) / H) * 100}%` }}>
+          <span className="absolute left-0 -translate-y-full text-[11px] text-faint" style={{ top: `${(y(last) / H) * 100}%` }}>
             Last bill <Money cents={last} whole />
           </span>
         )}
       </div>
-      <p className="mt-1 flex justify-between text-[10px] text-faint">
+      <p className="mt-1 flex justify-between text-[11px] text-faint">
         <span>{formatShort(days[0]!)}</span>
         <span>Today</span>
         <span>{formatShort(next.closingDate)}</span>
@@ -283,7 +283,7 @@ function PastWeekdays({ snapshot, today, date, everydayLimit }: { snapshot: Snap
       </p>
       <div className="relative">
         <div className="absolute inset-x-0 border-t border-dashed border-ink/40" style={{ bottom: `calc(1rem + ${(pct(everydayLimit) / 100) * 3.5}rem)` }} aria-hidden>
-          <span className="absolute -top-3.5 left-0 z-10 rounded bg-surface-2 px-1 text-[9px] font-semibold text-muted">everyday limit <Money cents={everydayLimit} whole /></span>
+          <span className="absolute -top-3.5 left-0 z-10 rounded bg-surface-2 px-1 text-[11px] font-semibold text-muted">everyday limit <Money cents={everydayLimit} whole /></span>
         </div>
         <ol className="grid grid-cols-6 items-end gap-2">
           {data.days.map((x) => {
@@ -291,7 +291,7 @@ function PastWeekdays({ snapshot, today, date, everydayLimit }: { snapshot: Snap
             const h = x.total ? Math.max(6, pct(x.total)) : 2;
             return (
               <li key={x.date} className="flex flex-col items-center">
-                <span className={`mb-0.5 text-[9px] tabular ${clipped ? "font-semibold text-ink" : "text-muted"}`}>{Math.round(x.total / 100) ? `$${Math.round(x.total / 100).toLocaleString("en-US")}` : "–"}</span>
+                <span className={`mb-0.5 text-[11px] tabular ${clipped ? "font-semibold text-ink" : "text-muted"}`}>{Math.round(x.total / 100) ? `$${Math.round(x.total / 100).toLocaleString("en-US")}` : "–"}</span>
                 <span className="flex h-14 w-full items-end justify-center">
                   <span className="relative flex w-full max-w-[18px] flex-col-reverse overflow-hidden rounded-full bg-surface-3" style={{ height: `${h}%` }} title={`${formatShort(x.date)}: needs ${Math.round(x.needs / 100)}, extras ${Math.round(x.extras / 100)}`}>
                     <span className="block w-full bg-brand" style={{ height: `${x.total ? (x.needs / x.total) * 100 : 0}%` }} />
@@ -299,7 +299,7 @@ function PastWeekdays({ snapshot, today, date, everydayLimit }: { snapshot: Snap
                     {clipped && <span className="absolute inset-x-0 top-1.5 h-[3px] bg-surface-2/90" aria-hidden />}
                   </span>
                 </span>
-                <span className="mt-1 h-3 text-[9px] text-faint">{Number(x.date.slice(5, 7))}/{Number(x.date.slice(8))}</span>
+                <span className="mt-1 h-3 text-[11px] text-faint">{Number(x.date.slice(5, 7))}/{Number(x.date.slice(8))}</span>
               </li>
             );
           })}
@@ -372,7 +372,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
         <div role="group" aria-label="How far ahead" className="flex rounded-full border border-line p-0.5">
           {HORIZONS.map((h) => (
             <button key={h} type="button" onClick={() => { setHorizon(h); setAll(true); }} aria-pressed={horizon === h}
-              className={`min-h-7 rounded-full px-2.5 text-[11px] font-bold transition ${horizon === h ? "bg-surface-3 text-ink" : "text-faint hover:text-ink"}`}>
+              className={`min-h-7 tap rounded-full px-2.5 text-[11px] font-bold transition ${horizon === h ? "bg-surface-3 text-ink" : "text-faint hover:text-ink"}`}>
               {h}d
             </button>
           ))}
@@ -396,7 +396,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
       </p>
       {/* Why a big limit can barely move the balance: card spending leaves checking on the bill's day. */}
       <p className="mt-1 px-1 text-[11px] text-faint">In checking: your balance at each day's end. Card spending leaves it when the bill is paid.</p>
-      <div className="mt-2 grid grid-cols-[minmax(0,1fr)_auto_auto] gap-x-3 px-1 text-[10px] font-semibold uppercase tracking-wide text-faint">
+      <div className="mt-2 grid grid-cols-[minmax(0,1fr)_auto_auto] gap-x-3 px-1 text-[11px] font-semibold uppercase tracking-wide text-faint">
         <span>Day</span><span className="w-16 text-right">Limit</span><span className="w-20 text-right">In checking</span>
       </div>
       <ul className="mt-1 divide-y divide-line">
@@ -424,17 +424,17 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
                   {r.hasOut && <span className="h-1.5 w-1.5 rounded-full bg-out" aria-label="bill" />}
                   {r.tripLikely && <Lightbulb size={11} className="text-warn" aria-label="usual trip likely" />}
                   {r.lean && <span className="text-[11px] font-medium text-warn/80">needs only</span>}
-                  {low && <span className="shrink-0 text-[10px] font-bold uppercase text-warn">Lowest</span>}
+                  {low && <span className="shrink-0 text-[11px] font-bold uppercase text-warn">Lowest</span>}
                 </span>
                 {label ? <span className="line-clamp-2 text-[11px] text-muted break-words">{label}</span> : cardItems.length > 0 && <span className="line-clamp-2 text-[11px] text-muted break-words">{cardItems.map((it) => tidy(it.label)).join(", ")} · on card</span>}
 
                 </span>
                 <span className="w-16 text-right text-base font-semibold leading-tight tabular text-display">
                   {l ? <>{l.firm ? "" : "~"}<Money cents={l.cents} whole={d.date !== today || l.cents % 100 === 0} /></> : "—"}
-                  {l && l.spent > 0 && <span className="block font-sans text-[10px] font-normal text-faint">left</span>}
+                  {l && l.spent > 0 && <span className="block font-sans text-[11px] font-normal text-faint">left</span>}
                 </span>
                 <span className="flex w-20 items-center justify-end gap-1 text-right text-xs tabular text-muted">
-                  {land != null && <span className="leading-tight"><Money cents={land} whole className={land < f.floorCents ? "text-warn" : ""} />{d.date === today && <span className="block text-[10px] text-faint">tonight</span>}</span>}
+                  {land != null && <span className="leading-tight"><Money cents={land} whole className={land < f.floorCents ? "text-warn" : ""} />{d.date === today && <span className="block text-[11px] text-faint">tonight</span>}</span>}
                   <ChevronDown size={12} className={`text-faint transition ${on ? "rotate-180" : ""}`} aria-hidden />
                 </span>
               </button>
@@ -610,7 +610,7 @@ function RoomUndo({ days }: { days: number[] }) {
   return (
     <p className="mt-2 flex flex-wrap items-center gap-x-2 px-1 text-[12px] text-muted">
       More room on {names.join(" and ")}, by your choice.
-      <button type="button" disabled={busy} onClick={back} className="inline-flex min-h-9 items-center font-semibold text-brand-strong">Back to even</button>
+      <button type="button" disabled={busy} onClick={back} className="inline-flex min-h-9 tap items-center font-semibold text-brand-strong">Back to even</button>
     </p>
   );
 }

@@ -44,7 +44,7 @@ export function HistoryChart({
           <>
             <span className="text-muted">
               {sel.title}
-              {sel.kind === "ahead" && <span className="ml-1.5 rounded-full bg-surface-3 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-faint">expected</span>}
+              {sel.kind === "ahead" && <span className="ml-1.5 rounded-full bg-surface-3 px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-faint">expected</span>}
             </span>
             <span className="font-num text-lg leading-none text-display">
               {sel.kind === "now" ? <><Money cents={sel.doneCents ?? 0} whole /> <span className="font-sans text-xs text-faint">so far · ~<Money cents={sel.cents} whole /> by month end</span></> : <><Money cents={sel.cents} whole={sel.cents >= 100_000} /></>}
@@ -74,7 +74,7 @@ export function HistoryChart({
             >
               {i === firstAhead && i > 0 && (
                 <span aria-hidden className="absolute -left-[0.55rem] top-0 h-full border-l border-dashed border-faint/60">
-                  <span className="absolute -top-4 -left-3.5 text-[9px] font-semibold uppercase tracking-wide text-faint">today</span>
+                  <span className="absolute -top-4 -left-3.5 text-[11px] font-semibold uppercase tracking-wide text-faint">today</span>
                 </span>
               )}
               {b.kind === "past" && (
@@ -96,7 +96,7 @@ export function HistoryChart({
       </div>
       <div className="mt-2 flex gap-1.5" aria-hidden>
         {bars.map((b, i) => (
-          <span key={b.key} className={`min-w-0 flex-1 whitespace-nowrap text-center text-[10px] tabular ${b.key === selected ? "font-bold text-ink" : "text-faint"} ${i === firstAhead && i > 0 ? "ml-2" : ""}`}>{b.label}</span>
+          <span key={b.key} className={`min-w-0 flex-1 whitespace-nowrap text-center text-[11px] tabular ${b.key === selected ? "font-bold text-ink" : "text-faint"} ${i === firstAhead && i > 0 ? "ml-2" : ""}`}>{b.label}</span>
         ))}
       </div>
       <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted" aria-label="Key">

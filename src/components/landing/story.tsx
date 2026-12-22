@@ -31,17 +31,17 @@ export function Difference() {
         <div className="relative grid grid-cols-3">
           <div>
             <span className="block h-[17px] w-[17px] rounded-full border-[3px] border-line bg-bg" />
-            <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.12em] sm:text-xs sm:tracking-[0.14em] text-faint">Last month</p>
+            <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.12em] sm:text-xs sm:tracking-[0.14em] text-faint">Last month</p>
             <p className="mt-1 max-w-[12rem] text-[13px] leading-snug text-faint sm:text-base">What you spent. Where every other budget starts.</p>
           </div>
           <div className="flex flex-col items-center text-center">
             <span className="block h-[17px] w-[17px] rounded-full bg-brand ring-[6px] ring-brand/20" />
-            <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.12em] sm:text-xs sm:tracking-[0.14em] text-brand">Today</p>
+            <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.12em] sm:text-xs sm:tracking-[0.14em] text-brand">Today</p>
             <p className="mt-1 max-w-[12rem] text-[13px] leading-snug text-ink sm:text-base">What&apos;s safe to spend, right now.</p>
           </div>
           <div className="flex flex-col items-end text-right">
             <span className="block h-[17px] w-[17px] rounded-full border-[3px] border-brand bg-bg" />
-            <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.12em] sm:text-xs sm:tracking-[0.14em] text-brand">The next 30 days</p>
+            <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.12em] sm:text-xs sm:tracking-[0.14em] text-brand">The next 30 days</p>
             <p className="mt-1 max-w-[12rem] text-[13px] leading-snug text-ink sm:text-base">Every bill, plan and habit, already counted.</p>
           </div>
         </div>

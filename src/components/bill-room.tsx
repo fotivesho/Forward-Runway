@@ -93,7 +93,7 @@ export function BillRoom({
       <dl className="mt-2 space-y-1 text-[11px] leading-tight" style={{ color: p.muted }}>
         <div>
           <div className="flex justify-between gap-2"><dt>Bill</dt><dd className="shrink-0 font-semibold tabular" style={{ color: p.ink }}>{usd(withCents)}</dd></div>
-          {add > 0 && <p className="text-[10px] opacity-75">{usd(usualCents)} + {usd(add)} this</p>}
+          {add > 0 && <p className="text-[11px] opacity-75">{usd(usualCents)} + {usd(add)} this</p>}
         </div>
         <div className="flex justify-between gap-2">
           <dt className="min-w-0">Max from cash</dt>

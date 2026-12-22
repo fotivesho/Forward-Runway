@@ -57,10 +57,10 @@ export function AppNav({ base = "/app" }: { base?: "/app" | "/demo" }) {
             return (
               <li key={href}>
                 <Link href={to(OPENS[href] ?? href)} aria-current={on ? "page" : undefined} className="group flex flex-col items-center gap-0.5 py-0.5">
-                  <span className={`flex h-8 w-12 items-center justify-center rounded-full transition ${on ? "bg-brand/20 text-brand" : "text-faint group-hover:text-ink"}`}>
+                  <span className={`flex h-8 w-12 items-center justify-center rounded-full transition ${on ? "bg-brand/20 text-brand" : "text-muted group-hover:text-ink"}`}>
                     <Icon aria-hidden size={20} strokeWidth={on ? 2.3 : 1.9} />
                   </span>
-                  <span className={`text-[10.5px] leading-tight ${on ? "font-bold text-brand" : "text-faint"}`}>{label}</span>
+                  <span className={`text-[11px] leading-tight ${on ? "font-bold text-brand" : "font-medium text-muted"}`}>{label}</span>
                 </Link>
               </li>
             );
@@ -68,10 +68,10 @@ export function AppNav({ base = "/app" }: { base?: "/app" | "/demo" }) {
           {ask && (
             <li>
               <button type="button" onClick={() => window.dispatchEvent(new CustomEvent("runway:ask-open"))} className="group flex w-full flex-col items-center gap-0.5 py-0.5" aria-label="Ask about your money">
-                <span className="flex h-8 w-12 items-center justify-center rounded-full text-brand">
-                  <Sparkles aria-hidden size={20} strokeWidth={2} />
+                <span className="flex h-8 w-12 items-center justify-center rounded-full text-muted transition group-hover:text-ink">
+                  <Sparkles aria-hidden size={20} strokeWidth={1.9} />
                 </span>
-                <span className="text-[10.5px] font-semibold leading-tight text-brand">Ask</span>
+                <span className="text-[11px] font-medium leading-tight text-muted">Ask</span>
               </button>
             </li>
           )}

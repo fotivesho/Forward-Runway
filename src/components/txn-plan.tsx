@@ -115,12 +115,12 @@ export function TxnPlan({ txn }: { txn: OneTimeTransaction }) {
           <div className="ml-auto flex min-w-0 items-center gap-1.5">
             {top && !open && (
               <button type="button" disabled={busy} onClick={() => pair(top)} title={`Pair with ${top.title} (${formatShort(top.date)})`}
-                className="min-h-9 min-w-0 max-w-[12rem] truncate rounded-full bg-surface-2 px-3 text-[13px] font-semibold text-ink transition active:scale-95 disabled:opacity-50">
+                className="min-h-9 tap min-w-0 max-w-[12rem] truncate rounded-full bg-surface-2 px-3 text-[13px] font-semibold text-ink transition active:scale-95 disabled:opacity-50">
                 {top.title}
               </button>
             )}
             <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open}
-              className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full px-2.5 text-[13px] font-semibold text-brand transition active:scale-95">
+              className="inline-flex min-h-9 tap shrink-0 items-center gap-1 rounded-full px-2.5 text-[13px] font-semibold text-brand transition active:scale-95">
               {top ? "Other" : "Choose"}<ChevronDown className={`h-3.5 w-3.5 transition ${open ? "rotate-180" : ""}`} aria-hidden />
             </button>
           </div>

@@ -192,7 +192,7 @@ export function TransactionList({
           <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search" className="pill-input min-w-0 flex-1 border-0 bg-transparent py-2.5 text-[15px] text-ink outline-none ring-0 placeholder:text-faint focus:ring-0" />
         </label>
         <button type="button" onClick={() => setShowFilters((v) => !v)} aria-expanded={showFilters || !!(acct || range || wd)} aria-label="Filters" title="Filters" className={`press flex size-10 shrink-0 items-center justify-center rounded-full ${acct || range || wd ? "bg-brand text-brand-ink" : "bg-surface-2/80 text-ink"}`}><SlidersHorizontal size={17} aria-hidden /></button>
-        <button type="button" onClick={() => (picking ? endPick() : (setPicking(true), setBulkNote(null)))} className="shrink-0 px-1 text-[15px] font-semibold text-brand">{picking ? "Done" : "Select"}</button>
+        <button type="button" onClick={() => (picking ? endPick() : (setPicking(true), setBulkNote(null)))} className="tap shrink-0 px-1 text-[15px] font-semibold text-brand-strong">{picking ? "Done" : "Select"}</button>
         {!picking && action}
       </div>
       {bulkNote && <p className="mb-2 px-1.5 text-[13px] text-muted" aria-live="polite">{bulkNote}</p>}
@@ -473,7 +473,7 @@ function CatIconButton({ txn }: { txn: OneTimeTransaction }) {
   return (
     <button type="button" data-cat-toggle onClick={() => setPickOpen(!pickOpen)} aria-haspopup="listbox" aria-expanded={pickOpen} aria-label={`Category: ${shown}. Tap to change`} className={`relative shrink-0 rounded-2xl transition active:scale-95 ${pickOpen ? "ring-2 ring-brand" : ""} ${pending ? "opacity-60" : ""}`}>
       <Glyph name={shown} size="lg" />
-      <span aria-hidden className="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full border border-line bg-surface text-[9px] text-muted">▾</span>
+      <span aria-hidden className="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full border border-line bg-surface text-[11px] text-muted">▾</span>
     </button>
   );
 }
@@ -787,7 +787,7 @@ function Stat({ label, value, sub, small, tone }: { label: string; value: React.
     <li className="flex flex-col justify-center rounded-xl bg-surface-2/60 px-1 py-2">
       <span className="block text-[11px] text-faint">{label}</span>
       <span className={`block leading-tight ${small ? "text-sm font-bold text-ink" : `font-num text-lg ${color}`}`}>{value}</span>
-      {sub && <span className="block text-[10px] text-faint">{sub}</span>}
+      {sub && <span className="block text-[11px] text-faint">{sub}</span>}
     </li>
   );
 }

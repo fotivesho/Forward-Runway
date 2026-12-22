@@ -82,7 +82,7 @@ export function ThemeToggle({ saved, persist = false, showLabels = false, invers
         onClick={() => choose(next.value)}
         aria-label={`Theme: ${cur.label}. Switch to ${next.label}.`}
         title={`Theme: ${cur.label}`}
-        className={`flex h-8 w-8 items-center justify-center rounded-full transition ${inverse ? "text-[#dfe9d8] hover:bg-white/10" : "text-muted hover:bg-surface-2 hover:text-ink"}`}
+        className={`tap flex h-8 w-8 items-center justify-center rounded-full transition ${inverse ? "text-[#dfe9d8] hover:bg-white/10" : "text-muted hover:bg-surface-2 hover:text-ink"}`}
       >
         <cur.Icon size={16} strokeWidth={2} aria-hidden />
       </button>
@@ -98,7 +98,7 @@ export function ThemeToggle({ saved, persist = false, showLabels = false, invers
           role="radio"
           aria-checked={pref === o.value}
           onClick={() => choose(o.value)}
-          className={`flex min-h-8 items-center justify-center gap-1.5 rounded-full px-3 text-xs font-semibold transition ${pref === o.value ? "bg-surface-3 text-ink" : "text-muted hover:text-ink"}`}
+          className={`flex min-h-8 tap items-center justify-center gap-1.5 rounded-full px-3 text-xs font-semibold transition ${pref === o.value ? "bg-surface-3 text-ink" : "text-muted hover:text-ink"}`}
         >
           <o.Icon size={14} strokeWidth={2} aria-hidden />
           {o.label}

@@ -45,7 +45,7 @@ export function AutoHero({ a, monthName, flowHref, mode, budgetsCents, budgetHre
     <section className="rounded-[24px] bg-[#12271a] p-4 text-[#f6f1e4] sm:p-5" aria-label="Bills this month">
       <div className="flex items-baseline justify-between gap-2">
         <p className="text-[13px] text-[#b4bcaa]">{monthName} pay <Money cents={a.payCents} whole className="font-bold text-[#f6f1e4]" /></p>
-        <Link href={flowHref} className="press inline-flex items-center text-[13px] font-bold text-[#7fd39a]">See the flow <ChevronRight size={15} aria-hidden /></Link>
+        <Link href={flowHref} className="press tap inline-flex min-h-9 items-center text-[13px] font-bold text-[#7fd39a]">See the flow <ChevronRight size={15} aria-hidden /></Link>
       </div>
       <p className="mt-0.5 font-display text-[38px] leading-tight">
         <Money cents={a.outCents} whole /> <span className="font-sans text-[15px] text-[#d9dccf]">{mode === "past" ? "went out on its own" : "goes out on its own"}</span>
@@ -236,7 +236,7 @@ export function FlowChart({ a, mode, hide }: { a: Autopilot; mode: "now" | "past
             <text key="ylt" x={278} y={Y2 + s1 + gap + s2 / 2 - 2} fontSize={12} fill="#7fd39a">Unspent</text>,
             <text key="yla" x={278} y={Y2 + s1 + gap + s2 / 2 + 15} fontWeight={800} fontSize={16} fill="#7fd39a">{usd(yours - spentAll)}</text>,
             // Before plans: Budget's "left to spend" also takes off plans still ahead, so it's smaller.
-            <text key="ylp" x={278} y={Y2 + s1 + gap + s2 / 2 + 29} fontSize={10} fill="#b4bcaa">before plans</text>,
+            <text key="ylp" x={278} y={Y2 + s1 + gap + s2 / 2 + 29} fontSize={11} fill="#b4bcaa">before plans</text>,
           );
         }
       }

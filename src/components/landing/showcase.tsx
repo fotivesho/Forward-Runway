@@ -34,7 +34,7 @@ export function Showcase({ tabs }: { tabs: ShowcaseTab[] }) {
         <div role="tablist" aria-label="What it does" className="mx-auto flex max-w-xl gap-1 overflow-x-auto rounded-full border border-line/70 bg-surface/90 p-1 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.35)] backdrop-blur-xl">
           {tabs.map((x, n) => (
             <button key={x.id} role="tab" type="button" aria-selected={n === i} aria-controls={`panel-${x.id}`} onClick={() => go(n)}
-              className={`min-h-9 flex-1 shrink-0 whitespace-nowrap rounded-full px-3 text-xs font-bold transition sm:text-sm ${n === i ? "bg-brand text-brand-ink shadow" : "text-muted hover:text-ink"}`}>
+              className={`min-h-9 tap flex-1 shrink-0 whitespace-nowrap rounded-full px-3 text-xs font-bold transition sm:text-sm ${n === i ? "bg-brand text-brand-ink shadow" : "text-muted hover:text-ink"}`}>
               {x.label}
             </button>
           ))}

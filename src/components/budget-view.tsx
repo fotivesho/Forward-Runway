@@ -223,7 +223,7 @@ export function BudgetView({
                       <span className="flex items-baseline justify-between gap-2">
                         <span className="min-w-0 truncate text-sm font-medium text-ink">
                           <Glyph name={c.category} size="xs" /> {c.category} {c.basis === "yours" ? <Badge>Yours</Badge> : c.basis === "pattern" ? <Badge tone="info">Predicted</Badge> : c.basis === "set-aside" ? <Badge tone="warn">Set aside</Badge> : <Badge>Usual</Badge>}
-                          {c.planCents > 0 && <span className="ml-1 rounded-full bg-info/15 px-1.5 py-0.5 text-[10px] font-semibold text-info"><Glyph name="📅" size="xs" /> +<Money cents={c.planCents} whole /></span>}
+                          {c.planCents > 0 && <span className="ml-1 rounded-full bg-info/15 px-1.5 py-0.5 text-[11px] font-semibold text-info"><Glyph name="📅" size="xs" /> +<Money cents={c.planCents} whole /></span>}
                         </span>
                         {planning ? (
                           <span className="shrink-0 text-sm font-semibold tabular text-ink"><Money cents={c.budgetCents} whole /></span>

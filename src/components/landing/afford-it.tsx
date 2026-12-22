@@ -126,7 +126,7 @@ export function AffordIt({
   // Phones get tighter spacing and sizes so the choices and the answer fit on one screen;
   // from the sm breakpoint up, everything is as before.
   const chip = (active: boolean) =>
-    `min-h-9 rounded-full border px-3 text-[13px] font-medium transition sm:min-h-10 sm:px-3.5 sm:text-sm ${active ? "border-brand bg-brand text-brand-ink" : "border-line bg-surface text-muted hover:border-brand/60 hover:text-ink"}`;
+    `min-h-9 tap rounded-full border px-3 text-[13px] font-medium transition sm:min-h-10 sm:px-3.5 sm:text-sm ${active ? "border-brand bg-brand text-brand-ink" : "border-line bg-surface text-muted hover:border-brand/60 hover:text-ink"}`;
   const alternatives = result?.alternatives ?? [];
   const extras = (
     <>

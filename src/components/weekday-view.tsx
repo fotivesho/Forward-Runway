@@ -45,7 +45,7 @@ export function WeekdayView({ txns, today, base }: { txns: OneTimeTransaction[];
           return (
             <li key={d.wd}>
               <button type="button" aria-pressed={on} onClick={() => setSel(on ? null : d.wd)} className="flex w-full flex-col items-center">
-                <span className={`mb-1 text-[10px] tabular ${on ? "font-semibold text-ink" : "text-muted"}`}>{d.typical ? `$${Math.round(d.typical / 100)}` : "–"}</span>
+                <span className={`mb-1 text-[11px] tabular ${on ? "font-semibold text-ink" : "text-muted"}`}>{d.typical ? `$${Math.round(d.typical / 100)}` : "–"}</span>
                 <span className="flex h-24 w-full items-end justify-center">
                   <span className={`flex w-full max-w-[22px] flex-col-reverse overflow-hidden rounded-full transition ${on ? "opacity-100 ring-2 ring-ink/30 ring-offset-2 ring-offset-surface" : "opacity-80"}`} style={{ height: `${h}%`, background: "var(--color-surface-3)" }}>
                     <span className="block w-full bg-brand" style={{ height: `${d.needShare * 100}%` }} />

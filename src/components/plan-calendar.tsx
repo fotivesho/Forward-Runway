@@ -155,7 +155,7 @@ export function PlanCalendar({
                 >
                   <span className={`tabular ${d === today ? "font-bold text-brand" : "text-ink"}`}>{Number(d.slice(8))}</span>
                   {!past && !outside && dayTotal(d) != null && (
-                    <span className={`text-[9px] leading-tight sm:text-[10px] ${plans.length ? "font-semibold text-ink" : "text-faint"}`}>{about(d)}<Money cents={dayTotal(d)!} whole={d !== today || dayTotal(d)! % 100 === 0} /></span>
+                    <span className={`text-[11px] leading-tight sm:text-[11px] ${plans.length ? "font-semibold text-ink" : "text-faint"}`}>{about(d)}<Money cents={dayTotal(d)!} whole={d !== today || dayTotal(d)! % 100 === 0} /></span>
                   )}
                   {plans.length > 0 && (
                     <span className="mt-0.5 flex items-center gap-0.5">
@@ -164,10 +164,10 @@ export function PlanCalendar({
                       ))}
                     </span>
                   )}
-                  <span className="flex items-center gap-0.5 text-[9px] leading-none sm:text-[10px]">
-                    {payday && <span className="rounded bg-brand px-1 text-[8px] font-bold uppercase leading-[1.4] text-brand-ink sm:text-[9px]">Pay</span>}
-                    {bills > 0 && <span className="rounded bg-out px-1 text-[8px] font-bold uppercase leading-[1.4] text-surface sm:text-[9px]">Bill</span>}
-                    {moves && <span className="rounded bg-warn px-1 text-[8px] font-bold uppercase leading-[1.4] text-surface sm:text-[9px]">Save</span>}
+                  <span className="flex items-center gap-0.5 text-[11px] leading-none sm:text-[11px]">
+                    {payday && <span className="rounded bg-brand px-1 text-[11px] font-bold uppercase leading-[1.4] text-brand-ink sm:text-[11px]">Pay</span>}
+                    {bills > 0 && <span className="rounded bg-out px-1 text-[11px] font-bold uppercase leading-[1.4] text-surface sm:text-[11px]">Bill</span>}
+                    {moves && <span className="rounded bg-warn px-1 text-[11px] font-bold uppercase leading-[1.4] text-surface sm:text-[11px]">Save</span>}
                   </span>
                 </button>
               </li>
@@ -183,9 +183,9 @@ export function PlanCalendar({
             <Info label="Calendar key">
               <span className="block">The small amount under each date is how much you can spend that day on everyday things and still cover every bill, savings transfer and plan.</span>
               <span className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
-                <span><span className="mr-1 rounded bg-brand px-1 text-[9px] font-bold uppercase text-brand-ink">Pay</span>Payday</span>
-                <span><span className="mr-1 rounded bg-out px-1 text-[9px] font-bold uppercase text-surface">Bill</span>Bill due</span>
-                <span><span className="mr-1 rounded bg-warn px-1 text-[9px] font-bold uppercase text-surface">Save</span>From savings</span>
+                <span><span className="mr-1 rounded bg-brand px-1 text-[11px] font-bold uppercase text-brand-ink">Pay</span>Payday</span>
+                <span><span className="mr-1 rounded bg-out px-1 text-[11px] font-bold uppercase text-surface">Bill</span>Bill due</span>
+                <span><span className="mr-1 rounded bg-warn px-1 text-[11px] font-bold uppercase text-surface">Save</span>From savings</span>
               </span>
             </Info>
           </li>
@@ -235,7 +235,7 @@ export function PlanCalendar({
         {!selected && shown.length > 0 && (
           <div className="mb-2 flex items-center justify-between px-1.5">
             {note ? <p className="text-[13px] text-muted" aria-live="polite">{note}</p> : <span />}
-            <button type="button" onClick={() => (picking ? endPick() : (setPicking(true), setNote(null)))} className="text-[15px] font-semibold text-brand">{picking ? "Done" : "Select"}</button>
+            <button type="button" onClick={() => (picking ? endPick() : (setPicking(true), setNote(null)))} className="tap text-[15px] font-semibold text-brand-strong">{picking ? "Done" : "Select"}</button>
           </div>
         )}
         {shown.length === 0 ? (

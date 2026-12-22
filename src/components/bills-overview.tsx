@@ -29,7 +29,7 @@ export function BillsOverview({ incomeCents, bills, months, byMonth }: { incomeC
   const sorted = [...counted].sort((a, b) => b.monthlyCents - a.monthlyCents);
   const inside = bills.filter((b) => b.onCard);
   const picked = sel ? (byMonth[sel] ?? []) : [];
-  const seg = (on: boolean) => `min-h-8 whitespace-nowrap rounded-full px-3 text-xs font-semibold transition ${on ? "bg-surface-3 text-ink" : "text-muted hover:text-ink"}`;
+  const seg = (on: boolean) => `min-h-8 tap whitespace-nowrap rounded-full px-3 text-xs font-semibold transition ${on ? "bg-surface-3 text-ink" : "text-muted hover:text-ink"}`;
 
   return (
     <section className="panel p-4 sm:p-5" aria-labelledby="fixed-title">

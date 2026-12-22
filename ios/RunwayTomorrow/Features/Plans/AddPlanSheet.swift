@@ -374,7 +374,7 @@ struct PlanBuilder: View {
                 // Each day's limit as Today and Plan's days show it (budgets' pace included; plans aside).
                 if let c = dayCaps[d] {
                     Text(Format.dollars(max(0, SpendToday.paceLimit(state.spend, today: state.today, date: d, base: c.baseCents, event: c.eventCents) - c.eventCents)))
-                        .scaledFont(10, weight: .semibold)
+                        .scaledFont(11, weight: .semibold)
                         .monospacedDigit()
                         .foregroundStyle(on ? Theme.onBrand.opacity(0.85) : .secondary)
                 }

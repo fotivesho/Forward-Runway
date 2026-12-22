@@ -124,7 +124,7 @@ struct DayByDayCard: View {
                 keyItem(Theme.outflow, "Bill")
                 keyItem(Theme.info, "Plan")
                 if days.rows.contains(where: \.tripLikely) {
-                    HStack(spacing: 4) { Image(systemName: "lightbulb.fill").scaledFont(10).foregroundStyle(Theme.warn); Text("Likely shop") }
+                    HStack(spacing: 4) { Image(systemName: "lightbulb.fill").scaledFont(11).foregroundStyle(Theme.warn); Text("Likely shop") }
                 }
                 HStack(spacing: 4) { Text("~").fontWeight(.semibold).foregroundStyle(.tertiary); Text("First look") }
             }
@@ -205,12 +205,12 @@ struct DayByDayCard: View {
                         if r.hasIn { dot(Theme.inflow) }
                         if r.hasOut { dot(Theme.outflow) }
                         if r.tripLikely {
-                            Image(systemName: "lightbulb.fill").scaledFont(10).foregroundStyle(Theme.warn)
+                            Image(systemName: "lightbulb.fill").scaledFont(11).foregroundStyle(Theme.warn)
                                 .accessibilityLabel("usual trip likely")
                         }
                         if r.lean { Text("needs only").font(.caption2.weight(.medium)).foregroundStyle(Theme.warn.opacity(0.85)) }
                         if isLow(r) {
-                            Text("LOWEST").scaledFont(9, weight: .heavy).foregroundStyle(Theme.warn)
+                            Text("LOWEST").scaledFont(11, weight: .heavy).foregroundStyle(Theme.warn)
                         }
                     }
                     .lineLimit(1)
@@ -676,7 +676,7 @@ enum RowRX {
 private struct ReasonLabelStyle: LabelStyle {
     func makeBody(configuration: Configuration) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
-            configuration.icon.scaledFont(9).foregroundStyle(Theme.brand)
+            configuration.icon.scaledFont(11).foregroundStyle(Theme.brand)
             configuration.title.font(.footnote).foregroundStyle(.secondary)
         }
     }
@@ -724,7 +724,7 @@ private struct PastWeekdaysChart: View {
                             .offset(y: -barHeight * frac(limit))
                     }
                 columns { d in
-                    Text("\(d.date.month)/\(d.date.dayOfMonth)").scaledFont(9).foregroundStyle(.tertiary)
+                    Text("\(d.date.month)/\(d.date.dayOfMonth)").scaledFont(11).foregroundStyle(.tertiary)
                 }
             }
             .accessibilityElement(children: .ignore)

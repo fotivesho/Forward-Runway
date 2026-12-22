@@ -355,7 +355,7 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
           <div role="group" aria-label="How far ahead" className="flex rounded-full border border-line p-0.5">
             {([7, 30, 90] as const).map((n) => (
               <button key={n} type="button" onClick={() => setSpan(n)} aria-pressed={span === n}
-                className={`min-h-7 rounded-full px-2.5 text-[11px] font-bold transition ${span === n ? "bg-surface-3 text-ink" : "text-faint hover:text-ink"}`}>
+                className={`min-h-7 tap rounded-full px-2.5 text-[11px] font-bold transition ${span === n ? "bg-surface-3 text-ink" : "text-faint hover:text-ink"}`}>
                 {n}d
               </button>
             ))}
@@ -405,14 +405,14 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
               <li key={r.date} className="flex flex-1">
                 <button type="button" onClick={() => onPickDay(r.date)}
                   aria-label={`${formatShort(r.date)}: spent ${Math.round(r.spentCents / 100)} of ${Math.round(r.limitCents / 100)}`}
-                  className={`flex h-6 flex-1 items-center justify-center rounded-md text-[10px] font-bold transition ${r.under ? (r.lean ? "bg-warn/20 text-warn" : "bg-brand/15 text-brand") : "bg-out/15 text-out"}`}>
+                  className={`flex h-6 flex-1 items-center justify-center rounded-md text-[11px] font-bold transition ${r.under ? (r.lean ? "bg-warn/20 text-warn" : "bg-brand/15 text-brand") : "bg-out/15 text-out"}`}>
                   {r.under ? "✓" : `+${Math.round((r.spentCents - r.limitCents) / 100)}`}
                 </button>
               </li>
             ))}
             {/* Until there's a week of days: today (it counts tomorrow), then the days still to come. */}
             {past.length < 7 && (
-              <li title="Today: it counts once the day is over" className="flex h-6 flex-1 items-center justify-center rounded-md border border-dashed border-brand/50 text-[9px] font-semibold text-brand">today</li>
+              <li title="Today: it counts once the day is over" className="flex h-6 flex-1 items-center justify-center rounded-md border border-dashed border-brand/50 text-[11px] font-semibold text-brand">today</li>
             )}
             {Array.from({ length: Math.max(0, 6 - past.length) }, (_, k) => (
               <li key={`e${k}`} aria-hidden className="h-6 flex-1 rounded-md bg-surface-2/70" />
@@ -424,7 +424,7 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
       )}
       {/* A small key when the strip shows more than plain ticks. */}
       {past.some((r) => !r.under || r.lean) && (
-        <p className="mt-1 flex flex-wrap gap-x-3 text-[10.5px] text-faint">
+        <p className="mt-1 flex flex-wrap gap-x-3 text-[11px] text-faint">
           <span><span className="font-bold text-brand">✓</span> under</span>
           {past.some((r) => r.under && r.lean) && <span><span className="font-bold text-warn">✓</span> under, on a needs-only day</span>}
           {past.some((r) => !r.under) && <span><span className="font-bold text-out">+$</span> over</span>}

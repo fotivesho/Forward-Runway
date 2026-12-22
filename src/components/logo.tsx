@@ -14,8 +14,8 @@ export function LogoMark({ size = 32, className = "" }: { size?: number; classNa
   );
 }
 
-/** Mark + "runway." wordmark with "TOMORROW" beneath. The accessible name is the full app name. */
-export function Logo({ size = "md", inverse = false }: { size?: "md" | "lg"; inverse?: boolean }) {
+/** Mark + "runway." wordmark in the brand serif; "TOMORROW" beneath only on marketing pages. The accessible name is the full app name. */
+export function Logo({ size = "md", inverse = false, tagline = false }: { size?: "md" | "lg"; inverse?: boolean; tagline?: boolean }) {
   const mark = size === "lg" ? 44 : 32;
   const ink = inverse ? "text-[#f1f6ea]" : "text-ink";
   const dot = inverse ? "text-[#ddefbf]" : "text-brand";
@@ -24,10 +24,10 @@ export function Logo({ size = "md", inverse = false }: { size?: "md" | "lg"; inv
     <span className="inline-flex items-center gap-2" aria-label={APP_NAME} role="img">
       <LogoMark size={mark} />
       <span className="flex flex-col leading-none" aria-hidden="true">
-        <span className={`font-semibold tracking-tight ${ink} ${size === "lg" ? "text-2xl" : "text-lg"}`}>
+        <span className={`font-display font-semibold tracking-tight ${ink} ${size === "lg" ? "text-[28px]" : "text-[22px]"}`}>
           runway<span className={dot}>.</span>
         </span>
-        <span className={`font-semibold uppercase tracking-[0.28em] ${sub} ${size === "lg" ? "text-[11px]" : "text-[9px]"}`}>tomorrow</span>
+        {tagline && <span className={`mt-1 font-semibold uppercase tracking-[0.28em] ${sub} text-[11px]`}>tomorrow</span>}
       </span>
     </span>
   );

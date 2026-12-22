@@ -78,7 +78,7 @@ export function MonthTiles({ month, items, today, expectedPerDayCents, calendarH
             <button type="button" onClick={() => setOpen(t.k)} aria-haspopup="dialog" className="w-full min-w-0 rounded-xl px-1.5 py-1 text-left transition hover:bg-surface-2/60">
               <span className="flex items-center gap-1 text-[11px] text-muted"><i className={`inline-block h-2 w-2 shrink-0 rounded-full ${dot[t.k]}`} />{t.label}</span>
               <span className="block truncate text-[15px] font-bold tabular text-ink">{t.value}</span>
-              <span className="block truncate text-[10.5px] text-faint">
+              <span className="block truncate text-[11px] text-faint">
                 {t.k === "income" && usual ? <>usually <Money cents={usual.income} whole /></> : null}
                 {t.k === "fixed" ? (usual ? <>usually <Money cents={usual.bills} whole /></> : <><Money cents={paidBills} whole /> paid</>) : null}
                 {t.k === "save" ? (usual?.save != null ? <>usually <Money cents={usual.save} whole /></> : "this month") : null}

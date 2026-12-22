@@ -249,7 +249,7 @@ function PayVaries({ rule, pv, onChange }: { rule: RecurringRule; pv: NonNullabl
       {floor != null && (
         <form onSubmit={(e) => { e.preventDefault(); if (cents > 0) save(cents); }} className="mt-2.5 flex items-center gap-2">
           <label className="text-[13px] text-muted" htmlFor="pay-floor">Plan on</label>
-          <input id="pay-floor" value={draft} onChange={(e) => setDraft(e.target.value)} inputMode="decimal" className="input w-28 !min-h-9 py-1.5 text-right" aria-label="Plan on this much per check" />
+          <input id="pay-floor" value={draft} onChange={(e) => setDraft(e.target.value)} inputMode="decimal" className="input w-28 !min-h-9 tap py-1.5 text-right" aria-label="Plan on this much per check" />
           <button type="submit" className="press rounded-full bg-brand px-3.5 py-1.5 text-[13px] font-semibold text-brand-ink">Save</button>
         </form>
       )}

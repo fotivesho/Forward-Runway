@@ -60,7 +60,7 @@ export function CashPath({
           <>
             <span aria-hidden className={`absolute h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-surface bg-current ${main.color}`} style={{ left: `${lowPct}%`, top: `${lowTop}%` }} />
             <span
-              className={`absolute whitespace-nowrap rounded-md bg-surface/90 px-1.5 py-0.5 text-[10px] font-semibold text-ink shadow-sm ${lowPct > 60 ? "-translate-x-full" : ""}`}
+              className={`absolute whitespace-nowrap rounded-md bg-surface/90 px-1.5 py-0.5 text-[11px] font-semibold text-ink shadow-sm ${lowPct > 60 ? "-translate-x-full" : ""}`}
               style={{ left: `calc(${lowPct}% ${lowPct > 60 ? "- 6px" : "+ 6px"})`, top: `calc(${lowTop}% + 4px)` }}
             >
               Lowest <Money cents={main.cents[lowI]!} whole /> · {formatShort(dates[lowI]!)}
@@ -68,7 +68,7 @@ export function CashPath({
           </>
         )}
       </div>
-      <figcaption className="mt-1 flex justify-between text-[10px] text-faint">
+      <figcaption className="mt-1 flex justify-between text-[11px] text-faint">
         <span>Today</span>
         <span>{endLabel ?? formatShort(dates[dates.length - 1]!)}</span>
       </figcaption>

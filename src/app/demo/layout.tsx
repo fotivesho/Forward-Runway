@@ -28,7 +28,7 @@ export default function DemoLayout({ children }: { children: React.ReactNode }) 
               <strong className="font-semibold text-ink">Demo</strong>
               <span className="text-muted"> · fictional data</span>
             </p>
-            <Link href="/login?mode=signup" className="btn btn-primary btn-sm shrink-0 !min-h-8 !px-3">Create yours</Link>
+            <Link href="/login?mode=signup" className="btn btn-primary btn-sm shrink-0 !min-h-8 tap !px-3">Create yours</Link>
           </div>
           <header className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <Link href="/" className="flex items-center">

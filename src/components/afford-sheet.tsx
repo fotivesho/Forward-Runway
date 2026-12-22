@@ -99,7 +99,7 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
           <div className="grid grid-cols-5 gap-1.5">
             {QUICK.map((d) => (
               <button key={d} type="button" onClick={() => setAmount(String(d))} aria-pressed={amount === String(d)}
-                className={`min-h-9 rounded-full text-[13px] font-semibold tabular-nums transition ${amount === String(d) ? "bg-brand text-brand-ink" : "border border-line bg-surface-2/70 text-ink"}`}>
+                className={`min-h-9 tap rounded-full text-[13px] font-semibold tabular-nums transition ${amount === String(d) ? "bg-brand text-brand-ink" : "border border-line bg-surface-2/70 text-ink"}`}>
                 {d >= 1_000 ? `$${d / 1_000}k` : `$${d}`}
               </button>
             ))}
@@ -110,12 +110,12 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
             <span className="mr-1 shrink-0 text-muted max-[400px]:sr-only">When</span>
             {whenChips(today, m.nextPayday).map((c) => (
               <button key={c.date} type="button" onClick={() => { setDate(c.date); setPicking(false); }} aria-pressed={date === c.date}
-                className={`min-h-8 shrink-0 whitespace-nowrap rounded-full px-2.5 font-semibold transition ${date === c.date ? "bg-brand text-brand-ink" : "border border-line bg-surface-2/70 text-ink"}`}>
+                className={`min-h-8 tap shrink-0 whitespace-nowrap rounded-full px-2.5 font-semibold transition ${date === c.date ? "bg-brand text-brand-ink" : "border border-line bg-surface-2/70 text-ink"}`}>
                 {c.label}
               </button>
             ))}
             {!(picking || !whenChips(today, m.nextPayday).some((c) => c.date === date)) && (
-              <button type="button" onClick={() => setPicking(true)} className="min-h-8 shrink-0 whitespace-nowrap rounded-full border border-line bg-surface-2/70 px-2.5 font-semibold text-ink">Other ›</button>
+              <button type="button" onClick={() => setPicking(true)} className="min-h-8 tap shrink-0 whitespace-nowrap rounded-full border border-line bg-surface-2/70 px-2.5 font-semibold text-ink">Other ›</button>
             )}
           </div>
           {(picking || !whenChips(today, m.nextPayday).some((c) => c.date === date)) && <DayStrip today={today} value={date} onChange={setDate} />}

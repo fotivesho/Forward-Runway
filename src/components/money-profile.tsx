@@ -81,7 +81,7 @@ export function ProfileHero({ p, name, summary, smart }: { p: MoneyProfile; name
       <div className="flex items-center justify-between gap-2">
         <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-faint">Your money profile</p>
         {smart && name && (
-          <span className="inline-flex items-center gap-1 rounded-full bg-brand/10 px-2 py-0.5 text-[10.5px] font-semibold uppercase tracking-wide text-brand">
+          <span className="inline-flex items-center gap-1 rounded-full bg-brand/10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-brand">
             <Sparkles size={11} aria-hidden /> Smart help
           </span>
         )}
@@ -200,7 +200,7 @@ export function RunwayCard({ runway }: { runway: NonNullable<MoneyProfile["runwa
         <div className="relative h-2.5 rounded-full bg-line/80">
           <span className="absolute inset-y-0 left-0 rounded-full bg-brand" style={{ width: `${pct}%` }} />
         </div>
-        <div aria-hidden className="relative mt-1 h-4 text-[10.5px] text-faint">
+        <div aria-hidden className="relative mt-1 h-4 text-[11px] text-faint">
           {ticks.map((t) => (
             <span key={t} className="absolute -translate-x-1/2 whitespace-nowrap first:translate-x-0 last:-translate-x-full" style={{ left: `${(t / scale) * 100}%` }}>{t === 0 ? "0" : `${t} mo`}</span>
           ))}

@@ -253,9 +253,9 @@ export function PlanBuilder({ snapshot, today, nextPayday, events, calendarIncom
               return (
                 <button key={d} type="button" onClick={() => setDate(d)} aria-pressed={on}
                   className={`flex w-14 shrink-0 flex-col items-center rounded-2xl py-1.5 transition ${on ? "bg-brand text-brand-ink shadow" : "bg-surface-2/70 text-ink"}`}>
-                  <span className={`text-[10px] ${on ? "opacity-80" : "text-faint"}`}>{DOW_SHORT[dayOfWeek(d)]}</span>
+                  <span className={`text-[11px] ${on ? "opacity-80" : "text-faint"}`}>{DOW_SHORT[dayOfWeek(d)]}</span>
                   <span className="text-sm font-bold">{Number(d.slice(8))}</span>
-                  {safe != null && <span className={`text-[9px] ${on ? "opacity-80" : "text-faint"}`}>${Math.round(safe / 100).toLocaleString("en-US")}</span>}
+                  {safe != null && <span className={`text-[11px] ${on ? "opacity-80" : "text-faint"}`}>${Math.round(safe / 100).toLocaleString("en-US")}</span>}
                 </button>
               );
             })}
@@ -276,7 +276,7 @@ export function PlanBuilder({ snapshot, today, nextPayday, events, calendarIncom
             <div role="group" aria-label="Pay with" className="mt-2 grid grid-cols-2 gap-1 rounded-full bg-surface-2 p-1">
               {[{ id: "", name: "Debit" }, ...cards.map((c) => ({ id: c.id, name: cards.length === 1 ? "Credit" : c.name }))].map((o) => (
                 <button key={o.id} type="button" onClick={() => setPayWith(o.id)} aria-pressed={payWith === o.id}
-                  className={`min-h-9 rounded-full text-xs font-bold transition ${payWith === o.id ? "bg-brand text-brand-ink shadow" : "text-muted"}`}>
+                  className={`min-h-9 tap rounded-full text-xs font-bold transition ${payWith === o.id ? "bg-brand text-brand-ink shadow" : "text-muted"}`}>
                   {o.name}
                 </button>
               ))}

@@ -24,7 +24,7 @@ struct StreakRow: View {
                     }
                     if past.count < 7 {
                         Text("today")
-                            .scaledFont(9, weight: .semibold)
+                            .scaledFont(11, weight: .semibold)
                             .foregroundStyle(Theme.brand)
                             .frame(maxWidth: .infinity, minHeight: 28)
                             .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(Theme.brand.opacity(0.5), style: StrokeStyle(lineWidth: 1, dash: [3, 3])))

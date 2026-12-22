@@ -31,9 +31,9 @@ function Bars({ items, selected, onSelect, height = 72, tone = "bg-brand" }: { i
         const Tag = onSelect ? "button" : "div";
         return (
           <Tag key={i.key} {...(onSelect ? { type: "button" as const, onClick: () => onSelect(i.key), "aria-pressed": on } : {})} className="flex min-w-0 flex-col items-center gap-1">
-            <span className={`text-[10px] tabular ${on ? "font-bold text-ink" : "text-faint"}`}>${Math.round(i.cents / 100).toLocaleString("en-US")}</span>
+            <span className={`text-[11px] tabular ${on ? "font-bold text-ink" : "text-faint"}`}>${Math.round(i.cents / 100).toLocaleString("en-US")}</span>
             <span className={`w-full rounded-md transition-all ${on ? tone : `${tone} opacity-35`}`} style={{ height: `${Math.max(4, (i.cents / max) * height)}px` }} />
-            <span className={`truncate text-[10px] ${on ? "font-bold text-ink" : "text-muted"}`}>{i.label}</span>
+            <span className={`truncate text-[11px] ${on ? "font-bold text-ink" : "text-muted"}`}>{i.label}</span>
           </Tag>
         );
       })}
@@ -44,9 +44,9 @@ function Bars({ items, selected, onSelect, height = 72, tone = "bg-brand" }: { i
 function Stat({ label, children, sub }: { label: string; children: React.ReactNode; sub?: React.ReactNode }) {
   return (
     <div className="min-w-0 rounded-2xl bg-surface-2/60 p-2.5">
-      <p className="truncate text-[10px] font-bold uppercase tracking-wide text-faint">{label}</p>
+      <p className="truncate text-[11px] font-bold uppercase tracking-wide text-faint">{label}</p>
       <p className="font-num truncate text-lg text-display">{children}</p>
-      {sub && <p className="truncate text-[10px] text-faint">{sub}</p>}
+      {sub && <p className="truncate text-[11px] text-faint">{sub}</p>}
     </div>
   );
 }
@@ -82,7 +82,7 @@ export function PatternExplorer({ data, compact = false }: { data: ExploreData; 
   if (!data.txns.length) return null;
   const tab = (id: Lens, label: string) => (
     <button key={id} type="button" onClick={() => setLens(id)} aria-pressed={lens === id}
-      className={`min-h-9 flex-1 rounded-full text-xs font-bold transition ${lens === id ? "bg-brand text-brand-ink shadow" : "text-muted hover:text-ink"}`}>
+      className={`min-h-9 tap flex-1 rounded-full text-xs font-bold transition ${lens === id ? "bg-brand text-brand-ink shadow" : "text-muted hover:text-ink"}`}>
       {label}
     </button>
   );
@@ -190,7 +190,7 @@ export function PatternExplorer({ data, compact = false }: { data: ExploreData; 
       {lens === "month" && (
         <div className="mt-4">
           <Bars items={months.map((m) => ({ key: m.month, label: m.current ? `${mon(m.month)}*` : mon(m.month), cents: m.cents }))} selected={month} onSelect={setMonth} />
-          <p className="mt-1 text-[10px] text-faint">* this month so far</p>
+          <p className="mt-1 text-[11px] text-faint">* this month so far</p>
           <div className="fade-up mt-3" key={month}>
             <p className="flex flex-wrap items-baseline gap-x-2">
               <Money cents={mp.totalCents} whole className="font-num text-3xl text-display" />

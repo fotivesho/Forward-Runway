@@ -228,7 +228,7 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
       >
           <span className="relative shrink-0">
             <Glyph name={planCategory(view) ?? "plan"} size="md" />
-            {!planCategory(view) && <span aria-hidden className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-info text-[10px] font-bold text-surface">?</span>}
+            {!planCategory(view) && <span aria-hidden className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-info text-[11px] font-bold text-surface">?</span>}
           </span>
           <span className="min-w-0 flex-1">
             <span className="line-clamp-2 text-[16px] font-semibold leading-snug text-ink break-words">{event.title}</span>
@@ -309,7 +309,7 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
                   <div className="flex rounded-lg border border-line p-0.5" role="group" aria-label="Pay with">
                     {[false, true].map((c) => (
                       <button key={String(c)} type="button" onClick={() => { setCredit(c); setPicked(true); }} aria-pressed={shownPick === c}
-                        className={`min-h-8 rounded-md px-3 text-xs font-semibold ${shownPick === c ? "bg-brand text-brand-ink" : shownPick == null && credit === c ? "border border-dashed border-brand/60 text-ink" : "text-muted"}`}>
+                        className={`min-h-8 tap rounded-md px-3 text-xs font-semibold ${shownPick === c ? "bg-brand text-brand-ink" : shownPick == null && credit === c ? "border border-dashed border-brand/60 text-ink" : "text-muted"}`}>
                         {/* Not picked yet: the one the answer is for is outlined, so one side always shows. */}
                         {c ? "Credit" : "Debit"}
                       </button>
@@ -523,9 +523,9 @@ function PlanMenu({ view, onOpen }: { view: EventView; onOpen: () => void }) {
           <p className="text-xs font-semibold text-ink">Move “{event.title}” to</p>
           <div className="flex flex-wrap gap-1.5">
             {choices.map((c) => (
-              <button key={c.d} type="button" onClick={() => setDate(c.d)} aria-pressed={date === c.d} className={`min-h-8 rounded-full border px-3 text-xs font-semibold transition ${date === c.d ? "border-brand text-brand" : "border-line text-ink"}`}>{c.label}</button>
+              <button key={c.d} type="button" onClick={() => setDate(c.d)} aria-pressed={date === c.d} className={`min-h-8 tap rounded-full border px-3 text-xs font-semibold transition ${date === c.d ? "border-brand text-brand" : "border-line text-ink"}`}>{c.label}</button>
             ))}
-            <input type="date" aria-label="Pick a date" min={today} value={date && !choices.some((c) => c.d === date) ? date : ""} onChange={(e) => e.target.value && setDate(e.target.value as ISODate)} className="min-h-8 rounded-full border border-line bg-transparent px-2 text-xs text-ink" />
+            <input type="date" aria-label="Pick a date" min={today} value={date && !choices.some((c) => c.d === date) ? date : ""} onChange={(e) => e.target.value && setDate(e.target.value as ISODate)} className="min-h-8 tap rounded-full border border-line bg-transparent px-2 text-xs text-ink" />
           </div>
           {answer && date && (
             <p className="text-xs text-muted">

@@ -214,7 +214,7 @@ function CapButton({ cap }: { cap: { category: string; cents: number } }) {
   const [done, setDone] = useState<string | null>(null);
   const [busy, start] = useTransition();
   const amount = "$" + Math.round(cap.cents / 100).toLocaleString("en-US");
-  if (done) return <span className="inline-flex min-h-9 items-center text-sm font-semibold text-brand">{done}</span>;
+  if (done) return <span className="inline-flex min-h-9 tap items-center text-sm font-semibold text-brand">{done}</span>;
   return (
     <button type="button" disabled={busy} className="btn btn-primary btn-sm"
       onClick={() => start(async () => {
@@ -236,7 +236,7 @@ function QuickButton({ n, q, base, onDone }: { n: Noticed; q: Quick; base: strin
   const [busy, start] = useTransition();
   const cls = q.primary ? "btn btn-primary btn-sm" : "btn btn-secondary btn-sm";
   if (q.kind === "link") return <Link href={base + q.path} className={cls}>{q.label}</Link>;
-  if (done) return <span className="inline-flex min-h-9 items-center text-sm font-semibold text-brand">{done}</span>;
+  if (done) return <span className="inline-flex min-h-9 tap items-center text-sm font-semibold text-brand">{done}</span>;
   const run = () =>
     start(async () => {
       if (demo) return setDone("Demo: not saved");

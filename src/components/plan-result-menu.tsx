@@ -50,7 +50,7 @@ export function PlanResultMenu({ eventId, txnId, title, confirmed, options = [],
     <div ref={box} className="relative shrink-0">
       {label ? (
         <button type="button" onClick={() => { setPicking(!txnId); setOpen((o) => !o); }} aria-haspopup="menu" aria-expanded={open}
-          className="min-h-8 rounded-full border border-line px-3 text-[13px] font-semibold text-ink transition active:scale-95">{label}</button>
+          className="min-h-8 tap rounded-full border border-line px-3 text-[13px] font-semibold text-ink transition active:scale-95">{label}</button>
       ) : (
         <button type="button" onClick={() => { setPicking(!txnId); setOpen((o) => !o); }} aria-haspopup="menu" aria-expanded={open} aria-label={`The charge for ${title}`}
           className="flex h-8 w-8 items-center justify-center rounded-full text-lg leading-none text-muted transition hover:bg-surface-3 hover:text-ink">⋯</button>

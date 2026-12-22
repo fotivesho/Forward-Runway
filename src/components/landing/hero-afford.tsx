@@ -34,7 +34,7 @@ function Meter({ label, when, before, after, limit, sub, tone }: { label: string
   return (
     <div className="min-w-0 rounded-2xl bg-white px-3 py-2.5 shadow-[0_1px_2px_rgba(31,69,49,0.06),0_8px_20px_-12px_rgba(31,69,49,0.25)]">
       <p className="text-[11px] font-bold" style={{ color: C.body }}>{label}</p>
-      <p className="text-[10px]" style={{ color: C.muted }}>{when}</p>
+      <p className="text-[11px]" style={{ color: C.muted }}>{when}</p>
       <p className="mt-1 flex items-baseline gap-1.5">
         <span className="font-num text-xl" style={{ color: C.ink }}>{usd(after)}</span>
         {after !== before && <span className="text-xs line-through" style={{ color: C.muted }}>{usd(before)}</span>}
