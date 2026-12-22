@@ -559,3 +559,23 @@ public struct MoneyChange: Codable, Sendable, Hashable {
         return out
     }
 }
+
+// Port of noticed.ts noticedFrame / digest: each card says which window its number is about.
+extension Noticed {
+    static let frames: [String: String] = [
+        "hot": "Last few months", "creep": "Last few months", "pace": "This month", "often": "This month", "basket": "This month",
+        "mix": "This month", "small": "This month", "regular": "New pattern", "win": "Last month", "unusual": "This month",
+        "spike": "This month", "double": "Check this", "net": "In vs out", "price": "Price change", "payday": "Around payday",
+        "lumpy": "Coming up", "subs": "Subscriptions", "weekday": "Your week", "pay": "Your pay", "newcharge": "New charge",
+    ]
+
+    /// The card's eyebrow: its time frame, and the category when there is one ("This month · Dining").
+    public var frame: String {
+        let when = Self.frames[kind] ?? ""
+        if let c = category, !when.lowercased().contains(c.lowercased()) { return "\(when) · \(c)" }
+        return when
+    }
+
+    /// The weekly digest: the top few insights as cards (the full list stays below).
+    public static func digest(_ items: [Noticed], max: Int = 6) -> [Noticed] { Array(items.prefix(max)) }
+}

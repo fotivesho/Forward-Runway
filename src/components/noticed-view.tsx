@@ -1,12 +1,12 @@
 "use client";
 
-import { useContext, useState, useTransition } from "react";
+import { useContext, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { EyeOff, Lightbulb, ThumbsDown, ThumbsUp } from "lucide-react";
+import { ChevronLeft, ChevronRight, EyeOff, Lightbulb, MoreHorizontal, ThumbsDown, ThumbsUp } from "lucide-react";
 import { capCategory, excludeTransaction, planFromInsight, rateInsight, snoozeInsight } from "@/app/app/actions";
 import { formatShort } from "@/lib/dates";
-import type { Noticed, Quick } from "@/lib/view/noticed";
+import { noticedFrame, type Noticed, type Quick } from "@/lib/view/noticed";
 import { sameThing } from "@/lib/view/history";
 import { DemoCtx } from "./form";
 import { Glyph } from "@/components/icon";
@@ -101,6 +101,121 @@ export function NoticedView({ items, base, smart = false }: { items: Noticed[]; 
 
       {open && <NoticedModal n={open} base={base} onClose={() => setOpen(null)} />}
     </section>
+  );
+}
+
+/**
+ * This week's digest: the top few insights as swipeable cards, each with its time frame, the number,
+ * one sentence and one thing to do, ending on "You're caught up". Everything stays in the full list below.
+ */
+export function DigestView({ items, base, story, smart = false }: { items: Noticed[]; base: string; /** The month's story, first after a month closes. */ story?: React.ReactNode; smart?: boolean }) {
+  const [open, setOpen] = useState<Noticed | null>(null);
+  const [hidden, setHidden] = useState<string[]>([]);
+  const [at, setAt] = useState(0);
+  const row = useRef<HTMLOListElement>(null);
+  const cards = items.filter((n) => !hidden.includes(n.id));
+  const count = cards.length + (story ? 1 : 0);
+  const go = (i: number) => {
+    const el = row.current?.children[Math.max(0, Math.min(count, i))] as HTMLElement | undefined;
+    el?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
+  };
+  const onScroll = () => {
+    const el = row.current;
+    if (!el) return;
+    const w = (el.children[0] as HTMLElement | undefined)?.offsetWidth ?? el.clientWidth;
+    setAt(Math.round(el.scrollLeft / (w + 12)));
+  };
+  if (!items.length && !story) {
+    return (
+      <section aria-labelledby="digest-title" className="panel p-5">
+        <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-brand-strong">This week</p>
+        <h2 id="digest-title" className="mt-1 font-display text-[22px] leading-tight text-ink">Quiet week</h2>
+        <p className="mt-1 text-[15px] text-muted">Nothing unusual. Your full picture is below.</p>
+      </section>
+    );
+  }
+  return (
+    <section aria-labelledby="digest-title" aria-roledescription="carousel">
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <h2 id="digest-title" className="flex items-baseline gap-2 text-base font-bold text-ink">
+          This week <span className="text-[13px] font-medium text-muted">{count} {count === 1 ? "thing" : "things"} worth knowing</span>
+        </h2>
+        <span className="hidden items-center gap-1 sm:flex">
+          <button type="button" onClick={() => go(at - 1)} disabled={at <= 0} aria-label="Previous card" className="tap flex size-9 items-center justify-center rounded-full bg-surface-2 text-ink disabled:opacity-40"><ChevronLeft size={18} aria-hidden /></button>
+          <button type="button" onClick={() => go(at + 1)} disabled={at >= count} aria-label="Next card" className="tap flex size-9 items-center justify-center rounded-full bg-surface-2 text-ink disabled:opacity-40"><ChevronRight size={18} aria-hidden /></button>
+        </span>
+      </div>
+      <ol ref={row} onScroll={onScroll} tabIndex={0} aria-label="This week's insights"
+        onKeyDown={(e) => { if (e.key === "ArrowRight") { e.preventDefault(); go(at + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(at - 1); } }}
+        className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-2 outline-none [scrollbar-width:none] sm:mx-0 sm:scroll-px-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
+        {story && (
+          <li className="w-[86%] shrink-0 snap-start sm:w-[calc((100%-24px)/3)]" aria-roledescription="slide" aria-label="Your month">
+            <div className="panel flex h-full flex-col p-5">
+              <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-brand-strong">Last month, in a few lines</p>
+              <div className="mt-2 flex-1 text-[15px] leading-relaxed text-ink">{story}</div>
+            </div>
+          </li>
+        )}
+        {cards.map((n, i) => (
+          <li key={n.id} className="w-[86%] shrink-0 snap-start sm:w-[calc((100%-24px)/3)]" aria-roledescription="slide" aria-label={`${i + 1 + (story ? 1 : 0)} of ${count}: ${n.title}`}>
+            <DigestCard n={n} base={base} smart={smart} onOpen={() => setOpen(n)} onHide={() => setHidden((h) => [...h, n.id])} />
+          </li>
+        ))}
+        <li className="w-[86%] shrink-0 snap-start sm:w-[calc((100%-24px)/3)]" aria-roledescription="slide" aria-label="You're caught up">
+          <div className="flex h-full min-h-[220px] flex-col items-center justify-center rounded-[20px] border border-dashed border-line p-5 text-center">
+            <span aria-hidden className="flex size-11 items-center justify-center rounded-full bg-brand/15 text-xl text-brand-strong">✓</span>
+            <p className="mt-3 font-display text-[22px] leading-tight text-ink">You&apos;re caught up</p>
+            <p className="mt-1 text-[14px] text-muted">New ones show up as your week unfolds. Everything else is below.</p>
+          </div>
+        </li>
+      </ol>
+      <div className="mt-1 flex justify-center gap-1.5" aria-hidden>
+        {Array.from({ length: count + 1 }, (_, i) => <span key={i} className={`h-1.5 rounded-full transition-all ${i === at ? "w-4 bg-brand" : "w-1.5 bg-line"}`} />)}
+      </div>
+      {open && <NoticedModal n={open} base={base} onClose={() => setOpen(null)} />}
+    </section>
+  );
+}
+
+/** One digest card: when, the number, one sentence, one thing to do; snooze and "not useful" in the ⋯ menu. */
+function DigestCard({ n, base, smart, onOpen, onHide }: { n: Noticed; base: string; smart: boolean; onOpen: () => void; onHide: () => void }) {
+  const demo = useContext(DemoCtx);
+  const [menu, setMenu] = useState(false);
+  const [, start] = useTransition();
+  const first = n.detail.split(/(?<=[.!?])\s/)[0] ?? n.detail;
+  const primary = n.quick?.find((q) => q.primary);
+  const hide = (useful: boolean | null) => start(async () => {
+    setMenu(false);
+    onHide();
+    if (demo) return;
+    if (useful === false) await rateInsight(n.id, n.kind, false, n.title);
+    await snoozeInsight(n.id, useful === false ? 3650 : 7);
+  });
+  return (
+    <article className={`panel relative flex h-full min-h-[220px] flex-col overflow-hidden bg-gradient-to-br ${WASH[n.tone]} to-transparent p-5`}>
+      <div className="flex items-start justify-between gap-2">
+        <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-muted">{noticedFrame(n)}</p>
+        <button type="button" onClick={() => setMenu((m) => !m)} aria-expanded={menu} aria-label="More options" className="tap -mr-2 -mt-2 flex size-9 items-center justify-center rounded-full text-muted hover:bg-surface-2"><MoreHorizontal size={18} aria-hidden /></button>
+        {menu && (
+          <div role="menu" className="absolute right-3 top-11 z-10 w-48 overflow-hidden rounded-xl border border-line bg-surface shadow-lg">
+            <button role="menuitem" type="button" onClick={() => hide(null)} className="block min-h-11 w-full px-4 text-left text-[14px] text-ink hover:bg-surface-2">Snooze for a week</button>
+            <button role="menuitem" type="button" onClick={() => hide(false)} className="block min-h-11 w-full px-4 text-left text-[14px] text-ink hover:bg-surface-2">Not useful</button>
+          </div>
+        )}
+      </div>
+      <button type="button" onClick={onOpen} className="mt-2 flex flex-1 flex-col text-left">
+        <span className="flex items-center gap-3">
+          <Glyph name={n.icon} size="md" />
+          <span className={`text-[28px] font-semibold leading-none tracking-tight tabular ${STAT[n.tone]}`}>{n.stat}</span>
+        </span>
+        <span className="mt-3 block text-[16px] font-semibold leading-snug text-ink">{n.title}</span>
+        <span className="mt-1 line-clamp-3 block text-[14px] leading-snug text-muted">{first}</span>
+      </button>
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        {n.cap ? <CapButton cap={n.cap} /> : primary ? <QuickButton n={n} q={primary} base={base} onDone={onHide} /> : smart && n.price ? <DraftButton kind="price" name={n.price.name} cents={n.price.cents} oldCents={n.price.oldCents} /> : n.actions[0] ? <Link href={base + n.actions[0].path} className="btn btn-secondary btn-sm">{n.actions[0].label}</Link> : null}
+        <button type="button" onClick={onOpen} className="btn btn-ghost btn-sm">Tell me more</button>
+      </div>
+    </article>
   );
 }
 

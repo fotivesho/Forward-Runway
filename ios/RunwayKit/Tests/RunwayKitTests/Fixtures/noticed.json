@@ -4170,6 +4170,24 @@
     "actions": [],
     "quick": []
    }
+  ],
+  "frames": [
+   "Last few months · Dining",
+   "Last few months · Shopping",
+   "Last month · Groceries",
+   "Coming up",
+   "Around payday",
+   "Price change",
+   "Subscriptions",
+   "Your week"
+  ],
+  "digest": [
+   "hot-Dining-2026-11-01",
+   "hot-Shopping-2026-11-01",
+   "win-Groceries-2026-11-01",
+   "lumpy-Car",
+   "payday",
+   "price-music app"
   ]
  },
  {
@@ -8396,6 +8414,24 @@
     ],
     "quick": []
    }
+  ],
+  "frames": [
+   "Last few months · Shopping",
+   "Last month · Groceries",
+   "Last few months · Dining",
+   "Coming up",
+   "Last month · Transport",
+   "Around payday",
+   "Price change",
+   "Subscriptions"
+  ],
+  "digest": [
+   "creep-Shopping-2026-11-01",
+   "win-Groceries-2026-11-01",
+   "creep-Dining-2026-11-01",
+   "lumpy-Car",
+   "win-Transport-2026-11-01",
+   "payday"
   ]
  },
  {
@@ -12565,6 +12601,24 @@
     "actions": [],
     "quick": []
    }
+  ],
+  "frames": [
+   "Last few months · Dining",
+   "Last few months · Shopping",
+   "Last month · Groceries",
+   "Coming up",
+   "Around payday",
+   "Price change",
+   "Subscriptions",
+   "Your week"
+  ],
+  "digest": [
+   "creep-Dining-2026-11-01",
+   "hot-Shopping-2026-11-01",
+   "win-Groceries-2026-11-01",
+   "lumpy-Car",
+   "payday",
+   "price-music app"
   ]
  },
  {
@@ -16680,6 +16734,24 @@
     ],
     "quick": []
    }
+  ],
+  "frames": [
+   "Last few months · Shopping",
+   "This month",
+   "Last month · Groceries",
+   "Coming up",
+   "In vs out",
+   "Around payday",
+   "Price change",
+   "Subscriptions"
+  ],
+  "digest": [
+   "hot-Shopping-2026-12-01",
+   "mix-2027-01",
+   "win-Groceries-2026-12-01",
+   "lumpy-Car",
+   "net-2026-12-01",
+   "payday"
   ]
  },
  {
@@ -20818,6 +20890,24 @@
     ],
     "quick": []
    }
+  ],
+  "frames": [
+   "This month",
+   "Last few months · Shopping",
+   "Last month · Groceries",
+   "Coming up",
+   "Last month · Transport",
+   "Around payday",
+   "Price change",
+   "Subscriptions"
+  ],
+  "digest": [
+   "mix-2027-02",
+   "hot-Shopping-2027-01-01",
+   "win-Groceries-2027-01-01",
+   "lumpy-Car",
+   "win-Transport-2027-01-01",
+   "payday"
   ]
  },
  {
@@ -25044,6 +25134,24 @@
     ],
     "quick": []
    }
+  ],
+  "frames": [
+   "Last few months · Shopping",
+   "Last few months · Dining",
+   "Last month · Groceries",
+   "Coming up",
+   "Last month · Transport",
+   "Around payday",
+   "Price change",
+   "Subscriptions"
+  ],
+  "digest": [
+   "creep-Shopping-2027-03-01",
+   "creep-Dining-2027-03-01",
+   "win-Groceries-2027-03-01",
+   "lumpy-Car",
+   "win-Transport-2027-03-01",
+   "payday"
   ]
  },
  {
@@ -29147,6 +29255,24 @@
     "actions": [],
     "quick": []
    }
+  ],
+  "frames": [
+   "Last few months · Shopping",
+   "This month",
+   "Last month · Groceries",
+   "Coming up",
+   "Around payday",
+   "Price change",
+   "Subscriptions",
+   "Your week"
+  ],
+  "digest": [
+   "creep-Shopping-2027-06-01",
+   "mix-2027-07",
+   "win-Groceries-2027-06-01",
+   "lumpy-Car",
+   "payday",
+   "price-music app"
   ]
  },
  {
@@ -33244,6 +33370,24 @@
     "actions": [],
     "quick": []
    }
+  ],
+  "frames": [
+   "Last few months · Shopping",
+   "This month",
+   "Last month · Groceries",
+   "Coming up",
+   "Around payday",
+   "Price change",
+   "Subscriptions",
+   "Your week"
+  ],
+  "digest": [
+   "creep-Shopping-2028-01-01",
+   "mix-2028-02",
+   "win-Groceries-2028-01-01",
+   "lumpy-Car",
+   "payday",
+   "price-music app"
   ]
  },
  {
@@ -37493,6 +37637,26 @@
     "actions": [],
     "quick": []
    }
+  ],
+  "frames": [
+   "Your pay",
+   "This month · Shopping",
+   "Last few months · Dining",
+   "Last month · Groceries",
+   "Coming up",
+   "Around payday",
+   "Price change",
+   "Subscriptions",
+   "New charge",
+   "Your week"
+  ],
+  "digest": [
+   "pay-00000000-0000-4000-a000-000000000001-2026-12-11",
+   "often-Shopping-2026-12",
+   "creep-Dining-2026-11-01",
+   "win-Groceries-2026-11-01",
+   "lumpy-Car",
+   "payday"
   ]
  },
  {
@@ -41742,6 +41906,26 @@
     "actions": [],
     "quick": []
    }
+  ],
+  "frames": [
+   "This month · Shopping",
+   "Your pay",
+   "Last few months · Dining",
+   "Last month · Groceries",
+   "Coming up",
+   "Around payday",
+   "Price change",
+   "Subscriptions",
+   "New charge",
+   "Your week"
+  ],
+  "digest": [
+   "often-Shopping-2026-12",
+   "pay-00000000-0000-4000-a000-000000000001-2026-12-11",
+   "creep-Dining-2026-11-01",
+   "win-Groceries-2026-11-01",
+   "lumpy-Car",
+   "payday"
   ]
  },
  {
@@ -45979,6 +46163,26 @@
     "actions": [],
     "quick": []
    }
+  ],
+  "frames": [
+   "Your pay",
+   "This month · Shopping",
+   "Last few months · Dining",
+   "Last month · Groceries",
+   "Coming up",
+   "Around payday",
+   "Price change",
+   "Subscriptions",
+   "New charge",
+   "Your week"
+  ],
+  "digest": [
+   "pay-00000000-0000-4000-a000-000000000001-2026-12-11",
+   "often-Shopping-2026-12",
+   "creep-Dining-2026-11-01",
+   "win-Groceries-2026-11-01",
+   "lumpy-Car",
+   "payday"
   ]
  },
  {
@@ -50952,6 +51156,32 @@
     "actions": [],
     "quick": []
    }
+  ],
+  "frames": [
+   "In vs out",
+   "This month · Dining",
+   "This month · Shopping",
+   "This month · Coffee",
+   "Last month · Groceries",
+   "Check this",
+   "This month · Pet",
+   "This month · Dining",
+   "Coming up",
+   "This month · Books",
+   "This month",
+   "Around payday",
+   "New pattern · Hobbies",
+   "Price change",
+   "Subscriptions",
+   "Your week"
+  ],
+  "digest": [
+   "net-2026-11-01",
+   "pace-Dining-2026-12-01",
+   "often-Shopping-2026-12",
+   "often-Coffee-2026-12",
+   "win-Groceries-2026-11-01",
+   "double-dbl-1-dbl-2"
   ]
  },
  {
@@ -55739,6 +55969,24 @@
      }
     ]
    }
+  ],
+  "frames": [
+   "In vs out",
+   "This month · Dining",
+   "This month · Shopping",
+   "This month · Coffee",
+   "Last month · Groceries",
+   "Check this",
+   "This month · Pet",
+   "This month · Dining"
+  ],
+  "digest": [
+   "net-2026-11-01",
+   "pace-Dining-2026-12-01",
+   "often-Shopping-2026-12",
+   "often-Coffee-2026-12",
+   "win-Groceries-2026-11-01",
+   "double-dbl-1-dbl-2"
   ]
  },
  {
@@ -59919,6 +60167,24 @@
     "actions": [],
     "quick": []
    }
+  ],
+  "frames": [
+   "Last few months · Dining",
+   "Last few months · Shopping",
+   "Last month · Groceries",
+   "Around payday",
+   "Coming up",
+   "Price change",
+   "Subscriptions",
+   "Your week"
+  ],
+  "digest": [
+   "hot-Dining-2026-11-01",
+   "hot-Shopping-2026-11-01",
+   "win-Groceries-2026-11-01",
+   "payday",
+   "lumpy-Car",
+   "price-music app"
   ]
  },
  {
@@ -60333,7 +60599,9 @@
   "snoozed": {},
   "rating": {},
   "limit": 8,
-  "expected": []
+  "expected": [],
+  "frames": [],
+  "digest": []
  },
  {
   "name": "empty",
@@ -60376,6 +60644,8 @@
   "snoozed": {},
   "rating": {},
   "limit": 8,
-  "expected": []
+  "expected": [],
+  "frames": [],
+  "digest": []
  }
 ]

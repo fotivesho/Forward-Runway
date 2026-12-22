@@ -1,7 +1,7 @@
-import { NoticedView } from "@/components/noticed-view";
+import { DigestView, NoticedView } from "@/components/noticed-view";
 import { FixedCostsCard } from "@/components/views/spend";
 import { WeekdayView } from "@/components/weekday-view";
-import { noticed } from "@/lib/view/noticed";
+import { digest, noticed } from "@/lib/view/noticed";
 import { TxnDrillProvider } from "@/components/txn-drill";
 import { CashFlowCard } from "@/components/spend-insights";
 import { flowCards } from "@/lib/view/flow-cards";
@@ -110,17 +110,18 @@ export async function TrendsPage({ snapshot, today, nowIso, demo = false }: View
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
         <TxnDrillProvider txns={snapshot.transactions} accounts={snapshot.accounts} today={today}>
           <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
+            {/* This week first: a few cards worth knowing, ending on "You're caught up". Everything below stays as it was. */}
+            <DigestView items={digest(shown)} base={demo ? "/demo" : "/app"} smart={ai.on}
+              story={story && Number(today.slice(8, 10)) <= 7 ? <><p className="font-semibold">{story.headline}</p><p className="mt-1 text-muted">{story.story}</p></> : undefined} />
             <MonthPulse m={pulse} />
             <UsualProvider usual={Object.fromEntries(pulse.usual.filter((u) => u.usualCents > 0).map((u) => [u.category, u.usualCents]))}><NoticedView items={shown} base={demo ? "/demo" : "/app"} smart={ai.on} /></UsualProvider>
             {ai.on && !smartSaved && found.length > 0 && <SmartInsightsLoader />}
             <ReportsView chart={false} today={today} byMonth={byMonth} byPeriod={byPeriod} groupOf={Object.fromEntries([...names].map((c) => [c, groupOf(c, snapshot)]))} items={categoryItems(snapshot, today, from)} usual={pulse.usual} />
           </div>
-          {/* The short page is this month vs usual, what we noticed, and categories. Everything else waits here. */}
-          <details className="group mt-6">
-            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-center gap-1.5 rounded-full border border-line bg-surface-2/60 text-sm font-semibold text-ink [&::-webkit-details-marker]:hidden">
-              More insights <span aria-hidden className="text-faint transition group-open:rotate-180">⌄</span>
-            </summary>
-            <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6">
+          {/* Your patterns and money profile: everything that was under "More insights", now its own section. */}
+          <section aria-labelledby="patterns-title" className="mt-8">
+            <h2 id="patterns-title" className="mb-3 font-display text-[22px] leading-tight text-ink">Your patterns</h2>
+            <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
               {profile.move && <BestMove move={profile.move} note={trends?.move} month={today.slice(0, 7)} smart={ai.on} />}
               <ProfileHero p={profile} name={trends?.profile} summary={trends?.summary} smart={ai.on} />
               {trendSource && !trendSaved && <SmartNoteLoader kind="trends" />}
@@ -136,7 +137,7 @@ export async function TrendsPage({ snapshot, today, nowIso, demo = false }: View
               <WeekdayView txns={snapshot.transactions} today={today} base={demo ? "/demo" : "/app"} />
               <FixedCostsCard snapshot={snapshot} today={today} />
             </div>
-          </details>
+          </section>
         </TxnDrillProvider>
       </div>
     </>

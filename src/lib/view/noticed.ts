@@ -469,3 +469,22 @@ export function noticed(s: Snapshot, today: ISODate, limit = 8): Noticed[] {
     .slice(0, limit)
     .map(({ n }) => n);
 }
+
+/** Each kind's time frame, so a card always says which window its number is about. */
+const FRAME: Record<Noticed["kind"], string> = {
+  hot: "Last few months", creep: "Last few months", pace: "This month", often: "This month", basket: "This month",
+  mix: "This month", small: "This month", regular: "New pattern", win: "Last month", unusual: "This month",
+  spike: "This month", double: "Check this", net: "In vs out", price: "Price change", payday: "Around payday",
+  lumpy: "Coming up", subs: "Subscriptions", weekday: "Your week", pay: "Your pay", newcharge: "New charge",
+};
+
+/** The card's eyebrow: its time frame, and the category when there is one ("This month · Dining"). */
+export function noticedFrame(n: Pick<Noticed, "kind" | "category">): string {
+  const when = FRAME[n.kind];
+  return n.category && !when.toLowerCase().includes(n.category.toLowerCase()) ? `${when} · ${n.category}` : when;
+}
+
+/** The weekly digest: the top few insights as cards (the full list stays below). */
+export function digest<T extends Noticed>(items: T[], max = 6): T[] {
+  return items.slice(0, max);
+}

@@ -47,7 +47,7 @@ import { buildDashboard, capDays, pickQuestion } from "../view/dashboard";
 import { DEMO_SOMEDAY, somedayFits, somedaySlows, somedaySorted, somedayWays } from "../view/someday";
 import { dayShape, dueTrips, leanDays } from "../view/day-shape";
 import { daySpendOf, limitLogs, streakHistoryOf, streakOf, weekRecapOf } from "../view/streak";
-import { noticed } from "../view/noticed";
+import { noticed, noticedFrame, digest } from "../view/noticed";
 import { cashFlow, flowDetail, flowItems, monthBuckets, payPeriodBuckets } from "../view/spend";
 import { fixedCosts, weekdayShape } from "../view/insights";
 import { confirmedOneOffs } from "../view/one-offs";
@@ -1357,7 +1357,7 @@ describe("iOS golden fixtures", () => {
           ...Object.entries(rating).flatMap(([kind, n]) => Array.from({ length: Math.abs(n) }, () => ({ kind: "preference", matchKey: `insight_rating:${kind}`, value: { kind, useful: n > 0 } }))),
         ];
         const expected = noticed({ ...input, corrections } as unknown as Snapshot, input.today, limit);
-        return { name, input, snoozed, rating, limit, expected: JSON.parse(JSON.stringify(expected)) };
+        return { name, input, snoozed, rating, limit, expected: JSON.parse(JSON.stringify(expected)), frames: expected.map(noticedFrame), digest: digest(expected).map((n) => n.id) };
       }),
     );
   });

@@ -479,3 +479,95 @@ struct NoticedActions: View {
         tab = "money"
     }
 }
+
+/// This week's digest (noticed-view.tsx DigestView): the top few insights as swipeable cards, each with its
+/// time frame, the number, one sentence and a way in, ending on "You're caught up". The full list stays below.
+struct DigestSection: View {
+    let items: [Noticed]
+    let today: Day
+    @AppStorage(NoticedStore.key) private var memoryData = Data()
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Text("This week").font(.headline)
+                Text(items.isEmpty ? "quiet so far" : "\(items.count) \(items.count == 1 ? "thing" : "things") worth knowing")
+                    .font(.footnote).foregroundStyle(.secondary)
+            }
+            ScrollView(.horizontal) {
+                LazyHStack(spacing: 12) {
+                    ForEach(items) { n in
+                        card(n).containerRelativeFrame(.horizontal) { w, _ in w * 0.86 }
+                    }
+                    caughtUp.containerRelativeFrame(.horizontal) { w, _ in w * 0.86 }
+                }
+                .scrollTargetLayout()
+            }
+            .scrollTargetBehavior(.viewAligned)
+            .scrollIndicators(.hidden)
+            .contentMargins(.horizontal, 0, for: .scrollContent)
+        }
+    }
+
+    private func card(_ n: Noticed) -> some View {
+        NavigationLink(value: n) {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(alignment: .top) {
+                    Text(n.frame.uppercased()).font(.caption2.weight(.bold)).tracking(1).foregroundStyle(.secondary)
+                    Spacer()
+                    Menu {
+                        Button("Snooze for a week", systemImage: "moon.zzz") { hide(n, useful: nil) }
+                        Button("Not useful", systemImage: "hand.thumbsdown") { hide(n, useful: false) }
+                    } label: {
+                        Image(systemName: "ellipsis").font(.body.weight(.semibold)).foregroundStyle(.secondary)
+                            .frame(width: 44, height: 32).contentShape(.rect)
+                    }
+                    .accessibilityLabel("More options")
+                }
+                HStack(spacing: 12) {
+                    Glyph(style: NoticedStyle.glyph(n), size: 40)
+                    Text(n.stat).scaledFont(28, weight: .semibold).monospacedDigit()
+                        .foregroundStyle(NoticedStyle.tint(n)).lineLimit(2).minimumScaleFactor(0.7)
+                }
+                Text(n.title).font(.headline).foregroundStyle(.primary).multilineTextAlignment(.leading)
+                Text(firstSentence(n.detail)).font(.subheadline).foregroundStyle(.secondary)
+                    .lineLimit(3).multilineTextAlignment(.leading)
+                Spacer(minLength: 0)
+                Text("Tell me more").font(.subheadline.weight(.semibold)).foregroundStyle(Theme.brand)
+            }
+            .padding(18)
+            .frame(maxWidth: .infinity, minHeight: 230, alignment: .topLeading)
+            .background(
+                LinearGradient(colors: [NoticedStyle.tint(n).opacity(0.12), .clear], startPoint: .topLeading, endPoint: .bottomTrailing),
+                in: .rect(cornerRadius: 20, style: .continuous))
+            .background(Theme.surface, in: .rect(cornerRadius: 20, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(Theme.hairline))
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var caughtUp: some View {
+        VStack(spacing: 10) {
+            Image(systemName: "checkmark").font(.title3.weight(.bold)).foregroundStyle(Theme.brand)
+                .frame(width: 44, height: 44).background(Theme.brand.opacity(0.15), in: .circle)
+            Text("You're caught up").font(.system(.title2, design: .serif))
+            Text("New ones show up as your week unfolds. Everything else is below.")
+                .font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center)
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity, minHeight: 230)
+        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(Theme.hairline, style: StrokeStyle(lineWidth: 1, dash: [5, 4])))
+    }
+
+    private func firstSentence(_ s: String) -> String {
+        guard let r = s.range(of: ". ") else { return s }
+        return String(s[..<r.lowerBound]) + "."
+    }
+
+    private func hide(_ n: Noticed, useful: Bool?) {
+        var memory = NoticedStore.decode(memoryData)
+        if useful == false { memory.rate(n.kind, useful: false) }
+        memory.snooze(n.id, days: useful == false ? 3650 : 7, today: today)
+        withAnimation(.smooth) { memoryData = NoticedStore.encode(memory) }
+    }
+}

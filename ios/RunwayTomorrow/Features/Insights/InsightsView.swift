@@ -40,7 +40,6 @@ struct InsightsView: View {
     }
 
     @State private var cards: Cards?
-    @State private var showMore = false
     /// Smart help's read from the website, when you're signed in with it on.
     @State private var smart: SmartRead?
 
@@ -63,22 +62,17 @@ struct InsightsView: View {
         VStack(alignment: .leading, spacing: 28) {
             if let cards {
                 // The short page: this month vs usual, what we noticed, and categories. The rest waits under More insights.
+                // This week first: a few cards worth knowing, ending on "You're caught up" (as on the website).
+                DigestSection(items: Noticed.digest(cards.noticed), today: today)
                 if let m = cards.month, m.usualMonthCents > 0 { MonthPulseCard(m: m) }
                 VStack(alignment: .leading, spacing: 12) {
                     SectionTitle(text: "Noticed")
                     NoticedSection(items: cards.noticed, today: today)
                 }
                 CategoriesCard(report: cards.report, items: cards.items, today: today, usual: cards.month?.usual ?? [])
-                Button {
-                    withAnimation(.smooth) { showMore.toggle() }
-                } label: {
-                    Label(showMore ? "Fewer insights" : "More insights", systemImage: showMore ? "chevron.up" : "chevron.down")
-                        .font(.subheadline.weight(.semibold))
-                        .frame(maxWidth: .infinity, minHeight: 44)
-                }
-                .buttonStyle(.glass)
-                .tint(Theme.display)
-                if showMore {
+                // Your patterns and money profile: everything that was under "More insights", now its own section (as on the website).
+                Text("Your patterns").font(.system(.title2, design: .serif)).foregroundStyle(Theme.display).padding(.top, 8)
+                do {
                     if let p = cards.profile {
                         if let move = p.move { BestMoveCard(move: move, note: smart?.move, month: today.startOfMonth.iso) }
                         ProfileHeroCard(p: p, smart: smart)

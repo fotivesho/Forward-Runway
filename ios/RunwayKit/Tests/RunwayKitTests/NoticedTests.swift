@@ -12,6 +12,8 @@ struct NoticedTests {
         let rating: [String: Int]
         let limit: Int
         let expected: [Noticed]
+        let frames: [String]
+        let digest: [String]
     }
 
     @Test("Noticed matches the website")
@@ -23,6 +25,8 @@ struct NoticedTests {
         for c in cases {
             let got = Noticed.of(c.input, today: c.input.today, limit: c.limit, snoozed: c.snoozed, ratings: c.rating)
             #expect(got.map(\.id) == c.expected.map(\.id), "\(c.name)")
+            #expect(c.expected.map(\.frame) == c.frames, "\(c.name) frames")
+            #expect(Noticed.digest(c.expected).map(\.id) == c.digest, "\(c.name) digest")
             for (g, e) in zip(got, c.expected) {
                 #expect(g == e, "\(c.name) \(e.id)")
             }
