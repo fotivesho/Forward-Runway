@@ -13,7 +13,8 @@ export const GROUP_COLOR: Record<AutoGroupKey | "yours" | "in", string> = {
   yours: "var(--color-pine-300)",
   in: "var(--color-pine-600)",
 };
-const stripes = (c: string) => `color-mix(in srgb, ${c} 40%, transparent)`;
+// Still to come: the group colour in 45° stripes, so it reads as "not yet" at a glance, in light and dark.
+const stripes = (c: string) => `repeating-linear-gradient(45deg, ${c} 0 2px, color-mix(in srgb, ${c} 30%, transparent) 2px 5px)`;
 /** Two letters: the first two words' initials ("YouTube TV" is YT), or a one-word name's first two ("Rent" is Re). */
 const short = (n: string) => {
   const w = n.split(/[^A-Za-z0-9]+/).filter((x) => x && !/^(the|and|of|inc|llc)$/i.test(x));
@@ -61,8 +62,8 @@ export function AutoHero({ a, monthName, flowHref, mode, budgetsCents, budgetHre
       </div>
       {mode === "now" && (
         <p className="mt-1.5 flex flex-wrap gap-x-3.5 text-[13px] text-muted">
-          <span><Swatch c="var(--color-ink)" /> Paid <Money cents={a.doneCents} whole className="font-bold text-ink" /></span>
-          <span><Swatch c="var(--color-ink)" striped /> Still to come <Money cents={still} whole className="font-bold text-ink" /></span>
+          <span><Swatch c="var(--color-muted)" /> Paid <Money cents={a.doneCents} whole className="font-bold text-ink" /></span>
+          <span><Swatch c="var(--color-muted)" striped /> Still to come <Money cents={still} whole className="font-bold text-ink" /></span>
         </p>
       )}
       <div className="mt-3 grid gap-1.5">
@@ -86,7 +87,7 @@ export function AutoHero({ a, monthName, flowHref, mode, budgetsCents, budgetHre
               Everyday with plans <Money cents={budgetsCents} whole className="font-bold text-ink" />
               {budgetsCents > a.yoursCents
                 ? <> · <span className="font-semibold text-warn"><Money cents={(Math.round(budgetsCents / 100) - Math.round(a.yoursCents / 100)) * 100} whole /> more than this</span></>
-                : <> · <Money cents={(Math.round(a.yoursCents / 100) - Math.round(budgetsCents / 100)) * 100} whole /> not planned</>}
+                : <> · <span className="whitespace-nowrap"><Money cents={(Math.round(a.yoursCents / 100) - Math.round(budgetsCents / 100)) * 100} whole /> not planned</span></>}
             </span>
             {budgetHref && <Link href={budgetHref} className="press inline-flex items-center font-bold text-brand">Budget <ChevronRight size={14} aria-hidden /></Link>}
           </p>

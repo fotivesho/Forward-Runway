@@ -323,7 +323,7 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, worst
         ) : (
           <>
             {incomeHref ? <Link href={incomeHref} className="press underline decoration-line underline-offset-2">Income <Money cents={income} whole /></Link> : <>Income <Money cents={income} whole /></>} · planned <Money cents={whole(auto) + whole(budgets)} whole />
-            {verdict && verdict.status !== "none" && !balanced && free > 0 && <> · <span style={{ color: HERO.mint }}><Money cents={freeW} whole /> not planned</span></>}
+            {verdict && verdict.status !== "none" && !balanced && free > 0 && <> · <span className="whitespace-nowrap" style={{ color: HERO.mint }}><Money cents={freeW} whole /> not planned</span></>}
           </>
         )}
       </p>
@@ -356,7 +356,7 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, worst
       {/* The sum, said once, so the key visibly adds up to the number on top. */}
       <p className="mt-2 border-t pt-2 text-[13px] tabular" style={{ borderColor: HERO.line, color: HERO.soft }} data-keysum={keySum}>
         Together <Money cents={keySum} whole /> against <Money cents={income} whole /> pay
-        {!balanced && free < 0 ? <> · <Money cents={-freeW} whole /> over</> : !balanced && free > 0 ? <> · <Money cents={freeW} whole /> not planned</> : null}
+        {!balanced && free < 0 ? <> · <Money cents={-freeW} whole /> over</> : !balanced && free > 0 ? <> · <span className="whitespace-nowrap"><Money cents={freeW} whole /> not planned</span></> : null}
       </p>
       </details>
       {(note || save) && (
@@ -752,7 +752,8 @@ function TriBar({ spent, planned, budget, color, pace }: { spent: number; planne
   return (
     <span className="relative mt-2 flex h-1.5 gap-[2px] rounded-full bg-surface-2" aria-hidden>
       {spent > 0 && <span className="rounded-full" style={{ width: `${(spent / scale) * 100}%`, minWidth: 4, backgroundColor: color }} />}
-      {planned > 0 && <span className="planned-fill rounded-full" style={{ width: `${(planned / scale) * 100}%`, minWidth: 4, ["--c" as string]: color }} />}
+      {/* A sliver of stripes reads as a stray "%": show the planned part only once it's wide enough to see. */}
+      {planned > 0 && (spent <= 0 || planned / scale >= 0.03) && <span className="planned-fill rounded-full" style={{ width: `${(planned / scale) * 100}%`, minWidth: 6, ["--c" as string]: color }} />}
       {/* Where you'd be at an even pace today. Only while the bar is to budget scale (not once you're over). */}
       {pace != null && pace > 0 && pace < 1 && scale === Math.max(budget, 1) && <span className="absolute -top-[3px] h-3 w-0.5 rounded-full bg-ink/50" style={{ left: `${pace * 100}%` }} />}
     </span>
