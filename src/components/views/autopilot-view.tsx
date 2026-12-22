@@ -209,7 +209,7 @@ function LookScreen(p: AutoProps & { here: string; looks: Look[]; autoTile: (r: 
         const date = l.kind === "price_up" ? l.date : l.lastDate;
         const fields = { id: l.ruleId, kind: l.kind, date };
         return (
-          <section key={lookKey(l)} className="rounded-[20px] border border-line bg-surface p-3.5">
+          <section key={lookKey(l)} className="rounded-3xl border border-line bg-surface p-3.5">
             <p className="text-[13px] font-bold uppercase tracking-wide text-out">{l.kind === "price_up" ? "Price went up" : "May have stopped"}</p>
             <RecurringTiles layout="auto" tiles={[p.autoTile(r)]} accounts={p.accounts} today={p.today} />
             <p className="mt-1 text-[15px] leading-snug text-muted">
@@ -276,7 +276,7 @@ export function FlowView({ snapshot, today, base, month, hide }: { snapshot: Sna
   const signed = (c: number) => (hide ? "$•••" : `${c > 0 ? "+" : "−"}${usd(Math.abs(c))}`);
   const name = monthName(sel);
   return (
-    <section className="-mx-4 grid min-h-[85dvh] content-start gap-4 bg-pine-950 px-5 pb-28 pt-5 text-flow-ink sm:mx-0 sm:rounded-[28px] sm:pb-8">
+    <section className="-mx-4 grid min-h-[85dvh] content-start gap-4 bg-pine-950 px-5 pb-28 pt-5 text-flow-ink sm:mx-0 sm:rounded-3xl sm:pb-8">
       <div className="flex items-start justify-between gap-3">
         <h1 className="font-display text-[28px] leading-tight">Where {name} goes</h1>
         <CloseLink href={`${base}/spend/bills`} />
@@ -291,7 +291,7 @@ export function FlowView({ snapshot, today, base, month, hide }: { snapshot: Sna
       <p className="text-[13px] leading-snug text-flow-soft">Your income on the left flows into what leaves on its own. What&apos;s left is yours{bm.mode === "now" ? <>, and on the right, what you&apos;ve spent of it so far</> : null}.</p>
       <FlowChart a={a} mode={bm.mode} hide={hide} />
       {a.yoursCents < 0 && (
-        <p className="rounded-[14px] bg-[#3a1f1c] px-3.5 py-2.5 text-[15px] text-[#ffb4a8]">What leaves on its own is <Money cents={-a.yoursCents} whole className="font-bold" /> more than your income this month.</p>
+        <p className="rounded-xl bg-[#3a1f1c] px-3.5 py-2.5 text-[15px] text-[#ffb4a8]">What leaves on its own is <Money cents={-a.yoursCents} whole className="font-bold" /> more than your income this month.</p>
       )}
       {bm.mode === "now" && (
         <p className="flex flex-wrap gap-x-3.5 text-[13px] text-flow-soft">
@@ -301,7 +301,7 @@ export function FlowView({ snapshot, today, base, month, hide }: { snapshot: Sna
         </p>
       )}
       {changes.length > 0 && (
-        <section className="rounded-[18px] bg-flow-panel px-3.5 py-3 text-[15px] leading-relaxed">
+        <section className="rounded-2xl bg-flow-panel px-3.5 py-3 text-[15px] leading-relaxed">
           <b>Compared with {monthName(addMonths(sel, -1))}</b>
           <br />
           {changes.map((c, i) => (
@@ -313,7 +313,7 @@ export function FlowView({ snapshot, today, base, month, hide }: { snapshot: Sna
       <div className="flex flex-wrap gap-2">
         {a.groups.map((g) => (
           <Link key={g.key} href={`${base}/spend/bills?part=${g.key}`} className="press inline-flex items-center gap-2 rounded-full bg-flow-panel px-3 py-1.5 text-[13px] font-semibold">
-            <span aria-hidden className="size-2.5 rounded-[3px]" style={{ background: GROUP_COLOR[g.key] }} />{g.name}<ChevronRight size={14} aria-hidden />
+            <span aria-hidden className="size-2.5 rounded-sm" style={{ background: GROUP_COLOR[g.key] }} />{g.name}<ChevronRight size={14} aria-hidden />
           </Link>
         ))}
       </div>

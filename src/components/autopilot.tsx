@@ -30,7 +30,7 @@ export function Monogram({ name, color, size = 38 }: { name: string; color: stri
   // A group, or a category with its own symbol (Utilities, Insurance…); letters only for an item of your own.
   const Icon = GROUP_ICON[name] ?? styleFor(name)?.[0];
   return (
-    <span aria-hidden className="flex shrink-0 items-center justify-center rounded-[11px] font-extrabold" style={{ width: size, height: size, background: color, color: light ? "#5a2f14" : "#fff", fontSize: size * 0.37 }}>
+    <span aria-hidden className="flex shrink-0 items-center justify-center rounded-lg font-extrabold" style={{ width: size, height: size, background: color, color: light ? "#5a2f14" : "#fff", fontSize: size * 0.37 }}>
       {Icon ? <Icon size={Math.round(size * 0.5)} strokeWidth={2.2} /> : short(name)}
     </span>
   );
@@ -50,7 +50,7 @@ export function AutoHero({ a, monthName, flowHref, mode, budgetsCents, budgetHre
       <p className="mt-0.5 font-display text-[40px] leading-tight">
         <Money cents={a.outCents} whole /> <span className="font-sans text-[15px] text-ink">{mode === "past" ? "went out automatically" : "goes out automatically"}</span>
       </p>
-      <div role="img" aria-label={`${a.groups.map((g) => `${g.name} ${Math.round(g.cents / 100)} dollars`).join(", ")}, yours ${Math.round(yours / 100)} dollars. Solid is paid, striped is still to come.`} className="mt-3 flex h-[34px] gap-[2px] overflow-hidden rounded-[9px]">
+      <div role="img" aria-label={`${a.groups.map((g) => `${g.name} ${Math.round(g.cents / 100)} dollars`).join(", ")}, yours ${Math.round(yours / 100)} dollars. Solid is paid, striped is still to come.`} className="mt-3 flex h-[34px] gap-[2px] overflow-hidden rounded-lg">
         {a.groups.map((g) => (
           <span key={g.key} className="flex min-w-[6px]" style={{ flex: g.cents / total }}>
             <span style={{ width: `${g.cents ? (g.doneCents / g.cents) * 100 : 0}%`, background: GROUP_COLOR[g.key] }} />
@@ -97,14 +97,14 @@ export function AutoHero({ a, monthName, flowHref, mode, budgetsCents, budgetHre
 }
 
 function Swatch({ c, striped }: { c: string; striped?: boolean }) {
-  return <span aria-hidden className="inline-block size-2.5 shrink-0 rounded-[3px] align-[-1px]" style={{ background: striped ? stripes(c) : c }} />;
+  return <span aria-hidden className="inline-block size-2.5 shrink-0 rounded-sm align-[-1px]" style={{ background: striped ? stripes(c) : c }} />;
 }
 
 /** "Needs a look": price rises, bills set up twice and ones that may have stopped. */
 export function LookRow({ count, href, words }: { count: number; href: string; words: string }) {
   if (count === 0) return null;
   return (
-    <Link href={href} className="press flex items-center gap-3 rounded-[18px] border border-[#e7b07f] bg-[#fbeedd] px-3.5 py-2.5 text-ink dark:border-[#7a5236] dark:bg-[#2e2418]">
+    <Link href={href} className="press flex items-center gap-3 rounded-2xl border border-[#e7b07f] bg-[#fbeedd] px-3.5 py-2.5 text-ink dark:border-[#7a5236] dark:bg-[#2e2418]">
       <span className="flex size-[30px] shrink-0 items-center justify-center rounded-full bg-out font-extrabold text-white dark:text-[#1d1208]">{count}</span>
       <span className="min-w-0 flex-1 truncate text-[15px]"><b>Needs a look</b> <span className="text-muted">· {words}</span></span>
       <ChevronRight size={20} className="text-faint" aria-hidden />

@@ -48,7 +48,7 @@ export function QuestionCard({ question, accounts, today }: { question: Question
   const account = accounts.find((a) => a.id === question.accountId);
   const cash = accounts.find((a) => a.isSpendable && a.kind !== "credit_card" && a.kind !== "loan");
   return (
-    <section aria-labelledby="question-title" className="rounded-[20px] bg-warn/10 p-4 sm:p-5">
+    <section aria-labelledby="question-title" className="rounded-3xl bg-warn/10 p-4 sm:p-5">
       <p className="text-xs font-semibold uppercase tracking-wide text-warn">One question</p>
       <h2 id="question-title" className="mt-1 text-lg font-bold text-ink">
         {question.text}
@@ -219,12 +219,12 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
           <span aria-hidden className="text-faint">›</span>
         </button>
       ) : (
-      <div className={`flex w-full items-center ${flat ? "" : "rounded-[18px] bg-surface-2/60"}`}>
+      <div className={`flex w-full items-center ${flat ? "" : "rounded-2xl bg-surface-2/60"}`}>
       <button
         type="button"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
-        className={`press flex min-w-0 flex-1 items-center gap-3 py-3 pl-4 pr-11 text-left ${flat ? "" : "rounded-[18px]"}`}
+        className={`press flex min-w-0 flex-1 items-center gap-3 py-3 pl-4 pr-11 text-left ${flat ? "" : "rounded-2xl"}`}
       >
           <span className="relative shrink-0">
             <Glyph name={planCategory(view) ?? "plan"} size="md" />

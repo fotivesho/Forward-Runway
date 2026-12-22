@@ -226,7 +226,7 @@ export function AccountsView({
       <PageHeader title="Accounts" action={<span className="flex items-center gap-2"><AddInModal label="+ Add" title="Add an account" icon="🏦"><AccountForm accounts={accounts} today={today} /></AddInModal><a href={(demo ? "/demo" : "/app") + "/settings"} aria-label="Settings" className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-muted transition hover:text-ink">⚙︎</a></span>} />
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
         {!bank && !demo && bankSetupMissing && (
-          <section className="rounded-[20px] bg-warn/10 p-4 text-sm">
+          <section className="rounded-3xl bg-warn/10 p-4 text-sm">
             <p className="font-semibold text-ink">Bank connections: settings missing <Info>Vercel → Settings → Environment Variables (Production), then redeploy.</Info></p>
             <ul className="mt-1 list-disc pl-5 font-mono text-xs text-ink">{bankSetupMissing.map((m) => <li key={m}>{m}</li>)}</ul>
           </section>

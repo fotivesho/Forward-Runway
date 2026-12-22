@@ -86,7 +86,7 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
           <label className="block text-center">
             <span className="text-xs font-semibold uppercase tracking-wide text-faint">How much?</span>
             {/* One soft amount field: the dollar sign quiet beside the number, no default box. */}
-            <span className="mx-auto mt-2 flex w-fit items-baseline justify-center gap-1 rounded-[22px] bg-surface-2/80 px-6 py-3 font-display text-[48px] leading-none text-ink ring-1 ring-line/60 transition focus-within:ring-2 focus-within:ring-brand/50">
+            <span className="mx-auto mt-2 flex w-fit items-baseline justify-center gap-1 rounded-3xl bg-surface-2/80 px-6 py-3 font-display text-[48px] leading-none text-ink ring-1 ring-line/60 transition focus-within:ring-2 focus-within:ring-brand/50">
               <span aria-hidden className="text-[28px] text-faint">$</span><input
                 autoFocus
                 inputMode="decimal"

@@ -33,8 +33,8 @@ export function WeekdayView({ txns, today, base }: { txns: OneTimeTransaction[];
           <Info label="Your week">A typical day for each weekday: the middle of your last 12 of that day (so one big day doesn&apos;t set it), counting everyday spending, not bills or plans. Green is needs (groceries, gas, transit…), gold is everything else. Card purchases count on the day you made them.</Info>
         </h2>
         <span className="flex items-center gap-2.5 text-[11px] text-faint">
-          <span className="flex items-center gap-1"><i className="inline-block h-2 w-2 rounded-[3px] bg-brand" />needs</span>
-          <span className="flex items-center gap-1"><i className="inline-block h-2 w-2 rounded-[3px]" style={{ background: GOLD }} />extras</span>
+          <span className="flex items-center gap-1"><i className="inline-block h-2 w-2 rounded-sm bg-brand" />needs</span>
+          <span className="flex items-center gap-1"><i className="inline-block h-2 w-2 rounded-sm" style={{ background: GOLD }} />extras</span>
         </span>
       </div>
       <p className="mt-1 text-xs text-muted">{NAMES[big.wd]}s are your biggest day, usually <Money cents={big.typical} whole className="font-semibold text-ink" />.</p>

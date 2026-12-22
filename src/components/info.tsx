@@ -49,7 +49,7 @@ export function InfoBubble({ id, label, place, closing, onClose, children, bubbl
       aria-label={label}
       data-state={closing ? "closed" : "open"}
       style={{ top: place.top, bottom: place.bottom, maxHeight: place.maxHeight, overflowY: place.maxHeight ? "auto" : undefined, transformOrigin: `${place.originX}px ${place.top != null ? "0%" : "100%"}`, ["--info-dy" as string]: place.top != null ? "-6px" : "6px" }}
-      className="info-bubble fixed inset-x-0 z-[70] mx-auto w-[min(320px,calc(100vw-40px))] max-h-[60vh] overflow-y-auto overscroll-contain rounded-[22px] px-4 py-3 pr-10 text-left text-[13px] font-normal normal-case leading-relaxed tracking-normal"
+      className="info-bubble fixed inset-x-0 z-[70] mx-auto w-[min(320px,calc(100vw-40px))] max-h-[60vh] overflow-y-auto overscroll-contain rounded-3xl px-4 py-3 pr-10 text-left text-[13px] font-normal normal-case leading-relaxed tracking-normal"
     >
       <span className="info-bubble-title mb-0.5 block text-[11px] font-semibold">{label}</span>
       <span className="block">{children}</span>

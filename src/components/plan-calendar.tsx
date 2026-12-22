@@ -268,7 +268,7 @@ export function PlanCalendar({
           </div>
         )}
         {!selected && free.length > 0 && (
-          <details className="mt-4 rounded-[18px] bg-surface p-3 text-sm shadow-[var(--card-shadow)]">
+          <details className="mt-4 rounded-2xl bg-surface p-3 text-sm shadow-[var(--card-shadow)]">
             <summary className="cursor-pointer font-medium text-muted">{free.length} event{free.length === 1 ? "" : "s"} that cost nothing</summary>
             <ul className="mt-2 space-y-2">
               {free.map((v) => <EventCard key={v.event.id} view={v} accounts={accounts} {...planNotes(budget, v.event.id)} />)}

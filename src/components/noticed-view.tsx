@@ -162,7 +162,7 @@ export function DigestView({ items, base, story, smart = false }: { items: Notic
           </li>
         ))}
         <li className="w-[86%] shrink-0 snap-start sm:w-[calc((100%-24px)/3)]" aria-roledescription="slide" aria-label="You're caught up">
-          <div className="flex h-full min-h-[220px] flex-col items-center justify-center rounded-[20px] border border-dashed border-line p-5 text-center">
+          <div className="flex h-full min-h-[220px] flex-col items-center justify-center rounded-3xl border border-dashed border-line p-5 text-center">
             <span aria-hidden className="flex size-11 items-center justify-center rounded-full bg-brand/15 text-xl text-brand-strong">✓</span>
             <p className="mt-3 font-display text-[22px] leading-tight text-ink">You&apos;re caught up</p>
             <p className="mt-1 text-[15px] text-muted">New ones show up as your week unfolds. Everything else is below.</p>
@@ -310,7 +310,7 @@ export function NoticedLine({ items, base }: { items: Noticed[]; base: string })
   const lead = items[0];
   if (!lead) return null;
   return (
-    <Link href={base + "/spend/trends"} className={`press flex items-center gap-3 rounded-[20px] p-3 ${lead.tone === "warn" ? "bg-warn/10" : lead.tone === "good" ? "bg-brand/10" : "bg-surface"}`}>
+    <Link href={base + "/spend/trends"} className={`press flex items-center gap-3 rounded-3xl p-3 ${lead.tone === "warn" ? "bg-warn/10" : lead.tone === "good" ? "bg-brand/10" : "bg-surface"}`}>
       <Glyph name={lead.icon} size="sm" />
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-faint"><Lightbulb size={11} aria-hidden /> Noticed{items.length > 1 ? ` · ${items.length - 1} more` : ""}</span>

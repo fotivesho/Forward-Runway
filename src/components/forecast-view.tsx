@@ -277,8 +277,8 @@ function PastWeekdays({ snapshot, today, date, everydayLimit }: { snapshot: Snap
       <p className="mb-2 flex items-center justify-between text-xs">
         <span className="font-semibold text-ink">Your last 6 {name}s</span>
         <span className="flex items-center gap-2.5 text-[11px] text-faint">
-          <span className="flex items-center gap-1"><i className="inline-block h-2 w-2 rounded-[3px] bg-brand" />needs</span>
-          <span className="flex items-center gap-1"><i className="inline-block h-2 w-2 rounded-[3px] bg-[#d6a136]" />extras</span>
+          <span className="flex items-center gap-1"><i className="inline-block h-2 w-2 rounded-sm bg-brand" />needs</span>
+          <span className="flex items-center gap-1"><i className="inline-block h-2 w-2 rounded-sm bg-[#d6a136]" />extras</span>
         </span>
       </p>
       <div className="relative">

@@ -226,7 +226,7 @@ export function TransactionList({
         </div>
       )}
       {cat && report.length > 0 && (
-        <button type="button" onClick={() => setCatOpen(true)} className="press mb-4 flex w-full items-center gap-3 rounded-[20px] bg-surface px-4 py-3 text-left shadow-[var(--card-shadow)]">
+        <button type="button" onClick={() => setCatOpen(true)} className="press mb-4 flex w-full items-center gap-3 rounded-3xl bg-surface px-4 py-3 text-left shadow-[var(--card-shadow)]">
           <Glyph name={cat} size="md" />
           <span className="min-w-0 flex-1">
             <span className="block text-[16px] font-semibold text-ink">{cat}</span>
@@ -281,7 +281,7 @@ export function TransactionList({
                 ) : (
                   <li key={t.id} className={`press relative flex items-center ${quick === t.id ? "z-40" : ""}`}>
                     <span className="relative py-1.5 pl-0.5">
-                      <button type="button" data-cat-toggle onClick={() => setQuick(quick === t.id ? null : t.id)} aria-label={`Category: ${catOf(t) ?? "none"}. Change category of ${t.description}`} aria-haspopup="listbox" aria-expanded={quick === t.id} className={`block rounded-[10px] transition active:scale-90 ${quick === t.id ? "ring-2 ring-ink ring-offset-2 ring-offset-surface" : ""}`}>
+                      <button type="button" data-cat-toggle onClick={() => setQuick(quick === t.id ? null : t.id)} aria-label={`Category: ${catOf(t) ?? "none"}. Change category of ${t.description}`} aria-haspopup="listbox" aria-expanded={quick === t.id} className={`block rounded-lg transition active:scale-90 ${quick === t.id ? "ring-2 ring-ink ring-offset-2 ring-offset-surface" : ""}`}>
                         <Glyph name={catOf(t) ?? (t.direction === "in" ? "income" : "spend")} size="sm" />
                       </button>
                       {quick === t.id && (

@@ -29,7 +29,7 @@ function Key({ items }: { items: Array<[string, string]> }) {
   return (
     <p className="flex flex-wrap gap-3 text-[11px] text-faint" aria-hidden>
       {items.map(([bg, t]) => (
-        <span key={t} className="flex items-center gap-1"><i className="inline-block h-2.5 w-2.5 rounded-[3px]" style={{ background: bg }} />{t}</span>
+        <span key={t} className="flex items-center gap-1"><i className="inline-block h-2.5 w-2.5 rounded-sm" style={{ background: bg }} />{t}</span>
       ))}
     </p>
   );
