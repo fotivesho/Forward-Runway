@@ -59,6 +59,9 @@ enum EngineMapping {
         // "Not today" on a likely trip, as the website's trip_later corrections.
         let later = TripLaterStore.load().filter { $0.value > today }
         if !later.isEmpty { input.tripLater = later }
+        // "More room on Saturdays", as the website's day_room corrections.
+        let room = DayRoomStore.load()
+        if !room.isEmpty { input.dayRoom = room }
         // Your plans count in the forecast, as on the website (toEngineInput's plans).
         return plans.isEmpty ? input : input.withPlans(plans)
     }

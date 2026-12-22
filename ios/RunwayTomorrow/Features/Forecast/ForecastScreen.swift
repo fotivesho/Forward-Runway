@@ -17,6 +17,7 @@ struct ForecastScreen: View {
     @AppStorage(PlanStore.key) private var plansData = Data()
     /// "Not today" on a likely trip: changing it re-reads the forecast.
     @AppStorage(TripLaterStore.key) private var tripLaterData = Data()
+    @AppStorage(DayRoomStore.key) private var dayRoomData = Data()
 
     @State private var model = ForecastViewModel()
     @State private var today = Day.today()
@@ -40,6 +41,7 @@ struct ForecastScreen: View {
     /// Everything the forecast depends on; any edit to a record changes it and triggers a reload.
     private var engineInput: EngineInput {
         _ = tripLaterData // re-read when "Not today" moves a trip
+        _ = dayRoomData // and when a weekday gets more room
         return EngineMapping.input(
             today: today,
             accounts: accounts,

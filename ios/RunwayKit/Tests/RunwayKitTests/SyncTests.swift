@@ -216,3 +216,14 @@ struct InputCheckTests {
         #expect(found.contains { $0.section == "Accounts" && $0.lines.joined().contains("name Changed →") })
     }
 }
+
+/// "More room on Saturdays" round-trips as the website's day_room correction.
+struct DayRoomSyncTests {
+    @Test("day_room rows are the phone's")
+    func dayRoom() {
+        #expect(SyncTables.owner(kind: "preference", matchKey: "day_room:6") == .dayRoom("6"))
+        let row = SyncTables.dayRoomRow(weekday: "6", mult: 1.6)
+        #expect(row["match_key"]?.string == "day_room:6")
+        #expect(row["value"]?.object?["mult"]?.double == 1.6)
+    }
+}

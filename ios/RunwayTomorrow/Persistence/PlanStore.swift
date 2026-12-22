@@ -452,6 +452,28 @@ enum PayVariesStore {
     }
 }
 
+/// "More room on Saturdays": weekday ("0"-"6") → its share (1 = you said keep it even). The website keeps these as
+/// corrections "day_room:<weekday>"; the phone keeps them here, and every limit reads them (day-shape.ts dayRoom).
+enum DayRoomStore {
+    static let key = "dayRoom"
+
+    nonisolated static func decode(_ data: Data) -> [String: Double] {
+        ((try? JSONDecoder().decode([String: Double].self, from: data)) ?? [:]).filter { $0.value >= 1 && $0.value <= 3 }
+    }
+
+    nonisolated static func load(_ defaults: UserDefaults = .standard) -> [String: Double] {
+        decode(defaults.data(forKey: key) ?? Data())
+    }
+
+    /// actions.ts setDayRoom.
+    static func set(_ weekday: Int, mult: Double, _ defaults: UserDefaults = .standard) {
+        var all = load(defaults)
+        all[String(weekday)] = (mult * 10).rounded() / 10
+        defaults.set((try? JSONEncoder().encode(all)) ?? Data(), forKey: key)
+        NotificationCenter.default.post(name: .localDataChanged, object: nil)
+    }
+}
+
 extension Notification.Name {
     /// Plans, wish list or "Not today" changed (kept outside the database, so sync listens for this).
     static let localDataChanged = Notification.Name("rt.localDataChanged")

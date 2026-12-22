@@ -41,6 +41,7 @@ public enum JSON: Codable, Hashable, Sendable {
 
     public var string: String? { if case .string(let s) = self { return s }; return nil }
     public var bool: Bool? { if case .bool(let b) = self { return b }; return nil }
+    public var double: Double? { if case .number(let n) = self { return n }; return nil }
     /// Whole numbers; bigint columns can arrive as text.
     public var int: Int? {
         switch self {

@@ -572,6 +572,15 @@ export async function laterTrip(category: string, until: string): Promise<{ ok: 
   return { ok: !error };
 }
 
+/** "More room on Saturdays": that weekday gets `mult` times its share of everyday money (1 = keep it even, and don't ask again). */
+export async function setDayRoom(weekday: number, mult: number): Promise<{ ok: boolean }> {
+  const { supabase } = await session();
+  if (!Number.isInteger(weekday) || weekday < 0 || weekday > 6 || !Number.isFinite(mult) || mult < 1 || mult > 2) return { ok: false };
+  const { error } = await supabase.from("corrections").upsert({ kind: "preference", match_key: `day_room:${weekday}`, value: { mult: Math.round(mult * 10) / 10 } }, { onConflict: "user_id,kind,match_key" });
+  revalidatePath("/app", "layout");
+  return { ok: !error };
+}
+
 /** "Noticed": was this useful? Kinds you like rank higher, ones you don't, lower (and it's a record to learn from). */
 export async function rateInsight(id: string, kind: string, useful: boolean, title: string): Promise<{ ok: boolean }> {
   const { supabase } = await session();

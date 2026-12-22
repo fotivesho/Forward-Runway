@@ -35,6 +35,7 @@ struct TodayScreen: View {
     @State private var guards: [CardGuardCard.Item] = []
     /// "Not today" on a likely trip: changing it re-reads the forecast.
     @AppStorage(TripLaterStore.key) private var tripLaterData = Data()
+    @AppStorage(DayRoomStore.key) private var dayRoomData = Data()
     @State private var openPlan: EventView?
     @State private var addingPlan = false
     @State private var forecast: Forecast?
@@ -95,6 +96,7 @@ struct TodayScreen: View {
 
     private var engineInput: EngineInput {
         _ = tripLaterData // re-read when "Not today" moves a trip
+        _ = dayRoomData // and when a weekday gets more room
         return EngineMapping.input(today: today, accounts: accounts, rules: rules, transactions: transactions,
                             statements: statements, goals: goals, overrides: overrides, transfers: transfers, settings: settingsRows.first, plans: PlanStore.decode(plansData).events)
     }

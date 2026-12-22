@@ -28,6 +28,7 @@ struct TransactionDetail: View {
     @State private var showRule: RuleRecord?
     @State private var offer: Repeats.Offer?
     @State private var planNote: String?
+    @State private var pickingPlan = false
     @AppStorage(PlanStore.key) private var plansData = Data()
 
     private let aliases = CloudSync.aliases()
@@ -175,13 +176,15 @@ struct TransactionDetail: View {
             // and close in amount (a $12 lunch isn't offered a $91 dinner that already has its charge).
             let closeAmount = { (p: PlanResult) in p.plannedCents > 0 && txn.amountCents * 2 >= p.plannedCents && txn.amountCents <= p.plannedCents * 2 }
             let near = (waiting.isEmpty ? close.filter { txn.category != nil && $0.category == txn.category && closeAmount($0) } : waiting).prefix(4)
-            if paired != nil || !near.isEmpty {
-                VStack(alignment: .leading, spacing: 10) {
+            // Every plan you could pick, newest first, for the picker (the near ones lead).
+            let nearIds = Set(near.map(\.eventId))
+            let rest = all.filter { $0.eventId != paired?.eventId && !nearIds.contains($0.eventId) }.sorted { $0.date > $1.date }
+            if paired != nil || !all.isEmpty {
+                VStack(alignment: .leading, spacing: 8) {
                     if let p = paired {
-                        HStack(spacing: 12) {
-                            Glyph(style: CategoryStyle.of(p.category) ?? CategoryStyle.plan, size: 36)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("FOR A PLAN").font(.caption2.weight(.bold)).foregroundStyle(.secondary)
+                        HStack(spacing: 10) {
+                            Image(systemName: "link").font(.footnote.weight(.semibold)).foregroundStyle(Theme.brand)
+                            VStack(alignment: .leading, spacing: 1) {
                                 Text(p.title).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.display).lineLimit(1)
                                 Text("\(Format.shortDate(p.date)) · planned \(Format.dollars(p.plannedCents)) · spent \(Format.dollars(txn.amountCents))")
                                     .font(.caption).foregroundStyle(.secondary).monospacedDigit()
@@ -192,43 +195,58 @@ struct TransactionDetail: View {
                                 planNote = "Unpaired. \(p.title) will look for another charge."
                             }
                             .font(.footnote.weight(.semibold))
-                            .buttonStyle(.bordered)
-                            .buttonBorderShape(.capsule)
-                            .tint(Theme.brand)
+                            .foregroundStyle(.secondary)
+                            .buttonStyle(.plain)
+                            .frame(minHeight: 44)
                         }
                     } else {
-                        Text("WAS THIS FOR A PLAN?").font(.caption2.weight(.bold)).foregroundStyle(.secondary)
-                        ChipFlow(spacing: 6) {
-                            ForEach(Array(near), id: \.eventId) { p in
-                                Button {
-                                    if p.actual != nil && confirmMove != p.eventId {
-                                        confirmMove = p.eventId
-                                        planNote = "\(p.title) already has a charge. Tap it again to move it to this one."
-                                        return
-                                    }
-                                    confirmMove = nil
-                                    withAnimation(.smooth) { PlanStore.checkPlan(p.eventId, txnId: txn.id) }
-                                    planNote = p.actual != nil ? "Paired with \(p.title). Its old charge is unpaired." : "Paired with \(p.title)."
-                                } label: {
-                                    (Text(p.title).fontWeight(.semibold) + Text(" · \(Format.shortDate(p.date))\(p.actual != nil ? (confirmMove == p.eventId ? " · tap to move" : " · has a charge") : "")").foregroundStyle(.secondary))
-                                        .font(.footnote)
-                                        .padding(.horizontal, 12)
-                                        .padding(.vertical, 8)
-                                        .background(Theme.background, in: .capsule)
-                                        .overlay(Capsule().stroke(Theme.hairline))
+                        HStack(spacing: 8) {
+                            Label("For a plan?", systemImage: "link").font(.footnote).foregroundStyle(.secondary).fixedSize()
+                            Spacer(minLength: 4)
+                            if let top = near.first {
+                                Button { pairPlan(top, txn) } label: {
+                                    Text(top.title).font(.footnote.weight(.semibold)).lineLimit(1)
+                                        .padding(.horizontal, 12).frame(minHeight: 34)
+                                        .background(Theme.surface, in: .capsule)
                                 }
                                 .buttonStyle(.plain)
                                 .foregroundStyle(Theme.display)
+                                .accessibilityLabel("Pair with \(top.title), \(Format.shortDate(top.date))")
                             }
+                            Button { pickingPlan = true } label: {
+                                HStack(spacing: 3) {
+                                    Text(near.isEmpty ? "Choose" : "Other")
+                                    Image(systemName: "chevron.down").font(.caption2.weight(.bold))
+                                }
+                                .font(.footnote.weight(.semibold)).frame(minHeight: 44)
+                            }
+                            .buttonStyle(.plain)
+                            .foregroundStyle(Theme.brand)
                         }
                     }
                     if let planNote { Text(planNote).font(.caption).foregroundStyle(.secondary) }
                 }
-                .padding(14)
+                .padding(.horizontal, 4)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(Theme.surface, in: .rect(cornerRadius: 18, style: .continuous))
+                .sheet(isPresented: $pickingPlan) {
+                    PlanPicker(near: Array(near), rest: rest, confirmMove: confirmMove) { pairPlan($0, txn) }
+                        .presentationDetents([.medium, .large])
+                }
             }
         }
+    }
+
+    /// txn-plan.tsx pair: a plan that already has a charge asks first; the second tap moves it here.
+    private func pairPlan(_ p: PlanResult, _ txn: OneTimeTransaction) {
+        if p.actual != nil && confirmMove != p.eventId {
+            confirmMove = p.eventId
+            planNote = "\(p.title) already has a charge. Tap it again to move it to this one."
+            return
+        }
+        confirmMove = nil
+        pickingPlan = false
+        withAnimation(.smooth) { PlanStore.checkPlan(p.eventId, txnId: txn.id) }
+        planNote = p.actual != nil ? "Paired with \(p.title). Its old charge is unpaired." : "Paired with \(p.title)."
     }
 
     // MARK: Repeats
@@ -676,5 +694,58 @@ struct HistoryBars: View {
             }
             .frame(height: h, alignment: .bottom)
         }
+    }
+}
+
+
+/// "Was this for a plan?": every plan you could pair this charge with, the near ones first, then newest first, with search.
+private struct PlanPicker: View {
+    let near: [PlanResult]
+    let rest: [PlanResult]
+    let confirmMove: String?
+    let pick: (PlanResult) -> Void
+    @State private var query = ""
+    @Environment(\.dismiss) private var dismiss
+
+    private func matches(_ p: PlanResult) -> Bool {
+        let q = query.trimmingCharacters(in: .whitespaces).lowercased()
+        return q.isEmpty || p.title.lowercased().contains(q) || Format.shortDate(p.date).lowercased().contains(q)
+    }
+
+    var body: some View {
+        let n = near.filter(matches), r = rest.filter(matches)
+        NavigationStack {
+            List {
+                if !n.isEmpty { Section("Near this charge") { ForEach(n, id: \.eventId, content: row) } }
+                if !r.isEmpty { Section(n.isEmpty ? "Plans, newest first" : "All plans") { ForEach(r, id: \.eventId, content: row) } }
+            }
+            .overlay {
+                if n.isEmpty && r.isEmpty { ContentUnavailableView.search(text: query) }
+            }
+            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search plans")
+            .navigationTitle("Which plan?")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } } }
+        }
+        .tint(Theme.brand)
+    }
+
+    private func row(_ p: PlanResult) -> some View {
+        Button { pick(p) } label: {
+            HStack(spacing: 12) {
+                Glyph(style: CategoryStyle.of(p.category) ?? CategoryStyle.plan, size: 32)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(p.title).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.display).lineLimit(1)
+                    if p.actual != nil {
+                        Text(confirmMove == p.eventId ? "Tap again to move its charge here" : "Already has a charge")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+                Spacer(minLength: 8)
+                Text(Format.shortDate(p.date)).font(.footnote).foregroundStyle(.secondary).monospacedDigit()
+            }
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
     }
 }

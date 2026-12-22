@@ -26,6 +26,8 @@ struct DayByDayCard: View {
     @Query(sort: \AccountRecord.sortOrder) private var accounts: [AccountRecord]
     @AppStorage("rt.low") private var lowMemory = Data()
     @AppStorage(PlanStore.key) private var plansData = Data()
+    @AppStorage(DayRoomStore.key) private var roomData = Data()
+    @State private var roomDone: String?
     @State private var open: Day?
     @State private var all = false
     @State private var showInfo = false
@@ -39,6 +41,63 @@ struct DayByDayCard: View {
     }
 
     private func isLow(_ r: PlanDayRow) -> Bool { lowDate.map { r.date == $0 } ?? r.low }
+
+    /// forecast-view.tsx RoomCard / RoomUndo: a weekday that keeps running over is offered more room from the
+    /// other days (nothing changes unless you say yes), and a weekday you gave more room can go back to even.
+    @ViewBuilder private var roomCard: some View {
+        let room = DayRoomStore.decode(roomData)
+        var input = EngineInput(today: today, transactions: transactions)
+        let _ = input.dayRoom = room
+        let names = ["Sundays", "Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays"]
+        if let roomDone {
+            Text(roomDone).font(.footnote).foregroundStyle(.secondary)
+                .padding(14).frame(maxWidth: .infinity, alignment: .leading)
+                .background(Theme.surface, in: .rect(cornerRadius: 18, style: .continuous))
+        } else if let s = RoomSuggestion.of(input, today: today, rows: days.rows) {
+            VStack(alignment: .leading, spacing: 10) {
+                Label("Give \(s.dayName) more room?", systemImage: "lightbulb")
+                    .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.display)
+                Text("Your last 6 \(s.dayName) came to about \(Format.dollars(s.typical)), but get \(Format.dollars(s.limit)). Take a little from the other days instead: same total, same budgets.")
+                    .font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                HStack(spacing: 8) {
+                    Button("More room on \(s.dayName)") {
+                        withAnimation(.smooth) { DayRoomStore.set(s.weekday, mult: s.mult) }
+                        roomDone = "\(s.dayName) get more room now. The other days give a little."
+                    }
+                    .buttonStyle(.borderedProminent)
+                    Button("Keep it even") {
+                        withAnimation(.smooth) { DayRoomStore.set(s.weekday, mult: 1) }
+                        roomDone = "Kept even. We won't ask about \(s.dayName) again."
+                    }
+                    .buttonStyle(.bordered)
+                }
+                .font(.footnote.weight(.semibold))
+                .buttonBorderShape(.capsule)
+                .controlSize(.regular)
+                .tint(Theme.brand)
+            }
+            .padding(14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Theme.surface, in: .rect(cornerRadius: 18, style: .continuous))
+            .sensoryFeedback(.selection, trigger: roomData)
+        }
+        let roomy = room.filter { $0.value > 1 }.keys.compactMap(Int.init).sorted()
+        if !roomy.isEmpty {
+            HStack(spacing: 8) {
+                Text("More room on \(roomy.map { names[$0] }.joined(separator: " and ")), by your choice.")
+                    .font(.caption).foregroundStyle(.secondary)
+                Button("Back to even") {
+                    withAnimation(.smooth) { for d in roomy { DayRoomStore.set(d, mult: 1) } }
+                    roomDone = nil
+                }
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(Theme.brand)
+                .buttonStyle(.plain)
+                .frame(minHeight: 44)
+            }
+            .padding(.horizontal, 4)
+        }
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -58,6 +117,7 @@ struct DayByDayCard: View {
                     .foregroundStyle(slip < 0 ? Theme.warn : Theme.brand)
                     .padding(.horizontal, 4)
             }
+            roomCard
             // Dot key, as on the website.
             HStack(spacing: 10) {
                 keyItem(Theme.inflow, "Money in")

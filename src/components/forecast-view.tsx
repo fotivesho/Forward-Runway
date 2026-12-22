@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { coverShortfall } from "@/app/app/actions";
+import { coverShortfall, setDayRoom } from "@/app/app/actions";
 import { avgDailyCardSpend, buildForecast, HORIZONS } from "@/lib/engine";
 import { addDays, dayOfWeek, diffDays, eachDay, formatShort, formatWeekday, type ISODate } from "@/lib/dates";
 import { tidyLabel } from "@/lib/labels";
@@ -18,7 +18,8 @@ import { CountUpMoney, Money } from "./privacy";
 import { EmptyState, PageHeader } from "./ui";
 import { PlanTabs } from "./plan-tabs";
 import { buildDashboard } from "@/lib/view/dashboard";
-import { pastWeekdays, planDays } from "@/lib/view/plan-days";
+import { pastWeekdays, planDays, roomSuggestion, type RoomSuggestion } from "@/lib/view/plan-days";
+import { dayRoom } from "@/lib/view/day-shape";
 import { ChevronDown, Lightbulb } from "lucide-react";
 
 /** "CREDIT CARD ••8224 statement payment (in full)" reads better as "Card ••8224: statement payment (in full)". */
@@ -358,6 +359,8 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
   const rowOf = new Map(pd.rows.map((r) => [r.date, r]));
   const shortSet = new Set(pd.short);
   const days = all ? f.days : f.days.filter((d) => shortSet.has(d.date));
+  const room = roomSuggestion(snapshot, today, pd.rows);
+  const roomy = Object.entries(dayRoom(snapshot)).filter(([, r]) => r > 1).map(([wd]) => Number(wd));
   return (
     <section className="panel p-4 lg:p-5" aria-labelledby="days-title">
       <div>
@@ -380,6 +383,8 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
           {slip < 0 ? "↓" : "↑"} Your low point is <Money cents={Math.abs(slip)} whole /> {slip < 0 ? "lower" : "higher"} than last time{slip < 0 ? ": spending ran over your limits" : ""}
         </p>
       )}
+      {room && <RoomCard s={room} />}
+      {roomy.length > 0 && <RoomUndo days={roomy} />}
       {/* Dot key: what the little marks next to a day mean. */}
       <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 px-1 text-[11px] text-muted" aria-label="Key">
         <span className="flex items-center gap-1"><span aria-hidden className="h-1.5 w-1.5 rounded-full bg-in" />Money in</span>
@@ -555,4 +560,57 @@ function scheduledTrip(reason: string, items: { category?: string | null; label:
   if (!m) return false;
   const what = m[1]!.toLowerCase();
   return items.some((it) => (it.category ?? "").toLowerCase() === what || it.label.toLowerCase().includes(what));
+}
+
+const WEEKDAYS = ["Sundays", "Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays"];
+
+/** A weekday that keeps running over: offer it more room from the other days. Nothing changes unless you say yes. */
+function RoomCard({ s }: { s: RoomSuggestion }) {
+  const router = useRouter();
+  const [busy, start] = useTransition();
+  const [done, setDone] = useState<string | null>(null);
+  const day = WEEKDAYS[s.weekday]!;
+  const answer = (mult: number, msg: string) =>
+    start(async () => {
+      if (window.location.pathname.startsWith("/demo")) return setDone(`${msg} Demo: not saved.`);
+      const r = await setDayRoom(s.weekday, mult);
+      setDone(r.ok ? msg : "Couldn't save that. Try again.");
+      if (r.ok) router.refresh();
+    });
+  if (done) return <p className="mt-3 rounded-2xl bg-surface-2/70 px-3.5 py-3 text-[13px] text-muted" aria-live="polite">{done}</p>;
+  return (
+    <div className="mt-3 rounded-2xl bg-surface-2/70 p-3.5">
+      <p className="flex items-center gap-1.5 text-[14px] font-semibold text-ink"><Lightbulb size={14} className="text-brand" aria-hidden />Give {day} more room?</p>
+      <p className="mt-1 text-[13px] leading-snug text-muted">
+        Your last 6 {day} came to about <Money cents={s.typical} whole />, but get <Money cents={s.limit} whole />. Take a little from the other days instead: same total, same budgets.
+      </p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <button type="button" disabled={busy} onClick={() => answer(s.mult, `${day} get more room now. The other days give a little.`)} className="btn btn-primary btn-sm">More room on {day}</button>
+        <button type="button" disabled={busy} onClick={() => answer(1, `Kept even. We won't ask about ${day} again.`)} className="btn btn-secondary btn-sm">Keep it even</button>
+      </div>
+    </div>
+  );
+}
+
+/** Weekdays you gave more room, with a way back to even. */
+function RoomUndo({ days }: { days: number[] }) {
+  const router = useRouter();
+  const [busy, start] = useTransition();
+  const [gone, setGone] = useState(false);
+  if (gone) return null;
+  const names = days.map((d) => WEEKDAYS[d]!);
+  const back = () =>
+    start(async () => {
+      if (!window.location.pathname.startsWith("/demo")) {
+        for (const d of days) await setDayRoom(d, 1);
+        router.refresh();
+      }
+      setGone(true);
+    });
+  return (
+    <p className="mt-2 flex flex-wrap items-center gap-x-2 px-1 text-[12px] text-muted">
+      More room on {names.join(" and ")}, by your choice.
+      <button type="button" disabled={busy} onClick={back} className="inline-flex min-h-9 items-center font-semibold text-brand-strong">Back to even</button>
+    </p>
+  );
 }

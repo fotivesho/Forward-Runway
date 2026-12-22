@@ -298,6 +298,8 @@ public enum SyncTables {
         case tripLater(String)
         /// "pay_varies:<ruleId>": that paycheck is planned at a lower amount you chose.
         case payVaries(String)
+        /// "day_room:<weekday>": that weekday gets more room (or you said no).
+        case dayRoom(String)
         /// Everything else (the website's own preferences): kept as it is and never changed by the phone.
         case website
     }
@@ -314,6 +316,7 @@ public enum SyncTables {
         if let id = after("txn_date:") { return .txnDate(Sync.id(id)) }
         if let cat = after("trip_later:") { return .tripLater(cat) }
         if let id = after("pay_varies:") { return .payVaries(Sync.id(id)) }
+        if let wd = after("day_room:") { return .dayRoom(wd) }
         return .website
     }
 
@@ -389,6 +392,10 @@ public enum SyncTables {
 
     public static func payVariesRow(ruleId: String, cents: Cents) -> SyncRow {
         correctionRow(kind: "preference", matchKey: "pay_varies:\(ruleId)", value: .object(["cents": .number(Double(cents))]))
+    }
+
+    public static func dayRoomRow(weekday: String, mult: Double) -> SyncRow {
+        correctionRow(kind: "preference", matchKey: "day_room:\(weekday)", value: .object(["mult": .number(mult)]))
     }
 
     public static func tripLaterRow(category: String, until: Day) -> SyncRow {
