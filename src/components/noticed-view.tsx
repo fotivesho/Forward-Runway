@@ -215,7 +215,7 @@ function DigestCard({ n, base, smart, onOpen, onHide }: { n: Noticed; base: stri
       </button>
       <div className="mt-3 flex flex-wrap items-center gap-2">
         {n.cap ? <CapButton cap={n.cap} /> : primary ? <QuickButton n={n} q={primary} base={base} onDone={onHide} /> : smart && n.price ? <DraftButton kind="price" name={n.price.name} cents={n.price.cents} oldCents={n.price.oldCents} /> : n.actions[0] ? <Link href={base + n.actions[0].path} className="btn btn-secondary btn-sm">{n.actions[0].label}</Link> : null}
-        <button type="button" onClick={onOpen} className="btn btn-ghost btn-sm">Tell me more</button>
+        <button type="button" onClick={onOpen} className="btn btn-ghost btn-sm first:-ml-3">Tell me more</button>
       </div>
     </article>
   );
