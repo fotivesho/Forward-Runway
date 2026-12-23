@@ -76,8 +76,9 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
           <div className="px-5 pb-5 pt-5 sm:px-6">
             <div className="flex items-center justify-between gap-2">
               <h2 id="safe-title" className="text-sm font-bold text-muted">
-                {plan.todayCap.spentCents > 0 ? "Left today" : "Today\u2019s limit"}
-                <Info label="Today's limit">
+                Left today
+                <Info label="Left today">
+                  {plan.todayCap.spentCents > 0 && <span className="mb-1.5 block">Today started at <b><Money cents={st.cents + plan.todayCap.spentCents} whole={(st.cents + plan.todayCap.spentCents) % 100 === 0} /></b>; you&apos;ve spent <b><Money cents={plan.todayCap.spentCents} /></b> so far.</span>}
                   How much you can spend today on everyday things (food, coffee, rides, shopping) and still have every bill, card payment, savings transfer and plan covered until payday.
                   <span className="mt-1.5 block">We take what&apos;s left of this paycheck after all of those, and spread it over the days until you&apos;re paid again. Spend less today and tomorrow&apos;s number goes up; spend more and it goes down.</span>
                   {/* How spare cash is worked out, with the real numbers, so a big checking balance and a small spare figure add up. */}
@@ -129,25 +130,14 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
             <p className={`font-num mt-3 text-7xl leading-none tracking-tight ${m.lean ? "text-warn" : "text-display"}`}>
               <CountUpMoney cents={st.cents} whole={st.cents % 100 === 0} />
             </p>
-            {/* What you've spent today is already taken out, so "$55" never reads as before the lunch you bought. */}
-            {plan.todayCap.spentCents > 0 && <p className="mt-1.5 text-[13px] text-muted">left of today&apos;s <Money cents={st.cents + plan.todayCap.spentCents} whole={(st.cents + plan.todayCap.spentCents) % 100 === 0} /> · <Money cents={plan.todayCap.spentCents} /> spent so far</p>}
-            <p className="mt-3 text-sm text-faint">
+            {(m.lean || allowance.status === "shortfall" || (incomplete && m.coverage.status !== "none")) && <p className="mt-3 text-sm text-faint">
               {m.lean ? (
                 <>today · running lean until {formatShort(m.lean.until)}<Info label="Lean mode">We recommend lean mode until <b>{formatShort(m.lean.until)}</b>.{m.lean.shortCents > 0 ? <> This pay period is short by <b><Money cents={m.lean.shortCents} whole /></b>.</> : null} Each day&apos;s limit is just what that day usually needs, from your history: groceries when they&apos;re due, transit on workdays, nothing for dining out or shopping. Even if savings covers the gap, staying lean refills it sooner.</Info></>
               ) : allowance.status === "shortfall" ? (
                 <><Money cents={allowance.shortfallCents} whole /> short on {formatShort(allowance.shortfallDate!)}</>
-              ) : (
-                st.by === "budget" ? (
-                  <>{st.plannedTodayCents > 0 ? <>includes <Money cents={st.plannedTodayCents} whole className="text-muted" /> planned · </> : null}<Money cents={Math.max(0, plan.poolCents - plan.days.reduce((t, d) => t + d.eventCents, 0))} whole className="text-muted" /> spare cash until payday</>
-                ) : (
-                  <>
-                    <Money cents={plan.poolCents} whole className="text-muted" /> left to {formatShort(allowance.current.end)}
-                    {daysToPayday != null && ` · payday in ${daysToPayday}d`}
-                  </>
-                )
-              )}
+              ) : null}
               {incomplete && m.coverage.status !== "none" && <span className="text-warn"> · some data out of date</span>}
-            </p>
+            </p>}
             {allowance.cardFirst && (
               <p className="mt-3 flex items-start gap-2 rounded-2xl bg-info/[0.08] px-3.5 py-2.5 text-[13px] leading-snug text-muted">
                 <Glyph name="card" size="sm" />
@@ -181,6 +171,9 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
         {/* Ranked by usefulness, like a daily brief: what's coming, your days, what we noticed, then the rest. */}
         <StaleBanks snapshot={snapshot} base={base} />
         {dayOfWeek(today) === 0 && <WeekRecap snapshot={snapshot} today={today} m={m} win={recapWin} smart={weekNote} />}
+      </div>
+      <div className="flex flex-col gap-5">
+        <DailyCaps m={m} today={today} past={thisWeek(run.results, today)} best={run.best} onPickDay={setStreakDay} />
         {/* Coming up: plans first (tap one for its answer), then bills and paydays. */}
         <Card
           id="plans"
@@ -200,9 +193,6 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
           )}
           <ComingUpList m={m} today={today} plans={costly} accounts={accounts} base={base} />
         </Card>
-      </div>
-      <div className="flex flex-col gap-5">
-        <DailyCaps m={m} today={today} past={thisWeek(run.results, today)} best={run.best} onPickDay={setStreakDay} />
         {streakDay && <StreakSheet snapshot={snapshot} today={today} start={streakDay} run={run.run} onClose={() => setStreakDay(null)} />}
         <NoticedLine items={recapWin ? lead.filter((n) => n.id !== recapWin.id) : lead} base={base} />
         {m.found.length > 0 && <FoundRepeats items={m.found} />}
@@ -327,6 +317,8 @@ function thisWeek<T extends { date: ISODate }>(results: T[], today: ISODate): T[
   return week.length >= 3 ? week : results.slice(-7);
 }
 
+const WEEKDAY_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
 function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType<typeof buildDashboard>; today: ISODate; past?: DayResult[]; best?: number; /** A day of the streak, tapped: opens it with every day further back. */ onPickDay: (d: ISODate) => void }) {
   // The same number for each day as everywhere else: cash is the ceiling, the budget sets the pace.
   const days = capDays(m, today).map((d) => { const c = paceLimit(m.spendToday, today, d.date, d.baseCents, d.eventCents); return { ...d, capCents: c, remainingCents: c }; });
@@ -339,7 +331,8 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
   const sel = days.find((d) => d.date === selected) ?? null;
   const fday = sel ? m.forecast90.days.find((d) => d.date === sel.date) : undefined;
   const planById = new Map(m.allEvents.map((v) => [v.event.id, v]));
-  const cols = Math.min(7, Math.max(visible.length, 4));
+  // The tallest light: the biggest day in view (today counted at its morning size).
+  const tallest = Math.max(1, ...visible.map((d) => Math.max(0, d.capCents - d.eventCents) + (d.date === today ? m.plan.todayCap.spentCents : 0)));
   // Until payday: what the limits add up to (plans on top), beside the spare cash the hero names, so the two never look like a mismatch.
   const toPay = days.filter((d) => !d.estimate && (!m.nextPayday || d.date < m.nextPayday));
   // Summed in the whole dollars each day shows, so the total matches the strip to the dollar.
@@ -350,7 +343,7 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
   return (
     <section className="panel p-4 sm:p-5" aria-labelledby="caps-title">
       <div className="mb-3 flex items-center justify-between gap-2">
-        <h2 id="caps-title" className="text-base font-bold text-ink">Daily limits<Info label="Daily limits">A reasonable most to spend each day until payday, not counting plans (a blue dot means that day also has money set aside for a plan). It starts from what you have left after bills and savings, adds room on days with a plan (blue dot), and follows your habits: busier weekdays and payday get more, quiet days less, and a trip that&apos;s due (like groceries, when it&apos;s been a while) gets room on the day it&apos;s likely (small spark). Spend less one day and the rest rolls into the days ahead. Under each day, a blue dot is a plan and a gold dot a tight day (a smaller limit). Faded days come after payday and settle closer to the day.</Info></h2>
+        <h2 id="caps-title" className="text-base font-bold text-ink">The days ahead<Info label="The days ahead">Each light is a day: the taller it is, the more room that day has. A solid light is known; an outlined one is an estimate until its pay period starts. A dot above means a plan sits on that day, with its money set aside on top. {toPay.length > 1 && <>Until payday these add up to <Money cents={limitsSum} whole /> of your <Money cents={spare} whole /> spare cash{plansSum > 0 ? <>, with <Money cents={plansSum} whole /> for plans on top</> : null}. </>}A reasonable most to spend each day until payday, not counting plans (a blue dot means that day also has money set aside for a plan). It starts from what you have left after bills and savings, adds room on days with a plan (blue dot), and follows your habits: busier weekdays and payday get more, quiet days less, and a trip that&apos;s due (like groceries, when it&apos;s been a while) gets room on the day it&apos;s likely (small spark). Spend less one day and the rest rolls into the days ahead. Under each day, a blue dot is a plan and a gold dot a tight day (a smaller limit). Faded days come after payday and settle closer to the day.</Info></h2>
         {days.length > 7 && (
           <div role="group" aria-label="How far ahead" className="flex rounded-full bg-surface-2 p-0.5">
             {([7, 30, 90] as const).map((n) => (
@@ -362,41 +355,43 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
           </div>
         )}
       </div>
-      {/* How the limits connect to the hero's spare cash, in plain sight (not only behind the ⓘ). */}
-      {toPay.length > 1 && (
-        <p className="-mt-1 mb-3 text-[13px] leading-snug text-muted">
-          {/* The chips are everyday limits (plans are the blue dot), so they add up against spare cash alone. */}
-          Until payday these add up to <Money cents={limitsSum} whole className="font-semibold text-ink" /> of
-          {" "}your <Money cents={spare} whole className="font-semibold text-ink" /> spare cash{spare > limitsSum + 500 ? <>; the other <Money cents={spare - limitsSum} whole className="font-semibold text-ink" /> stays free as a buffer.</> : "."}{plansSum > 0 && <> Plans (<Money cents={plansSum} whole className="font-semibold text-ink" />) are set aside on top.</>}
-        </p>
-      )}
-      <ol className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }} aria-label="Daily limits">
-        {visible.map((d) => {
+      {/* The lights: one capsule per day on one baseline. Height is that day's room; solid is known, outline is an
+          estimate; a bead above is a plan; today is the wide first light and drains as you spend. */}
+      <ol className={`flex items-end ${span === 7 ? "gap-2" : "gap-1 overflow-x-auto pb-1"}`} aria-label="Daily limits">
+        {visible.map((d, i) => {
           const on = selected === d.date;
+          const limit = Math.max(0, d.capCents - d.eventCents);
+          const isToday = d.date === today;
+          const spent = isToday ? m.plan.todayCap.spentCents : 0;
+          const full = isToday ? limit + spent : limit;
+          const h = 24 + Math.round(48 * Math.min(1, full / tallest));
+          const payday = !!m.nextPayday && d.date === m.nextPayday;
+          const tone = d.lean ? "var(--color-warn)" : "var(--color-brand)";
+          const short = limit >= 100_000 ? `$${(limit / 100_000).toFixed(1)}k` : `$${Math.round(limit / 100)}`;
           return (
-            <li key={d.date}>
-              <button
-                type="button"
-                onClick={() => setSelected(on ? null : d.date)}
-                aria-pressed={on}
-                className={`relative w-full rounded-2xl px-1 py-2 text-center transition ${on ? (d.lean ? "bg-warn text-brand-ink shadow-md" : "bg-brand text-brand-ink shadow-md") : "bg-surface-2/70 text-ink hover:bg-surface-3"}`}
-              >
-                <span className={`block text-[11px] font-medium ${on ? "opacity-80" : "text-faint"}`}>{d.date === today ? (m.plan.todayCap.spentCents > 0 ? "Left" : span > 7 ? "Now" : "Today") : span > 7 ? (d.date.endsWith("-01") || d === visible[0] ? formatShort(d.date).split(" ")[0] : Number(d.date.slice(8))) : formatWeekday(d.date)}</span>
-                {/* Estimates (after payday) are faded instead of "~", so the number always fits its chip. */}
-                {/* The everyday limit; a plan's money shows as the blue dot (and in the day's card), so a $1,800 plan doesn't read as a $1,865 day. */}
-                <span className={`font-num block whitespace-nowrap tracking-tight ${Math.max(0, d.capCents - d.eventCents) >= 100_000 ? (span > 7 ? "text-[11px] leading-[1.35rem]" : "text-[13px] leading-[1.9rem]") : Math.max(0, d.capCents - d.eventCents) >= 10_000 ? (span > 7 ? "text-[13px] leading-[1.35rem]" : "text-[16px] leading-[1.9rem]") : span > 7 ? "text-[15px] leading-tight" : "text-[22px] leading-snug"} ${d.estimate && !on ? "opacity-55" : ""}`}>{d.estimate ? "~" : ""}<Money cents={Math.max(0, d.capCents - d.eventCents)} whole={d.date !== today} smallCents={d.date === today} /></span>
-                {/* One row of small dots under the number: a plan (blue), a lean day (gold). */}
-                <span aria-hidden className="mt-0.5 flex h-1.5 justify-center gap-1">
-                  {d.eventIds.length > 0 && <span className={`h-1.5 w-1.5 rounded-full ${on ? "bg-brand-ink/80" : "bg-info"}`} />}
-                  {d.lean && <span className={`h-1.5 w-1.5 rounded-full ${on ? "bg-brand-ink/80" : "bg-warn"}`} />}
+            <li key={d.date} className={span === 7 ? (isToday ? "flex-[1.5]" : "flex-1") : "w-3 shrink-0"}>
+              <button type="button" onClick={() => setSelected(on ? null : d.date)} aria-pressed={on}
+                aria-label={`${formatShort(d.date)}: ${Math.round(limit / 100)} dollars${d.estimate ? ", an estimate" : ""}${d.eventIds.length ? `, plus ${Math.round(d.eventCents / 100)} for a plan` : ""}${d.lean ? ", a tight day" : ""}`}
+                className="group flex w-full flex-col items-center">
+                <span aria-hidden className="flex h-2 items-center">{d.eventIds.length > 0 && <span className="h-1.5 w-1.5 rounded-full bg-ink" />}</span>
+                <span aria-hidden className="mt-1 flex h-[72px] w-full items-end justify-center">
+                  <span className={`light relative block ${span === 7 ? (isToday ? "w-11" : "w-6") : "w-full"} overflow-hidden rounded-full transition-[box-shadow] ${on ? "ring-2 ring-ink ring-offset-2 ring-offset-surface" : ""}`}
+                    style={{ height: h, animationDelay: `${Math.min(i, 30) * 28}ms`, ...(d.estimate ? { boxShadow: `inset 0 0 0 1.5px color-mix(in srgb, ${tone} 55%, transparent)` } : { background: isToday ? `color-mix(in srgb, ${tone} 22%, transparent)` : tone }) }}>
+                    {isToday && !d.estimate && <span className="absolute inset-x-0 bottom-0 rounded-full transition-[height] duration-500" style={{ height: `${full > 0 ? Math.round((limit / full) * 100) : 0}%`, background: tone }} />}
+                  </span>
                 </span>
-                {d.eventIds.length > 0 && <span className="sr-only">everyday, plus {Math.round(d.eventCents / 100)} dollars for a plan that day</span>}
-                {d.lean && <span className="sr-only">tight day</span>}
+                {span === 7 && (
+                  <>
+                    <span className={`mt-1.5 font-num text-[13px] leading-none ${d.estimate ? "text-muted" : "text-ink"}`}>{short}</span>
+                    <span className={`mt-1 text-[12px] leading-none ${isToday || payday ? "font-bold text-brand" : "text-faint"}`}>{isToday ? "Today" : payday ? "Pay" : WEEKDAY_SHORT[dayOfWeek(d.date)]}</span>
+                  </>
+                )}
               </button>
             </li>
           );
         })}
       </ol>
+      {span > 7 && <p className="mt-1 flex justify-between text-[12px] text-faint"><span>Today</span><span>{formatShort(visible[visible.length - 1]!.date)}</span></p>}
       {(
         <div className="mt-3 flex items-center gap-2" aria-label="Your last days">
           <span className="text-[11px] text-faint">{/* The days the strip covers, so its ticks never read as days still to come. */}{past.length >= 3 ? `${formatShort(past[0]!.date)}–${past[0]!.date.slice(5, 7) === past[past.length - 1]!.date.slice(5, 7) ? Number(past[past.length - 1]!.date.slice(8)) : formatShort(past[past.length - 1]!.date)}` : "Streak"}</span>
@@ -422,15 +417,7 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
           <Info label="Your last days">A ✓ is a day you stayed under that morning&apos;s limit (gold: under on a needs-only day). Bills, plans already set aside and excluded charges don&apos;t count. A day over is spread across the next ones, and a single day never resets the count.</Info>
         </div>
       )}
-      {/* A small key when the strip shows more than plain ticks. */}
-      {past.some((r) => !r.under || r.lean) && (
-        <p className="mt-1 flex flex-wrap gap-x-3 text-[11px] text-faint">
-          <span><span className="font-bold text-brand">✓</span> under</span>
-          {past.some((r) => r.under && r.lean) && <span><span className="font-bold text-warn">✓</span> under, on a needs-only day</span>}
-          {past.some((r) => !r.under) && <span><span className="font-bold text-out">+$</span> over</span>}
-        </p>
-      )}
-      {sel ? <DayCard sel={sel} fday={fday} planById={planById} today={today} onCard={(fday?.nonCashItems ?? []).filter((u) => u.kind === "card_purchase")} /> : <p className="mt-2 text-[13px] text-faint">Tap a day to see what&apos;s in it.{days.some((d) => d.estimate) ? " Faded days with ~ are estimates until their pay period starts." : ""}{monthStep ? ` From ${formatShort(monthStep.date)}, limits follow ${new Date(`${monthStep.date}T12:00:00`).toLocaleString("en-US", { month: "long" })}'s budgets.` : ""}</p>}
+      {sel ? <DayCard sel={sel} fday={fday} planById={planById} today={today} onCard={(fday?.nonCashItems ?? []).filter((u) => u.kind === "card_purchase")} /> : null}
     </section>
   );
 }
@@ -573,7 +560,7 @@ function ComingUpList({ m, today, plans = [], accounts = [], base }: { m: Return
       {week.length > 0 ? <ul className="-my-1 divide-y divide-line/60">{week.map((e) => e.node)}</ul> : <p className="text-sm text-muted">Nothing planned or due this week.</p>}
       {rest.length > 0 && (
         <details className="mt-2 text-sm">
-          <summary className="cursor-pointer text-xs font-medium text-faint">Later · {rest.length}</summary>
+          <summary className="flex min-h-9 cursor-pointer list-none items-center gap-1 text-[13px] font-semibold text-muted [&::-webkit-details-marker]:hidden">Later · {rest.length}<svg aria-hidden viewBox="0 0 12 12" className="h-3 w-3 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg></summary>
           <ul className="divide-y divide-line/60">{rest.map((e) => e.node)}</ul>
         </details>
       )}
