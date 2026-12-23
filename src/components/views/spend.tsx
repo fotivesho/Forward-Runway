@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { PillRow } from "@/components/budget-pill";
+import { nudges } from "@/lib/view/card-room";
 import { planResults, plansForPairing } from "@/lib/view/actuals";
 import { planCategory } from "@/lib/view/estimate";
 import type { Transfer } from "@/lib/engine/types";
@@ -268,6 +270,8 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
               <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:sticky xl:top-6 xl:self-start">
               <BudgetHero bridge={dash && isNow && mode === "now" && dash.payPeriods[0] && dash.nextPayday ? <>Plus <Money cents={dash.payPeriods[0].freeCents} whole /> spare until payday ({formatShort(dash.nextPayday)}). Today&apos;s limit uses the tighter of the two.</> : undefined} spent={spentTotal} plannedAhead={mode === "plan" ? 0 : plannedAhead} overInRows={overInRows} worstOver={worstOver} pace={mode === "now" ? dayFrac : undefined} groups={autopilot(bm, snapshot.rules).groups} note={budgetNote} verdict={verdict} setupHref={href("income", key)} out={billsDone + saveDone + spentTotal} month={monthTitle(selStart)} nav={navFor(null)} mode={mode} income={incomeTotal} bills={billsTotal} save={saveTotal} everyday={everydayTotal} today={dash && isNow && verdict ? { cents: verdict.cents, href: base, cashCents: verdict.cashCents, byBudget: verdict.by === "budget", perDayCents: verdict.perDayCents } : undefined} monthStart={selStart} savings={accounts.filter((a) => a.kind === "savings" && !a.archived).map((a) => ({ id: a.id, name: snapshot.goals.find((g) => g.accountId === a.id)?.name ?? a.name }))}
                 incomeRow={{ href: href("income", key) }} />
+              {/* The same nudges as Plan: the card bill against what cash can pay, and the month's budgets. */}
+              {dash && isNow && mode === "now" && <PillRow pills={nudges(snapshot, today, dash.budgetDays, dash.usualByDay)} className="-mt-3 px-1" />}
               {budgetSmart?.smart?.headline && (
                 <div className="rounded-2xl bg-brand/[0.07] px-4 py-3.5">
                   <span className="mb-1 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-brand"><Sparkles size={12} aria-hidden /> Smart help</span>

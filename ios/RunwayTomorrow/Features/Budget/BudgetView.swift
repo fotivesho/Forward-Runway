@@ -54,6 +54,8 @@ struct BudgetView: View {
     @State private var spend: SpendToday?
     /// Spare cash until payday and the payday (Money's bridge line, as on the website).
     @State private var spare: (cents: Cents, payday: Day)?
+    /// The card bill and the month's budgets, as pills (the same ones as Plan).
+    @State private var nudges: [BudgetPill] = []
     @AppStorage("rt.tab") private var tab = "today"
 
     var body: some View {
@@ -75,14 +77,15 @@ struct BudgetView: View {
         .task(id: monthKey) { computed = await monthKey.month() }
         .task(id: monthKey) {
             let book = PlanStore.decode(plansData)
-            let (s, sp) = await Task.detached(priority: .userInitiated) { () -> (SpendToday, (cents: Cents, payday: Day)?) in
+            let month = input.today.date().formatted(.dateTime.month(.wide))
+            let (s, sp, pills) = await Task.detached(priority: .userInitiated) { () -> (SpendToday, (cents: Cents, payday: Day)?, [BudgetPill]) in
                 let limits = PlanStore.limits(input, book)
                 let today = input.today
                 let payday = limits.forecast90.days.first { $0.date > today && $0.items.contains { $0.kind == .income && $0.cashEffectCents > 0 } }?.date
                 let sp: (cents: Cents, payday: Day)? = if let first = limits.payPeriods.first, let payday { (first.freeCents, payday) } else { nil }
-                return (PlanStore.spendToday(input, limits, own: own, prefs: prefs), sp)
+                return (PlanStore.spendToday(input, limits, own: own, prefs: prefs), sp, Nudges.of(input, budgetDays: limits.budgetDays, usualByDay: limits.usualByDay, monthName: month))
             }.value
-            withAnimation(.smooth) { spend = s; spare = sp }
+            withAnimation(.smooth) { spend = s; spare = sp; nudges = pills }
         }
         .task {
             let n = await CloudSync.shared.smartNotes(write: ["budget"])?.budget
@@ -139,6 +142,8 @@ struct BudgetView: View {
                         BudgetHero(month: m, groups: Autopilot.of(m, rules: rules.compactMap(EngineMapping.rule)).groups, verdict: m.mode == .now ? spend : nil,
                                    bridge: m.mode == .now ? spare.map { "Plus \(Format.dollars($0.cents)) spare until payday (\(Format.shortDate($0.payday))). Today's limit uses the tighter of the two." } : nil) { drill = .income }
                         if m.mode == .now, let spend { todayRow(spend) }
+                        // The same nudges as Plan: the card bill against what cash can pay, and the month's budgets.
+                        if m.mode == .now, !nudges.isEmpty { HStack { BudgetPillRow(pills: nudges); Spacer(minLength: 0) } }
                     }
                 }
             }

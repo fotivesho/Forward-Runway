@@ -1,6 +1,7 @@
 import { addDays, diffDays, type ISODate } from "../dates";
 import { buildForecast, cardRoomFor, checkAffordability, type AffordContext, type CardRoomResult } from "../engine";
 import { toEngineInput, type Snapshot } from "../data/snapshot";
+import { budgetPill, type BudgetDays, type BudgetPill } from "./category-days";
 
 export type CardRoom = CardRoomResult;
 
@@ -131,4 +132,73 @@ export function roomWithCushion(ctx: AffordContext, accountId: string, b: { from
   const cushion = Math.min(usual - c.floorCents, Math.max(0, c.lowest.before.cents - c.floorCents));
   // Rounded like the "extra already in checking" everywhere else, so the two agree to the dollar.
   return Math.round(Math.max(room, cushion) / 100) * 100;
+}
+
+/**
+ * The open bill if you spend your budgets instead of your usual pace: the everyday part of the bill
+ * scaled by budgets over usual, across the days until it closes. Null when either side is unknown.
+ */
+export function billAtBudgets(g: CardGuard, today: ISODate, budgetByDay: Record<ISODate, { cents: number }> | null | undefined, usualByDay: Record<ISODate, number> | null | undefined): number | null {
+  if (!g.closes || !budgetByDay || !usualByDay) return null;
+  let budget = 0;
+  let usual = 0;
+  for (let d = today; d <= g.closes; d = addDays(d, 1)) {
+    budget += budgetByDay[d]?.cents ?? 0;
+    usual += usualByDay[d] ?? 0;
+  }
+  if (usual <= 0) return null;
+  const everyday = g.billLines[3]?.cents ?? 0;
+  return g.billCents - everyday + Math.round(everyday * Math.min(3, budget / usual));
+}
+
+/**
+ * The card bill in one small pill. Red: at your usual pace the bill is past what cash can pay, so
+ * savings will have to cover the rest. Yellow: it fits at your usual pace, but not if you spend your
+ * budgets in full. Nothing when it fits either way. The numbers sit behind the info button.
+ */
+export function cardPill(card: string, g: CardGuard, atBudgetsCents: number | null): BudgetPill | null {
+  const usd = (c: number) => `$${Math.round(c / 100).toLocaleString("en-US")}`;
+  const day = (d: ISODate) => `${Number(d.slice(5, 7))}/${Number(d.slice(8))}`;
+  if (g.gapCents <= -100) {
+    return {
+      tone: "red",
+      label: "Card bill over · expect a transfer",
+      details: [
+        `${card} bill about ${usd(g.billCents)}, due ${day(g.due)}`,
+        `Cash can pay ${usd(g.maxCents)}`,
+        `${usd(-g.gapCents)} would come from savings`,
+        ...(g.perDayCents && g.closes ? [`Or about ${usd(g.perDayCents)} less a day until ${day(g.closes)}`] : []),
+      ],
+    };
+  }
+  if (atBudgetsCents != null && atBudgetsCents - g.maxCents >= 100) {
+    return {
+      tone: "yellow",
+      label: "Budgets run past your card bill",
+      details: [
+        `Spend your budgets in full and the ${card} bill is about ${usd(atBudgetsCents)}, due ${day(g.due)}`,
+        `Cash can pay ${usd(g.maxCents)}`,
+        `At your usual pace it's about ${usd(g.billCents)}, which fits`,
+      ],
+    };
+  }
+  return null;
+}
+
+/**
+ * Every nudge for today, as pills: the next card bills first (at most two cards), then the month's budgets.
+ * Empty when all is well.
+ */
+export function nudges(s: Snapshot, today: ISODate, days: BudgetDays | null | undefined, usualByDay: Record<ISODate, number> | null | undefined): BudgetPill[] {
+  const cards = s.accounts
+    .filter((a) => a.kind === "credit_card" && !a.archived)
+    .map((a) => {
+      const g = cardGuard(cardBills(s, today, a.id), today);
+      return g && g.billCents > 0 ? cardPill(a.name, g, billAtBudgets(g, today, days?.days, usualByDay)) : null;
+    })
+    .filter((x): x is BudgetPill => !!x)
+    .slice(0, 2);
+  const month = `${today.slice(0, 7)}-01` as ISODate;
+  const budget = days ? budgetPill(days, month, new Date(`${month}T12:00:00`).toLocaleString("en-US", { month: "long" })) : null;
+  return [...cards, ...(budget ? [budget] : [])];
 }

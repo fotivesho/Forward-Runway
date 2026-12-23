@@ -250,6 +250,56 @@ public struct CardGuard: Codable, Sendable, Hashable {
             savingsInCents: b.room.savingsInCents
         )
     }
+
+    /// card-room.ts billAtBudgets: the open bill if you spend your budgets instead of your usual pace. The
+    /// everyday part of the bill scaled by budgets over usual, across the days until it closes.
+    public func billAtBudgets(today: Day, budgetByDay: [String: BudgetDay]?, usualByDay: [Day: Cents]?) -> Cents? {
+        guard let closes, let budgetByDay, let usualByDay else { return nil }
+        var budget = 0
+        var usual = 0
+        var d = today
+        while d <= closes {
+            budget += budgetByDay[d.iso]?.cents ?? 0
+            usual += usualByDay[d] ?? 0
+            d = d.adding(days: 1)
+        }
+        if usual <= 0 { return nil }
+        let everyday = billLines.count > 3 ? billLines[3].cents : 0
+        return billCents - everyday + ForecastEngine.jsRound(Double(everyday) * min(3, Double(budget) / Double(usual)))
+    }
+
+    /// card-room.ts cardPill: the card bill in one small pill. Red: past what cash can pay at your usual pace.
+    /// Yellow: it fits at your usual pace, but not if you spend your budgets in full. Nil when it fits.
+    public func pill(card: String, atBudgetsCents: Cents?) -> BudgetPill? {
+        func usd(_ c: Cents) -> String { JS.usd(Double(c)) }
+        func day(_ d: Day) -> String { "\(d.month)/\(d.dayOfMonth)" }
+        if gapCents <= -100 {
+            var details = ["\(card) bill about \(usd(billCents)), due \(day(due))", "Cash can pay \(usd(maxCents))", "\(usd(-gapCents)) would come from savings"]
+            if let per = perDayCents, per != 0, let closes { details.append("Or about \(usd(per)) less a day until \(day(closes))") }
+            return BudgetPill(tone: .red, label: "Card bill over · expect a transfer", details: details)
+        }
+        if let at = atBudgetsCents, at - maxCents >= 100 {
+            return BudgetPill(tone: .yellow, label: "Budgets run past your card bill", details: [
+                "Spend your budgets in full and the \(card) bill is about \(usd(at)), due \(day(due))",
+                "Cash can pay \(usd(maxCents))",
+                "At your usual pace it's about \(usd(billCents)), which fits",
+            ])
+        }
+        return nil
+    }
+}
+
+/// card-room.ts nudges: every nudge for today, as pills. The next card bills first (at most two cards), then
+/// the month's budgets. Empty when all is well.
+public enum Nudges {
+    public static func of(_ input: EngineInput, budgetDays: BudgetDays?, usualByDay: [Day: Cents]?, monthName: String) -> [BudgetPill] {
+        let cards: [BudgetPill] = input.accounts.filter { $0.kind == .creditCard && $0.archived != true }.compactMap { a in
+            guard let g = CardGuard.of(CardBill.all(input, accountId: a.id), today: input.today), g.billCents > 0 else { return nil }
+            return g.pill(card: a.name, atBudgetsCents: g.billAtBudgets(today: input.today, budgetByDay: budgetDays?.days, usualByDay: usualByDay))
+        }
+        let budget = budgetDays.flatMap { CategoryDays.budgetPill(over: $0.over, monthOver: $0.monthOver, month: input.today.startOfMonth, monthName: monthName) }
+        return Array(cards.prefix(2)) + (budget.map { [$0] } ?? [])
+    }
 }
 
 /// accounts.ts goalDelays / goalTime: what a purchase is worth in goal time, as days of saving toward each goal

@@ -17,6 +17,14 @@ struct AccountsTests {
     struct Card: Decodable {
         let accountId: String
         let bills: [Bill]
+        struct Pills: Decodable {
+            let atBudgets: Cents?
+            let asIs: BudgetPill?
+            let budgets: BudgetPill?
+            let over: BudgetPill?
+            let overGuard: CardGuard
+        }
+        let pills: Pills?
         let `guard`: CardGuard?
         let withCushion: [Cents]
         let planNames: [[String]]
@@ -62,6 +70,20 @@ struct AccountsTests {
                     #expect(a.room == b.room && a.closes == b.closes && a.from == b.from && a.onCard == b.onCard, "\(c.name) bill \(b.room.due.iso)")
                 }
                 #expect(CardGuard.of(mine, today: c.input.today) == card.`guard`, "\(c.name) guard")
+                if let g = CardGuard.of(mine, today: c.input.today), let p = card.pills {
+                    let name = c.input.accounts.first { $0.id == card.accountId }?.name ?? ""
+                    var budget: [String: BudgetDay] = [:]
+                    var usual: [Day: Cents] = [:]
+                    for k in 0...60 {
+                        let d = c.input.today.adding(days: k)
+                        budget[d.iso] = BudgetDay(cents: 9_000, parts: [])
+                        usual[d] = 5_000
+                    }
+                    #expect(g.billAtBudgets(today: c.input.today, budgetByDay: budget, usualByDay: usual) == p.atBudgets, "\(c.name) bill at budgets")
+                    #expect(g.pill(card: name, atBudgetsCents: nil) == p.asIs, "\(c.name) pill as is")
+                    #expect(g.pill(card: name, atBudgetsCents: g.maxCents + 5_000) == p.budgets, "\(c.name) pill at budgets")
+                    #expect(p.overGuard.pill(card: name, atBudgetsCents: nil) == p.over, "\(c.name) pill over")
+                }
                 let ctx = AffordContext(input: c.input, calendarIncomplete: false)
                 #expect(mine.map { $0.roomWithCushion(ctx, accountId: card.accountId) } == card.withCushion, "\(c.name) room with cushion")
                 #expect(mine.map { $0.plansOnBill(c.events, today: c.input.today, accountId: card.accountId) } == card.planNames, "\(c.name) plan names")

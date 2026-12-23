@@ -54,7 +54,7 @@ import { cashFlow, flowDetail, flowItems, monthBuckets, payPeriodBuckets } from 
 import { fixedCosts, weekdayShape } from "../view/insights";
 import { confirmedOneOffs } from "../view/one-offs";
 import { pastWeekdays, planDays, roomSuggestion } from "../view/plan-days";
-import { cardBills, cardGuard, plansOnBill, roomWithCushion } from "../view/card-room";
+import { billAtBudgets, cardBills, cardGuard, cardPill, nudges, plansOnBill, roomWithCushion } from "../view/card-room";
 import { accountLines, goalDelays, goalLines, goalTime, netWorth } from "../view/accounts";
 import { buildEventViews, categoryAverages, eventCorrections } from "../view/dashboard";
 import { estimatePlan, planCategory, readTitle, trimNote, typicalAmount } from "../view/estimate";
@@ -711,6 +711,7 @@ describe("iOS golden fixtures", () => {
         budgetDays: m.budgetDays,
         pill: m.budgetDays ? budgetPill(m.budgetDays, `${today.slice(0, 7)}-01`, new Date(`${today}T12:00:00`).toLocaleString("en-US", { month: "long" })) : null,
         monthName: new Date(`${today}T12:00:00`).toLocaleString("en-US", { month: "long" }),
+        nudges: nudges(snap, today, m.budgetDays, m.usualByDay),
         spend: m.spendToday,
       };
     });
@@ -798,6 +799,14 @@ describe("iOS golden fixtures", () => {
           accountId: a.id,
           bills: cardBills(snap, today, a.id),
           guard: cardGuard(cardBills(snap, today, a.id), today),
+          // The card bill as a pill: as it is, at budgets that run past it, and when it's over what cash can pay.
+          pills: ((g) => {
+            if (!g) return null;
+            const flat = (cents: number) => Object.fromEntries(Array.from({ length: 61 }, (_, k) => [addDays(today, k), cents]));
+            const at = billAtBudgets(g, today, Object.fromEntries(Object.entries(flat(9_000)).map(([d, cents]) => [d, { cents }])), flat(5_000));
+            const over = { ...g, billCents: g.maxCents + 12_345, gapCents: -12_345, perDayCents: g.daysLeft ? Math.floor(12_345 / g.daysLeft) : null };
+            return { atBudgets: at, asIs: cardPill(a.name, g, null), budgets: cardPill(a.name, g, g.maxCents + 5_000), over: cardPill(a.name, over, null), overGuard: over };
+          })(cardGuard(cardBills(snap, today, a.id), today)),
           // Room counting the extra money already in checking (the same input the phone decodes, no plans).
           // The demo's plans that land on each bill, by name.
           planNames: cardBills(snap, today, a.id).map((b) => plansOnBill({ ...snap, calendarEvents: demo.calendarEvents }, today, a.id, b)),

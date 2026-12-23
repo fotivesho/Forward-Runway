@@ -410,7 +410,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
       </p>
       {/* Why a big limit can barely move the balance: card spending leaves checking on the bill's day. */}
       <p className="mt-1 px-1 text-[11px] text-faint">In checking: your balance at each day's end. Card spending leaves it when the bill is paid.</p>
-      <BudgetPills days={m.budgetDays} today={today} className="mt-3 px-1" />
+      <BudgetPills days={m.budgetDays} today={today} snapshot={snapshot} usualByDay={m.usualByDay} className="mt-3 px-1" />
       <div className="mt-2 grid grid-cols-[minmax(0,1fr)_auto_auto] gap-x-3 px-1 text-[11px] font-semibold uppercase tracking-wide text-faint">
         <span>Day</span><span className="w-16 text-right">Limit</span><span className="w-20 text-right">In checking</span>
       </div>

@@ -21,6 +21,8 @@ struct DayByDayCard: View {
     var sheetBills: [SheetBill] = []
     /// Cash in checking now, for the Today row's note.
     var startingCash: Cents? = nil
+    /// The card bill and the month's budgets, as pills (the website's nudges).
+    var nudges: [BudgetPill] = []
 
     @Environment(\.modelContext) private var context
     @Query(sort: \AccountRecord.sortOrder) private var accounts: [AccountRecord]
@@ -153,11 +155,8 @@ struct DayByDayCard: View {
                 .font(.caption2)
                 .foregroundStyle(.tertiary)
                 .padding(.horizontal, 4)
-            // Over budget, in one small pill: red for the whole month, yellow for a category. Detail behind its info button.
-            if let b = limits?.budgetDays,
-               let pill = CategoryDays.budgetPill(over: b.over, monthOver: b.monthOver, month: today.startOfMonth, monthName: today.date().formatted(.dateTime.month(.wide))) {
-                BudgetPillView(pill: pill).padding(.horizontal, 4)
-            }
+            // The nudges, as small pills: the card bill against what cash can pay, and the month's budgets. Detail behind each info button.
+            BudgetPillRow(pills: nudges).padding(.horizontal, 4)
             VStack(spacing: 0) {
                 HStack {
                     Text("DAY")
@@ -519,7 +518,20 @@ struct DayByDayCard: View {
 /// Why a day's limit is what it is (the website's ReasonRows): each line as a row with its category's
 /// symbol, a few words and the amount. A lean day says so once. A likely trip (groceries, a haircut) isn't
 /// a bill: "Not today" moves it to the next day.
-/// One small coloured pill for the month's budgets; what's behind it opens from the info button.
+/// Nudges as small coloured pills, a few words each. Nothing when there's nothing to say.
+struct BudgetPillRow: View {
+    let pills: [BudgetPill]
+
+    var body: some View {
+        if !pills.isEmpty {
+            VStack(alignment: .leading, spacing: 6) {
+                ForEach(pills, id: \.label) { BudgetPillView(pill: $0) }
+            }
+        }
+    }
+}
+
+/// One small coloured pill; what's behind it opens from the info button.
 struct BudgetPillView: View {
     let pill: BudgetPill
     @State private var showing = false

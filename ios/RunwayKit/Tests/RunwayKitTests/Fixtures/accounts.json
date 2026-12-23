@@ -4518,6 +4518,89 @@
      ],
      "savingsInCents": 0
     },
+    "pills": {
+     "atBudgets": 207760,
+     "asIs": null,
+     "budgets": {
+      "tone": "yellow",
+      "label": "Budgets run past your card bill",
+      "details": [
+       "Spend your budgets in full and the Visa Rewards bill is about $4,698, due 1/15",
+       "Cash can pay $4,648",
+       "At your usual pace it's about $1,441, which fits"
+      ]
+     },
+     "over": {
+      "tone": "red",
+      "label": "Card bill over · expect a transfer",
+      "details": [
+       "Visa Rewards bill about $4,771, due 1/15",
+       "Cash can pay $4,648",
+       "$123 would come from savings",
+       "Or about $8 less a day until 12/20"
+      ]
+     },
+     "overGuard": {
+      "due": "2027-01-15",
+      "closes": "2026-12-20",
+      "onCardCents": 38000,
+      "comingCents": 106089,
+      "billCents": 477103,
+      "maxCents": 464758,
+      "gapCents": -12345,
+      "daysLeft": 16,
+      "perDayCents": 771,
+      "billLines": [
+       {
+        "label": "On the card now",
+        "cents": 38000
+       },
+       {
+        "label": "Card bills & subscriptions still to post",
+        "cents": 26500
+       },
+       {
+        "label": "Your plans on it",
+        "cents": 0
+       },
+       {
+        "label": "Everyday spending at your usual pace, to 12/20",
+        "cents": 79589
+       }
+      ],
+      "maxLines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by Jan 15",
+        "cents": 750000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -420250
+       },
+       {
+        "label": "Plans before then",
+        "cents": 0
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -68045
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": -30947
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       }
+      ],
+      "savingsInCents": 0
+     }
+    },
     "planNames": [
      [],
      [],
@@ -9061,6 +9144,89 @@
      ],
      "savingsInCents": 0
     },
+    "pills": {
+     "atBudgets": 134532,
+     "asIs": null,
+     "budgets": {
+      "tone": "yellow",
+      "label": "Budgets run past your card bill",
+      "details": [
+       "Spend your budgets in full and the Visa Rewards bill is about $3,881, due 1/15",
+       "Cash can pay $3,831",
+       "At your usual pace it's about $1,299, which fits"
+      ]
+     },
+     "over": {
+      "tone": "red",
+      "label": "Card bill over · expect a transfer",
+      "details": [
+       "Visa Rewards bill about $3,954, due 1/15",
+       "Cash can pay $3,831",
+       "$123 would come from savings",
+       "Or about $123 less a day until 12/20"
+      ]
+     },
+     "overGuard": {
+      "due": "2027-01-15",
+      "closes": "2026-12-20",
+      "onCardCents": 124000,
+      "comingCents": 5851,
+      "billCents": 395404,
+      "maxCents": 383059,
+      "gapCents": -12345,
+      "daysLeft": 1,
+      "perDayCents": 12345,
+      "billLines": [
+       {
+        "label": "On the card now",
+        "cents": 124000
+       },
+       {
+        "label": "Card bills & subscriptions still to post",
+        "cents": 0
+       },
+       {
+        "label": "Your plans on it",
+        "cents": 0
+       },
+       {
+        "label": "Everyday spending at your usual pace, to 12/20",
+        "cents": 5851
+       }
+      ],
+      "maxLines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by Jan 15",
+        "cents": 500000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -258250
+       },
+       {
+        "label": "Plans before then",
+        "cents": 0
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -42719
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": -49972
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       }
+      ],
+      "savingsInCents": 0
+     }
+    },
     "planNames": [
      [],
      [],
@@ -13595,6 +13761,89 @@
      ],
      "savingsInCents": 0
     },
+    "pills": {
+     "atBudgets": 282851,
+     "asIs": null,
+     "budgets": {
+      "tone": "yellow",
+      "label": "Budgets run past your card bill",
+      "details": [
+       "Spend your budgets in full and the Visa Rewards bill is about $4,882, due 4/15",
+       "Cash can pay $4,832",
+       "At your usual pace it's about $1,926, which fits"
+      ]
+     },
+     "over": {
+      "tone": "red",
+      "label": "Card bill over · expect a transfer",
+      "details": [
+       "Visa Rewards bill about $4,956, due 4/15",
+       "Cash can pay $4,832",
+       "$123 would come from savings",
+       "Or about $5 less a day until 3/20"
+      ]
+     },
+     "overGuard": {
+      "due": "2027-04-15",
+      "closes": "2027-03-20",
+      "onCardCents": 38000,
+      "comingCents": 154561,
+      "billCents": 495554,
+      "maxCents": 483209,
+      "gapCents": -12345,
+      "daysLeft": 23,
+      "perDayCents": 536,
+      "billLines": [
+       {
+        "label": "On the card now",
+        "cents": 38000
+       },
+       {
+        "label": "Card bills & subscriptions still to post",
+        "cents": 41699
+       },
+       {
+        "label": "Your plans on it",
+        "cents": 0
+       },
+       {
+        "label": "Everyday spending at your usual pace, to 03/20",
+        "cents": 112862
+       }
+      ],
+      "maxLines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by Apr 15",
+        "cents": 1000000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -615250
+       },
+       {
+        "label": "Plans before then",
+        "cents": 0
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -79385
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": -56156
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       }
+      ],
+      "savingsInCents": 0
+     }
+    },
     "planNames": [
      [],
      [],
@@ -18128,6 +18377,89 @@
       }
      ],
      "savingsInCents": 0
+    },
+    "pills": {
+     "atBudgets": 207760,
+     "asIs": null,
+     "budgets": {
+      "tone": "yellow",
+      "label": "Budgets run past your card bill",
+      "details": [
+       "Spend your budgets in full and the Visa Rewards bill is about $2,158, due 1/15",
+       "Cash can pay $2,108",
+       "At your usual pace it's about $1,441, which fits"
+      ]
+     },
+     "over": {
+      "tone": "red",
+      "label": "Card bill over · expect a transfer",
+      "details": [
+       "Visa Rewards bill about $2,231, due 1/15",
+       "Cash can pay $2,108",
+       "$123 would come from savings",
+       "Or about $8 less a day until 12/20"
+      ]
+     },
+     "overGuard": {
+      "due": "2027-01-15",
+      "closes": "2026-12-20",
+      "onCardCents": 38000,
+      "comingCents": 106089,
+      "billCents": 223103,
+      "maxCents": 210758,
+      "gapCents": -12345,
+      "daysLeft": 16,
+      "perDayCents": 771,
+      "billLines": [
+       {
+        "label": "On the card now",
+        "cents": 38000
+       },
+       {
+        "label": "Card bills & subscriptions still to post",
+        "cents": 26500
+       },
+       {
+        "label": "Your plans on it",
+        "cents": 0
+       },
+       {
+        "label": "Everyday spending at your usual pace, to 12/20",
+        "cents": 79589
+       }
+      ],
+      "maxLines": [
+       {
+        "label": "Cash now",
+        "cents": 30000
+       },
+       {
+        "label": "Paychecks by Jan 15",
+        "cents": 750000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -420250
+       },
+       {
+        "label": "Plans before then",
+        "cents": 0
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -68045
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": -30947
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       }
+      ],
+      "savingsInCents": 0
+     }
     },
     "planNames": [
      [],
@@ -22684,6 +23016,89 @@
      ],
      "savingsInCents": 0
     },
+    "pills": {
+     "atBudgets": 207760,
+     "asIs": null,
+     "budgets": {
+      "tone": "yellow",
+      "label": "Budgets run past your card bill",
+      "details": [
+       "Spend your budgets in full and the Visa Rewards bill is about $4,698, due 1/15",
+       "Cash can pay $4,648",
+       "At your usual pace it's about $1,441, which fits"
+      ]
+     },
+     "over": {
+      "tone": "red",
+      "label": "Card bill over · expect a transfer",
+      "details": [
+       "Visa Rewards bill about $4,771, due 1/15",
+       "Cash can pay $4,648",
+       "$123 would come from savings",
+       "Or about $8 less a day until 12/20"
+      ]
+     },
+     "overGuard": {
+      "due": "2027-01-15",
+      "closes": "2026-12-20",
+      "onCardCents": 38000,
+      "comingCents": 106089,
+      "billCents": 477103,
+      "maxCents": 464758,
+      "gapCents": -12345,
+      "daysLeft": 16,
+      "perDayCents": 771,
+      "billLines": [
+       {
+        "label": "On the card now",
+        "cents": 38000
+       },
+       {
+        "label": "Card bills & subscriptions still to post",
+        "cents": 26500
+       },
+       {
+        "label": "Your plans on it",
+        "cents": 0
+       },
+       {
+        "label": "Everyday spending at your usual pace, to 12/20",
+        "cents": 79589
+       }
+      ],
+      "maxLines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by Jan 15",
+        "cents": 750000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -420250
+       },
+       {
+        "label": "Plans before then",
+        "cents": 0
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -68045
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": -30947
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       }
+      ],
+      "savingsInCents": 0
+     }
+    },
     "planNames": [
      [],
      [],
@@ -27238,6 +27653,89 @@
       }
      ],
      "savingsInCents": 0
+    },
+    "pills": {
+     "atBudgets": 242439,
+     "asIs": null,
+     "budgets": {
+      "tone": "yellow",
+      "label": "Budgets run past your card bill",
+      "details": [
+       "Spend your budgets in full and the Visa Rewards bill is about $4,937, due 8/15",
+       "Cash can pay $4,887",
+       "At your usual pace it's about $1,696, which fits"
+      ]
+     },
+     "over": {
+      "tone": "red",
+      "label": "Card bill over · expect a transfer",
+      "details": [
+       "Visa Rewards bill about $5,010, due 8/15",
+       "Cash can pay $4,887",
+       "$123 would come from savings",
+       "Or about $6 less a day until 7/20"
+      ]
+     },
+     "overGuard": {
+      "due": "2027-08-15",
+      "closes": "2027-07-20",
+      "onCardCents": 38000,
+      "comingCents": 131577,
+      "billCents": 501013,
+      "maxCents": 488668,
+      "gapCents": -12345,
+      "daysLeft": 19,
+      "perDayCents": 649,
+      "billLines": [
+       {
+        "label": "On the card now",
+        "cents": 38000
+       },
+       {
+        "label": "Card bills & subscriptions still to post",
+        "cents": 40500
+       },
+       {
+        "label": "Your plans on it",
+        "cents": 0
+       },
+       {
+        "label": "Everyday spending at your usual pace, to 07/20",
+        "cents": 91077
+       }
+      ],
+      "maxLines": [
+       {
+        "label": "Cash now",
+        "cents": 284000
+       },
+       {
+        "label": "Paychecks by Aug 15",
+        "cents": 750000
+       },
+       {
+        "label": "Bills & card payments before then",
+        "cents": -420250
+       },
+       {
+        "label": "Plans before then",
+        "cents": 0
+       },
+       {
+        "label": "Everyday until then",
+        "cents": -75082
+       },
+       {
+        "label": "Kept for your lowest day ahead",
+        "cents": 0
+       },
+       {
+        "label": "Your minimum",
+        "cents": -50000
+       }
+      ],
+      "savingsInCents": 0
+     }
     },
     "planNames": [
      [],

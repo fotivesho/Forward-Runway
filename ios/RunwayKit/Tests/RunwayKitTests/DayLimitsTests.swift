@@ -21,6 +21,7 @@ struct DayLimitsTests {
         let budgetDays: BudgetDays?
         let pill: BudgetPill?
         let monthName: String
+        let nudges: [BudgetPill]
         let spend: SpendToday
     }
 
@@ -45,6 +46,7 @@ struct DayLimitsTests {
             let mine = DayLimits.of(c.input)
             #expect(mine.budgetDays == c.budgetDays, "\(c.name) budget days")
             #expect(mine.budgetDays.flatMap { CategoryDays.budgetPill(over: $0.over, monthOver: $0.monthOver, month: c.input.today.startOfMonth, monthName: c.monthName) } == c.pill, "\(c.name) pill")
+            #expect(Nudges.of(c.input, budgetDays: mine.budgetDays, usualByDay: mine.usualByDay, monthName: c.monthName) == c.nudges, "\(c.name) nudges")
             #expect(mine.spend == c.spend, "\(c.name) spend today")
             #expect(mine.plan.days == c.days, "\(c.name) days")
             #expect(mine.plan.todayCap == c.todayCap, "\(c.name) today")

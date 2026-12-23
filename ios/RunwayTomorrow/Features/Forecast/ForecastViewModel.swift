@@ -77,6 +77,8 @@ final class ForecastViewModel {
     private(set) var limits: DayLimits?
     /// Each card bill as the card's own sheet says it (your usual pace), so Day by day shows the same number.
     private(set) var sheetBills: [SheetBill] = []
+    /// The card bill and the month's budgets, as pills (the website's nudges).
+    private(set) var nudges: [BudgetPill] = []
     /// Today's number and the budget's pace: each day's limit follows both rules, as on Today.
     private(set) var spend: SpendToday?
 
@@ -111,6 +113,7 @@ final class ForecastViewModel {
         self.input = input
         horizon = Horizon(rawValue: horizonDays) ?? .threeMonths
         limits = PlanStore.limits(input, book)
+        nudges = Nudges.of(input, budgetDays: limits?.budgetDays, usualByDay: limits?.usualByDay, monthName: input.today.date().formatted(.dateTime.month(.wide)))
         sheetBills = input.accounts.filter { $0.kind == .creditCard && $0.archived != true }.flatMap { a in
             CardBill.all(input, accountId: a.id).map { SheetBill(accountId: a.id, due: $0.room.due, cents: $0.room.billCents, onCard: $0.onCard) }
         }

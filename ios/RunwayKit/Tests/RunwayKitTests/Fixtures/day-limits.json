@@ -8878,6 +8878,17 @@
    ]
   },
   "monthName": "December",
+  "nudges": [
+   {
+    "tone": "yellow",
+    "label": "Groceries over",
+    "details": [
+     "Groceries $7 over",
+     "It comes out of your other extras",
+     "Your plans are still covered"
+    ]
+   }
+  ],
   "spend": {
    "cents": 12068,
    "cashCents": 17056,
@@ -17809,6 +17820,17 @@
    ]
   },
   "monthName": "December",
+  "nudges": [
+   {
+    "tone": "yellow",
+    "label": "Entertainment over",
+    "details": [
+     "Entertainment $39 over",
+     "It comes out of your other extras",
+     "Your plans are still covered"
+    ]
+   }
+  ],
   "spend": {
    "cents": 4719,
    "cashCents": 13222,
@@ -26656,6 +26678,20 @@
    ]
   },
   "monthName": "February",
+  "nudges": [
+   {
+    "tone": "yellow",
+    "label": "Shopping +3 over",
+    "details": [
+     "Shopping $130 over",
+     "Personal care $45 over",
+     "Entertainment $39 over",
+     "Coffee $21 over",
+     "It comes out of your other extras",
+     "Your plans are still covered"
+    ]
+   }
+  ],
   "spend": {
    "cents": 2326,
    "cashCents": 10471,
@@ -35540,6 +35576,7 @@
   },
   "pill": null,
   "monthName": "July",
+  "nudges": [],
   "spend": {
    "cents": 6375,
    "cashCents": 15862,
@@ -44523,6 +44560,17 @@
    ]
   },
   "monthName": "December",
+  "nudges": [
+   {
+    "tone": "yellow",
+    "label": "Groceries over",
+    "details": [
+     "Groceries $7 over",
+     "It comes out of your other extras",
+     "Your plans are still covered"
+    ]
+   }
+  ],
   "spend": {
    "cents": 12068,
    "cashCents": 12521,
@@ -53370,6 +53418,20 @@
    ]
   },
   "monthName": "February",
+  "nudges": [
+   {
+    "tone": "yellow",
+    "label": "Shopping +3 over",
+    "details": [
+     "Shopping $130 over",
+     "Personal care $45 over",
+     "Entertainment $39 over",
+     "Coffee $21 over",
+     "It comes out of your other extras",
+     "Your plans are still covered"
+    ]
+   }
+  ],
   "spend": {
    "cents": 2326,
    "cashCents": 7640,
@@ -62353,6 +62415,17 @@
    ]
   },
   "monthName": "December",
+  "nudges": [
+   {
+    "tone": "yellow",
+    "label": "Groceries over",
+    "details": [
+     "Groceries $7 over",
+     "It comes out of your other extras",
+     "Your plans are still covered"
+    ]
+   }
+  ],
   "spend": {
    "cents": 12068,
    "cashCents": 12521,
@@ -71284,6 +71357,17 @@
    ]
   },
   "monthName": "December",
+  "nudges": [
+   {
+    "tone": "yellow",
+    "label": "Entertainment over",
+    "details": [
+     "Entertainment $39 over",
+     "It comes out of your other extras",
+     "Your plans are still covered"
+    ]
+   }
+  ],
   "spend": {
    "cents": 4719,
    "cashCents": 13222,
@@ -80284,6 +80368,17 @@
    ]
   },
   "monthName": "December",
+  "nudges": [
+   {
+    "tone": "yellow",
+    "label": "Groceries over",
+    "details": [
+     "Groceries $7 over",
+     "It comes out of your other extras",
+     "Your plans are still covered"
+    ]
+   }
+  ],
   "spend": {
    "cents": 15024,
    "cashCents": 19958,
@@ -89216,6 +89311,17 @@
    ]
   },
   "monthName": "December",
+  "nudges": [
+   {
+    "tone": "yellow",
+    "label": "Entertainment over",
+    "details": [
+     "Entertainment $39 over",
+     "It comes out of your other extras",
+     "Your plans are still covered"
+    ]
+   }
+  ],
   "spend": {
    "cents": 4356,
    "cashCents": 13151,
