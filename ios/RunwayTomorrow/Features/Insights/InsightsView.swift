@@ -123,7 +123,7 @@ struct InsightsView: View {
                     return Budget.flowDetail(ins: it.ins, outs: it.outs, budgetLeftCents: budget)
                 }
                 let mb = CashFlow.monthBuckets(today)
-                let month = ActivityMonth.of(input.transactions, today: today, rules: input.rules)
+                let month = ActivityMonth.of(input.transactions, today: today, rules: input.rules, oneOff: Budget.oneOffs(input, own: own, prefs: prefs))
                 return Cards(
                     noticed: Noticed.of(input, today: today, snoozed: memory.snoozed, ratings: memory.ratings),
                     checkIn: CheckIn.of(input, today: today, plans: PlanResults.of(input, events: book.events, corrections: book.corrections, days: 14)),

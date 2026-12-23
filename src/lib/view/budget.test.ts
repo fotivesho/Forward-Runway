@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { demoSnapshot } from "../data/demo";
 import type { Snapshot } from "../data/snapshot";
-import { buildBudget, groupOf, spendingReport } from "./budget";
+import { activityMonth } from "./activity";
+import { buildBudget, groupOf, oneOffsOf, spendingReport } from "./budget";
+import { budgetMonth } from "./budget-month";
 import { buildDashboard } from "./dashboard";
 import { spendModel } from "./patterns";
 
@@ -177,5 +179,33 @@ describe("what the review found", () => {
     const done: Snapshot = { ...base, calendarEvents: [...base.calendarEvents, ev], transactions: [...base.transactions, { ...sample, id: "done-charge", date: "2026-12-18", amountCents: 15_000, calendarEventId: "done-plan" }] };
     const left = (snap: Snapshot) => { const r = buildBudget(snap, today).categories.find((c) => c.category === "Dining")!; return r.budgetCents - r.spentCents; };
     expect(left(done)).toBe(left(base));
+  });
+});
+
+describe("every screen measures a one-off the same way", () => {
+  const today = "2026-12-23";
+  const base = demoSnapshot(today, `${today}T15:00:00.000Z`);
+  const sample = base.transactions.find((t) => t.direction === "out" && t.category === "Dining" && !t.calendarEventId)!;
+  const gift: Snapshot = { ...base, transactions: [...base.transactions, { ...sample, id: "gift-1", date: "2026-12-20", amountCents: 120_000, category: "Gifts", description: "Jewellery" }] };
+
+  it("Budget: the category isn't over; the one-off sits in its own row and the totals still add up", () => {
+    const m = budgetMonth(gift, today, today, []);
+    // The gift's category has no budget and nothing counted against it (so it isn't over; it may not even show).
+    const row = m.everyday.categories.find((c) => c.category === "Gifts");
+    const aside = m.everyday.categories.find((c) => c.oneOffRow)!;
+    expect(row?.spentCents ?? 0).toBeLessThanOrEqual((row?.budgetCents ?? 0) + 50);
+    expect(aside.spentCents).toBeGreaterThanOrEqual(120_000);
+    expect(aside.budgetCents).toBe(aside.spentCents);
+    // Every dollar spent is still on the page.
+    expect(m.everyday.spent).toBe(budgetMonth(base, today, today, []).everyday.spent + 120_000);
+  });
+  it("Activity: the gift is counted as spent, but not as over usual", () => {
+    const one = oneOffsOf(buildBudget(gift, today));
+    const a = activityMonth(gift.transactions, today, gift.rules, one);
+    const b = activityMonth(base.transactions, today, base.rules, oneOffsOf(buildBudget(base, today)));
+    expect(a.spentCents).toBe(b.spentCents + 120_000);
+    expect(a.oneOffCents - b.oneOffCents).toBe(one.Gifts);
+    expect(Math.abs(a.vsUsualCents - b.vsUsualCents)).toBeLessThan(30_000);
+    expect(a.moved.find((x) => x.category === "Gifts")?.nowCents ?? 0).toBeLessThan(30_000);
   });
 });

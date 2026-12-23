@@ -107,7 +107,8 @@ export async function TrendsPage({ snapshot, today, nowIso, demo = false }: View
   const from = [byMonth[0]?.month, byPeriod[0]?.month].filter(Boolean).sort()[0] ?? today;
   const dash = buildDashboard(snapshot, today, 30, new Date(nowIso));
   const profile = profileFor(snapshot, today, dash.budgetMonth);
-  const pulse = activityMonth(snapshot.transactions, today, snapshot.rules);
+  // One-offs aside, by the same amounts as Today and Budget.
+  const pulse = activityMonth(snapshot.transactions, today, snapshot.rules, Object.fromEntries((dash.budgetMonth?.everyday.categories ?? []).filter((c) => (c.oneOffCents ?? 0) > 0).map((c) => [c.category, c.oneOffCents!])));
   // Why each category moved: plans, big buys, or the everyday habit (plans back far enough to cover the usual months).
   const why = whyMoved(snapshot.transactions, today, snapshot.rules, pulse.moved, plannedCharges(planResults(snapshot, today, 125)));
   return (

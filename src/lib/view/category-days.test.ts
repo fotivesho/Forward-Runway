@@ -56,7 +56,7 @@ describe("your budgets, day by day", () => {
       expect(b).not.toBeNull();
       // One budget, needs first: the budgeted days this month and what's set aside add up to what's left,
       // after overages have come out of the extras (never out of needs).
-      const raw = m.budgetMonth.everyday.categories.map((c) => ({ need: isNeedCategory(c.category), left: c.budgetCents - (c.spentCents - (c.oneOffCents ?? 0)) - c.planned.reduce((u, p) => u + p.cents, 0) }));
+      const raw = m.budgetMonth.everyday.categories.map((c) => ({ need: isNeedCategory(c.category), left: c.oneOffRow ? 0 : c.budgetCents - c.spentCents - c.planned.reduce((u, p) => u + p.cents, 0) }));
       const room = raw.reduce((t, x) => t + Math.max(0, x.left), 0);
       const extras = raw.reduce((t, x) => t + (x.need ? 0 : Math.max(0, x.left)), 0);
       const over = raw.reduce((t, x) => t + Math.max(0, -x.left), 0);

@@ -11,6 +11,7 @@
 import { duplicateRules, repeatsOf } from "@/lib/view/repeats";
 import { autopilot, needsLook } from "@/lib/view/autopilot";
 import { activityMonth, plannedCharges, whyMoved } from "@/lib/view/activity";
+import { buildBudget as budgetFor, oneOffsOf } from "@/lib/view/budget";
 import { budgetDays, budgetPill, categoryRhythms, emptyDayNote } from "@/lib/view/category-days";
 import { isNeedCategory } from "@/lib/view/day-shape";
 import { moneyProfile, protectedGoalAccounts } from "@/lib/view/profile";
@@ -1175,7 +1176,7 @@ describe("iOS golden fixtures", () => {
       }),
     );
     // Activity: this month's spending by day against a usual day (one date with no history before it).
-    const acts = ["2026-12-12", "2027-02-26", "2026-09-03"].map((today) => {
+    const acts: Array<{ today: string; transactions: unknown; rules: unknown; oneOff?: Record<string, number>; expected: ReturnType<typeof activityMonth> }> = ["2026-12-12", "2027-02-26", "2026-09-03"].map((today) => {
       const snap = demoSnapshot(today, `${today}T15:00:00.000Z`);
       let txns = today === "2026-09-03" ? snap.transactions.filter((t) => t.date >= "2026-09-01") : snap.transactions;
       // One confirmed one-off in the history, which a usual month leaves out.
@@ -1195,6 +1196,11 @@ describe("iOS golden fixtures", () => {
       ] as OneTimeTransaction[];
       const txns = [...snap.transactions, ...trip];
       acts.push({ today, transactions: JSON.parse(JSON.stringify(txns)), rules: JSON.parse(JSON.stringify(snap.rules)), expected: activityMonth(txns, today, snap.rules) });
+      // A gift this month, measured aside the way the budget does it.
+      const gift = [...txns, { ...trip[0]!, id: "gift-1", date: "2026-12-08", amountCents: 120_000, category: "Gifts", description: "Jewellery" }] as OneTimeTransaction[];
+      const oneOff = oneOffsOf(budgetFor({ ...snap, transactions: gift }, today));
+      expect(oneOff.Gifts).toBeGreaterThan(90_000);
+      acts.push({ today, transactions: JSON.parse(JSON.stringify(gift)), rules: JSON.parse(JSON.stringify(snap.rules)), oneOff, expected: activityMonth(gift, today, snap.rules, oneOff) });
     }
     sync("activity.json", acts);
     // Why the month went this way: the demo on a few dates, plus a big dining buy and an extra coffee habit.

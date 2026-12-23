@@ -174,9 +174,24 @@ struct BudgetView: View {
                 TriBar(spent: m.everyday.spent, planned: m.everyday.planned, budget: m.everyday.cents, tint: Theme.brand, pace: m.mode == .now ? m.pace : nil)
             } content: {
                 ForEach(m.everyday.categories) { c in
-                    CategoryRow(category: c, share: share(c.budgetCents, m), tone: tone(c, m), editing: editing, pace: m.mode == .now ? m.pace : nil,
-                                note: offset == 0 && !editing ? smart?.notes[c.category] : nil) {
-                        if editing { changing = c } else { opened = c }
+                    if c.oneOffRow == true {
+                        // The month's one-offs, as a quiet row of their own: nothing to set, nothing "over".
+                        HStack(spacing: 12) {
+                            Glyph(style: CategoryStyle.other, size: 34)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("One-offs").font(.subheadline.weight(.semibold))
+                                Text("Outside your budgets · cash covers these").font(.caption).foregroundStyle(.secondary)
+                            }
+                            Spacer(minLength: 8)
+                            Text(Format.dollars(c.spentCents)).font(.subheadline.weight(.semibold)).monospacedDigit()
+                        }
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 10)
+                    } else {
+                        CategoryRow(category: c, share: share(c.budgetCents, m), tone: tone(c, m), editing: editing, pace: m.mode == .now ? m.pace : nil,
+                                    note: offset == 0 && !editing ? smart?.notes[c.category] : nil) {
+                            if editing { changing = c } else { opened = c }
+                        }
                     }
                 }
                 if editing {
@@ -840,7 +855,7 @@ private struct CategorySheet: View {
                         HStack(spacing: 0) {
                             stat("Spent", category.spentCents, .primary)
                             // A one-off inside that: cash covers it, it takes nothing from your days.
-                            if (category.oneOffCents ?? 0) >= 100 { stat("One-off", category.oneOffCents ?? 0, .secondary) }
+                            if (category.oneOffCents ?? 0) >= 100 { stat("One-off aside", category.oneOffCents ?? 0, .secondary) }
                             if category.plannedCents > 0 { stat("Planned", category.plannedCents, .primary) }
                             stat(category.freeCents < -50 ? "Over" : "Free", abs(category.freeCents), tone)
                         }

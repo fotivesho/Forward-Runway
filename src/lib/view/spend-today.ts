@@ -51,10 +51,10 @@ export interface SpendToday {
  */
 export function spendToday(m: BudgetMonth, today: ISODate, cashCents: number, cashTight = false, spentTodayCents = 0, room: Record<string, number> = {}, byCategory: { days: Record<ISODate, { cents: number }> } | null = null): SpendToday {
   const cash = Math.max(0, cashCents);
-  const cats = m.everyday.categories;
+  // Budgets against what's spent in them; the month's one-offs (their own row) are aside: cash covers those.
+  const cats = m.everyday.categories.filter((c) => !c.oneOffRow);
   const budget = cats.reduce((t, c) => t + c.budgetCents, 0);
-  // Spent against the budgets, measured the way they were built: one-offs aside (cash covers those).
-  const spent = cats.reduce((t, c) => t + c.spentCents - (c.oneOffCents ?? 0), 0);
+  const spent = cats.reduce((t, c) => t + c.spentCents, 0);
   const planned = cats.reduce((t, c) => t + c.planned.reduce((u, p) => u + p.cents, 0), 0);
   const plannedToday = cats.reduce((t, c) => t + c.planned.filter((p) => p.date === today).reduce((u, p) => u + p.cents, 0), 0);
   const daysLeft = Math.max(1, diffDays(today, m.end) + 1);

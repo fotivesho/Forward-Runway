@@ -34,8 +34,10 @@ export type ActivityMonth = {
   usualMonthCents: number;
   /** The usual month as a day (usualMonthCents over this month's days). */
   usualDayCents: number;
-  /** Usual-by-now minus spent: positive means under usual. 0 without history. */
+  /** Usual-by-now minus spent (one-offs aside): positive means under usual. 0 without history. */
   vsUsualCents: number;
+  /** This month's one-offs, counted in spentCents but aside from "usual" (the same amounts as Today and Budget). */
+  oneOffCents: number;
   /** What a usual month is made of, by category (biggest first), with this month so far beside it. */
   usual: UsualPart[];
   /**
@@ -71,7 +73,7 @@ export function everydayTxn(rules: RecurringRule[] = []): (t: OneTimeTransaction
   return (t) => spending(t) && t.flexible !== false && !BILL_CATEGORIES.has(t.category ?? "") && !autopilot.some((r) => looksLike(r, t));
 }
 
-export function activityMonth(txns: OneTimeTransaction[], today: ISODate, rules: RecurringRule[] = []): ActivityMonth {
+export function activityMonth(txns: OneTimeTransaction[], today: ISODate, rules: RecurringRule[] = [], oneOff: Record<string, number> = {}): ActivityMonth {
   const counts = everydayTxn(rules);
   const monthStart = `${today.slice(0, 7)}-01` as ISODate;
   const dayCount = Number(today.slice(8, 10));
@@ -116,8 +118,12 @@ export function activityMonth(txns: OneTimeTransaction[], today: ISODate, rules:
   const has = seen.length > 0;
   const usualDayCents = has ? Math.round(usualMonthCents / monthDays) : 0;
   const names = new Set([...typical.keys(), ...nowBy.keys()]);
+  // This month's one-offs (budget.ts works them out) are aside, as on Today and Budget: a gift doesn't make
+  // a category "over usual". Never more than was spent in the category.
+  const asideOf = (c: string) => Math.min(nowBy.get(c) ?? 0, Math.max(0, oneOff[c] ?? (c === "Other" ? oneOff["Uncategorized"] ?? 0 : 0)));
+  const aside = [...nowBy.keys()].reduce((t, c) => t + asideOf(c), 0);
   const usual = [...names]
-    .map((category) => ({ category, usualCents: typical.get(category) ?? 0, nowCents: nowBy.get(category) ?? 0 }))
+    .map((category) => ({ category, usualCents: typical.get(category) ?? 0, nowCents: (nowBy.get(category) ?? 0) - asideOf(category) }))
     .sort((a, b) => b.usualCents - a.usualCents || b.nowCents - a.nowCents || cmp(a.category, b.category));
   const moved = !has
     ? []
@@ -148,7 +154,8 @@ export function activityMonth(txns: OneTimeTransaction[], today: ISODate, rules:
     usualMonthCents: has ? usualMonthCents : 0,
     usualDayCents,
     // From whole-dollar parts, as shown beside it (and on Insights), so the gap is their difference.
-    vsUsualCents: has ? Math.round((usualMonthCents * dayCount) / monthDays / 100) * 100 - Math.round(spent / 100) * 100 : 0,
+    vsUsualCents: has ? Math.round((usualMonthCents * dayCount) / monthDays / 100) * 100 - Math.round((spent - aside) / 100) * 100 : 0,
+    oneOffCents: aside,
     usual,
     moved,
     lumpyCents: lumpy ? extraCents : 0,

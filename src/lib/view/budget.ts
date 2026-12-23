@@ -115,6 +115,11 @@ export interface CategoryBudget {
   ownGroup?: boolean;
 }
 
+/** This month's one-offs by category: the amounts Today, Budget and Activity all measure aside. */
+export function oneOffsOf(plan: { categories: CategoryBudget[] }): Record<string, Cents> {
+  return Object.fromEntries(plan.categories.filter((c) => c.oneOffCents > 0).map((c) => [c.category, c.oneOffCents]));
+}
+
 export interface BudgetPlan {
   month: ISODate;
   /** How far through the month today is, 0–1 (for pace). */
@@ -271,9 +276,13 @@ export function buildBudget(s: Snapshot, today: ISODate, plans: Array<{ id?: str
       const row = t.category?.trim() || "Uncategorized";
       // A category with too little history for a range of its own: the larger of its budget and the top of
       // the range of all your everyday purchases.
-      const cap = model.caps[c] ?? (model.capAll != null ? Math.max(round5(usual.get(row) ?? 0), model.capAll) : undefined);
-      const extra = t.oneOff || rare.has(c) ? t.amountCents : cap != null && t.amountCents > cap ? t.amountCents - cap : 0;
-      if (extra <= 0) continue;
+      // Past that, it's aside down to the category's budget (all of it when it has none): the category isn't "over".
+      const ownCap = model.caps[c];
+      const u5 = round5(usual.get(row) ?? 0);
+      const cap = ownCap ?? (model.capAll != null ? Math.max(u5, model.capAll) : undefined);
+      const extra = t.oneOff || rare.has(c) ? t.amountCents : cap != null && t.amountCents > cap ? t.amountCents - (ownCap != null ? cap : u5) : 0;
+      // A few dollars past the range is just a big day, not a one-off.
+      if (extra <= 0 || (!t.oneOff && extra < 2_500)) continue;
       oneOff.set(row, (oneOff.get(row) ?? 0) + extra);
       if (t.date === today) oneOffToday.set(row, (oneOffToday.get(row) ?? 0) + extra);
     }

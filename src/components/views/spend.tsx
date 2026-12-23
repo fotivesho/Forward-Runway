@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ONE_OFFS } from "@/lib/view/budget-month";
 import { PillRow } from "@/components/budget-pill";
 import { nudges } from "@/lib/view/card-room";
 import { planResults, plansForPairing } from "@/lib/view/actuals";
@@ -36,7 +37,7 @@ import { fixedCosts } from "@/lib/view/insights";
 import type { FlowItem } from "@/lib/view/spend";
 import { BudgetView } from "@/components/budget-view";
 import { flowCards } from "@/lib/view/flow-cards";
-import { buildBudget, categoryItems, spendingReport } from "@/lib/view/budget";
+import { buildBudget, categoryItems, oneOffsOf, spendingReport } from "@/lib/view/budget";
 import { budgetMonth, type MonthLine } from "@/lib/view/budget-month";
 import { buildDashboard, monthlyEquivalent } from "@/lib/view/dashboard";
 import { deleteTransfer } from "@/app/app/actions";
@@ -182,12 +183,15 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
           const cats = budgetPlan.categories.filter((c) => !c.bill && c.group !== "savings");
           const known = new Set(cats.map((c) => c.category));
           const plannedIn = (cat: string) => ahead.filter((i) => (i.category && known.has(i.category) ? i.category : "Other") === cat).map((i) => ({ id: i.key.startsWith("p-") ? i.key.slice(2) : undefined, ruleId: i.key.startsWith("r-") ? i.key.slice(2, -11) : undefined, label: i.label.replace(/ \(planned\)$/, ""), cents: i.cents, date: i.date }));
-          const rows: EverydayRow[] = cats.map((c) => ({ category: c.category, budgetCents: c.budgetCents, spentCents: c.spentCents, oneOffCents: c.oneOffCents, planned: plannedIn(c.category), group: c.group, ownGroup: c.ownGroup, note: budgetSmart?.smart?.notes[c.category] }));
+          const rows: EverydayRow[] = cats.map((c) => ({ category: c.category, budgetCents: c.budgetCents, spentCents: c.spentCents - c.oneOffCents, oneOffCents: c.oneOffCents, planned: plannedIn(c.category), group: c.group, ownGroup: c.ownGroup, note: budgetSmart?.smart?.notes[c.category] }));
           if (!known.has("Other") && plannedIn("Other").length) {
             const pl = plannedIn("Other");
             rows.push({ category: "Other", budgetCents: pl.reduce((t, x) => t + x.cents, 0), spentCents: 0, planned: pl });
           }
           rows.sort((x, y) => y.budgetCents - x.budgetCents);
+          // One-offs get a row of their own, last (budget-month.ts): real money out of your pay, but no budget is "over" for it.
+          const oneOffs = cats.reduce((t, c) => t + c.oneOffCents, 0);
+          if (oneOffs > 0) rows.push({ category: ONE_OFFS, budgetCents: oneOffs, spentCents: oneOffs, planned: [] });
           const shown = rows.filter((r) => r.budgetCents > 0 || r.spentCents > 0 || r.planned.length > 0);
           const plannedAhead = shown.reduce((t, r) => t + r.planned.reduce((u, x) => u + x.cents, 0), 0);
           const overInRows = mode === "plan" ? 0 : shown.reduce((t, r) => t + Math.max(0, r.spentCents + r.planned.reduce((u, x) => u + x.cents, 0) - r.budgetCents), 0);
@@ -351,7 +355,7 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
           {ai && <TidyNames count={namesToTidy(snapshot, namesTried(snapshot), 60).length} />}
           {ai && <CategoryFixReview smart initial={fixes} />}
           {ai && <MerchantMatchLoader />}
-          <TransactionList plans={plansForPairing(planResults(snapshot, today))} action={hasAccounts ? <AddButton icon what="transaction" accounts={accounts} today={today} /> : undefined} txns={txns} accounts={accounts} today={today} monthStart={monthStart} report={report} catItems={catItems} categories={yourCategories} rules={snapshot.rules} />
+          <TransactionList plans={plansForPairing(planResults(snapshot, today))} action={hasAccounts ? <AddButton icon what="transaction" accounts={accounts} today={today} /> : undefined} txns={txns} accounts={accounts} today={today} monthStart={monthStart} report={report} catItems={catItems} categories={yourCategories} rules={snapshot.rules} oneOff={oneOffsOf(buildBudget(snapshot, today, plans))} />
           <ListGroup label="Transfers & card payments">
             {transfers.length === 0 && <p className="px-4 py-3 text-sm text-muted">None added by hand. Repeating moves, like savings transfers and card payments, are under <Link href={`${base}/spend/bills`} className="font-semibold text-brand">Bills</Link>.</p>}
             {transfers.slice(0, 5).map((t) => <TransferRow key={t.id} t={t} name={accountName} />)}

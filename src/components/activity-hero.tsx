@@ -55,6 +55,7 @@ export function ActivityHero({ m, today }: { m: ActivityMonth; today: ISODate })
           {Math.abs(m.vsUsualCents) < 2500 ? "Right where you normally are by now." : <>
             <span className={`font-bold ${ahead ? "text-danger" : "text-brand"}`}><Money cents={Math.abs(m.vsUsualCents)} whole /> {ahead ? "more" : "less"}</span> than you normally spend by now.
           </>}
+          {m.oneOffCents >= 100 && <span className="text-muted"> <Money cents={m.oneOffCents} whole /> one-off aside.</span>}
         </p>
       )}
 

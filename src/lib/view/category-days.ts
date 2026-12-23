@@ -166,8 +166,8 @@ export function budgetDays(months: BudgetMonth[], rhythms: Map<string, CategoryR
     // One budget, needs first: what a category is over by comes out of the extras' money left, in
     // proportion. Needs (groceries, transport) are never cut for it, and a need that has used its own
     // budget still gets its usual days.
-    // (A one-off is measured outside the budget, as the budget was built: it takes nothing from the days.)
-    const raw = m.everyday.categories.map((c) => c.budgetCents - (c.spentCents - (c.oneOffCents ?? 0)) - c.planned.reduce((t, p) => t + p.cents, 0));
+    // (One-offs are already out of spentCents: they sit in their own row, which gives the days nothing.)
+    const raw = m.everyday.categories.map((c) => (c.oneOffRow ? 0 : c.budgetCents - c.spentCents - c.planned.reduce((t, p) => t + p.cents, 0)));
     const need = m.everyday.categories.map((c) => isNeedCategory(c.category));
     const room = raw.map((x) => Math.max(0, x));
     const extras = room.map((x, i) => (need[i] ? 0 : x));

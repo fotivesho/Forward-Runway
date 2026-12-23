@@ -39,10 +39,10 @@ public struct SpendToday: Codable, Sendable, Hashable {
     /// spend-today.ts spendToday.
     public static func of(_ m: BudgetMonth, today: Day, cashCents: Cents, cashTight: Bool = false, spentTodayCents: Cents = 0, room: [String: Double] = [:], byCategory: BudgetDays? = nil) -> SpendToday {
         let cash = max(0, cashCents)
-        let cats = m.everyday.categories
+        // Budgets against what's spent in them; the month's one-offs (their own row) are aside: cash covers those.
+        let cats = m.everyday.categories.filter { $0.oneOffRow != true }
         let budget = cats.reduce(0) { $0 + $1.budgetCents }
-        // Spent against the budgets, measured the way they were built: one-offs aside (cash covers those).
-        let spent = cats.reduce(0) { $0 + $1.spentCents - ($1.oneOffCents ?? 0) }
+        let spent = cats.reduce(0) { $0 + $1.spentCents }
         let planned = cats.reduce(0) { $0 + $1.plannedCents }
         let plannedToday = cats.reduce(0) { t, c in t + c.planned.filter { $0.date == today }.reduce(0) { $0 + $1.cents } }
         let daysLeft = max(1, today.days(until: m.end) + 1)

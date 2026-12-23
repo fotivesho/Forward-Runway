@@ -163,8 +163,8 @@ public enum CategoryDays {
             // One budget, needs first: what a category is over by comes out of the extras' money left, in
             // proportion. Needs (groceries, transport) are never cut for it, and a need that has used its own
             // budget still gets its usual days.
-            // (A one-off is measured outside the budget, as the budget was built: it takes nothing from the days.)
-            let raw = m.everyday.categories.map { c in c.budgetCents - (c.spentCents - (c.oneOffCents ?? 0)) - c.planned.reduce(0) { $0 + $1.cents } }
+            // (One-offs are already out of spentCents: they sit in their own row, which gives the days nothing.)
+            let raw = m.everyday.categories.map { c in c.oneOffRow == true ? 0 : c.budgetCents - c.spentCents - c.planned.reduce(0) { $0 + $1.cents } }
             let need = m.everyday.categories.map { Insights.isNeedCategory($0.category) }
             let roomLeft = raw.map { max(0, $0) }
             let extras = roomLeft.enumerated().map { need[$0.offset] ? 0 : $0.element }

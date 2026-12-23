@@ -1,5 +1,6 @@
 "use client";
 
+import { ONE_OFFS } from "@/lib/view/budget-month";
 import { useContext, useEffect, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -37,7 +38,7 @@ export type EverydayRow = {
   category: string;
   budgetCents: number;
   spentCents: number;
-  /** The part of spentCents that's a one-off: cash covers it, it takes nothing from your days. */
+  /** One-offs spent in this category, on top of spentCents: they sit in the "One-offs" row. */
   oneOffCents?: number;
   /** id: a plan on your calendar; ruleId: a repeating everyday buy. */
   planned: Array<{ id?: string; ruleId?: string; label: string; cents: number; date: ISODate }>;
@@ -550,6 +551,7 @@ export function EverydayRows({
       <ListGroup label="Every category" hint="Tap an amount to change it">
         {rows.map((r) => {
           const planned = r.planned.reduce((t, p) => t + p.cents, 0);
+          if (r.category === ONE_OFFS) return <OneOffRow key={r.category} cents={r.spentCents} />;
           const { free, isOver, hot, tone } = statusOf(r, mode, pace);
           return (
             <div key={r.category} className="flex items-center gap-3 px-4 py-3.5">
@@ -562,7 +564,7 @@ export function EverydayRows({
                   <span className="mt-1.5 block truncate text-[13px] text-faint">
                     {mode !== "plan" && <><Money cents={r.spentCents} whole /> spent</>}
                     {/* A one-off inside that: cash covers it, it takes nothing from your days. */}
-                    {mode !== "plan" && (r.oneOffCents ?? 0) >= 100 && <> (<Money cents={r.oneOffCents!} whole /> one-off)</>}
+                    {mode !== "plan" && (r.oneOffCents ?? 0) >= 100 && <> · <Money cents={r.oneOffCents!} whole /> one-off aside</>}
                     {mode !== "plan" && planned > 0 && " · "}
                     {planned > 0 && <><Money cents={planned} whole /> planned</>}
                     {hot && <span className="text-warn"> · ahead of pace</span>}
@@ -898,6 +900,7 @@ export function BudgetList({ fixed, rows, pace, mode, monthKey, monthName, histo
               )}
               {rows.map((r) => {
                 const p = r.planned.reduce((t, x) => t + x.cents, 0);
+                if (r.category === ONE_OFFS) return <OneOffRow key={r.category} cents={r.spentCents} />;
                 const { free, isOver, planOver, tone } = statusOf(r, mode, pace);
                 const catColor = styleFor(r.category)?.[1] ?? "var(--color-brand)";
                 return (
@@ -937,6 +940,20 @@ export function BudgetList({ fixed, rows, pace, mode, monthKey, monthName, histo
 }
 
 /** One category's standing: what's truly free, and its colour (green on pace, amber ahead of pace, red over). */
+/** The month's one-offs, as a quiet row of their own: nothing to set, nothing "over". */
+function OneOffRow({ cents }: { cents: number }) {
+  return (
+    <div className="flex items-center gap-3 px-4 py-3">
+      <Glyph name="Other" size="md" />
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-[15px] font-semibold text-ink">One-offs</span>
+        <span className="block text-[13px] text-faint">Outside your budgets · cash covers these</span>
+      </span>
+      <span className="shrink-0 text-[15px] font-semibold tabular text-ink"><Money cents={cents} whole /></span>
+    </div>
+  );
+}
+
 function statusOf(r: EverydayRow, mode: "now" | "past" | "plan", pace?: number) {
   const planned = r.planned.reduce((t, p) => t + p.cents, 0);
   const free = r.budgetCents - r.spentCents - planned;

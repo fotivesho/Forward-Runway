@@ -34,13 +34,21 @@ export interface MonthCategory {
   category: string;
   budgetCents: Cents;
   spentCents: Cents;
-  /** The part of spentCents that is a one-off (budget.ts): cash covers it, it takes nothing from your days. */
+  /**
+   * One-offs spent in this category, on top of spentCents (budget.ts): they sit in the month's "One-offs"
+   * row, so the category is measured the way its budget was built, on every screen.
+   */
   oneOffCents?: Cents;
+  /** The month's one-offs, as a row of their own: budget and spent are both what they cost. */
+  oneOffRow?: boolean;
   /** The part of oneOffCents bought today. */
   oneOffTodayCents?: Cents;
   /** Plans still ahead inside it (calendar plans, planned one-offs, repeating everyday buys). */
   planned: Array<{ key: string; label: string; cents: Cents; date: ISODate }>;
 }
+
+/** The name of the row that holds a month's one-offs. */
+export const ONE_OFFS = "One-offs";
 
 export interface BudgetMonth {
   start: ISODate;
@@ -122,12 +130,15 @@ export function budgetMonth(
   const known = new Set(cats.map((c) => c.category));
   const plannedIn = (cat: string) =>
     ahead.filter((i) => (i.category && known.has(i.category) ? i.category : "Other") === cat).map((i) => ({ key: i.key, label: i.label.replace(/ \(planned\)$/, ""), cents: i.cents, date: i.date }));
-  const rows: MonthCategory[] = cats.map((c) => ({ category: c.category, budgetCents: c.budgetCents, spentCents: c.spentCents, oneOffCents: c.oneOffCents, oneOffTodayCents: c.oneOffTodayCents, planned: plannedIn(c.category) }));
+  const rows: MonthCategory[] = cats.map((c) => ({ category: c.category, budgetCents: c.budgetCents, spentCents: c.spentCents - c.oneOffCents, oneOffCents: c.oneOffCents, oneOffTodayCents: c.oneOffTodayCents, planned: plannedIn(c.category) }));
   if (!known.has("Other") && plannedIn("Other").length) {
     const pl = plannedIn("Other");
     rows.push({ category: "Other", budgetCents: pl.reduce((t, x) => t + x.cents, 0), spentCents: 0, oneOffCents: 0, planned: pl });
   }
   rows.sort((x, y) => y.budgetCents - x.budgetCents);
+  // One-offs get a row of their own, last: the money is real and comes out of your pay, but no budget is "over" for it.
+  const oneOffs = cats.reduce((t, c) => t + c.oneOffCents, 0);
+  if (oneOffs > 0) rows.push({ category: ONE_OFFS, budgetCents: oneOffs, spentCents: oneOffs, oneOffRow: true, planned: [] });
   const categories = rows.filter((r) => r.budgetCents > 0 || r.spentCents > 0 || r.planned.length > 0);
   const plannedOf = (r: MonthCategory) => r.planned.reduce((t, x) => t + x.cents, 0);
 

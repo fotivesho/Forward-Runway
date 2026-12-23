@@ -27,6 +27,7 @@ struct ActivityList: View {
     @AppStorage("activity.alwaysForName") private var alwaysForName = true
     @Environment(\.modelContext) private var context
     @Query private var ruleRows: [RuleRecord]
+    @Query(sort: \CategoryBudgetRecord.name) private var budgetRows: [CategoryBudgetRecord]
     private let aliases = CloudSync.aliases()
     /// Worked out once when your transactions change, not on every redraw: the top card, which rows
     /// share a merchant (for "Always for"), and the categories you use.
@@ -45,6 +46,7 @@ struct ActivityList: View {
             h.combine(t.excluded); h.combine(t.statusRaw); h.combine(t.dateISO)
         }
         for r in ruleRows { h.combine(r.id); h.combine(r.name); h.combine(r.amountCents); h.combine(r.category); h.combine(r.active) }
+        for b in budgetRows { h.combine(b.name); h.combine(b.monthlyCents) }
         return h.finalize()
     }
 
@@ -239,6 +241,11 @@ struct ActivityList: View {
             let rows = transactions.map { Row(id: $0.id, dir: $0.directionRaw, title: $0.title, category: $0.category) }
             let today = today
             let aliases = aliases
+            // One-offs aside, by the same amounts as Today and Budget (the budget works them out from your purchases).
+            let input = EngineMapping.input(today: today, accounts: accounts, rules: ruleRows, transactions: transactions, statements: [],
+                                            goals: [], overrides: [], transfers: [], settings: nil)
+            let own = Dictionary(budgetRows.map { ($0.name, $0.monthlyCents) }, uniquingKeysWith: { _, last in last })
+            let prefs = CloudSync.budgetPrefs()
             let built = await Task.detached(priority: .userInitiated) {
                 var groupOf: [String: String] = [:]
                 var members: [String: [String]] = [:]
@@ -250,7 +257,7 @@ struct ActivityList: View {
                     groupOf[r.id] = key
                     members[key, default: []].append(r.id)
                 }
-                return (ActivityMonth.of(txns, today: today, rules: rules), groupOf, members, Set(rows.compactMap(\.category)))
+                return (ActivityMonth.of(txns, today: today, rules: rules, oneOff: Budget.oneOffs(input, own: own, prefs: prefs)), groupOf, members, Set(rows.compactMap(\.category)))
             }.value
             hero = built.0
             groupOf = built.1
@@ -592,6 +599,11 @@ private struct ActivityHeroView: View {
                 .font(.footnote)
                 .foregroundStyle(Self.mid)
                 .padding(.top, 2)
+                if m.oneOffCents >= 100 {
+                    Text("\(Format.dollars(m.oneOffCents)) one-off aside.")
+                        .font(.footnote)
+                        .foregroundStyle(Self.mid)
+                }
             }
             Chart {
                 if m.usualMonthCents > 0 {

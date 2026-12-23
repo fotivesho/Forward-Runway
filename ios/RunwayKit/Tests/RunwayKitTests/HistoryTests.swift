@@ -130,15 +130,15 @@ struct AutopilotTests {
 
 /// Activity's top card (src/lib/view/activity.ts), against results written by the web.
 struct ActivityTests {
-    struct Case: Decodable { let today: Day; let transactions: [OneTimeTransaction]; let rules: [RecurringRule]; let expected: ActivityMonth }
+    struct Case: Decodable { let today: Day; let transactions: [OneTimeTransaction]; let rules: [RecurringRule]; let oneOff: [String: Cents]?; let expected: ActivityMonth }
 
     @Test("Activity's month by day matches the website")
     func activity() throws {
         let cases = try Fixtures.load([Case].self, "activity")
-        #expect(cases.count == 4)
+        #expect(cases.count == 5)
         #expect(cases.contains { $0.expected.usualDayCents > 0 } && cases.contains { $0.expected.usualDayCents == 0 })
         #expect(cases.contains { $0.expected.lumpyCents > 0 })
-        for c in cases { #expect(ActivityMonth.of(c.transactions, today: c.today, rules: c.rules) == c.expected, "\(c.today.iso)") }
+        for c in cases { #expect(ActivityMonth.of(c.transactions, today: c.today, rules: c.rules, oneOff: c.oneOff ?? [:]) == c.expected, "\(c.today.iso)") }
     }
 }
 

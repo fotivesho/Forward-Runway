@@ -46,6 +46,8 @@ public struct BudgetMonth: Codable, Sendable, Hashable {
         public var oneOffCents: Cents?
         /// The part of oneOffCents bought today.
         public var oneOffTodayCents: Cents?
+        /// The month's one-offs, as a row of their own: budget and spent are both what they cost.
+        public var oneOffRow: Bool?
         public var planned: [Planned]
         public var id: String { category }
         public var plannedCents: Cents { planned.reduce(0) { $0 + $1.cents } }
@@ -403,6 +405,13 @@ public enum Budget {
         return from?.cents ?? own[category]
     }
 
+    /// This month's one-offs by category: the amounts Today, Budget and Activity all measure aside (budget.ts oneOffsOf).
+    public static func oneOffs(_ input: EngineInput, own: [String: Cents], prefs: Prefs = Prefs()) -> [String: Cents] {
+        var out: [String: Cents] = [:]
+        for c in categoryBudgets(input, own: own, prefs: prefs) where c.oneOffCents > 0 { out[c.category] = c.oneOffCents }
+        return out
+    }
+
     /// Each category's budget this month: yours if you set one, else what this month will likely cost.
     static func categoryBudgets(_ input: EngineInput, own: [String: Cents], plans: [MonthPlan] = [], prefs: Prefs = Prefs(), asOf: Day? = nil) -> [CategoryBudget] {
         let today = input.today
@@ -511,9 +520,13 @@ public enum Budget {
                 let row = trimmed.isEmpty ? "Uncategorized" : trimmed
                 // A category with too little history for a range of its own: the larger of its budget and the top of
                 // the range of all your everyday purchases.
-                let cap = model.caps[c] ?? model.capAll.map { max(round5(usual[row] ?? 0), $0) }
-                let extra = !(t.oneOff ?? "").isEmpty || rareCats.contains(c) ? t.amountCents : (cap.map { t.amountCents > $0 ? t.amountCents - $0 : 0 } ?? 0)
-                if extra <= 0 { continue }
+                // Past that, it's aside down to the category's budget (all of it when it has none): the category isn't "over".
+                let ownCap = model.caps[c]
+                let u5 = round5(usual[row] ?? 0)
+                let cap = ownCap ?? model.capAll.map { max(u5, $0) }
+                let extra = !(t.oneOff ?? "").isEmpty || rareCats.contains(c) ? t.amountCents : (cap.map { t.amountCents > $0 ? t.amountCents - (ownCap != nil ? $0 : u5) : 0 } ?? 0)
+                // A few dollars past the range is just a big day, not a one-off.
+                if extra <= 0 || ((t.oneOff ?? "").isEmpty && extra < 2_500) { continue }
                 oneOff[row, default: 0] += extra
                 if t.date == today { oneOffToday[row, default: 0] += extra }
             }
@@ -607,12 +620,15 @@ public enum Budget {
             ahead.filter { i in (i.category.map { known.contains($0) } == true ? i.category! : "Other") == cat }
                 .map { BudgetMonth.Planned(key: $0.key, label: stripPlanned($0.label), cents: $0.cents, date: $0.date) }
         }
-        var rows = cats.map { BudgetMonth.Category(category: $0.category, budgetCents: $0.budgetCents, spentCents: $0.spentCents, oneOffCents: $0.oneOffCents, oneOffTodayCents: $0.oneOffTodayCents, planned: plannedIn($0.category)) }
+        var rows = cats.map { BudgetMonth.Category(category: $0.category, budgetCents: $0.budgetCents, spentCents: $0.spentCents - $0.oneOffCents, oneOffCents: $0.oneOffCents, oneOffTodayCents: $0.oneOffTodayCents, oneOffRow: nil, planned: plannedIn($0.category)) }
         if !known.contains("Other") {
             let pl = plannedIn("Other")
-            if !pl.isEmpty { rows.append(BudgetMonth.Category(category: "Other", budgetCents: pl.reduce(0) { $0 + $1.cents }, spentCents: 0, oneOffCents: 0, oneOffTodayCents: nil, planned: pl)) }
+            if !pl.isEmpty { rows.append(BudgetMonth.Category(category: "Other", budgetCents: pl.reduce(0) { $0 + $1.cents }, spentCents: 0, oneOffCents: 0, oneOffTodayCents: nil, oneOffRow: nil, planned: pl)) }
         }
         rows = rows.stableSorted { $0.budgetCents > $1.budgetCents }
+        // One-offs get a row of their own, last: the money is real and comes out of your pay, but no budget is "over" for it.
+        let oneOffs = cats.reduce(0) { $0 + $1.oneOffCents }
+        if oneOffs > 0 { rows.append(BudgetMonth.Category(category: "One-offs", budgetCents: oneOffs, spentCents: oneOffs, oneOffCents: nil, oneOffTodayCents: nil, oneOffRow: true, planned: [])) }
         let categories = rows.filter { $0.budgetCents > 0 || $0.spentCents > 0 || !$0.planned.isEmpty }
 
         func sum(_ l: [FlowItem]) -> Cents { l.reduce(0) { $0 + $1.cents } }

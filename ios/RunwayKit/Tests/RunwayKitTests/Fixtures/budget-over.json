@@ -125,7 +125,7 @@
         "category": "Dining",
         "budgetCents": 86000,
         "spentCents": 64385,
-        "oneOffCents": 86,
+        "oneOffCents": 0,
         "oneOffTodayCents": 0,
         "planned": [
          {
@@ -329,7 +329,7 @@
    "days": {
     "days": {
      "2026-12-23": {
-      "cents": 5620,
+      "cents": 5598,
       "parts": [
        {
         "category": "Groceries",
@@ -339,7 +339,7 @@
        },
        {
         "category": "Dining",
-        "cents": 2205,
+        "cents": 2184,
         "kind": "weekdays",
         "why": "usual for Wednesdays"
        },
@@ -351,14 +351,14 @@
        },
        {
         "category": "Coffee",
-        "cents": 37,
+        "cents": 36,
         "kind": "weekdays",
         "why": "usual for Wednesdays"
        }
       ]
      },
      "2026-12-24": {
-      "cents": 2486,
+      "cents": 2483,
       "parts": [
        {
         "category": "Groceries",
@@ -374,7 +374,7 @@
        },
        {
         "category": "Dining",
-        "cents": 256,
+        "cents": 253,
         "kind": "weekdays",
         "why": "usual for Thursdays"
        },
@@ -387,7 +387,7 @@
       ]
      },
      "2026-12-25": {
-      "cents": 3861,
+      "cents": 3857,
       "parts": [
        {
         "category": "Groceries",
@@ -403,7 +403,7 @@
        },
        {
         "category": "Dining",
-        "cents": 393,
+        "cents": 389,
         "kind": "weekdays",
         "why": "usual for Fridays"
        },
@@ -416,11 +416,11 @@
       ]
      },
      "2026-12-26": {
-      "cents": 4156,
+      "cents": 4137,
       "parts": [
        {
         "category": "Dining",
-        "cents": 2076,
+        "cents": 2057,
         "kind": "weekdays",
         "why": "usual for Saturdays"
        },
@@ -439,7 +439,7 @@
       ]
      },
      "2026-12-27": {
-      "cents": 1531,
+      "cents": 1527,
       "parts": [
        {
         "category": "Transport",
@@ -449,7 +449,7 @@
        },
        {
         "category": "Dining",
-        "cents": 424,
+        "cents": 420,
         "kind": "weekdays",
         "why": "usual for Sundays"
        },
@@ -468,7 +468,7 @@
       ]
      },
      "2026-12-28": {
-      "cents": 3274,
+      "cents": 3265,
       "parts": [
        {
         "category": "Groceries",
@@ -478,7 +478,7 @@
        },
        {
         "category": "Dining",
-        "cents": 943,
+        "cents": 934,
         "kind": "weekdays",
         "why": "usual for Mondays"
        },
@@ -497,7 +497,7 @@
       ]
      },
      "2026-12-29": {
-      "cents": 2953,
+      "cents": 2951,
       "parts": [
        {
         "category": "Groceries",
@@ -507,7 +507,7 @@
        },
        {
         "category": "Dining",
-        "cents": 241,
+        "cents": 239,
         "kind": "weekdays",
         "why": "usual for Tuesdays"
        },
@@ -520,7 +520,7 @@
       ]
      },
      "2026-12-30": {
-      "cents": 5618,
+      "cents": 5598,
       "parts": [
        {
         "category": "Groceries",
@@ -530,7 +530,7 @@
        },
        {
         "category": "Dining",
-        "cents": 2204,
+        "cents": 2184,
         "kind": "weekdays",
         "why": "usual for Wednesdays"
        },
@@ -549,7 +549,7 @@
       ]
      },
      "2026-12-31": {
-      "cents": 2486,
+      "cents": 2483,
       "parts": [
        {
         "category": "Groceries",
@@ -565,7 +565,7 @@
        },
        {
         "category": "Dining",
-        "cents": 256,
+        "cents": 253,
         "kind": "weekdays",
         "why": "usual for Thursdays"
        },
@@ -665,7 +665,7 @@
      }
     ],
     "monthOver": [],
-    "todayStartCents": 5620
+    "todayStartCents": 5598
    },
    "pill": {
     "tone": "yellow",
@@ -826,7 +826,7 @@
         "category": "Dining",
         "budgetCents": 86000,
         "spentCents": 314385,
-        "oneOffCents": 86,
+        "oneOffCents": 0,
         "oneOffTodayCents": 0,
         "planned": [
          {
@@ -1249,7 +1249,7 @@
      {
       "month": "2026-12-01",
       "category": "Dining",
-      "cents": 235299
+      "cents": 235385
      },
      {
       "month": "2026-12-01",
@@ -1265,7 +1265,7 @@
     "monthOver": [
      {
       "month": "2026-12-01",
-      "cents": 192474
+      "cents": 192560
      }
     ],
     "todayStartCents": 3378
@@ -1274,8 +1274,8 @@
     "tone": "red",
     "label": "December over · pull back",
     "details": [
-     "$1,925 past December's budgets, counting plans ahead",
-     "Dining $2,353 over",
+     "$1,926 past December's budgets, counting plans ahead",
+     "Dining $2,354 over",
      "Entertainment $39 over",
      "Shopping $21 over",
      "Needs like groceries and transport still have their days",
@@ -1431,7 +1431,7 @@
         "category": "Dining",
         "budgetCents": 86000,
         "spentCents": 314385,
-        "oneOffCents": 86,
+        "oneOffCents": 0,
         "oneOffTodayCents": 0,
         "planned": [
          {
@@ -1870,7 +1870,7 @@
      {
       "month": "2026-12-01",
       "category": "Dining",
-      "cents": 235299
+      "cents": 235385
      },
      {
       "month": "2026-12-01",
@@ -1891,7 +1891,7 @@
     "monthOver": [
      {
       "month": "2026-12-01",
-      "cents": 282474
+      "cents": 282560
      }
     ],
     "todayStartCents": 606
@@ -1900,8 +1900,8 @@
     "tone": "red",
     "label": "December over · pull back",
     "details": [
-     "$2,825 past December's budgets, counting plans ahead",
-     "Dining $2,353 over",
+     "$2,826 past December's budgets, counting plans ahead",
+     "Dining $2,354 over",
      "Groceries $620 over",
      "Entertainment $39 over",
      "Needs like groceries and transport still have their days",
@@ -2057,7 +2057,7 @@
         "category": "Dining",
         "budgetCents": 86000,
         "spentCents": 90000,
-        "oneOffCents": 86,
+        "oneOffCents": 0,
         "oneOffTodayCents": 0,
         "planned": [
          {
@@ -2480,7 +2480,7 @@
      {
       "month": "2026-12-01",
       "category": "Dining",
-      "cents": 10914
+      "cents": 11000
      },
      {
       "month": "2026-12-01",
@@ -2500,7 +2500,7 @@
     "tone": "yellow",
     "label": "Dining +2 over",
     "details": [
-     "Dining $109 over",
+     "Dining $110 over",
      "Entertainment $39 over",
      "Shopping $21 over",
      "It comes out of your other extras",

@@ -36,8 +36,10 @@ public struct ActivityMonth: Codable, Sendable, Hashable {
     public var usualMonthCents: Cents
     /// The usual month as a day.
     public var usualDayCents: Cents
-    /// Usual-by-now minus spent: positive means under usual. 0 without history.
+    /// Usual-by-now minus spent (one-offs aside): positive means under usual. 0 without history.
     public var vsUsualCents: Cents
+    /// This month's one-offs, counted in spentCents but aside from "usual" (the same amounts as Today and Budget).
+    public var oneOffCents: Cents
     /// What a usual month is made of, by category (biggest first), with this month so far beside it.
     public var usual: [UsualPart]
     /// The categories furthest from their usual pace (up to 3, biggest gap first). Gaps of $25 or more.
@@ -77,7 +79,7 @@ public struct ActivityMonth: Codable, Sendable, Hashable {
         }
     }
 
-    public static func of(_ txns: [OneTimeTransaction], today: Day, rules: [RecurringRule] = []) -> ActivityMonth {
+    public static func of(_ txns: [OneTimeTransaction], today: Day, rules: [RecurringRule] = [], oneOff: [String: Cents] = [:]) -> ActivityMonth {
         let counts = everyday(rules: rules)
         let monthStart = today.startOfMonth
         let dayCount = today.dayOfMonth
@@ -117,7 +119,11 @@ public struct ActivityMonth: Codable, Sendable, Hashable {
         let has = !seen.isEmpty
         let usualDay: Cents = has ? Cents((Double(usualMonth) / Double(monthDays)).rounded()) : 0
         let names = Set(typical.keys).union(nowBy.keys)
-        let parts = names.map { UsualPart(category: $0, usualCents: typical[$0] ?? 0, nowCents: nowBy[$0] ?? 0) }
+        // This month's one-offs (Budget works them out) are aside, as on Today and Budget: a gift doesn't make
+        // a category "over usual". Never more than was spent in the category.
+        func asideOf(_ c: String) -> Cents { min(nowBy[c] ?? 0, max(0, oneOff[c] ?? (c == "Other" ? oneOff["Uncategorized"] ?? 0 : 0))) }
+        let aside = nowBy.keys.reduce(0) { $0 + asideOf($1) }
+        let parts = names.map { UsualPart(category: $0, usualCents: typical[$0] ?? 0, nowCents: (nowBy[$0] ?? 0) - asideOf($0)) }
             .sorted { a, b in
                 if a.usualCents != b.usualCents { return a.usualCents > b.usualCents }
                 if a.nowCents != b.nowCents { return a.nowCents > b.nowCents }
@@ -154,7 +160,8 @@ public struct ActivityMonth: Codable, Sendable, Hashable {
             spentCents: spent, count: count, days: days,
             usualMonthCents: has ? usualMonth : 0,
             usualDayCents: usualDay,
-            vsUsualCents: has ? ForecastEngine.jsRound(Double(usualMonth * Cents(dayCount)) / Double(monthDays) / 100) * 100 - ForecastEngine.jsRound(Double(spent) / 100) * 100 : 0,
+            vsUsualCents: has ? ForecastEngine.jsRound(Double(usualMonth * Cents(dayCount)) / Double(monthDays) / 100) * 100 - ForecastEngine.jsRound(Double(spent - aside) / 100) * 100 : 0,
+            oneOffCents: aside,
             usual: parts,
             moved: moved,
             lumpyCents: lumpy ? extraCents : 0,
