@@ -485,19 +485,22 @@ struct NoticedActions: View {
 struct DigestSection: View {
     let items: [Noticed]
     let today: Day
-    /// How close last week's forecast was (gradeLine).
-    var grade: String? = nil
+    /// Last week's forecast against what happened (patterns.ts weekCheck), first in the row.
+    var checkIn: CheckIn? = nil
     @AppStorage(NoticedStore.key) private var memoryData = Data()
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Text("This week").font(.headline)
-                Text(items.isEmpty ? "quiet so far" : "\(items.count) \(items.count == 1 ? "thing" : "things") worth knowing")
+                Text(items.isEmpty && checkIn == nil ? "quiet so far" : "\(items.count + (checkIn == nil ? 0 : 1)) \(items.count + (checkIn == nil ? 0 : 1) == 1 ? "thing" : "things") worth knowing")
                     .font(.footnote).foregroundStyle(.secondary)
             }
             ScrollView(.horizontal) {
                 LazyHStack(spacing: 12) {
+                    if let checkIn {
+                        CheckInCard(c: checkIn).containerRelativeFrame(.horizontal) { w, _ in w * 0.86 }
+                    }
                     ForEach(items) { n in
                         card(n).containerRelativeFrame(.horizontal) { w, _ in w * 0.86 }
                     }
@@ -508,15 +511,6 @@ struct DigestSection: View {
             .scrollTargetBehavior(.viewAligned)
             .scrollIndicators(.hidden)
             .contentMargins(.horizontal, 0, for: .scrollContent)
-            if let grade {
-                Label {
-                    Text("\(Text("How the forecast did:").fontWeight(.semibold).foregroundStyle(.primary)) \(grade)")
-                } icon: {
-                    Image(systemName: "scope").foregroundStyle(Theme.brand)
-                }
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-            }
         }
     }
 
@@ -580,5 +574,90 @@ struct DigestSection: View {
         if useful == false { memory.rate(n.kind, useful: false) }
         memory.snooze(n.id, days: useful == false ? 3650 : 7, today: today)
         withAnimation(.smooth) { memoryData = NoticedStore.encode(memory) }
+    }
+}
+
+/// What the weekly check-in card shows (noticed-view.tsx CheckIn): worked out off the main thread.
+nonisolated struct CheckIn: Sendable, Hashable {
+    let grade: Patterns.ForecastGrade
+    let days: [Patterns.WeekCheck.DayCheck]
+    let missDate: Day?
+    let text: Patterns.CheckInText
+
+    static func of(_ input: EngineInput, today: Day, plans: [PlanResult]) -> CheckIn? {
+        guard let g = Patterns.grade(input, today: today), let c = Patterns.weekCheck(input, grade: g, plans: plans) else { return nil }
+        return CheckIn(grade: g, days: c.days, missDate: c.miss?.date, text: Patterns.checkInText(g, c))
+    }
+}
+
+/// The weekly check-in (noticed-view.tsx CheckInCard): what the forecast expected last week against what
+/// you spent, day by day, and the day that ran over, with why. The forecast grading itself.
+struct CheckInCard: View {
+    let c: CheckIn
+
+    private var top: Cents { max(1, c.days.map { max($0.expectedCents, $0.actualCents) }.max() ?? 1) }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("WEEKLY CHECK-IN").font(.caption2.weight(.bold)).tracking(1).foregroundStyle(Theme.brand)
+                Spacer()
+                Text("\(c.grade.from.short) – \(c.grade.to.short)").font(.caption2).foregroundStyle(.secondary)
+            }
+            Text(c.text.headline).font(.system(.title2, design: .serif)).foregroundStyle(.primary)
+            Text("The forecast expected \(Format.dollars(c.grade.expectedCents)) of everyday spending. You spent \(Format.dollars(c.grade.actualCents)).")
+                .font(.footnote).foregroundStyle(.secondary)
+            // Each day: what it expected (the pale bar) and what you spent (the solid one).
+            HStack(alignment: .bottom, spacing: 6) {
+                ForEach(c.days) { d in
+                    VStack(spacing: 4) {
+                        HStack(alignment: .bottom, spacing: 2) {
+                            bar(d.expectedCents, Color.secondary.opacity(0.25))
+                            bar(d.actualCents, d.date == c.missDate ? Theme.warn : Theme.brand)
+                        }
+                        .frame(height: 56, alignment: .bottom)
+                        Text(String(Self.letters[d.date.weekday]))
+                            .font(.caption2.weight(d.date == c.missDate ? .bold : .regular))
+                            .foregroundStyle(d.date == c.missDate ? .primary : .secondary)
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+            }
+            .padding(.top, 4)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(c.days.map { "\(Self.names[$0.date.weekday]): expected \(Format.dollars($0.expectedCents)), spent \(Format.dollars($0.actualCents))" }.joined(separator: "; "))
+            HStack(spacing: 12) {
+                key(Color.secondary.opacity(0.25), "Expected")
+                key(Theme.brand, "Spent")
+            }
+            .accessibilityHidden(true)
+            if let miss = c.text.miss {
+                Text(miss).font(.subheadline).foregroundStyle(.primary).padding(.top, 4)
+            }
+            if let note = c.text.note {
+                Text(note).font(.footnote).foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity, minHeight: 230, alignment: .topLeading)
+        .background(Theme.surface, in: .rect(cornerRadius: 20, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(Theme.hairline))
+    }
+
+    private static let letters = ["S", "M", "T", "W", "T", "F", "S"]
+    private static let names = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+
+    private func bar(_ cents: Cents, _ color: Color) -> some View {
+        UnevenRoundedRectangle(topLeadingRadius: 3, topTrailingRadius: 3, style: .continuous)
+            .fill(color)
+            .frame(width: 6, height: cents > 0 ? max(6, 56 * CGFloat(cents) / CGFloat(top)) : 0)
+    }
+
+    private func key(_ color: Color, _ label: String) -> some View {
+        HStack(spacing: 4) {
+            RoundedRectangle(cornerRadius: 2).fill(color).frame(width: 6, height: 8)
+            Text(label).font(.caption2).foregroundStyle(.secondary)
+        }
     }
 }

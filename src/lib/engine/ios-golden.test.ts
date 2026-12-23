@@ -61,7 +61,7 @@ import { biasByCategory, likeLastTime, pairOptions, planResults } from "../view/
 import { estimateEventCost, normalizeTitle, similarity } from "../calendar/estimate";
 import { findDuplicates } from "../calendar/duplicates";
 import { autoPosted, looksLike } from "../data/match";
-import { forecastGrade, gradeLine } from "../view/patterns";
+import { checkInText, forecastGrade, gradeLine, weekCheck } from "../view/patterns";
 import { niceName } from "../names";
 
 const DIR = join(process.cwd(), "ios/RunwayKit/Tests/RunwayKitTests/Fixtures");
@@ -1589,5 +1589,26 @@ describe("iOS golden fixtures", () => {
       return { today, input: toEngineInput(snap, today), grade: g, line: g ? gradeLine(g) : null };
     });
     sync("forecast-grade.json", { cases });
+  });
+
+  test("the weekly check-in: the day that ran over, and why", () => {
+    const today = "2026-12-23";
+    const base = demoSnapshot(today, `${today}T15:00:00.000Z`);
+    const buy = (id: string, cents: number, description: string, category: string) =>
+      ({ id, date: "2026-12-21", amountCents: cents, direction: "out" as const, accountId: base.accounts[0]!.id, description, category, status: "posted" as const, cleared: true, flexible: true });
+    // As it is (a plan ran over), plus one big buy that wasn't a plan, plus a day of many small ones.
+    const variants: Array<[string, typeof base]> = [
+      ["plan", base],
+      ["unplanned", { ...base, transactions: [...base.transactions, buy("wc-big", 21_500, "Target", "Shopping")] }],
+      ["spread", { ...base, transactions: [...base.transactions, ...[0, 1, 2, 3, 4].map((k) => buy(`wc-${k}`, 3_400 + k * 50, `Corner shop ${k}`, "Shopping"))] }],
+    ];
+    const cases = variants.map(([name, snap]) => {
+      const g = forecastGrade(snap, today)!;
+      const plans = planResults(snap, today, 14);
+      const check = weekCheck(snap, g, plans)!;
+      return { name, input: toEngineInput(snap, today), grade: g, plans, check, text: checkInText(g, check) };
+    });
+    expect(cases.map((c) => c.check.miss?.reason.kind)).toEqual(["plan", "unplanned", "spread"]);
+    sync("week-check.json", { cases });
   });
 });

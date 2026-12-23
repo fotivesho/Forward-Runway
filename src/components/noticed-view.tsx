@@ -3,9 +3,10 @@
 import { useContext, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ChevronLeft, ChevronRight, Crosshair, EyeOff, Lightbulb, MoreHorizontal, ThumbsDown, ThumbsUp } from "lucide-react";
+import { ChevronLeft, ChevronRight, EyeOff, Lightbulb, MoreHorizontal, ThumbsDown, ThumbsUp } from "lucide-react";
 import { capCategory, excludeTransaction, planFromInsight, rateInsight, snoozeInsight } from "@/app/app/actions";
-import { formatShort } from "@/lib/dates";
+import { formatShort, formatWeekday, type ISODate } from "@/lib/dates";
+import type { WeekCheck } from "@/lib/view/patterns";
 import { noticedFrame, type Noticed, type Quick } from "@/lib/view/noticed";
 import { sameThing } from "@/lib/view/history";
 import { DemoCtx } from "./form";
@@ -108,13 +109,13 @@ export function NoticedView({ items, base, smart = false }: { items: Noticed[]; 
  * This week's digest: the top few insights as swipeable cards, each with its time frame, the number,
  * one sentence and one thing to do, ending on "You're caught up". Everything stays in the full list below.
  */
-export function DigestView({ items, base, story, smart = false, grade }: { items: Noticed[]; base: string; /** The month's story, first after a month closes. */ story?: React.ReactNode; smart?: boolean; /** How close last week's forecast was (gradeLine). */ grade?: string | null }) {
+export function DigestView({ items, base, story, smart = false, checkIn }: { items: Noticed[]; base: string; /** The month's story, first after a month closes. */ story?: React.ReactNode; smart?: boolean; /** Last week's forecast against what happened (patterns.ts weekCheck). */ checkIn?: CheckIn | null }) {
   const [open, setOpen] = useState<Noticed | null>(null);
   const [hidden, setHidden] = useState<string[]>([]);
   const [at, setAt] = useState(0);
   const row = useRef<HTMLOListElement>(null);
   const cards = items.filter((n) => !hidden.includes(n.id));
-  const count = cards.length + (story ? 1 : 0);
+  const count = cards.length + (story ? 1 : 0) + (checkIn ? 1 : 0);
   const go = (i: number) => {
     const el = row.current?.children[Math.max(0, Math.min(count, i))] as HTMLElement | undefined;
     el?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
@@ -127,12 +128,14 @@ export function DigestView({ items, base, story, smart = false, grade }: { items
   };
   if (!items.length && !story) {
     return (
+      <>
       <section aria-labelledby="digest-title" className="panel p-5">
         <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-brand-strong">This week</p>
         <h2 id="digest-title" className="mt-1 font-display text-[22px] leading-tight text-ink">Quiet week</h2>
         <p className="mt-1 text-[15px] text-muted">Nothing unusual. Your full picture is below.</p>
-        {grade && <p className="mt-2 flex items-start gap-1.5 text-[13px] text-muted"><Crosshair size={14} aria-hidden className="mt-0.5 shrink-0 text-brand-strong" /><span><span className="font-semibold text-ink">How the forecast did:</span> {grade}</span></p>}
       </section>
+      {checkIn && <CheckInCard c={checkIn} />}
+      </>
     );
   }
   return (
@@ -157,8 +160,13 @@ export function DigestView({ items, base, story, smart = false, grade }: { items
             </div>
           </li>
         )}
+        {checkIn && (
+          <li className="w-[86%] shrink-0 snap-start sm:w-[calc((100%-24px)/3)]" aria-roledescription="slide" aria-label="Weekly check-in">
+            <CheckInCard c={checkIn} />
+          </li>
+        )}
         {cards.map((n, i) => (
-          <li key={n.id} className="w-[86%] shrink-0 snap-start sm:w-[calc((100%-24px)/3)]" aria-roledescription="slide" aria-label={`${i + 1 + (story ? 1 : 0)} of ${count}: ${n.title}`}>
+          <li key={n.id} className="w-[86%] shrink-0 snap-start sm:w-[calc((100%-24px)/3)]" aria-roledescription="slide" aria-label={`${i + 1 + (story ? 1 : 0) + (checkIn ? 1 : 0)} of ${count}: ${n.title}`}>
             <DigestCard n={n} base={base} smart={smart} onOpen={() => setOpen(n)} onHide={() => setHidden((h) => [...h, n.id])} />
           </li>
         ))}
@@ -173,9 +181,56 @@ export function DigestView({ items, base, story, smart = false, grade }: { items
       <div className="mt-1 flex justify-center gap-1.5" aria-hidden>
         {Array.from({ length: count + 1 }, (_, i) => <span key={i} className={`h-1.5 rounded-full transition-all ${i === at ? "w-4 bg-brand" : "w-1.5 bg-line"}`} />)}
       </div>
-      {grade && <p className="mt-2 flex items-start gap-1.5 text-[13px] text-muted"><Crosshair size={14} aria-hidden className="mt-0.5 shrink-0 text-brand-strong" /><span><span className="font-semibold text-ink">How the forecast did:</span> {grade}</span></p>}
       {open && <NoticedModal n={open} base={base} onClose={() => setOpen(null)} />}
     </section>
+  );
+}
+
+/** What the check-in card needs, worked out on the server. */
+export interface CheckIn {
+  from: ISODate;
+  to: ISODate;
+  expectedCents: number;
+  actualCents: number;
+  days: WeekCheck["days"];
+  missDate: ISODate | null;
+  text: { headline: string; miss: string | null; note: string | null };
+}
+
+/**
+ * The weekly check-in: what the forecast expected last week against what you spent, day by day, and the
+ * day that ran over, with why. The forecast grading itself, so you can tell how far to trust it.
+ */
+function CheckInCard({ c }: { c: CheckIn }) {
+  const top = Math.max(1, ...c.days.flatMap((d) => [d.expectedCents, d.actualCents]));
+  const h = (n: number) => `${Math.max(n > 0 ? 6 : 0, Math.round((n / top) * 100))}%`;
+  return (
+    <article className="panel flex h-full min-h-[220px] flex-col p-5" aria-labelledby="checkin-title">
+      <div className="flex items-baseline justify-between gap-2">
+        <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-brand-strong">Weekly check-in</p>
+        <span className="text-[11px] text-faint">{formatShort(c.from)} – {formatShort(c.to)}</span>
+      </div>
+      <h3 id="checkin-title" className="mt-1 font-display text-[22px] leading-tight text-ink">{c.text.headline}</h3>
+      <p className="mt-0.5 text-[13px] text-muted">The forecast expected <Money cents={c.expectedCents} whole /> of everyday spending. You spent <Money cents={c.actualCents} whole />.</p>
+      {/* Each day: what it expected (the pale bar) and what you spent (the solid one). */}
+      <div className="mt-3 grid grid-cols-7 gap-1.5" role="img" aria-label={c.days.map((d) => `${formatWeekday(d.date)}: expected $${Math.round(d.expectedCents / 100)}, spent $${Math.round(d.actualCents / 100)}`).join("; ")}>
+        {c.days.map((d) => (
+          <div key={d.date} className="flex flex-col items-center gap-1">
+            <div className="flex h-14 w-full items-end justify-center gap-[2px]">
+              <span className="w-1.5 rounded-t-[3px] bg-line" style={{ height: h(d.expectedCents) }} />
+              <span className={`w-1.5 rounded-t-[3px] ${d.date === c.missDate ? "bg-warn" : "bg-brand"}`} style={{ height: h(d.actualCents) }} />
+            </div>
+            <span className={`text-[11px] ${d.date === c.missDate ? "font-bold text-ink" : "text-faint"}`}>{formatWeekday(d.date).slice(0, 1)}</span>
+          </div>
+        ))}
+      </div>
+      <p className="mt-1 flex items-center gap-3 text-[11px] text-muted" aria-hidden>
+        <span className="flex items-center gap-1"><span className="h-2 w-1.5 rounded-sm bg-line" />Expected</span>
+        <span className="flex items-center gap-1"><span className="h-2 w-1.5 rounded-sm bg-brand" />Spent</span>
+      </p>
+      {c.text.miss && <p className="mt-3 text-[15px] leading-snug text-ink">{c.text.miss}</p>}
+      {c.text.note && <p className="mt-1 text-[13px] leading-snug text-muted">{c.text.note}</p>}
+    </article>
   );
 }
 

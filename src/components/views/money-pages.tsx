@@ -1,5 +1,6 @@
 import { DigestView, NoticedView } from "@/components/noticed-view";
-import { forecastGrade, gradeLine } from "@/lib/view/patterns";
+import { checkInText, forecastGrade, weekCheck } from "@/lib/view/patterns";
+import { planResults } from "@/lib/view/actuals";
 import { FixedCostsCard } from "@/components/views/spend";
 import { WeekdayView } from "@/components/weekday-view";
 import { digest, noticed } from "@/lib/view/noticed";
@@ -93,6 +94,8 @@ export async function TrendsPage({ snapshot, today, nowIso, demo = false }: View
   const found = noticed(snapshot, today);
   const smartSaved = ai.on ? await savedAnswer<SavedInsights>(insightsCacheKey(today, found)) : null;
   const grade = forecastGrade(snapshot, today);
+  const week = grade ? weekCheck(snapshot, grade, planResults(snapshot, today, 14)) : null;
+  const checkIn = grade && week ? { from: grade.from, to: grade.to, expectedCents: grade.expectedCents, actualCents: grade.actualCents, days: week.days, missDate: week.miss?.date ?? null, text: checkInText(grade, week) } : null;
   const shown = applySmartInsights(found, smartSaved?.smart ?? null, smartSaved?.source ?? "");
   // Your trends, read: once a month, from six months of the engine's numbers.
   const trendSource = ai.on ? trendFacts(snapshot, today) : null;
@@ -113,7 +116,7 @@ export async function TrendsPage({ snapshot, today, nowIso, demo = false }: View
         <TxnDrillProvider txns={snapshot.transactions} accounts={snapshot.accounts} today={today}>
           <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
             {/* This week first: a few cards worth knowing, ending on "You're caught up". Everything below stays as it was. */}
-            <DigestView items={digest(shown)} base={demo ? "/demo" : "/app"} smart={ai.on} grade={grade ? gradeLine(grade) : null}
+            <DigestView items={digest(shown)} base={demo ? "/demo" : "/app"} smart={ai.on} checkIn={checkIn}
               story={story && Number(today.slice(8, 10)) <= 7 ? <><p className="font-semibold">{story.headline}</p><p className="mt-1 text-muted">{story.story}</p></> : undefined} />
             <MonthPulse m={pulse} />
             <UsualProvider usual={Object.fromEntries(pulse.usual.filter((u) => u.usualCents > 0).map((u) => [u.category, u.usualCents]))}><NoticedView items={shown} base={demo ? "/demo" : "/app"} smart={ai.on} /></UsualProvider>

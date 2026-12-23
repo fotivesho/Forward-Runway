@@ -422,3 +422,97 @@ extension Patterns {
         return "Last week we expected about \(usd(g.expectedCents)) of everyday spending. You spent \(usd(g.actualCents)): \(how)."
     }
 }
+
+// Port of patterns.ts weekCheck / checkInText: last week's forecast against what happened, day by day,
+// and the day that ran furthest over its share, with the reason.
+extension Patterns {
+    public struct WeekMiss: Codable, Sendable, Hashable {
+        public struct Reason: Codable, Sendable, Hashable {
+            /// "plan", "unplanned" or "spread".
+            public let kind: String
+            public let title: String?
+            public let plannedCents: Cents?
+            public let cents: Cents?
+            public let description: String?
+            public let count: Int?
+        }
+        public let date: Day
+        /// What the forecast expected that day, and what you spent.
+        public let expectedCents: Cents
+        public let actualCents: Cents
+        public let reason: Reason
+    }
+
+    public struct WeekCheck: Codable, Sendable, Hashable {
+        public struct DayCheck: Codable, Sendable, Hashable, Identifiable {
+            public let date: Day
+            public let expectedCents: Cents
+            public let actualCents: Cents
+            public var id: Day { date }
+        }
+        public let days: [DayCheck]
+        /// The day furthest over what the forecast expected, and why ($10 or more over; even in a week that came in under).
+        public let miss: WeekMiss?
+    }
+
+    public struct CheckInText: Codable, Sendable, Hashable {
+        public let headline: String
+        public let miss: String?
+        public let note: String?
+    }
+
+    /// `plans`: finished plans and the charges they matched (PlanResults.of).
+    public static func weekCheck(_ input: EngineInput, grade g: ForecastGrade, plans: [PlanResult]) -> WeekCheck? {
+        guard let m = spendModel(input, today: g.from) else { return nil }
+        let p = predict(m, start: g.from, end: g.to)
+        let rare = Set(m.lumpy.map(\.category))
+        let txns = everyday(input, from: g.from, to: g.to).filter { !rare.contains($0.category ?? "Other") }
+        let days = Day.range(g.from, through: g.to).map { d in
+            WeekCheck.DayCheck(date: d, expectedCents: p.byDay[d] ?? 0, actualCents: txns.filter { $0.date == d }.reduce(0) { $0 + $1.amountCents })
+        }
+        guard var worst = days.first else { return WeekCheck(days: days, miss: nil) }
+        // The day furthest over its share; ties go to the earlier day.
+        for d in days.dropFirst() where d.actualCents - d.expectedCents > worst.actualCents - worst.expectedCents { worst = d }
+        let gap = worst.actualCents - worst.expectedCents
+        if gap < 1_000 { return WeekCheck(days: days, miss: nil) }
+        let day = txns.filter { $0.date == worst.date }.stableSorted { a, b in a.amountCents != b.amountCents ? a.amountCents > b.amountCents : a.id < b.id }
+        guard let top = day.first else { return WeekCheck(days: days, miss: nil) }
+        let plan = plans.first { $0.actual?.txnId == top.id }
+        // One charge explains it when it's at least half the gap.
+        let one = top.amountCents * 2 >= gap
+        let reason: WeekMiss.Reason
+        if one, let plan {
+            reason = .init(kind: "plan", title: plan.title, plannedCents: plan.plannedCents, cents: top.amountCents, description: top.description, count: nil)
+        } else if one {
+            reason = .init(kind: "unplanned", title: nil, plannedCents: nil, cents: top.amountCents, description: top.description, count: nil)
+        } else {
+            reason = .init(kind: "spread", title: nil, plannedCents: nil, cents: nil, description: nil, count: day.count)
+        }
+        return WeekCheck(days: days, miss: WeekMiss(date: worst.date, expectedCents: worst.expectedCents, actualCents: worst.actualCents, reason: reason))
+    }
+
+    static let weekdayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+
+    /// "Close: $49 under the forecast" · "Saturday was $72 more than expected: Dinner with Jordan at Osteria Nove, $91."
+    public static func checkInText(_ g: ForecastGrade, _ c: WeekCheck) -> CheckInText {
+        let usd = AffordText.dollars
+        let diff = g.actualCents - g.expectedCents
+        let headline = g.grade == "spot on" ? "Spot on"
+            : g.grade == "close" ? "Close: \(usd(abs(diff))) \(diff > 0 ? "over" : "under") the forecast"
+            : "\(usd(abs(diff))) \(diff > 0 ? "more" : "less") than expected"
+        guard let m = c.miss else { return CheckInText(headline: headline, miss: nil, note: nil) }
+        let lead = "\(weekdayNames[m.date.weekday]) was \(usd(m.actualCents - m.expectedCents)) more than expected"
+        let r = m.reason
+        switch r.kind {
+        case "plan":
+            let extra = (r.cents ?? 0) - (r.plannedCents ?? 0)
+            return CheckInText(headline: headline, miss: "\(lead): \(r.title ?? ""), \(usd(r.cents ?? 0)).",
+                               note: "It was a plan, so the money was set aside.\(extra >= 200 ? " It came to \(usd(extra)) more than planned." : "")")
+        case "unplanned":
+            return CheckInText(headline: headline, miss: "\(lead): \(usd(r.cents ?? 0)) at \(r.description ?? ""), not a plan.",
+                               note: "Put things like this on your calendar and your limit sets money aside first.")
+        default:
+            return CheckInText(headline: headline, miss: "\(lead), across \(r.count ?? 0) buys.", note: "No one big charge: just a busier day than usual.")
+        }
+    }
+}

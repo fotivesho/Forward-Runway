@@ -513,3 +513,78 @@ export function gradeLine(g: ForecastGrade): string {
   const how = g.grade === "spot on" ? "spot on" : g.grade === "close" ? `close (${pct}% off)` : `${pct}% ${g.actualCents > g.expectedCents ? "more" : "less"} than expected`;
   return `Last week we expected about ${usd(g.expectedCents)} of everyday spending. You spent ${usd(g.actualCents)}: ${how}.`;
 }
+
+/**
+ * The weekly check-in: last week's forecast against what happened, day by day, and the day that ran
+ * furthest over its share, with the reason. One charge that was a
+ * plan, one charge that wasn't on your calendar, or many smaller buys. The same in the app (Patterns.weekCheck).
+ */
+export interface WeekMiss {
+  date: ISODate;
+  /** What the forecast expected that day, and what you spent. */
+  expectedCents: Cents;
+  actualCents: Cents;
+  reason:
+    | { kind: "plan"; title: string; plannedCents: Cents; cents: Cents; description: string }
+    | { kind: "unplanned"; description: string; cents: Cents }
+    | { kind: "spread"; count: number };
+}
+
+export interface WeekCheck {
+  days: Array<{ date: ISODate; expectedCents: Cents; actualCents: Cents }>;
+  /** The day furthest over what the forecast expected, and why ($10 or more over; even in a week that came in under). */
+  miss: WeekMiss | null;
+}
+
+/** `plans`: finished plans and the charges they matched (actuals.ts planResults). */
+export function weekCheck(s: Snapshot, g: ForecastGrade, plans: Array<{ title: string; plannedCents: Cents; actual: { txnId: string } | null }>): WeekCheck | null {
+  const m = spendModel(s, g.from);
+  if (!m) return null;
+  const p = predict(m, g.from, g.to);
+  const rare = new Set(m.lumpy.map((l) => l.category));
+  const txns = everyday(s, g.from, g.to).filter((t) => !rare.has(t.category ?? "Other"));
+  const days = eachDay(g.from, g.to).map((date) => ({
+    date,
+    expectedCents: p.byDay[date] ?? 0,
+    actualCents: txns.filter((t) => t.date === date).reduce((a, t) => a + t.amountCents, 0),
+  }));
+  // The day furthest over its share; ties go to the earlier day.
+  const worst = days.reduce((b, d) => (d.actualCents - d.expectedCents > b.actualCents - b.expectedCents ? d : b), days[0]!);
+  const gap = worst.actualCents - worst.expectedCents;
+  if (gap < 1_000) return { days, miss: null };
+  const day = txns.filter((t) => t.date === worst.date).sort((a, b) => b.amountCents - a.amountCents || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  const top = day[0]!;
+  const plan = plans.find((r) => r.actual?.txnId === top.id);
+  // One charge explains it when it's at least half the gap.
+  const one = top.amountCents * 2 >= gap;
+  const reason: WeekMiss["reason"] = one && plan
+    ? { kind: "plan", title: plan.title, plannedCents: plan.plannedCents, cents: top.amountCents, description: top.description }
+    : one
+      ? { kind: "unplanned", description: top.description, cents: top.amountCents }
+      : { kind: "spread", count: day.length };
+  return { days, miss: { date: worst.date, expectedCents: worst.expectedCents, actualCents: worst.actualCents, reason } };
+}
+
+const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+/**
+ * The check-in in words: a headline for the week, the day that ran over and why, and what that means.
+ * "Close: $49 under the forecast" · "Saturday was $72 more than expected: Dinner with Jordan at Osteria Nove, $91."
+ * · "It was a plan, so the money was set aside. It came to $6 more than planned."
+ * The same in the app (Patterns.checkInText).
+ */
+export function checkInText(g: ForecastGrade, c: WeekCheck): { headline: string; miss: string | null; note: string | null } {
+  const usd = (n: Cents) => `$${Math.round(n / 100).toLocaleString("en-US")}`;
+  const diff = g.actualCents - g.expectedCents;
+  const headline = g.grade === "spot on" ? "Spot on" : g.grade === "close" ? `Close: ${usd(Math.abs(diff))} ${diff > 0 ? "over" : "under"} the forecast` : `${usd(Math.abs(diff))} ${diff > 0 ? "more" : "less"} than expected`;
+  const m = c.miss;
+  if (!m) return { headline, miss: null, note: null };
+  const lead = `${WEEKDAYS[dayOfWeek(m.date)]} was ${usd(m.actualCents - m.expectedCents)} more than expected`;
+  const r = m.reason;
+  if (r.kind === "plan") {
+    const extra = r.cents - r.plannedCents;
+    return { headline, miss: `${lead}: ${r.title}, ${usd(r.cents)}.`, note: `It was a plan, so the money was set aside.${extra >= 200 ? ` It came to ${usd(extra)} more than planned.` : ""}` };
+  }
+  if (r.kind === "unplanned") return { headline, miss: `${lead}: ${usd(r.cents)} at ${r.description}, not a plan.`, note: "Put things like this on your calendar and your limit sets money aside first." };
+  return { headline, miss: `${lead}, across ${r.count} buys.`, note: "No one big charge: just a busier day than usual." };
+}

@@ -21,8 +21,8 @@ struct InsightsView: View {
 
     nonisolated struct Cards: Sendable {
         var noticed: [Noticed] = []
-        /// How close last week's everyday forecast was (patterns.ts gradeLine).
-        var grade: String?
+        /// Last week's forecast against what happened, and the day that ran over (patterns.ts weekCheck).
+        var checkIn: CheckIn?
         var week: [WeekdayShape] = []
         var fixed: FixedCosts?
         var months: [FlowBucket] = []
@@ -65,7 +65,7 @@ struct InsightsView: View {
             if let cards {
                 // The short page: this month vs usual, what we noticed, and categories. The rest waits under More insights.
                 // This week first: a few cards worth knowing, ending on "You're caught up" (as on the website).
-                DigestSection(items: Noticed.digest(cards.noticed), today: today, grade: cards.grade)
+                DigestSection(items: Noticed.digest(cards.noticed), today: today, checkIn: cards.checkIn)
                 if let m = cards.month, m.usualMonthCents > 0 { MonthPulseCard(m: m) }
                 VStack(alignment: .leading, spacing: 12) {
                     SectionTitle(text: "Noticed")
@@ -123,7 +123,7 @@ struct InsightsView: View {
                 let mb = CashFlow.monthBuckets(today)
                 return Cards(
                     noticed: Noticed.of(input, today: today, snoozed: memory.snoozed, ratings: memory.ratings),
-                    grade: Patterns.grade(input, today: today).map(Patterns.gradeLine),
+                    checkIn: CheckIn.of(input, today: today, plans: PlanResults.of(input, events: book.events, corrections: book.corrections, days: 14)),
                     week: Insights.weekdayShape(input.transactions, today: today),
                     fixed: Insights.fixedCosts(input),
                     months: CashFlow.of(input, today: today, buckets: mb),
