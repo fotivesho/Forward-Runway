@@ -595,3 +595,15 @@ h1, h2, h3 { text-wrap: balance; }
 @keyframes light-on { from { transform: scaleY(0.12); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
 .light { transform-origin: bottom; animation: light-on 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 @media (prefers-reduced-motion: reduce) { .light { animation: none; } }
+
+/* No browser-default disclosure triangles anywhere: the app draws its own chevron. */
+summary { list-style: none; }
+summary::-webkit-details-marker { display: none; }
+.disclose { display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2.25rem; }
+.disclose::after {
+  content: ""; width: 0.4rem; height: 0.4rem; margin-top: -0.2rem;
+  border-right: 1.75px solid currentColor; border-bottom: 1.75px solid currentColor;
+  transform: rotate(45deg); transition: transform 180ms ease;
+}
+details[open] > .disclose::after { transform: rotate(225deg); margin-top: 0.15rem; }
+@media (prefers-reduced-motion: reduce) { .disclose::after { transition: none; } }

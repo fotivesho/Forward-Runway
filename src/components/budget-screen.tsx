@@ -67,7 +67,7 @@ export function MonthBar({ label, nav, align = "center" }: { label: string; nav:
 
 const Bar = ({ pct, tone = "brand" }: { pct: number; tone?: "brand" | "danger" }) => (
   <div className="h-1.5 overflow-hidden rounded-full bg-surface-2" aria-hidden>
-    <div className={`h-full rounded-full ${tone === "danger" ? "bg-danger" : "bg-brand"}`} style={{ width: `${Math.min(100, Math.max(0, pct))}%` }} />
+    <div className={`h-full rounded-full ${tone === "danger" ? "bg-warn" : "bg-brand"}`} style={{ width: `${Math.min(100, Math.max(0, pct))}%` }} />
   </div>
 );
 
@@ -234,7 +234,7 @@ export function BudgetHero({
 }
 
 /** The Budget hero sits on a light card (only Today keeps the dark hero); these follow light and dark mode. */
-const HERO = { bg: "var(--color-surface)", line: "var(--color-line)", cream: "var(--color-ink)", soft: "var(--color-muted)", mid: "var(--color-ink)", mint: "var(--color-brand)", sage: "#4f7a5e", over: "var(--color-danger)" };
+const HERO = { bg: "var(--color-surface)", line: "var(--color-line)", cream: "var(--color-ink)", soft: "var(--color-muted)", mid: "var(--color-ink)", mint: "var(--color-brand)", sage: "#4f7a5e", over: "var(--color-warn)" };
 const heroStripes = (c: string) => `repeating-linear-gradient(135deg, ${c} 0 3px, var(--color-surface-2) 3px 6px)`;
 
 /**
@@ -419,7 +419,7 @@ export function SummaryRow({ href, icon, name, sub, cents, shift, done, pace }: 
         <span className="block text-[16px] font-semibold text-ink">{name}</span>
         {done != null && (
           <span className="relative mt-1.5 block h-1 rounded-full bg-surface-2" aria-hidden>
-            <span className={`absolute inset-y-0 left-0 rounded-full ${over ? "bg-danger" : "bg-brand"}`} style={{ width: `${Math.min(100, (done / Math.max(total, 1)) * 100)}%` }} />
+            <span className={`absolute inset-y-0 left-0 rounded-full ${over ? "bg-warn" : "bg-brand"}`} style={{ width: `${Math.min(100, (done / Math.max(total, 1)) * 100)}%` }} />
             {pace != null && <span className="absolute -inset-y-0.5 w-0.5 rounded-full bg-ink/60" style={{ left: `${pace * 100}%` }} />}
           </span>
         )}
@@ -672,7 +672,7 @@ function SheetBudget({ r, monthKey, monthName, mode }: { r: EverydayRow; monthKe
         {mode === "plan" && r.spentCents === 0 ? "Nothing spent yet" : <>Spent <Money cents={r.spentCents} whole className="font-semibold text-ink" /></>}
         {planned > 0 && <> · Planned <Money cents={planned} whole className="font-semibold text-ink" /></>}
         {" · "}
-        {over > 0 ? <span className={`font-semibold ${tone === "warn" ? "text-warn" : "text-danger"}`}><Money cents={over} whole /> over{tone === "warn" ? " once plans happen" : ""}</span> : <><Money cents={-over} whole className="font-semibold text-ink" /> left</>}
+        {over > 0 ? <span className={`font-semibold ${tone === "warn" ? "text-warn" : "text-warn"}`}><Money cents={over} whole /> over{tone === "warn" ? " once plans happen" : ""}</span> : <><Money cents={-over} whole className="font-semibold text-ink" /> left</>}
       </p>
       {over > 0 && planned > 0 && mode !== "past" && (
         <button type="button" onClick={fit} className="press mt-3 w-full rounded-full bg-brand/15 py-2.5 text-sm font-semibold text-brand">
@@ -725,7 +725,7 @@ export function MonthLeft({ name, past = false, className = "" }: { name: string
   const balanced = Math.abs(left) < 500;
   const over = left < 0 && !balanced;
   return (
-    <p className={`text-[13px] ${over ? "bg-danger/10 text-danger" : "bg-brand/10 text-brand"} ${className}`} aria-live="polite">
+    <p className={`text-[13px] ${over ? "bg-warn/10 text-warn" : "bg-brand/10 text-brand"} ${className}`} aria-live="polite">
       <span className="text-muted">{name}: </span>
       {balanced ? <b className="font-semibold">✓ Balanced</b> : <><b className="font-semibold"><Money cents={Math.abs(left)} whole /></b> {over ? "over your income" : past ? "left over" : "with no job yet"}</>}
     </p>
@@ -748,7 +748,7 @@ function MonthStack({ gone, planned, free, over, past }: { gone: number; planned
         {gone > 0 && <Key swatch={<span className="h-2.5 w-2.5 rounded-sm bg-brand" />}><Money cents={gone} whole className="font-semibold text-ink" /> gone</Key>}
         {still > 0 && <Key swatch={<span className="planned-fill h-2.5 w-2.5 rounded-sm" style={{ ["--c" as string]: "var(--color-brand)" }} />}><Money cents={still} whole className="font-semibold text-ink" /> still planned</Key>}
         {free > 0 && <Key swatch={<span className="h-2.5 w-2.5 rounded-sm border border-dashed border-brand/70" />}><Money cents={free} whole className="font-semibold text-ink" /> {past ? "left over" : "free"}</Key>}
-        {over > 0 && <span className="font-semibold text-danger"><Money cents={over} whole /> more planned than coming in</span>}
+        {over > 0 && <span className="font-semibold text-warn"><Money cents={over} whole /> more planned than coming in</span>}
       </p>
     </div>
   );
@@ -1007,14 +1007,14 @@ export function DrillStage({ eyebrow, big, caption, done, total, free = 0, over 
         {done > 0 && <span className="rounded-full bg-brand" style={seg(done)} />}
         {still > 0 && <span className="planned-fill rounded-full" style={{ ...seg(still), ["--c" as string]: "var(--color-brand)" }} />}
         {free > 0 && <span className="rounded-full border border-dashed border-brand/60" style={seg(free)} />}
-        {over > 0 && <span className="rounded-full bg-danger" style={seg(over)} />}
+        {over > 0 && <span className="rounded-full bg-warn" style={seg(over)} />}
         {done + still + free === 0 && <span className="flex-1 rounded-full bg-surface-2" />}
       </div>
       <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-muted">
         {done > 0 && <Key swatch={<span className="h-2.5 w-2.5 rounded-sm bg-brand" />}><Money cents={done} whole className="font-semibold text-ink" /> {doneWord}</Key>}
         {still > 0 && <Key swatch={<span className="planned-fill h-2.5 w-2.5 rounded-sm" style={{ ["--c" as string]: "var(--color-brand)" }} />}><Money cents={still} whole className="font-semibold text-ink" /> {stillWord}</Key>}
         {free > 0 && <Key swatch={<span className="h-2.5 w-2.5 rounded-sm border border-dashed border-brand/70" />}><Money cents={free} whole className="font-semibold text-ink" /> {past ? "unspent" : "free"}</Key>}
-        {over > 0 && <Key swatch={<span className="h-2.5 w-2.5 rounded-sm bg-danger" />}><Money cents={over} whole className="font-semibold text-ink" /> over budget</Key>}
+        {over > 0 && <Key swatch={<span className="h-2.5 w-2.5 rounded-sm bg-warn" />}><Money cents={over} whole className="font-semibold text-ink" /> over budget</Key>}
       </p>
       {dots.length > 0 && <MonthLine dots={dots} start={start} end={end} today={today} past={past} />}
       <MonthLeft name={monthName} past={past} className="mt-5 -mx-1 rounded-full px-3 py-1.5" />

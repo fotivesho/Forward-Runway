@@ -26,7 +26,7 @@ function PaceBar({ spent, budget, progress }: { spent: number; budget: number; p
   const ahead = !over && !done && spent > budget * progress * 1.1 && budget > 0;
   return (
     <div className="relative mt-1 h-2 rounded-full bg-surface-3" aria-hidden>
-      <div className={`h-2 rounded-full ${over ? "bg-danger" : ahead ? "bg-warn" : "bg-brand"}`} style={{ width: `${Math.min(100, (spent / scale) * 100)}%` }} />
+      <div className={`h-2 rounded-full ${over ? "bg-warn" : ahead ? "bg-warn" : "bg-brand"}`} style={{ width: `${Math.min(100, (spent / scale) * 100)}%` }} />
       {budget > 0 && <span className="absolute -inset-y-0.5 w-0.5 rounded bg-ink/60" style={{ left: `${Math.min(100, ((budget * progress) / scale) * 100)}%` }} title="Even pace" />}
     </div>
   );
@@ -34,7 +34,7 @@ function PaceBar({ spent, budget, progress }: { spent: number; budget: number; p
 
 function status(c: { spentCents: number; budgetCents: number }, progress: number) {
   if (c.budgetCents === 0 && c.spentCents === 0) return null;
-  if (c.spentCents > c.budgetCents) return <span className="text-danger">over by <Money cents={c.spentCents - c.budgetCents} whole /></span>;
+  if (c.spentCents > c.budgetCents) return <span className="text-warn">over by <Money cents={c.spentCents - c.budgetCents} whole /></span>;
   if (c.budgetCents > 0 && c.spentCents >= c.budgetCents * 0.97) return <span className="text-muted">✓ done for the month</span>;
   if (c.spentCents > c.budgetCents * progress * 1.1) return <span className="text-warn">ahead of pace · <Money cents={c.budgetCents - c.spentCents} whole /> left</span>;
   return <span className="text-brand"><Money cents={c.budgetCents - c.spentCents} whole /> left</span>;
@@ -157,7 +157,7 @@ export function BudgetView({
               ))}
               <li className="rounded-xl bg-surface-2/60 p-2.5">
                 <p className="text-xs font-bold text-ink">{plan.unassignedCents >= 0 ? "Unassigned" : "Over income"}</p>
-                <p className={`text-lg font-bold tabular ${plan.unassignedCents >= 0 ? "text-ink" : "text-danger"}`}><Money cents={Math.abs(plan.unassignedCents)} whole /></p>
+                <p className={`text-lg font-bold tabular ${plan.unassignedCents >= 0 ? "text-ink" : "text-warn"}`}><Money cents={Math.abs(plan.unassignedCents)} whole /></p>
               </li>
             </ul>
             <LifeSplit life={plan.life} plans={plan.plans.map((p) => `${p.title} (${formatShort(p.date)})`)} />

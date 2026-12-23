@@ -18,7 +18,7 @@ function Step({ n, title, done, optional, children, why, again = "Add another" }
         {done ? <Badge tone="good">Done</Badge> : optional ? <Badge>Optional</Badge> : <Badge tone="warn">To do</Badge>}
       </div>
       <div className="mt-3" />
-      {done ? <details><summary className="cursor-pointer text-sm text-brand">{again}</summary><div className="mt-3">{children}</div></details> : children}
+      {done ? <details><summary className="disclose cursor-pointer text-sm text-brand">{again}</summary><div className="mt-3">{children}</div></details> : children}
     </section>
   );
 }

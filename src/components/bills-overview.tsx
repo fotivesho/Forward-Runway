@@ -50,7 +50,7 @@ export function BillsOverview({ incomeCents, bills, months, byMonth }: { incomeC
         <div className="mt-3">
           {incomeCents > 0 && (
             <p className="mb-2 text-[13px] text-faint">
-              <Money cents={incomeCents} whole className="font-semibold text-ink" /> in an average month · <Money cents={fixed} whole className="font-semibold text-ink" /> bills &amp; savings · <Money cents={free} whole className={`font-semibold ${free < 0 ? "text-danger" : "text-ink"}`} /> left
+              <Money cents={incomeCents} whole className="font-semibold text-ink" /> in an average month · <Money cents={fixed} whole className="font-semibold text-ink" /> bills &amp; savings · <Money cents={free} whole className={`font-semibold ${free < 0 ? "text-warn" : "text-ink"}`} /> left
             </p>
           )}
           <p className="text-sm text-muted">
@@ -87,7 +87,7 @@ export function BillsOverview({ incomeCents, bills, months, byMonth }: { incomeC
             {incomeCents > 0 && (
               <li className="flex items-center justify-between border-t border-line pt-2 text-sm">
                 <span className="flex items-center gap-2 text-muted"><span className="h-2.5 w-2.5 rounded-full bg-brand" /> Left for everything else</span>
-                <span className="tabular"><Money cents={free} whole className={`font-semibold ${free < 0 ? "text-danger" : "text-ink"}`} /> <span className="text-xs text-faint">{pct(free)}%</span></span>
+                <span className="tabular"><Money cents={free} whole className={`font-semibold ${free < 0 ? "text-warn" : "text-ink"}`} /> <span className="text-xs text-faint">{pct(free)}%</span></span>
               </li>
             )}
           </ul>

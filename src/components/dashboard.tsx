@@ -97,7 +97,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
                         <span className="flex justify-between gap-2 font-semibold text-ink"><span>Spare cash until payday</span><Money cents={Math.max(0, plan.poolCents - plan.days.reduce((t, d) => t + d.eventCents, 0))} whole /></span>
                       )}
                       <details className="mt-1.5 border-t border-line/60 pt-1.5">
-                        <summary className="cursor-pointer text-[13px] font-semibold text-brand">How your cash is worked out</summary>
+                        <summary className="disclose cursor-pointer text-[13px] font-semibold text-brand">How your cash is worked out</summary>
                         <span className="mt-1 flex justify-between gap-2"><span>Your money for the {allowance.current.days} {allowance.current.days === 1 ? "day" : "days"} to payday</span><Money cents={plan.poolCents} whole /></span>
                         {plan.days.reduce((t, d) => t + d.eventCents, 0) > 0 && <span className="flex justify-between gap-2"><span>Plans</span><span>−<Money cents={plan.days.reduce((t, d) => t + d.eventCents, 0)} whole /></span></span>}
                         <span className="flex justify-between gap-2 font-semibold text-ink"><span>Spare cash</span><Money cents={Math.max(0, plan.poolCents - plan.days.reduce((t, d) => t + d.eventCents, 0))} whole /></span>
