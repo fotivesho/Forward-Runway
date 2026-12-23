@@ -221,7 +221,6 @@ export function PlanBuilder({ snapshot, today, nextPayday, events, calendarIncom
                 </p>
                 <p className="mt-1 text-xs text-muted">
                   {[
-                    !estimate && <span key="r">Usually <Money cents={profile.lowCents} whole />–<Money cents={profile.highCents} whole /></span>,
                     profile.busiestDow != null && <span key="d">Most on {DOW_SHORT[profile.busiestDow]}s</span>,
                     profile.trendPct != null && Math.abs(profile.trendPct) > 0.1 && <span key="t">{profile.trendPct > 0 ? "Up" : "Down"} {Math.abs(Math.round(profile.trendPct * 100))}% lately</span>,
                   ].filter(Boolean).flatMap((n, i) => (i ? [<span key={`s${i}`}> · </span>, n] : [n]))}

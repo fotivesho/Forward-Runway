@@ -53,3 +53,39 @@ export async function askFor<T extends z.ZodType>(schema: T, a: Ask): Promise<z.
     return null;
   }
 }
+
+/**
+ * Looks something up on the web and reports back in plain text (what a named restaurant or venue
+ * really charges). Null when it can't be had. The text is findings to read, never numbers to show
+ * as they are: a second, checked step turns them into an estimate.
+ */
+export async function lookUp(a: { system: string; prompt: string; maxSearches?: number; maxTokens?: number }): Promise<string | null> {
+  if (!aiConfigured()) return null;
+  try {
+    const messages: Anthropic.MessageParam[] = [{ role: "user", content: a.prompt }];
+    const ask = () =>
+      claude().messages.create(
+        {
+          model: AI_MODEL,
+          max_tokens: a.maxTokens ?? 3_000,
+          system: a.system,
+          output_config: { effort: "medium" },
+          tools: [{ type: "web_search_20260318", name: "web_search", max_uses: a.maxSearches ?? 6 }],
+          messages,
+        },
+        { timeout: 55_000 },
+      );
+    let res = await ask();
+    // A long search can pause: hand it back unchanged and it carries on.
+    for (let i = 0; i < 2 && res.stop_reason === "pause_turn"; i++) {
+      messages.push({ role: "assistant", content: res.content });
+      res = await ask();
+    }
+    if (res.stop_reason === "refusal" || res.stop_reason === "pause_turn") return null;
+    const text = res.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("").trim();
+    return text || null;
+  } catch (e) {
+    console.error("AI lookup failed", e instanceof Anthropic.APIError ? `${e.status} ${e.message}` : e);
+    return null;
+  }
+}

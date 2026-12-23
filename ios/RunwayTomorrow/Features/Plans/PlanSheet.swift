@@ -337,7 +337,7 @@ private struct PlanDetail: View {
                 } label: {
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Amount" + (event.estimateConfirmed ? " · set by you" : "") + (smart.flatMap { $0.confidence == .starter ? nil : " · likely \(Format.dollars($0.low))–\(Format.dollars($0.high))" } ?? ""))
+                            Text("Amount" + (event.estimateConfirmed ? " · set by you" : ""))
                                 .font(.footnote.weight(.semibold))
                                 .foregroundStyle(.secondary)
                             Text(view.estimate.basis)

@@ -17,7 +17,7 @@ import * as S from "@/lib/ai/schemas";
 import { checkOneOffs, confirmedOneOffs, dismissedOneOffs, oneOffCandidates, type OneOffGroup } from "@/lib/ai/oneoffs";
 import { insightFacts, insightsCacheKey } from "@/lib/ai/insights";
 import { noticed } from "@/lib/view/noticed";
-import { plansToPrice, plansTried, usualPlaces } from "@/lib/ai/plans";
+import { pricePlans, plansWaiting } from "@/lib/ai/price-plans";
 import type { Snapshot } from "@/lib/data/snapshot";
 import { budgetFacts, budgetInputs, budgetNotesKey, guardFacts, guardNoteKey, todayFacts, todayNoteKey, weekFacts, weekNoteKey, type BudgetNotes } from "@/lib/ai/notes";
 import { checkFixes, merchantsToCheck, type CategoryFix } from "@/lib/ai/categories";
@@ -266,54 +266,17 @@ export async function unmatchMerchant(from: string): Promise<{ ok: boolean }> {
   return { ok: !error };
 }
 
-/** Plans with no basis for a cost yet ("Sam's thing", "Pottery"): a sensible guess each, labelled as a guess. */
+/** Prices plans that name a real place (looked up on the web) or have no estimate yet. One number each. */
 export async function guessPlanCosts(): Promise<AiOk<{ guessed: number }> | AiFail> {
+  // Nothing waiting: no smart help used.
+  const { snapshot, today } = await getAppSession();
+  if (!plansWaiting(snapshot, today).length) return { ok: true, data: { guessed: 0 } };
   const r = await ready("events");
   if (isFail(r)) return r;
-  const open = plansToPrice(buildEventViews(r.snapshot, r.today, r.today, addDays(r.today, 90)), r.today, plansTried(r.snapshot)).slice(0, 30);
-  if (!open.length) return { ok: true, data: { guessed: 0 } };
-  const places = usualPlaces(r.snapshot, r.today);
-  const out = await askFor(S.eventGuesses, {
-    system: `${houseRules(r.snapshot)}
-You price someone's upcoming plans from their calendar. When a plan names a place (a restaurant, bar, venue, hotel, show or destination), price that actual place from what you know about it: its price level and what people typically spend there, with tax and tip, for everyone the title mentions ("for 2", "with Sam and Priya" = 3). If you don't know the place, use what the name suggests (a wine bar, a steakhouse) and the city they likely live in, and set specific to false. Work items, reminders and free things cost nothing. A meal cooked at home (named by what's in it, like "chicken, broccoli & rice", or "cook dinner") costs nothing extra: their usual groceries already count it.`,
-    prompt: [
-      `Their time zone: ${r.snapshot.profile.timezone || "America/New_York"}.`,
-      places.length ? `Places they often spend (to tell which city they're in): ${places.join(", ")}.` : "",
-      `Categories: ${categories(r.snapshot).join(", ")}.`,
-      "",
-      "Plans (title | date | location | the app's current estimate):",
-      ...open.map((v) => `- ${v.event.title.trim()} | ${v.event.date} | ${v.event.location ?? ""} | ${v.estimate.needsInput ? "none" : `$${Math.round(v.estimate.cents / 100)} (${v.estimate.basis})`}`),
-    ].join("\n"),
-    maxTokens: 4_000,
-  });
+  const out = await pricePlans(r.supabase, r.snapshot, r.today);
   if (!out) return fail("failed");
-  // Remember every plan it looked at, priced or not, so the banner doesn't keep offering them.
-  await r.supabase.from("corrections").upsert(
-    [...new Set(open.map((v) => normalizeTitle(v.event.title).slice(0, 180)))].filter(Boolean).map((k) => ({ kind: "preference", match_key: `plan_priced:${k}`, value: { at: r.today } })),
-    { onConflict: "user_id,kind,match_key" },
-  );
-  const byTitle = new Map(open.map((v) => [v.event.title.trim(), v]));
-  let guessed = 0;
-  for (const g of out.events) {
-    const v = byTitle.get(g.title.trim());
-    const key = normalizeTitle(g.title).slice(0, 200);
-    if (!v || !key) continue;
-    // A generic plan keeps the app's own estimate; smart help only fills gaps and prices real places.
-    if (!g.specific && !v.estimate.needsInput) continue;
-    const cents = g.spending ? Math.max(0, Math.min(1_000_000, Math.round(g.dollars) * 100)) : 0;
-    const value = g.spending && cents > 0
-      ? { estimateCents: cents, category: pickCategory(r.snapshot, g.category) ?? v.estimate.category, ai: true, basis: g.basis.trim().slice(0, 90) || null }
-      : { estimateCents: 0, notSpending: true, ai: true };
-    // Never over something you entered; a smart guess can be refreshed.
-    const { data: has } = await r.supabase.from("corrections").select("id, value").eq("kind", "event_estimate").eq("match_key", key).maybeSingle();
-    if (has && !(has.value as { ai?: boolean } | null)?.ai) continue;
-    const { error } = has
-      ? await r.supabase.from("corrections").update({ value }).eq("id", has.id)
-      : await r.supabase.from("corrections").insert({ kind: "event_estimate", match_key: key, value });
-    if (!error) guessed++;
-  }
   revalidatePath("/app", "layout");
-  return { ok: true, data: { guessed } };
+  return { ok: true, data: out };
 }
 
 export type Draft = { subject: string; message: string };

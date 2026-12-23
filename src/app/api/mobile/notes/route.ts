@@ -1,4 +1,5 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
+import { pricePlans, plansWaiting } from "@/lib/ai/price-plans";
 import { mobileSession, type MobileSession } from "@/lib/mobile/session";
 import { aiConfigured, askFor } from "@/lib/ai/claude";
 import { aiOnPref } from "@/lib/ai/state";
@@ -53,6 +54,19 @@ async function handle(req: Request, make: boolean) {
   if (m instanceof NextResponse) return m;
   if (!aiConfigured() || !aiOnPref(m.snapshot)) return NextResponse.json({ on: false, today: null, guard: null, budget: null, missing: [] });
   const r = await read(m);
+  // The app's regular check also prices new plans that name a place, after the reply is sent. The
+  // prices reach the app with its next sync. One run at a time.
+  if (!make && plansWaiting(m.snapshot, m.today).length) {
+    after(async () => {
+      const lock = "plans_pricing";
+      const { data: held } = await m.db.from("ai_cache").select("created_at").eq("key", lock).maybeSingle();
+      if (held && Date.now() - new Date(held.created_at as string).getTime() < 3 * 60_000) return;
+      await m.db.from("ai_cache").upsert({ key: lock, value: {}, created_at: new Date().toISOString() }, { onConflict: "user_id,key" });
+      const { data: ok, error } = await m.db.rpc("ai_take", { p_feature: "events" });
+      if (error || ok !== true) return;
+      await pricePlans(m.db, m.snapshot, m.today);
+    });
+  }
   if (!make) return NextResponse.json(r.out);
   const body = (await req.json().catch(() => null)) as { kind?: string } | null;
   const kind = body?.kind as Kind | undefined;

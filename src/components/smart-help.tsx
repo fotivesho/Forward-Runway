@@ -275,21 +275,24 @@ export function TidyNames({ count }: { count: number }) {
   );
 }
 
-/** Plans with no cost yet: a sensible guess for each, shown as a guess you can change. */
+/** Plans that name a real place, or have no cost yet, are priced on their own as soon as they show up. */
 export function GuessCosts({ count }: { count: number }) {
   const [done, setDone] = useState<string | null>(null);
   const [busy, start] = useTransition();
-  if (count <= 0 && !done) return null;
+  const ran = useRef(false);
+  useEffect(() => {
+    if (count <= 0 || ran.current) return;
+    ran.current = true;
+    start(async () => {
+      const r = await guessPlanCosts();
+      setDone(r.ok && r.data.guessed ? `Priced ${r.data.guessed} plan${r.data.guessed === 1 ? "" : "s"} from the place${r.data.guessed === 1 ? "" : "s"} you named. Tap one to change it.` : "");
+    });
+  }, [count]);
+  if (!busy && !done) return null;
   return (
-    <div className="panel flex items-center gap-3 p-3">
-      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand/12 text-brand"><Sparkles size={16} aria-hidden /></span>
-      <p className="min-w-0 flex-1 text-sm text-ink">{done ?? `${count} plan${count === 1 ? "" : "s"} could get a sharper estimate`}</p>
-      {!done && (
-        <button type="button" disabled={busy} className="btn btn-secondary btn-sm" onClick={() => start(async () => {
-          const r = await guessPlanCosts();
-          setDone(r.ok ? (r.data.guessed ? `Priced ${r.data.guessed} for the places you named. Tap any plan to change it.` : "Your estimates are as close as they get.") : r.message);
-        })}>{busy ? "Pricing…" : "Price them"}</button>
-      )}
+    <div className="panel flex items-center gap-3 p-3" role="status">
+      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand/12 text-brand"><Sparkles size={16} aria-hidden className={busy ? "animate-pulse" : ""} /></span>
+      <p className="min-w-0 flex-1 text-sm text-ink">{busy ? `Looking up ${count} plan${count === 1 ? "" : "s"}…` : done}</p>
     </div>
   );
 }

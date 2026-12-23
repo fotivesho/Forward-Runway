@@ -235,10 +235,9 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
             <span className="line-clamp-2 text-[16px] font-semibold leading-snug text-ink break-words">{event.title}</span>
             {/* The status sits under the name (as in Coming up on Today), so the name gets the room. */}
             {!needs && saved && !advice?.userDecided && verdictLabel && <span className={`block text-[13px] font-semibold ${tone}`}>{verdictLabel}</span>}
-            {((smart && smart.confidence !== "starter") || event.missingFromFeed) && (
+            {event.missingFromFeed && (
               <span className="block whitespace-nowrap text-[13px] text-faint">
-                {smart && smart.confidence !== "starter" && <>likely <Money cents={smart.low} whole />–<Money cents={smart.high} whole /></>}
-                {event.missingFromFeed && `${smart && smart.confidence !== "starter" ? " · " : ""}removed from calendar`}
+                removed from calendar
               </span>
             )}
           </span>
@@ -414,7 +413,7 @@ function PlanAmount({ view, needs = false, usual = null }: { view: EventView; /*
   if (!edit)
     return (
       <button type="button" onClick={() => setEdit(true)} className="mb-3 flex w-full items-center justify-between gap-2 rounded-xl border border-line px-3 py-2 text-left transition hover:bg-surface-2" aria-label="Change the planned amount">
-        <span className="text-xs text-muted">Amount{e.estimateConfirmed ? " · set by you" : ""}{/* A range only from your own history: a starter range is the same for every plan of its kind. */}{usual && usual.confidence !== "starter" && <> · likely <Money cents={usual.low} whole />–<Money cents={usual.high} whole /></>}</span>
+        <span className="text-xs text-muted">Amount{e.estimateConfirmed ? " · set by you" : ""}</span>
         <span className="flex items-center gap-1.5 font-num text-xl text-ink"><Money cents={view.plannedCents} whole /><Pencil size={13} strokeWidth={2.4} className="text-faint" aria-hidden /></span>
       </button>
     );

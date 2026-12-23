@@ -41,7 +41,7 @@ export function CalendarView({ snapshot, today, nowIso, demo = false }: ViewProp
               <span className="text-warn">›</span>
             </a>
           )}
-          {aiState(snapshot, demo).on && <GuessCosts count={plansToPrice(m.allEvents, today, plansTried(snapshot)).length} />}
+          {aiState(snapshot, demo).on && <GuessCosts count={plansToPrice(m.allEvents, today, plansTried(snapshot, today)).length} />}
           <Card
             title="Your plans"
             action={<AddPlanButton openFromUrl snapshot={snapshot} today={today} nextPayday={m.nextPayday} events={m.planned} calendarIncomplete={m.coverage.incomplete} />}

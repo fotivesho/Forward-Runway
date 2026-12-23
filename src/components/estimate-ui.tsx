@@ -29,9 +29,6 @@ export function EstimateLine({ e, selected, onPick }: { e: Estimate; selected?: 
       <p className="flex flex-wrap items-baseline gap-x-2">
         <span className="text-xs font-bold uppercase tracking-wide text-faint">Likely cost</span>
         <span className="font-num text-2xl text-display">~<Money cents={e.cents} whole /></span>
-        <span className="text-xs text-muted">
-          usually <Money cents={e.low} whole />–<Money cents={e.high} whole />
-        </span>
         <Info label="How we estimated">
           <span className="block">{e.reasons.map((r) => <span key={r} className="block">• {r}</span>)}</span>
           <span className="mt-1.5 block">{CONFIDENCE_LABEL[e.confidence]}. It&apos;s an estimate, not a quote: the more plans you finish, the closer it gets.</span>

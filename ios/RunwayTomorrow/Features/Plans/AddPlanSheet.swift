@@ -290,7 +290,7 @@ struct PlanBuilder: View {
                 }
                 .font(.subheadline)
                 .foregroundStyle(Theme.display)
-                let more = Self.usually(p, range: estimate == nil)
+                let more = Self.usually(p)
                 if !more.isEmpty {
                     Text(more)
                         .font(.caption)
@@ -314,10 +314,9 @@ struct PlanBuilder: View {
         .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(Theme.brand.opacity(0.25), lineWidth: 1))
     }
 
-    /// "Usually $25–$60 · most on Fris · up 18% lately"
-    private static func usually(_ p: CategoryProfile, range: Bool) -> String {
+    /// "Most on Fris · up 18% lately" (one number above it, never a range)
+    private static func usually(_ p: CategoryProfile) -> String {
         var parts: [String] = []
-        if range { parts.append("Usually \(Format.dollars(p.lowCents))–\(Format.dollars(p.highCents))") }
         if let d = p.busiestDow { parts.append("Most on \(dowShort[d])s") }
         if let t = p.trendPct, abs(t) > 0.1 { parts.append("\(t > 0 ? "Up" : "Down") \(abs(ForecastEngine.jsRound(t * 100)))% lately") }
         return parts.joined(separator: " · ")

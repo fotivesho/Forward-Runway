@@ -22,8 +22,28 @@ export function namesSomething(title: string): boolean {
 }
 
 /** Titles smart help already looked at (lowercased), so they aren't offered again. */
-export function plansTried(s: Pick<Snapshot, "corrections">): Set<string> {
-  return new Set(s.corrections.filter((c) => c.kind === "preference" && c.matchKey.startsWith("plan_priced:")).map((c) => c.matchKey.slice(12)));
+export function plansTried(s: Pick<Snapshot, "corrections">, today?: ISODate): Set<string> {
+  // Looked up within the last 30 days: prices move, and a lookup that found nothing is worth another go.
+  const since = today ? addDays(today, -30) : null;
+  return new Set(
+    s.corrections
+      .filter((c) => c.kind === "preference" && c.matchKey.startsWith("plan_priced:") && (!since || typeof (c.value as { at?: unknown })?.at !== "string" || ((c.value as { at: string }).at >= since)))
+      .map((c) => c.matchKey.slice(12)),
+  );
+}
+
+/** What one of their own outings usually comes to, by category (the middle amount of the last 120 days, 4+ charges). */
+export function usualAmounts(s: Snapshot, today: ISODate): Array<{ category: string; cents: number; n: number }> {
+  const by = new Map<string, number[]>();
+  for (const t of s.transactions) {
+    if (t.direction !== "out" || t.status !== "posted" || t.oneOff || !t.category || t.date < addDays(today, -120) || t.date >= today) continue;
+    by.set(t.category, [...(by.get(t.category) ?? []), t.amountCents]);
+  }
+  return [...by]
+    .filter(([, xs]) => xs.length >= 4)
+    .map(([category, xs]) => ({ category, cents: [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)]!, n: xs.length }))
+    .sort((a, b) => b.n - a.n)
+    .slice(0, 12);
 }
 
 export function plansToPrice(views: EventView[], today: ISODate, tried: Set<string> = new Set()): EventView[] {

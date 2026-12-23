@@ -239,9 +239,6 @@ struct EstimateCard: View {
                     .monospacedDigit()
                     .foregroundStyle(Theme.display)
                     .contentTransition(.numericText())
-                Text("usually \(Format.dollars(estimate.low))–\(Format.dollars(estimate.high))")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
                 Spacer(minLength: 0)
                 Button { showingWhy.toggle() } label: { Image(systemName: "info.circle") }
                     .foregroundStyle(Theme.brand)
