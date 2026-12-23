@@ -62,6 +62,9 @@ struct InsightsView: View {
         let own: [String: Cents]
     }
 
+    /// The rest of the patterns, folded until asked for.
+    @State private var more = false
+
     var body: some View {
         VStack(alignment: .leading, spacing: 28) {
             if let cards {
@@ -74,11 +77,26 @@ struct InsightsView: View {
                     NoticedSection(items: cards.noticed, today: today)
                 }
                 CategoriesCard(report: cards.report, items: cards.items, today: today, usual: cards.month?.usual ?? [])
-                // Your patterns and money profile: everything that was under "More insights", now its own section (as on the website).
-                Text("Your patterns").font(.system(.title2, design: .serif)).foregroundStyle(Theme.display).padding(.top, 8)
-                do {
+                // Five things up front; the rest of your patterns stay, one tap away (as on the website).
+                if let move = cards.profile?.move { BestMoveCard(move: move, note: smart?.move, month: today.startOfMonth.iso) }
+                Button { withAnimation(.snappy) { more.toggle() } } label: {
+                    HStack {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("More insights").font(.system(.title3, design: .serif)).foregroundStyle(Theme.display)
+                            Text("Your profile, runway, week and fixed costs").font(.footnote).foregroundStyle(.secondary)
+                        }
+                        Spacer()
+                        Image(systemName: "chevron.down").font(.footnote.weight(.semibold)).foregroundStyle(.secondary)
+                            .rotationEffect(.degrees(more ? 180 : 0))
+                    }
+                    .padding(16)
+                    .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
+                    .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+                    .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                if more {
                     if let p = cards.profile {
-                        if let move = p.move { BestMoveCard(move: move, note: smart?.move, month: today.startOfMonth.iso) }
                         ProfileHeroCard(p: p, smart: smart)
                         if let parts = p.every100 { Every100Card(parts: parts) }
                         if let runway = p.runway { RunwayCard(runway: runway) }
@@ -1021,7 +1039,7 @@ private enum Hero {
     static let soft = AutoColor.soft
     static let mid = AutoColor.cream
     static let mint = AutoColor.yours
-    static let over = Theme.danger
+    static let over = Theme.warn
 }
 
 /// Insights' top card, as the website's MonthPulse: everyday spending so far against a usual month by
@@ -1029,6 +1047,8 @@ private enum Hero {
 private struct MonthPulseCard: View {
     let m: ActivityMonth
     var why: [WhyMoved] = []
+    /// The category whose "why" is open: one line each until tapped.
+    @State private var openWhy: String?
 
     private func icon(_ k: WhyPart.Kind) -> String {
         switch k {
@@ -1053,11 +1073,10 @@ private struct MonthPulseCard: View {
                 }
             }
             .scaledFont(30, design: .serif)
-            Text("You’ve spent **\(Format.dollars(m.spentCents))** on everyday things. By this day you’ve usually spent \(Format.dollars(m.spentCents + gap)).")
+            Text("**\(Format.dollars(m.spentCents))** spent · usually \(Format.dollars(m.spentCents + gap)) by now")
                 .font(.subheadline).foregroundStyle(Hero.mid).fixedSize(horizontal: false, vertical: true)
             if !m.moved.isEmpty {
                 VStack(alignment: .leading, spacing: 0) {
-                    Text("WHAT’S DIFFERENT, AND WHY").font(.caption2.weight(.semibold)).tracking(0.8).foregroundStyle(Hero.soft).padding(.bottom, 4)
                     ForEach(Array(m.moved.enumerated()), id: \.element.category) { i, x in
                         let d = Format.whole(x.nowCents) - Format.whole(x.byNowCents)
                         if i > 0 { Rectangle().fill(Hero.line).frame(height: 1) }
@@ -1065,16 +1084,22 @@ private struct MonthPulseCard: View {
                         VStack(alignment: .leading, spacing: 6) {
                             HStack(spacing: 10) {
                                 Glyph(style: CategoryStyle.of(x.category) ?? CategoryStyle.other, size: 28)
-                                VStack(alignment: .leading, spacing: 1) {
-                                    Text(x.category).font(.subheadline.weight(.medium)).foregroundStyle(Hero.cream).lineLimit(1)
-                                    Text("\(Format.dollars(x.nowCents)) so far · usually \(Format.dollars(x.byNowCents)) by now").font(.caption).foregroundStyle(Hero.soft)
-                                }
+                                Text(x.category).font(.subheadline.weight(.medium)).foregroundStyle(Hero.cream).lineLimit(1)
                                 Spacer(minLength: 6)
                                 Text("\(d > 0 ? "+" : "−")\(Format.dollars(abs(d)))").font(.callout.weight(.semibold)).monospacedDigit()
                                     .foregroundStyle(d > 0 ? Hero.over : Hero.mint)
+                                Image(systemName: "chevron.down").font(.caption2.weight(.semibold)).foregroundStyle(Hero.soft)
+                                    .rotationEffect(.degrees(openWhy == x.category ? 180 : 0))
+                            }
+                            .frame(minHeight: 44)
+                            .contentShape(.rect)
+                            .onTapGesture { withAnimation(.snappy) { openWhy = openWhy == x.category ? nil : x.category } }
+                            if openWhy == x.category {
+                                Text("\(Format.dollars(x.nowCents)) so far · usually \(Format.dollars(x.byNowCents)) by now").font(.caption).foregroundStyle(Hero.soft)
+                                    .padding(.leading, 38)
                             }
                             // The gap split into its causes: your plans, a big buy, or the everyday habit.
-                            ForEach(parts, id: \.kind) { p in
+                            ForEach(openWhy == x.category ? parts : [], id: \.kind) { p in
                                 HStack(alignment: .firstTextBaseline, spacing: 6) {
                                     Image(systemName: icon(p.kind)).font(.caption2.weight(.semibold))
                                         .foregroundStyle(p.cents > 0 ? Hero.over : Hero.mint)
@@ -1091,14 +1116,12 @@ private struct MonthPulseCard: View {
                                 .padding(.leading, 38)
                             }
                         }
-                        .padding(.vertical, 8)
+                        .padding(.vertical, 2)
                         .accessibilityElement(children: .combine)
+                        .accessibilityAddTraits(.isButton)
                     }
                 }
-                .padding(12)
-                .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Hero.line))
             }
-            Text("Everyday spending only. Bills and savings aren’t counted.").font(.caption).foregroundStyle(Hero.soft)
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)

@@ -59,8 +59,6 @@ struct DayByDayCard: View {
             VStack(alignment: .leading, spacing: 10) {
                 Label("Give \(s.dayName) more room?", systemImage: "lightbulb")
                     .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.display)
-                Text("Your last 6 \(s.dayName) came to about \(Format.dollars(s.typical)), but get \(Format.dollars(s.limit)). Take a little from the other days instead: same total, same budgets.")
-                    .font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 HStack(spacing: 8) {
                     Button("More room on \(s.dayName)") {
                         withAnimation(.smooth) { DayRoomStore.set(s.weekday, mult: s.mult) }
@@ -101,6 +99,53 @@ struct DayByDayCard: View {
         }
     }
 
+    /// Lumpy categories (gifts, a big buy) aren't on any day: said behind the info button.
+    private var asideNote: String {
+        let aside = (limits?.budgetDays?.reserves ?? []).filter { $0.month == today.startOfMonth && $0.cents >= 500 }
+        guard !aside.isEmpty else { return "" }
+        return "\n\nSet aside this month, not in any day's limit: " + aside.map { "\($0.category) \(Format.dollars($0.cents))" }.joined(separator: " · ") + ". It's there when it comes up."
+    }
+
+    /// The lights, as on Today and the website: one capsule per day; tap one to open its day below.
+    private var lights: some View {
+        let amount: (PlanDayRow) -> Cents = { r in
+            guard let l = r.limit else { return 0 }
+            return max(0, l.cents - r.plans.reduce(0) { $0 + $1.capCents }) + (r.date == today ? l.spent : 0)
+        }
+        // Scaled to a high-but-ordinary day, so one huge day doesn't flatten the rest.
+        let sorted = days.rows.map(amount).sorted()
+        let tallest = max(1, sorted.isEmpty ? 1 : sorted[Int(Double(sorted.count - 1) * 0.9)])
+        return ScrollView(.horizontal) {
+            HStack(alignment: .bottom, spacing: 3) {
+                ForEach(days.rows) { r in
+                    let h: CGFloat = 12 + 40 * min(1, CGFloat(amount(r)) / CGFloat(tallest))
+                    let tone: Color = r.lean ? Theme.warn : Theme.brand
+                    Button {
+                        withAnimation(.snappy) { all = true; open = r.date }
+                    } label: {
+                        VStack(spacing: 4) {
+                            Circle().fill(r.plans.isEmpty ? Color.clear : Color.primary).frame(width: 4, height: 4)
+                            if r.limit?.firm == true {
+                                Capsule().fill(tone).frame(width: 8, height: h)
+                            } else {
+                                Capsule().strokeBorder(tone.opacity(0.55), lineWidth: 1.25).frame(width: 8, height: h)
+                            }
+                        }
+                        .frame(height: 64, alignment: .bottom)
+                        .padding(.horizontal, 1)
+                        .overlay(alignment: .bottom) { if open == r.date { Capsule().fill(Color.primary).frame(width: 8, height: 2).offset(y: 5) } }
+                        .contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(Text("\(r.date.short)\(r.limit.map { ", \(Format.dollars($0.cents))" } ?? "")\(r.limit?.firm == true ? "" : ", first look")\(r.plans.isEmpty ? "" : ", plan")"))
+                }
+            }
+            .padding(.horizontal, 4)
+            .padding(.bottom, 8)
+        }
+        .scrollIndicators(.hidden)
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline) {
@@ -120,51 +165,17 @@ struct DayByDayCard: View {
                     .padding(.horizontal, 4)
             }
             roomCard
-            // Lumpy categories (gifts, a big buy) aren't on any day: they're there when it comes up.
-            let aside = (limits?.budgetDays?.reserves ?? []).filter { $0.month == today.startOfMonth && $0.cents >= 500 }
-            if !aside.isEmpty {
-                Text("\(Text("Set aside this month, not in any day’s limit:").fontWeight(.semibold).foregroundStyle(.primary)) \(aside.map { "\($0.category) \(Format.dollars($0.cents))" }.joined(separator: " · ")). It’s there when it comes up.")
-                    .font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-                    .padding(12).frame(maxWidth: .infinity, alignment: .leading)
-                    .background(Theme.surface, in: .rect(cornerRadius: 14, style: .continuous))
-            }
-            // Dot key, as on the website.
-            HStack(spacing: 10) {
-                keyItem(Theme.inflow, "Money in")
-                keyItem(Theme.outflow, "Bill")
-                keyItem(Theme.info, "Plan")
-                if days.rows.contains(where: \.tripLikely) {
-                    HStack(spacing: 4) { Image(systemName: "lightbulb.fill").scaledFont(11).foregroundStyle(Theme.warn); Text("Likely shop") }
-                }
-                HStack(spacing: 4) { Text("~").fontWeight(.semibold).foregroundStyle(.tertiary); Text("First look") }
-            }
-            .font(.caption)
-            .foregroundStyle(.secondary)
-            .lineLimit(1)
-            .minimumScaleFactor(0.75)
-            .padding(.horizontal, 4)
-            .accessibilityElement(children: .combine)
-            if days.rows.contains(where: { $0.lean }) {
-                Text("\(Text("needs only ").fontWeight(.medium).foregroundStyle(Theme.warn.opacity(0.85)))bills, savings and plans use up that pay period's spare cash")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .padding(.horizontal, 4)
-            }
-            // Why a big limit can barely move the balance: card spending leaves checking on the bill's day.
-            Text("In checking: your balance at each day's end. Card spending leaves it when the bill is paid.")
-                .font(.caption2)
-                .foregroundStyle(.tertiary)
-                .padding(.horizontal, 4)
+            lights
             // The nudges, as small pills: the card bill against what cash can pay, and the month's budgets. Detail behind each info button.
             BudgetPillRow(pills: nudges).padding(.horizontal, 4)
             VStack(spacing: 0) {
                 HStack {
-                    Text("DAY")
+                    Text("Day")
                     Spacer()
-                    Text("LIMIT").frame(width: 70, alignment: .trailing)
-                    Text("IN CHECKING").frame(width: 96, alignment: .trailing)
+                    Text("Limit").frame(width: 70, alignment: .trailing)
+                    Text("In checking").frame(width: 96, alignment: .trailing)
                 }
-                .font(.caption2.weight(.semibold))
+                .font(.caption.weight(.medium))
                 .foregroundStyle(.tertiary)
                 .padding(.horizontal, 16)
                 .padding(.top, 12)
@@ -195,7 +206,7 @@ struct DayByDayCard: View {
         .alert("Day by day", isPresented: $showInfo) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text("Each day's limit (a reasonable most to spend that day, the same as on Today) and your checking balance at the end of the day at your usual pace (the line above), after bills, paychecks and plans. Card purchases count when their statement is paid. Tap a day to see how your last few of that weekday went, and where you'd end up if you keep to your limits. Limits after your next payday are a first look (~).")
+            Text("Each day's limit (a reasonable most to spend that day, the same as on Today) and your checking balance at the end of the day at your usual pace (the line above), after bills, paychecks and plans. Card purchases count when their statement is paid. Tap a day to see how your last few of that weekday went, and where you'd end up if you keep to your limits. Limits after your next payday are a first look (~).\n\nThe lights: taller means more room that day. Solid is known, outlined is a first look, and a dot above is a plan.\n\nIn the list, a green dot is money in, a red dot a bill, a blue dot a plan, and a bulb a likely shop. \u{201C}Needs only\u{201D}: bills, savings and plans use up that pay period's spare cash." + asideNote)
         }
     }
 

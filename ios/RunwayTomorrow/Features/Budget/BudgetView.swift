@@ -120,7 +120,7 @@ struct BudgetView: View {
         Button { tab = "today" } label: {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("You can spend \(Text("today").fontWeight(.semibold))").font(.subheadline).foregroundStyle(.primary)
+                    Text("Left today").font(.subheadline.weight(.semibold)).foregroundStyle(.primary)
                 }
                 Spacer()
                 Text(Format.dollars(s.cents)).scaledFont(18, design: .serif).monospacedDigit().foregroundStyle(Theme.brand)
@@ -266,7 +266,7 @@ struct BudgetView: View {
 
     /// Green on pace, amber ahead of pace, red over (the website's rule).
     private func tone(_ c: BudgetMonth.Category, _ m: BudgetMonth) -> Color {
-        if c.freeCents < -50 { return Theme.danger }
+        if c.freeCents < -50 { return Theme.warn }
         if m.mode == .now, Double(c.spentCents) > Double(c.budgetCents) * m.pace + max(2500, Double(c.budgetCents) * 0.1) { return Theme.warn }
         return Theme.brand
     }
@@ -288,7 +288,7 @@ struct BudgetView: View {
 /// (mint stripes). When plans add up to more than pay, the part past the pay line turns red.
 private struct BudgetHero: View {
     /// The hero number grows with the reader's text size.
-    @ScaledMetric(relativeTo: .largeTitle) var heroSize: CGFloat = 44
+    @ScaledMetric(relativeTo: .largeTitle) var heroSize: CGFloat = 36
     let month: BudgetMonth
     var groups: [Autopilot.Group] = []
     /// This month: how it's going and today's number (spend-today.ts).
@@ -299,9 +299,10 @@ private struct BudgetHero: View {
     var openIncome: () -> Void = {}
     /// The pay bar and its key, one tap away (as on the website): the card leads with one number and one line.
     @State private var showBar = false
+    @State private var showBridge = false
 
     private static let mid = AutoColor.cream
-    private static let over = Theme.danger
+    private static let over = Theme.warn
     private static let line = Theme.hairline
     private static let sage = Color(red: 0.31, green: 0.478, blue: 0.369)
 
@@ -355,6 +356,20 @@ private struct BudgetHero: View {
                     Circle().fill(headColor).frame(width: 8, height: 8)
                     Text((pastPay ? "Bills and plans covered" : Self.title(v.status)).uppercased())
                         .font(.caption.weight(.bold)).tracking(1)
+                    if bridge != nil {
+                        Button { showBridge = true } label: {
+                            Image(systemName: "info.circle").font(.footnote).foregroundStyle(.secondary)
+                        }
+                        .buttonStyle(.plain)
+                        .frame(minWidth: 44, minHeight: 32)
+                        .contentShape(.rect)
+                        .accessibilityLabel("About left to spend")
+                        .alert("Left to spend", isPresented: $showBridge) {
+                            Button("OK", role: .cancel) {}
+                        } message: {
+                            Text("What your budgets still have this month, after what's spent and what's planned.\n\n\(bridge ?? "")\n\nThe small tick on each bar is where an even pace would have you today.")
+                        }
+                    }
                 }
                 .foregroundStyle(headColor)
                 // Calm first: what's left to spend; how far budgets run past pay is the small line under it (as on the website).
@@ -367,19 +382,6 @@ private struct BudgetHero: View {
                     Text("\(Format.dollars(-freeW)) of budgets past your pay")
                         .font(.footnote)
                         .foregroundStyle(AutoColor.soft)
-                }
-                // One state per line: "On track" up top, the one category that's over on its own row (as on the website).
-                if !pastPay, v.status == .onTrack, overInRows >= 100 {
-                    Label(worstOver.map { "\($0.0) is \(Format.dollars($0.1)) over its budget" } ?? "A category is over its budget", systemImage: "exclamationmark.circle.fill")
-                        .font(.footnote.weight(.semibold))
-                        .foregroundStyle(Theme.warn)
-                }
-                if let bridge {
-                    Text(bridge)
-                        .font(.footnote)
-                        .foregroundStyle(AutoColor.soft)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .padding(.top, 2)
                 }
             } else if balanced {
                 Text("Every dollar has a job")
@@ -753,7 +755,7 @@ private struct CategoryRow: View {
 
     /// Over only once plans happen (what's spent is still inside the budget): amber, as on the website.
     private var planOver: Bool { category.freeCents < -50 && category.spentCents <= category.budgetCents }
-    private var overTint: Color { planOver ? Theme.warn : Theme.danger }
+    private var overTint: Color { planOver ? Theme.warn : Theme.warn }
 
     var body: some View {
         Button(action: tap) {
@@ -1593,7 +1595,7 @@ private struct DrillStage: View {
         let left = Format.whole(month.income.cents) - Format.whole(month.bills.cents + month.save.cents) - Format.whole(month.everyday.cents)
         let balanced = abs(left) < 500
         let over = left < 0 && !balanced
-        let tint = over ? Theme.danger : Theme.brand
+        let tint = over ? Theme.warn : Theme.brand
         return HStack(spacing: 4) {
             Text("\(monthName):").foregroundStyle(.secondary)
             if balanced {
