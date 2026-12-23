@@ -12,6 +12,7 @@ import { ChevronLeft, ChevronRight, PiggyBank, Plus } from "lucide-react";
 import { formatShort } from "@/lib/dates";
 import { saveTheRest, setCategoryBudget, setRuleAmount } from "@/app/app/actions";
 import type { CategoryItem, SpendingReport } from "@/lib/view/budget";
+import { Info } from "./info";
 import { Glyph, styleFor } from "@/components/icon";
 import type { AutoGroupKey } from "@/lib/view/autopilot";
 import { AmountBox } from "./amount-box";
@@ -223,7 +224,7 @@ export function BudgetHero({
       {today && (
         <Link href={today.href} className="press mt-3 flex items-center justify-between rounded-2xl bg-brand/10 px-4 py-3">
           <span className="min-w-0">
-            <span className="block text-[15px] text-ink">You can spend <b className="font-semibold">today</b></span>
+            <span className="block text-[15px] font-semibold text-ink">Left today</span>
           </span>
           <span className="flex items-center gap-1 text-[15px] font-semibold tabular-nums text-brand-strong"><Money cents={today.cents} whole /><ChevronRight size={17} aria-hidden /></span>
         </Link>
@@ -289,28 +290,28 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, worst
           <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.1em]" style={{ color: head!.color }}>
             <span aria-hidden className="size-2 rounded-full" style={{ background: head!.color }} />
             {head!.title}
+            <span className="normal-case tracking-normal"><Info label="Left to spend">
+              What your budgets still have this month, after what&apos;s spent and what&apos;s planned.
+              {bridge && <span className="mt-1.5 block">{bridge}</span>}
+              <span className="mt-1.5 block">The small tick on each bar is where an even pace would have you today. Fill past it and you&apos;re spending ahead.</span>
+            </Info></span>
           </p>
           <p className="mt-1.5 font-display leading-none tabular">
             {/* Left to spend counts down to zero; past it, how far over (in red). Planned past your pay leads, so the headline and the number agree. */}
             {overPay ? (
               <>
                 {/* Calm first: what's left to spend. How far budgets run past pay is the small line under it. */}
-                <span className="text-[56px]" style={{ color: HERO.cream }}><Money cents={net} whole /></span>
+                <span className="text-[40px]" style={{ color: HERO.cream }}><Money cents={net} whole /></span>
                 <span className="text-[16px]" style={{ color: HERO.soft }}> left to spend</span>
                 <span className="mt-1.5 block font-sans text-[13px]" style={{ color: HERO.soft }}><Money cents={-freeW} whole /> of budgets past your pay</span>
               </>
             ) : (
               <>
-                <span className="text-[56px]" style={{ color: net < 0 ? HERO.over : HERO.cream }}><Money cents={Math.abs(net)} whole /></span>
+                <span className="text-[40px]" style={{ color: net < 0 ? HERO.over : HERO.cream }}><Money cents={Math.abs(net)} whole /></span>
                 <span className="text-[16px]" style={{ color: HERO.soft }}> {net < 0 ? "over budget" : "left to spend"}</span>
               </>
             )}
           </p>
-          {bridge && <p className="mt-1.5 text-[13px] leading-snug" style={{ color: HERO.soft }}>{bridge}</p>}
-          {/* One state per line: "On track" up top, the one category that's over on its own row. */}
-          {verdict?.status === "on_track" && someOver && !pastPay && (
-            <p className="mt-1.5 flex items-center gap-1.5 text-[13px] font-semibold text-warn"><span aria-hidden>!</span>{worstOver ? <span>{worstOver.name} is <Money cents={worstOver.cents} whole /> over its budget</span> : <span>A category is over its budget</span>}</p>
-          )}
         </>
       ) : balanced ? (
         <p className="font-display text-[28px] leading-tight" style={{ color: HERO.mint }}>Every dollar has a job</p>
@@ -337,7 +338,7 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, worst
       {/* The pay bar and its key, one tap away: the card leads with one number and one line. */}
       <details className="group mt-3">
         <summary className="press flex min-h-9 tap cursor-pointer list-none items-center gap-1.5 text-[13px] font-semibold [&::-webkit-details-marker]:hidden" style={{ color: HERO.mid }}>
-          See where your pay goes <span aria-hidden className="transition group-open:rotate-180">⌄</span>
+          See where your pay goes <svg aria-hidden viewBox="0 0 12 12" className="h-3 w-3 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
         </summary>
       <div className="relative mt-2">
         <div role="img" aria-label={`Income ${fmt(income)}: bills and savings ${fmt(auto)}, spent ${fmt(spentIn)}, plans ahead ${fmt(aheadIn)}, left to spend ${fmt(leftIn)}, ${free >= 0 ? `${fmt(free)} not planned` : `${fmt(-free)} over your income`}`} className="flex h-[26px] gap-[2px] overflow-hidden rounded-lg">
@@ -893,11 +894,6 @@ export function BudgetList({ fixed, rows, pace, mode, monthKey, monthName, histo
             ) : undefined} />
           {open.everyday && (
             <div className="border-t border-line/60 py-1">
-              {mode === "now" && pace != null && pace > 0 && pace < 1 && (
-                <p className="flex items-center gap-1.5 px-4 pb-1 pt-2 text-[11px] text-faint">
-                  <span aria-hidden className="h-3 w-0.5 rounded-full bg-ink/50" /> Where an even pace would have you today. Fill past it and you&rsquo;re spending ahead.
-                </p>
-              )}
               {rows.map((r) => {
                 const p = r.planned.reduce((t, x) => t + x.cents, 0);
                 if (r.category === ONE_OFFS) return <OneOffRow key={r.category} cents={r.spentCents} />;
@@ -919,7 +915,7 @@ export function BudgetList({ fixed, rows, pace, mode, monthKey, monthName, histo
                             {!isOver && mode !== "past" && p > 0 && free < 50 ? <><Money cents={p} whole /> planned</> : <><Money cents={Math.abs(free)} whole /> {isOver ? "over" : mode === "past" ? "unspent" : "left"}</>}
                           </span>
                           {/* Left counts what's planned in it too: say so, so it agrees with "spent" on Activity and Insights. */}
-                          <span className="block text-[13px] text-faint sm:whitespace-nowrap"><>of <Money cents={r.budgetCents} whole />{mode !== "past" && p > 0 && !(!isOver && free < 50) ? <> · <Money cents={p} whole /> planned</> : planOver ? ", after plans" : ""}</></span>
+                          <span className="block text-[13px] text-faint sm:whitespace-nowrap"><>of <Money cents={r.budgetCents} whole />{planOver ? ", after plans" : ""}</></span>
                         </span>
                       )}
                     </button>
@@ -961,7 +957,7 @@ function statusOf(r: EverydayRow, mode: "now" | "past" | "plan", pace?: number) 
   // Over only once plans happen (what's spent is still inside the budget): amber, not red, since those plans fit your money.
   const planOver = isOver && r.spentCents <= r.budgetCents && mode !== "past";
   const hot = !isOver && mode === "now" && pace != null && r.spentCents > r.budgetCents * pace + Math.max(2500, r.budgetCents * 0.1);
-  const tone = planOver ? "var(--color-warn)" : isOver ? "var(--color-danger)" : hot ? "var(--color-warn)" : "var(--color-brand)";
+  const tone = isOver ? "var(--color-warn)" : hot ? "var(--color-warn)" : "var(--color-brand)";
   return { free, isOver, planOver, hot, tone };
 }
 
