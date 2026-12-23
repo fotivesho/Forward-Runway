@@ -1,0 +1,623 @@
+{
+ "typical": [
+  {
+   "xs": [],
+   "t": {
+    "cents": 0,
+    "n": 0,
+    "trimmedHigh": 0,
+    "trimmedLow": 0
+   },
+   "note": null
+  },
+  {
+   "xs": [
+    5000
+   ],
+   "t": {
+    "cents": 5000,
+    "n": 1,
+    "trimmedHigh": 0,
+    "trimmedLow": 0
+   },
+   "note": null
+  },
+  {
+   "xs": [
+    4000,
+    6000
+   ],
+   "t": {
+    "cents": 5000,
+    "n": 2,
+    "trimmedHigh": 0,
+    "trimmedLow": 0
+   },
+   "note": null
+  },
+  {
+   "xs": [
+    3000,
+    9000,
+    4000
+   ],
+   "t": {
+    "cents": 4000,
+    "n": 3,
+    "trimmedHigh": 0,
+    "trimmedLow": 0
+   },
+   "note": null
+  },
+  {
+   "xs": [
+    2000,
+    2500,
+    3000,
+    40000
+   ],
+   "t": {
+    "cents": 2750,
+    "n": 4,
+    "trimmedHigh": 0,
+    "trimmedLow": 0
+   },
+   "note": null
+  },
+  {
+   "xs": [
+    2000,
+    2200,
+    2500,
+    2400,
+    2600,
+    30000
+   ],
+   "t": {
+    "cents": 2532,
+    "n": 6,
+    "trimmedHigh": 1,
+    "trimmedLow": 0
+   },
+   "note": "Evened out one unusually big amount so it doesn't skew this"
+  },
+  {
+   "xs": [
+    5000,
+    5000,
+    5000,
+    5000,
+    5200
+   ],
+   "t": {
+    "cents": 5040,
+    "n": 5,
+    "trimmedHigh": 0,
+    "trimmedLow": 0
+   },
+   "note": null
+  },
+  {
+   "xs": [
+    100,
+    5000,
+    5200,
+    5100,
+    4900,
+    5050
+   ],
+   "t": {
+    "cents": 4715,
+    "n": 6,
+    "trimmedHigh": 0,
+    "trimmedLow": 1
+   },
+   "note": "Evened out one unusually small amount so it doesn't skew this"
+  },
+  {
+   "xs": [
+    1000,
+    2000,
+    3000,
+    4000,
+    5000,
+    6000,
+    7000
+   ],
+   "t": {
+    "cents": 4000,
+    "n": 7,
+    "trimmedHigh": 0,
+    "trimmedLow": 0
+   },
+   "note": null
+  },
+  {
+   "xs": [
+    800,
+    9000,
+    9100,
+    9500,
+    8800,
+    30000,
+    9200
+   ],
+   "t": {
+    "cents": 9121,
+    "n": 7,
+    "trimmedHigh": 1,
+    "trimmedLow": 1
+   },
+   "note": "Evened out 2 unusual amounts so they don't skew this"
+  }
+ ],
+ "results": [
+  {
+   "eventId": "a",
+   "title": "Dinner with Sam",
+   "date": "2026-11-20",
+   "category": "Dining",
+   "plannedCents": 7000,
+   "actual": {
+    "cents": 9100,
+    "description": "Dinner with Sam",
+    "date": "2026-11-20",
+    "txnId": "t-a"
+   },
+   "confirmed": false,
+   "diffCents": 2100
+  },
+  {
+   "eventId": "b",
+   "title": "Dinner with Sam",
+   "date": "2026-11-20",
+   "category": "Dining",
+   "plannedCents": 7000,
+   "actual": {
+    "cents": 8800,
+    "description": "Dinner with Sam",
+    "date": "2026-11-20",
+    "txnId": "t-b"
+   },
+   "confirmed": false,
+   "diffCents": 1800
+  },
+  {
+   "eventId": "c",
+   "title": "Dinner w/ Sam",
+   "date": "2026-11-20",
+   "category": "Dining",
+   "plannedCents": 8000,
+   "actual": {
+    "cents": 9500,
+    "description": "Dinner w/ Sam",
+    "date": "2026-11-20",
+    "txnId": "t-c"
+   },
+   "confirmed": false,
+   "diffCents": 1500
+  },
+  {
+   "eventId": "d",
+   "title": "Dinner with Sam",
+   "date": "2026-11-20",
+   "category": "Dining",
+   "plannedCents": 8000,
+   "actual": {
+    "cents": 31000,
+    "description": "Dinner with Sam",
+    "date": "2026-11-20",
+    "txnId": "t-d"
+   },
+   "confirmed": false,
+   "diffCents": 23000
+  },
+  {
+   "eventId": "e",
+   "title": "Drinks with Sam",
+   "date": "2026-11-20",
+   "category": "Dining",
+   "plannedCents": 4000,
+   "actual": {
+    "cents": 6200,
+    "description": "Drinks with Sam",
+    "date": "2026-11-20",
+    "txnId": "t-e"
+   },
+   "confirmed": false,
+   "diffCents": 2200
+  },
+  {
+   "eventId": "f",
+   "title": "Dinner with Sam",
+   "date": "2026-11-20",
+   "category": "Dining",
+   "plannedCents": 7000,
+   "actual": null,
+   "confirmed": false,
+   "diffCents": null
+  },
+  {
+   "eventId": "g",
+   "title": "Dinner at Osteria Nove for 4",
+   "date": "2026-11-20",
+   "category": "Dining",
+   "plannedCents": 20000,
+   "actual": {
+    "cents": 26000,
+    "description": "Dinner at Osteria Nove for 4",
+    "date": "2026-11-20",
+    "txnId": "t-g"
+   },
+   "confirmed": false,
+   "diffCents": 6000
+  },
+  {
+   "eventId": "h",
+   "title": "Lunch at Osteria Nove",
+   "date": "2026-11-20",
+   "category": "Dining",
+   "plannedCents": 4000,
+   "actual": {
+    "cents": 3600,
+    "description": "Lunch at Osteria Nove",
+    "date": "2026-11-20",
+    "txnId": "t-h"
+   },
+   "confirmed": false,
+   "diffCents": -400
+  },
+  {
+   "eventId": "i",
+   "title": "Haircut at Supercuts",
+   "date": "2026-11-20",
+   "category": "Personal care",
+   "plannedCents": 3000,
+   "actual": {
+    "cents": 3500,
+    "description": "Haircut at Supercuts",
+    "date": "2026-11-20",
+    "txnId": "t-i"
+   },
+   "confirmed": false,
+   "diffCents": 500
+  },
+  {
+   "eventId": "j",
+   "title": "Haircut at Supercuts",
+   "date": "2026-11-20",
+   "category": "Personal care",
+   "plannedCents": 3000,
+   "actual": {
+    "cents": 3300,
+    "description": "Haircut at Supercuts",
+    "date": "2026-11-20",
+    "txnId": "t-j"
+   },
+   "confirmed": false,
+   "diffCents": 300
+  },
+  {
+   "eventId": "k",
+   "title": "Coffee",
+   "date": "2026-11-20",
+   "category": "Coffee",
+   "plannedCents": 600,
+   "actual": {
+    "cents": 550,
+    "description": "Coffee",
+    "date": "2026-11-20",
+    "txnId": "t-k"
+   },
+   "confirmed": false,
+   "diffCents": -50
+  },
+  {
+   "eventId": "l",
+   "title": "Coffee",
+   "date": "2026-11-20",
+   "category": "Coffee",
+   "plannedCents": 600,
+   "actual": {
+    "cents": 700,
+    "description": "Coffee",
+    "date": "2026-11-20",
+    "txnId": "t-l"
+   },
+   "confirmed": false,
+   "diffCents": 100
+  }
+ ],
+ "learned": [
+  {
+   "title": "Dinner with Sam",
+   "location": null,
+   "learned": {
+    "word": "sam",
+    "at": false,
+    "count": 4,
+    "perPersonCents": 4575,
+    "lowCents": 4400,
+    "highCents": 15500,
+    "trimmedHigh": 0,
+    "trimmedLow": 0
+   },
+   "facts": {
+    "category": "Dining",
+    "people": 2,
+    "place": null,
+    "nights": null,
+    "meal": "dinner",
+    "known": true
+   },
+   "estimate": {
+    "cents": 9000,
+    "low": 9000,
+    "high": 16500,
+    "perPersonCents": 4575,
+    "people": 2,
+    "confidence": "high",
+    "reasons": [
+     "Your last 4 plans with Sam came to about $46 a person",
+     "Tax and tip are already in your past totals",
+     "2 people, so about $46 a person × 2"
+    ],
+    "basedOn": 4,
+    "fromPlace": false,
+    "fromPlans": true,
+    "options": [
+     {
+      "label": "Usual",
+      "cents": 9000
+     },
+     {
+      "label": "Nicer",
+      "cents": 16500
+     },
+     {
+      "label": "Treat",
+      "cents": 25000
+     }
+    ]
+   }
+  },
+  {
+   "title": "Dinner with Sam and Priya",
+   "location": null,
+   "learned": {
+    "word": "sam",
+    "at": false,
+    "count": 4,
+    "perPersonCents": 4575,
+    "lowCents": 4400,
+    "highCents": 15500,
+    "trimmedHigh": 0,
+    "trimmedLow": 0
+   },
+   "facts": {
+    "category": "Dining",
+    "people": 3,
+    "place": null,
+    "nights": null,
+    "meal": "dinner",
+    "known": true
+   },
+   "estimate": {
+    "cents": 13500,
+    "low": 13000,
+    "high": 24500,
+    "perPersonCents": 4575,
+    "people": 3,
+    "confidence": "high",
+    "reasons": [
+     "Your last 4 plans with Sam came to about $46 a person",
+     "Tax and tip are already in your past totals",
+     "3 people, so about $46 a person × 3"
+    ],
+    "basedOn": 4,
+    "fromPlace": false,
+    "fromPlans": true,
+    "options": [
+     {
+      "label": "Usual",
+      "cents": 13500
+     },
+     {
+      "label": "Nicer",
+      "cents": 24500
+     },
+     {
+      "label": "Treat",
+      "cents": 37000
+     }
+    ]
+   }
+  },
+  {
+   "title": "Brunch",
+   "location": "Osteria Nove",
+   "learned": {
+    "word": "nove",
+    "at": true,
+    "count": 2,
+    "perPersonCents": 5050,
+    "lowCents": 3600,
+    "highCents": 6500,
+    "trimmedHigh": 0,
+    "trimmedLow": 0
+   },
+   "facts": {
+    "category": "Dining",
+    "people": 1,
+    "place": null,
+    "nights": null,
+    "meal": "brunch",
+    "known": true
+   },
+   "estimate": {
+    "cents": 5000,
+    "low": 3500,
+    "high": 6500,
+    "perPersonCents": 5050,
+    "people": 1,
+    "confidence": "high",
+    "reasons": [
+     "Your last 2 plans at Nove came to about $51 a person",
+     "Tax and tip are already in your past totals"
+    ],
+    "basedOn": 2,
+    "fromPlace": false,
+    "fromPlans": true,
+    "options": [
+     {
+      "label": "Usual",
+      "cents": 5000
+     },
+     {
+      "label": "Nicer",
+      "cents": 7000
+     },
+     {
+      "label": "Treat",
+      "cents": 10000
+     }
+    ]
+   }
+  },
+  {
+   "title": "Haircut at Supercuts",
+   "location": null,
+   "learned": {
+    "word": "supercuts",
+    "at": true,
+    "count": 2,
+    "perPersonCents": 3400,
+    "lowCents": 3300,
+    "highCents": 3500,
+    "trimmedHigh": 0,
+    "trimmedLow": 0
+   },
+   "facts": {
+    "category": "Personal care",
+    "people": 1,
+    "place": "supercuts",
+    "nights": null,
+    "meal": null,
+    "known": true
+   },
+   "estimate": {
+    "cents": 3500,
+    "low": 3500,
+    "high": 4000,
+    "perPersonCents": 3400,
+    "people": 1,
+    "confidence": "high",
+    "reasons": [
+     "Your last 2 plans at Supercuts came to about $34"
+    ],
+    "basedOn": 2,
+    "fromPlace": false,
+    "fromPlans": true,
+    "options": [
+     {
+      "label": "Usual",
+      "cents": 3500
+     },
+     {
+      "label": "Nicer",
+      "cents": 5000
+     },
+     {
+      "label": "Treat",
+      "cents": 7000
+     }
+    ]
+   }
+  },
+  {
+   "title": "Coffee with Bobby",
+   "location": null,
+   "learned": null,
+   "facts": {
+    "category": "Coffee",
+    "people": 2,
+    "place": null,
+    "nights": null,
+    "meal": "coffee",
+    "known": true
+   },
+   "estimate": {
+    "cents": 1500,
+    "low": 1000,
+    "high": 2500,
+    "perPersonCents": 720,
+    "people": 2,
+    "confidence": "starter",
+    "reasons": [
+     "No coffee history yet, so this starts from typical amounts",
+     "Your coffee plans usually end up 20% over the estimate, so this is adjusted up",
+     "2 people, so about $7 a person × 2"
+    ],
+    "basedOn": 0,
+    "fromPlace": false,
+    "fromPlans": false,
+    "options": [
+     {
+      "label": "Usual",
+      "cents": 1500
+     },
+     {
+      "label": "Nicer",
+      "cents": 2500
+     },
+     {
+      "label": "Treat",
+      "cents": 4000
+     }
+    ]
+   }
+  },
+  {
+   "title": "Concert",
+   "location": null,
+   "learned": null,
+   "facts": {
+    "category": "Entertainment",
+    "people": 1,
+    "place": null,
+    "nights": null,
+    "meal": null,
+    "known": true
+   },
+   "estimate": {
+    "cents": 9500,
+    "low": 6000,
+    "high": 17500,
+    "perPersonCents": 9600,
+    "people": 1,
+    "confidence": "starter",
+    "reasons": [
+     "No entertainment history yet, so this starts from typical amounts",
+     "Your entertainment plans usually end up 20% over the estimate, so this is adjusted up"
+    ],
+    "basedOn": 0,
+    "fromPlace": false,
+    "fromPlans": false,
+    "options": [
+     {
+      "label": "Usual",
+      "cents": 9500
+     },
+     {
+      "label": "Nicer",
+      "cents": 17500
+     },
+     {
+      "label": "Treat",
+      "cents": 26500
+     }
+    ]
+   }
+  }
+ ]
+}

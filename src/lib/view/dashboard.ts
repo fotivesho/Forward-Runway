@@ -31,9 +31,9 @@ import {
 import { toEngineInput, type CalendarEvent, type Snapshot } from "../data/snapshot";
 import { dayRoom, dayShape, leanDays } from "./day-shape";
 import { predict, spendModel } from "./patterns";
-import { biasByCategory, planResults } from "./actuals";
+import { biasByCategory, learnedCost, planResults } from "./actuals";
 import { exploreData } from "./explore";
-import { estimatePlan, readTitle } from "./estimate";
+import { estimatePlan, readTitle, typicalAmount } from "./estimate";
 import { budgetMonth, type BudgetMonth } from "./budget-month";
 import { planCategory } from "./estimate";
 import { spendToday, type SpendToday } from "./spend-today";
@@ -158,14 +158,13 @@ export function monthlyEquivalent(rule: RecurringRule): Cents {
 
 export function categoryAverages(s: Snapshot, today: ISODate): Record<string, Cents> {
   const from = addDays(today, -90);
-  const sums: Record<string, { t: number; n: number }> = {};
+  const by: Record<string, Cents[]> = {};
   for (const t of s.transactions) {
     if (t.status !== "posted" || t.direction !== "out" || t.flexible === false || !t.category || t.date < from || t.date >= today) continue;
-    const e = (sums[t.category] ??= { t: 0, n: 0 });
-    e.t += t.amountCents;
-    e.n += 1;
+    (by[t.category] ??= []).push(t.amountCents);
   }
-  return Object.fromEntries(Object.entries(sums).filter(([, v]) => v.n >= 3).map(([k, v]) => [k, Math.round(v.t / v.n)]));
+  // Typical, not the plain average: one big charge doesn't move a plan's starting estimate.
+  return Object.fromEntries(Object.entries(by).filter(([, v]) => v.length >= 3).map(([k, v]) => [k, typicalAmount(v).cents]));
 }
 
 export function eventCorrections(s: Snapshot): Correction[] {
@@ -198,9 +197,11 @@ export function buildEventViews(s: Snapshot, today: ISODate, from: ISODate, to: 
     return best?.category ?? null;
   };
   const bias = biasByCategory(s, today);
-  const smartFor = (title: string, category: string | null) => {
-    const f = readTitle(title, category);
-    return f.known ? { f, e: estimatePlan(f, explore, bias[f.category] ?? 1) } : null;
+  // What past plans with the same person or place really cost: learned from your finished plans.
+  const finished = planResults(s, today, 180);
+  const smartFor = (event: { id: string; title: string; location?: string | null }, category: string | null) => {
+    const f = readTitle(event.title, category);
+    return f.known ? { f, e: estimatePlan(f, explore, bias[f.category] ?? 1, learnedCost(finished, event.title, event.location, event.id)) } : null;
   };
   const sources = new Map(s.calendarSources.map((c) => [c.id, c.name]));
   const inRange = s.calendarEvents.filter((e) => !e.cancelled && !e.duplicateConfirmed && e.date >= from && e.date <= to);
@@ -229,12 +230,12 @@ export function buildEventViews(s: Snapshot, today: ISODate, from: ISODate, to: 
         estimate = estimateEventCost(event.title, corrections, averages);
         // From your history or typical amounts: use the smart estimate (the right meal, the people).
         if (estimate.source === "your_history" || estimate.source === "typical" || estimate.source === "unknown") {
-          const sm = smartFor(event.title, estimate.category);
+          const sm = smartFor(event, estimate.category);
           if (sm) estimate = { cents: sm.e.cents, source: sm.e.basedOn ? "your_history" : "typical", category: sm.f.category, basis: sm.e.reasons[0] ?? estimate.basis, needsInput: false, fromPlace: !!sm.e.fromPlace };
         } else if (estimate.source === "smart_guess") {
-          // Your own visits to this place beat a guess about it.
-          const sm = smartFor(event.title, estimate.category);
-          if (sm?.e.fromPlace) estimate = { cents: sm.e.cents, source: "your_history", category: sm.f.category, basis: sm.e.reasons[0] ?? estimate.basis, needsInput: false, fromPlace: true };
+          // Your own visits to this place, or your past plans with this person or place, beat a guess about it.
+          const sm = smartFor(event, estimate.category);
+          if (sm && (sm.e.fromPlace || sm.e.fromPlans)) estimate = { cents: sm.e.cents, source: "your_history", category: sm.f.category, basis: sm.e.reasons[0] ?? estimate.basis, needsInput: false, fromPlace: !!sm.e.fromPlace };
         }
       }
       const d = dups.get(event.id);

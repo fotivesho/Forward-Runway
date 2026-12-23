@@ -302,7 +302,7 @@ public enum EventCost {
                 return CostEstimate(cents: 0, source: .notSpending, category: nil, basis: "Looks like a work or non-spending event", needsInput: false)
             }
             if let avg = averages[rule.category], avg > 0 {
-                return CostEstimate(cents: avg, source: .yourHistory, category: rule.category, basis: "Your average \(rule.category.lowercased()) spend", needsInput: false)
+                return CostEstimate(cents: avg, source: .yourHistory, category: rule.category, basis: "Your typical \(rule.category.lowercased()) spend", needsInput: false)
             }
             return CostEstimate(cents: rule.cents, source: .typical, category: rule.category, basis: "Typical \(rule.category.lowercased()) cost (estimate)", needsInput: false)
         }
@@ -431,6 +431,8 @@ public struct PlanEstimate: Codable, Sendable, Hashable {
     /// How many past purchases it's based on (0 = typical amounts).
     public var basedOn: Int
     public var fromPlace: Bool?
+    /// Based on what your past plans with this person or place really cost.
+    public var fromPlans: Bool?
     /// Usual, nicer, treat (already for this many people).
     public var options: [Option]
 }
@@ -460,6 +462,64 @@ public enum SmartEstimate {
     static let taxTip: [String: Double] = ["Dining": 0.28]
 
     static func round5(_ c: Double) -> Cents { max(500, ForecastEngine.jsRound(c / 500) * 500) }
+
+    /// Per person or one purchase: false for kinds of plan that are one purchase whatever the number of people.
+    public static func scalesWithPeople(_ category: String) -> Bool { !shared.contains(category) }
+
+    /// A typical amount that one odd charge can't drag around (estimate.ts typicalAmount).
+    public struct Typical: Codable, Sendable, Hashable {
+        public var cents: Cents
+        public var n: Int
+        public var trimmedHigh: Int
+        public var trimmedLow: Int
+    }
+
+    /// The p-quantile of sorted amounts, read between neighbours.
+    static func quantile(_ sorted: [Double], _ p: Double) -> Double {
+        let h = Double(sorted.count - 1) * p
+        let lo = Int(h.rounded(.down))
+        let hi = min(sorted.count - 1, lo + 1)
+        return sorted[lo] + (sorted[hi] - sorted[lo]) * (h - Double(lo))
+    }
+
+    /// 1–2 amounts: their average. 3–4: the median. 5+: the average once anything far outside the usual
+    /// range (the middle half, widened 1.5× its width each way, that width at least a quarter of the
+    /// median) is pulled back to its edge.
+    public static func typicalAmount(_ xs: [Cents]) -> Typical {
+        let s = xs.sorted().map(Double.init)
+        let n = s.count
+        if n == 0 { return Typical(cents: 0, n: 0, trimmedHigh: 0, trimmedLow: 0) }
+        if n <= 2 { return Typical(cents: ForecastEngine.jsRound(s.reduce(0, +) / Double(n)), n: n, trimmedHigh: 0, trimmedLow: 0) }
+        if n <= 4 { return Typical(cents: ForecastEngine.jsRound(quantile(s, 0.5)), n: n, trimmedHigh: 0, trimmedLow: 0) }
+        let q1 = quantile(s, 0.25)
+        let q3 = quantile(s, 0.75)
+        let spread = max(q3 - q1, quantile(s, 0.5) * 0.25)
+        let lo = q1 - 1.5 * spread
+        let hi = q3 + 1.5 * spread
+        var sum = 0.0
+        var high = 0
+        var low = 0
+        for c in s {
+            if c > hi { high += 1 }
+            if c < lo { low += 1 }
+            sum += min(hi, max(lo, c))
+        }
+        return Typical(cents: ForecastEngine.jsRound(sum / Double(n)), n: n, trimmedHigh: high, trimmedLow: low)
+    }
+
+    /// "Evened out one unusually big amount so it doesn't skew this", or nil when nothing was.
+    public static func trimNote(high: Int, low: Int) -> String? {
+        let k = high + low
+        if k == 0 { return nil }
+        let what = high != 0 && low != 0 ? "unusual" : high != 0 ? "unusually big" : "unusually small"
+        return k == 1 ? "Evened out one \(what) amount so it doesn't skew this" : "Evened out \(k) \(what) amounts so they don't skew this"
+    }
+
+    /// A word that only says what kind of plan it is ("dinner", "concert"), not who or where.
+    public static func isKindWord(_ w: String) -> Bool {
+        let t = " \(w) "
+        return mealWords.contains { RX.test($0.0, t) } || kindWords.contains { RX.test($0.0, t) }
+    }
 
     static func pct(_ xs: [Cents], _ p: Double) -> Cents {
         let s = xs.sorted()
@@ -531,7 +591,7 @@ public enum SmartEstimate {
 
     /// What a plan will realistically cost, with a range and the reasons. `bias`: how your finished
     /// plans of this kind compared with their estimates (1.06 = they usually ran 6% over).
-    public static func estimate(_ f: PlanFacts, _ x: [SpendTxn]?, bias: Double = 1) -> PlanEstimate {
+    public static func estimate(_ f: PlanFacts, _ x: [SpendTxn]?, bias: Double = 1, learned: LearnedCost? = nil) -> PlanEstimate {
         let people = max(1, f.people)
         let scales = !shared.contains(f.category)
         let (cat, place) = history(x, f)
@@ -543,22 +603,37 @@ public enum SmartEstimate {
         var basedOn = 0
         let typ: (Int, Int, Int) = f.meal.flatMap { m in meals[m].map { (ForecastEngine.jsRound(Double($0.per) * 0.6), $0.per, ForecastEngine.jsRound(Double($0.per) * 1.8)) } }
             ?? typical[f.category] ?? typical["Other"]!
-        if place.count >= 2 {
+        var trim: String?
+        let learnedOne = learned.flatMap { $0.count >= 2 ? $0 : nil }
+        if let l = learnedOne {
+            // What your past plans with this person or place really came to: the most specific evidence there is.
+            per = Double(l.perPersonCents)
+            low = Double(l.lowCents)
+            high = Double(l.highCents)
+            confidence = .high
+            basedOn = l.count
+            reasons.append("Your last \(l.count) plans \(l.at ? "at" : "with") \(titleCase(l.word)) came to about $\(ForecastEngine.jsRound(per / 100))\(scales ? " a person" : "")")
+            trim = trimNote(high: l.trimmedHigh, low: l.trimmedLow)
+        } else if place.count >= 2 {
             let a = place.map(\.c)
-            per = Double(ForecastEngine.jsRound(Double(a.reduce(0, +)) / Double(a.count)))
+            let t = typicalAmount(a)
+            per = Double(t.cents)
             low = Double(pct(a, 0.2))
             high = Double(pct(a, 0.85))
             confidence = .high
             basedOn = place.count
-            reasons.append("You've been to \(titleCase(f.place!)) \(place.count)×, about $\(ForecastEngine.jsRound(per / 100)) each time")
+            reasons.append("You've been to \(titleCase(f.place!)) \(place.count)×, usually about $\(ForecastEngine.jsRound(per / 100))")
+            trim = trimNote(high: t.trimmedHigh, low: t.trimmedLow)
         } else if cat.count >= 3 {
             let a = cat.map(\.c)
-            per = Double(ForecastEngine.jsRound(Double(a.reduce(0, +)) / Double(a.count)))
+            let t = typicalAmount(a)
+            per = Double(t.cents)
             low = Double(pct(a, 0.3))
             high = Double(pct(a, 0.75))
             confidence = cat.count >= 8 ? .high : .medium
             basedOn = cat.count
-            reasons.append("Your last \(cat.count) \(f.category.lowercased()) purchases averaged $\(ForecastEngine.jsRound(per / 100))")
+            reasons.append("Your last \(cat.count) \(f.category.lowercased()) purchases were usually about $\(ForecastEngine.jsRound(per / 100))")
+            trim = trimNote(high: t.trimmedHigh, low: t.trimmedLow)
         } else {
             per = Double(typ.1 * 100)
             low = Double(typ.0 * 100)
@@ -572,8 +647,10 @@ public enum SmartEstimate {
                 reasons.append("Tax and tip included")
             }
         }
+        if let trim { reasons.append(trim) }
         if basedOn != 0 && taxTip[f.category] != nil { reasons.append("Tax and tip are already in your past totals") }
-        if bias != 1 {
+        // Learned from your plans' real charges already: the estimate-vs-actual adjustment would count it twice.
+        if bias != 1 && learnedOne == nil {
             per = Double(ForecastEngine.jsRound(per * bias))
             low = Double(ForecastEngine.jsRound(low * bias))
             high = Double(ForecastEngine.jsRound(high * bias))
@@ -593,7 +670,7 @@ public enum SmartEstimate {
             PlanEstimate.Option(label: "Treat", cents: round5(max(Double(hi) * 1.5, Double(cents) * 2))),
         ]
         return PlanEstimate(cents: cents, low: min(lo, cents), high: max(hi, cents), perPersonCents: Int(per), people: people,
-                            confidence: confidence, reasons: reasons, basedOn: basedOn, fromPlace: place.count >= 2,
+                            confidence: confidence, reasons: reasons, basedOn: basedOn, fromPlace: learnedOne == nil && place.count >= 2, fromPlans: learnedOne != nil,
                             options: options.enumerated().filter { $0.offset == 0 || $0.element.cents > options[$0.offset - 1].cents }.map(\.element))
     }
 
@@ -632,6 +709,21 @@ public enum SmartEstimate {
 }
 
 // MARK: - How finished plans went (view/actuals.ts)
+
+/// What past plans with the same person or place really cost (actuals.ts learnedCost), per person where
+/// the cost grows with people.
+public struct LearnedCost: Codable, Sendable, Hashable {
+    /// The shared word ("sam", "nove").
+    public var word: String
+    /// It's a place ("at Nove"), not a person ("with Sam").
+    public var at: Bool
+    public var count: Int
+    public var perPersonCents: Cents
+    public var lowCents: Cents
+    public var highCents: Cents
+    public var trimmedHigh: Int
+    public var trimmedLow: Int
+}
 
 public struct PlanResult: Codable, Sendable, Hashable {
     public struct Actual: Codable, Sendable, Hashable {
@@ -766,7 +858,8 @@ public enum PlanResults {
         for word in words {
             let rs = results.filter { $0.actual != nil && $0.eventId != eventId && SmartEstimate.norm($0.title).split(separator: " ").map(String.init).contains(word) }
             guard rs.count >= 2 else { continue }
-            let avgActual = ForecastEngine.jsRound(Double(rs.reduce(0) { $0 + $1.actual!.cents }) / Double(rs.count))
+            // Typical, not the plain average: one unusual night out doesn't move it.
+            let avgActual = SmartEstimate.typicalAmount(rs.map { $0.actual!.cents }).cents
             let avgPlanned = ForecastEngine.jsRound(Double(rs.reduce(0) { $0 + $1.plannedCents }) / Double(rs.count))
             if best == nil || rs.count > best!.count {
                 best = LikeLastTime(word: word, count: rs.count, avgActualCents: avgActual, avgPlannedCents: avgPlanned,
@@ -776,6 +869,32 @@ public enum PlanResults {
         guard let best, plannedCents > 0 else { return nil }
         let off = best.avgActualCents - plannedCents
         return abs(off) >= 500 && Double(abs(off)) / Double(plannedCents) >= 0.1 ? best : nil
+    }
+
+    /// What your past plans with the same person or place really cost, for a new plan's estimate: words in
+    /// its title and place that aren't just the kind of plan, matched against finished plans with a real
+    /// charge (2+ needed; the word with the most wins). Per person where the cost grows with people, and
+    /// typical, so one unusual night doesn't skew it.
+    public static func learnedCost(_ results: [PlanResult], title: String, location: String?, eventId: String? = nil) -> LearnedCost? {
+        var seen = Set<String>()
+        let words = SmartEstimate.norm("\(title) \(location ?? "")").split(separator: " ").map(String.init)
+            .filter { $0.count > 2 && !stop.contains($0) && !SmartEstimate.isKindWord($0) && seen.insert($0).inserted }
+        let places = Set(SmartEstimate.norm("\(SmartEstimate.readTitle(title).place ?? "") \(location ?? "")").split(separator: " ").map(String.init))
+        var best: LearnedCost?
+        for word in words {
+            let rs = results.filter { $0.actual != nil && $0.eventId != eventId && SmartEstimate.norm($0.title).split(separator: " ").map(String.init).contains(word) }
+            if rs.count < 2 { continue }
+            if let b = best, rs.count <= b.count { continue }
+            let per = rs.map { r -> Cents in
+                let f = SmartEstimate.readTitle(r.title, fallbackCategory: r.category)
+                return ForecastEngine.jsRound(Double(r.actual!.cents) / Double(SmartEstimate.scalesWithPeople(f.category) ? max(1, f.people) : 1))
+            }
+            let t = SmartEstimate.typicalAmount(per)
+            let sorted = per.sorted()
+            func at(_ p: Double) -> Cents { sorted[min(sorted.count - 1, max(0, ForecastEngine.jsRound(Double(sorted.count - 1) * p)))] }
+            best = LearnedCost(word: word, at: places.contains(word), count: rs.count, perPersonCents: t.cents, lowCents: at(0.2), highCents: at(0.85), trimmedHigh: t.trimmedHigh, trimmedLow: t.trimmedLow)
+        }
+        return best
     }
 
     /// How much to adjust new estimates per kind of plan (only once there are 2+ finished plans).
@@ -831,13 +950,13 @@ public enum EventViews {
     public static func categoryAverages(_ input: EngineInput) -> [String: Cents] {
         let today = input.today
         let from = today.adding(days: -90)
-        var sums: [String: (t: Int, n: Int)] = [:]
+        var by: [String: [Cents]] = [:]
         for t in input.transactions {
             guard t.status == .posted, t.direction == .outflow, t.flexible != false, let c = t.category, !c.isEmpty, t.date >= from, t.date < today else { continue }
-            sums[c, default: (0, 0)].t += t.amountCents
-            sums[c, default: (0, 0)].n += 1
+            by[c, default: []].append(t.amountCents)
         }
-        return sums.filter { $0.value.n >= 3 }.mapValues { ForecastEngine.jsRound(Double($0.t) / Double($0.n)) }
+        // Typical, not the plain average: one big charge doesn't move a plan's starting estimate.
+        return by.filter { $0.value.count >= 3 }.mapValues { SmartEstimate.typicalAmount($0).cents }
     }
 
     public static func corrections(_ rows: [CorrectionRow]) -> [Correction] {
@@ -866,9 +985,12 @@ public enum EventViews {
             return best?.category
         }
         let bias = PlanResults.bias(input, events: events, corrections: rows)
-        func smart(_ title: String, _ category: String?) -> (f: PlanFacts, e: PlanEstimate)? {
-            let f = SmartEstimate.readTitle(title, fallbackCategory: category)
-            return f.known == true ? (f, SmartEstimate.estimate(f, explore, bias: bias[f.category] ?? 1)) : nil
+        // What past plans with the same person or place really cost: learned from your finished plans.
+        let finished = PlanResults.of(input, events: events, corrections: rows, days: 180)
+        func smart(_ event: CalendarEvent, _ category: String?) -> (f: PlanFacts, e: PlanEstimate)? {
+            let f = SmartEstimate.readTitle(event.title, fallbackCategory: category)
+            let learned = PlanResults.learnedCost(finished, title: event.title, location: event.location, eventId: event.id)
+            return f.known == true ? (f, SmartEstimate.estimate(f, explore, bias: bias[f.category] ?? 1, learned: learned)) : nil
         }
         let names = Dictionary(sources.map { ($0.id, $0.name) }, uniquingKeysWith: { a, _ in a })
         let inRange = events.filter { !$0.cancelled && !$0.duplicateConfirmed && $0.date >= from && $0.date <= to }
@@ -889,14 +1011,14 @@ public enum EventViews {
                 estimate = EventCost.estimate(event.title, corrections: corrections, averages: averages)
                 // From your history or typical amounts: use the smart estimate (the right meal, the people).
                 if estimate.source == .yourHistory || estimate.source == .typical || estimate.source == .unknown {
-                    if let sm = smart(event.title, estimate.category) {
+                    if let sm = smart(event, estimate.category) {
                         estimate = CostEstimate(cents: sm.e.cents, source: sm.e.basedOn != 0 ? .yourHistory : .typical, category: sm.f.category,
                                                 basis: sm.e.reasons.first ?? estimate.basis, needsInput: false, fromPlace: sm.e.fromPlace ?? false)
                     }
                 } else if estimate.source == .smartGuess {
-                    // Your own visits to this place beat a guess about it.
-                    if let sm = smart(event.title, estimate.category), sm.e.fromPlace == true {
-                        estimate = CostEstimate(cents: sm.e.cents, source: .yourHistory, category: sm.f.category, basis: sm.e.reasons.first ?? estimate.basis, needsInput: false, fromPlace: true)
+                    // Your own visits to this place, or your past plans with this person or place, beat a guess about it.
+                    if let sm = smart(event, estimate.category), sm.e.fromPlace == true || sm.e.fromPlans == true {
+                        estimate = CostEstimate(cents: sm.e.cents, source: .yourHistory, category: sm.f.category, basis: sm.e.reasons.first ?? estimate.basis, needsInput: false, fromPlace: sm.e.fromPlace ?? false)
                     }
                 }
             }

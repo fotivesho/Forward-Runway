@@ -92,7 +92,10 @@ private struct PlanDetail: View {
         let f = SmartEstimate.readTitle(event.title, fallbackCategory: event.category)
         guard f.known == true else { return nil }
         let bias = PlanResults.bias(state.input, events: state.book.events, corrections: state.book.corrections)[f.category] ?? 1
-        return SmartEstimate.estimate(f, SmartEstimate.spending(state.input), bias: bias)
+        // What your past plans with the same person or place really came to.
+        let results = PlanResults.of(state.input, events: state.book.events, corrections: state.book.corrections, days: 180)
+        let learned = PlanResults.learnedCost(results, title: event.title, location: event.location, eventId: event.id)
+        return SmartEstimate.estimate(f, SmartEstimate.spending(state.input), bias: bias, learned: learned)
     }
 
     /// "Like last time": past plans with the same person or place, and what they really came to (as the website).

@@ -2436,17 +2436,19 @@
    "estimate": {
     "cents": 8500,
     "low": 7000,
-    "high": 10500,
-    "perPersonCents": 4333,
+    "high": 10000,
+    "perPersonCents": 4266,
     "people": 2,
     "confidence": "high",
     "reasons": [
-     "Your last 88 dining purchases averaged $43",
+     "Your last 88 dining purchases were usually about $43",
+     "Evened out 3 unusually big amounts so they don't skew this",
      "Tax and tip are already in your past totals",
      "2 people, so about $43 a person × 2"
     ],
     "basedOn": 88,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -2466,17 +2468,19 @@
     "cents": 9500,
     "low": 8000,
     "high": 11500,
-    "perPersonCents": 4853,
+    "perPersonCents": 4778,
     "people": 2,
     "confidence": "high",
     "reasons": [
-     "Your last 88 dining purchases averaged $43",
+     "Your last 88 dining purchases were usually about $43",
+     "Evened out 3 unusually big amounts so they don't skew this",
      "Tax and tip are already in your past totals",
      "Your dining plans usually end up 12% over the estimate, so this is adjusted up",
-     "2 people, so about $49 a person × 2"
+     "2 people, so about $48 a person × 2"
     ],
     "basedOn": 88,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -2506,6 +2510,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -2546,16 +2551,18 @@
     "cents": 13000,
     "low": 10500,
     "high": 15500,
-    "perPersonCents": 4333,
+    "perPersonCents": 4266,
     "people": 3,
     "confidence": "high",
     "reasons": [
-     "Your last 88 dining purchases averaged $43",
+     "Your last 88 dining purchases were usually about $43",
+     "Evened out 3 unusually big amounts so they don't skew this",
      "Tax and tip are already in your past totals",
      "3 people, so about $43 a person × 3"
     ],
     "basedOn": 88,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -2574,18 +2581,20 @@
    "biased": {
     "cents": 14500,
     "low": 12000,
-    "high": 17500,
-    "perPersonCents": 4853,
+    "high": 17000,
+    "perPersonCents": 4778,
     "people": 3,
     "confidence": "high",
     "reasons": [
-     "Your last 88 dining purchases averaged $43",
+     "Your last 88 dining purchases were usually about $43",
+     "Evened out 3 unusually big amounts so they don't skew this",
      "Tax and tip are already in your past totals",
      "Your dining plans usually end up 12% over the estimate, so this is adjusted up",
-     "3 people, so about $49 a person × 3"
+     "3 people, so about $48 a person × 3"
     ],
     "basedOn": 88,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -2615,6 +2624,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -2631,10 +2641,10 @@
     ]
    },
    "simple": {
-    "cents": 3756,
+    "cents": 3723,
     "source": "your_history",
     "category": "Dining",
-    "basis": "Your average dining spend",
+    "basis": "Your typical dining spend",
     "needsInput": false
    },
    "category": "Dining"
@@ -2659,12 +2669,13 @@
     "people": 2,
     "confidence": "high",
     "reasons": [
-     "Your last 92 dining purchases averaged $26",
+     "Your last 92 dining purchases were usually about $26",
      "Tax and tip are already in your past totals",
      "2 people, so about $26 a person × 2"
     ],
     "basedOn": 92,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -2688,13 +2699,14 @@
     "people": 2,
     "confidence": "high",
     "reasons": [
-     "Your last 92 dining purchases averaged $26",
+     "Your last 92 dining purchases were usually about $26",
      "Tax and tip are already in your past totals",
      "Your dining plans usually end up 12% over the estimate, so this is adjusted up",
      "2 people, so about $30 a person × 2"
     ],
     "basedOn": 92,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -2724,6 +2736,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -2740,10 +2753,10 @@
     ]
    },
    "simple": {
-    "cents": 3756,
+    "cents": 3723,
     "source": "your_history",
     "category": "Dining",
-    "basis": "Your average dining spend",
+    "basis": "Your typical dining spend",
     "needsInput": false
    },
    "category": "Dining"
@@ -2768,11 +2781,12 @@
     "people": 2,
     "confidence": "high",
     "reasons": [
-     "Your last 42 coffee purchases averaged $6",
+     "Your last 42 coffee purchases were usually about $6",
      "2 people, so about $6 a person × 2"
     ],
     "basedOn": 42,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -2796,12 +2810,13 @@
     "people": 2,
     "confidence": "high",
     "reasons": [
-     "Your last 42 coffee purchases averaged $6",
+     "Your last 42 coffee purchases were usually about $6",
      "Your coffee plans usually end up 12% over the estimate, so this is adjusted up",
      "2 people, so about $7 a person × 2"
     ],
     "basedOn": 42,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -2830,6 +2845,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -2846,10 +2862,10 @@
     ]
    },
    "simple": {
-    "cents": 3756,
+    "cents": 3723,
     "source": "your_history",
     "category": "Dining",
-    "basis": "Your average dining spend",
+    "basis": "Your typical dining spend",
     "needsInput": false
    },
    "category": "Dining"
@@ -2870,16 +2886,18 @@
     "cents": 15500,
     "low": 12500,
     "high": 19500,
-    "perPersonCents": 3873,
+    "perPersonCents": 3831,
     "people": 4,
     "confidence": "high",
     "reasons": [
-     "Your last 108 dining purchases averaged $39",
+     "Your last 108 dining purchases were usually about $38",
+     "Evened out 2 unusually big amounts so they don't skew this",
      "Tax and tip are already in your past totals",
-     "4 people, so about $39 a person × 4"
+     "4 people, so about $38 a person × 4"
     ],
     "basedOn": 108,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -2896,32 +2914,34 @@
     ]
    },
    "biased": {
-    "cents": 17500,
+    "cents": 17000,
     "low": 14000,
     "high": 21500,
-    "perPersonCents": 4338,
+    "perPersonCents": 4291,
     "people": 4,
     "confidence": "high",
     "reasons": [
-     "Your last 108 dining purchases averaged $39",
+     "Your last 108 dining purchases were usually about $38",
+     "Evened out 2 unusually big amounts so they don't skew this",
      "Tax and tip are already in your past totals",
      "Your dining plans usually end up 12% over the estimate, so this is adjusted up",
      "4 people, so about $43 a person × 4"
     ],
     "basedOn": 108,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
-      "cents": 17500
+      "cents": 17000
      },
      {
       "label": "Nicer",
-      "cents": 24500
+      "cents": 24000
      },
      {
       "label": "Treat",
-      "cents": 35000
+      "cents": 34000
      }
     ]
    },
@@ -2939,6 +2959,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -2955,10 +2976,10 @@
     ]
    },
    "simple": {
-    "cents": 3756,
+    "cents": 3723,
     "source": "your_history",
     "category": "Dining",
-    "basis": "Your average dining spend",
+    "basis": "Your typical dining spend",
     "needsInput": false
    },
    "category": "Dining"
@@ -2979,16 +3000,18 @@
     "cents": 10500,
     "low": 7500,
     "high": 14500,
-    "perPersonCents": 3564,
+    "perPersonCents": 3539,
     "people": 3,
     "confidence": "high",
     "reasons": [
-     "Your last 123 dining purchases averaged $36",
+     "Your last 123 dining purchases were usually about $35",
+     "Evened out 2 unusually big amounts so they don't skew this",
      "Tax and tip are already in your past totals",
-     "3 people, so about $36 a person × 3"
+     "3 people, so about $35 a person × 3"
     ],
     "basedOn": 123,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -3008,17 +3031,19 @@
     "cents": 12000,
     "low": 8500,
     "high": 16000,
-    "perPersonCents": 3992,
+    "perPersonCents": 3964,
     "people": 3,
     "confidence": "high",
     "reasons": [
-     "Your last 123 dining purchases averaged $36",
+     "Your last 123 dining purchases were usually about $35",
+     "Evened out 2 unusually big amounts so they don't skew this",
      "Tax and tip are already in your past totals",
      "Your dining plans usually end up 12% over the estimate, so this is adjusted up",
      "3 people, so about $40 a person × 3"
     ],
     "basedOn": 123,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -3048,6 +3073,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -3064,10 +3090,10 @@
     ]
    },
    "simple": {
-    "cents": 3756,
+    "cents": 3723,
     "source": "your_history",
     "category": "Dining",
-    "basis": "Your average dining spend",
+    "basis": "Your typical dining spend",
     "needsInput": false
    },
    "category": "Dining"
@@ -3096,6 +3122,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -3124,6 +3151,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -3151,6 +3179,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -3199,6 +3228,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -3227,6 +3257,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -3254,6 +3285,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -3302,6 +3334,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -3330,6 +3363,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -3357,6 +3391,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -3406,6 +3441,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -3435,6 +3471,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -3463,6 +3500,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -3511,6 +3549,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -3539,6 +3578,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -3566,6 +3606,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -3615,6 +3656,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -3644,6 +3686,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -3672,6 +3715,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -3720,6 +3764,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -3748,6 +3793,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -3775,6 +3821,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -3823,6 +3870,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -3851,6 +3899,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -3878,6 +3927,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -3926,6 +3976,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -3954,6 +4005,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -3981,6 +4033,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -4029,6 +4082,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -4057,6 +4111,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -4084,6 +4139,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -4132,6 +4188,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -4160,6 +4217,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -4187,6 +4245,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -4235,6 +4294,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -4263,6 +4323,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -4290,6 +4351,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -4327,61 +4389,65 @@
     "known": true
    },
    "estimate": {
-    "cents": 17500,
+    "cents": 17000,
     "low": 14000,
-    "high": 21000,
-    "perPersonCents": 4333,
+    "high": 20500,
+    "perPersonCents": 4266,
     "people": 4,
     "confidence": "high",
     "reasons": [
-     "Your last 88 dining purchases averaged $43",
+     "Your last 88 dining purchases were usually about $43",
+     "Evened out 3 unusually big amounts so they don't skew this",
      "Tax and tip are already in your past totals",
      "4 people, so about $43 a person × 4"
     ],
     "basedOn": 88,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
-      "cents": 17500
+      "cents": 17000
      },
      {
       "label": "Nicer",
-      "cents": 24500
+      "cents": 24000
      },
      {
       "label": "Treat",
-      "cents": 35000
+      "cents": 34000
      }
     ]
    },
    "biased": {
-    "cents": 19500,
+    "cents": 19000,
     "low": 16000,
-    "high": 23500,
-    "perPersonCents": 4853,
+    "high": 23000,
+    "perPersonCents": 4778,
     "people": 4,
     "confidence": "high",
     "reasons": [
-     "Your last 88 dining purchases averaged $43",
+     "Your last 88 dining purchases were usually about $43",
+     "Evened out 3 unusually big amounts so they don't skew this",
      "Tax and tip are already in your past totals",
      "Your dining plans usually end up 12% over the estimate, so this is adjusted up",
-     "4 people, so about $49 a person × 4"
+     "4 people, so about $48 a person × 4"
     ],
     "basedOn": 88,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
-      "cents": 19500
+      "cents": 19000
      },
      {
       "label": "Nicer",
-      "cents": 27500
+      "cents": 26500
      },
      {
       "label": "Treat",
-      "cents": 39000
+      "cents": 38000
      }
     ]
    },
@@ -4399,6 +4465,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -4415,10 +4482,10 @@
     ]
    },
    "simple": {
-    "cents": 3756,
+    "cents": 3723,
     "source": "your_history",
     "category": "Dining",
-    "basis": "Your average dining spend",
+    "basis": "Your typical dining spend",
     "needsInput": false
    },
    "category": "Dining"
@@ -4439,15 +4506,17 @@
     "cents": 4500,
     "low": 3500,
     "high": 5000,
-    "perPersonCents": 4333,
+    "perPersonCents": 4266,
     "people": 1,
     "confidence": "high",
     "reasons": [
-     "Your last 88 dining purchases averaged $43",
+     "Your last 88 dining purchases were usually about $43",
+     "Evened out 3 unusually big amounts so they don't skew this",
      "Tax and tip are already in your past totals"
     ],
     "basedOn": 88,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -4466,17 +4535,19 @@
    "biased": {
     "cents": 5000,
     "low": 4000,
-    "high": 6000,
-    "perPersonCents": 4853,
+    "high": 5500,
+    "perPersonCents": 4778,
     "people": 1,
     "confidence": "high",
     "reasons": [
-     "Your last 88 dining purchases averaged $43",
+     "Your last 88 dining purchases were usually about $43",
+     "Evened out 3 unusually big amounts so they don't skew this",
      "Tax and tip are already in your past totals",
      "Your dining plans usually end up 12% over the estimate, so this is adjusted up"
     ],
     "basedOn": 88,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -4505,6 +4576,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -4542,61 +4614,65 @@
     "known": true
    },
    "estimate": {
-    "cents": 26000,
+    "cents": 25500,
     "low": 21500,
-    "high": 31000,
-    "perPersonCents": 4333,
+    "high": 30500,
+    "perPersonCents": 4266,
     "people": 6,
     "confidence": "high",
     "reasons": [
-     "Your last 88 dining purchases averaged $43",
+     "Your last 88 dining purchases were usually about $43",
+     "Evened out 3 unusually big amounts so they don't skew this",
      "Tax and tip are already in your past totals",
      "6 people, so about $43 a person × 6"
     ],
     "basedOn": 88,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
-      "cents": 26000
+      "cents": 25500
      },
      {
       "label": "Nicer",
-      "cents": 36500
+      "cents": 35500
      },
      {
       "label": "Treat",
-      "cents": 52000
+      "cents": 51000
      }
     ]
    },
    "biased": {
-    "cents": 29000,
+    "cents": 28500,
     "low": 24000,
-    "high": 35000,
-    "perPersonCents": 4853,
+    "high": 34500,
+    "perPersonCents": 4778,
     "people": 6,
     "confidence": "high",
     "reasons": [
-     "Your last 88 dining purchases averaged $43",
+     "Your last 88 dining purchases were usually about $43",
+     "Evened out 3 unusually big amounts so they don't skew this",
      "Tax and tip are already in your past totals",
      "Your dining plans usually end up 12% over the estimate, so this is adjusted up",
-     "6 people, so about $49 a person × 6"
+     "6 people, so about $48 a person × 6"
     ],
     "basedOn": 88,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
-      "cents": 29000
+      "cents": 28500
      },
      {
       "label": "Nicer",
-      "cents": 40500
+      "cents": 40000
      },
      {
       "label": "Treat",
-      "cents": 58000
+      "cents": 57000
      }
     ]
    },
@@ -4614,6 +4690,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -4662,6 +4739,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -4690,6 +4768,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -4717,6 +4796,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -4765,6 +4845,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -4793,6 +4874,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -4820,6 +4902,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -4839,7 +4922,7 @@
     "cents": 4959,
     "source": "your_history",
     "category": "Shopping",
-    "basis": "Your average shopping spend",
+    "basis": "Your typical shopping spend",
     "needsInput": false
    },
    "category": null
@@ -4868,6 +4951,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -4896,6 +4980,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -4923,6 +5008,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -4960,31 +5046,33 @@
     "known": true
    },
    "estimate": {
-    "cents": 14500,
+    "cents": 14000,
     "low": 10000,
     "high": 19000,
-    "perPersonCents": 3564,
+    "perPersonCents": 3539,
     "people": 4,
     "confidence": "high",
     "reasons": [
-     "Your last 123 dining purchases averaged $36",
+     "Your last 123 dining purchases were usually about $35",
+     "Evened out 2 unusually big amounts so they don't skew this",
      "Tax and tip are already in your past totals",
-     "4 people, so about $36 a person × 4"
+     "4 people, so about $35 a person × 4"
     ],
     "basedOn": 123,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
-      "cents": 14500
+      "cents": 14000
      },
      {
       "label": "Nicer",
-      "cents": 20500
+      "cents": 19500
      },
      {
       "label": "Treat",
-      "cents": 29000
+      "cents": 28500
      }
     ]
    },
@@ -4992,17 +5080,19 @@
     "cents": 16000,
     "low": 11500,
     "high": 21500,
-    "perPersonCents": 3992,
+    "perPersonCents": 3964,
     "people": 4,
     "confidence": "high",
     "reasons": [
-     "Your last 123 dining purchases averaged $36",
+     "Your last 123 dining purchases were usually about $35",
+     "Evened out 2 unusually big amounts so they don't skew this",
      "Tax and tip are already in your past totals",
      "Your dining plans usually end up 12% over the estimate, so this is adjusted up",
      "4 people, so about $40 a person × 4"
     ],
     "basedOn": 123,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -5032,6 +5122,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -5048,10 +5139,10 @@
     ]
    },
    "simple": {
-    "cents": 3756,
+    "cents": 3723,
     "source": "your_history",
     "category": "Dining",
-    "basis": "Your average dining spend",
+    "basis": "Your typical dining spend",
     "needsInput": false
    },
    "category": "Dining"
@@ -5081,6 +5172,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -5110,6 +5202,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -5138,6 +5231,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -5178,15 +5272,17 @@
     "cents": 4500,
     "low": 3500,
     "high": 5000,
-    "perPersonCents": 4333,
+    "perPersonCents": 4266,
     "people": 1,
     "confidence": "high",
     "reasons": [
-     "Your last 88 dining purchases averaged $43",
+     "Your last 88 dining purchases were usually about $43",
+     "Evened out 3 unusually big amounts so they don't skew this",
      "Tax and tip are already in your past totals"
     ],
     "basedOn": 88,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -5205,17 +5301,19 @@
    "biased": {
     "cents": 5000,
     "low": 4000,
-    "high": 6000,
-    "perPersonCents": 4853,
+    "high": 5500,
+    "perPersonCents": 4778,
     "people": 1,
     "confidence": "high",
     "reasons": [
-     "Your last 88 dining purchases averaged $43",
+     "Your last 88 dining purchases were usually about $43",
+     "Evened out 3 unusually big amounts so they don't skew this",
      "Tax and tip are already in your past totals",
      "Your dining plans usually end up 12% over the estimate, so this is adjusted up"
     ],
     "basedOn": 88,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -5244,6 +5342,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -5260,10 +5359,10 @@
     ]
    },
    "simple": {
-    "cents": 3756,
+    "cents": 3723,
     "source": "your_history",
     "category": "Dining",
-    "basis": "Your average dining spend",
+    "basis": "Your typical dining spend",
     "needsInput": false
    },
    "category": "Dining"
@@ -5288,12 +5387,13 @@
     "people": 2,
     "confidence": "high",
     "reasons": [
-     "Your last 110 dining purchases averaged $30",
+     "Your last 110 dining purchases were usually about $30",
      "Tax and tip are already in your past totals",
      "2 people, so about $30 a person × 2"
     ],
     "basedOn": 110,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -5317,13 +5417,14 @@
     "people": 2,
     "confidence": "high",
     "reasons": [
-     "Your last 110 dining purchases averaged $30",
+     "Your last 110 dining purchases were usually about $30",
      "Tax and tip are already in your past totals",
      "Your dining plans usually end up 12% over the estimate, so this is adjusted up",
      "2 people, so about $34 a person × 2"
     ],
     "basedOn": 110,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -5353,6 +5454,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -5401,6 +5503,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -5429,6 +5532,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -5456,6 +5560,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -5504,6 +5609,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -5532,6 +5638,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -5559,6 +5666,7 @@
     ],
     "basedOn": 0,
     "fromPlace": false,
+    "fromPlans": false,
     "options": [
      {
       "label": "Usual",
@@ -5615,10 +5723,10 @@
   {
    "title": "Grand Vin wine bar",
    "simple": {
-    "cents": 3756,
+    "cents": 3723,
     "source": "your_history",
     "category": "Dining",
-    "basis": "Your average dining spend",
+    "basis": "Your typical dining spend",
     "needsInput": false
    }
   },
@@ -5685,10 +5793,10 @@
   {
    "title": "Steak dinner at Keens",
    "simple": {
-    "cents": 3756,
+    "cents": 3723,
     "source": "your_history",
     "category": "Dining",
-    "basis": "Your average dining spend",
+    "basis": "Your typical dining spend",
     "needsInput": false
    }
   },
@@ -5781,12 +5889,12 @@
   }
  ],
  "averages": {
-  "Dining": 3756,
+  "Dining": 3723,
   "Shopping": 4959,
   "Coffee": 648,
   "Groceries": 6197,
   "Transport": 2579,
-  "Subscriptions": 1167
+  "Subscriptions": 1200
  },
  "duplicates": {
   "events": [
@@ -10320,7 +10428,7 @@
       "cents": 4500,
       "source": "your_history",
       "category": "Dining",
-      "basis": "Your last 88 dining purchases averaged $43",
+      "basis": "Your last 88 dining purchases were usually about $43",
       "needsInput": false,
       "fromPlace": false
      },
@@ -10675,9 +10783,9 @@
     {
      "word": "sam",
      "count": 3,
-     "avgActualCents": 9347,
+     "avgActualCents": 11200,
      "avgPlannedCents": 6000,
-     "suggestCents": 9500
+     "suggestCents": 11000
     },
     null,
     null,
@@ -10685,17 +10793,17 @@
     {
      "word": "drinks",
      "count": 3,
-     "avgActualCents": 9960,
+     "avgActualCents": 11200,
      "avgPlannedCents": 6333,
-     "suggestCents": 10000
+     "suggestCents": 11000
     },
     null,
     {
      "word": "drinks",
      "count": 3,
-     "avgActualCents": 8720,
+     "avgActualCents": 7480,
      "avgPlannedCents": 6667,
-     "suggestCents": 8500
+     "suggestCents": 7500
     }
    ],
    "bias": {
@@ -15533,7 +15641,7 @@
       "cents": 1500,
       "source": "your_history",
       "category": "Coffee",
-      "basis": "Your last 42 coffee purchases averaged $6",
+      "basis": "Your last 42 coffee purchases were usually about $6",
       "needsInput": false,
       "fromPlace": false
      },
@@ -15605,7 +15713,7 @@
       "cents": 5000,
       "source": "your_history",
       "category": "Dining",
-      "basis": "Your last 93 dining purchases averaged $45",
+      "basis": "Your last 93 dining purchases were usually about $44",
       "needsInput": false,
       "fromPlace": false
      },
@@ -16172,15 +16280,15 @@
     {
      "word": "birthday",
      "count": 3,
-     "avgActualCents": 6020,
+     "avgActualCents": 7480,
      "avgPlannedCents": 6333,
-     "suggestCents": 6000
+     "suggestCents": 7500
     },
     null,
     {
      "word": "bistro",
      "count": 3,
-     "avgActualCents": 7567,
+     "avgActualCents": 7400,
      "avgPlannedCents": 6000,
      "suggestCents": 7500
     },
@@ -16190,29 +16298,35 @@
     {
      "word": "bistro",
      "count": 3,
-     "avgActualCents": 7733,
+     "avgActualCents": 7900,
      "avgPlannedCents": 6000,
-     "suggestCents": 7500
+     "suggestCents": 8000
     },
     null,
     {
      "word": "sam",
      "count": 3,
-     "avgActualCents": 9347,
+     "avgActualCents": 11200,
      "avgPlannedCents": 6000,
-     "suggestCents": 9500
+     "suggestCents": 11000
     },
     null,
     null,
     null,
-    null,
+    {
+     "word": "birthday",
+     "count": 3,
+     "avgActualCents": 3100,
+     "avgPlannedCents": 5667,
+     "suggestCents": 3000
+    },
     null,
     {
      "word": "drinks",
      "count": 3,
-     "avgActualCents": 8720,
+     "avgActualCents": 7480,
      "avgPlannedCents": 6667,
-     "suggestCents": 8500
+     "suggestCents": 7500
     }
    ],
    "bias": {

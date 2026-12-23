@@ -12,7 +12,7 @@ import { buildDashboard, capDays } from "@/lib/view/dashboard";
 import { paceLimit } from "@/lib/view/spend-today";
 import { DOW_SHORT, exploreData, profileCategory } from "@/lib/view/explore";
 import { estimatePlan, planCategory, readTitle } from "@/lib/view/estimate";
-import { biasByCategory } from "@/lib/view/actuals";
+import { biasByCategory, learnedCost, planResults } from "@/lib/view/actuals";
 import { EstimateLine, PeopleStepper } from "./estimate-ui";
 import { PlanImpact } from "./afford-result";
 import { ActionForm, DemoCtx, Submit } from "./form";
@@ -67,7 +67,10 @@ export function PlanBuilder({ snapshot, today, nextPayday, events, calendarIncom
     if (!peopleTouched) setPeople(facts.people);
   }, [facts.people, peopleTouched]);
   const bias = useMemo(() => biasByCategory(snapshot, today), [snapshot, today]);
-  const estimate = useMemo(() => (cat ? estimatePlan({ ...facts, category: cat, people }, x, bias[cat] ?? 1) : null), [facts, cat, people, x, bias]);
+  // What your past plans with the same person or place really came to ("with Sam", "at Osteria").
+  const finished = useMemo(() => planResults(snapshot, today, 180), [snapshot, today]);
+  const learned = useMemo(() => (title.trim() ? learnedCost(finished, title, null) : null), [finished, title]);
+  const estimate = useMemo(() => (cat ? estimatePlan({ ...facts, category: cat, people }, x, bias[cat] ?? 1, learned) : null), [facts, cat, people, x, bias, learned]);
   // Until you type your own, the amount follows the estimate.
   useEffect(() => {
     if (estimate && !amountTouched) setAmount(String(estimate.cents / 100));

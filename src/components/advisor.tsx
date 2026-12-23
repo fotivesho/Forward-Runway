@@ -25,7 +25,7 @@ import { Modal } from "./modal";
 import { EstimateLine } from "./estimate-ui";
 import { estimatePlan, readTitle, type Estimate } from "@/lib/view/estimate";
 import { exploreData } from "@/lib/view/explore";
-import { biasByCategory, likeLastTime, planResults } from "@/lib/view/actuals";
+import { biasByCategory, learnedCost, likeLastTime, planResults } from "@/lib/view/actuals";
 import { EditPlanButton, PlanCtx } from "./calendar-forms";
 
 export const SPEND_CATEGORIES = ["Dining", "Groceries", "Coffee", "Shopping", "Transport", "Entertainment", "Gifts", "Personal care", "Health", "Travel", "Celebrations", "Home", "Other"];
@@ -168,8 +168,9 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
     const f = readTitle(event.title, event.category);
     if (!f.known) return null;
     const x = exploreData(planCtx.snapshot, planCtx.today);
-    return estimatePlan(f, x, biasByCategory(planCtx.snapshot, planCtx.today)[f.category] ?? 1);
-  }, [planCtx, event.title, event.category, event.capCents, duplicate, estimate.source]);
+    const learned = learnedCost(planResults(planCtx.snapshot, planCtx.today, 180), event.title, event.location, event.id);
+    return estimatePlan(f, x, biasByCategory(planCtx.snapshot, planCtx.today)[f.category] ?? 1, learned);
+  }, [planCtx, event.title, event.location, event.id, event.category, event.capCents, duplicate, estimate.source]);
   // "Like last time": past plans with the same person or place, and what they really came to.
   const like = useMemo(() => {
     if (!planCtx || duplicate || view.plannedCents <= 0 || event.date < planCtx.today) return null;

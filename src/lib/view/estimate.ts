@@ -48,6 +48,8 @@ export interface Estimate {
   basedOn: number;
   /** Based on your own visits to this exact place. */
   fromPlace?: boolean;
+  /** Based on what your past plans with this person or place really cost. */
+  fromPlans?: boolean;
   /** Suggestions to tap: usual, nicer, treat (already for this many people). */
   options: Array<{ label: string; cents: Cents }>;
 }
@@ -73,6 +75,87 @@ const SHARED = new Set(["Home", "Car", "Health", "Shopping", "Personal care"]);
 const TAX_TIP: Record<string, number> = { Dining: 0.28 };
 
 const round5 = (c: Cents) => Math.max(500, Math.round(c / 500) * 500);
+
+/** Per person or one purchase: false for kinds of plan that are one purchase whatever the number of people. */
+export const scalesWithPeople = (category: string) => !SHARED.has(category);
+
+/**
+ * A typical amount that one odd charge can't drag around.
+ * - 1 or 2 amounts: their average.
+ * - 3 or 4: the middle one (the median).
+ * - 5 or more: the average once anything far outside the usual range is pulled back to its edge
+ *   (winsorized). The usual range is the middle half of the amounts, widened by 1.5× its width each way;
+ *   that width counts as at least a quarter of the median, so a run of equal amounts doesn't flag every
+ *   small difference.
+ * `trimmedHigh` / `trimmedLow`: how many were pulled in.
+ */
+export interface Typical {
+  cents: Cents;
+  n: number;
+  trimmedHigh: number;
+  trimmedLow: number;
+}
+
+/** The p-quantile of sorted amounts, read between neighbours. */
+function quantile(sorted: number[], p: number): number {
+  const h = (sorted.length - 1) * p;
+  const lo = Math.floor(h);
+  const hi = Math.min(sorted.length - 1, lo + 1);
+  return sorted[lo]! + (sorted[hi]! - sorted[lo]!) * (h - lo);
+}
+
+export function typicalAmount(xs: Cents[]): Typical {
+  const s = [...xs].sort((a, b) => a - b);
+  const n = s.length;
+  if (n === 0) return { cents: 0, n, trimmedHigh: 0, trimmedLow: 0 };
+  if (n <= 2) return { cents: Math.round(s.reduce((a, c) => a + c, 0) / n), n, trimmedHigh: 0, trimmedLow: 0 };
+  if (n <= 4) return { cents: Math.round(quantile(s, 0.5)), n, trimmedHigh: 0, trimmedLow: 0 };
+  const q1 = quantile(s, 0.25);
+  const q3 = quantile(s, 0.75);
+  const spread = Math.max(q3 - q1, quantile(s, 0.5) * 0.25);
+  const lo = q1 - 1.5 * spread;
+  const hi = q3 + 1.5 * spread;
+  let sum = 0;
+  let trimmedHigh = 0;
+  let trimmedLow = 0;
+  for (const c of s) {
+    if (c > hi) trimmedHigh++;
+    if (c < lo) trimmedLow++;
+    sum += Math.min(hi, Math.max(lo, c));
+  }
+  return { cents: Math.round(sum / n), n, trimmedHigh, trimmedLow };
+}
+
+/** "Evened out one unusually big amount so it doesn't skew this", or null when nothing was. */
+export function trimNote(t: Pick<Typical, "trimmedHigh" | "trimmedLow">): string | null {
+  const k = t.trimmedHigh + t.trimmedLow;
+  if (!k) return null;
+  const what = t.trimmedHigh && t.trimmedLow ? "unusual" : t.trimmedHigh ? "unusually big" : "unusually small";
+  return k === 1 ? `Evened out one ${what} amount so it doesn't skew this` : `Evened out ${k} ${what} amounts so they don't skew this`;
+}
+
+/** A word that only says what kind of plan it is ("dinner", "concert"), not who or where. */
+export function isKindWord(w: string): boolean {
+  const t = ` ${w} `;
+  return MEAL_WORDS.some(([re]) => re.test(t)) || KIND_WORDS.some(([re]) => re.test(t));
+}
+
+/**
+ * What past plans with the same person or place really cost (actuals.ts learnedCost), per person where
+ * the cost grows with people. Put first in an estimate when there are 2 or more.
+ */
+export interface LearnedCost {
+  /** The shared word ("sam", "nove"). */
+  word: string;
+  /** It's a place ("at Nove"), not a person ("with Sam"). */
+  at: boolean;
+  count: number;
+  perPersonCents: Cents;
+  lowCents: Cents;
+  highCents: Cents;
+  trimmedHigh: number;
+  trimmedLow: number;
+}
 const pct = (xs: number[], p: number) => {
   const s = [...xs].sort((a, b) => a - b);
   return s[Math.min(s.length - 1, Math.max(0, Math.round((s.length - 1) * p)))] ?? 0;
@@ -136,8 +219,11 @@ function history(x: ExploreData | null, f: PlanFacts): { cat: Txn[]; place: Txn[
 /**
  * `bias`: how your finished plans of this kind compared with their estimates (1.06 = they usually
  * ran 6% over). New estimates are adjusted by it.
+ * `learned`: what your past plans with the same person or place really cost (actuals.ts learnedCost);
+ * first when there are 2 or more. Otherwise the place's history, then the kind's. Each one's typical
+ * amount (typicalAmount), so one unusual charge doesn't skew it.
  */
-export function estimatePlan(f: PlanFacts, x: ExploreData | null, bias = 1): Estimate {
+export function estimatePlan(f: PlanFacts, x: ExploreData | null, bias = 1, learned: LearnedCost | null = null): Estimate {
   const people = Math.max(1, Math.round(f.people || 1));
   const scales = !SHARED.has(f.category);
   const { cat, place } = history(x, f);
@@ -149,22 +235,36 @@ export function estimatePlan(f: PlanFacts, x: ExploreData | null, bias = 1): Est
   let basedOn = 0;
   const typical: [number, number, number] = f.meal ? [Math.round(MEAL[f.meal].per * 0.6), MEAL[f.meal].per, Math.round(MEAL[f.meal].per * 1.8)] : (TYPICAL[f.category] ?? TYPICAL.Other!);
 
-  if (place.length >= 2) {
+  let trim: string | null = null;
+  if (learned && learned.count >= 2) {
+    // What your past plans with this person or place really came to: the most specific evidence there is.
+    per = learned.perPersonCents;
+    low = learned.lowCents;
+    high = learned.highCents;
+    confidence = "high";
+    basedOn = learned.count;
+    reasons.push(`Your last ${learned.count} plans ${learned.at ? "at" : "with"} ${titleCase(learned.word)} came to about $${Math.round(per / 100)}${scales ? " a person" : ""}`);
+    trim = trimNote(learned);
+  } else if (place.length >= 2) {
     const a = place.map((t) => t.c);
-    per = Math.round(a.reduce((s, c) => s + c, 0) / a.length);
+    const t = typicalAmount(a);
+    per = t.cents;
     low = pct(a, 0.2);
     high = pct(a, 0.85);
     confidence = "high";
     basedOn = place.length;
-    reasons.push(`You've been to ${titleCase(f.place!)} ${place.length}×, about $${Math.round(per / 100)} each time`);
+    reasons.push(`You've been to ${titleCase(f.place!)} ${place.length}×, usually about $${Math.round(per / 100)}`);
+    trim = trimNote(t);
   } else if (cat.length >= 3) {
     const a = cat.map((t) => t.c);
-    per = Math.round(a.reduce((s, c) => s + c, 0) / a.length);
+    const t = typicalAmount(a);
+    per = t.cents;
     low = pct(a, 0.3);
     high = pct(a, 0.75);
     confidence = cat.length >= 8 ? "high" : "medium";
     basedOn = cat.length;
-    reasons.push(`Your last ${cat.length} ${f.category.toLowerCase()} purchases averaged $${Math.round(per / 100)}`);
+    reasons.push(`Your last ${cat.length} ${f.category.toLowerCase()} purchases were usually about $${Math.round(per / 100)}`);
+    trim = trimNote(t);
   } else {
     per = typical[1] * 100;
     low = typical[0] * 100;
@@ -179,9 +279,11 @@ export function estimatePlan(f: PlanFacts, x: ExploreData | null, bias = 1): Est
       reasons.push("Tax and tip included");
     }
   }
+  if (trim) reasons.push(trim);
   if (basedOn && TAX_TIP[f.category]) reasons.push("Tax and tip are already in your past totals");
 
-  if (bias !== 1) {
+  // Learned from your plans' real charges already: the estimate-vs-actual adjustment would count it twice.
+  if (bias !== 1 && !(learned && learned.count >= 2)) {
     per = Math.round(per * bias);
     low = Math.round(low * bias);
     high = Math.round(high * bias);
@@ -203,7 +305,8 @@ export function estimatePlan(f: PlanFacts, x: ExploreData | null, bias = 1): Est
     confidence,
     reasons,
     basedOn,
-    fromPlace: place.length >= 2,
+    fromPlace: !(learned && learned.count >= 2) && place.length >= 2,
+    fromPlans: !!(learned && learned.count >= 2),
     options: dedupe([
       { label: "Usual", cents },
       { label: "Nicer", cents: round5(Math.max(hi, cents * 1.4)) },

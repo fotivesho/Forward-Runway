@@ -136,7 +136,7 @@ export function estimateEventCost(
     }
     const avg = categoryAverages[rule.category];
     if (avg && avg > 0) {
-      return { cents: avg, source: "your_history", category: rule.category, basis: `Your average ${rule.category.toLowerCase()} spend`, needsInput: false };
+      return { cents: avg, source: "your_history", category: rule.category, basis: `Your typical ${rule.category.toLowerCase()} spend`, needsInput: false };
     }
     return { cents: rule.cents, source: "typical", category: rule.category, basis: `Typical ${rule.category.toLowerCase()} cost (estimate)`, needsInput: false };
   }

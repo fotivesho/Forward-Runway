@@ -55,9 +55,9 @@ import { pastWeekdays, planDays, roomSuggestion } from "../view/plan-days";
 import { cardBills, cardGuard, plansOnBill, roomWithCushion } from "../view/card-room";
 import { accountLines, goalDelays, goalLines, goalTime, netWorth } from "../view/accounts";
 import { buildEventViews, categoryAverages, eventCorrections } from "../view/dashboard";
-import { estimatePlan, planCategory, readTitle } from "../view/estimate";
+import { estimatePlan, planCategory, readTitle, trimNote, typicalAmount } from "../view/estimate";
 import { categoryList, exploreData, profileCategory } from "../view/explore";
-import { biasByCategory, likeLastTime, pairOptions, planResults } from "../view/actuals";
+import { biasByCategory, learnedCost, likeLastTime, pairOptions, planResults, type PlanResult } from "../view/actuals";
 import { estimateEventCost, normalizeTitle, similarity } from "../calendar/estimate";
 import { findDuplicates } from "../calendar/duplicates";
 import { autoPosted, looksLike } from "../data/match";
@@ -1589,6 +1589,30 @@ describe("iOS golden fixtures", () => {
       return { today, input: toEngineInput(snap, today), grade: g, line: g ? gradeLine(g) : null };
     });
     sync("forecast-grade.json", { cases });
+  });
+
+  test("typical amounts and what past plans really cost", () => {
+    // Typical amounts: few, many, a big outlier, a small one, all the same, evenly spread.
+    const lists = [[], [5_000], [4_000, 6_000], [3_000, 9_000, 4_000], [2_000, 2_500, 3_000, 40_000], [2_000, 2_200, 2_500, 2_400, 2_600, 30_000],
+      [5_000, 5_000, 5_000, 5_000, 5_200], [100, 5_000, 5_200, 5_100, 4_900, 5_050], [1_000, 2_000, 3_000, 4_000, 5_000, 6_000, 7_000], [800, 9_000, 9_100, 9_500, 8_800, 30_000, 9_200]];
+    const typical = lists.map((xs) => ({ xs, t: typicalAmount(xs), note: trimNote(typicalAmount(xs)) }));
+    // Finished plans: dinners with Sam (one blowout), a party of 4 at Osteria, a haircut (one purchase), coffee.
+    const r = (eventId: string, title: string, category: string, planned: number, actual: number | null): PlanResult =>
+      ({ eventId, title, date: "2026-11-20", category, plannedCents: planned, actual: actual == null ? null : { cents: actual, description: title, date: "2026-11-20", txnId: `t-${eventId}` }, confirmed: false, diffCents: actual == null ? null : actual - planned });
+    const results = [
+      r("a", "Dinner with Sam", "Dining", 7_000, 9_100), r("b", "Dinner with Sam", "Dining", 7_000, 8_800), r("c", "Dinner w/ Sam", "Dining", 8_000, 9_500),
+      r("d", "Dinner with Sam", "Dining", 8_000, 31_000), r("e", "Drinks with Sam", "Dining", 4_000, 6_200), r("f", "Dinner with Sam", "Dining", 7_000, null),
+      r("g", "Dinner at Osteria Nove for 4", "Dining", 20_000, 26_000), r("h", "Lunch at Osteria Nove", "Dining", 4_000, 3_600),
+      r("i", "Haircut at Supercuts", "Personal care", 3_000, 3_500), r("j", "Haircut at Supercuts", "Personal care", 3_000, 3_300),
+      r("k", "Coffee", "Coffee", 600, 550), r("l", "Coffee", "Coffee", 600, 700),
+    ];
+    const asks: Array<[string, string | null]> = [["Dinner with Sam", null], ["Dinner with Sam and Priya", null], ["Brunch", "Osteria Nove"], ["Haircut at Supercuts", null], ["Coffee with Bobby", null], ["Concert", null]];
+    const learned = asks.map(([title, location]) => {
+      const l = learnedCost(results, title, location, "a");
+      const f = readTitle(title);
+      return { title, location, learned: l, facts: f, estimate: estimatePlan(f, null, 1.2, l) };
+    });
+    sync("learned-costs.json", { typical, results, learned });
   });
 
   test("the weekly check-in: the day that ran over, and why", () => {

@@ -7,7 +7,7 @@ import { addDays, diffDays, type ISODate } from "../dates";
 import type { Cents } from "../money";
 import { isNotSpending, notSpendingTxn } from "../categories";
 import type { Snapshot } from "../data/snapshot";
-import { readTitle } from "./estimate";
+import { isKindWord, readTitle, scalesWithPeople, typicalAmount, type LearnedCost } from "./estimate";
 
 export interface PlanResult {
   eventId: string;
@@ -111,7 +111,7 @@ export interface LikeLastTime {
   /** The shared word that ties them ("sam", "osteria"). */
   word: string;
   count: number;
-  /** Average real charge of those plans. */
+  /** What those plans typically really cost (typicalAmount, so one unusual one doesn't skew it). */
   avgActualCents: Cents;
   /** What they were planned at, on average. */
   avgPlannedCents: Cents;
@@ -130,13 +130,40 @@ export function likeLastTime(results: PlanResult[], title: string, location: str
   for (const word of words) {
     const rs = results.filter((r) => r.actual && r.eventId !== eventId && norm(r.title).split(" ").includes(word));
     if (rs.length < 2) continue;
-    const avgActualCents = Math.round(rs.reduce((t, r) => t + r.actual!.cents, 0) / rs.length);
+    // Typical, not the plain average: one unusual night out doesn't move it.
+    const avgActualCents = typicalAmount(rs.map((r) => r.actual!.cents)).cents;
     const avgPlannedCents = Math.round(rs.reduce((t, r) => t + r.plannedCents, 0) / rs.length);
     if (!best || rs.length > best.count) best = { word, count: rs.length, avgActualCents, avgPlannedCents, suggestCents: Math.max(500, Math.round(avgActualCents / 500) * 500) };
   }
   if (!best || plannedCents <= 0) return null;
   const off = best.avgActualCents - plannedCents;
   return Math.abs(off) >= 500 && Math.abs(off) / plannedCents >= 0.1 ? best : null;
+}
+
+/**
+ * What your past plans with the same person or place really cost, for a new plan's estimate. Words in its
+ * title and place that aren't just the kind of plan ("sam", "osteria", not "dinner"), matched against
+ * finished plans with a real charge (2+ needed; the word with the most wins). Per person where the cost
+ * grows with people (each past plan's own head count, from its title), and typical, not the plain
+ * average, so one unusual night doesn't skew it.
+ */
+export function learnedCost(results: PlanResult[], title: string, location: string | null | undefined, eventId?: string): LearnedCost | null {
+  const words = [...new Set(norm(`${title} ${location ?? ""}`).split(" ").filter((w) => w.length > 2 && !STOP.has(w) && !isKindWord(w)))];
+  const places = new Set(norm(`${readTitle(title).place ?? ""} ${location ?? ""}`).split(" "));
+  let best: LearnedCost | null = null;
+  for (const word of words) {
+    const rs = results.filter((r) => r.actual && r.eventId !== eventId && norm(r.title).split(" ").includes(word));
+    if (rs.length < 2 || (best && rs.length <= best.count)) continue;
+    const per = rs.map((r) => {
+      const f = readTitle(r.title, r.category);
+      return Math.round(r.actual!.cents / (scalesWithPeople(f.category) ? Math.max(1, f.people) : 1));
+    });
+    const t = typicalAmount(per);
+    const sorted = [...per].sort((a, b) => a - b);
+    const at = (p: number) => sorted[Math.min(sorted.length - 1, Math.max(0, Math.round((sorted.length - 1) * p)))]!;
+    best = { word, at: places.has(word), count: rs.length, perPersonCents: t.cents, lowCents: at(0.2), highCents: at(0.85), trimmedHigh: t.trimmedHigh, trimmedLow: t.trimmedLow };
+  }
+  return best;
 }
 
 /** How much to adjust new estimates per kind of plan (only once there are 2+ finished plans). */

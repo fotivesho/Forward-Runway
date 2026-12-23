@@ -65,7 +65,10 @@ struct PlanBuilder: View {
         f.category = kind
         f.people = people
         let bias = PlanResults.bias(state.input, events: state.book.events, corrections: state.book.corrections)[kind] ?? 1
-        return SmartEstimate.estimate(f, SmartEstimate.spending(state.input), bias: bias)
+        // What your past plans with the same person or place ("with Sam", "at Osteria") really came to.
+        let name = title.trimmingCharacters(in: .whitespaces)
+        let learned = name.isEmpty ? nil : PlanResults.learnedCost(PlanResults.of(state.input, events: state.book.events, corrections: state.book.corrections, days: 180), title: name, location: nil)
+        return SmartEstimate.estimate(f, SmartEstimate.spending(state.input), bias: bias, learned: learned)
     }
 
     /// What this paycheck already has to cover.
