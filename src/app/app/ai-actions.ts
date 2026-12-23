@@ -24,6 +24,7 @@ import { checkFixes, merchantsToCheck, type CategoryFix } from "@/lib/ai/categor
 import { checkGroups, merchantNames } from "@/lib/ai/merchants";
 import { askRequest, type AskContext } from "@/lib/ai/ask";
 import { builtinAnswer } from "@/lib/ai/ask-builtin";
+import { askWhatIf, whatIfFollowUps, type AskWhatIf } from "@/lib/ai/ask-whatif";
 import { TRENDS_SYSTEM, trendFacts, trendsKey, type TrendsRead } from "@/lib/ai/trends";
 import { checkMatches, matchCandidates, matchFacts, openMatches, type PlanMatch } from "@/lib/ai/match";
 
@@ -115,11 +116,18 @@ export async function explainMonth(fresh = false): Promise<AiOk<MonthStory> | Ai
   return { ok: true, data: out };
 }
 
-export type Answer = { answer: string; followUps: string[] };
+export type Answer = { answer: string; followUps: string[]; /** A what-if the forecast ran for this question, to draw. */ whatIf?: AskWhatIf };
 
 /** "Ask your money": a question about their own spending, answered from their numbers. */
 export async function askMoney(question: string, context?: AskContext): Promise<AiOk<Answer> | AiFail> {
   if (String(question).trim().length < 3) return { ok: false, reason: "failed", message: "Ask a question about your money." };
+  // A what-if is run by the forecast itself: its own numbers and words, a chart, and no smart help used.
+  const me = await getUser();
+  if (me.user) {
+    const mine = await getAppSession();
+    const w = askWhatIf(mine.snapshot, mine.today, String(question).trim());
+    if (w) return { ok: true, data: { answer: w.answer, followUps: whatIfFollowUps(w), whatIf: w } };
+  }
   const r = await ready("ask");
   if (isFail(r)) {
     // Smart help off, not set up or used up: the questions the app can answer from its own numbers still get one.

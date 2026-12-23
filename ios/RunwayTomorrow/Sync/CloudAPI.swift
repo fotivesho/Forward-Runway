@@ -377,4 +377,27 @@ nonisolated struct AskReply: Decodable, Sendable {
     let answer: String?
     let followUps: [String]?
     let message: String?
+    /// A what-if the website's forecast ran for this question, to draw (src/lib/ai/ask-whatif.ts).
+    let whatIf: AskWhatIf?
+}
+
+/// The website's what-if: your cash as things stand and with the change, day by day.
+nonisolated struct AskWhatIf: Decodable, Sendable, Hashable {
+    struct Point: Decodable, Sendable, Hashable { let cents: Int; let date: String }
+    struct Low: Decodable, Sendable, Hashable { let now: Point; let then: Point }
+    struct Chart: Decodable, Sendable, Hashable {
+        let dates: [String]
+        let now: [Int]
+        let then: [Int]
+        let floorCents: Int
+        let mark: String
+        let low: Low
+    }
+    struct Labels: Decodable, Sendable, Hashable { let now: String; let then: String }
+    let kind: String
+    let title: String
+    let verdict: String
+    let answer: String
+    let chart: Chart
+    let labels: Labels
 }

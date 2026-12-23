@@ -8,8 +8,10 @@ import { useSmart } from "./smart-ctx";
 import { Modal } from "./modal";
 import { builtinChips, closestBuiltin, screenFor } from "@/lib/ai/ask-chips";
 import { askDemo } from "@/app/demo/ask-action";
+import { AskWhatIfChart } from "./ask-whatif-chart";
+import type { AskWhatIf } from "@/lib/ai/ask-whatif";
 
-type Turn = { q: string; a: string | null; error?: string; followUps: string[]; /** The demo's closest question to what you typed. */ asked?: string };
+type Turn = { q: string; a: string | null; error?: string; followUps: string[]; whatIf?: AskWhatIf; /** The demo's closest question to what you typed. */ asked?: string };
 
 /**
  * Ask, from anywhere: a floating button on every screen (when smart help is on) that opens a chat about
@@ -57,7 +59,7 @@ export function AskFab({ demo = false, builtinOnly = false }: { demo?: boolean; 
     setTurns((t) => [...t, { q: text, a: null, followUps: [], asked: mapped.trim().toLowerCase().replace(/[?.!\s]+$/, "") !== text.trim().toLowerCase().replace(/[?.!\s]+$/, "") ? mapped : undefined }]);
     start(async () => {
       const r = await (demo ? askDemo : askMoney)(mapped, { screen: screen.name, before: prior?.a ? { q: prior.q, a: prior.a } : undefined });
-      setTurns((t) => t.map((x, i) => (i === t.length - 1 ? (r.ok ? { ...x, a: r.data.answer, followUps: r.data.followUps } : { ...x, error: r.message }) : x)));
+      setTurns((t) => t.map((x, i) => (i === t.length - 1 ? (r.ok ? { ...x, a: r.data.answer, followUps: r.data.followUps, whatIf: r.data.whatIf } : { ...x, error: r.message }) : x)));
     });
   };
   const askRef = useRef(ask);
@@ -98,6 +100,7 @@ export function AskFab({ demo = false, builtinOnly = false }: { demo?: boolean; 
               <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-brand px-3 py-2 text-sm text-[var(--color-brand-ink)]">{t.q}</p>
               {t.asked && <p className="text-[11px] text-faint">Answering: {t.asked}</p>}
               {t.a && <p className="w-fit max-w-[92%] whitespace-pre-line rounded-2xl rounded-bl-md bg-surface-2 px-3 py-2 text-sm leading-relaxed text-ink">{t.a}</p>}
+              {t.whatIf && <AskWhatIfChart w={t.whatIf} />}
               {!t.a && !t.error && busy && i === turns.length - 1 && <div className="h-10 w-2/3 animate-pulse rounded-2xl bg-line/70" aria-label="Thinking" />}
               {t.error && <p className="text-sm text-muted">{t.error}</p>}
             </div>

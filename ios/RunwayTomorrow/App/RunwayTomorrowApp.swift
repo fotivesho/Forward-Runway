@@ -177,6 +177,7 @@ struct AskSheet: View {
         var a: String?
         var error: String?
         var followUps: [String] = []
+        var whatIf: AskWhatIf?
     }
 
     /// The screen's name, as the website names it.
@@ -238,6 +239,7 @@ struct AskSheet: View {
                                         .padding(.horizontal, 12).padding(.vertical, 8)
                                         .background(Theme.surface, in: .rect(cornerRadius: 16, style: .continuous))
                                         .textSelection(.enabled)
+                                    if let w = t.whatIf { AskWhatIfChart(w: w) }
                                 } else if let e = t.error {
                                     Text(e).font(.footnote).foregroundStyle(.secondary)
                                 } else {
@@ -308,6 +310,7 @@ struct AskSheet: View {
                 if r.ok, let a = r.answer {
                     turns[i].a = a
                     turns[i].followUps = r.followUps ?? []
+                    turns[i].whatIf = r.whatIf
                     // A smart answer comes with follow-ups; a built-in one doesn't.
                     if !(r.followUps ?? []).isEmpty { builtinOnly = false }
                 } else {

@@ -6,6 +6,7 @@ import { askRequest } from "@/lib/ai/ask";
 import * as S from "@/lib/ai/schemas";
 import { builtinAnswer } from "@/lib/ai/ask-builtin";
 import { buildDashboard } from "@/lib/view/dashboard";
+import { askWhatIf, whatIfFollowUps } from "@/lib/ai/ask-whatif";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -20,6 +21,9 @@ export async function POST(req: Request) {
   const body = (await req.json().catch(() => null)) as { question?: unknown; screen?: unknown; before?: { q?: unknown; a?: unknown } } | null;
   const question = typeof body?.question === "string" ? body.question : "";
   if (question.trim().length < 3) return NextResponse.json({ ok: false, message: "Ask a question about your money." });
+  // A what-if is run by the forecast itself: its own numbers and words, a chart to draw, and no smart help used.
+  const w = askWhatIf(m.snapshot, m.today, question.trim().slice(0, 300));
+  if (w) return NextResponse.json({ ok: true, answer: w.answer, followUps: whatIfFollowUps(w), whatIf: w });
   // Smart help off or used up: the questions the app can answer from its own numbers still get one.
   const builtin = (message: string) => {
     const a = builtinAnswer(buildDashboard(m.snapshot, m.today, 90), m.today, question.trim(), m.snapshot);

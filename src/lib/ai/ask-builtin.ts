@@ -11,6 +11,7 @@ import { goalLines } from "../view/accounts";
 import { goalPace } from "../engine/goal-fit";
 import { spendingByCategory } from "../engine/spending";
 import { cardBills } from "../view/card-room";
+import { askWhatIf } from "./ask-whatif";
 export { BUILTIN_QUESTIONS } from "./ask-chips";
 
 
@@ -24,6 +25,11 @@ const $c = (cents: number) => (cents % 100 === 0 ? $(cents) : `$${(Math.abs(cent
  * Returns null for a question it doesn't cover.
  */
 export function builtinAnswer(m: DashboardModel, today: ISODate, question: string, s?: Snapshot): string | null {
+  // A what-if is run by the forecast itself (ask-whatif.ts).
+  if (s && affordAmount(question) == null) {
+    const w = askWhatIf(s, today, question);
+    if (w) return w.answer;
+  }
   const pay = m.nextPayday;
   const period = m.payPeriods[0];
   if (question === "Why is today's limit this number?") {

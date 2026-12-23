@@ -8,8 +8,9 @@ import { screenFor } from "@/lib/ai/ask-chips";
 import * as S from "@/lib/ai/schemas";
 import { builtinAnswer } from "@/lib/ai/ask-builtin";
 import { buildDashboard } from "@/lib/view/dashboard";
+import { askWhatIf, whatIfFollowUps, type AskWhatIf } from "@/lib/ai/ask-whatif";
 
-type Result = { ok: true; data: { answer: string; followUps: string[] } } | { ok: false; reason: "setup" | "failed"; message: string };
+type Result = { ok: true; data: { answer: string; followUps: string[]; whatIf?: AskWhatIf } } | { ok: false; reason: "setup" | "failed"; message: string };
 
 const SCREENS = ["/", "/spend", "/spend/bills", "/spend/trends", "/spend/transactions", "/plan", "/accounts", "/forecast", "/settings"];
 const STARTERS = new Set(SCREENS.flatMap((p) => screenFor(p).chips));
@@ -22,7 +23,13 @@ const saved = new Map<string, string>();
  * data is read, and each question is answered at most once a day per server.
  */
 export async function askDemo(question: string, context?: { screen?: string }): Promise<Result> {
-  const q = String(question).trim();
+  const q = String(question).trim().slice(0, 300);
+  // A what-if is run by the forecast itself, on the demo's fictional money.
+  {
+    const { snapshot, today } = await getDemoSession();
+    const w = askWhatIf(snapshot, today, q);
+    if (w) return { ok: true, data: { answer: w.answer, followUps: whatIfFollowUps(w), whatIf: w } };
+  }
   if (!STARTERS.has(q) && affordAmount(q) == null && !typedTopic(q) && q !== "How much cash do I have?") return { ok: false, reason: "failed", message: "The demo answers the suggested questions. In your own account you can ask anything." };
   if (!aiConfigured()) {
     // Without smart help, the questions the app can answer from its own numbers still get an answer.

@@ -7,7 +7,7 @@ export function screenFor(path: string): { name: string; chips: string[] } {
   if (p.startsWith("/spend/transactions") || p.startsWith("/activity")) return { name: "Activity", chips: ["What did I spend most on this week?", "Any charges that look unusual?", "How much do I spend on coffee?"] };
   if (p.startsWith("/spend")) return { name: "Budget", chips: ["Which budget am I furthest over?", "How does this month compare to usual?", "Where is most of my money going?"] };
   if (p.startsWith("/plan") || p.startsWith("/plans") || p.startsWith("/what-if") || p.startsWith("/calendar"))
-    return { name: "Plan", chips: ["What's my biggest cost coming up?", "When is my lowest balance?", "How much have I set aside for plans?"] };
+    return { name: "Plan", chips: ["What if my paycheck is a week late?", "What's my biggest cost coming up?", "When is my lowest balance?", "How much have I set aside for plans?"] };
   if (p.startsWith("/accounts")) return { name: "Accounts", chips: ["How is my net worth changing?", "Which card should I pay down first?", "How long would my savings last?", "How much cash do I have?"] };
   if (p.startsWith("/forecast")) return { name: "Forecast", chips: ["When is my lowest balance?", "Why does my balance dip?", "What's coming out before payday?"] };
   if (p.startsWith("/settings")) return { name: "Settings", chips: ["What can smart help do?", "What are all my subscriptions?"] };
@@ -27,6 +27,7 @@ export const BUILTIN_QUESTIONS = new Set([
   "What's coming out before payday?",
   "What are all my subscriptions?",
   "How much cash do I have?",
+  "What if my paycheck is a week late?",
 ]);
 
 /** The screen's questions that can be answered without smart help (Today's when none of its own can). */
@@ -102,6 +103,8 @@ export function typedTopic(text: string): "payday" | "budget" | "goal" | "spend"
 /** The built-in question closest to what you typed, or null when nothing fits. */
 export function closestBuiltin(text: string): string | null {
   const t = text.toLowerCase().replace(/[’']/g, "'");
+  // A what-if the forecast can run (a late paycheck, skipping a plan, affording something by name): answered as itself.
+  if (/\bwhat if\b|\b(skip|cancel|afford)\b|\blate\b/.test(t)) return text.trim();
   // An amount to check: answered as itself ("Can I afford it?" with that amount).
   if (affordAmount(text) != null) return text.trim();
   // Payday, a budget's room, a goal: answered as themselves, from your own numbers.

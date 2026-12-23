@@ -278,12 +278,12 @@ final class CloudSync {
 
     /// Ask about your money (through the website). Signed out or offline: a short reason instead.
     func ask(_ question: String, screen: String, before: (q: String, a: String)?) async -> AskReply {
-        guard signedIn else { return AskReply(ok: false, answer: nil, followUps: nil, message: "Sign in under Accounts to ask about your money.") }
+        guard signedIn else { return AskReply(ok: false, answer: nil, followUps: nil, message: "Sign in under Accounts to ask about your money.", whatIf: nil) }
         do {
             let (_, session) = try await live()
             return try await CloudAPI.ask(site: site, session, question: question, screen: screen, before: before)
         } catch {
-            return AskReply(ok: false, answer: nil, followUps: nil, message: "Couldn't reach the website. Try again in a moment.")
+            return AskReply(ok: false, answer: nil, followUps: nil, message: "Couldn't reach the website. Try again in a moment.", whatIf: nil)
         }
     }
 
