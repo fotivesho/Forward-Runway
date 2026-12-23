@@ -126,6 +126,15 @@ export function typicalAmount(xs: Cents[]): Typical {
   return { cents: Math.round(sum / n), n, trimmedHigh, trimmedLow };
 }
 
+/** Above this, an amount is far outside the usual range (typicalAmount's upper edge); null under 5 amounts. */
+export function highFence(xs: Cents[]): number | null {
+  if (xs.length < 5) return null;
+  const s = [...xs].sort((a, b) => a - b);
+  const q1 = quantile(s, 0.25);
+  const q3 = quantile(s, 0.75);
+  return q3 + 1.5 * Math.max(q3 - q1, quantile(s, 0.5) * 0.25);
+}
+
 /** "Evened out one unusually big amount so it doesn't skew this", or null when nothing was. */
 export function trimNote(t: Pick<Typical, "trimmedHigh" | "trimmedLow">): string | null {
   const k = t.trimmedHigh + t.trimmedLow;

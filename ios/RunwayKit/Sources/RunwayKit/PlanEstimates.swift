@@ -507,6 +507,15 @@ public enum SmartEstimate {
         return Typical(cents: ForecastEngine.jsRound(sum / Double(n)), n: n, trimmedHigh: high, trimmedLow: low)
     }
 
+    /// Above this, an amount is far outside the usual range (typicalAmount's upper edge); nil under 5 amounts.
+    public static func highFence(_ xs: [Cents]) -> Double? {
+        if xs.count < 5 { return nil }
+        let s = xs.sorted().map(Double.init)
+        let q1 = quantile(s, 0.25)
+        let q3 = quantile(s, 0.75)
+        return q3 + 1.5 * max(q3 - q1, quantile(s, 0.5) * 0.25)
+    }
+
     /// "Evened out one unusually big amount so it doesn't skew this", or nil when nothing was.
     public static func trimNote(high: Int, low: Int) -> String? {
         let k = high + low

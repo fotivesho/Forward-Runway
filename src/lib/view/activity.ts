@@ -2,6 +2,7 @@ import { addDays, addMonths, daysInMonth, type ISODate } from "../dates";
 import type { OneTimeTransaction, RecurringRule } from "../engine";
 import { notSpendingTxn } from "../categories";
 import { looksLike } from "../data/match";
+import { highFence, typicalAmount } from "./estimate";
 
 /** Bill categories (as Budget has them): never everyday spending. */
 const BILL_CATEGORIES = new Set(["Housing", "Utilities", "Insurance", "Subscriptions", "Debt"]);
@@ -154,4 +155,98 @@ export function activityMonth(txns: OneTimeTransaction[], today: ISODate, rules:
     lumpyFrom: lumpy ? extra.slice(0, 3).map((e) => e.category) : [],
     bigOnes,
   };
+}
+
+/** One reason a category moved: your plans, a big one-off buy, or the everyday habit. */
+export type WhyPart = {
+  kind: "plans" | "big" | "often" | "fewer" | "bigger" | "smaller";
+  /** What it added (+) or took off (−) against a usual month by now. */
+  cents: number;
+  /** The reason in words, without the amount ("Everyday coffee more often: 9 times so far, usually 3 by now"). */
+  text: string;
+};
+/** Why one category is off its usual pace: the gap split into its causes, biggest first. */
+export type WhyMoved = { category: string; gapCents: number; parts: WhyPart[] };
+
+const dollars = (c: number) => `$${Math.round(Math.abs(c) / 100).toLocaleString("en-US")}`;
+const titled = (xs: string[]) => (xs.length <= 2 ? xs.join(" and ") : `${xs.slice(0, 2).join(", ")} and ${xs.length - 2} more`);
+
+/**
+ * Why each moved category went the way it did, the gap split three ways, each against what that part
+ * usually adds by this day of the month (the average of the months the usual month is made from):
+ * - plans: charges matched to your plans (planned maps a charge's id to its plan's title);
+ * - big: one-offs and charges far above that category's usual range (typicalAmount's upper edge);
+ * - the everyday habit: the rest, as more or fewer purchases, or bigger or smaller ones each time.
+ * The parts add up to the gap exactly (the habit takes what's left). Parts under $10 aren't listed.
+ */
+export function whyMoved(txns: OneTimeTransaction[], today: ISODate, rules: RecurringRule[], moved: Moved[], planned: Map<string, string>): WhyMoved[] {
+  if (moved.length === 0) return [];
+  const counts = everydayTxn(rules);
+  const monthStart = `${today.slice(0, 7)}-01` as ISODate;
+  const dayCount = Number(today.slice(8, 10));
+  const monthDays = daysInMonth(Number(today.slice(0, 4)), Number(today.slice(5, 7)));
+  const histFrom = addMonths(monthStart, -3);
+  const histTo = addDays(monthStart, -1);
+  const months = [0, 1, 2].map((i) => addMonths(histFrom, i).slice(0, 7));
+  const monthTotal = [0, 0, 0];
+  for (const t of txns) if (counts(t) && t.date >= histFrom && t.date <= histTo) {
+    const mi = months.indexOf(t.date.slice(0, 7));
+    if (mi >= 0) monthTotal[mi] = (monthTotal[mi] ?? 0) + t.amountCents;
+  }
+  const seen = Math.max(1, [0, 1, 2].filter((i) => monthTotal[i]! > 0).length);
+  const byNow = (c: number) => Math.round((c / seen) * dayCount / monthDays);
+  return moved.map((m) => {
+    const inCat = (t: OneTimeTransaction) => counts(t) && nameOf(t) === m.category;
+    // History as the usual month counts it: no confirmed one-offs.
+    const hist = txns.filter((t) => inCat(t) && !t.oneOff && t.date >= histFrom && t.date <= histTo && months.includes(t.date.slice(0, 7)));
+    const now = txns.filter((t) => inCat(t) && t.date >= monthStart && t.date <= today);
+    const fence = highFence(hist.filter((t) => !planned.has(t.id)).map((t) => t.amountCents));
+    const kind = (t: OneTimeTransaction) => (planned.has(t.id) ? "plan" : t.oneOff || (fence != null && t.amountCents > fence) ? "big" : "habit");
+    const sum = (xs: OneTimeTransaction[]) => xs.reduce((a, t) => a + t.amountCents, 0);
+    const nowPlans = now.filter((t) => kind(t) === "plan");
+    const nowBig = now.filter((t) => kind(t) === "big").sort((a, b) => b.amountCents - a.amountCents || cmp(a.id, b.id));
+    const nowHabit = now.filter((t) => kind(t) === "habit");
+    const histHabit = hist.filter((t) => kind(t) === "habit");
+    const gap = m.nowCents - m.byNowCents;
+    const planPart = sum(nowPlans) - byNow(sum(hist.filter((t) => kind(t) === "plan")));
+    const bigPart = sum(nowBig) - byNow(sum(hist.filter((t) => kind(t) === "big")));
+    const habitPart = gap - planPart - bigPart;
+    const parts: WhyPart[] = [];
+    if (Math.abs(planPart) >= 1_000) {
+      const titles = [...new Set(nowPlans.map((t) => planned.get(t.id)!))];
+      parts.push({ kind: "plans", cents: planPart, text: planPart > 0
+        ? `${titles.length === 1 ? "Your plan" : `${titles.length} plans`}: ${titled(titles)}`
+        : titles.length ? `Fewer plans than usual: just ${titled(titles)}` : "No plans yet this month" });
+    }
+    if (Math.abs(bigPart) >= 1_000) {
+      const top = nowBig[0];
+      parts.push({ kind: "big", cents: bigPart, text: bigPart > 0 && top
+        ? `${nowBig.length === 1 ? "One big buy" : `${nowBig.length} big buys`}: ${top.description} (${dollars(top.amountCents)})${nowBig.length > 1 ? " and more" : ""}`
+        : "Fewer big buys than usual" });
+    }
+    if (Math.abs(habitPart) >= 1_000) {
+      const timesNow = nowHabit.length;
+      const timesUsual = Math.round((histHabit.length / seen) * dayCount / monthDays);
+      const eachNow = typicalAmount(nowHabit.map((t) => t.amountCents)).cents;
+      const eachUsual = typicalAmount(histHabit.map((t) => t.amountCents)).cents;
+      const what = m.category.toLowerCase();
+      // Which explains more: how often, or how much each time.
+      const oftenPart = (timesNow - timesUsual) * eachUsual;
+      const often = Math.sign(oftenPart) === Math.sign(habitPart) && Math.abs(oftenPart) * 2 >= Math.abs(habitPart);
+      const more = habitPart > 0;
+      parts.push(often
+        ? { kind: more ? "often" : "fewer", cents: habitPart, text: `Everyday ${what} ${more ? "more" : "less"} often: ${timesNow} ${timesNow === 1 ? "time" : "times"} so far, usually ${timesUsual} by now` }
+        : { kind: more ? "bigger" : "smaller", cents: habitPart, text: `Everyday ${what} ${more ? "bigger" : "smaller"} each time: about ${dollars(eachNow)}, usually ${dollars(eachUsual)}` });
+    }
+    // Biggest first, the ones pushing the same way as the gap before the ones pushing back.
+    parts.sort((a, b) => Number(Math.sign(b.cents) === Math.sign(gap)) - Number(Math.sign(a.cents) === Math.sign(gap)) || Math.abs(b.cents) - Math.abs(a.cents) || cmp(a.kind, b.kind));
+    return { category: m.category, gapCents: gap, parts };
+  });
+}
+
+/** A charge's id → its plan's title, from finished plans matched to real charges. */
+export function plannedCharges(results: { title: string; actual: { txnId: string } | null }[]): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const r of results) if (r.actual) out.set(r.actual.txnId, r.title);
+  return out;
 }

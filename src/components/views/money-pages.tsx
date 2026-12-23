@@ -25,7 +25,7 @@ import type { SavedBudgetNotes, SavedInsights, SavedTrends } from "@/app/app/ai-
 import { applyTrends, trendFacts, trendsKey } from "@/lib/ai/trends";
 import { profileFor } from "@/lib/view/profile";
 import { BestMove, Every100, MonthPulse, ProfileHero, RunwayCard } from "@/components/money-profile";
-import { activityMonth } from "@/lib/view/activity";
+import { activityMonth, plannedCharges, whyMoved } from "@/lib/view/activity";
 import { confirmedOneOffs } from "@/lib/view/one-offs";
 import { categorySuggestions, oneOffSuggestions } from "@/app/app/ai-actions";
 
@@ -108,6 +108,8 @@ export async function TrendsPage({ snapshot, today, nowIso, demo = false }: View
   const dash = buildDashboard(snapshot, today, 30, new Date(nowIso));
   const profile = profileFor(snapshot, today, dash.budgetMonth);
   const pulse = activityMonth(snapshot.transactions, today, snapshot.rules);
+  // Why each category moved: plans, big buys, or the everyday habit (plans back far enough to cover the usual months).
+  const why = whyMoved(snapshot.transactions, today, snapshot.rules, pulse.moved, plannedCharges(planResults(snapshot, today, 125)));
   return (
     <>
       <PageHeader title="Money" subtitle="How this month compares, your habits, and how they're changing." />
@@ -118,7 +120,7 @@ export async function TrendsPage({ snapshot, today, nowIso, demo = false }: View
             {/* This week first: a few cards worth knowing, ending on "You're caught up". Everything below stays as it was. */}
             <DigestView items={digest(shown)} base={demo ? "/demo" : "/app"} smart={ai.on} checkIn={checkIn}
               story={story && Number(today.slice(8, 10)) <= 7 ? <><p className="font-semibold">{story.headline}</p><p className="mt-1 text-muted">{story.story}</p></> : undefined} />
-            <MonthPulse m={pulse} />
+            <MonthPulse m={pulse} why={why} />
             <UsualProvider usual={Object.fromEntries(pulse.usual.filter((u) => u.usualCents > 0).map((u) => [u.category, u.usualCents]))}><NoticedView items={shown} base={demo ? "/demo" : "/app"} smart={ai.on} /></UsualProvider>
             {ai.on && !smartSaved && found.length > 0 && <SmartInsightsLoader />}
             <ReportsView chart={false} today={today} byMonth={byMonth} byPeriod={byPeriod} groupOf={Object.fromEntries([...names].map((c) => [c, groupOf(c, snapshot)]))} items={categoryItems(snapshot, today, from)} usual={pulse.usual} />

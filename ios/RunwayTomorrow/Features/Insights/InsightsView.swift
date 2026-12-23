@@ -39,6 +39,8 @@ struct InsightsView: View {
         var profile: MoneyProfile?
         /// This month's everyday spending against a usual month (src/lib/view/activity.ts).
         var month: ActivityMonth?
+        /// Why each category moved: plans, big buys, or the everyday habit (activity.ts whyMoved).
+        var why: [WhyMoved] = []
     }
 
     @State private var cards: Cards?
@@ -66,7 +68,7 @@ struct InsightsView: View {
                 // The short page: this month vs usual, what we noticed, and categories. The rest waits under More insights.
                 // This week first: a few cards worth knowing, ending on "You're caught up" (as on the website).
                 DigestSection(items: Noticed.digest(cards.noticed), today: today, checkIn: cards.checkIn)
-                if let m = cards.month, m.usualMonthCents > 0 { MonthPulseCard(m: m) }
+                if let m = cards.month, m.usualMonthCents > 0 { MonthPulseCard(m: m, why: cards.why) }
                 VStack(alignment: .leading, spacing: 12) {
                     SectionTitle(text: "Noticed")
                     NoticedSection(items: cards.noticed, today: today)
@@ -121,6 +123,7 @@ struct InsightsView: View {
                     return Budget.flowDetail(ins: it.ins, outs: it.outs, budgetLeftCents: budget)
                 }
                 let mb = CashFlow.monthBuckets(today)
+                let month = ActivityMonth.of(input.transactions, today: today, rules: input.rules)
                 return Cards(
                     noticed: Noticed.of(input, today: today, snoozed: memory.snoozed, ratings: memory.ratings),
                     checkIn: CheckIn.of(input, today: today, plans: PlanResults.of(input, events: book.events, corrections: book.corrections, days: 14)),
@@ -138,7 +141,9 @@ struct InsightsView: View {
                         let bm = Budget.month(input, month: today, own: own, plans: PlanStore.budgetPlans(input, book), prefs: prefs)
                         return MoneyProfile.of(txns: input.transactions, rules: input.rules, accounts: input.accounts, today: today, month: bm, auto: Autopilot.of(bm, rules: input.rules), protectedIds: MoneyProfile.protectedGoalAccounts(input.goals))
                     }(),
-                    month: ActivityMonth.of(input.transactions, today: today, rules: input.rules)
+                    month: month,
+                    why: WhyMonth.of(input.transactions, today: today, rules: input.rules, moved: month.moved,
+                                     planned: WhyMonth.plannedCharges(PlanResults.of(input, events: book.events, corrections: book.corrections, days: 125)))
                 )
             }.value
             withAnimation(.smooth) { cards = built }
@@ -1023,6 +1028,16 @@ private enum Hero {
 /// today, and the categories furthest from their usual pace.
 private struct MonthPulseCard: View {
     let m: ActivityMonth
+    var why: [WhyMoved] = []
+
+    private func icon(_ k: WhyPart.Kind) -> String {
+        switch k {
+        case .plans: "calendar.badge.checkmark"
+        case .big: "bag"
+        case .often, .fewer: "arrow.triangle.2.circlepath"
+        case .bigger, .smaller: "scalemass"
+        }
+    }
 
     var body: some View {
         let gap = m.vsUsualCents
@@ -1042,19 +1057,39 @@ private struct MonthPulseCard: View {
                 .font(.subheadline).foregroundStyle(Hero.mid).fixedSize(horizontal: false, vertical: true)
             if !m.moved.isEmpty {
                 VStack(alignment: .leading, spacing: 0) {
-                    Text("WHAT’S DIFFERENT").font(.caption2.weight(.semibold)).tracking(0.8).foregroundStyle(Hero.soft).padding(.bottom, 4)
+                    Text("WHAT’S DIFFERENT, AND WHY").font(.caption2.weight(.semibold)).tracking(0.8).foregroundStyle(Hero.soft).padding(.bottom, 4)
                     ForEach(Array(m.moved.enumerated()), id: \.element.category) { i, x in
                         let d = Format.whole(x.nowCents) - Format.whole(x.byNowCents)
                         if i > 0 { Rectangle().fill(Hero.line).frame(height: 1) }
-                        HStack(spacing: 10) {
-                            Glyph(style: CategoryStyle.of(x.category) ?? CategoryStyle.other, size: 28)
-                            VStack(alignment: .leading, spacing: 1) {
-                                Text(x.category).font(.subheadline.weight(.medium)).foregroundStyle(Hero.cream).lineLimit(1)
-                                Text("\(Format.dollars(x.nowCents)) so far · usually \(Format.dollars(x.byNowCents)) by now").font(.caption).foregroundStyle(Hero.soft)
+                        let parts = why.first { $0.category == x.category }?.parts ?? []
+                        VStack(alignment: .leading, spacing: 6) {
+                            HStack(spacing: 10) {
+                                Glyph(style: CategoryStyle.of(x.category) ?? CategoryStyle.other, size: 28)
+                                VStack(alignment: .leading, spacing: 1) {
+                                    Text(x.category).font(.subheadline.weight(.medium)).foregroundStyle(Hero.cream).lineLimit(1)
+                                    Text("\(Format.dollars(x.nowCents)) so far · usually \(Format.dollars(x.byNowCents)) by now").font(.caption).foregroundStyle(Hero.soft)
+                                }
+                                Spacer(minLength: 6)
+                                Text("\(d > 0 ? "+" : "−")\(Format.dollars(abs(d)))").font(.callout.weight(.semibold)).monospacedDigit()
+                                    .foregroundStyle(d > 0 ? Hero.over : Hero.mint)
                             }
-                            Spacer(minLength: 6)
-                            Text("\(d > 0 ? "+" : "−")\(Format.dollars(abs(d)))").font(.callout.weight(.semibold)).monospacedDigit()
-                                .foregroundStyle(d > 0 ? Hero.over : Hero.mint)
+                            // The gap split into its causes: your plans, a big buy, or the everyday habit.
+                            ForEach(parts, id: \.kind) { p in
+                                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                                    Image(systemName: icon(p.kind)).font(.caption2.weight(.semibold))
+                                        .foregroundStyle(p.cents > 0 ? Hero.over : Hero.mint)
+                                    // One reason is the whole gap (already on the row); with more, each shows its share.
+                                    Group {
+                                        if parts.count > 1 {
+                                            Text("\(Text("\(p.cents > 0 ? "+" : "−")\(Format.dollars(abs(p.cents)))").bold().foregroundStyle(Hero.cream)) \(p.text)")
+                                        } else {
+                                            Text(p.text)
+                                        }
+                                    }
+                                    .font(.caption).foregroundStyle(Hero.mid).fixedSize(horizontal: false, vertical: true)
+                                }
+                                .padding(.leading, 38)
+                            }
                         }
                         .padding(.vertical, 8)
                         .accessibilityElement(children: .combine)

@@ -10,7 +10,7 @@
  */
 import { duplicateRules, repeatsOf } from "@/lib/view/repeats";
 import { autopilot, needsLook } from "@/lib/view/autopilot";
-import { activityMonth } from "@/lib/view/activity";
+import { activityMonth, plannedCharges, whyMoved } from "@/lib/view/activity";
 import { moneyProfile, protectedGoalAccounts } from "@/lib/view/profile";
 import type { RecurringRule } from "@/lib/engine";
 import { describe, expect, test } from "vitest";
@@ -1161,6 +1161,20 @@ describe("iOS golden fixtures", () => {
       acts.push({ today, transactions: JSON.parse(JSON.stringify(txns)), rules: JSON.parse(JSON.stringify(snap.rules)), expected: activityMonth(txns, today, snap.rules) });
     }
     sync("activity.json", acts);
+    // Why the month went this way: the demo on a few dates, plus a big dining buy and an extra coffee habit.
+    const whys = ["2026-12-12", "2026-12-23", "2027-02-26"].map((today, i) => {
+      const snap = demoSnapshot(today, `${today}T15:00:00.000Z`);
+      const extra = i === 0 ? [
+        { ...snap.transactions[0]!, id: "why-big", date: "2026-12-06", amountCents: 31_000, direction: "out", status: "posted", category: "Dining", description: "Anniversary dinner", excluded: false, flexible: true, oneOff: undefined },
+        ...[2, 3, 5, 8, 9, 10, 11].map((d) => ({ ...snap.transactions[0]!, id: `why-c${d}`, date: `2026-12-${String(d).padStart(2, "0")}`, amountCents: 650, direction: "out", status: "posted", category: "Coffee", description: "Blue Bottle", excluded: false, flexible: true, oneOff: undefined })),
+      ] as OneTimeTransaction[] : [];
+      const txns = [...snap.transactions, ...extra];
+      const s2 = { ...snap, transactions: txns };
+      const planned = plannedCharges(planResults(s2, today, 125));
+      const m = activityMonth(txns, today, snap.rules);
+      return { today, transactions: JSON.parse(JSON.stringify(txns)), rules: JSON.parse(JSON.stringify(snap.rules)), moved: m.moved, planned: Object.fromEntries(planned), expected: whyMoved(txns, today, snap.rules, m.moved, planned) };
+    });
+    sync("why-month.json", whys);
     // Insights' money profile: when you spend, traits, best move, every $100, runway (one date with little history).
     const profiles = ["2026-12-12", "2027-02-26", "2026-09-03"].map((today) => {
       const snap = demoSnapshot(today, `${today}T15:00:00.000Z`);

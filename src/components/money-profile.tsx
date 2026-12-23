@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { MessageCircle, ShieldCheck, Sparkles, X } from "lucide-react";
+import { CalendarCheck, MessageCircle, Repeat, Scale, ShieldCheck, ShoppingBag, Sparkles, X } from "lucide-react";
 import type { Every100Key, MoneyProfile } from "@/lib/view/profile";
-import type { ActivityMonth } from "@/lib/view/activity";
+import type { ActivityMonth, WhyMoved, WhyPart } from "@/lib/view/activity";
 import { traitText } from "@/lib/view/profile";
 import { Glyph } from "./icon";
 import { Money } from "./privacy";
@@ -30,7 +30,9 @@ const HERO = { bg: "var(--color-surface)", line: "var(--color-line)", cream: "va
 const usd = (c: number) => `$${Math.round(Math.abs(c) / 100).toLocaleString("en-US")}`;
 
 /** Insights' top card: this month's everyday spending against a usual month by now, and what's different. */
-export function MonthPulse({ m }: { m: ActivityMonth }) {
+const WHY_ICON: Record<WhyPart["kind"], typeof Repeat> = { plans: CalendarCheck, big: ShoppingBag, often: Repeat, fewer: Repeat, bigger: Scale, smaller: Scale };
+
+export function MonthPulse({ m, why = [] }: { m: ActivityMonth; why?: WhyMoved[] }) {
   if (m.usualMonthCents <= 0) return null;
   const gap = m.vsUsualCents; // positive: under usual
   const even = Math.abs(gap) < 2_500;
@@ -48,19 +50,40 @@ export function MonthPulse({ m }: { m: ActivityMonth }) {
       </p>
       {m.moved.length > 0 && (
         <div className="mt-4 rounded-2xl border p-3" style={{ borderColor: HERO.line }}>
-          <p className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: HERO.soft }}>What&rsquo;s different</p>
+          <p className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: HERO.soft }}>What&rsquo;s different, and why</p>
           <ul className="mt-1.5 divide-y" style={{ borderColor: HERO.line }}>
             {m.moved.map((x) => {
               // From the whole dollars shown on the line, so it matches Categories below.
               const d = Math.round(x.nowCents / 100) * 100 - Math.round(x.byNowCents / 100) * 100;
+              const parts = why.find((w) => w.category === x.category)?.parts ?? [];
               return (
-                <li key={x.category} className="flex items-center gap-2.5 py-2" style={{ borderColor: HERO.line }}>
-                  <Glyph name={x.category} size="sm" />
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-[15px] font-medium" style={{ color: HERO.cream }}>{x.category}</p>
-                    <p className="text-[13px]" style={{ color: HERO.soft }}>{usd(x.nowCents)} so far · usually {usd(x.byNowCents)} by now</p>
+                <li key={x.category} className="py-2" style={{ borderColor: HERO.line }}>
+                  <div className="flex items-center gap-2.5">
+                    <Glyph name={x.category} size="sm" />
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-[15px] font-medium" style={{ color: HERO.cream }}>{x.category}</p>
+                      <p className="text-[13px]" style={{ color: HERO.soft }}>{usd(x.nowCents)} so far · usually {usd(x.byNowCents)} by now</p>
+                    </div>
+                    <span className="text-[15px] font-semibold tabular-nums" style={{ color: d > 0 ? HERO.over : HERO.mint }}>{d > 0 ? "+" : "−"}{usd(d)}</span>
                   </div>
-                  <span className="text-[15px] font-semibold tabular-nums" style={{ color: d > 0 ? HERO.over : HERO.mint }}>{d > 0 ? "+" : "−"}{usd(d)}</span>
+                  {/* The gap split into its causes: your plans, a big buy, or the everyday habit. */}
+                  {parts.length > 0 && (
+                    <ul className="ml-[42px] mt-1.5 space-y-1" aria-label={`Why ${x.category} moved`}>
+                      {parts.map((p) => {
+                        const Icon = WHY_ICON[p.kind];
+                        return (
+                          <li key={p.kind} className="flex items-start gap-1.5 text-[13px] leading-snug" style={{ color: HERO.mid }}>
+                            <Icon size={13} aria-hidden className="mt-[3px] shrink-0" style={{ color: p.cents > 0 ? HERO.over : HERO.mint }} />
+                            <span>
+                              {/* One reason is the whole gap (already on the row); with more, each shows its share. */}
+                              {parts.length > 1 && <b className="font-semibold tabular-nums" style={{ color: HERO.cream }}>{p.cents > 0 ? "+" : "−"}{usd(p.cents)} </b>}
+                              {p.text}
+                            </span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
                 </li>
               );
             })}

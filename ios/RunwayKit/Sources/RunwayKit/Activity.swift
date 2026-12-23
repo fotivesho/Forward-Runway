@@ -162,3 +162,113 @@ public struct ActivityMonth: Codable, Sendable, Hashable {
             bigOnes: Array(big))
     }
 }
+
+// MARK: - Why the month went this way (activity.ts whyMoved)
+
+/// One reason a category moved: your plans, a big one-off buy, or the everyday habit.
+public struct WhyPart: Codable, Sendable, Hashable {
+    public enum Kind: String, Codable, Sendable, Hashable { case plans, big, often, fewer, bigger, smaller }
+    public var kind: Kind
+    /// What it added (+) or took off (−) against a usual month by now.
+    public var cents: Cents
+    /// The reason in words, without the amount.
+    public var text: String
+}
+
+/// Why one category is off its usual pace: the gap split into its causes, biggest first.
+public struct WhyMoved: Codable, Sendable, Hashable {
+    public var category: String
+    public var gapCents: Cents
+    public var parts: [WhyPart]
+}
+
+public enum WhyMonth {
+    static func dollars(_ c: Cents) -> String { JS.usd(Double(abs(c))) }
+    static func titled(_ xs: [String]) -> String {
+        xs.count <= 2 ? xs.joined(separator: " and ") : "\(xs.prefix(2).joined(separator: ", ")) and \(xs.count - 2) more"
+    }
+
+    /// A charge's id → its plan's title, from finished plans matched to real charges.
+    public static func plannedCharges(_ results: [PlanResult]) -> [String: String] {
+        var out: [String: String] = [:]
+        for r in results { if let a = r.actual { out[a.txnId] = r.title } }
+        return out
+    }
+
+    /// Why each moved category went the way it did: plans, big buys, then the everyday habit (more or
+    /// fewer purchases, or bigger or smaller each time), each against what it usually adds by this day.
+    /// The parts add up to the gap exactly. Parts under $10 aren't listed.
+    public static func of(_ txns: [OneTimeTransaction], today: Day, rules: [RecurringRule], moved: [ActivityMonth.Moved], planned: [String: String]) -> [WhyMoved] {
+        if moved.isEmpty { return [] }
+        let counts = ActivityMonth.everyday(rules: rules)
+        let monthStart = today.startOfMonth
+        let dayCount = today.dayOfMonth
+        let monthDays = Day.daysInMonth(year: today.year, month: today.month)
+        let histFrom = monthStart.adding(months: -3)
+        let histTo = monthStart.adding(days: -1)
+        let months = (0..<3).map { histFrom.adding(months: $0) }
+        var monthTotal: [Cents] = [0, 0, 0]
+        for t in txns where counts(t) && t.date >= histFrom && t.date <= histTo {
+            if let mi = months.firstIndex(of: t.date.startOfMonth) { monthTotal[mi] += t.amountCents }
+        }
+        let seen = max(1, (0..<3).filter { monthTotal[$0] > 0 }.count)
+        func byNow(_ c: Cents) -> Cents { ForecastEngine.jsRound(Double(c) / Double(seen) * Double(dayCount) / Double(monthDays)) }
+        func nameOf(_ t: OneTimeTransaction) -> String { (t.category?.isEmpty ?? true) ? "Other" : t.category! }
+        func sum(_ xs: [OneTimeTransaction]) -> Cents { xs.reduce(0) { $0 + $1.amountCents } }
+        return moved.map { m in
+            let inCat = { (t: OneTimeTransaction) in counts(t) && nameOf(t) == m.category }
+            let hist = txns.filter { inCat($0) && $0.oneOff == nil && $0.date >= histFrom && $0.date <= histTo && months.contains($0.date.startOfMonth) }
+            let now = txns.filter { inCat($0) && $0.date >= monthStart && $0.date <= today }
+            let fence = SmartEstimate.highFence(hist.filter { planned[$0.id] == nil }.map(\.amountCents))
+            func kind(_ t: OneTimeTransaction) -> String {
+                if planned[t.id] != nil { return "plan" }
+                if t.oneOff != nil { return "big" }
+                if let fence, Double(t.amountCents) > fence { return "big" }
+                return "habit"
+            }
+            let nowPlans = now.filter { kind($0) == "plan" }
+            let nowBig = now.filter { kind($0) == "big" }.sorted { a, b in a.amountCents != b.amountCents ? a.amountCents > b.amountCents : a.id < b.id }
+            let nowHabit = now.filter { kind($0) == "habit" }
+            let histHabit = hist.filter { kind($0) == "habit" }
+            let gap = m.nowCents - m.byNowCents
+            let planPart = sum(nowPlans) - byNow(sum(hist.filter { kind($0) == "plan" }))
+            let bigPart = sum(nowBig) - byNow(sum(hist.filter { kind($0) == "big" }))
+            let habitPart = gap - planPart - bigPart
+            var parts: [WhyPart] = []
+            if abs(planPart) >= 1_000 {
+                var seenTitles = Set<String>()
+                let titles = nowPlans.map { planned[$0.id]! }.filter { seenTitles.insert($0).inserted }
+                parts.append(WhyPart(kind: .plans, cents: planPart, text: planPart > 0
+                    ? "\(titles.count == 1 ? "Your plan" : "\(titles.count) plans"): \(titled(titles))"
+                    : !titles.isEmpty ? "Fewer plans than usual: just \(titled(titles))" : "No plans yet this month"))
+            }
+            if abs(bigPart) >= 1_000 {
+                if bigPart > 0, let top = nowBig.first {
+                    parts.append(WhyPart(kind: .big, cents: bigPart, text: "\(nowBig.count == 1 ? "One big buy" : "\(nowBig.count) big buys"): \(top.description) (\(dollars(top.amountCents)))\(nowBig.count > 1 ? " and more" : "")"))
+                } else {
+                    parts.append(WhyPart(kind: .big, cents: bigPart, text: "Fewer big buys than usual"))
+                }
+            }
+            if abs(habitPart) >= 1_000 {
+                let timesNow = nowHabit.count
+                let timesUsual = ForecastEngine.jsRound(Double(histHabit.count) / Double(seen) * Double(dayCount) / Double(monthDays))
+                let eachNow = SmartEstimate.typicalAmount(nowHabit.map(\.amountCents)).cents
+                let eachUsual = SmartEstimate.typicalAmount(histHabit.map(\.amountCents)).cents
+                let what = m.category.lowercased()
+                let oftenPart = (timesNow - timesUsual) * eachUsual
+                let often = oftenPart.signum() == habitPart.signum() && abs(oftenPart) * 2 >= abs(habitPart)
+                let more = habitPart > 0
+                parts.append(often
+                    ? WhyPart(kind: more ? .often : .fewer, cents: habitPart, text: "Everyday \(what) \(more ? "more" : "less") often: \(timesNow) \(timesNow == 1 ? "time" : "times") so far, usually \(timesUsual) by now")
+                    : WhyPart(kind: more ? .bigger : .smaller, cents: habitPart, text: "Everyday \(what) \(more ? "bigger" : "smaller") each time: about \(dollars(eachNow)), usually \(dollars(eachUsual))"))
+            }
+            parts.sort { a, b in
+                let sa = a.cents.signum() == gap.signum(), sb = b.cents.signum() == gap.signum()
+                if sa != sb { return sa }
+                if abs(a.cents) != abs(b.cents) { return abs(a.cents) > abs(b.cents) }
+                return a.kind.rawValue < b.kind.rawValue
+            }
+            return WhyMoved(category: m.category, gapCents: gap, parts: parts)
+        }
+    }
+}

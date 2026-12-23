@@ -185,3 +185,22 @@ struct SpendTodayTests {
         }
     }
 }
+
+/// Why the month went this way (activity.ts whyMoved), against results written by the web.
+struct WhyMonthTests {
+    struct Case: Decodable {
+        let today: Day; let transactions: [OneTimeTransaction]; let rules: [RecurringRule]
+        let moved: [ActivityMonth.Moved]; let planned: [String: String]; let expected: [WhyMoved]
+    }
+
+    @Test("Why each category moved matches the website, and the parts add up to the gap")
+    func why() throws {
+        let cases = try Fixtures.load([Case].self, "why-month")
+        let kinds = Set(cases.flatMap { $0.expected.flatMap { $0.parts.map(\.kind) } })
+        #expect(kinds.contains(.plans) && kinds.contains(.big) && kinds.contains(.often))
+        for c in cases {
+            #expect(ActivityMonth.of(c.transactions, today: c.today, rules: c.rules).moved == c.moved, "\(c.today.iso)")
+            #expect(WhyMonth.of(c.transactions, today: c.today, rules: c.rules, moved: c.moved, planned: c.planned) == c.expected, "\(c.today.iso)")
+        }
+    }
+}
