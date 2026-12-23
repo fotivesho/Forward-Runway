@@ -6,6 +6,7 @@ import type { Every100Key, MoneyProfile } from "@/lib/view/profile";
 import type { ActivityMonth, WhyMoved, WhyPart } from "@/lib/view/activity";
 import { traitText } from "@/lib/view/profile";
 import { Glyph } from "./icon";
+import { Info } from "./info";
 import { Money } from "./privacy";
 import { GROUP_COLOR } from "./autopilot";
 
@@ -26,7 +27,7 @@ function fallback(p: MoneyProfile): string {
 }
 
 /** A light card (deep green in dark mode): only Today keeps the dark hero. */
-const HERO = { bg: "var(--color-surface)", line: "var(--color-line)", cream: "var(--color-ink)", soft: "var(--color-muted)", mid: "var(--color-ink)", mint: "var(--color-brand)", over: "var(--color-danger)" };
+const HERO = { bg: "var(--color-surface)", line: "var(--color-line)", cream: "var(--color-ink)", soft: "var(--color-muted)", mid: "var(--color-ink)", mint: "var(--color-brand)", over: "var(--color-warn)" };
 const usd = (c: number) => `$${Math.round(Math.abs(c) / 100).toLocaleString("en-US")}`;
 
 /** Insights' top card: this month's everyday spending against a usual month by now, and what's different. */
@@ -41,31 +42,31 @@ export function MonthPulse({ m, why = [] }: { m: ActivityMonth; why?: WhyMoved[]
   const gapShown = Math.round(usualNow / 100) * 100 - Math.round(m.spentCents / 100) * 100;
   return (
     <section aria-labelledby="pulse-title" className="hero-soft px-4 pb-4 pt-4 sm:px-6 sm:pt-5">
-      <p className="text-[11px] font-bold uppercase tracking-[0.12em]" style={{ color: HERO.soft }}>This month so far</p>
+      <p className="flex items-center text-[13px] font-semibold" style={{ color: HERO.soft }}>This month so far<Info label="This month so far">Everyday spending only. Bills and savings aren&rsquo;t counted. Tap a category for why it moved.</Info></p>
       <h2 id="pulse-title" className="mt-1.5 font-display text-[28px] leading-[1.08] sm:text-[40px]">
         {even ? "Right on your usual pace" : <><span style={{ color: gap > 0 ? HERO.mint : HERO.over }}>{usd(gapShown)} {gap > 0 ? "less" : "more"}</span> than usual</>}
       </h2>
       <p className="mt-2 text-[15px] leading-snug" style={{ color: HERO.mid }}>
-        You&rsquo;ve spent <b className="font-semibold" style={{ color: HERO.cream }}>{usd(m.spentCents)}</b> on everyday things. By this day you&rsquo;ve usually spent {usd(usualNow)}.
+        <b className="font-semibold" style={{ color: HERO.cream }}>{usd(m.spentCents)}</b> spent · usually {usd(usualNow)} by now
       </p>
       {m.moved.length > 0 && (
-        <div className="mt-4 rounded-2xl border p-3" style={{ borderColor: HERO.line }}>
-          <p className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: HERO.soft }}>What&rsquo;s different, and why</p>
-          <ul className="mt-1.5 divide-y" style={{ borderColor: HERO.line }}>
+        <div className="mt-3 border-t" style={{ borderColor: HERO.line }}>
+          <ul className="divide-y" style={{ borderColor: HERO.line }}>
             {m.moved.map((x) => {
               // From the whole dollars shown on the line, so it matches Categories below.
               const d = Math.round(x.nowCents / 100) * 100 - Math.round(x.byNowCents / 100) * 100;
               const parts = why.find((w) => w.category === x.category)?.parts ?? [];
               return (
-                <li key={x.category} className="py-2" style={{ borderColor: HERO.line }}>
-                  <div className="flex items-center gap-2.5">
+                <li key={x.category} style={{ borderColor: HERO.line }}>
+                 <details className="group">
+                  <summary className="press flex min-h-12 cursor-pointer list-none items-center gap-2.5 [&::-webkit-details-marker]:hidden">
                     <Glyph name={x.category} size="sm" />
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-[15px] font-medium" style={{ color: HERO.cream }}>{x.category}</p>
-                      <p className="text-[13px]" style={{ color: HERO.soft }}>{usd(x.nowCents)} so far · usually {usd(x.byNowCents)} by now</p>
-                    </div>
+                    <span className="min-w-0 flex-1 truncate text-[15px] font-medium" style={{ color: HERO.cream }}>{x.category}</span>
                     <span className="text-[15px] font-semibold tabular-nums" style={{ color: d > 0 ? HERO.over : HERO.mint }}>{d > 0 ? "+" : "−"}{usd(d)}</span>
-                  </div>
+                    <svg aria-hidden viewBox="0 0 12 12" className="h-3 w-3 shrink-0 transition-transform group-open:rotate-180" style={{ color: HERO.soft }} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
+                  </summary>
+                  <div className="pb-2.5">
+                  <p className="ml-[42px] text-[13px]" style={{ color: HERO.soft }}>{usd(x.nowCents)} so far · usually {usd(x.byNowCents)} by now</p>
                   {/* The gap split into its causes: your plans, a big buy, or the everyday habit. */}
                   {parts.length > 0 && (
                     <ul className="ml-[42px] mt-1.5 space-y-1" aria-label={`Why ${x.category} moved`}>
@@ -84,13 +85,14 @@ export function MonthPulse({ m, why = [] }: { m: ActivityMonth; why?: WhyMoved[]
                       })}
                     </ul>
                   )}
+                  </div>
+                 </details>
                 </li>
               );
             })}
           </ul>
         </div>
       )}
-      <p className="mt-2.5 text-[11px]" style={{ color: HERO.soft }}>Everyday spending only. Bills and savings aren&rsquo;t counted.</p>
     </section>
   );
 }

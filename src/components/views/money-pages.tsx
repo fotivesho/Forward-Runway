@@ -126,11 +126,18 @@ export async function TrendsPage({ snapshot, today, nowIso, demo = false }: View
             {ai.on && !smartSaved && found.length > 0 && <SmartInsightsLoader />}
             <ReportsView chart={false} today={today} byMonth={byMonth} byPeriod={byPeriod} groupOf={Object.fromEntries([...names].map((c) => [c, groupOf(c, snapshot)]))} items={categoryItems(snapshot, today, from)} usual={pulse.usual} />
           </div>
-          {/* Your patterns and money profile: everything that was under "More insights", now its own section. */}
-          <section aria-labelledby="patterns-title" className="mt-8">
-            <h2 id="patterns-title" className="mb-3 font-display text-[22px] leading-tight text-ink">Your patterns</h2>
+          {/* Five things up front; the rest of your patterns stay, one tap away. */}
+          {profile.move && <div className="mt-6"><BestMove move={profile.move} note={trends?.move} month={today.slice(0, 7)} smart={ai.on} /></div>}
+          <details className="group mt-6">
+            <summary className="press panel flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
+              <span>
+                <span id="patterns-title" className="block font-display text-[20px] leading-tight text-ink">More insights</span>
+                <span className="block text-[13px] text-muted">Your profile, runway, week and fixed costs</span>
+              </span>
+              <svg aria-hidden viewBox="0 0 12 12" className="h-4 w-4 shrink-0 text-muted transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
+            </summary>
+          <section aria-labelledby="patterns-title" className="mt-4">
             <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
-              {profile.move && <BestMove move={profile.move} note={trends?.move} month={today.slice(0, 7)} smart={ai.on} />}
               <ProfileHero p={profile} name={trends?.profile} summary={trends?.summary} smart={ai.on} />
               {trendSource && !trendSaved && <SmartNoteLoader kind="trends" />}
               {(profile.every100 || profile.runway) && (
@@ -146,6 +153,7 @@ export async function TrendsPage({ snapshot, today, nowIso, demo = false }: View
               <FixedCostsCard snapshot={snapshot} today={today} />
             </div>
           </section>
+          </details>
         </TxnDrillProvider>
       </div>
     </>
