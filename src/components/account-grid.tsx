@@ -60,11 +60,11 @@ export function AccountGrid({ tiles }: { tiles: AccountTile[] }) {
 }
 
 /** "+ Add" that opens its form in a pop-up. */
-export function AddInModal({ label, title, icon, children }: { label: string; title: string; icon: string; children: React.ReactNode }) {
+export function AddInModal({ label, title, icon, children, quiet = false }: { label: string; title: string; icon: string; children: React.ReactNode; /** A text button for a section heading (still a 44px tap area). */ quiet?: boolean }) {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" className="press min-h-11 rounded-full bg-brand/15 px-4 text-sm font-semibold text-brand-strong" onClick={() => setOpen(true)}>{label}</button>
+      <button type="button" className={quiet ? "press tap inline-flex min-h-11 items-center px-1 text-[15px] font-semibold text-brand" : "press min-h-11 rounded-full bg-brand/15 px-4 text-sm font-semibold text-brand-strong"} onClick={() => setOpen(true)}>{label}</button>
       <Modal open={open} onClose={() => setOpen(false)} icon={icon} title={title}>
         {children}
       </Modal>

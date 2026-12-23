@@ -366,7 +366,6 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
       <div className="flex items-center justify-between gap-2">
       <h2 id="days-title" className="flex items-center text-base font-bold text-ink">
         Day by day
-        <Info label="Day by day">Each day&apos;s <b>limit</b> (a reasonable most to spend that day, the same as on Today) and your checking balance at the <b>end of the day</b> at your usual pace (the line above), after bills, paychecks and plans. Card purchases count when their statement is paid. Tap a day to see how your last few of that weekday went, and where you&apos;d end up if you keep to your limits. If that dips below your minimum, the day says how much to move and by when. Limits after your next payday are a first look (~).</Info>
       </h2>
         <div role="group" aria-label="How far ahead" className="flex rounded-full bg-surface-2 p-0.5">
           {HORIZONS.map((h) => (
@@ -377,6 +376,8 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
           ))}
         </div>
       </div>
+      {/* What the rows mean, said once (instead of an ⓘ on the title). */}
+      <p className="mt-0.5 text-[13px] text-muted">Each day&apos;s limit, the same as on Today. Tap a day for how that weekday usually goes.</p>
       {slip != null && Math.abs(slip) >= 2_500 && (
         <p className={`mt-1 text-[11px] ${slip < 0 ? "text-warn" : "text-brand"}`}>
           {slip < 0 ? "↓" : "↑"} Your low point is <Money cents={Math.abs(slip)} whole /> {slip < 0 ? "lower" : "higher"} than last time{slip < 0 ? ": spending ran over your limits" : ""}

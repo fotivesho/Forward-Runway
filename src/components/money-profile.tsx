@@ -190,7 +190,7 @@ export function RunwayCard({ runway }: { runway: NonNullable<MoneyProfile["runwa
       <div className="flex items-start justify-between gap-3">
         <div>
           <h2 id="runway-title" className="text-[15px] font-semibold text-ink">Emergency runway</h2>
-          <p className="mt-0.5 font-display text-[28px] leading-none text-ink">{runway.months} <span className="text-[20px]">months</span></p>
+          <p className="mt-0.5 font-display text-[28px] leading-none text-ink">{runway.months} <span className="text-[22px]">months</span></p>
         </div>
         <ShieldCheck size={22} className="mt-1 text-brand" aria-hidden />
       </div>

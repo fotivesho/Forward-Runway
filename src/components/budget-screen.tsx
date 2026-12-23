@@ -292,13 +292,13 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, worst
             {overPay ? (
               <>
                 {/* Calm first: what's left to spend. How far budgets run past pay is the small line under it. */}
-                <span className="text-[48px] sm:text-[48px]" style={{ color: HERO.cream }}><Money cents={net} whole /></span>
+                <span className="text-[56px]" style={{ color: HERO.cream }}><Money cents={net} whole /></span>
                 <span className="text-[16px]" style={{ color: HERO.soft }}> left to spend</span>
                 <span className="mt-1.5 block font-sans text-[13px]" style={{ color: HERO.soft }}><Money cents={-freeW} whole /> of budgets past your pay</span>
               </>
             ) : (
               <>
-                <span className="text-[48px] sm:text-[48px]" style={{ color: net < 0 ? HERO.over : HERO.cream }}><Money cents={Math.abs(net)} whole /></span>
+                <span className="text-[56px]" style={{ color: net < 0 ? HERO.over : HERO.cream }}><Money cents={Math.abs(net)} whole /></span>
                 <span className="text-[16px]" style={{ color: HERO.soft }}> {net < 0 ? "over budget" : "left to spend"}</span>
               </>
             )}
@@ -313,7 +313,7 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, worst
         <p className="font-display text-[28px] leading-tight" style={{ color: HERO.mint }}>Every dollar has a job</p>
       ) : (
         <p className="font-display text-[34px] leading-none" style={{ color: free > 0 ? HERO.mint : HERO.over }}>
-          <Money cents={Math.abs(freeW)} whole /> <span className="text-[20px]">{free > 0 ? (mode === "past" ? "left over" : "not planned yet") : "over your income"}</span>
+          <Money cents={Math.abs(freeW)} whole /> <span className="text-[22px]">{free > 0 ? (mode === "past" ? "left over" : "not planned yet") : "over your income"}</span>
         </p>
       )}
       <p className={`${verdict && verdict.status !== "none" ? "mt-3" : "mt-1.5"} text-[13px]`} style={{ color: HERO.soft }}>
@@ -484,7 +484,7 @@ export function DrillHero({ cents, caption, of, section }: { cents: number; capt
   const over = of != null && cents > total;
   return (
     <div>
-      <p className="font-display text-[48px] leading-none text-display"><Money cents={of != null ? cents : total} whole /></p>
+      <p className="font-display text-[56px] leading-none text-display"><Money cents={of != null ? cents : total} whole /></p>
       <p className="mt-2 text-[15px] text-muted">
         {of != null ? <>{caption} <Money cents={total} whole /></> : caption}
       </p>
@@ -984,7 +984,7 @@ export function DrillStage({ eyebrow, big, caption, done, total, free = 0, over 
   return (
     <section className="stage overflow-hidden rounded-3xl p-5 pt-6 shadow-[0_1px_2px_rgba(20,40,28,0.06),0_12px_32px_-18px_rgba(20,40,28,0.35)] sm:p-7">
       <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">{eyebrow}</p>
-      <p className="font-display mt-2 text-[48px] leading-[0.95] text-display sm:text-[56px]"><Money cents={cents} whole /></p>
+      <p className="font-display mt-2 text-[56px] leading-[0.95] text-display sm:text-[56px]"><Money cents={cents} whole /></p>
       <p className="mt-2.5 text-[13px] leading-snug text-muted">{caption}</p>
       <div className="mt-6 flex h-3 gap-[3px]" aria-hidden>
         {done > 0 && <span className="rounded-full bg-brand" style={seg(done)} />}

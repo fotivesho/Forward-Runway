@@ -86,7 +86,7 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
           <label className="block text-center">
             <span className="text-xs font-semibold uppercase tracking-wide text-faint">How much?</span>
             {/* One soft amount field: the dollar sign quiet beside the number, no default box. */}
-            <span className="mx-auto mt-2 flex w-fit items-baseline justify-center gap-1 rounded-3xl bg-surface-2/80 px-6 py-3 font-display text-[48px] leading-none text-ink ring-1 ring-line/60 transition focus-within:ring-2 focus-within:ring-brand/50">
+            <span className="mx-auto mt-2 flex w-fit items-baseline justify-center gap-1 rounded-3xl bg-surface-2/80 px-6 py-3 font-display text-[56px] leading-none text-ink ring-1 ring-line/60 transition focus-within:ring-2 focus-within:ring-brand/50">
               <span aria-hidden className="text-[28px] text-faint">$</span><input
                 autoFocus
                 inputMode="decimal"
@@ -143,7 +143,7 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
                 <div className={`rounded-2xl border !border-transparent ${onCard ? "p-3.5" : "p-4"} ${look.panel}`}>
                   <p className={`text-xs font-bold uppercase tracking-[0.1em] ${look.word}`}>{look.icon} {onCard ? `On debit · ${t}` : t}</p>
                   {/* The answer in one plain line first; the why underneath. */}
-                  {!onCard && <p className="mt-1 text-[20px] font-bold leading-tight text-ink">{line}</p>}
+                  {!onCard && <p className="mt-1 text-[17px] font-bold leading-tight text-ink">{line}</p>}
                   {/* One line first; the rest of the why (and the side notes below) behind "Why?". */}
                   <p className={`mt-1 leading-snug ${onCard ? "text-sm text-ink" : "text-[15px] text-muted"}`}>
                     {whyOpen ? said.why : firstSentence(said.why)}
