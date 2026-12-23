@@ -19,6 +19,8 @@ struct DayLimitsTests {
         let leanReasons: [String: [String]]
         let rhythms: [String: CategoryRhythm]
         let budgetDays: BudgetDays?
+        let pill: BudgetPill?
+        let monthName: String
         let spend: SpendToday
     }
 
@@ -42,6 +44,7 @@ struct DayLimitsTests {
             #expect(CategoryDays.rhythms(c.input, today: c.input.today) == c.rhythms, "\(c.name) rhythms")
             let mine = DayLimits.of(c.input)
             #expect(mine.budgetDays == c.budgetDays, "\(c.name) budget days")
+            #expect(mine.budgetDays.flatMap { CategoryDays.budgetPill(over: $0.over, monthOver: $0.monthOver, month: c.input.today.startOfMonth, monthName: c.monthName) } == c.pill, "\(c.name) pill")
             #expect(mine.spend == c.spend, "\(c.name) spend today")
             #expect(mine.plan.days == c.days, "\(c.name) days")
             #expect(mine.plan.todayCap == c.todayCap, "\(c.name) today")

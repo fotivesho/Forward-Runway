@@ -18,6 +18,7 @@ import { notSpendingTxn } from "../categories";
 import type { Snapshot } from "../data/snapshot";
 import type { BudgetMonth } from "./budget-month";
 import { highFence, typicalAmount } from "./estimate";
+import { isNeedCategory } from "./day-shape";
 
 export type CategoryKind = "runs" | "weekdays" | "lumpy" | "even";
 
@@ -95,6 +96,8 @@ export interface DayPart {
   kind: CategoryKind;
   /** "a run is likely (about every 6 days)", "usual for Tuesdays". */
   why: string;
+  /** A need shown although its budget is used up. */
+  needOnly?: boolean;
 }
 export interface BudgetDay {
   cents: Cents;
@@ -112,6 +115,8 @@ export interface BudgetDays {
   reserves: BudgetReserve[];
   /** Categories already past their budget this month (spent + plans ahead), and by how much. */
   over: Array<{ month: ISODate; category: string; cents: Cents }>;
+  /** Months whose budgets are past in total (every category together, plans ahead counted), and by how much. */
+  monthOver: Array<{ month: ISODate; cents: Cents }>;
   /** Today as the day began: what the budget gave today before today's spending. */
   todayStartCents: Cents;
 }
@@ -134,6 +139,7 @@ export function budgetDays(months: BudgetMonth[], rhythms: Map<string, CategoryR
   for (const d of eachDay(today, until)) days[d] = { cents: 0, parts: [] };
   const reserves: BudgetReserve[] = [];
   const over: BudgetDays["over"] = [];
+  const monthOver: BudgetDays["monthOver"] = [];
   let todayStart = 0;
   // A category's likely runs from today on, on its own rhythm (carried across months).
   const runsOf = new Map<string, ISODate[]>();
@@ -155,12 +161,18 @@ export function budgetDays(months: BudgetMonth[], rhythms: Map<string, CategoryR
     const end = m.end < until ? m.end : until;
     if (start > end || m.mode === "past") continue;
     const ds = [...eachDay(start, end)];
-    // One budget: what a category is over by comes out of the others' money left, in proportion.
+    // One budget, needs first: what a category is over by comes out of the extras' money left, in
+    // proportion. Needs (groceries, transport) are never cut for it, and a need that has used its own
+    // budget still gets its usual days.
     const raw = m.everyday.categories.map((c) => c.budgetCents - c.spentCents - c.planned.reduce((t, p) => t + p.cents, 0));
+    const need = m.everyday.categories.map((c) => isNeedCategory(c.category));
     const room = raw.map((x) => Math.max(0, x));
-    const roomAll = room.reduce((t, x) => t + x, 0);
+    const extras = room.map((x, i) => (need[i] ? 0 : x));
+    const extrasAll = extras.reduce((t, x) => t + x, 0);
     const overAll = raw.reduce((t, x) => t + Math.max(0, -x), 0);
-    const cut = overAll > 0 && roomAll > 0 ? allocate(Math.min(overAll, roomAll), room) : room.map(() => 0);
+    const cut = overAll > 0 && extrasAll > 0 ? allocate(Math.min(overAll, extrasAll), extras) : room.map(() => 0);
+    const net = raw.reduce((t, x) => t + x, 0);
+    if (net < 0) monthOver.push({ month: m.start, cents: -net });
     interface Line {
       category: string;
       spentCents: Cents;
@@ -179,6 +191,18 @@ export function budgetDays(months: BudgetMonth[], rhythms: Map<string, CategoryR
       if (raw[i]! < 0) over.push({ month: m.start, category: c.category, cents: -raw[i]! });
       const left = room[i]! - cut[i]!;
       const r = rhythms.get(c.category) ?? { category: c.category, kind: "even" as const, seen: 0 };
+      if (need[i] && left <= 0) {
+        // A need past its budget: its usual days still stand, at their usual size (less what went on it today).
+        const usualOn = (d: ISODate): Cents =>
+          r.kind === "runs" ? (runDates(r).includes(d) ? (r.runCents ?? 0) : 0) : r.kind === "weekdays" ? (r.weekday![dayOfWeek(d)] ?? 0) : 0;
+        for (const d of ds) {
+          const cents = Math.max(0, usualOn(d) - (d === today ? (o.spentToday?.[c.category] ?? 0) : 0));
+          if (cents <= 0) continue;
+          days[d]!.cents += cents;
+          days[d]!.parts.push({ category: c.category, cents, kind: r.kind, why: "a need, past its budget", needOnly: true });
+        }
+        return;
+      }
       const line = { category: c.category, spentCents: c.spentCents, kind: r.kind, left };
       if (r.kind === "lumpy") return aside(c.category, "lumpy", left);
       if (r.kind === "runs") {
@@ -234,7 +258,7 @@ export function budgetDays(months: BudgetMonth[], rhythms: Map<string, CategoryR
     }
   }
   for (const d of Object.values(days)) d.parts.sort((a, b) => b.cents - a.cents || (a.category < b.category ? -1 : 1));
-  return { days, reserves, over, todayStartCents: todayStart };
+  return { days, reserves, over, monthOver, todayStartCents: todayStart };
 }
 
 /**
@@ -263,6 +287,40 @@ export function emptyDayNote(b: BudgetDays, date: ISODate, monthName: string): s
   const rest = Object.entries(b.days).filter(([d]) => d.slice(0, 7) === date.slice(0, 7)).reduce((t, [, v]) => t + v.cents, 0);
   const over = b.over.filter((o) => o.month === month).reduce((t, o) => t + o.cents, 0);
   const aside = b.reserves.filter((r) => r.month === month).reduce((t, r) => t + r.cents, 0);
-  if (rest === 0) return `${monthName}'s everyday budgets are used up${over > 0 ? ` ($${Math.round(over / 100)} over)` : ""}${aside > 0 ? `, apart from $${Math.round(aside / 100)} set aside for things that come up` : ""}.`;
+  // Over budget is said once, by the pill above the days.
+  if (over > 0) return null;
+  if (rest === 0) return `${monthName}'s everyday budgets are used up${aside > 0 ? `, apart from $${Math.round(aside / 100).toLocaleString("en-US")} set aside for things that come up` : ""}.`;
   return `None of your budgets usually lands on a ${WD[dayOfWeek(date)]!.slice(0, -1)}: what's left of ${monthName} sits on the days you usually spend it.`;
+}
+
+/** One small coloured pill for a month's budgets: red when the whole month is over, yellow when only a category is. */
+export interface BudgetPill {
+  tone: "red" | "yellow";
+  label: string;
+  /** Behind the info button: the amounts and what it means, one short line each. */
+  details: string[];
+}
+
+export function budgetPill(b: Pick<BudgetDays, "over" | "monthOver">, month: ISODate, monthName: string): BudgetPill | null {
+  const usd = (c: Cents) => `$${Math.round(c / 100).toLocaleString("en-US")}`;
+  const cats = b.over.filter((o) => o.month === month && o.cents >= 100).sort((x, y) => y.cents - x.cents || (x.category < y.category ? -1 : 1));
+  const all = b.monthOver.find((o) => o.month === month);
+  if (all && all.cents >= 100) {
+    return {
+      tone: "red",
+      label: `${monthName} over · pull back`,
+      details: [
+        `${usd(all.cents)} past ${monthName}'s budgets, counting plans ahead`,
+        ...cats.slice(0, 3).map((c) => `${c.category} ${usd(c.cents)} over`),
+        "Needs like groceries and transport still have their days",
+        "Extras wait for next month, or come from cash",
+      ],
+    };
+  }
+  if (!cats.length) return null;
+  return {
+    tone: "yellow",
+    label: cats.length === 1 ? `${cats[0]!.category} over` : `${cats[0]!.category} +${cats.length - 1} over`,
+    details: [...cats.slice(0, 4).map((c) => `${c.category} ${usd(c.cents)} over`), "It comes out of your other extras", "Your plans are still covered"],
+  };
 }

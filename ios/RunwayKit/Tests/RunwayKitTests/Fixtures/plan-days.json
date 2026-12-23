@@ -7,8 +7,8 @@
    "weekday": 5,
    "date": "2026-12-11",
    "typical": 8738,
-   "limit": 4488,
-   "mult": 1.9
+   "limit": 6283,
+   "mult": 1.4
   },
   "input": {
    "today": "2026-12-05",
@@ -3867,44 +3867,44 @@
    }
   },
   "spend": {
-   "cents": 10078,
-   "cashCents": 19825,
-   "budgetCents": 10078,
+   "cents": 11917,
+   "cashCents": 17009,
+   "budgetCents": 11917,
    "by": "budget",
    "status": "on_track",
    "budgetTotalCents": 198000,
    "leftCents": 142855,
    "aheadCents": -16790,
-   "perDayCents": 3910,
+   "perDayCents": 4968,
    "daysLeft": 27,
    "plannedTodayCents": 0,
    "days": {
-    "2026-12-06": 3911,
-    "2026-12-07": 1823,
-    "2026-12-08": 3566,
-    "2026-12-09": 5755,
-    "2026-12-10": 3191,
-    "2026-12-11": 4488,
-    "2026-12-12": 11299,
-    "2026-12-13": 3910,
-    "2026-12-14": 1823,
-    "2026-12-15": 3566,
-    "2026-12-16": 5755,
-    "2026-12-17": 3191,
-    "2026-12-18": 4488,
-    "2026-12-19": 11299,
-    "2026-12-20": 3910,
-    "2026-12-21": 1823,
-    "2026-12-22": 3566,
-    "2026-12-23": 5755,
-    "2026-12-24": 3189,
-    "2026-12-25": 4488,
-    "2026-12-26": 11299,
-    "2026-12-27": 3910,
-    "2026-12-28": 1823,
-    "2026-12-29": 3566,
-    "2026-12-30": 5755,
-    "2026-12-31": 3189,
+    "2026-12-06": 4968,
+    "2026-12-07": 3491,
+    "2026-12-08": 4917,
+    "2026-12-09": 5949,
+    "2026-12-10": 4118,
+    "2026-12-11": 6283,
+    "2026-12-12": 13141,
+    "2026-12-13": 4968,
+    "2026-12-14": 3491,
+    "2026-12-15": 4917,
+    "2026-12-16": 5949,
+    "2026-12-17": 4118,
+    "2026-12-18": 6283,
+    "2026-12-19": 13140,
+    "2026-12-20": 4968,
+    "2026-12-21": 3491,
+    "2026-12-22": 4917,
+    "2026-12-23": 5949,
+    "2026-12-24": 4118,
+    "2026-12-25": 6283,
+    "2026-12-26": 13140,
+    "2026-12-27": 4968,
+    "2026-12-28": 3491,
+    "2026-12-29": 4916,
+    "2026-12-30": 5948,
+    "2026-12-31": 4118,
     "2027-01-01": 4102,
     "2027-01-02": 11367,
     "2027-01-03": 3571,
@@ -3936,38 +3936,38 @@
     "2027-01-29": 4102,
     "2027-01-30": 11367,
     "2027-01-31": 3571,
-    "2027-02-01": 1694,
-    "2027-02-02": 3395,
-    "2027-02-03": 5064,
-    "2027-02-04": 3157,
-    "2027-02-05": 3866,
-    "2027-02-06": 10951,
-    "2027-02-07": 3386,
-    "2027-02-08": 1694,
-    "2027-02-09": 3395,
-    "2027-02-10": 5064,
-    "2027-02-11": 3157,
-    "2027-02-12": 3866,
-    "2027-02-13": 10950,
-    "2027-02-14": 3385,
-    "2027-02-15": 1694,
-    "2027-02-16": 3394,
-    "2027-02-17": 5064,
-    "2027-02-18": 3156,
-    "2027-02-19": 3866,
-    "2027-02-20": 10950,
-    "2027-02-21": 3385,
-    "2027-02-22": 1694,
-    "2027-02-23": 3394,
-    "2027-02-24": 5064,
-    "2027-02-25": 3156,
-    "2027-02-26": 3866,
-    "2027-02-27": 10950,
-    "2027-02-28": 3385,
-    "2027-03-01": 2695,
-    "2027-03-02": 5463,
-    "2027-03-03": 8178,
-    "2027-03-04": 5015
+    "2027-02-01": 3380,
+    "2027-02-02": 4720,
+    "2027-02-03": 5245,
+    "2027-02-04": 4087,
+    "2027-02-05": 5634,
+    "2027-02-06": 12732,
+    "2027-02-07": 4439,
+    "2027-02-08": 3380,
+    "2027-02-09": 4720,
+    "2027-02-10": 5245,
+    "2027-02-11": 4087,
+    "2027-02-12": 5634,
+    "2027-02-13": 12732,
+    "2027-02-14": 4439,
+    "2027-02-15": 3380,
+    "2027-02-16": 4719,
+    "2027-02-17": 5245,
+    "2027-02-18": 4087,
+    "2027-02-19": 5634,
+    "2027-02-20": 12732,
+    "2027-02-21": 4439,
+    "2027-02-22": 3380,
+    "2027-02-23": 4719,
+    "2027-02-24": 5245,
+    "2027-02-25": 4086,
+    "2027-02-26": 5634,
+    "2027-02-27": 12732,
+    "2027-02-28": 4439,
+    "2027-03-01": 4362,
+    "2027-03-02": 6815,
+    "2027-03-03": 8373,
+    "2027-03-04": 5942
    }
   },
   "expected": {
@@ -3976,17 +3976,18 @@
     {
      "date": "2026-12-05",
      "limit": {
-      "cents": 10078,
+      "cents": 11917,
       "firm": true,
       "reasons": [
        "Dining $82 · usual for Saturdays",
+       "Groceries $18 · a need, past its budget",
        "Shopping $14 · usual for Saturdays",
        "Transport $4 · usual for Saturdays",
        "Coffee $1 · usual for Saturdays"
       ],
       "spent": 1250
      },
-     "land": 280181,
+     "land": 279712,
      "usualLand": 280362,
      "label": null,
      "plans": [],
@@ -3996,22 +3997,23 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 11328
+     "everydayLimit": 13167
     },
     {
      "date": "2026-12-06",
      "limit": {
-      "cents": 3911,
+      "cents": 4968,
       "firm": true,
       "reasons": [
        "Shopping $28 · usual for Sundays",
+       "Groceries $11 · a need, past its budget",
        "Dining $5 · usual for Sundays",
        "Transport $4 · usual for Sundays",
        "Coffee $1 · usual for Sundays"
       ],
       "spent": 0
      },
-     "land": 279183,
+     "land": 278445,
      "usualLand": 279405,
      "label": null,
      "plans": [],
@@ -4021,14 +4023,15 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3911
+     "everydayLimit": 4968
     },
     {
      "date": "2026-12-07",
      "limit": {
-      "cents": 1823,
+      "cents": 3491,
       "firm": true,
       "reasons": [
+       "Groceries $17 · a need, past its budget",
        "Dining $7 · usual for Mondays",
        "Transport $7 · usual for Mondays",
        "Shopping $4 · usual for Mondays",
@@ -4036,7 +4039,7 @@
       ],
       "spent": 0
      },
-     "land": 278719,
+     "land": 277555,
      "usualLand": 278768,
      "label": null,
      "plans": [],
@@ -4046,21 +4049,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 1823
+     "everydayLimit": 3491
     },
     {
      "date": "2026-12-08",
      "limit": {
-      "cents": 3566,
+      "cents": 4917,
       "firm": true,
       "reasons": [
        "Dining $24 · usual for Tuesdays",
+       "Groceries $14 · a need, past its budget",
        "Shopping $10 · usual for Tuesdays",
        "Coffee $1 · usual for Tuesdays"
       ],
       "spent": 0
      },
-     "land": 277809,
+     "land": 276301,
      "usualLand": 277721,
      "label": null,
      "plans": [],
@@ -4070,22 +4074,22 @@
      "lean": false,
      "low": true,
      "moveHere": false,
-     "everydayLimit": 3566
+     "everydayLimit": 4917
     },
     {
      "date": "2026-12-09",
      "limit": {
-      "cents": 5755,
+      "cents": 5949,
       "firm": false,
       "reasons": [
        "Shopping $38 · usual for Wednesdays",
        "Dining $13 · usual for Wednesdays",
        "Transport $5 · usual for Wednesdays",
-       "Coffee $2 · usual for Wednesdays"
+       "Small things $4 · groceries, coffee"
       ],
       "spent": 0
      },
-     "land": 526342,
+     "land": 524785,
      "usualLand": 526141,
      "label": "Paycheck",
      "plans": [],
@@ -4095,21 +4099,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5755
+     "everydayLimit": 5949
     },
     {
      "date": "2026-12-10",
      "limit": {
-      "cents": 3191,
+      "cents": 4118,
       "firm": false,
       "reasons": [
        "Dining $23 · usual for Thursdays",
+       "Groceries $9 · a need, past its budget",
        "Transport $6 · usual for Thursdays",
        "Coffee $4 · usual for Thursdays"
       ],
       "spent": 0
      },
-     "land": 525529,
+     "land": 523735,
      "usualLand": 524561,
      "label": null,
      "plans": [],
@@ -4119,21 +4124,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3191
+     "everydayLimit": 4118
     },
     {
      "date": "2026-12-11",
      "limit": {
-      "cents": 4488,
+      "cents": 6283,
       "firm": false,
       "reasons": [
        "Shopping $36 · usual for Fridays",
+       "Groceries $18 · a need, past its budget",
        "Dining $9 · usual for Fridays",
        "Coffee $0 · usual for Fridays"
       ],
       "spent": 0
      },
-     "land": 524384,
+     "land": 522133,
      "usualLand": 522981,
      "label": null,
      "plans": [],
@@ -4143,22 +4149,23 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 4488
+     "everydayLimit": 6283
     },
     {
      "date": "2026-12-12",
      "limit": {
-      "cents": 11299,
+      "cents": 13141,
       "firm": false,
       "reasons": [
        "Dining $92 · usual for Saturdays",
+       "Groceries $18 · a need, past its budget",
        "Shopping $15 · usual for Saturdays",
        "Transport $4 · usual for Saturdays",
        "Coffee $1 · usual for Saturdays"
       ],
       "spent": 0
      },
-     "land": 489504,
+     "land": 486782,
      "usualLand": 488593,
      "label": "Car loan payment",
      "plans": [],
@@ -4168,22 +4175,23 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 11299
+     "everydayLimit": 13141
     },
     {
      "date": "2026-12-13",
      "limit": {
-      "cents": 3910,
+      "cents": 4968,
       "firm": false,
       "reasons": [
        "Shopping $28 · usual for Sundays",
+       "Groceries $11 · a need, past its budget",
        "Dining $5 · usual for Sundays",
        "Transport $4 · usual for Sundays",
        "Coffee $1 · usual for Sundays"
       ],
       "spent": 0
      },
-     "land": 488507,
+     "land": 485516,
      "usualLand": 487636,
      "label": null,
      "plans": [],
@@ -4193,14 +4201,15 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3910
+     "everydayLimit": 4968
     },
     {
      "date": "2026-12-14",
      "limit": {
-      "cents": 1823,
+      "cents": 3491,
       "firm": false,
       "reasons": [
+       "Groceries $17 · a need, past its budget",
        "Dining $7 · usual for Mondays",
        "Transport $7 · usual for Mondays",
        "Shopping $4 · usual for Mondays",
@@ -4208,7 +4217,7 @@
       ],
       "spent": 0
      },
-     "land": 488042,
+     "land": 484626,
      "usualLand": 486999,
      "label": null,
      "plans": [],
@@ -4218,21 +4227,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 1823
+     "everydayLimit": 3491
     },
     {
      "date": "2026-12-15",
      "limit": {
-      "cents": 3566,
+      "cents": 4917,
       "firm": false,
       "reasons": [
        "Dining $24 · usual for Tuesdays",
+       "Groceries $14 · a need, past its budget",
        "Shopping $10 · usual for Tuesdays",
        "Coffee $1 · usual for Tuesdays"
       ],
       "spent": 0
      },
-     "land": 371133,
+     "land": 367372,
      "usualLand": 369952,
      "label": "Visa Rewards statement payment (in full)",
      "plans": [],
@@ -4242,22 +4252,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3566
+     "everydayLimit": 4917
     },
     {
      "date": "2026-12-16",
      "limit": {
-      "cents": 5755,
+      "cents": 5949,
       "firm": false,
       "reasons": [
        "Shopping $38 · usual for Wednesdays",
        "Dining $13 · usual for Wednesdays",
        "Transport $5 · usual for Wednesdays",
-       "Coffee $2 · usual for Wednesdays"
+       "Small things $4 · groceries, coffee"
       ],
       "spent": 0
      },
-     "land": 369665,
+     "land": 365855,
      "usualLand": 369052,
      "label": null,
      "plans": [],
@@ -4267,21 +4277,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5755
+     "everydayLimit": 5949
     },
     {
      "date": "2026-12-17",
      "limit": {
-      "cents": 3191,
+      "cents": 4118,
       "firm": false,
       "reasons": [
        "Dining $23 · usual for Thursdays",
+       "Groceries $9 · a need, past its budget",
        "Transport $6 · usual for Thursdays",
        "Coffee $4 · usual for Thursdays"
       ],
       "spent": 0
      },
-     "land": 368852,
+     "land": 364805,
      "usualLand": 368352,
      "label": null,
      "plans": [],
@@ -4291,21 +4302,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3191
+     "everydayLimit": 4118
     },
     {
      "date": "2026-12-18",
      "limit": {
-      "cents": 4488,
+      "cents": 6283,
       "firm": false,
       "reasons": [
        "Shopping $36 · usual for Fridays",
+       "Groceries $18 · a need, past its budget",
        "Dining $9 · usual for Fridays",
        "Coffee $0 · usual for Fridays"
       ],
       "spent": 0
      },
-     "land": 353708,
+     "land": 349204,
      "usualLand": 353577,
      "label": "Electric & gas",
      "plans": [],
@@ -4315,22 +4327,23 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 4488
+     "everydayLimit": 6283
     },
     {
      "date": "2026-12-19",
      "limit": {
-      "cents": 11299,
+      "cents": 13140,
       "firm": false,
       "reasons": [
        "Dining $92 · usual for Saturdays",
+       "Groceries $18 · a need, past its budget",
        "Shopping $15 · usual for Saturdays",
        "Transport $4 · usual for Saturdays",
        "Coffee $1 · usual for Saturdays"
       ],
       "spent": 0
      },
-     "land": 350827,
+     "land": 345853,
      "usualLand": 351189,
      "label": null,
      "plans": [],
@@ -4340,22 +4353,23 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 11299
+     "everydayLimit": 13140
     },
     {
      "date": "2026-12-20",
      "limit": {
-      "cents": 3910,
+      "cents": 4968,
       "firm": false,
       "reasons": [
        "Shopping $28 · usual for Sundays",
+       "Groceries $11 · a need, past its budget",
        "Dining $5 · usual for Sundays",
        "Transport $4 · usual for Sundays",
        "Coffee $1 · usual for Sundays"
       ],
       "spent": 0
      },
-     "land": 349830,
+     "land": 344587,
      "usualLand": 350232,
      "label": null,
      "plans": [],
@@ -4365,14 +4379,15 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3910
+     "everydayLimit": 4968
     },
     {
      "date": "2026-12-21",
      "limit": {
-      "cents": 1823,
+      "cents": 3491,
       "firm": false,
       "reasons": [
+       "Groceries $17 · a need, past its budget",
        "Dining $7 · usual for Mondays",
        "Transport $7 · usual for Mondays",
        "Shopping $4 · usual for Mondays",
@@ -4380,7 +4395,7 @@
       ],
       "spent": 0
      },
-     "land": 349365,
+     "land": 343697,
      "usualLand": 349595,
      "label": null,
      "plans": [],
@@ -4390,21 +4405,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 1823
+     "everydayLimit": 3491
     },
     {
      "date": "2026-12-22",
      "limit": {
-      "cents": 3566,
+      "cents": 4917,
       "firm": false,
       "reasons": [
        "Dining $24 · usual for Tuesdays",
+       "Groceries $14 · a need, past its budget",
        "Shopping $10 · usual for Tuesdays",
        "Coffee $1 · usual for Tuesdays"
       ],
       "spent": 0
      },
-     "land": 348456,
+     "land": 342443,
      "usualLand": 348548,
      "label": null,
      "plans": [],
@@ -4414,22 +4430,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3566
+     "everydayLimit": 4917
     },
     {
      "date": "2026-12-23",
      "limit": {
-      "cents": 5755,
+      "cents": 5949,
       "firm": false,
       "reasons": [
        "Shopping $38 · usual for Wednesdays",
        "Dining $13 · usual for Wednesdays",
        "Transport $5 · usual for Wednesdays",
-       "Coffee $2 · usual for Wednesdays"
+       "Small things $4 · groceries, coffee"
       ],
       "spent": 0
      },
-     "land": 596989,
+     "land": 590926,
      "usualLand": 596968,
      "label": "Paycheck",
      "plans": [],
@@ -4439,21 +4455,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5755
+     "everydayLimit": 5949
     },
     {
      "date": "2026-12-24",
      "limit": {
-      "cents": 3189,
+      "cents": 4118,
       "firm": false,
       "reasons": [
        "Dining $23 · usual for Thursdays",
+       "Groceries $9 · a need, past its budget",
        "Transport $6 · usual for Thursdays",
        "Coffee $4 · usual for Thursdays"
       ],
       "spent": 0
      },
-     "land": 596176,
+     "land": 589876,
      "usualLand": 595388,
      "label": null,
      "plans": [],
@@ -4463,21 +4480,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3189
+     "everydayLimit": 4118
     },
     {
      "date": "2026-12-25",
      "limit": {
-      "cents": 4488,
+      "cents": 6283,
       "firm": false,
       "reasons": [
        "Shopping $36 · usual for Fridays",
+       "Groceries $18 · a need, past its budget",
        "Dining $9 · usual for Fridays",
        "Coffee $0 · usual for Fridays"
       ],
       "spent": 0
      },
-     "land": 595031,
+     "land": 588275,
      "usualLand": 593807,
      "label": null,
      "plans": [],
@@ -4487,22 +4505,23 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 4488
+     "everydayLimit": 6283
     },
     {
      "date": "2026-12-26",
      "limit": {
-      "cents": 11299,
+      "cents": 13140,
       "firm": false,
       "reasons": [
        "Dining $92 · usual for Saturdays",
+       "Groceries $18 · a need, past its budget",
        "Shopping $15 · usual for Saturdays",
        "Transport $4 · usual for Saturdays",
        "Coffee $1 · usual for Saturdays"
       ],
       "spent": 0
      },
-     "land": 592151,
+     "land": 584924,
      "usualLand": 591420,
      "label": null,
      "plans": [],
@@ -4512,22 +4531,23 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 11299
+     "everydayLimit": 13140
     },
     {
      "date": "2026-12-27",
      "limit": {
-      "cents": 3910,
+      "cents": 4968,
       "firm": false,
       "reasons": [
        "Shopping $28 · usual for Sundays",
+       "Groceries $11 · a need, past its budget",
        "Dining $5 · usual for Sundays",
        "Transport $4 · usual for Sundays",
        "Coffee $1 · usual for Sundays"
       ],
       "spent": 0
      },
-     "land": 591154,
+     "land": 583658,
      "usualLand": 590463,
      "label": null,
      "plans": [],
@@ -4537,14 +4557,15 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3910
+     "everydayLimit": 4968
     },
     {
      "date": "2026-12-28",
      "limit": {
-      "cents": 1823,
+      "cents": 3491,
       "firm": false,
       "reasons": [
+       "Groceries $17 · a need, past its budget",
        "Dining $7 · usual for Mondays",
        "Transport $7 · usual for Mondays",
        "Shopping $4 · usual for Mondays",
@@ -4552,7 +4573,7 @@
       ],
       "spent": 0
      },
-     "land": 590689,
+     "land": 582768,
      "usualLand": 589825,
      "label": null,
      "plans": [],
@@ -4562,21 +4583,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 1823
+     "everydayLimit": 3491
     },
     {
      "date": "2026-12-29",
      "limit": {
-      "cents": 3566,
+      "cents": 4916,
       "firm": false,
       "reasons": [
        "Dining $24 · usual for Tuesdays",
+       "Groceries $14 · a need, past its budget",
        "Shopping $10 · usual for Tuesdays",
        "Coffee $1 · usual for Tuesdays"
       ],
       "spent": 0
      },
-     "land": 589780,
+     "land": 581514,
      "usualLand": 588779,
      "label": null,
      "plans": [],
@@ -4586,22 +4608,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3566
+     "everydayLimit": 4916
     },
     {
      "date": "2026-12-30",
      "limit": {
-      "cents": 5755,
+      "cents": 5948,
       "firm": false,
       "reasons": [
        "Shopping $38 · usual for Wednesdays",
        "Dining $13 · usual for Wednesdays",
        "Transport $5 · usual for Wednesdays",
-       "Coffee $2 · usual for Wednesdays"
+       "Small things $4 · groceries, coffee"
       ],
       "spent": 0
      },
-     "land": 588313,
+     "land": 579998,
      "usualLand": 587879,
      "label": null,
      "plans": [],
@@ -4611,21 +4633,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5755
+     "everydayLimit": 5948
     },
     {
      "date": "2026-12-31",
      "limit": {
-      "cents": 3189,
+      "cents": 4118,
       "firm": false,
       "reasons": [
        "Dining $23 · usual for Thursdays",
+       "Groceries $9 · a need, past its budget",
        "Transport $6 · usual for Thursdays",
        "Coffee $4 · usual for Thursdays"
       ],
       "spent": 0
      },
-     "land": 557499,
+     "land": 548948,
      "usualLand": 557179,
      "label": "Wedding savings",
      "plans": [],
@@ -4635,7 +4658,7 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3189
+     "everydayLimit": 4118
     },
     {
      "date": "2027-01-01",
@@ -4649,7 +4672,7 @@
       ],
       "spent": 0
      },
-     "land": 391454,
+     "land": 382902,
      "usualLand": 391404,
      "label": "Rent",
      "plans": [],
@@ -4674,7 +4697,7 @@
       ],
       "spent": 0
      },
-     "land": 388556,
+     "land": 380004,
      "usualLand": 389016,
      "label": null,
      "plans": [],
@@ -4699,7 +4722,7 @@
       ],
       "spent": 0
      },
-     "land": 387645,
+     "land": 379094,
      "usualLand": 388059,
      "label": null,
      "plans": [],
@@ -4714,7 +4737,7 @@
    ],
    "limitsLow": {
     "date": "2026-12-08",
-    "cents": 277809
+    "cents": 276301
    },
    "need": 0,
    "firstUnder": null,
@@ -4740,7 +4763,7 @@
   "weekdays": [
    {
     "date": "2026-12-05",
-    "everydayLimit": 11328,
+    "everydayLimit": 13167,
     "expected": {
      "days": [
       {
@@ -4781,13 +4804,13 @@
       }
      ],
      "typical": 10850,
-     "within": 3,
+     "within": 5,
      "scale": 21475
     }
    },
    {
     "date": "2026-12-06",
-    "everydayLimit": 3911,
+    "everydayLimit": 4968,
     "expected": {
      "days": [
       {
@@ -4828,13 +4851,13 @@
       }
      ],
      "typical": 5675,
-     "within": 1,
+     "within": 2,
      "scale": 6950
     }
    },
    {
     "date": "2026-12-07",
-    "everydayLimit": 1823,
+    "everydayLimit": 3491,
     "expected": {
      "days": [
       {
@@ -4881,7 +4904,7 @@
    },
    {
     "date": "2026-12-08",
-    "everydayLimit": 3566,
+    "everydayLimit": 4917,
     "expected": {
      "days": [
       {
@@ -4922,13 +4945,13 @@
       }
      ],
      "typical": 4925,
-     "within": 2,
+     "within": 3,
      "scale": 9120
     }
    },
    {
     "date": "2026-12-09",
-    "everydayLimit": 5755,
+    "everydayLimit": 5949,
     "expected": {
      "days": [
       {
@@ -4975,7 +4998,7 @@
    },
    {
     "date": "2026-12-10",
-    "everydayLimit": 3191,
+    "everydayLimit": 4118,
     "expected": {
      "days": [
       {
@@ -5016,13 +5039,13 @@
       }
      ],
      "typical": 4288,
-     "within": 2,
+     "within": 3,
      "scale": 6775
     }
    },
    {
     "date": "2026-12-11",
-    "everydayLimit": 4488,
+    "everydayLimit": 6283,
     "expected": {
      "days": [
       {
@@ -5069,7 +5092,7 @@
    },
    {
     "date": "2026-12-12",
-    "everydayLimit": 11299,
+    "everydayLimit": 13141,
     "expected": {
      "days": [
       {
@@ -5110,13 +5133,13 @@
       }
      ],
      "typical": 10850,
-     "within": 3,
+     "within": 5,
      "scale": 21475
     }
    },
    {
     "date": "2026-12-13",
-    "everydayLimit": 3910,
+    "everydayLimit": 4968,
     "expected": {
      "days": [
       {
@@ -5157,13 +5180,13 @@
       }
      ],
      "typical": 5675,
-     "within": 1,
+     "within": 2,
      "scale": 6950
     }
    },
    {
     "date": "2026-12-14",
-    "everydayLimit": 1823,
+    "everydayLimit": 3491,
     "expected": {
      "days": [
       {
@@ -5218,8 +5241,8 @@
    "weekday": 5,
    "date": "2026-12-11",
    "typical": 8738,
-   "limit": 4488,
-   "mult": 1.9
+   "limit": 6283,
+   "mult": 1.4
   },
   "input": {
    "today": "2026-12-05",
@@ -9078,44 +9101,44 @@
    }
   },
   "spend": {
-   "cents": 10078,
-   "cashCents": 19825,
-   "budgetCents": 10078,
+   "cents": 11917,
+   "cashCents": 17009,
+   "budgetCents": 11917,
    "by": "budget",
    "status": "on_track",
    "budgetTotalCents": 198000,
    "leftCents": 142855,
    "aheadCents": -16790,
-   "perDayCents": 3910,
+   "perDayCents": 4968,
    "daysLeft": 27,
    "plannedTodayCents": 0,
    "days": {
-    "2026-12-06": 3911,
-    "2026-12-07": 1823,
-    "2026-12-08": 3566,
-    "2026-12-09": 5755,
-    "2026-12-10": 3191,
-    "2026-12-11": 4488,
-    "2026-12-12": 11299,
-    "2026-12-13": 3910,
-    "2026-12-14": 1823,
-    "2026-12-15": 3566,
-    "2026-12-16": 5755,
-    "2026-12-17": 3191,
-    "2026-12-18": 4488,
-    "2026-12-19": 11299,
-    "2026-12-20": 3910,
-    "2026-12-21": 1823,
-    "2026-12-22": 3566,
-    "2026-12-23": 5755,
-    "2026-12-24": 3189,
-    "2026-12-25": 4488,
-    "2026-12-26": 11299,
-    "2026-12-27": 3910,
-    "2026-12-28": 1823,
-    "2026-12-29": 3566,
-    "2026-12-30": 5755,
-    "2026-12-31": 3189,
+    "2026-12-06": 4968,
+    "2026-12-07": 3491,
+    "2026-12-08": 4917,
+    "2026-12-09": 5949,
+    "2026-12-10": 4118,
+    "2026-12-11": 6283,
+    "2026-12-12": 13141,
+    "2026-12-13": 4968,
+    "2026-12-14": 3491,
+    "2026-12-15": 4917,
+    "2026-12-16": 5949,
+    "2026-12-17": 4118,
+    "2026-12-18": 6283,
+    "2026-12-19": 13140,
+    "2026-12-20": 4968,
+    "2026-12-21": 3491,
+    "2026-12-22": 4917,
+    "2026-12-23": 5949,
+    "2026-12-24": 4118,
+    "2026-12-25": 6283,
+    "2026-12-26": 13140,
+    "2026-12-27": 4968,
+    "2026-12-28": 3491,
+    "2026-12-29": 4916,
+    "2026-12-30": 5948,
+    "2026-12-31": 4118,
     "2027-01-01": 4102,
     "2027-01-02": 11367,
     "2027-01-03": 3571,
@@ -9147,66 +9170,67 @@
     "2027-01-29": 4102,
     "2027-01-30": 11367,
     "2027-01-31": 3571,
-    "2027-02-01": 1694,
-    "2027-02-02": 3395,
-    "2027-02-03": 5064,
-    "2027-02-04": 3157,
-    "2027-02-05": 3866,
-    "2027-02-06": 10951,
-    "2027-02-07": 3386,
-    "2027-02-08": 1694,
-    "2027-02-09": 3395,
-    "2027-02-10": 5064,
-    "2027-02-11": 3157,
-    "2027-02-12": 3866,
-    "2027-02-13": 10950,
-    "2027-02-14": 3385,
-    "2027-02-15": 1694,
-    "2027-02-16": 3394,
-    "2027-02-17": 5064,
-    "2027-02-18": 3156,
-    "2027-02-19": 3866,
-    "2027-02-20": 10950,
-    "2027-02-21": 3385,
-    "2027-02-22": 1694,
-    "2027-02-23": 3394,
-    "2027-02-24": 5064,
-    "2027-02-25": 3156,
-    "2027-02-26": 3866,
-    "2027-02-27": 10950,
-    "2027-02-28": 3385,
-    "2027-03-01": 2695,
-    "2027-03-02": 5463,
-    "2027-03-03": 8178,
-    "2027-03-04": 5015
+    "2027-02-01": 3380,
+    "2027-02-02": 4720,
+    "2027-02-03": 5245,
+    "2027-02-04": 4087,
+    "2027-02-05": 5634,
+    "2027-02-06": 12732,
+    "2027-02-07": 4439,
+    "2027-02-08": 3380,
+    "2027-02-09": 4720,
+    "2027-02-10": 5245,
+    "2027-02-11": 4087,
+    "2027-02-12": 5634,
+    "2027-02-13": 12732,
+    "2027-02-14": 4439,
+    "2027-02-15": 3380,
+    "2027-02-16": 4719,
+    "2027-02-17": 5245,
+    "2027-02-18": 4087,
+    "2027-02-19": 5634,
+    "2027-02-20": 12732,
+    "2027-02-21": 4439,
+    "2027-02-22": 3380,
+    "2027-02-23": 4719,
+    "2027-02-24": 5245,
+    "2027-02-25": 4086,
+    "2027-02-26": 5634,
+    "2027-02-27": 12732,
+    "2027-02-28": 4439,
+    "2027-03-01": 4362,
+    "2027-03-02": 6815,
+    "2027-03-03": 8373,
+    "2027-03-04": 5942
    }
   },
   "expected": {
    "cardAtLimits": {
     "card:00000000-0000-4000-8000-000000000004:2026-12-20": {
      "onCard": 64500,
-     "toCome": 61133
+     "toCome": 76455
     },
     "card:00000000-0000-4000-8000-000000000004:2027-01-20": {
      "onCard": 63498,
-     "toCome": 107550
+     "toCome": 117218
     }
    },
    "rows": [
     {
      "date": "2026-12-05",
      "limit": {
-      "cents": 10078,
+      "cents": 11917,
       "firm": true,
       "reasons": [
        "Dining $82 · usual for Saturdays",
+       "Groceries $18 · a need, past its budget",
        "Shopping $14 · usual for Saturdays",
        "Transport $4 · usual for Saturdays",
        "Coffee $1 · usual for Saturdays"
       ],
       "spent": 1250
      },
-     "land": 280181,
+     "land": 279712,
      "usualLand": 280362,
      "label": null,
      "plans": [],
@@ -9216,22 +9240,23 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 11328
+     "everydayLimit": 13167
     },
     {
      "date": "2026-12-06",
      "limit": {
-      "cents": 3911,
+      "cents": 4968,
       "firm": true,
       "reasons": [
        "Shopping $28 · usual for Sundays",
+       "Groceries $11 · a need, past its budget",
        "Dining $5 · usual for Sundays",
        "Transport $4 · usual for Sundays",
        "Coffee $1 · usual for Sundays"
       ],
       "spent": 0
      },
-     "land": 279183,
+     "land": 278445,
      "usualLand": 279405,
      "label": null,
      "plans": [],
@@ -9241,14 +9266,15 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3911
+     "everydayLimit": 4968
     },
     {
      "date": "2026-12-07",
      "limit": {
-      "cents": 1823,
+      "cents": 3491,
       "firm": true,
       "reasons": [
+       "Groceries $17 · a need, past its budget",
        "Dining $7 · usual for Mondays",
        "Transport $7 · usual for Mondays",
        "Shopping $4 · usual for Mondays",
@@ -9256,7 +9282,7 @@
       ],
       "spent": 0
      },
-     "land": 278719,
+     "land": 277555,
      "usualLand": 278768,
      "label": null,
      "plans": [],
@@ -9266,21 +9292,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 1823
+     "everydayLimit": 3491
     },
     {
      "date": "2026-12-08",
      "limit": {
-      "cents": 3566,
+      "cents": 4917,
       "firm": true,
       "reasons": [
        "Dining $24 · usual for Tuesdays",
+       "Groceries $14 · a need, past its budget",
        "Shopping $10 · usual for Tuesdays",
        "Coffee $1 · usual for Tuesdays"
       ],
       "spent": 0
      },
-     "land": 277809,
+     "land": 276301,
      "usualLand": 277721,
      "label": null,
      "plans": [],
@@ -9290,22 +9317,22 @@
      "lean": false,
      "low": true,
      "moveHere": false,
-     "everydayLimit": 3566
+     "everydayLimit": 4917
     },
     {
      "date": "2026-12-09",
      "limit": {
-      "cents": 5755,
+      "cents": 5949,
       "firm": false,
       "reasons": [
        "Shopping $38 · usual for Wednesdays",
        "Dining $13 · usual for Wednesdays",
        "Transport $5 · usual for Wednesdays",
-       "Coffee $2 · usual for Wednesdays"
+       "Small things $4 · groceries, coffee"
       ],
       "spent": 0
      },
-     "land": 526342,
+     "land": 524785,
      "usualLand": 526141,
      "label": "Paycheck",
      "plans": [],
@@ -9315,21 +9342,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5755
+     "everydayLimit": 5949
     },
     {
      "date": "2026-12-10",
      "limit": {
-      "cents": 3191,
+      "cents": 4118,
       "firm": false,
       "reasons": [
        "Dining $23 · usual for Thursdays",
+       "Groceries $9 · a need, past its budget",
        "Transport $6 · usual for Thursdays",
        "Coffee $4 · usual for Thursdays"
       ],
       "spent": 0
      },
-     "land": 525529,
+     "land": 523735,
      "usualLand": 524561,
      "label": null,
      "plans": [],
@@ -9339,21 +9367,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3191
+     "everydayLimit": 4118
     },
     {
      "date": "2026-12-11",
      "limit": {
-      "cents": 4488,
+      "cents": 6283,
       "firm": false,
       "reasons": [
        "Shopping $36 · usual for Fridays",
+       "Groceries $18 · a need, past its budget",
        "Dining $9 · usual for Fridays",
        "Coffee $0 · usual for Fridays"
       ],
       "spent": 0
      },
-     "land": 524384,
+     "land": 522133,
      "usualLand": 522981,
      "label": null,
      "plans": [],
@@ -9363,22 +9392,23 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 4488
+     "everydayLimit": 6283
     },
     {
      "date": "2026-12-12",
      "limit": {
-      "cents": 11299,
+      "cents": 13141,
       "firm": false,
       "reasons": [
        "Dining $92 · usual for Saturdays",
+       "Groceries $18 · a need, past its budget",
        "Shopping $15 · usual for Saturdays",
        "Transport $4 · usual for Saturdays",
        "Coffee $1 · usual for Saturdays"
       ],
       "spent": 0
      },
-     "land": 489504,
+     "land": 486782,
      "usualLand": 488593,
      "label": "Car loan payment",
      "plans": [],
@@ -9388,22 +9418,23 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 11299
+     "everydayLimit": 13141
     },
     {
      "date": "2026-12-13",
      "limit": {
-      "cents": 3910,
+      "cents": 4968,
       "firm": false,
       "reasons": [
        "Shopping $28 · usual for Sundays",
+       "Groceries $11 · a need, past its budget",
        "Dining $5 · usual for Sundays",
        "Transport $4 · usual for Sundays",
        "Coffee $1 · usual for Sundays"
       ],
       "spent": 0
      },
-     "land": 488507,
+     "land": 485516,
      "usualLand": 487636,
      "label": null,
      "plans": [],
@@ -9413,14 +9444,15 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3910
+     "everydayLimit": 4968
     },
     {
      "date": "2026-12-14",
      "limit": {
-      "cents": 1823,
+      "cents": 3491,
       "firm": false,
       "reasons": [
+       "Groceries $17 · a need, past its budget",
        "Dining $7 · usual for Mondays",
        "Transport $7 · usual for Mondays",
        "Shopping $4 · usual for Mondays",
@@ -9428,7 +9460,7 @@
       ],
       "spent": 0
      },
-     "land": 488042,
+     "land": 484626,
      "usualLand": 486999,
      "label": null,
      "plans": [],
@@ -9438,21 +9470,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 1823
+     "everydayLimit": 3491
     },
     {
      "date": "2026-12-15",
      "limit": {
-      "cents": 3566,
+      "cents": 4917,
       "firm": false,
       "reasons": [
        "Dining $24 · usual for Tuesdays",
+       "Groceries $14 · a need, past its budget",
        "Shopping $10 · usual for Tuesdays",
        "Coffee $1 · usual for Tuesdays"
       ],
       "spent": 0
      },
-     "land": 371133,
+     "land": 367372,
      "usualLand": 369952,
      "label": "Visa Rewards statement payment (in full)",
      "plans": [],
@@ -9462,22 +9495,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3566
+     "everydayLimit": 4917
     },
     {
      "date": "2026-12-16",
      "limit": {
-      "cents": 5755,
+      "cents": 5949,
       "firm": false,
       "reasons": [
        "Shopping $38 · usual for Wednesdays",
        "Dining $13 · usual for Wednesdays",
        "Transport $5 · usual for Wednesdays",
-       "Coffee $2 · usual for Wednesdays"
+       "Small things $4 · groceries, coffee"
       ],
       "spent": 0
      },
-     "land": 369665,
+     "land": 365855,
      "usualLand": 369052,
      "label": null,
      "plans": [],
@@ -9487,21 +9520,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5755
+     "everydayLimit": 5949
     },
     {
      "date": "2026-12-17",
      "limit": {
-      "cents": 3191,
+      "cents": 4118,
       "firm": false,
       "reasons": [
        "Dining $23 · usual for Thursdays",
+       "Groceries $9 · a need, past its budget",
        "Transport $6 · usual for Thursdays",
        "Coffee $4 · usual for Thursdays"
       ],
       "spent": 0
      },
-     "land": 368852,
+     "land": 364805,
      "usualLand": 368352,
      "label": null,
      "plans": [],
@@ -9511,21 +9545,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3191
+     "everydayLimit": 4118
     },
     {
      "date": "2026-12-18",
      "limit": {
-      "cents": 4488,
+      "cents": 6283,
       "firm": false,
       "reasons": [
        "Shopping $36 · usual for Fridays",
+       "Groceries $18 · a need, past its budget",
        "Dining $9 · usual for Fridays",
        "Coffee $0 · usual for Fridays"
       ],
       "spent": 0
      },
-     "land": 353708,
+     "land": 349204,
      "usualLand": 353577,
      "label": "Electric & gas",
      "plans": [],
@@ -9535,22 +9570,23 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 4488
+     "everydayLimit": 6283
     },
     {
      "date": "2026-12-19",
      "limit": {
-      "cents": 11299,
+      "cents": 13140,
       "firm": false,
       "reasons": [
        "Dining $92 · usual for Saturdays",
+       "Groceries $18 · a need, past its budget",
        "Shopping $15 · usual for Saturdays",
        "Transport $4 · usual for Saturdays",
        "Coffee $1 · usual for Saturdays"
       ],
       "spent": 0
      },
-     "land": 350827,
+     "land": 345853,
      "usualLand": 351189,
      "label": null,
      "plans": [],
@@ -9560,22 +9596,23 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 11299
+     "everydayLimit": 13140
     },
     {
      "date": "2026-12-20",
      "limit": {
-      "cents": 3910,
+      "cents": 4968,
       "firm": false,
       "reasons": [
        "Shopping $28 · usual for Sundays",
+       "Groceries $11 · a need, past its budget",
        "Dining $5 · usual for Sundays",
        "Transport $4 · usual for Sundays",
        "Coffee $1 · usual for Sundays"
       ],
       "spent": 0
      },
-     "land": 349830,
+     "land": 344587,
      "usualLand": 350232,
      "label": null,
      "plans": [],
@@ -9585,14 +9622,15 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3910
+     "everydayLimit": 4968
     },
     {
      "date": "2026-12-21",
      "limit": {
-      "cents": 1823,
+      "cents": 3491,
       "firm": false,
       "reasons": [
+       "Groceries $17 · a need, past its budget",
        "Dining $7 · usual for Mondays",
        "Transport $7 · usual for Mondays",
        "Shopping $4 · usual for Mondays",
@@ -9600,7 +9638,7 @@
       ],
       "spent": 0
      },
-     "land": 349365,
+     "land": 343697,
      "usualLand": 349595,
      "label": null,
      "plans": [],
@@ -9610,21 +9648,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 1823
+     "everydayLimit": 3491
     },
     {
      "date": "2026-12-22",
      "limit": {
-      "cents": 3566,
+      "cents": 4917,
       "firm": false,
       "reasons": [
        "Dining $24 · usual for Tuesdays",
+       "Groceries $14 · a need, past its budget",
        "Shopping $10 · usual for Tuesdays",
        "Coffee $1 · usual for Tuesdays"
       ],
       "spent": 0
      },
-     "land": 348456,
+     "land": 342443,
      "usualLand": 348548,
      "label": null,
      "plans": [],
@@ -9634,22 +9673,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3566
+     "everydayLimit": 4917
     },
     {
      "date": "2026-12-23",
      "limit": {
-      "cents": 5755,
+      "cents": 5949,
       "firm": false,
       "reasons": [
        "Shopping $38 · usual for Wednesdays",
        "Dining $13 · usual for Wednesdays",
        "Transport $5 · usual for Wednesdays",
-       "Coffee $2 · usual for Wednesdays"
+       "Small things $4 · groceries, coffee"
       ],
       "spent": 0
      },
-     "land": 596989,
+     "land": 590926,
      "usualLand": 596968,
      "label": "Paycheck",
      "plans": [],
@@ -9659,21 +9698,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5755
+     "everydayLimit": 5949
     },
     {
      "date": "2026-12-24",
      "limit": {
-      "cents": 3189,
+      "cents": 4118,
       "firm": false,
       "reasons": [
        "Dining $23 · usual for Thursdays",
+       "Groceries $9 · a need, past its budget",
        "Transport $6 · usual for Thursdays",
        "Coffee $4 · usual for Thursdays"
       ],
       "spent": 0
      },
-     "land": 596176,
+     "land": 589876,
      "usualLand": 595388,
      "label": null,
      "plans": [],
@@ -9683,21 +9723,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3189
+     "everydayLimit": 4118
     },
     {
      "date": "2026-12-25",
      "limit": {
-      "cents": 4488,
+      "cents": 6283,
       "firm": false,
       "reasons": [
        "Shopping $36 · usual for Fridays",
+       "Groceries $18 · a need, past its budget",
        "Dining $9 · usual for Fridays",
        "Coffee $0 · usual for Fridays"
       ],
       "spent": 0
      },
-     "land": 595031,
+     "land": 588275,
      "usualLand": 593807,
      "label": null,
      "plans": [],
@@ -9707,22 +9748,23 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 4488
+     "everydayLimit": 6283
     },
     {
      "date": "2026-12-26",
      "limit": {
-      "cents": 11299,
+      "cents": 13140,
       "firm": false,
       "reasons": [
        "Dining $92 · usual for Saturdays",
+       "Groceries $18 · a need, past its budget",
        "Shopping $15 · usual for Saturdays",
        "Transport $4 · usual for Saturdays",
        "Coffee $1 · usual for Saturdays"
       ],
       "spent": 0
      },
-     "land": 592151,
+     "land": 584924,
      "usualLand": 591420,
      "label": null,
      "plans": [],
@@ -9732,22 +9774,23 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 11299
+     "everydayLimit": 13140
     },
     {
      "date": "2026-12-27",
      "limit": {
-      "cents": 3910,
+      "cents": 4968,
       "firm": false,
       "reasons": [
        "Shopping $28 · usual for Sundays",
+       "Groceries $11 · a need, past its budget",
        "Dining $5 · usual for Sundays",
        "Transport $4 · usual for Sundays",
        "Coffee $1 · usual for Sundays"
       ],
       "spent": 0
      },
-     "land": 591154,
+     "land": 583658,
      "usualLand": 590463,
      "label": null,
      "plans": [],
@@ -9757,14 +9800,15 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3910
+     "everydayLimit": 4968
     },
     {
      "date": "2026-12-28",
      "limit": {
-      "cents": 1823,
+      "cents": 3491,
       "firm": false,
       "reasons": [
+       "Groceries $17 · a need, past its budget",
        "Dining $7 · usual for Mondays",
        "Transport $7 · usual for Mondays",
        "Shopping $4 · usual for Mondays",
@@ -9772,7 +9816,7 @@
       ],
       "spent": 0
      },
-     "land": 590689,
+     "land": 582768,
      "usualLand": 589825,
      "label": null,
      "plans": [],
@@ -9782,21 +9826,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 1823
+     "everydayLimit": 3491
     },
     {
      "date": "2026-12-29",
      "limit": {
-      "cents": 3566,
+      "cents": 4916,
       "firm": false,
       "reasons": [
        "Dining $24 · usual for Tuesdays",
+       "Groceries $14 · a need, past its budget",
        "Shopping $10 · usual for Tuesdays",
        "Coffee $1 · usual for Tuesdays"
       ],
       "spent": 0
      },
-     "land": 589780,
+     "land": 581514,
      "usualLand": 588779,
      "label": null,
      "plans": [],
@@ -9806,22 +9851,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3566
+     "everydayLimit": 4916
     },
     {
      "date": "2026-12-30",
      "limit": {
-      "cents": 5755,
+      "cents": 5948,
       "firm": false,
       "reasons": [
        "Shopping $38 · usual for Wednesdays",
        "Dining $13 · usual for Wednesdays",
        "Transport $5 · usual for Wednesdays",
-       "Coffee $2 · usual for Wednesdays"
+       "Small things $4 · groceries, coffee"
       ],
       "spent": 0
      },
-     "land": 588313,
+     "land": 579998,
      "usualLand": 587879,
      "label": null,
      "plans": [],
@@ -9831,21 +9876,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5755
+     "everydayLimit": 5948
     },
     {
      "date": "2026-12-31",
      "limit": {
-      "cents": 3189,
+      "cents": 4118,
       "firm": false,
       "reasons": [
        "Dining $23 · usual for Thursdays",
+       "Groceries $9 · a need, past its budget",
        "Transport $6 · usual for Thursdays",
        "Coffee $4 · usual for Thursdays"
       ],
       "spent": 0
      },
-     "land": 557499,
+     "land": 548948,
      "usualLand": 557179,
      "label": "Wedding savings",
      "plans": [],
@@ -9855,7 +9901,7 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3189
+     "everydayLimit": 4118
     },
     {
      "date": "2027-01-01",
@@ -9869,7 +9915,7 @@
       ],
       "spent": 0
      },
-     "land": 391454,
+     "land": 382902,
      "usualLand": 391404,
      "label": "Rent",
      "plans": [],
@@ -9894,7 +9940,7 @@
       ],
       "spent": 0
      },
-     "land": 388556,
+     "land": 380004,
      "usualLand": 389016,
      "label": null,
      "plans": [],
@@ -9919,7 +9965,7 @@
       ],
       "spent": 0
      },
-     "land": 387645,
+     "land": 379094,
      "usualLand": 388059,
      "label": null,
      "plans": [],
@@ -9944,7 +9990,7 @@
       ],
       "spent": 0
      },
-     "land": 387159,
+     "land": 378607,
      "usualLand": 387422,
      "label": null,
      "plans": [],
@@ -9968,7 +10014,7 @@
       ],
       "spent": 0
      },
-     "land": 386242,
+     "land": 377691,
      "usualLand": 386375,
      "label": null,
      "plans": [],
@@ -9993,7 +10039,7 @@
       ],
       "spent": 0
      },
-     "land": 634911,
+     "land": 626360,
      "usualLand": 634795,
      "label": "Paycheck",
      "plans": [],
@@ -10018,7 +10064,7 @@
       ],
       "spent": 0
      },
-     "land": 634056,
+     "land": 625504,
      "usualLand": 633214,
      "label": null,
      "plans": [],
@@ -10042,7 +10088,7 @@
       ],
       "spent": 0
      },
-     "land": 633010,
+     "land": 624458,
      "usualLand": 631634,
      "label": null,
      "plans": [],
@@ -10067,7 +10113,7 @@
       ],
       "spent": 0
      },
-     "land": 630112,
+     "land": 621560,
      "usualLand": 629247,
      "label": null,
      "plans": [],
@@ -10092,7 +10138,7 @@
       ],
       "spent": 0
      },
-     "land": 629201,
+     "land": 620650,
      "usualLand": 628290,
      "label": null,
      "plans": [],
@@ -10117,7 +10163,7 @@
       ],
       "spent": 0
      },
-     "land": 628715,
+     "land": 620164,
      "usualLand": 627652,
      "label": null,
      "plans": [],
@@ -10141,7 +10187,7 @@
       ],
       "spent": 0
      },
-     "land": 595799,
+     "land": 587247,
      "usualLand": 594605,
      "label": "Car loan payment",
      "plans": [],
@@ -10166,7 +10212,7 @@
       ],
       "spent": 0
      },
-     "land": 594468,
+     "land": 585917,
      "usualLand": 593705,
      "label": null,
      "plans": [],
@@ -10191,7 +10237,7 @@
       ],
       "spent": 0
      },
-     "land": 593613,
+     "land": 585061,
      "usualLand": 593006,
      "label": null,
      "plans": [],
@@ -10215,7 +10261,7 @@
       ],
       "spent": 0
      },
-     "land": 436934,
+     "land": 413060,
      "usualLand": 437773,
      "label": "Visa Rewards statement payment (in full)",
      "plans": [],
@@ -10240,7 +10286,7 @@
       ],
       "spent": 0
      },
-     "land": 434036,
+     "land": 410162,
      "usualLand": 435386,
      "label": null,
      "plans": [],
@@ -10265,7 +10311,7 @@
       ],
       "spent": 0
      },
-     "land": 433125,
+     "land": 409252,
      "usualLand": 434429,
      "label": null,
      "plans": [],
@@ -10290,7 +10336,7 @@
       ],
       "spent": 0
      },
-     "land": 418640,
+     "land": 394766,
      "usualLand": 419791,
      "label": "Electric & gas",
      "plans": [],
@@ -10314,7 +10360,7 @@
       ],
       "spent": 0
      },
-     "land": 417723,
+     "land": 393850,
      "usualLand": 418744,
      "label": null,
      "plans": [],
@@ -10339,7 +10385,7 @@
       ],
       "spent": 0
      },
-     "land": 666393,
+     "land": 642520,
      "usualLand": 667164,
      "label": "Paycheck",
      "plans": [],
@@ -10364,7 +10410,7 @@
       ],
       "spent": 0
      },
-     "land": 665537,
+     "land": 641664,
      "usualLand": 665584,
      "label": null,
      "plans": [],
@@ -10388,7 +10434,7 @@
       ],
       "spent": 0
      },
-     "land": 664491,
+     "land": 640618,
      "usualLand": 664004,
      "label": null,
      "plans": [],
@@ -10413,7 +10459,7 @@
       ],
       "spent": 0
      },
-     "land": 661593,
+     "land": 637720,
      "usualLand": 661616,
      "label": null,
      "plans": [],
@@ -10438,7 +10484,7 @@
       ],
       "spent": 0
      },
-     "land": 660683,
+     "land": 636810,
      "usualLand": 660659,
      "label": null,
      "plans": [],
@@ -10463,7 +10509,7 @@
       ],
       "spent": 0
      },
-     "land": 660197,
+     "land": 636324,
      "usualLand": 660022,
      "label": null,
      "plans": [],
@@ -10487,7 +10533,7 @@
       ],
       "spent": 0
      },
-     "land": 659281,
+     "land": 635407,
      "usualLand": 658975,
      "label": null,
      "plans": [],
@@ -10512,7 +10558,7 @@
       ],
       "spent": 0
      },
-     "land": 657950,
+     "land": 634077,
      "usualLand": 658075,
      "label": null,
      "plans": [],
@@ -10537,7 +10583,7 @@
       ],
       "spent": 0
      },
-     "land": 657095,
+     "land": 633221,
      "usualLand": 657375,
      "label": null,
      "plans": [],
@@ -10561,7 +10607,7 @@
       ],
       "spent": 0
      },
-     "land": 656049,
+     "land": 632176,
      "usualLand": 656600,
      "label": null,
      "plans": [],
@@ -10586,7 +10632,7 @@
       ],
       "spent": 0
      },
-     "land": 653151,
+     "land": 629278,
      "usualLand": 654212,
      "label": null,
      "plans": [],
@@ -10611,7 +10657,7 @@
       ],
       "spent": 0
      },
-     "land": 622240,
+     "land": 598367,
      "usualLand": 623255,
      "label": "Wedding savings",
      "plans": [],
@@ -10626,9 +10672,10 @@
     {
      "date": "2027-02-01",
      "limit": {
-      "cents": 1694,
+      "cents": 3380,
       "firm": false,
       "reasons": [
+       "Groceries $17 · a need, past its budget",
        "Dining $7 · usual for Mondays",
        "Transport $6 · usual for Mondays",
        "Shopping $3 · usual for Mondays",
@@ -10636,7 +10683,7 @@
       ],
       "spent": 0
      },
-     "land": 456809,
+     "land": 432505,
      "usualLand": 457618,
      "label": "Rent",
      "plans": [],
@@ -10646,21 +10693,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 1694
+     "everydayLimit": 3380
     },
     {
      "date": "2027-02-02",
      "limit": {
-      "cents": 3395,
+      "cents": 4720,
       "firm": false,
       "reasons": [
        "Dining $24 · usual for Tuesdays",
+       "Groceries $14 · a need, past its budget",
        "Shopping $8 · usual for Tuesdays",
        "Coffee $2 · usual for Tuesdays"
       ],
       "spent": 0
      },
-     "land": 455943,
+     "land": 431302,
      "usualLand": 456571,
      "label": null,
      "plans": [],
@@ -10670,22 +10718,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3395
+     "everydayLimit": 4720
     },
     {
      "date": "2027-02-03",
      "limit": {
-      "cents": 5064,
+      "cents": 5245,
       "firm": false,
       "reasons": [
        "Shopping $31 · usual for Wednesdays",
        "Dining $13 · usual for Wednesdays",
        "Transport $5 · usual for Wednesdays",
-       "Coffee $2 · usual for Wednesdays"
+       "Small things $4 · coffee, groceries"
       ],
       "spent": 0
      },
-     "land": 704652,
+     "land": 679965,
      "usualLand": 704991,
      "label": "Paycheck",
      "plans": [],
@@ -10695,21 +10743,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5064
+     "everydayLimit": 5245
     },
     {
      "date": "2027-02-04",
      "limit": {
-      "cents": 3157,
+      "cents": 4087,
       "firm": false,
       "reasons": [
        "Dining $22 · usual for Thursdays",
+       "Groceries $9 · a need, past its budget",
        "Transport $5 · usual for Thursdays",
        "Coffee $4 · usual for Thursdays"
       ],
       "spent": 0
      },
-     "land": 703847,
+     "land": 678923,
      "usualLand": 703411,
      "label": null,
      "plans": [],
@@ -10719,21 +10768,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3157
+     "everydayLimit": 4087
     },
     {
      "date": "2027-02-05",
      "limit": {
-      "cents": 3866,
+      "cents": 5634,
       "firm": false,
       "reasons": [
-       "Shopping $30 · usual for Fridays",
+       "Shopping $29 · usual for Fridays",
+       "Groceries $18 · a need, past its budget",
        "Dining $9 · usual for Fridays",
        "Coffee $0 · usual for Fridays"
       ],
       "spent": 0
      },
-     "land": 702861,
+     "land": 677486,
      "usualLand": 701831,
      "label": null,
      "plans": [],
@@ -10743,22 +10793,23 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3866
+     "everydayLimit": 5634
     },
     {
      "date": "2027-02-06",
      "limit": {
-      "cents": 10951,
+      "cents": 12732,
       "firm": false,
       "reasons": [
-       "Dining $92 · usual for Saturdays",
+       "Dining $91 · usual for Saturdays",
+       "Groceries $18 · a need, past its budget",
        "Shopping $13 · usual for Saturdays",
        "Transport $4 · usual for Saturdays",
        "Coffee $1 · usual for Saturdays"
       ],
       "spent": 0
      },
-     "land": 700069,
+     "land": 674240,
      "usualLand": 699443,
      "label": null,
      "plans": [],
@@ -10768,22 +10819,23 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 10951
+     "everydayLimit": 12732
     },
     {
      "date": "2027-02-07",
      "limit": {
-      "cents": 3386,
+      "cents": 4439,
       "firm": false,
       "reasons": [
-       "Shopping $24 · usual for Sundays",
+       "Shopping $23 · usual for Sundays",
+       "Groceries $11 · a need, past its budget",
        "Dining $5 · usual for Sundays",
        "Transport $4 · usual for Sundays",
        "Coffee $1 · usual for Sundays"
       ],
       "spent": 0
      },
-     "land": 699206,
+     "land": 673108,
      "usualLand": 698486,
      "label": null,
      "plans": [],
@@ -10793,14 +10845,15 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3386
+     "everydayLimit": 4439
     },
     {
      "date": "2027-02-08",
      "limit": {
-      "cents": 1694,
+      "cents": 3380,
       "firm": false,
       "reasons": [
+       "Groceries $17 · a need, past its budget",
        "Dining $7 · usual for Mondays",
        "Transport $6 · usual for Mondays",
        "Shopping $3 · usual for Mondays",
@@ -10808,7 +10861,7 @@
       ],
       "spent": 0
      },
-     "land": 698774,
+     "land": 672247,
      "usualLand": 697849,
      "label": null,
      "plans": [],
@@ -10818,21 +10871,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 1694
+     "everydayLimit": 3380
     },
     {
      "date": "2027-02-09",
      "limit": {
-      "cents": 3395,
+      "cents": 4720,
       "firm": false,
       "reasons": [
        "Dining $24 · usual for Tuesdays",
+       "Groceries $14 · a need, past its budget",
        "Shopping $8 · usual for Tuesdays",
        "Coffee $2 · usual for Tuesdays"
       ],
       "spent": 0
      },
-     "land": 697908,
+     "land": 671043,
      "usualLand": 696802,
      "label": null,
      "plans": [],
@@ -10842,22 +10896,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3395
+     "everydayLimit": 4720
     },
     {
      "date": "2027-02-10",
      "limit": {
-      "cents": 5064,
+      "cents": 5245,
       "firm": false,
       "reasons": [
        "Shopping $31 · usual for Wednesdays",
        "Dining $13 · usual for Wednesdays",
        "Transport $5 · usual for Wednesdays",
-       "Coffee $2 · usual for Wednesdays"
+       "Small things $4 · coffee, groceries"
       ],
       "spent": 0
      },
-     "land": 696617,
+     "land": 669706,
      "usualLand": 695902,
      "label": null,
      "plans": [],
@@ -10867,21 +10921,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5064
+     "everydayLimit": 5245
     },
     {
      "date": "2027-02-11",
      "limit": {
-      "cents": 3157,
+      "cents": 4087,
       "firm": false,
       "reasons": [
        "Dining $22 · usual for Thursdays",
+       "Groceries $9 · a need, past its budget",
        "Transport $5 · usual for Thursdays",
        "Coffee $4 · usual for Thursdays"
       ],
       "spent": 0
      },
-     "land": 695812,
+     "land": 668664,
      "usualLand": 695202,
      "label": null,
      "plans": [],
@@ -10891,21 +10946,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3157
+     "everydayLimit": 4087
     },
     {
      "date": "2027-02-12",
      "limit": {
-      "cents": 3866,
+      "cents": 5634,
       "firm": false,
       "reasons": [
-       "Shopping $30 · usual for Fridays",
+       "Shopping $29 · usual for Fridays",
+       "Groceries $18 · a need, past its budget",
        "Dining $9 · usual for Fridays",
        "Coffee $0 · usual for Fridays"
       ],
       "spent": 0
      },
-     "land": 662827,
+     "land": 635228,
      "usualLand": 662427,
      "label": "Car loan payment",
      "plans": [],
@@ -10915,22 +10971,23 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3866
+     "everydayLimit": 5634
     },
     {
      "date": "2027-02-13",
      "limit": {
-      "cents": 10950,
+      "cents": 12732,
       "firm": false,
       "reasons": [
-       "Dining $92 · usual for Saturdays",
+       "Dining $91 · usual for Saturdays",
+       "Groceries $18 · a need, past its budget",
        "Shopping $13 · usual for Saturdays",
        "Transport $4 · usual for Saturdays",
        "Coffee $1 · usual for Saturdays"
       ],
       "spent": 0
      },
-     "land": 660035,
+     "land": 631981,
      "usualLand": 660039,
      "label": null,
      "plans": [],
@@ -10940,22 +10997,23 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 10950
+     "everydayLimit": 12732
     },
     {
      "date": "2027-02-14",
      "limit": {
-      "cents": 3385,
+      "cents": 4439,
       "firm": false,
       "reasons": [
-       "Shopping $24 · usual for Sundays",
+       "Shopping $23 · usual for Sundays",
+       "Groceries $11 · a need, past its budget",
        "Dining $5 · usual for Sundays",
        "Transport $4 · usual for Sundays",
        "Coffee $1 · usual for Sundays"
       ],
       "spent": 0
      },
-     "land": 659172,
+     "land": 630850,
      "usualLand": 659082,
      "label": null,
      "plans": [],
@@ -10965,14 +11023,15 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3385
+     "everydayLimit": 4439
     },
     {
      "date": "2027-02-15",
      "limit": {
-      "cents": 1694,
+      "cents": 3380,
       "firm": false,
       "reasons": [
+       "Groceries $17 · a need, past its budget",
        "Dining $7 · usual for Mondays",
        "Transport $6 · usual for Mondays",
        "Shopping $3 · usual for Mondays",
@@ -10980,7 +11039,7 @@
       ],
       "spent": 0
      },
-     "land": 628740,
+     "land": 599988,
      "usualLand": 628445,
      "label": "Wedding savings",
      "plans": [],
@@ -10990,21 +11049,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 1694
+     "everydayLimit": 3380
     },
     {
      "date": "2027-02-16",
      "limit": {
-      "cents": 3394,
+      "cents": 4719,
       "firm": false,
       "reasons": [
        "Dining $24 · usual for Tuesdays",
+       "Groceries $14 · a need, past its budget",
        "Shopping $8 · usual for Tuesdays",
        "Coffee $2 · usual for Tuesdays"
       ],
       "spent": 0
      },
-     "land": 456827,
+     "land": 418069,
      "usualLand": 453993,
      "label": "Visa Rewards statement payment (in full)",
      "plans": [],
@@ -11014,22 +11074,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3394
+     "everydayLimit": 4719
     },
     {
      "date": "2027-02-17",
      "limit": {
-      "cents": 5064,
+      "cents": 5245,
       "firm": false,
       "reasons": [
        "Shopping $31 · usual for Wednesdays",
        "Dining $13 · usual for Wednesdays",
        "Transport $5 · usual for Wednesdays",
-       "Coffee $2 · usual for Wednesdays"
+       "Small things $4 · coffee, groceries"
       ],
       "spent": 0
      },
-     "land": 705536,
+     "land": 666732,
      "usualLand": 702413,
      "label": "Paycheck",
      "plans": [],
@@ -11039,21 +11099,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5064
+     "everydayLimit": 5245
     },
     {
      "date": "2027-02-18",
      "limit": {
-      "cents": 3156,
+      "cents": 4087,
       "firm": false,
       "reasons": [
        "Dining $22 · usual for Thursdays",
+       "Groceries $9 · a need, past its budget",
        "Transport $5 · usual for Thursdays",
        "Coffee $4 · usual for Thursdays"
       ],
       "spent": 0
      },
-     "land": 690731,
+     "land": 651690,
      "usualLand": 686832,
      "label": "Electric & gas",
      "plans": [],
@@ -11063,21 +11124,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3156
+     "everydayLimit": 4087
     },
     {
      "date": "2027-02-19",
      "limit": {
-      "cents": 3866,
+      "cents": 5634,
       "firm": false,
       "reasons": [
-       "Shopping $30 · usual for Fridays",
+       "Shopping $29 · usual for Fridays",
+       "Groceries $18 · a need, past its budget",
        "Dining $9 · usual for Fridays",
        "Coffee $0 · usual for Fridays"
       ],
       "spent": 0
      },
-     "land": 689745,
+     "land": 650254,
      "usualLand": 685252,
      "label": null,
      "plans": [],
@@ -11087,22 +11149,23 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3866
+     "everydayLimit": 5634
     },
     {
      "date": "2027-02-20",
      "limit": {
-      "cents": 10950,
+      "cents": 12732,
       "firm": false,
       "reasons": [
-       "Dining $92 · usual for Saturdays",
+       "Dining $91 · usual for Saturdays",
+       "Groceries $18 · a need, past its budget",
        "Shopping $13 · usual for Saturdays",
        "Transport $4 · usual for Saturdays",
        "Coffee $1 · usual for Saturdays"
       ],
       "spent": 0
      },
-     "land": 686954,
+     "land": 647007,
      "usualLand": 682865,
      "label": null,
      "plans": [],
@@ -11112,22 +11175,23 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 10950
+     "everydayLimit": 12732
     },
     {
      "date": "2027-02-21",
      "limit": {
-      "cents": 3385,
+      "cents": 4439,
       "firm": false,
       "reasons": [
-       "Shopping $24 · usual for Sundays",
+       "Shopping $23 · usual for Sundays",
+       "Groceries $11 · a need, past its budget",
        "Dining $5 · usual for Sundays",
        "Transport $4 · usual for Sundays",
        "Coffee $1 · usual for Sundays"
       ],
       "spent": 0
      },
-     "land": 686091,
+     "land": 645876,
      "usualLand": 681908,
      "label": null,
      "plans": [],
@@ -11137,14 +11201,15 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3385
+     "everydayLimit": 4439
     },
     {
      "date": "2027-02-22",
      "limit": {
-      "cents": 1694,
+      "cents": 3380,
       "firm": false,
       "reasons": [
+       "Groceries $17 · a need, past its budget",
        "Dining $7 · usual for Mondays",
        "Transport $6 · usual for Mondays",
        "Shopping $3 · usual for Mondays",
@@ -11152,7 +11217,7 @@
       ],
       "spent": 0
      },
-     "land": 685659,
+     "land": 645014,
      "usualLand": 681270,
      "label": null,
      "plans": [],
@@ -11162,21 +11227,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 1694
+     "everydayLimit": 3380
     },
     {
      "date": "2027-02-23",
      "limit": {
-      "cents": 3394,
+      "cents": 4719,
       "firm": false,
       "reasons": [
        "Dining $24 · usual for Tuesdays",
+       "Groceries $14 · a need, past its budget",
        "Shopping $8 · usual for Tuesdays",
        "Coffee $2 · usual for Tuesdays"
       ],
       "spent": 0
      },
-     "land": 684793,
+     "land": 643811,
      "usualLand": 680223,
      "label": null,
      "plans": [],
@@ -11186,22 +11252,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3394
+     "everydayLimit": 4719
     },
     {
      "date": "2027-02-24",
      "limit": {
-      "cents": 5064,
+      "cents": 5245,
       "firm": false,
       "reasons": [
        "Shopping $31 · usual for Wednesdays",
        "Dining $13 · usual for Wednesdays",
        "Transport $5 · usual for Wednesdays",
-       "Coffee $2 · usual for Wednesdays"
+       "Small things $4 · coffee, groceries"
       ],
       "spent": 0
      },
-     "land": 683502,
+     "land": 642473,
      "usualLand": 679323,
      "label": null,
      "plans": [],
@@ -11211,21 +11277,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5064
+     "everydayLimit": 5245
     },
     {
      "date": "2027-02-25",
      "limit": {
-      "cents": 3156,
+      "cents": 4086,
       "firm": false,
       "reasons": [
        "Dining $22 · usual for Thursdays",
+       "Groceries $9 · a need, past its budget",
        "Transport $5 · usual for Thursdays",
        "Coffee $4 · usual for Thursdays"
       ],
       "spent": 0
      },
-     "land": 682698,
+     "land": 641432,
      "usualLand": 678624,
      "label": null,
      "plans": [],
@@ -11235,21 +11302,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3156
+     "everydayLimit": 4086
     },
     {
      "date": "2027-02-26",
      "limit": {
-      "cents": 3866,
+      "cents": 5634,
       "firm": false,
       "reasons": [
-       "Shopping $30 · usual for Fridays",
+       "Shopping $29 · usual for Fridays",
+       "Groceries $18 · a need, past its budget",
        "Dining $9 · usual for Fridays",
        "Coffee $0 · usual for Fridays"
       ],
       "spent": 0
      },
-     "land": 681712,
+     "land": 639995,
      "usualLand": 677848,
      "label": null,
      "plans": [],
@@ -11259,22 +11327,23 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3866
+     "everydayLimit": 5634
     },
     {
      "date": "2027-02-27",
      "limit": {
-      "cents": 10950,
+      "cents": 12732,
       "firm": false,
       "reasons": [
-       "Dining $92 · usual for Saturdays",
+       "Dining $91 · usual for Saturdays",
+       "Groceries $18 · a need, past its budget",
        "Shopping $13 · usual for Saturdays",
        "Transport $4 · usual for Saturdays",
        "Coffee $1 · usual for Saturdays"
       ],
       "spent": 0
      },
-     "land": 678920,
+     "land": 636749,
      "usualLand": 675461,
      "label": null,
      "plans": [],
@@ -11284,22 +11353,23 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 10950
+     "everydayLimit": 12732
     },
     {
      "date": "2027-02-28",
      "limit": {
-      "cents": 3385,
+      "cents": 4439,
       "firm": false,
       "reasons": [
-       "Shopping $24 · usual for Sundays",
+       "Shopping $23 · usual for Sundays",
+       "Groceries $11 · a need, past its budget",
        "Dining $5 · usual for Sundays",
        "Transport $4 · usual for Sundays",
        "Coffee $1 · usual for Sundays"
       ],
       "spent": 0
      },
-     "land": 648057,
+     "land": 605617,
      "usualLand": 644504,
      "label": "Wedding savings",
      "plans": [],
@@ -11309,14 +11379,15 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3385
+     "everydayLimit": 4439
     },
     {
      "date": "2027-03-01",
      "limit": {
-      "cents": 2695,
+      "cents": 4362,
       "firm": false,
       "reasons": [
+       "Groceries $17 · a need, past its budget",
        "Dining $11 · usual for Mondays",
        "Transport $9 · usual for Mondays",
        "Shopping $5 · usual for Mondays",
@@ -11324,7 +11395,7 @@
       ],
       "spent": 0
      },
-     "land": 482370,
+     "land": 439505,
      "usualLand": 478867,
      "label": "Rent",
      "plans": [],
@@ -11334,21 +11405,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 2695
+     "everydayLimit": 4362
     },
     {
      "date": "2027-03-02",
      "limit": {
-      "cents": 5463,
+      "cents": 6815,
       "firm": false,
       "reasons": [
        "Dining $39 · usual for Tuesdays",
+       "Groceries $14 · a need, past its budget",
        "Shopping $13 · usual for Tuesdays",
        "Coffee $2 · usual for Tuesdays"
       ],
       "spent": 0
      },
-     "land": 480977,
+     "land": 437768,
      "usualLand": 477820,
      "label": null,
      "plans": [],
@@ -11358,22 +11430,23 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5463
+     "everydayLimit": 6815
     },
     {
      "date": "2027-03-03",
      "limit": {
-      "cents": 8178,
+      "cents": 8373,
       "firm": false,
       "reasons": [
        "Shopping $51 · usual for Wednesdays",
        "Dining $20 · usual for Wednesdays",
        "Transport $7 · usual for Wednesdays",
-       "Coffee $3 · usual for Wednesdays"
+       "Coffee $3 · usual for Wednesdays",
+       "Groceries $2 · a need, past its budget"
       ],
       "spent": 0
      },
-     "land": 728892,
+     "land": 685633,
      "usualLand": 726239,
      "label": "Paycheck",
      "plans": [],
@@ -11383,21 +11456,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8178
+     "everydayLimit": 8373
     },
     {
      "date": "2027-03-04",
      "limit": {
-      "cents": 5015,
+      "cents": 5942,
       "firm": false,
       "reasons": [
        "Dining $36 · usual for Thursdays",
+       "Groceries $9 · a need, past its budget",
        "Transport $8 · usual for Thursdays",
        "Coffee $6 · usual for Thursdays"
       ],
       "spent": 0
      },
-     "land": 727614,
+     "land": 684118,
      "usualLand": 724659,
      "label": null,
      "plans": [],
@@ -11407,12 +11481,12 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5015
+     "everydayLimit": 5942
     }
    ],
    "limitsLow": {
     "date": "2026-12-08",
-    "cents": 277809
+    "cents": 276301
    },
    "need": 0,
    "firstUnder": null,
@@ -11438,7 +11512,7 @@
   "weekdays": [
    {
     "date": "2026-12-05",
-    "everydayLimit": 11328,
+    "everydayLimit": 13167,
     "expected": {
      "days": [
       {
@@ -11479,13 +11553,13 @@
       }
      ],
      "typical": 10850,
-     "within": 3,
+     "within": 5,
      "scale": 21475
     }
    },
    {
     "date": "2026-12-06",
-    "everydayLimit": 3911,
+    "everydayLimit": 4968,
     "expected": {
      "days": [
       {
@@ -11526,13 +11600,13 @@
       }
      ],
      "typical": 5675,
-     "within": 1,
+     "within": 2,
      "scale": 6950
     }
    },
    {
     "date": "2026-12-07",
-    "everydayLimit": 1823,
+    "everydayLimit": 3491,
     "expected": {
      "days": [
       {
@@ -11579,7 +11653,7 @@
    },
    {
     "date": "2026-12-08",
-    "everydayLimit": 3566,
+    "everydayLimit": 4917,
     "expected": {
      "days": [
       {
@@ -11620,13 +11694,13 @@
       }
      ],
      "typical": 4925,
-     "within": 2,
+     "within": 3,
      "scale": 9120
     }
    },
    {
     "date": "2026-12-09",
-    "everydayLimit": 5755,
+    "everydayLimit": 5949,
     "expected": {
      "days": [
       {
@@ -11673,7 +11747,7 @@
    },
    {
     "date": "2026-12-10",
-    "everydayLimit": 3191,
+    "everydayLimit": 4118,
     "expected": {
      "days": [
       {
@@ -11714,13 +11788,13 @@
       }
      ],
      "typical": 4288,
-     "within": 2,
+     "within": 3,
      "scale": 6775
     }
    },
    {
     "date": "2026-12-11",
-    "everydayLimit": 4488,
+    "everydayLimit": 6283,
     "expected": {
      "days": [
       {
@@ -11767,7 +11841,7 @@
    },
    {
     "date": "2026-12-12",
-    "everydayLimit": 11299,
+    "everydayLimit": 13141,
     "expected": {
      "days": [
       {
@@ -11808,13 +11882,13 @@
       }
      ],
      "typical": 10850,
-     "within": 3,
+     "within": 5,
      "scale": 21475
     }
    },
    {
     "date": "2026-12-13",
-    "everydayLimit": 3910,
+    "everydayLimit": 4968,
     "expected": {
      "days": [
       {
@@ -11855,13 +11929,13 @@
       }
      ],
      "typical": 5675,
-     "within": 1,
+     "within": 2,
      "scale": 6950
     }
    },
    {
     "date": "2026-12-14",
-    "everydayLimit": 1823,
+    "everydayLimit": 3491,
     "expected": {
      "days": [
       {
@@ -11916,8 +11990,8 @@
    "weekday": 6,
    "date": "2026-12-26",
    "typical": 12425,
-   "limit": 7583,
-   "mult": 1.6
+   "limit": 7465,
+   "mult": 1.7
   },
   "input": {
    "today": "2026-12-20",
@@ -15788,29 +15862,29 @@
    }
   },
   "spend": {
-   "cents": 6472,
-   "cashCents": 13474,
-   "budgetCents": 6472,
+   "cents": 6377,
+   "cashCents": 13400,
+   "budgetCents": 6377,
    "by": "budget",
    "status": "on_track",
    "budgetTotalCents": 202500,
    "leftCents": 69640,
    "aheadCents": -17785,
-   "perDayCents": 4153,
+   "perDayCents": 4113,
    "daysLeft": 12,
    "plannedTodayCents": 0,
    "days": {
-    "2026-12-21": 4153,
-    "2026-12-22": 3597,
-    "2026-12-23": 3956,
-    "2026-12-24": 4262,
-    "2026-12-25": 4024,
-    "2026-12-26": 7583,
-    "2026-12-27": 7646,
-    "2026-12-28": 4153,
-    "2026-12-29": 3596,
-    "2026-12-30": 3956,
-    "2026-12-31": 4260,
+    "2026-12-21": 4113,
+    "2026-12-22": 3631,
+    "2026-12-23": 3924,
+    "2026-12-24": 4160,
+    "2026-12-25": 3987,
+    "2026-12-26": 7465,
+    "2026-12-27": 7548,
+    "2026-12-28": 4113,
+    "2026-12-29": 3631,
+    "2026-12-30": 3924,
+    "2026-12-31": 4160,
     "2027-01-01": 3391,
     "2027-01-02": 8152,
     "2027-01-03": 7436,
@@ -15870,54 +15944,54 @@
     "2027-02-26": 3551,
     "2027-02-27": 8440,
     "2027-02-28": 7776,
-    "2027-03-01": 6026,
-    "2027-03-02": 2667,
-    "2027-03-03": 5163,
-    "2027-03-04": 8142,
-    "2027-03-05": 4960,
-    "2027-03-06": 12274,
-    "2027-03-07": 11126,
-    "2027-03-08": 6026,
-    "2027-03-09": 2667,
-    "2027-03-10": 5163,
-    "2027-03-11": 8142,
-    "2027-03-12": 4960,
-    "2027-03-13": 12274,
-    "2027-03-14": 11126,
-    "2027-03-15": 6026,
-    "2027-03-16": 2667,
-    "2027-03-17": 5163,
-    "2027-03-18": 8142,
-    "2027-03-19": 4960
+    "2027-03-01": 7097,
+    "2027-03-02": 4352,
+    "2027-03-03": 6514,
+    "2027-03-04": 8351,
+    "2027-03-05": 5901,
+    "2027-03-06": 14073,
+    "2027-03-07": 12986,
+    "2027-03-08": 7096,
+    "2027-03-09": 4351,
+    "2027-03-10": 6514,
+    "2027-03-11": 8351,
+    "2027-03-12": 5901,
+    "2027-03-13": 14073,
+    "2027-03-14": 12986,
+    "2027-03-15": 7096,
+    "2027-03-16": 4351,
+    "2027-03-17": 6514,
+    "2027-03-18": 8351,
+    "2027-03-19": 5901
    }
   },
   "expected": {
    "cardAtLimits": {
     "card:00000000-0000-4000-8000-000000000004:2026-12-20": {
      "onCard": 124000,
-     "toCome": 4818
+     "toCome": 4748
     },
     "card:00000000-0000-4000-8000-000000000004:2027-01-20": {
      "onCard": 63498,
-     "toCome": 110089
+     "toCome": 109695
     }
    },
    "rows": [
     {
      "date": "2026-12-20",
      "limit": {
-      "cents": 6472,
+      "cents": 6377,
       "firm": true,
       "reasons": [
-       "Dining $35 · usual for Sundays",
-       "Groceries $16 · usual for Sundays",
+       "Dining $34 · usual for Sundays",
+       "Groceries $17 · usual for Sundays",
        "Shopping $7 · usual for Sundays",
        "Transport $5 · usual for Sundays",
        "Coffee $1 · usual for Sundays"
       ],
       "spent": 1250
      },
-     "land": 281096,
+     "land": 281121,
      "usualLand": 281077,
      "label": null,
      "plans": [],
@@ -15927,15 +16001,15 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 7722
+     "everydayLimit": 7627
     },
     {
      "date": "2026-12-21",
      "limit": {
-      "cents": 4153,
+      "cents": 4113,
       "firm": true,
       "reasons": [
-       "Shopping $16 · usual for Mondays",
+       "Shopping $15 · usual for Mondays",
        "Groceries $12 · usual for Mondays",
        "Dining $7 · usual for Mondays",
        "Transport $6 · usual for Mondays",
@@ -15943,7 +16017,7 @@
       ],
       "spent": 0
      },
-     "land": 280035,
+     "land": 280070,
      "usualLand": 280028,
      "label": null,
      "plans": [],
@@ -15953,22 +16027,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 4153
+     "everydayLimit": 4113
     },
     {
      "date": "2026-12-22",
      "limit": {
-      "cents": 3597,
+      "cents": 3631,
       "firm": true,
       "reasons": [
-       "Groceries $18 · usual for Tuesdays",
+       "Groceries $19 · usual for Tuesdays",
        "Transport $9 · usual for Tuesdays",
        "Dining $5 · usual for Tuesdays",
        "Small things $3 · shopping, coffee"
       ],
       "spent": 0
      },
-     "land": 279116,
+     "land": 279142,
      "usualLand": 279392,
      "label": null,
      "plans": [],
@@ -15978,22 +16052,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3597
+     "everydayLimit": 3631
     },
     {
      "date": "2026-12-23",
      "limit": {
-      "cents": 3956,
+      "cents": 3924,
       "firm": true,
       "reasons": [
-       "Dining $18 · usual for Wednesdays",
+       "Dining $17 · usual for Wednesdays",
        "Groceries $15 · usual for Wednesdays",
        "Shopping $5 · usual for Wednesdays",
        "Coffee $2 · usual for Wednesdays"
       ],
       "spent": 0
      },
-     "land": 278105,
+     "land": 278139,
      "usualLand": 278336,
      "label": null,
      "plans": [],
@@ -16003,22 +16077,22 @@
      "lean": false,
      "low": true,
      "moveHere": false,
-     "everydayLimit": 3956
+     "everydayLimit": 3924
     },
     {
      "date": "2026-12-24",
      "limit": {
-      "cents": 4262,
+      "cents": 4160,
       "firm": false,
       "reasons": [
-       "Shopping $21 · usual for Thursdays",
+       "Shopping $20 · usual for Thursdays",
        "Dining $10 · usual for Thursdays",
        "Transport $7 · usual for Thursdays",
        "Small things $4 · coffee, groceries"
       ],
       "spent": 0
      },
-     "land": 527016,
+     "land": 527076,
      "usualLand": 526476,
      "label": "Paycheck",
      "plans": [],
@@ -16028,22 +16102,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 4262
+     "everydayLimit": 4160
     },
     {
      "date": "2026-12-25",
      "limit": {
-      "cents": 4024,
+      "cents": 3987,
       "firm": false,
       "reasons": [
-       "Dining $18 · usual for Fridays",
+       "Dining $17 · usual for Fridays",
        "Groceries $10 · usual for Fridays",
        "Transport $8 · usual for Fridays",
        "Coffee $4 · usual for Fridays"
       ],
       "spent": 0
      },
-     "land": 525988,
+     "land": 526057,
      "usualLand": 524617,
      "label": null,
      "plans": [],
@@ -16053,22 +16127,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 4024
+     "everydayLimit": 3987
     },
     {
      "date": "2026-12-26",
      "limit": {
-      "cents": 7583,
+      "cents": 7465,
       "firm": false,
       "reasons": [
-       "Dining $36 · usual for Saturdays",
-       "Shopping $20 · usual for Saturdays",
+       "Dining $35 · usual for Saturdays",
        "Groceries $20 · usual for Saturdays",
+       "Shopping $19 · usual for Saturdays",
        "Coffee $0 · usual for Saturdays"
       ],
       "spent": 0
      },
-     "land": 524050,
+     "land": 524150,
      "usualLand": 522758,
      "label": null,
      "plans": [],
@@ -16078,23 +16152,23 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 7583
+     "everydayLimit": 7465
     },
     {
      "date": "2026-12-27",
      "limit": {
-      "cents": 7646,
+      "cents": 7548,
       "firm": false,
       "reasons": [
-       "Dining $41 · usual for Sundays",
-       "Groceries $20 · usual for Sundays",
+       "Dining $39 · usual for Sundays",
+       "Groceries $21 · usual for Sundays",
        "Shopping $8 · usual for Sundays",
        "Transport $6 · usual for Sundays",
        "Coffee $1 · usual for Sundays"
       ],
       "spent": 0
      },
-     "land": 522097,
+     "land": 522221,
      "usualLand": 521085,
      "label": null,
      "plans": [],
@@ -16104,15 +16178,15 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 7646
+     "everydayLimit": 7548
     },
     {
      "date": "2026-12-28",
      "limit": {
-      "cents": 4153,
+      "cents": 4113,
       "firm": false,
       "reasons": [
-       "Shopping $16 · usual for Mondays",
+       "Shopping $15 · usual for Mondays",
        "Groceries $12 · usual for Mondays",
        "Dining $7 · usual for Mondays",
        "Transport $6 · usual for Mondays",
@@ -16120,7 +16194,7 @@
       ],
       "spent": 0
      },
-     "land": 521035,
+     "land": 521170,
      "usualLand": 520036,
      "label": null,
      "plans": [],
@@ -16130,22 +16204,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 4153
+     "everydayLimit": 4113
     },
     {
      "date": "2026-12-29",
      "limit": {
-      "cents": 3596,
+      "cents": 3631,
       "firm": false,
       "reasons": [
-       "Groceries $18 · usual for Tuesdays",
+       "Groceries $19 · usual for Tuesdays",
        "Transport $9 · usual for Tuesdays",
        "Dining $5 · usual for Tuesdays",
        "Small things $3 · shopping, coffee"
       ],
       "spent": 0
      },
-     "land": 520117,
+     "land": 520243,
      "usualLand": 519401,
      "label": null,
      "plans": [],
@@ -16155,22 +16229,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3596
+     "everydayLimit": 3631
     },
     {
      "date": "2026-12-30",
      "limit": {
-      "cents": 3956,
+      "cents": 3924,
       "firm": false,
       "reasons": [
-       "Dining $18 · usual for Wednesdays",
+       "Dining $17 · usual for Wednesdays",
        "Groceries $15 · usual for Wednesdays",
        "Shopping $5 · usual for Wednesdays",
        "Coffee $2 · usual for Wednesdays"
       ],
       "spent": 0
      },
-     "land": 519106,
+     "land": 519240,
      "usualLand": 518344,
      "label": null,
      "plans": [],
@@ -16180,22 +16254,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3956
+     "everydayLimit": 3924
     },
     {
      "date": "2026-12-31",
      "limit": {
-      "cents": 4260,
+      "cents": 4160,
       "firm": false,
       "reasons": [
-       "Shopping $21 · usual for Thursdays",
+       "Shopping $20 · usual for Thursdays",
        "Dining $10 · usual for Thursdays",
        "Transport $7 · usual for Thursdays",
        "Small things $4 · coffee, groceries"
       ],
       "spent": 0
      },
-     "land": 488017,
+     "land": 488177,
      "usualLand": 487447,
      "label": "Wedding savings",
      "plans": [],
@@ -16205,7 +16279,7 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 4260
+     "everydayLimit": 4160
     },
     {
      "date": "2027-01-01",
@@ -16220,7 +16294,7 @@
       ],
       "spent": 0
      },
-     "land": 322151,
+     "land": 322310,
      "usualLand": 321756,
      "label": "Rent",
      "plans": [],
@@ -16245,7 +16319,7 @@
       ],
       "spent": 0
      },
-     "land": 320068,
+     "land": 320227,
      "usualLand": 320397,
      "label": null,
      "plans": [],
@@ -16271,7 +16345,7 @@
       ],
       "spent": 0
      },
-     "land": 318168,
+     "land": 318327,
      "usualLand": 318723,
      "label": null,
      "plans": [],
@@ -16296,7 +16370,7 @@
       ],
       "spent": 0
      },
-     "land": 317118,
+     "land": 317278,
      "usualLand": 317675,
      "label": null,
      "plans": [],
@@ -16321,7 +16395,7 @@
       ],
       "spent": 0
      },
-     "land": 316595,
+     "land": 316754,
      "usualLand": 317039,
      "label": null,
      "plans": [],
@@ -16345,7 +16419,7 @@
       ],
       "spent": 0
      },
-     "land": 315690,
+     "land": 315850,
      "usualLand": 315982,
      "label": null,
      "plans": [],
@@ -16370,7 +16444,7 @@
       ],
       "spent": 0
      },
-     "land": 564327,
+     "land": 564487,
      "usualLand": 564123,
      "label": "Paycheck",
      "plans": [],
@@ -16395,7 +16469,7 @@
       ],
       "spent": 0
      },
-     "land": 563461,
+     "land": 563621,
      "usualLand": 562264,
      "label": null,
      "plans": [],
@@ -16420,7 +16494,7 @@
       ],
       "spent": 0
      },
-     "land": 561378,
+     "land": 561538,
      "usualLand": 560405,
      "label": null,
      "plans": [],
@@ -16446,7 +16520,7 @@
       ],
       "spent": 0
      },
-     "land": 559478,
+     "land": 559638,
      "usualLand": 558732,
      "label": null,
      "plans": [],
@@ -16471,7 +16545,7 @@
       ],
       "spent": 0
      },
-     "land": 558429,
+     "land": 558588,
      "usualLand": 557683,
      "label": null,
      "plans": [],
@@ -16496,7 +16570,7 @@
       ],
       "spent": 0
      },
-     "land": 525905,
+     "land": 526065,
      "usualLand": 525047,
      "label": "Car loan payment",
      "plans": [],
@@ -16520,7 +16594,7 @@
       ],
       "spent": 0
      },
-     "land": 525001,
+     "land": 525160,
      "usualLand": 523990,
      "label": null,
      "plans": [],
@@ -16545,7 +16619,7 @@
       ],
       "spent": 0
      },
-     "land": 523638,
+     "land": 523798,
      "usualLand": 523093,
      "label": null,
      "plans": [],
@@ -16570,7 +16644,7 @@
       ],
       "spent": 0
      },
-     "land": 363953,
+     "land": 364184,
      "usualLand": 363527,
      "label": "Visa Rewards statement payment (in full)",
      "plans": [],
@@ -16595,7 +16669,7 @@
       ],
       "spent": 0
      },
-     "land": 361870,
+     "land": 362101,
      "usualLand": 362168,
      "label": null,
      "plans": [],
@@ -16621,7 +16695,7 @@
       ],
       "spent": 0
      },
-     "land": 359970,
+     "land": 360201,
      "usualLand": 360495,
      "label": null,
      "plans": [],
@@ -16646,7 +16720,7 @@
       ],
       "spent": 0
      },
-     "land": 344921,
+     "land": 345152,
      "usualLand": 345447,
      "label": "Electric & gas",
      "plans": [],
@@ -16671,7 +16745,7 @@
       ],
       "spent": 0
      },
-     "land": 344398,
+     "land": 344628,
      "usualLand": 344811,
      "label": null,
      "plans": [],
@@ -16695,7 +16769,7 @@
       ],
       "spent": 0
      },
-     "land": 343493,
+     "land": 343724,
      "usualLand": 343754,
      "label": null,
      "plans": [],
@@ -16720,7 +16794,7 @@
       ],
       "spent": 0
      },
-     "land": 592131,
+     "land": 592361,
      "usualLand": 591895,
      "label": "Paycheck",
      "plans": [],
@@ -16745,7 +16819,7 @@
       ],
       "spent": 0
      },
-     "land": 591265,
+     "land": 591495,
      "usualLand": 590036,
      "label": null,
      "plans": [],
@@ -16770,7 +16844,7 @@
       ],
       "spent": 0
      },
-     "land": 589182,
+     "land": 589412,
      "usualLand": 588176,
      "label": null,
      "plans": [],
@@ -16796,7 +16870,7 @@
       ],
       "spent": 0
      },
-     "land": 587282,
+     "land": 587512,
      "usualLand": 586503,
      "label": null,
      "plans": [],
@@ -16821,7 +16895,7 @@
       ],
       "spent": 0
      },
-     "land": 586233,
+     "land": 586463,
      "usualLand": 585455,
      "label": null,
      "plans": [],
@@ -16846,7 +16920,7 @@
       ],
       "spent": 0
      },
-     "land": 585709,
+     "land": 585940,
      "usualLand": 584819,
      "label": null,
      "plans": [],
@@ -16870,7 +16944,7 @@
       ],
       "spent": 0
      },
-     "land": 584805,
+     "land": 585035,
      "usualLand": 583762,
      "label": null,
      "plans": [],
@@ -16895,7 +16969,7 @@
       ],
       "spent": 0
      },
-     "land": 583442,
+     "land": 583673,
      "usualLand": 582865,
      "label": null,
      "plans": [],
@@ -16920,7 +16994,7 @@
       ],
       "spent": 0
      },
-     "land": 582576,
+     "land": 582806,
      "usualLand": 582174,
      "label": null,
      "plans": [],
@@ -16945,7 +17019,7 @@
       ],
       "spent": 0
      },
-     "land": 580493,
+     "land": 580723,
      "usualLand": 580815,
      "label": null,
      "plans": [],
@@ -16971,7 +17045,7 @@
       ],
       "spent": 0
      },
-     "land": 548593,
+     "land": 548824,
      "usualLand": 549142,
      "label": "Wedding savings",
      "plans": [],
@@ -16996,7 +17070,7 @@
       ],
       "spent": 0
      },
-     "land": 382531,
+     "land": 382761,
      "usualLand": 383093,
      "label": "Rent",
      "plans": [],
@@ -17022,7 +17096,7 @@
       ],
       "spent": 0
      },
-     "land": 381989,
+     "land": 382219,
      "usualLand": 382457,
      "label": null,
      "plans": [],
@@ -17046,7 +17120,7 @@
       ],
       "spent": 0
      },
-     "land": 381043,
+     "land": 381274,
      "usualLand": 381401,
      "label": null,
      "plans": [],
@@ -17071,7 +17145,7 @@
       ],
       "spent": 0
      },
-     "land": 629669,
+     "land": 629899,
      "usualLand": 629541,
      "label": "Paycheck",
      "plans": [],
@@ -17096,7 +17170,7 @@
       ],
       "spent": 0
      },
-     "land": 628762,
+     "land": 628992,
      "usualLand": 627682,
      "label": null,
      "plans": [],
@@ -17121,7 +17195,7 @@
       ],
       "spent": 0
      },
-     "land": 626605,
+     "land": 626835,
      "usualLand": 625823,
      "label": null,
      "plans": [],
@@ -17147,7 +17221,7 @@
       ],
       "spent": 0
      },
-     "land": 624618,
+     "land": 624849,
      "usualLand": 624150,
      "label": null,
      "plans": [],
@@ -17172,7 +17246,7 @@
       ],
       "spent": 0
      },
-     "land": 623556,
+     "land": 623786,
      "usualLand": 623101,
      "label": null,
      "plans": [],
@@ -17198,7 +17272,7 @@
       ],
       "spent": 0
      },
-     "land": 623013,
+     "land": 623244,
      "usualLand": 622465,
      "label": null,
      "plans": [],
@@ -17222,7 +17296,7 @@
       ],
       "spent": 0
      },
-     "land": 622068,
+     "land": 622299,
      "usualLand": 621409,
      "label": null,
      "plans": [],
@@ -17247,7 +17321,7 @@
       ],
       "spent": 0
      },
-     "land": 620694,
+     "land": 620924,
      "usualLand": 620512,
      "label": null,
      "plans": [],
@@ -17272,7 +17346,7 @@
       ],
       "spent": 0
      },
-     "land": 587786,
+     "land": 588017,
      "usualLand": 587821,
      "label": "Car loan payment",
      "plans": [],
@@ -17297,7 +17371,7 @@
       ],
       "spent": 0
      },
-     "land": 585630,
+     "land": 585860,
      "usualLand": 586461,
      "label": null,
      "plans": [],
@@ -17323,7 +17397,7 @@
       ],
       "spent": 0
      },
-     "land": 583643,
+     "land": 583873,
      "usualLand": 584788,
      "label": null,
      "plans": [],
@@ -17348,7 +17422,7 @@
       ],
       "spent": 0
      },
-     "land": 552581,
+     "land": 552811,
      "usualLand": 553740,
      "label": "Wedding savings",
      "plans": [],
@@ -17374,7 +17448,7 @@
       ],
       "spent": 0
      },
-     "land": 378451,
+     "land": 379076,
      "usualLand": 380498,
      "label": "Visa Rewards statement payment (in full)",
      "plans": [],
@@ -17398,7 +17472,7 @@
       ],
       "spent": 0
      },
-     "land": 377506,
+     "land": 378131,
      "usualLand": 379441,
      "label": null,
      "plans": [],
@@ -17413,7 +17487,7 @@
    ],
    "limitsLow": {
     "date": "2026-12-23",
-    "cents": 278105
+    "cents": 278139
    },
    "need": 0,
    "firstUnder": null,
@@ -17439,7 +17513,7 @@
   "weekdays": [
    {
     "date": "2026-12-20",
-    "everydayLimit": 7722,
+    "everydayLimit": 7627,
     "expected": {
      "days": [
       {
@@ -17480,13 +17554,13 @@
       }
      ],
      "typical": 7163,
-     "within": 4,
-     "scale": 9652.5
+     "within": 3,
+     "scale": 9533.75
     }
    },
    {
     "date": "2026-12-21",
-    "everydayLimit": 4153,
+    "everydayLimit": 4113,
     "expected": {
      "days": [
       {
@@ -17527,13 +17601,13 @@
       }
      ],
      "typical": 5675,
-     "within": 2,
+     "within": 1,
      "scale": 8500
     }
    },
    {
     "date": "2026-12-22",
-    "everydayLimit": 3597,
+    "everydayLimit": 3631,
     "expected": {
      "days": [
       {
@@ -17580,7 +17654,7 @@
    },
    {
     "date": "2026-12-23",
-    "everydayLimit": 3956,
+    "everydayLimit": 3924,
     "expected": {
      "days": [
       {
@@ -17627,7 +17701,7 @@
    },
    {
     "date": "2026-12-24",
-    "everydayLimit": 4262,
+    "everydayLimit": 4160,
     "expected": {
      "days": [
       {
@@ -17674,7 +17748,7 @@
    },
    {
     "date": "2026-12-25",
-    "everydayLimit": 4024,
+    "everydayLimit": 3987,
     "expected": {
      "days": [
       {
@@ -17721,7 +17795,7 @@
    },
    {
     "date": "2026-12-26",
-    "everydayLimit": 7583,
+    "everydayLimit": 7465,
     "expected": {
      "days": [
       {
@@ -17768,7 +17842,7 @@
    },
    {
     "date": "2026-12-27",
-    "everydayLimit": 7646,
+    "everydayLimit": 7548,
     "expected": {
      "days": [
       {
@@ -17810,12 +17884,12 @@
      ],
      "typical": 7163,
      "within": 3,
-     "scale": 9557.5
+     "scale": 9435
     }
    },
    {
     "date": "2026-12-28",
-    "everydayLimit": 4153,
+    "everydayLimit": 4113,
     "expected": {
      "days": [
       {
@@ -17856,13 +17930,13 @@
       }
      ],
      "typical": 5675,
-     "within": 2,
+     "within": 1,
      "scale": 8500
     }
    },
    {
     "date": "2026-12-29",
-    "everydayLimit": 3596,
+    "everydayLimit": 3631,
     "expected": {
      "days": [
       {
@@ -17917,7 +17991,7 @@
    "weekday": 6,
    "date": "2027-02-27",
    "typical": 9900,
-   "limit": 4454,
+   "limit": 2192,
    "mult": 2
   },
   "input": {
@@ -21777,20 +21851,20 @@
    }
   },
   "spend": {
-   "cents": 5448,
-   "cashCents": 12613,
-   "budgetCents": 5448,
+   "cents": 2326,
+   "cashCents": 10471,
+   "budgetCents": 2326,
    "by": "budget",
    "status": "on_track",
    "budgetTotalCents": 196500,
    "leftCents": 40915,
    "aheadCents": -36879,
-   "perDayCents": 4454,
+   "perDayCents": 3448,
    "daysLeft": 3,
    "plannedTodayCents": 0,
    "days": {
-    "2027-02-27": 4454,
-    "2027-02-28": 3741,
+    "2027-02-27": 2192,
+    "2027-02-28": 3448,
     "2027-03-01": 3959,
     "2027-03-02": 5529,
     "2027-03-03": 3712,
@@ -21886,16 +21960,15 @@
     {
      "date": "2027-02-26",
      "limit": {
-      "cents": 5448,
+      "cents": 2326,
       "firm": true,
       "reasons": [
-       "Dining $27 · usual for Fridays",
-       "Groceries $23 · usual for Fridays",
-       "Transport $5 · usual for Fridays"
+       "Groceries $19 · usual for Fridays",
+       "Transport $4 · usual for Fridays"
       ],
       "spent": 1250
      },
-     "land": 281361,
+     "land": 282157,
      "usualLand": 281082,
      "label": null,
      "plans": [],
@@ -21905,21 +21978,20 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 6698
+     "everydayLimit": 3576
     },
     {
      "date": "2027-02-27",
      "limit": {
-      "cents": 4454,
+      "cents": 2192,
       "firm": true,
       "reasons": [
-       "Dining $23 · usual for Saturdays",
        "Groceries $16 · usual for Saturdays",
        "Transport $6 · usual for Saturdays"
       ],
       "spent": 0
      },
-     "land": 280225,
+     "land": 281598,
      "usualLand": 279354,
      "label": null,
      "plans": [],
@@ -21929,21 +22001,20 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 4454
+     "everydayLimit": 2192
     },
     {
      "date": "2027-02-28",
      "limit": {
-      "cents": 3741,
+      "cents": 3448,
       "firm": true,
       "reasons": [
        "Groceries $25 · usual for Sundays",
-       "Transport $9 · usual for Sundays",
-       "Dining $3 · usual for Sundays"
+       "Transport $9 · usual for Sundays"
       ],
       "spent": 0
      },
-     "land": 249272,
+     "land": 250719,
      "usualLand": 248732,
      "label": "Wedding savings",
      "plans": [],
@@ -21953,7 +22024,7 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3741
+     "everydayLimit": 3448
     },
     {
      "date": "2027-03-01",
@@ -21968,7 +22039,7 @@
       ],
       "spent": 0
      },
-     "land": 83262,
+     "land": 84710,
      "usualLand": 82682,
      "label": "Rent",
      "plans": [],
@@ -21993,7 +22064,7 @@
       ],
       "spent": 0
      },
-     "land": 331853,
+     "land": 333300,
      "usualLand": 331103,
      "label": "Paycheck",
      "plans": [],
@@ -22018,7 +22089,7 @@
       ],
       "spent": 0
      },
-     "land": 330906,
+     "land": 332354,
      "usualLand": 329524,
      "label": null,
      "plans": [],
@@ -22043,7 +22114,7 @@
       ],
       "spent": 0
      },
-     "land": 329703,
+     "land": 331151,
      "usualLand": 327944,
      "label": null,
      "plans": [],
@@ -22069,7 +22140,7 @@
       ],
       "spent": 0
      },
-     "land": 327578,
+     "land": 329025,
      "usualLand": 326276,
      "label": null,
      "plans": [],
@@ -22095,7 +22166,7 @@
       ],
       "spent": 0
      },
-     "land": 325440,
+     "land": 326887,
      "usualLand": 324548,
      "label": null,
      "plans": [],
@@ -22121,7 +22192,7 @@
       ],
       "spent": 0
      },
-     "land": 324882,
+     "land": 326330,
      "usualLand": 323926,
      "label": null,
      "plans": [],
@@ -22146,7 +22217,7 @@
       ],
       "spent": 0
      },
-     "land": 323873,
+     "land": 325320,
      "usualLand": 322877,
      "label": null,
      "plans": [],
@@ -22171,7 +22242,7 @@
       ],
       "spent": 0
      },
-     "land": 322463,
+     "land": 323911,
      "usualLand": 321971,
      "label": null,
      "plans": [],
@@ -22196,7 +22267,7 @@
       ],
       "spent": 0
      },
-     "land": 321517,
+     "land": 322964,
      "usualLand": 321265,
      "label": null,
      "plans": [],
@@ -22221,7 +22292,7 @@
       ],
       "spent": 0
      },
-     "land": 320314,
+     "land": 321762,
      "usualLand": 320484,
      "label": null,
      "plans": [],
@@ -22247,7 +22318,7 @@
       ],
       "spent": 0
      },
-     "land": 286189,
+     "land": 287636,
      "usualLand": 286816,
      "label": "Car loan payment",
      "plans": [],
@@ -22273,7 +22344,7 @@
       ],
       "spent": 0
      },
-     "land": 284051,
+     "land": 285498,
      "usualLand": 285088,
      "label": null,
      "plans": [],
@@ -22299,7 +22370,7 @@
       ],
       "spent": 0
      },
-     "land": 283493,
+     "land": 284941,
      "usualLand": 284466,
      "label": null,
      "plans": [],
@@ -22324,7 +22395,7 @@
       ],
       "spent": 0
      },
-     "land": 166484,
+     "land": 167931,
      "usualLand": 167417,
      "label": "Visa Rewards statement payment (in full)",
      "plans": [],
@@ -22349,7 +22420,7 @@
       ],
       "spent": 0
      },
-     "land": 415074,
+     "land": 416522,
      "usualLand": 415837,
      "label": "Paycheck",
      "plans": [],
@@ -22374,7 +22445,7 @@
       ],
       "spent": 0
      },
-     "land": 414128,
+     "land": 415575,
      "usualLand": 414258,
      "label": null,
      "plans": [],
@@ -22399,7 +22470,7 @@
       ],
       "spent": 0
      },
-     "land": 398925,
+     "land": 400373,
      "usualLand": 398678,
      "label": "Electric & gas",
      "plans": [],
@@ -22425,7 +22496,7 @@
       ],
       "spent": 0
      },
-     "land": 396800,
+     "land": 398247,
      "usualLand": 397010,
      "label": null,
      "plans": [],
@@ -22451,7 +22522,7 @@
       ],
       "spent": 0
      },
-     "land": 394662,
+     "land": 396109,
      "usualLand": 395282,
      "label": null,
      "plans": [],
@@ -22477,7 +22548,7 @@
       ],
       "spent": 0
      },
-     "land": 394104,
+     "land": 395552,
      "usualLand": 394660,
      "label": null,
      "plans": [],
@@ -22502,7 +22573,7 @@
       ],
       "spent": 0
      },
-     "land": 393095,
+     "land": 394542,
      "usualLand": 393611,
      "label": null,
      "plans": [],
@@ -22527,7 +22598,7 @@
       ],
       "spent": 0
      },
-     "land": 391686,
+     "land": 393133,
      "usualLand": 392705,
      "label": null,
      "plans": [],
@@ -22552,7 +22623,7 @@
       ],
       "spent": 0
      },
-     "land": 390739,
+     "land": 392187,
      "usualLand": 391999,
      "label": null,
      "plans": [],
@@ -22577,7 +22648,7 @@
       ],
       "spent": 0
      },
-     "land": 389537,
+     "land": 390984,
      "usualLand": 391219,
      "label": null,
      "plans": [],
@@ -22603,7 +22674,7 @@
       ],
       "spent": 0
      },
-     "land": 387411,
+     "land": 388859,
      "usualLand": 389550,
      "label": null,
      "plans": [],
@@ -22629,7 +22700,7 @@
       ],
       "spent": 0
      },
-     "land": 385273,
+     "land": 386721,
      "usualLand": 387822,
      "label": null,
      "plans": [],
@@ -22644,7 +22715,7 @@
    ],
    "limitsLow": {
     "date": "2027-03-01",
-    "cents": 83262
+    "cents": 84710
    },
    "need": 0,
    "firstUnder": null,
@@ -22670,7 +22741,7 @@
   "weekdays": [
    {
     "date": "2027-02-26",
-    "everydayLimit": 6698,
+    "everydayLimit": 3576,
     "expected": {
      "days": [
       {
@@ -22711,13 +22782,13 @@
       }
      ],
      "typical": 7163,
-     "within": 3,
+     "within": 0,
      "scale": 17000
     }
    },
    {
     "date": "2027-02-27",
-    "everydayLimit": 4454,
+    "everydayLimit": 2192,
     "expected": {
      "days": [
       {
@@ -22764,7 +22835,7 @@
    },
    {
     "date": "2027-02-28",
-    "everydayLimit": 3741,
+    "everydayLimit": 3448,
     "expected": {
      "days": [
       {
@@ -23148,8 +23219,8 @@
    "weekday": 5,
    "date": "2026-12-11",
    "typical": 8738,
-   "limit": 4488,
-   "mult": 1.9
+   "limit": 6283,
+   "mult": 1.4
   },
   "input": {
    "today": "2026-12-05",
@@ -27008,44 +27079,44 @@
    }
   },
   "spend": {
-   "cents": 10078,
-   "cashCents": 14553,
-   "budgetCents": 10078,
+   "cents": 11917,
+   "cashCents": 12486,
+   "budgetCents": 11917,
    "by": "budget",
    "status": "on_track",
    "budgetTotalCents": 198000,
    "leftCents": 142855,
    "aheadCents": -16790,
-   "perDayCents": 3910,
+   "perDayCents": 4968,
    "daysLeft": 27,
    "plannedTodayCents": 0,
    "days": {
-    "2026-12-06": 3911,
-    "2026-12-07": 1823,
-    "2026-12-08": 3566,
-    "2026-12-09": 5755,
-    "2026-12-10": 3191,
-    "2026-12-11": 4488,
-    "2026-12-12": 11299,
-    "2026-12-13": 3910,
-    "2026-12-14": 1823,
-    "2026-12-15": 3566,
-    "2026-12-16": 5755,
-    "2026-12-17": 3191,
-    "2026-12-18": 4488,
-    "2026-12-19": 11299,
-    "2026-12-20": 3910,
-    "2026-12-21": 1823,
-    "2026-12-22": 3566,
-    "2026-12-23": 5755,
-    "2026-12-24": 3189,
-    "2026-12-25": 4488,
-    "2026-12-26": 11299,
-    "2026-12-27": 3910,
-    "2026-12-28": 1823,
-    "2026-12-29": 3566,
-    "2026-12-30": 5755,
-    "2026-12-31": 3189,
+    "2026-12-06": 4968,
+    "2026-12-07": 3491,
+    "2026-12-08": 4917,
+    "2026-12-09": 5949,
+    "2026-12-10": 4118,
+    "2026-12-11": 6283,
+    "2026-12-12": 13141,
+    "2026-12-13": 4968,
+    "2026-12-14": 3491,
+    "2026-12-15": 4917,
+    "2026-12-16": 5949,
+    "2026-12-17": 4118,
+    "2026-12-18": 6283,
+    "2026-12-19": 13140,
+    "2026-12-20": 4968,
+    "2026-12-21": 3491,
+    "2026-12-22": 4917,
+    "2026-12-23": 5949,
+    "2026-12-24": 4118,
+    "2026-12-25": 6283,
+    "2026-12-26": 13140,
+    "2026-12-27": 4968,
+    "2026-12-28": 3491,
+    "2026-12-29": 4916,
+    "2026-12-30": 5948,
+    "2026-12-31": 4118,
     "2027-01-01": 4102,
     "2027-01-02": 11367,
     "2027-01-03": 3571,
@@ -27077,38 +27148,38 @@
     "2027-01-29": 4102,
     "2027-01-30": 11367,
     "2027-01-31": 3571,
-    "2027-02-01": 1694,
-    "2027-02-02": 3395,
-    "2027-02-03": 5064,
-    "2027-02-04": 3157,
-    "2027-02-05": 3866,
-    "2027-02-06": 10951,
-    "2027-02-07": 3386,
-    "2027-02-08": 1694,
-    "2027-02-09": 3395,
-    "2027-02-10": 5064,
-    "2027-02-11": 3157,
-    "2027-02-12": 3866,
-    "2027-02-13": 10950,
-    "2027-02-14": 3385,
-    "2027-02-15": 1694,
-    "2027-02-16": 3394,
-    "2027-02-17": 5064,
-    "2027-02-18": 3156,
-    "2027-02-19": 3866,
-    "2027-02-20": 10950,
-    "2027-02-21": 3385,
-    "2027-02-22": 1694,
-    "2027-02-23": 3394,
-    "2027-02-24": 5064,
-    "2027-02-25": 3156,
-    "2027-02-26": 3866,
-    "2027-02-27": 10950,
-    "2027-02-28": 3385,
-    "2027-03-01": 2695,
-    "2027-03-02": 5463,
-    "2027-03-03": 8178,
-    "2027-03-04": 5015
+    "2027-02-01": 3380,
+    "2027-02-02": 4720,
+    "2027-02-03": 5245,
+    "2027-02-04": 4087,
+    "2027-02-05": 5634,
+    "2027-02-06": 12732,
+    "2027-02-07": 4439,
+    "2027-02-08": 3380,
+    "2027-02-09": 4720,
+    "2027-02-10": 5245,
+    "2027-02-11": 4087,
+    "2027-02-12": 5634,
+    "2027-02-13": 12732,
+    "2027-02-14": 4439,
+    "2027-02-15": 3380,
+    "2027-02-16": 4719,
+    "2027-02-17": 5245,
+    "2027-02-18": 4087,
+    "2027-02-19": 5634,
+    "2027-02-20": 12732,
+    "2027-02-21": 4439,
+    "2027-02-22": 3380,
+    "2027-02-23": 4719,
+    "2027-02-24": 5245,
+    "2027-02-25": 4086,
+    "2027-02-26": 5634,
+    "2027-02-27": 12732,
+    "2027-02-28": 4439,
+    "2027-03-01": 4362,
+    "2027-03-02": 6815,
+    "2027-03-03": 8373,
+    "2027-03-04": 5942
    }
   },
   "expected": {
@@ -27117,17 +27188,18 @@
     {
      "date": "2026-12-05",
      "limit": {
-      "cents": 10078,
+      "cents": 11917,
       "firm": true,
       "reasons": [
        "Dining $82 · usual for Saturdays",
+       "Groceries $18 · a need, past its budget",
        "Shopping $14 · usual for Saturdays",
        "Transport $4 · usual for Saturdays",
        "Coffee $1 · usual for Saturdays"
       ],
       "spent": 1250
      },
-     "land": 26181,
+     "land": 25712,
      "usualLand": 26362,
      "label": null,
      "plans": [],
@@ -27137,22 +27209,23 @@
      "lean": false,
      "low": false,
      "moveHere": true,
-     "everydayLimit": 11328
+     "everydayLimit": 13167
     },
     {
      "date": "2026-12-06",
      "limit": {
-      "cents": 3911,
+      "cents": 4968,
       "firm": true,
       "reasons": [
        "Shopping $28 · usual for Sundays",
+       "Groceries $11 · a need, past its budget",
        "Dining $5 · usual for Sundays",
        "Transport $4 · usual for Sundays",
        "Coffee $1 · usual for Sundays"
       ],
       "spent": 0
      },
-     "land": 25183,
+     "land": 24445,
      "usualLand": 25405,
      "label": null,
      "plans": [],
@@ -27162,14 +27235,15 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3911
+     "everydayLimit": 4968
     },
     {
      "date": "2026-12-07",
      "limit": {
-      "cents": 1823,
+      "cents": 3491,
       "firm": true,
       "reasons": [
+       "Groceries $17 · a need, past its budget",
        "Dining $7 · usual for Mondays",
        "Transport $7 · usual for Mondays",
        "Shopping $4 · usual for Mondays",
@@ -27177,7 +27251,7 @@
       ],
       "spent": 0
      },
-     "land": 24719,
+     "land": 23555,
      "usualLand": 24768,
      "label": null,
      "plans": [],
@@ -27187,21 +27261,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 1823
+     "everydayLimit": 3491
     },
     {
      "date": "2026-12-08",
      "limit": {
-      "cents": 3566,
+      "cents": 4917,
       "firm": true,
       "reasons": [
        "Dining $24 · usual for Tuesdays",
+       "Groceries $14 · a need, past its budget",
        "Shopping $10 · usual for Tuesdays",
        "Coffee $1 · usual for Tuesdays"
       ],
       "spent": 0
      },
-     "land": 23809,
+     "land": 22301,
      "usualLand": 23721,
      "label": null,
      "plans": [],
@@ -27211,22 +27286,22 @@
      "lean": false,
      "low": true,
      "moveHere": false,
-     "everydayLimit": 3566
+     "everydayLimit": 4917
     },
     {
      "date": "2026-12-09",
      "limit": {
-      "cents": 5755,
+      "cents": 5949,
       "firm": false,
       "reasons": [
        "Shopping $38 · usual for Wednesdays",
        "Dining $13 · usual for Wednesdays",
        "Transport $5 · usual for Wednesdays",
-       "Coffee $2 · usual for Wednesdays"
+       "Small things $4 · groceries, coffee"
       ],
       "spent": 0
      },
-     "land": 272342,
+     "land": 270785,
      "usualLand": 272141,
      "label": "Paycheck",
      "plans": [],
@@ -27236,21 +27311,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5755
+     "everydayLimit": 5949
     },
     {
      "date": "2026-12-10",
      "limit": {
-      "cents": 3191,
+      "cents": 4118,
       "firm": false,
       "reasons": [
        "Dining $23 · usual for Thursdays",
+       "Groceries $9 · a need, past its budget",
        "Transport $6 · usual for Thursdays",
        "Coffee $4 · usual for Thursdays"
       ],
       "spent": 0
      },
-     "land": 271529,
+     "land": 269735,
      "usualLand": 270561,
      "label": null,
      "plans": [],
@@ -27260,21 +27336,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3191
+     "everydayLimit": 4118
     },
     {
      "date": "2026-12-11",
      "limit": {
-      "cents": 4488,
+      "cents": 6283,
       "firm": false,
       "reasons": [
        "Shopping $36 · usual for Fridays",
+       "Groceries $18 · a need, past its budget",
        "Dining $9 · usual for Fridays",
        "Coffee $0 · usual for Fridays"
       ],
       "spent": 0
      },
-     "land": 270384,
+     "land": 268133,
      "usualLand": 268981,
      "label": null,
      "plans": [],
@@ -27284,22 +27361,23 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 4488
+     "everydayLimit": 6283
     },
     {
      "date": "2026-12-12",
      "limit": {
-      "cents": 11299,
+      "cents": 13141,
       "firm": false,
       "reasons": [
        "Dining $92 · usual for Saturdays",
+       "Groceries $18 · a need, past its budget",
        "Shopping $15 · usual for Saturdays",
        "Transport $4 · usual for Saturdays",
        "Coffee $1 · usual for Saturdays"
       ],
       "spent": 0
      },
-     "land": 235504,
+     "land": 232782,
      "usualLand": 234593,
      "label": "Car loan payment",
      "plans": [],
@@ -27309,22 +27387,23 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 11299
+     "everydayLimit": 13141
     },
     {
      "date": "2026-12-13",
      "limit": {
-      "cents": 3910,
+      "cents": 4968,
       "firm": false,
       "reasons": [
        "Shopping $28 · usual for Sundays",
+       "Groceries $11 · a need, past its budget",
        "Dining $5 · usual for Sundays",
        "Transport $4 · usual for Sundays",
        "Coffee $1 · usual for Sundays"
       ],
       "spent": 0
      },
-     "land": 234507,
+     "land": 231516,
      "usualLand": 233636,
      "label": null,
      "plans": [],
@@ -27334,14 +27413,15 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3910
+     "everydayLimit": 4968
     },
     {
      "date": "2026-12-14",
      "limit": {
-      "cents": 1823,
+      "cents": 3491,
       "firm": false,
       "reasons": [
+       "Groceries $17 · a need, past its budget",
        "Dining $7 · usual for Mondays",
        "Transport $7 · usual for Mondays",
        "Shopping $4 · usual for Mondays",
@@ -27349,7 +27429,7 @@
       ],
       "spent": 0
      },
-     "land": 234042,
+     "land": 230626,
      "usualLand": 232999,
      "label": null,
      "plans": [],
@@ -27359,21 +27439,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 1823
+     "everydayLimit": 3491
     },
     {
      "date": "2026-12-15",
      "limit": {
-      "cents": 3566,
+      "cents": 4917,
       "firm": false,
       "reasons": [
        "Dining $24 · usual for Tuesdays",
+       "Groceries $14 · a need, past its budget",
        "Shopping $10 · usual for Tuesdays",
        "Coffee $1 · usual for Tuesdays"
       ],
       "spent": 0
      },
-     "land": 117133,
+     "land": 113372,
      "usualLand": 115952,
      "label": "Visa Rewards statement payment (in full)",
      "plans": [],
@@ -27383,22 +27464,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3566
+     "everydayLimit": 4917
     },
     {
      "date": "2026-12-16",
      "limit": {
-      "cents": 5755,
+      "cents": 5949,
       "firm": false,
       "reasons": [
        "Shopping $38 · usual for Wednesdays",
        "Dining $13 · usual for Wednesdays",
        "Transport $5 · usual for Wednesdays",
-       "Coffee $2 · usual for Wednesdays"
+       "Small things $4 · groceries, coffee"
       ],
       "spent": 0
      },
-     "land": 115665,
+     "land": 111855,
      "usualLand": 115052,
      "label": null,
      "plans": [],
@@ -27408,21 +27489,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5755
+     "everydayLimit": 5949
     },
     {
      "date": "2026-12-17",
      "limit": {
-      "cents": 3191,
+      "cents": 4118,
       "firm": false,
       "reasons": [
        "Dining $23 · usual for Thursdays",
+       "Groceries $9 · a need, past its budget",
        "Transport $6 · usual for Thursdays",
        "Coffee $4 · usual for Thursdays"
       ],
       "spent": 0
      },
-     "land": 114852,
+     "land": 110805,
      "usualLand": 114352,
      "label": null,
      "plans": [],
@@ -27432,21 +27514,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3191
+     "everydayLimit": 4118
     },
     {
      "date": "2026-12-18",
      "limit": {
-      "cents": 4488,
+      "cents": 6283,
       "firm": false,
       "reasons": [
        "Shopping $36 · usual for Fridays",
+       "Groceries $18 · a need, past its budget",
        "Dining $9 · usual for Fridays",
        "Coffee $0 · usual for Fridays"
       ],
       "spent": 0
      },
-     "land": 99708,
+     "land": 95204,
      "usualLand": 99577,
      "label": "Electric & gas",
      "plans": [],
@@ -27456,22 +27539,23 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 4488
+     "everydayLimit": 6283
     },
     {
      "date": "2026-12-19",
      "limit": {
-      "cents": 11299,
+      "cents": 13140,
       "firm": false,
       "reasons": [
        "Dining $92 · usual for Saturdays",
+       "Groceries $18 · a need, past its budget",
        "Shopping $15 · usual for Saturdays",
        "Transport $4 · usual for Saturdays",
        "Coffee $1 · usual for Saturdays"
       ],
       "spent": 0
      },
-     "land": 96827,
+     "land": 91853,
      "usualLand": 97189,
      "label": null,
      "plans": [],
@@ -27481,22 +27565,23 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 11299
+     "everydayLimit": 13140
     },
     {
      "date": "2026-12-20",
      "limit": {
-      "cents": 3910,
+      "cents": 4968,
       "firm": false,
       "reasons": [
        "Shopping $28 · usual for Sundays",
+       "Groceries $11 · a need, past its budget",
        "Dining $5 · usual for Sundays",
        "Transport $4 · usual for Sundays",
        "Coffee $1 · usual for Sundays"
       ],
       "spent": 0
      },
-     "land": 95830,
+     "land": 90587,
      "usualLand": 96232,
      "label": null,
      "plans": [],
@@ -27506,14 +27591,15 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3910
+     "everydayLimit": 4968
     },
     {
      "date": "2026-12-21",
      "limit": {
-      "cents": 1823,
+      "cents": 3491,
       "firm": false,
       "reasons": [
+       "Groceries $17 · a need, past its budget",
        "Dining $7 · usual for Mondays",
        "Transport $7 · usual for Mondays",
        "Shopping $4 · usual for Mondays",
@@ -27521,7 +27607,7 @@
       ],
       "spent": 0
      },
-     "land": 95365,
+     "land": 89697,
      "usualLand": 95595,
      "label": null,
      "plans": [],
@@ -27531,21 +27617,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 1823
+     "everydayLimit": 3491
     },
     {
      "date": "2026-12-22",
      "limit": {
-      "cents": 3566,
+      "cents": 4917,
       "firm": false,
       "reasons": [
        "Dining $24 · usual for Tuesdays",
+       "Groceries $14 · a need, past its budget",
        "Shopping $10 · usual for Tuesdays",
        "Coffee $1 · usual for Tuesdays"
       ],
       "spent": 0
      },
-     "land": 94456,
+     "land": 88443,
      "usualLand": 94548,
      "label": null,
      "plans": [],
@@ -27555,22 +27642,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3566
+     "everydayLimit": 4917
     },
     {
      "date": "2026-12-23",
      "limit": {
-      "cents": 5755,
+      "cents": 5949,
       "firm": false,
       "reasons": [
        "Shopping $38 · usual for Wednesdays",
        "Dining $13 · usual for Wednesdays",
        "Transport $5 · usual for Wednesdays",
-       "Coffee $2 · usual for Wednesdays"
+       "Small things $4 · groceries, coffee"
       ],
       "spent": 0
      },
-     "land": 342989,
+     "land": 336926,
      "usualLand": 342968,
      "label": "Paycheck",
      "plans": [],
@@ -27580,21 +27667,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5755
+     "everydayLimit": 5949
     },
     {
      "date": "2026-12-24",
      "limit": {
-      "cents": 3189,
+      "cents": 4118,
       "firm": false,
       "reasons": [
        "Dining $23 · usual for Thursdays",
+       "Groceries $9 · a need, past its budget",
        "Transport $6 · usual for Thursdays",
        "Coffee $4 · usual for Thursdays"
       ],
       "spent": 0
      },
-     "land": 342176,
+     "land": 335876,
      "usualLand": 341388,
      "label": null,
      "plans": [],
@@ -27604,21 +27692,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3189
+     "everydayLimit": 4118
     },
     {
      "date": "2026-12-25",
      "limit": {
-      "cents": 4488,
+      "cents": 6283,
       "firm": false,
       "reasons": [
        "Shopping $36 · usual for Fridays",
+       "Groceries $18 · a need, past its budget",
        "Dining $9 · usual for Fridays",
        "Coffee $0 · usual for Fridays"
       ],
       "spent": 0
      },
-     "land": 341031,
+     "land": 334275,
      "usualLand": 339807,
      "label": null,
      "plans": [],
@@ -27628,22 +27717,23 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 4488
+     "everydayLimit": 6283
     },
     {
      "date": "2026-12-26",
      "limit": {
-      "cents": 11299,
+      "cents": 13140,
       "firm": false,
       "reasons": [
        "Dining $92 · usual for Saturdays",
+       "Groceries $18 · a need, past its budget",
        "Shopping $15 · usual for Saturdays",
        "Transport $4 · usual for Saturdays",
        "Coffee $1 · usual for Saturdays"
       ],
       "spent": 0
      },
-     "land": 338151,
+     "land": 330924,
      "usualLand": 337420,
      "label": null,
      "plans": [],
@@ -27653,22 +27743,23 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 11299
+     "everydayLimit": 13140
     },
     {
      "date": "2026-12-27",
      "limit": {
-      "cents": 3910,
+      "cents": 4968,
       "firm": false,
       "reasons": [
        "Shopping $28 · usual for Sundays",
+       "Groceries $11 · a need, past its budget",
        "Dining $5 · usual for Sundays",
        "Transport $4 · usual for Sundays",
        "Coffee $1 · usual for Sundays"
       ],
       "spent": 0
      },
-     "land": 337154,
+     "land": 329658,
      "usualLand": 336463,
      "label": null,
      "plans": [],
@@ -27678,14 +27769,15 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3910
+     "everydayLimit": 4968
     },
     {
      "date": "2026-12-28",
      "limit": {
-      "cents": 1823,
+      "cents": 3491,
       "firm": false,
       "reasons": [
+       "Groceries $17 · a need, past its budget",
        "Dining $7 · usual for Mondays",
        "Transport $7 · usual for Mondays",
        "Shopping $4 · usual for Mondays",
@@ -27693,7 +27785,7 @@
       ],
       "spent": 0
      },
-     "land": 336689,
+     "land": 328768,
      "usualLand": 335825,
      "label": null,
      "plans": [],
@@ -27703,21 +27795,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 1823
+     "everydayLimit": 3491
     },
     {
      "date": "2026-12-29",
      "limit": {
-      "cents": 3566,
+      "cents": 4916,
       "firm": false,
       "reasons": [
        "Dining $24 · usual for Tuesdays",
+       "Groceries $14 · a need, past its budget",
        "Shopping $10 · usual for Tuesdays",
        "Coffee $1 · usual for Tuesdays"
       ],
       "spent": 0
      },
-     "land": 335780,
+     "land": 327514,
      "usualLand": 334779,
      "label": null,
      "plans": [],
@@ -27727,22 +27820,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3566
+     "everydayLimit": 4916
     },
     {
      "date": "2026-12-30",
      "limit": {
-      "cents": 5755,
+      "cents": 5948,
       "firm": false,
       "reasons": [
        "Shopping $38 · usual for Wednesdays",
        "Dining $13 · usual for Wednesdays",
        "Transport $5 · usual for Wednesdays",
-       "Coffee $2 · usual for Wednesdays"
+       "Small things $4 · groceries, coffee"
       ],
       "spent": 0
      },
-     "land": 334313,
+     "land": 325998,
      "usualLand": 333879,
      "label": null,
      "plans": [],
@@ -27752,21 +27845,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 5755
+     "everydayLimit": 5948
     },
     {
      "date": "2026-12-31",
      "limit": {
-      "cents": 3189,
+      "cents": 4118,
       "firm": false,
       "reasons": [
        "Dining $23 · usual for Thursdays",
+       "Groceries $9 · a need, past its budget",
        "Transport $6 · usual for Thursdays",
        "Coffee $4 · usual for Thursdays"
       ],
       "spent": 0
      },
-     "land": 303499,
+     "land": 294948,
      "usualLand": 303179,
      "label": "Wedding savings",
      "plans": [],
@@ -27776,7 +27870,7 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3189
+     "everydayLimit": 4118
     },
     {
      "date": "2027-01-01",
@@ -27790,7 +27884,7 @@
       ],
       "spent": 0
      },
-     "land": 137454,
+     "land": 128902,
      "usualLand": 137404,
      "label": "Rent",
      "plans": [],
@@ -27815,7 +27909,7 @@
       ],
       "spent": 0
      },
-     "land": 134556,
+     "land": 126004,
      "usualLand": 135016,
      "label": null,
      "plans": [],
@@ -27840,7 +27934,7 @@
       ],
       "spent": 0
      },
-     "land": 133645,
+     "land": 125094,
      "usualLand": 134059,
      "label": null,
      "plans": [],
@@ -27855,7 +27949,7 @@
    ],
    "limitsLow": {
     "date": "2026-12-08",
-    "cents": 23809
+    "cents": 22301
    },
    "need": 30000,
    "firstUnder": "2026-12-05",
@@ -27884,7 +27978,7 @@
   "weekdays": [
    {
     "date": "2026-12-05",
-    "everydayLimit": 11328,
+    "everydayLimit": 13167,
     "expected": {
      "days": [
       {
@@ -27925,13 +28019,13 @@
       }
      ],
      "typical": 10850,
-     "within": 3,
+     "within": 5,
      "scale": 21475
     }
    },
    {
     "date": "2026-12-06",
-    "everydayLimit": 3911,
+    "everydayLimit": 4968,
     "expected": {
      "days": [
       {
@@ -27972,13 +28066,13 @@
       }
      ],
      "typical": 5675,
-     "within": 1,
+     "within": 2,
      "scale": 6950
     }
    },
    {
     "date": "2026-12-07",
-    "everydayLimit": 1823,
+    "everydayLimit": 3491,
     "expected": {
      "days": [
       {
@@ -28025,7 +28119,7 @@
    },
    {
     "date": "2026-12-08",
-    "everydayLimit": 3566,
+    "everydayLimit": 4917,
     "expected": {
      "days": [
       {
@@ -28066,13 +28160,13 @@
       }
      ],
      "typical": 4925,
-     "within": 2,
+     "within": 3,
      "scale": 9120
     }
    },
    {
     "date": "2026-12-09",
-    "everydayLimit": 5755,
+    "everydayLimit": 5949,
     "expected": {
      "days": [
       {
@@ -28119,7 +28213,7 @@
    },
    {
     "date": "2026-12-10",
-    "everydayLimit": 3191,
+    "everydayLimit": 4118,
     "expected": {
      "days": [
       {
@@ -28160,13 +28254,13 @@
       }
      ],
      "typical": 4288,
-     "within": 2,
+     "within": 3,
      "scale": 6775
     }
    },
    {
     "date": "2026-12-11",
-    "everydayLimit": 4488,
+    "everydayLimit": 6283,
     "expected": {
      "days": [
       {
@@ -28213,7 +28307,7 @@
    },
    {
     "date": "2026-12-12",
-    "everydayLimit": 11299,
+    "everydayLimit": 13141,
     "expected": {
      "days": [
       {
@@ -28254,13 +28348,13 @@
       }
      ],
      "typical": 10850,
-     "within": 3,
+     "within": 5,
      "scale": 21475
     }
    },
    {
     "date": "2026-12-13",
-    "everydayLimit": 3910,
+    "everydayLimit": 4968,
     "expected": {
      "days": [
       {
@@ -28301,13 +28395,13 @@
       }
      ],
      "typical": 5675,
-     "within": 1,
+     "within": 2,
      "scale": 6950
     }
    },
    {
     "date": "2026-12-14",
-    "everydayLimit": 1823,
+    "everydayLimit": 3491,
     "expected": {
      "days": [
       {
@@ -28362,7 +28456,7 @@
    "weekday": 6,
    "date": "2027-02-27",
    "typical": 9900,
-   "limit": 4454,
+   "limit": 2192,
    "mult": 2
   },
   "input": {
@@ -32222,20 +32316,20 @@
    }
   },
   "spend": {
-   "cents": 5448,
-   "cashCents": 9202,
-   "budgetCents": 5448,
+   "cents": 2326,
+   "cashCents": 7640,
+   "budgetCents": 2326,
    "by": "budget",
    "status": "on_track",
    "budgetTotalCents": 196500,
    "leftCents": 40915,
    "aheadCents": -36879,
-   "perDayCents": 4454,
+   "perDayCents": 3448,
    "daysLeft": 3,
    "plannedTodayCents": 0,
    "days": {
-    "2027-02-27": 4454,
-    "2027-02-28": 3741,
+    "2027-02-27": 2192,
+    "2027-02-28": 3448,
     "2027-03-01": 3959,
     "2027-03-02": 5529,
     "2027-03-03": 3712,
@@ -32329,7 +32423,7 @@
    "cardAtLimits": {
     "card:00000000-0000-4000-8000-000000000004:2027-03-20": {
      "onCard": 79699,
-     "toCome": 90847
+     "toCome": 86617
     },
     "card:00000000-0000-4000-8000-000000000004:2027-04-20": {
      "onCard": 63498,
@@ -32340,16 +32434,15 @@
     {
      "date": "2027-02-26",
      "limit": {
-      "cents": 5448,
+      "cents": 2326,
       "firm": true,
       "reasons": [
-       "Dining $27 · usual for Fridays",
-       "Groceries $23 · usual for Fridays",
-       "Transport $5 · usual for Fridays"
+       "Groceries $19 · usual for Fridays",
+       "Transport $4 · usual for Fridays"
       ],
       "spent": 1250
      },
-     "land": 27361,
+     "land": 28157,
      "usualLand": 27082,
      "label": null,
      "plans": [],
@@ -32359,21 +32452,20 @@
      "lean": false,
      "low": false,
      "moveHere": true,
-     "everydayLimit": 6698
+     "everydayLimit": 3576
     },
     {
      "date": "2027-02-27",
      "limit": {
-      "cents": 4454,
+      "cents": 2192,
       "firm": true,
       "reasons": [
-       "Dining $23 · usual for Saturdays",
        "Groceries $16 · usual for Saturdays",
        "Transport $6 · usual for Saturdays"
       ],
       "spent": 0
      },
-     "land": 26225,
+     "land": 27598,
      "usualLand": 25354,
      "label": null,
      "plans": [],
@@ -32383,21 +32475,20 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 4454
+     "everydayLimit": 2192
     },
     {
      "date": "2027-02-28",
      "limit": {
-      "cents": 3741,
+      "cents": 3448,
       "firm": true,
       "reasons": [
        "Groceries $25 · usual for Sundays",
-       "Transport $9 · usual for Sundays",
-       "Dining $3 · usual for Sundays"
+       "Transport $9 · usual for Sundays"
       ],
       "spent": 0
      },
-     "land": -4728,
+     "land": -3281,
      "usualLand": -5268,
      "label": "Wedding savings",
      "plans": [],
@@ -32407,7 +32498,7 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3741
+     "everydayLimit": 3448
     },
     {
      "date": "2027-03-01",
@@ -32422,7 +32513,7 @@
       ],
       "spent": 0
      },
-     "land": -170738,
+     "land": -169290,
      "usualLand": -171318,
      "label": "Rent",
      "plans": [],
@@ -32447,7 +32538,7 @@
       ],
       "spent": 0
      },
-     "land": 77853,
+     "land": 79300,
      "usualLand": 77103,
      "label": "Paycheck",
      "plans": [],
@@ -32472,7 +32563,7 @@
       ],
       "spent": 0
      },
-     "land": 76906,
+     "land": 78354,
      "usualLand": 75524,
      "label": null,
      "plans": [],
@@ -32497,7 +32588,7 @@
       ],
       "spent": 0
      },
-     "land": 75703,
+     "land": 77151,
      "usualLand": 73944,
      "label": null,
      "plans": [],
@@ -32523,7 +32614,7 @@
       ],
       "spent": 0
      },
-     "land": 73578,
+     "land": 75025,
      "usualLand": 72276,
      "label": null,
      "plans": [],
@@ -32549,7 +32640,7 @@
       ],
       "spent": 0
      },
-     "land": 71440,
+     "land": 72887,
      "usualLand": 70548,
      "label": null,
      "plans": [],
@@ -32575,7 +32666,7 @@
       ],
       "spent": 0
      },
-     "land": 70882,
+     "land": 72330,
      "usualLand": 69926,
      "label": null,
      "plans": [],
@@ -32600,7 +32691,7 @@
       ],
       "spent": 0
      },
-     "land": 69873,
+     "land": 71320,
      "usualLand": 68877,
      "label": null,
      "plans": [],
@@ -32625,7 +32716,7 @@
       ],
       "spent": 0
      },
-     "land": 68463,
+     "land": 69911,
      "usualLand": 67971,
      "label": null,
      "plans": [],
@@ -32650,7 +32741,7 @@
       ],
       "spent": 0
      },
-     "land": 67517,
+     "land": 68964,
      "usualLand": 67265,
      "label": null,
      "plans": [],
@@ -32675,7 +32766,7 @@
       ],
       "spent": 0
      },
-     "land": 66314,
+     "land": 67762,
      "usualLand": 66484,
      "label": null,
      "plans": [],
@@ -32701,7 +32792,7 @@
       ],
       "spent": 0
      },
-     "land": 32189,
+     "land": 33636,
      "usualLand": 32816,
      "label": "Car loan payment",
      "plans": [],
@@ -32727,7 +32818,7 @@
       ],
       "spent": 0
      },
-     "land": 30051,
+     "land": 31498,
      "usualLand": 31088,
      "label": null,
      "plans": [],
@@ -32753,7 +32844,7 @@
       ],
       "spent": 0
      },
-     "land": 29493,
+     "land": 30941,
      "usualLand": 30466,
      "label": null,
      "plans": [],
@@ -32778,7 +32869,7 @@
       ],
       "spent": 0
      },
-     "land": -87516,
+     "land": -86069,
      "usualLand": -86583,
      "label": "Visa Rewards statement payment (in full)",
      "plans": [],
@@ -32803,7 +32894,7 @@
       ],
       "spent": 0
      },
-     "land": 161074,
+     "land": 162522,
      "usualLand": 161837,
      "label": "Paycheck",
      "plans": [],
@@ -32828,7 +32919,7 @@
       ],
       "spent": 0
      },
-     "land": 160128,
+     "land": 161575,
      "usualLand": 160258,
      "label": null,
      "plans": [],
@@ -32853,7 +32944,7 @@
       ],
       "spent": 0
      },
-     "land": 144925,
+     "land": 146373,
      "usualLand": 144678,
      "label": "Electric & gas",
      "plans": [],
@@ -32879,7 +32970,7 @@
       ],
       "spent": 0
      },
-     "land": 142800,
+     "land": 144247,
      "usualLand": 143010,
      "label": null,
      "plans": [],
@@ -32905,7 +32996,7 @@
       ],
       "spent": 0
      },
-     "land": 140662,
+     "land": 142109,
      "usualLand": 141282,
      "label": null,
      "plans": [],
@@ -32931,7 +33022,7 @@
       ],
       "spent": 0
      },
-     "land": 140104,
+     "land": 141552,
      "usualLand": 140660,
      "label": null,
      "plans": [],
@@ -32956,7 +33047,7 @@
       ],
       "spent": 0
      },
-     "land": 139095,
+     "land": 140542,
      "usualLand": 139611,
      "label": null,
      "plans": [],
@@ -32981,7 +33072,7 @@
       ],
       "spent": 0
      },
-     "land": 137686,
+     "land": 139133,
      "usualLand": 138705,
      "label": null,
      "plans": [],
@@ -33006,7 +33097,7 @@
       ],
       "spent": 0
      },
-     "land": 136739,
+     "land": 138187,
      "usualLand": 137999,
      "label": null,
      "plans": [],
@@ -33031,7 +33122,7 @@
       ],
       "spent": 0
      },
-     "land": 135537,
+     "land": 136984,
      "usualLand": 137219,
      "label": null,
      "plans": [],
@@ -33057,7 +33148,7 @@
       ],
       "spent": 0
      },
-     "land": 133411,
+     "land": 134859,
      "usualLand": 135550,
      "label": null,
      "plans": [],
@@ -33083,7 +33174,7 @@
       ],
       "spent": 0
      },
-     "land": 131273,
+     "land": 132721,
      "usualLand": 133822,
      "label": null,
      "plans": [],
@@ -33109,7 +33200,7 @@
       ],
       "spent": 0
      },
-     "land": 130716,
+     "land": 132164,
      "usualLand": 133201,
      "label": null,
      "plans": [],
@@ -33134,7 +33225,7 @@
       ],
       "spent": 0
      },
-     "land": 129707,
+     "land": 131154,
      "usualLand": 132151,
      "label": null,
      "plans": [],
@@ -33159,7 +33250,7 @@
       ],
       "spent": 0
      },
-     "land": 378297,
+     "land": 379745,
      "usualLand": 380572,
      "label": "Paycheck",
      "plans": [],
@@ -33184,7 +33275,7 @@
       ],
       "spent": 0
      },
-     "land": 347351,
+     "land": 348798,
      "usualLand": 348992,
      "label": "Wedding savings",
      "plans": [],
@@ -33209,7 +33300,7 @@
       ],
       "spent": 0
      },
-     "land": 181189,
+     "land": 182637,
      "usualLand": 182413,
      "label": "Rent",
      "plans": [],
@@ -33235,7 +33326,7 @@
       ],
       "spent": 0
      },
-     "land": 179131,
+     "land": 180579,
      "usualLand": 180744,
      "label": null,
      "plans": [],
@@ -33260,7 +33351,7 @@
       ],
       "spent": 0
      },
-     "land": 177062,
+     "land": 178509,
      "usualLand": 179016,
      "label": null,
      "plans": [],
@@ -33286,7 +33377,7 @@
       ],
       "spent": 0
      },
-     "land": 176515,
+     "land": 177962,
      "usualLand": 178395,
      "label": null,
      "plans": [],
@@ -33311,7 +33402,7 @@
       ],
       "spent": 0
      },
-     "land": 175538,
+     "land": 176985,
      "usualLand": 177345,
      "label": null,
      "plans": [],
@@ -33336,7 +33427,7 @@
       ],
       "spent": 0
      },
-     "land": 174170,
+     "land": 175617,
      "usualLand": 176440,
      "label": null,
      "plans": [],
@@ -33361,7 +33452,7 @@
       ],
       "spent": 0
      },
-     "land": 173244,
+     "land": 174692,
      "usualLand": 175734,
      "label": null,
      "plans": [],
@@ -33386,7 +33477,7 @@
       ],
       "spent": 0
      },
-     "land": 172083,
+     "land": 173530,
      "usualLand": 174953,
      "label": null,
      "plans": [],
@@ -33412,7 +33503,7 @@
       ],
       "spent": 0
      },
-     "land": 170025,
+     "land": 171472,
      "usualLand": 173284,
      "label": null,
      "plans": [],
@@ -33437,7 +33528,7 @@
       ],
       "spent": 0
      },
-     "land": 167955,
+     "land": 169402,
      "usualLand": 171557,
      "label": null,
      "plans": [],
@@ -33463,7 +33554,7 @@
       ],
       "spent": 0
      },
-     "land": 167408,
+     "land": 168855,
      "usualLand": 170935,
      "label": null,
      "plans": [],
@@ -33488,7 +33579,7 @@
       ],
       "spent": 0
      },
-     "land": 134431,
+     "land": 135879,
      "usualLand": 137885,
      "label": "Car loan payment",
      "plans": [],
@@ -33513,7 +33604,7 @@
       ],
       "spent": 0
      },
-     "land": 383063,
+     "land": 384510,
      "usualLand": 386306,
      "label": "Paycheck",
      "plans": [],
@@ -33538,7 +33629,7 @@
       ],
       "spent": 0
      },
-     "land": 382137,
+     "land": 383585,
      "usualLand": 384726,
      "label": null,
      "plans": [],
@@ -33563,7 +33654,7 @@
       ],
       "spent": 0
      },
-     "land": 180430,
+     "land": 186107,
      "usualLand": 184414,
      "label": "Visa Rewards statement payment (in full)",
      "plans": [],
@@ -33589,7 +33680,7 @@
       ],
       "spent": 0
      },
-     "land": 178372,
+     "land": 184049,
      "usualLand": 182745,
      "label": null,
      "plans": [],
@@ -33614,7 +33705,7 @@
       ],
       "spent": 0
      },
-     "land": 176303,
+     "land": 181980,
      "usualLand": 181018,
      "label": null,
      "plans": [],
@@ -33640,7 +33731,7 @@
       ],
       "spent": 0
      },
-     "land": 161756,
+     "land": 167433,
      "usualLand": 166396,
      "label": "Electric & gas",
      "plans": [],
@@ -33665,7 +33756,7 @@
       ],
       "spent": 0
      },
-     "land": 160779,
+     "land": 166456,
      "usualLand": 165346,
      "label": null,
      "plans": [],
@@ -33690,7 +33781,7 @@
       ],
       "spent": 0
      },
-     "land": 159410,
+     "land": 165087,
      "usualLand": 164441,
      "label": null,
      "plans": [],
@@ -33715,7 +33806,7 @@
       ],
       "spent": 0
      },
-     "land": 158485,
+     "land": 164162,
      "usualLand": 163735,
      "label": null,
      "plans": [],
@@ -33740,7 +33831,7 @@
       ],
       "spent": 0
      },
-     "land": 157324,
+     "land": 163001,
      "usualLand": 162954,
      "label": null,
      "plans": [],
@@ -33766,7 +33857,7 @@
       ],
       "spent": 0
      },
-     "land": 155266,
+     "land": 160943,
      "usualLand": 161286,
      "label": null,
      "plans": [],
@@ -33791,7 +33882,7 @@
       ],
       "spent": 0
      },
-     "land": 153196,
+     "land": 158873,
      "usualLand": 159558,
      "label": null,
      "plans": [],
@@ -33817,7 +33908,7 @@
       ],
       "spent": 0
      },
-     "land": 152649,
+     "land": 158326,
      "usualLand": 158936,
      "label": null,
      "plans": [],
@@ -33842,7 +33933,7 @@
       ],
       "spent": 0
      },
-     "land": 151672,
+     "land": 157349,
      "usualLand": 157887,
      "label": null,
      "plans": [],
@@ -33867,7 +33958,7 @@
       ],
       "spent": 0
      },
-     "land": 400304,
+     "land": 405981,
      "usualLand": 406307,
      "label": "Paycheck",
      "plans": [],
@@ -33892,7 +33983,7 @@
       ],
       "spent": 0
      },
-     "land": 399379,
+     "land": 405056,
      "usualLand": 404728,
      "label": null,
      "plans": [],
@@ -33917,7 +34008,7 @@
       ],
       "spent": 0
      },
-     "land": 398217,
+     "land": 403894,
      "usualLand": 403148,
      "label": null,
      "plans": [],
@@ -33943,7 +34034,7 @@
       ],
       "spent": 0
      },
-     "land": 201159,
+     "land": 206836,
      "usualLand": 206480,
      "label": "Rent",
      "plans": [],
@@ -33968,7 +34059,7 @@
       ],
       "spent": 0
      },
-     "land": 198749,
+     "land": 204426,
      "usualLand": 204752,
      "label": null,
      "plans": [],
@@ -33993,7 +34084,7 @@
       ],
       "spent": 0
      },
-     "land": 198239,
+     "land": 203916,
      "usualLand": 204130,
      "label": null,
      "plans": [],
@@ -34017,7 +34108,7 @@
       ],
       "spent": 0
      },
-     "land": 197168,
+     "land": 202845,
      "usualLand": 203081,
      "label": null,
      "plans": [],
@@ -34042,7 +34133,7 @@
       ],
       "spent": 0
      },
-     "land": 195537,
+     "land": 201214,
      "usualLand": 202175,
      "label": null,
      "plans": [],
@@ -34067,7 +34158,7 @@
       ],
       "spent": 0
      },
-     "land": 194524,
+     "land": 200201,
      "usualLand": 201469,
      "label": null,
      "plans": [],
@@ -34091,7 +34182,7 @@
       ],
       "spent": 0
      },
-     "land": 193248,
+     "land": 198925,
      "usualLand": 200688,
      "label": null,
      "plans": [],
@@ -34116,7 +34207,7 @@
       ],
       "spent": 0
      },
-     "land": 190920,
+     "land": 196597,
      "usualLand": 199020,
      "label": null,
      "plans": [],
@@ -34141,7 +34232,7 @@
       ],
       "spent": 0
      },
-     "land": 188509,
+     "land": 194186,
      "usualLand": 197292,
      "label": null,
      "plans": [],
@@ -34166,7 +34257,7 @@
       ],
       "spent": 0
      },
-     "land": 188000,
+     "land": 193677,
      "usualLand": 196670,
      "label": null,
      "plans": [],
@@ -34190,7 +34281,7 @@
       ],
       "spent": 0
      },
-     "land": 186929,
+     "land": 192606,
      "usualLand": 195621,
      "label": null,
      "plans": [],
@@ -34215,7 +34306,7 @@
       ],
       "spent": 0
      },
-     "land": 435298,
+     "land": 440975,
      "usualLand": 444041,
      "label": "Paycheck",
      "plans": [],
@@ -34240,7 +34331,7 @@
       ],
       "spent": 0
      },
-     "land": 402284,
+     "land": 407961,
      "usualLand": 410462,
      "label": "Car loan payment",
      "plans": [],
@@ -34264,7 +34355,7 @@
       ],
       "spent": 0
      },
-     "land": 401009,
+     "land": 406686,
      "usualLand": 408882,
      "label": null,
      "plans": [],
@@ -34289,7 +34380,7 @@
       ],
       "spent": 0
      },
-     "land": 398681,
+     "land": 404358,
      "usualLand": 407214,
      "label": null,
      "plans": [],
@@ -34314,7 +34405,7 @@
       ],
       "spent": 0
      },
-     "land": 366270,
+     "land": 371947,
      "usualLand": 375486,
      "label": "Wedding savings",
      "plans": [],
@@ -34339,7 +34430,7 @@
       ],
       "spent": 0
      },
-     "land": 365761,
+     "land": 371438,
      "usualLand": 374865,
      "label": null,
      "plans": [],
@@ -34363,7 +34454,7 @@
       ],
       "spent": 0
      },
-     "land": 185164,
+     "land": 190841,
      "usualLand": 201879,
      "label": "Visa Rewards statement payment (in full)",
      "plans": [],
@@ -34388,7 +34479,7 @@
       ],
       "spent": 0
      },
-     "land": 169533,
+     "land": 175210,
      "usualLand": 186974,
      "label": "Electric & gas",
      "plans": [],
@@ -34413,7 +34504,7 @@
       ],
       "spent": 0
      },
-     "land": 168519,
+     "land": 174196,
      "usualLand": 186268,
      "label": null,
      "plans": [],
@@ -34437,7 +34528,7 @@
       ],
       "spent": 0
      },
-     "land": 167244,
+     "land": 172921,
      "usualLand": 185487,
      "label": null,
      "plans": [],
@@ -34462,7 +34553,7 @@
       ],
       "spent": 0
      },
-     "land": 164916,
+     "land": 170593,
      "usualLand": 183818,
      "label": null,
      "plans": [],
@@ -34487,7 +34578,7 @@
       ],
       "spent": 0
      },
-     "land": 162505,
+     "land": 168182,
      "usualLand": 182090,
      "label": null,
      "plans": [],
@@ -34512,7 +34603,7 @@
       ],
       "spent": 0
      },
-     "land": 161997,
+     "land": 167674,
      "usualLand": 181469,
      "label": null,
      "plans": [],
@@ -34536,7 +34627,7 @@
       ],
       "spent": 0
      },
-     "land": 160926,
+     "land": 166603,
      "usualLand": 180419,
      "label": null,
      "plans": [],
@@ -34561,7 +34652,7 @@
       ],
       "spent": 0
      },
-     "land": 409295,
+     "land": 414972,
      "usualLand": 428840,
      "label": "Paycheck",
      "plans": [],
@@ -34586,7 +34677,7 @@
       ],
       "spent": 0
      },
-     "land": 408282,
+     "land": 413959,
      "usualLand": 427260,
      "label": null,
      "plans": [],
@@ -34601,7 +34692,7 @@
    ],
    "limitsLow": {
     "date": "2027-03-01",
-    "cents": -170738
+    "cents": -169290
    },
    "need": 225000,
    "firstUnder": "2027-02-26",
@@ -34630,7 +34721,7 @@
   "weekdays": [
    {
     "date": "2027-02-26",
-    "everydayLimit": 6698,
+    "everydayLimit": 3576,
     "expected": {
      "days": [
       {
@@ -34671,13 +34762,13 @@
       }
      ],
      "typical": 7163,
-     "within": 3,
+     "within": 0,
      "scale": 17000
     }
    },
    {
     "date": "2027-02-27",
-    "everydayLimit": 4454,
+    "everydayLimit": 2192,
     "expected": {
      "days": [
       {
@@ -34724,7 +34815,7 @@
    },
    {
     "date": "2027-02-28",
-    "everydayLimit": 3741,
+    "everydayLimit": 3448,
     "expected": {
      "days": [
       {
@@ -35111,8 +35202,8 @@
    "weekday": 3,
    "date": "2026-12-09",
    "typical": 7475,
-   "limit": 4800,
-   "mult": 1.6
+   "limit": 4994,
+   "mult": 1.5
   },
   "input": {
    "today": "2026-12-05",
@@ -38971,44 +39062,44 @@
    }
   },
   "spend": {
-   "cents": 14417,
-   "cashCents": 24557,
-   "budgetCents": 14417,
+   "cents": 16256,
+   "cashCents": 21190,
+   "budgetCents": 16256,
    "by": "budget",
    "status": "on_track",
    "budgetTotalCents": 198000,
    "leftCents": 142855,
    "aheadCents": -16790,
-   "perDayCents": 3340,
+   "perDayCents": 4400,
    "daysLeft": 27,
    "plannedTodayCents": 0,
    "days": {
-    "2026-12-06": 3340,
-    "2026-12-07": 1436,
-    "2026-12-08": 2588,
-    "2026-12-09": 4800,
-    "2026-12-10": 2282,
-    "2026-12-11": 3784,
-    "2026-12-12": 15623,
-    "2026-12-13": 3340,
-    "2026-12-14": 1436,
-    "2026-12-15": 2587,
-    "2026-12-16": 4800,
-    "2026-12-17": 2282,
-    "2026-12-18": 3784,
-    "2026-12-19": 15623,
-    "2026-12-20": 3340,
-    "2026-12-21": 1436,
-    "2026-12-22": 2587,
-    "2026-12-23": 4800,
-    "2026-12-24": 2282,
-    "2026-12-25": 3784,
-    "2026-12-26": 15623,
-    "2026-12-27": 3340,
-    "2026-12-28": 1434,
-    "2026-12-29": 2587,
-    "2026-12-30": 4800,
-    "2026-12-31": 2281,
+    "2026-12-06": 4400,
+    "2026-12-07": 3102,
+    "2026-12-08": 3937,
+    "2026-12-09": 4994,
+    "2026-12-10": 3210,
+    "2026-12-11": 5581,
+    "2026-12-12": 17463,
+    "2026-12-13": 4400,
+    "2026-12-14": 3102,
+    "2026-12-15": 3937,
+    "2026-12-16": 4994,
+    "2026-12-17": 3210,
+    "2026-12-18": 5581,
+    "2026-12-19": 17462,
+    "2026-12-20": 4400,
+    "2026-12-21": 3102,
+    "2026-12-22": 3937,
+    "2026-12-23": 4994,
+    "2026-12-24": 3210,
+    "2026-12-25": 5581,
+    "2026-12-26": 17462,
+    "2026-12-27": 4399,
+    "2026-12-28": 3102,
+    "2026-12-29": 3937,
+    "2026-12-30": 4994,
+    "2026-12-31": 3210,
     "2027-01-01": 3406,
     "2027-01-02": 15352,
     "2027-01-03": 3006,
@@ -39040,38 +39131,38 @@
     "2027-01-29": 3405,
     "2027-01-30": 15352,
     "2027-01-31": 3006,
-    "2027-02-01": 1327,
-    "2027-02-02": 2452,
-    "2027-02-03": 4212,
-    "2027-02-04": 2264,
-    "2027-02-05": 3253,
-    "2027-02-06": 15114,
-    "2027-02-07": 2891,
-    "2027-02-08": 1327,
-    "2027-02-09": 2452,
-    "2027-02-10": 4212,
-    "2027-02-11": 2264,
-    "2027-02-12": 3252,
-    "2027-02-13": 15114,
-    "2027-02-14": 2890,
-    "2027-02-15": 1327,
-    "2027-02-16": 2452,
-    "2027-02-17": 4212,
-    "2027-02-18": 2264,
-    "2027-02-19": 3252,
-    "2027-02-20": 15113,
-    "2027-02-21": 2889,
-    "2027-02-22": 1327,
-    "2027-02-23": 2452,
-    "2027-02-24": 4212,
-    "2027-02-25": 2264,
-    "2027-02-26": 3252,
-    "2027-02-27": 15113,
-    "2027-02-28": 2889,
-    "2027-03-01": 2695,
-    "2027-03-02": 5463,
-    "2027-03-03": 8178,
-    "2027-03-04": 5015
+    "2027-02-01": 3013,
+    "2027-02-02": 3785,
+    "2027-02-03": 4395,
+    "2027-02-04": 3199,
+    "2027-02-05": 5026,
+    "2027-02-06": 16875,
+    "2027-02-07": 3944,
+    "2027-02-08": 3013,
+    "2027-02-09": 3785,
+    "2027-02-10": 4395,
+    "2027-02-11": 3199,
+    "2027-02-12": 5026,
+    "2027-02-13": 16875,
+    "2027-02-14": 3944,
+    "2027-02-15": 3013,
+    "2027-02-16": 3785,
+    "2027-02-17": 4395,
+    "2027-02-18": 3198,
+    "2027-02-19": 5026,
+    "2027-02-20": 16875,
+    "2027-02-21": 3944,
+    "2027-02-22": 3013,
+    "2027-02-23": 3784,
+    "2027-02-24": 4395,
+    "2027-02-25": 3198,
+    "2027-02-26": 5026,
+    "2027-02-27": 16875,
+    "2027-02-28": 3944,
+    "2027-03-01": 4362,
+    "2027-03-02": 6815,
+    "2027-03-03": 8373,
+    "2027-03-04": 5942
    }
   },
   "expected": {
@@ -39080,17 +39171,18 @@
     {
      "date": "2026-12-05",
      "limit": {
-      "cents": 14417,
+      "cents": 16256,
       "firm": true,
       "reasons": [
        "Dining $111 · usual for Saturdays",
        "Shopping $25 · usual for Saturdays",
+       "Groceries $18 · a need, past its budget",
        "Transport $7 · usual for Saturdays",
        "Coffee $2 · usual for Saturdays"
       ],
       "spent": 1250
      },
-     "land": 279074,
+     "land": 278605,
      "usualLand": 280362,
      "label": null,
      "plans": [],
@@ -39100,22 +39192,23 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 15667
+     "everydayLimit": 17506
     },
     {
      "date": "2026-12-06",
      "limit": {
-      "cents": 3340,
+      "cents": 4400,
       "firm": true,
       "reasons": [
        "Shopping $25 · usual for Sundays",
+       "Groceries $11 · a need, past its budget",
        "Transport $4 · usual for Sundays",
        "Dining $3 · usual for Sundays",
        "Coffee $1 · usual for Sundays"
       ],
       "spent": 0
      },
-     "land": 278223,
+     "land": 277484,
      "usualLand": 279405,
      "label": null,
      "plans": [],
@@ -39125,14 +39218,15 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3340
+     "everydayLimit": 4400
     },
     {
      "date": "2026-12-07",
      "limit": {
-      "cents": 1436,
+      "cents": 3102,
       "firm": true,
       "reasons": [
+       "Groceries $17 · a need, past its budget",
        "Transport $6 · usual for Mondays",
        "Dining $5 · usual for Mondays",
        "Shopping $4 · usual for Mondays",
@@ -39140,7 +39234,7 @@
       ],
       "spent": 0
      },
-     "land": 277857,
+     "land": 276693,
      "usualLand": 278768,
      "label": null,
      "plans": [],
@@ -39150,21 +39244,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 1436
+     "everydayLimit": 3102
     },
     {
      "date": "2026-12-08",
      "limit": {
-      "cents": 2588,
+      "cents": 3937,
       "firm": true,
       "reasons": [
        "Dining $16 · usual for Tuesdays",
+       "Groceries $14 · a need, past its budget",
        "Shopping $9 · usual for Tuesdays",
        "Coffee $1 · usual for Tuesdays"
       ],
       "spent": 0
      },
-     "land": 277197,
+     "land": 275689,
      "usualLand": 277721,
      "label": null,
      "plans": [],
@@ -39174,22 +39269,22 @@
      "lean": false,
      "low": true,
      "moveHere": false,
-     "everydayLimit": 2588
+     "everydayLimit": 3937
     },
     {
      "date": "2026-12-09",
      "limit": {
-      "cents": 4800,
+      "cents": 4994,
       "firm": false,
       "reasons": [
        "Shopping $34 · usual for Wednesdays",
        "Dining $8 · usual for Wednesdays",
        "Transport $5 · usual for Wednesdays",
-       "Coffee $2 · usual for Wednesdays"
+       "Small things $4 · groceries, coffee"
       ],
       "spent": 0
      },
-     "land": 525973,
+     "land": 524416,
      "usualLand": 526141,
      "label": "Paycheck",
      "plans": [],
@@ -39199,21 +39294,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 4800
+     "everydayLimit": 4994
     },
     {
      "date": "2026-12-10",
      "limit": {
-      "cents": 2282,
+      "cents": 3210,
       "firm": false,
       "reasons": [
        "Dining $15 · usual for Thursdays",
+       "Groceries $9 · a need, past its budget",
        "Transport $5 · usual for Thursdays",
        "Coffee $3 · usual for Thursdays"
       ],
       "spent": 0
      },
-     "land": 525391,
+     "land": 523597,
      "usualLand": 524561,
      "label": null,
      "plans": [],
@@ -39223,21 +39319,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 2282
+     "everydayLimit": 3210
     },
     {
      "date": "2026-12-11",
      "limit": {
-      "cents": 3784,
+      "cents": 5581,
       "firm": false,
       "reasons": [
        "Shopping $32 · usual for Fridays",
+       "Groceries $18 · a need, past its budget",
        "Dining $6 · usual for Fridays",
        "Coffee $0 · usual for Fridays"
       ],
       "spent": 0
      },
-     "land": 524426,
+     "land": 522174,
      "usualLand": 522981,
      "label": null,
      "plans": [],
@@ -39247,22 +39344,23 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3784
+     "everydayLimit": 5581
     },
     {
      "date": "2026-12-12",
      "limit": {
-      "cents": 15623,
+      "cents": 17463,
       "firm": false,
       "reasons": [
        "Dining $120 · usual for Saturdays",
        "Shopping $27 · usual for Saturdays",
+       "Groceries $18 · a need, past its budget",
        "Transport $7 · usual for Saturdays",
        "Coffee $2 · usual for Saturdays"
       ],
       "spent": 0
      },
-     "land": 488443,
+     "land": 485722,
      "usualLand": 488593,
      "label": "Car loan payment",
      "plans": [],
@@ -39272,22 +39370,23 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 15623
+     "everydayLimit": 17463
     },
     {
      "date": "2026-12-13",
      "limit": {
-      "cents": 3340,
+      "cents": 4400,
       "firm": false,
       "reasons": [
        "Shopping $25 · usual for Sundays",
+       "Groceries $11 · a need, past its budget",
        "Transport $4 · usual for Sundays",
        "Dining $3 · usual for Sundays",
        "Coffee $1 · usual for Sundays"
       ],
       "spent": 0
      },
-     "land": 487592,
+     "land": 484600,
      "usualLand": 487636,
      "label": null,
      "plans": [],
@@ -39297,14 +39396,15 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3340
+     "everydayLimit": 4400
     },
     {
      "date": "2026-12-14",
      "limit": {
-      "cents": 1436,
+      "cents": 3102,
       "firm": false,
       "reasons": [
+       "Groceries $17 · a need, past its budget",
        "Transport $6 · usual for Mondays",
        "Dining $5 · usual for Mondays",
        "Shopping $4 · usual for Mondays",
@@ -39312,7 +39412,7 @@
       ],
       "spent": 0
      },
-     "land": 487226,
+     "land": 483809,
      "usualLand": 486999,
      "label": null,
      "plans": [],
@@ -39322,21 +39422,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 1436
+     "everydayLimit": 3102
     },
     {
      "date": "2026-12-15",
      "limit": {
-      "cents": 2587,
+      "cents": 3937,
       "firm": false,
       "reasons": [
        "Dining $16 · usual for Tuesdays",
+       "Groceries $14 · a need, past its budget",
        "Shopping $9 · usual for Tuesdays",
        "Coffee $1 · usual for Tuesdays"
       ],
       "spent": 0
      },
-     "land": 370566,
+     "land": 366806,
      "usualLand": 369952,
      "label": "Visa Rewards statement payment (in full)",
      "plans": [],
@@ -39346,22 +39447,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 2587
+     "everydayLimit": 3937
     },
     {
      "date": "2026-12-16",
      "limit": {
-      "cents": 4800,
+      "cents": 4994,
       "firm": false,
       "reasons": [
        "Shopping $34 · usual for Wednesdays",
        "Dining $8 · usual for Wednesdays",
        "Transport $5 · usual for Wednesdays",
-       "Coffee $2 · usual for Wednesdays"
+       "Small things $4 · groceries, coffee"
       ],
       "spent": 0
      },
-     "land": 369342,
+     "land": 365532,
      "usualLand": 369052,
      "label": null,
      "plans": [],
@@ -39371,21 +39472,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 4800
+     "everydayLimit": 4994
     },
     {
      "date": "2026-12-17",
      "limit": {
-      "cents": 2282,
+      "cents": 3210,
       "firm": false,
       "reasons": [
        "Dining $15 · usual for Thursdays",
+       "Groceries $9 · a need, past its budget",
        "Transport $5 · usual for Thursdays",
        "Coffee $3 · usual for Thursdays"
       ],
       "spent": 0
      },
-     "land": 368760,
+     "land": 364714,
      "usualLand": 368352,
      "label": null,
      "plans": [],
@@ -39395,21 +39497,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 2282
+     "everydayLimit": 3210
     },
     {
      "date": "2026-12-18",
      "limit": {
-      "cents": 3784,
+      "cents": 5581,
       "firm": false,
       "reasons": [
        "Shopping $32 · usual for Fridays",
+       "Groceries $18 · a need, past its budget",
        "Dining $6 · usual for Fridays",
        "Coffee $0 · usual for Fridays"
       ],
       "spent": 0
      },
-     "land": 353796,
+     "land": 349291,
      "usualLand": 353577,
      "label": "Electric & gas",
      "plans": [],
@@ -39419,22 +39522,23 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3784
+     "everydayLimit": 5581
     },
     {
      "date": "2026-12-19",
      "limit": {
-      "cents": 15623,
+      "cents": 17462,
       "firm": false,
       "reasons": [
        "Dining $120 · usual for Saturdays",
        "Shopping $27 · usual for Saturdays",
+       "Groceries $18 · a need, past its budget",
        "Transport $7 · usual for Saturdays",
        "Coffee $2 · usual for Saturdays"
       ],
       "spent": 0
      },
-     "land": 349812,
+     "land": 344839,
      "usualLand": 351189,
      "label": null,
      "plans": [],
@@ -39444,22 +39548,23 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 15623
+     "everydayLimit": 17462
     },
     {
      "date": "2026-12-20",
      "limit": {
-      "cents": 3340,
+      "cents": 4400,
       "firm": false,
       "reasons": [
        "Shopping $25 · usual for Sundays",
+       "Groceries $11 · a need, past its budget",
        "Transport $4 · usual for Sundays",
        "Dining $3 · usual for Sundays",
        "Coffee $1 · usual for Sundays"
       ],
       "spent": 0
      },
-     "land": 348961,
+     "land": 343717,
      "usualLand": 350232,
      "label": null,
      "plans": [],
@@ -39469,14 +39574,15 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3340
+     "everydayLimit": 4400
     },
     {
      "date": "2026-12-21",
      "limit": {
-      "cents": 1436,
+      "cents": 3102,
       "firm": false,
       "reasons": [
+       "Groceries $17 · a need, past its budget",
        "Transport $6 · usual for Mondays",
        "Dining $5 · usual for Mondays",
        "Shopping $4 · usual for Mondays",
@@ -39484,7 +39590,7 @@
       ],
       "spent": 0
      },
-     "land": 348595,
+     "land": 342926,
      "usualLand": 349595,
      "label": null,
      "plans": [],
@@ -39494,21 +39600,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 1436
+     "everydayLimit": 3102
     },
     {
      "date": "2026-12-22",
      "limit": {
-      "cents": 2587,
+      "cents": 3937,
       "firm": false,
       "reasons": [
        "Dining $16 · usual for Tuesdays",
+       "Groceries $14 · a need, past its budget",
        "Shopping $9 · usual for Tuesdays",
        "Coffee $1 · usual for Tuesdays"
       ],
       "spent": 0
      },
-     "land": 347935,
+     "land": 341922,
      "usualLand": 348548,
      "label": null,
      "plans": [],
@@ -39518,22 +39625,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 2587
+     "everydayLimit": 3937
     },
     {
      "date": "2026-12-23",
      "limit": {
-      "cents": 4800,
+      "cents": 4994,
       "firm": false,
       "reasons": [
        "Shopping $34 · usual for Wednesdays",
        "Dining $8 · usual for Wednesdays",
        "Transport $5 · usual for Wednesdays",
-       "Coffee $2 · usual for Wednesdays"
+       "Small things $4 · groceries, coffee"
       ],
       "spent": 0
      },
-     "land": 596711,
+     "land": 590649,
      "usualLand": 596968,
      "label": "Paycheck",
      "plans": [],
@@ -39543,21 +39650,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 4800
+     "everydayLimit": 4994
     },
     {
      "date": "2026-12-24",
      "limit": {
-      "cents": 2282,
+      "cents": 3210,
       "firm": false,
       "reasons": [
        "Dining $15 · usual for Thursdays",
+       "Groceries $9 · a need, past its budget",
        "Transport $5 · usual for Thursdays",
        "Coffee $3 · usual for Thursdays"
       ],
       "spent": 0
      },
-     "land": 596130,
+     "land": 589831,
      "usualLand": 595388,
      "label": null,
      "plans": [],
@@ -39567,21 +39675,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 2282
+     "everydayLimit": 3210
     },
     {
      "date": "2026-12-25",
      "limit": {
-      "cents": 3784,
+      "cents": 5581,
       "firm": false,
       "reasons": [
        "Shopping $32 · usual for Fridays",
+       "Groceries $18 · a need, past its budget",
        "Dining $6 · usual for Fridays",
        "Coffee $0 · usual for Fridays"
       ],
       "spent": 0
      },
-     "land": 595165,
+     "land": 588408,
      "usualLand": 593807,
      "label": null,
      "plans": [],
@@ -39591,22 +39700,23 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3784
+     "everydayLimit": 5581
     },
     {
      "date": "2026-12-26",
      "limit": {
-      "cents": 15623,
+      "cents": 17462,
       "firm": false,
       "reasons": [
        "Dining $120 · usual for Saturdays",
        "Shopping $27 · usual for Saturdays",
+       "Groceries $18 · a need, past its budget",
        "Transport $7 · usual for Saturdays",
        "Coffee $2 · usual for Saturdays"
       ],
       "spent": 0
      },
-     "land": 591182,
+     "land": 583956,
      "usualLand": 591420,
      "label": null,
      "plans": [],
@@ -39616,22 +39726,23 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 15623
+     "everydayLimit": 17462
     },
     {
      "date": "2026-12-27",
      "limit": {
-      "cents": 3340,
+      "cents": 4399,
       "firm": false,
       "reasons": [
        "Shopping $25 · usual for Sundays",
+       "Groceries $11 · a need, past its budget",
        "Transport $4 · usual for Sundays",
        "Dining $3 · usual for Sundays",
        "Coffee $1 · usual for Sundays"
       ],
       "spent": 0
      },
-     "land": 590330,
+     "land": 582834,
      "usualLand": 590463,
      "label": null,
      "plans": [],
@@ -39641,14 +39752,15 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3340
+     "everydayLimit": 4399
     },
     {
      "date": "2026-12-28",
      "limit": {
-      "cents": 1434,
+      "cents": 3102,
       "firm": false,
       "reasons": [
+       "Groceries $17 · a need, past its budget",
        "Transport $6 · usual for Mondays",
        "Dining $5 · usual for Mondays",
        "Shopping $4 · usual for Mondays",
@@ -39656,7 +39768,7 @@
       ],
       "spent": 0
      },
-     "land": 589964,
+     "land": 582043,
      "usualLand": 589825,
      "label": null,
      "plans": [],
@@ -39666,21 +39778,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 1434
+     "everydayLimit": 3102
     },
     {
      "date": "2026-12-29",
      "limit": {
-      "cents": 2587,
+      "cents": 3937,
       "firm": false,
       "reasons": [
        "Dining $16 · usual for Tuesdays",
+       "Groceries $14 · a need, past its budget",
        "Shopping $9 · usual for Tuesdays",
        "Coffee $1 · usual for Tuesdays"
       ],
       "spent": 0
      },
-     "land": 589305,
+     "land": 581040,
      "usualLand": 588779,
      "label": null,
      "plans": [],
@@ -39690,22 +39803,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 2587
+     "everydayLimit": 3937
     },
     {
      "date": "2026-12-30",
      "limit": {
-      "cents": 4800,
+      "cents": 4994,
       "firm": false,
       "reasons": [
        "Shopping $34 · usual for Wednesdays",
        "Dining $8 · usual for Wednesdays",
        "Transport $5 · usual for Wednesdays",
-       "Coffee $2 · usual for Wednesdays"
+       "Small things $4 · groceries, coffee"
       ],
       "spent": 0
      },
-     "land": 588081,
+     "land": 579766,
      "usualLand": 587879,
      "label": null,
      "plans": [],
@@ -39715,21 +39828,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 4800
+     "everydayLimit": 4994
     },
     {
      "date": "2026-12-31",
      "limit": {
-      "cents": 2281,
+      "cents": 3210,
       "firm": false,
       "reasons": [
        "Dining $15 · usual for Thursdays",
+       "Groceries $9 · a need, past its budget",
        "Transport $5 · usual for Thursdays",
        "Coffee $3 · usual for Thursdays"
       ],
       "spent": 0
      },
-     "land": 557499,
+     "land": 548948,
      "usualLand": 557179,
      "label": "Wedding savings",
      "plans": [],
@@ -39739,7 +39853,7 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 2281
+     "everydayLimit": 3210
     },
     {
      "date": "2027-01-01",
@@ -39753,7 +39867,7 @@
       ],
       "spent": 0
      },
-     "land": 391631,
+     "land": 383080,
      "usualLand": 391404,
      "label": "Rent",
      "plans": [],
@@ -39778,7 +39892,7 @@
       ],
       "spent": 0
      },
-     "land": 387717,
+     "land": 379165,
      "usualLand": 389016,
      "label": null,
      "plans": [],
@@ -39803,7 +39917,7 @@
       ],
       "spent": 0
      },
-     "land": 386951,
+     "land": 378399,
      "usualLand": 388059,
      "label": null,
      "plans": [],
@@ -39818,7 +39932,7 @@
    ],
    "limitsLow": {
     "date": "2026-12-08",
-    "cents": 277197
+    "cents": 275689
    },
    "need": 0,
    "firstUnder": null,
@@ -39844,7 +39958,7 @@
   "weekdays": [
    {
     "date": "2026-12-05",
-    "everydayLimit": 15667,
+    "everydayLimit": 17506,
     "expected": {
      "days": [
       {
@@ -39886,12 +40000,12 @@
      ],
      "typical": 10850,
      "within": 5,
-     "scale": 21475
+     "scale": 21882.5
     }
    },
    {
     "date": "2026-12-06",
-    "everydayLimit": 3340,
+    "everydayLimit": 4400,
     "expected": {
      "days": [
       {
@@ -39932,13 +40046,13 @@
       }
      ],
      "typical": 5675,
-     "within": 1,
+     "within": 2,
      "scale": 6950
     }
    },
    {
     "date": "2026-12-07",
-    "everydayLimit": 1436,
+    "everydayLimit": 3102,
     "expected": {
      "days": [
       {
@@ -39985,7 +40099,7 @@
    },
    {
     "date": "2026-12-08",
-    "everydayLimit": 2588,
+    "everydayLimit": 3937,
     "expected": {
      "days": [
       {
@@ -40032,7 +40146,7 @@
    },
    {
     "date": "2026-12-09",
-    "everydayLimit": 4800,
+    "everydayLimit": 4994,
     "expected": {
      "days": [
       {
@@ -40079,7 +40193,7 @@
    },
    {
     "date": "2026-12-10",
-    "everydayLimit": 2282,
+    "everydayLimit": 3210,
     "expected": {
      "days": [
       {
@@ -40126,7 +40240,7 @@
    },
    {
     "date": "2026-12-11",
-    "everydayLimit": 3784,
+    "everydayLimit": 5581,
     "expected": {
      "days": [
       {
@@ -40173,7 +40287,7 @@
    },
    {
     "date": "2026-12-12",
-    "everydayLimit": 15623,
+    "everydayLimit": 17463,
     "expected": {
      "days": [
       {
@@ -40215,12 +40329,12 @@
      ],
      "typical": 10850,
      "within": 5,
-     "scale": 21475
+     "scale": 21828.75
     }
    },
    {
     "date": "2026-12-13",
-    "everydayLimit": 3340,
+    "everydayLimit": 4400,
     "expected": {
      "days": [
       {
@@ -40261,13 +40375,13 @@
       }
      ],
      "typical": 5675,
-     "within": 1,
+     "within": 2,
      "scale": 6950
     }
    },
    {
     "date": "2026-12-14",
-    "everydayLimit": 1436,
+    "everydayLimit": 3102,
     "expected": {
      "days": [
       {
@@ -40324,7 +40438,7 @@
    "weekday": 0,
    "date": "2026-12-27",
    "typical": 7975,
-   "limit": 4707,
+   "limit": 4679,
    "mult": 1.7
   },
   "input": {
@@ -44196,28 +44310,28 @@
    }
   },
   "spend": {
-   "cents": 6359,
-   "cashCents": 13131,
-   "budgetCents": 6359,
+   "cents": 6255,
+   "cashCents": 13058,
+   "budgetCents": 6255,
    "by": "budget",
    "status": "on_track",
    "budgetTotalCents": 203000,
    "leftCents": 67790,
    "aheadCents": -22306,
-   "perDayCents": 4351,
+   "perDayCents": 4299,
    "daysLeft": 11,
    "plannedTodayCents": 0,
    "days": {
-    "2026-12-22": 4351,
-    "2026-12-23": 3554,
-    "2026-12-24": 3956,
-    "2026-12-25": 4501,
-    "2026-12-26": 8500,
-    "2026-12-27": 4707,
-    "2026-12-28": 7532,
-    "2026-12-29": 4350,
-    "2026-12-30": 3554,
-    "2026-12-31": 3956,
+    "2026-12-22": 4299,
+    "2026-12-23": 3588,
+    "2026-12-24": 3919,
+    "2026-12-25": 4381,
+    "2026-12-26": 8327,
+    "2026-12-27": 4679,
+    "2026-12-28": 7426,
+    "2026-12-29": 4298,
+    "2026-12-30": 3588,
+    "2026-12-31": 3918,
     "2027-01-01": 4926,
     "2027-01-02": 8723,
     "2027-01-03": 3775,
@@ -44277,26 +44391,26 @@
     "2027-02-26": 5174,
     "2027-02-27": 9118,
     "2027-02-28": 3967,
-    "2027-03-01": 10194,
-    "2027-03-02": 5746,
-    "2027-03-03": 2401,
-    "2027-03-04": 4895,
-    "2027-03-05": 7748,
-    "2027-03-06": 12806,
-    "2027-03-07": 5589,
-    "2027-03-08": 10194,
-    "2027-03-09": 5746,
-    "2027-03-10": 2401,
-    "2027-03-11": 4895,
-    "2027-03-12": 7748,
-    "2027-03-13": 12806,
-    "2027-03-14": 5589,
-    "2027-03-15": 10192,
-    "2027-03-16": 5746,
-    "2027-03-17": 2401,
-    "2027-03-18": 4895,
-    "2027-03-19": 7748,
-    "2027-03-20": 12806
+    "2027-03-01": 12028,
+    "2027-03-02": 6812,
+    "2027-03-03": 4081,
+    "2027-03-04": 6236,
+    "2027-03-05": 7949,
+    "2027-03-06": 13716,
+    "2027-03-07": 7386,
+    "2027-03-08": 12028,
+    "2027-03-09": 6812,
+    "2027-03-10": 4081,
+    "2027-03-11": 6236,
+    "2027-03-12": 7949,
+    "2027-03-13": 13716,
+    "2027-03-14": 7385,
+    "2027-03-15": 12028,
+    "2027-03-16": 6812,
+    "2027-03-17": 4081,
+    "2027-03-18": 6236,
+    "2027-03-19": 7949,
+    "2027-03-20": 13715
    }
   },
   "expected": {
@@ -44305,18 +44419,18 @@
     {
      "date": "2026-12-21",
      "limit": {
-      "cents": 6359,
+      "cents": 6255,
       "firm": true,
       "reasons": [
-       "Dining $33 · usual for Mondays",
-       "Groceries $16 · usual for Mondays",
+       "Dining $32 · usual for Mondays",
+       "Groceries $17 · usual for Mondays",
        "Shopping $8 · usual for Mondays",
        "Transport $5 · usual for Mondays",
        "Coffee $1 · usual for Mondays"
       ],
       "spent": 1250
      },
-     "land": 281125,
+     "land": 281152,
      "usualLand": 281043,
      "label": null,
      "plans": [],
@@ -44326,23 +44440,23 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 7609
+     "everydayLimit": 7505
     },
     {
      "date": "2026-12-22",
      "limit": {
-      "cents": 4351,
+      "cents": 4299,
       "firm": true,
       "reasons": [
-       "Shopping $19 · usual for Tuesdays",
-       "Groceries $11 · usual for Tuesdays",
+       "Shopping $18 · usual for Tuesdays",
+       "Groceries $12 · usual for Tuesdays",
        "Dining $6 · usual for Tuesdays",
        "Transport $6 · usual for Tuesdays",
        "Coffee $1 · usual for Tuesdays"
       ],
       "spent": 0
      },
-     "land": 280013,
+     "land": 280053,
      "usualLand": 279995,
      "label": null,
      "plans": [],
@@ -44352,22 +44466,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 4351
+     "everydayLimit": 4299
     },
     {
      "date": "2026-12-23",
      "limit": {
-      "cents": 3554,
+      "cents": 3588,
       "firm": true,
       "reasons": [
-       "Groceries $18 · usual for Wednesdays",
+       "Groceries $19 · usual for Wednesdays",
        "Transport $9 · usual for Wednesdays",
        "Dining $5 · usual for Wednesdays",
        "Small things $3 · shopping, coffee"
       ],
       "spent": 0
      },
-     "land": 279105,
+     "land": 279136,
      "usualLand": 279359,
      "label": null,
      "plans": [],
@@ -44377,22 +44491,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3554
+     "everydayLimit": 3588
     },
     {
      "date": "2026-12-24",
      "limit": {
-      "cents": 3956,
+      "cents": 3919,
       "firm": true,
       "reasons": [
        "Dining $17 · usual for Thursdays",
        "Groceries $15 · usual for Thursdays",
-       "Shopping $7 · usual for Thursdays",
+       "Shopping $6 · usual for Thursdays",
        "Coffee $1 · usual for Thursdays"
       ],
       "spent": 0
      },
-     "land": 278094,
+     "land": 278135,
      "usualLand": 278303,
      "label": null,
      "plans": [],
@@ -44402,22 +44516,22 @@
      "lean": false,
      "low": true,
      "moveHere": false,
-     "everydayLimit": 3956
+     "everydayLimit": 3919
     },
     {
      "date": "2026-12-25",
      "limit": {
-      "cents": 4501,
+      "cents": 4381,
       "firm": false,
       "reasons": [
-       "Shopping $25 · usual for Fridays",
+       "Shopping $24 · usual for Fridays",
        "Dining $9 · usual for Fridays",
        "Transport $7 · usual for Fridays",
        "Small things $4 · groceries, coffee"
       ],
       "spent": 0
      },
-     "land": 526944,
+     "land": 527016,
      "usualLand": 526446,
      "label": "Paycheck",
      "plans": [],
@@ -44427,22 +44541,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 4501
+     "everydayLimit": 4381
     },
     {
      "date": "2026-12-26",
      "limit": {
-      "cents": 8500,
+      "cents": 8327,
       "firm": false,
       "reasons": [
-       "Dining $58 · usual for Saturdays",
-       "Groceries $13 · usual for Saturdays",
+       "Dining $56 · usual for Saturdays",
+       "Groceries $14 · usual for Saturdays",
        "Transport $11 · usual for Saturdays",
-       "Coffee $4 · usual for Saturdays"
+       "Coffee $3 · usual for Saturdays"
       ],
       "spent": 0
      },
-     "land": 524772,
+     "land": 524888,
      "usualLand": 524588,
      "label": null,
      "plans": [],
@@ -44452,22 +44566,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 8500
+     "everydayLimit": 8327
     },
     {
      "date": "2026-12-27",
      "limit": {
-      "cents": 4707,
+      "cents": 4679,
       "firm": false,
       "reasons": [
-       "Shopping $24 · usual for Sundays",
-       "Groceries $19 · usual for Sundays",
-       "Dining $4 · usual for Sundays",
+       "Shopping $23 · usual for Sundays",
+       "Groceries $20 · usual for Sundays",
+       "Dining $3 · usual for Sundays",
        "Coffee $0 · usual for Sundays"
       ],
       "spent": 0
      },
-     "land": 523570,
+     "land": 523692,
      "usualLand": 522731,
      "label": null,
      "plans": [],
@@ -44477,23 +44591,23 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 4707
+     "everydayLimit": 4679
     },
     {
      "date": "2026-12-28",
      "limit": {
-      "cents": 7532,
+      "cents": 7426,
       "firm": false,
       "reasons": [
-       "Dining $38 · usual for Mondays",
-       "Groceries $20 · usual for Mondays",
+       "Dining $37 · usual for Mondays",
+       "Groceries $21 · usual for Mondays",
        "Shopping $10 · usual for Mondays",
        "Transport $6 · usual for Mondays",
        "Coffee $1 · usual for Mondays"
       ],
       "spent": 0
      },
-     "land": 521645,
+     "land": 521795,
      "usualLand": 521023,
      "label": null,
      "plans": [],
@@ -44503,23 +44617,23 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 7532
+     "everydayLimit": 7426
     },
     {
      "date": "2026-12-29",
      "limit": {
-      "cents": 4350,
+      "cents": 4298,
       "firm": false,
       "reasons": [
-       "Shopping $19 · usual for Tuesdays",
-       "Groceries $11 · usual for Tuesdays",
+       "Shopping $18 · usual for Tuesdays",
+       "Groceries $12 · usual for Tuesdays",
        "Dining $6 · usual for Tuesdays",
        "Transport $6 · usual for Tuesdays",
        "Coffee $1 · usual for Tuesdays"
       ],
       "spent": 0
      },
-     "land": 520534,
+     "land": 520697,
      "usualLand": 519975,
      "label": null,
      "plans": [],
@@ -44529,22 +44643,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 4350
+     "everydayLimit": 4298
     },
     {
      "date": "2026-12-30",
      "limit": {
-      "cents": 3554,
+      "cents": 3588,
       "firm": false,
       "reasons": [
-       "Groceries $18 · usual for Wednesdays",
+       "Groceries $19 · usual for Wednesdays",
        "Transport $9 · usual for Wednesdays",
        "Dining $5 · usual for Wednesdays",
        "Small things $3 · shopping, coffee"
       ],
       "spent": 0
      },
-     "land": 519625,
+     "land": 519780,
      "usualLand": 519340,
      "label": null,
      "plans": [],
@@ -44554,22 +44668,22 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3554
+     "everydayLimit": 3588
     },
     {
      "date": "2026-12-31",
      "limit": {
-      "cents": 3956,
+      "cents": 3918,
       "firm": false,
       "reasons": [
        "Dining $17 · usual for Thursdays",
        "Groceries $15 · usual for Thursdays",
-       "Shopping $7 · usual for Thursdays",
+       "Shopping $6 · usual for Thursdays",
        "Coffee $1 · usual for Thursdays"
       ],
       "spent": 0
      },
-     "land": 488615,
+     "land": 488779,
      "usualLand": 488284,
      "label": "Wedding savings",
      "plans": [],
@@ -44579,7 +44693,7 @@
      "lean": false,
      "low": false,
      "moveHere": false,
-     "everydayLimit": 3956
+     "everydayLimit": 3918
     },
     {
      "date": "2027-01-01",
@@ -44594,7 +44708,7 @@
       ],
       "spent": 0
      },
-     "land": 322356,
+     "land": 322520,
      "usualLand": 322388,
      "label": "Rent",
      "plans": [],
@@ -44619,7 +44733,7 @@
       ],
       "spent": 0
      },
-     "land": 320127,
+     "land": 320291,
      "usualLand": 321124,
      "label": null,
      "plans": [],
@@ -44644,7 +44758,7 @@
       ],
       "spent": 0
      },
-     "land": 319162,
+     "land": 319326,
      "usualLand": 320388,
      "label": null,
      "plans": [],
@@ -44670,7 +44784,7 @@
       ],
       "spent": 0
      },
-     "land": 317376,
+     "land": 317540,
      "usualLand": 318681,
      "label": null,
      "plans": [],
@@ -44695,7 +44809,7 @@
       ],
       "spent": 0
      },
-     "land": 316402,
+     "land": 316566,
      "usualLand": 317633,
      "label": null,
      "plans": [],
@@ -44720,7 +44834,7 @@
       ],
       "spent": 0
      },
-     "land": 315922,
+     "land": 316086,
      "usualLand": 316998,
      "label": null,
      "plans": [],
@@ -44744,7 +44858,7 @@
       ],
       "spent": 0
      },
-     "land": 315049,
+     "land": 315213,
      "usualLand": 315942,
      "label": null,
      "plans": [],
@@ -44769,7 +44883,7 @@
       ],
       "spent": 0
      },
-     "land": 563791,
+     "land": 563955,
      "usualLand": 564084,
      "label": "Paycheck",
      "plans": [],
@@ -44794,7 +44908,7 @@
       ],
       "spent": 0
      },
-     "land": 561562,
+     "land": 561726,
      "usualLand": 562226,
      "label": null,
      "plans": [],
@@ -44819,7 +44933,7 @@
       ],
       "spent": 0
      },
-     "land": 560597,
+     "land": 560761,
      "usualLand": 560369,
      "label": null,
      "plans": [],
@@ -44845,7 +44959,7 @@
       ],
       "spent": 0
      },
-     "land": 558811,
+     "land": 558975,
      "usualLand": 558661,
      "label": null,
      "plans": [],
@@ -44870,7 +44984,7 @@
       ],
       "spent": 0
      },
-     "land": 525836,
+     "land": 526001,
      "usualLand": 525613,
      "label": "Car loan payment",
      "plans": [],
@@ -44895,7 +45009,7 @@
       ],
       "spent": 0
      },
-     "land": 525357,
+     "land": 525521,
      "usualLand": 524978,
      "label": null,
      "plans": [],
@@ -44919,7 +45033,7 @@
       ],
       "spent": 0
      },
-     "land": 524485,
+     "land": 524649,
      "usualLand": 523922,
      "label": null,
      "plans": [],
@@ -44944,7 +45058,7 @@
       ],
       "spent": 0
      },
-     "land": 407226,
+     "land": 407390,
      "usualLand": 407026,
      "label": "Visa Rewards statement payment (in full)",
      "plans": [],
@@ -44969,7 +45083,7 @@
       ],
       "spent": 0
      },
-     "land": 404997,
+     "land": 405161,
      "usualLand": 405762,
      "label": null,
      "plans": [],
@@ -44994,7 +45108,7 @@
       ],
       "spent": 0
      },
-     "land": 404032,
+     "land": 404196,
      "usualLand": 405026,
      "label": null,
      "plans": [],
@@ -45020,7 +45134,7 @@
       ],
       "spent": 0
      },
-     "land": 388246,
+     "land": 388410,
      "usualLand": 389319,
      "label": "Electric & gas",
      "plans": [],
@@ -45045,7 +45159,7 @@
       ],
       "spent": 0
      },
-     "land": 387272,
+     "land": 387436,
      "usualLand": 388271,
      "label": null,
      "plans": [],
@@ -45060,7 +45174,7 @@
    ],
    "limitsLow": {
     "date": "2026-12-24",
-    "cents": 278094
+    "cents": 278135
    },
    "need": 0,
    "firstUnder": null,
@@ -45086,7 +45200,7 @@
   "weekdays": [
    {
     "date": "2026-12-21",
-    "everydayLimit": 7609,
+    "everydayLimit": 7505,
     "expected": {
      "days": [
       {
@@ -45128,12 +45242,12 @@
      ],
      "typical": 7163,
      "within": 3,
-     "scale": 9511.25
+     "scale": 9381.25
     }
    },
    {
     "date": "2026-12-22",
-    "everydayLimit": 4351,
+    "everydayLimit": 4299,
     "expected": {
      "days": [
       {
@@ -45180,7 +45294,7 @@
    },
    {
     "date": "2026-12-23",
-    "everydayLimit": 3554,
+    "everydayLimit": 3588,
     "expected": {
      "days": [
       {
@@ -45227,7 +45341,7 @@
    },
    {
     "date": "2026-12-24",
-    "everydayLimit": 3956,
+    "everydayLimit": 3919,
     "expected": {
      "days": [
       {
@@ -45274,7 +45388,7 @@
    },
    {
     "date": "2026-12-25",
-    "everydayLimit": 4501,
+    "everydayLimit": 4381,
     "expected": {
      "days": [
       {
@@ -45321,7 +45435,7 @@
    },
    {
     "date": "2026-12-26",
-    "everydayLimit": 8500,
+    "everydayLimit": 8327,
     "expected": {
      "days": [
       {
@@ -45363,12 +45477,12 @@
      ],
      "typical": 8513,
      "within": 3,
-     "scale": 10625
+     "scale": 10408.75
     }
    },
    {
     "date": "2026-12-27",
-    "everydayLimit": 4707,
+    "everydayLimit": 4679,
     "expected": {
      "days": [
       {
@@ -45415,7 +45529,7 @@
    },
    {
     "date": "2026-12-28",
-    "everydayLimit": 7532,
+    "everydayLimit": 7426,
     "expected": {
      "days": [
       {
@@ -45457,12 +45571,12 @@
      ],
      "typical": 7163,
      "within": 3,
-     "scale": 9415
+     "scale": 9282.5
     }
    },
    {
     "date": "2026-12-29",
-    "everydayLimit": 4350,
+    "everydayLimit": 4298,
     "expected": {
      "days": [
       {
@@ -45509,7 +45623,7 @@
    },
    {
     "date": "2026-12-30",
-    "everydayLimit": 3554,
+    "everydayLimit": 3588,
     "expected": {
      "days": [
       {

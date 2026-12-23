@@ -153,6 +153,11 @@ struct DayByDayCard: View {
                 .font(.caption2)
                 .foregroundStyle(.tertiary)
                 .padding(.horizontal, 4)
+            // Over budget, in one small pill: red for the whole month, yellow for a category. Detail behind its info button.
+            if let b = limits?.budgetDays,
+               let pill = CategoryDays.budgetPill(over: b.over, monthOver: b.monthOver, month: today.startOfMonth, monthName: today.date().formatted(.dateTime.month(.wide))) {
+                BudgetPillView(pill: pill).padding(.horizontal, 4)
+            }
             VStack(spacing: 0) {
                 HStack {
                     Text("DAY")
@@ -232,13 +237,13 @@ struct DayByDayCard: View {
                 Spacer(minLength: 4)
                 VStack(alignment: .trailing, spacing: 0) {
                     if let l = r.limit {
-                        Text("\(l.firm ? "" : "~")\(r.date != today || everyday(r) % 100 == 0 ? Format.dollars(everyday(r)) : Format.exact(everyday(r)))")
+                        // The day's number includes its plan's money; the caption says how much of it is the plan.
+                        Text("\(l.firm ? "" : "~")\(r.date != today || shown(r) % 100 == 0 ? Format.dollars(shown(r)) : Format.exact(shown(r)))")
                             .font(.system(.body, design: .serif).weight(.semibold))
                             .monospacedDigit()
                             .foregroundStyle(Theme.display)
                         if l.spent > 0 { Text("left").font(.caption2).foregroundStyle(.tertiary) }
-                        // A plan's money is on top of the everyday limit: say so on the row.
-                        if planTake(r) > 0 { Text("+\(Format.dollars(planTake(r))) plan").font(.caption2.weight(.medium)).foregroundStyle(Theme.info) }
+                        if planTake(r) > 0 { Text("\(Format.dollars(planTake(r))) plan").font(.caption2.weight(.medium)).foregroundStyle(Theme.info) }
                     } else {
                         Text("—").foregroundStyle(.tertiary)
                     }
@@ -353,6 +358,7 @@ struct DayByDayCard: View {
 
     private func planTake(_ r: PlanDayRow) -> Cents { r.plans.reduce(0) { $0 + $1.capCents } }
     private func everyday(_ r: PlanDayRow) -> Cents { max(0, (r.limit?.cents ?? 0) - planTake(r)) }
+    private func shown(_ r: PlanDayRow) -> Cents { everyday(r) + planTake(r) }
 
     private func detail(_ r: PlanDayRow) -> some View {
         let items = forecastDays.first { $0.day == r.date }?.items ?? []
@@ -513,6 +519,41 @@ struct DayByDayCard: View {
 /// Why a day's limit is what it is (the website's ReasonRows): each line as a row with its category's
 /// symbol, a few words and the amount. A lean day says so once. A likely trip (groceries, a haircut) isn't
 /// a bill: "Not today" moves it to the next day.
+/// One small coloured pill for the month's budgets; what's behind it opens from the info button.
+struct BudgetPillView: View {
+    let pill: BudgetPill
+    @State private var showing = false
+
+    var body: some View {
+        let tint = pill.tone == .red ? Theme.danger : Theme.warn
+        HStack {
+            Button { showing.toggle() } label: {
+                HStack(spacing: 6) {
+                    Circle().fill(tint).frame(width: 6, height: 6)
+                    Text(pill.label).font(.caption.weight(.semibold))
+                    Image(systemName: "info.circle").font(.caption)
+                }
+                .foregroundStyle(tint)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .background(tint.opacity(0.15), in: Capsule())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("\(pill.label). More info")
+            .popover(isPresented: $showing) {
+                VStack(alignment: .leading, spacing: 6) {
+                    ForEach(pill.details, id: \.self) { Text($0) }
+                }
+                .font(.footnote)
+                .padding()
+                .frame(maxWidth: 320, alignment: .leading)
+                .presentationCompactAdaptation(.popover)
+            }
+            Spacer(minLength: 0)
+        }
+    }
+}
+
 struct ReasonRows: View {
     static let weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
     let reasons: [String]
@@ -748,7 +789,8 @@ private struct PastWeekdaysChart: View {
                 Text("Middle of these 6 \(Text(Format.dollars(past.typical)).fontWeight(.semibold).foregroundStyle(Color.primary))")
                     .foregroundStyle(.secondary)
                 Spacer()
-                Text("within the limit \(past.within) of 6").foregroundStyle(.tertiary)
+                // No score against a $0 limit: "0 of 6" reads as a scolding.
+                if limit > 0 { Text("within the limit \(past.within) of 6").foregroundStyle(.tertiary) }
             }
             .font(.caption)
         }

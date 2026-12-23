@@ -20,6 +20,7 @@ import { PlanTabs } from "./plan-tabs";
 import { buildDashboard } from "@/lib/view/dashboard";
 import { pastWeekdays, planDays, roomSuggestion, type RoomSuggestion } from "@/lib/view/plan-days";
 import { emptyDayNote } from "@/lib/view/category-days";
+import { BudgetPills } from "./budget-pill";
 import { dayRoom } from "@/lib/view/day-shape";
 import { ChevronDown, Lightbulb } from "lucide-react";
 
@@ -307,7 +308,8 @@ function PastWeekdays({ snapshot, today, date, everydayLimit }: { snapshot: Snap
       </div>
       <p className="mt-2 flex flex-wrap items-baseline justify-between gap-x-2 text-xs">
         <span className="text-muted">Middle of these 6 <Money cents={data.typical} whole className="font-semibold text-ink" /></span>
-        <span className="text-faint">within the limit {data.within} of 6</span>
+        {/* No score against a $0 limit: "0 of 6" reads as a scolding. */}
+        {everydayLimit > 0 && <span className="text-faint">within the limit {data.within} of 6</span>}
       </p>
     </div>
   );
@@ -408,6 +410,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
       </p>
       {/* Why a big limit can barely move the balance: card spending leaves checking on the bill's day. */}
       <p className="mt-1 px-1 text-[11px] text-faint">In checking: your balance at each day's end. Card spending leaves it when the bill is paid.</p>
+      <BudgetPills days={m.budgetDays} today={today} className="mt-3 px-1" />
       <div className="mt-2 grid grid-cols-[minmax(0,1fr)_auto_auto] gap-x-3 px-1 text-[11px] font-semibold uppercase tracking-wide text-faint">
         <span>Day</span><span className="w-16 text-right">Limit</span><span className="w-20 text-right">In checking</span>
       </div>
@@ -442,10 +445,10 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
 
                 </span>
                 <span className="w-16 text-right text-base font-semibold leading-tight tabular text-display">
-                  {l ? <>{l.firm ? "" : "~"}<Money cents={l.cents} whole={d.date !== today || l.cents % 100 === 0} /></> : "—"}
+                  {l ? <>{l.firm ? "" : "~"}<Money cents={l.cents + planTake} whole={d.date !== today || (l.cents + planTake) % 100 === 0} /></> : "—"}
                   {l && l.spent > 0 && <span className="block font-sans text-[11px] font-normal text-faint">left</span>}
-                  {/* A plan's money is on top of the everyday limit: say so on the row. */}
-                  {l && planTake > 0 && <span className="block font-sans text-[11px] font-medium text-info">+<Money cents={planTake} whole /> plan</span>}
+                  {/* The day's number includes its plan's money; the caption says how much of it is the plan. */}
+                  {l && planTake > 0 && <span className="block font-sans text-[11px] font-medium text-info"><Money cents={planTake} whole /> plan</span>}
                 </span>
                 <span className="flex w-20 items-center justify-end gap-1 text-right text-xs tabular text-muted">
                   {land != null && <span className="leading-tight"><Money cents={land} whole className={land < f.floorCents ? "text-warn" : ""} />{d.date === today && <span className="block text-[11px] text-faint">tonight</span>}</span>}

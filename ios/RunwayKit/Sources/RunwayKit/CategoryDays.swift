@@ -26,6 +26,8 @@ public struct BudgetDayPart: Codable, Sendable, Hashable {
     public var cents: Cents
     public var kind: CategoryKind
     public var why: String
+    /// A need shown although its budget is used up.
+    public var needOnly: Bool?
 }
 
 public struct BudgetDay: Codable, Sendable, Hashable {
@@ -46,11 +48,17 @@ public struct BudgetDays: Codable, Sendable, Hashable {
         public var category: String
         public var cents: Cents
     }
+    public struct MonthOver: Codable, Sendable, Hashable {
+        public var month: Day
+        public var cents: Cents
+    }
     /// Keyed by ISO date, today to the end of the forecast.
     public var days: [String: BudgetDay]
     public var reserves: [Reserve]
     /// Categories already past their budget this month (spent + plans ahead), and by how much.
     public var over: [Over]
+    /// Months whose budgets are past in total (every category together, plans ahead counted), and by how much.
+    public var monthOver: [MonthOver]
     /// Today as the day began: what the budget gave today before today's spending.
     public var todayStartCents: Cents
 }
@@ -116,6 +124,7 @@ public enum CategoryDays {
         for d in DayShape.eachDay(today, until) { days[d.iso] = BudgetDay(cents: 0, parts: []) }
         var reserves: [BudgetDays.Reserve] = []
         var over: [BudgetDays.Over] = []
+        var monthOver: [BudgetDays.MonthOver] = []
         var todayStart = 0
         // A category's likely runs from today on, on its own rhythm (carried across months).
         var runsOf: [String: [Day]] = [:]
@@ -149,12 +158,18 @@ public enum CategoryDays {
             let end = m.end < until ? m.end : until
             if start > end || m.mode == .past { continue }
             let ds = DayShape.eachDay(start, end)
-            // One budget: what a category is over by comes out of the others' money left, in proportion.
+            // One budget, needs first: what a category is over by comes out of the extras' money left, in
+            // proportion. Needs (groceries, transport) are never cut for it, and a need that has used its own
+            // budget still gets its usual days.
             let raw = m.everyday.categories.map { c in c.budgetCents - c.spentCents - c.planned.reduce(0) { $0 + $1.cents } }
+            let need = m.everyday.categories.map { Insights.isNeedCategory($0.category) }
             let roomLeft = raw.map { max(0, $0) }
-            let roomAll = roomLeft.reduce(0, +)
+            let extras = roomLeft.enumerated().map { need[$0.offset] ? 0 : $0.element }
+            let extrasAll = extras.reduce(0, +)
             let overAll = raw.reduce(0) { $0 + max(0, -$1) }
-            let cut = overAll > 0 && roomAll > 0 ? Money.allocate(min(overAll, roomAll), weights: roomLeft.map(Double.init)) : roomLeft.map { _ in 0 }
+            let cut = overAll > 0 && extrasAll > 0 ? Money.allocate(min(overAll, extrasAll), weights: extras.map(Double.init)) : roomLeft.map { _ in 0 }
+            let net = raw.reduce(0, +)
+            if net < 0 { monthOver.append(BudgetDays.MonthOver(month: m.start, cents: -net)) }
             var lines: [Line] = []
             func aside(_ category: String, _ kind: CategoryKind, _ cents: Cents) {
                 if cents > 0 { reserves.append(BudgetDays.Reserve(month: m.start, category: category, cents: cents, kind: kind)) }
@@ -163,6 +178,18 @@ public enum CategoryDays {
                 if raw[i] < 0 { over.append(BudgetDays.Over(month: m.start, category: c.category, cents: -raw[i])) }
                 let left = roomLeft[i] - cut[i]
                 let r = rhythms[c.category] ?? CategoryRhythm(category: c.category, kind: .even, seen: 0)
+                if need[i] && left <= 0 {
+                    // A need past its budget: its usual days still stand, at their usual size (less what went on it today).
+                    let runsOn = r.kind == .runs ? Set(runDates(r)) : []
+                    for d in ds {
+                        let usual = r.kind == .runs ? (runsOn.contains(d) ? (r.runCents ?? 0) : 0) : r.kind == .weekdays ? (r.weekday?[d.weekday] ?? 0) : 0
+                        let cents = max(0, usual - (d == today ? (spentToday[c.category] ?? 0) : 0))
+                        if cents <= 0 { continue }
+                        days[d.iso]!.cents += cents
+                        days[d.iso]!.parts.append(BudgetDayPart(category: c.category, cents: cents, kind: r.kind, why: "a need, past its budget", needOnly: true))
+                    }
+                    continue
+                }
                 if r.kind == .lumpy { aside(c.category, .lumpy, left); continue }
                 if r.kind == .runs {
                     let runs = Set(runDates(r).filter { $0 >= start && $0 <= end })
@@ -226,7 +253,7 @@ public enum CategoryDays {
                 return a.offset < b.offset
             }.map(\.element)
         }
-        return BudgetDays(days: days, reserves: reserves, over: over, todayStartCents: todayStart)
+        return BudgetDays(days: days, reserves: reserves, over: over, monthOver: monthOver, todayStartCents: todayStart)
     }
 
     /// category-days.ts budgetDayReasons: a day's budget in words, biggest first; two or more parts under $3 are one line.
@@ -255,9 +282,35 @@ public enum CategoryDays {
         let rest = b.days.filter { $0.key.hasPrefix(prefix) }.reduce(0) { $0 + $1.value.cents }
         let over = b.over.filter { $0.month == month }.reduce(0) { $0 + $1.cents }
         let aside = b.reserves.filter { $0.month == month }.reduce(0) { $0 + $1.cents }
+        // Over budget is said once, by the pill above the days.
+        if over > 0 { return nil }
         if rest == 0 {
-            return "\(monthName)'s everyday budgets are used up\(over > 0 ? " ($\(ForecastEngine.jsRound(Double(over) / 100)) over)" : "")\(aside > 0 ? ", apart from $\(ForecastEngine.jsRound(Double(aside) / 100)) set aside for things that come up" : "")."
+            return "\(monthName)'s everyday budgets are used up\(aside > 0 ? ", apart from \(JS.usd(Double(aside))) set aside for things that come up" : "")."
         }
         return "None of your budgets usually lands on a \(String(wd[date.weekday].dropLast())): what's left of \(monthName) sits on the days you usually spend it."
     }
+
+    /// category-days.ts budgetPill: one small coloured pill for a month's budgets. Red when the whole month
+    /// is over, yellow when only a category is, nil when all is well.
+    public static func budgetPill(over: [BudgetDays.Over], monthOver: [BudgetDays.MonthOver], month: Day, monthName: String) -> BudgetPill? {
+        func usd(_ c: Cents) -> String { JS.usd(Double(c)) }
+        let cats = over.filter { $0.month == month && $0.cents >= 100 }.sorted { $0.cents != $1.cents ? $0.cents > $1.cents : $0.category < $1.category }
+        if let all = monthOver.first(where: { $0.month == month }), all.cents >= 100 {
+            return BudgetPill(tone: .red, label: "\(monthName) over · pull back", details:
+                ["\(usd(all.cents)) past \(monthName)'s budgets, counting plans ahead"]
+                + cats.prefix(3).map { "\($0.category) \(usd($0.cents)) over" }
+                + ["Needs like groceries and transport still have their days", "Extras wait for next month, or come from cash"])
+        }
+        guard let first = cats.first else { return nil }
+        return BudgetPill(tone: .yellow, label: cats.count == 1 ? "\(first.category) over" : "\(first.category) +\(cats.count - 1) over",
+                          details: cats.prefix(4).map { "\($0.category) \(usd($0.cents)) over" } + ["It comes out of your other extras", "Your plans are still covered"])
+    }
+}
+
+/// One small coloured pill; the amounts and what it means sit behind its info button.
+public struct BudgetPill: Codable, Sendable, Hashable {
+    public enum Tone: String, Codable, Sendable { case red, yellow }
+    public var tone: Tone
+    public var label: String
+    public var details: [String]
 }

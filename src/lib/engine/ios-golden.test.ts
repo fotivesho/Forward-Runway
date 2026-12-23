@@ -11,7 +11,8 @@
 import { duplicateRules, repeatsOf } from "@/lib/view/repeats";
 import { autopilot, needsLook } from "@/lib/view/autopilot";
 import { activityMonth, plannedCharges, whyMoved } from "@/lib/view/activity";
-import { categoryRhythms } from "@/lib/view/category-days";
+import { budgetDays, budgetPill, categoryRhythms, emptyDayNote } from "@/lib/view/category-days";
+import { isNeedCategory } from "@/lib/view/day-shape";
 import { moneyProfile, protectedGoalAccounts } from "@/lib/view/profile";
 import type { RecurringRule } from "@/lib/engine";
 import { describe, expect, test } from "vitest";
@@ -708,6 +709,8 @@ describe("iOS golden fixtures", () => {
         leanReasons: m.leanReasons,
         rhythms: Object.fromEntries(categoryRhythms(snap, today)),
         budgetDays: m.budgetDays,
+        pill: m.budgetDays ? budgetPill(m.budgetDays, `${today.slice(0, 7)}-01`, new Date(`${today}T12:00:00`).toLocaleString("en-US", { month: "long" })) : null,
+        monthName: new Date(`${today}T12:00:00`).toLocaleString("en-US", { month: "long" }),
         spend: m.spendToday,
       };
     });
@@ -1672,5 +1675,39 @@ describe("iOS golden fixtures", () => {
     });
     expect(cases.map((c) => c.check.miss?.reason.kind)).toEqual(["plan", "unplanned", "spread"]);
     sync("week-check.json", { cases });
+  });
+
+  test("over budget: extras give way, needs keep their days, one pill", () => {
+    const today = "2026-12-23";
+    const snap = demoSnapshot(today, `${today}T15:00:00.000Z`);
+    const m = buildDashboard(snap, today, 30, new Date(`${today}T15:00:00.000Z`));
+    const rhythms = categoryRhythms(snap, today);
+    const cats = m.budgetMonth.everyday.categories;
+    const needs = cats.filter((c) => isNeedCategory(c.category)).map((c) => c.category);
+    const extras = cats.filter((c) => !isNeedCategory(c.category)).map((c) => c.category);
+    const withSpent = (more: Record<string, number>) => ({ ...m.budgetMonth, everyday: { ...m.budgetMonth.everyday, categories: cats.map((c) => ({ ...c, spentCents: c.spentCents + (more[c.category] ?? 0) })) } });
+    const variants: Array<[string, Record<string, number>, Record<string, number>]> = [
+      ["as it is", {}, {}],
+      // One big purchase in an extra: the whole month is over.
+      ["a big gift", { [extras[0]!]: 250_000 }, {}],
+      // The same, and a need has used its own budget too (some of it today).
+      ["gift, and groceries used up", { [extras[0]!]: 250_000, [needs[0]!]: 90_000 }, { [needs[0]!]: 1_500 }],
+      // One extra a little over; the month still has room.
+      ["one category over", { [extras[0]!]: (cats.find((c) => c.category === extras[0])!.budgetCents - cats.find((c) => c.category === extras[0])!.spentCents) + 4_000 }, {}],
+    ];
+    const cases = variants.map(([name, more, spentToday]) => {
+      const months = [withSpent(more)];
+      const until = addDays(today, 20);
+      const days = budgetDays(months, rhythms, today, until, { spentToday });
+      return {
+        name, months, rhythms: Object.fromEntries(rhythms), today, until, spentToday, days,
+        pill: budgetPill(days, m.budgetMonth.start, "December"),
+        notes: Object.keys(days.days).sort().map((d) => emptyDayNote(days, d, new Date(`${d}T12:00:00`).toLocaleString("en-US", { month: "long" }))),
+      };
+    });
+    expect(cases.map((c) => c.pill?.tone ?? null)).toEqual(["yellow", "red", "red", "yellow"]);
+    expect(cases[2]!.days.monthOver.length).toBe(1);
+    expect(Object.values(cases[2]!.days.days).some((v) => v.parts.some((p) => p.needOnly))).toBe(true);
+    sync("budget-over.json", { cases });
   });
 });
