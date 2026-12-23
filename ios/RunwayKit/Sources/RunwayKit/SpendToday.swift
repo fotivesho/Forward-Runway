@@ -28,6 +28,8 @@ public struct SpendToday: Codable, Sendable, Hashable {
     public var perDayCents: Cents
     /// Days left in the month, today included.
     public var daysLeft: Int
+    /// Plans set aside for today, inside today's number.
+    public var plannedTodayCents: Cents = 0
     /// A weekday you gave more room: each later day's share of the pace (they average 1). Nil: even.
     public var room: [String: Double]? = nil
     /// Each later day's budget, category by category (CategoryDays): with it, a day's limit is this
@@ -62,10 +64,11 @@ public struct SpendToday: Codable, Sendable, Hashable {
             let todayCents = (byCategory.days[today.iso]?.cents ?? 0) + plannedToday
             var laterDays: [String: Cents] = [:]
             for (d, v) in byCategory.days where d > today.iso { laterDays[d] = v.cents }
-            let inMonth = laterDays.filter { $0.key <= m.end.iso }
+            // A usual day from here: the middle one, so one big run day doesn't speak for the rest.
+            let inMonth = laterDays.filter { $0.key <= m.end.iso }.values.sorted()
             return SpendToday(cents: min(todayCents, cash), cashCents: cash, budgetCents: todayCents, by: todayCents < cash ? .budget : .cash,
                               status: status, budgetTotalCents: budget, leftCents: left, aheadCents: ahead,
-                              perDayCents: inMonth.isEmpty ? 0 : inMonth.values.reduce(0, +) / inMonth.count, daysLeft: daysLeft, days: laterDays)
+                              perDayCents: inMonth.isEmpty ? 0 : inMonth[inMonth.count / 2], daysLeft: daysLeft, plannedTodayCents: plannedToday, days: laterDays)
         }
         let byBudget = budgetToday < cash
         // "More room on Saturdays": the days after today share the pace by your choice, same total.
@@ -79,7 +82,7 @@ public struct SpendToday: Codable, Sendable, Hashable {
             shares = m
         }
         return SpendToday(cents: byBudget ? budgetToday : cash, cashCents: cash, budgetCents: budgetToday, by: byBudget ? .budget : .cash,
-                          status: status, budgetTotalCents: budget, leftCents: left, aheadCents: ahead, perDayCents: perDay, daysLeft: daysLeft, room: shares)
+                          status: status, budgetTotalCents: budget, leftCents: left, aheadCents: ahead, perDayCents: perDay, daysLeft: daysLeft, plannedTodayCents: plannedToday, room: shares)
     }
 
     /// spend-today.ts paceLimit: any day's limit with both rules in it, so every screen shows the same number

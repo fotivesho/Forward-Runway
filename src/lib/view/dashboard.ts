@@ -30,7 +30,7 @@ import {
 } from "../engine";
 import { toEngineInput, type CalendarEvent, type Snapshot } from "../data/snapshot";
 import { dayRoom, dayShape, leanDays, tripLater } from "./day-shape";
-import { budgetDayReasons, budgetDays, categoryRhythms, type BudgetDays } from "./category-days";
+import { budgetDayReasons, budgetDays, categoryName, categoryRhythms, type BudgetDays } from "./category-days";
 import { notSpendingTxn } from "../categories";
 import { predict, spendModel } from "./patterns";
 import { biasByCategory, learnedCost, planResults } from "./actuals";
@@ -285,14 +285,17 @@ export function buildDashboard(s: Snapshot, today: ISODate, horizon: number, now
   const spentTodayBy: Record<string, Cents> = {};
   for (const t of s.transactions) {
     if (t.date !== today || t.status !== "posted" || t.direction !== "out" || t.flexible === false || t.excluded || notSpendingTxn(t)) continue;
-    spentTodayBy[t.category || "Other"] = (spentTodayBy[t.category || "Other"] ?? 0) + t.amountCents;
+    spentTodayBy[categoryName(t)] = (spentTodayBy[categoryName(t)] ?? 0) + t.amountCents;
   }
   const monthStarts: ISODate[] = [];
   for (let d = startOfMonth(today); d <= forecast90.endDate; d = addMonths(d, 1)) monthStarts.push(d);
+  const firstOut = s.transactions.reduce<ISODate | null>((m, t) => (t.direction === "out" && t.status === "posted" && (!m || t.date < m) ? t.date : m), null);
+  const knownDays = firstOut ? diffDays(firstOut, today) : 0;
   const byCategory = (plans: Parameters<typeof budgetMonth>[3]): { now: BudgetMonth; days: BudgetDays | null } => {
     const months = monthStarts.map((d) => budgetMonth(s, today, d, plans));
     const now = months[0]!;
-    const has = now.everyday.categories.some((c) => c.budgetCents > 0);
+    // Under six weeks of spending there's no rhythm to read yet: limits stay on the cash path.
+    const has = knownDays >= 42 && now.everyday.categories.some((c) => c.budgetCents > 0);
     return { now, days: has ? budgetDays(months, rhythms, today, forecast90.endDate, { spentToday: spentTodayBy, room: dayRoom(s), later: tripLater(s, today) }) : null };
   };
   // A first pass with each plan at what you plan to spend, to shape the cash; the final one follows the advisor below.
@@ -511,7 +514,12 @@ export function buildDashboard(s: Snapshot, today: ISODate, horizon: number, now
   // Each day's limit in words: what each category gives it, and why (lean days keep their needs-only lines).
   const dayWhy: Record<ISODate, string[]> = {};
   if (final.days) {
-    for (const [d, v] of Object.entries(final.days.days)) if (!leanDates.has(d as ISODate) && v.parts.length) dayWhy[d as ISODate] = budgetDayReasons(v);
+    for (const [d, v] of Object.entries(final.days.days)) {
+      if (leanDates.has(d as ISODate) || !v.parts.length) continue;
+      const limit = d === today ? Math.max(0, st.cents - st.plannedTodayCents) : baselineByDay[d as ISODate];
+      const why = budgetDayReasons(v, limit);
+      if (why.length) dayWhy[d as ISODate] = why;
+    }
     for (const d of plan.days) if (!d.lean && dayWhy[d.date]) d.reasons = dayWhy[d.date];
   }
 

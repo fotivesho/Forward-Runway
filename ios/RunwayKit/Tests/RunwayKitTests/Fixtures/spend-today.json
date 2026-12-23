@@ -210,7 +210,8 @@
    "leftCents": 143855,
    "aheadCents": -16952,
    "perDayCents": 5328,
-   "daysLeft": 27
+   "daysLeft": 27,
+   "plannedTodayCents": 0
   },
   "limits": [
    {
@@ -498,7 +499,8 @@
    "leftCents": 143855,
    "aheadCents": -16952,
    "perDayCents": 5328,
-   "daysLeft": 27
+   "daysLeft": 27,
+   "plannedTodayCents": 0
   },
   "limits": [
    {
@@ -786,7 +788,8 @@
    "leftCents": 143855,
    "aheadCents": -16952,
    "perDayCents": 5328,
-   "daysLeft": 27
+   "daysLeft": 27,
+   "plannedTodayCents": 0
   },
   "limits": [
    {
@@ -1074,7 +1077,8 @@
    "leftCents": 143855,
    "aheadCents": -16952,
    "perDayCents": 5328,
-   "daysLeft": 27
+   "daysLeft": 27,
+   "plannedTodayCents": 0
   },
   "limits": [
    {
@@ -1369,7 +1373,8 @@
    "leftCents": 59755,
    "aheadCents": -4113,
    "perDayCents": 2213,
-   "daysLeft": 27
+   "daysLeft": 27,
+   "plannedTodayCents": 4500
   },
   "limits": [
    {
@@ -1657,7 +1662,8 @@
    "leftCents": 541855,
    "aheadCents": -81145,
    "perDayCents": 20068,
-   "daysLeft": 27
+   "daysLeft": 27,
+   "plannedTodayCents": 0
   },
   "limits": [
    {
@@ -1878,7 +1884,8 @@
    "leftCents": 63871,
    "aheadCents": 20000,
    "perDayCents": 2365,
-   "daysLeft": 27
+   "daysLeft": 27,
+   "plannedTodayCents": 0
   },
   "limits": [
    {
@@ -2092,7 +2099,8 @@
    "leftCents": 0,
    "aheadCents": 0,
    "perDayCents": 0,
-   "daysLeft": 27
+   "daysLeft": 27,
+   "plannedTodayCents": 0
   },
   "limits": [
    {
@@ -2380,7 +2388,8 @@
    "leftCents": 0,
    "aheadCents": 0,
    "perDayCents": 0,
-   "daysLeft": 27
+   "daysLeft": 27,
+   "plannedTodayCents": 0
   },
   "limits": [
    {
@@ -2669,7 +2678,8 @@
    "leftCents": 143855,
    "aheadCents": -16952,
    "perDayCents": 5374,
-   "daysLeft": 27
+   "daysLeft": 27,
+   "plannedTodayCents": 0
   },
   "limits": [
    {
@@ -2958,7 +2968,8 @@
    "leftCents": 143855,
    "aheadCents": -16952,
    "perDayCents": 5532,
-   "daysLeft": 27
+   "daysLeft": 27,
+   "plannedTodayCents": 0
   },
   "limits": [
    {
@@ -3251,6 +3262,7 @@
    "aheadCents": -16952,
    "perDayCents": 5328,
    "daysLeft": 27,
+   "plannedTodayCents": 0,
    "room": {
     "2026-12-06": 0.9454545454545454,
     "2026-12-07": 0.9454545454545454,
@@ -3548,7 +3560,8 @@
    "leftCents": 41415,
    "aheadCents": -37344,
    "perDayCents": 13805,
-   "daysLeft": 3
+   "daysLeft": 3,
+   "plannedTodayCents": 0
   },
   "limits": [
    {
@@ -3818,7 +3831,8 @@
    "leftCents": 41415,
    "aheadCents": -37344,
    "perDayCents": 13805,
-   "daysLeft": 3
+   "daysLeft": 3,
+   "plannedTodayCents": 0
   },
   "limits": [
    {
@@ -4088,7 +4102,8 @@
    "leftCents": 41415,
    "aheadCents": -37344,
    "perDayCents": 13805,
-   "daysLeft": 3
+   "daysLeft": 3,
+   "plannedTodayCents": 0
   },
   "limits": [
    {
@@ -4358,7 +4373,8 @@
    "leftCents": 41415,
    "aheadCents": -37344,
    "perDayCents": 13805,
-   "daysLeft": 3
+   "daysLeft": 3,
+   "plannedTodayCents": 0
   },
   "limits": [
    {
@@ -4635,7 +4651,8 @@
    "leftCents": -41885,
    "aheadCents": 35828,
    "perDayCents": 0,
-   "daysLeft": 3
+   "daysLeft": 3,
+   "plannedTodayCents": 4500
   },
   "limits": [
    {
@@ -4905,7 +4922,8 @@
    "leftCents": 435415,
    "aheadCents": -403201,
    "perDayCents": 145138,
-   "daysLeft": 3
+   "daysLeft": 3,
+   "plannedTodayCents": 0
   },
   "limits": [
    {
@@ -5126,7 +5144,8 @@
    "leftCents": -12857,
    "aheadCents": 20000,
    "perDayCents": 0,
-   "daysLeft": 3
+   "daysLeft": 3,
+   "plannedTodayCents": 0
   },
   "limits": [
    {
@@ -5340,7 +5359,8 @@
    "leftCents": 0,
    "aheadCents": 0,
    "perDayCents": 0,
-   "daysLeft": 3
+   "daysLeft": 3,
+   "plannedTodayCents": 0
   },
   "limits": [
    {
@@ -5610,7 +5630,8 @@
    "leftCents": 0,
    "aheadCents": 0,
    "perDayCents": 0,
-   "daysLeft": 3
+   "daysLeft": 3,
+   "plannedTodayCents": 0
   },
   "limits": [
    {
@@ -5881,7 +5902,8 @@
    "leftCents": 41415,
    "aheadCents": -37344,
    "perDayCents": 14222,
-   "daysLeft": 3
+   "daysLeft": 3,
+   "plannedTodayCents": 0
   },
   "limits": [
    {
@@ -6152,7 +6174,8 @@
    "leftCents": 41415,
    "aheadCents": -37344,
    "perDayCents": 20472,
-   "daysLeft": 3
+   "daysLeft": 3,
+   "plannedTodayCents": 0
   },
   "limits": [
    {
@@ -6427,6 +6450,7 @@
    "aheadCents": -37344,
    "perDayCents": 13805,
    "daysLeft": 3,
+   "plannedTodayCents": 0,
    "room": {
     "2027-02-27": 1.2,
     "2027-02-28": 0.8

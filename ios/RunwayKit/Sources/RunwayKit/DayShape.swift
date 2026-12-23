@@ -370,9 +370,12 @@ public struct DayLimits: Sendable {
         func planCategory(_ v: EventView) -> String? {
             SmartEstimate.planCategory(title: v.event.title, category: v.event.category, estimateCategory: v.estimate.category)
         }
+        let firstOut = input.transactions.filter { $0.direction == .outflow && $0.status == .posted }.map(\.date).min()
+        let knownDays = firstOut.map { $0.days(until: today) } ?? 0
         func byCategory(_ plans: [Budget.MonthPlan]) -> (now: BudgetMonth, days: BudgetDays?) {
             let months = monthStarts.map { Budget.month(input, month: $0, own: own, plans: plans, prefs: prefs) }
-            let has = months[0].everyday.categories.contains { $0.budgetCents > 0 }
+            // Under six weeks of spending there's no rhythm to read yet: limits stay on the cash path.
+            let has = knownDays >= 42 && months[0].everyday.categories.contains { $0.budgetCents > 0 }
             return (months[0], has ? CategoryDays.budgetDays(months, rhythms: rhythms, today: today, until: forecast90.endDate, spentToday: spentTodayBy,
                                                              room: input.dayRoom ?? [:], later: (input.tripLater ?? [:]).filter { $0.value > today }) : nil)
         }
@@ -545,7 +548,9 @@ public struct DayLimits: Sendable {
         if let b = final.days {
             for (d, v) in b.days where !v.parts.isEmpty {
                 if let day = Day(iso: d), leanDates.contains(day) { continue }
-                leanReasons[d] = CategoryDays.reasons(v)
+                let limit = d == today.iso ? max(0, st.cents - st.plannedTodayCents) : baselineByDay[d]
+                let why = CategoryDays.reasons(v, limit: limit)
+                if !why.isEmpty { leanReasons[d] = why }
             }
             for i in plan.days.indices where plan.days[i].lean != true {
                 if let why = leanReasons[plan.days[i].date.iso] { plan.days[i].reasons = why }

@@ -75,7 +75,7 @@ export function budgetMonth(
   const mode: BudgetMonth["mode"] = start > now ? "plan" : start === now ? "now" : "past";
   const flow = flowItems(s, today, { label: "", start, end, current: mode === "now" }, plans);
   // Another month's budget is built as of that month (a month ahead: from your habits and what's scheduled).
-  const plan = buildBudget(s, mode === "now" ? today : mode === "plan" ? start : end, plans);
+  const plan = buildBudget(s, mode === "now" ? today : mode === "plan" ? start : end, plans, today);
 
   // Calendar plans for bills or savings belong with them, not with everyday spending.
   const planIn = (set: Set<string>) => (i: FlowItem) => i.kind === "plan" && !!i.category && set.has(i.category) && (i.key.startsWith("p-") || i.key.startsWith("plan"));

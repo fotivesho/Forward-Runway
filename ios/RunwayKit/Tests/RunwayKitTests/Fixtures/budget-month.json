@@ -16133,13 +16133,13 @@
     ]
    },
    "everyday": {
-    "cents": 183000,
+    "cents": 221000,
     "spent": 0,
     "planned": 40000,
     "categories": [
      {
       "category": "Dining",
-      "budgetCents": 63000,
+      "budgetCents": 81500,
       "spentCents": 0,
       "planned": []
      },
@@ -16176,7 +16176,13 @@
      },
      {
       "category": "Shopping",
-      "budgetCents": 39000,
+      "budgetCents": 51000,
+      "spentCents": 0,
+      "planned": []
+     },
+     {
+      "category": "Transport",
+      "budgetCents": 11000,
       "spentCents": 0,
       "planned": []
      },
@@ -16187,14 +16193,8 @@
       "planned": []
      },
      {
-      "category": "Transport",
-      "budgetCents": 4500,
-      "spentCents": 0,
-      "planned": []
-     },
-     {
       "category": "Coffee",
-      "budgetCents": 4000,
+      "budgetCents": 5000,
       "spentCents": 0,
       "planned": []
      },
@@ -16212,9 +16212,9 @@
      }
     ]
    },
-   "plannedCents": 467498,
+   "plannedCents": 505498,
    "goneCents": 0,
-   "freeCents": 32502
+   "freeCents": -5498
   },
   "overs": {},
   "rooms": {}
@@ -40915,10 +40915,16 @@
     ]
    },
    "everyday": {
-    "cents": 246500,
+    "cents": 284500,
     "spent": 0,
     "planned": 120000,
     "categories": [
+     {
+      "category": "Dining",
+      "budgetCents": 81500,
+      "spentCents": 0,
+      "planned": []
+     },
      {
       "category": "Travel",
       "budgetCents": 80000,
@@ -40933,8 +40939,8 @@
       ]
      },
      {
-      "category": "Dining",
-      "budgetCents": 63000,
+      "category": "Shopping",
+      "budgetCents": 51000,
       "spentCents": 0,
       "planned": []
      },
@@ -40970,8 +40976,8 @@
       ]
      },
      {
-      "category": "Shopping",
-      "budgetCents": 39000,
+      "category": "Transport",
+      "budgetCents": 11000,
       "spentCents": 0,
       "planned": []
      },
@@ -40982,14 +40988,8 @@
       "planned": []
      },
      {
-      "category": "Transport",
-      "budgetCents": 4500,
-      "spentCents": 0,
-      "planned": []
-     },
-     {
       "category": "Coffee",
-      "budgetCents": 4000,
+      "budgetCents": 5000,
       "spentCents": 0,
       "planned": []
      },
@@ -41007,9 +41007,9 @@
      }
     ]
    },
-   "plannedCents": 530998,
+   "plannedCents": 568998,
    "goneCents": 0,
-   "freeCents": -30998
+   "freeCents": -68998
   },
   "overs": {
    "pl-sam": null,
@@ -57568,7 +57568,7 @@
     ]
    },
    "everyday": {
-    "cents": 80000,
+    "cents": 87500,
     "spent": 0,
     "planned": 40000,
     "categories": [
@@ -57604,6 +57604,12 @@
       ]
      },
      {
+      "category": "Transport",
+      "budgetCents": 11000,
+      "spentCents": 0,
+      "planned": []
+     },
+     {
       "category": "Car",
       "budgetCents": 9500,
       "spentCents": 0,
@@ -57616,14 +57622,8 @@
       "planned": []
      },
      {
-      "category": "Transport",
-      "budgetCents": 4500,
-      "spentCents": 0,
-      "planned": []
-     },
-     {
       "category": "Coffee",
-      "budgetCents": 4000,
+      "budgetCents": 5000,
       "spentCents": 0,
       "planned": []
      },
@@ -57641,9 +57641,9 @@
      }
     ]
    },
-   "plannedCents": 364498,
+   "plannedCents": 371998,
    "goneCents": 0,
-   "freeCents": 135502
+   "freeCents": 128002
   }
  },
  {

@@ -434,7 +434,7 @@ struct TodayScreen: View {
         }
         if let lean { return "today · running lean until \(lean.until.short)" }
         if let spend, spend.by == .budget {
-            let planned = spend.cents > spend.perDayCents ? "includes \(Format.dollars(spend.cents - spend.perDayCents)) planned · " : ""
+            let planned = spend.plannedTodayCents > 0 ? "includes \(Format.dollars(spend.plannedTodayCents)) planned · " : ""
             // The same pool "Can I afford it?" uses: this pay period's spending money, less plans already in it.
             let free = max(0, plan.poolCents - plan.days.reduce(0) { $0 + $1.eventCents })
             return "\(planned)\(Format.dollars(free)) spare cash until payday"

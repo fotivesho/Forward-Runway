@@ -130,8 +130,11 @@ export interface BudgetPlan {
   excluded: string[];
 }
 
-export function buildBudget(s: Snapshot, today: ISODate, plans: Array<{ title: string; date: ISODate; cents: Cents; category?: string | null }> = []): BudgetPlan {
+export function buildBudget(s: Snapshot, today: ISODate, plans: Array<{ title: string; date: ISODate; cents: Cents; category?: string | null }> = [], asOf: ISODate = today): BudgetPlan {
   const month = startOfMonth(today);
+  // A month ahead is built from your habits as they stand on the real today (`asOf`): days that
+  // haven't happened aren't days you spent nothing.
+  const learn = asOf < today ? asOf : today;
   const { y, m, d } = parts(today);
   const progress = d / daysInMonth(y, m);
   const notes: string[] = [];
@@ -140,7 +143,7 @@ export function buildBudget(s: Snapshot, today: ISODate, plans: Array<{ title: s
   const incomeRules = s.rules.filter((r) => r.active !== false && r.kind === "income");
   let incomeCents = incomeRules.reduce((t, r) => t + monthlyEquivalent(r), 0);
   let incomeSource: BudgetPlan["incomeSource"] = incomeCents > 0 ? "repeating" : "none";
-  const past = [1, 2, 3].map((k) => addMonths(month, -k));
+  const past = [1, 2, 3].map((k) => addMonths(startOfMonth(learn), -k));
   if (!incomeCents) {
     const sums = past.map((pm) =>
       s.transactions
@@ -169,10 +172,10 @@ export function buildBudget(s: Snapshot, today: ISODate, plans: Array<{ title: s
   // 4. Usual month per category: average over the last full months that had any spending.
   // Trips and one-offs you confirmed don't make a month "usual".
   const habitual = s.transactions.some((t) => t.oneOff) ? { ...s, transactions: s.transactions.filter((t) => !t.oneOff) } : s;
-  const history = monthlyByCategory(habitual, today, past).filter((h) => h.byCategory.size > 0);
+  const history = monthlyByCategory(habitual, learn, past).filter((h) => h.byCategory.size > 0);
   // History that starts partway through a month: that month is scaled up to a full month.
   const firstSpend = s.transactions.filter((t) => t.direction === "out").reduce<ISODate | null>((m, t) => (!m || t.date < m ? t.date : m), null);
-  const historyDays = firstSpend ? diffDays(firstSpend, today) : 0;
+  const historyDays = firstSpend ? diffDays(firstSpend, learn) : 0;
   for (const h of history) {
     if (!firstSpend || firstSpend <= h.month || firstSpend > endOfMonth(h.month)) continue;
     const len = diffDays(h.month, endOfMonth(h.month)) + 1;
@@ -212,7 +215,7 @@ export function buildBudget(s: Snapshot, today: ISODate, plans: Array<{ title: s
   );
 
   // Everyday categories: what your patterns say this month costs. Rare big costs: a monthly set-aside.
-  const model = historyDays >= 45 ? spendModel(s, today) : null;
+  const model = historyDays >= 45 ? spendModel(s, learn) : null;
   const basisOf = new Map<string, CategoryBudget["basis"]>();
   if (model) {
     const p = predict(model, month, endOfMonth(month));

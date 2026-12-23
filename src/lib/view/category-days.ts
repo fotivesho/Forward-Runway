@@ -39,12 +39,15 @@ const median = (xs: number[]) => {
   return s.length ? s[Math.floor(s.length / 2)]! : 0;
 };
 const WD = ["Sundays", "Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays"];
-const nameOf = (t: { category?: string | null }) => t.category || "Other";
+/** As budgets name it (spending.ts). */
+export const categoryName = (t: { category?: string | null }) => t.category?.trim() || "Uncategorized";
+const nameOf = categoryName;
 
 /**
  * How each category behaves, from the last 120 days (plans' own charges and confirmed one-offs left out):
- * runs when it's a trip on a steady rhythm (3+ of them, every 4–35 days); lumpy when it's rare (under
- * 6 days in 12 weeks) or two days make up most of it; otherwise by weekday.
+ * runs when it's a trip on a steady rhythm (4+ of them, every 4–35 days, the last one recent enough that
+ * the rhythm still holds); lumpy when it's rare (under 6 days in 12 weeks) or two days make up most of it;
+ * otherwise by weekday.
  */
 export function categoryRhythms(s: Pick<Snapshot, "transactions">, today: ISODate): Map<string, CategoryRhythm> {
   const from = addDays(today, -120);
@@ -64,7 +67,9 @@ export function categoryRhythms(s: Pick<Snapshot, "transactions">, today: ISODat
     const gaps = dates.slice(1).map((d, i) => diffDays(dates[i]!, d));
     const every = median(gaps);
     const steady = gaps.length >= 2 && gaps.filter((g) => Math.abs(g - every) <= Math.max(2, every * 0.5)).length >= gaps.length * 0.6;
-    if (dates.length >= 3 && every >= 4 && every <= 35 && steady) {
+    // Three charges aren't a rhythm, and one that stopped isn't "likely" any more.
+    const fresh = dates.length > 0 && diffDays(dates[dates.length - 1]!, today) <= every * 2;
+    if (dates.length >= 4 && every >= 4 && every <= 35 && steady && fresh) {
       out.set(category, { category, kind: "runs", seen, everyDays: every, lastDate: dates[dates.length - 1]!, runCents: typicalAmount([...days.values()]).cents });
       continue;
     }
@@ -144,64 +149,87 @@ export function budgetDays(months: BudgetMonth[], rhythms: Map<string, CategoryR
     runsOf.set(r.category, out);
     return out;
   };
+  const spentAll = Object.values(o.spentToday ?? {}).reduce((t, c) => t + c, 0);
   for (const m of months) {
     const start = m.start > today ? m.start : today;
     const end = m.end < until ? m.end : until;
     if (start > end || m.mode === "past") continue;
     const ds = [...eachDay(start, end)];
-    for (const c of m.everyday.categories) {
-      const planned = c.planned.reduce((t, p) => t + p.cents, 0);
-      const left = c.budgetCents - c.spentCents - planned;
-      if (left < 0) over.push({ month: m.start, category: c.category, cents: -left });
+    // One budget: what a category is over by comes out of the others' money left, in proportion.
+    const raw = m.everyday.categories.map((c) => c.budgetCents - c.spentCents - c.planned.reduce((t, p) => t + p.cents, 0));
+    const room = raw.map((x) => Math.max(0, x));
+    const roomAll = room.reduce((t, x) => t + x, 0);
+    const overAll = raw.reduce((t, x) => t + Math.max(0, -x), 0);
+    const cut = overAll > 0 && roomAll > 0 ? allocate(Math.min(overAll, roomAll), room) : room.map(() => 0);
+    interface Line {
+      category: string;
+      spentCents: Cents;
+      kind: CategoryKind;
+      left: Cents;
+      weights: number[];
+      why: (d: ISODate) => string;
+      /** The most one day takes: about one and a half of a usual one. The rest is set aside. */
+      cap: (d: ISODate) => number;
+    }
+    const lines: Line[] = [];
+    const aside = (category: string, kind: CategoryKind, cents: Cents) => {
+      if (cents > 0) reserves.push({ month: m.start, category, cents, kind });
+    };
+    m.everyday.categories.forEach((c, i) => {
+      if (raw[i]! < 0) over.push({ month: m.start, category: c.category, cents: -raw[i]! });
+      const left = room[i]! - cut[i]!;
       const r = rhythms.get(c.category) ?? { category: c.category, kind: "even" as const, seen: 0 };
-      // Where this category's money goes: a weight per day, and why.
-      let weights: number[];
-      let why: (d: ISODate) => string;
-      if (r.kind === "lumpy") {
-        if (left > 0) reserves.push({ month: m.start, category: c.category, cents: left, kind: "lumpy" });
-        continue;
-      } else if (r.kind === "runs") {
+      const line = { category: c.category, spentCents: c.spentCents, kind: r.kind, left };
+      if (r.kind === "lumpy") return aside(c.category, "lumpy", left);
+      if (r.kind === "runs") {
         const runs = new Set(runDates(r).filter((d) => d >= start && d <= end));
         // No run likely before the month ends: it's there if you go.
-        if (runs.size === 0) {
-          if (left > 0) reserves.push({ month: m.start, category: c.category, cents: left, kind: "runs" });
-          continue;
-        }
-        weights = ds.map((d) => (runs.has(d) ? 1 : 0));
-        why = () => `likely, you go about every ${r.everyDays} days`;
-      } else if (r.kind === "weekdays" && r.weekday!.some((w) => w > 0)) {
-        weights = ds.map((d) => r.weekday![dayOfWeek(d)]! * (o.room?.[String(dayOfWeek(d))] ?? 1));
-        // Only days of the week you never spend it on are left: spread it over them.
-        if (!weights.some((w) => w > 0)) weights = ds.map(() => 1);
-        why = (d) => `usual for ${WD[dayOfWeek(d)]}`;
-      } else {
-        weights = ds.map(() => 1);
-        why = () => "spread over the days left";
+        if (runs.size === 0) return aside(c.category, "runs", left);
+        const most = r.runCents! > 0 ? Math.round(r.runCents! * 1.5) : Infinity;
+        lines.push({ ...line, weights: ds.map((d) => (runs.has(d) ? 1 : 0)), why: () => `likely, you go about every ${r.everyDays} days`, cap: () => most });
+        return;
       }
-      const put = (cents: Cents, from: number) => {
-        const w = weights.slice(from);
-        // Its days are behind it this month (the last run was today): the rest is there if you need it.
-        if (!w.some((x) => x > 0)) {
-          if (cents > 0) reserves.push({ month: m.start, category: c.category, cents, kind: r.kind });
-          return [] as Cents[];
-        }
-        return allocate(cents, w);
-      };
-      const add = (d: ISODate, cents: Cents) => {
-        if (cents <= 0) return;
-        days[d]!.cents += cents;
-        days[d]!.parts.push({ category: c.category, cents, kind: r.kind, why: why(d) });
-      };
-      if (start === today && m.mode === "now") {
-        // Today's share is set as the day began; the days after share what's left once it's used.
-        const spent = Math.max(0, Math.min(o.spentToday?.[c.category] ?? 0, c.spentCents));
-        const first = put(Math.max(0, left + spent), 0)[0] ?? 0;
-        todayStart += first;
-        add(today, Math.max(0, first - spent));
-        const rest = put(Math.max(0, left - Math.max(0, first - spent)), 1);
-        rest.forEach((cents, i) => add(ds[i + 1]!, cents));
-      } else {
-        put(Math.max(0, left), 0).forEach((cents, i) => add(ds[i]!, cents));
+      const usual = r.kind === "weekdays" ? ds.map((d) => r.weekday![dayOfWeek(d)]! * (o.room?.[String(dayOfWeek(d))] ?? 1)) : [];
+      if (usual.some((w) => w > 0)) {
+        lines.push({ ...line, weights: usual, why: (d) => `usual for ${WD[dayOfWeek(d)]}`, cap: (d) => Math.round(usual[ds.indexOf(d)]! * 1.5) });
+        return;
+      }
+      // No pattern (or only days of the week you never spend it on are left): spread it.
+      lines.push({ ...line, kind: r.kind === "weekdays" ? "even" : r.kind, weights: ds.map(() => 1), why: () => "spread over the days left", cap: () => Infinity });
+    });
+    const share = (l: Line, cents: Cents, from: number): { got: Cents[]; extra: Cents } => {
+      if (cents <= 0) return { got: [], extra: 0 };
+      const w = l.weights.slice(from);
+      // Its days are behind it this month (the last run was today): the rest is there if you need it.
+      if (!w.some((x) => x > 0)) return { got: [], extra: cents };
+      const got = allocate(cents, w).map((x, k) => Math.min(x, l.cap(ds[from + k]!)));
+      return { got, extra: cents - got.reduce((t, x) => t + x, 0) };
+    };
+    const add = (l: Line, d: ISODate, cents: Cents) => {
+      if (cents <= 0) return;
+      days[d]!.cents += cents;
+      days[d]!.parts.push({ category: l.category, cents, kind: l.kind, why: l.why(d) });
+    };
+    if (start === today && m.mode === "now") {
+      // Today's share is set as the day began; everything spent today comes off it, whatever it was on.
+      // The days after share what's left once today's is used.
+      const firsts = lines.map((l) => share(l, l.left + Math.max(0, Math.min(o.spentToday?.[l.category] ?? 0, l.spentCents)), 0).got[0] ?? 0);
+      const began = firsts.reduce((t, x) => t + x, 0);
+      todayStart += began;
+      const leftToday = Math.max(0, began - spentAll);
+      const mine = leftToday > 0 ? allocate(leftToday, firsts) : firsts.map(() => 0);
+      lines.forEach((l, i) => {
+        const now = Math.min(mine[i]!, l.left);
+        add(l, today, now);
+        const rest = share(l, l.left - now, 1);
+        rest.got.forEach((cents, k) => add(l, ds[k + 1]!, cents));
+        aside(l.category, l.kind, rest.extra);
+      });
+    } else {
+      for (const l of lines) {
+        const all = share(l, l.left, 0);
+        all.got.forEach((cents, k) => add(l, ds[k]!, cents));
+        aside(l.category, l.kind, all.extra);
       }
     }
   }
@@ -211,10 +239,16 @@ export function budgetDays(months: BudgetMonth[], rhythms: Map<string, CategoryR
 
 /**
  * A day's budget in words, biggest first: "Groceries $83 · likely, you go about every 6 days",
- * "Transport $12 · usual for Tuesdays". Two or more parts under $3 are one line.
+ * "Transport $12 · usual for Tuesdays". Two or more parts under $3 are one line. `limitCents`: the day's
+ * everyday limit when cash makes it less than the budgets give.
  */
-export function budgetDayReasons(day: BudgetDay | undefined): string[] {
-  const parts = day?.parts ?? [];
+export function budgetDayReasons(day: BudgetDay | undefined, limitCents?: Cents): string[] {
+  let parts = day?.parts ?? [];
+  // Cash holds the day under what the budgets give it: each part shrinks with it, so the rows add up to the limit.
+  if (day && limitCents != null && limitCents < day.cents && parts.length) {
+    const scaled = limitCents > 0 ? allocate(limitCents, parts.map((p) => p.cents)) : parts.map(() => 0);
+    parts = parts.map((p, i) => ({ ...p, cents: scaled[i]! })).filter((p) => p.cents > 0);
+  }
   const small = parts.filter((p) => p.cents < 300);
   const main = small.length >= 2 ? parts.filter((p) => p.cents >= 300) : parts;
   const out = main.map((p) => `${p.category} $${Math.round(p.cents / 100)} · ${p.why}`);

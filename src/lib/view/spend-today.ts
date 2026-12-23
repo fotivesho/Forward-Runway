@@ -33,6 +33,8 @@ export interface SpendToday {
   perDayCents: number;
   /** Days left in the month, today included. */
   daysLeft: number;
+  /** Plans set aside for today, inside today's number. */
+  plannedTodayCents: number;
   /** A weekday you gave more room: each later day's share of the pace (they average 1). Absent: even. */
   room?: Record<ISODate, number>;
   /**
@@ -56,7 +58,7 @@ export function spendToday(m: BudgetMonth, today: ISODate, cashCents: number, ca
   const plannedToday = cats.reduce((t, c) => t + c.planned.filter((p) => p.date === today).reduce((u, p) => u + p.cents, 0), 0);
   const daysLeft = Math.max(1, diffDays(today, m.end) + 1);
   if (m.mode !== "now" || budget <= 0) {
-    return { cents: cash, cashCents: cash, budgetCents: null, by: "cash", status: cashTight ? "tight" : "none", budgetTotalCents: budget, leftCents: 0, aheadCents: 0, perDayCents: 0, daysLeft };
+    return { cents: cash, cashCents: cash, budgetCents: null, by: "cash", status: cashTight ? "tight" : "none", budgetTotalCents: budget, leftCents: 0, aheadCents: 0, perDayCents: 0, daysLeft, plannedTodayCents: 0 };
   }
   const left = budget - spent - planned;
   const spentToday = Math.max(0, Math.min(spentTodayCents, spent));
@@ -71,7 +73,8 @@ export function spendToday(m: BudgetMonth, today: ISODate, cashCents: number, ca
     // Category by category: today is what each category gives today (after today's spending) plus today's plans.
     const todayCents = (byCategory.days[today]?.cents ?? 0) + plannedToday;
     const laterDays = Object.fromEntries(Object.entries(byCategory.days).filter(([d]) => d > today).map(([d, v]) => [d, v.cents]));
-    const inMonth = Object.entries(laterDays).filter(([d]) => d <= m.end);
+    // A usual day from here: the middle one, so one big run day doesn't speak for the rest.
+    const inMonth = Object.entries(laterDays).filter(([d]) => d <= m.end).map(([, c]) => c).sort((a, b) => a - b);
     return {
       cents: Math.min(todayCents, cash),
       cashCents: cash,
@@ -81,8 +84,9 @@ export function spendToday(m: BudgetMonth, today: ISODate, cashCents: number, ca
       budgetTotalCents: budget,
       leftCents: left,
       aheadCents: ahead,
-      perDayCents: inMonth.length ? Math.floor(inMonth.reduce((t, [, c]) => t + c, 0) / inMonth.length) : 0,
+      perDayCents: inMonth.length ? inMonth[Math.floor(inMonth.length / 2)]! : 0,
       daysLeft,
+      plannedTodayCents: plannedToday,
       days: laterDays,
     };
   }
@@ -103,6 +107,7 @@ export function spendToday(m: BudgetMonth, today: ISODate, cashCents: number, ca
     aheadCents: ahead,
     perDayCents: perDay,
     daysLeft,
+    plannedTodayCents: plannedToday,
     ...(shares ? { room: shares } : {}),
   };
 }

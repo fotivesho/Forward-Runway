@@ -57,7 +57,11 @@ public struct BudgetDays: Codable, Sendable, Hashable {
 
 public enum CategoryDays {
     static let wd = ["Sundays", "Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays"]
-    static func nameOf(_ t: OneTimeTransaction) -> String { (t.category?.isEmpty ?? true) ? "Other" : t.category! }
+    /// As budgets name it (spending.ts).
+    static func nameOf(_ t: OneTimeTransaction) -> String {
+        let c = (t.category ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        return c.isEmpty ? "Uncategorized" : c
+    }
     static func median(_ xs: [Int]) -> Int {
         let s = xs.sorted()
         return s.isEmpty ? 0 : s[s.count / 2]
@@ -83,7 +87,9 @@ public enum CategoryDays {
             let every = median(gaps)
             let near = gaps.filter { Double(abs($0 - every)) <= max(2, Double(every) * 0.5) }.count
             let steady = gaps.count >= 2 && Double(near) >= Double(gaps.count) * 0.6
-            if dates.count >= 3 && every >= 4 && every <= 35 && steady {
+            // Three charges aren't a rhythm, and one that stopped isn't "likely" any more.
+            let fresh = !dates.isEmpty && dates[dates.count - 1].days(until: today) <= every * 2
+            if dates.count >= 4 && every >= 4 && every <= 35 && steady && fresh {
                 out[category] = CategoryRhythm(category: category, kind: .runs, seen: seen, everyDays: every, lastDate: dates[dates.count - 1],
                                                runCents: SmartEstimate.typicalAmount(Array(days.values)).cents)
                 continue
@@ -127,64 +133,89 @@ public enum CategoryDays {
             runsOf[r.category] = out
             return out
         }
+        let spentAll = spentToday.values.reduce(0, +)
+        struct Line {
+            var category: String
+            var spentCents: Cents
+            var kind: CategoryKind
+            var left: Cents
+            var weights: [Double]
+            var why: (Day) -> String
+            /// The most one day takes: about one and a half of a usual one. The rest is set aside. nil: no cap.
+            var cap: (Int) -> Cents?
+        }
         for m in months {
             let start = m.start > today ? m.start : today
             let end = m.end < until ? m.end : until
             if start > end || m.mode == .past { continue }
             let ds = DayShape.eachDay(start, end)
-            for c in m.everyday.categories {
-                let planned = c.planned.reduce(0) { $0 + $1.cents }
-                let left = c.budgetCents - c.spentCents - planned
-                if left < 0 { over.append(BudgetDays.Over(month: m.start, category: c.category, cents: -left)) }
+            // One budget: what a category is over by comes out of the others' money left, in proportion.
+            let raw = m.everyday.categories.map { c in c.budgetCents - c.spentCents - c.planned.reduce(0) { $0 + $1.cents } }
+            let roomLeft = raw.map { max(0, $0) }
+            let roomAll = roomLeft.reduce(0, +)
+            let overAll = raw.reduce(0) { $0 + max(0, -$1) }
+            let cut = overAll > 0 && roomAll > 0 ? Money.allocate(min(overAll, roomAll), weights: roomLeft.map(Double.init)) : roomLeft.map { _ in 0 }
+            var lines: [Line] = []
+            func aside(_ category: String, _ kind: CategoryKind, _ cents: Cents) {
+                if cents > 0 { reserves.append(BudgetDays.Reserve(month: m.start, category: category, cents: cents, kind: kind)) }
+            }
+            for (i, c) in m.everyday.categories.enumerated() {
+                if raw[i] < 0 { over.append(BudgetDays.Over(month: m.start, category: c.category, cents: -raw[i])) }
+                let left = roomLeft[i] - cut[i]
                 let r = rhythms[c.category] ?? CategoryRhythm(category: c.category, kind: .even, seen: 0)
-                // Where this category's money goes: a weight per day, and why.
-                var weights: [Double]
-                let why: (Day) -> String
-                if r.kind == .lumpy {
-                    if left > 0 { reserves.append(BudgetDays.Reserve(month: m.start, category: c.category, cents: left, kind: .lumpy)) }
-                    continue
-                } else if r.kind == .runs {
+                if r.kind == .lumpy { aside(c.category, .lumpy, left); continue }
+                if r.kind == .runs {
                     let runs = Set(runDates(r).filter { $0 >= start && $0 <= end })
                     // No run likely before the month ends: it's there if you go.
-                    if runs.isEmpty {
-                        if left > 0 { reserves.append(BudgetDays.Reserve(month: m.start, category: c.category, cents: left, kind: .runs)) }
-                        continue
-                    }
-                    weights = ds.map { runs.contains($0) ? 1 : 0 }
-                    why = { _ in "likely, you go about every \(r.everyDays!) days" }
-                } else if r.kind == .weekdays, let wk = r.weekday, wk.contains(where: { $0 > 0 }) {
-                    weights = ds.map { Double(wk[$0.weekday]) * (room[String($0.weekday)] ?? 1) }
-                    // Only days of the week you never spend it on are left: spread it over them.
-                    if !weights.contains(where: { $0 > 0 }) { weights = ds.map { _ in 1 } }
-                    why = { "usual for \(wd[$0.weekday])" }
-                } else {
-                    weights = ds.map { _ in 1 }
-                    why = { _ in "spread over the days left" }
+                    if runs.isEmpty { aside(c.category, .runs, left); continue }
+                    let most: Cents? = (r.runCents ?? 0) > 0 ? ForecastEngine.jsRound(Double(r.runCents!) * 1.5) : nil
+                    lines.append(Line(category: c.category, spentCents: c.spentCents, kind: .runs, left: left, weights: ds.map { runs.contains($0) ? 1 : 0 },
+                                      why: { _ in "likely, you go about every \(r.everyDays!) days" }, cap: { _ in most }))
+                    continue
                 }
-                func put(_ cents: Cents, from: Int) -> [Cents] {
-                    let w = Array(weights[from...])
-                    // Its days are behind it this month (the last run was today): the rest is there if you need it.
-                    if !w.contains(where: { $0 > 0 }) {
-                        if cents > 0 { reserves.append(BudgetDays.Reserve(month: m.start, category: c.category, cents: cents, kind: r.kind)) }
-                        return []
-                    }
-                    return Money.allocate(cents, weights: w)
+                let usual: [Double] = r.kind == .weekdays ? ds.map { Double(r.weekday![$0.weekday]) * (room[String($0.weekday)] ?? 1) } : []
+                if usual.contains(where: { $0 > 0 }) {
+                    lines.append(Line(category: c.category, spentCents: c.spentCents, kind: r.kind, left: left, weights: usual,
+                                      why: { "usual for \(wd[$0.weekday])" }, cap: { ForecastEngine.jsRound(usual[$0] * 1.5) }))
+                    continue
                 }
-                func add(_ d: Day, _ cents: Cents) {
-                    if cents <= 0 { return }
-                    days[d.iso]!.cents += cents
-                    days[d.iso]!.parts.append(BudgetDayPart(category: c.category, cents: cents, kind: r.kind, why: why(d)))
+                // No pattern (or only days of the week you never spend it on are left): spread it.
+                lines.append(Line(category: c.category, spentCents: c.spentCents, kind: r.kind == .weekdays ? .even : r.kind, left: left,
+                                  weights: ds.map { _ in 1 }, why: { _ in "spread over the days left" }, cap: { _ in nil }))
+            }
+            func share(_ l: Line, _ cents: Cents, from: Int) -> (got: [Cents], extra: Cents) {
+                if cents <= 0 { return ([], 0) }
+                let w = Array(l.weights[from...])
+                // Its days are behind it this month (the last run was today): the rest is there if you need it.
+                if !w.contains(where: { $0 > 0 }) { return ([], cents) }
+                let got = Money.allocate(cents, weights: w).enumerated().map { k, x in l.cap(from + k).map { min(x, $0) } ?? x }
+                return (got, cents - got.reduce(0, +))
+            }
+            func add(_ l: Line, _ d: Day, _ cents: Cents) {
+                if cents <= 0 { return }
+                days[d.iso]!.cents += cents
+                days[d.iso]!.parts.append(BudgetDayPart(category: l.category, cents: cents, kind: l.kind, why: l.why(d)))
+            }
+            if start == today && m.mode == .now {
+                // Today's share is set as the day began; everything spent today comes off it, whatever it was on.
+                // The days after share what's left once today's is used.
+                let firsts = lines.map { l in share(l, l.left + max(0, min(spentToday[l.category] ?? 0, l.spentCents)), from: 0).got.first ?? 0 }
+                let began = firsts.reduce(0, +)
+                todayStart += began
+                let leftToday = max(0, began - spentAll)
+                let mine = leftToday > 0 ? Money.allocate(leftToday, weights: firsts.map(Double.init)) : firsts.map { _ in 0 }
+                for (i, l) in lines.enumerated() {
+                    let now = min(mine[i], l.left)
+                    add(l, today, now)
+                    let rest = share(l, l.left - now, from: 1)
+                    for (k, cents) in rest.got.enumerated() { add(l, ds[k + 1], cents) }
+                    aside(l.category, l.kind, rest.extra)
                 }
-                if start == today && m.mode == .now {
-                    // Today's share is set as the day began; the days after share what's left once it's used.
-                    let spent = max(0, min(spentToday[c.category] ?? 0, c.spentCents))
-                    let first = put(max(0, left + spent), from: 0).first ?? 0
-                    todayStart += first
-                    add(today, max(0, first - spent))
-                    let rest = put(max(0, left - max(0, first - spent)), from: 1)
-                    for (i, cents) in rest.enumerated() { add(ds[i + 1], cents) }
-                } else {
-                    for (i, cents) in put(max(0, left), from: 0).enumerated() { add(ds[i], cents) }
+            } else {
+                for l in lines {
+                    let all = share(l, l.left, from: 0)
+                    for (k, cents) in all.got.enumerated() { add(l, ds[k], cents) }
+                    aside(l.category, l.kind, all.extra)
                 }
             }
         }
@@ -199,8 +230,14 @@ public enum CategoryDays {
     }
 
     /// category-days.ts budgetDayReasons: a day's budget in words, biggest first; two or more parts under $3 are one line.
-    public static func reasons(_ day: BudgetDay?) -> [String] {
-        let parts = day?.parts ?? []
+    /// `limit`: the day's everyday limit when cash makes it less than the budgets give (each part shrinks with it).
+    public static func reasons(_ day: BudgetDay?, limit: Cents? = nil) -> [String] {
+        var parts = day?.parts ?? []
+        if let day, let limit, limit < day.cents, !parts.isEmpty {
+            let scaled = limit > 0 ? Money.allocate(limit, weights: parts.map { Double($0.cents) }) : parts.map { _ in 0 }
+            for i in parts.indices { parts[i].cents = scaled[i] }
+            parts = parts.filter { $0.cents > 0 }
+        }
         let small = parts.filter { $0.cents < 300 }
         let main = small.count >= 2 ? parts.filter { $0.cents >= 300 } : parts
         var out = main.map { "\($0.category) $\(ForecastEngine.jsRound(Double($0.cents) / 100)) · \($0.why)" }

@@ -396,10 +396,13 @@ public enum Budget {
     }
 
     /// Each category's budget this month: yours if you set one, else what this month will likely cost.
-    static func categoryBudgets(_ input: EngineInput, own: [String: Cents], plans: [MonthPlan] = [], prefs: Prefs = Prefs()) -> [CategoryBudget] {
+    static func categoryBudgets(_ input: EngineInput, own: [String: Cents], plans: [MonthPlan] = [], prefs: Prefs = Prefs(), asOf: Day? = nil) -> [CategoryBudget] {
         let today = input.today
         let month = today.startOfMonth
-        let past = [1, 2, 3].map { month.adding(months: -$0) }
+        // A month ahead is built from your habits as they stand on the real today (`asOf`): days that
+        // haven't happened aren't days you spent nothing.
+        let learn = asOf.map { $0 < today ? $0 : today } ?? today
+        let past = [1, 2, 3].map { learn.startOfMonth.adding(months: -$0) }
 
         // Calendar plans this month: plans with a category live in that category.
         var planBy = Ordered()
@@ -411,9 +414,10 @@ public enum Budget {
         // Trips and one-offs you confirmed don't make a month "usual".
         var habitual = input
         habitual.transactions = input.transactions.filter { ($0.oneOff ?? "").isEmpty }
+        habitual.today = learn
         var history = monthlyByCategory(habitual, months: past).filter { !$0.byCategory.isEmpty }
         let firstSpend = input.transactions.filter { $0.direction == .outflow }.map(\.date).min()
-        let historyDays = firstSpend.map { $0.days(until: today) } ?? 0
+        let historyDays = firstSpend.map { $0.days(until: learn) } ?? 0
         for i in history.indices {
             let h = history[i]
             guard let first = firstSpend, first > h.month, first <= h.month.endOfMonth else { continue }
@@ -453,7 +457,7 @@ public enum Budget {
 
         // Everyday categories: what your patterns say this month costs. Rare big costs: a monthly set-aside.
         var basisOf: [String: String] = [:]
-        if historyDays >= 45, let model = Patterns.spendModel(input, today: today) {
+        if historyDays >= 45, let model = Patterns.spendModel(input, today: learn) {
             let p = Patterns.predict(model, start: month, end: month.endOfMonth)
             for c in p.byCategory {
                 if c.cents <= 0 && (usual[c.category] ?? 0) > 0 { continue }
@@ -500,7 +504,7 @@ public enum Budget {
         // Another month's budget is built as of that month.
         var asOf = input
         asOf.today = mode == .now ? today : mode == .plan ? start : end
-        let cats0 = categoryBudgets(asOf, own: own, plans: plans, prefs: prefs)
+        let cats0 = categoryBudgets(asOf, own: own, plans: plans, prefs: prefs, asOf: today)
 
         // Calendar plans for bills or savings belong with them, not with everyday spending.
         func planIn(_ set: Set<String>) -> (FlowItem) -> Bool {

@@ -148,7 +148,7 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
           // One source for the whole month: what happened and what's still coming (one-off changes included).
           const flow = flowItems(snapshot, today, selBucket, plans);
           // Another month's budget is built as of that month (a month ahead: from your habits and what's scheduled).
-          const budgetPlan = buildBudget(snapshot, isNow ? today : isFuture ? selStart : selEnd, plans);
+          const budgetPlan = buildBudget(snapshot, isNow ? today : isFuture ? selStart : selEnd, plans, today);
           const PLAN_BILL = new Set(["Housing", "Utilities", "Insurance", "Subscriptions", "Fees"]);
           const PLAN_SAVE = new Set(["Savings", "Debt"]);
           const planIn = (set: Set<string>) => (i: FlowItem) => i.kind === "plan" && !!i.category && set.has(i.category) && (i.key.startsWith("p-") || i.key.startsWith("plan"));
