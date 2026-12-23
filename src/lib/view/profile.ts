@@ -3,6 +3,7 @@
  * categories by weekday), a few traits, one best move with real dollars, every $100 of pay, and your
  * runway. Smart help writes the profile's name and paragraph from these; every number comes from here.
  */
+import { knownWeeks } from "./usual";
 import { addDays, dayOfWeek, type ISODate } from "../dates";
 import type { Account, OneTimeTransaction, RecurringRule } from "../engine";
 import { notSpendingTxn } from "../categories";
@@ -56,6 +57,8 @@ export function shares(cents: number[]): number[] {
 
 export function moneyProfile(txns: OneTimeTransaction[], rules: RecurringRule[], accounts: Account[], today: ISODate, bm: BudgetMonth, auto: Autopilot, protectedIds: Set<string> = new Set()): MoneyProfile {
   const from = addDays(today, -(WEEKS * 7 - 1));
+  // Averages use the weeks there's history for, up to 13.
+  const weeks = knownWeeks(txns, today, WEEKS);
   const recent = txns.filter((t) => t.direction === "out" && t.status === "posted" && !notSpendingTxn(t) && !t.oneOff && t.date >= from && t.date <= today);
 
   // When you spend: top 4 categories, Monday to Sunday.
@@ -71,7 +74,7 @@ export function moneyProfile(txns: OneTimeTransaction[], rules: RecurringRule[],
   }
   const sum = (c: string) => byCat.get(c)!.reduce((a, x) => a + x, 0);
   const top = order.map((c, i) => ({ c, i, s: sum(c) })).sort((a, b) => (b.s !== a.s ? b.s - a.s : a.i - b.i)).slice(0, 4);
-  const week = top.map(({ c }) => ({ category: c, cells: byCat.get(c)!.map((x) => Math.round(x / WEEKS)) }));
+  const week = top.map(({ c }) => ({ category: c, cells: byCat.get(c)!.map((x) => Math.round(x / weeks)) }));
 
   // Traits.
   const traits: ProfileTrait[] = [];
@@ -109,8 +112,8 @@ export function moneyProfile(txns: OneTimeTransaction[], rules: RecurringRule[],
       category: best.c,
       perMonthCents: avg * 2,
       perYearCents: avg * 24,
-      weekendMonthCents: Math.round((wkend * 30.4375) / (WEEKS * 7)),
-      weekdayMonthCents: Math.round(((best.s - wkend) * 30.4375) / (WEEKS * 7)),
+      weekendMonthCents: Math.round((wkend * 30.4375) / (weeks * 7)),
+      weekdayMonthCents: Math.round(((best.s - wkend) * 30.4375) / (weeks * 7)),
       count: best.list.length,
     };
   }

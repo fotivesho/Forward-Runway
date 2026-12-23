@@ -3887,7 +3887,7 @@
    "grade": {
     "from": "2026-12-16",
     "to": "2026-12-22",
-    "expectedCents": 29936,
+    "expectedCents": 29759,
     "actualCents": 25045,
     "off": 0.16,
     "grade": "close"
@@ -3928,43 +3928,43 @@
     "days": [
      {
       "date": "2026-12-16",
-      "expectedCents": 6650,
+      "expectedCents": 6644,
       "actualCents": 6550
      },
      {
       "date": "2026-12-17",
-      "expectedCents": 3830,
+      "expectedCents": 3822,
       "actualCents": 4250
      },
      {
       "date": "2026-12-18",
-      "expectedCents": 2884,
+      "expectedCents": 2876,
       "actualCents": 0
      },
      {
       "date": "2026-12-19",
-      "expectedCents": 6453,
+      "expectedCents": 6338,
       "actualCents": 13670
      },
      {
       "date": "2026-12-20",
-      "expectedCents": 3769,
+      "expectedCents": 3756,
       "actualCents": 0
      },
      {
       "date": "2026-12-21",
-      "expectedCents": 2916,
+      "expectedCents": 2902,
       "actualCents": 575
      },
      {
       "date": "2026-12-22",
-      "expectedCents": 3434,
+      "expectedCents": 3421,
       "actualCents": 0
      }
     ],
     "miss": {
      "date": "2026-12-19",
-     "expectedCents": 6453,
+     "expectedCents": 6338,
      "actualCents": 13670,
      "reason": {
       "kind": "plan",
@@ -3976,8 +3976,8 @@
     }
    },
    "text": {
-    "headline": "Close: $49 under the forecast",
-    "miss": "Saturday was $72 more than expected: Dinner with Jordan at Osteria Nove, $91.",
+    "headline": "Close: $47 under the forecast",
+    "miss": "Saturday was $73 more than expected: Dinner with Jordan at Osteria Nove, $91.",
     "note": "It was a plan, so the money was set aside. It came to $6 more than planned."
    }
   },
@@ -7880,9 +7880,9 @@
    "grade": {
     "from": "2026-12-16",
     "to": "2026-12-22",
-    "expectedCents": 29936,
+    "expectedCents": 29759,
     "actualCents": 46545,
-    "off": 0.55,
+    "off": 0.56,
     "grade": "off"
    },
    "plans": [
@@ -7921,43 +7921,43 @@
     "days": [
      {
       "date": "2026-12-16",
-      "expectedCents": 6650,
+      "expectedCents": 6644,
       "actualCents": 6550
      },
      {
       "date": "2026-12-17",
-      "expectedCents": 3830,
+      "expectedCents": 3822,
       "actualCents": 4250
      },
      {
       "date": "2026-12-18",
-      "expectedCents": 2884,
+      "expectedCents": 2876,
       "actualCents": 0
      },
      {
       "date": "2026-12-19",
-      "expectedCents": 6453,
+      "expectedCents": 6338,
       "actualCents": 13670
      },
      {
       "date": "2026-12-20",
-      "expectedCents": 3769,
+      "expectedCents": 3756,
       "actualCents": 0
      },
      {
       "date": "2026-12-21",
-      "expectedCents": 2916,
+      "expectedCents": 2902,
       "actualCents": 22075
      },
      {
       "date": "2026-12-22",
-      "expectedCents": 3434,
+      "expectedCents": 3421,
       "actualCents": 0
      }
     ],
     "miss": {
      "date": "2026-12-21",
-     "expectedCents": 2916,
+     "expectedCents": 2902,
      "actualCents": 22075,
      "reason": {
       "kind": "unplanned",
@@ -7967,7 +7967,7 @@
     }
    },
    "text": {
-    "headline": "$166 more than expected",
+    "headline": "$168 more than expected",
     "miss": "Monday was $192 more than expected: $215 at Target, not a plan.",
     "note": "Put things like this on your calendar and your limit sets money aside first."
    }
@@ -11919,9 +11919,9 @@
    "grade": {
     "from": "2026-12-16",
     "to": "2026-12-22",
-    "expectedCents": 29936,
+    "expectedCents": 29759,
     "actualCents": 42545,
-    "off": 0.42,
+    "off": 0.43,
     "grade": "off"
    },
    "plans": [
@@ -11960,43 +11960,43 @@
     "days": [
      {
       "date": "2026-12-16",
-      "expectedCents": 6650,
+      "expectedCents": 6644,
       "actualCents": 6550
      },
      {
       "date": "2026-12-17",
-      "expectedCents": 3830,
+      "expectedCents": 3822,
       "actualCents": 4250
      },
      {
       "date": "2026-12-18",
-      "expectedCents": 2884,
+      "expectedCents": 2876,
       "actualCents": 0
      },
      {
       "date": "2026-12-19",
-      "expectedCents": 6453,
+      "expectedCents": 6338,
       "actualCents": 13670
      },
      {
       "date": "2026-12-20",
-      "expectedCents": 3769,
+      "expectedCents": 3756,
       "actualCents": 0
      },
      {
       "date": "2026-12-21",
-      "expectedCents": 2916,
+      "expectedCents": 2902,
       "actualCents": 18075
      },
      {
       "date": "2026-12-22",
-      "expectedCents": 3434,
+      "expectedCents": 3421,
       "actualCents": 0
      }
     ],
     "miss": {
      "date": "2026-12-21",
-     "expectedCents": 2916,
+     "expectedCents": 2902,
      "actualCents": 18075,
      "reason": {
       "kind": "spread",
@@ -12005,7 +12005,7 @@
     }
    },
    "text": {
-    "headline": "$126 more than expected",
+    "headline": "$128 more than expected",
     "miss": "Monday was $152 more than expected, across 6 buys.",
     "note": "No one big charge: just a busier day than usual."
    }

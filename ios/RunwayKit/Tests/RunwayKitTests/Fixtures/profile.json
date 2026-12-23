@@ -115,13 +115,13 @@
     ]
    },
    "everyday": {
-    "cents": 207850,
+    "cents": 206850,
     "spent": 71420,
     "planned": 30000,
     "categories": [
      {
       "category": "Dining",
-      "budgetCents": 82000,
+      "budgetCents": 81000,
       "spentCents": 29345,
       "planned": []
      },
@@ -188,9 +188,9 @@
      }
     ]
    },
-   "plannedCents": 492349,
+   "plannedCents": 491349,
    "goneCents": 248120,
-   "freeCents": 321651
+   "freeCents": 322651
   },
   "transactions": [
    {
@@ -4071,11 +4071,11 @@
     },
     {
      "key": "everyday",
-     "share": 26
+     "share": 25
     },
     {
      "key": "left",
-     "share": 39
+     "share": 40
     }
    ],
    "runway": {
@@ -4201,13 +4201,13 @@
     ]
    },
    "everyday": {
-    "cents": 207000,
+    "cents": 206500,
     "spent": 145585,
     "planned": 10000,
     "categories": [
      {
       "category": "Dining",
-      "budgetCents": 74000,
+      "budgetCents": 73500,
       "spentCents": 66960,
       "planned": []
      },
@@ -4262,9 +4262,9 @@
      }
     ]
    },
-   "plannedCents": 491499,
+   "plannedCents": 490999,
    "goneCents": 400084,
-   "freeCents": 8501
+   "freeCents": 9001
   },
   "transactions": [
    {
@@ -8271,13 +8271,13 @@
     ]
    },
    "everyday": {
-    "cents": 195000,
+    "cents": 194500,
     "spent": 3685,
     "planned": 40000,
     "categories": [
      {
       "category": "Dining",
-      "budgetCents": 77000,
+      "budgetCents": 76500,
       "spentCents": 1250,
       "planned": []
      },
@@ -8350,9 +8350,9 @@
      }
     ]
    },
-   "plannedCents": 479498,
+   "plannedCents": 478998,
    "goneCents": 168685,
-   "freeCents": 20502
+   "freeCents": 21002
   },
   "transactions": [
    {
@@ -8598,7 +8598,7 @@
      "cells": [
       0,
       0,
-      143,
+      1860,
       0,
       0,
       0,
@@ -8611,7 +8611,7 @@
       0,
       0,
       0,
-      96,
+      1250,
       0,
       0,
       0
@@ -8621,7 +8621,7 @@
      "category": "Coffee",
      "cells": [
       0,
-      44,
+      575,
       0,
       0,
       0,

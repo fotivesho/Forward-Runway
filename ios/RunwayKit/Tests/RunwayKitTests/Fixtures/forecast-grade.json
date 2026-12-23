@@ -3875,12 +3875,12 @@
    "grade": {
     "from": "2026-12-12",
     "to": "2026-12-18",
-    "expectedCents": 29572,
+    "expectedCents": 29402,
     "actualCents": 24120,
     "off": 0.18,
     "grade": "close"
    },
-   "line": "Last week we expected about $296 of everyday spending. You spent $241: close (18% off)."
+   "line": "Last week we expected about $294 of everyday spending. You spent $241: close (18% off)."
   },
   {
    "today": "2026-12-08",
@@ -7769,12 +7769,12 @@
    "grade": {
     "from": "2026-12-01",
     "to": "2026-12-07",
-    "expectedCents": 28867,
+    "expectedCents": 28711,
     "actualCents": 25045,
     "off": 0.13,
     "grade": "close"
    },
-   "line": "Last week we expected about $289 of everyday spending. You spent $250: close (13% off)."
+   "line": "Last week we expected about $287 of everyday spending. You spent $250: close (13% off)."
   },
   {
    "today": "2026-11-03",
@@ -11663,12 +11663,12 @@
    "grade": {
     "from": "2026-10-27",
     "to": "2026-11-02",
-    "expectedCents": 28867,
+    "expectedCents": 28711,
     "actualCents": 25045,
     "off": 0.13,
     "grade": "close"
    },
-   "line": "Last week we expected about $289 of everyday spending. You spent $250: close (13% off)."
+   "line": "Last week we expected about $287 of everyday spending. You spent $250: close (13% off)."
   },
   {
    "today": "2026-09-30",
@@ -15557,12 +15557,12 @@
    "grade": {
     "from": "2026-09-23",
     "to": "2026-09-29",
-    "expectedCents": 29936,
+    "expectedCents": 29759,
     "actualCents": 25045,
     "off": 0.16,
     "grade": "close"
    },
-   "line": "Last week we expected about $299 of everyday spending. You spent $250: close (16% off)."
+   "line": "Last week we expected about $298 of everyday spending. You spent $250: close (16% off)."
   }
  ]
 }

@@ -3,6 +3,7 @@
  * busier weekdays and payday get more room, quiet days less, and a trip that's due (groceries
  * every ~6 days, last one 8 days ago) gets room on the day it's likely. Pure and deterministic.
  */
+import { knownWeeks } from "./usual";
 import { addDays, dayOfWeek, diffDays, eachDay, type ISODate } from "../dates";
 import type { Cents } from "../money";
 import { isNotSpending, notSpendingTxn } from "../categories";
@@ -183,7 +184,8 @@ export function leanDays(s: Snapshot, today: ISODate, until: ISODate): Record<IS
     const m = (days[k] ??= new Map());
     m.set(t.date, (m.get(t.date) ?? 0) + t.amountCents);
   }
-  const weeks = 12;
+  // The weeks there's history for, up to 12.
+  const weeks = knownWeeks(s.transactions, today, 12);
   // A need is routine when it happened on 3+ days in the last 12 weeks (any weekday). Each day it
   // happened is trimmed to 3× its usual size, so one big repair doesn't count as a habit.
   const byCat = new Map<string, number[]>();

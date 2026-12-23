@@ -97,6 +97,7 @@ public struct MoneyProfile: Codable, Sendable, Hashable {
     /// profile.ts moneyProfile.
     public static func of(txns: [OneTimeTransaction], rules: [RecurringRule], accounts: [Account], today: Day, month bm: BudgetMonth, auto: Autopilot, protectedIds: Set<String> = []) -> MoneyProfile {
         let from = today.adding(days: -(weeks * 7 - 1))
+        let known = Patterns.knownWeeks(txns, today: today, max: Double(weeks))
         let weekendDays: Set<Int> = [0, 5, 6]
         let recent = txns.filter { $0.direction == .outflow && $0.status == .posted && !Patterns.notSpendingTxn($0) && ($0.oneOff ?? "").isEmpty && $0.date >= from && $0.date <= today }
 
@@ -108,7 +109,7 @@ public struct MoneyProfile: Codable, Sendable, Hashable {
             byCat[c]![(t.date.weekday + 6) % 7] += t.amountCents
         }
         let top = rank(order.enumerated().map { ($0.element, $0.offset, byCat[$0.element]!.reduce(0, +)) }).prefix(4)
-        let week = top.map { WeekRow(category: $0.0, cells: byCat[$0.0]!.map { Cents((Double($0) / Double(weeks)).rounded()) }) }
+        let week = top.map { WeekRow(category: $0.0, cells: byCat[$0.0]!.map { Cents((Double($0) / known).rounded()) }) }
 
         var traits: [Trait] = []
         var pay: RecurringRule?
@@ -145,7 +146,7 @@ public struct MoneyProfile: Codable, Sendable, Hashable {
             let s = best.2
             let avg = Cents((Double(s) / Double(list.count)).rounded())
             let wkend = list.filter { weekendDays.contains($0.date.weekday) }.reduce(0) { $0 + $1.amountCents }
-            let days = Double(weeks * 7)
+            let days = known * 7
             move = Move(category: c, perMonthCents: avg * 2, perYearCents: avg * 24,
                         weekendMonthCents: Cents((Double(wkend) * 30.4375 / days).rounded()),
                         weekdayMonthCents: Cents((Double(s - wkend) * 30.4375 / days).rounded()),

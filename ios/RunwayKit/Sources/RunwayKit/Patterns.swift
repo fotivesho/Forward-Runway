@@ -113,6 +113,25 @@ public enum Patterns {
     }
 
     /// Learn your everyday rhythm from up to the last 90 days. Nil with under three weeks of history.
+    /// usual.ts historyStart: the first day there's any posted activity.
+    public static func historyStart(_ txns: [OneTimeTransaction], today: Day) -> Day? {
+        txns.filter { $0.status == .posted && $0.date < today }.map(\.date).min()
+    }
+
+    /// usual.ts knownWeeks: weeks of history behind an average, at least 1, at most `max`.
+    public static func knownWeeks(_ txns: [OneTimeTransaction], today: Day, max top: Double) -> Double {
+        guard let first = historyStart(txns, today: today) else { return top }
+        return min(top, max(1, Double(first.days(until: today)) / 7))
+    }
+
+    /// usual.ts usualCap: the most one purchase counts for in a usual.
+    public static func usualCap(_ amounts: [Cents]) -> Double {
+        if let fence = SmartEstimate.highFence(amounts) { return Double(ForecastEngine.jsRound(fence)) }
+        if amounts.count < 3 { return .infinity }
+        let s = amounts.sorted()
+        return Double(s[s.count / 2] * 3)
+    }
+
     public static func spendModel(_ input: EngineInput, today: Day, windowDays: Int = 90) -> SpendModel? {
         let end = today.adding(days: -1)
         guard let earliest = everyday(input, from: today.adding(days: -400), to: end).map(\.date).min() else { return nil }
@@ -151,8 +170,19 @@ public enum Patterns {
                                    monthlyCents: ForecastEngine.jsRound(Double(avgCents) * 30.4 / Double(everyDays))))
         }
 
+        // One unusually big purchase is evened out to the top of its category's own range (usual.ts).
         let rareSet = Set(rare)
-        let txns = everyday(input, from: from, to: end).filter { !rareSet.contains($0.category ?? "Other") }
+        let raw = everyday(input, from: from, to: end).filter { !rareSet.contains($0.category ?? "Other") }
+        var capOf: [String: Double] = [:]
+        for t in raw {
+            let c = t.category ?? "Other"
+            if capOf[c] == nil { capOf[c] = usualCap(raw.filter { ($0.category ?? "Other") == c }.map(\.amountCents)) }
+        }
+        let txns = raw.map { t -> OneTimeTransaction in
+            var x = t
+            x.amountCents = Cents(min(Double(t.amountCents), capOf[t.category ?? "Other"]!))
+            return x
+        }
         let total = txns.reduce(0) { $0 + $1.amountCents }
         var daily: [Day: Cents] = [:]
         var cats: [(String, Cents)] = []

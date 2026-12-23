@@ -1,5 +1,6 @@
 "use client";
 
+import { predict, spendModel } from "@/lib/view/patterns";
 import { verdictWord } from "@/lib/engine/afford";
 import Link from "next/link";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
@@ -75,7 +76,11 @@ export function AffordIt({
   cta?: { href: string; label: string; short?: string } | null;
   note?: string;
 }) {
-  const ctx = useMemo(() => ({ input: toEngineInput(snapshot, today), events, calendarIncomplete, nextPayday }), [snapshot, today, events, calendarIncomplete, nextPayday]);
+  // The same usual everyday spending every other answer uses.
+  const ctx = useMemo(() => {
+    const model = spendModel(snapshot, today);
+    return { input: toEngineInput(snapshot, today), events, calendarIncomplete, nextPayday, usualByDay: model ? predict(model, today, addDays(today, 89)).byDay : undefined };
+  }, [snapshot, today, events, calendarIncomplete, nextPayday]);
   const card = snapshot.accounts.find((a) => a.kind === "credit_card");
   const saturday = addDays(today, (6 - dayOfWeek(today) + 7) % 7 || 7);
   const [amount, setAmount] = useState(String((presets[0] ?? AFFORD_PRESETS[0]!).cents / 100));

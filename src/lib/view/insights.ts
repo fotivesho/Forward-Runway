@@ -3,6 +3,7 @@
  * your week (a typical day of each weekday) and where fixed money goes (bills as a share of income,
  * and what they came to each month).
  */
+import { historyStart } from "./usual";
 import { addDays, addMonths, dayOfWeek, endOfMonth, startOfMonth, type ISODate } from "../dates";
 import type { Cents } from "../money";
 import type { OneTimeTransaction } from "../engine";
@@ -40,7 +41,10 @@ export interface WeekdayShape {
  */
 export function weekdayShape(txns: OneTimeTransaction[], today: ISODate): WeekdayShape[] {
   const counts = (t: OneTimeTransaction) => t.status === "posted" && t.direction === "out" && t.flexible !== false && !t.calendarEventId && !t.excluded && !notSpendingTxn(t) && !isBillLike(t.category);
-  const from = addDays(today, -84);
+  // Only the weeks there's history for: a month of data isn't read as 12 weeks with 8 empty ones.
+  const first = historyStart(txns, today);
+  const back = addDays(today, -84);
+  const from = first && first > back ? first : back;
   const recent = txns.filter((t) => t.date >= from && t.date < today && counts(t));
   return ORDER.map((wd) => {
     const dates: ISODate[] = [];

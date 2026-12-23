@@ -19,6 +19,7 @@ import { mainIncome } from "./spend";
 import { cleanName } from "./recurring";
 import { weekdayShape } from "./insights";
 import { monthlyEquivalent } from "./dashboard";
+import { usualCap } from "./usual";
 
 const DOW = ["Sundays", "Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays"];
 /** Days counted as "right after payday": payday and the two days after it. */
@@ -170,7 +171,15 @@ function learnSpendModel(s: Snapshot, today: ISODate, windowDays: number): Spend
     lumpy.push({ category, avgCents, everyDays, lastDate, nextAround, monthlyCents: Math.round((avgCents * 30.4) / everyDays) });
   }
 
-  const txns = everyday(s, from, end).filter((t) => !rare.has(t.category ?? "Other"));
+  // One unusually big purchase is evened out to the top of its category's own range, so it can't set
+  // the daily rate, a suggested budget or the forecast.
+  const raw = everyday(s, from, end).filter((t) => !rare.has(t.category ?? "Other"));
+  const capOf = new Map<string, number>();
+  for (const t of raw) {
+    const c = t.category ?? "Other";
+    if (!capOf.has(c)) capOf.set(c, usualCap(raw.filter((x) => (x.category ?? "Other") === c).map((x) => x.amountCents)));
+  }
+  const txns = raw.map((t) => ({ ...t, amountCents: Math.min(t.amountCents, capOf.get(t.category ?? "Other")!) }));
   const total = txns.reduce((a, t) => a + t.amountCents, 0);
   const daily = new Map<ISODate, Cents>();
   const cats = new Map<string, Cents>();

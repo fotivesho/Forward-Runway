@@ -116,19 +116,19 @@
      ]
     },
     "everyday": {
-     "cents": 199700,
+     "cents": 198700,
      "spent": 15145,
      "planned": 40000,
      "categories": [
       {
        "category": "Dining",
-       "budgetCents": 78500,
+       "budgetCents": 78000,
        "spentCents": 10370,
        "planned": []
       },
       {
        "category": "Shopping",
-       "budgetCents": 49500,
+       "budgetCents": 49000,
        "spentCents": 0,
        "planned": []
       },
@@ -195,9 +195,9 @@
       }
      ]
     },
-    "plannedCents": 484198,
+    "plannedCents": 483198,
     "goneCents": 184145,
-    "freeCents": 15802
+    "freeCents": 16802
    },
    "rules": [
     {
@@ -575,13 +575,13 @@
      ]
     },
     "everyday": {
-     "cents": 207000,
+     "cents": 206500,
      "spent": 145585,
      "planned": 10000,
      "categories": [
       {
        "category": "Dining",
-       "budgetCents": 74000,
+       "budgetCents": 73500,
        "spentCents": 66960,
        "planned": []
       },
@@ -636,9 +636,9 @@
       }
      ]
     },
-    "plannedCents": 491499,
+    "plannedCents": 490999,
     "goneCents": 400084,
-    "freeCents": 8501
+    "freeCents": 9001
    },
    "rules": [
     {

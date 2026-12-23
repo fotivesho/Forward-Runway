@@ -3997,7 +3997,7 @@
   }
  ],
  "lowAhead": {
-  "cents": 272743,
+  "cents": 273993,
   "date": "2027-02-16"
  },
  "budget": {
@@ -4123,19 +4123,19 @@
     ]
    },
    "everyday": {
-    "cents": 199700,
+    "cents": 198700,
     "spent": 15145,
     "planned": 40000,
     "categories": [
      {
       "category": "Dining",
-      "budgetCents": 78500,
+      "budgetCents": 78000,
       "spentCents": 10370,
       "planned": []
      },
      {
       "category": "Shopping",
-      "budgetCents": 49500,
+      "budgetCents": 49000,
       "spentCents": 0,
       "planned": []
      },
@@ -4202,9 +4202,9 @@
      }
     ]
    },
-   "plannedCents": 484198,
+   "plannedCents": 483198,
    "goneCents": 184145,
-   "freeCents": 15802
+   "freeCents": 16802
   }
  }
 }

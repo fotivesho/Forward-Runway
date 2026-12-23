@@ -347,7 +347,7 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
                   eventId={event.id}
                   payWith={view.checkCredit ? (credit ? view.creditCardId : null) : undefined}
                   preview={planCtx ? (o) => previewOption(
-                    { input: toEngineInput(planCtx.snapshot, planCtx.today), events: planCtx.events, calendarIncomplete: planCtx.calendarIncomplete, nextPayday: planCtx.nextPayday },
+                    { input: toEngineInput(planCtx.snapshot, planCtx.today), events: planCtx.events, calendarIncomplete: planCtx.calendarIncomplete, nextPayday: planCtx.nextPayday, usualByDay: planCtx.usualByDay },
                     { amountCents: view.plannedCents, date: event.date, paymentAccountId: view.checkCredit && credit ? view.creditCardId : null, reservedCents: check.reservedCents ?? 0, planId: event.id },
                     o,
                   ) : undefined}

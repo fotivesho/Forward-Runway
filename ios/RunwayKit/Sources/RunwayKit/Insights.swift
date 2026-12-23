@@ -69,7 +69,10 @@ public enum Insights {
 
     /// A typical day of each weekday (the median of the last 12), split into needs and extras, Monday first.
     public static func weekdayShape(_ txns: [OneTimeTransaction], today: Day) -> [WeekdayShape] {
-        let from = today.adding(days: -84)
+        // Only the weeks there's history for.
+        let back = today.adding(days: -84)
+        let first = Patterns.historyStart(txns, today: today)
+        let from = first.map { $0 > back ? $0 : back } ?? back
         let recent = txns.filter { t in
             t.date >= from && t.date < today && t.status == .posted && t.direction == .outflow && t.flexible != false
                 && (t.calendarEventId ?? "").isEmpty && t.excluded != true && !Patterns.notSpendingTxn(t) && !isBillLike(t.category)

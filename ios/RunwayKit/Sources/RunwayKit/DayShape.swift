@@ -160,7 +160,7 @@ public enum DayShape {
             m[t.date.iso] = (m[t.date.iso] ?? 0) + t.amountCents
             days[k] = m
         }
-        let weeks = 12.0
+        let weeks = Patterns.knownWeeks(input.transactions, today: today, max: 12)
         // A need is routine when it happened on 3+ days in the last 12 weeks (any weekday). Each day it
         // happened is trimmed to 3× its usual size, so one big repair doesn't count as a habit.
         var byCat = Ordered<[Double]>()
