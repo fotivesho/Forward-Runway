@@ -305,7 +305,7 @@ struct TodayScreen: View {
         let a = plan.allowance
         return VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Text(plan.todayCap.spentCents > 0 ? "Left today" : "Today's limit")
+                Text("Left today")
                     .font(.footnote.weight(.semibold))
                     .textCase(.uppercase)
                     .tracking(0.6)
@@ -326,15 +326,11 @@ struct TodayScreen: View {
                 .contentTransition(.numericText(value: Double(spend?.cents ?? plan.todayCap.capCents)))
                 .minimumScaleFactor(0.5)
                 .lineLimit(1)
-            // Today's spending is already taken out, so the big number never reads as "before lunch".
-            if plan.todayCap.spentCents > 0 {
-                Text("left of today's \(((spend?.cents ?? plan.todayCap.capCents) + plan.todayCap.spentCents) % 100 == 0 ? Format.dollars((spend?.cents ?? plan.todayCap.capCents) + plan.todayCap.spentCents) : Format.exact((spend?.cents ?? plan.todayCap.capCents) + plan.todayCap.spentCents)) · \(Format.exact(plan.todayCap.spentCents)) spent so far")
-                    .font(.footnote)
+            if plan.allowance.status == .shortfall || lean != nil {
+                Text(subline(plan))
+                    .font(.callout)
                     .foregroundStyle(HeroInk.soft)
             }
-            Text(subline(plan))
-                .font(.callout)
-                .foregroundStyle(HeroInk.soft)
             if let first = a.cardFirst {
                 let name = accounts.first { $0.id == first.accountId }?.name ?? "your card"
                 Label {
@@ -398,7 +394,7 @@ struct TodayScreen: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .heroCard(padding: 20)
         .padding(.top, 4)
-        .alert("Today's limit", isPresented: $showLimitInfo) {
+        .alert("Left today", isPresented: $showLimitInfo) {
             Button("OK", role: .cancel) {}
         } message: {
             Text(limitInfo(plan))
@@ -591,17 +587,17 @@ private struct DayCapsStrip: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                SectionTitle(text: "Daily limits")
+                SectionTitle(text: "The days ahead")
                 // How the days add up sits behind ⓘ, so Today leads with one number (as on the website).
                 Button { showInfo = true } label: {
                     Image(systemName: "info.circle").font(.footnote).foregroundStyle(.secondary)
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("About daily limits")
-                .alert("Daily limits", isPresented: $showInfo) {
+                .accessibilityLabel("About the days ahead")
+                .alert("The days ahead", isPresented: $showInfo) {
                     Button("OK", role: .cancel) {}
                 } message: {
-                    Text("A reasonable most to spend each day until payday. Days with a plan get room for it, and spending less one day rolls into the days ahead.")
+                    Text("Each light is a day: the taller it is, the more room that day has. A solid light is known; an outlined one is an estimate until its pay period starts. A dot above means a plan sits on that day, with its money set aside on top." + (untilPayday.map { " " + $0 } ?? ""))
                 }
                 Spacer(minLength: 0)
                 if days.count > 7 {
@@ -610,15 +606,9 @@ private struct DayCapsStrip: View {
                         .frame(width: 176)
                 }
             }
-            // How the limits connect to the hero's spare cash, in plain sight (as on the website).
-            if let untilPayday {
-                Text(untilPayday)
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
             ScrollView(.horizontal) {
-                LazyHStack(spacing: 10) {
+                // The lights: one capsule per day on one baseline (as on the website).
+                LazyHStack(alignment: .bottom, spacing: wide ? 6 : 4) {
                     ForEach(shown, id: \.cap.date) { day in
                         Button {
                             withAnimation(.snappy) { selected = day.cap.date }
@@ -638,53 +628,58 @@ private struct DayCapsStrip: View {
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            if shown.contains(where: \.estimate) {
-                HStack(spacing: 12) {
-                    Text("Faded days with ~ are estimates until their pay period starts.")
-                    Spacer(minLength: 0)
-                }
-                .font(.caption)
-                .foregroundStyle(.secondary)
-            }
         }
     }
 
+    private var wide: Bool { (Int(span) ?? 7) == 7 }
+    /// The tallest light: the biggest day in view (today counted at its morning size).
+    private var tallest: Cents {
+        max(1, shown.map { max(0, $0.cap.capCents - $0.cap.eventCents) + ($0.cap.date == today ? $0.cap.spentCents : 0) }.max() ?? 1)
+    }
+
+    /// One light: height is that day's room; solid is known, outline is an estimate; a dot above is a plan;
+    /// today is the wide first light and drains as you spend.
     private func tile(_ day: DayLimits.CapDay) -> some View {
         let d = day.cap
         let isToday = d.date == today
         let isSelected = d.date == selected
+        let isPay = payday != nil && d.date == payday
+        let limit = max(0, d.capCents - d.eventCents)
+        let full = isToday ? limit + d.spentCents : limit
+        let h: CGFloat = 24 + 48 * min(1, CGFloat(full) / CGFloat(tallest))
+        let tone: Color = d.lean == true ? Theme.warn : Theme.brand
+        let w: CGFloat = wide ? (isToday ? 44 : 24) : 10
         return VStack(spacing: 6) {
-            Text(isToday ? (d.spentCents > 0 ? "Left" : "Today") : d.date.date().formatted(.dateTime.weekday(.abbreviated)))
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(isToday ? Theme.onBrand.opacity(0.85) : .secondary)
-            // Today's exact amount keeps the chips' size: cents as small raised digits ("$43⁶⁵"), as on the website.
-            let v = max(0, d.capCents - d.eventCents)
-            (isToday && v % 100 != 0
-                ? Text("\(day.estimate ? "~" : "")$\(v / 100)\(Text(String(format: ".%02d", v % 100)).font(.system(.caption2, design: .serif).weight(.bold)).baselineOffset(6))")
-                : Text((day.estimate ? "~" : "") + Format.dollars(v)))
-                .minimumScaleFactor(0.7)
-                .lineLimit(1)
-                .font(.system(.headline, design: .serif).weight(.bold))
-                .monospacedDigit()
-                .foregroundStyle(isToday ? Theme.onBrand : Theme.display)
-            Text(d.date.short)
-                .font(.caption2)
-                .foregroundStyle(isToday ? Theme.onBrand.opacity(0.75) : .secondary)
-            HStack(spacing: 4) {
-                if d.eventCents > 0 { Circle().fill(isToday ? Theme.onBrand : Theme.info).frame(width: 6, height: 6) }
-                if d.lean == true { Circle().fill(Theme.warn).frame(width: 6, height: 6) }
+            Circle().fill(d.eventCents > 0 ? Color.primary : Color.clear).frame(width: 6, height: 6)
+            ZStack(alignment: .bottom) {
+                if day.estimate {
+                    Capsule().strokeBorder(tone.opacity(0.55), lineWidth: 1.5)
+                } else {
+                    Capsule().fill(isToday ? tone.opacity(0.22) : tone)
+                    if isToday {
+                        Capsule().fill(tone).frame(height: full > 0 ? h * CGFloat(limit) / CGFloat(full) : 0)
+                    }
+                }
             }
-            .frame(height: 6)
-        }
-        .frame(width: 76)
-        .padding(.vertical, 12)
-        .background(isToday ? AnyShapeStyle(Theme.brand.gradient) : AnyShapeStyle(Theme.surface), in: .rect(cornerRadius: 18, style: .continuous))
-        .overlay {
-            if isSelected {
-                RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(isToday ? Theme.onBrand.opacity(0.6) : Theme.brand, lineWidth: 2)
+            .frame(width: w, height: h)
+            .clipShape(Capsule())
+            .padding(3)
+            .overlay { if isSelected { Capsule().strokeBorder(Color.primary, lineWidth: 2) } }
+            .frame(height: 78, alignment: .bottom)
+            if wide {
+                Text(Format.dollars(limit))
+                    .font(.system(.footnote, design: .serif).weight(.bold))
+                    .monospacedDigit()
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                    .foregroundStyle(day.estimate ? Color.secondary : Theme.display)
+                Text(isToday ? "Today" : isPay ? "Pay" : d.date.date().formatted(.dateTime.weekday(.abbreviated)))
+                    .font(.caption.weight(isToday || isPay ? .bold : .regular))
+                    .foregroundStyle(isToday || isPay ? Theme.brand : Color.secondary)
             }
         }
-        .opacity(day.estimate && !isSelected ? 0.55 : 1)
+        .frame(width: wide ? (isToday ? 60 : 44) : 12)
+        .contentShape(.rect)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(Text("\(d.date.short), \(Format.dollars(max(0, d.capCents - d.eventCents)))\(day.estimate ? ", estimate" : "")\(d.eventCents > 0 ? ", plus \(Format.dollars(d.eventCents)) for plans" : "")\(d.lean == true ? ", needs only" : "")"))
         .accessibilityAddTraits(isSelected ? .isSelected : [])
