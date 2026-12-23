@@ -923,6 +923,23 @@ describe("iOS golden fixtures", () => {
         return { cat, profile: rest };
       }),
       reads, pairs, extra, corrections, averages, duplicates,
+      // A place is its own charges of the same kind (whole bills), and an occasion isn't priced from everyday charges.
+      places: (() => {
+        const txns = [
+          ...["2026-09-01", "2026-10-03", "2026-11-07"].map((d, i) => ({ d, c: 17_600 + i * 700, cat: "Dining", desc: "SORELLINA BOSTON" })),
+          { d: "2026-09-10", c: 24_000, cat: "Home", desc: "THE HOME DEPOT" },
+          ...["2026-10-03", "2026-11-03"].map((d) => ({ d, c: 49_000, cat: "Debt", desc: "CAPITAL ONE AUTOPAY" })),
+          ...["2026-09-05", "2026-10-05", "2026-11-05", "2026-12-05"].map((d) => ({ d, c: 1_600, cat: "Entertainment", desc: "NETFLIX" })),
+          ...["2026-10-01", "2026-10-09", "2026-11-02", "2026-11-20"].map((d, i) => ({ d, c: 4_200 + i * 900, cat: "Dining", desc: "TACO SHOP" })),
+        ];
+        return {
+          txns,
+          cases: ["Dinner at Sorellina with Sam", "Dinner at The Capital Grille", "Concert", "Hamilton tickets for 2", "Dinner with Sam", "Weekend trip"].map((title) => {
+            const facts = readTitle(title);
+            return { title, estimate: estimatePlan(facts, { ...x, txns } as typeof x) };
+          }),
+        };
+      })(),
       views: [views(snap), views(busy)],
     });
   });

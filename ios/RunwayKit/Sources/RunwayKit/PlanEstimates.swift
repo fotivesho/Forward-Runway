@@ -587,14 +587,24 @@ public enum SmartEstimate {
                          meal: category == "Dining" || category == "Coffee" ? meal : nil, known: fromWords != nil || fallback != nil)
     }
 
+    /// One-off occasions: your everyday charges in the category say nothing about what one costs.
+    static let eventKinds: Set<String> = ["Entertainment", "Celebrations", "Travel", "Gifts"]
+
     static func history(_ x: [SpendTxn]?, _ f: PlanFacts) -> (cat: [SpendTxn], place: [SpendTxn]) {
         guard let x else { return ([], []) }
         let band = f.meal.flatMap { meals[$0]?.band }
         let cat = x.filter { t in
             (t.cat == f.category || (f.meal == .coffee && t.cat == "Coffee")) && (band.map { t.c >= $0.0 * 100 && t.c <= $0.1 * 100 } ?? true)
         }
-        let key = f.place.map { norm($0).split(separator: " ").map(String.init).filter { $0.count > 2 } } ?? []
-        let place = key.isEmpty ? [] : x.filter { t in key.contains { norm(t.desc).contains($0) } }
+        // The place itself: every word of its name, as whole words, in charges of the same kind.
+        let key = f.place.map { norm($0).split(separator: " ").map(String.init).filter { $0.count > 2 && $0 != "the" && $0 != "and" } } ?? []
+        func sameKind(_ t: SpendTxn) -> Bool {
+            t.cat == f.category || (f.meal == .coffee && t.cat == "Coffee") || t.cat.isEmpty || t.cat == "Uncategorized" || t.cat == "Other"
+        }
+        let place = key.isEmpty ? [] : x.filter { t in
+            let words = Set(norm(t.desc).split(separator: " ").map(String.init))
+            return sameKind(t) && key.allSatisfy { words.contains($0) }
+        }
         return (cat, place)
     }
 
@@ -613,6 +623,8 @@ public enum SmartEstimate {
         let typ: (Int, Int, Int) = f.meal.flatMap { m in meals[m].map { (ForecastEngine.jsRound(Double($0.per) * 0.6), $0.per, ForecastEngine.jsRound(Double($0.per) * 1.8)) } }
             ?? typical[f.category] ?? typical["Other"]!
         var trim: String?
+        // A past charge at the place was the whole bill: it is not multiplied by the people again.
+        var whole = false
         let learnedOne = learned.flatMap { $0.count >= 2 ? $0 : nil }
         if let l = learnedOne {
             // What your past plans with this person or place really came to: the most specific evidence there is.
@@ -624,6 +636,7 @@ public enum SmartEstimate {
             reasons.append("Your last \(l.count) plans \(l.at ? "at" : "with") \(titleCase(l.word)) came to about $\(ForecastEngine.jsRound(per / 100))\(scales ? " a person" : "")")
             trim = trimNote(high: l.trimmedHigh, low: l.trimmedLow)
         } else if place.count >= 2 {
+            whole = true
             let a = place.map(\.c)
             let t = typicalAmount(a)
             per = Double(t.cents)
@@ -633,7 +646,7 @@ public enum SmartEstimate {
             basedOn = place.count
             reasons.append("You've been to \(titleCase(f.place!)) \(place.count)×, usually about $\(ForecastEngine.jsRound(per / 100))")
             trim = trimNote(high: t.trimmedHigh, low: t.trimmedLow)
-        } else if cat.count >= 3 {
+        } else if !eventKinds.contains(f.category) && cat.count >= 3 {
             let a = cat.map(\.c)
             let t = typicalAmount(a)
             per = Double(t.cents)
@@ -666,8 +679,8 @@ public enum SmartEstimate {
             let off = abs(ForecastEngine.jsRound((bias - 1) * 100))
             reasons.append("Your \(f.category.lowercased()) plans usually end up \(off)% \(bias > 1 ? "over" : "under") the estimate, so this is adjusted \(bias > 1 ? "up" : "down")")
         }
-        let n = Double(scales ? people : 1)
-        if scales && people > 1 { reasons.append("\(people) people, so about $\(ForecastEngine.jsRound(per / 100)) a person × \(people)") }
+        let n = Double(scales && !whole ? people : 1)
+        if scales && !whole && people > 1 { reasons.append("\(people) people, so about $\(ForecastEngine.jsRound(per / 100)) a person × \(people)") }
         if f.category == "Travel", let nights = f.nights, nights != 0 { reasons.append("\(nights) night\(nights == 1 ? "" : "s") away") }
         let travelMult = f.category == "Travel" && (f.nights ?? 0) != 0 ? max(1, Double(f.nights!) / 2) : 1
         let cents = round5(per * n * travelMult)

@@ -69,6 +69,8 @@ const TYPICAL: Record<string, [number, number, number]> = {
   Coffee: [5, 7, 12],
   Other: [25, 60, 150],
 };
+/** One-off occasions: your everyday charges in the category say nothing about what one costs. */
+const EVENT_KINDS = new Set(["Entertainment", "Celebrations", "Travel", "Gifts"]);
 /** Per person, the cost scales with people; for these it doesn't (it's one purchase). */
 const SHARED = new Set(["Home", "Car", "Health", "Shopping", "Personal care"]);
 /** Tax and tip on top of the menu price (history already includes them). */
@@ -220,8 +222,11 @@ function history(x: ExploreData | null, f: PlanFacts): { cat: Txn[]; place: Txn[
   if (!x) return { cat: [], place: [] };
   const band = f.meal ? MEAL[f.meal].band : null;
   const cat = x.txns.filter((t) => (t.cat === f.category || (f.meal === "coffee" && t.cat === "Coffee")) && (!band || (t.c >= band[0] * 100 && t.c <= band[1] * 100)));
-  const key = f.place ? norm(f.place).split(" ").filter((w) => w.length > 2) : [];
-  const place = key.length ? x.txns.filter((t) => key.some((w) => norm(t.desc).includes(w))) : [];
+  // The place itself: every word of its name, as whole words, in charges of the same kind
+  // ("The Capital Grille" is not The Home Depot or a Capital One payment).
+  const key = f.place ? norm(f.place).split(" ").filter((w) => w.length > 2 && w !== "the" && w !== "and") : [];
+  const sameKind = (t: Txn) => t.cat === f.category || (f.meal === "coffee" && t.cat === "Coffee") || !t.cat || t.cat === "Uncategorized" || t.cat === "Other";
+  const place = key.length ? x.txns.filter((t) => sameKind(t) && key.every((w) => norm(t.desc).split(" ").includes(w))) : [];
   return { cat, place };
 }
 
@@ -245,6 +250,8 @@ export function estimatePlan(f: PlanFacts, x: ExploreData | null, bias = 1, lear
   const typical: [number, number, number] = f.meal ? [Math.round(MEAL[f.meal].per * 0.6), MEAL[f.meal].per, Math.round(MEAL[f.meal].per * 1.8)] : (TYPICAL[f.category] ?? TYPICAL.Other!);
 
   let trim: string | null = null;
+  // A past charge at the place was the whole bill: it isn't multiplied by the people again.
+  let whole = false;
   if (learned && learned.count >= 2) {
     // What your past plans with this person or place really came to: the most specific evidence there is.
     per = learned.perPersonCents;
@@ -262,9 +269,11 @@ export function estimatePlan(f: PlanFacts, x: ExploreData | null, bias = 1, lear
     high = pct(a, 0.85);
     confidence = "high";
     basedOn = place.length;
+    whole = true;
     reasons.push(`You've been to ${titleCase(f.place!)} ${place.length}×, usually about $${Math.round(per / 100)}`);
     trim = trimNote(t);
-  } else if (cat.length >= 3) {
+  } else if (!EVENT_KINDS.has(f.category) && cat.length >= 3) {
+    // Only for everyday kinds: a concert isn't priced from streaming charges, or a trip from one cab.
     const a = cat.map((t) => t.c);
     const t = typicalAmount(a);
     per = t.cents;
@@ -298,8 +307,8 @@ export function estimatePlan(f: PlanFacts, x: ExploreData | null, bias = 1, lear
     high = Math.round(high * bias);
     reasons.push(`Your ${f.category.toLowerCase()} plans usually end up ${Math.abs(Math.round((bias - 1) * 100))}% ${bias > 1 ? "over" : "under"} the estimate, so this is adjusted ${bias > 1 ? "up" : "down"}`);
   }
-  const n = scales ? people : 1;
-  if (scales && people > 1) reasons.push(`${people} people, so about $${Math.round(per / 100)} a person × ${people}`);
+  const n = scales && !whole ? people : 1;
+  if (scales && !whole && people > 1) reasons.push(`${people} people, so about $${Math.round(per / 100)} a person × ${people}`);
   if (f.category === "Travel" && f.nights) reasons.push(`${f.nights} night${f.nights === 1 ? "" : "s"} away`);
   const travelMult = f.category === "Travel" && f.nights ? Math.max(1, f.nights / 2) : 1;
   const cents = round5(per * n * travelMult);

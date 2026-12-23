@@ -5978,6 +5978,288 @@
    }
   ]
  },
+ "places": {
+  "txns": [
+   {
+    "d": "2026-09-01",
+    "c": 17600,
+    "cat": "Dining",
+    "desc": "SORELLINA BOSTON"
+   },
+   {
+    "d": "2026-10-03",
+    "c": 18300,
+    "cat": "Dining",
+    "desc": "SORELLINA BOSTON"
+   },
+   {
+    "d": "2026-11-07",
+    "c": 19000,
+    "cat": "Dining",
+    "desc": "SORELLINA BOSTON"
+   },
+   {
+    "d": "2026-09-10",
+    "c": 24000,
+    "cat": "Home",
+    "desc": "THE HOME DEPOT"
+   },
+   {
+    "d": "2026-10-03",
+    "c": 49000,
+    "cat": "Debt",
+    "desc": "CAPITAL ONE AUTOPAY"
+   },
+   {
+    "d": "2026-11-03",
+    "c": 49000,
+    "cat": "Debt",
+    "desc": "CAPITAL ONE AUTOPAY"
+   },
+   {
+    "d": "2026-09-05",
+    "c": 1600,
+    "cat": "Entertainment",
+    "desc": "NETFLIX"
+   },
+   {
+    "d": "2026-10-05",
+    "c": 1600,
+    "cat": "Entertainment",
+    "desc": "NETFLIX"
+   },
+   {
+    "d": "2026-11-05",
+    "c": 1600,
+    "cat": "Entertainment",
+    "desc": "NETFLIX"
+   },
+   {
+    "d": "2026-12-05",
+    "c": 1600,
+    "cat": "Entertainment",
+    "desc": "NETFLIX"
+   },
+   {
+    "d": "2026-10-01",
+    "c": 4200,
+    "cat": "Dining",
+    "desc": "TACO SHOP"
+   },
+   {
+    "d": "2026-10-09",
+    "c": 5100,
+    "cat": "Dining",
+    "desc": "TACO SHOP"
+   },
+   {
+    "d": "2026-11-02",
+    "c": 6000,
+    "cat": "Dining",
+    "desc": "TACO SHOP"
+   },
+   {
+    "d": "2026-11-20",
+    "c": 6900,
+    "cat": "Dining",
+    "desc": "TACO SHOP"
+   }
+  ],
+  "cases": [
+   {
+    "title": "Dinner at Sorellina with Sam",
+    "estimate": {
+     "cents": 18500,
+     "low": 17500,
+     "high": 22000,
+     "perPersonCents": 18300,
+     "people": 2,
+     "confidence": "high",
+     "reasons": [
+      "You've been to Sorellina 3×, usually about $183",
+      "Tax and tip are already in your past totals"
+     ],
+     "basedOn": 3,
+     "fromPlace": true,
+     "fromPlans": false,
+     "options": [
+      {
+       "label": "Usual",
+       "cents": 18500
+      },
+      {
+       "label": "Nicer",
+       "cents": 26000
+      },
+      {
+       "label": "Treat",
+       "cents": 37000
+      }
+     ]
+    }
+   },
+   {
+    "title": "Dinner at The Capital Grille",
+    "estimate": {
+     "cents": 11000,
+     "low": 6500,
+     "high": 18500,
+     "perPersonCents": 11014,
+     "people": 1,
+     "confidence": "medium",
+     "reasons": [
+      "Your last 7 dining purchases were usually about $110",
+      "Tax and tip are already in your past totals"
+     ],
+     "basedOn": 7,
+     "fromPlace": false,
+     "fromPlans": false,
+     "options": [
+      {
+       "label": "Usual",
+       "cents": 11000
+      },
+      {
+       "label": "Nicer",
+       "cents": 18500
+      },
+      {
+       "label": "Treat",
+       "cents": 28000
+      }
+     ]
+    }
+   },
+   {
+    "title": "Concert",
+    "estimate": {
+     "cents": 8000,
+     "low": 5000,
+     "high": 14500,
+     "perPersonCents": 8000,
+     "people": 1,
+     "confidence": "starter",
+     "reasons": [
+      "No entertainment history yet, so this starts from typical amounts"
+     ],
+     "basedOn": 0,
+     "fromPlace": false,
+     "fromPlans": false,
+     "options": [
+      {
+       "label": "Usual",
+       "cents": 8000
+      },
+      {
+       "label": "Nicer",
+       "cents": 14500
+      },
+      {
+       "label": "Treat",
+       "cents": 22000
+      }
+     ]
+    }
+   },
+   {
+    "title": "Hamilton tickets for 2",
+    "estimate": {
+     "cents": 16000,
+     "low": 9500,
+     "high": 29000,
+     "perPersonCents": 8000,
+     "people": 2,
+     "confidence": "starter",
+     "reasons": [
+      "No entertainment history yet, so this starts from typical amounts",
+      "2 people, so about $80 a person × 2"
+     ],
+     "basedOn": 0,
+     "fromPlace": false,
+     "fromPlans": false,
+     "options": [
+      {
+       "label": "Usual",
+       "cents": 16000
+      },
+      {
+       "label": "Nicer",
+       "cents": 29000
+      },
+      {
+       "label": "Treat",
+       "cents": 43500
+      }
+     ]
+    }
+   },
+   {
+    "title": "Dinner with Sam",
+    "estimate": {
+     "cents": 22000,
+     "low": 13000,
+     "high": 36500,
+     "perPersonCents": 11014,
+     "people": 2,
+     "confidence": "medium",
+     "reasons": [
+      "Your last 7 dining purchases were usually about $110",
+      "Tax and tip are already in your past totals",
+      "2 people, so about $110 a person × 2"
+     ],
+     "basedOn": 7,
+     "fromPlace": false,
+     "fromPlans": false,
+     "options": [
+      {
+       "label": "Usual",
+       "cents": 22000
+      },
+      {
+       "label": "Nicer",
+       "cents": 36500
+      },
+      {
+       "label": "Treat",
+       "cents": 55000
+      }
+     ]
+    }
+   },
+   {
+    "title": "Weekend trip",
+    "estimate": {
+     "cents": 30000,
+     "low": 18000,
+     "high": 54000,
+     "perPersonCents": 30000,
+     "people": 1,
+     "confidence": "starter",
+     "reasons": [
+      "No travel history yet, so this starts from typical amounts",
+      "2 nights away"
+     ],
+     "basedOn": 0,
+     "fromPlace": false,
+     "fromPlans": false,
+     "options": [
+      {
+       "label": "Usual",
+       "cents": 30000
+      },
+      {
+       "label": "Nicer",
+       "cents": 54000
+      },
+      {
+       "label": "Treat",
+       "cents": 81000
+      }
+     ]
+    }
+   }
+  ]
+ },
  "views": [
   {
    "input": {

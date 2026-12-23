@@ -60,6 +60,12 @@ struct PlanEstimatesTests {
         let explore: [SpendTxn]
         let profiles: [ProfileCase]
         let reads: [Read]
+        struct Places: Decodable {
+            struct Case: Decodable { let title: String; let estimate: PlanEstimate }
+            let txns: [SpendTxn]
+            let cases: [Case]
+        }
+        let places: Places
         let pairs: [Pair]
         let extra: [Extra]
         let corrections: [Correction]
@@ -91,6 +97,10 @@ struct PlanEstimatesTests {
     func reads() throws {
         let f = try Fixtures.load(File.self, "plan-estimates")
         #expect(f.reads.count == 30)
+        #expect(f.places.cases.count == 6)
+        for c in f.places.cases {
+            #expect(SmartEstimate.estimate(SmartEstimate.readTitle(c.title, fallbackCategory: nil), f.places.txns) == c.estimate, "place \(c.title)")
+        }
         for r in f.reads {
             #expect(EventCost.normalizeTitle(r.title) == r.normalized, "normalize \(r.title)")
             let facts = SmartEstimate.readTitle(r.title, fallbackCategory: r.fallback)
