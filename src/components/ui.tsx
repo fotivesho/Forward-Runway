@@ -98,7 +98,7 @@ export function Disclosure({ summary, children, defaultOpen }: { summary: React.
     <details className="group rounded-xl border border-line bg-surface-2/40" open={defaultOpen}>
       <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 text-sm font-medium text-ink">
         <span>{summary}</span>
-        <span aria-hidden className="text-faint transition group-open:rotate-180">▾</span>
+        <svg aria-hidden viewBox="0 0 12 12" className="h-3.5 w-3.5 shrink-0 text-muted transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
       </summary>
       <div className="border-t border-line p-3">{children}</div>
     </details>

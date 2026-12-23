@@ -210,12 +210,12 @@ export function CardBillForecast({ card, snapshot, today, realOn }: { card: Retu
           <path d={path(proj)} fill="none" stroke="currentColor" className={trend === "above" ? "text-warn" : "text-brand"} strokeWidth="2" strokeDasharray="5 4" vectorEffect="non-scaling-stroke" />
         </svg>
         {last != null && (
-          <span className="absolute left-0 -translate-y-full text-[11px] text-faint" style={{ top: `${(y(last) / H) * 100}%` }}>
+          <span className="absolute left-0 -translate-y-full text-[12px] text-faint" style={{ top: `${(y(last) / H) * 100}%` }}>
             Last bill <Money cents={last} whole />
           </span>
         )}
       </div>
-      <p className="mt-1 flex justify-between text-[11px] text-faint">
+      <p className="mt-1 flex justify-between text-[12px] text-faint">
         <span>{formatShort(days[0]!)}</span>
         <span>Today</span>
         <span>{formatShort(next.closingDate)}</span>
@@ -227,7 +227,7 @@ export function CardBillForecast({ card, snapshot, today, realOn }: { card: Retu
             <Money cents={-expected} whole sign className="font-bold text-out" /> from cash on {formatShort(next.dueDate)}
           </span>
           {realOn(next.dueDate) != null && (
-            <span className="block text-[11px] text-faint">
+            <span className="block text-[12px] text-faint">
               Cash after: <Money cents={realOn(next.dueDate)!} whole className="font-semibold text-muted" />
             </span>
           )}
@@ -248,7 +248,7 @@ function MoveLine({ need, by, from }: { need: number; by: ISODate; from: { id: s
   const [busy, start] = useTransition();
   const demo = typeof window !== "undefined" && window.location.pathname.startsWith("/demo");
   return (
-    <p className="flex flex-wrap items-center gap-x-2 px-1 pb-2 text-[11px] text-warn">
+    <p className="flex flex-wrap items-center gap-x-2 px-1 pb-2 text-[12px] text-warn">
       <span>Below your minimum · move <Money cents={need} whole className="font-semibold" />{from ? <> from {from.name}</> : null} by {formatShort(by)}</span>
       {from && (done ? <span className="text-brand">{done}</span> : (
         <button type="button" disabled={busy} className="font-semibold text-brand underline underline-offset-2"
@@ -277,14 +277,14 @@ function PastWeekdays({ snapshot, today, date, everydayLimit }: { snapshot: Snap
     <div className="border-t border-line pt-2.5">
       <p className="mb-2 flex items-center justify-between text-xs">
         <span className="font-semibold text-ink">Your last 6 {name}s</span>
-        <span className="flex items-center gap-2.5 text-[11px] text-faint">
+        <span className="flex items-center gap-2.5 text-[12px] text-faint">
           <span className="flex items-center gap-1"><i className="inline-block h-2 w-2 rounded-sm bg-brand" />needs</span>
           <span className="flex items-center gap-1"><i className="inline-block h-2 w-2 rounded-sm bg-[#d6a136]" />extras</span>
         </span>
       </p>
       <div className="relative">
         <div className="absolute inset-x-0 border-t border-dashed border-ink/40" style={{ bottom: `calc(1rem + ${(pct(everydayLimit) / 100) * 3.5}rem)` }} aria-hidden>
-          <span className="absolute -top-3.5 left-0 z-10 rounded bg-surface-2 px-1 text-[11px] font-semibold text-muted">everyday limit <Money cents={everydayLimit} whole /></span>
+          <span className="absolute -top-3.5 left-0 z-10 rounded bg-surface-2 px-1 text-[12px] font-semibold text-muted">everyday limit <Money cents={everydayLimit} whole /></span>
         </div>
         <ol className="grid grid-cols-6 items-end gap-2">
           {data.days.map((x) => {
@@ -292,7 +292,7 @@ function PastWeekdays({ snapshot, today, date, everydayLimit }: { snapshot: Snap
             const h = x.total ? Math.max(6, pct(x.total)) : 2;
             return (
               <li key={x.date} className="flex flex-col items-center">
-                <span className={`mb-0.5 text-[11px] tabular ${clipped ? "font-semibold text-ink" : "text-muted"}`}>{Math.round(x.total / 100) ? `$${Math.round(x.total / 100).toLocaleString("en-US")}` : "–"}</span>
+                <span className={`mb-0.5 text-[12px] tabular ${clipped ? "font-semibold text-ink" : "text-muted"}`}>{Math.round(x.total / 100) ? `$${Math.round(x.total / 100).toLocaleString("en-US")}` : "–"}</span>
                 <span className="flex h-14 w-full items-end justify-center">
                   <span className="relative flex w-full max-w-[18px] flex-col-reverse overflow-hidden rounded-full bg-surface-3" style={{ height: `${h}%` }} title={`${formatShort(x.date)}: needs ${Math.round(x.needs / 100)}, extras ${Math.round(x.extras / 100)}`}>
                     <span className="block w-full bg-brand" style={{ height: `${x.total ? (x.needs / x.total) * 100 : 0}%` }} />
@@ -300,7 +300,7 @@ function PastWeekdays({ snapshot, today, date, everydayLimit }: { snapshot: Snap
                     {clipped && <span className="absolute inset-x-0 top-1.5 h-[3px] bg-surface-2/90" aria-hidden />}
                   </span>
                 </span>
-                <span className="mt-1 h-3 text-[11px] text-faint">{Number(x.date.slice(5, 7))}/{Number(x.date.slice(8))}</span>
+                <span className="mt-1 h-3 text-[12px] text-faint">{Number(x.date.slice(5, 7))}/{Number(x.date.slice(8))}</span>
               </li>
             );
           })}
@@ -382,14 +382,14 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
       </div>
       <DayLights rows={pd.rows.slice(0, horizon)} today={today} open={open} onPick={(d) => { setAll(true); setOpen(d); requestAnimationFrame(() => document.getElementById(`day-${d}`)?.scrollIntoView({ block: "center", behavior: "smooth" })); }} />
       {slip != null && Math.abs(slip) >= 2_500 && (
-        <p className={`mt-1 text-[11px] ${slip < 0 ? "text-warn" : "text-brand"}`}>
+        <p className={`mt-1 text-[12px] ${slip < 0 ? "text-warn" : "text-brand"}`}>
           {slip < 0 ? "↓" : "↑"} Your low point is <Money cents={Math.abs(slip)} whole /> {slip < 0 ? "lower" : "higher"} than last time{slip < 0 ? ": spending ran over your limits" : ""}
         </p>
       )}
       {room && <RoomCard s={room} />}
       {roomy.length > 0 && <RoomUndo days={roomy} />}
       <BudgetPills days={m.budgetDays} today={today} snapshot={snapshot} usualByDay={m.usualByDay} className="mt-3 px-1" />
-      <div className="mt-2 grid grid-cols-[minmax(0,1fr)_auto_auto] gap-x-3 px-1 text-[11px] font-semibold uppercase tracking-wide text-faint">
+      <div className="mt-2 grid grid-cols-[minmax(0,1fr)_auto_auto] gap-x-3 px-1 text-[13px] font-medium text-faint">
         <span>Day</span><span className="w-16 text-right">Limit</span><span className="w-20 text-right">In checking</span>
       </div>
       <ul className="mt-1 divide-y divide-line">
@@ -416,20 +416,20 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
                   {r.hasIn && <span className="h-1.5 w-1.5 rounded-full bg-in" aria-label="money in" />}
                   {r.hasOut && <span className="h-1.5 w-1.5 rounded-full bg-out" aria-label="bill" />}
                   {r.tripLikely && <Lightbulb size={11} className="text-warn" aria-label="usual trip likely" />}
-                  {r.lean && <span className="text-[11px] font-medium text-warn/80">needs only</span>}
-                  {low && <span className="shrink-0 text-[11px] font-bold uppercase text-warn">Lowest</span>}
+                  {r.lean && <span className="text-[12px] font-medium text-warn/80">needs only</span>}
+                  {low && <span className="shrink-0 text-[12px] font-bold uppercase text-warn">Lowest</span>}
                 </span>
-                {label ? <span className="line-clamp-2 text-[11px] text-muted break-words">{label}</span> : cardItems.length > 0 && <span className="line-clamp-2 text-[11px] text-muted break-words">{cardItems.map((it) => tidy(it.label)).join(", ")} · on card</span>}
+                {label ? <span className="line-clamp-2 text-[12px] text-muted break-words">{label}</span> : cardItems.length > 0 && <span className="line-clamp-2 text-[12px] text-muted break-words">{cardItems.map((it) => tidy(it.label)).join(", ")} · on card</span>}
 
                 </span>
                 <span className="w-16 text-right text-base font-semibold leading-tight tabular text-display">
                   {l ? <>{l.firm ? "" : "~"}<Money cents={l.cents + planTake} whole={d.date !== today || (l.cents + planTake) % 100 === 0} /></> : "—"}
-                  {l && l.spent > 0 && <span className="block font-sans text-[11px] font-normal text-faint">left</span>}
+                  {l && l.spent > 0 && <span className="block font-sans text-[12px] font-normal text-faint">left</span>}
                   {/* The day's number includes its plan's money; the caption says how much of it is the plan. */}
-                  {l && planTake > 0 && <span className="block font-sans text-[11px] font-medium text-info"><Money cents={planTake} whole /> plan</span>}
+                  {l && planTake > 0 && <span className="block font-sans text-[12px] font-medium text-info"><Money cents={planTake} whole /> plan</span>}
                 </span>
                 <span className="flex w-20 items-center justify-end gap-1 text-right text-xs tabular text-muted">
-                  {land != null && <span className="leading-tight"><Money cents={land} whole className={land < f.floorCents ? "text-warn" : ""} />{d.date === today && <span className="block text-[11px] text-faint">tonight</span>}</span>}
+                  {land != null && <span className="leading-tight"><Money cents={land} whole className={land < f.floorCents ? "text-warn" : ""} />{d.date === today && <span className="block text-[12px] text-faint">tonight</span>}</span>}
                   <ChevronDown size={12} className={`text-faint transition ${on ? "rotate-180" : ""}`} aria-hidden />
                 </span>
               </button>
@@ -492,7 +492,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
                     <ul className="space-y-1">
                       {plans.map((v) => (
                         <li key={v.id} className="flex items-center justify-between gap-2">
-                          <span className="flex min-w-0 items-start gap-2"><Glyph name="plan" size="xs" /><span className="min-w-0"><span className="block text-ink [overflow-wrap:anywhere]">{v.title}</span>{onCardPlan(v.id) && <span className="block text-[11px] text-faint">{onCardPlan(v.id)}</span>}</span></span>
+                          <span className="flex min-w-0 items-start gap-2"><Glyph name="plan" size="xs" /><span className="min-w-0"><span className="block text-ink [overflow-wrap:anywhere]">{v.title}</span>{onCardPlan(v.id) && <span className="block text-[12px] text-faint">{onCardPlan(v.id)}</span>}</span></span>
                           <Money cents={-v.cents} sign tone="auto" whole className="shrink-0 font-semibold" />
                         </li>
                       ))}
@@ -503,7 +503,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
                       {cardItems.map((it) => (
                         <li key={it.id} className="flex items-center justify-between gap-2">
                           <span className="flex min-w-0 items-start gap-2"><Glyph name={it.category ?? "bill"} size="xs" />
-                            <span className="min-w-0"><span className="block text-ink [overflow-wrap:anywhere]">{tidy(it.label)}</span><span className="block text-[11px] text-faint">On a card: leaves checking with that card&apos;s bill</span></span>
+                            <span className="min-w-0"><span className="block text-ink [overflow-wrap:anywhere]">{tidy(it.label)}</span><span className="block text-[12px] text-faint">On a card: leaves checking with that card&apos;s bill</span></span>
                           </span>
                           <Money cents={it.postings.reduce((t, p) => t + Math.min(0, p.deltaCents), 0)} sign tone="auto" whole className="shrink-0 font-semibold" />
                         </li>
@@ -522,7 +522,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
                               <span className="min-w-0">
                                 <span className="block text-ink [overflow-wrap:anywhere]">{tidy(it.label)}</span>
                                 {card && (
-                                  <span className="block text-[11px] text-faint">
+                                  <span className="block text-[12px] text-faint">
                                     {sheet ? <>Due {formatShort(sheet.due)}{sheet.due !== d.date ? ", paid the next business day" : ""} ({sheet.onCard > 0 ? <><Money cents={sheet.onCard} whole /> on it so far + ~<Money cents={Math.max(0, sheet.cents - sheet.onCard)} whole /> still to come</> : "nothing on it yet"}). The balance already counts your usual card spending day by day, so it drops by less on this day.</> : <><Money cents={card.onCard} whole /> on it now + ~<Money cents={card.toCome} whole /> at your limits until it closes</>}
                                   </span>
                                 )}
@@ -538,7 +538,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
                   )}
                   {l && <PastWeekdays snapshot={snapshot} today={today} date={d.date} everydayLimit={r.everydayLimit} />}
                   {usualLand != null && atLimits != null && atLimits - usualLand >= 1_000 && (
-                    <p className="text-[11px] text-faint">Keep to your limits and you&apos;d end the day at <Money cents={atLimits} whole className={atLimits < f.floorCents ? "text-warn" : ""} /></p>
+                    <p className="text-[12px] text-faint">Keep to your limits and you&apos;d end the day at <Money cents={atLimits} whole className={atLimits < f.floorCents ? "text-warn" : ""} /></p>
                   )}
                 </div>
               )}
