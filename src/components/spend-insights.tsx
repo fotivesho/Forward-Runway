@@ -1,14 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import { ArrowUpDown } from "lucide-react";
 import type { FlowGroup, FlowSide } from "@/lib/view/spend";
 import type { FlowCardData } from "@/lib/view/flow-cards";
 import { Glyph } from "./icon";
 import { Money, useHideAmounts } from "./privacy";
 import { formatCents } from "@/lib/money";
 
-const toggle = (active: boolean) =>
-  `min-h-9 tap rounded-full px-3 text-xs font-semibold sm:text-sm ${active ? "bg-seg text-ink shadow-sm" : "text-muted hover:text-ink"}`;
 /** "$459", "$1.4k": short enough to sit above a bar without wrapping. */
 const compact = (c: number, hide: boolean) =>
   hide ? "•••" : c >= 100_000 ? "$" + (c / 100_000).toFixed(1).replace(/\.0$/, "") + "k" : "$" + Math.round(c / 100).toLocaleString("en-US");
@@ -46,10 +45,12 @@ export function CashFlowCard({ data: d }: { data: FlowCardData }) {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id="flow-title" className="text-base font-bold text-ink">In vs out</h2>
         {d.periods && (
-          <div role="group" aria-label="Group by" className="flex rounded-full bg-surface-2 p-0.5">
-            <button type="button" className={toggle(mode === "month")} aria-pressed={mode === "month"} onClick={() => { setMode("month"); setSel(null); }}>By month</button>
-            <button type="button" className={toggle(mode === "period")} aria-pressed={mode === "period"} onClick={() => { setMode("period"); setSel(null); }}>By pay period</button>
-          </div>
+          // One quiet text switch, so the card keeps a single segmented control ("So far" / "With plans & budgets").
+          <button type="button" className="press tap inline-flex min-h-9 items-center gap-1 rounded-full px-2 text-[13px] font-semibold text-muted hover:text-ink"
+            aria-label={`Grouped ${mode === "month" ? "by month" : "by pay period"}. Switch to ${mode === "month" ? "pay periods" : "months"}`}
+            onClick={() => { setMode(mode === "month" ? "period" : "month"); setSel(null); }}>
+            {mode === "month" ? "By month" : "By pay period"} <ArrowUpDown size={14} aria-hidden />
+          </button>
         )}
       </div>
       {/* At a glance: the period you're in, so far or as it's expected to end. */}

@@ -515,10 +515,22 @@ private struct CashFlowCard: View {
                 HStack {
                     Text("In vs out").font(.title3.weight(.bold)).foregroundStyle(Theme.display)
                     Spacer()
-                }
-                if periods != nil {
-                    PillSwitch(options: [PillOption(value: Mode.month, label: "By month"), PillOption(value: .period, label: "By pay period")],
-                               selection: Binding(get: { mode }, set: { m in withAnimation(.smooth) { mode = m; picked = nil; allOut = false } }))
+                    // One quiet menu, so the card keeps a single switch ("So far" / "With plans & budgets"), as on the website.
+                    if periods != nil {
+                        Menu {
+                            Picker("Group by", selection: Binding(get: { mode }, set: { m in withAnimation(.smooth) { mode = m; picked = nil; allOut = false } })) {
+                                Text("By month").tag(Mode.month)
+                                Text("By pay period").tag(Mode.period)
+                            }
+                        } label: {
+                            HStack(spacing: 4) {
+                                Text(mode == .month ? "By month" : "By pay period")
+                                Image(systemName: "chevron.up.chevron.down").font(.caption2.weight(.semibold))
+                            }
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(.secondary)
+                        }
+                    }
                 }
                 // At a glance: the period you're in, so far or as it's expected to end.
                 if let c = curIdx {

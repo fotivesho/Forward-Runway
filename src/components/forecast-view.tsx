@@ -58,9 +58,6 @@ export function ForecastView({ snapshot, today }: { snapshot: Snapshot; today: I
             <div className="flex items-center justify-between gap-2">
               <h2 id="fc-title" className="text-sm font-bold text-muted">
                 Lowest in {horizon} days
-                <Info label="How this is worked out">
-                  The lowest your checking balance will get, looking ahead. We start from today&apos;s balance, add each paycheck, subtract each bill, card payment and plan{life.hasModel ? ", and also subtract your usual everyday spending (learned from your habits)" : ""}. The lowest point is when money is tightest. If it stays above your minimum, you&apos;re safe.
-                </Info>
               </h2>
               <div role="group" aria-label="Forecast horizon" className="flex rounded-full bg-surface-2 p-1">
                 {HORIZONS.map((h) => (
@@ -84,6 +81,8 @@ export function ForecastView({ snapshot, today }: { snapshot: Snapshot; today: I
                   Why it gets this low by {formatShort(life.low.date)}
                   <ChevronDown aria-hidden className="h-4 w-4 text-faint transition group-open:rotate-180" />
                 </summary>
+                {/* How it's worked out, said once here instead of an ⓘ on the title. */}
+                <p className="mt-2 text-[13px] leading-snug text-muted">The lowest your checking balance will get, looking ahead. We start from today&apos;s balance, add each paycheck, subtract each bill, card payment and plan{life.hasModel ? ", and also subtract your usual everyday spending (learned from your habits)" : ""}. The lowest point is when money is tightest. If it stays above your minimum, you&apos;re safe.</p>
                 <ul className="mt-2 space-y-1.5 text-[13px]">
                   {why.map((r) => (
                     <li key={r.key} className="flex justify-between gap-3">

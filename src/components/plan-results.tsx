@@ -1,7 +1,6 @@
 import { formatShort } from "@/lib/dates";
 import type { Accuracy, PairOption, PlanResult } from "@/lib/view/actuals";
 import { Glyph } from "./icon";
-import { Info } from "./info";
 import { Money } from "./privacy";
 import { PlanResultMenu } from "./plan-result-menu";
 
@@ -19,14 +18,12 @@ export function PlanResults({ results, acc, limit = 5, accLimit = 3, options = {
       <div className="flex items-baseline justify-between gap-2">
         <h2 id="results-title" className="text-base font-bold text-ink">
           How your plans went
-          <Info label="How your plans went">
-            After a plan&apos;s date, we look for the card or bank charge that matches it, and compare it with what you planned. Over time this shows how close your plans run, and new estimates adjust to it: if dinners usually end up a bit over, the next dinner estimate starts a bit higher.
-          </Info>
         </h2>
         <span className={`text-sm font-semibold ${net > 0 ? "text-warn" : "text-brand"}`}>
           {net > 0 ? <>+<Money cents={net} whole /> over</> : <><Money cents={-net} whole /> under</>}
         </span>
       </div>
+      <p className="mt-0.5 text-[13px] text-muted">Each plan against the charge that matched it. New estimates learn from this.</p>
       <ul className="mt-2 divide-y divide-line/60">
         {matched.slice(0, limit).map((r) => {
           const d = r.diffCents!;
