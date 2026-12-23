@@ -209,3 +209,41 @@ describe("every screen measures a one-off the same way", () => {
     expect(a.moved.find((x) => x.category === "Gifts")?.nowCents ?? 0).toBeLessThan(30_000);
   });
 });
+
+describe("the second review's cases", () => {
+  const today = "2026-12-16";
+  const now = new Date(`${today}T15:00:00.000Z`);
+  const base = demoSnapshot(today, `${today}T15:00:00.000Z`);
+  const like = (cat: string) => base.transactions.find((t) => t.direction === "out" && t.status === "posted" && t.category === cat && !t.calendarEventId)!;
+  const plus = (extra: Array<Partial<Snapshot["transactions"][number]> & { id: string }>, cat: string): Snapshot => ({ ...base, transactions: [...base.transactions, ...extra.map((x) => ({ ...like(cat), ...x }))] });
+  const dayOf = (s: Snapshot, d: string, at = today) => buildDashboard(s, at, 30, new Date(`${at}T15:00:00.000Z`)).budgetDays!.days[d]!.cents;
+
+  it("spending more on a need never raises a later day", () => {
+    const d0 = dayOf(base, "2026-12-17");
+    for (const cents of [5_000, 10_000, 20_000]) expect(dayOf(plus([{ id: "g", date: "2026-12-10", amountCents: cents }], "Groceries"), "2026-12-17")).toBeLessThanOrEqual(d0);
+    expect(dayOf(plus([{ id: "t", date: "2026-12-10", amountCents: 3_000 }], "Transport"), today)).toBeLessThanOrEqual(dayOf(base, today));
+  });
+  it("a category's kind doesn't flip from one day to the next inside a month", () => {
+    const kinds = (at: string) => { const d = buildDashboard(demoSnapshot(today, `${today}T15:00:00.000Z`), at, 30, new Date(`${at}T15:00:00.000Z`)).budgetDays!; return JSON.stringify(Object.entries(Object.fromEntries(Object.values(d.days).flatMap((x) => x.parts.filter((p) => !p.needOnly).map((p) => [p.category, p.kind])))).sort()); };
+    expect(kinds("2026-12-16")).toBe(kinds("2026-12-15"));
+    expect(kinds("2026-12-17")).toBe(kinds("2026-12-15"));
+  });
+  it("a gift bought today in a category with no budget doesn't come off today", () => {
+    const gift = plus([{ id: "gift", date: today, amountCents: 40_000, category: "Gifts", description: "Jewellery" }], "Dining");
+    expect(dayOf(gift, today)).toBe(dayOf(base, today));
+    expect(buildDashboard(gift, today, 30, now).spendToday?.cents).toBe(buildDashboard(base, today, 30, now).spendToday?.cents);
+  });
+  it("a budget you set by hand still sets aside a purchase you marked a one-off", () => {
+    const set: Snapshot = { ...plus([{ id: "big", date: "2026-12-10", amountCents: 40_000, oneOff: "Birthday dinner" }], "Dining"), categorySettings: [...(base.categorySettings ?? []), { name: "Dining", monthlyBudgetCents: 80_000 } as NonNullable<Snapshot["categorySettings"]>[number]] };
+    const row = buildBudget(set, today).categories.find((c) => c.category === "Dining")!;
+    expect(row.yours).toBe(true);
+    expect(row.oneOffCents).toBe(40_000);
+  });
+  it("a one-off that was refunded isn't a one-off any more", () => {
+    const card = base.accounts.find((a) => a.kind === "credit_card")!;
+    const both = plus([{ id: "buy", date: "2026-12-08", amountCents: 40_000, accountId: card.id }, { id: "back", date: "2026-12-12", amountCents: 40_000, direction: "in", accountId: card.id }], "Dining");
+    const a = buildBudget(both, today).categories.find((c) => c.category === "Dining")!;
+    const b = buildBudget(base, today).categories.find((c) => c.category === "Dining")!;
+    expect(a.spentCents - a.oneOffCents).toBe(b.spentCents - b.oneOffCents);
+  });
+});

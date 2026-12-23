@@ -139,7 +139,8 @@ export function budgetMonth(
   // One-offs get a row of their own, last: the money is real and comes out of your pay, but no budget is "over" for it.
   const oneOffs = cats.reduce((t, c) => t + c.oneOffCents, 0);
   if (oneOffs > 0) rows.push({ category: ONE_OFFS, budgetCents: oneOffs, spentCents: oneOffs, oneOffRow: true, planned: [] });
-  const categories = rows.filter((r) => r.budgetCents > 0 || r.spentCents > 0 || r.planned.length > 0);
+  // (A category that only holds a one-off stays, so every screen can see the one-off is aside.)
+  const categories = rows.filter((r) => r.budgetCents > 0 || r.spentCents > 0 || r.planned.length > 0 || (r.oneOffCents ?? 0) > 0);
   const plannedOf = (r: MonthCategory) => r.planned.reduce((t, x) => t + x.cents, 0);
 
   const sum = (list: FlowItem[]) => list.reduce((t, i) => t + i.cents, 0);

@@ -510,6 +510,18 @@ public enum Budget {
         // Measured the way the budget was built: a big purchase counts at the category's cap, the rest is a one-off.
         var oneOff: [String: Cents] = [:]
         var oneOffToday: [String: Cents] = [:]
+        // One-offs you marked yourself: these count even against a budget you set by hand.
+        var marked: [String: Cents] = [:]
+        var markedToday: [String: Cents] = [:]
+        // Money back this month, by category: it comes off that category's one-offs first (a returned gift isn't a one-off).
+        var refunded: [String: Cents] = [:]
+        let cardIds = Set(input.accounts.filter { $0.kind == .creditCard }.map(\.id))
+        for t in input.transactions {
+            if t.status != .posted || t.direction != .inflow || t.date < month || t.date > today || Patterns.notSpendingTxn(t) { continue }
+            if !cardIds.contains(t.accountId) && !isRefund(t) { continue }
+            let trimmed = (t.category ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+            refunded[trimmed.isEmpty ? "Uncategorized" : trimmed, default: 0] += t.amountCents
+        }
         let rareCats = Set(learned?.rare ?? [])
         if let model = learned {
             for t in input.transactions {
@@ -529,6 +541,10 @@ public enum Budget {
                 if extra <= 0 || ((t.oneOff ?? "").isEmpty && extra < 2_500) { continue }
                 oneOff[row, default: 0] += extra
                 if t.date == today { oneOffToday[row, default: 0] += extra }
+                if !(t.oneOff ?? "").isEmpty {
+                    marked[row, default: 0] += extra
+                    if t.date == today { markedToday[row, default: 0] += extra }
+                }
             }
         }
 
@@ -540,10 +556,13 @@ public enum Budget {
             let mine = ownBudget(c, month: key, own: own, prefs: prefs)
             let spent = current[c] ?? 0
             // A rare, big category: what's past this month's set-aside is the one-off.
-            let extra = rareCats.contains(c) ? min(oneOff[c] ?? 0, spent - round5(u)) : (oneOff[c] ?? 0)
+            let found = rareCats.contains(c) ? min(oneOff[c] ?? 0, spent - round5(u)) : (oneOff[c] ?? 0)
+            // A budget you set by hand measures everything against it, except what you marked a one-off yourself.
+            let extra = max(0, (mine != nil ? (marked[c] ?? 0) : found) - (refunded[c] ?? 0))
+            let extraToday = mine != nil ? (markedToday[c] ?? 0) : (oneOffToday[c] ?? 0)
             return CategoryBudget(category: c, group: prefs.groups[c] ?? defaultGroup[c] ?? "wants", budgetCents: mine ?? (round5(u) + (planBy[c] ?? 0)), spentCents: spent,
-                                  oneOffCents: mine != nil ? 0 : max(0, min(extra, spent)),
-                                  oneOffTodayCents: mine != nil ? 0 : max(0, min(extra, spent, oneOffToday[c] ?? 0)),
+                                  oneOffCents: max(0, min(extra, spent)),
+                                  oneOffTodayCents: max(0, min(extra, spent, extraToday)),
                                   bill: paidByBills.contains(c) || billCategories.contains(c))
         }
         return cats.stableSorted { a, b in a.budgetCents != b.budgetCents ? a.budgetCents > b.budgetCents : a.spentCents > b.spentCents }
@@ -629,7 +648,8 @@ public enum Budget {
         // One-offs get a row of their own, last: the money is real and comes out of your pay, but no budget is "over" for it.
         let oneOffs = cats.reduce(0) { $0 + $1.oneOffCents }
         if oneOffs > 0 { rows.append(BudgetMonth.Category(category: "One-offs", budgetCents: oneOffs, spentCents: oneOffs, oneOffCents: nil, oneOffTodayCents: nil, oneOffRow: true, planned: [])) }
-        let categories = rows.filter { $0.budgetCents > 0 || $0.spentCents > 0 || !$0.planned.isEmpty }
+        // (A category that only holds a one-off stays, so every screen can see the one-off is aside.)
+        let categories = rows.filter { $0.budgetCents > 0 || $0.spentCents > 0 || !$0.planned.isEmpty || ($0.oneOffCents ?? 0) > 0 }
 
         func sum(_ l: [FlowItem]) -> Cents { l.reduce(0) { $0 + $1.cents } }
         func doneOf(_ l: [FlowItem]) -> Cents { sum(l.filter { $0.when == .done }) }

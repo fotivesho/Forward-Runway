@@ -79,6 +79,25 @@ public enum CategoryDays {
 
     /// category-days.ts categoryRhythms: runs when it's a trip on a steady rhythm (3+ of them, every 4–35
     /// days); lumpy when it's rare (under 6 days in 12 weeks) or two days make up most of it; otherwise by weekday.
+    /// category-days.ts monthRhythms: how each category behaves is read once, as of the 1st (like the budget), so a
+    /// purchase this month can't change a category's kind, its usual run or its weekday sizes. Only where the
+    /// next run falls follows what you really did: a real run this month (half a usual run or more) moves the anchor.
+    public static func monthRhythms(_ input: EngineInput, today: Day) -> [String: CategoryRhythm] {
+        let month = today.startOfMonth
+        var out = rhythms(input, today: month)
+        var byCat: [String: [Day: Cents]] = [:]
+        for t in input.transactions {
+            if t.status != .posted || t.direction != .outflow || t.date < month || t.date >= today || !(t.calendarEventId ?? "").isEmpty
+                || t.oneOff != nil || t.flexible == false || t.excluded == true || Patterns.notSpendingTxn(t) { continue }
+            byCat[nameOf(t), default: [:]][t.date, default: 0] += t.amountCents
+        }
+        for (name, r) in out {
+            guard r.kind == .runs, let run = r.runCents, run != 0 else { continue }
+            if let last = (byCat[name] ?? [:]).filter({ $0.value * 2 >= run }).keys.max() { out[name]?.lastDate = last }
+        }
+        return out
+    }
+
     public static func rhythms(_ input: EngineInput, today: Day) -> [String: CategoryRhythm] {
         let from = today.adding(days: -120)
         let recent = today.adding(days: -84)
@@ -242,6 +261,8 @@ public enum CategoryDays {
             // whether its budget has a little left or is used up. So going over never makes a day's number rise.
             for (i, c) in m.everyday.categories.enumerated() {
                 guard need[i], let r = rhythms[c.category], r.kind == .runs || r.kind == .weekdays else { continue }
+                // Its own planned runs ahead (a weekly grocery shop you set up) already hold its days: no floor on top.
+                if c.planned.contains(where: { $0.date >= start }) { continue }
                 let runsOn: Set<Day>? = r.kind == .runs ? Set(runDates(r)) : nil
                 for d in ds {
                     let usual = runsOn.map { $0.contains(d) ? (r.runCents ?? 0) : 0 } ?? (r.weekday?[d.weekday] ?? 0)

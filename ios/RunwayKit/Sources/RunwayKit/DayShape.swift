@@ -353,7 +353,7 @@ public struct DayLimits: Sendable {
         var leanDates = Set<Day>()
         // Your budgets, day by day: each category's money on the days it really happens (category-days.ts).
         // Cash is still the ceiling: a pay period's free money follows this shape, and never gives a day more.
-        let rhythms = CategoryDays.rhythms(input, today: today)
+        let rhythms = CategoryDays.monthRhythms(input, today: today)
         var spentTodayBy: [String: Cents] = [:]
         for t in input.transactions {
             if t.date != today || t.status != .posted || t.direction != .outflow || t.flexible == false || t.excluded == true || Patterns.notSpendingTxn(t) { continue }

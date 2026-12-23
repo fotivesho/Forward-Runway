@@ -581,14 +581,26 @@ describe("iOS golden fixtures", () => {
         { kind: "from", month: "2027-03", category: "Dining", cents: 1_000 },
       ],
     };
-    const withPrefs: Array<{ today: string; month: string; own: Record<string, number>; plans?: boolean; prefs: Prefs }> = [
+    const noPrefs: Prefs = { groups: {}, named: [], excluded: [], monthly: [] };
+    const withPrefs: Array<{ today: string; month: string; own: Record<string, number>; plans?: boolean; prefs: Prefs; more?: boolean }> = [
+      // One-offs the hard way: a budget set by hand with a purchase you marked a one-off, a gift in a category
+      // with no budget, and a big purchase that was refunded.
+      { today: "2026-12-16", month: "2026-12-01", own: { Dining: 80_000 }, prefs: noPrefs, more: true },
       { today: "2026-12-05", month: "2026-12-01", own: {}, prefs },
       { today: "2026-12-05", month: "2026-12-01", own: { Shopping: 30_000, Groceries: 50_000 }, prefs, plans: true },
       { today: "2026-12-05", month: "2027-01-01", own: { Groceries: 50_000 }, prefs },
       { today: "2026-12-20", month: "2026-11-01", own: {}, prefs },
     ];
-    const prefCases = withPrefs.map(({ today, month, own, prefs: p, plans: withPlans }) => {
-      const demo = demoSnapshot(today, `${today}T15:00:00.000Z`);
+    const prefCases = withPrefs.map(({ today, month, own, prefs: p, plans: withPlans, more }) => {
+      const plainDemo = demoSnapshot(today, `${today}T15:00:00.000Z`);
+      const card = plainDemo.accounts.find((a) => a.kind === "credit_card")!;
+      const like = plainDemo.transactions.find((t) => t.direction === "out" && t.status === "posted" && t.category === "Dining" && !t.calendarEventId)!;
+      const demo: Snapshot = !more ? plainDemo : { ...plainDemo, transactions: [...plainDemo.transactions,
+        { ...like, id: "more-1", date: "2026-12-10", amountCents: 40_000, oneOff: "Birthday dinner" },
+        { ...like, id: "more-2", date: "2026-12-09", amountCents: 40_000, category: "Gifts", description: "Jewellery" },
+        { ...like, id: "more-3", date: "2026-12-08", amountCents: 30_000, category: "Shopping", description: "Coat", accountId: card.id },
+        { ...like, id: "more-4", date: "2026-12-12", amountCents: 30_000, category: "Shopping", description: "Coat", accountId: card.id, direction: "in" as const },
+      ] };
       const names = [...new Set([...Object.keys(own), ...Object.keys(p.groups), ...p.named])];
       const snap: Snapshot = {
         ...demo,
@@ -602,7 +614,13 @@ describe("iOS golden fixtures", () => {
       const plans = withPlans ? monthPlans : [];
       // The phone keeps the groups of every category you set one for (the website stores "wants" when you didn't choose).
       const groups = Object.fromEntries(names.map((n) => [n, p.groups[n] ?? "wants"]));
-      return { today, month, ownBudgets: own, plans, prefs: { ...p, groups }, input: { ...input, accounts: input.accounts.map(({ balanceUpdatedAt: _, ...a }) => a) }, expected: budgetMonth(snap, today, month, plans) };
+      const expected = budgetMonth(snap, today, month, plans);
+      if (more) {
+        expect(expected.everyday.categories.find((c) => c.category === "Dining")?.oneOffCents).toBe(40_000);
+        expect(expected.everyday.categories.find((c) => c.category === "Gifts")?.oneOffCents).toBe(40_000);
+        expect(expected.everyday.categories.find((c) => c.category === "Shopping")?.oneOffCents ?? 0).toBe(0);
+      }
+      return { today, month, ownBudgets: own, plans, prefs: { ...p, groups }, input: { ...input, accounts: input.accounts.map(({ balanceUpdatedAt: _, ...a }) => a) }, expected };
     });
     sync(
       "budget-month.json",

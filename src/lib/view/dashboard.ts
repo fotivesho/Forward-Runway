@@ -30,7 +30,7 @@ import {
 } from "../engine";
 import { toEngineInput, type CalendarEvent, type Snapshot } from "../data/snapshot";
 import { dayRoom, dayShape, leanDays, tripLater } from "./day-shape";
-import { budgetDayReasons, budgetDays, categoryName, categoryRhythms, type BudgetDays } from "./category-days";
+import { budgetDayReasons, budgetDays, categoryName, monthRhythms, type BudgetDays } from "./category-days";
 import { notSpendingTxn } from "../categories";
 import { predict, spendModel } from "./patterns";
 import { biasByCategory, learnedCost, planResults } from "./actuals";
@@ -281,7 +281,7 @@ export function buildDashboard(s: Snapshot, today: ISODate, horizon: number, now
   const leanDates = new Set<ISODate>();
   // Your budgets, day by day: each category's money on the days it really happens (category-days.ts).
   // Cash is still the ceiling: a pay period's free money follows this shape, and never gives a day more.
-  const rhythms = categoryRhythms(s, today);
+  const rhythms = monthRhythms(s, today);
   const spentTodayBy: Record<string, Cents> = {};
   for (const t of s.transactions) {
     if (t.date !== today || t.status !== "posted" || t.direction !== "out" || t.flexible === false || t.excluded || notSpendingTxn(t)) continue;

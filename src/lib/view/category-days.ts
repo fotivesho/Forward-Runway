@@ -12,7 +12,7 @@
  *
  * A category's days and its set-aside add up to exactly what it has left. Pure and deterministic.
  */
-import { addDays, dayOfWeek, diffDays, eachDay, type ISODate } from "../dates";
+import { addDays, dayOfWeek, diffDays, eachDay, startOfMonth, type ISODate } from "../dates";
 import { allocate, type Cents } from "../money";
 import { notSpendingTxn } from "../categories";
 import type { Snapshot } from "../data/snapshot";
@@ -50,6 +50,30 @@ const nameOf = categoryName;
  * the rhythm still holds); lumpy when it's rare (under 6 days in 12 weeks) or two days make up most of it;
  * otherwise by weekday.
  */
+/**
+ * The month's rhythms: how each category behaves is read once, as of the 1st (like the budget), so a
+ * purchase this month can't change a category's kind, its usual run or its weekday sizes: spending more
+ * never makes a later day's number rise, and nothing flips overnight. Only where the next run falls
+ * follows what you really did: a real run this month (half a usual run or more in a day) moves the anchor.
+ */
+export function monthRhythms(s: Pick<Snapshot, "transactions">, today: ISODate): Map<string, CategoryRhythm> {
+  const month = startOfMonth(today);
+  const out = categoryRhythms(s, month);
+  const byCat = new Map<string, Map<ISODate, Cents>>();
+  for (const t of s.transactions) {
+    if (t.status !== "posted" || t.direction !== "out" || t.date < month || t.date >= today || t.calendarEventId || t.oneOff || t.flexible === false || t.excluded || notSpendingTxn(t)) continue;
+    const days = byCat.get(nameOf(t)) ?? new Map<ISODate, Cents>();
+    days.set(t.date, (days.get(t.date) ?? 0) + t.amountCents);
+    byCat.set(nameOf(t), days);
+  }
+  for (const r of out.values()) {
+    if (r.kind !== "runs" || !r.runCents) continue;
+    const runs = [...(byCat.get(r.category) ?? [])].filter(([, c]) => c * 2 >= r.runCents!).map(([d]) => d).sort();
+    if (runs.length) r.lastDate = runs[runs.length - 1]!;
+  }
+  return out;
+}
+
 export function categoryRhythms(s: Pick<Snapshot, "transactions">, today: ISODate): Map<string, CategoryRhythm> {
   const from = addDays(today, -120);
   const recent = addDays(today, -84);
@@ -254,6 +278,8 @@ export function budgetDays(months: BudgetMonth[], rhythms: Map<string, CategoryR
     m.everyday.categories.forEach((c, i) => {
       const r = rhythms.get(c.category);
       if (!need[i] || !r || (r.kind !== "runs" && r.kind !== "weekdays")) return;
+      // Its own planned runs ahead (a weekly grocery shop you set up) already hold its days: no floor on top.
+      if (c.planned.some((p) => p.date >= start)) return;
       const runsOn = r.kind === "runs" ? new Set(runDates(r)) : null;
       for (const d of ds) {
         const usual = runsOn ? (runsOn.has(d) ? (r.runCents ?? 0) : 0) : (r.weekday![dayOfWeek(d)] ?? 0);

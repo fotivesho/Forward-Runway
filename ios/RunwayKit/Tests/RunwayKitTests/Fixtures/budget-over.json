@@ -1637,7 +1637,7 @@
    "days": {
     "days": {
      "2026-12-23": {
-      "cents": 752,
+      "cents": 404,
       "parts": [
        {
         "category": "Transport",
@@ -1646,28 +1646,12 @@
         "why": "a need, past its budget",
         "needOnly": true,
         "floorCents": 404
-       },
-       {
-        "category": "Groceries",
-        "cents": 348,
-        "kind": "weekdays",
-        "why": "a need, past its budget",
-        "needOnly": true,
-        "floorCents": 348
        }
       ]
      },
      "2026-12-24": {
-      "cents": 1662,
+      "cents": 602,
       "parts": [
-       {
-        "category": "Groceries",
-        "cents": 1060,
-        "kind": "weekdays",
-        "why": "a need, past its budget",
-        "needOnly": true,
-        "floorCents": 1060
-       },
        {
         "category": "Transport",
         "cents": 602,
@@ -1677,16 +1661,8 @@
       ]
      },
      "2026-12-25": {
-      "cents": 2614,
+      "cents": 947,
       "parts": [
-       {
-        "category": "Groceries",
-        "cents": 1667,
-        "kind": "weekdays",
-        "why": "a need, past its budget",
-        "needOnly": true,
-        "floorCents": 1667
-       },
        {
         "category": "Transport",
         "cents": 947,
@@ -1696,48 +1672,23 @@
       ]
      },
      "2026-12-26": {
-      "cents": 1352,
-      "parts": [
-       {
-        "category": "Groceries",
-        "cents": 1352,
-        "kind": "weekdays",
-        "why": "a need, past its budget",
-        "needOnly": true,
-        "floorCents": 1352
-       }
-      ]
+      "cents": 0,
+      "parts": []
      },
      "2026-12-27": {
-      "cents": 942,
+      "cents": 747,
       "parts": [
        {
         "category": "Transport",
         "cents": 747,
         "kind": "weekdays",
         "why": "usual for Sundays"
-       },
-       {
-        "category": "Groceries",
-        "cents": 195,
-        "kind": "weekdays",
-        "why": "a need, past its budget",
-        "needOnly": true,
-        "floorCents": 195
        }
       ]
      },
      "2026-12-28": {
-      "cents": 1740,
+      "cents": 813,
       "parts": [
-       {
-        "category": "Groceries",
-        "cents": 927,
-        "kind": "weekdays",
-        "why": "a need, past its budget",
-        "needOnly": true,
-        "floorCents": 927
-       },
        {
         "category": "Transport",
         "cents": 813,
@@ -1747,29 +1698,12 @@
       ]
      },
      "2026-12-29": {
-      "cents": 1799,
-      "parts": [
-       {
-        "category": "Groceries",
-        "cents": 1799,
-        "kind": "weekdays",
-        "why": "a need, past its budget",
-        "needOnly": true,
-        "floorCents": 1799
-       }
-      ]
+      "cents": 0,
+      "parts": []
      },
      "2026-12-30": {
-      "cents": 2454,
+      "cents": 606,
       "parts": [
-       {
-        "category": "Groceries",
-        "cents": 1848,
-        "kind": "weekdays",
-        "why": "a need, past its budget",
-        "needOnly": true,
-        "floorCents": 1848
-       },
        {
         "category": "Transport",
         "cents": 606,
@@ -1779,16 +1713,8 @@
       ]
      },
      "2026-12-31": {
-      "cents": 1662,
+      "cents": 602,
       "parts": [
-       {
-        "category": "Groceries",
-        "cents": 1060,
-        "kind": "weekdays",
-        "why": "a need, past its budget",
-        "needOnly": true,
-        "floorCents": 1060
-       },
        {
         "category": "Transport",
         "cents": 602,

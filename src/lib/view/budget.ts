@@ -267,6 +267,17 @@ export function buildBudget(s: Snapshot, today: ISODate, plans: Array<{ id?: str
   // Measured the way the budget was built: a big purchase counts at the category's cap, the rest is a one-off.
   const oneOff = new Map<string, Cents>();
   const oneOffToday = new Map<string, Cents>();
+  // One-offs you marked yourself: these count even against a budget you set by hand.
+  const marked = new Map<string, Cents>();
+  const markedToday = new Map<string, Cents>();
+  // Money back this month, by category: it comes off that category's one-offs first (a returned gift isn't a one-off).
+  const refunded = new Map<string, Cents>();
+  for (const t of s.transactions) {
+    if (t.status !== "posted" || t.direction !== "in" || t.date < month || t.date > today || notSpendingTxn(t)) continue;
+    if (s.accounts.find((a) => a.id === t.accountId)?.kind !== "credit_card" && !isRefund(t)) continue;
+    const row = t.category?.trim() || "Uncategorized";
+    refunded.set(row, (refunded.get(row) ?? 0) + t.amountCents);
+  }
   if (model) {
     const rare = new Set(model.rare);
     for (const t of s.transactions) {
@@ -285,6 +296,10 @@ export function buildBudget(s: Snapshot, today: ISODate, plans: Array<{ id?: str
       if (extra <= 0 || (!t.oneOff && extra < 2_500)) continue;
       oneOff.set(row, (oneOff.get(row) ?? 0) + extra);
       if (t.date === today) oneOffToday.set(row, (oneOffToday.get(row) ?? 0) + extra);
+      if (t.oneOff) {
+        marked.set(row, (marked.get(row) ?? 0) + extra);
+        if (t.date === today) markedToday.set(row, (markedToday.get(row) ?? 0) + extra);
+      }
     }
   }
 
@@ -297,9 +312,12 @@ export function buildBudget(s: Snapshot, today: ISODate, plans: Array<{ id?: str
       const planCents = planBy.get(c) ?? 0;
       const spentCents = current!.byCategory.get(c) ?? 0;
       // A rare, big category: what's past this month's set-aside is the one-off.
-      const extra = model?.rare.includes(c) ? Math.min(oneOff.get(c) ?? 0, spentCents - round5(u)) : (oneOff.get(c) ?? 0);
+      const found = model?.rare.includes(c) ? Math.min(oneOff.get(c) ?? 0, spentCents - round5(u)) : (oneOff.get(c) ?? 0);
+      // A budget you set by hand measures everything against it, except what you marked a one-off yourself.
+      const extra = Math.max(0, (mine != null ? (marked.get(c) ?? 0) : found) - (refunded.get(c) ?? 0));
+      const extraToday = mine != null ? (markedToday.get(c) ?? 0) : (oneOffToday.get(c) ?? 0);
       return {
-        category: c, group: groupOf(c, s), ownGroup: s.categorySettings?.find((x) => x.name === c)?.group != null, bill: paidByBills.has(c) || BILL_CATEGORIES.has(c), usualCents: u, budgetCents: mine ?? round5(u) + planCents, yours: mine != null, spentCents, oneOffCents: mine != null ? 0 : Math.max(0, Math.min(extra, spentCents)), oneOffTodayCents: mine != null ? 0 : Math.max(0, Math.min(extra, spentCents, oneOffToday.get(c) ?? 0)),
+        category: c, group: groupOf(c, s), ownGroup: s.categorySettings?.find((x) => x.name === c)?.group != null, bill: paidByBills.has(c) || BILL_CATEGORIES.has(c), usualCents: u, budgetCents: mine ?? round5(u) + planCents, yours: mine != null, spentCents, oneOffCents: Math.max(0, Math.min(extra, spentCents)), oneOffTodayCents: Math.max(0, Math.min(extra, spentCents, extraToday)),
         basis: mine != null ? "yours" : (basisOf.get(c) ?? "usual"), planCents: mine != null ? 0 : planCents,
       };
     });

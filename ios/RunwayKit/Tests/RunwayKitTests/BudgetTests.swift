@@ -19,7 +19,9 @@ struct BudgetTests {
     @Test("One month of Budget matches the website")
     func month() throws {
         let cases = try Fixtures.load([Case].self, "budget-month")
-        #expect(cases.count >= 11)
+        #expect(cases.count >= 12)
+        // A hand-set budget with a marked one-off, a gift with no budget, and a refunded purchase.
+        #expect(cases.contains { c in c.ownBudgets["Dining"] != nil && c.expected.everyday.categories.contains { $0.category == "Dining" && ($0.oneOffCents ?? 0) > 0 } })
         #expect(cases.contains { ($0.overs ?? [:]).values.contains { $0 != nil } })
         #expect(cases.contains { ($0.rooms ?? [:]).values.contains { $0 != nil } })
         #expect(cases.contains { !($0.plans ?? []).isEmpty })

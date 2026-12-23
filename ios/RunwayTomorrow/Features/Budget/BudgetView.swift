@@ -173,7 +173,7 @@ struct BudgetView: View {
                            action: everydayOpen ? AnyView(editButton) : nil) {
                 TriBar(spent: m.everyday.spent, planned: m.everyday.planned, budget: m.everyday.cents, tint: Theme.brand, pace: m.mode == .now ? m.pace : nil)
             } content: {
-                ForEach(m.everyday.categories) { c in
+                ForEach(m.everyday.categories.filter { $0.oneOffRow == true || $0.budgetCents > 0 || $0.spentCents > 0 || !$0.planned.isEmpty }) { c in
                     if c.oneOffRow == true {
                         // The month's one-offs, as a quiet row of their own: nothing to set, nothing "over".
                         HStack(spacing: 12) {
