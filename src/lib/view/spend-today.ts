@@ -35,6 +35,11 @@ export interface SpendToday {
   daysLeft: number;
   /** A weekday you gave more room: each later day's share of the pace (they average 1). Absent: even. */
   room?: Record<ISODate, number>;
+  /**
+   * Each later day's budget, category by category (category-days.ts): what your budgets give that day by
+   * each category's own rhythm. With it, a day's limit is this (cash allowing), in any month ahead.
+   */
+  days?: Record<ISODate, number>;
 }
 
 /**
@@ -42,7 +47,7 @@ export interface SpendToday {
  * (the month's budget left then, over the days left), so what you spend today comes off it; the days after
  * share what's left once today's allowance is used.
  */
-export function spendToday(m: BudgetMonth, today: ISODate, cashCents: number, cashTight = false, spentTodayCents = 0, room: Record<string, number> = {}): SpendToday {
+export function spendToday(m: BudgetMonth, today: ISODate, cashCents: number, cashTight = false, spentTodayCents = 0, room: Record<string, number> = {}, byCategory: { days: Record<ISODate, { cents: number }> } | null = null): SpendToday {
   const cash = Math.max(0, cashCents);
   const cats = m.everyday.categories;
   const budget = cats.reduce((t, c) => t + c.budgetCents, 0);
@@ -62,6 +67,25 @@ export function spendToday(m: BudgetMonth, today: ISODate, cashCents: number, ca
   const evenNow = Math.round(budget * m.pace);
   const ahead = spent - evenNow;
   const status: MonthStatus = cashTight ? "tight" : left < 0 ? "over" : ahead > Math.max(2_500, Math.round(budget * 0.05)) ? "hot" : "on_track";
+  if (byCategory) {
+    // Category by category: today is what each category gives today (after today's spending) plus today's plans.
+    const todayCents = (byCategory.days[today]?.cents ?? 0) + plannedToday;
+    const laterDays = Object.fromEntries(Object.entries(byCategory.days).filter(([d]) => d > today).map(([d, v]) => [d, v.cents]));
+    const inMonth = Object.entries(laterDays).filter(([d]) => d <= m.end);
+    return {
+      cents: Math.min(todayCents, cash),
+      cashCents: cash,
+      budgetCents: todayCents,
+      by: todayCents < cash ? "budget" : "cash",
+      status,
+      budgetTotalCents: budget,
+      leftCents: left,
+      aheadCents: ahead,
+      perDayCents: inMonth.length ? Math.floor(inMonth.reduce((t, [, c]) => t + c, 0) / inMonth.length) : 0,
+      daysLeft,
+      days: laterDays,
+    };
+  }
   const byBudget = budgetToday < cash;
   // "More room on Saturdays": the days after today share the pace by your choice, same total.
   const later = Array.from({ length: daysLeft - 1 }, (_, k) => addDays(today, k + 1));
@@ -90,6 +114,8 @@ export function spendToday(m: BudgetMonth, today: ISODate, cashCents: number, ca
  */
 export function paceLimit(st: SpendToday | null | undefined, today: ISODate, date: ISODate, baseCents: number, eventCents: number): number {
   if (st && date === today) return st.cents;
+  // Category by category: the day's budget by each category's rhythm, never more than cash allows.
+  if (st?.days && date > today && st.days[date] != null) return Math.min(baseCents, st.days[date]!) + eventCents;
   if (!st || st.budgetCents == null || date < today || diffDays(today, date) >= st.daysLeft) return baseCents + eventCents;
   return Math.min(baseCents, Math.floor(st.perDayCents * (st.room?.[date] ?? 1))) + eventCents;
 }

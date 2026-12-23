@@ -358,6 +358,10 @@ public struct EngineInput: Codable, Sendable, Hashable {
     /// "More room on Saturdays": weekday (0 = Sunday, as text) → how much more of a share it gets; 1 = you said
     /// no. The web keeps these as corrections "day_room:<weekday>" (day-shape.ts dayRoom).
     public var dayRoom: [String: Double]?
+    /// Your own monthly budgets by category, and your budget choices (the web reads these from its own
+    /// settings): daily limits place each category's budget on the days it happens (category-days.ts).
+    public var budgets: [String: Cents]?
+    public var budgetPrefs: Budget.Prefs?
     /// "Only say yes from spare cash": a purchase past this pay period's spare cash (or the max card bill) is
     /// never a plain yes from the extra money already in checking; it needs savings or a change.
     public var strictYes: Bool?

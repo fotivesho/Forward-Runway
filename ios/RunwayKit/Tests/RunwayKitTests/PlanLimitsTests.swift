@@ -28,6 +28,9 @@ struct PlanLimitsTests {
         let baselineByDay: [String: Cents]
         let leanDates: [Day]
         let payPeriods: [DayLimits.PayPeriodFree]
+        let own: [String: Cents]
+        let budgetDays: BudgetDays?
+        let spend: SpendToday
         let capDays: [CapDayRow]
         let nextPayday: Day?
         let planned: [PlannedEvent]
@@ -60,7 +63,10 @@ struct PlanLimitsTests {
         #expect(cases.count == 4)
         for c in cases {
             #expect(c.input.withPlans(c.events).plans == c.plans, "\(c.name) plans")
+            #expect(c.own.isEmpty, "\(c.name) own budgets")
             let mine = DayLimits.of(c.input, events: c.events, corrections: c.corrections, sources: c.sources, calendarIncomplete: c.calendarIncomplete)
+            #expect(mine.budgetDays == c.budgetDays, "\(c.name) budget days")
+            #expect(mine.spend == c.spend, "\(c.name) spend today")
             #expect(mine.plan.advice == c.advice, "\(c.name) advice")
             #expect(mine.plan.days == c.days, "\(c.name) days")
             #expect(mine.plan.todayCap == c.todayCap, "\(c.name) today")

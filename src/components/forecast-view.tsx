@@ -19,6 +19,7 @@ import { EmptyState, PageHeader } from "./ui";
 import { PlanTabs } from "./plan-tabs";
 import { buildDashboard } from "@/lib/view/dashboard";
 import { pastWeekdays, planDays, roomSuggestion, type RoomSuggestion } from "@/lib/view/plan-days";
+import { emptyDayNote } from "@/lib/view/category-days";
 import { dayRoom } from "@/lib/view/day-shape";
 import { ChevronDown, Lightbulb } from "lucide-react";
 
@@ -385,6 +386,17 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
       )}
       {room && <RoomCard s={room} />}
       {roomy.length > 0 && <RoomUndo days={roomy} />}
+      {(() => {
+        // Lumpy categories (gifts, a big buy) aren't on any day: they're there when it comes up.
+        const aside = (m.budgetDays?.reserves ?? []).filter((x) => x.month === `${today.slice(0, 7)}-01` && x.cents >= 500);
+        if (!aside.length) return null;
+        return (
+          <p className="mt-2 rounded-xl bg-surface-2/60 px-3 py-2 text-[13px] leading-snug text-muted">
+            <span className="font-semibold text-ink">Set aside this month, not in any day&apos;s limit:</span>{" "}
+            {aside.map((x, i) => <span key={x.category}>{i > 0 && " · "}{x.category} <Money cents={x.cents} whole className="font-semibold text-ink" /></span>)}. It&apos;s there when it comes up.
+          </p>
+        );
+      })()}
       {/* Dot key: what the little marks next to a day mean. */}
       <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 px-1 text-[11px] text-muted" aria-label="Key">
         <span className="flex items-center gap-1"><span aria-hidden className="h-1.5 w-1.5 rounded-full bg-in" />Money in</span>
@@ -432,6 +444,8 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
                 <span className="w-16 text-right text-base font-semibold leading-tight tabular text-display">
                   {l ? <>{l.firm ? "" : "~"}<Money cents={l.cents} whole={d.date !== today || l.cents % 100 === 0} /></> : "—"}
                   {l && l.spent > 0 && <span className="block font-sans text-[11px] font-normal text-faint">left</span>}
+                  {/* A plan's money is on top of the everyday limit: say so on the row. */}
+                  {l && planTake > 0 && <span className="block font-sans text-[11px] font-medium text-info">+<Money cents={planTake} whole /> plan</span>}
                 </span>
                 <span className="flex w-20 items-center justify-end gap-1 text-right text-xs tabular text-muted">
                   {land != null && <span className="leading-tight"><Money cents={land} whole className={land < f.floorCents ? "text-warn" : ""} />{d.date === today && <span className="block text-[11px] text-faint">tonight</span>}</span>}
@@ -453,6 +467,11 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
                       <Money cents={l.cents} whole className="font-semibold text-ink" /> everyday, plus <Money cents={planTake} whole className="font-semibold text-ink" /> set aside for {plans.filter((p) => p.capCents > 0).map((p) => p.title).join(" and ")}.
                     </p>
                   )}
+                  {l && l.cents === 0 && !r.lean && m.budgetDays && (() => {
+                    // A $0 day says why: the month's budgets are used up, or none of them lands on this weekday.
+                    const note = emptyDayNote(m.budgetDays, d.date, new Date(`${d.date}T12:00:00`).toLocaleString("en-US", { month: "long" }));
+                    return note && <p className="text-[13px] text-muted">{note}</p>;
+                  })()}
                   {d.date === today && land != null && (
                     <p className="text-[13px] text-muted">
                       <Money cents={f.startingCashCents} whole className="font-semibold text-ink" /> in checking now. <Money cents={land} whole className="font-semibold text-ink" /> is where today ends, after {l && l.spent > 0 ? "what you've spent today and " : ""}your usual spending for the rest of it.

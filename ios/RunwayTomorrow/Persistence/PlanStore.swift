@@ -87,6 +87,8 @@ enum PlanStore {
     /// Today's number (the website's spend-today.ts, as its dashboard works it out): cash is the ceiling,
     /// this month's budget sets the pace, and you see the lower of the two.
     nonisolated static func spendToday(_ input: EngineInput, _ limits: DayLimits, own: [String: Cents], prefs: Budget.Prefs) -> SpendToday {
+        // The limits already worked it out, category by category, from the same budgets (dashboard.ts's spendToday).
+        if let st = limits.spend, own == (input.budgets ?? [:]) { return st }
         let m = Budget.month(input, month: input.today, own: own, plans: budgetPlans(limits), prefs: prefs)
         return SpendToday.of(m, today: input.today, cashCents: limits.plan.todayCap.capCents,
                              cashTight: limits.leanDates.contains(input.today) || limits.plan.allowance.status == .shortfall,

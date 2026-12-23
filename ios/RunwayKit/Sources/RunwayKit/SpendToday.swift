@@ -30,9 +30,12 @@ public struct SpendToday: Codable, Sendable, Hashable {
     public var daysLeft: Int
     /// A weekday you gave more room: each later day's share of the pace (they average 1). Nil: even.
     public var room: [String: Double]? = nil
+    /// Each later day's budget, category by category (CategoryDays): with it, a day's limit is this
+    /// (cash allowing), in any month ahead.
+    public var days: [String: Cents]? = nil
 
     /// spend-today.ts spendToday.
-    public static func of(_ m: BudgetMonth, today: Day, cashCents: Cents, cashTight: Bool = false, spentTodayCents: Cents = 0, room: [String: Double] = [:]) -> SpendToday {
+    public static func of(_ m: BudgetMonth, today: Day, cashCents: Cents, cashTight: Bool = false, spentTodayCents: Cents = 0, room: [String: Double] = [:], byCategory: BudgetDays? = nil) -> SpendToday {
         let cash = max(0, cashCents)
         let cats = m.everyday.categories
         let budget = cats.reduce(0) { $0 + $1.budgetCents }
@@ -54,6 +57,16 @@ public struct SpendToday: Codable, Sendable, Hashable {
         let evenNow = Cents((Double(budget) * m.pace).rounded())
         let ahead = spent - evenNow
         let status: Status = cashTight ? .tight : left < 0 ? .over : ahead > max(2_500, Cents((Double(budget) * 0.05).rounded())) ? .hot : .onTrack
+        if let byCategory {
+            // Category by category: today is what each category gives today (after today's spending) plus today's plans.
+            let todayCents = (byCategory.days[today.iso]?.cents ?? 0) + plannedToday
+            var laterDays: [String: Cents] = [:]
+            for (d, v) in byCategory.days where d > today.iso { laterDays[d] = v.cents }
+            let inMonth = laterDays.filter { $0.key <= m.end.iso }
+            return SpendToday(cents: min(todayCents, cash), cashCents: cash, budgetCents: todayCents, by: todayCents < cash ? .budget : .cash,
+                              status: status, budgetTotalCents: budget, leftCents: left, aheadCents: ahead,
+                              perDayCents: inMonth.isEmpty ? 0 : inMonth.values.reduce(0, +) / inMonth.count, daysLeft: daysLeft, days: laterDays)
+        }
         let byBudget = budgetToday < cash
         // "More room on Saturdays": the days after today share the pace by your choice, same total.
         let later = (0..<(daysLeft - 1)).map { today.adding(days: $0 + 1) }
@@ -74,6 +87,8 @@ public struct SpendToday: Codable, Sendable, Hashable {
     /// the budget's pace, plus that day's plans. Past days, later months, or no budgets: cash's amount as it is.
     public static func paceLimit(_ st: SpendToday?, today: Day, date: Day, base: Cents, event: Cents) -> Cents {
         if let st, date == today { return st.cents }
+        // Category by category: the day's budget by each category's rhythm, never more than cash allows.
+        if let st, date > today, let b = st.days?[date.iso] { return min(base, b) + event }
         guard let st, st.budgetCents != nil, date >= today, today.days(until: date) < st.daysLeft else { return base + event }
         return min(base, Cents((Double(st.perDayCents) * (st.room?[date.iso] ?? 1)).rounded(.down))) + event
     }

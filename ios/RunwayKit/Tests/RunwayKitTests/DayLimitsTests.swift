@@ -17,6 +17,9 @@ struct DayLimitsTests {
         let baselineByDay: [String: Cents]
         let leanDates: [Day]
         let leanReasons: [String: [String]]
+        let rhythms: [String: CategoryRhythm]
+        let budgetDays: BudgetDays?
+        let spend: SpendToday
     }
 
     @Test("Daily limits match the website")
@@ -36,7 +39,10 @@ struct DayLimitsTests {
                 #expect(shape == nil && c.shape == nil, "\(c.name) shape")
             }
             #expect(DayShape.leanDays(c.input, today: c.input.today, until: until) == c.lean, "\(c.name) lean")
+            #expect(CategoryDays.rhythms(c.input, today: c.input.today) == c.rhythms, "\(c.name) rhythms")
             let mine = DayLimits.of(c.input)
+            #expect(mine.budgetDays == c.budgetDays, "\(c.name) budget days")
+            #expect(mine.spend == c.spend, "\(c.name) spend today")
             #expect(mine.plan.days == c.days, "\(c.name) days")
             #expect(mine.plan.todayCap == c.todayCap, "\(c.name) today")
             #expect(mine.baselineByDay == c.baselineByDay, "\(c.name) baseline")

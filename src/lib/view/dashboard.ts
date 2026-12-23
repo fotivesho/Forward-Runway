@@ -2,7 +2,7 @@ import { aliasesFrom } from "./series";
 import { calendarCoverage, type Coverage } from "../calendar/coverage";
 import { findDuplicates } from "../calendar/duplicates";
 import { estimateEventCost, normalizeTitle, similarity, type CostEstimate, type Correction } from "../calendar/estimate";
-import { addDays, diffDays, parts, startOfMonth, type ISODate } from "../dates";
+import { addDays, addMonths, diffDays, parts, startOfMonth, type ISODate } from "../dates";
 import { allocate, type Cents } from "../money";
 import {
   buildForecast,
@@ -29,7 +29,9 @@ import {
   type AffordCheck,
 } from "../engine";
 import { toEngineInput, type CalendarEvent, type Snapshot } from "../data/snapshot";
-import { dayRoom, dayShape, leanDays } from "./day-shape";
+import { dayRoom, dayShape, leanDays, tripLater } from "./day-shape";
+import { budgetDayReasons, budgetDays, categoryRhythms, type BudgetDays } from "./category-days";
+import { notSpendingTxn } from "../categories";
 import { predict, spendModel } from "./patterns";
 import { biasByCategory, learnedCost, planResults } from "./actuals";
 import { exploreData } from "./explore";
@@ -126,6 +128,8 @@ export interface DashboardModel {
   } | null;
   leanDates: ISODate[];
   leanReasons: Record<ISODate, string[]>;
+  /** Your budgets day by day, category by category (category-days.ts); null without everyday budgets. */
+  budgetDays: BudgetDays | null;
   found: import("./recurring").RecurringSuggestion[];
   /**
    * Everyday safe-to-spend for each day of the forecast, before any plan that day: what's left in
@@ -275,7 +279,26 @@ export function buildDashboard(s: Snapshot, today: ISODate, horizon: number, now
   const shape = dayShape(s, today, forecast90.endDate);
   const leanMap = leanDays(s, today, forecast90.endDate);
   const leanDates = new Set<ISODate>();
-  const plan = planDailySpending(input, forecast90, planned, { calendarIncomplete: coverage.incomplete, dayWeights: shape?.weights, dayReasons: shape?.reasons });
+  // Your budgets, day by day: each category's money on the days it really happens (category-days.ts).
+  // Cash is still the ceiling: a pay period's free money follows this shape, and never gives a day more.
+  const rhythms = categoryRhythms(s, today);
+  const spentTodayBy: Record<string, Cents> = {};
+  for (const t of s.transactions) {
+    if (t.date !== today || t.status !== "posted" || t.direction !== "out" || t.flexible === false || t.excluded || notSpendingTxn(t)) continue;
+    spentTodayBy[t.category || "Other"] = (spentTodayBy[t.category || "Other"] ?? 0) + t.amountCents;
+  }
+  const monthStarts: ISODate[] = [];
+  for (let d = startOfMonth(today); d <= forecast90.endDate; d = addMonths(d, 1)) monthStarts.push(d);
+  const byCategory = (plans: Parameters<typeof budgetMonth>[3]): { now: BudgetMonth; days: BudgetDays | null } => {
+    const months = monthStarts.map((d) => budgetMonth(s, today, d, plans));
+    const now = months[0]!;
+    const has = now.everyday.categories.some((c) => c.budgetCents > 0);
+    return { now, days: has ? budgetDays(months, rhythms, today, forecast90.endDate, { spentToday: spentTodayBy, room: dayRoom(s), later: tripLater(s, today) }) : null };
+  };
+  // A first pass with each plan at what you plan to spend, to shape the cash; the final one follows the advisor below.
+  const firstPass = byCategory(events.filter((v) => !v.duplicate).map((v) => ({ id: v.event.id, title: v.event.title, date: v.event.date, cents: v.plannedCents, category: planCategory(v) }))).days;
+  const budgetWeights = firstPass ? Object.fromEntries(Object.entries(firstPass.days).map(([d, v]) => [d, d === today ? Math.max(v.cents, firstPass.todayStartCents) : v.cents])) : null;
+  const plan = planDailySpending(input, forecast90, planned, { calendarIncomplete: coverage.incomplete, dayWeights: budgetWeights ?? shape?.weights, dayReasons: shape?.reasons });
   const adviceById = new Map(plan.advice.map((a) => [a.eventId, a]));
   for (const v of events) v.advice = adviceById.get(v.event.id) ?? null;
   // A plan on your calendar counts at what you plan to spend, everywhere (the cash forecast already
@@ -445,8 +468,9 @@ export function buildDashboard(s: Snapshot, today: ISODate, horizon: number, now
     const ds: ISODate[] = [];
     for (let d = p.start; d <= p.end && d <= forecast90.endDate; d = addDays(d, 1)) ds.push(d);
     const lean = free < 100 * ds.length;
-    // Even across the days: one steady number a day ahead (the weekday rhythm shapes only this pay period).
-    const w = ds.map(() => 1);
+    // By your budgets' days when you have budgets (each category on the days it happens); otherwise even.
+    const bw = ds.map((d) => budgetWeights?.[d] ?? 0);
+    const w = bw.some((x) => x > 0) ? bw.map((x) => Math.max(0.1, x)) : ds.map(() => 1);
     const tw = w.reduce((a, b) => a + b, 0) || 1;
     // Lean: your usual needs for the stretch, spread evenly, so no day reads $0 beside a $69 one.
     const leanEach = Math.floor(ds.reduce((t, d) => t + (leanMap[d]?.cents ?? 0), 0) / Math.max(1, ds.length));
@@ -481,8 +505,15 @@ export function buildDashboard(s: Snapshot, today: ISODate, horizon: number, now
   }
 
   const monthPlans = events.filter((v) => !v.duplicate).map((v) => ({ id: v.event.id, title: v.event.title, date: v.event.date, cents: v.advice?.capCents ?? 0, category: planCategory(v) }));
-  const budgetNow = budgetMonth(s, today, today, monthPlans);
-  const st = spendToday(budgetNow, today, plan.todayCap.capCents, leanDates.has(today) || plan.allowance.status === "shortfall", plan.todayCap.spentCents, dayRoom(s));
+  const final = byCategory(monthPlans);
+  const budgetNow = final.now;
+  const st = spendToday(budgetNow, today, plan.todayCap.capCents, leanDates.has(today) || plan.allowance.status === "shortfall", plan.todayCap.spentCents, dayRoom(s), final.days);
+  // Each day's limit in words: what each category gives it, and why (lean days keep their needs-only lines).
+  const dayWhy: Record<ISODate, string[]> = {};
+  if (final.days) {
+    for (const [d, v] of Object.entries(final.days.days)) if (!leanDates.has(d as ISODate) && v.parts.length) dayWhy[d as ISODate] = budgetDayReasons(v);
+    for (const d of plan.days) if (!d.lean && dayWhy[d.date]) d.reasons = dayWhy[d.date];
+  }
 
   return {
     today,
@@ -525,7 +556,8 @@ export function buildDashboard(s: Snapshot, today: ISODate, horizon: number, now
     // Lean mode: from today until the first day that isn't short.
     lean: leanDates.has(today) ? leanWhy(s, today, forecast90, plan.allowance.shortfallCents, forecast90.days.find((d) => d.date > today && !leanDates.has(d.date))?.date ?? forecast90.endDate, plan.allowance.bindDate, everydayPaySplit(input)) : null,
     leanDates: [...leanDates],
-    leanReasons: Object.fromEntries([...leanDates].map((d) => [d, leanMap[d]?.reasons ?? []])),
+    leanReasons: { ...dayWhy, ...Object.fromEntries([...leanDates].map((d) => [d, leanMap[d]?.reasons ?? []])) },
+    budgetDays: final.days,
     checkins: planResults(s, today, 10).filter((r) => r.actual && !r.confirmed).slice(0, 3),
     // Just connected a bank: what repeats in its history, to review once.
     found:

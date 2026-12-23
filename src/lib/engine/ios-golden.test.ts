@@ -11,6 +11,7 @@
 import { duplicateRules, repeatsOf } from "@/lib/view/repeats";
 import { autopilot, needsLook } from "@/lib/view/autopilot";
 import { activityMonth, plannedCharges, whyMoved } from "@/lib/view/activity";
+import { categoryRhythms } from "@/lib/view/category-days";
 import { moneyProfile, protectedGoalAccounts } from "@/lib/view/profile";
 import type { RecurringRule } from "@/lib/engine";
 import { describe, expect, test } from "vitest";
@@ -705,6 +706,9 @@ describe("iOS golden fixtures", () => {
         baselineByDay: m.baselineByDay,
         leanDates: m.leanDates,
         leanReasons: m.leanReasons,
+        rhythms: Object.fromEntries(categoryRhythms(snap, today)),
+        budgetDays: m.budgetDays,
+        spend: m.spendToday,
       };
     });
     sync("day-limits.json", cases);
@@ -967,6 +971,9 @@ describe("iOS golden fixtures", () => {
         baselineByDay: m.baselineByDay,
         leanDates: m.leanDates,
         payPeriods: m.payPeriods,
+        own: Object.fromEntries((s.categorySettings ?? []).filter((c) => c.monthlyBudgetCents != null).map((c) => [c.name, c.monthlyBudgetCents])),
+        budgetDays: m.budgetDays,
+        spend: m.spendToday,
         capDays: capDays(m, today),
         nextPayday: m.nextPayday,
         planned: m.planned,

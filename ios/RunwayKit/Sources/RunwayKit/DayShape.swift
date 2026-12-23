@@ -255,6 +255,11 @@ public struct DayLimits: Sendable {
     public var usualByDay: [Day: Cents]? = nil
     /// When today is lean: until when, and why (dashboard.ts's lean).
     public var lean: LeanWhy? = nil
+    /// Your budgets day by day, category by category (CategoryDays); nil without everyday budgets.
+    public var budgetDays: BudgetDays? = nil
+    /// Today's number with both rules in it (dashboard.ts's spendToday), and this month's budget behind it.
+    public var spend: SpendToday? = nil
+    public var budgetNow: BudgetMonth? = nil
 
     /// dashboard.ts leanWhy: the biggest payment up to your tightest day, and about how much more cash
     /// would let every day until then run at your usual pace with your minimum intact.
@@ -346,8 +351,43 @@ public struct DayLimits: Sendable {
         let shape = DayShape.dayShape(input, today: today, until: forecast90.endDate)
         let leanMap = DayShape.leanDays(input, today: today, until: forecast90.endDate)
         var leanDates = Set<Day>()
+        // Your budgets, day by day: each category's money on the days it really happens (category-days.ts).
+        // Cash is still the ceiling: a pay period's free money follows this shape, and never gives a day more.
+        let rhythms = CategoryDays.rhythms(input, today: today)
+        var spentTodayBy: [String: Cents] = [:]
+        for t in input.transactions {
+            if t.date != today || t.status != .posted || t.direction != .outflow || t.flexible == false || t.excluded == true || Patterns.notSpendingTxn(t) { continue }
+            spentTodayBy[CategoryDays.nameOf(t), default: 0] += t.amountCents
+        }
+        var monthStarts: [Day] = []
+        var ms = today.startOfMonth
+        while ms <= forecast90.endDate {
+            monthStarts.append(ms)
+            ms = ms.adding(months: 1)
+        }
+        let own = input.budgets ?? [:]
+        let prefs = input.budgetPrefs ?? Budget.Prefs()
+        func planCategory(_ v: EventView) -> String? {
+            SmartEstimate.planCategory(title: v.event.title, category: v.event.category, estimateCategory: v.estimate.category)
+        }
+        func byCategory(_ plans: [Budget.MonthPlan]) -> (now: BudgetMonth, days: BudgetDays?) {
+            let months = monthStarts.map { Budget.month(input, month: $0, own: own, plans: plans, prefs: prefs) }
+            let has = months[0].everyday.categories.contains { $0.budgetCents > 0 }
+            return (months[0], has ? CategoryDays.budgetDays(months, rhythms: rhythms, today: today, until: forecast90.endDate, spentToday: spentTodayBy,
+                                                             room: input.dayRoom ?? [:], later: (input.tripLater ?? [:]).filter { $0.value > today }) : nil)
+        }
+        // A first pass with each plan at what you plan to spend, to shape the cash; the final one follows the advisor below.
+        let firstPass = byCategory(events.filter { $0.duplicate == nil }.map {
+            Budget.MonthPlan(id: $0.event.id, title: $0.event.title, date: $0.event.date, cents: $0.plannedCents, category: planCategory($0))
+        }).days
+        var budgetWeights: [String: Double]?
+        if let firstPass {
+            var w: [String: Double] = [:]
+            for (d, v) in firstPass.days { w[d] = Double(d == today.iso ? max(v.cents, firstPass.todayStartCents) : v.cents) }
+            budgetWeights = w
+        }
         var plan = Advisor.planDailySpending(input, forecast: forecast90, events: planned,
-                                             options: PlanOptions(calendarIncomplete: calendarIncomplete, dayWeights: shape?.weights, dayReasons: shape?.reasons))
+                                             options: PlanOptions(calendarIncomplete: calendarIncomplete, dayWeights: budgetWeights ?? shape?.weights, dayReasons: shape?.reasons))
         // The advisor's own set-aside per plan (the affordability check keeps it, so it can still say "tight").
         var suggestedCap: [String: Cents] = [:]
         for a in plan.advice { suggestedCap[a.eventId] = a.capCents }
@@ -459,8 +499,9 @@ public struct DayLimits: Sendable {
                 d = d.adding(days: 1)
             }
             let lean = free < 100 * ds.count
-            // Half shaped by your weekday rhythm, half even: busier days get more, without $175 / $42 swings.
-            let w = ds.map { _ in 1.0 }
+            // By your budgets' days when you have budgets (each category on the days it happens); otherwise even.
+            let bw = ds.map { budgetWeights?[$0.iso] ?? 0 }
+            let w = bw.contains(where: { $0 > 0 }) ? bw.map { max(0.1, $0) } : ds.map { _ in 1.0 }
             var tw = w.reduce(0, +)
             if tw == 0 { tw = 1 }
             // Lean: your usual needs for the stretch, spread evenly, so no day reads $0 beside a $69 one.
@@ -492,7 +533,25 @@ public struct DayLimits: Sendable {
         }
         // On the website, today's cap is the first day itself, so it follows these changes.
         if let first = plan.days.first { plan.todayCap = first }
+        let monthPlans = events.filter { $0.duplicate == nil }.map {
+            Budget.MonthPlan(id: $0.event.id, title: $0.event.title, date: $0.event.date, cents: $0.advice?.capCents ?? 0, category: planCategory($0))
+        }
+        let final = byCategory(monthPlans)
+        let st = SpendToday.of(final.now, today: today, cashCents: plan.todayCap.capCents,
+                               cashTight: leanDates.contains(today) || plan.allowance.status == .shortfall,
+                               spentTodayCents: plan.todayCap.spentCents, room: input.dayRoom ?? [:], byCategory: final.days)
+        // Each day's limit in words: what each category gives it, and why (lean days keep their needs-only lines).
         var leanReasons: [String: [String]] = [:]
+        if let b = final.days {
+            for (d, v) in b.days where !v.parts.isEmpty {
+                if let day = Day(iso: d), leanDates.contains(day) { continue }
+                leanReasons[d] = CategoryDays.reasons(v)
+            }
+            for i in plan.days.indices where plan.days[i].lean != true {
+                if let why = leanReasons[plan.days[i].date.iso] { plan.days[i].reasons = why }
+            }
+            if let first = plan.days.first { plan.todayCap = first }
+        }
         for d in leanDates { leanReasons[d.iso] = leanMap[d.iso]?.reasons ?? [] }
         let lean = leanDates.contains(today)
             ? LeanWhy.of(input, f: forecast90, shortCents: plan.allowance.shortfallCents,
@@ -500,7 +559,8 @@ public struct DayLimits: Sendable {
                          bindDate: plan.allowance.bindDate, split: EverydayCash.paySplit(input))
             : nil
         return DayLimits(plan: plan, baselineByDay: baselineByDay, leanDates: leanDates, leanReasons: leanReasons, forecast90: forecast90,
-                         events: events, planned: planned, payPeriods: payPeriods, usualByDay: usualByDay, lean: lean)
+                         events: events, planned: planned, payPeriods: payPeriods, usualByDay: usualByDay, lean: lean,
+                         budgetDays: final.days, spend: st, budgetNow: final.now)
     }
 }
 

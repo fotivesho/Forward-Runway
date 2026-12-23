@@ -1,4 +1,5 @@
 import Foundation
+import SwiftData
 import RunwayKit
 
 /// Stored records → the engine's input. Anything unreadable is skipped rather than crashing the forecast.
@@ -62,6 +63,12 @@ enum EngineMapping {
         // "More room on Saturdays", as the website's day_room corrections.
         let room = DayRoomStore.load()
         if !room.isEmpty { input.dayRoom = room }
+        // Your budgets, so each day's limit places every category on the days it happens (category-days.ts).
+        if let context = accounts.first?.modelContext ?? settings?.modelContext {
+            let rows = (try? context.fetch(FetchDescriptor<CategoryBudgetRecord>())) ?? []
+            if !rows.isEmpty { input.budgets = Dictionary(rows.map { ($0.name, $0.monthlyCents) }, uniquingKeysWith: { _, last in last }) }
+        }
+        input.budgetPrefs = CloudSync.budgetPrefs()
         // Your plans count in the forecast, as on the website (toEngineInput's plans).
         return plans.isEmpty ? input : input.withPlans(plans)
     }

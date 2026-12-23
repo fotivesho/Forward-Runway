@@ -118,6 +118,14 @@ struct DayByDayCard: View {
                     .padding(.horizontal, 4)
             }
             roomCard
+            // Lumpy categories (gifts, a big buy) aren't on any day: they're there when it comes up.
+            let aside = (limits?.budgetDays?.reserves ?? []).filter { $0.month == today.startOfMonth && $0.cents >= 500 }
+            if !aside.isEmpty {
+                Text("\(Text("Set aside this month, not in any day’s limit:").fontWeight(.semibold).foregroundStyle(.primary)) \(aside.map { "\($0.category) \(Format.dollars($0.cents))" }.joined(separator: " · ")). It’s there when it comes up.")
+                    .font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                    .padding(12).frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Theme.surface, in: .rect(cornerRadius: 14, style: .continuous))
+            }
             // Dot key, as on the website.
             HStack(spacing: 10) {
                 keyItem(Theme.inflow, "Money in")
@@ -229,6 +237,8 @@ struct DayByDayCard: View {
                             .monospacedDigit()
                             .foregroundStyle(Theme.display)
                         if l.spent > 0 { Text("left").font(.caption2).foregroundStyle(.tertiary) }
+                        // A plan's money is on top of the everyday limit: say so on the row.
+                        if planTake(r) > 0 { Text("+\(Format.dollars(planTake(r))) plan").font(.caption2.weight(.medium)).foregroundStyle(Theme.info) }
                     } else {
                         Text("—").foregroundStyle(.tertiary)
                     }
@@ -368,6 +378,11 @@ struct DayByDayCard: View {
                 Text("\(Format.dollars(everyday(r))) everyday, plus \(Format.dollars(planTake(r))) set aside for \(r.plans.filter { $0.capCents > 0 }.map(\.title).joined(separator: " and ")).")
                     .font(.footnote).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
+            }
+            // A $0 day says why: the month's budgets are used up, or none of them lands on this weekday.
+            if r.limit != nil, everyday(r) == 0, !r.lean, let b = limits?.budgetDays,
+               let note = CategoryDays.emptyDayNote(b, date: r.date, monthName: r.date.date().formatted(.dateTime.month(.wide))) {
+                Text(note).font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             }
             if let l = r.limit {
                 // "Groceries likely" says nothing new on a day that already has a groceries bill scheduled.
