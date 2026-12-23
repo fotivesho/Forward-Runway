@@ -363,24 +363,24 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
   const days = all ? f.days : f.days.filter((d) => shortSet.has(d.date));
   const room = roomSuggestion(snapshot, today, pd.rows);
   const roomy = Object.entries(dayRoom(snapshot)).filter(([, r]) => r > 1).map(([wd]) => Number(wd));
+  // Lumpy categories (gifts, a big buy) aren't on any day: they're there when it comes up.
+  const aside = (m.budgetDays?.reserves ?? []).filter((x) => x.month === `${today.slice(0, 7)}-01` && x.cents >= 500);
   return (
     <section className="panel p-4 lg:p-5" aria-labelledby="days-title">
       <div>
       <div className="flex items-center justify-between gap-2">
       <h2 id="days-title" className="flex items-center text-base font-bold text-ink">
         Day by day
+        <Info label="Day by day">
+          Each day&apos;s limit, the same as on Today. Tap a day for how that weekday usually goes.
+          <span className="mt-1.5 block">The lights: taller means more room that day. Solid is known; outlined (and a ~ in the list) is a first look until that pay period starts. A dot above is a plan.</span>
+          <span className="mt-1.5 block">In the list, a green dot is money in, a red dot a bill, a blue dot a plan{pd.rows.some((x) => x.tripLikely) ? ", and a bulb a likely shop" : ""}.{pd.rows.some((x) => x.lean) ? " \u201CNeeds only\u201D: bills, savings and plans use up that pay period\u2019s spare cash." : ""}</span>
+          <span className="mt-1.5 block">In checking is your balance at each day&apos;s end. Card spending leaves it when the bill is paid.</span>
+          {aside.length > 0 && <span className="mt-1.5 block">Set aside this month, not in any day&apos;s limit: {aside.map((x, i) => <span key={x.category}>{i > 0 && " \u00B7 "}{x.category} <Money cents={x.cents} whole className="font-semibold" /></span>)}. It&apos;s there when it comes up.</span>}
+        </Info>
       </h2>
-        <div role="group" aria-label="How far ahead" className="flex rounded-full bg-surface-2 p-0.5">
-          {HORIZONS.map((h) => (
-            <button key={h} type="button" onClick={() => { setHorizon(h); setAll(true); }} aria-pressed={horizon === h}
-              className={`min-h-7 tap rounded-full px-2.5 text-[11px] font-bold transition ${horizon === h ? "bg-seg text-ink shadow-sm" : "text-muted hover:text-ink"}`}>
-              {h}d
-            </button>
-          ))}
-        </div>
       </div>
-      {/* What the rows mean, said once (instead of an ⓘ on the title). */}
-      <p className="mt-0.5 text-[13px] text-muted">Each day&apos;s limit, the same as on Today. Tap a day for how that weekday usually goes.</p>
+      <DayLights rows={pd.rows.slice(0, horizon)} today={today} open={open} onPick={(d) => { setAll(true); setOpen(d); requestAnimationFrame(() => document.getElementById(`day-${d}`)?.scrollIntoView({ block: "center", behavior: "smooth" })); }} />
       {slip != null && Math.abs(slip) >= 2_500 && (
         <p className={`mt-1 text-[11px] ${slip < 0 ? "text-warn" : "text-brand"}`}>
           {slip < 0 ? "↓" : "↑"} Your low point is <Money cents={Math.abs(slip)} whole /> {slip < 0 ? "lower" : "higher"} than last time{slip < 0 ? ": spending ran over your limits" : ""}
@@ -388,28 +388,6 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
       )}
       {room && <RoomCard s={room} />}
       {roomy.length > 0 && <RoomUndo days={roomy} />}
-      {(() => {
-        // Lumpy categories (gifts, a big buy) aren't on any day: they're there when it comes up.
-        const aside = (m.budgetDays?.reserves ?? []).filter((x) => x.month === `${today.slice(0, 7)}-01` && x.cents >= 500);
-        if (!aside.length) return null;
-        return (
-          <p className="mt-2 rounded-xl bg-surface-2/60 px-3 py-2 text-[13px] leading-snug text-muted">
-            <span className="font-semibold text-ink">Set aside this month, not in any day&apos;s limit:</span>{" "}
-            {aside.map((x, i) => <span key={x.category}>{i > 0 && " · "}{x.category} <Money cents={x.cents} whole className="font-semibold text-ink" /></span>)}. It&apos;s there when it comes up.
-          </p>
-        );
-      })()}
-      {/* Dot key: what the little marks next to a day mean. */}
-      <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 px-1 text-[11px] text-muted" aria-label="Key">
-        <span className="flex items-center gap-1"><span aria-hidden className="h-1.5 w-1.5 rounded-full bg-in" />Money in</span>
-        <span className="flex items-center gap-1"><span aria-hidden className="h-1.5 w-1.5 rounded-full bg-out" />Bill</span>
-        <span className="flex items-center gap-1"><span aria-hidden className="h-1.5 w-1.5 rounded-full bg-info" />Plan</span>
-        {pd.rows.some((x) => x.tripLikely) && <span className="flex items-center gap-1"><Lightbulb size={11} className="text-warn" aria-hidden />Likely shop</span>}
-        <span className="flex items-center gap-1"><span aria-hidden className="font-semibold text-faint">~</span>First look</span>
-        {pd.rows.some((x) => x.lean) && <span className="flex items-center gap-1"><span aria-hidden className="font-medium text-warn/80">needs only</span>bills, savings and plans use up that pay period&apos;s spare cash</span>}
-      </p>
-      {/* Why a big limit can barely move the balance: card spending leaves checking on the bill's day. */}
-      <p className="mt-1 px-1 text-[11px] text-faint">In checking: your balance at each day's end. Card spending leaves it when the bill is paid.</p>
       <BudgetPills days={m.budgetDays} today={today} snapshot={snapshot} usualByDay={m.usualByDay} className="mt-3 px-1" />
       <div className="mt-2 grid grid-cols-[minmax(0,1fr)_auto_auto] gap-x-3 px-1 text-[11px] font-semibold uppercase tracking-wide text-faint">
         <span>Day</span><span className="w-16 text-right">Limit</span><span className="w-20 text-right">In checking</span>
@@ -428,7 +406,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
           const cardItems = d.nonCashItems.filter((it) => it.kind === "card_purchase");
           const marks = d.items.length + cardItems.length + plans.length;
           return (
-            <li key={d.date} className={low ? "rounded-xl bg-warn/10" : undefined}>
+            <li key={d.date} id={`day-${d.date}`} className={low ? "rounded-xl bg-warn/10" : undefined}>
               <button type="button" onClick={() => setOpen(on ? null : d.date)} aria-expanded={on} className="grid w-full grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-3 px-1 py-2 text-left">
                 <span className="min-w-0">
                 <span className="flex min-w-0 items-center gap-1.5 whitespace-nowrap text-sm">
@@ -602,9 +580,8 @@ function RoomCard({ s }: { s: RoomSuggestion }) {
   if (done) return <p className="mt-3 rounded-2xl bg-surface-2/70 px-3.5 py-3 text-[13px] text-muted" aria-live="polite">{done}</p>;
   return (
     <div className="mt-3 rounded-2xl bg-surface-2/70 p-3.5">
-      <p className="flex items-center gap-1.5 text-[15px] font-semibold text-ink"><Lightbulb size={14} className="text-brand" aria-hidden />Give {day} more room?</p>
-      <p className="mt-1 text-[13px] leading-snug text-muted">
-        Your last 6 {day} came to about <Money cents={s.typical} whole />, but get <Money cents={s.limit} whole />. Take a little from the other days instead: same total, same budgets.
+      <p className="flex items-center gap-1.5 text-[15px] font-semibold text-ink"><Lightbulb size={14} className="text-brand" aria-hidden />Give {day} more room?
+        <Info label={`More room on ${day}`}>Your last 6 {day} came to about <Money cents={s.typical} whole />, but get <Money cents={s.limit} whole />. Taking a little from the other days keeps the same total and the same budgets.</Info>
       </p>
       <div className="mt-3 flex flex-wrap gap-2">
         <button type="button" disabled={busy} onClick={() => answer(s.mult, `${day} get more room now. The other days give a little.`)} className="btn btn-primary btn-sm">More room on {day}</button>
@@ -634,5 +611,37 @@ function RoomUndo({ days }: { days: number[] }) {
       More room on {names.join(" and ")}, by your choice.
       <button type="button" disabled={busy} onClick={back} className="inline-flex min-h-9 tap items-center font-semibold text-brand-strong">Back to even</button>
     </p>
+  );
+}
+
+/** The lights, as on Today: one capsule per day on a baseline. Height is the day's room; solid is known,
+ *  outline is a first look; a dot above is a plan. Tap one to open its day below. */
+function DayLights({ rows, today, open, onPick }: { rows: ReturnType<typeof planDays>["rows"]; today: ISODate; open: ISODate | null; onPick: (d: ISODate) => void }) {
+  // The everyday room, as the list shows it: a plan's money is the dot, not the height.
+  const amount = (r: (typeof rows)[number]) => (r.limit ? Math.max(0, r.limit.cents - r.plans.reduce((t, p) => t + p.capCents, 0)) + (r.date === today ? r.limit.spent : 0) : 0);
+  // Scaled to a high-but-ordinary day, so one huge day doesn't flatten the rest.
+  const sorted = rows.map(amount).sort((x, y) => x - y);
+  const tallest = Math.max(1, sorted[Math.floor((sorted.length - 1) * 0.9)] ?? 1);
+  if (rows.length < 2) return null;
+  return (
+    <div className="-mx-1 mt-3 overflow-x-auto px-1 pb-1" role="group" aria-label="The days ahead">
+      <ol className="flex h-[64px] items-end gap-[3px]">
+        {rows.map((r, i) => {
+          const h = 12 + Math.round(40 * Math.min(1, amount(r) / tallest));
+          const firm = r.limit?.firm ?? false;
+          const tone = r.lean ? "var(--color-warn)" : "var(--color-brand)";
+          const on = open === r.date;
+          return (
+            <li key={r.date} className="flex h-full min-w-[7px] flex-1 flex-col items-center justify-end">
+              <button type="button" onClick={() => onPick(r.date)} aria-pressed={on} aria-label={`${formatShort(r.date)}${r.limit ? `, ${dollars(r.limit.cents)}` : ""}${firm ? "" : ", first look"}${r.plans.length ? ", plan" : ""}`} className="flex h-full w-full flex-col items-center justify-end gap-1">
+                <span aria-hidden className={`h-1 w-1 rounded-full ${r.plans.length ? "bg-ink" : ""}`} />
+                <span aria-hidden className="light block w-full max-w-[10px] rounded-full" style={{ height: h, animationDelay: `${Math.min(i, 40) * 12}ms`, background: firm ? tone : "transparent", boxShadow: `${firm ? "" : `inset 0 0 0 1.25px color-mix(in srgb, ${tone} 55%, transparent)`}${on ? `${firm ? "" : ", "}0 0 0 2px var(--color-ink)` : ""}` || undefined }} />
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+      <p className="mt-1 flex justify-between text-[13px] text-faint"><span>Today</span><span>{formatShort(rows[rows.length - 1]!.date)}</span></p>
+    </div>
   );
 }
