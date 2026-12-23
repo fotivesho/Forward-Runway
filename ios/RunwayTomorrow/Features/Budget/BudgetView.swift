@@ -322,8 +322,6 @@ private struct BudgetHero: View {
         let aheadIn = month.mode == .plan ? 0 : min(month.everyday.planned, max(0, budgets - spentIn))
         // Left is the rows' own sum: a category past its budget (spent plus plans) counts against it, as on the website.
         let overInRows = month.mode == .plan ? 0 : month.everyday.categories.reduce(0) { $0 + max(0, $1.spentCents + $1.plannedCents - $1.budgetCents) }
-        // The category furthest past its budget, named in the headline (as on the website).
-        let worstOver = month.mode == .plan ? nil : month.everyday.categories.map { ($0.category, $0.spentCents + $0.plannedCents - $0.budgetCents) }.filter { $0.1 >= 100 }.max { $0.1 < $1.1 }
         let net = budgets - spent - aheadIn - overInRows
         let leftIn = max(0, net)
         // Spent past a category's budget: part of "planned", so it gets its own piece, as on the website.
