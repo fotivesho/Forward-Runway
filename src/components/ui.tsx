@@ -72,7 +72,7 @@ export function Notice({ tone = "info", title, children }: { tone?: "info" | "wa
 /** A page title. `subtitle` is kept for screen readers only (titles carry no ⓘ); `note` shows as a small line under it. */
 export function PageHeader({ title, subtitle, note, action }: { title: string; subtitle?: React.ReactNode; note?: React.ReactNode; action?: React.ReactNode }) {
   return (
-    <header className="mb-4 flex flex-wrap items-end justify-between gap-3">
+    <header className="mb-4 flex min-h-11 flex-wrap items-end justify-between gap-3 max-lg:[&>*:nth-child(2)]:w-full">
       <div>
         <h1 data-title={title} className="font-display text-3xl leading-tight text-display">
           {title}

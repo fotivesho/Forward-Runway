@@ -34,8 +34,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
      <CategoryStylesProvider hidden={snapshot.hiddenCategories ?? []} styles={Object.fromEntries((snapshot.categorySettings ?? []).filter((c) => c.icon || c.color).map((c) => [c.name, { icon: c.icon, color: c.color }]))}>
       {plaidMode() !== "off" && <BankAutoSync />}
       <div className="mx-auto min-h-dvh max-w-7xl px-4 pb-44 pt-4 sm:px-6 lg:pb-28">
-        <header className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <Link href="/app" className="flex items-center">
+        <header className="pointer-events-none relative z-10 -mb-11 flex h-11 items-center justify-end gap-3 lg:pointer-events-auto lg:mb-4 lg:h-auto lg:flex-wrap lg:justify-between [&>*]:pointer-events-auto">
+          <Link href="/app" className="hidden items-center lg:flex">
             <Logo />
           </Link>
           <div className="flex items-center gap-0.5 text-sm">
