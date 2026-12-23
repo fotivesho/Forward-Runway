@@ -7943,19 +7943,19 @@
     {
      "month": "2027-03-01",
      "category": "Entertainment",
-     "cents": 1317,
+     "cents": 1389,
      "kind": "lumpy"
     },
     {
      "month": "2027-03-01",
      "category": "Dining",
-     "cents": 58812,
+     "cents": 62616,
      "kind": "weekdays"
     },
     {
      "month": "2027-03-01",
      "category": "Shopping",
-     "cents": 36923,
+     "cents": 39330,
      "kind": "weekdays"
     },
     {
@@ -7967,7 +7967,7 @@
     {
      "month": "2027-03-01",
      "category": "Coffee",
-     "cents": 2773,
+     "cents": 2990,
      "kind": "weekdays"
     }
    ],
@@ -7985,7 +7985,7 @@
     {
      "month": "2027-03-01",
      "category": "Groceries",
-     "cents": 16500
+     "cents": 10000
     }
    ],
    "monthOver": [],
@@ -13198,33 +13198,33 @@
    "2027-02-16": 2045,
    "2027-02-17": 4390,
    "2027-02-18": 14406,
-   "2027-02-19": 4762,
+   "2027-02-19": 4761,
    "2027-02-20": 11224,
    "2027-02-21": 10698,
    "2027-02-22": 11067,
    "2027-02-23": 1908,
    "2027-02-24": 4099,
    "2027-02-25": 9027,
-   "2027-02-26": 10138,
+   "2027-02-26": 10137,
    "2027-02-27": 11222,
    "2027-02-28": 10698,
-   "2027-03-01": 7542,
-   "2027-03-02": 6491,
-   "2027-03-03": 5508,
-   "2027-03-04": 9920,
-   "2027-03-05": 5707,
-   "2027-03-06": 16253,
-   "2027-03-07": 12593,
-   "2027-03-08": 6390,
-   "2027-03-09": 2233,
+   "2027-03-01": 7543,
+   "2027-03-02": 6492,
+   "2027-03-03": 5509,
+   "2027-03-04": 9919,
+   "2027-03-05": 5708,
+   "2027-03-06": 16251,
+   "2027-03-07": 12592,
+   "2027-03-08": 6391,
+   "2027-03-09": 2235,
    "2027-03-10": 7933,
-   "2027-03-11": 9920,
-   "2027-03-12": 5707,
-   "2027-03-13": 12987,
-   "2027-03-14": 15859,
-   "2027-03-15": 6390,
-   "2027-03-16": 2233,
-   "2027-03-17": 4666,
+   "2027-03-11": 9919,
+   "2027-03-12": 5708,
+   "2027-03-13": 12986,
+   "2027-03-14": 15857,
+   "2027-03-15": 6391,
+   "2027-03-16": 2235,
+   "2027-03-17": 4668,
    "2027-03-18": 11843,
    "2027-03-19": 5126,
    "2026-12-20": 27162,
@@ -13654,7 +13654,7 @@
    "2027-03-07": [
     "Dining $78 · usual for Sundays",
     "Shopping $18 · usual for Sundays",
-    "Small things $2 · coffee, entertainment"
+    "Small things $2 · entertainment, coffee"
    ],
    "2027-03-08": [
     "Shopping $25 · usual for Mondays",
@@ -13692,7 +13692,7 @@
     "Dining $78 · usual for Sundays",
     "Transport $25 · likely, you go about every 4 days",
     "Shopping $18 · usual for Sundays",
-    "Small things $2 · coffee, entertainment"
+    "Small things $2 · entertainment, coffee"
    ],
    "2027-03-15": [
     "Shopping $25 · usual for Mondays",
@@ -15918,7 +15918,7 @@
      ]
     },
     "2027-03-01": {
-     "cents": 4951,
+     "cents": 4952,
      "parts": [
       {
        "category": "Shopping",
@@ -15940,14 +15940,14 @@
       },
       {
        "category": "Entertainment",
-       "cents": 78,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-02": {
-     "cents": 4261,
+     "cents": 4262,
      "parts": [
       {
        "category": "Transport",
@@ -15970,14 +15970,14 @@
       },
       {
        "category": "Entertainment",
-       "cents": 78,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-03": {
-     "cents": 3616,
+     "cents": 3617,
      "parts": [
       {
        "category": "Dining",
@@ -15999,14 +15999,14 @@
       },
       {
        "category": "Entertainment",
-       "cents": 78,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-04": {
-     "cents": 7684,
+     "cents": 7686,
      "parts": [
       {
        "category": "Shopping",
@@ -16028,14 +16028,14 @@
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-05": {
-     "cents": 4421,
+     "cents": 4423,
      "parts": [
       {
        "category": "Dining",
@@ -16051,14 +16051,14 @@
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-06": {
-     "cents": 12590,
+     "cents": 12592,
      "parts": [
       {
        "category": "Dining",
@@ -16081,7 +16081,7 @@
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       },
@@ -16094,7 +16094,7 @@
      ]
     },
     "2027-03-07": {
-     "cents": 9755,
+     "cents": 9757,
      "parts": [
       {
        "category": "Dining",
@@ -16109,21 +16109,21 @@
        "why": "usual for Sundays"
       },
       {
+       "category": "Entertainment",
+       "cents": 79,
+       "kind": "even",
+       "why": "spread over the days left"
+      },
+      {
        "category": "Coffee",
        "cents": 78,
        "kind": "weekdays",
        "why": "usual for Sundays"
-      },
-      {
-       "category": "Entertainment",
-       "cents": 77,
-       "kind": "even",
-       "why": "spread over the days left"
       }
      ]
     },
     "2027-03-08": {
-     "cents": 4950,
+     "cents": 4952,
      "parts": [
       {
        "category": "Shopping",
@@ -16145,14 +16145,14 @@
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-09": {
-     "cents": 1730,
+     "cents": 1732,
      "parts": [
       {
        "category": "Dining",
@@ -16168,14 +16168,14 @@
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-10": {
-     "cents": 6145,
+     "cents": 6147,
      "parts": [
       {
        "category": "Transport",
@@ -16204,14 +16204,14 @@
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-11": {
-     "cents": 7684,
+     "cents": 7686,
      "parts": [
       {
        "category": "Shopping",
@@ -16233,14 +16233,14 @@
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-12": {
-     "cents": 4421,
+     "cents": 4423,
      "parts": [
       {
        "category": "Dining",
@@ -16256,14 +16256,14 @@
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-13": {
-     "cents": 10060,
+     "cents": 10062,
      "parts": [
       {
        "category": "Dining",
@@ -16279,7 +16279,7 @@
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       },
@@ -16292,7 +16292,7 @@
      ]
     },
     "2027-03-14": {
-     "cents": 12285,
+     "cents": 12287,
      "parts": [
       {
        "category": "Dining",
@@ -16314,21 +16314,21 @@
        "why": "usual for Sundays"
       },
       {
+       "category": "Entertainment",
+       "cents": 79,
+       "kind": "even",
+       "why": "spread over the days left"
+      },
+      {
        "category": "Coffee",
        "cents": 78,
        "kind": "weekdays",
        "why": "usual for Sundays"
-      },
-      {
-       "category": "Entertainment",
-       "cents": 77,
-       "kind": "even",
-       "why": "spread over the days left"
       }
      ]
     },
     "2027-03-15": {
-     "cents": 4950,
+     "cents": 4952,
      "parts": [
       {
        "category": "Shopping",
@@ -16350,14 +16350,14 @@
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-16": {
-     "cents": 1730,
+     "cents": 1732,
      "parts": [
       {
        "category": "Dining",
@@ -16373,14 +16373,14 @@
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-17": {
-     "cents": 3615,
+     "cents": 3617,
      "parts": [
       {
        "category": "Dining",
@@ -16402,14 +16402,14 @@
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-18": {
-     "cents": 10214,
+     "cents": 10216,
      "parts": [
       {
        "category": "Shopping",
@@ -16438,14 +16438,14 @@
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-19": {
-     "cents": 4421,
+     "cents": 4422,
      "parts": [
       {
        "category": "Dining",
@@ -16461,7 +16461,7 @@
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 78,
        "kind": "even",
        "why": "spread over the days left"
       }
@@ -16520,19 +16520,19 @@
     {
      "month": "2027-03-01",
      "category": "Dining",
-     "cents": 13755,
+     "cents": 15528,
      "kind": "weekdays"
     },
     {
      "month": "2027-03-01",
      "category": "Shopping",
-     "cents": 10658,
+     "cents": 11751,
      "kind": "weekdays"
     },
     {
      "month": "2027-03-01",
      "category": "Coffee",
-     "cents": 254,
+     "cents": 354,
      "kind": "weekdays"
     }
    ],
@@ -16541,11 +16541,6 @@
      "month": "2026-12-01",
      "category": "Entertainment",
      "cents": 3850
-    },
-    {
-     "month": "2027-03-01",
-     "category": "Groceries",
-     "cents": 3000
     }
    ],
    "monthOver": [],
@@ -16655,25 +16650,25 @@
     "2027-02-26": 6655,
     "2027-02-27": 7367,
     "2027-02-28": 7023,
-    "2027-03-01": 4951,
-    "2027-03-02": 4261,
-    "2027-03-03": 3616,
-    "2027-03-04": 7684,
-    "2027-03-05": 4421,
-    "2027-03-06": 12590,
-    "2027-03-07": 9755,
-    "2027-03-08": 4950,
-    "2027-03-09": 1730,
-    "2027-03-10": 6145,
-    "2027-03-11": 7684,
-    "2027-03-12": 4421,
-    "2027-03-13": 10060,
-    "2027-03-14": 12285,
-    "2027-03-15": 4950,
-    "2027-03-16": 1730,
-    "2027-03-17": 3615,
-    "2027-03-18": 10214,
-    "2027-03-19": 4421
+    "2027-03-01": 4952,
+    "2027-03-02": 4262,
+    "2027-03-03": 3617,
+    "2027-03-04": 7686,
+    "2027-03-05": 4423,
+    "2027-03-06": 12592,
+    "2027-03-07": 9757,
+    "2027-03-08": 4952,
+    "2027-03-09": 1732,
+    "2027-03-10": 6147,
+    "2027-03-11": 7686,
+    "2027-03-12": 4423,
+    "2027-03-13": 10062,
+    "2027-03-14": 12287,
+    "2027-03-15": 4952,
+    "2027-03-16": 1732,
+    "2027-03-17": 3617,
+    "2027-03-18": 10216,
+    "2027-03-19": 4422
    }
   }
  },
@@ -31088,62 +31083,62 @@
    "2027-07-17": 15580,
    "2027-07-18": 7245,
    "2027-07-19": 7674,
-   "2027-07-20": 10784,
-   "2027-07-21": 6165,
-   "2027-07-22": 14383,
-   "2027-07-23": 16015,
-   "2027-07-24": 16282,
-   "2027-07-25": 2284,
-   "2027-07-26": 12858,
-   "2027-07-27": 11233,
-   "2027-07-28": 6165,
-   "2027-07-29": 9096,
-   "2027-07-30": 20851,
-   "2027-07-31": 16731,
-   "2027-08-01": 2015,
-   "2027-08-02": 6750,
-   "2027-08-03": 15678,
-   "2027-08-04": 5920,
-   "2027-08-05": 8417,
-   "2027-08-06": 15087,
-   "2027-08-07": 21281,
-   "2027-08-08": 2166,
-   "2027-08-09": 7258,
-   "2027-08-10": 9990,
-   "2027-08-11": 11606,
-   "2027-08-12": 8417,
-   "2027-08-13": 15085,
-   "2027-08-14": 15596,
-   "2027-08-15": 7852,
-   "2027-08-16": 7258,
-   "2027-08-17": 10380,
-   "2027-08-18": 6151,
-   "2027-08-19": 14652,
-   "2027-08-20": 15673,
-   "2027-08-21": 16204,
-   "2027-08-22": 2251,
-   "2027-08-23": 13448,
-   "2027-08-24": 10380,
-   "2027-08-25": 6151,
-   "2027-08-26": 8745,
-   "2027-08-27": 21580,
-   "2027-08-28": 16204,
-   "2027-08-29": 2251,
-   "2027-08-30": 7541,
-   "2027-08-31": 13278,
-   "2027-09-01": 6723,
-   "2027-09-02": 8775,
-   "2027-09-03": 15119,
-   "2027-09-04": 20602,
-   "2027-09-05": 3066,
-   "2027-09-06": 7301,
-   "2027-09-07": 10345,
-   "2027-09-08": 10665,
-   "2027-09-09": 9649,
-   "2027-09-10": 15119,
-   "2027-09-11": 15786,
-   "2027-09-12": 7008,
-   "2027-09-13": 8175,
+   "2027-07-20": 10750,
+   "2027-07-21": 6146,
+   "2027-07-22": 14338,
+   "2027-07-23": 15964,
+   "2027-07-24": 16231,
+   "2027-07-25": 2277,
+   "2027-07-26": 12818,
+   "2027-07-27": 11198,
+   "2027-07-28": 6146,
+   "2027-07-29": 9067,
+   "2027-07-30": 20785,
+   "2027-07-31": 16678,
+   "2027-08-01": 2120,
+   "2027-08-02": 7093,
+   "2027-08-03": 15502,
+   "2027-08-04": 5968,
+   "2027-08-05": 8485,
+   "2027-08-06": 15205,
+   "2027-08-07": 21149,
+   "2027-08-08": 2185,
+   "2027-08-09": 7312,
+   "2027-08-10": 10069,
+   "2027-08-11": 11402,
+   "2027-08-12": 8485,
+   "2027-08-13": 15205,
+   "2027-08-14": 15716,
+   "2027-08-15": 7616,
+   "2027-08-16": 7312,
+   "2027-08-17": 10444,
+   "2027-08-18": 6190,
+   "2027-08-19": 14435,
+   "2027-08-20": 15771,
+   "2027-08-21": 16300,
+   "2027-08-22": 2264,
+   "2027-08-23": 13219,
+   "2027-08-24": 10444,
+   "2027-08-25": 6190,
+   "2027-08-26": 8800,
+   "2027-08-27": 21406,
+   "2027-08-28": 16300,
+   "2027-08-29": 2264,
+   "2027-08-30": 7584,
+   "2027-08-31": 13699,
+   "2027-09-01": 6702,
+   "2027-09-02": 8749,
+   "2027-09-03": 15073,
+   "2027-09-04": 20539,
+   "2027-09-05": 3056,
+   "2027-09-06": 7279,
+   "2027-09-07": 10314,
+   "2027-09-08": 10632,
+   "2027-09-09": 9620,
+   "2027-09-10": 15073,
+   "2027-09-11": 15738,
+   "2027-09-12": 6987,
+   "2027-09-13": 8150,
    "2027-09-14": 10613,
    "2027-09-15": 6000,
    "2027-09-16": 13943,
@@ -31328,34 +31323,34 @@
     "Coffee $1 · usual for Sundays"
    ],
    "2027-08-02": [
-    "Dining $22 · usual for Mondays",
-    "Shopping $7 · usual for Mondays",
+    "Dining $23 · usual for Mondays",
+    "Shopping $8 · usual for Mondays",
     "Coffee $1 · usual for Mondays"
    ],
    "2027-08-03": [
-    "Shopping $28 · usual for Tuesdays",
+    "Shopping $30 · usual for Tuesdays",
     "Transport $24 · likely, you go about every 4 days",
-    "Dining $12 · usual for Tuesdays",
+    "Dining $13 · usual for Tuesdays",
     "Coffee $2 · usual for Tuesdays"
    ],
    "2027-08-04": [
-    "Dining $22 · usual for Wednesdays",
+    "Dining $23 · usual for Wednesdays",
     "Coffee $3 · usual for Wednesdays"
    ],
    "2027-08-05": [
-    "Shopping $27 · usual for Thursdays",
-    "Dining $8 · usual for Thursdays",
+    "Shopping $29 · usual for Thursdays",
+    "Dining $9 · usual for Thursdays",
     "Coffee $0 · usual for Thursdays"
    ],
    "2027-08-06": [
-    "Dining $52 · usual for Fridays",
+    "Dining $54 · usual for Fridays",
     "Shopping $12 · usual for Fridays",
     "Coffee $1 · usual for Fridays"
    ],
    "2027-08-07": [
-    "Dining $44 · usual for Saturdays",
+    "Dining $46 · usual for Saturdays",
     "Transport $24 · likely, you go about every 4 days",
-    "Shopping $21 · usual for Saturdays",
+    "Shopping $23 · usual for Saturdays",
     "Coffee $1 · usual for Saturdays"
    ],
    "2027-08-08": [
@@ -31364,33 +31359,33 @@
     "Coffee $1 · usual for Sundays"
    ],
    "2027-08-09": [
-    "Dining $22 · usual for Mondays",
-    "Shopping $7 · usual for Mondays",
+    "Dining $23 · usual for Mondays",
+    "Shopping $8 · usual for Mondays",
     "Coffee $1 · usual for Mondays"
    ],
    "2027-08-10": [
-    "Shopping $28 · usual for Tuesdays",
-    "Dining $12 · usual for Tuesdays",
+    "Shopping $30 · usual for Tuesdays",
+    "Dining $13 · usual for Tuesdays",
     "Coffee $2 · usual for Tuesdays"
    ],
    "2027-08-11": [
     "Transport $24 · likely, you go about every 4 days",
-    "Dining $22 · usual for Wednesdays",
+    "Dining $23 · usual for Wednesdays",
     "Coffee $3 · usual for Wednesdays"
    ],
    "2027-08-12": [
-    "Shopping $27 · usual for Thursdays",
-    "Dining $8 · usual for Thursdays",
+    "Shopping $29 · usual for Thursdays",
+    "Dining $9 · usual for Thursdays",
     "Coffee $0 · usual for Thursdays"
    ],
    "2027-08-13": [
-    "Dining $52 · usual for Fridays",
+    "Dining $54 · usual for Fridays",
     "Shopping $12 · usual for Fridays",
     "Coffee $1 · usual for Fridays"
    ],
    "2027-08-14": [
-    "Dining $44 · usual for Saturdays",
-    "Shopping $21 · usual for Saturdays",
+    "Dining $46 · usual for Saturdays",
+    "Shopping $23 · usual for Saturdays",
     "Coffee $1 · usual for Saturdays"
    ],
    "2027-08-15": [
@@ -31400,33 +31395,33 @@
     "Coffee $1 · usual for Sundays"
    ],
    "2027-08-16": [
-    "Dining $22 · usual for Mondays",
-    "Shopping $7 · usual for Mondays",
+    "Dining $23 · usual for Mondays",
+    "Shopping $8 · usual for Mondays",
     "Coffee $1 · usual for Mondays"
    ],
    "2027-08-17": [
-    "Shopping $28 · usual for Tuesdays",
-    "Dining $12 · usual for Tuesdays",
+    "Shopping $30 · usual for Tuesdays",
+    "Dining $13 · usual for Tuesdays",
     "Coffee $2 · usual for Tuesdays"
    ],
    "2027-08-18": [
-    "Dining $22 · usual for Wednesdays",
+    "Dining $23 · usual for Wednesdays",
     "Coffee $3 · usual for Wednesdays"
    ],
    "2027-08-19": [
-    "Shopping $27 · usual for Thursdays",
+    "Shopping $29 · usual for Thursdays",
     "Transport $24 · likely, you go about every 4 days",
-    "Dining $8 · usual for Thursdays",
+    "Dining $9 · usual for Thursdays",
     "Coffee $0 · usual for Thursdays"
    ],
    "2027-08-20": [
-    "Dining $52 · usual for Fridays",
+    "Dining $54 · usual for Fridays",
     "Shopping $12 · usual for Fridays",
     "Coffee $1 · usual for Fridays"
    ],
    "2027-08-21": [
-    "Dining $44 · usual for Saturdays",
-    "Shopping $21 · usual for Saturdays",
+    "Dining $46 · usual for Saturdays",
+    "Shopping $23 · usual for Saturdays",
     "Coffee $1 · usual for Saturdays"
    ],
    "2027-08-22": [
@@ -31436,33 +31431,33 @@
    ],
    "2027-08-23": [
     "Transport $24 · likely, you go about every 4 days",
-    "Dining $22 · usual for Mondays",
-    "Shopping $7 · usual for Mondays",
+    "Dining $23 · usual for Mondays",
+    "Shopping $8 · usual for Mondays",
     "Coffee $1 · usual for Mondays"
    ],
    "2027-08-24": [
-    "Shopping $28 · usual for Tuesdays",
-    "Dining $12 · usual for Tuesdays",
+    "Shopping $30 · usual for Tuesdays",
+    "Dining $13 · usual for Tuesdays",
     "Coffee $2 · usual for Tuesdays"
    ],
    "2027-08-25": [
-    "Dining $22 · usual for Wednesdays",
+    "Dining $23 · usual for Wednesdays",
     "Coffee $3 · usual for Wednesdays"
    ],
    "2027-08-26": [
-    "Shopping $27 · usual for Thursdays",
-    "Dining $8 · usual for Thursdays",
+    "Shopping $29 · usual for Thursdays",
+    "Dining $9 · usual for Thursdays",
     "Coffee $0 · usual for Thursdays"
    ],
    "2027-08-27": [
-    "Dining $52 · usual for Fridays",
+    "Dining $54 · usual for Fridays",
     "Transport $24 · likely, you go about every 4 days",
     "Shopping $12 · usual for Fridays",
     "Coffee $1 · usual for Fridays"
    ],
    "2027-08-28": [
-    "Dining $44 · usual for Saturdays",
-    "Shopping $21 · usual for Saturdays",
+    "Dining $46 · usual for Saturdays",
+    "Shopping $23 · usual for Saturdays",
     "Coffee $1 · usual for Saturdays"
    ],
    "2027-08-29": [
@@ -31471,14 +31466,14 @@
     "Coffee $1 · usual for Sundays"
    ],
    "2027-08-30": [
-    "Dining $22 · usual for Mondays",
-    "Shopping $7 · usual for Mondays",
+    "Dining $23 · usual for Mondays",
+    "Shopping $8 · usual for Mondays",
     "Coffee $1 · usual for Mondays"
    ],
    "2027-08-31": [
-    "Shopping $28 · usual for Tuesdays",
+    "Shopping $30 · usual for Tuesdays",
     "Transport $24 · likely, you go about every 4 days",
-    "Dining $12 · usual for Tuesdays",
+    "Dining $13 · usual for Tuesdays",
     "Coffee $2 · usual for Tuesdays"
    ],
    "2027-09-01": [
@@ -32505,57 +32500,57 @@
      ]
     },
     "2027-08-01": {
-     "cents": 920,
+     "cents": 971,
      "parts": [
       {
        "category": "Dining",
-       "cents": 567,
+       "cents": 598,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
       {
        "category": "Shopping",
-       "cents": 301,
+       "cents": 318,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
       {
        "category": "Coffee",
-       "cents": 52,
+       "cents": 55,
        "kind": "weekdays",
        "why": "usual for Sundays"
       }
      ]
     },
     "2027-08-02": {
-     "cents": 3082,
+     "cents": 3249,
      "parts": [
       {
        "category": "Dining",
-       "cents": 2204,
+       "cents": 2324,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
       {
        "category": "Shopping",
-       "cents": 745,
+       "cents": 785,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
       {
        "category": "Coffee",
-       "cents": 133,
+       "cents": 140,
        "kind": "weekdays",
        "why": "usual for Mondays"
       }
      ]
     },
     "2027-08-03": {
-     "cents": 6657,
+     "cents": 6888,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 2841,
+       "cents": 2996,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -32568,87 +32563,87 @@
       },
       {
        "category": "Dining",
-       "cents": 1231,
+       "cents": 1298,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
       {
        "category": "Coffee",
-       "cents": 171,
+       "cents": 180,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       }
      ]
     },
     "2027-08-04": {
-     "cents": 2514,
+     "cents": 2652,
      "parts": [
       {
        "category": "Dining",
-       "cents": 2192,
+       "cents": 2312,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
        "category": "Coffee",
-       "cents": 322,
+       "cents": 340,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       }
      ]
     },
     "2027-08-05": {
-     "cents": 3574,
+     "cents": 3770,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 2705,
+       "cents": 2853,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       },
       {
        "category": "Dining",
-       "cents": 836,
+       "cents": 882,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       },
       {
        "category": "Coffee",
-       "cents": 33,
+       "cents": 35,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       }
      ]
     },
     "2027-08-06": {
-     "cents": 6406,
+     "cents": 6756,
      "parts": [
       {
        "category": "Dining",
-       "cents": 5155,
+       "cents": 5437,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
       {
        "category": "Shopping",
-       "cents": 1158,
+       "cents": 1221,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
       {
        "category": "Coffee",
-       "cents": 93,
+       "cents": 98,
        "kind": "weekdays",
        "why": "usual for Fridays"
       }
      ]
     },
     "2027-08-07": {
-     "cents": 9036,
+     "cents": 9397,
      "parts": [
       {
        "category": "Dining",
-       "cents": 4379,
+       "cents": 4618,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
@@ -32661,89 +32656,89 @@
       },
       {
        "category": "Shopping",
-       "cents": 2147,
+       "cents": 2264,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
       {
        "category": "Coffee",
-       "cents": 96,
+       "cents": 101,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       }
      ]
     },
     "2027-08-08": {
-     "cents": 920,
+     "cents": 971,
      "parts": [
       {
        "category": "Dining",
-       "cents": 567,
+       "cents": 598,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
       {
        "category": "Shopping",
-       "cents": 301,
+       "cents": 318,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
       {
        "category": "Coffee",
-       "cents": 52,
+       "cents": 55,
        "kind": "weekdays",
        "why": "usual for Sundays"
       }
      ]
     },
     "2027-08-09": {
-     "cents": 3082,
+     "cents": 3249,
      "parts": [
       {
        "category": "Dining",
-       "cents": 2204,
+       "cents": 2324,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
       {
        "category": "Shopping",
-       "cents": 745,
+       "cents": 785,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
       {
        "category": "Coffee",
-       "cents": 133,
+       "cents": 140,
        "kind": "weekdays",
        "why": "usual for Mondays"
       }
      ]
     },
     "2027-08-10": {
-     "cents": 4242,
+     "cents": 4474,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 2841,
+       "cents": 2996,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
       {
        "category": "Dining",
-       "cents": 1231,
+       "cents": 1298,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
       {
        "category": "Coffee",
-       "cents": 170,
+       "cents": 180,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       }
      ]
     },
     "2027-08-11": {
-     "cents": 4928,
+     "cents": 5066,
      "parts": [
       {
        "category": "Transport",
@@ -32754,89 +32749,89 @@
       },
       {
        "category": "Dining",
-       "cents": 2192,
+       "cents": 2312,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
        "category": "Coffee",
-       "cents": 322,
+       "cents": 340,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       }
      ]
     },
     "2027-08-12": {
-     "cents": 3574,
+     "cents": 3770,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 2705,
+       "cents": 2853,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       },
       {
        "category": "Dining",
-       "cents": 836,
+       "cents": 882,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       },
       {
        "category": "Coffee",
-       "cents": 33,
+       "cents": 35,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       }
      ]
     },
     "2027-08-13": {
-     "cents": 6405,
+     "cents": 6756,
      "parts": [
       {
        "category": "Dining",
-       "cents": 5155,
+       "cents": 5437,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
       {
        "category": "Shopping",
-       "cents": 1157,
+       "cents": 1221,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
       {
        "category": "Coffee",
-       "cents": 93,
+       "cents": 98,
        "kind": "weekdays",
        "why": "usual for Fridays"
       }
      ]
     },
     "2027-08-14": {
-     "cents": 6622,
+     "cents": 6983,
      "parts": [
       {
        "category": "Dining",
-       "cents": 4379,
+       "cents": 4618,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
       {
        "category": "Shopping",
-       "cents": 2147,
+       "cents": 2264,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
       {
        "category": "Coffee",
-       "cents": 96,
+       "cents": 101,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       }
      ]
     },
     "2027-08-15": {
-     "cents": 3334,
+     "cents": 3384,
      "parts": [
       {
        "category": "Transport",
@@ -32847,93 +32842,93 @@
       },
       {
        "category": "Dining",
-       "cents": 567,
+       "cents": 598,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
       {
        "category": "Shopping",
-       "cents": 301,
+       "cents": 318,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
       {
        "category": "Coffee",
-       "cents": 52,
+       "cents": 54,
        "kind": "weekdays",
        "why": "usual for Sundays"
       }
      ]
     },
     "2027-08-16": {
-     "cents": 3082,
+     "cents": 3249,
      "parts": [
       {
        "category": "Dining",
-       "cents": 2204,
+       "cents": 2324,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
       {
        "category": "Shopping",
-       "cents": 745,
+       "cents": 785,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
       {
        "category": "Coffee",
-       "cents": 133,
+       "cents": 140,
        "kind": "weekdays",
        "why": "usual for Mondays"
       }
      ]
     },
     "2027-08-17": {
-     "cents": 4242,
+     "cents": 4474,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 2841,
+       "cents": 2996,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
       {
        "category": "Dining",
-       "cents": 1231,
+       "cents": 1298,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
       {
        "category": "Coffee",
-       "cents": 170,
+       "cents": 180,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       }
      ]
     },
     "2027-08-18": {
-     "cents": 2514,
+     "cents": 2652,
      "parts": [
       {
        "category": "Dining",
-       "cents": 2192,
+       "cents": 2312,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
        "category": "Coffee",
-       "cents": 322,
+       "cents": 340,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       }
      ]
     },
     "2027-08-19": {
-     "cents": 5988,
+     "cents": 6184,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 2705,
+       "cents": 2853,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       },
@@ -32946,89 +32941,89 @@
       },
       {
        "category": "Dining",
-       "cents": 836,
+       "cents": 882,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       },
       {
        "category": "Coffee",
-       "cents": 33,
+       "cents": 35,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       }
      ]
     },
     "2027-08-20": {
-     "cents": 6405,
+     "cents": 6756,
      "parts": [
       {
        "category": "Dining",
-       "cents": 5155,
+       "cents": 5437,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
       {
        "category": "Shopping",
-       "cents": 1157,
+       "cents": 1221,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
       {
        "category": "Coffee",
-       "cents": 93,
+       "cents": 98,
        "kind": "weekdays",
        "why": "usual for Fridays"
       }
      ]
     },
     "2027-08-21": {
-     "cents": 6622,
+     "cents": 6983,
      "parts": [
       {
        "category": "Dining",
-       "cents": 4379,
+       "cents": 4618,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
       {
        "category": "Shopping",
-       "cents": 2147,
+       "cents": 2264,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
       {
        "category": "Coffee",
-       "cents": 96,
+       "cents": 101,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       }
      ]
     },
     "2027-08-22": {
-     "cents": 920,
+     "cents": 970,
      "parts": [
       {
        "category": "Dining",
-       "cents": 567,
+       "cents": 598,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
       {
        "category": "Shopping",
-       "cents": 301,
+       "cents": 318,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
       {
        "category": "Coffee",
-       "cents": 52,
+       "cents": 54,
        "kind": "weekdays",
        "why": "usual for Sundays"
       }
      ]
     },
     "2027-08-23": {
-     "cents": 5496,
+     "cents": 5663,
      "parts": [
       {
        "category": "Transport",
@@ -33039,93 +33034,93 @@
       },
       {
        "category": "Dining",
-       "cents": 2204,
+       "cents": 2324,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
       {
        "category": "Shopping",
-       "cents": 745,
+       "cents": 785,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
       {
        "category": "Coffee",
-       "cents": 133,
+       "cents": 140,
        "kind": "weekdays",
        "why": "usual for Mondays"
       }
      ]
     },
     "2027-08-24": {
-     "cents": 4242,
+     "cents": 4474,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 2841,
+       "cents": 2996,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
       {
        "category": "Dining",
-       "cents": 1231,
+       "cents": 1298,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
       {
        "category": "Coffee",
-       "cents": 170,
+       "cents": 180,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       }
      ]
     },
     "2027-08-25": {
-     "cents": 2514,
+     "cents": 2652,
      "parts": [
       {
        "category": "Dining",
-       "cents": 2192,
+       "cents": 2312,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
        "category": "Coffee",
-       "cents": 322,
+       "cents": 340,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       }
      ]
     },
     "2027-08-26": {
-     "cents": 3574,
+     "cents": 3770,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 2705,
+       "cents": 2853,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       },
       {
        "category": "Dining",
-       "cents": 836,
+       "cents": 882,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       },
       {
        "category": "Coffee",
-       "cents": 33,
+       "cents": 35,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       }
      ]
     },
     "2027-08-27": {
-     "cents": 8819,
+     "cents": 9170,
      "parts": [
       {
        "category": "Dining",
-       "cents": 5155,
+       "cents": 5437,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
@@ -33138,93 +33133,93 @@
       },
       {
        "category": "Shopping",
-       "cents": 1157,
+       "cents": 1221,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
       {
        "category": "Coffee",
-       "cents": 93,
+       "cents": 98,
        "kind": "weekdays",
        "why": "usual for Fridays"
       }
      ]
     },
     "2027-08-28": {
-     "cents": 6622,
+     "cents": 6983,
      "parts": [
       {
        "category": "Dining",
-       "cents": 4379,
+       "cents": 4618,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
       {
        "category": "Shopping",
-       "cents": 2147,
+       "cents": 2264,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
       {
        "category": "Coffee",
-       "cents": 96,
+       "cents": 101,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       }
      ]
     },
     "2027-08-29": {
-     "cents": 920,
+     "cents": 970,
      "parts": [
       {
        "category": "Dining",
-       "cents": 567,
+       "cents": 598,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
       {
        "category": "Shopping",
-       "cents": 301,
+       "cents": 318,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
       {
        "category": "Coffee",
-       "cents": 52,
+       "cents": 54,
        "kind": "weekdays",
        "why": "usual for Sundays"
       }
      ]
     },
     "2027-08-30": {
-     "cents": 3082,
+     "cents": 3249,
      "parts": [
       {
        "category": "Dining",
-       "cents": 2204,
+       "cents": 2324,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
       {
        "category": "Shopping",
-       "cents": 745,
+       "cents": 785,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
       {
        "category": "Coffee",
-       "cents": 133,
+       "cents": 140,
        "kind": "weekdays",
        "why": "usual for Mondays"
       }
      ]
     },
     "2027-08-31": {
-     "cents": 6656,
+     "cents": 6888,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 2841,
+       "cents": 2996,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -33237,13 +33232,13 @@
       },
       {
        "category": "Dining",
-       "cents": 1231,
+       "cents": 1298,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
       {
        "category": "Coffee",
-       "cents": 170,
+       "cents": 180,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       }
@@ -34018,7 +34013,7 @@
     {
      "month": "2027-08-01",
      "category": "Entertainment",
-     "cents": 1318,
+     "cents": 1389,
      "kind": "lumpy"
     },
     {
@@ -34044,7 +34039,7 @@
     {
      "month": "2027-08-01",
      "category": "Groceries",
-     "cents": 16500
+     "cents": 10000
     }
    ],
    "monthOver": [],
@@ -34095,37 +34090,37 @@
     "2027-07-29": 4153,
     "2027-07-30": 9520,
     "2027-07-31": 7639,
-    "2027-08-01": 920,
-    "2027-08-02": 3082,
-    "2027-08-03": 6657,
-    "2027-08-04": 2514,
-    "2027-08-05": 3574,
-    "2027-08-06": 6406,
-    "2027-08-07": 9036,
-    "2027-08-08": 920,
-    "2027-08-09": 3082,
-    "2027-08-10": 4242,
-    "2027-08-11": 4928,
-    "2027-08-12": 3574,
-    "2027-08-13": 6405,
-    "2027-08-14": 6622,
-    "2027-08-15": 3334,
-    "2027-08-16": 3082,
-    "2027-08-17": 4242,
-    "2027-08-18": 2514,
-    "2027-08-19": 5988,
-    "2027-08-20": 6405,
-    "2027-08-21": 6622,
-    "2027-08-22": 920,
-    "2027-08-23": 5496,
-    "2027-08-24": 4242,
-    "2027-08-25": 2514,
-    "2027-08-26": 3574,
-    "2027-08-27": 8819,
-    "2027-08-28": 6622,
-    "2027-08-29": 920,
-    "2027-08-30": 3082,
-    "2027-08-31": 6656,
+    "2027-08-01": 971,
+    "2027-08-02": 3249,
+    "2027-08-03": 6888,
+    "2027-08-04": 2652,
+    "2027-08-05": 3770,
+    "2027-08-06": 6756,
+    "2027-08-07": 9397,
+    "2027-08-08": 971,
+    "2027-08-09": 3249,
+    "2027-08-10": 4474,
+    "2027-08-11": 5066,
+    "2027-08-12": 3770,
+    "2027-08-13": 6756,
+    "2027-08-14": 6983,
+    "2027-08-15": 3384,
+    "2027-08-16": 3249,
+    "2027-08-17": 4474,
+    "2027-08-18": 2652,
+    "2027-08-19": 6184,
+    "2027-08-20": 6756,
+    "2027-08-21": 6983,
+    "2027-08-22": 970,
+    "2027-08-23": 5663,
+    "2027-08-24": 4474,
+    "2027-08-25": 2652,
+    "2027-08-26": 3770,
+    "2027-08-27": 9170,
+    "2027-08-28": 6983,
+    "2027-08-29": 970,
+    "2027-08-30": 3249,
+    "2027-08-31": 6888,
     "2027-09-01": 3370,
     "2027-09-02": 4399,
     "2027-09-03": 7579,
@@ -42102,19 +42097,19 @@
     {
      "month": "2027-03-01",
      "category": "Entertainment",
-     "cents": 1317,
+     "cents": 1389,
      "kind": "lumpy"
     },
     {
      "month": "2027-03-01",
      "category": "Dining",
-     "cents": 58812,
+     "cents": 62616,
      "kind": "weekdays"
     },
     {
      "month": "2027-03-01",
      "category": "Shopping",
-     "cents": 36923,
+     "cents": 39330,
      "kind": "weekdays"
     },
     {
@@ -42126,7 +42121,7 @@
     {
      "month": "2027-03-01",
      "category": "Coffee",
-     "cents": 2773,
+     "cents": 2990,
      "kind": "weekdays"
     }
    ],
@@ -42144,7 +42139,7 @@
     {
      "month": "2027-03-01",
      "category": "Groceries",
-     "cents": 16500
+     "cents": 10000
     }
    ],
    "monthOver": [],
@@ -59590,19 +59585,19 @@
     {
      "month": "2027-03-01",
      "category": "Entertainment",
-     "cents": 1317,
+     "cents": 1389,
      "kind": "lumpy"
     },
     {
      "month": "2027-03-01",
      "category": "Dining",
-     "cents": 58812,
+     "cents": 62616,
      "kind": "weekdays"
     },
     {
      "month": "2027-03-01",
      "category": "Shopping",
-     "cents": 36923,
+     "cents": 39330,
      "kind": "weekdays"
     },
     {
@@ -59614,7 +59609,7 @@
     {
      "month": "2027-03-01",
      "category": "Coffee",
-     "cents": 2773,
+     "cents": 2990,
      "kind": "weekdays"
     }
    ],
@@ -59632,7 +59627,7 @@
     {
      "month": "2027-03-01",
      "category": "Groceries",
-     "cents": 16500
+     "cents": 10000
     }
    ],
    "monthOver": [],
@@ -64843,33 +64838,33 @@
    "2027-02-16": 2045,
    "2027-02-17": 4390,
    "2027-02-18": 14406,
-   "2027-02-19": 4762,
+   "2027-02-19": 4761,
    "2027-02-20": 11224,
    "2027-02-21": 10698,
    "2027-02-22": 11067,
    "2027-02-23": 1908,
    "2027-02-24": 4099,
    "2027-02-25": 9027,
-   "2027-02-26": 10138,
+   "2027-02-26": 10137,
    "2027-02-27": 11222,
    "2027-02-28": 10698,
-   "2027-03-01": 7542,
-   "2027-03-02": 6491,
-   "2027-03-03": 5508,
-   "2027-03-04": 9920,
-   "2027-03-05": 5707,
-   "2027-03-06": 16253,
-   "2027-03-07": 12593,
-   "2027-03-08": 6390,
-   "2027-03-09": 2233,
+   "2027-03-01": 7543,
+   "2027-03-02": 6492,
+   "2027-03-03": 5509,
+   "2027-03-04": 9919,
+   "2027-03-05": 5708,
+   "2027-03-06": 16251,
+   "2027-03-07": 12592,
+   "2027-03-08": 6391,
+   "2027-03-09": 2235,
    "2027-03-10": 7933,
-   "2027-03-11": 9920,
-   "2027-03-12": 5707,
-   "2027-03-13": 12987,
-   "2027-03-14": 15859,
-   "2027-03-15": 6390,
-   "2027-03-16": 2233,
-   "2027-03-17": 4666,
+   "2027-03-11": 9919,
+   "2027-03-12": 5708,
+   "2027-03-13": 12986,
+   "2027-03-14": 15857,
+   "2027-03-15": 6391,
+   "2027-03-16": 2235,
+   "2027-03-17": 4668,
    "2027-03-18": 11843,
    "2027-03-19": 5126,
    "2026-12-20": 22929,
@@ -65298,7 +65293,7 @@
    "2027-03-07": [
     "Dining $78 · usual for Sundays",
     "Shopping $18 · usual for Sundays",
-    "Small things $2 · coffee, entertainment"
+    "Small things $2 · entertainment, coffee"
    ],
    "2027-03-08": [
     "Shopping $25 · usual for Mondays",
@@ -65336,7 +65331,7 @@
     "Dining $78 · usual for Sundays",
     "Transport $25 · likely, you go about every 4 days",
     "Shopping $18 · usual for Sundays",
-    "Small things $2 · coffee, entertainment"
+    "Small things $2 · entertainment, coffee"
    ],
    "2027-03-15": [
     "Shopping $25 · usual for Mondays",
@@ -67557,7 +67552,7 @@
      ]
     },
     "2027-03-01": {
-     "cents": 4951,
+     "cents": 4952,
      "parts": [
       {
        "category": "Shopping",
@@ -67579,14 +67574,14 @@
       },
       {
        "category": "Entertainment",
-       "cents": 78,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-02": {
-     "cents": 4261,
+     "cents": 4262,
      "parts": [
       {
        "category": "Transport",
@@ -67609,14 +67604,14 @@
       },
       {
        "category": "Entertainment",
-       "cents": 78,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-03": {
-     "cents": 3616,
+     "cents": 3617,
      "parts": [
       {
        "category": "Dining",
@@ -67638,14 +67633,14 @@
       },
       {
        "category": "Entertainment",
-       "cents": 78,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-04": {
-     "cents": 7684,
+     "cents": 7686,
      "parts": [
       {
        "category": "Shopping",
@@ -67667,14 +67662,14 @@
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-05": {
-     "cents": 4421,
+     "cents": 4423,
      "parts": [
       {
        "category": "Dining",
@@ -67690,14 +67685,14 @@
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-06": {
-     "cents": 12590,
+     "cents": 12592,
      "parts": [
       {
        "category": "Dining",
@@ -67720,7 +67715,7 @@
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       },
@@ -67733,7 +67728,7 @@
      ]
     },
     "2027-03-07": {
-     "cents": 9755,
+     "cents": 9757,
      "parts": [
       {
        "category": "Dining",
@@ -67748,21 +67743,21 @@
        "why": "usual for Sundays"
       },
       {
+       "category": "Entertainment",
+       "cents": 79,
+       "kind": "even",
+       "why": "spread over the days left"
+      },
+      {
        "category": "Coffee",
        "cents": 78,
        "kind": "weekdays",
        "why": "usual for Sundays"
-      },
-      {
-       "category": "Entertainment",
-       "cents": 77,
-       "kind": "even",
-       "why": "spread over the days left"
       }
      ]
     },
     "2027-03-08": {
-     "cents": 4950,
+     "cents": 4952,
      "parts": [
       {
        "category": "Shopping",
@@ -67784,14 +67779,14 @@
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-09": {
-     "cents": 1730,
+     "cents": 1732,
      "parts": [
       {
        "category": "Dining",
@@ -67807,14 +67802,14 @@
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-10": {
-     "cents": 6145,
+     "cents": 6147,
      "parts": [
       {
        "category": "Transport",
@@ -67843,14 +67838,14 @@
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-11": {
-     "cents": 7684,
+     "cents": 7686,
      "parts": [
       {
        "category": "Shopping",
@@ -67872,14 +67867,14 @@
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-12": {
-     "cents": 4421,
+     "cents": 4423,
      "parts": [
       {
        "category": "Dining",
@@ -67895,14 +67890,14 @@
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-13": {
-     "cents": 10060,
+     "cents": 10062,
      "parts": [
       {
        "category": "Dining",
@@ -67918,7 +67913,7 @@
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       },
@@ -67931,7 +67926,7 @@
      ]
     },
     "2027-03-14": {
-     "cents": 12285,
+     "cents": 12287,
      "parts": [
       {
        "category": "Dining",
@@ -67953,21 +67948,21 @@
        "why": "usual for Sundays"
       },
       {
+       "category": "Entertainment",
+       "cents": 79,
+       "kind": "even",
+       "why": "spread over the days left"
+      },
+      {
        "category": "Coffee",
        "cents": 78,
        "kind": "weekdays",
        "why": "usual for Sundays"
-      },
-      {
-       "category": "Entertainment",
-       "cents": 77,
-       "kind": "even",
-       "why": "spread over the days left"
       }
      ]
     },
     "2027-03-15": {
-     "cents": 4950,
+     "cents": 4952,
      "parts": [
       {
        "category": "Shopping",
@@ -67989,14 +67984,14 @@
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-16": {
-     "cents": 1730,
+     "cents": 1732,
      "parts": [
       {
        "category": "Dining",
@@ -68012,14 +68007,14 @@
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-17": {
-     "cents": 3615,
+     "cents": 3617,
      "parts": [
       {
        "category": "Dining",
@@ -68041,14 +68036,14 @@
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-18": {
-     "cents": 10214,
+     "cents": 10216,
      "parts": [
       {
        "category": "Shopping",
@@ -68077,14 +68072,14 @@
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-19": {
-     "cents": 4421,
+     "cents": 4422,
      "parts": [
       {
        "category": "Dining",
@@ -68100,7 +68095,7 @@
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 78,
        "kind": "even",
        "why": "spread over the days left"
       }
@@ -68159,19 +68154,19 @@
     {
      "month": "2027-03-01",
      "category": "Dining",
-     "cents": 13755,
+     "cents": 15528,
      "kind": "weekdays"
     },
     {
      "month": "2027-03-01",
      "category": "Shopping",
-     "cents": 10658,
+     "cents": 11751,
      "kind": "weekdays"
     },
     {
      "month": "2027-03-01",
      "category": "Coffee",
-     "cents": 254,
+     "cents": 354,
      "kind": "weekdays"
     }
    ],
@@ -68180,11 +68175,6 @@
      "month": "2026-12-01",
      "category": "Entertainment",
      "cents": 3850
-    },
-    {
-     "month": "2027-03-01",
-     "category": "Groceries",
-     "cents": 3000
     }
    ],
    "monthOver": [],
@@ -68294,25 +68284,25 @@
     "2027-02-26": 6655,
     "2027-02-27": 7367,
     "2027-02-28": 7023,
-    "2027-03-01": 4951,
-    "2027-03-02": 4261,
-    "2027-03-03": 3616,
-    "2027-03-04": 7684,
-    "2027-03-05": 4421,
-    "2027-03-06": 12590,
-    "2027-03-07": 9755,
-    "2027-03-08": 4950,
-    "2027-03-09": 1730,
-    "2027-03-10": 6145,
-    "2027-03-11": 7684,
-    "2027-03-12": 4421,
-    "2027-03-13": 10060,
-    "2027-03-14": 12285,
-    "2027-03-15": 4950,
-    "2027-03-16": 1730,
-    "2027-03-17": 3615,
-    "2027-03-18": 10214,
-    "2027-03-19": 4421
+    "2027-03-01": 4952,
+    "2027-03-02": 4262,
+    "2027-03-03": 3617,
+    "2027-03-04": 7686,
+    "2027-03-05": 4423,
+    "2027-03-06": 12592,
+    "2027-03-07": 9757,
+    "2027-03-08": 4952,
+    "2027-03-09": 1732,
+    "2027-03-10": 6147,
+    "2027-03-11": 7686,
+    "2027-03-12": 4423,
+    "2027-03-13": 10062,
+    "2027-03-14": 12287,
+    "2027-03-15": 4952,
+    "2027-03-16": 1732,
+    "2027-03-17": 3617,
+    "2027-03-18": 10216,
+    "2027-03-19": 4422
    }
   }
  },
@@ -76276,19 +76266,19 @@
     {
      "month": "2027-03-01",
      "category": "Entertainment",
-     "cents": 1317,
+     "cents": 1389,
      "kind": "lumpy"
     },
     {
      "month": "2027-03-01",
      "category": "Dining",
-     "cents": 58812,
+     "cents": 62616,
      "kind": "weekdays"
     },
     {
      "month": "2027-03-01",
      "category": "Shopping",
-     "cents": 36923,
+     "cents": 39330,
      "kind": "weekdays"
     },
     {
@@ -76300,7 +76290,7 @@
     {
      "month": "2027-03-01",
      "category": "Coffee",
-     "cents": 2773,
+     "cents": 2990,
      "kind": "weekdays"
     }
    ],
@@ -76318,7 +76308,7 @@
     {
      "month": "2027-03-01",
      "category": "Groceries",
-     "cents": 16500
+     "cents": 10000
     }
    ],
    "monthOver": [],
@@ -81545,36 +81535,36 @@
    "2027-02-15": 5706,
    "2027-02-16": 1883,
    "2027-02-17": 4002,
-   "2027-02-18": 13908,
-   "2027-02-19": 8046,
-   "2027-02-20": 10208,
-   "2027-02-21": 9559,
-   "2027-02-22": 10644,
+   "2027-02-18": 13905,
+   "2027-02-19": 8045,
+   "2027-02-20": 10206,
+   "2027-02-21": 9558,
+   "2027-02-22": 10642,
    "2027-02-23": 1747,
-   "2027-02-24": 3715,
-   "2027-02-25": 8560,
-   "2027-02-26": 13391,
-   "2027-02-27": 10206,
-   "2027-02-28": 9559,
-   "2027-03-01": 7436,
-   "2027-03-02": 6453,
-   "2027-03-03": 5359,
-   "2027-03-04": 9075,
-   "2027-03-05": 10144,
-   "2027-03-06": 14969,
-   "2027-03-07": 11589,
+   "2027-02-24": 3714,
+   "2027-02-25": 8558,
+   "2027-02-26": 13389,
+   "2027-02-27": 10204,
+   "2027-02-28": 9558,
+   "2027-03-01": 7441,
+   "2027-03-02": 6454,
+   "2027-03-03": 5369,
+   "2027-03-04": 9074,
+   "2027-03-05": 10160,
+   "2027-03-06": 14958,
+   "2027-03-07": 11582,
    "2027-03-08": 5843,
    "2027-03-09": 2059,
-   "2027-03-10": 7222,
-   "2027-03-11": 9075,
-   "2027-03-12": 10144,
-   "2027-03-13": 11957,
-   "2027-03-14": 14601,
+   "2027-03-10": 7225,
+   "2027-03-11": 9074,
+   "2027-03-12": 10160,
+   "2027-03-13": 11949,
+   "2027-03-14": 14590,
    "2027-03-15": 5843,
    "2027-03-16": 2059,
-   "2027-03-17": 4211,
-   "2027-03-18": 9226,
-   "2027-03-19": 7743,
+   "2027-03-17": 4216,
+   "2027-03-18": 9218,
+   "2027-03-19": 7751,
    "2026-12-20": 27469,
    "2026-12-21": 2932,
    "2026-12-22": 1062,
@@ -82063,7 +82053,7 @@
    ],
    "2027-03-19": [
     "Dining $69 · usual for Fridays",
-    "Coffee $7 · usual for Fridays",
+    "Coffee $8 · usual for Fridays",
     "Entertainment $1 · spread over the days left"
    ]
   },
@@ -84263,7 +84253,7 @@
      ]
     },
     "2027-03-01": {
-     "cents": 4910,
+     "cents": 4914,
      "parts": [
       {
        "category": "Shopping",
@@ -84279,20 +84269,20 @@
       },
       {
        "category": "Coffee",
-       "cents": 135,
+       "cents": 138,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
       {
        "category": "Entertainment",
-       "cents": 78,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-02": {
-     "cents": 4261,
+     "cents": 4262,
      "parts": [
       {
        "category": "Transport",
@@ -84315,14 +84305,14 @@
       },
       {
        "category": "Entertainment",
-       "cents": 78,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-03": {
-     "cents": 3539,
+     "cents": 3546,
      "parts": [
       {
        "category": "Dining",
@@ -84338,20 +84328,20 @@
       },
       {
        "category": "Coffee",
-       "cents": 255,
+       "cents": 261,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
        "category": "Entertainment",
-       "cents": 78,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-04": {
-     "cents": 7625,
+     "cents": 7631,
      "parts": [
       {
        "category": "Shopping",
@@ -84367,20 +84357,20 @@
       },
       {
        "category": "Coffee",
-       "cents": 198,
+       "cents": 202,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-05": {
-     "cents": 8523,
+     "cents": 8544,
      "parts": [
       {
        "category": "Dining",
@@ -84390,20 +84380,20 @@
       },
       {
        "category": "Coffee",
-       "cents": 808,
+       "cents": 827,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-06": {
-     "cents": 12576,
+     "cents": 12579,
      "parts": [
       {
        "category": "Dining",
@@ -84426,20 +84416,20 @@
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       },
       {
        "category": "Coffee",
-       "cents": 46,
+       "cents": 47,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       }
      ]
     },
     "2027-03-07": {
-     "cents": 9737,
+     "cents": 9740,
      "parts": [
       {
        "category": "Dining",
@@ -84455,20 +84445,20 @@
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       },
       {
        "category": "Coffee",
-       "cents": 60,
+       "cents": 61,
        "kind": "weekdays",
        "why": "usual for Sundays"
       }
      ]
     },
     "2027-03-08": {
-     "cents": 4909,
+     "cents": 4914,
      "parts": [
       {
        "category": "Shopping",
@@ -84484,20 +84474,20 @@
       },
       {
        "category": "Coffee",
-       "cents": 135,
+       "cents": 138,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-09": {
-     "cents": 1730,
+     "cents": 1732,
      "parts": [
       {
        "category": "Dining",
@@ -84513,14 +84503,14 @@
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-10": {
-     "cents": 6068,
+     "cents": 6076,
      "parts": [
       {
        "category": "Transport",
@@ -84543,20 +84533,20 @@
       },
       {
        "category": "Coffee",
-       "cents": 255,
+       "cents": 261,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-11": {
-     "cents": 7625,
+     "cents": 7631,
      "parts": [
       {
        "category": "Shopping",
@@ -84572,20 +84562,20 @@
       },
       {
        "category": "Coffee",
-       "cents": 198,
+       "cents": 202,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-12": {
-     "cents": 8523,
+     "cents": 8544,
      "parts": [
       {
        "category": "Dining",
@@ -84595,20 +84585,20 @@
       },
       {
        "category": "Coffee",
-       "cents": 808,
+       "cents": 827,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-13": {
-     "cents": 10046,
+     "cents": 10049,
      "parts": [
       {
        "category": "Dining",
@@ -84624,20 +84614,20 @@
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       },
       {
        "category": "Coffee",
-       "cents": 46,
+       "cents": 47,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       }
      ]
     },
     "2027-03-14": {
-     "cents": 12267,
+     "cents": 12270,
      "parts": [
       {
        "category": "Dining",
@@ -84660,20 +84650,20 @@
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       },
       {
        "category": "Coffee",
-       "cents": 60,
+       "cents": 61,
        "kind": "weekdays",
        "why": "usual for Sundays"
       }
      ]
     },
     "2027-03-15": {
-     "cents": 4909,
+     "cents": 4914,
      "parts": [
       {
        "category": "Shopping",
@@ -84689,20 +84679,20 @@
       },
       {
        "category": "Coffee",
-       "cents": 135,
+       "cents": 138,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-16": {
-     "cents": 1730,
+     "cents": 1732,
      "parts": [
       {
        "category": "Dining",
@@ -84718,14 +84708,14 @@
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-17": {
-     "cents": 3538,
+     "cents": 3546,
      "parts": [
       {
        "category": "Dining",
@@ -84741,20 +84731,20 @@
       },
       {
        "category": "Coffee",
-       "cents": 255,
+       "cents": 261,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-18": {
-     "cents": 10155,
+     "cents": 10161,
      "parts": [
       {
        "category": "Shopping",
@@ -84777,20 +84767,20 @@
       },
       {
        "category": "Coffee",
-       "cents": 198,
+       "cents": 202,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 79,
        "kind": "even",
        "why": "spread over the days left"
       }
      ]
     },
     "2027-03-19": {
-     "cents": 8523,
+     "cents": 8543,
      "parts": [
       {
        "category": "Dining",
@@ -84800,13 +84790,13 @@
       },
       {
        "category": "Coffee",
-       "cents": 808,
+       "cents": 827,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
       {
        "category": "Entertainment",
-       "cents": 77,
+       "cents": 78,
        "kind": "even",
        "why": "spread over the days left"
       }
@@ -84865,13 +84855,13 @@
     {
      "month": "2027-03-01",
      "category": "Dining",
-     "cents": 2298,
+     "cents": 4071,
      "kind": "weekdays"
     },
     {
      "month": "2027-03-01",
      "category": "Shopping",
-     "cents": 10658,
+     "cents": 11751,
      "kind": "weekdays"
     }
    ],
@@ -84880,11 +84870,6 @@
      "month": "2026-12-01",
      "category": "Entertainment",
      "cents": 3850
-    },
-    {
-     "month": "2027-03-01",
-     "category": "Groceries",
-     "cents": 3000
     }
    ],
    "monthOver": [],
@@ -84994,25 +84979,25 @@
     "2027-02-26": 8842,
     "2027-02-27": 6739,
     "2027-02-28": 6312,
-    "2027-03-01": 4910,
-    "2027-03-02": 4261,
-    "2027-03-03": 3539,
-    "2027-03-04": 7625,
-    "2027-03-05": 8523,
-    "2027-03-06": 12576,
-    "2027-03-07": 9737,
-    "2027-03-08": 4909,
-    "2027-03-09": 1730,
-    "2027-03-10": 6068,
-    "2027-03-11": 7625,
-    "2027-03-12": 8523,
-    "2027-03-13": 10046,
-    "2027-03-14": 12267,
-    "2027-03-15": 4909,
-    "2027-03-16": 1730,
-    "2027-03-17": 3538,
-    "2027-03-18": 10155,
-    "2027-03-19": 8523
+    "2027-03-01": 4914,
+    "2027-03-02": 4262,
+    "2027-03-03": 3546,
+    "2027-03-04": 7631,
+    "2027-03-05": 8544,
+    "2027-03-06": 12579,
+    "2027-03-07": 9740,
+    "2027-03-08": 4914,
+    "2027-03-09": 1732,
+    "2027-03-10": 6076,
+    "2027-03-11": 7631,
+    "2027-03-12": 8544,
+    "2027-03-13": 10049,
+    "2027-03-14": 12270,
+    "2027-03-15": 4914,
+    "2027-03-16": 1732,
+    "2027-03-17": 3546,
+    "2027-03-18": 10161,
+    "2027-03-19": 8543
    }
   }
  }

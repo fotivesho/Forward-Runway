@@ -6864,19 +6864,19 @@
     {
      "month": "2027-03-01",
      "category": "Entertainment",
-     "cents": 1317,
+     "cents": 1389,
      "kind": "lumpy"
     },
     {
      "month": "2027-03-01",
      "category": "Dining",
-     "cents": 58812,
+     "cents": 62616,
      "kind": "weekdays"
     },
     {
      "month": "2027-03-01",
      "category": "Shopping",
-     "cents": 36923,
+     "cents": 39330,
      "kind": "weekdays"
     },
     {
@@ -6888,7 +6888,7 @@
     {
      "month": "2027-03-01",
      "category": "Coffee",
-     "cents": 2773,
+     "cents": 2990,
      "kind": "weekdays"
     }
    ],
@@ -6906,7 +6906,7 @@
     {
      "month": "2027-03-01",
      "category": "Groceries",
-     "cents": 16500
+     "cents": 10000
     }
    ],
    "monthOver": [],
@@ -18191,19 +18191,19 @@
     {
      "month": "2027-03-01",
      "category": "Entertainment",
-     "cents": 1317,
+     "cents": 1389,
      "kind": "lumpy"
     },
     {
      "month": "2027-03-01",
      "category": "Dining",
-     "cents": 58812,
+     "cents": 62616,
      "kind": "weekdays"
     },
     {
      "month": "2027-03-01",
      "category": "Shopping",
-     "cents": 36923,
+     "cents": 39330,
      "kind": "weekdays"
     },
     {
@@ -18215,7 +18215,7 @@
     {
      "month": "2027-03-01",
      "category": "Coffee",
-     "cents": 2773,
+     "cents": 2990,
      "kind": "weekdays"
     }
    ],
@@ -18233,7 +18233,7 @@
     {
      "month": "2027-03-01",
      "category": "Groceries",
-     "cents": 16500
+     "cents": 10000
     }
    ],
    "monthOver": [],
@@ -31441,19 +31441,19 @@
     {
      "month": "2027-03-01",
      "category": "Entertainment",
-     "cents": 1317,
+     "cents": 1389,
      "kind": "lumpy"
     },
     {
      "month": "2027-03-01",
      "category": "Dining",
-     "cents": 58812,
+     "cents": 62616,
      "kind": "weekdays"
     },
     {
      "month": "2027-03-01",
      "category": "Shopping",
-     "cents": 36923,
+     "cents": 39330,
      "kind": "weekdays"
     },
     {
@@ -31465,7 +31465,7 @@
     {
      "month": "2027-03-01",
      "category": "Coffee",
-     "cents": 2773,
+     "cents": 2990,
      "kind": "weekdays"
     }
    ],
@@ -31483,7 +31483,7 @@
     {
      "month": "2027-03-01",
      "category": "Groceries",
-     "cents": 16500
+     "cents": 10000
     }
    ],
    "monthOver": [],
@@ -46093,19 +46093,19 @@
     {
      "month": "2027-03-01",
      "category": "Entertainment",
-     "cents": 1317,
+     "cents": 1389,
      "kind": "lumpy"
     },
     {
      "month": "2027-03-01",
      "category": "Dining",
-     "cents": 58812,
+     "cents": 62616,
      "kind": "weekdays"
     },
     {
      "month": "2027-03-01",
      "category": "Shopping",
-     "cents": 36923,
+     "cents": 39330,
      "kind": "weekdays"
     },
     {
@@ -46117,7 +46117,7 @@
     {
      "month": "2027-03-01",
      "category": "Coffee",
-     "cents": 2773,
+     "cents": 2990,
      "kind": "weekdays"
     }
    ],
@@ -46135,7 +46135,7 @@
     {
      "month": "2027-03-01",
      "category": "Groceries",
-     "cents": 16500
+     "cents": 10000
     }
    ],
    "monthOver": [],

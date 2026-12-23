@@ -254,8 +254,10 @@ public enum Budget {
             if isIncome { ins.append(it) } else { outs.append(it) }
         }
         // Calendar plans still ahead this month, at their estimated cost (past ones are already real charges above).
+        // (One already paid for, its charge linked to it, is that charge and nothing more.)
+        let paid = Set(input.transactions.filter { !($0.calendarEventId ?? "").isEmpty && $0.status == .posted && $0.direction == .outflow }.compactMap(\.calendarEventId))
         for p in plans {
-            if p.date < today || p.date < start || p.date > end || p.cents <= 0 { continue }
+            if p.date < today || p.date < start || p.date > end || p.cents <= 0 || paid.contains(p.id) { continue }
             outs.append(FlowItem(key: "p-\(p.id)", txnId: nil, date: p.date, label: p.title, category: p.category, cents: p.cents, when: .coming, kind: .plan))
         }
         // Newest first, as on the web (a stable sort).
@@ -413,7 +415,10 @@ public enum Budget {
     }
 
     /// Each category's budget this month: yours if you set one, else what this month will likely cost.
-    static func categoryBudgets(_ input: EngineInput, own: [String: Cents], plans: [MonthPlan] = [], prefs: Prefs = Prefs(), asOf: Day? = nil) -> [CategoryBudget] {
+    static func categoryBudgets(_ input: EngineInput, own: [String: Cents], plans allPlans: [MonthPlan] = [], prefs: Prefs = Prefs(), asOf: Day? = nil) -> [CategoryBudget] {
+        // A plan already paid for (its charge linked to it) is that charge, not also a plan still ahead.
+        let paidPlans = Set(input.transactions.filter { !($0.calendarEventId ?? "").isEmpty && $0.status == .posted && $0.direction == .outflow }.compactMap(\.calendarEventId))
+        let plans = allPlans.filter { !paidPlans.contains($0.id) }
         let today = input.today
         let month = today.startOfMonth
         // A month ahead is built from your habits as they stand on the real today (`asOf`): days that
@@ -473,7 +478,9 @@ public enum Budget {
         for r in input.rules {
             if !r.isActive || !ruleByKinds.contains(r.kind) || r.destination != nil { continue }
             let cat = r.kind == .loanPayment ? "Debt" : (r.category ?? r.name)
-            ruleBy[cat] = (ruleBy[cat] ?? 0) + (Patterns.monthlyEquivalent(r) ?? 0)
+            // What really falls in this month when that's more (five weekly shops, not 4.33): never "over" before a cent is spent.
+            let inMonth = Scheduler.occurrences(of: r, overrides: input.overrides, from: month, to: month.endOfMonth).reduce(0) { $0 + $1.amountCents }
+            ruleBy[cat] = (ruleBy[cat] ?? 0) + max(Patterns.monthlyEquivalent(r) ?? 0, inMonth)
         }
         for c in ruleBy.keys { usual[c] = max(ruleBy[c]!, usual[c] ?? 0) }
         // Categories your bills pay (not planned everyday purchases like a weekly grocery run).

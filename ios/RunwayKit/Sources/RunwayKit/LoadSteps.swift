@@ -28,6 +28,22 @@ public enum LoadSteps {
         return out
     }
 
+    /// match.ts planLinks: charges you paired with a plan by hand carry their plan, the same as a charge logged
+    /// from the plan itself, so the budget counts it as the plan's money and not as everyday spending.
+    public static func planLinks(_ transactions: [OneTimeTransaction], corrections: [CorrectionRow]) -> [OneTimeTransaction] {
+        var pinned: [String: String] = [:]
+        for c in corrections where c.kind == "preference" && c.matchKey.hasPrefix("plan_check:") {
+            if c.value.ok == true, let id = c.value.txnId, !id.isEmpty { pinned[id] = String(c.matchKey.dropFirst(11)) }
+        }
+        if pinned.isEmpty { return transactions }
+        return transactions.map { t in
+            guard (t.calendarEventId ?? "").isEmpty, let ev = pinned[t.id] else { return t }
+            var x = t
+            x.calendarEventId = ev
+            return x
+        }
+    }
+
     /// match.ts autoPosted: when a repeating item's real charge shows up (from your bank, or logged by hand),
     /// that date counts as done, at the real amount, so it isn't counted twice.
     public static func autoPosted(rules: [RecurringRule], transactions: [OneTimeTransaction], overrides: [OccurrenceOverride], today: Day) -> [OccurrenceOverride] {

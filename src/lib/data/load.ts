@@ -18,7 +18,7 @@ import {
   mapTransfer,
 } from "./mappers";
 import { DEFAULT_SETTINGS, type Snapshot } from "./snapshot";
-import { autoPosted } from "./match";
+import { autoPosted, planLinks } from "./match";
 import { todayInZone } from "../dates";
 import { cleanName } from "../view/recurring";
 
@@ -150,7 +150,7 @@ export async function loadSnapshot(supabase: SupabaseClient, userId?: string): P
     accounts: (accounts.data ?? []).map(mapAccount).map((a) => ({ ...a, name: niceName(a.name) })),
     rules: ruleList,
     overrides: [...overrideList, ...auto],
-    transactions: txnList,
+    transactions: planLinks(txnList, correctionList),
     transfers: (transfers.data ?? []).map(mapTransfer),
     statements: (statements.data ?? []).map(mapStatement),
     goals: (goals.data ?? []).map(mapGoal),

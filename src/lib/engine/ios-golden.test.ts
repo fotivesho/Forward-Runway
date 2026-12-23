@@ -63,7 +63,7 @@ import { categoryList, exploreData, profileCategory } from "../view/explore";
 import { biasByCategory, learnedCost, likeLastTime, pairOptions, planResults, type PlanResult } from "../view/actuals";
 import { estimateEventCost, normalizeTitle, similarity } from "../calendar/estimate";
 import { findDuplicates } from "../calendar/duplicates";
-import { autoPosted, looksLike } from "../data/match";
+import { autoPosted, looksLike, planLinks } from "../data/match";
 import { checkInText, forecastGrade, gradeLine, weekCheck } from "../view/patterns";
 import { niceName } from "../names";
 
@@ -522,7 +522,18 @@ describe("iOS golden fixtures", () => {
       return [plain, bank].map((c) => ({ ...c, expected: autoPosted(c.rules, c.transactions, c.overrides, c.today) }));
     });
     expect(cases.some((c) => c.expected.length > 0)).toBe(true);
-    sync("load-steps.json", { names: names.map((name) => ({ name, nice: niceName(name) })), autoPosted: JSON.parse(JSON.stringify(cases)) });
+    // Charges paired with a plan by hand carry their plan; one said "not it" and one already linked don't change.
+    const linkTxns = demoSnapshot("2026-12-12", "2026-12-12T15:00:00.000Z").transactions.filter((t) => t.status === "posted" && t.direction === "out").slice(0, 6);
+    const linkRows = [
+      { id: "c1", kind: "preference", matchKey: "plan_check:11111111-1111-4111-8111-111111111111", value: { ok: true, txnId: linkTxns[0]!.id } },
+      { id: "c2", kind: "preference", matchKey: "plan_check:22222222-2222-4222-8222-222222222222", value: { ok: false, txnId: linkTxns[1]!.id } },
+      { id: "c3", kind: "preference", matchKey: "plan_check:33333333-3333-4333-8333-333333333333", value: { ok: true, txnId: linkTxns[2]!.id } },
+      { id: "c4", kind: "event_estimate", matchKey: "dinner", value: { estimateCents: 5_000 } },
+    ];
+    const linkIn = linkTxns.map((t, i) => (i === 2 ? { ...t, calendarEventId: "44444444-4444-4444-8444-444444444444" } : t));
+    const linked = planLinks(linkIn, linkRows);
+    expect(linked.filter((t) => t.calendarEventId).length).toBe(linkIn.filter((t) => t.calendarEventId).length + 1);
+    sync("load-steps.json", { names: names.map((name) => ({ name, nice: niceName(name) })), autoPosted: JSON.parse(JSON.stringify(cases)), planLinks: JSON.parse(JSON.stringify({ transactions: linkIn, corrections: linkRows, expected: linked })) });
   });
 
   test("compare with website", () => {

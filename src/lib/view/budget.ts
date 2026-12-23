@@ -182,6 +182,9 @@ export function buildBudget(s: Snapshot, today: ISODate, plans: Array<{ id?: str
   if (!savingsCents) savingsCents = s.goals.reduce((t, g) => t + (g.monthlyContributionCents ?? 0), 0);
 
   // 3. Calendar plans this month.
+  // A plan already paid for (its charge linked to it) is that charge, not also a plan still ahead.
+  const paidPlans = new Set(s.transactions.filter((t) => t.calendarEventId && t.status === "posted" && t.direction === "out").map((t) => t.calendarEventId!));
+  plans = plans.filter((p) => !(p.id != null && paidPlans.has(p.id)));
   const monthPlans = plans.filter((p) => p.date >= month && p.date <= endOfMonth(month) && p.cents > 0);
   // Plans with a category live in that category; the rest are set aside as "plans".
   const planBy = new Map<string, Cents>();
@@ -225,7 +228,9 @@ export function buildBudget(s: Snapshot, today: ISODate, plans: Array<{ id?: str
   for (const r of s.rules) {
     if (r.active === false || !["bill", "subscription", "expense", "loan_payment"].includes(r.kind) || r.toAccountId) continue;
     const cat = r.kind === "loan_payment" ? "Debt" : (r.category ?? r.name);
-    ruleBy.set(cat, (ruleBy.get(cat) ?? 0) + monthlyEquivalent(r));
+    // What really falls in this month when that's more (five weekly shops, not 4.33): never "over" before a cent is spent.
+    const inMonth = ruleOccurrences(r, s.overrides, month, endOfMonth(month)).reduce((t, o) => t + o.amountCents, 0);
+    ruleBy.set(cat, (ruleBy.get(cat) ?? 0) + Math.max(monthlyEquivalent(r), inMonth));
   }
   for (const [c, v] of ruleBy) usual.set(c, Math.max(v, usual.get(c) ?? 0));
   // Categories your bills pay (not planned everyday purchases like a weekly grocery run).

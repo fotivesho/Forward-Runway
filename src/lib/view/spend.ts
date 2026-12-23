@@ -171,8 +171,10 @@ export function flowItems(s: Snapshot, today: ISODate, b: Bucket, plans: Array<{
     (t.direction === "in" && !refund ? ins : outs).push(it);
   }
   // Calendar plans still ahead this month, at their estimated cost (past ones are already real charges above).
+  // (One already paid for, its charge linked to it, is that charge and nothing more.)
+  const paid = new Set(s.transactions.filter((t) => t.calendarEventId && t.status === "posted" && t.direction === "out").map((t) => t.calendarEventId!));
   for (const p of plans) {
-    if (p.date < today || p.date < b.start || p.date > b.end || p.cents <= 0) continue;
+    if (p.date < today || p.date < b.start || p.date > b.end || p.cents <= 0 || paid.has(p.id)) continue;
     outs.push({ key: `p-${p.id}`, date: p.date, label: p.title, category: p.category ?? null, account: "", cents: p.cents, when: "coming", kind: "plan" });
   }
   const byDate = (a: FlowItem, c: FlowItem) => (a.date < c.date ? 1 : a.date > c.date ? -1 : 0);

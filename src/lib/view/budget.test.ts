@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { demoSnapshot } from "../data/demo";
+import { planLinks } from "../data/match";
 import type { Snapshot } from "../data/snapshot";
 import { activityMonth } from "./activity";
 import { buildBudget, groupOf, oneOffsOf, spendingReport } from "./budget";
@@ -245,5 +246,35 @@ describe("the second review's cases", () => {
     const a = buildBudget(both, today).categories.find((c) => c.category === "Dining")!;
     const b = buildBudget(base, today).categories.find((c) => c.category === "Dining")!;
     expect(a.spentCents - a.oneOffCents).toBe(b.spentCents - b.oneOffCents);
+  });
+});
+
+describe("plans and their charges", () => {
+  const today = "2026-12-18";
+  const base = demoSnapshot(today, `${today}T15:00:00.000Z`);
+  const sample = base.transactions.find((t) => t.direction === "out" && t.status === "posted" && t.category === "Dining" && !t.calendarEventId)!;
+  const left = (snap: Snapshot, cat = "Dining", plans: Parameters<typeof buildBudget>[2] = []) => { const r = buildBudget(snap, today, plans).categories.find((c) => c.category === cat)!; return r.budgetCents - (r.spentCents - r.oneOffCents); };
+
+  it("a charge you paired with a plan by hand is the plan's money, not everyday spending", () => {
+    const ev = { ...base.calendarEvents[0]!, id: "11111111-1111-4111-8111-111111111111", title: "Dinner with Sam", date: "2026-12-16", capCents: 15_000, estimateCents: 15_000 };
+    const charge = { ...sample, id: "22222222-2222-4222-8222-222222222222", date: "2026-12-16", amountCents: 15_000 };
+    const corrections = [...base.corrections, { id: "c", kind: "preference" as const, matchKey: `plan_check:${ev.id}`, value: { ok: true, txnId: charge.id }, updatedAt: "" }];
+    const txns = planLinks([...base.transactions, charge], corrections);
+    expect(txns.find((t) => t.id === charge.id)?.calendarEventId).toBe(ev.id);
+    expect(left({ ...base, calendarEvents: [...base.calendarEvents, ev], corrections, transactions: txns })).toBe(left(base));
+  });
+  it("a plan you already paid for isn't counted twice", () => {
+    const plan = { id: "33333333-3333-4333-8333-333333333333", title: "Concert", date: "2026-12-24", cents: 8_000, category: "Entertainment" };
+    const paid: Snapshot = { ...base, transactions: [...base.transactions, { ...sample, id: "tix", date: "2026-12-17", amountCents: 20_000, category: "Entertainment", description: "Tickets", calendarEventId: plan.id }] };
+    expect(left(paid, "Entertainment", [plan])).toBe(left(base, "Entertainment"));
+    const row = budgetMonth(paid, today, today, [plan]).everyday.categories.find((c) => c.category === "Entertainment")!;
+    expect(row.planned.some((p) => p.key === `p-${plan.id}`)).toBe(false);
+  });
+  it("five weekly shops in a month aren't over budget on the 1st", () => {
+    const first = "2027-01-01";
+    const snap = demoSnapshot(first, `${first}T15:00:00.000Z`);
+    for (const c of budgetMonth(snap, first, first, []).everyday.categories) {
+      expect(c.spentCents + c.planned.reduce((t, p) => t + p.cents, 0), c.category).toBeLessThanOrEqual(c.budgetCents + 50);
+    }
   });
 });

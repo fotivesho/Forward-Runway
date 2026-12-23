@@ -60,3 +60,18 @@ export function autoPosted(rules: RecurringRule[], transactions: OneTimeTransact
   }
   return out;
 }
+
+/**
+ * Charges you paired with a plan by hand ("That's it"): each carries its plan, the same as a charge
+ * logged from the plan itself, so the budget counts it as the plan's money and not as everyday spending.
+ */
+export function planLinks(transactions: OneTimeTransaction[], corrections: Array<{ kind: string; matchKey: string; value: unknown }>): OneTimeTransaction[] {
+  const pinned = new Map<string, string>();
+  for (const c of corrections) {
+    if (c.kind !== "preference" || !c.matchKey.startsWith("plan_check:")) continue;
+    const v = c.value as { ok?: boolean; txnId?: string } | null;
+    if (v?.ok === true && v.txnId) pinned.set(v.txnId, c.matchKey.slice(11));
+  }
+  if (pinned.size === 0) return transactions;
+  return transactions.map((t) => (!t.calendarEventId && pinned.has(t.id) ? { ...t, calendarEventId: pinned.get(t.id)! } : t));
+}

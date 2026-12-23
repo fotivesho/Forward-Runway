@@ -170,13 +170,16 @@ struct LoadStepsTests {
         let overrides: [OccurrenceOverride]
         let expected: [OccurrenceOverride]
     }
-    struct File: Decodable { let names: [Name]; let autoPosted: [Auto] }
+    struct Links: Decodable { let transactions: [OneTimeTransaction]; let corrections: [CorrectionRow]; let expected: [OneTimeTransaction] }
+    struct File: Decodable { let names: [Name]; let autoPosted: [Auto]; let planLinks: Links }
 
     @Test("Bank names in capitals read like the website's, and real charges mark bills done")
     func steps() throws {
         let file = try Fixtures.load(File.self, "load-steps")
         for n in file.names { #expect(LoadSteps.niceName(n.name) == n.nice, "\(n.name)") }
         #expect(file.autoPosted.contains { !$0.expected.isEmpty })
+        #expect(LoadSteps.planLinks(file.planLinks.transactions, corrections: file.planLinks.corrections) == file.planLinks.expected)
+        #expect(file.planLinks.expected != file.planLinks.transactions)
         for c in file.autoPosted {
             let mine = LoadSteps.autoPosted(rules: c.rules, transactions: c.transactions, overrides: c.overrides, today: c.today)
             #expect(mine == c.expected, "\(c.today.iso) \(c.transactions.count)")
