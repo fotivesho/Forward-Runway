@@ -36,6 +36,8 @@ export interface MonthCategory {
   spentCents: Cents;
   /** The part of spentCents that is a one-off (budget.ts): cash covers it, it takes nothing from your days. */
   oneOffCents?: Cents;
+  /** The part of oneOffCents bought today. */
+  oneOffTodayCents?: Cents;
   /** Plans still ahead inside it (calendar plans, planned one-offs, repeating everyday buys). */
   planned: Array<{ key: string; label: string; cents: Cents; date: ISODate }>;
 }
@@ -120,7 +122,7 @@ export function budgetMonth(
   const known = new Set(cats.map((c) => c.category));
   const plannedIn = (cat: string) =>
     ahead.filter((i) => (i.category && known.has(i.category) ? i.category : "Other") === cat).map((i) => ({ key: i.key, label: i.label.replace(/ \(planned\)$/, ""), cents: i.cents, date: i.date }));
-  const rows: MonthCategory[] = cats.map((c) => ({ category: c.category, budgetCents: c.budgetCents, spentCents: c.spentCents, oneOffCents: c.oneOffCents, planned: plannedIn(c.category) }));
+  const rows: MonthCategory[] = cats.map((c) => ({ category: c.category, budgetCents: c.budgetCents, spentCents: c.spentCents, oneOffCents: c.oneOffCents, oneOffTodayCents: c.oneOffTodayCents, planned: plannedIn(c.category) }));
   if (!known.has("Other") && plannedIn("Other").length) {
     const pl = plannedIn("Other");
     rows.push({ category: "Other", budgetCents: pl.reduce((t, x) => t + x.cents, 0), spentCents: 0, oneOffCents: 0, planned: pl });

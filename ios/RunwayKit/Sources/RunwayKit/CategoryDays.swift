@@ -28,6 +28,8 @@ public struct BudgetDayPart: Codable, Sendable, Hashable {
     public var why: String
     /// A need shown although its budget is used up.
     public var needOnly: Bool?
+    /// The part of cents that isn't from the budget: a need topped up to its usual day.
+    public var floorCents: Cents?
 }
 
 public struct BudgetDay: Codable, Sendable, Hashable {
@@ -179,18 +181,8 @@ public enum CategoryDays {
                 if raw[i] < 0 { over.append(BudgetDays.Over(month: m.start, category: c.category, cents: -raw[i])) }
                 let left = roomLeft[i] - cut[i]
                 let r = rhythms[c.category] ?? CategoryRhythm(category: c.category, kind: .even, seen: 0)
-                if need[i] && left <= 0 {
-                    // A need past its budget: its usual days still stand, at their usual size (less what went on it today).
-                    let runsOn = r.kind == .runs ? Set(runDates(r)) : []
-                    for d in ds {
-                        let usual = r.kind == .runs ? (runsOn.contains(d) ? (r.runCents ?? 0) : 0) : r.kind == .weekdays ? (r.weekday?[d.weekday] ?? 0) : 0
-                        let cents = max(0, usual - (d == today ? (spentToday[c.category] ?? 0) : 0))
-                        if cents <= 0 { continue }
-                        days[d.iso]!.cents += cents
-                        days[d.iso]!.parts.append(BudgetDayPart(category: c.category, cents: cents, kind: r.kind, why: "a need, past its budget", needOnly: true))
-                    }
-                    continue
-                }
+                // A need past its budget has nothing to place; its usual days are added below, as every need's floor.
+                if need[i] && left <= 0 { continue }
                 if r.kind == .lumpy { aside(c.category, .lumpy, left); continue }
                 if r.kind == .runs {
                     let runs = Set(runDates(r).filter { $0 >= start && $0 <= end })
@@ -244,6 +236,26 @@ public enum CategoryDays {
                     let all = share(l, l.left, from: 0)
                     for (k, cents) in all.got.enumerated() { add(l, ds[k], cents) }
                     aside(l.category, l.kind, all.extra)
+                }
+            }
+            // A need's floor: each of its usual days gets at least its usual size (less what went on it today),
+            // whether its budget has a little left or is used up. So going over never makes a day's number rise.
+            for (i, c) in m.everyday.categories.enumerated() {
+                guard need[i], let r = rhythms[c.category], r.kind == .runs || r.kind == .weekdays else { continue }
+                let runsOn: Set<Day>? = r.kind == .runs ? Set(runDates(r)) : nil
+                for d in ds {
+                    let usual = runsOn.map { $0.contains(d) ? (r.runCents ?? 0) : 0 } ?? (r.weekday?[d.weekday] ?? 0)
+                    let want = max(0, usual - (d == today ? (spentToday[c.category] ?? 0) : 0))
+                    let at = days[d.iso]!.parts.firstIndex { $0.category == c.category }
+                    let more = want - (at.map { days[d.iso]!.parts[$0].cents } ?? 0)
+                    if more <= 0 { continue }
+                    days[d.iso]!.cents += more
+                    if let at {
+                        days[d.iso]!.parts[at].cents += more
+                        days[d.iso]!.parts[at].floorCents = more
+                    } else {
+                        days[d.iso]!.parts.append(BudgetDayPart(category: c.category, cents: more, kind: r.kind, why: "a need, past its budget", needOnly: true, floorCents: more))
+                    }
                 }
             }
         }

@@ -44,6 +44,8 @@ public struct BudgetMonth: Codable, Sendable, Hashable {
         public var spentCents: Cents
         /// The part of spentCents that is a one-off (budget.ts): cash covers it, it takes nothing from your days.
         public var oneOffCents: Cents?
+        /// The part of oneOffCents bought today.
+        public var oneOffTodayCents: Cents?
         public var planned: [Planned]
         public var id: String { category }
         public var plannedCents: Cents { planned.reduce(0) { $0 + $1.cents } }
@@ -350,6 +352,8 @@ public enum Budget {
         var spentCents: Cents
         /// The part of spentCents that's a one-off (budget.ts): cash covers it, it takes nothing from your days.
         var oneOffCents: Cents = 0
+        /// The part of oneOffCents bought today.
+        var oneOffTodayCents: Cents = 0
         var bill: Bool
     }
 
@@ -419,6 +423,16 @@ public enum Budget {
         for p in plans where p.date >= month && p.date <= month.endOfMonth && p.cents > 0 {
             if let c = p.category, !c.isEmpty, !isNotSpending(c) { planBy[c] = (planBy[c] ?? 0) + p.cents }
         }
+        // A plan that's done keeps its money: what it really cost stays in its category's budget, so a
+        // finished dinner isn't charged to your everyday spending. (Plans still ahead are counted above.)
+        let planIds = Set(plans.map(\.id))
+        for t in input.transactions {
+            guard let ev = t.calendarEventId, !ev.isEmpty, t.status == .posted, t.direction == .outflow, t.date >= month, t.date <= today, !Patterns.notSpendingTxn(t) else { continue }
+            if planIds.contains(ev) { continue }
+            let trimmed = (t.category ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+            let row = trimmed.isEmpty ? "Uncategorized" : trimmed
+            if !isNotSpending(row) { planBy[row] = (planBy[row] ?? 0) + t.amountCents }
+        }
 
         // Usual month per category: the average over the last full months that had any spending.
         // Trips and one-offs you confirmed don't make a month "usual".
@@ -486,14 +500,22 @@ public enum Budget {
 
         // Measured the way the budget was built: a big purchase counts at the category's cap, the rest is a one-off.
         var oneOff: [String: Cents] = [:]
+        var oneOffToday: [String: Cents] = [:]
         let rareCats = Set(learned?.rare ?? [])
         if let model = learned {
             for t in input.transactions {
                 if t.status != .posted || t.direction != .outflow || t.date < month || t.date > today || !(t.calendarEventId ?? "").isEmpty || Patterns.notSpendingTxn(t) { continue }
                 let c = t.category ?? "Other"
-                let cap = model.caps[c]
+                // The row it's spent in (spending.ts names a purchase with no category "Uncategorized").
+                let trimmed = (t.category ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+                let row = trimmed.isEmpty ? "Uncategorized" : trimmed
+                // A category with too little history for a range of its own: the larger of its budget and the top of
+                // the range of all your everyday purchases.
+                let cap = model.caps[c] ?? model.capAll.map { max(round5(usual[row] ?? 0), $0) }
                 let extra = !(t.oneOff ?? "").isEmpty || rareCats.contains(c) ? t.amountCents : (cap.map { t.amountCents > $0 ? t.amountCents - $0 : 0 } ?? 0)
-                if extra > 0 { oneOff[c, default: 0] += extra }
+                if extra <= 0 { continue }
+                oneOff[row, default: 0] += extra
+                if t.date == today { oneOffToday[row, default: 0] += extra }
             }
         }
 
@@ -508,6 +530,7 @@ public enum Budget {
             let extra = rareCats.contains(c) ? min(oneOff[c] ?? 0, spent - round5(u)) : (oneOff[c] ?? 0)
             return CategoryBudget(category: c, group: prefs.groups[c] ?? defaultGroup[c] ?? "wants", budgetCents: mine ?? (round5(u) + (planBy[c] ?? 0)), spentCents: spent,
                                   oneOffCents: mine != nil ? 0 : max(0, min(extra, spent)),
+                                  oneOffTodayCents: mine != nil ? 0 : max(0, min(extra, spent, oneOffToday[c] ?? 0)),
                                   bill: paidByBills.contains(c) || billCategories.contains(c))
         }
         return cats.stableSorted { a, b in a.budgetCents != b.budgetCents ? a.budgetCents > b.budgetCents : a.spentCents > b.spentCents }
@@ -584,10 +607,10 @@ public enum Budget {
             ahead.filter { i in (i.category.map { known.contains($0) } == true ? i.category! : "Other") == cat }
                 .map { BudgetMonth.Planned(key: $0.key, label: stripPlanned($0.label), cents: $0.cents, date: $0.date) }
         }
-        var rows = cats.map { BudgetMonth.Category(category: $0.category, budgetCents: $0.budgetCents, spentCents: $0.spentCents, oneOffCents: $0.oneOffCents, planned: plannedIn($0.category)) }
+        var rows = cats.map { BudgetMonth.Category(category: $0.category, budgetCents: $0.budgetCents, spentCents: $0.spentCents, oneOffCents: $0.oneOffCents, oneOffTodayCents: $0.oneOffTodayCents, planned: plannedIn($0.category)) }
         if !known.contains("Other") {
             let pl = plannedIn("Other")
-            if !pl.isEmpty { rows.append(BudgetMonth.Category(category: "Other", budgetCents: pl.reduce(0) { $0 + $1.cents }, spentCents: 0, oneOffCents: 0, planned: pl)) }
+            if !pl.isEmpty { rows.append(BudgetMonth.Category(category: "Other", budgetCents: pl.reduce(0) { $0 + $1.cents }, spentCents: 0, oneOffCents: 0, oneOffTodayCents: nil, planned: pl)) }
         }
         rows = rows.stableSorted { $0.budgetCents > $1.budgetCents }
         let categories = rows.filter { $0.budgetCents > 0 || $0.spentCents > 0 || !$0.planned.isEmpty }

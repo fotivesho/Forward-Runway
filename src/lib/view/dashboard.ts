@@ -296,7 +296,10 @@ export function buildDashboard(s: Snapshot, today: ISODate, horizon: number, now
     const now = months[0]!;
     // Under six weeks of spending there's no rhythm to read yet: limits stay on the cash path.
     const has = knownDays >= 42 && now.everyday.categories.some((c) => c.budgetCents > 0);
-    return { now, days: has ? budgetDays(months, rhythms, today, forecast90.endDate, { spentToday: spentTodayBy, room: dayRoom(s), later: tripLater(s, today) }) : null };
+    // A one-off bought today doesn't come off today's number: cash covers it (budget.ts).
+    const spentToday = { ...spentTodayBy };
+    for (const c of now.everyday.categories) if (c.oneOffTodayCents) spentToday[c.category] = Math.max(0, (spentToday[c.category] ?? 0) - c.oneOffTodayCents);
+    return { now, days: has ? budgetDays(months, rhythms, today, forecast90.endDate, { spentToday, room: dayRoom(s), later: tripLater(s, today) }) : null };
   };
   // A first pass with each plan at what you plan to spend, to shape the cash; the final one follows the advisor below.
   const firstPass = byCategory(events.filter((v) => !v.duplicate).map((v) => ({ id: v.event.id, title: v.event.title, date: v.event.date, cents: v.plannedCents, category: planCategory(v) }))).days;

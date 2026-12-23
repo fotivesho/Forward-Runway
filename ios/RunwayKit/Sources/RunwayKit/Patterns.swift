@@ -42,6 +42,8 @@ public struct SpendModel: Codable, Sendable, Hashable {
     public var caps: [String: Cents]
     /// Rare, big categories: kept out of the daily rate.
     public var rare: [String]
+    /// The top of the range of all your everyday purchases: the cap for a category with too little history of its own.
+    public var capAll: Cents?
 }
 
 public struct Prediction: Sendable, Hashable {
@@ -226,7 +228,8 @@ public enum Patterns {
             lumpy: lumpy.stableSorted { $0.nextAround < $1.nextAround },
             excluded: excluded,
             caps: capOf.filter { $0.value.isFinite }.mapValues { Cents($0) },
-            rare: rare.sorted()
+            rare: rare.sorted(),
+            capAll: { let c = usualCap(raw.map(\.amountCents)); return c.isFinite ? Cents(c) : nil }()
         )
     }
 

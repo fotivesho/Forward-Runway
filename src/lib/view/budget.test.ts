@@ -151,3 +151,31 @@ describe("spending is measured the way the budget was built", () => {
     expect(row(own).oneOffCents).toBe(0);
   });
 });
+
+describe("what the review found", () => {
+  const today = "2026-12-23";
+  const base = demoSnapshot(today, `${today}T15:00:00.000Z`);
+  const sample = base.transactions.find((t) => t.direction === "out" && t.category === "Dining" && !t.calendarEventId)!;
+
+  it("a big gift in a category with no history of its own is still a one-off", () => {
+    const gift: Snapshot = { ...base, transactions: [...base.transactions, { ...sample, id: "gift-1", date: "2026-12-20", amountCents: 120_000, category: "Gifts", description: "Jewellery" }] };
+    const row = buildBudget(gift, today).categories.find((c) => c.category === "Gifts")!;
+    expect(row.spentCents).toBe(120_000);
+    expect(row.oneOffCents).toBeGreaterThan(90_000);
+    // The month isn't "over" for it, and the days ahead barely move.
+    const days = (snap: Snapshot) => buildDashboard(snap, today, 30, new Date(`${today}T15:00:00.000Z`)).budgetDays!;
+    expect(days(gift).monthOver).toEqual(days(base).monthOver);
+  });
+  it("a one-off bought today doesn't zero today", () => {
+    const gift: Snapshot = { ...base, transactions: [...base.transactions, { ...sample, id: "gift-2", date: today, amountCents: 120_000, category: "Gifts", description: "Jewellery" }] };
+    const at = (snap: Snapshot) => buildDashboard(snap, today, 30, new Date(`${today}T15:00:00.000Z`)).budgetDays!.days[today]!.cents;
+    expect(at(base)).toBeGreaterThan(0);
+    expect(at(gift)).toBeGreaterThan(0);
+  });
+  it("a finished plan keeps its money: its charge isn't everyday overspending", () => {
+    const ev = { ...base.calendarEvents[0]!, id: "done-plan", title: "Dinner with Sam", date: "2026-12-18", capCents: 15_000, estimateCents: 15_000 };
+    const done: Snapshot = { ...base, calendarEvents: [...base.calendarEvents, ev], transactions: [...base.transactions, { ...sample, id: "done-charge", date: "2026-12-18", amountCents: 15_000, calendarEventId: "done-plan" }] };
+    const left = (snap: Snapshot) => { const r = buildBudget(snap, today).categories.find((c) => c.category === "Dining")!; return r.budgetCents - r.spentCents; };
+    expect(left(done)).toBe(left(base));
+  });
+});

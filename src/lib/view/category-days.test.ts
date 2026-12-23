@@ -27,9 +27,15 @@ describe("your budgets, day by day", () => {
     // Dining (an extra) gives way to the gift; no dining on any day left.
     expect(Object.values(b.days).some((v) => v.parts.some((p) => p.category === "Dining"))).toBe(false);
     // Transport keeps all $50 of its own, on its weekdays; the gift takes none of it.
-    expect(Object.values(b.days).reduce((t, v) => t + v.parts.filter((p) => p.category === "Transport").reduce((u, p) => u + p.cents, 0), 0) + b.reserves.filter((r) => r.category === "Transport").reduce((t, r) => t + r.cents, 0)).toBe(5_000);
+    expect(Object.values(b.days).reduce((t, v) => t + v.parts.filter((p) => p.category === "Transport").reduce((u, p) => u + p.cents - (p.floorCents ?? 0), 0), 0) + b.reserves.filter((r) => r.category === "Transport").reduce((t, r) => t + r.cents, 0)).toBe(5_000);
     // Groceries is past its budget, and its usual run on the 29th still stands, marked as a need.
     expect(on("2026-12-29", "Groceries")).toMatchObject({ cents: 6_200, needOnly: true });
+    // Going over never raises a day: $5 under and $5 over its budget give Transport the same usual days.
+    const transport = (spent: number) => {
+      const x = budgetDays([month(cats.map((c) => (c.category === "Transport" ? { ...c, spentCents: spent } : c)) as typeof cats)], rhythms, "2026-12-24", "2026-12-31");
+      return Object.values(x.days).map((v) => v.parts.filter((p) => p.category === "Transport").reduce((t, p) => t + p.cents, 0));
+    };
+    expect(transport(20_500)).toEqual(transport(19_500));
     expect(b.days["2026-12-26"]!.cents).toBe(0);
     // One red pill: the whole month is over.
     const pill = budgetPill(b, "2026-12-01", "December")!;
@@ -54,7 +60,7 @@ describe("your budgets, day by day", () => {
       const room = raw.reduce((t, x) => t + Math.max(0, x.left), 0);
       const extras = raw.reduce((t, x) => t + (x.need ? 0 : Math.max(0, x.left)), 0);
       const over = raw.reduce((t, x) => t + Math.max(0, -x.left), 0);
-      const onDays = Object.entries(b.days).filter(([d]) => d <= m.budgetMonth.end).reduce((t, [, v]) => t + v.parts.filter((p) => !p.needOnly).reduce((u, p) => u + p.cents, 0), 0);
+      const onDays = Object.entries(b.days).filter(([d]) => d <= m.budgetMonth.end).reduce((t, [, v]) => t + v.parts.reduce((u, p) => u + p.cents - (p.floorCents ?? 0), 0), 0);
       const aside = b.reserves.filter((r) => r.month === m.budgetMonth.start).reduce((t, r) => t + r.cents, 0);
       expect(onDays + aside).toBe(room - Math.min(over, extras));
       for (const v of Object.values(b.days)) expect(v.parts.reduce((t, p) => t + p.cents, 0)).toBe(v.cents);

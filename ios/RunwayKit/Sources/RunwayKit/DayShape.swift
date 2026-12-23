@@ -376,7 +376,10 @@ public struct DayLimits: Sendable {
             let months = monthStarts.map { Budget.month(input, month: $0, own: own, plans: plans, prefs: prefs) }
             // Under six weeks of spending there's no rhythm to read yet: limits stay on the cash path.
             let has = knownDays >= 42 && months[0].everyday.categories.contains { $0.budgetCents > 0 }
-            return (months[0], has ? CategoryDays.budgetDays(months, rhythms: rhythms, today: today, until: forecast90.endDate, spentToday: spentTodayBy,
+            // A one-off bought today doesn't come off today's number: cash covers it (budget.ts).
+            var spentToday = spentTodayBy
+            for c in months[0].everyday.categories { if let o = c.oneOffTodayCents, o != 0 { spentToday[c.category] = max(0, (spentToday[c.category] ?? 0) - o) } }
+            return (months[0], has ? CategoryDays.budgetDays(months, rhythms: rhythms, today: today, until: forecast90.endDate, spentToday: spentToday,
                                                              room: input.dayRoom ?? [:], later: (input.tripLater ?? [:]).filter { $0.value > today }) : nil)
         }
         // A first pass with each plan at what you plan to spend, to shape the cash; the final one follows the advisor below.

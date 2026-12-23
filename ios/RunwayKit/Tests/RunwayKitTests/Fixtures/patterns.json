@@ -3979,7 +3979,8 @@
    },
    "rare": [
     "Car"
-   ]
+   ],
+   "capAll": 9803
   },
   "windows": [
    {
@@ -8296,7 +8297,8 @@
    },
    "rare": [
     "Car"
-   ]
+   ],
+   "capAll": 9869
   },
   "windows": [
    {
@@ -12601,7 +12603,8 @@
    },
    "rare": [
     "Car"
-   ]
+   ],
+   "capAll": 9850
   },
   "windows": [
    {
@@ -16928,7 +16931,8 @@
    },
    "rare": [
     "Car"
-   ]
+   ],
+   "capAll": 9869
   },
   "windows": [
    {
@@ -21383,7 +21387,8 @@
     "Car",
     "Car repair",
     "Vet"
-   ]
+   ],
+   "capAll": 9869
   },
   "windows": [
    {
@@ -25725,7 +25730,8 @@
    },
    "rare": [
     "Car"
-   ]
+   ],
+   "capAll": 9803
   },
   "windows": [
    {

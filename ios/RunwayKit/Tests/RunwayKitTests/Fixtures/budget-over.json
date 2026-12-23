@@ -126,6 +126,7 @@
         "budgetCents": 86000,
         "spentCents": 64385,
         "oneOffCents": 86,
+        "oneOffTodayCents": 0,
         "planned": [
          {
           "key": "p-00000000-0000-4000-e000-000000000001",
@@ -140,6 +141,7 @@
         "budgetCents": 48500,
         "spentCents": 10525,
         "oneOffCents": 0,
+        "oneOffTodayCents": 0,
         "planned": [
          {
           "key": "r-00000000-0000-4000-a000-000000000009-2026-12-25",
@@ -154,6 +156,7 @@
         "budgetCents": 41000,
         "spentCents": 43125,
         "oneOffCents": 0,
+        "oneOffTodayCents": 0,
         "planned": []
        },
        {
@@ -161,6 +164,7 @@
         "budgetCents": 11500,
         "spentCents": 2375,
         "oneOffCents": 0,
+        "oneOffTodayCents": 0,
         "planned": []
        },
        {
@@ -168,6 +172,7 @@
         "budgetCents": 9500,
         "spentCents": 0,
         "oneOffCents": 0,
+        "oneOffTodayCents": 0,
         "planned": []
        },
        {
@@ -175,6 +180,7 @@
         "budgetCents": 8000,
         "spentCents": 3850,
         "oneOffCents": 0,
+        "oneOffTodayCents": 0,
         "planned": [
          {
           "key": "p-00000000-0000-4000-e000-000000000004",
@@ -189,6 +195,7 @@
         "budgetCents": 8000,
         "spentCents": 0,
         "oneOffCents": 0,
+        "oneOffTodayCents": 0,
         "planned": [
          {
           "key": "p-00000000-0000-4000-e000-000000000003",
@@ -203,6 +210,7 @@
         "budgetCents": 4500,
         "spentCents": 3800,
         "oneOffCents": 0,
+        "oneOffTodayCents": 0,
         "planned": []
        },
        {
@@ -210,6 +218,7 @@
         "budgetCents": 1500,
         "spentCents": 0,
         "oneOffCents": 0,
+        "oneOffTodayCents": 0,
         "planned": []
        }
       ]
@@ -818,6 +827,7 @@
         "budgetCents": 86000,
         "spentCents": 314385,
         "oneOffCents": 86,
+        "oneOffTodayCents": 0,
         "planned": [
          {
           "key": "p-00000000-0000-4000-e000-000000000001",
@@ -832,6 +842,7 @@
         "budgetCents": 48500,
         "spentCents": 10525,
         "oneOffCents": 0,
+        "oneOffTodayCents": 0,
         "planned": [
          {
           "key": "r-00000000-0000-4000-a000-000000000009-2026-12-25",
@@ -846,6 +857,7 @@
         "budgetCents": 41000,
         "spentCents": 43125,
         "oneOffCents": 0,
+        "oneOffTodayCents": 0,
         "planned": []
        },
        {
@@ -853,6 +865,7 @@
         "budgetCents": 11500,
         "spentCents": 2375,
         "oneOffCents": 0,
+        "oneOffTodayCents": 0,
         "planned": []
        },
        {
@@ -860,6 +873,7 @@
         "budgetCents": 9500,
         "spentCents": 0,
         "oneOffCents": 0,
+        "oneOffTodayCents": 0,
         "planned": []
        },
        {
@@ -867,6 +881,7 @@
         "budgetCents": 8000,
         "spentCents": 3850,
         "oneOffCents": 0,
+        "oneOffTodayCents": 0,
         "planned": [
          {
           "key": "p-00000000-0000-4000-e000-000000000004",
@@ -881,6 +896,7 @@
         "budgetCents": 8000,
         "spentCents": 0,
         "oneOffCents": 0,
+        "oneOffTodayCents": 0,
         "planned": [
          {
           "key": "p-00000000-0000-4000-e000-000000000003",
@@ -895,6 +911,7 @@
         "budgetCents": 4500,
         "spentCents": 3800,
         "oneOffCents": 0,
+        "oneOffTodayCents": 0,
         "planned": []
        },
        {
@@ -902,6 +919,7 @@
         "budgetCents": 1500,
         "spentCents": 0,
         "oneOffCents": 0,
+        "oneOffTodayCents": 0,
         "planned": []
        }
       ]
@@ -1414,6 +1432,7 @@
         "budgetCents": 86000,
         "spentCents": 314385,
         "oneOffCents": 86,
+        "oneOffTodayCents": 0,
         "planned": [
          {
           "key": "p-00000000-0000-4000-e000-000000000001",
@@ -1428,6 +1447,7 @@
         "budgetCents": 48500,
         "spentCents": 100525,
         "oneOffCents": 0,
+        "oneOffTodayCents": 0,
         "planned": [
          {
           "key": "r-00000000-0000-4000-a000-000000000009-2026-12-25",
@@ -1442,6 +1462,7 @@
         "budgetCents": 41000,
         "spentCents": 43125,
         "oneOffCents": 0,
+        "oneOffTodayCents": 0,
         "planned": []
        },
        {
@@ -1449,6 +1470,7 @@
         "budgetCents": 11500,
         "spentCents": 2375,
         "oneOffCents": 0,
+        "oneOffTodayCents": 0,
         "planned": []
        },
        {
@@ -1456,6 +1478,7 @@
         "budgetCents": 9500,
         "spentCents": 0,
         "oneOffCents": 0,
+        "oneOffTodayCents": 0,
         "planned": []
        },
        {
@@ -1463,6 +1486,7 @@
         "budgetCents": 8000,
         "spentCents": 3850,
         "oneOffCents": 0,
+        "oneOffTodayCents": 0,
         "planned": [
          {
           "key": "p-00000000-0000-4000-e000-000000000004",
@@ -1477,6 +1501,7 @@
         "budgetCents": 8000,
         "spentCents": 0,
         "oneOffCents": 0,
+        "oneOffTodayCents": 0,
         "planned": [
          {
           "key": "p-00000000-0000-4000-e000-000000000003",
@@ -1491,6 +1516,7 @@
         "budgetCents": 4500,
         "spentCents": 3800,
         "oneOffCents": 0,
+        "oneOffTodayCents": 0,
         "planned": []
        },
        {
@@ -1498,6 +1524,7 @@
         "budgetCents": 1500,
         "spentCents": 0,
         "oneOffCents": 0,
+        "oneOffTodayCents": 0,
         "planned": []
        }
       ]
@@ -1610,14 +1637,23 @@
    "days": {
     "days": {
      "2026-12-23": {
-      "cents": 348,
+      "cents": 752,
       "parts": [
+       {
+        "category": "Transport",
+        "cents": 404,
+        "kind": "weekdays",
+        "why": "a need, past its budget",
+        "needOnly": true,
+        "floorCents": 404
+       },
        {
         "category": "Groceries",
         "cents": 348,
         "kind": "weekdays",
         "why": "a need, past its budget",
-        "needOnly": true
+        "needOnly": true,
+        "floorCents": 348
        }
       ]
      },
@@ -1629,7 +1665,8 @@
         "cents": 1060,
         "kind": "weekdays",
         "why": "a need, past its budget",
-        "needOnly": true
+        "needOnly": true,
+        "floorCents": 1060
        },
        {
         "category": "Transport",
@@ -1647,7 +1684,8 @@
         "cents": 1667,
         "kind": "weekdays",
         "why": "a need, past its budget",
-        "needOnly": true
+        "needOnly": true,
+        "floorCents": 1667
        },
        {
         "category": "Transport",
@@ -1665,7 +1703,8 @@
         "cents": 1352,
         "kind": "weekdays",
         "why": "a need, past its budget",
-        "needOnly": true
+        "needOnly": true,
+        "floorCents": 1352
        }
       ]
      },
@@ -1683,7 +1722,8 @@
         "cents": 195,
         "kind": "weekdays",
         "why": "a need, past its budget",
-        "needOnly": true
+        "needOnly": true,
+        "floorCents": 195
        }
       ]
      },
@@ -1695,7 +1735,8 @@
         "cents": 927,
         "kind": "weekdays",
         "why": "a need, past its budget",
-        "needOnly": true
+        "needOnly": true,
+        "floorCents": 927
        },
        {
         "category": "Transport",
@@ -1713,7 +1754,8 @@
         "cents": 1799,
         "kind": "weekdays",
         "why": "a need, past its budget",
-        "needOnly": true
+        "needOnly": true,
+        "floorCents": 1799
        }
       ]
      },
@@ -1725,7 +1767,8 @@
         "cents": 1848,
         "kind": "weekdays",
         "why": "a need, past its budget",
-        "needOnly": true
+        "needOnly": true,
+        "floorCents": 1848
        },
        {
         "category": "Transport",
@@ -1743,7 +1786,8 @@
         "cents": 1060,
         "kind": "weekdays",
         "why": "a need, past its budget",
-        "needOnly": true
+        "needOnly": true,
+        "floorCents": 1060
        },
        {
         "category": "Transport",
@@ -2014,6 +2058,7 @@
         "budgetCents": 86000,
         "spentCents": 90000,
         "oneOffCents": 86,
+        "oneOffTodayCents": 0,
         "planned": [
          {
           "key": "p-00000000-0000-4000-e000-000000000001",
@@ -2028,6 +2073,7 @@
         "budgetCents": 48500,
         "spentCents": 10525,
         "oneOffCents": 0,
+        "oneOffTodayCents": 0,
         "planned": [
          {
           "key": "r-00000000-0000-4000-a000-000000000009-2026-12-25",
@@ -2042,6 +2088,7 @@
         "budgetCents": 41000,
         "spentCents": 43125,
         "oneOffCents": 0,
+        "oneOffTodayCents": 0,
         "planned": []
        },
        {
@@ -2049,6 +2096,7 @@
         "budgetCents": 11500,
         "spentCents": 2375,
         "oneOffCents": 0,
+        "oneOffTodayCents": 0,
         "planned": []
        },
        {
@@ -2056,6 +2104,7 @@
         "budgetCents": 9500,
         "spentCents": 0,
         "oneOffCents": 0,
+        "oneOffTodayCents": 0,
         "planned": []
        },
        {
@@ -2063,6 +2112,7 @@
         "budgetCents": 8000,
         "spentCents": 3850,
         "oneOffCents": 0,
+        "oneOffTodayCents": 0,
         "planned": [
          {
           "key": "p-00000000-0000-4000-e000-000000000004",
@@ -2077,6 +2127,7 @@
         "budgetCents": 8000,
         "spentCents": 0,
         "oneOffCents": 0,
+        "oneOffTodayCents": 0,
         "planned": [
          {
           "key": "p-00000000-0000-4000-e000-000000000003",
@@ -2091,6 +2142,7 @@
         "budgetCents": 4500,
         "spentCents": 3800,
         "oneOffCents": 0,
+        "oneOffTodayCents": 0,
         "planned": []
        },
        {
@@ -2098,6 +2150,7 @@
         "budgetCents": 1500,
         "spentCents": 0,
         "oneOffCents": 0,
+        "oneOffTodayCents": 0,
         "planned": []
        }
       ]

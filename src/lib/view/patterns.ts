@@ -58,6 +58,8 @@ export interface SpendModel {
   caps: Record<string, Cents>;
   /** Rare, big categories: kept out of the daily rate. */
   rare: string[];
+  /** The top of the range of all your everyday purchases: the cap for a category with too little history of its own. */
+  capAll?: Cents;
 }
 
 /** Spending that the forecast doesn't already know about: not bills, not plans, not transfers. */
@@ -218,6 +220,7 @@ function learnSpendModel(s: Snapshot, today: ISODate, windowDays: number): Spend
     excluded: [...new Set([...scheduledCategories(s), ...rare])],
     caps: Object.fromEntries([...capOf].filter(([, v]) => Number.isFinite(v)).sort(([a], [b]) => (a < b ? -1 : 1))),
     rare: [...rare].sort(),
+    ...(Number.isFinite(usualCap(raw.map((t) => t.amountCents))) ? { capAll: usualCap(raw.map((t) => t.amountCents)) } : {}),
   };
 }
 

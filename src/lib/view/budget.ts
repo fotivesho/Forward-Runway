@@ -103,6 +103,8 @@ export interface CategoryBudget {
    * Cash covers it; it doesn't take from your days. 0 for a budget you set yourself.
    */
   oneOffCents: Cents;
+  /** The part of oneOffCents bought today: it doesn't come off today's number either. */
+  oneOffTodayCents: Cents;
   /** Where the number comes from. */
   basis: "pattern" | "usual" | "set-aside" | "yours";
   /** Calendar plans this month in this category (inside budgetCents). */
@@ -136,7 +138,7 @@ export interface BudgetPlan {
   excluded: string[];
 }
 
-export function buildBudget(s: Snapshot, today: ISODate, plans: Array<{ title: string; date: ISODate; cents: Cents; category?: string | null }> = [], asOf: ISODate = today): BudgetPlan {
+export function buildBudget(s: Snapshot, today: ISODate, plans: Array<{ id?: string; title: string; date: ISODate; cents: Cents; category?: string | null }> = [], asOf: ISODate = today): BudgetPlan {
   const month = startOfMonth(today);
   // A month ahead is built from your habits as they stand on the real today (`asOf`): days that
   // haven't happened aren't days you spent nothing.
@@ -179,6 +181,15 @@ export function buildBudget(s: Snapshot, today: ISODate, plans: Array<{ title: s
   // Plans with a category live in that category; the rest are set aside as "plans".
   const planBy = new Map<string, Cents>();
   for (const p of monthPlans) if (p.category && !isNotSpending(p.category)) planBy.set(p.category, (planBy.get(p.category) ?? 0) + p.cents);
+  // A plan that's done keeps its money: what it really cost stays in its category's budget, so a
+  // finished dinner isn't charged to your everyday spending. (Plans still ahead are counted above.)
+  for (const t of s.transactions) {
+    if (!t.calendarEventId || t.status !== "posted" || t.direction !== "out" || t.date < month || t.date > today || notSpendingTxn(t)) continue;
+    const ev = s.calendarEvents.find((e) => e.id === t.calendarEventId);
+    if (plans.some((p) => (p.id != null ? p.id === t.calendarEventId : !!ev && p.title === ev.title && p.date === ev.date))) continue;
+    const row = t.category?.trim() || "Uncategorized";
+    if (!isNotSpending(row)) planBy.set(row, (planBy.get(row) ?? 0) + t.amountCents);
+  }
   const plansCents = monthPlans.filter((p) => !p.category || isNotSpending(p.category)).reduce((t, p) => t + p.cents, 0);
 
   // 4. Usual month per category: average over the last full months that had any spending.
@@ -250,14 +261,21 @@ export function buildBudget(s: Snapshot, today: ISODate, plans: Array<{ title: s
 
   // Measured the way the budget was built: a big purchase counts at the category's cap, the rest is a one-off.
   const oneOff = new Map<string, Cents>();
+  const oneOffToday = new Map<string, Cents>();
   if (model) {
     const rare = new Set(model.rare);
     for (const t of s.transactions) {
       if (t.status !== "posted" || t.direction !== "out" || t.date < month || t.date > today || t.calendarEventId || notSpendingTxn(t)) continue;
       const c = t.category ?? "Other";
-      const cap = model.caps[c];
+      // The row it's spent in (spending.ts names a purchase with no category "Uncategorized").
+      const row = t.category?.trim() || "Uncategorized";
+      // A category with too little history for a range of its own: the larger of its budget and the top of
+      // the range of all your everyday purchases.
+      const cap = model.caps[c] ?? (model.capAll != null ? Math.max(round5(usual.get(row) ?? 0), model.capAll) : undefined);
       const extra = t.oneOff || rare.has(c) ? t.amountCents : cap != null && t.amountCents > cap ? t.amountCents - cap : 0;
-      if (extra > 0) oneOff.set(c, (oneOff.get(c) ?? 0) + extra);
+      if (extra <= 0) continue;
+      oneOff.set(row, (oneOff.get(row) ?? 0) + extra);
+      if (t.date === today) oneOffToday.set(row, (oneOffToday.get(row) ?? 0) + extra);
     }
   }
 
@@ -272,7 +290,7 @@ export function buildBudget(s: Snapshot, today: ISODate, plans: Array<{ title: s
       // A rare, big category: what's past this month's set-aside is the one-off.
       const extra = model?.rare.includes(c) ? Math.min(oneOff.get(c) ?? 0, spentCents - round5(u)) : (oneOff.get(c) ?? 0);
       return {
-        category: c, group: groupOf(c, s), ownGroup: s.categorySettings?.find((x) => x.name === c)?.group != null, bill: paidByBills.has(c) || BILL_CATEGORIES.has(c), usualCents: u, budgetCents: mine ?? round5(u) + planCents, yours: mine != null, spentCents, oneOffCents: mine != null ? 0 : Math.max(0, Math.min(extra, spentCents)),
+        category: c, group: groupOf(c, s), ownGroup: s.categorySettings?.find((x) => x.name === c)?.group != null, bill: paidByBills.has(c) || BILL_CATEGORIES.has(c), usualCents: u, budgetCents: mine ?? round5(u) + planCents, yours: mine != null, spentCents, oneOffCents: mine != null ? 0 : Math.max(0, Math.min(extra, spentCents)), oneOffTodayCents: mine != null ? 0 : Math.max(0, Math.min(extra, spentCents, oneOffToday.get(c) ?? 0)),
         basis: mine != null ? "yours" : (basisOf.get(c) ?? "usual"), planCents: mine != null ? 0 : planCents,
       };
     });

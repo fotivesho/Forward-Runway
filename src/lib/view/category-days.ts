@@ -98,6 +98,8 @@ export interface DayPart {
   why: string;
   /** A need shown although its budget is used up. */
   needOnly?: boolean;
+  /** The part of cents that isn't from the budget: a need topped up to its usual day. */
+  floorCents?: Cents;
 }
 export interface BudgetDay {
   cents: Cents;
@@ -192,18 +194,8 @@ export function budgetDays(months: BudgetMonth[], rhythms: Map<string, CategoryR
       if (raw[i]! < 0) over.push({ month: m.start, category: c.category, cents: -raw[i]! });
       const left = room[i]! - cut[i]!;
       const r = rhythms.get(c.category) ?? { category: c.category, kind: "even" as const, seen: 0 };
-      if (need[i] && left <= 0) {
-        // A need past its budget: its usual days still stand, at their usual size (less what went on it today).
-        const usualOn = (d: ISODate): Cents =>
-          r.kind === "runs" ? (runDates(r).includes(d) ? (r.runCents ?? 0) : 0) : r.kind === "weekdays" ? (r.weekday![dayOfWeek(d)] ?? 0) : 0;
-        for (const d of ds) {
-          const cents = Math.max(0, usualOn(d) - (d === today ? (o.spentToday?.[c.category] ?? 0) : 0));
-          if (cents <= 0) continue;
-          days[d]!.cents += cents;
-          days[d]!.parts.push({ category: c.category, cents, kind: r.kind, why: "a need, past its budget", needOnly: true });
-        }
-        return;
-      }
+      // A need past its budget has nothing to place; its usual days are added below, as every need's floor.
+      if (need[i] && left <= 0) return;
       const line = { category: c.category, spentCents: c.spentCents, kind: r.kind, left };
       if (r.kind === "lumpy") return aside(c.category, "lumpy", left);
       if (r.kind === "runs") {
@@ -257,6 +249,25 @@ export function budgetDays(months: BudgetMonth[], rhythms: Map<string, CategoryR
         aside(l.category, l.kind, all.extra);
       }
     }
+    // A need's floor: each of its usual days gets at least its usual size (less what went on it today),
+    // whether its budget has a little left or is used up. So going over never makes a day's number rise.
+    m.everyday.categories.forEach((c, i) => {
+      const r = rhythms.get(c.category);
+      if (!need[i] || !r || (r.kind !== "runs" && r.kind !== "weekdays")) return;
+      const runsOn = r.kind === "runs" ? new Set(runDates(r)) : null;
+      for (const d of ds) {
+        const usual = runsOn ? (runsOn.has(d) ? (r.runCents ?? 0) : 0) : (r.weekday![dayOfWeek(d)] ?? 0);
+        const want = Math.max(0, usual - (d === today ? (o.spentToday?.[c.category] ?? 0) : 0));
+        const part = days[d]!.parts.find((x) => x.category === c.category);
+        const more = want - (part?.cents ?? 0);
+        if (more <= 0) continue;
+        days[d]!.cents += more;
+        if (part) {
+          part.cents += more;
+          part.floorCents = more;
+        } else days[d]!.parts.push({ category: c.category, cents: more, kind: r.kind, why: "a need, past its budget", needOnly: true, floorCents: more });
+      }
+    });
   }
   for (const d of Object.values(days)) d.parts.sort((a, b) => b.cents - a.cents || (a.category < b.category ? -1 : 1));
   return { days, reserves, over, monthOver, todayStartCents: todayStart };
